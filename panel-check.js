@@ -823,22 +823,23 @@ function staticParts() {
       const EA = require(path.join(path.dirname(SRC), 'endat.js')), PV = require(path.join(path.dirname(SRC), 'panel-view.js'));
       const d1 = { stat: '作業中', subj: '枠 九：作り値', sNow: '段2', stepDone: 1, stepTotal: 4, startedAt: J('22:00'), statAt: J('22:00'), mikomi: '60分', foot: { wait: 2, waitList: [{ at: '11-21 22:10', head: '（橋）枠 十（11-21 センコ）d' }, { at: '11-21 22:30', head: '橋（合図 22:30）' }] } };
       const e1 = EA.compute(d1, J('22:40'));
-      // v213（枠 八十三）：比 0.5 は参考だけ（今の仕事の終わりに掛けない）。mikomiAt の無い古い state なので見込みは始まり 22:00 から：22:00＋60分＝23:00、順番待ち 1件（合図は数えない）×30分 → 23:30
-      if (e1.omote.endAt === '23:30' && e1.omote.cur.endSec === J('23:00') && e1.omote.ratio.v === 0.5 && e1.omote.ratio.n === 2 && e1.omote.wait.n === 1 && e1.omote.wait.signals === 1 && e1.omote.wait.frameMin === 30 && e1.omote.cur.left === 3) { ok('表：今の仕事（見込みの分のまま・比は掛けない）＋順番待ち（合図は数えない）×今日の一枠の中央値で 23:30'); } else { ng('表の全部終わる刻が違う：' + JSON.stringify(e1.omote)); }
-      if (/順番待ち 1件×30分/.test(e1.omote.src) && /比 0\.5（直近24時間 2組・参考：今の仕事の終わりには掛けない）/.test(e1.omote.src)) { ok('表の元の数（件・分・比）が src に入る：' + e1.omote.src); } else { ng('表の src が違う：' + e1.omote.src); }
-      // 段が二つ増え、控えの「開始:」が 22:35 に刻み直されても、始まりは 22:00 のまま・終わりだけ 一段15分×2 延びる → 今の仕事 23:30・全部 00:00
+      // v213（枠 八十三）：比 0.5 は参考だけ（今の仕事の終わりに掛けない）。mikomiAt の無い古い state なので見込みは始まり 22:00 から：22:00＋60分＝23:00、順番待ち 1件はまだ始めていないので足さない（枠 四百二十九）→ 23:00
+      if (e1.omote.endAt === '23:00' && e1.omote.cur.endSec === J('23:00') && e1.omote.ratio.v === 0.5 && e1.omote.ratio.n === 2 && e1.omote.wait.n === 1 && e1.omote.wait.signals === 1 && e1.omote.wait.frameMin === 30 && e1.omote.cur.left === 3) { ok('表：今の仕事（見込みの分のまま・比は掛けない）だけで 23:00・まだ始めていない順番待ち 1件は時間に足さない（枠 四百二十九）'); } else { ng('表の全部終わる刻が違う：' + JSON.stringify(e1.omote)); }
+      if (/順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 30分/.test(e1.omote.src) && /比 0\.5（直近24時間 2組・参考：今の仕事の終わりには掛けない）/.test(e1.omote.src)) { ok('表の元の数（件・分・比）が src に入る：' + e1.omote.src); } else { ng('表の src が違う：' + e1.omote.src); }
+      // 段が二つ増え、控えの「開始:」が 22:35 に刻み直されても、始まりは 22:00 のまま・終わりだけ 一段15分×2 延びる → 今の仕事 23:30・全部 23:30
       fs.appendFileSync(env.ENDAT_STEPS, '[ ] 段5' + LF + '[ ] 段6' + LF);
       const e2 = EA.compute(Object.assign({}, d1, { startedAt: J('22:35'), stepTotal: 6 }), J('22:40'));
-      if (e2.omote.endAt === '00:00' && e2.omote.cur.endSec === J('23:30') && e2.omote.startSec === J('22:00') && e2.omote.cur.addSteps === 2) { ok('段が増えても始まりは付け直さず（22:00 のまま）、終わりだけ延びる（23:30 → 00:00）'); } else { ng('段が増えた時の終わりが違う：' + JSON.stringify(e2.omote)); }
+      if (e2.omote.endAt === '23:30' && e2.omote.cur.endSec === J('23:30') && e2.omote.startSec === J('22:00') && e2.omote.cur.addSteps === 2) { ok('段が増えても始まりは付け直さず（22:00 のまま）、終わりだけ延びる（23:00 → 23:30）'); } else { ng('段が増えた時の終わりが違う：' + JSON.stringify(e2.omote)); }
       const e3 = EA.compute(Object.assign({}, d1, { startedAt: J('22:35'), stepTotal: 6 }), e2.omote.endSec + 60);
-      if (e3.omote.endAt === '00:05' && e3.omote.over === true) { ok('見込みを過ぎて残っている時は、今を5分刻みに切り上げた刻（00:05）へ延ばす'); } else { ng('過ぎた時の表の刻が違う：' + JSON.stringify(e3.omote)); }
+      const e3b = EA.compute(Object.assign({}, d1, { startedAt: J('22:35'), stepTotal: 6 }), e2.omote.endSec + 3600);
+      if (e3.omote.endAt === '23:30' && e3b.omote.endSec === e3.omote.endSec && e3.omote.over === true) { ok('見込みを過ぎて残っていても刻は5分ずつ延ばさない（23:30 のまま・over の印だけ・枠 四百二十九）'); } else { ng('過ぎた時の表の刻が違う：' + JSON.stringify(e3.omote)); }
       // 裏方：下請け 1本（22:35〜・今日の済んだ2本 10分と20分の中央値 15分 → 22:50）・雲 1本（22:38〜・流れ A の 6分と4分の中央値 5分 → 22:43）→ 遅い方 22:50
       if (e1.ura.endAt === '22:50' && e1.ura.sub.n === 1 && e1.ura.sub.min === 15 && e1.ura.cloud.n === 1 && e1.ura.cloud.min === 5) { ok('裏方：下請けと雲の全部のうち一番遅い終わり（22:50）・1本あたりは今日の中央値'); } else { ng('裏方の全部終わる刻が違う：' + JSON.stringify(e1.ura)); }
       const pv = PV.panelView(Object.assign({ eta: e1, ura: { sub: {}, cloud: {} } }, d1), [], [], J('22:40'));
-      if (pv.omote.endAt === '23:30' && pv.omote.lines[0].indexOf('表の仕事の全部終わる見込み：23:30（') === 0 && pv.ura.endAt === '22:50' && pv.ura.lines[0].indexOf('裏方の全部終わる見込み：22:50（') === 0 && pv.omote.lines[4] === '始まり：22:00') { ok('panelView.omote／ura に endAt と元の数・頭の一行は一つずつだけ'); } else { ng('panelView の全部終わる見込みが違う：' + JSON.stringify({ o: pv.omote, u: pv.ura })); }
+      if (pv.omote.endAt === '23:00' && pv.omote.lines[0].indexOf('表の仕事の全部終わる見込み：23:00（') === 0 && pv.ura.endAt === '22:50' && pv.ura.lines[0].indexOf('裏方の全部終わる見込み：22:50（') === 0 && pv.omote.lines[4] === '始まり：22:00') { ok('panelView.omote／ura に endAt と元の数・頭の一行は一つずつだけ'); } else { ng('panelView の全部終わる見込みが違う：' + JSON.stringify({ o: pv.omote, u: pv.ura })); }
       fs.writeFileSync(env.ENDAT_STEPS, ['仕事: 枠 九：作り値', '[x] 段1', ''].join(LF)); fs.writeFileSync(env.ENDAT_SUBLOG, ''); fs.writeFileSync(env.ENDAT_CLOUD, '{"list":[]}');
       const e4 = EA.compute(Object.assign({}, d1, { foot: { wait: 0, waitList: [] } }), J('22:40')), l4 = PV.endLine(e4, 'omote') + '|' + PV.endLine(e4, 'ura');
-      if (l4 === '表の仕事の全部終わる見込み：なし（残りの仕事が無い）（今の仕事なし＋順番待ち 0件×30分（直近24時間の3枠の中央値）・見込みと実測の比 0.5（直近24時間 2組・参考：今の仕事の終わりには掛けない））|裏方の全部終わる見込み：なし（動いている物が無い）（下請け 0本（1本 15分＝直近24時間の実測なし・仮に15分）・雲 0本）') { ok('残りが無い時は「なし」と元の数（空にしない）'); } else { ng('残りが無い時の字が違う：' + l4); }
+      if (l4 === '表の仕事の全部終わる見込み：なし（残りの仕事が無い）（今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 30分＝直近24時間の3枠の中央値）・見込みと実測の比 0.5（直近24時間 2組・参考：今の仕事の終わりには掛けない））|裏方の全部終わる見込み：なし（動いている物が無い）（下請け 0本（1本 15分＝直近24時間の実測なし・仮に15分）・雲 0本）') { ok('残りが無い時は「なし」と元の数（空にしない）'); } else { ng('残りが無い時の字が違う：' + l4); }
       if (html.indexOf("lastEta = (d.panelView && d.panelView.omote") >= 0 && html.indexOf("eo = endShort(E4, 'omote'), eu = endShort(E4, 'ura')") >= 0) { ok('パネルは state.json の panelView.omote／ura を読み、表の仕事と裏方のゲージの下に一行ずつ出す（v204）'); } else { ng('パネルが全部終わる見込みを読んでいない／箱に出していない'); }
     } catch (e) { ng('全部終わる見込みが回らない：' + e.message); }
     finally { Object.keys(keep).forEach(k => { if (keep[k] === undefined) { delete process.env[k]; } else { process.env[k] = keep[k]; } }); try { fs.rmSync(T, { recursive: true, force: true }); } catch (e) { } }
@@ -863,7 +864,7 @@ function staticParts() {
       const c1 = EA.compute(st({ foot: { wait: 2, waitList: [W1, SG] }, ura: U([{ id: 'a', desc: 'パネル直し', start: '01:01' }]) }), J('01:10'));
       if (seg(c1) === '1/4r1 0/1r1 1/5r2') { ok('始め：表＝段3（済み1）＋順番待ち1（合図は数えない）＝1/4・裏方＝下請け1本 0/1・全部＝1/5'); } else { ng('始めの区切りが違う：' + seg(c1)); }
       const c2 = EA.compute(st({ foot: { wait: 3, waitList: [W1, W2, SG] }, ura: U([{ id: 'a', desc: 'パネル直し', start: '01:01' }]) }), J('01:11'));
-      if (seg(c2) === '1/5r1 0/1r1 1/6r2' && c2.omote.endSec > c1.omote.endSec && c2.all.endSec >= c1.all.endSec) { ok('枠が来た：表の M が 4→5・全部 5→6・表の終わりが延びた（' + c1.omote.endAt + '→' + c2.omote.endAt + '）'); } else { ng('枠が来た時が違う：' + seg(c2) + '・' + c1.omote.endAt + '→' + c2.omote.endAt); }
+      if (seg(c2) === '1/5r1 0/1r1 1/6r2' && c2.omote.endSec === c1.omote.endSec && c2.all.endSec >= c1.all.endSec) { ok('枠が来た：表の M が 4→5・全部 5→6・まだ始めていないので表の終わりは延びない（' + c1.omote.endAt + '→' + c2.omote.endAt + '）'); } else { ng('枠が来た時が違う：' + seg(c2) + '・' + c1.omote.endAt + '→' + c2.omote.endAt); }
       const c3 = EA.compute(st({ foot: { wait: 3, waitList: [W1, W2, SG] }, ura: { sub: { items: [{ id: 'a', desc: 'パネル直し', start: '01:01' }, { id: 'b', desc: '台帳の整理', start: '01:12' }], recent: [] }, cloud: { running: [{ id: 7, name: '自動検査と配信', at: '01:12', state: '走行中' }], recent: [] } } }), J('01:12'));
       if (seg(c3) === '1/5r1 0/3r3 1/8r4') { ok('下請けと雲が動き出した：裏方の M が 1→3（動いている3本は青）・全部 6→8'); } else { ng('裏方が増えた時が違う：' + seg(c3)); }
       fs.writeFileSync(env.ENDAT_STEPS, ['仕事: 枠 九：ゲージに戻す', '[x] 段1', '[x] 段2', '[ ] 段3', ''].join(LF));
@@ -877,6 +878,10 @@ function staticParts() {
       if (seg(c6) === '6/6r0 3/3r0 9/9r0' && c6.all.endAt === '') { ok('全部済んだ：区切りは消さず全部塗る（9/9）・終わりの刻は無し'); } else { ng('全部済んだ時が違う：' + seg(c6) + '・' + c6.all.endAt); }
       const c7 = EA.compute(st({ stat: '手待ち', foot: { wait: 1, waitList: [W1] }, ura: U([]) }), J('01:45'));
       if (seg(c7) === '0/1r1 3/3r0 3/4r1') { ok('手すきの後に新しい枠：表の束は始め直す（0/1）・裏方は動き出すまで前の束のまま'); } else { ng('手すきの後の枠が違う：' + seg(c7)); }
+      /* 枠 四百二十九：待機中（段は全部済み・始めていない順番待ちだけ）は、今の刻がいくら進んでも表の終わりが無く、箱の頭に残り時間を出さない */
+      { const w1 = EA.compute(st({ stat: '待ち', foot: { wait: 1, waitList: [W1] }, ura: U([]) }), J('01:46')), w2 = EA.compute(st({ stat: '待ち', foot: { wait: 1, waitList: [W1] }, ura: U([]) }), J('15:59'));
+        const hs = [w1, w2].map(w => ['omote', 'all'].map(k => PCORE.headEta(PCORE.boxSpec(w, U([]), k), J('15:59'), false).t).join('|')), busy = PCORE.boxSpec(c1, U([]), 'omote');
+        if (w1.omote.endSec === 0 && w2.omote.endSec === 0 && w2.all.endSec === 0 && hs.join('/') === '|/|' && busy.idle === false && /あと|過ぎた/.test(PCORE.headEta(busy, J('01:11'), false).t)) { ok('待機中（始めていない順番待ちだけ）：表の終わりは無し・表と全部の箱の頭に残り時間を出さない（01:46 も 15:59 も同じ）・今の仕事がある間は出る'); } else { ng('待機中の残り時間が違う：' + JSON.stringify([w1.omote.endSec, w2.omote.endSec, w2.all.endSec, hs, busy.idle])); } }
       /* 箱の中身（boxSpec）と終わりの一行（etaRow）・裏方の分け方（uraGroups） */
       const fb = PCORE.boxSpec, fr = PCORE.etaRow, fg = new Function(cut('uraGroups') + LF + 'return uraGroups;')();   /* v210：箱の中身と終わりの一行は panel-core.js */
       const U3 = { sub: { items: [{ id: 'b', desc: '台帳の整理', start: '01:12' }], recent: [{ id: 'a', desc: 'パネル直し', start: '01:01', end: '01:20', state: '終' }] }, cloud: { running: [{ id: 8, name: '札と状態の配信', at: '01:19', state: '待ち' }], recent: [{ id: 7, name: '自動検査と配信', at: '01:12', upd: '01:20', state: '落ちた', failStep: '速い版' }] } };

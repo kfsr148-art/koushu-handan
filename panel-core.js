@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '284';
+  var VER = '285';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。';
 
   /* ---- 刻 ---- */
@@ -276,7 +276,10 @@
     if (k === 'omote') { var c = x.cur || {}, w = x.wait || {}; now = c.job ? cut(wakuNum(c.job), 30) : (Number(w.n) > 0 ? '順番待ち ' + Number(w.n) + '件' : ''); }
     else if (k === 'ura') { var o = []; a(So.items).forEach(function (y) { o.push('下請け・' + (s(y.desc) || '名なし')); }); a(Co.running).forEach(function (y) { o.push('雲・' + (s(y.name) || '名なし')); }); now = cut(o.join('、'), 40); }
     else { now = '表の仕事 残り' + left(E.omote) + '・裏方 残り' + (uT - uD); }
-    return { k: (k === 'all') ? '全部' : ((k === 'ura') ? '裏方' : '表の仕事'), done: dn, run: run, total: tot, now: now, endSec: Number(x.endSec) || 0, endAt: s(x.endAt), over: !!x.over, unk: Number(x.unknown) > 0, lab: (k === 'ura') ? (dn + '/' + tot) : '' };
+    /* v285（枠 四百二十九）：今の仕事の段が残っていない箱（待っている枠があるだけ）は idle。頭に残り時間を出さない。全部の箱は裏方も動いていない時だけ */
+    var noCur = !!(E.omote && E.omote.cur && !(Number(E.omote.cur.left) > 0)), uraIdle = !a(So.items).length && !a(Co.running).length && !(E.ura && (Number(E.ura.endSec) > 0 || Number(E.ura.unknown) > 0));
+    var idle = (k === 'omote') ? noCur : ((k === 'all') ? (noCur && uraIdle) : false);
+    return { idle: idle, k: (k === 'all') ? '全部' : ((k === 'ura') ? '裏方' : '表の仕事'), done: dn, run: run, total: tot, now: now, endSec: Number(x.endSec) || 0, endAt: s(x.endAt), over: !!x.over, unk: Number(x.unknown) > 0, lab: (k === 'ura') ? (dn + '/' + tot) : '' };
   }
   /* 今の仕事の見込みの終わり（v213・本人の枠 八十三・作法25 の裁定）：数える所はここ一つ。
      終わり＝見込みを書いた刻（state.json の mikomiAt・書き手は見張りの Publish-Status 一人）＋見込みの分。
@@ -298,6 +301,7 @@
   /* 箱の頭（名の右）の「あと N分（HH:MM ごろ）」（v206）。v213（本人の枠 八十四）：記録の無い雲が走っていて刻が出ない箱（b.unk）は「見込み不明」を赤にせず出す */
   function headEta(b, nowS, late) {
     var e = (b && b.endSec > 0) ? b.endSec : 0, left = b ? Math.max(0, (b.total | 0) - (b.done | 0)) : 0;
+    if (b && b.idle) { return { t: '', c: 'eta' }; }   /* v285（枠 四百二十九） */
     if (e > nowS) { return { t: 'あと ' + Math.ceil((e - nowS) / 60) + '分（' + pad2s(e) + ' ごろ）', c: (b.over || late) ? 'bad' : 'eta' }; }
     if (e > 0 && left > 0) { return { t: '見込みを過ぎた ' + Math.floor((nowS - e) / 60) + '分', c: 'bad' }; }
     if (left > 0 && b && b.unk) { return { t: '見込み不明', c: 'eta' }; }

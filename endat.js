@@ -4,7 +4,7 @@
 //   単独で：node endat.js <state.json の道>  → {omote, ura} の JSON を標準出力へ（確かめ用）。
 //
 // 決まり：
-//   ＊表＝今の仕事（job-steps.txt）の残り＋順番待ち（state.json の foot：台帳の未了で控えの「枠:」に載っていない物）。
+//   ＊表の終わり＝今の仕事（job-steps.txt）の見込みの終わりだけ。順番待ち（state.json の foot）はゲージの区切りには数えるが、始めていないので見込みの刻に入れない（枠 四百二十九）。
 //     今の仕事の終わり＝「見込みを書いた刻（v213・state.json の mikomiAt）」＋（見込みの分＋増えた段×一段の分）。始まり（その仕事を初めて見た刻）は endat-base.json に控えて「始まり」に出すだけ。
 //     ＊始まりは付け直さない。段が増えた・枠が来た時は、終わりだけを足し算で延ばす（控えの「開始:」は読むだけで直さない）。
 //     ＊見込みが書き替えられた時は、書き替えを見た刻から新しい見込みで数え直す（v212・枠 七十七。前は「その時の開始:」からの刻と比べて遅い方）。
@@ -223,18 +223,16 @@ function compute(d, now) {
   const wReal = wl.filter(x => !/^橋（合図/.test(String((x && x.head) || '')));
   for (let i = wReal.length; i < waitN; i++) { wReal.push({ at: 'ほか', head: String(i + 1) }); }   // 一覧に載らない分（waitMore）も一枠一区切り
   const SEG = bundle(d, J, wReal, now);   // v205：ゲージの区切り（束）
-  const base0 = curEnd > 0 ? curEnd : (Number(d.statAt) || 0);
-  let omEnd = (curEnd > 0 || waitN > 0) && base0 > 0 ? base0 + Math.round(waitN * frameMin * 60) : 0, omOver = false;
-  // 見込みを過ぎてまだ残っている時だけ、今の刻を5分刻みに切り上げた刻へ延ばす（指紋が変わるのは5分に一度まで）
+  // 枠 四百二十九：まだ始めていない順番待ちは見込みに入れない。表の終わり＝今の仕事の見込みの終わりだけ。過ぎても刻を5分ずつ延ばさない（パネルは「見込みを過ぎた N分」を出す）。
+  const omEnd = curEnd, omOver = omEnd > 0 && omEnd < now;
   const fl = Math.ceil(now / 300) * 300;
-  if (omEnd > 0 && omEnd < now) { omEnd = fl; omOver = true; }
   const omote = {
     endAt: omEnd ? hm(omEnd) : '', endSec: omEnd, over: omOver, startSec: J.base ? J.base.start : 0, mikomiAt: curEnd > 0 ? J.base.mkAt : 0, seg: SEG.o,
     cur: { job: J.job, left: J.left, all: J.all, steps0: J.base ? J.base.steps0 : 0, addSteps: extra, mikomi: J.base ? J.base.mikomi0 : 0, mk: curEnd > 0 ? J.base.mk : 0, mikomiAt: curEnd > 0 ? J.base.mkAt : 0, stepMin: r1(stepMin), endAt: curEnd ? hm(curEnd) : '', endSec: curEnd },
     wait: { n: waitN, signals: sig, frameMin: r1(frameMin), frameN: O.frameN },
     ratio: { v: Math.round(R.r * 100) / 100, n: R.n },
     src: (J.base ? ('今の仕事 残り' + J.left + '段（始まり ' + hm(J.base.start) + (curEnd > 0 ? (reb ? '・見込みを ' + hm(J.base.mkAt) + ' に ' + J.base.mk + '分へ書き替え' : '・見込み ' + J.base.mk + '分（' + hm(J.base.mkAt) + ' に書いた）') : '・見込み 未記入（終わりは出さない）') + (extra ? '・段+' + extra + '×' + r1(stepMin) + '分' : '') + '）') : '今の仕事なし') +
-      '＋順番待ち ' + waitN + '件×' + r1(frameMin) + '分（直近24時間の' + (O.frameN ? O.frameN + '枠の中央値' : '実測なし・仮に30分') + (sig ? '・合図' + sig + '件は数えない' : '') + '）・見込みと実測の比 ' + (Math.round(R.r * 100) / 100) + '（直近24時間 ' + R.n + '組・参考：今の仕事の終わりには掛けない）' + (omOver ? '・見込みを過ぎて残っているので今から5分刻みで延ばした' : '')
+      '・順番待ち ' + waitN + '件はまだ始めていないので見込みに入れない（参考：一件 ' + r1(frameMin) + '分＝直近24時間の' + (O.frameN ? O.frameN + '枠の中央値' : '実測なし・仮に30分') + (sig ? '・合図' + sig + '件は数えない' : '') + '）・見込みと実測の比 ' + (Math.round(R.r * 100) / 100) + '（直近24時間 ' + R.n + '組・参考：今の仕事の終わりには掛けない）' + (omOver ? '・今の仕事の見込みを過ぎている（刻は延ばさない）' : '')
   };
   // 裏方
   const S = subsNow(now), C = cloudNow(now), sMin = S.min > 0 ? S.min : 15, ends = [];
