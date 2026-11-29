@@ -141,15 +141,14 @@ function sentEst() {
   } catch (e) { return null; }
 }
 function sentView(d, cl, capPct, est) {
-  const wait = (d && d.foot && typeof d.foot.wait === 'number' && d.foot.wait > 0) ? d.foot.wait : 0;
-  const nw = ((d && d.stat === '作業中') ? 1 : 0) + wait;
+  const nw = (d && d.stat === '作業中') ? 1 : 0;   // 枠 四百三十：始まっていない順番待ち（wait）は件数にも予定の%にも入れない
   const fb = (cl && cl.fb > 0) ? cl.fb : 3, nc = cl ? cl.n : 0, pc = cl ? cl.pct : 0;
   let pct = Math.round((nw * fb + pc) * 10) / 10, src = '';
   if (est && (est.per > 0 || est.cur)) {   // 枠 三百五十二：台帳と実測から出す（件数×1%の決め打ちをやめる）
     const working = d && d.stat === '作業中', per = est.per > 0 ? est.per : fb;
     const curPart = working ? (est.cur ? Math.max(0, Math.round((est.cur.est - est.cur.used) * 100) / 100) : per) : 0;
-    pct = Math.round((curPart + wait * per + pc) * 10) / 10;
-    src = [(working ? (est.cur ? '台帳 1件' : '実測 1件') : ''), (wait ? ((est.per > 0 ? '実測の中央値 ' : '仮の ') + wait + '件') : ''), (nc ? '雲 ' + nc + '件' : '')].filter(Boolean).join('＋');
+    pct = Math.round((curPart + pc) * 10) / 10;
+    src = [(working ? (est.cur ? '台帳 1件' : '実測 1件') : ''), (nc ? '雲 ' + nc + '件' : '')].filter(Boolean).join('＋');
   }
   const cap = (Number(capPct) > 0) ? Number(capPct) : 16;
   /* v241（枠 二百四十二）：セッション N%＝予定の週%を『1セッション≒棚 N%』（セッション100%で週が何%進むか・実測の中央値）で割り戻した、5時間枠を食う見込み。整数・「約」は付けない */

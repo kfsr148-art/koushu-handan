@@ -481,7 +481,7 @@ function staticParts() {
         const ls = html.split(String.fromCharCode(10)).find(l => l.indexOf("var ftEl = $('footTag')") < 0 && l.indexOf('if (ftEl) { var ft = d.foot') >= 0) || '';
         const run = (foot) => { const el = { textContent: '', hidden: true }; new Function('ftEl', 'd', ls)(el, { foot: foot }); return el.textContent; };
         const t1 = run({ wait: 0, handedList: HD }), t2 = run({ wait: 2, handedList: [{ by: '雲', no: 0 }] }), t3 = run({ wait: 2 });
-        if (t1 === '順番待ち 0件 ／ 手を付けた（下請け） 枠 395・396' && t2 === '順番待ち 2件 ／ 手を付けた（雲） 1件' && t3 === '順番待ち 2件') { ok('下の行：「' + t1 + '」・番号が読めない時は件数・無ければ今までどおり'); } else { ng('下の行が違う：' + [t1, t2, t3].join('｜')); }
+        if (t1 === '待ち 0件 ／ 手を付けた（下請け） 枠 395・396' && t2 === '待ち 2件 ／ 手を付けた（雲） 1件' && t3 === '待ち 2件') { ok('下の行：「' + t1 + '」・番号が読めない時は件数・無ければ今までどおり'); } else { ng('下の行が違う：' + [t1, t2, t3].join('｜')); }
       }
       if (wl({ wait: 0 }) === '順番待ち：なし') { ok('0件は「順番待ち：なし」'); } else { ng('0件の字が違う'); }
       if (/言い切れない/.test(wl({}))) { ok('数が無い（言い切れない）時はその旨'); } else { ng('言い切れない時の字が無い'); }
@@ -862,22 +862,22 @@ function staticParts() {
       const d0 = { stat: '作業中', subj: '枠 九：ゲージに戻す', sNow: '段2', stepDone: 1, stepTotal: 3, startedAt: J('01:00'), statAt: J('01:00'), mikomi: '30分' };
       const st = (o) => Object.assign({}, d0, o);
       const c1 = EA.compute(st({ foot: { wait: 2, waitList: [W1, SG] }, ura: U([{ id: 'a', desc: 'パネル直し', start: '01:01' }]) }), J('01:10'));
-      if (seg(c1) === '1/4r1 0/1r1 1/5r2') { ok('始め：表＝段3（済み1）＋順番待ち1（合図は数えない）＝1/4・裏方＝下請け1本 0/1・全部＝1/5'); } else { ng('始めの区切りが違う：' + seg(c1)); }
+      if (seg(c1) === '1/3r1 0/1r1 1/4r2') { ok('始め：表＝段3（済み1）だけで 1/3（始まっていない待ちは数えない・枠 四百三十）・裏方＝下請け1本 0/1・全部＝1/4'); } else { ng('始めの区切りが違う：' + seg(c1)); }
       const c2 = EA.compute(st({ foot: { wait: 3, waitList: [W1, W2, SG] }, ura: U([{ id: 'a', desc: 'パネル直し', start: '01:01' }]) }), J('01:11'));
-      if (seg(c2) === '1/5r1 0/1r1 1/6r2' && c2.omote.endSec === c1.omote.endSec && c2.all.endSec >= c1.all.endSec) { ok('枠が来た：表の M が 4→5・全部 5→6・まだ始めていないので表の終わりは延びない（' + c1.omote.endAt + '→' + c2.omote.endAt + '）'); } else { ng('枠が来た時が違う：' + seg(c2) + '・' + c1.omote.endAt + '→' + c2.omote.endAt); }
+      if (seg(c2) === '1/3r1 0/1r1 1/4r2' && c2.omote.endSec === c1.omote.endSec && c2.all.endSec >= c1.all.endSec) { ok('枠が来ても、始めていないので表の 1/3・全部 1/4 は増えず、表の終わりも延びない（' + c1.omote.endAt + '→' + c2.omote.endAt + '）'); } else { ng('枠が来た時が違う：' + seg(c2) + '・' + c1.omote.endAt + '→' + c2.omote.endAt); }
       const c3 = EA.compute(st({ foot: { wait: 3, waitList: [W1, W2, SG] }, ura: { sub: { items: [{ id: 'a', desc: 'パネル直し', start: '01:01' }, { id: 'b', desc: '台帳の整理', start: '01:12' }], recent: [] }, cloud: { running: [{ id: 7, name: '自動検査と配信', at: '01:12', state: '走行中' }], recent: [] } } }), J('01:12'));
-      if (seg(c3) === '1/5r1 0/3r3 1/8r4') { ok('下請けと雲が動き出した：裏方の M が 1→3（動いている3本は青）・全部 6→8'); } else { ng('裏方が増えた時が違う：' + seg(c3)); }
+      if (seg(c3) === '1/3r1 0/3r3 1/6r4') { ok('下請けと雲が動き出した：裏方の M が 1→3（動いている3本は青）・全部 4→6'); } else { ng('裏方が増えた時が違う：' + seg(c3)); }
       fs.writeFileSync(env.ENDAT_STEPS, ['仕事: 枠 九：ゲージに戻す', '[x] 段1', '[x] 段2', '[ ] 段3', ''].join(LF));
       const c4 = EA.compute(st({ stepDone: 2, foot: { wait: 3, waitList: [W1, W2, SG] }, ura: { sub: { items: [{ id: 'b', desc: '台帳の整理', start: '01:12' }], recent: [{ id: 'a', desc: 'パネル直し', start: '01:01', end: '01:20', state: '終' }] }, cloud: { running: [], recent: [{ id: 7, name: '自動検査と配信', at: '01:12', upd: '01:20', state: '落ちた', failStep: '速い版' }] } } }), J('01:20'));
-      if (seg(c4) === '2/5r1 2/3r1 4/8r2') { ok('段が一つ済み・下請け1本と雲1本が済んだ：済みは塗る（表 2/5・裏方 2/3）・M は減らない（全部 4/8）'); } else { ng('済んだ時が違う：' + seg(c4)); }
+      if (seg(c4) === '2/3r1 2/3r1 4/6r2') { ok('段が一つ済み・下請け1本と雲1本が済んだ：済みは塗る（表 2/3・裏方 2/3）・M は減らない（全部 4/6）'); } else { ng('済んだ時が違う：' + seg(c4)); }
       fs.writeFileSync(env.ENDAT_STEPS, ['仕事: 枠 十：次の仕事', '[ ] 段1', '[ ] 段2', ''].join(LF));
       const c5 = EA.compute(st({ subj: '枠 十：次の仕事', stepDone: 0, stepTotal: 2, foot: { wait: 1, waitList: [W2] }, ura: U([{ id: 'b', desc: '台帳の整理', start: '01:12' }]) }), J('01:30'));
-      if (seg(c5) === '3/6r1 2/3r1 5/9r2') { ok('前の仕事が済み、順番待ちの枠 十が今の仕事になった：前の段3つは済み・枠 十の区切りは段2つに置き換わる（表 3/6）'); } else { ng('仕事が替わった時が違う：' + seg(c5)); }
+      if (seg(c5) === '3/5r1 2/3r1 5/8r2') { ok('前の仕事が済み、順番待ちの枠 十が今の仕事になった：前の段3つは済み・枠 十の段2つが足される（表 3/5）'); } else { ng('仕事が替わった時が違う：' + seg(c5)); }
       fs.writeFileSync(env.ENDAT_STEPS, ['仕事: 枠 十：次の仕事', '[x] 段1', '[x] 段2', ''].join(LF));
       const c6 = EA.compute(st({ stat: '手待ち', foot: { wait: 0, waitList: [] }, ura: U([]) }), J('01:40'));
-      if (seg(c6) === '6/6r0 3/3r0 9/9r0' && c6.all.endAt === '') { ok('全部済んだ：区切りは消さず全部塗る（9/9）・終わりの刻は無し'); } else { ng('全部済んだ時が違う：' + seg(c6) + '・' + c6.all.endAt); }
+      if (seg(c6) === '5/5r0 3/3r0 8/8r0' && c6.all.endAt === '') { ok('全部済んだ：区切りは消さず全部塗る（8/8）・終わりの刻は無し'); } else { ng('全部済んだ時が違う：' + seg(c6) + '・' + c6.all.endAt); }
       const c7 = EA.compute(st({ stat: '手待ち', foot: { wait: 1, waitList: [W1] }, ura: U([]) }), J('01:45'));
-      if (seg(c7) === '0/1r1 3/3r0 3/4r1') { ok('手すきの後に新しい枠：表の束は始め直す（0/1）・裏方は動き出すまで前の束のまま'); } else { ng('手すきの後の枠が違う：' + seg(c7)); }
+      if (seg(c7) === '5/5r0 3/3r0 8/8r0') { ok('手すきの後に始まっていない待ちがあっても区切りは増えない（帯は終わったまま・枠 四百三十）'); } else { ng('手すきの後の枠が違う：' + seg(c7)); }
       /* 枠 四百二十九：待機中（段は全部済み・始めていない順番待ちだけ）は、今の刻がいくら進んでも表の終わりが無く、箱の頭に残り時間を出さない */
       { const w1 = EA.compute(st({ stat: '待ち', foot: { wait: 1, waitList: [W1] }, ura: U([]) }), J('01:46')), w2 = EA.compute(st({ stat: '待ち', foot: { wait: 1, waitList: [W1] }, ura: U([]) }), J('15:59'));
         const hs = [w1, w2].map(w => ['omote', 'all'].map(k => PCORE.headEta(PCORE.boxSpec(w, U([]), k), J('15:59'), false).t).join('|')), busy = PCORE.boxSpec(c1, U([]), 'omote');
@@ -886,7 +886,7 @@ function staticParts() {
       const fb = PCORE.boxSpec, fr = PCORE.etaRow, fg = new Function(cut('uraGroups') + LF + 'return uraGroups;')();   /* v210：箱の中身と終わりの一行は panel-core.js */
       const U3 = { sub: { items: [{ id: 'b', desc: '台帳の整理', start: '01:12' }], recent: [{ id: 'a', desc: 'パネル直し', start: '01:01', end: '01:20', state: '終' }] }, cloud: { running: [{ id: 8, name: '札と状態の配信', at: '01:19', state: '待ち' }], recent: [{ id: 7, name: '自動検査と配信', at: '01:12', upd: '01:20', state: '落ちた', failStep: '速い版' }] } };
       const bA = fb(c4, U3, 'all'), bO = fb(c4, U3, 'omote'), bU = fb(c4, U3, 'ura');
-      if (bA && bA.k === '全部' && bA.now === '表の仕事 残り3・裏方 残り1' && bA.total === 8 && bA.run === 2 && bU.done === 2 && bU.total === 3 && bU.run === 1 && bU.lab === '2/3' && bO.k === '表の仕事' && bO.now === '枠 9：ゲージに戻す' &&bU.k === '裏方' && bU.now === '下請け・台帳の整理、雲・札と状態の配信' && fb({ omote: { endAt: '01:00' } }, null, 'omote') === null) { ok('箱の頭：全部「' + bA.now + '」／表の仕事「' + bO.now + '」／裏方「' + bU.now + '」・区切りの無い古い state は null'); } else { ng('箱の中身が違う：' + JSON.stringify([bA, bO, bU])); }
+      if (bA && bA.k === '全部' && bA.now === '表の仕事 残り1・裏方 残り1' && bA.total === 6 && bA.run === 2 && bU.done === 2 && bU.total === 3 && bU.run === 1 && bU.lab === '2/3' && bO.k === '表の仕事' && bO.now === '枠 9：ゲージに戻す' &&bU.k === '裏方' && bU.now === '下請け・台帳の整理、雲・札と状態の配信' && fb({ omote: { endAt: '01:00' } }, null, 'omote') === null) { ok('箱の頭：全部「' + bA.now + '」／表の仕事「' + bO.now + '」／裏方「' + bU.now + '」・区切りの無い古い state は null'); } else { ng('箱の中身が違う：' + JSON.stringify([bA, bO, bU])); }
       /* v280（枠 三百九十四）：表の仕事の箱の件名は「枠」のすぐ後の漢数字だけ普通の数字 */
       {
         const W = [['枠 三百七十七：見本の件数', '枠 377：見本の件数'], ['枠 三百九十三：帯を詰める', '枠 393：帯を詰める'], ['枠 百十五：直し', '枠 115：直し'], ['枠 二十：直し', '枠 20：直し'], ['枠 十：直し', '枠 10：直し'], ['枠 百：直し', '枠 100：直し'], ['枠三百九十：直し', '枠390：直し'], ['枠　三百五：直し', '枠　305：直し'], ['橋の枠 三九四', '橋の枠 394'], ['枠 三百七十七：三周目（374 の輪・百件）', '枠 377：三周目（374 の輪・百件）'], ['枠 三百七十六・三百八十七', '枠 376・三百八十七'], ['枠 二百一と枠 十五', '枠 201と枠 15'], ['三周目の直し・棚の枠一覧', '三周目の直し・棚の枠一覧']];
@@ -917,7 +917,7 @@ function staticParts() {
         const E4 = set(c4, 2400, 1800, 2400), e4 = paint(E4, U3, false), h4 = e4.progBox.innerHTML;
         if (ids(h4) === 'omoteSec,uraSec' && heads(h4) === '表の仕事,裏方' && e4.progBox.className === 'progbox') { ok('箱は二つ（v219：「全部」の箱は外した）・上から「表の仕事」「裏方」・それぞれ頭に名'); } else { ng('箱の並び・名が違う：' + ids(h4) + '／' + heads(h4)); }
         /* v207（枠 六十四）：裏方は束（一塊）の数のまま。ura の本数で足す手（v206 の六十一）は外した。裏方の横の字は 済んだ本数／始まった本数 */
-        if (bars(h4) === 'ddc-- ddc' && labs(h4) === '3/5 2/3') { ok('ゲージ：表 ddc--（3/5）・裏方 ddc（済んだ2／始まった3）＝済みは緑・今は青・まだは灰（ura の本数で足さない）'); } else { ng('三つのゲージが違う：' + bars(h4) + '／' + labs(h4)); }
+        if (bars(h4) === 'ddc ddc' && labs(h4) === '3/3 2/3') { ok('ゲージ：表 ddc（3/3）・裏方 ddc（済んだ2／始まった3）＝済みは緑・今は青・まだは灰（ura の本数で足さない）'); } else { ng('三つのゲージが違う：' + bars(h4) + '／' + labs(h4)); }
         /* v206（枠 五十九の一・六十）：三つの箱の頭（名の右）に「あと N分（HH:MM ごろ）」・ゲージの下に「全部終わる見込み HH:MM（あと N分）」（裏方の箱にも必ず） */
         const etas = (h4.match(/<div class="pb pg-h"><b class="pg-k">[^<]*<\/b><span class="pg-eta eta">([^<]*)<\/span>/g) || []).map(x => x.replace(/<b class="pg-k">[^<]*<\/b>/, '').replace(/<[^>]+>/g, ''));
         const ends = (h4.match(/<p class="m eta">全部終わる見込み [^<]*<\/p>/g) || []).map(x => x.replace(/<[^>]+>/g, ''));
@@ -944,7 +944,7 @@ function staticParts() {
         const e4o = paint(E4, U3, true);
         if (e4o.btnSteps.textContent === 'とじる' && e4o.stLine.hidden === false) { ok('押すと開き、字は「とじる」'); } else { ng('開いた時が違う：' + e4o.btnSteps.textContent + '・hidden=' + e4o.stLine.hidden); }
         const E2 = set(c2, 3000, 3000, 1200), E3 = set(c3, 3000, 3000, 1200), h2 = paint(set(c1, 2400, 2400, 1200), U([{ id: 'a', desc: 'パネル直し', start: '01:01' }]), false).progBox.innerHTML, h2b = paint(E2, U([{ id: 'a', desc: 'パネル直し', start: '01:01' }]), false).progBox.innerHTML, h3 = paint(E3, U([{ id: 'a', desc: 'パネル直し', start: '01:01' }, { id: 'b', desc: '台帳の整理', start: '01:12' }]), false).progBox.innerHTML;
-        if (labs(h2) === '2/4 0/1' && labs(h2b) === '2/5 0/1' && labs(h3) === '2/5 0/3' && bars(h3).split(' ')[1] === 'ccc') { ok('増えた時：枠が来て 2/5→2/6（表 2/4→2/5）・下請けと雲が動き出して裏方 0/1→0/3（三本とも青・裏方の横の字は済み/全体）'); } else { ng('増えた時のゲージが違う：' + [labs(h2), labs(h2b), labs(h3), bars(h3)].join('／')); }
+        if (labs(h2) === '2/3 0/1' && labs(h2b) === '2/3 0/1' && labs(h3) === '2/3 0/3' && bars(h3).split(' ')[1] === 'ccc') { ok('増えた時：始まっていない枠が来ても表は 2/3 のまま・下請けと雲が動き出して裏方 0/1→0/3（三本とも青・裏方の横の字は済み/全体）'); } else { ng('増えた時のゲージが違う：' + [labs(h2), labs(h2b), labs(h3), bars(h3)].join('／')); }
         /* v210（本人の枠 七十四）：箱の頭の「あと N分（HH:MM ごろ）」と赤は、パネルの塗り（paintStateLine）と panelView の panel.eta で同じ（同じ state・同じ今の刻） */
         {
           const SD = st({ eta: E4, ura: U3 }), pvE = PV.panelView(SD, [], [], nS), eP = paint(E4, U3, false, { lastStat: SD.stat, lastStartedAt: SD.startedAt, lastMikomiRaw: SD.mikomi, lastMikomiMin: 30 }).progBox.innerHTML;
@@ -1500,7 +1500,7 @@ try {
     if (!r) { ng('測れない（合図・下の数）'); }
     else {
       if (/最後の合図：Stop（[0-9]{2}:[0-9]{2}:[0-9]{2}・2分前）/.test(r.evTag || '')) { ok('最後の合図と刻をそのまま出す「' + r.evTag + '」'); } else { ng('最後の合図の字が違う（' + (r.evTag || '') + '）'); }
-      if (/順番待ち 3件/.test(r.footTag || '') && !/台帳 残り/.test(r.footTag || '') && /起こし直し 今日 3回/.test(r.footTag || '') && /最後 04:12/.test(r.footTag || '') && !r.footHidden) { ok('下の数が出る「' + r.footTag + '」'); } else { ng('下の数が出ない（' + (r.footTag || '') + '）'); }
+      if (/待ち 3件/.test(r.footTag || '') && !/台帳 残り/.test(r.footTag || '') && /起こし直し 今日 3回/.test(r.footTag || '') && /最後 04:12/.test(r.footTag || '') && !r.footHidden) { ok('下の数が出る「' + r.footTag + '」'); } else { ng('下の数が出ない（' + (r.footTag || '') + '）'); }
     }
     r = run(tmp, { state: Object.assign({}, ST['手待ち'], { ev: 'PreToolUse', evAt: nowE - 5 }), notices: MIX, settle: 1500 }, 390, 844);
     if (!r) { ng('測れない（foot なし）'); }
@@ -1789,7 +1789,7 @@ try {
       if (!/部品：様子を写す（id btnCopyUrl／button）/.test(clip)) { why.push('部品の名と id が違う（' + clip.split('\n')[1] + '）'); }
       if (!/出ていた字：様子を写す/.test(clip)) { why.push('その時出ていた字が無い'); }
       if (!/現況：/.test(clip) || !/状態：/.test(clip) || !/押した刻：/.test(clip)) { why.push('「様子を写す」と同じ字が入っていない'); }
-      if (!/札の結び：結べなかった札 2件（今日）／順番待ち 3件/.test(clip)) { why.push('様子を写すに「札の結び：結べなかった札 N件」「順番待ち」が入っていない'); }
+      if (!/札の結び：結べなかった札 2件（今日）／待ち 3件/.test(clip)) { why.push('様子を写すに「札の結び：結べなかった札 N件」「順番待ち」が入っていない'); }
       if (r.pVeilHiddenAfter !== true || r.pBodyClsAfter.indexOf('pointing') >= 0 || r.pLabelAfter !== '写した') { why.push('写した後に戻っていない（幕 ' + r.pVeilHiddenAfter + '・釦「' + r.pLabelAfter + '」）'); }
       if (r.pCancelOn !== true || r.pCancelOff !== true) { why.push('釦をもう一度押してもやめられない'); }
       if (why.length) { ng(w + 'x' + h + '：' + why.join('／')); } else { ok(w + 'x' + h + '：指さす→幕と案内→下の釦は動かない→様子を写すの上を押すと「ここがおかしい：／部品：様子を写す（id btnCopyUrl）／出ていた字」＋様子を写すと同じ字が写り、戻る／もう一度押すとやめる（釦は' + (Math.abs(B.point.t - B.url.t) < 2 ? '様子を写すの隣' : '下の一段') + '）'); }
@@ -2175,7 +2175,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       if (okc) { ok('週の使用量を小数で：換算 k が立てば「今まで 0.3%」「見込み 約0.2%」・点が1つなら k なし・k が立たない間は整数のまま・終わると額の差が実測に残る'); }
       else { ng('週の使用量の小数が違う：' + JSON.stringify([kk, k0, c1.view, c2.view, c3.finish, c4.view])); }
     }
-    if (html.indexOf('id="weekJob"') >= 0 && html.indexOf('id="wjEst"') >= 0 && html.indexOf('panelView.weekJob') >= 0 && html.indexOf('.weekjob[hidden]{display:none;}') >= 0 && html.indexOf('id="wjEnd"') >= 0 && html.indexOf("'終了予定 ' + (eAt || '0:00')") >= 0) { ok('パネル：「返事パネル」の字の下に #weekJob（見込み・今まで）を state.json の panelView.weekJob から出す字面がある'); }
+    if (html.indexOf('id="weekJob"') >= 0 && html.indexOf('id="wjEst"') >= 0 && html.indexOf('panelView.weekJob') >= 0 && html.indexOf('.weekjob[hidden]{display:none;}') >= 0 && html.indexOf('id="wjEnd"') >= 0 && html.indexOf("eAt ? ('終了予定 ' + eAt) : ''") >= 0 && html.indexOf('.weekjob .wj-end:empty{display:none;}') >= 0 && html.indexOf('.wj-end:empty{display:none;}') >= 0) { ok('パネル：「返事パネル」の字の下に #weekJob（見込み・今まで）を state.json の panelView.weekJob から出す字面がある'); }
     else { ng('パネルの週の使用量の字面が無い'); }
   }
   /* v225（枠 百六十二）：棚（panelView.shelf）。shelf.json から n・pct・items が組まれ、無ければ null。パネルは釦を「棚 N件・約M%」にし、直近に終わった三件は「くわしく」の rows に入る字面がある */
@@ -2205,11 +2205,11 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       // v237（枠 二百三十五）：送った枠（窓＋雲を合わせて）の件数と使用予定%。窓＝作業中の一件＋順番待ち、雲＝待ち・走行中。窓の一件は fb（既定3）で数え、小数一桁。
       { const sv = PV2.sentView, st1 = sv({ stat: '作業中', foot: { wait: 3 } }, { n: 2, pct: 9.5, fb: 3 }), st2 = sv({ stat: '待機中', foot: { wait: 0 } }, null), st3 = sv({ stat: '作業中', foot: { wait: 1 } }, { n: 0, pct: 0, fb: 1.5 });
         const hp = fs2.readFileSync(SRC, 'utf8');
-        if (st1.n === 6 && st1.nw === 4 && st1.nc === 2 && st1.pct === 21.5 && st2.n === 0 && st2.pct === 0 && st3.n === 2 && st3.pct === 3 && hp.indexOf("'枠 ' + (sn.n | 0) + '件・予定 '") >= 0 && st1.sess === 134.4 && sv({ stat: '作業中', foot: { wait: 3 } }, { n: 2, pct: 9.5, fb: 3 }, 20).sess === 107.5 && st2.sess === 0 && hp.indexOf("'セッション ' + (Math.round((Number(sn.sess) || 0) * 10) / 10).toFixed(1) + '%'") >= 0) {   /* 枠 二百四十二：セッション N% ＝ 予定% ÷ 1セッション≒棚 N% ×100（既定16・整数・約なし）が wjNow に出る */ ok('送った枠：窓（作業中＋順番待ち）と雲を合わせた件数と使用予定%（窓の一件は fb・小数一桁）・返事パネルの下は「送った枠 N件・使用予定 M%」で「見込み」「今まで」は出さない'); }
+        if (st1.n === 3 && st1.nw === 1 && st1.nc === 2 && st1.pct === 12.5 && st2.n === 0 && st2.pct === 0 && st3.n === 1 && st3.pct === 1.5 && sv({ stat: '待機中', foot: { wait: 2 } }, null).n === 0 && sv({ stat: '待機中', foot: { wait: 2 } }, null).pct === 0 && hp.indexOf("'枠 ' + (sn.n | 0) + '件・予定 '") >= 0 && st1.sess === 78.1 && sv({ stat: '作業中', foot: { wait: 3 } }, { n: 2, pct: 9.5, fb: 3 }, 20).sess === 62.5 && st2.sess === 0 && hp.indexOf("'セッション ' + (Math.round((Number(sn.sess) || 0) * 10) / 10).toFixed(1) + '%'") >= 0) {   /* 枠 二百四十二：セッション N% ＝ 予定% ÷ 1セッション≒棚 N% ×100（既定16・整数・約なし）が wjNow に出る */ ok('送った枠：窓（作業中の一件だけ・始まっていない待ちは数えない）と雲を合わせた件数と使用予定%（窓の一件は fb・小数一桁）・返事パネルの下は「送った枠 N件・使用予定 M%」で「見込み」「今まで」は出さない'); }
         else { ng('送った枠の数えが違う：' + JSON.stringify([st1, st2, st3])); } }
       /* v272（枠 三百五十二）：予定%は台帳と実測から出す（件数×1%の決め打ちをしない）。台帳の残り＋待ち×実測の中央値・元の短い字・実測も台帳も無い時だけ昔の数え */
       { const sv = PV2.sentView, e1 = { per: 0.8, nPer: 5, cur: { est: 1.5, used: 0.4 } }, t1 = sv({ stat: '作業中', foot: { wait: 5 } }, null, 16, e1), t2 = sv({ stat: '待機中', foot: { wait: 5 } }, null, 16, { per: 0.8, nPer: 5, cur: null }), t3 = sv({ stat: '作業中', foot: { wait: 3 } }, { n: 2, pct: 9.5, fb: 3 }, 16, null), hp2 = fs2.readFileSync(SRC, 'utf8');
-        if (t1.pct === 5.1 && t1.src === '台帳 1件＋実測の中央値 5件' && t2.pct === 4 && t2.src === '実測の中央値 5件' && t3.pct === 21.5 && t3.src === '' && typeof PV2.sentEst === 'function' && hp2.indexOf("(sn.src ? '（' + sn.src + '）' : '')") < 0 && hp2.indexOf("$('wjEst').textContent = sn ? ('枠 ' + (sn.n | 0) + '件・予定 ' + (Math.round((Number(sn.pct) || 0) * 10) / 10).toFixed(1) + '%') : '';") >= 0) { ok('予定%は台帳と実測から出す：台帳の残り1.1＋待ち5件×0.8＝5.1%（元「台帳 1件＋実測の中央値 5件」）／台帳が無く待ちだけなら 4%／実測も台帳も無い時だけ昔の数え（21.5%）・パネルは元の字を赤い行には出さない（v273・値は sent.src に残る）'); }
+        if (t1.pct === 1.1 && t1.src === '台帳 1件' && t2.pct === 0 && t2.n === 0 && t2.src === '' && t3.pct === 12.5 && t3.src === '' && typeof PV2.sentEst === 'function' && hp2.indexOf("(sn.src ? '（' + sn.src + '）' : '')") < 0 && hp2.indexOf("$('wjEst').textContent = (sn && (sn.n | 0) > 0) ? ('枠 ' + (sn.n | 0) + '件・予定 ' + (Math.round((Number(sn.pct) || 0) * 10) / 10).toFixed(1) + '%') : '';") >= 0) { ok('予定%は台帳と実測から出す：台帳の残り 1.1%（待ち5件は足さない）／待ちだけなら 0件・0%（パネルは件数と%を出さない）／実測も台帳も無い時だけ昔の数え（12.5%）・パネルは元の字を赤い行には出さない（v273・値は sent.src に残る）'); }
         else { ng('予定%の元の出し方が違う：' + JSON.stringify([t1, t2, t3])); } }
       /* v268・v269（枠 三百五十九）：脈の赤い行と試しの知らせの釦（v268）・拾われなかったエラーの送り（v269）の検査。新しい表示・釦・送りを足す直しは、同じ commit でここに検査を足す。 */
       { const hp3 = fs2.readFileSync(SRC, 'utf8');

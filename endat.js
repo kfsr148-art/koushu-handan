@@ -4,7 +4,7 @@
 //   単独で：node endat.js <state.json の道>  → {omote, ura} の JSON を標準出力へ（確かめ用）。
 //
 // 決まり：
-//   ＊表の終わり＝今の仕事（job-steps.txt）の見込みの終わりだけ。順番待ち（state.json の foot）はゲージの区切りには数えるが、始めていないので見込みの刻に入れない（枠 四百二十九）。
+//   ＊表の終わり＝今の仕事（job-steps.txt）の見込みの終わりだけ。順番待ち（state.json の foot）は始めていないので、見込みの刻にもゲージの区切りにも入れない（枠 四百二十九・四百三十）。
 //     今の仕事の終わり＝「見込みを書いた刻（v213・state.json の mikomiAt）」＋（見込みの分＋増えた段×一段の分）。始まり（その仕事を初めて見た刻）は endat-base.json に控えて「始まり」に出すだけ。
 //     ＊始まりは付け直さない。段が増えた・枠が来た時は、終わりだけを足し算で延ばす（控えの「開始:」は読むだけで直さない）。
 //     ＊見込みが書き替えられた時は、書き替えを見た刻から新しい見込みで数え直す（v212・枠 七十七。前は「その時の開始:」からの刻と比べて遅い方）。
@@ -116,7 +116,7 @@ function curJob(d, now) {
   return { job, all, left, base: b, flags, mikomi, hasAt, mAt };
 }
 // ---- 束（v205・本人の枠 五十五・五十六）：ゲージの区切りの集まり。控え＝endat-bundle.json（endat-base.json と同じ流儀・今の刻は指紋に使わない） ----
-//   表＝今の仕事の段（一段一区切り）＋順番待ちの枠（一枠一区切り・合図だけの行は数えない）。裏方＝今の束で動き出した下請けと雲（一本一区切り）。
+//   表＝今の仕事の段（一段一区切り）。順番待ちの枠は始まっていないので数えない（枠 四百三十）。裏方＝今の束で動き出した下請けと雲（一本一区切り）。
 //   ＊来た区切りは足す（M が増える）。見えなくなった区切りは消さずに済み（塗る）。ただし順番待ちの枠が今の仕事になった（新しい仕事の段が現れた）回は、
 //     その枠の区切りは段に置き換わったので外す。
 //   ＊残りが0になったら束は「手すき」。手すきの後に新しい区切りが来たら束を始め直す（済みを捨てる）。手すきが30分続いたら束を空にする（日付の境と同じく今の刻を見るのはここだけ）。
@@ -127,13 +127,11 @@ function bundle(d, J, wl, now) {
   // 表
   const live = {};
   if (J.job) { (J.flags || []).forEach((f, i) => { live['s:' + J.job + '#' + (i + 1)] = f ? 1 : 0; }); }
-  wl.forEach(x => { live['w:' + String((x && x.at) || '') + ' ' + String((x && x.head) || '')] = 0; });
+  // 枠 四百三十：始まっていない順番待ちは区切りに数えない（帯が終わらなくなる）。前の控えに残る待ちの区切り（w:）も外す
+  Object.keys(b.o).forEach(k => { if (/^w:/.test(k)) { delete b.o[k]; } });
   let oLeft = Object.keys(live).filter(k => !live[k]).length;
   if (oLeft > 0 && b.oIdle > 0) { b.o = {}; b.oIdle = 0; }
-  const newJob = Object.keys(live).some(k => /^s:/.test(k) && !(k in b.o));
-  // 枠 四百一：順番待ちから「手を付けた（下請け・雲）」へ移った枠は、済んでいないので緑に塗らず区切りから外す（下請けは裏方の区切りで数える）
-  ((d.foot && Array.isArray(d.foot.handedList)) ? d.foot.handedList : []).forEach(x => { delete b.o['w:' + String((x && x.at) || '') + ' ' + String((x && x.head) || '')]; });
-  Object.keys(b.o).forEach(k => { if (!(k in live)) { if (/^w:/.test(k) && newJob && !b.o[k]) { delete b.o[k]; } else { b.o[k] = 1; } } });
+  Object.keys(b.o).forEach(k => { if (!(k in live)) { b.o[k] = 1; } });
   const jobOpen = (J.flags || []).some(f => !f);   // 新しく見えた済みの段は、その仕事に残りの段がある時だけ数える（済んだ仕事の段が次の束に紛れない）
   Object.keys(live).forEach(k => { if ((k in b.o) || !live[k] || jobOpen) { b.o[k] = live[k]; } });
   if (oLeft === 0) { if (!(b.oIdle > 0)) { b.oIdle = now; } else if (now - b.oIdle > 1800) { b.o = {}; } }
