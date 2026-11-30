@@ -47,6 +47,8 @@ function yubisashiView() {
 function yoshiOpenList() {
   try {
     const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude');
+    // 枠 四百三十八：問いの札が札の一覧に入るまで、その印はパネルに出さない（道具が無い所＝雲・検査では今までどおり全部）
+    if (!process.env.SHADOW_HOME) { try { const ys = path.join(home, 'yoshi-shown.js'); if (fs.existsSync(ys)) { return require(ys).compute({ home: home }).shown.slice(-20); } } catch (e2) { } }
     return fs.readFileSync(path.join(home, 'yoshi-open.tsv'), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.split('\t')[0]).filter(m => /^y[0-9]{4}-[0-9]{4}/.test(m)).slice(-20);
   } catch (e) { return []; }
 }
