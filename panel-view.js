@@ -233,6 +233,20 @@ function nyaLine() {
 }
 // v278（枠 三百七十六）：直しの輪の数の元はリポジトリ直下の fix-loop.json 一つ（輪の札を書く時に書き替える）。無い・読めない時は null＝「直しの輪：まだ」
 function loopData() { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'fix-loop.json'), 'utf8').replace(/^\uFEFF/, '')); } catch (e) { return null; } }
+// v287（枠 四百三十九）：今動いているモデルとエフォート。元は一つ＝~/.claude/statusline-last.json（Claude Code が下の帯へ渡した最後の JSON）の model.display_name と effort.level。
+//   name・effort は元の字のまま（取れない方は空）、at＝そのファイルの更新の刻（秒・無ければ 0）、label＝パネルが出す短い字（PC.modelLabel。取れない方は『不明』）。検査（SHADOW_HOME）はその置き場から読む。
+function modelView() {
+  const out = { name: '', effort: '', at: 0, label: '' };
+  try {
+    const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), f = path.join(home, 'statusline-last.json');
+    out.at = Math.floor(fs.statSync(f).mtimeMs / 1000);
+    const j = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''));
+    if (j && j.model && typeof j.model.display_name === 'string') { out.name = j.model.display_name.trim().slice(0, 40); }
+    if (j && j.effort && typeof j.effort.level === 'string') { out.effort = j.effort.level.trim().slice(0, 20); }
+  } catch (e) { }
+  out.label = PC.modelLabel(out);
+  return out;
+}
 function panelView(d, notices, ntfySent, now) {
   d = d || {}; now = now || Math.floor(Date.now() / 1000);
   const rows = Array.isArray(notices) ? notices : [];
@@ -240,9 +254,9 @@ function panelView(d, notices, ntfySent, now) {
   const left = PC.todoList({ rows: rows, ntfySent: ntfySent, readAt: PC.senkoEpoch(d.senkoReadAt) }).length;
   // ---- 頭の字（パネルの headText と同じ PC.headText）----
   const head = PC.headText({ stat: d.stat, cloud: (typeof d.cloud === 'string') ? d.cloud : '', detail: (typeof d.detail === 'string') ? d.detail.replace(/（なし）/g, '') : '', ura: d.ura || null, lost: false,
-    owedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, owedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, rows: rows, kumo: ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : ((typeof d.temoto === 'string') ? d.temoto : ''), left: left, yoshiN: yoshiOpenList().length, now: now, stepTotal: PC.stepsOf(d).total, stepDone: PC.stepsOf(d).done, waitN: (d.foot && Number(d.foot.wait) > 0) ? Number(d.foot.wait) : 0 });   // v250（枠 二百七十一）：ヨシ待ちが一件でもあれば作業中より先にヨシ待ち（パネルの headText と同じ）
+    owedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, owedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, rows: rows, kumo: ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : ((typeof d.temoto === 'string') ? d.temoto : ''), left: left, yoshiN: yoshiOpenList().length, statAt: (typeof d.statAt === 'number') ? d.statAt : 0, now: now, stepTotal: PC.stepsOf(d).total, stepDone: PC.stepsOf(d).done, waitN: (d.foot && Number(d.foot.wait) > 0) ? Number(d.foot.wait) : 0 });   // v250（枠 二百七十一）：ヨシ待ちが一件でもあれば作業中より先にヨシ待ち（パネルの headText と同じ）
   const shelfV = shelfView();
-  return { loopLine: PC.loopLine(loopData()), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: head, label: PC.todoLabel(left), left: left, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
+  return { title: PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj }), model: modelView(), loopLine: PC.loopLine(loopData()), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: head, label: PC.todoLabel(left), left: left, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
 }
 // v203（枠 五十）：omote／ura は {lines（様子を写すと同じ字。パネルの画面には出さない）, endAt（HH:MM・JST）, endSec, src（元の数の一言）, 元の数…}。E は d.eta（endat.js）。
 // v204（枠 五十一）：panel＝パネルの箱が今出している物だけ（gauge＝ゲージの横の小さい字・end＝「全部終わる見込み HH:MM」の一行。裏方は done／run も）。src・始まり・lines は state.json の中だけ。
@@ -273,7 +287,7 @@ function allView(d, now) {
 }
 
 // 字の組み立ては panel-core.js の物をそのまま出す（panel-check.js・endat の検査が読む口。写しではない）
-module.exports = { sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
+module.exports = { modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
 
 if (require.main === module) {
   // 使い方：node panel-view.js <state.json の道> [<出し先の道>]  出し先が無ければ標準出力（PowerShell の文字化けを避けるため、見張りは道を渡す）

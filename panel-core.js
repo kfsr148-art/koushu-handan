@@ -16,8 +16,8 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '286';
-  var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。';
+  var VER = '287';
+  var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
   /* センコが読んだ刻（state.json の senkoReadAt「YYYY-MM-DD HH:mm:ss」・日本の時計）を epoch 秒に。読めなければ 0（v200） */
@@ -119,7 +119,7 @@
     if (stat === '作業中') { return WORK_TEXT; }
     if (running && /^検査中：/.test(String(o.cloud || ''))) { return CHECK_TEXT; }
     if (running) { return WORK_TEXT; }
-    if (stat === 'ヨシ待ち') { return YOSHI_TEXT; }
+    if (stat === 'ヨシ待ち') { var sAt = Number(o.statAt) || 0, nw = Number(o.now) || 0; return (sAt > 0 && nw - sAt > ASK_LATE_SEC) ? ASK_LATE_TEXT : ASK_TEXT; }   /* v287（枠 四百三十九）：ヨシ待ちと出すのは届いた問いの札（yoshiN）がある時だけ（上の行）。窓がヨシ待ちでも札が0件の間は『問いを出しています』、5分を越えたら『問いの札が届いていません』 */
     if (cardsPending(o)) { return cardPendText(o); }
     if (kumoEtaSec(o.kumo, o.now) > 0) { return POINT_TEXT; }
     if ((Number(o.left) || 0) > 0) { return POINT_TEXT; }
@@ -130,7 +130,7 @@
   /* 枠 三百二十六（v263）：頭の猫の絵を、頭の字と同じ判定から決める。'sleep'＝寝ている猫（休憩中・接続不良）／'green'＝緑の服の猫（確認中・待機中＝仕事が残っている）／''＝ほかの絵は今までの順（作業中のコマ送り・指差し・ヨシ待ち） */
   function headCat(o) {
     var t = headText(o);
-    return (t === REST_TEXT || t === LOST_TEXT) ? 'sleep' : ((t === CHECKING_TEXT || t === WAIT_TEXT) ? 'green' : '');
+    return (t === REST_TEXT || t === LOST_TEXT) ? 'sleep' : ((t === CHECKING_TEXT || t === WAIT_TEXT || t === ASK_TEXT || t === ASK_LATE_TEXT) ? 'green' : '');   /* v287（枠 四百三十九）：問いを出している間はヨシ待ちの絵にしない（待機中の緑の服の猫） */
   }
 
   /* 枠の番号を字から外す（枠 三百七十五）。「次の仕事が3件」のような数は残す（件・本・個・つ・通が続く物は枠の番号と見ない）。 */
@@ -160,6 +160,8 @@
     if (lab === REST_TEXT) { return { t: 'いまは休憩中です。残っている仕事は無いので、次の枠を送れます', c: 'g' }; }
     if (lab === LOST_TEXT) { return { t: 'VAIOの記録が届いていません。VAIOの電源と網を確認してください', c: 'r' }; }
     if (lab === YOSHI_TEXT) { return { t: 'ヨシの返事を' + Math.max(1, n(o.yoshiN)) + '件待っています。問いを読んで、Codeタブでヨシを返してください', c: 'r' }; }
+    if (lab === ASK_TEXT) { return { t: '問いを出しています。問いの札が届いたら、下にヨシ待ちの釦が出ます', c: 'y' }; }   /* v287（枠 四百三十九） */
+    if (lab === ASK_LATE_TEXT) { return { t: '問いの札が届いていません。Codeタブで問いを確かめてください', c: 'r' }; }
     if (lab === CHECKING_TEXT) { return { t: 'VAIOの記録が少し途切れています。戻るかどうか見ておいてください', c: 'y' }; }
     if (/^止まり/.test(lab) || lab === '動きなし') {
       var what = lab === '動きなし' ? '窓が動いていません' : '窓が止まっています';
@@ -273,13 +275,31 @@
     var a = function (v) { return Array.isArray(v) ? v : []; }, Uo = (U && typeof U === 'object') ? U : {}, So = Uo.sub || {}, Co = Uo.cloud || {};
     var ug = (E.ura && E.ura.seg) || {}, uT = Math.max(0, Number(ug.total) | 0), uD = Math.max(0, Math.min(uT, Number(ug.done) | 0));
     var now = '';
-    if (k === 'omote') { var c = x.cur || {}, w = x.wait || {}; now = c.job ? cut(wakuNum(c.job), 30) : (Number(w.n) > 0 ? '順番待ち ' + Number(w.n) + '件' : ''); }
+    if (k === 'omote') { now = ''; }   /* v287（枠 四百三十九）：今の仕事の名は頁の上の見出し（jobTitle）へ移した。表の仕事の箱には名の行を出さない */
     else if (k === 'ura') { var o = []; a(So.items).forEach(function (y) { o.push('下請け・' + (s(y.desc) || '名なし')); }); a(Co.running).forEach(function (y) { o.push('雲・' + (s(y.name) || '名なし')); }); now = cut(o.join('、'), 40); }
     else { now = '表の仕事 残り' + left(E.omote) + '・裏方 残り' + (uT - uD); }
     /* v285（枠 四百二十九）：今の仕事の段が残っていない箱（待っている枠があるだけ）は idle。頭に残り時間を出さない。全部の箱は裏方も動いていない時だけ */
     var noCur = !!(E.omote && E.omote.cur && !(Number(E.omote.cur.left) > 0)), uraIdle = !a(So.items).length && !a(Co.running).length && !(E.ura && (Number(E.ura.endSec) > 0 || Number(E.ura.unknown) > 0));
     var idle = (k === 'omote') ? noCur : ((k === 'all') ? (noCur && uraIdle) : false);
     return { idle: idle, k: (k === 'all') ? '全部' : ((k === 'ura') ? '裏方' : '表の仕事'), done: dn, run: run, total: tot, now: now, endSec: Number(x.endSec) || 0, endAt: s(x.endAt), over: !!x.over, unk: Number(x.unknown) > 0, lab: (k === 'ura') ? (dn + '/' + tot) : '' };
+  }
+  /* v287（枠 四百三十九）：頁の上の見出しに出す今の仕事の名。v286 まで表の仕事の箱の一行（boxSpec の now）で出していた物と同じ（endat.js の omote.cur.job・枠の番号は wakuNum・30字で「…」）。
+     今の仕事が無い時（名が無い／段が残っておらず作業中でもない）は『待機中』。区切りの無い古い state は、作業中の時だけ件名（subj）。o＝{ eta（state.json の eta）, stat, subj } */
+  function jobTitle(o) {
+    o = o || {}; var s = function (v) { return String(v == null ? '' : v); }, E = (o.eta && typeof o.eta === 'object') ? o.eta : null, x = (E && E.omote && typeof E.omote === 'object') ? E.omote : null, stat = s(o.stat);
+    var cut = function (t, n) { t = s(t).split(String.fromCharCode(10)).join(' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+    var name = '';
+    if (x) { var c = x.cur || {}; if (c.job && (Number(c.left) > 0 || c.left === undefined || stat === '作業中')) { name = cut(wakuNum(c.job), 30); } }
+    else if (stat === '作業中') { name = cut(wakuNum(o.subj), 30); }
+    return name || IDLE_TITLE;
+  }
+  /* v287（枠 四百三十九）：表の仕事の箱の頭に出す『モデル・エフォート』の短い字。m＝{ name（statusline-last.json の model.display_name）, effort（effort.level） }。
+     モデルは名の頭の語（"Fable 5.2"→Fable）。エフォートは low→低・medium→中・high→高・xhigh→特高・max→最大（知らない値はそのままの字）。取れない方は『不明』（空にしない）。 */
+  function modelLabel(m) {
+    m = (m && typeof m === 'object') ? m : {}; var s = function (v) { return (typeof v === 'string') ? v.trim() : ''; };
+    var nm = s(m.name).split(/[ 　]+/)[0], ef = s(m.effort), EF = { low: '低', medium: '中', high: '高', xhigh: '特高', max: '最大' };
+    if (!nm && !ef) { return '不明'; }
+    return (nm || '不明') + '・' + (ef ? (Object.prototype.hasOwnProperty.call(EF, ef) ? EF[ef] : ef) : '不明');
   }
   /* 今の仕事の見込みの終わり（v213・本人の枠 八十三・作法25 の裁定）：数える所はここ一つ。
      終わり＝見込みを書いた刻（state.json の mikomiAt・書き手は見張りの Publish-Status 一人）＋見込みの分。
@@ -323,11 +343,11 @@
   }
 
   return {
-    VER: VER, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT },
+    VER: VER, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT, ASK: ASK_TEXT, ASK_LATE: ASK_LATE_TEXT, IDLE_TITLE: IDLE_TITLE },
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
     stepsOf: stepsOf, pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
-    endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
+    endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });
