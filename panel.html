@@ -96,6 +96,7 @@
   h1{display:grid; grid-template-columns:minmax(0,1fr) 80px; grid-template-rows:auto auto 1fr; gap:0 10px;}   /* v279：左の欄（上＝数の行・下＝頭の字）と右の猫 */
   h1 > #hTitle{grid-column:1; grid-row:1;}   /* v287：題の字の所に今の仕事の名（v253〜v286 は空で場所を取らせなかった） */
   h1 > #runcat{grid-column:2; grid-row:1 / span 3; margin-left:0;}
+  h1{position:relative;} h1 > #runcat{position:absolute; top:0; left:0;}   /* v287：猫は右の欄の上に置くだけで、行の高さの勘定に入れない（三行にまたがる猫の 80px が行に配られ、帯が題の一行ぶん 19.6px 余っていた）。帯の最小は h1 の min-height:80px が持つ */
   #headWait{display:block; grid-column:1; grid-row:3; min-width:0; align-self:start; font-size:11px; font-weight:400;
     color:var(--ask); letter-spacing:normal; line-height:1.5;
     white-space:normal; overflow-wrap:anywhere;}
