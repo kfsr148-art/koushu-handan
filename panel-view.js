@@ -71,8 +71,14 @@ function sweepLine(r, items) {
 }
 // 枠 二百七：1セッション≒棚 N%＝セッション100%で棚が何%ぶん（週%の単位）進むか。rows の各行は {s:セッション%, w:週%}（分け前）。s<=0 の行は使わない。
 //   使える行が3件未満は今の値16を（仮）で出す。3件以上は 週%÷セッション%×100 の中央値（整数に丸める）。
-function shelfCapacity(rows) {
-  const r = (Array.isArray(rows) ? rows : []).filter(x => x && Number(x.s) > 0 && isFinite(Number(x.w))).slice(-20);
+/* 枠 四百四十六：cm（今の組 {m, e}）を渡すと、その組の行が3件以上ならその組の行だけで出す。足りなければ今まで通り全部の行（印は capacityBasis の「目安」・画面の字は変えない） */
+function capRows(rows, cm) {
+  const all = (Array.isArray(rows) ? rows : []).filter(x => x && Number(x.s) > 0 && isFinite(Number(x.w)));
+  if (cm && cm.m) { const mine = all.filter(x => x.m === cm.m && x.e === cm.e); if (mine.length >= 3) { return { rows: mine, basis: '実測' + mine.length + '件（' + cm.m + '・' + cm.e + '）' }; } return { rows: all, basis: '目安（' + cm.m + '・' + cm.e + ' の実測 ' + mine.length + '件・全部の組から）' }; }
+  return { rows: all, basis: '' };
+}
+function shelfCapacity(rows, cm) {
+  const r = capRows(rows, cm).rows.slice(-20);
   if (r.length < 3) { return '1セッション≒棚 16.0%'; }   // 枠 二百十五：元が少ない間も同じ形（言葉は付けない）
   return '1セッション≒棚 ' + (Math.round(median(r.map(x => Number(x.w) / Number(x.s) * 100)) * 10) / 10).toFixed(1) + '%';   // 枠 二百四十七：0.1% まで
 }
@@ -84,7 +90,7 @@ function windowRows(home) {   // 列：刻／start・end／仕事の名／セッ
   tsvRows(path.join(home, 'window-history.tsv')).forEach(c => {
     const s = Number(c[3]), w = Number(c[4]); if (!isFinite(s) || !isFinite(w)) { return; }
     if (c[1] === 'start') { open[c[2]] = { s: s, w: w }; }
-    else if (c[1] === 'end' && open[c[2]]) { const ds = Math.round((s - open[c[2]].s) * 10) / 10, dw = Math.round((w - open[c[2]].w) * 10) / 10; delete open[c[2]]; if (ds > 0 && dw >= 0) { out.push({ s: ds, w: dw }); } }
+    else if (c[1] === 'end' && open[c[2]]) { const ds = Math.round((s - open[c[2]].s) * 10) / 10, dw = Math.round((w - open[c[2]].w) * 10) / 10; delete open[c[2]]; if (ds > 0 && dw >= 0) { out.push({ s: ds, w: dw, m: String(c[10] || ''), e: String(c[11] || '') }); } }   // 枠 四百四十六：列10・11＝モデル・エフォート
   });
   return out;
 }
@@ -109,8 +115,8 @@ function shelfOnly() {
     const s = JSON.parse(fs.readFileSync(path.join(home, 'shelf.json'), 'utf8').replace(/^\uFEFF/, ''));
     if (!s || !Array.isArray(s.items)) { return null; }
     let sw = ''; try { sw = sweepLine(JSON.parse(fs.readFileSync(path.join(home, 'shelf-run.json'), 'utf8').replace(/^﻿/, '')), s.items); } catch (e) { sw = ''; }
-    let cap = null, hist = []; try { const sh = tsvRows(path.join(home, 'shelf-history.tsv')); hist = sh.map(c => ({ no: c[1], s: Number(c[2]), w: Number(c[3]), type: String(c[6] || ''), title: String(c[7] || '') })); cap = shelfCapacity(sh.map(c => ({ s: Number(c[2]), w: Number(c[3]) })).concat(windowRows(home), cloudRows())); } catch (e) { cap = shelfCapacity([]); }   // 枠 二百四十八：棚の実測に窓の仕事・雲の走りの組も足す
-    return { n: s.items.length, ideas: Number(s.ideas) || 0, sweep: sw, capacity: cap, pct: Math.round(sizeItems(s.items.slice(0, 30).map(x => ({ title: String(x.title || ''), type: String(x.type || ''), pct: Number(x.pct) || 0 })), hist).reduce((t, x) => t + x.pct, 0) * 10) / 10, items: sizeItems(s.items.slice(0, 30).map(x => ({ no: x.no, title: String(x.title || '').slice(0, 80), pct: Number(x.pct) || 0, type: String(x.type || '').slice(0, 30) })), hist) };
+    let cap = null, hist = [], capBasis = ''; try { const sh = tsvRows(path.join(home, 'shelf-history.tsv')); hist = sh.map(c => ({ no: c[1], s: Number(c[2]), w: Number(c[3]), type: String(c[6] || ''), title: String(c[7] || '') })); const cr = sh.map(c => ({ s: Number(c[2]), w: Number(c[3]), m: String(c[8] || ''), e: String(c[9] || '') })).concat(windowRows(home), cloudRows()), cm = curCombo(); cap = shelfCapacity(cr, cm); capBasis = capRows(cr, cm).basis; } catch (e) { cap = shelfCapacity([]); }   // 枠 四百四十六：今の組の実測から   // 枠 二百四十八：棚の実測に窓の仕事・雲の走りの組も足す
+    return { n: s.items.length, ideas: Number(s.ideas) || 0, sweep: sw, capacity: cap, capacityBasis: capBasis, pct: Math.round(sizeItems(s.items.slice(0, 30).map(x => ({ title: String(x.title || ''), type: String(x.type || ''), pct: Number(x.pct) || 0 })), hist).reduce((t, x) => t + x.pct, 0) * 10) / 10, items: sizeItems(s.items.slice(0, 30).map(x => ({ no: x.no, title: String(x.title || '').slice(0, 80), pct: Number(x.pct) || 0, type: String(x.type || '').slice(0, 30) })), hist) };
   } catch (e) { return null; }
 }
 // v236（枠 二百三十一）：雲の待ち（雲に並んでまだ終わっていない枠）。~/.claude/cloud-queue.json（cloud-queue.js が60秒に一度組む）。無い・900秒より古い時は null。棚（shelf.json）とは別の欄で、棚を消さない。
@@ -136,10 +142,13 @@ function sentEst() {
     const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), now = Math.floor(Date.now() / 1000);
     const rows = String(fs.readFileSync(path.join(home, 'window-history.tsv'), 'utf8')).split(String.fromCharCode(10)).map(l => l.split(String.fromCharCode(9))).filter(c => c.length >= 5);
     const deltas = []; let st = null;
-    rows.forEach(c => { const t = Number(c[0]); if (c[1] === 'start') { st = { t: t, w: Number(c[4]) }; } else if (c[1] === 'end' && st) { if (t >= now - 86400) { const dl = Number(c[4]) - st.w; if (dl > 0 && dl < 20) { deltas.push(dl); }   /* 0 は預けた・含めた枠の見かけの一件（使っていない）なので数えない */ } st = null; } });
+    const cm = curCombo(), mineD = [];   // 枠 四百四十六：今の組（end 行の列10・11）の分も別に数える
+    rows.forEach(c => { const t = Number(c[0]); if (c[1] === 'start') { st = { t: t, w: Number(c[4]) }; } else if (c[1] === 'end' && st) { if (t >= now - 86400) { const dl = Number(c[4]) - st.w; if (dl > 0 && dl < 20) { deltas.push(dl); if (cm.m && c[10] === cm.m && c[11] === cm.e) { mineD.push(dl); } }   /* 0 は預けた・含めた枠の見かけの一件（使っていない）なので数えない */ } st = null; } });
     let cur = null;
     try { const b = JSON.parse(fs.readFileSync(path.join(home, 'frame-budget.json'), 'utf8')), u = JSON.parse(fs.readFileSync(path.join(home, 'usage-frac.json'), 'utf8')), wn = Number(u.w.pct) + Number(u.w.frac || 0); if (b && !b.over && typeof b.est === 'number' && typeof b.startW === 'number') { cur = { est: b.est, used: Math.max(0, Math.round((wn - b.startW) * 100) / 100) }; } } catch (e) { }
-    return { per: deltas.length >= 3 ? Math.round(median(deltas) * 100) / 100 : 0, nPer: deltas.length, cur: cur };
+    const useMine = mineD.length >= 3, dd = useMine ? mineD : deltas;
+    let cb = ''; try { cb = String(JSON.parse(fs.readFileSync(path.join(home, 'frame-budget.json'), 'utf8')).basis || ''); } catch (e) { }
+    return { per: dd.length >= 3 ? Math.round(median(dd) * 100) / 100 : 0, nPer: dd.length, cur: cur, basis: (useMine ? '実測' + mineD.length + '件' : '目安') + '（' + (cm.m || '?') + '・' + (cm.e || '?') + '）', curBasis: cb };
   } catch (e) { return null; }
 }
 function sentView(d, cl, capPct, est) {
@@ -154,7 +163,7 @@ function sentView(d, cl, capPct, est) {
   }
   const cap = (Number(capPct) > 0) ? Number(capPct) : 16;
   /* v241（枠 二百四十二）：セッション N%＝予定の週%を『1セッション≒棚 N%』（セッション100%で週が何%進むか・実測の中央値）で割り戻した、5時間枠を食う見込み。整数・「約」は付けない */
-  return { n: nw + nc, nw: nw, nc: nc, pct: pct, src: src, sess: Math.round(pct / cap * 1000) / 10 };   // 枠 二百四十七：0.1% まで
+  return { n: nw + nc, nw: nw, nc: nc, pct: pct, src: src, sess: Math.round(pct / cap * 1000) / 10, basis: est ? { per: est.basis || '', cur: est.curBasis || '' } : null };   // 枠 四百四十六：どの組の実測から出たか（画面の字は変えない）   // 枠 二百四十七：0.1% まで
 }
 // 棚（koushu-ops の印「棚」の課題）はいつも元にして今まで通りに出し、雲の待ちは shelf.cloud として横に足す（棚が無くても雲があれば、空の棚に雲だけ載せる）。
 function shelfView() {
@@ -235,6 +244,7 @@ function nyaLine() {
 function loopData() { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'fix-loop.json'), 'utf8').replace(/^\uFEFF/, '')); } catch (e) { return null; } }
 // v287（枠 四百三十九）：今動いているモデルとエフォート。元は一つ＝~/.claude/statusline-last.json（Claude Code が下の帯へ渡した最後の JSON）の model.display_name と effort.level。
 //   name・effort は元の字のまま（取れない方は空）、at＝そのファイルの更新の刻（秒・無ければ 0）、label＝パネルが出す短い字（PC.modelLabel。取れない方は『不明』）。検査（SHADOW_HOME）はその置き場から読む。
+function curCombo() { try { const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'); const j = JSON.parse(fs.readFileSync(path.join(home, 'statusline-last.json'), 'utf8').replace(/^\uFEFF/, '')); return { m: String((j.model && j.model.display_name) || '').split(' ')[0], e: ({ low: '低', medium: '中', high: '高', xhigh: '特高', max: '最大' })[String((j.effort && j.effort.level) || '')] || '' }; } catch (e) { return { m: '', e: '' }; } }   // 枠 四百四十六：今動いている組（use-rate.js の combo と同じ決め）
 function modelView() {
   const out = { name: '', effort: '', at: 0, label: '' };
   try {
