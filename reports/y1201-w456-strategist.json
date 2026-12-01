@@ -1,0 +1,1133 @@
+{
+ "persona": "軍師",
+ "key": "strategist",
+ "row": "標準",
+ "made": "2026-12-01",
+ "frame": "枠 四百五十六",
+ "rules": "口調表の標準の行に合わせた・方言なし・使い方の例は40字以内・指示語なし・文の終わりの禁止なし",
+ "verify": "元URLは 2026-12-01 に機械で取りに行き、ページの本文に source_checked の字がある事を確かめた（目で全文は読んでいない）",
+ "counts": {
+  "何を": 30,
+  "なぜ": 29,
+  "どうする": 30,
+  "締め": 29,
+  "計": 118,
+  "元URLあり": 113,
+  "作った言葉": 5
+ },
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "東の先鋒",
+   "meaning": "東。真っ先に出る先鋒に見立てる",
+   "usage": "東の先鋒は手元に残すといい。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%85%88%E9%8B%92",
+   "fits": "both",
+   "source_checked": "先鋒",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "南の別働隊",
+   "meaning": "南。本隊と別に動く隊に見立てる",
+   "usage": "南の別働隊から切り捨てよ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%88%A5%E5%83%8D%E9%9A%8A",
+   "fits": "both",
+   "source_checked": "別働隊",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "西のしんがり",
+   "meaning": "西。最後尾を守るしんがりに見立てる",
+   "usage": "西のしんがりは最後まで残すぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%AE%BF_(%E8%BB%8D%E4%BA%8B%E7%94%A8%E8%AA%9E)",
+   "fits": "defend",
+   "source_checked": "殿 (軍事用語)",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "北の浮き兵",
+   "meaning": "北。隊から浮いた兵に見立てる",
+   "usage": "まず北の浮き兵から切り捨てよ。",
+   "source": "作った言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "白の白旗",
+   "meaning": "白。白い旗に見立てる",
+   "usage": "白の白旗は二枚抱えて守るぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%99%BD%E6%97%97",
+   "fits": "defend",
+   "source_checked": "白旗",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "發の伏兵",
+   "meaning": "發。草むらに伏せた兵に見立てる",
+   "usage": "發の伏兵は対子で伏せておくといい。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%BC%8F%E5%85%B5",
+   "fits": "attack",
+   "source_checked": "伏兵",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "中の本陣",
+   "meaning": "中。真ん中の本陣に見立てる",
+   "usage": "中の本陣は三枚で固めるぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%9C%AC%E9%99%A3",
+   "fits": "attack",
+   "source_checked": "本陣",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "三元牌の三本の矢",
+   "meaning": "白・發・中の三種。毛利の三本の矢に見立てる",
+   "usage": "三元牌の三本の矢は束ねて持つといい。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%B8%89%E5%AD%90%E6%95%99%E8%A8%93%E7%8A%B6",
+   "fits": "attack",
+   "source_checked": "三本の矢",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "風牌の四天王",
+   "meaning": "東・南・西・北の四種。四方を守る四天王に見立てる",
+   "usage": "風牌の四天王から一枚ずつ切るぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%9B%9B%E5%A4%A9%E7%8E%8B",
+   "fits": "both",
+   "source_checked": "四天王",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "字牌の城壁",
+   "meaning": "字牌全部。城の壁に見立てる",
+   "usage": "字牌の城壁は三枚残して守るぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%9F%8E%E5%A3%81",
+   "fits": "defend",
+   "source_checked": "城壁",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "端牌の外堀",
+   "meaning": "一と九の数牌。城の外の堀に見立てる",
+   "usage": "端牌の外堀から先に埋めるといい。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%A0%80",
+   "fits": "both",
+   "source_checked": "外堀",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "ヤオチュー牌の砦",
+   "meaning": "一・九・字牌。国ざかいの砦に見立てる",
+   "usage": "ヤオチュー牌の砦に兵を集めよ。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%A6%81%E5%A1%9E",
+   "fits": "defend",
+   "source_checked": "要塞",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "ドラの総大将",
+   "meaning": "ドラ。軍の総大将に見立てる",
+   "usage": "ドラの総大将は最後まで守り抜くぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%B7%8F%E5%A4%A7%E5%B0%86",
+   "fits": "attack",
+   "source_checked": "総大将",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "赤五の赤備え",
+   "meaning": "赤い五の牌。赤い具足の精鋭に見立てる",
+   "usage": "赤五の赤備えは手放さず攻めるぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%B5%A4%E5%82%99%E3%81%88",
+   "fits": "attack",
+   "source_checked": "赤備え",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "雀頭の本丸",
+   "meaning": "雀頭（対子一組）。城の中心に見立てる",
+   "usage": "雀頭の本丸は字牌の対子に任せるといい。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%9C%AC%E4%B8%B8",
+   "fits": "both",
+   "source_checked": "本丸",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "対子の双璧",
+   "meaning": "対子。二つ並んだ宝玉に見立てる",
+   "usage": "対子の双璧は崩さず持つぞ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%8F%8C%E7%92%A7",
+   "fits": "both",
+   "source_checked": "双璧",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "刻子の三段撃ち",
+   "meaning": "刻子（同じ牌三枚）。鉄砲の三段構えに見立てる",
+   "usage": "刻子の三段撃ちが一組そろったぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%95%B7%E7%AF%A0%E3%81%AE%E6%88%A6%E3%81%84",
+   "fits": "attack",
+   "source_checked": "三段撃ち",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "順子の長蛇の陣",
+   "meaning": "順子（続き番号三枚）。縦に連なる陣に見立てる",
+   "usage": "順子の長蛇の陣が二組できている。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%99%A3%E5%BD%A2",
+   "fits": "attack",
+   "source_checked": "長蛇",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "両面の鶴翼",
+   "meaning": "両面待ちの二枚。左右に翼を張る陣に見立てる",
+   "usage": "両面の鶴翼は残して攻めるぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%99%A3%E5%BD%A2",
+   "fits": "attack",
+   "source_checked": "鶴翼",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "嵌張の挟み撃ち",
+   "meaning": "嵌張の二枚。間の一枚を挟む形に見立てる",
+   "usage": "嵌張の挟み撃ちは早めに組み替えよ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%8C%9F%E3%81%BF%E6%92%83%E3%81%A1",
+   "fits": "both",
+   "source_checked": "挟み撃ち",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "辺張の背水の陣",
+   "meaning": "辺張の二枚。後ろに退けない陣に見立てる",
+   "usage": "辺張の背水の陣から先に崩すといい。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%BA%95%E9%99%98%E3%81%AE%E6%88%A6%E3%81%84",
+   "fits": "both",
+   "source_checked": "井陘の戦い",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "浮き牌のはぐれ足軽",
+   "meaning": "孤立した一枚。隊からはぐれた足軽に見立てる",
+   "usage": "浮き牌のはぐれ足軽から切り捨てよ。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%B6%B3%E8%BB%BD",
+   "fits": "both",
+   "source_checked": "足軽",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "安全牌の盾",
+   "meaning": "安全牌。身を守る盾に見立てる",
+   "usage": "安全牌の盾を一枚抱えて進むぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%9B%BE",
+   "fits": "defend",
+   "source_checked": "盾",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "萬子の騎馬隊",
+   "meaning": "萬子全部。万の騎馬に見立てる",
+   "usage": "萬子の騎馬隊は危うい、手元に残すぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%A8%8E%E5%85%B5",
+   "fits": "defend",
+   "source_checked": "騎兵",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "筒子の鉄砲隊",
+   "meaning": "筒子全部。筒＝鉄砲に見立てる",
+   "usage": "筒子の鉄砲隊で一色にそろえよ。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%81%AB%E7%B8%84%E9%8A%83",
+   "fits": "attack",
+   "source_checked": "鉄砲",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "索子の槍衾",
+   "meaning": "索子全部。竹のように並ぶ槍に見立てる",
+   "usage": "索子の槍衾は先に引かせるといい。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%A7%8D",
+   "fits": "both",
+   "source_checked": "槍衾",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "イーピンの陣太鼓",
+   "meaning": "一筒。丸い陣太鼓に見立てる",
+   "usage": "イーピンの陣太鼓は安全だ。先に打て。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%99%A3%E5%A4%AA%E9%BC%93",
+   "fits": "defend",
+   "source_checked": "陣太鼓",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "役牌の旗印",
+   "meaning": "役牌（三元牌と場風・自風）。軍の旗印に見立てる",
+   "usage": "役牌の旗印が二枚そろっている。鳴いて進め。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%A6%AC%E5%8D%B0",
+   "fits": "attack",
+   "source_checked": "馬印",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "老頭牌の古参兵",
+   "meaning": "一と九の数牌六種。古くからの兵に見立てる",
+   "usage": "老頭牌の古参兵は守りに回すといい。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%8F%A4%E5%8F%82",
+   "fits": "defend",
+   "source_checked": "古参",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "オタ風の雑兵",
+   "meaning": "役にならない風牌。身分の低い兵に見立てる",
+   "usage": "オタ風の雑兵から先に切り捨てよ。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%9B%91%E5%85%B5",
+   "fits": "both",
+   "source_checked": "雑兵",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "兵站",
+   "meaning": "補給の道が延びる＝聴牌まで遠い",
+   "usage": "兵站が延び切っている。聴牌まで遠い手だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%85%B5%E7%AB%99",
+   "fits": "defend",
+   "source_checked": "兵站"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "兵糧",
+   "meaning": "兵糧が足りない＝有効牌が少ない",
+   "usage": "兵糧が足りぬ。有効牌の少ない手だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%85%B5%E7%B3%A7",
+   "fits": "defend",
+   "source_checked": "兵糧"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "輜重",
+   "meaning": "荷駄が追いつかない＝打点が伴わない",
+   "usage": "輜重が追いつかぬ。打点の伴わぬ手だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%BC%9C%E9%87%8D",
+   "fits": "defend",
+   "source_checked": "輜重"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "鶴翼の陣",
+   "meaning": "翼を広げる陣＝待ちが広い",
+   "usage": "鶴翼の陣が開いた。待ちの広い手だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%99%A3%E5%BD%A2",
+   "fits": "attack",
+   "source_checked": "鶴翼"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "魚鱗の陣",
+   "meaning": "中央の厚い陣＝真ん中の牌が厚い",
+   "usage": "魚鱗の陣のごとく、中張牌が厚い手だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%99%A3%E5%BD%A2",
+   "fits": "attack",
+   "source_checked": "魚鱗"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "方円の陣",
+   "meaning": "丸く守る陣＝安全牌が多い",
+   "usage": "方円の陣が組める。安全牌の多い手だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%99%A3%E5%BD%A2",
+   "fits": "defend",
+   "source_checked": "方円"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "鋒矢の陣",
+   "meaning": "矢じりの形で突く陣＝一点突破",
+   "usage": "鋒矢の陣だ。一点突破の形ができている。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%99%A3%E5%BD%A2",
+   "fits": "attack",
+   "source_checked": "鋒矢"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "雁行の陣",
+   "meaning": "斜めに連なる陣＝順子が連なる",
+   "usage": "雁行の陣のごとく、順子が連なる手だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%99%A3%E5%BD%A2",
+   "fits": "attack",
+   "source_checked": "雁行"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "地の利",
+   "meaning": "場所の有利＝親番の有利",
+   "usage": "親番という地の利がある。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%9C%B0%E3%81%AE%E5%88%A9",
+   "fits": "attack",
+   "source_checked": "地の利"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "虚実",
+   "meaning": "実を避けて虚を撃つ＝相手の薄い所を突く",
+   "usage": "実を避けて虚を撃てる。端の待ちが残る手だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%AD%AB%E5%AD%90_(%E6%9B%B8%E7%89%A9)",
+   "fits": "attack",
+   "source_checked": "虚実"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "多勢に無勢",
+   "meaning": "数で負ける＝良い形が少ない",
+   "usage": "多勢に無勢だ。良い形が一つしかない。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%A4%9A%E5%8B%A2%E3%81%AB%E7%84%A1%E5%8B%A2",
+   "fits": "defend",
+   "source_checked": "多勢に無勢"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "烏合の衆",
+   "meaning": "まとまりの無い集まり＝牌がばらばら",
+   "usage": "烏合の衆だ。牌に連なりがない。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%83%8F%E5%90%88%E3%81%AE%E8%A1%86",
+   "fits": "defend",
+   "source_checked": "烏合の衆"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "一騎当千",
+   "meaning": "一人で千人に当たる＝打点が高い",
+   "usage": "ドラが三枚ある。一騎当千の手だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B8%80%E9%A8%8E%E5%BD%93%E5%8D%83",
+   "fits": "attack",
+   "source_checked": "一騎当千"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "破竹の勢い",
+   "meaning": "止められない勢い＝良い形がそろう",
+   "usage": "破竹の勢いだ。良い形が三つそろった。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%A0%B4%E7%AB%B9%E3%81%AE%E5%8B%A2%E3%81%84",
+   "fits": "attack",
+   "source_checked": "破竹の勢い"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "援軍",
+   "meaning": "援軍が来ない＝待ちの残りが少ない",
+   "usage": "援軍の来ぬ待ちだ。残りの枚数が少ない。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%8F%B4%E8%BB%8D",
+   "fits": "defend",
+   "source_checked": "援軍"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "孤立無援",
+   "meaning": "助けが無い＝孤立牌ばかり",
+   "usage": "孤立無援の牌ばかりで、面子が見えぬ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%AD%A4%E7%AB%8B%E7%84%A1%E6%8F%B4",
+   "fits": "defend",
+   "source_checked": "孤立無援"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "籠城",
+   "meaning": "城にこもる蓄え＝守りの牌が多い",
+   "usage": "籠城に足る蓄えがある。字牌の多い手だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%94%BB%E5%9F%8E%E6%88%A6",
+   "fits": "defend",
+   "source_checked": "攻城戦"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "奇襲",
+   "meaning": "不意を突く＝変則の手",
+   "usage": "奇襲の利く形だ。七対子が見えている。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%A5%87%E8%A5%B2",
+   "fits": "attack",
+   "source_checked": "奇襲"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "斥候",
+   "meaning": "物見の報せ＝手の遠さを知る",
+   "usage": "斥候の報せでは、聴牌まで遠い。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%96%A5%E5%80%99",
+   "fits": "defend",
+   "source_checked": "斥候"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "布陣",
+   "meaning": "陣を敷き終える＝聴牌が近い",
+   "usage": "布陣は整った。あと一枚で聴牌だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%B8%83%E9%99%A3",
+   "fits": "attack",
+   "source_checked": "布陣"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "士気",
+   "meaning": "兵の意気＝役の種がある",
+   "usage": "士気は高い。役牌の対子がある。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%A3%AB%E6%B0%97",
+   "fits": "attack",
+   "source_checked": "士気"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "廟算",
+   "meaning": "戦の前の勝ち目の計算＝有効牌の数",
+   "usage": "算多きは勝つ。有効牌の多い手だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%AD%AB%E5%AD%90_(%E6%9B%B8%E7%89%A9)",
+   "fits": "attack",
+   "source_checked": "廟算"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "機先",
+   "meaning": "相手が動く前に抑える＝手が早い",
+   "usage": "機先を制する形だ。聴牌が早い。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%A9%9F%E5%85%88",
+   "fits": "attack",
+   "source_checked": "機先"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "砂上の楼閣",
+   "meaning": "土台の弱い建物＝愚形ばかり",
+   "usage": "砂上の楼閣だ。愚形ばかりで崩れやすい。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%A0%82%E4%B8%8A%E3%81%AE%E6%A5%BC%E9%96%A3",
+   "fits": "defend",
+   "source_checked": "砂上の楼閣"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "張り子の虎",
+   "meaning": "見かけだけ強い＝形は良いが安い",
+   "usage": "張り子の虎だ。形は良いが打点がない。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%BC%B5%E3%82%8A%E5%AD%90%E3%81%AE%E8%99%8E",
+   "fits": "defend",
+   "source_checked": "張り子の虎"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "寡兵",
+   "meaning": "少ない兵＝安い手",
+   "usage": "寡兵で大軍には当たれぬ。安い手だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%AF%A1%E5%85%B5",
+   "fits": "defend",
+   "source_checked": "寡兵"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "精鋭",
+   "meaning": "選り抜きの兵＝良い牌ぞろい",
+   "usage": "精鋭ぞろいだ。中張牌がよく連なる。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%B2%BE%E9%8B%AD",
+   "fits": "attack",
+   "source_checked": "精鋭"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "鶏肋",
+   "meaning": "捨てるには惜しいが役に立たない",
+   "usage": "鶏肋だ。惜しいが、上がりの遠い手だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%B6%8F%E8%82%8B",
+   "fits": "defend",
+   "source_checked": "鶏肋"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "天王山",
+   "meaning": "勝負の分かれ目",
+   "usage": "今が天王山だ。親番で聴牌が近い。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%B1%B1%E5%B4%8E%E3%81%AE%E6%88%A6%E3%81%84",
+   "fits": "attack",
+   "source_checked": "天王山"
+  },
+  {
+   "drawer": "どうする",
+   "word": "出陣せよ",
+   "meaning": "戦に出る＝攻める",
+   "usage": "攻めだ、出陣せよ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%87%BA%E9%99%A3",
+   "fits": "attack",
+   "source_checked": "出陣",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "全軍突撃だ",
+   "meaning": "全部で突っ込む",
+   "usage": "攻めだ。全軍突撃だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%AA%81%E6%92%83",
+   "fits": "attack",
+   "source_checked": "突撃",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "先陣を切れ",
+   "meaning": "真っ先に攻め込む",
+   "usage": "攻めだ、先陣を切れ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%85%88%E9%99%A3",
+   "fits": "attack",
+   "source_checked": "先陣",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "一番槍をつけよ",
+   "meaning": "最初に敵へ槍を入れる",
+   "usage": "攻めだ、一番槍をつけよ。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%B8%80%E7%95%AA%E6%A7%8D",
+   "fits": "attack",
+   "source_checked": "一番槍",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "突破せよ",
+   "meaning": "敵陣を破って進む",
+   "usage": "攻めだ、突破せよ。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%AA%81%E7%A0%B4",
+   "fits": "attack",
+   "source_checked": "突破",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "進軍せよ",
+   "meaning": "軍を進める",
+   "usage": "攻めだ、進軍せよ。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%80%B2%E8%BB%8D",
+   "fits": "attack",
+   "source_checked": "進軍",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "討って出るぞ",
+   "meaning": "城から出て攻める",
+   "usage": "攻めだ。討って出るぞ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%89%93%E3%81%A3%E3%81%A6%E5%87%BA%E3%82%8B",
+   "fits": "attack",
+   "source_checked": "打って出る",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "好機到来だ",
+   "meaning": "良い時機が来た",
+   "usage": "攻めだ。好機到来だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%A5%BD%E6%A9%9F",
+   "fits": "attack",
+   "source_checked": "好機",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "兵を挙げよ",
+   "meaning": "兵を起こす",
+   "usage": "攻めだ、兵を挙げよ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%8C%99%E5%85%B5",
+   "fits": "attack",
+   "source_checked": "挙兵",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "追撃せよ",
+   "meaning": "追って討つ",
+   "usage": "攻めだ、追撃せよ。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%BF%BD%E6%92%83",
+   "fits": "attack",
+   "source_checked": "追撃",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "電光石火で攻めよ",
+   "meaning": "非常に素早く攻める",
+   "usage": "攻めだ、電光石火で攻めよ。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%9B%BB%E5%85%89%E7%9F%B3%E7%81%AB",
+   "fits": "attack",
+   "source_checked": "電光石火",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "乾坤一擲だ",
+   "meaning": "運を天に任せた大勝負",
+   "usage": "攻めだ。乾坤一擲だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B9%BE%E5%9D%A4%E4%B8%80%E6%93%B2",
+   "fits": "attack",
+   "source_checked": "乾坤一擲",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "疾きこと風の如く攻めよ",
+   "meaning": "風のように速く攻める",
+   "usage": "攻めだ。疾きこと風の如く攻めよ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%A2%A8%E6%9E%97%E7%81%AB%E5%B1%B1",
+   "fits": "attack",
+   "source_checked": "疾如風",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "鬨の声を上げよ",
+   "meaning": "戦の始めの叫びを上げる",
+   "usage": "攻めだ、鬨の声を上げよ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%AC%A8",
+   "fits": "attack",
+   "source_checked": "鬨",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "旗揚げだ",
+   "meaning": "兵を起こす",
+   "usage": "攻めだ。旗揚げだ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%97%97%E6%8F%9A%E3%81%92",
+   "fits": "attack",
+   "source_checked": "旗揚げ",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "退き戦だ",
+   "meaning": "退きながら戦う＝守る",
+   "usage": "守りだ。退き戦だ。",
+   "source": "作った言葉",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "兵を退け",
+   "meaning": "兵を下がらせる",
+   "usage": "守りだ、兵を退け。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%80%80%E3%81%8F",
+   "fits": "defend",
+   "source_checked": "退く",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "城門を閉じよ",
+   "meaning": "門を閉めて守る",
+   "usage": "守りだ、城門を閉じよ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%9F%8E%E9%96%80",
+   "fits": "defend",
+   "source_checked": "城門",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "守りを固めよ",
+   "meaning": "守りを厚くする",
+   "usage": "守りだ。字牌で守りを固めよ。",
+   "source": "作った言葉",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "撤退だ",
+   "meaning": "引き上げる",
+   "usage": "守りだ。撤退だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%92%A4%E9%80%80",
+   "fits": "defend",
+   "source_checked": "撤退",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "転進せよ",
+   "meaning": "向きを変えて進む＝降りに回る",
+   "usage": "守りだ、転進せよ。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%BB%A2%E9%80%B2",
+   "fits": "defend",
+   "source_checked": "転進",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "雌伏の時だ",
+   "meaning": "力を蓄えて時を待つ",
+   "usage": "守りだ。雌伏の時だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%9B%8C%E4%BC%8F",
+   "fits": "defend",
+   "source_checked": "雌伏",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "動かざること山の如しだ",
+   "meaning": "山のように動かない",
+   "usage": "守りだ。動かざること山の如しだ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%A2%A8%E6%9E%97%E7%81%AB%E5%B1%B1",
+   "fits": "defend",
+   "source_checked": "動かざること山",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "持久戦に持ち込め",
+   "meaning": "長引かせて耐える",
+   "usage": "守りだ、持久戦に持ち込め。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%8C%81%E4%B9%85%E6%88%A6",
+   "fits": "defend",
+   "source_checked": "持久戦",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "深追いは無用だ",
+   "meaning": "追い過ぎない",
+   "usage": "守りだ。深追いは無用だ。",
+   "source": "作った言葉",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "休戦だ",
+   "meaning": "戦いを休む",
+   "usage": "守りだ。休戦だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%81%9C%E6%88%A6",
+   "fits": "defend",
+   "source_checked": "停戦",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "待機せよ",
+   "meaning": "動かず備えて待つ",
+   "usage": "守りだ、待機せよ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%BE%85%E6%A9%9F",
+   "fits": "defend",
+   "source_checked": "待機",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "堅守だ",
+   "meaning": "固く守る",
+   "usage": "守りだ。堅守だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%A0%85%E5%AE%88",
+   "fits": "defend",
+   "source_checked": "堅守",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "守勢に回れ",
+   "meaning": "守る側に回る",
+   "usage": "守りだ、守勢に回れ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%AE%88%E5%8B%A2",
+   "fits": "defend",
+   "source_checked": "守勢",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "静観せよ",
+   "meaning": "手を出さず見守る",
+   "usage": "序盤は静観せよ。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%9D%99%E8%A6%B3",
+   "fits": "both",
+   "source_checked": "静観",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "締め",
+   "word": "兵は拙速を尊ぶ",
+   "meaning": "戦は多少まずくても速い方が良い",
+   "usage": "兵は拙速を尊ぶ、と言う。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%8B%99%E9%80%9F",
+   "fits": "attack",
+   "source_checked": "孫子"
+  },
+  {
+   "drawer": "締め",
+   "word": "彼を知り己を知れば百戦殆うからず",
+   "meaning": "敵と自分を知れば負けない",
+   "usage": "彼を知り己を知れば百戦殆うからず、だ。",
+   "source": "https://ja.wikiquote.org/wiki/%E5%AD%AB%E5%AD%90",
+   "fits": "both",
+   "source_checked": "彼を知り"
+  },
+  {
+   "drawer": "締め",
+   "word": "兵は詭道なり",
+   "meaning": "戦はだまし合い",
+   "usage": "兵は詭道なり、と孫子は言う。",
+   "source": "https://ja.wikiquote.org/wiki/%E5%AD%AB%E5%AD%90",
+   "fits": "both",
+   "source_checked": "詭道"
+  },
+  {
+   "drawer": "締め",
+   "word": "戦わずして勝つ",
+   "meaning": "戦わずに相手を屈させるのが最上",
+   "usage": "戦わずして勝つが善の善、と孫子は言う。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%AD%AB%E5%AD%90_(%E6%9B%B8%E7%89%A9)",
+   "fits": "defend",
+   "source_checked": "戦わずして"
+  },
+  {
+   "drawer": "締め",
+   "word": "三十六計逃げるに如かず",
+   "meaning": "困った時は逃げるのが一番",
+   "usage": "三十六計逃げるに如かず、と言う。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B8%89%E5%8D%81%E5%85%AD%E8%A8%88%E9%80%83%E3%81%92%E3%82%8B%E3%81%AB%E5%A6%82%E3%81%8B%E3%81%9A",
+   "fits": "defend",
+   "source_checked": "三十六計逃げるに如かず"
+  },
+  {
+   "drawer": "締め",
+   "word": "勝って兜の緒を締めよ",
+   "meaning": "勝っても気をゆるめない",
+   "usage": "勝って兜の緒を締めよ、と言う。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%8B%9D%E3%81%A3%E3%81%A6%E5%85%9C%E3%81%AE%E7%B7%92%E3%82%92%E7%B7%A0%E3%82%81%E3%82%88",
+   "fits": "both",
+   "source_checked": "勝って兜の緒を締めよ"
+  },
+  {
+   "drawer": "締め",
+   "word": "腹が減っては戦ができぬ",
+   "meaning": "蓄え無しには戦えない",
+   "usage": "腹が減っては戦ができぬ、と言う。",
+   "source": "https://eleschool-compass.com/contents/kotoba/kotowaza/haragahettehaikusagadekinu.php",
+   "fits": "defend",
+   "source_checked": "腹が減っては戦ができぬ"
+  },
+  {
+   "drawer": "締め",
+   "word": "虎穴に入らずんば虎子を得ず",
+   "meaning": "危険を冒さねば大きな物は得られない",
+   "usage": "虎穴に入らずんば虎子を得ず、だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%99%8E%E7%A9%B4%E3%81%AB%E5%85%A5%E3%82%89%E3%81%9A%E3%82%93%E3%81%B0%E8%99%8E%E5%AD%90%E3%82%92%E5%BE%97%E3%81%9A",
+   "fits": "attack",
+   "source_checked": "虎穴に入らずんば虎子を得ず"
+  },
+  {
+   "drawer": "締め",
+   "word": "先んずれば人を制す",
+   "meaning": "先に動けば相手を抑えられる",
+   "usage": "先んずれば人を制す、と言う。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%85%88%E3%82%93%E3%81%9A%E3%82%8C%E3%81%B0%E4%BA%BA%E3%82%92%E5%88%B6%E3%81%99",
+   "fits": "attack",
+   "source_checked": "先んずれば人を制す"
+  },
+  {
+   "drawer": "締め",
+   "word": "敗軍の将は兵を語らず",
+   "meaning": "負けた者は言い訳をしない",
+   "usage": "敗軍の将は兵を語らず、だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%95%97%E8%BB%8D%E3%81%AE%E5%B0%86%E3%81%AF%E5%85%B5%E3%82%92%E8%AA%9E%E3%82%89%E3%81%9A",
+   "fits": "defend",
+   "source_checked": "敗軍の将は兵を語らず"
+  },
+  {
+   "drawer": "締め",
+   "word": "敵は本能寺にあり",
+   "meaning": "本当の狙いは別にある",
+   "usage": "敵は本能寺にあり、と言う。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%95%B5%E3%81%AF%E6%9C%AC%E8%83%BD%E5%AF%BA%E3%81%AB%E3%81%82%E3%82%8A",
+   "fits": "attack",
+   "source_checked": "敵は本能寺にあり"
+  },
+  {
+   "drawer": "締め",
+   "word": "人は城、人は石垣、人は堀",
+   "meaning": "人こそが守りの要",
+   "usage": "人は城、人は石垣、人は堀、と言う。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%AD%A6%E7%94%B0%E4%BF%A1%E7%8E%84",
+   "fits": "defend",
+   "source_checked": "人は城"
+  },
+  {
+   "drawer": "締め",
+   "word": "臥薪嘗胆",
+   "meaning": "苦労に耐えて時を待つ",
+   "usage": "臥薪嘗胆、次の局を待つぞ。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%87%A5%E8%96%AA%E5%98%97%E8%83%86",
+   "fits": "defend",
+   "source_checked": "臥薪嘗胆"
+  },
+  {
+   "drawer": "締め",
+   "word": "捲土重来",
+   "meaning": "一度敗れても勢いを盛り返す",
+   "usage": "捲土重来、と言う。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%8D%B2%E5%9C%9F%E9%87%8D%E6%9D%A5",
+   "fits": "defend",
+   "source_checked": "捲土重来"
+  },
+  {
+   "drawer": "締め",
+   "word": "泣いて馬謖を斬る",
+   "meaning": "惜しい者でも決まりのために切る",
+   "usage": "泣いて馬謖を斬る、だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%B3%A3%E3%81%84%E3%81%A6%E9%A6%AC%E8%AC%96%E3%82%92%E6%96%AC%E3%82%8B",
+   "fits": "defend",
+   "source_checked": "泣いて馬謖を斬る"
+  },
+  {
+   "drawer": "締め",
+   "word": "死中に活を求める",
+   "meaning": "絶望の中に生きる道を探す",
+   "usage": "死中に活を求める、と言う。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%AD%BB%E4%B8%AD%E3%81%AB%E6%B4%BB%E3%82%92%E6%B1%82%E3%82%81%E3%82%8B",
+   "fits": "attack",
+   "source_checked": "死中に活を求める"
+  },
+  {
+   "drawer": "締め",
+   "word": "肉を切らせて骨を断つ",
+   "meaning": "自分も傷ついて相手に勝つ",
+   "usage": "肉を切らせて骨を断つ、だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%82%89%E3%82%92%E5%88%87%E3%82%89%E3%81%9B%E3%81%A6%E9%AA%A8%E3%82%92%E6%96%AD%E3%81%A4",
+   "fits": "attack",
+   "source_checked": "肉を切らせて骨を断つ"
+  },
+  {
+   "drawer": "締め",
+   "word": "攻撃は最大の防御",
+   "meaning": "攻めることが一番の守り",
+   "usage": "攻撃は最大の防御、と言う。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%94%BB%E6%92%83%E3%81%AF%E6%9C%80%E5%A4%A7%E3%81%AE%E9%98%B2%E5%BE%A1%E3%81%AA%E3%82%8A",
+   "fits": "attack",
+   "source_checked": "攻撃は最大の防御なり"
+  },
+  {
+   "drawer": "締め",
+   "word": "鳴かぬなら鳴くまで待とう時鳥",
+   "meaning": "時が来るまで待つ（家康）",
+   "usage": "鳴かぬなら鳴くまで待とう時鳥、だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%88%E3%83%88%E3%82%AE%E3%82%B9",
+   "fits": "defend",
+   "source_checked": "鳴かぬなら"
+  },
+  {
+   "drawer": "締め",
+   "word": "敵に塩を送る",
+   "meaning": "敵を助ける＝振り込みは相手を利する",
+   "usage": "振り込めば敵に塩を送る事になる。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%95%B5%E3%81%AB%E5%A1%A9%E3%82%92%E9%80%81%E3%82%8B",
+   "fits": "defend",
+   "source_checked": "敵に塩を送る"
+  },
+  {
+   "drawer": "締め",
+   "word": "治にいて乱を忘れず",
+   "meaning": "平和な時も備えを忘れない",
+   "usage": "治にいて乱を忘れず、と言う。",
+   "source": "https://kotowaza.jepang.org/en/proverbs/chi-ni-ite-ran-o-wasurezu",
+   "fits": "both",
+   "source_checked": "治にいて乱を忘れず"
+  },
+  {
+   "drawer": "締め",
+   "word": "兵は神速を貴ぶ",
+   "meaning": "戦は速さが大事",
+   "usage": "兵は神速を貴ぶ、と言う。",
+   "source": "https://kotowaza.jepang.org/en/proverbs/hei-wa-shinsoku-o-tattobu",
+   "fits": "attack",
+   "source_checked": "兵は神速を貴ぶ"
+  },
+  {
+   "drawer": "締め",
+   "word": "窮鼠猫を噛む",
+   "meaning": "追い詰められた弱者は強者に噛みつく",
+   "usage": "窮鼠猫を噛む、と言う。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%AA%AE%E9%BC%A0%E7%8C%AB%E3%82%92%E5%9A%99%E3%82%80",
+   "fits": "both",
+   "source_checked": "窮鼠猫を嚙む"
+  },
+  {
+   "drawer": "締め",
+   "word": "一将功成りて万骨枯る",
+   "meaning": "一人の手柄の陰に多くの犠牲がある",
+   "usage": "一将功成りて万骨枯る、だ。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B8%80%E5%B0%86%E5%8A%9F%E6%88%90%E3%82%8A%E3%81%A6%E4%B8%87%E9%AA%A8%E6%9E%AF%E3%82%8B",
+   "fits": "defend",
+   "source_checked": "一将功成りて万骨枯る"
+  },
+  {
+   "drawer": "締め",
+   "word": "柔よく剛を制す",
+   "meaning": "しなやかな者が強い者に勝つ",
+   "usage": "柔よく剛を制す、と言う。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%9F%94%E3%82%88%E3%81%8F%E5%89%9B%E3%82%92%E5%88%B6%E3%81%99",
+   "fits": "defend",
+   "source_checked": "柔よく剛を制す"
+  },
+  {
+   "drawer": "締め",
+   "word": "背に腹はかえられぬ",
+   "meaning": "大事を守るには小を捨てるしかない",
+   "usage": "背に腹はかえられぬ、と言う。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%83%8C%E3%81%AB%E8%85%B9%E3%81%AF%E3%81%8B%E3%81%88%E3%82%89%E3%82%8C%E3%81%AC",
+   "fits": "defend",
+   "source_checked": "背に腹はかえられぬ"
+  },
+  {
+   "drawer": "締め",
+   "word": "多々益々弁ず",
+   "meaning": "多ければ多いほど良い",
+   "usage": "多々益々弁ず、と言う。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%A4%9A%E5%A4%9A%E7%9B%8A%E7%9B%8A%E5%BC%81%E3%81%9A",
+   "fits": "attack",
+   "source_checked": "多多益益弁ず"
+  },
+  {
+   "drawer": "締め",
+   "word": "天下分け目",
+   "meaning": "勝負の決まる大事な時",
+   "usage": "天下分け目の一局だ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%96%A2%E3%83%B6%E5%8E%9F%E3%81%AE%E6%88%A6%E3%81%84",
+   "fits": "attack",
+   "source_checked": "天下分け目"
+  },
+  {
+   "drawer": "締め",
+   "word": "兵が足りぬ",
+   "meaning": "ぼやき：手駒が足りない",
+   "usage": "やれやれ、兵が足りぬ。",
+   "source": "作った言葉",
+   "fits": "defend"
+  }
+ ]
+}

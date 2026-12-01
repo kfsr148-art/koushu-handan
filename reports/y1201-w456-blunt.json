@@ -1,0 +1,1064 @@
+{
+ "persona": "blunt",
+ "name": "ずんだ",
+ "row": "標準（方言なし）",
+ "made": "2026-12-01",
+ "frame": "枠 四百五十六（棚 #36 の標準の百語）",
+ "drawers": [
+  "何を",
+  "なぜ",
+  "どうする",
+  "締め"
+ ],
+ "counts": {
+  "何を": 29,
+  "なぜ": 31,
+  "どうする": 26,
+  "締め": 27
+ },
+ "total": 113,
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "お餅のピンズ",
+   "meaning": "筒子（ピンズ）全体。ピンズの名は「餅子」が由来とされる",
+   "usage": "お餅のピンズを伸ばして攻めるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack",
+   "sourceCheck": "本文に「餅子」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "竹串のソーズ",
+   "meaning": "索子（ソーズ）全体。図柄は竹串が元とされる",
+   "usage": "竹串のソーズは残すのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「竹串」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "お代のマンズ",
+   "meaning": "萬子（マンズ）全体。金銭の多寡を表す図柄とされる",
+   "usage": "お代のマンズから一枚払うのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「金銭」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "ずんだ色の發",
+   "meaning": "發（緑發）。緑の字の牌",
+   "usage": "ずんだ色の發が二枚、鳴いて攻めるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack",
+   "sourceCheck": "本文に「緑發」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "ずんだ色の索子（二・三・四・六・八索）",
+   "meaning": "緑一色に使う緑だけの索子。必ず数と並べて言う",
+   "usage": "ずんだ色の八索を引いたら攻めるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack",
+   "sourceCheck": "本文に「緑一色」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "白いお餅の白",
+   "meaning": "白（白板）。何も書いていない白い牌",
+   "usage": "白いお餅の白を二枚、大事に抱えるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「白板」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "紅の中",
+   "meaning": "中（紅中）。赤い字の牌",
+   "usage": "紅の中が重なったのだ、鳴いて攻めるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack",
+   "sourceCheck": "本文に「紅中」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "一索の鳥",
+   "meaning": "一索。図柄は鳥（孔雀が多い）",
+   "usage": "一索の鳥は端っこ、先に逃がすのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「孔雀」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "三色餅の白・發・中",
+   "meaning": "三元牌の三種。白・緑・紅の三色",
+   "usage": "三色餅の白・發・中は重なるまで待つのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「三元牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "お多福の風（オタ風）",
+   "meaning": "客風牌。役にならない風牌。必ず東南西北の名と並べて言う",
+   "usage": "お多福の風、北から切るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「お多福」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "さやの真ん中（二〜八）",
+   "meaning": "中張牌（タンヤオ牌）。数牌の二から八",
+   "usage": "さやの真ん中、二から八で攻めるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack",
+   "sourceCheck": "本文に「中張牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "二倍盛りのダブ東",
+   "meaning": "連風牌。場風と自風が重なった東",
+   "usage": "二倍盛りのダブ東、鳴いて攻めるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack",
+   "sourceCheck": "本文に「ダブ東」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "端っこ豆の一と九",
+   "meaning": "老頭牌・端牌。数牌の1と9",
+   "usage": "端っこ豆の一と九を抱えて守るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「老頭牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "尖った三と七",
+   "meaning": "尖張牌。数牌の3と7",
+   "usage": "尖った三と七は働き者、残すのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「尖張牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "こぼれ豆の〈牌の名〉",
+   "meaning": "孤立牌・浮き牌。対子も搭子も作っていない一枚",
+   "usage": "こぼれ豆の西から切るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "both",
+   "sourceCheck": "本文に「孤立牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "茹でる前の生牌",
+   "meaning": "生牌。まだ場に一枚も出ていない牌。必ず牌の名と並べて言う",
+   "usage": "茹でる前の生牌、東は握るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「生牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "四枚見えの壁",
+   "meaning": "壁。場と手で四枚（三枚）見えている牌",
+   "usage": "八筒が四枚見えの壁、九筒を切るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「4枚ないし3枚」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "重ね餅の〈牌の名〉",
+   "meaning": "対子。同じ牌の二枚組",
+   "usage": "重ね餅の南は雀頭にするのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "both",
+   "sourceCheck": "本文に「対子」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "三段重ねの〈牌の名〉",
+   "meaning": "暗刻。同じ牌の三枚組",
+   "usage": "三段重ねの九索は盾、守りに使うのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「暗刻」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "さや並びの〈数の並び〉",
+   "meaning": "順子。同じ色の三つ続き",
+   "usage": "さや並びの四五六筒は崩さず攻めるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「順子」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "両開きの〈二枚〉",
+   "meaning": "両門（両面）の搭子。両側で受ける二枚",
+   "usage": "両開きの五六索を軸に攻めるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「両門」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "すき間の空いた〈二枚〉",
+   "meaning": "嵌張の搭子。間が一つ抜けた二枚",
+   "usage": "すき間の空いた四六萬は後回しなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "both",
+   "sourceCheck": "本文に「嵌張」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "端づまりの〈二枚〉",
+   "meaning": "辺張の搭子。一二・八九の二枚",
+   "usage": "端づまりの一二索から外すのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "both",
+   "sourceCheck": "本文に「辺張」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "りんご色の赤五",
+   "meaning": "赤ドラ。赤い五の牌。必ず色（萬・筒・索）と並べて言う",
+   "usage": "りんご色の赤五筒は宝物、使い切るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「赤ドラ」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "看板の役牌",
+   "meaning": "役牌。三枚で役になる字牌。必ず牌の名と並べて言う",
+   "usage": "看板の役牌、東が二枚で鳴いて進むのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「役牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "お守りの〈牌の名〉",
+   "meaning": "安全牌。誰にも当たらない牌",
+   "usage": "お守りの北は最後まで持つのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「安全牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "味見済みの現物",
+   "meaning": "現物。相手が既に捨てた牌と同じ牌",
+   "usage": "味見済みの現物、二萬から切るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「現物」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "ごちそうのドラ",
+   "meaning": "ドラ。持つだけで点が上がる牌。必ず牌の名と並べて言う",
+   "usage": "ごちそうのドラ三筒は抱えて攻めるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「ドラ」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "串つながりの筋",
+   "meaning": "筋。一四七・二五八・三六九のつながり",
+   "usage": "四索が通れば、串つながりの一索と七索なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「筋」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "薄皮むき",
+   "meaning": "ずんだ作りで、茹でた枝豆の薄皮を取り除く手間",
+   "usage": "薄皮むきが済んだ豆みたいに、形が整ったのだ。",
+   "source": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/zunda.html",
+   "fits": "attack",
+   "sourceCheck": "本文に「薄皮」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "すりつぶし",
+   "meaning": "ずんだは枝豆をすりつぶして作る",
+   "usage": "すりつぶす前の豆みたいに、まだばらばらな手なのだ。",
+   "source": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/zunda.html",
+   "fits": "defend",
+   "sourceCheck": "本文に「すりつぶ」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "茹で上がり",
+   "meaning": "枝豆は茹でて食べる。茹で上がりが食べ頃",
+   "usage": "茹で上がりの豆みたいに、今が食べ頃の手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/枝豆",
+   "fits": "attack",
+   "sourceCheck": "本文に「茹で」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "三粒ざや",
+   "meaning": "枝豆のさや（莢）に豆が並んで入る",
+   "usage": "さやに三粒そろった豆みたいに、良い形が三つなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/枝豆",
+   "fits": "attack",
+   "sourceCheck": "本文に「莢」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "青い豆",
+   "meaning": "枝豆は未成熟の大豆を早採りしたもの",
+   "usage": "まだ青い豆なのだ、手が育つまで守るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/枝豆",
+   "fits": "defend",
+   "sourceCheck": "本文に「未成熟」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "つきたての餅",
+   "meaning": "ずんだ餅は、つきたての餅にずんだをからめる",
+   "usage": "つきたての餅みたいに、熱いうちに攻めるのだ。",
+   "source": "https://www.maff.go.jp/j/syokuiku/kodomo_navi/cuisine/cuisine1_4.html",
+   "fits": "attack",
+   "sourceCheck": "本文に「つきたて」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "芋煮会",
+   "meaning": "秋に河原で鍋を囲む東北の行事",
+   "usage": "芋煮会の鍋みたいに、まだ具が足りない手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/芋煮会",
+   "fits": "defend",
+   "sourceCheck": "本文に「河原」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "七夕の吹き流し",
+   "meaning": "仙台七夕の飾り。長い吹き流しが並ぶ",
+   "usage": "七夕の吹き流しみたいに、一色がずらりと並んだのだ。",
+   "source": "https://ja.wikipedia.org/wiki/仙台七夕",
+   "fits": "attack",
+   "sourceCheck": "本文に「吹き流し」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "厚切りの牛タン",
+   "meaning": "仙台名物の牛タン焼き",
+   "usage": "厚切りの牛タンみたいに、厚みのある手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/牛タン",
+   "fits": "attack",
+   "sourceCheck": "本文に「仙台」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "笹かまぼこ",
+   "meaning": "笹の葉の形をした平たい仙台名物のかまぼこ",
+   "usage": "笹かまみたいに平たい手なのだ、点が伸びにくいのだ。",
+   "source": "https://ja.wikipedia.org/wiki/笹かまぼこ",
+   "fits": "defend",
+   "sourceCheck": "本文に「笹の葉」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "鳴子こけし",
+   "meaning": "首を回すと音が鳴る宮城・鳴子のこけし",
+   "usage": "鳴子こけしみたいに、鳴けば良い音がする手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/こけし",
+   "fits": "attack",
+   "sourceCheck": "本文に「音」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "松島の島々",
+   "meaning": "日本三景・松島。湾に島が散らばる",
+   "usage": "松島の島みたいに、牌がばらばらに浮いているのだ。",
+   "source": "https://ja.wikipedia.org/wiki/松島",
+   "fits": "defend",
+   "sourceCheck": "本文に「日本三景」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "独眼竜",
+   "meaning": "伊達政宗の異名。片目の竜",
+   "usage": "独眼竜みたいに、片側だけの受けなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/伊達政宗",
+   "fits": "defend",
+   "sourceCheck": "本文に「独眼竜」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "蔵王の樹氷",
+   "meaning": "冬の蔵王で木に氷雪が付いて育つ「スノーモンスター」",
+   "usage": "蔵王の樹氷みたいに、育つまで時間がかかる手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/樹氷",
+   "fits": "defend",
+   "sourceCheck": "本文に「蔵王」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "光のページェント",
+   "meaning": "仙台・定禅寺通のけやき並木を灯す冬の催し",
+   "usage": "光のページェントみたいに、ドラが並んで光るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/SENDAI光のページェント",
+   "fits": "attack",
+   "sourceCheck": "本文に「定禅寺」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "仙台初売り",
+   "meaning": "豪華な景品が付く仙台の正月の初売り",
+   "usage": "仙台初売りみたいに、おまけが山盛りの手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/仙台初売り",
+   "fits": "attack",
+   "sourceCheck": "本文に「景品」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "どんと祭の裸参り",
+   "meaning": "小正月の火祭り。さらし姿で参る裸参りがある",
+   "usage": "どんと祭の裸参りみたいに、守りが薄い手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/どんと祭",
+   "fits": "defend",
+   "sourceCheck": "本文に「裸参り」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "仙台味噌",
+   "meaning": "伊達政宗ゆかりの辛口の赤味噌。仕込んで寝かせて作る",
+   "usage": "仙台味噌みたいに、寝かせて育てる手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/仙台味噌",
+   "fits": "defend",
+   "sourceCheck": "本文に「赤味噌」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "白石温麺",
+   "meaning": "宮城・白石の短い麺（長さ9センチほど）",
+   "usage": "白石温麺みたいに短い手なのだ、すぐ上がれるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/白石温麺",
+   "fits": "attack",
+   "sourceCheck": "本文に「短い」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "わんこそば",
+   "meaning": "一口ずつ次々と椀に入れられる岩手のそば",
+   "usage": "わんこそばみたいに、次々と良い牌が入る形なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/わんこそば",
+   "fits": "attack",
+   "sourceCheck": "本文に「岩手」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "かまくら",
+   "meaning": "雪で作った室にこもる秋田の小正月行事",
+   "usage": "かまくらにこもるみたいに、今回はじっと守るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/かまくら",
+   "fits": "defend",
+   "sourceCheck": "本文に「雪」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "囲炉裏",
+   "meaning": "火を絶やさず囲む、昔の家の炉",
+   "usage": "囲炉裏の火みたいに、消さずに守る手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/囲炉裏",
+   "fits": "defend",
+   "sourceCheck": "本文に「火」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "雪かき",
+   "meaning": "積もった雪を端からどける冬の仕事",
+   "usage": "雪かきみたいに、端の牌から片づけるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/除雪",
+   "fits": "both",
+   "sourceCheck": "本文に「雪かき」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "やませ",
+   "meaning": "夏に東北の太平洋側へ吹く冷たい風。冷害のもと",
+   "usage": "やませが吹いた田んぼみたいに、実りが遠いのだ。",
+   "source": "https://ja.wikipedia.org/wiki/やませ",
+   "fits": "defend",
+   "sourceCheck": "本文に「冷害」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ひとめぼれ",
+   "meaning": "宮城生まれの米の品種",
+   "usage": "ひとめぼれの新米みたいに、粒がそろった手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/ひとめぼれ",
+   "fits": "attack",
+   "sourceCheck": "本文に「宮城」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "はらこ飯",
+   "meaning": "鮭の身といくら（はらこ）をのせた宮城・亘理の飯",
+   "usage": "はらこ飯のいくらみたいに、ドラがたっぷり乗ったのだ。",
+   "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/harako_meshi_miyagi.html",
+   "fits": "attack",
+   "sourceCheck": "本文に「はらこ」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "萩の月",
+   "meaning": "カスタードクリームを包んだ仙台の銘菓",
+   "usage": "萩の月みたいに、中身が詰まった手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/萩の月",
+   "fits": "attack",
+   "sourceCheck": "本文に「カスタード」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "牡蠣の殻",
+   "meaning": "宮城は養殖牡蠣の産地。固い殻に閉じこもる",
+   "usage": "牡蠣の殻みたいに、固く閉じて守るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/カキ (貝)",
+   "fits": "defend",
+   "sourceCheck": "本文に「宮城」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ずんだアロー",
+   "meaning": "ずんだもんが変身する弓矢（東北ずん子の武器）",
+   "usage": "ずんだアローみたいに、一直線に攻める手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/東北ずん子",
+   "fits": "attack",
+   "sourceCheck": "本文に「ずんだアロー」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ずんだシェイク",
+   "meaning": "ずんだを混ぜた仙台名物の飲み物",
+   "usage": "ずんだシェイクみたいに、混ぜれば化ける手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/ずんだ",
+   "fits": "both",
+   "sourceCheck": "本文に「シェイク」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "豆名月",
+   "meaning": "旧暦九月十三夜。枝豆を供えるので豆名月と呼ぶ",
+   "usage": "豆名月の月みたいに、あと少しで満ちる手なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/月見",
+   "fits": "attack",
+   "sourceCheck": "本文に「豆名月」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "全ツッパなのだ",
+   "meaning": "全ツッパ（ゼンツ）＝おりずに全部押す",
+   "usage": "良い形が三つ、全ツッパなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「全ツッパ」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ベタオリなのだ",
+   "meaning": "ベタオリ＝完全に降りる",
+   "usage": "聴牌まで遠いのだ、ベタオリなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「ベタオリ」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "即リーなのだ",
+   "meaning": "即リー＝聴牌してすぐ立直",
+   "usage": "聴牌したら即リーなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「即リー」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "回し打ちなのだ",
+   "meaning": "回し打ち＝危ない牌を切らずに手を進める",
+   "usage": "危ない牌を抱えたまま、回し打ちなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "both",
+   "sourceCheck": "本文に「回し打ち」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "絞るのだ",
+   "meaning": "絞る＝鳴かれそうな牌を切らずに持つ",
+   "usage": "役牌は絞るのだ、鳴かせず守るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「絞る」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "押し引きは押しなのだ",
+   "meaning": "押し引き＝攻めと守りのバランス。押し＝攻め",
+   "usage": "押し引きは押しなのだ、迷わず進むのだ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「押し引き」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ずんだアロー発射なのだ",
+   "meaning": "ずんだもんが変身する弓矢を放つ＝攻めの宣言",
+   "usage": "攻めなのだ、ずんだアロー発射なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/ずんだもん",
+   "fits": "attack",
+   "sourceCheck": "本文に「ずんだアロー」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "杵を振り下ろすのだ",
+   "meaning": "杵＝餅をつく道具。思い切り打ち込む",
+   "usage": "攻めなのだ、杵を振り下ろすのだ。",
+   "source": "https://ja.wikipedia.org/wiki/杵",
+   "fits": "attack",
+   "sourceCheck": "本文に「餅」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "臼を据えるのだ",
+   "meaning": "臼＝餅つきの重い台。腰を据えて動かない",
+   "usage": "守りなのだ、臼を据えて動かないのだ。",
+   "source": "https://ja.wikipedia.org/wiki/臼",
+   "fits": "defend",
+   "sourceCheck": "本文に「餅」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "伊達に攻めるのだ",
+   "meaning": "伊達＝派手で粋なさま（伊達政宗の家中の華やかさに由来する説）",
+   "usage": "ドラが三枚、伊達に攻めるのだ。",
+   "source": "https://ja.wiktionary.org/wiki/伊達",
+   "fits": "attack",
+   "sourceCheck": "本文に「派手」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "青葉城から打って出るのだ",
+   "meaning": "青葉城＝仙台城の雅称。城を出て攻める",
+   "usage": "攻めなのだ、青葉城から打って出るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/仙台城",
+   "fits": "attack",
+   "sourceCheck": "本文に「青葉城」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "雪囲いを立てるのだ",
+   "meaning": "雪囲い＝雪から家や木を守る板・縄の囲い",
+   "usage": "守りなのだ、字牌で雪囲いを立てるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/雪囲い",
+   "fits": "defend",
+   "sourceCheck": "本文に「雪」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "豆まきなのだ",
+   "meaning": "節分の豆まき。東北では落花生をまく所が多い。要らない物を外へ",
+   "usage": "攻めなのだ、端の牌から豆まきなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/節分",
+   "fits": "attack",
+   "sourceCheck": "本文に「落花生」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "収穫なのだ",
+   "meaning": "枝豆は収穫の適期が短い。今が採り時",
+   "usage": "攻めなのだ、今が収穫の時なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/枝豆",
+   "fits": "attack",
+   "sourceCheck": "本文に「収穫」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "冬ごもりなのだ",
+   "meaning": "冬ごもり（冬眠）＝冬の間こもって過ごす",
+   "usage": "守りなのだ、冬ごもりなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/冬ごもり",
+   "fits": "defend",
+   "sourceCheck": "本文に「冬眠」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "すずめ踊りで進むのだ",
+   "meaning": "仙台すずめ踊り＝跳ねるように踊る仙台の踊り",
+   "usage": "攻めなのだ、すずめ踊りで跳ねて進むのだ。",
+   "source": "https://ja.wikipedia.org/wiki/すずめ踊り",
+   "fits": "attack",
+   "sourceCheck": "本文に「仙台」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "なまはげが来る前に帰るのだ",
+   "meaning": "なまはげ＝秋田・男鹿の大晦日に家々を回る来訪神",
+   "usage": "守りなのだ、なまはげが来る前に帰るのだ。",
+   "source": "https://ja.wikipedia.org/wiki/なまはげ",
+   "fits": "defend",
+   "sourceCheck": "本文に「男鹿」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "竿燈の釣り合いなのだ",
+   "meaning": "竿燈＝秋田の祭り。長い竿を手や額で釣り合わせる",
+   "usage": "攻めと守りの間なのだ、竿燈の釣り合いなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/竿燈",
+   "fits": "both",
+   "sourceCheck": "本文に「秋田」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "白河の関を越えるのだ",
+   "meaning": "白河の関＝東北の玄関口の関所。越える＝勝負に出る",
+   "usage": "攻めなのだ、白河の関を越えるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/白河の関",
+   "fits": "attack",
+   "sourceCheck": "本文に「関」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "根雪が解けるまで待つのだ",
+   "meaning": "根雪＝春まで解けずに残る積雪",
+   "usage": "守りなのだ、根雪が解けるまで待つのだ。",
+   "source": "https://ja.wikipedia.org/wiki/根雪",
+   "fits": "defend",
+   "sourceCheck": "本文に「積雪」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "大漁旗を揚げるのだ",
+   "meaning": "大漁旗＝大漁を知らせて港へ帰る船の旗",
+   "usage": "攻めなのだ、大漁旗を揚げるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/大漁旗",
+   "fits": "attack",
+   "sourceCheck": "本文に「大漁」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "しけの日は港で待つのだ",
+   "meaning": "時化＝海が荒れること。船を出さない",
+   "usage": "守りなのだ、しけの日は港で待つのだ。",
+   "source": "https://ja.wikipedia.org/wiki/時化",
+   "fits": "defend",
+   "sourceCheck": "本文に「海」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "手を大きく見せるのだ",
+   "meaning": "ずんだもんの趣味「自分を大きく見せること」",
+   "usage": "攻めなのだ、手を大きく見せるのだ。",
+   "source": "https://zunko.jp/",
+   "fits": "attack",
+   "sourceCheck": "本文に「大きく見せる」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ふらふらかわすのだ",
+   "meaning": "ずんだもんの趣味「ふらふらすること」",
+   "usage": "守りなのだ、ふらふらかわして逃げるのだ。",
+   "source": "https://zunko.jp/",
+   "fits": "defend",
+   "sourceCheck": "本文に「ふらふら」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "田植えを済ませるのだ",
+   "meaning": "田植え＝時期を逃さず苗を植える",
+   "usage": "攻めなのだ、今のうちに田植えを済ませるのだ。",
+   "source": "https://ja.wikipedia.org/wiki/田植え",
+   "fits": "attack",
+   "sourceCheck": "本文に「苗」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ボクにおまかせなのだ",
+   "meaning": "ずんだの決め台詞（作った）",
+   "usage": "攻めなのだ、ボクにおまかせなのだ。",
+   "source": "作った言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "餅は餅屋",
+   "meaning": "物事は専門家に任せるのが一番",
+   "usage": "餅は餅屋、守りは字牌に任せるのだ。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "defend",
+   "sourceCheck": "本文に「餅は餅屋」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "絵に描いた餅",
+   "meaning": "見えるだけで役に立たない物",
+   "usage": "絵に描いた餅では、お腹はふくれないのだ。",
+   "source": "https://ja.wiktionary.org/wiki/絵に描いた餅",
+   "fits": "defend",
+   "sourceCheck": "本文に「餅」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "棚から牡丹餅",
+   "meaning": "思いがけない幸運",
+   "usage": "棚からぼた餅も、たまには落ちてくるのだ。",
+   "source": "https://ja.wiktionary.org/wiki/棚から牡丹餅",
+   "fits": "both",
+   "sourceCheck": "本文に「幸運」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "実るほど頭を垂れる稲穂かな",
+   "meaning": "実力のある人ほど謙虚",
+   "usage": "実るほど頭を垂れる稲穂かな、なのだ。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "defend",
+   "sourceCheck": "本文に「実るほど」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "伊達の薄着",
+   "meaning": "見栄を張って寒くても薄着をすること",
+   "usage": "伊達の薄着は風邪のもとなのだ。",
+   "source": "https://kotowaza.jepang.org/en/proverbs/date-no-usugi",
+   "fits": "defend",
+   "sourceCheck": "本文に「伊達の薄着」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "仁に過ぐれば弱くなる",
+   "meaning": "伊達政宗の遺訓（五常訓）とされる。優しすぎると弱くなる",
+   "usage": "仁に過ぎれば弱くなる、と政宗公も言うのだ。",
+   "source": "https://ja.wikipedia.org/wiki/伊達政宗",
+   "fits": "attack",
+   "sourceCheck": "本文に「五常訓」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "曇りなき心の月",
+   "meaning": "伊達政宗の辞世「曇りなき心の月を先だてて浮世の闇を照してぞ行く」",
+   "usage": "曇りなき心の月で、闇を照らして行くのだ。",
+   "source": "https://ja.wikipedia.org/wiki/伊達政宗",
+   "fits": "attack",
+   "sourceCheck": "本文に「曇りなき」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "雨ニモマケズ",
+   "meaning": "岩手の宮沢賢治の詩",
+   "usage": "雨にも負けず、風にも負けず、なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/雨ニモマケズ",
+   "fits": "both",
+   "sourceCheck": "本文に「宮沢賢治」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "白河以北一山百文",
+   "meaning": "東北を軽く見た昔の言葉。東北の人が反骨の旗印にした",
+   "usage": "一山百文と笑われても、ボクは進むのだ。",
+   "source": "https://ja.wikipedia.org/wiki/白河以北一山百文",
+   "fits": "attack",
+   "sourceCheck": "本文に「百文」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "豆腐に鎹",
+   "meaning": "手応えも効き目も無いこと",
+   "usage": "押しても手応えなし、豆腐にかすがいなのだ。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "defend",
+   "sourceCheck": "本文に「豆腐に鎹」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "煎り豆に花が咲く",
+   "meaning": "ありえない事が起こるたとえ",
+   "usage": "煎り豆に花が咲くことも、あるのだ。",
+   "source": "https://kotowaza.jepang.org/en/proverbs/irimame-ni-hana",
+   "fits": "attack",
+   "sourceCheck": "本文に「煎り豆」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "鳩が豆鉄砲を食ったよう",
+   "meaning": "突然の事に驚いて目を丸くするさま",
+   "usage": "鳩が豆鉄砲を食った顔をさせるのだ。",
+   "source": "https://kotowaza.jepang.org/en/proverbs/hato-ga-mamedeppou-o-kutta-you",
+   "fits": "attack",
+   "sourceCheck": "本文に「鳩が豆鉄砲」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "桃栗三年柿八年",
+   "meaning": "実を結ぶまでには年月がかかる",
+   "usage": "桃栗三年柿八年、手も育つまで待つのだ。",
+   "source": "https://ja.wikipedia.org/wiki/桃栗三年柿八年",
+   "fits": "defend",
+   "sourceCheck": "本文に「柿八年」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "まめ（忠実）",
+   "meaning": "まめ＝勤勉・達者。豆と掛ける",
+   "usage": "まめに守れば、まめに暮らせるのだ。",
+   "source": "https://ja.wiktionary.org/wiki/まめ",
+   "fits": "defend",
+   "sourceCheck": "本文に「忠実」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "残り物には福がある",
+   "meaning": "最後に残った物に思わぬ良い物がある",
+   "usage": "残り物には福がある、と言うのだ。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "both",
+   "sourceCheck": "本文に「残り物には福」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "腹八分目に医者いらず",
+   "meaning": "欲張らず控えめが身のため",
+   "usage": "腹八分目に医者いらず、なのだ。",
+   "source": "https://eleschool-compass.com/contents/kotoba/kotowaza/harahachibunmeniishairazu.php",
+   "fits": "defend",
+   "sourceCheck": "本文に「腹八分目」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "花より団子",
+   "meaning": "見た目より実利",
+   "usage": "花より団子、役より上がりなのだ。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "attack",
+   "sourceCheck": "本文に「花より団子」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "腹が減っては戦ができぬ",
+   "meaning": "まず備えが大事",
+   "usage": "腹が減っては戦ができぬ、なのだ。",
+   "source": "https://kotowaza.jepang.org/en/proverbs/hara-ga-hette-wa-ikusa-ga-dekinu",
+   "fits": "both",
+   "sourceCheck": "本文に「腹が減って」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "蒔かぬ種は生えぬ",
+   "meaning": "何もしなければ結果は出ない",
+   "usage": "蒔かぬ種は生えぬ、まず一歩なのだ。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "attack",
+   "sourceCheck": "本文に「蒔かぬ種」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "待てば海路の日和あり",
+   "meaning": "待っていれば良い機会が来る",
+   "usage": "待てば海路の日和あり、なのだ。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "defend",
+   "sourceCheck": "本文に「待てば海路」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "開いた口へ牡丹餅",
+   "meaning": "努力なしに幸運が転がり込むこと",
+   "usage": "開いた口へぼた餅とは、いかないのだ。",
+   "source": "https://kotowaza.jepang.org/en/proverbs/aita-kuchi-e-botamochi",
+   "fits": "defend",
+   "sourceCheck": "本文に「開いた口」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "畑の肉",
+   "meaning": "大豆の異名。小さくても栄養が詰まっている",
+   "usage": "大豆は畑の肉、小さくても力持ちなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/ダイズ",
+   "fits": "attack",
+   "sourceCheck": "本文に「畑の肉」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "伊達者",
+   "meaning": "粋で派手な振る舞いの人",
+   "usage": "伊達者は、引き際も粋なのだ。",
+   "source": "https://ja.wikipedia.org/wiki/伊達政宗",
+   "fits": "defend",
+   "sourceCheck": "本文に「伊達者」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "ずんだ餅が食べたいのだ",
+   "meaning": "ずんだのぼやき（作った）",
+   "usage": "終わったら、ずんだ餅が食べたいのだ。",
+   "source": "作った言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "豆の気持ち",
+   "meaning": "ずんだのぼやき（作った）",
+   "usage": "切られる豆の気持ちにも、なってほしいのだ。",
+   "source": "作った言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "ボクの出番",
+   "meaning": "ずんだのぼやき（作った）",
+   "usage": "ボクの出番は、まだ先なのだ。",
+   "source": "作った言葉",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "石の上にも三年",
+   "meaning": "辛抱すればいつか報われる",
+   "usage": "石の上にも三年、辛抱も仕事なのだ。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "defend",
+   "sourceCheck": "本文に「石の上にも三年」あり"
+  }
+ ]
+}

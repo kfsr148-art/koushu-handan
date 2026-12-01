@@ -1,0 +1,1147 @@
+{
+ "persona": "執事",
+ "key": "butler",
+ "row": "標準",
+ "made": "2026-12-01",
+ "frame": "枠 四百五十六",
+ "rules": "口調表の標準の行に合わせた・方言なし・使い方の例は40字以内・指示語なし・文の終わりの禁止なし",
+ "verify": "元URLは 2026-12-01 に機械で取りに行き、ページの本文に source_checked の字がある事を確かめた（目で全文は読んでいない）",
+ "counts": {
+  "何を": 28,
+  "なぜ": 29,
+  "どうする": 30,
+  "締め": 32,
+  "計": 119,
+  "元URLあり": 117,
+  "作った言葉": 2
+ },
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "東の主賓",
+   "meaning": "東。上座に残す大事な客に見立てる",
+   "usage": "東の主賓は上座にお残しいたします。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B8%BB%E8%B3%93",
+   "fits": "both",
+   "source_checked": "主賓",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "南の日傘",
+   "meaning": "南。日なたで使う日傘に見立てる",
+   "usage": "南の日傘は早めにお預かりいたします。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%82%98",
+   "fits": "both",
+   "source_checked": "日傘",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "西のお客様",
+   "meaning": "西。先にお帰りいただく客に見立てる",
+   "usage": "まず西のお客様からお帰りいただきます。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%AE%A2",
+   "fits": "both",
+   "source_checked": "客",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "北の先客",
+   "meaning": "北。先に来て先に帰る客に見立てる",
+   "usage": "北の先客からお見送りいたします。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%85%88%E5%AE%A2",
+   "fits": "both",
+   "source_checked": "先客",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "白のテーブルクロス",
+   "meaning": "白。真っ白な布に見立てる",
+   "usage": "白のテーブルクロスは二枚重ねて置きます。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%82%AF%E3%83%AD%E3%82%B9",
+   "fits": "both",
+   "source_checked": "テーブルクロス",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "發の庭木",
+   "meaning": "發。緑の庭木に見立てる",
+   "usage": "發の庭木は手入れしてお残しいたします。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%BA%AD%E6%9C%A8",
+   "fits": "both",
+   "source_checked": "庭木",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "中の封蝋",
+   "meaning": "中。手紙を閉じる赤い封蝋に見立てる",
+   "usage": "中の封蝋は対子でお預かりいたします。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%B0%81%E8%9D%8B",
+   "fits": "both",
+   "source_checked": "封蝋",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "三元牌の家宝",
+   "meaning": "白・發・中の三種。代々の宝に見立てる",
+   "usage": "三元牌の家宝は手放さずにお持ちください。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%AE%B6%E5%AE%9D",
+   "fits": "attack",
+   "source_checked": "家宝",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "風牌の招待客",
+   "meaning": "東・南・西・北の四種。招いた客に見立てる",
+   "usage": "風牌の招待客から順にお見送りいたします。",
+   "source": "https://gendai.media/articles/-/100334",
+   "fits": "both",
+   "source_checked": "招待客",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "字牌の錠前",
+   "meaning": "字牌全部。守りの錠に見立てる",
+   "usage": "字牌の錠前を三枚お手元に残します。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%8C%A0%E5%89%8D",
+   "fits": "defend",
+   "source_checked": "錠前",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "端牌の雨戸",
+   "meaning": "一と九の数牌。外を閉ざす雨戸に見立てる",
+   "usage": "端牌の雨戸を閉めて守ります。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%9B%A8%E6%88%B8",
+   "fits": "defend",
+   "source_checked": "雨戸",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "ヤオチュー牌の非常食",
+   "meaning": "一・九・字牌。いざという時の蓄えに見立てる",
+   "usage": "ヤオチュー牌の非常食を蓄えます。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%9D%9E%E5%B8%B8%E9%A3%9F",
+   "fits": "defend",
+   "source_checked": "非常食",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "ドラの銀器",
+   "meaning": "ドラ。代々伝わる貴重な銀器に見立てる",
+   "usage": "ドラの銀器は磨いてお使いください。",
+   "source": "https://gendai.media/articles/-/100334",
+   "fits": "attack",
+   "source_checked": "銀器",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "赤五のヴィンテージ",
+   "meaning": "赤い五の牌。年代物の一本に見立てる",
+   "usage": "赤五のヴィンテージは最後まで抱えます。",
+   "source": "https://ja.wiktionary.org/wiki/%E3%83%B4%E3%82%A3%E3%83%B3%E3%83%86%E3%83%BC%E3%82%B8",
+   "fits": "attack",
+   "source_checked": "ヴィンテージ",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "雀頭の上座",
+   "meaning": "雀頭（対子一組）。主人の席に見立てる",
+   "usage": "雀頭の上座は字牌の対子にお任せします。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%B8%8A%E5%BA%A7",
+   "fits": "both",
+   "source_checked": "上座",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "対子のカフスボタン",
+   "meaning": "対子。二つで一組の袖留めに見立てる",
+   "usage": "対子のカフスボタンは一組で足ります。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%95%E3%83%AA%E3%83%B3%E3%82%AF%E3%82%B9",
+   "fits": "both",
+   "source_checked": "カフリンクス",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "刻子の三つ揃い",
+   "meaning": "刻子（同じ牌三枚）。三つ揃いの背広に見立てる",
+   "usage": "刻子の三つ揃いが一着ございます。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%83%8C%E5%BA%83",
+   "fits": "attack",
+   "source_checked": "三つ揃い",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "順子のフルコース",
+   "meaning": "順子（続き番号三枚）。順に出る料理に見立てる",
+   "usage": "順子のフルコースが二組そろいました。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%AB%E3%82%B3%E3%83%BC%E3%82%B9",
+   "fits": "attack",
+   "source_checked": "フルコース",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "両面の観音開き",
+   "meaning": "両面待ちの二枚。左右に開く扉に見立てる",
+   "usage": "両面の観音開きを残して押します。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%A6%B3%E9%9F%B3%E9%96%8B%E3%81%8D",
+   "fits": "attack",
+   "source_checked": "観音開き",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "嵌張の空席",
+   "meaning": "嵌張待ちの真ん中の牌。客の間の空いた席に見立てる",
+   "usage": "嵌張の空席は早めに埋めたい所です。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%B8%AD%E6%AC%A1",
+   "fits": "both",
+   "source_checked": "席次",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "辺張の末席",
+   "meaning": "辺張の二枚。端の席に見立てる",
+   "usage": "辺張の末席から先に片付けます。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%9C%AB%E5%B8%AD%E3%82%92%E6%B1%9A%E3%81%99",
+   "fits": "both",
+   "source_checked": "末席",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "浮き牌の片手袋",
+   "meaning": "孤立した一枚。片方だけの手袋に見立てる",
+   "usage": "浮き牌の片手袋から処分いたします。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%89%8B%E8%A2%8B",
+   "fits": "both",
+   "source_checked": "手袋",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "安全牌の置き傘",
+   "meaning": "安全牌。雨に備えて置く傘に見立てる",
+   "usage": "安全牌の置き傘を一本お持ちください。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%82%98",
+   "fits": "defend",
+   "source_checked": "傘",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "萬子の帳簿",
+   "meaning": "萬子全部。数の並ぶ帳簿に見立てる",
+   "usage": "萬子の帳簿は危険、手元に残します。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%BC%9A%E8%A8%88%E5%B8%B3%E7%B0%BF",
+   "fits": "defend",
+   "source_checked": "会計帳簿",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "筒子の銀皿",
+   "meaning": "筒子全部。丸い皿に見立てる",
+   "usage": "筒子の銀皿で一色にそろえます。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%9A%BF",
+   "fits": "attack",
+   "source_checked": "皿",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "索子の竹箒",
+   "meaning": "索子全部。竹の箒に見立てる",
+   "usage": "索子の竹箒は先に片付けます。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%AE%92",
+   "fits": "both",
+   "source_checked": "竹",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "イーピンの懐中時計",
+   "meaning": "一筒。丸い懐中時計に見立てる",
+   "usage": "イーピンの懐中時計は安全でございます。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%87%90%E4%B8%AD%E6%99%82%E8%A8%88",
+   "fits": "defend",
+   "source_checked": "懐中時計",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "何を",
+   "word": "役牌の招待状",
+   "meaning": "役牌（三元牌と場風・自風）。上がりへの招待状に見立てる",
+   "usage": "役牌の招待状が二枚届いております。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%8B%9B%E5%BE%85%E7%8A%B6",
+   "fits": "attack",
+   "source_checked": "招待状",
+   "note": "呼び名の組み合わせは今回作った。元URLは見立てに使った語の元"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "下ごしらえ",
+   "meaning": "準備が足りない＝聴牌まで遠い",
+   "usage": "下ごしらえが足りず、聴牌まで遠い手です。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%B8%8B%E6%8B%B5%E3%81%88",
+   "fits": "defend",
+   "source_checked": "下拵え"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "食事の段どり",
+   "meaning": "段どりが整う＝良い形がそろう",
+   "usage": "食事の段どりが整い、良い形が三つございます。",
+   "source": "https://gendai.media/articles/-/100334",
+   "fits": "attack",
+   "source_checked": "食事の段どり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "銀器磨き",
+   "meaning": "磨き上げた銀器＝整った形",
+   "usage": "銀器を磨き上げたように、形が整っております。",
+   "source": "https://gendai.media/articles/-/100334",
+   "fits": "attack",
+   "source_checked": "銀器を磨く"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "テーブルセッティング",
+   "meaning": "卓の支度が済む＝聴牌が近い",
+   "usage": "テーブルの支度は済み、聴牌まであと一枚です。",
+   "source": "https://gendai.media/articles/-/100334",
+   "fits": "attack",
+   "source_checked": "テーブルのセッティング"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "席次",
+   "meaning": "席が決まらない＝雀頭が定まらない",
+   "usage": "席次が決まらず、雀頭の定まらない手です。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%B8%AD%E6%AC%A1",
+   "fits": "defend",
+   "source_checked": "席次"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "献立",
+   "meaning": "主菜が欠ける＝役が無い",
+   "usage": "献立の主菜が欠け、役の見えない手でございます。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC_(%E6%96%99%E7%90%86)",
+   "fits": "defend",
+   "source_checked": "メニュー (料理)"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "前菜",
+   "meaning": "前菜ばかり＝安い牌ばかりで主役が無い",
+   "usage": "前菜ばかり並び、打点の出ない手でございます。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%BC%E3%83%89%E3%83%96%E3%83%AB",
+   "fits": "defend",
+   "source_checked": "オードブル"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ワインセラー",
+   "meaning": "蔵が満ちる＝良い牌がそろう",
+   "usage": "ワインセラーは満杯、良い牌がそろっております。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%AF%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%A9%E3%83%BC",
+   "fits": "attack",
+   "source_checked": "ワインセラー"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "デキャンタ",
+   "meaning": "酒が開くのを待つ＝手が開くのに時間がかかる",
+   "usage": "デキャンタの中の酒と同じく、開くまで遠い手です。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%87%E3%82%AB%E3%83%B3%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3",
+   "fits": "defend",
+   "source_checked": "デカンテーション"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "棚卸し",
+   "meaning": "数えてみると足りない＝使える牌が少ない",
+   "usage": "棚卸しをいたしますと、使える牌が足りません。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%A3%9A%E5%8D%B8%E8%B3%87%E7%94%A3",
+   "fits": "defend",
+   "source_checked": "棚卸資産"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "在庫",
+   "meaning": "在庫が豊富＝受け入れが広い",
+   "usage": "受け入れの在庫は豊富、待ちの広い手です。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%9C%A8%E5%BA%AB",
+   "fits": "attack",
+   "source_checked": "在庫"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "家計簿",
+   "meaning": "赤字＝打点が危険に見合わない",
+   "usage": "家計簿が赤字になるほど、打点が見合いません。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%AE%B6%E8%A8%88%E7%B0%BF",
+   "fits": "defend",
+   "source_checked": "家計簿"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "番犬",
+   "meaning": "番犬が多い＝守りの牌が多い",
+   "usage": "番犬役の字牌が多く、守りやすい手です。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%95%AA%E7%8A%AC",
+   "fits": "defend",
+   "source_checked": "番犬"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "留守番",
+   "meaning": "主力が不在＝攻めの駒が無い",
+   "usage": "主力の牌が不在、留守番に向いた手でございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%95%99%E5%AE%88%E7%95%AA",
+   "fits": "defend",
+   "source_checked": "留守番"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "千客万来",
+   "meaning": "客が次々来る＝有効牌が多い",
+   "usage": "千客万来、有効牌の多い手でございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%8D%83%E5%AE%A2%E4%B8%87%E6%9D%A5",
+   "fits": "attack",
+   "source_checked": "千客万来"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "晩餐会",
+   "meaning": "前夜の支度が万全＝手が整っている",
+   "usage": "晩餐会の前夜と同じく、支度は万全でございます。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%99%A9%E9%A4%90%E4%BC%9A",
+   "fits": "attack",
+   "source_checked": "晩餐会"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "砂時計",
+   "meaning": "砂が残り少ない＝巡目が足りない",
+   "usage": "砂時計の砂は残りわずか、巡目が足りません。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%A0%82%E6%99%82%E8%A8%88",
+   "fits": "defend",
+   "source_checked": "砂時計"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "火の用心",
+   "meaning": "火種が多い＝危険牌が多い",
+   "usage": "火の用心、危険牌の多い手でございます。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%81%AB%E3%81%AE%E7%94%A8%E5%BF%83",
+   "fits": "defend",
+   "source_checked": "火の用心"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "衣替え",
+   "meaning": "入れ替えに時間がかかる＝手替わりが多く要る",
+   "usage": "衣替えのように、入れ替えに巡目がかかります。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%A1%A3%E6%9B%BF%E3%81%88",
+   "fits": "defend",
+   "source_checked": "衣替え"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "靴磨き",
+   "meaning": "靴が磨いてある＝出かける支度が整う",
+   "usage": "靴は磨いてございます。支度の整った手です。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%9D%B4%E7%A3%A8%E3%81%8D",
+   "fits": "attack",
+   "source_checked": "靴磨き"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "毒見",
+   "meaning": "毒見が済まない＝通っていない牌が多い",
+   "usage": "毒見の済まぬ牌が多く、押すには危険です。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%AF%92%E8%A6%8B",
+   "fits": "defend",
+   "source_checked": "毒見"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "アフタヌーン・ティー",
+   "meaning": "三段の皿＝三色が見える",
+   "usage": "三段のティースタンドのように、三色が見えます。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%95%E3%82%BF%E3%83%8C%E3%83%BC%E3%83%B3%E3%83%86%E3%82%A3%E3%83%BC",
+   "fits": "attack",
+   "source_checked": "アフタヌーンティー"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "呼び鈴",
+   "meaning": "鳴ればすぐ動ける＝手が早い",
+   "usage": "呼び鈴にすぐ応じられる、手の早い形です。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%91%BC%E3%81%B3%E9%88%B4",
+   "fits": "attack",
+   "source_checked": "呼び鈴"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "合鍵",
+   "meaning": "鍵が二本＝待ちが二つ",
+   "usage": "合鍵が二本あるように、待ちが二つございます。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%8D%B5",
+   "fits": "attack",
+   "source_checked": "鍵"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "馬車",
+   "meaning": "馬車の支度が整う＝あとは出るだけ",
+   "usage": "馬車の支度は整い、あとは出発のみです。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%A6%AC%E8%BB%8A",
+   "fits": "attack",
+   "source_checked": "馬車"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "大掃除",
+   "meaning": "片付ける物が多い＝不要牌が多い",
+   "usage": "大掃除が要るほど、不要牌の多い手でございます。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%8E%83%E9%99%A4",
+   "fits": "defend",
+   "source_checked": "掃除"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "救急箱",
+   "meaning": "備えが厚い＝安全牌が多い",
+   "usage": "救急箱の備えは厚く、安全牌が豊富でございます。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%95%91%E6%80%A5%E7%AE%B1",
+   "fits": "defend",
+   "source_checked": "救急箱"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ドレスコード",
+   "meaning": "装いがそろう＝一色に染まる",
+   "usage": "ドレスコードがそろい、一色に染まる手です。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%9C%8D%E8%A3%85%E8%A6%8F%E5%AE%9A",
+   "fits": "attack",
+   "source_checked": "ドレスコード"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "カトラリー",
+   "meaning": "一本欠けた＝愚形が残る",
+   "usage": "カトラリーが一本欠けたような、嵌張の残る手です。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%88%E3%83%A9%E3%83%AA%E3%83%BC",
+   "fits": "defend",
+   "source_checked": "カトラリー"
+  },
+  {
+   "drawer": "どうする",
+   "word": "満を持して参ります",
+   "meaning": "十分に備えてから出る",
+   "usage": "攻めでございます。満を持して参ります。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%BA%80%E3%82%92%E6%8C%81%E3%81%99",
+   "fits": "attack",
+   "source_checked": "満を持す",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "開宴でございます",
+   "meaning": "宴を始める＝攻めに出る",
+   "usage": "攻めの手、開宴でございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%96%8B%E5%AE%B4",
+   "fits": "attack",
+   "source_checked": "開宴",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "乾杯の頃合いでございます",
+   "meaning": "杯を上げる時＝勝負の時",
+   "usage": "攻めの手、乾杯の頃合いでございます。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%B9%BE%E6%9D%AF",
+   "fits": "attack",
+   "source_checked": "乾杯",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "お披露目と参りましょう",
+   "meaning": "人前に出す＝手を仕上げて攻める",
+   "usage": "攻めの手、お披露目と参りましょう。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%8A%AB%E9%9C%B2%E7%9B%AE",
+   "fits": "attack",
+   "source_checked": "披露目",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "晴れ舞台でございます",
+   "meaning": "表に出る場＝攻める場面",
+   "usage": "攻めでございます。晴れ舞台でございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%99%B4%E3%82%8C%E8%88%9E%E5%8F%B0",
+   "fits": "attack",
+   "source_checked": "晴れ舞台",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "一気呵成に参ります",
+   "meaning": "一息に仕上げる",
+   "usage": "攻めの手、一気呵成に参ります。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B8%80%E6%B0%97%E5%91%B5%E6%88%90",
+   "fits": "attack",
+   "source_checked": "一気呵成",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "本領発揮でございます",
+   "meaning": "持ち前の力を出す",
+   "usage": "攻めの手、本領発揮でございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%9C%AC%E9%A0%98",
+   "fits": "attack",
+   "source_checked": "本領",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "先手を打ちます",
+   "meaning": "相手より先に動く",
+   "usage": "攻めでございます。先手を打ちます。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%85%88%E6%89%8B",
+   "fits": "attack",
+   "source_checked": "先手",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "幕開けでございます",
+   "meaning": "始まり＝攻めの始まり",
+   "usage": "攻めの手、幕開けでございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%B9%95%E9%96%8B%E3%81%91",
+   "fits": "attack",
+   "source_checked": "幕開け",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "万全を期して押します",
+   "meaning": "手落ちの無いように押す",
+   "usage": "攻めでございます。万全を期して押します。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B8%87%E5%85%A8",
+   "fits": "attack",
+   "source_checked": "万全",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "花道をお進みください",
+   "meaning": "晴れの道を進む",
+   "usage": "攻めの手、花道をお進みください。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%8A%B1%E9%81%93",
+   "fits": "attack",
+   "source_checked": "花道",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "総仕上げに入ります",
+   "meaning": "最後の仕上げに掛かる",
+   "usage": "攻めの手、総仕上げに入ります。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%BB%95%E4%B8%8A%E3%81%92",
+   "fits": "attack",
+   "source_checked": "仕上げ",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "門出でございます",
+   "meaning": "旅立ち＝打って出る",
+   "usage": "攻めでございます。門出でございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%96%80%E5%87%BA",
+   "fits": "attack",
+   "source_checked": "門出",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "正装でお出ましを",
+   "meaning": "身なりを整えて出る＝門前で攻める",
+   "usage": "攻めの手、正装でお出ましを。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%A4%BC%E6%9C%8D",
+   "fits": "attack",
+   "source_checked": "礼服",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "お見送りが筋でございます",
+   "meaning": "上がりを見送る＝守る",
+   "usage": "守りの手、お見送りが筋でございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%A6%8B%E9%80%81%E3%82%8A",
+   "fits": "defend",
+   "source_checked": "見送り",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "お開きでございます",
+   "meaning": "宴を終える＝降りる",
+   "usage": "守りでございます。お開きでございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E3%81%8A%E9%96%8B%E3%81%8D",
+   "fits": "defend",
+   "source_checked": "お開き",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "お引き取り願います",
+   "meaning": "帰っていただく＝攻めをやめる",
+   "usage": "守りの手、攻めの牌はお引き取り願います。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%BC%95%E3%81%8D%E5%8F%96%E3%82%8B",
+   "fits": "defend",
+   "source_checked": "引き取る",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "門前払いにいたします",
+   "meaning": "会わずに帰す＝勝負に乗らない",
+   "usage": "守りの手、勝負は門前払いにいたします。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%96%80%E5%89%8D%E6%89%95%E3%81%84",
+   "fits": "defend",
+   "source_checked": "門前払い",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "居留守を使います",
+   "meaning": "居ないふりをする＝勝負に出ない",
+   "usage": "守りでございます。居留守を使います。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%B1%85%E7%95%99%E5%AE%88",
+   "fits": "defend",
+   "source_checked": "居留守",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "長居は無用でございます",
+   "meaning": "長く居るべきでない＝早く降りる",
+   "usage": "守りの手、長居は無用でございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%95%B7%E5%B1%85",
+   "fits": "defend",
+   "source_checked": "長居",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "戸締まりに徹します",
+   "meaning": "戸を閉めて守る",
+   "usage": "守りでございます。戸締まりに徹します。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%88%B8%E7%B7%A0%E3%82%8A",
+   "fits": "defend",
+   "source_checked": "戸締り",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "暇乞いをいたします",
+   "meaning": "別れを告げる＝降りる",
+   "usage": "守りの手、暇乞いをいたします。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%9A%87%E4%B9%9E%E3%81%84",
+   "fits": "defend",
+   "source_checked": "暇乞い",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "中座いたします",
+   "meaning": "途中で席を外す＝途中で降りる",
+   "usage": "守りでございます。中座いたします。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B8%AD%E5%BA%A7",
+   "fits": "defend",
+   "source_checked": "中座",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "自重いたします",
+   "meaning": "軽はずみを慎む",
+   "usage": "守りの手、自重いたします。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%87%AA%E9%87%8D",
+   "fits": "defend",
+   "source_checked": "自重",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "温存いたします",
+   "meaning": "使わずに取っておく",
+   "usage": "守りでございます。安全牌を温存いたします。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%B8%A9%E5%AD%98",
+   "fits": "defend",
+   "source_checked": "温存",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "雨宿りといたします",
+   "meaning": "雨が止むまで待つ＝嵐をやり過ごす",
+   "usage": "守りの手、雨宿りといたします。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%9B%A8%E5%AE%BF%E3%82%8A",
+   "fits": "defend",
+   "source_checked": "雨宿り",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ご辞退申し上げます",
+   "meaning": "遠慮して断る＝勝負を断る",
+   "usage": "守りでございます。勝負はご辞退申し上げます。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%BE%9E%E9%80%80",
+   "fits": "defend",
+   "source_checked": "辞退",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "消灯でございます",
+   "meaning": "明かりを落とす＝店じまい",
+   "usage": "守りの手、消灯でございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%B6%88%E7%81%AF",
+   "fits": "defend",
+   "source_checked": "消灯",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "様子見といたします",
+   "meaning": "成り行きを見る",
+   "usage": "序盤は様子見といたします。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%A7%98%E5%AD%90%E8%A6%8B",
+   "fits": "both",
+   "source_checked": "様子見",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "どうする",
+   "word": "閉幕でございます",
+   "meaning": "幕を閉じる＝降りる",
+   "usage": "守りの手、閉幕でございます。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%96%89%E5%B9%95",
+   "fits": "defend",
+   "source_checked": "閉幕",
+   "note": "言い切りの形は今回作った。元URLは中の語・成句の元"
+  },
+  {
+   "drawer": "締め",
+   "word": "急がば回れ",
+   "meaning": "急ぐ時ほど安全な遠回りを",
+   "usage": "急がば回れ、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%80%A5%E3%81%8C%E3%81%B0%E5%9B%9E%E3%82%8C",
+   "fits": "defend",
+   "source_checked": "急がば回れ"
+  },
+  {
+   "drawer": "締め",
+   "word": "備えあれば憂いなし",
+   "meaning": "備えがあれば心配が無い",
+   "usage": "備えあれば憂いなし、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%82%99%E3%81%88%E3%81%82%E3%82%8C%E3%81%B0%E6%86%82%E3%81%84%E3%81%AA%E3%81%97",
+   "fits": "defend",
+   "source_checked": "備えあれば憂いなし"
+  },
+  {
+   "drawer": "締め",
+   "word": "転ばぬ先の杖",
+   "meaning": "しくじる前に用心を",
+   "usage": "転ばぬ先の杖、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%BB%A2%E3%81%B0%E3%81%AC%E5%85%88%E3%81%AE%E6%9D%96",
+   "fits": "defend",
+   "source_checked": "転ばぬ先の杖"
+  },
+  {
+   "drawer": "締め",
+   "word": "石橋を叩いて渡る",
+   "meaning": "用心の上に用心を重ねる",
+   "usage": "石橋を叩いて渡る、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%9F%B3%E6%A9%8B%E3%82%92%E5%8F%A9%E3%81%84%E3%81%A6%E6%B8%A1%E3%82%8B",
+   "fits": "defend",
+   "source_checked": "石橋を叩いて渡る"
+  },
+  {
+   "drawer": "締め",
+   "word": "念には念を入れよ",
+   "meaning": "用心を重ねよ",
+   "usage": "念には念を入れよ、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%BF%B5%E3%81%AB%E3%81%AF%E5%BF%B5%E3%82%92%E5%85%A5%E3%82%8C%E3%82%88",
+   "fits": "defend",
+   "source_checked": "念には念を入れよ"
+  },
+  {
+   "drawer": "締め",
+   "word": "段取り八分",
+   "meaning": "仕事は支度で八分決まる",
+   "usage": "段取り八分、と申します。",
+   "source": "https://rimo.app/blogs/setup",
+   "fits": "both",
+   "source_checked": "段取り八分"
+  },
+  {
+   "drawer": "締め",
+   "word": "善は急げ",
+   "meaning": "良い事はすぐに",
+   "usage": "善は急げ、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%96%84%E3%81%AF%E6%80%A5%E3%81%92",
+   "fits": "attack",
+   "source_checked": "善は急げ"
+  },
+  {
+   "drawer": "締め",
+   "word": "鉄は熱いうちに打て",
+   "meaning": "時機を逃さずに",
+   "usage": "鉄は熱いうちに打て、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%89%84%E3%81%AF%E7%86%B1%E3%81%84%E5%86%85%E3%81%AB%E6%89%93%E3%81%A6",
+   "fits": "attack",
+   "source_checked": "鉄は熱い内に打て"
+  },
+  {
+   "drawer": "締め",
+   "word": "果報は寝て待て",
+   "meaning": "良い知らせは焦らず待つ",
+   "usage": "果報は寝て待て、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%9E%9C%E5%A0%B1%E3%81%AF%E5%AF%9D%E3%81%A6%E5%BE%85%E3%81%A6",
+   "fits": "both",
+   "source_checked": "果報は寝て待て"
+  },
+  {
+   "drawer": "締め",
+   "word": "待てば海路の日和あり",
+   "meaning": "待てば良い時が来る",
+   "usage": "待てば海路の日和あり、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%BE%85%E3%81%A6%E3%81%B0%E6%B5%B7%E8%B7%AF%E3%81%AE%E6%97%A5%E5%92%8C%E3%81%82%E3%82%8A",
+   "fits": "defend",
+   "source_checked": "待てば海路の日和あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "君子危うきに近寄らず",
+   "meaning": "賢い人は危険に近づかない",
+   "usage": "君子危うきに近寄らず、と申します。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%90%9B%E5%AD%90%E5%8D%B1%E3%81%86%E3%81%8D%E3%81%AB%E8%BF%91%E5%AF%84%E3%82%89%E3%81%9A",
+   "fits": "defend",
+   "source_checked": "君子危うきに近寄らず"
+  },
+  {
+   "drawer": "締め",
+   "word": "触らぬ神に祟りなし",
+   "meaning": "関わらなければ災いも無い",
+   "usage": "触らぬ神に祟りなし、と申します。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%A7%A6%E3%82%89%E3%81%AC%E7%A5%9E%E3%81%AB%E7%A5%9F%E3%82%8A%E3%81%AA%E3%81%97",
+   "fits": "defend",
+   "source_checked": "触らぬ神に祟りなし"
+  },
+  {
+   "drawer": "締め",
+   "word": "立つ鳥跡を濁さず",
+   "meaning": "去る時はきれいに",
+   "usage": "立つ鳥跡を濁さず、と申します。",
+   "source": "https://eleschool-compass.com/contents/kotoba/kotowaza/tatsutoriatoonigosazu.php",
+   "fits": "defend",
+   "source_checked": "立つ鳥跡を濁さず"
+  },
+  {
+   "drawer": "締め",
+   "word": "過ぎたるは猶及ばざるが如し",
+   "meaning": "やり過ぎは足りないのと同じ",
+   "usage": "過ぎたるは猶及ばざるが如し、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%81%8E%E3%81%8E%E3%81%9F%E3%82%8B%E3%81%AF%E7%8C%B6%E5%8F%8A%E3%81%B0%E3%81%96%E3%82%8B%E3%81%8C%E5%A6%82%E3%81%97",
+   "fits": "defend",
+   "source_checked": "過ぎたるは猶及ばざるが如し"
+  },
+  {
+   "drawer": "締め",
+   "word": "急いては事を仕損じる",
+   "meaning": "焦るとしくじる",
+   "usage": "急いては事を仕損じる、と申します。",
+   "source": "https://eleschool-compass.com/contents/kotoba/kotowaza/seitehakotooshisonjiru.php",
+   "fits": "defend",
+   "source_checked": "急いては事を仕損じる"
+  },
+  {
+   "drawer": "締め",
+   "word": "残り物には福がある",
+   "meaning": "最後に残った物に良い物がある",
+   "usage": "残り物には福がある、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%AE%8B%E3%82%8A%E7%89%A9%E3%81%AB%E3%81%AF%E7%A6%8F%E3%81%8C%E3%81%82%E3%82%8B",
+   "fits": "both",
+   "source_checked": "残り物には福がある"
+  },
+  {
+   "drawer": "締め",
+   "word": "思い立ったが吉日",
+   "meaning": "やろうと思った日が良い日",
+   "usage": "思い立ったが吉日、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%80%9D%E3%81%84%E7%AB%8B%E3%81%A3%E3%81%9F%E3%81%8C%E5%90%89%E6%97%A5",
+   "fits": "attack",
+   "source_checked": "思い立ったが吉日"
+  },
+  {
+   "drawer": "締め",
+   "word": "千里の道も一歩から",
+   "meaning": "大きな事も一歩ずつ",
+   "usage": "千里の道も一歩から、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%8D%83%E9%87%8C%E3%81%AE%E9%81%93%E3%82%82%E4%B8%80%E6%AD%A9%E3%81%8B%E3%82%89",
+   "fits": "both",
+   "source_checked": "千里の道も一歩から"
+  },
+  {
+   "drawer": "締め",
+   "word": "塵も積もれば山となる",
+   "meaning": "小さな積み重ねが大きくなる",
+   "usage": "塵も積もれば山となる、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E3%81%A1%E3%82%8A%E3%82%82%E7%A9%8D%E3%82%82%E3%82%8C%E3%81%B0%E5%B1%B1%E3%81%A8%E3%81%AA%E3%82%8B",
+   "fits": "both",
+   "source_checked": "ちりも積もれば山となる"
+  },
+  {
+   "drawer": "締め",
+   "word": "能ある鷹は爪を隠す",
+   "meaning": "力のある者は見せびらかさない",
+   "usage": "能ある鷹は爪を隠す、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%83%BD%E3%81%82%E3%82%8B%E9%B7%B9%E3%81%AF%E7%88%AA%E3%82%92%E9%9A%A0%E3%81%99",
+   "fits": "both",
+   "source_checked": "能ある鷹は爪を隠す"
+  },
+  {
+   "drawer": "締め",
+   "word": "油断大敵",
+   "meaning": "気のゆるみが一番の敵",
+   "usage": "油断大敵、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%B2%B9%E6%96%AD%E5%A4%A7%E6%95%B5",
+   "fits": "both",
+   "source_checked": "油断大敵"
+  },
+  {
+   "drawer": "締め",
+   "word": "人事を尽くして天命を待つ",
+   "meaning": "やるだけやって後は天に任せる",
+   "usage": "人事を尽くして天命を待つ、と申します。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%BA%BA%E4%BA%8B%E3%82%92%E5%B0%BD%E3%81%8F%E3%81%97%E3%81%A6%E5%A4%A9%E5%91%BD%E3%82%92%E5%BE%85%E3%81%A4",
+   "fits": "both",
+   "source_checked": "人事を尽くして天命を待つ"
+  },
+  {
+   "drawer": "締め",
+   "word": "一寸先は闇",
+   "meaning": "先の事は分からない",
+   "usage": "一寸先は闇、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B8%80%E5%AF%B8%E5%85%88%E3%81%AF%E9%97%87",
+   "fits": "defend",
+   "source_checked": "一寸先は闇"
+  },
+  {
+   "drawer": "締め",
+   "word": "早起きは三文の徳",
+   "meaning": "早く動けば得がある",
+   "usage": "早起きは三文の徳、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%97%A9%E8%B5%B7%E3%81%8D%E3%81%AF%E4%B8%89%E6%96%87%E3%81%AE%E5%BE%B3",
+   "fits": "attack",
+   "source_checked": "早起きは三文の徳"
+  },
+  {
+   "drawer": "締め",
+   "word": "時は金なり",
+   "meaning": "時間は貴い",
+   "usage": "時は金なり、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%99%82%E3%81%AF%E9%87%91%E3%81%AA%E3%82%8A",
+   "fits": "attack",
+   "source_checked": "時は金なり"
+  },
+  {
+   "drawer": "締め",
+   "word": "捕らぬ狸の皮算用",
+   "meaning": "手に入る前から当てにする",
+   "usage": "捕らぬ狸の皮算用、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%8D%95%E3%82%89%E3%81%AC%E7%8B%B8%E3%81%AE%E7%9A%AE%E7%AE%97%E7%94%A8",
+   "fits": "defend",
+   "source_checked": "捕らぬ狸の皮算用"
+  },
+  {
+   "drawer": "締め",
+   "word": "二兎を追う者は一兎をも得ず",
+   "meaning": "欲張ると両方逃す",
+   "usage": "二兎を追う者は一兎をも得ず、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%BA%8C%E5%85%8E%E3%82%92%E8%BF%BD%E3%81%86%E8%80%85%E3%81%AF%E4%B8%80%E5%85%8E%E3%82%92%E3%82%82%E5%BE%97%E3%81%9A",
+   "fits": "both",
+   "source_checked": "二兎を追う者は一兎をも得ず"
+  },
+  {
+   "drawer": "締め",
+   "word": "後悔先に立たず",
+   "meaning": "済んでから悔やんでも遅い",
+   "usage": "後悔先に立たず、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%BE%8C%E6%82%94%E5%85%88%E3%81%AB%E7%AB%8B%E3%81%9F%E3%81%9A",
+   "fits": "defend",
+   "source_checked": "後悔先に立たず"
+  },
+  {
+   "drawer": "締め",
+   "word": "負けるが勝ち",
+   "meaning": "譲った方が結局は得",
+   "usage": "負けるが勝ち、と申します。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%B2%A0%E3%81%91%E3%82%8B%E3%81%8C%E5%8B%9D%E3%81%A1",
+   "fits": "defend",
+   "source_checked": "負けるが勝ち"
+  },
+  {
+   "drawer": "締め",
+   "word": "一期一会",
+   "meaning": "一度きりの機会を大事に",
+   "usage": "一期一会、と申します。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%B8%80%E6%9C%9F%E4%B8%80%E4%BC%9A",
+   "fits": "attack",
+   "source_checked": "一期一会"
+  },
+  {
+   "drawer": "締め",
+   "word": "銀器磨きの方が気楽でございます",
+   "meaning": "ぼやき：勝負より裏方の方が楽",
+   "usage": "やれやれ、銀器磨きの方が気楽でございます。",
+   "source": "作った言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "紅茶が冷めてしまいます",
+   "meaning": "ぼやき：長引くと茶が冷める",
+   "usage": "長引きますと、紅茶が冷めてしまいます。",
+   "source": "作った言葉",
+   "fits": "both"
+  }
+ ]
+}
