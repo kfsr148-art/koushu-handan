@@ -1,0 +1,2926 @@
+[
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "九種九牌でございます。テーブルを整え直すつもりで、流すのがようございます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "お客様、九種九牌でございます。国士は9種だと約2%。流すのが基本でございます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "九種九牌だ。陣を敷き直すつもりで、流すのが基本だ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "九種九牌だ。国士は9種だと約2%。兵を無駄にするな、流せ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "九種九牌なのだ。迷わず流すのが基本なのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "九種九牌なのだ。国士は9種だと約2%だから、ボクなら流すのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "九種九牌ですわ。ここは潔く、お流しあそばせ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "九種九牌ですわ。国士は9種だと約2%ですから、流すのが基本ですの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "九種九牌ですの。未練は残さず、流しなさいな。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "九種九牌ですの。国士は9種だと約2%。流すのが基本よ、モナミ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "九種九牌だにゃ。ご主人、流すのが基本だにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "九種九牌だにゃ。国士は9種だと約2%だから、流してやり直すにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "九種九牌です。基本どおり、流しなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "九種九牌です。国士は9種だと約2%しかありません。流すのが基本です。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "遠い上に、打点も安うございます。骨を折る値打ちはございません。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "遠く、打点も安い手でございます。「降りる勇気」と申します。お見送りがようございます。",
+  "wordsUsed": [
+   "w085 降りる勇気"
+  ]
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "遠い上に、打点も安いぞ。兵を割く値打ちの無い戦だ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "遠くて安い手だ。「降りる勇気」と言う。退くのも兵法のうちだ。",
+  "wordsUsed": [
+   "w085 降りる勇気"
+  ]
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "遠い上に、打点も安いのだ。がんばっても、ごほうびが小さいのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "遠くて安い手なのだ。「降りる勇気」と言うのだ。ボクなら無理はしないのだ。",
+  "wordsUsed": [
+   "w085 降りる勇気"
+  ]
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "遠い上に、打点も安いですわ。無理をするお値打ちはありませんの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "遠くて安い手ですわ。「降りる勇気」と申しますわ。欲張るのは、はしたないですわ。",
+  "wordsUsed": [
+   "w085 降りる勇気"
+  ]
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "遠い上に、打点も安いんですの。骨折り損になりますわよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "遠くて安い手ですの。「降りる勇気」と申しますの。引き際を見せなさいな。",
+  "wordsUsed": [
+   "w085 降りる勇気"
+  ]
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "遠い上に、打点も安いにゃ。苦労しても、おやつが小さいにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "遠くて安い手だにゃ。「降りる勇気」と言うにゃ。一姫も爪をしまうにゃ。",
+  "wordsUsed": [
+   "w085 降りる勇気"
+  ]
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "遠い上に、打点も安いです。苦労に見合う手ではありません。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "parts": "advd-w-cheap",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "遠くて安い手です。「降りる勇気」と言います。覚えておきなさい。",
+  "wordsUsed": [
+   "w085 降りる勇気"
+  ]
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "上がりまで、まだ仕込みも済まぬほど遠うございます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "「三向聴は見切り所」と申します。上がりまで遠い手は、早めに見切るのがようございます。",
+  "wordsUsed": [
+   "w069 三向聴は見切り所"
+  ]
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "この手は、上がりまで山ひとつ越えるほど遠いぞ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "「三向聴は見切り所」と言う。遠い手は早めに見切り、陣を固めるといい。",
+  "wordsUsed": [
+   "w069 三向聴は見切り所"
+  ]
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "この手は、まだ畑にいる枝豆なのだ。上がりまで遠いのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "上がりは遠いのだ。「三向聴は見切り所」と言うのだ。早めに見切るのだ。",
+  "wordsUsed": [
+   "w069 三向聴は見切り所"
+  ]
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "この手は、上がりまでの道のりが遠すぎますわ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "上がりは遠いですわ。「三向聴は見切り所」と申しますわ。早めにお見切りあそばせ。",
+  "wordsUsed": [
+   "w069 三向聴は見切り所"
+  ]
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "この手は上がりまで遠くて、待ちくたびれてしまいますわよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "「三向聴は見切り所」と申しますの。遠い手は、早めに見切りなさいな、モナミ。",
+  "wordsUsed": [
+   "w069 三向聴は見切り所"
+  ]
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "この手は、屋根をいくつも越えるくらい、上がりまで遠いにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "上がりは遠いにゃ。「三向聴は見切り所」と言うにゃ。ご主人、早めに見切るにゃ。",
+  "wordsUsed": [
+   "w069 三向聴は見切り所"
+  ]
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "この手は、上がりまでまだ何歩もあって、遠いです。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "condition": "向聴3以上（役かドラはある）",
+  "parts": "advd-w-far",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "上がりは遠いです。「三向聴は見切り所」と言います。早めに見切りなさい。",
+  "wordsUsed": [
+   "w069 三向聴は見切り所"
+  ]
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "銀器のそろわぬ食卓のように、形が悪く、まとまりません。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "形が悪うございます。「愚形を嫌え」と申します。伸びにくい手でございます。",
+  "wordsUsed": [
+   "w007 愚形を嫌え"
+  ]
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "鶴翼も魚鱗も組めぬほど、形が悪くてまとまらないぞ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "形が悪い。「愚形を嫌え」と言う。乱れた陣は動かさぬ。",
+  "wordsUsed": [
+   "w007 愚形を嫌え"
+  ]
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "粒のそろわない枝豆みたいに、形が悪くてまとまらないのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "形が悪いのだ。「愚形を嫌え」と言うのだ。この手は伸びにくいのだ。",
+  "wordsUsed": [
+   "w007 愚形を嫌え"
+  ]
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "形が悪くて、お行儀よくまとまりませんわ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "形が悪いですわ。「愚形を嫌え」と申しますわ。伸びにくい手ですの。",
+  "wordsUsed": [
+   "w007 愚形を嫌え"
+  ]
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "形がちぐはぐで、まとまりませんのよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "形が悪いんですの。「愚形を嫌え」と申しますの。伸びにくい手なのよ。",
+  "wordsUsed": [
+   "w007 愚形を嫌え"
+  ]
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "毛糸玉みたいにこんがらがって、形が悪いにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "形が悪いにゃ。「愚形を嫌え」と言うにゃ。この手は伸びにくいにゃ。",
+  "wordsUsed": [
+   "w007 愚形を嫌え"
+  ]
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "形が悪くて、つながりの弱い所ばかりです。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "parts": "advd-w-shape",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "形が悪いです。「愚形を嫌え」と言います。伸びにくい手だと覚えなさい。",
+  "wordsUsed": [
+   "w007 愚形を嫌え"
+  ]
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "字牌と端の牌が多く、守りの備えは万全でございます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "「ベタオリの準備」と申します。字牌と端の牌が、たっぷりございます。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "字牌と端の牌という城壁が厚く、守れるぞ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "「ベタオリの準備」と言う。字牌と端は城壁だ、崩すな。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "字牌と端の牌が多くて、さやの厚い枝豆みたいに守れるのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "「ベタオリの準備」と言うのだ。字牌と端の牌が多くて、守れるのだ。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "字牌と端の牌が多くて、安心して守れますわ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "「ベタオリの準備」と申しますわ。字牌と端の牌が多くて、心強いですわ。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "字牌と端の牌が多くて、慌てずに守れますのよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "「ベタオリの準備」と申しますの。字牌と端が多くて、頼もしいわね。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "字牌と端の牌が多くて、招き猫みたいにどっしり守れるにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "「ベタオリの準備」と言うにゃ。字牌と端がいっぱいで、守れるにゃ。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "字牌と端の牌が多いので、落ち着いて守れます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "parts": "advd-w-honor",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "「ベタオリの準備」と言います。字牌と端の牌が多いので、守れます。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "安全牌が少なく、備えが手薄でございます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "「現物はまだ無い」と申します。安全牌が少のうございますので、ご用心なさいませ。",
+  "wordsUsed": [
+   "w082 現物はまだ無い"
+  ]
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "城壁にする安全牌が、少ないぞ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "「現物はまだ無い」と言う。安全牌が少ない。守りの備えを急げ。",
+  "wordsUsed": [
+   "w082 現物はまだ無い"
+  ]
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "安全牌が少なくて、さやの無い豆みたいに心細いのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "「現物はまだ無い」と言うのだ。安全牌が少ないから、気をつけるのだ。",
+  "wordsUsed": [
+   "w082 現物はまだ無い"
+  ]
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "安全牌が少なくて、心もとないですわ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "「現物はまだ無い」と申しますわ。安全牌が少ないですから、ご用心あそばせ。",
+  "wordsUsed": [
+   "w082 現物はまだ無い"
+  ]
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "安全牌が少なくて、傘を持たずに出かけるようなものよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "「現物はまだ無い」と申しますの。安全牌が少ないのよ、用心なさいな。",
+  "wordsUsed": [
+   "w082 現物はまだ無い"
+  ]
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "安全牌が少なくて、隠れる箱が足りないにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "「現物はまだ無い」と言うにゃ。安全牌が少ないから、気をつけるにゃ、ご主人。",
+  "wordsUsed": [
+   "w082 現物はまだ無い"
+  ]
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "安全牌が少なく、守る道具が足りていません。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "condition": "字牌＋端牌が1枚以下",
+  "parts": "advd-w-few",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "「現物はまだ無い」と言います。安全牌が少ないので、注意しなさい。",
+  "wordsUsed": [
+   "w082 現物はまだ無い"
+  ]
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "対子が多く、二枚ひと組で守りに回せます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "対子が多うございます。二枚ずつの牌は、守りに回すのがようございます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "対子が多い。二枚ひと組の盾として、守りに回せる。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "対子が多い。二段構えの守りが敷ける手だ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "対子が多くて、ふたつぶ入りのさやみたいに守りに回せるのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "対子が多いのだ。同じ牌が二枚ずつあるから、守りに回せるのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "おそろいの対子が多くて、守りに回せますわ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "対子が多いですわ。二枚ずつある牌は、守りに回せますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "対子がたくさんありますの。ペアの牌は、守りに回せますのよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "対子が多いんですの。二枚ずつあれば、守りに回せますわよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "対子が多いにゃ。ふたごの牌は、守りに回せるにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "対子が多いにゃ。二枚ずつあるから、守りに回せるにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "対子が多く、二枚ずつある牌を守りに回せます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "parts": "advd-w-pair",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "対子が多いです。二枚ずつ持っている牌は、守りに回しなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "まず{cut}からお下げするのがようございます。{keep}はお手元に残します。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と申します。まず{cut}からでございます。{keep}は残しておきます。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ]
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "まず{cut}から切るといい。{keep}は城壁だ、残しておけ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と言う。{cut}を先に下げよ。{keep}は崩すな。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ]
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "まず{cut}から切るといいのだ。{keep}は大事に残しておくのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と言うのだ。まず{cut}なのだ。{keep}は残すのだ。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ]
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "まず{cut}からお切りあそばせ。{keep}は手元に残しますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と申しますわ。まず{cut}ですわ。{keep}は残しておきますの。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ]
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "まず{cut}からお切りなさいな。{keep}は残しておきますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と申しますの。まず{cut}よ。{keep}は手放さないことね。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ]
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "まず{cut}から切るといいにゃ。{keep}は、しっぽの下に隠しておくにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と言うにゃ。まず{cut}にゃ。{keep}は残しておくにゃ。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ]
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "まず{cut}から切りなさい。{keep}は残しておきなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と言います。まず{cut}です。{keep}は残しておきなさい。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ]
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "対子が3組以上ございます。同じ牌を2回続けて切れますので、降りる時の盾になります。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れます。降りる折には、二枚重ねの盾でございます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "対子が3組以上ある。同じ牌を2回続けて切れるゆえ、降りる時の盾になるぞ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "対子は二枚の盾だ。同じ牌を2回続けて切れる。退く時に物を言うぞ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "対子が3組以上あるのだ。同じ牌を2回続けて切れるから、降りる時の盾になるのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れるのだ。ふたつぶ入りのさやみたいに、2回守れるのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "対子が3組以上ありますわ。同じ牌を2回続けて切れますから、降りる時の盾になりますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れますの。降りる時に、二度も守ってくれますわ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "対子が3組以上あるんですの。同じ牌を2回続けて切れるから、降りる時の盾になりますのよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れますの。降りる時の盾を、二枚お持ちなのよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "対子が3組以上あるにゃ。同じ牌を2回続けて切れるから、降りる時の盾になるにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れるにゃ。降りる時に、右手と左手で2回守れるにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "対子が3組以上あります。同じ牌を2回続けて切れるので、降りる時の盾になります。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れます。降りる時の盾になると覚えなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "対子が3組以上ございます。同じ牌を2回続けて切れますので、安全牌の代わりになります。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れます。足りぬ安全牌の、代役が務まります。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "対子が3組以上ある。同じ牌を2回続けて切れるゆえ、安全牌の代わりになるぞ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れる。安全牌の足りぬ陣では、これが代わりの盾だ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "対子が3組以上あるのだ。同じ牌を2回続けて切れるから、安全牌の代わりになるのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れるのだ。安全牌が足りない分を、うめてくれるのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "対子が3組以上ありますわ。同じ牌を2回続けて切れますから、安全牌の代わりになりますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れますの。足りない安全牌の、代わりになりますわ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "対子が3組以上あるんですの。同じ牌を2回続けて切れるから、安全牌の代わりになりますのよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れますの。安全牌の代わりに、取っておきなさいな。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "対子が3組以上あるにゃ。同じ牌を2回続けて切れるから、安全牌の代わりになるにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れるにゃ。安全牌が足りない分を、うめてくれるにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "対子が3組以上あります。同じ牌を2回続けて切れるので、安全牌の代わりになります。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れます。安全牌の代わりとして、取っておきなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "二兎は追いません。対子は、安全牌に回します。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "定石では、二兎の対子は安全牌に回します。欲を張らぬのが、執事の心得でございます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "二兎は追わぬ。対子は、安全牌に回すぞ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "定石では、二兎の対子は安全牌に回す。動かざること山のごとし、だ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "二兎は追わないのだ。対子は、安全牌に回すのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "定石では、二兎の対子は安全牌に回すのだ。よくばらないのが、ボクの流儀なのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "二兎は追いませんわ。対子は、安全牌に回しますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "定石では、二兎の対子は安全牌に回しますの。欲張らないのが、たしなみですわ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "二兎は追わないことね。対子は、安全牌に回しますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "定石では、二兎の対子は安全牌に回しますの。欲は控えめが素敵よ、モナミ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "二兎は追わないにゃ。対子は、安全牌に回すにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "定石では、二兎の対子は安全牌に回すにゃ。よくばらない猫が、長生きするにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "二兎は追いません。対子は、安全牌に回しなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "parts": "advd-s-nito",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "定石では、二兎の対子は安全牌に回します。欲張らないことです。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "{keep}は対子ですので、最後まで抱えておきます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "{keep}は対子でございます。大切な銀器と同じく、最後までお手元に置きます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "{keep}は対子だ。本陣の守りとして、最後まで抱えておけ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "{keep}の対子は、最後の砦だ。終いまで手放すな。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "{keep}は対子だから、最後まで抱えておくのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "{keep}は対子なのだ。とっておきのずんだ餅みたいに、最後まで残すのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "{keep}は対子ですから、最後まで抱えておきますわ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "{keep}は対子ですの。最後まで、大切にお持ちあそばせ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "{keep}は対子ですもの、最後まで抱えておきますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "{keep}は対子ですの。最後まで手放さずにいなさいな。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "{keep}は対子だから、最後まで抱えておくにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "{keep}は対子だにゃ。お気に入りみたいに、最後まで抱っこしておくにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "{keep}は対子ですから、最後まで抱えておきなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "parts": "{keep}＋advd-s-jihai",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "{keep}は対子です。最後まで手元に置いておきなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "ドラが浮いております。定石では、持たずに切ります。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "「ドラ浮き」と申します。惜しゅうございますが、抱えずにお下げいたします。",
+  "wordsUsed": [
+   "w058 ドラ浮き"
+  ]
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "ドラが浮いているぞ。定石では、持たずに切る。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "「ドラ浮き」と言う。孤立した兵は抱えるな、持たずに切れ。",
+  "wordsUsed": [
+   "w058 ドラ浮き"
+  ]
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "ドラが浮いているのだ。定石では、持たずに切るのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "「ドラ浮き」と言うのだ。もったいなくても、持たずに切るのだ。",
+  "wordsUsed": [
+   "w058 ドラ浮き"
+  ]
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "ドラが浮いていますわ。定石では、持たずに切りますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "「ドラ浮き」と申しますわ。惜しくても、持たずにお切りあそばせ。",
+  "wordsUsed": [
+   "w058 ドラ浮き"
+  ]
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "ドラが浮いていますの。定石では、持たずに切りますのよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "「ドラ浮き」と申しますの。未練は禁物よ、持たずにお切りなさいな。",
+  "wordsUsed": [
+   "w058 ドラ浮き"
+  ]
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "ドラが浮いてるにゃ。定石では、持たずに切るにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "「ドラ浮き」と言うにゃ。きらきらしてても、持たずに切るにゃ。",
+  "wordsUsed": [
+   "w058 ドラ浮き"
+  ]
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "ドラが浮いています。定石では、持たずに切りなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "parts": "advd-s-ukai",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "「ドラ浮き」と言います。惜しくても、持たずに切りなさい。",
+  "wordsUsed": [
+   "w058 ドラ浮き"
+  ]
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "ドラの近くの牌は、6巡目まではお下げして、過ぎたら抱えます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "「ドラそば」と申します。6巡目まではお下げして、過ぎましたら抱えます。",
+  "wordsUsed": [
+   "w059 ドラそば"
+  ]
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "ドラの近くの牌は、6巡目までは切って、過ぎたら抱えよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "「ドラそば」と言う。6巡目までは切れ。過ぎたら陣の内に抱えよ。",
+  "wordsUsed": [
+   "w059 ドラそば"
+  ]
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "ドラの近くの牌は、6巡目までは切って、過ぎたら抱えるのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "「ドラそば」と言うのだ。6巡目までは切るのだ。過ぎたら抱えるのだ。",
+  "wordsUsed": [
+   "w059 ドラそば"
+  ]
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "ドラの近くの牌は、6巡目まではお切りあそばせ。過ぎたら抱えますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "「ドラそば」と申しますわ。6巡目までは切って、過ぎたら抱えますわ。",
+  "wordsUsed": [
+   "w059 ドラそば"
+  ]
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "ドラの近くの牌は、6巡目までは切って、過ぎたら抱えますのよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "「ドラそば」と申しますの。6巡目までは切りなさいな。過ぎたら抱えるのよ。",
+  "wordsUsed": [
+   "w059 ドラそば"
+  ]
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "ドラの近くの牌は、6巡目までは切って、過ぎたら抱っこするにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "「ドラそば」と言うにゃ。6巡目までは切るにゃ。過ぎたら抱えるにゃ。",
+  "wordsUsed": [
+   "w059 ドラそば"
+  ]
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "ドラの近くの牌は、6巡目までは切って、過ぎたら抱えなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "parts": "advd-s-sobat",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "「ドラそば」と言います。6巡目までは切りなさい。過ぎたら抱えなさい。",
+  "wordsUsed": [
+   "w059 ドラそば"
+  ]
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "字牌は、降りる時に切るために、最後までお手元に置きます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "「安全牌を温存」と申します。字牌は、降りる時のために最後まで取り置きます。",
+  "wordsUsed": [
+   "w081 安全牌を温存"
+  ]
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "字牌は、降りる時に切るために、最後まで抱えておけ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "「安全牌を温存」と言う。字牌は退き口の備えだ、最後まで抱えよ。",
+  "wordsUsed": [
+   "w081 安全牌を温存"
+  ]
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "字牌は、降りる時に切るために、最後までとっておくのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "「安全牌を温存」と言うのだ。字牌は降りる時用に、最後まで残すのだ。",
+  "wordsUsed": [
+   "w081 安全牌を温存"
+  ]
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "字牌は、降りる時に切るために、最後までお持ちあそばせ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "「安全牌を温存」と申しますわ。字牌は降りる時のために、最後まで抱えますの。",
+  "wordsUsed": [
+   "w081 安全牌を温存"
+  ]
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "字牌は、降りる時に切るために、最後まで取っておきなさいな。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "「安全牌を温存」と申しますの。字牌は降りる時まで、手放さないことね。",
+  "wordsUsed": [
+   "w081 安全牌を温存"
+  ]
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "字牌は、降りる時に切るために、最後までしまっておくにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "「安全牌を温存」と言うにゃ。字牌は降りる時のお守りだから、最後まで持つにゃ。",
+  "wordsUsed": [
+   "w081 安全牌を温存"
+  ]
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "字牌は、降りる時に切るために、最後まで抱えなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "parts": "advd-s-jihaio",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "「安全牌を温存」と言います。字牌は降りる時のために、最後まで取っておきなさい。",
+  "wordsUsed": [
+   "w081 安全牌を温存"
+  ]
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "6巡目までに、字牌と端と対子を、合わせて7枚ご用意いたします。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "「ベタオリの準備」と申します。6巡目までに、字牌と端と対子を7枚にいたします。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "退き口の備えだ。6巡目までに、字牌と端と対子を合わせて7枚にするぞ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "「ベタオリの準備」と言う。6巡目までに、字牌と端と対子を7枚そろえよ。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "6巡目までに、字牌と端と対子を、合わせて7枚ためておくのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "「ベタオリの準備」と言うのだ。6巡目までに、字牌と端と対子を7枚にするのだ。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "6巡目までに、字牌と端と対子を、合わせて7枚おそろえあそばせ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "「ベタオリの準備」と申しますわ。6巡目までに、字牌と端と対子を7枚にしますの。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "6巡目までに、字牌と端と対子を、合わせて7枚そろえなさいな。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "「ベタオリの準備」と申しますの。6巡目までに、字牌と端と対子を7枚にするのよ。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "6巡目までに、字牌と端と対子を、合わせて7枚ためこむにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "「ベタオリの準備」と言うにゃ。6巡目までに、字牌と端と対子を7枚にするにゃ。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "6巡目までに、字牌と端と対子を、合わせて7枚にしなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "parts": "advd-sen",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "「ベタオリの準備」と言います。6巡目までに、字牌と端と対子を7枚そろえなさい。",
+  "wordsUsed": [
+   "w080 ベタオリの準備"
+  ]
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "リーチが来たら、その人が捨てた牌から切ります。なければ{keep}、その次はスジでございます。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "「手を見ずに場を見よ」と申します。リーチには、捨て牌、{keep}、スジの順に切ります。",
+  "wordsUsed": [
+   "w002 手を見ずに場を見よ"
+  ]
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "リーチが来たら、その者の捨て牌から切るぞ。なければ{keep}、その次はスジだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "彼を知り己を知る、だ。リーチには、捨て牌、{keep}、スジの順に切る。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "リーチが来たら、その人が捨てた牌から切るのだ。なければ{keep}、その次はスジなのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "「手を見ずに場を見よ」と言うのだ。リーチには、捨て牌、{keep}、スジの順なのだ。",
+  "wordsUsed": [
+   "w002 手を見ずに場を見よ"
+  ]
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "リーチが来たら、その方が捨てた牌から切りますの。なければ{keep}、その次はスジですわ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "「手を見ずに場を見よ」と申しますわ。リーチには、捨て牌、{keep}、スジの順ですの。",
+  "wordsUsed": [
+   "w002 手を見ずに場を見よ"
+  ]
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "リーチが来たら、その人が捨てた牌からお切りなさいな。なければ{keep}、その次はスジですの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "「手を見ずに場を見よ」と申しますの。リーチには、捨て牌、{keep}、スジの順よ。",
+  "wordsUsed": [
+   "w002 手を見ずに場を見よ"
+  ]
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "リーチが来たら、その人が捨てた牌から切るにゃ。なければ{keep}、その次はスジだにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "「手を見ずに場を見よ」と言うにゃ。リーチには、捨て牌、{keep}、スジの順だにゃ。",
+  "wordsUsed": [
+   "w002 手を見ずに場を見よ"
+  ]
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "リーチが来たら、その人が捨てた牌から切りなさい。なければ{keep}、その次はスジです。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-keep",
+  "sceneJa": "リーチを受けた時（残す牌あり）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）がある手",
+  "parts": "advd-riichi＋advd-r2a＋{keep}＋advd-r2b",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "「手を見ずに場を見よ」と言います。リーチには、捨て牌、{keep}、スジの順に切りなさい。",
+  "wordsUsed": [
+   "w002 手を見ずに場を見よ"
+  ]
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 1,
+  "text": "リーチが来たら、その人が捨てた牌から切ります。なければ、スジの牌を切ります。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "執事",
+  "tone": "butler",
+  "variant": 2,
+  "text": "リーチには、まず場をご覧なさいませ。捨て牌か、スジを切ります。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 1,
+  "text": "リーチが来たら、その者の捨て牌から切るぞ。なければ、スジの牌を切る。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "軍師",
+  "tone": "strategist",
+  "variant": 2,
+  "text": "リーチには、まず敵の捨て牌を見よ。捨て牌か、スジを切る。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 1,
+  "text": "リーチが来たら、その人が捨てた牌から切るのだ。なければ、スジの牌を切るのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "ずんだ",
+  "tone": "blunt",
+  "variant": 2,
+  "text": "リーチには、まず相手の捨て牌を見るのだ。捨て牌かスジを切るのだ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 1,
+  "text": "リーチが来たら、その方が捨てた牌から切りますの。なければ、スジの牌を切りますわ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "お嬢様",
+  "tone": "lady",
+  "variant": 2,
+  "text": "リーチには、まずお相手の捨て牌をご覧あそばせ。捨て牌かスジを切りますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 1,
+  "text": "リーチが来たら、その人が捨てた牌からお切りなさいな。なければ、スジの牌を切りますの。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "マダム",
+  "tone": "french",
+  "variant": 2,
+  "text": "リーチには、まず相手の捨て牌をご覧なさいな。捨て牌かスジを切るのよ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 1,
+  "text": "リーチが来たら、その人が捨てた牌から切るにゃ。なければ、スジの牌を切るにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "一姫",
+  "tone": "ichihime",
+  "variant": 2,
+  "text": "リーチには、まず相手の捨て牌をじーっと見るにゃ。捨て牌かスジを切るにゃ。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 1,
+  "text": "リーチが来たら、その人が捨てた牌から切りなさい。なければ、スジの牌を切りなさい。",
+  "wordsUsed": []
+ },
+ {
+  "scene": "riichi-nokeep",
+  "sceneJa": "リーチを受けた時（残す牌なし）",
+  "condition": "守りの本文の最後の二行。残す牌（字牌か数牌の対子）が無い手",
+  "parts": "advd-riichi＋advd-r2c",
+  "persona": "先生",
+  "tone": "sensei",
+  "variant": 2,
+  "text": "リーチには、まず相手の捨て牌を見なさい。捨て牌かスジを切りなさい。",
+  "wordsUsed": []
+ }
+]

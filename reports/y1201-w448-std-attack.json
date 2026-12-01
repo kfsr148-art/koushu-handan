@@ -1,0 +1,4009 @@
+[
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "「端牌が多い手」と申しまして、国士の芽でございます。十三種のうち、いま{n}種そろっております。真ん中の牌から切って、端の牌と字牌をお残しなさいませ。",
+  "wordsUsed": [
+   "w050 端牌が多い手"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 27
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "国士の芽、十三種のうち{n}種がそろっております。銀器を一つずつ磨くように、端の牌と字牌を残して参ります。切るのは真ん中の牌からでございます。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 3,
+  "longestSentence": 28
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "「端牌が多い手」と言って、国士の芽だ。十三種のうち、いま{n}種そろっているぞ。真ん中の牌から切り、端の牌と字牌を残すといい。",
+  "wordsUsed": [
+   "w050 端牌が多い手"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 23
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "国士の芽だ、十三種のうち{n}種まで陣がそろった。真ん中の牌は捨て、端の牌と字牌で固めるのが上策だ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "陣",
+   "上策"
+  ],
+  "sentences": 2,
+  "longestSentence": 25
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "「端牌が多い手」と言って、国士の芽なのだ。十三種のうち、いま{n}種そろっているのだ。真ん中の牌から切って、端の牌と字牌を残すのだ。",
+  "wordsUsed": [
+   "w050 端牌が多い手"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 23
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "国士の芽なのだ、十三種のうち{n}種あるのだ。えだまめを一粒ずつそろえるみたいに、端の牌と字牌を残すのだ。真ん中の牌から切るのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "えだまめ"
+  ],
+  "sentences": 3,
+  "longestSentence": 30
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "「端牌が多い手」と申しまして、国士の芽ですの。十三種のうち、いま{n}種そろっていますわ。真ん中の牌から切って、端の牌と字牌を残しましょう。",
+  "wordsUsed": [
+   "w050 端牌が多い手"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 25
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、国士の芽ですわ。十三種のうち、もう{n}種そろっていますの。真ん中の牌からお切りあそばせ、端の牌と字牌は残しますわ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "あら",
+   "お〜あそばせ"
+  ],
+  "sentences": 3,
+  "longestSentence": 28
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "「端牌が多い手」と申しましてね、国士の芽ですわ。十三種のうち、いま{n}種そろっていますの。真ん中の牌から切って、端の牌と字牌をお残しなさいな。",
+  "wordsUsed": [
+   "w050 端牌が多い手"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 26
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "モナミ、国士の芽ですの。十三種のうち{n}種、もうそろっていますのよ。真ん中の牌から切りなさいな、端の牌と字牌は手放さないの。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "モナミ"
+  ],
+  "sentences": 3,
+  "longestSentence": 28
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "「端牌が多い手」と言って、国士の芽だにゃ！ 十三種のうち、いま{n}種そろっているにゃ。真ん中の牌から切って、端の牌と字牌を残すにゃ。",
+  "wordsUsed": [
+   "w050 端牌が多い手"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 23
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "ご主人、国士の芽だにゃ！ 十三種のうち{n}種、招き猫みたいにずらっと並んだにゃ。真ん中の牌から切って、端の牌と字牌は残すにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ご主人",
+   "招き猫"
+  ],
+  "sentences": 3,
+  "longestSentence": 27
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "「端牌が多い手」と言って、国士の芽です。十三種のうち、いま{n}種そろっています。真ん中の牌から切って、端の牌と字牌を残しなさい。",
+  "wordsUsed": [
+   "w050 端牌が多い手"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 24
+ },
+ {
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "国士の芽です。数えてみましょう、十三種のうち{n}種がそろっています。真ん中の牌から切り、端の牌と字牌を残します。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "数えてみましょう"
+  ],
+  "sentences": 3,
+  "longestSentence": 27
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "役満の芽が見えております。その役に使う牌は残し、使わない牌から切って参ります。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "役満の芽が見えております。食事の段どりと同じく、その役に使う牌を先に取り置きます。使わない牌からお切りなさいませ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "食事の段どり"
+  ],
+  "sentences": 3,
+  "longestSentence": 28
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "役満の芽が見えているぞ。その役に使う牌を残し、使わぬ牌から切るといい。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 23
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "役満の芽だ、そなた。その役に使う牌が本陣、ここは崩さぬ。使わぬ牌から切り捨てよ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "そなた",
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 18
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "役満の芽が見えているのだ。その役に使う牌を残して、使わない牌から切るのだ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "役満の芽なのだ、お盆のずんだ餅みたいなとっておきなのだ。その役に使う牌を残して、使わない牌から切るのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "お盆",
+   "ずんだ餅"
+  ],
+  "sentences": 2,
+  "longestSentence": 28
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "役満の芽が見えていますわ。その役に使う牌を残して、使わない牌から切りますの。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 25
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、役満の芽ですわ。その役に使う牌は、大事にお残しあそばせ。使わない牌から切りましょう。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "あら",
+   "お〜あそばせ"
+  ],
+  "sentences": 3,
+  "longestSentence": 20
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "役満の芽が見えていますの。その役に使う牌を残して、使わない牌からお切りなさいな。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 27
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "トレビアン、役満の芽ですわ、モナミ。その役に使う牌だけ残しなさいな。使わない牌から切りますの。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "トレビアン",
+   "モナミ"
+  ],
+  "sentences": 3,
+  "longestSentence": 18
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "役満の芽が見えているにゃ！ その役に使う牌を残して、使わない牌から切るにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "ご主人、役満の芽だにゃ！ 招き猫も右手を上げる手だにゃ。その役に使う牌を残して、使わない牌から切るにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ご主人",
+   "招き猫の右手"
+  ],
+  "sentences": 3,
+  "longestSentence": 24
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "役満の芽が見えています。その役に使う牌を残して、使わない牌から切りなさい。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 25
+ },
+ {
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "役満の芽です、めったに無い手ですよ。やる事は一つ、その役に使う牌を残します。使わない牌から切りましょう。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "やる事は一つ"
+  ],
+  "sentences": 3,
+  "longestSentence": 20
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "対子が{n}組、「七対子の道」が見えております。対子は崩さず、一枚きりの牌を入れ替えて参ります。",
+  "wordsUsed": [
+   "w088 七対子の道"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "七対子の形、対子が{n}組ございます。テーブルのセッティングと同じく、二枚ずつ揃えて参ります。対子は崩さず、一枚の牌をお入れ替えなさいませ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "テーブルのセッティング"
+  ],
+  "sentences": 3,
+  "longestSentence": 28
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "対子が{n}組、「七対子の道」が見えているぞ。対子は崩さず、一枚の牌を入れ替えるといい。",
+  "wordsUsed": [
+   "w088 七対子の道"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 22
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "七対子の形だ、対子が{n}組ある。二枚一組の陣は崩さぬ事だ。浮いた一枚を入れ替えよ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 16
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "対子が{n}組、「七対子の道」が見えているのだ。対子は崩さずに、一枚の牌を入れ替えるのだ。",
+  "wordsUsed": [
+   "w088 七対子の道"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 23
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "七対子の形なのだ、対子が{n}組あるのだ。えだまめの粒みたいに、二枚ずつそろえるのだ。対子は崩さず、一枚の牌を入れ替えるのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "えだまめ"
+  ],
+  "sentences": 3,
+  "longestSentence": 22
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "対子が{n}組、「七対子の道」が見えていますわ。対子は崩さずに、一枚の牌を入れ替えましょう。",
+  "wordsUsed": [
+   "w088 七対子の道"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 23
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "七対子の形ですわ、対子が{n}組ありますの。二枚ずつ揃うのは、美しいですもの。対子は崩さず、一枚の牌をお入れ替えあそばせ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ですもの",
+   "お〜あそばせ"
+  ],
+  "sentences": 3,
+  "longestSentence": 22
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "対子が{n}組、「七対子の道」が見えていますのよ。対子は崩さずに、一枚の牌を入れ替えなさいな。",
+  "wordsUsed": [
+   "w088 七対子の道"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "七対子の形ですの、対子が{n}組。二枚ずつ揃えるのがシックですわ、ウィ。対子は崩さず、一枚の牌だけ入れ替えなさいな。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "シック",
+   "ウィ"
+  ],
+  "sentences": 3,
+  "longestSentence": 22
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "対子が{n}組、「七対子の道」が見えているにゃ！ 対子は崩さないで、一枚の牌を入れ替えるにゃ。",
+  "wordsUsed": [
+   "w088 七対子の道"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 23
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "七対子の形だにゃ、対子が{n}組あるにゃ。猫の耳みたいに、二枚ずつそろえるにゃ。対子は崩さず、一枚の牌を入れ替えるにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "猫"
+  ],
+  "sentences": 3,
+  "longestSentence": 20
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "対子が{n}組、「七対子の道」が見えています。対子は崩さずに、一枚の牌を入れ替えなさい。",
+  "wordsUsed": [
+   "w088 七対子の道"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 22
+ },
+ {
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "七対子の形です、対子が{n}組あります。覚え方は簡単、二枚ずつ七組です。対子は崩さず、一枚の牌を入れ替えましょう。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "覚え方"
+  ],
+  "sentences": 3,
+  "longestSentence": 21
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "刻子が{n}組、対子が{m}組、「対々和の形」でございます。順子になりそうな牌から切り、刻子と対子を残して参ります。",
+  "wordsUsed": [
+   "w090 対々和の形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 28
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "刻子が{n}組、対子が{m}組、対々和の形でございます。揃いの銀器をしまうように、刻子と対子をお残しなさいませ。切るのは順子になりそうな牌からでございます。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 3,
+  "longestSentence": 28
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "刻子が{n}組、対子が{m}組、「対々和の形」だぞ。順子になりそうな牌から切り、刻子と対子を残すといい。",
+  "wordsUsed": [
+   "w090 対々和の形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "対々和の形だ。刻子{n}組に対子{m}組、魚鱗のごとく固まっている。順子になりそうな牌から切り、固まりは崩さぬ事だ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "魚鱗"
+  ],
+  "sentences": 3,
+  "longestSentence": 25
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "刻子が{n}組、対子が{m}組、「対々和の形」なのだ。順子になりそうな牌から切って、刻子と対子を残すのだ。",
+  "wordsUsed": [
+   "w090 対々和の形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "対々和の形なのだ、刻子が{n}組、対子が{m}組あるのだ。ずんだ餅を並べるみたいに同じ牌を残して、順子になりそうな牌から切るのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ずんだ餅"
+  ],
+  "sentences": 2,
+  "longestSentence": 36
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "刻子が{n}組、対子が{m}組、「対々和の形」ですわ。順子になりそうな牌から切って、刻子と対子を残しましょう。",
+  "wordsUsed": [
+   "w090 対々和の形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 28
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、対々和の形ですわ。刻子が{n}組、対子が{m}組ありますの。刻子と対子は残して、順子になりそうな牌からお切りあそばせ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "あら",
+   "お〜あそばせ"
+  ],
+  "sentences": 3,
+  "longestSentence": 29
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "刻子が{n}組、対子が{m}組、「対々和の形」ですのよ。順子になりそうな牌から切って、刻子と対子をお残しなさいな。",
+  "wordsUsed": [
+   "w090 対々和の形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 29
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "対々和の形ですの、モナミ。刻子が{n}組に対子が{m}組、揃いの牌はエレガントですわ。順子になりそうな牌から切って、揃いは残しなさいな。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "モナミ",
+   "エレガント"
+  ],
+  "sentences": 3,
+  "longestSentence": 28
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "刻子が{n}組、対子が{m}組、「対々和の形」だにゃ。順子になりそうな牌から切って、刻子と対子を残すにゃ。",
+  "wordsUsed": [
+   "w090 対々和の形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "ご主人、対々和の形だにゃ！ 刻子が{n}組、対子が{m}組、仲良しがいっぱいだにゃ。順子になりそうな牌から切って、仲良しは残すにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ご主人"
+  ],
+  "sentences": 3,
+  "longestSentence": 26
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "刻子が{n}組、対子が{m}組、「対々和の形」です。順子になりそうな牌から切って、刻子と対子を残しなさい。",
+  "wordsUsed": [
+   "w090 対々和の形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 27
+ },
+ {
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "対々和の形です。刻子が{n}組、対子が{m}組、同じ牌で作る手ですね。順子になりそうな牌から切り、刻子と対子を残しましょう。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "〜ですね"
+  ],
+  "sentences": 3,
+  "longestSentence": 27
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "端の牌と字牌が{n}枚しかございません。「タンヤオの形」と申しまして、2〜8で作る手でございます。",
+  "wordsUsed": [
+   "w091 タンヤオの形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 29
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "端の牌と字牌は{n}枚きりでございます。真ん中の牌ばかり、「断么九の素材」がそろっております。",
+  "wordsUsed": [
+   "w030 断么九の素材"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 27
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "端の牌と字牌が{n}枚しかない。「タンヤオの形」と言って、2〜8で作る手だ。",
+  "wordsUsed": [
+   "w091 タンヤオの形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 22
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "端の牌と字牌は{n}枚のみ。「断么九の素材」と言って、兵は真ん中に集まっているぞ。",
+  "wordsUsed": [
+   "w030 断么九の素材"
+  ],
+  "colorUsed": [
+   "兵"
+  ],
+  "sentences": 2,
+  "longestSentence": 27
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "端の牌と字牌が{n}枚しかないのだ。「タンヤオの形」と言って、2〜8で作る手なのだ。",
+  "wordsUsed": [
+   "w091 タンヤオの形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "端の牌と字牌は{n}枚だけなのだ。えだまめみたいに、真ん中の牌がぎっしりなのだ。「断么九の素材」と言うのだ。",
+  "wordsUsed": [
+   "w030 断么九の素材"
+  ],
+  "colorUsed": [
+   "えだまめ"
+  ],
+  "sentences": 3,
+  "longestSentence": 23
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "端の牌と字牌が{n}枚しかありませんの。「タンヤオの形」と申しまして、2〜8で作る手ですわ。",
+  "wordsUsed": [
+   "w091 タンヤオの形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、端の牌と字牌は{n}枚だけですわ。真ん中の牌ばかり、「断么九の素材」がそろっていますの。",
+  "wordsUsed": [
+   "w030 断么九の素材"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 2,
+  "longestSentence": 27
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "端の牌と字牌が{n}枚しかございませんの。「タンヤオの形」と申しましてね、2〜8で作る手ですのよ。",
+  "wordsUsed": [
+   "w091 タンヤオの形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 28
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "端の牌と字牌は{n}枚だけですの、モナミ。真ん中の牌ばかりの、すっきりした手ですわ。「断么九の素材」と申しますの。",
+  "wordsUsed": [
+   "w030 断么九の素材"
+  ],
+  "colorUsed": [
+   "モナミ"
+  ],
+  "sentences": 3,
+  "longestSentence": 21
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "端の牌と字牌が{n}枚しかないにゃ。「タンヤオの形」と言って、2〜8で作る手だにゃ。",
+  "wordsUsed": [
+   "w091 タンヤオの形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "ご主人、端の牌と字牌は{n}枚だけだにゃ。真ん中の牌がぎゅっと集まって、「断么九の素材」だにゃ！",
+  "wordsUsed": [
+   "w030 断么九の素材"
+  ],
+  "colorUsed": [
+   "ご主人"
+  ],
+  "sentences": 2,
+  "longestSentence": 27
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "端の牌と字牌が{n}枚しかありません。「タンヤオの形」と言って、2〜8で作る手です。",
+  "wordsUsed": [
+   "w091 タンヤオの形"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 23
+ },
+ {
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "端の牌と字牌は{n}枚だけです。真ん中の牌ばかりの手を、「断么九の素材」と言います。覚えておきましょう。",
+  "wordsUsed": [
+   "w030 断么九の素材"
+  ],
+  "colorUsed": [
+   "覚えておきましょう"
+  ],
+  "sentences": 3,
+  "longestSentence": 26
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と申します。あと一枚で聴牌でございます。受けの広い方を残して、まっすぐ押して参ります。",
+  "wordsUsed": [
+   "w066 配牌一向聴は天の恵み"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 23
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "あと一枚で聴牌でございます。招待客をお迎えする支度が、整ったも同然でございます。受けの広い方を残して、まっすぐ押して参ります。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "招待客"
+  ],
+  "sentences": 3,
+  "longestSentence": 26
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と言う。あと一枚で聴牌だ。受けの広い方を残して、まっすぐ押せ。",
+  "wordsUsed": [
+   "w066 配牌一向聴は天の恵み"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 18
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "あと一枚で聴牌だ。疾きこと風のごとく、まっすぐ押す。受けの広い方を残すのが策だ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "風林火山（疾きこと風のごとく）",
+   "策"
+  ],
+  "sentences": 3,
+  "longestSentence": 17
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と言うのだ。あと一枚で聴牌なのだ。受けの広い方を残して、まっすぐ押すのだ。",
+  "wordsUsed": [
+   "w066 配牌一向聴は天の恵み"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 20
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "あと一枚で聴牌なのだ！ えだまめがもうすぐ茹で上がるところなのだ。受けの広い方を残して、まっすぐ押すのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "えだまめ"
+  ],
+  "sentences": 3,
+  "longestSentence": 21
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と申しますわ。あと一枚で聴牌ですの。受けの広い方を残して、まっすぐ押しますわ。",
+  "wordsUsed": [
+   "w066 配牌一向聴は天の恵み"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 21
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、あと一枚で聴牌ですわ。受けの広い方をお残しあそばせ。わたくしと、まっすぐ押して参りましょう。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "あら",
+   "お〜あそばせ",
+   "わたくし"
+  ],
+  "sentences": 3,
+  "longestSentence": 20
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と申しますの。あと一枚で聴牌ですのよ。受けの広い方を残して、まっすぐ押しなさいな。",
+  "wordsUsed": [
+   "w066 配牌一向聴は天の恵み"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 22
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "セ・トレ・ボン、あと一枚で聴牌ですわ。受けの広い方を残しなさいな。まっすぐ押しますの、ウィ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "セ・トレ・ボン",
+   "ウィ"
+  ],
+  "sentences": 3,
+  "longestSentence": 19
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と言うにゃ。あと一枚で聴牌だにゃ！ 受けの広い方を残して、まっすぐ押すにゃ。",
+  "wordsUsed": [
+   "w066 配牌一向聴は天の恵み"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 20
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "ご主人、あと一枚で聴牌だにゃ！ てんぱいそっこーは、一姫の得意技にゃ。受けの広い方を残して、まっすぐ押すにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ご主人",
+   "てんぱいそっこー"
+  ],
+  "sentences": 3,
+  "longestSentence": 20
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と言います。あと一枚で聴牌です。受けの広い方を残して、まっすぐ押しなさい。",
+  "wordsUsed": [
+   "w066 配牌一向聴は天の恵み"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 21
+ },
+ {
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "あと一枚で聴牌です。ここで見るのは、受けの広さです。広い方を残して、まっすぐ押しましょう。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ここで見るのは"
+  ],
+  "sentences": 3,
+  "longestSentence": 19
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "つながらない牌が{n}枚ございます。「孤立牌から切れ」と申します通り、そこから切って形を作って参ります。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 34
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "「猫牌が四枚」と申しまして、つながらない牌が{n}枚ございます。テーブルのセッティングと同じく、余分な牌から下げて形を整えます。",
+  "wordsUsed": [
+   "w097 猫牌が四枚"
+  ],
+  "colorUsed": [
+   "テーブルのセッティング"
+  ],
+  "sentences": 2,
+  "longestSentence": 32
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "つながらない牌が{n}枚ある。「孤立牌から切れ」と言う通り、そこから切って形を作るぞ。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 28
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "「猫牌が四枚」と言って、つながらない牌が{n}枚ある。はぐれた兵から退かせ、陣を組み直せ。",
+  "wordsUsed": [
+   "w097 猫牌が四枚"
+  ],
+  "colorUsed": [
+   "兵",
+   "陣"
+  ],
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "つながらない牌が{n}枚あるのだ。「孤立牌から切れ」と言う通り、そこから切って形を作るのだ。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 29
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "「猫牌が四枚」と言って、つながらない牌が{n}枚あるのだ。えだまめの薄皮をむくみたいに、そこから切って形を作るのだ。",
+  "wordsUsed": [
+   "w097 猫牌が四枚"
+  ],
+  "colorUsed": [
+   "えだまめ",
+   "薄皮"
+  ],
+  "sentences": 2,
+  "longestSentence": 29
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "つながらない牌が{n}枚ありますわ。「孤立牌から切れ」と申します通り、そこから切って形を作りましょう。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 33
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、「猫牌が四枚」ですわ。つながらない牌が{n}枚ありますの。そこからお切りあそばせ、形が整いますわ。",
+  "wordsUsed": [
+   "w097 猫牌が四枚"
+  ],
+  "colorUsed": [
+   "あら",
+   "お〜あそばせ"
+  ],
+  "sentences": 3,
+  "longestSentence": 20
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "つながらない牌が{n}枚ありますの。「孤立牌から切れ」と申します通り、そこから切って形をお作りなさいな。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 34
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "「猫牌が四枚」ですの、つながらない牌が{n}枚。ノン、抱えていても形になりませんわ。そこから切って、形を作りなさいな。",
+  "wordsUsed": [
+   "w097 猫牌が四枚"
+  ],
+  "colorUsed": [
+   "ノン"
+  ],
+  "sentences": 3,
+  "longestSentence": 23
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "つながらない牌が{n}枚あるにゃ。「孤立牌から切れ」と言う通り、そこから切って形を作るにゃ。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 29
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "にゃにゃ、「猫牌が四枚」だにゃ！ つながらない牌が{n}枚、迷子の猫みたいだにゃ。そこから切って形を作るにゃ。",
+  "wordsUsed": [
+   "w097 猫牌が四枚"
+  ],
+  "colorUsed": [
+   "猫"
+  ],
+  "sentences": 3,
+  "longestSentence": 23
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "つながらない牌が{n}枚あります。「孤立牌から切れ」と言う通り、そこから切って形を作りなさい。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 30
+ },
+ {
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "「猫牌が四枚」と言って、つながらない牌が{n}枚あります。順番が大事です、そこから切って形を作りましょう。",
+  "wordsUsed": [
+   "w097 猫牌が四枚"
+  ],
+  "colorUsed": [
+   "順番が大事"
+  ],
+  "sentences": 2,
+  "longestSentence": 28
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "「ドラ持ち」と申しまして、打点の高い手でございます。",
+  "wordsUsed": [
+   "w055 ドラ持ち"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 26
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "磨いた銀器のように、ドラの光る打点の高い手でございます。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "「ドラ持ち」と言って、打点の高い手だぞ。",
+  "wordsUsed": [
+   "w055 ドラ持ち"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 20
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "ドラを抱えた、一撃の重い手だ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "一撃"
+  ],
+  "sentences": 1,
+  "longestSentence": 15
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "「ドラ持ち」と言って、打点の高い手なのだ。",
+  "wordsUsed": [
+   "w055 ドラ持ち"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 21
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "餡たっぷりのずんだ餅みたいに、ドラがあって打点が高いのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ずんだ餅",
+   "餡"
+  ],
+  "sentences": 1,
+  "longestSentence": 29
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "「ドラ持ち」と申しまして、打点の高い手ですの。",
+  "wordsUsed": [
+   "w055 ドラ持ち"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 23
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、ドラがありますわ。打点の高い手ですもの、大事に育てましょう。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "あら",
+   "ですもの"
+  ],
+  "sentences": 2,
+  "longestSentence": 21
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "「ドラ持ち」と申しましてね、打点の高い手ですのよ。",
+  "wordsUsed": [
+   "w055 ドラ持ち"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 25
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "ドラがあって、打点が高いんですの。安い手では終わらせませんわよ、モナミ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "モナミ"
+  ],
+  "sentences": 2,
+  "longestSentence": 19
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "「ドラ持ち」と言って、打点の高い手だにゃ！",
+  "wordsUsed": [
+   "w055 ドラ持ち"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 21
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "招き猫の右手みたいに点を呼ぶ手だにゃ、ドラがあって打点が高いにゃ！",
+  "wordsUsed": [],
+  "colorUsed": [
+   "招き猫の右手"
+  ],
+  "sentences": 1,
+  "longestSentence": 33
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "「ドラ持ち」と言って、打点の高い手です。",
+  "wordsUsed": [
+   "w055 ドラ持ち"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 20
+ },
+ {
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "攻める理由は、ドラがあって打点が高い事です。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "理由は"
+  ],
+  "sentences": 1,
+  "longestSentence": 22
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "「受け入れが広い」と申しまして、有効牌の種類が多い手でございます。",
+  "wordsUsed": [
+   "w074 受け入れが広い"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 33
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "招待客を何人でもお迎えできるように、受け入れが広うございます。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "招待客"
+  ],
+  "sentences": 1,
+  "longestSentence": 31
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "「受け入れが広い」と言って、有効牌の種類が多い手だ。",
+  "wordsUsed": [
+   "w074 受け入れが広い"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 26
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "鶴翼のごとく翼を広げた手だ、受け入れが広いぞ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "鶴翼"
+  ],
+  "sentences": 1,
+  "longestSentence": 23
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "「受け入れが広い」と言って、有効牌の種類が多い手なのだ。",
+  "wordsUsed": [
+   "w074 受け入れが広い"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "受け入れが広いのだ、どの牌が来てもうれしい手なのだ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 26
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "「受け入れが広い」と申しまして、有効牌の種類が多い手ですの。",
+  "wordsUsed": [
+   "w074 受け入れが広い"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 30
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "受け入れが広いですわ、どの牌がいらしても喜んでお迎えできますの。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "いらしても"
+  ],
+  "sentences": 1,
+  "longestSentence": 32
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "「受け入れが広い」と申しましてね、有効牌の種類が多い手ですのよ。",
+  "wordsUsed": [
+   "w074 受け入れが広い"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 32
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "受け入れが広いんですの、どの牌が来てもウィと言える手ですわ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ウィ"
+  ],
+  "sentences": 1,
+  "longestSentence": 30
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "「受け入れが広い」と言って、有効牌の種類が多い手だにゃ。",
+  "wordsUsed": [
+   "w074 受け入れが広い"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "招き猫の左手みたいにいろんな牌を呼べる、受け入れが広い手だにゃ！",
+  "wordsUsed": [],
+  "colorUsed": [
+   "招き猫の左手"
+  ],
+  "sentences": 1,
+  "longestSentence": 32
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "「受け入れが広い」と言って、有効牌の種類が多い手です。",
+  "wordsUsed": [
+   "w074 受け入れが広い"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 27
+ },
+ {
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "注目するのは受け入れの広さです、欲しい牌の種類が多い手です。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "注目するのは"
+  ],
+  "sentences": 1,
+  "longestSentence": 30
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "良い形がそろっております。「両面を残せ」と申します通り、このまとまりは崩さずに参ります。",
+  "wordsUsed": [
+   "w008 両面を残せ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 31
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "食事の段どりが済んだ後のように、良い形がそろっております。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "食事の段どり"
+  ],
+  "sentences": 1,
+  "longestSentence": 29
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "良い形がそろっているぞ。「両面を残せ」と言う通り、このまとまりは崩さぬ事だ。",
+  "wordsUsed": [
+   "w008 両面を残せ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "良い形がそろっている、陣立ては上々だ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 1,
+  "longestSentence": 19
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "良い形がそろっているのだ。「両面を残せ」と言う通り、このまとまりは崩さないのだ。",
+  "wordsUsed": [
+   "w008 両面を残せ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 27
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "粒のそろったえだまめみたいに、良い形がそろっているのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "えだまめ"
+  ],
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "良い形がそろっていますわ。「両面を残せ」と申します通り、このまとまりは崩しませんわ。",
+  "wordsUsed": [
+   "w008 両面を残せ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 29
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、良い形がそろっていますわ。整った手は、美しいですもの。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "あら",
+   "ですもの"
+  ],
+  "sentences": 2,
+  "longestSentence": 16
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "良い形がそろっていますの。「両面を残せ」と申します通り、このまとまりは崩さないの。",
+  "wordsUsed": [
+   "w008 両面を残せ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 28
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "良い形がそろっていますの。無駄のない、エレガントな手ですわ、ウィ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "エレガント",
+   "ウィ"
+  ],
+  "sentences": 2,
+  "longestSentence": 20
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "良い形がそろっているにゃ。「両面を残せ」と言う通り、このまとまりは崩さないにゃ。",
+  "wordsUsed": [
+   "w008 両面を残せ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 27
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "毛並みのいい猫みたいに、良い形がそろっているにゃ！",
+  "wordsUsed": [],
+  "colorUsed": [
+   "猫"
+  ],
+  "sentences": 1,
+  "longestSentence": 25
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "良い形がそろっています。「両面を残せ」と言う通り、このまとまりは崩しません。",
+  "wordsUsed": [
+   "w008 両面を残せ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "良い形がそろっています、お手本のような並びですよ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "お手本"
+  ],
+  "sentences": 1,
+  "longestSentence": 25
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "守りに使える牌が少のうございます。ですから、この手は押して参ります。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 17
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "守りに使える牌が少ない手でございます。それならば、前へ参るのが最善かと存じます。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "かと存じます"
+  ],
+  "sentences": 2,
+  "longestSentence": 21
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "守りに使える牌が少ない。ゆえに、押すぞ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 12
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "守りに使える牌が少ない。ならば、前に活路を開くのみだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "活路"
+  ],
+  "sentences": 2,
+  "longestSentence": 15
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "守りに使える牌が少ないのだ。だから、押すのだ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 14
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "守りに使える牌が少ないのだ。それなら迷わないで、前に出るのだ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 17
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "守りに使える牌が少ないんですの。ですから、押しますわ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 16
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "守りに使える牌が少ないですわ。それでしたら、迷わず前へ参りますの。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "参りますの"
+  ],
+  "sentences": 2,
+  "longestSentence": 18
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "守りに使える牌が少ないんですの。だから、押しますわ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 16
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "守りに使える牌が少ないのよ、モナミ。それなら前へ出るだけですわ、ウィ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "モナミ",
+   "ウィ"
+  ],
+  "sentences": 2,
+  "longestSentence": 18
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "守りに使える牌が少ないにゃ。だから、押すにゃ！",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 14
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "守りに使える牌が少ないにゃ。それなら一姫は、前に出る方を選ぶにゃ！",
+  "wordsUsed": [],
+  "colorUsed": [
+   "一姫"
+  ],
+  "sentences": 2,
+  "longestSentence": 19
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "守りに使える牌が少ないです。ですから、押します。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 14
+ },
+ {
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "守りに使える牌が少ない手です。こういう時は、前へ出るのが理にかなっています。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "理にかなう"
+  ],
+  "sentences": 2,
+  "longestSentence": 23
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "浮いた牌が少なく、無駄のない手でございます。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 22
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "銀器を磨き終えた後のように、浮いた牌が少のうございます。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "浮いた牌が少なく、手に無駄が無いぞ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 18
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "はぐれた兵のおらぬ陣だ、浮いた牌が少ないぞ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "兵",
+   "陣"
+  ],
+  "sentences": 1,
+  "longestSentence": 22
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "浮いた牌が少なくて、すっきりした手なのだ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 21
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "薄皮をむき終えたえだまめみたいに、浮いた牌が少ないのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "えだまめ",
+   "薄皮"
+  ],
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "浮いた牌が少なくて、無駄のない手ですわ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 20
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "浮いた牌が少ないですわ。すっきりした手は、気持ちがよろしいですもの。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ですもの"
+  ],
+  "sentences": 2,
+  "longestSentence": 22
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "浮いた牌が少なくて、無駄のない手ですの。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 20
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "浮いた牌が少ないんですの。余計な物を持たないのがシックですわ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "シック"
+  ],
+  "sentences": 2,
+  "longestSentence": 18
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "浮いた牌が少なくて、すっきりした手だにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 21
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "浮いた牌が少ないにゃ。迷子の牌がいなくて、一姫も安心にゃ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "一姫"
+  ],
+  "sentences": 2,
+  "longestSentence": 18
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "浮いた牌が少なく、無駄のない手です。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 18
+ },
+ {
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "浮いた牌が少ないです、ほとんどの牌に役目があります。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "役目"
+  ],
+  "sentences": 1,
+  "longestSentence": 26
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "対子が多く、手の行き先が見えております。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 20
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "食事の段どりが決まった時のように、対子が多く、手の行き先が見えております。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "食事の段どり"
+  ],
+  "sentences": 1,
+  "longestSentence": 37
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "対子が多く、手が見えているぞ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 15
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "対子が多い、攻め口の定まった手だ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "攻め口"
+  ],
+  "sentences": 1,
+  "longestSentence": 17
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "対子が多くて、手が見えているのだ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 17
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "対子が多いのだ、どこへ行く手かボクにも見えるのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ボク"
+  ],
+  "sentences": 1,
+  "longestSentence": 25
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "対子が多くて、手が見えていますわ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 17
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、対子が多いですわ。行き先のはっきりした手は、迷いませんの。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 2,
+  "longestSentence": 20
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "対子が多くて、手が見えていますの。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 17
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "対子が多いんですの、行き先はもう見えていますわ、モナミ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "モナミ"
+  ],
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "対子が多いにゃ、どんな手になるか見えているにゃ！",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 24
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "対子がいっぱいだにゃ、仲良しの牌が多いと手が見えるにゃ！",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "対子が多くて、手が見えています。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 16
+ },
+ {
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "対子が多いですね、同じ牌が重なると手の行き先が決まります。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "〜ですね"
+  ],
+  "sentences": 1,
+  "longestSentence": 29
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "染めの形が見えております。「一色は三色に勝る」と申します。",
+  "wordsUsed": [
+   "w029 一色は三色に勝る"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 16
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "揃いの銀器のように、一色でまとまる染めの形が見えております。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 1,
+  "longestSentence": 30
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "染めの形が見えているぞ。「一色は三色に勝る」と言う。",
+  "wordsUsed": [
+   "w029 一色は三色に勝る"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 14
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "染めの形が見えている、旗印を一色にそろえた軍は強いぞ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "旗印"
+  ],
+  "sentences": 1,
+  "longestSentence": 27
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "染めの形が見えているのだ。「一色は三色に勝る」と言うのだ。",
+  "wordsUsed": [
+   "w029 一色は三色に勝る"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 16
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "ずんだの餡みたいに一色でそろう、染めの形が見えているのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ずんだ",
+   "餡"
+  ],
+  "sentences": 1,
+  "longestSentence": 29
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "染めの形が見えていますわ。「一色は三色に勝る」と申しますの。",
+  "wordsUsed": [
+   "w029 一色は三色に勝る"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 17
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、染めの形が見えていますわ。一色に揃った手は、美しいですもの。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "あら",
+   "ですもの"
+  ],
+  "sentences": 2,
+  "longestSentence": 17
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "染めの形が見えていますの。「一色は三色に勝る」と申しますのよ。",
+  "wordsUsed": [
+   "w029 一色は三色に勝る"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 18
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "染めの形が見えていますの。一色でまとまる手は、エレガントですわ、ウィ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "エレガント",
+   "ウィ"
+  ],
+  "sentences": 2,
+  "longestSentence": 22
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "染めの形が見えているにゃ。「一色は三色に勝る」と言うにゃ！",
+  "wordsUsed": [
+   "w029 一色は三色に勝る"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 16
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "同じ色の牌が猫の集会みたいに集まって、染めの形が見えているにゃ！",
+  "wordsUsed": [],
+  "colorUsed": [
+   "猫"
+  ],
+  "sentences": 1,
+  "longestSentence": 32
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "染めの形が見えています。「一色は三色に勝る」と言います。",
+  "wordsUsed": [
+   "w029 一色は三色に勝る"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 16
+ },
+ {
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "一つの色に牌が寄っていて、染めの形が見えています。ここに注目しましょう。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "注目しましょう"
+  ],
+  "sentences": 2,
+  "longestSentence": 25
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "まずは{cut}から切るのがようございます。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 19
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "{cut}からお切りなさいませ。それで手が前へ進んで参ります。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "お〜なさいませ"
+  ],
+  "sentences": 2,
+  "longestSentence": 15
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "まず{cut}から切るといい。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 12
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "初手は{cut}だ、これを切って前へ進め。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "初手"
+  ],
+  "sentences": 1,
+  "longestSentence": 18
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "まず{cut}から切るといいのだ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 14
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "{cut}から切るのだ、それで手が前に進むのだ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 21
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "まず{cut}から切るといいですわ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 15
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "{cut}からお切りあそばせ。手を前へ進めましょう。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "お〜あそばせ"
+  ],
+  "sentences": 2,
+  "longestSentence": 12
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "まず{cut}からお切りなさいな。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 14
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "切るのは{cut}からですの。それで手が前へ進みますわ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 13
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "まず{cut}から切るといいにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 14
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "{cut}から切るにゃ！ それで手が前に進むにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 12
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "まず{cut}から切りなさい。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 12
+ },
+ {
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "最初に切るのは{cut}です。それで手が前へ進みます。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "最初に"
+  ],
+  "sentences": 2,
+  "longestSentence": 12
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "{yomi}が{n}枚ございます。「混一色の道」と申します。ほかの色から切って、{yomi}と字牌を残して染めて参ります。",
+  "wordsUsed": [
+   "w026 混一色の道"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 27
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "{yomi}が{n}枚ございます。銀器の柄を揃えるように、一色でまとめて参ります。ほかの色から切り、{yomi}と字牌をお残しなさいませ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 3,
+  "longestSentence": 24
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "{yomi}が{n}枚ある。「混一色の道」と言う。ほかの色から切り、{yomi}と字牌を残して染めるぞ。",
+  "wordsUsed": [
+   "w026 混一色の道"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 23
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "{yomi}が{n}枚ある、旗印は{yomi}と決めよ。ほかの色から切り、{yomi}と字牌で陣を染め上げるぞ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "旗印",
+   "陣"
+  ],
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "{yomi}が{n}枚あるのだ。「混一色の道」と言うのだ。ほかの色から切って、{yomi}と字牌を残して染めるのだ。",
+  "wordsUsed": [
+   "w026 混一色の道"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 25
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "{yomi}が{n}枚あるのだ。ずんだの餡みたいに、一色に染めるのだ。ほかの色から切って、{yomi}と字牌を残すのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ずんだ",
+   "餡"
+  ],
+  "sentences": 3,
+  "longestSentence": 21
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "{yomi}が{n}枚ありますわ。「混一色の道」と申しますの。ほかの色から切って、{yomi}と字牌を残して染めましょう。",
+  "wordsUsed": [
+   "w026 混一色の道"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 26
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、{yomi}が{n}枚ありますわ。「一色は三色に勝る」と申しますもの。ほかの色からお切りあそばせ、{yomi}と字牌で染めますの。",
+  "wordsUsed": [
+   "w029 一色は三色に勝る"
+  ],
+  "colorUsed": [
+   "あら",
+   "お〜あそばせ"
+  ],
+  "sentences": 3,
+  "longestSentence": 26
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "{yomi}が{n}枚ありますの。「混一色の道」と申しますのよ。ほかの色から切って、{yomi}と字牌を残して染めなさいな。",
+  "wordsUsed": [
+   "w026 混一色の道"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 26
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "{yomi}が{n}枚ありますの、モナミ。装いは一色でまとめるのがシックですわ。ほかの色から切って、{yomi}と字牌で染めなさいな。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "モナミ",
+   "シック"
+  ],
+  "sentences": 3,
+  "longestSentence": 23
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "{yomi}が{n}枚あるにゃ。「混一色の道」と言うにゃ。ほかの色から切って、{yomi}と字牌を残して染めるにゃ。",
+  "wordsUsed": [
+   "w026 混一色の道"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 25
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "ご主人、{yomi}が{n}枚あるにゃ！ 同じ色の仲間で、手をいっぱいにするにゃ。ほかの色から切って、{yomi}と字牌を残すにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ご主人"
+  ],
+  "sentences": 3,
+  "longestSentence": 21
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "{yomi}が{n}枚あります。「混一色の道」と言います。ほかの色から切って、{yomi}と字牌を残して染めなさい。",
+  "wordsUsed": [
+   "w026 混一色の道"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 25
+ },
+ {
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "{yomi}が{n}枚あります。「一色は三色に勝る」、覚えておきましょう。ほかの色から切り、{yomi}と字牌を残して染めます。",
+  "wordsUsed": [
+   "w029 一色は三色に勝る"
+  ],
+  "colorUsed": [
+   "覚えておきましょう"
+  ],
+  "sentences": 3,
+  "longestSentence": 23
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "{lab}の対子がございます。「ポン材」と申します。出ましたらすぐ鳴いて、役を決めて参ります。",
+  "wordsUsed": [
+   "w031 ポン材"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 21
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "{lab}の対子がございます。招待客がお着きになったら、すぐお迎えするものでございます。出ましたらすぐ鳴いて、役をお決めなさいませ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "招待客"
+  ],
+  "sentences": 3,
+  "longestSentence": 29
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "{lab}の対子がある。「ポン材」と言う。出たらすぐ鳴いて、役を決めるぞ。",
+  "wordsUsed": [
+   "w031 ポン材"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 16
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "{lab}の対子がある。機を見て動くのが兵法、出たらすぐ鳴け。それで役が決まるぞ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "兵法"
+  ],
+  "sentences": 3,
+  "longestSentence": 19
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "{lab}の対子があるのだ。「ポン材」と言うのだ。出たらすぐ鳴いて、役を決めるのだ。",
+  "wordsUsed": [
+   "w031 ポン材"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 17
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "{lab}の対子があるのだ。出たらすぐ「ポン」なのだ、ボクなら待たないのだ。それで役が決まるのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ボク"
+  ],
+  "sentences": 3,
+  "longestSentence": 24
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "{lab}の対子がありますわ。「ポン材」と申しますの。出たらすぐ鳴いて、役を決めましょう。",
+  "wordsUsed": [
+   "w031 ポン材"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 18
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、{lab}の対子がありますわ。出たら遠慮なさらず、すぐお鳴きあそばせ。それで役が決まりますの。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "あら",
+   "お〜あそばせ"
+  ],
+  "sentences": 3,
+  "longestSentence": 20
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "{lab}の対子がありますの。「ポン材」と申しますのよ。出たらすぐ鳴いて、役をお決めなさいな。",
+  "wordsUsed": [
+   "w031 ポン材"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 19
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "{lab}の対子がありますの、モナミ。出たらためらわず、すぐ鳴きなさいな。それで役が決まりますわ、ウィ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "モナミ",
+   "ウィ"
+  ],
+  "sentences": 3,
+  "longestSentence": 18
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "{lab}の対子があるにゃ。「ポン材」と言うにゃ。出たらすぐ鳴いて、役を決めるにゃ！",
+  "wordsUsed": [
+   "w031 ポン材"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 17
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "ご主人、{lab}の対子があるにゃ！ 出たら猫じゃらしに飛びつくみたいに、すぐ鳴くにゃ。それで役が決まるにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ご主人",
+   "猫"
+  ],
+  "sentences": 3,
+  "longestSentence": 25
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "{lab}の対子があります。「ポン材」と言います。出たらすぐ鳴いて、役を決めなさい。",
+  "wordsUsed": [
+   "w031 ポン材"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 17
+ },
+ {
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "{lab}の対子があります。手順は一つ、出たらすぐ鳴く事です。それで役が決まります。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "手順は一つ"
+  ],
+  "sentences": 3,
+  "longestSentence": 17
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 1,
+  "text": "このままでは役が無く、上がれません。立直をかけるか、鳴いて役をお付けなさいませ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 22
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "butler",
+  "personaJa": "執事",
+  "variant": 2,
+  "text": "手は早うございますが、役がございません。招待状の無いお客様は、お通しできぬのと同じでございます。立直か、鳴いて役を付けて参ります。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "招待客（招待状）",
+   "お客様"
+  ],
+  "sentences": 3,
+  "longestSentence": 28
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 1,
+  "text": "役が無い、このままでは上がれぬぞ。立直か、鳴いて役を付けるといい。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 17
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "strategist",
+  "personaJa": "軍師",
+  "variant": 2,
+  "text": "手は速いが役が無い、このままでは上がれぬ。名分なき戦には勝てぬ。立直か、鳴いて役を付けよ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "戦"
+  ],
+  "sentences": 3,
+  "longestSentence": 21
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 1,
+  "text": "役が無いから、このままだと上がれないのだ。立直か、鳴いて役を付けるのだ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 21
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "blunt",
+  "personaJa": "ずんだ",
+  "variant": 2,
+  "text": "このままだと上がれないのだ。餡の無いずんだ餅みたいに、役が足りないのだ。立直か、鳴いて役を付けるのだ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ずんだ餅",
+   "餡"
+  ],
+  "sentences": 3,
+  "longestSentence": 22
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 1,
+  "text": "役が無くて、このままだと上がれませんわ。立直か、鳴いて役を付けますの。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 20
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "lady",
+  "personaJa": "お嬢様",
+  "variant": 2,
+  "text": "あら、このままだと上がれませんわ。役が一つも無いんですの。立直をかけるか、鳴いて役を付けましょう。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 20
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 1,
+  "text": "役が無くて、このままだと上がれませんの。立直か、鳴いて役を付けなさいな。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 20
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "french",
+  "personaJa": "マダム",
+  "variant": 2,
+  "text": "ノン、このままでは上がれませんわ。役が一つも無いんですの。立直か、鳴いて役を付けなさいな、モナミ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ノン",
+   "モナミ"
+  ],
+  "sentences": 3,
+  "longestSentence": 20
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 1,
+  "text": "役が無いから、このままだと上がれないにゃ。立直か、鳴いて役を付けるにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 21
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "ichihime",
+  "personaJa": "一姫",
+  "variant": 2,
+  "text": "ご主人、このままだと上がれないにゃ！ 役が無いと、ごはん抜きと同じにゃ。立直か、鳴いて役を付けるにゃ。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "ご主人",
+   "ごはん"
+  ],
+  "sentences": 3,
+  "longestSentence": 18
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 1,
+  "text": "役が無いので、このままだと上がれません。立直か、鳴いて役を付けなさい。",
+  "wordsUsed": [],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 20
+ },
+ {
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "sensei",
+  "personaJa": "先生",
+  "variant": 2,
+  "text": "このままだと上がれません。理由は、役が一つも無いからです。立直か、鳴いて役を付けましょう。",
+  "wordsUsed": [],
+  "colorUsed": [
+   "理由は"
+  ],
+  "sentences": 3,
+  "longestSentence": 16
+ }
+]
