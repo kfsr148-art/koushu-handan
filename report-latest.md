@@ -1,11 +1,11 @@
-﻿# 再起動-2（r1202-0340・後の測り）
+﻿# 再起動-2（r1202-0344・後の測り）
 
-**終わり** — 2026-12-02 03:40（VAIO）。毎週土曜の起こしで再起動し、起き上がった。
+**終わり** — 2026-12-02 03:44（VAIO）。毎週土曜の起こしで再起動し、起き上がった。
 
 | | 前 | 後 | 差 |
 |---|---|---|---|
-| 空き物理メモリ | 4447MB | **4037MB** | -410MB |
-| claude | 670MB | **30MB** | -640MB |
+| 空き物理メモリ | 4447MB | **3800MB** | -647MB |
+| claude | 670MB | **267MB** | -403MB |
 
 起き上がった刻 … 12/02/2026 03:02:39
 claude が起きた刻 … 2026-12-02 03:28:51（1本）
@@ -18,11 +18,12 @@ claude が起きた刻 … 2026-12-02 03:28:51（1本）
 ## 控えの一覧（reports/・新しい順に20件）
 
 ＊report-latest.md は毎回上書きするので、**印ごとの控えを `reports/` に残してある**。
-　ここに出るのは新しい20件。全部で **1406件**ある。
+　ここに出るのは新しい20件。全部で **1407件**ある。
 　raw で読める（下の名を押すとその控えへ飛ぶ）。
 
 | 控え | 書いた刻 | 題 |
 |---|---|---|
+| [`r1202-0344-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1202-0344-2.md) | 12-02 03:44 | 再起動-2（r1202-0344・後の測り） |
 | [`r1202-0340-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1202-0340-2.md) | 12-02 03:40 | 再起動-2（r1202-0340・後の測り） |
 | [`r1202-0331-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1202-0331-2.md) | 12-02 03:31 | 再起動-2（r1202-0331・後の測り） |
 | [`y1201-w459.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1201-w459.md) | 12-01 22:20 | 枠 四百五十九：棚 #59（小説の材料帳の「整える仕組み」に四つ足した） |
@@ -42,6 +43,5 @@ claude が起きた刻 … 2026-12-02 03:28:51（1本）
 | [`y1201-w451c.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1201-w451c.md) | 12-01 18:24 | 枠 四百五十一の決め足し三：文の終わりの禁止・牌の名の読み |
 | [`y1201-w450-std-special.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1201-w450-std-special.md) | 12-01 18:24 | 枠 四百五十：特殊な形・役満の場面の標準（方言なし）の助言文（棚 #35・#25・#26） |
 | [`y1201-w451b.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1201-w451b.md) | 12-01 18:19 | 枠 四百五十一の決め足し・決め足し二：五つの棚に 5W1H の骨・人物の肉・聞きやすさ |
-| [`y1201-w451.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1201-w451.md) | 12-01 18:14 | 枠 四百五十一：棚 #43・#35・#25・#26 に「助言は一つの話・線の数は一度だけ」 |
 
 <!-- 控えの一覧 ここまで -->
