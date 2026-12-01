@@ -103,6 +103,7 @@ function similar(a, b) { const A = bigrams(a), B = bigrams(b), ka = Object.keys(
 // 棚の各件：同じ型で題が似ている（二文字組の重なり 0.15 以上）終わった実測の、週の増えの中央値。無ければ手書きの見積もり＋印（basis）。
 function sizeItems(items, hist) {
   return items.map(x => {
+    if (x.kumi) { return Object.assign({}, x); }   // 枠 四百五十二：組（モデル・エフォート・窓か雲か下請けか）と大きさから出した見積もり（shadow-run.js）はそのまま使う
     const sim = hist.filter(h => h.type && h.type === String(x.type || '') && similar(h.title, x.title) >= 0.15 && isFinite(h.w));
     if (sim.length) { return Object.assign({}, x, { pct: Math.round(median(sim.map(h => h.w)) * 10) / 10, basis: '実測', nSim: sim.length }); }
     return Object.assign({}, x, { basis: '手書き' });
@@ -115,8 +116,9 @@ function shelfOnly() {
     const s = JSON.parse(fs.readFileSync(path.join(home, 'shelf.json'), 'utf8').replace(/^\uFEFF/, ''));
     if (!s || !Array.isArray(s.items)) { return null; }
     let sw = ''; try { sw = sweepLine(JSON.parse(fs.readFileSync(path.join(home, 'shelf-run.json'), 'utf8').replace(/^﻿/, '')), s.items); } catch (e) { sw = ''; }
+    const kx = x => (x.kumi !== undefined ? { no: x.no, title: String(x.title || '').slice(0, 80), type: String(x.type || '').slice(0, 30), kumi: String(x.kumi || '').slice(0, 40), mins: Number(x.mins) || 0, pct: (typeof x.pct === 'number' ? x.pct : null), fpct: (typeof x.fpct === 'number' ? x.fpct : null), basis: String(x.basis || '') } : { no: x.no, title: String(x.title || '').slice(0, 80), pct: Number(x.pct) || 0, type: String(x.type || '').slice(0, 30) });   // 枠 四百五十二
     let cap = null, hist = [], capBasis = ''; try { const sh = tsvRows(path.join(home, 'shelf-history.tsv')); hist = sh.map(c => ({ no: c[1], s: Number(c[2]), w: Number(c[3]), type: String(c[6] || ''), title: String(c[7] || '') })); const cr = sh.map(c => ({ s: Number(c[2]), w: Number(c[3]), m: String(c[8] || ''), e: String(c[9] || '') })).concat(windowRows(home), cloudRows()), cm = curCombo(); cap = shelfCapacity(cr, cm); capBasis = capRows(cr, cm).basis; } catch (e) { cap = shelfCapacity([]); }   // 枠 四百四十六：今の組の実測から   // 枠 二百四十八：棚の実測に窓の仕事・雲の走りの組も足す
-    return { n: s.items.length, ideas: Number(s.ideas) || 0, sweep: sw, capacity: cap, capacityBasis: capBasis, pct: Math.round(sizeItems(s.items.slice(0, 30).map(x => ({ title: String(x.title || ''), type: String(x.type || ''), pct: Number(x.pct) || 0 })), hist).reduce((t, x) => t + x.pct, 0) * 10) / 10, items: sizeItems(s.items.slice(0, 30).map(x => ({ no: x.no, title: String(x.title || '').slice(0, 80), pct: Number(x.pct) || 0, type: String(x.type || '').slice(0, 30) })), hist) };
+    return { n: s.items.length, ideas: Number(s.ideas) || 0, sweep: sw, capacity: cap, capacityBasis: capBasis, pct: Math.round(sizeItems(s.items.slice(0, 30).map(kx), hist).reduce((t, x) => t + (typeof x.pct === 'number' ? x.pct : 0), 0) * 10) / 10, fpct: Math.round(s.items.slice(0, 30).reduce((t, x) => t + (typeof x.fpct === 'number' ? x.fpct : 0), 0) * 10) / 10, unest: s.items.slice(0, 30).filter(x => x.kumi !== undefined && x.pct === null).length + s.items.slice(0, 30).filter(x => x.kumi === undefined && !(Number(x.pct) > 0)).length, items: sizeItems(s.items.slice(0, 30).map(kx), hist) };   // 枠 四百五十二：組の見積もり（週％・Fable％・元）を通す。未見積もりは合計に入れず数だけ出す
   } catch (e) { return null; }
 }
 // v236（枠 二百三十一）：雲の待ち（雲に並んでまだ終わっていない枠）。~/.claude/cloud-queue.json（cloud-queue.js が60秒に一度組む）。無い・900秒より古い時は null。棚（shelf.json）とは別の欄で、棚を消さない。
