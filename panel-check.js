@@ -2329,6 +2329,23 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     if (okRun && okWire && okCss) { ok('ヨシの釦の推しと直しの案：推しの釦だけ白の太枠（ヨシを送るでも白）・直しの案は入れ欄に最初から・無ければ枠なしで空欄（枠 三百六十）'); }
     else { ng('推しと直しの案が違う（読み ' + okRun + '・結び ' + okWire + '・白枠 ' + okCss + '）'); }
   }
+  /* v288（枠 四百四十三）：ヨシ待ちには必ず一つの釦に白枠。推しが読めればその釦・読めない時は「後で」と訳の一言（札なし／推しなし／形違い）。印の字は部分一致で当てない。ybOshi・ybRec・ybHas を取り出して動かす */
+  {
+    const a = html.indexOf('function ybOshi('), b = html.indexOf('function ybPopClose(', a);
+    let f = null; try { f = new Function(html.slice(a, b) + '\nreturn { oshi: ybOshi, rec: ybRec, has: ybHas };')(); } catch (e) { f = null; }
+    let okRec = false, okHas = false, okWire = false;
+    if (f) {
+      const pick = (msg, has) => f.rec(f.oshi(msg).pick, has);
+      const withRec = pick('本文\n推し：ヨシを送る', true), fixRec = pick('本文\n推し：直して\n直しの案：乙', true), noLine = pick('本文だけ', true), badForm = pick('本文\n推し：保留', true), noCard = pick('', false);
+      okRec = withRec.pick === 'go' && withRec.note === '' && fixRec.pick === 'fix' && fixRec.note === ''
+        && noLine.pick === 'later' && /推しが読めない/.test(noLine.note) && badForm.pick === 'later' && /推しが読めない/.test(badForm.note)
+        && noCard.pick === 'later' && /問いの札が届いていません/.test(noCard.note);
+      okHas = f.has('印: y1201-1103\n本文', 'y1201-1103') && !f.has('印: y1201-1103-2\n本文', 'y1201-1103') && f.has('印: y1201-1103-2', 'y1201-1103-2') && f.has('y1201-1103 にヨシ', 'y1201-1103') && !f.has('', 'y1201-1103');
+    }
+    okWire = html.indexOf('var rec = ybRec(os.pick, !!info);') >= 0 && html.indexOf('return rec.pick === k ?') >= 0 && html.indexOf('id="ybNoRec"') >= 0 && html.indexOf('if (!ybHas(tt, mark) && !ybHas(mm, mark)) { continue; }') >= 0;
+    if (okRec && okHas && okWire) { ok('ヨシ待ちの白枠は必ず一つ：推しが読めればその釦・札なし／推しなし／形違いは「後で」と訳の一言・印は部分一致で当てない（枠 四百四十三）'); }
+    else { ng('ヨシ待ちの白枠が必ず一つにならない（白枠 ' + okRec + '・印の当て ' + okHas + '・結び ' + okWire + '）'); }
+  }
   /* v275（枠 三百六十八）：後で＝次の待ちがあれば開き、最後の一件（1件だけ）は閉じる。何も送らない。ybPopOpen を偽の画面で動かす */
   {
     const a = html.indexOf('function ybOshi('), b = html.indexOf('/* ---- 過去の札', a);
