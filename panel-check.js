@@ -625,7 +625,7 @@ function staticParts() {
         ['待ち', '', '作業中', '検査中', '止まり', '動きなし', 'ヨシ待ち'].forEach(stat => [false, true].forEach(lost => [false, true].forEach(checking => [false, true].forEach(resting => [0, 1].forEach(yoshiN => [null, { sub: { running: 1 } }].forEach(ura => [0, 2].forEach(waitN => [[0, 0], [3, 1], [3, 3]].forEach(st => {
           const o = { stat: stat, lost: lost, checking: checking, resting: resting, yoshiN: yoshiN, ura: ura, waitN: waitN, stepTotal: st[0], stepDone: st[1], rows: [], left: 0, now: 1700000000 };
           const t = PCh.headText(o), c = PCh.headCat(o), left = PCh.workLeft(o); n++;
-          const sleepT = (t === TX.REST || t === TX.LOST), greenT = (t === TX.CHECKING || t === TX.WAIT || t === TX.ASK || t === TX.ASK_LATE);   /* v287（枠 四百三十九）：問いを出している間も緑の服の猫（ヨシ待ちの絵にしない） */
+          const sleepT = (t === TX.LOST), greenT = (t === TX.REST || t === TX.CHECKING || t === TX.WAIT || t === TX.ASK || t === TX.ASK_LATE);   /* v290（枠 四百四十七）：待機中（休憩中も）は緑の服の猫・寝ている猫は接続不良だけ */   /* v287（枠 四百三十九）：問いを出している間も緑の服の猫（ヨシ待ちの絵にしない） */
           if ((c === 'sleep') !== sleepT || (c === 'green') !== greenT) { bad.push(JSON.stringify(o) + ' → ' + t + '／' + c); }
           if (t === TX.REST && left && !lost) { bad.push('仕事が残るのに休憩中：' + JSON.stringify(o)); }
           if (!lost && (resting || checking) && (stat === '待ち' || stat === '') && !left && t !== TX.REST) { bad.push('仕事が無いのに休憩中でない：' + JSON.stringify(o) + ' → ' + t); }
@@ -633,7 +633,7 @@ function staticParts() {
         }))))))));
         const hsrc = fs.readFileSync(SRC, 'utf8');
         const wired = hsrc.indexOf('core().headCat(headObj())') >= 0 && hsrc.indexOf("el.src = 'genba-taiki-80.png'") >= 0 && hsrc.indexOf('function headObj()') >= 0;
-        if (!bad.length && wired) { ok('頭の猫と字の食い違い：' + n + '通りで 0 件（寝ている猫＝休憩中・接続不良だけ／仕事が残る確認中・待機中＝緑の服の猫／休憩中は仕事が全部無い時だけ）・panel.html は headCat を使う'); }
+        if (!bad.length && wired) { ok('頭の猫と字の食い違い：' + n + '通りで 0 件（寝ている猫＝接続不良だけ・休憩中も緑の服の猫／仕事が残る確認中・待機中＝緑の服の猫／休憩中は仕事が全部無い時だけ）・panel.html は headCat を使う'); }
         else { ng('頭の猫と字の食い違い ' + bad.length + ' 件' + (wired ? '' : '（panel.html が headCat を使っていない）') + '：' + bad.slice(0, 3).join(' ／ ')); }
       }
       /* 枠 三百三十二〜三百三十五（v265）：「様子を写す」＝今まで通り写し、最後に vaio-snap.md の番地を一行足し、同時に ntfy の話題へ『vaio-look』＋写した字を送る（待たない）。「👆 指さす」はそのまま。VAIO の側（yoshi-btn-recv.js・vaio-look.js）は ~/.claude の台本で、手元の作り値で別に確かめた（字面の検査） */
@@ -980,14 +980,14 @@ function staticParts() {
     /* v214（本人の枠 九十）：二枚は縁から繋がる外側の白だけを透明にした新しい名の絵（yoshi-machi2-t-240.png・yoshi-machi-t-240.png）。前の絵（soroe・240）と原版は残す */
     if (H.indexOf('var YOSHI_FLIP_MS = 500;') >= 0 && H.indexOf("var YOSHI_FRAMES = ['yoshi-machi2-t-240.png', 'yoshi-machi-t-240.png'];") >= 0 && H.indexOf('var yf = YOSHI_FRAMES[Math.floor(Date.now() / YOSHI_FLIP_MS) % YOSHI_FRAMES.length];') >= 0 && H.indexOf('if (el.src.indexOf(yf) < 0) { el.src = yf; }') >= 0 && H.indexOf("'genba-taiki-80.png'], YOSHI_FRAMES)") >= 0 && png('yoshi-machi2-t-240.png') === '240x240' && png('yoshi-machi-t-240.png') === '240x240' && ex('yoshi-machi2-soroe-240.png') > 0 && ex('yoshi-machi-240.png') > 0 && ex('yoshi-machi2-240.png') > 0 && ex('yoshi-machi2_src.jpeg') > 0 && ex('yoshi-machi_src.jpeg') > 0) { ok('ヨシ待ちの猫は二枚（yoshi-machi2-t-240.png・yoshi-machi-t-240.png・どちらも 240x240）を YOSHI_FLIP_MS＝500ms ごとに交互に・二枚とも先読み・前の絵（soroe・240）と原版は残る'); } else { ng('ヨシ待ちの二枚の置き方が違う（' + png('yoshi-machi2-t-240.png') + '・' + png('yoshi-machi-t-240.png') + '・前の絵 ' + ex('yoshi-machi2-soroe-240.png') + '/' + ex('yoshi-machi-240.png') + '・原版 ' + ex('yoshi-machi2_src.jpeg') + '/' + ex('yoshi-machi_src.jpeg') + '）'); }
     /* v214（本人の枠 九十）・v215：絵の全体を枠に収める（contain）・箱の地はパネルの黒い地（--bg）・ヨシ待ちの間だけ class="yoshi-fit"・枠の 80x80 は今のまま */
-    if (H.indexOf('#runcat.yoshi-fit{object-fit:contain; background:var(--bg);}') >= 0 && H.indexOf('var yoshiNow = yoshiWaitN() > 0 && !lastLost;') >= 0 && H.indexOf("if (el.className !== (yoshiNow ? 'yoshi-fit' : '')) { el.className = yoshiNow ? 'yoshi-fit' : ''; }") >= 0 && /html,body\{margin:0; background:var\(--bg\);/.test(H) && /#runcat\{width:80px; height:80px; flex:0 0 auto;/.test(H)) { ok('ヨシ待ちの絵は object-fit:contain で全体が 80x80 の枠に収まる・箱の地は body と同じ --bg・class="yoshi-fit" はヨシ待ちの間だけ（ほかの猫は object-fit:none のまま）'); } else { ng('ヨシ待ちの絵の収め方（contain・地の色・class の付け外し）が無い／違う'); }
+    if (H.indexOf('#runcat.yoshi-fit{object-fit:contain; background:var(--bg);}') >= 0 && H.indexOf('var yoshiNow = yoshiWaitN() > 0 && !lastLost;') >= 0 && H.indexOf("if (yoshiNow) { if (el.className !== 'yoshi-fit') { el.className = 'yoshi-fit'; } } else if (el.className === 'yoshi-fit' && el.src.indexOf('yoshi-machi') < 0 && el.complete) { el.className = ''; }") >= 0 && /html,body\{margin:0; background:var\(--bg\);/.test(H) && /#runcat\{width:80px; height:80px; flex:0 0 auto;/.test(H)) { ok('ヨシ待ちの絵は object-fit:contain で全体が 80x80 の枠に収まる・箱の地は body と同じ --bg・class="yoshi-fit" はヨシ待ちの間だけ（ほかの猫は object-fit:none のまま）'); } else { ng('ヨシ待ちの絵の収め方（contain・地の色・class の付け外し）が無い／違う'); }
     /* v215（雲の ⑤の二十二で落ちた：ヨシ待ちだけ猫の上端が 10 → 5）：v214 の class="yoshi" はヨシの釦の .yoshi（display:block・min-height:76px・margin:0 0 10px）にも当たり、
        h1（flex・align-items:center・高さ 80px）の中で猫の余白の箱が 90px になって 5px 上へずれた。#runcat に付ける class に当たる CSS の決まりを全部拾い、
        ①その名だけの決まり（.名{…}）が無い ②#runcat.名 の決まりは描き方（object-fit・background・image-rendering）だけで、箱の寸法・位置・余白を持たない、を字面で見る。
        これで、ヨシ待ちの一言とほかの一言で、⑤の二十二の六値（題の左・上・幅・高さ、猫の左・上）は同じになる。 */
     {
       const css = (H.match(/<style[^>]*>([\s\S]*?)<\/style>/g) || []).join(LF).replace(/\/\*[\s\S]*?\*\//g, '');
-      const names = Array.from(new Set((H.match(/el\.className = yoshiNow \? '([A-Za-z0-9_-]+)'/g) || []).map(x => x.replace(/^.*\? '([^']+)'$/, '$1'))));
+      const names = Array.from(new Set((H.match(/el\.className = '([A-Za-z0-9_-]+)'/g) || []).map(x => x.replace(/^.*= '([^']+)'$/, '$1'))));   /* v290（枠 四百四十五の決め足し）：class は「el.className = '名'」の形で付ける */
       const why = [];
       if (!names.length) { why.push('#runcat に付ける class の名が読めない'); }
       names.forEach(nm => {

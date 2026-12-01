@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '289';
+  var VER = '290';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -130,7 +130,7 @@
   /* 枠 三百二十六（v263）：頭の猫の絵を、頭の字と同じ判定から決める。'sleep'＝寝ている猫（休憩中・接続不良）／'green'＝緑の服の猫（確認中・待機中＝仕事が残っている）／''＝ほかの絵は今までの順（作業中のコマ送り・指差し・ヨシ待ち） */
   function headCat(o) {
     var t = headText(o);
-    return (t === REST_TEXT || t === LOST_TEXT) ? 'sleep' : ((t === CHECKING_TEXT || t === WAIT_TEXT || t === ASK_TEXT || t === ASK_LATE_TEXT) ? 'green' : '');   /* v287（枠 四百三十九）：問いを出している間はヨシ待ちの絵にしない（待機中の緑の服の猫） */
+    return (t === LOST_TEXT) ? 'sleep' : ((t === REST_TEXT || t === CHECKING_TEXT || t === WAIT_TEXT || t === ASK_TEXT || t === ASK_LATE_TEXT) ? 'green' : '');   /* v290（枠 四百四十七）：上の見出しが「待機中」の時（仕事が全部無い『休憩中』も）は緑の服の猫。寝ている猫は接続不良だけ */   /* v287（枠 四百三十九）：問いを出している間はヨシ待ちの絵にしない（待機中の緑の服の猫） */
   }
 
   /* 枠の番号を字から外す（枠 三百七十五）。「次の仕事が3件」のような数は残す（件・本・個・つ・通が続く物は枠の番号と見ない）。 */
