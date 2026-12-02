@@ -1,0 +1,306 @@
+[
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "v.a[2]",
+  "line": 5824,
+  "orig": "ここは攻めましょう、期待値が高いえ",
+  "now": "ここは攻めましょう、期待値が高いです"
+ },
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "v.a[3]",
+  "line": 5824,
+  "orig": "攻めへん理由がないえ",
+  "now": "攻めない理由がないです"
+ },
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "v.d[1]",
+  "line": 5824,
+  "orig": "守りを固めましょうえ",
+  "now": "守りを固めましょう"
+ },
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "v.d[3]",
+  "line": 5824,
+  "orig": "攻めは危険、引きましょうえ",
+  "now": "攻めは危険、引きましょう"
+ },
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "v.d[4]",
+  "line": 5824,
+  "orig": "損を抑えて機を待ちましょうえ",
+  "now": "損を抑えて機を待ちましょう"
+ },
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "v.dere.a[2]",
+  "line": 5824,
+  "orig": "期待値は攻めに傾いていますえ。あなたなら決められます、先生が保証しますえ。",
+  "now": "期待値は攻めに傾いています。あなたなら決められます、先生が保証します。"
+ },
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "v.dere.a[3]",
+  "line": 5824,
+  "orig": "攻める価値がありますえ。あなたの上達ぶり、見ていて頼もしいどすえ。",
+  "now": "攻める価値があります。あなたの上達ぶり、見ていて頼もしいです。"
+ },
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "v.dere.ph[0]",
+  "line": 5824,
+  "orig": "役満が見えていますえ。この配牌に出会えたのは幸運です、先生も胸が高鳴りますえ。",
+  "now": "役満が見えています。この配牌に出会えたのは幸運です、先生も胸が高鳴ります。"
+ },
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "v.dere.dr[2]",
+  "line": 5824,
+  "orig": "国士無双、狙う価値がありますえ。この判断ができるあなたが、先生は誇らしいどすえ。",
+  "now": "国士無双、狙う価値があります。この判断ができるあなたが、先生は誇らしいです。"
+ },
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "v.taunt.ph[0]",
+  "line": 5824,
+  "orig": "役満が見えていますえ。……逃したら承知しませんよ、集中なさい。",
+  "now": "役満が見えています。……逃したら承知しませんよ、集中なさい。"
+ },
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "ae[1]",
+  "line": 5832,
+  "orig": "五分五分に見えますえが、和了率がわずかに上回ります。期待値で攻めが勝つので、前へ出ましょうえ。",
+  "now": "五分五分に見えますが、和了率がわずかに上回ります。期待値で攻めが勝つので、前へ出ましょう。"
+ },
+ {
+  "persona": "sensei",
+  "dialect": "kyoto",
+  "path": "dr[3]",
+  "line": 5832,
+  "orig": "国士無双は、普通の手として伸びにくいからこそ価値が出ますえ。丁寧に。",
+  "now": "国士無双は、普通の手として伸びにくいからこそ価値が出ます。丁寧に。"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.a[2]",
+  "line": 5813,
+  "orig": "攻めるにゃ！ 勝てるにゃ、いっけー！",
+  "now": "攻めるにゃ！ 勝てるにゃ、いっけー！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.a[4]",
+  "line": 5813,
+  "orig": "攻めて速攻、ごはんにありつくにゃ！",
+  "now": "攻めて速攻、ごはんにありつくにゃ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.d[0]",
+  "line": 5813,
+  "orig": "引いとくにゃ",
+  "now": "引いとくにゃ"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.d[1]",
+  "line": 5813,
+  "orig": "ここは引きにゃ",
+  "now": "ここは引きにゃ"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.d[2]",
+  "line": 5813,
+  "orig": "むりせず引くにゃ、あぶないにゃ",
+  "now": "むりせず引くにゃ、あぶないにゃ"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.d[4]",
+  "line": 5813,
+  "orig": "引いて次を狙うにゃ、かしこいにゃ",
+  "now": "引いて次を狙うにゃ、かしこいにゃ"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.dere.ae[0]",
+  "line": 5813,
+  "orig": "際どいけど……ご主人となら攻められるにゃ！ しっぽピーンと立てて、いくにゃ！",
+  "now": "際どいけど……ご主人となら攻められるにゃ！ しっぽピーンと立てて、いくにゃ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.dere.ph[0]",
+  "line": 5813,
+  "orig": "役満にゃー！ ご主人すごいにゃ、だいすきにゃ！ 一姫全力で応援するにゃ！",
+  "now": "役満にゃー！ ご主人すごいにゃ、だいすきにゃ！ 一姫全力で応援するにゃ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.dere.ph[2]",
+  "line": 5813,
+  "orig": "役満、ぜったい逃さないにゃ！ ご主人のために、一姫集中するにゃ！",
+  "now": "役満、ぜったい逃さないにゃ！ ご主人のために、一姫集中するにゃ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.dere.ph[3]",
+  "line": 5813,
+  "orig": "しっぽぶんぶん止まらないにゃ！ 役満にゃ、ご主人いくにゃー！",
+  "now": "しっぽぶんぶん止まらないにゃ！ 役満にゃ、ご主人いくにゃー！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.dere.dr[0]",
+  "line": 5813,
+  "orig": "国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくにゃ！",
+  "now": "国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくにゃ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.dere.dr[2]",
+  "line": 5813,
+  "orig": "国士無双、ぜったい完成させるにゃ！ ご主人の夢は、一姫の夢にゃ！",
+  "now": "国士無双、ぜったい完成させるにゃ！ ご主人の夢は、一姫の夢にゃ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.dere.dr[4]",
+  "line": 5813,
+  "orig": "夢のドラネコ手にゃ！ アガったらごほうび、いっぱいなでてにゃ？",
+  "now": "夢のドラネコ手にゃ！ アガったらごほうび、いっぱいなでてにゃ？"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "ae[1]",
+  "line": 5821,
+  "orig": "際どいけど、攻めるにゃ！ 放銃よりアガりが勝つにゃ、いっけーえにゃ！",
+  "now": "際どいけど、攻めるにゃ！ 放銃よりアガりが勝つにゃ、いっけーにゃ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "ae[2]",
+  "line": 5821,
+  "orig": "ここが勝負にゃ！ おねがい、攻めさせてにゃ！ 引きたくないにゃー！",
+  "now": "ここが勝負にゃ！ おねがい、攻めさせてにゃ！ 引きたくないにゃー！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "ae[4]",
+  "line": 5821,
+  "orig": "ふふん、際どいのは腕が鳴るにゃ。こういうの、速攻で決めるにゃ！",
+  "now": "ふふん、際どいのは腕が鳴るにゃ。こういうの、速攻で決めるにゃ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "ed[1]",
+  "line": 5821,
+  "orig": "際どいけど、引くにゃ。無理して押すと損するにゃ、しっぽ巻くにゃ。",
+  "now": "際どいけど、引くにゃ。無理して押すと損するにゃ、しっぽ巻くにゃ。"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "ed[2]",
+  "line": 5821,
+  "orig": "ここは我慢にゃ……。おねがい、引かせてにゃ。ケガしたくないにゃー。",
+  "now": "ここは我慢にゃ……。おねがい、引かせてにゃ。ケガしたくないにゃー。"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "ed[4]",
+  "line": 5821,
+  "orig": "ふふん、危ないときは引くにゃ。ごはん食べて、次を待つのが賢いにゃ。",
+  "now": "ふふん、危ないときは引くにゃ。ごはん食べて、次を待つのが賢いにゃ。"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "ph[2]",
+  "line": 5821,
+  "orig": "役満、逃さないにゃ！ 一枚ずつ、慎重にいくにゃ、集中にゃ！",
+  "now": "役満、逃さないにゃ！ 一枚ずつ、慎重にいくにゃ、集中にゃ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "ph[4]",
+  "line": 5821,
+  "orig": "決めるにゃ！ 役満、一姫があがってみせるにゃ、ヨシ！",
+  "now": "決めるにゃ！ 役満、一姫があがってみせるにゃ、ヨシ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "dr[2]",
+  "line": 5821,
+  "orig": "国士、一種ずつ集めるにゃ！ あわてず並べるにゃ、集中にゃ！",
+  "now": "国士、一種ずつ集めるにゃ！ あわてず並べるにゃ、集中にゃ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "dr[4]",
+  "line": 5821,
+  "orig": "決めたにゃ！ 国士無双、一本道でいくにゃ、ヨシ！",
+  "now": "決めたにゃ！ 国士無双、一本道でいくにゃ、ヨシ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "v.d[3]",
+  "line": 5813,
+  "orig": "攻めへんにゃ、しっぽ巻いて引くにゃ",
+  "now": "攻めへんにゃ、しっぽ巻いて引くにゃ"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "ae[3]",
+  "line": 5821,
+  "orig": "迷わへんにゃ！ 攻めるって決めたにゃ。一姫についてくるにゃ、ヨシ！",
+  "now": "迷わへんにゃ！ 攻めるって決めたにゃ。一姫についてくるにゃ、ヨシ！"
+ },
+ {
+  "persona": "ichihime",
+  "dialect": "kyoto",
+  "path": "ed[3]",
+  "line": 5821,
+  "orig": "迷わへんにゃ！ 引くって決めたにゃ。かしこく次を狙うにゃ、ヨシ！",
+  "now": "迷わへんにゃ！ 引くって決めたにゃ。かしこく次を狙うにゃ、ヨシ！"
+ }
+]
