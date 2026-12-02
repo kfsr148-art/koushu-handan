@@ -1,0 +1,1001 @@
+{
+ "dialect": "bushi",
+ "name": "⑧武士",
+ "made": "2026-12-02",
+ "note": "枠 四百六十一・方言の行 ⑧武士 の言葉の蓄え（四つの引き出し）。語り口は reports/kuchou-*.md の ⑧武士（でござる・にござる・なされ・が良い・ゆえ・いたす・参る）の男の武家の形で書いた。姫君・奥方様は本体の advBushiFem が女の形へ直す前提。source は語の元（刀・城・合戦の語、故事、語尾の辞書の頁）で、機械で頁を取り、鍵の語が載っている事までを確かめた。牌の呼び名（何を）の見立ての組み合わせは今回作った物で、例の文そのものの用例ではない。fits は 456 の表と同じ attack／defend／both。",
+ "counts": {
+  "何を": 31,
+  "なぜ": 34,
+  "どうする": 29,
+  "締め": 29
+ },
+ "total": 123,
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "石高の萬子",
+   "meaning": "萬子。「万」の字を、万石で数える石高に見立てる",
+   "usage": "石高の萬子が厚いゆえ、一色に染めて参る。",
+   "source": "https://ja.wikipedia.org/wiki/石高",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "一万石の一萬",
+   "meaning": "一萬。大名と呼ばれる境目の一万石に見立てる",
+   "usage": "一万石の一萬は、端ゆえ先に手放すが良い。",
+   "source": "https://ja.wikipedia.org/wiki/大名",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "矢束の索子",
+   "meaning": "索子。竹の柄を、竹で作る矢の束に見立てる",
+   "usage": "矢束の索子を、一色に揃えなされ。",
+   "source": "https://ja.wikipedia.org/wiki/矢",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "鷹の一索",
+   "meaning": "一索（鳥の絵の牌）。鷹狩の鷹に見立てる",
+   "usage": "鷹の一索は、端ゆえ早めに放つが良い。",
+   "source": "https://ja.wikipedia.org/wiki/鷹狩",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "鍔の一筒",
+   "meaning": "一筒（丸一つの牌）。刀の鍔に見立てる",
+   "usage": "鍔の一筒は、端ゆえ先に切るが良い。",
+   "source": "https://ja.wikipedia.org/wiki/鍔",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "的の筒子",
+   "meaning": "筒子。丸い柄を、弓の的に見立てる",
+   "usage": "的の筒子が並んだ、射抜くまででござる。",
+   "source": "https://ja.wikipedia.org/wiki/的_(弓道)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "白旗の白",
+   "meaning": "白。降参や源氏の旗印の白旗に見立てる",
+   "usage": "白旗の白は、守りの盾に残すが良い。",
+   "source": "https://ja.wikipedia.org/wiki/白旗",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "赤備えの中",
+   "meaning": "中（赤い字の牌）。武具を赤で揃えた赤備えに見立てる",
+   "usage": "赤備えの中が二枚、鳴いて攻めるが良い。",
+   "source": "https://ja.wikipedia.org/wiki/赤備え",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "若武者の發",
+   "meaning": "發（緑の字の牌）。緑を若さに見立てて若武者と呼ぶ",
+   "usage": "若武者の發は、二枚揃うまで待つが良い。",
+   "source": "https://kotobank.jp/word/%E8%8B%A5%E6%AD%A6%E8%80%85",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "四天王の風牌",
+   "meaning": "東南西北の四種。四人一組の四天王に見立てる",
+   "usage": "四天王の風牌は、場と席を見て残すが良い。",
+   "source": "https://ja.wikipedia.org/wiki/四天王",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "外様の字牌",
+   "meaning": "字牌。数の並びに入れぬ牌を、外様大名に見立てる",
+   "usage": "外様の字牌は、一枚きりなら先に払うが良い。",
+   "source": "https://ja.wikipedia.org/wiki/外様大名",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "旗本の役牌",
+   "meaning": "役牌。大将のそば近くを固める旗本に見立てる",
+   "usage": "旗本の役牌が対子、鳴いて進むが良い。",
+   "source": "https://ja.wikipedia.org/wiki/旗本",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "三本の矢の刻子",
+   "meaning": "刻子（同じ牌三枚）。毛利元就の三本の矢に見立てる",
+   "usage": "三本の矢の刻子は、折れぬ形でござる。",
+   "source": "https://ja.wikipedia.org/wiki/三子教訓状",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "大小二本差しの対子",
+   "meaning": "対子（同じ牌二枚）。武士の大小二本の刀に見立てる",
+   "usage": "大小二本差しの対子を、雀頭に据えなされ。",
+   "source": "https://ja.wikipedia.org/wiki/日本刀",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "雁行の順子",
+   "meaning": "順子（数の並び三枚）。斜めに連なる雁行の陣に見立てる",
+   "usage": "雁行の順子が二組、良い形でござる。",
+   "source": "https://ja.wikipedia.org/wiki/陣形",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "本陣の雀頭",
+   "meaning": "雀頭。大将の居る本陣に見立てる",
+   "usage": "本陣の雀頭が定まれば、手は整うでござる。",
+   "source": "https://ja.wikipedia.org/wiki/本陣",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "二刀流の両面",
+   "meaning": "両面待ち。両の手に刀を持つ二刀流に見立てる",
+   "usage": "二刀流の両面ゆえ、押して参る。",
+   "source": "https://ja.wikipedia.org/wiki/二刀流",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "狭間の嵌張",
+   "meaning": "嵌張（間の一枚待ち）。城壁の狭い窓の狭間に見立てる",
+   "usage": "狭間の嵌張は、受けが細うござる。",
+   "source": "https://ja.wikipedia.org/wiki/狭間",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "搦め手の辺張",
+   "meaning": "辺張（端の待ち）。城の裏口の搦め手に見立てる",
+   "usage": "搦め手の辺張は、後に回すが良い。",
+   "source": "https://ja.wikipedia.org/wiki/搦手",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "浪人の孤立牌",
+   "meaning": "孤立牌。主家を持たぬ浪人に見立てる",
+   "usage": "浪人の孤立牌から、切って参る。",
+   "source": "https://ja.wikipedia.org/wiki/浪人",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "置き盾の安全牌",
+   "meaning": "安全牌。地に立てて矢を防ぐ置き盾に見立てる",
+   "usage": "置き盾の安全牌を、一枚抱えるが良い。",
+   "source": "https://ja.wikipedia.org/wiki/盾",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "伏兵の危険牌",
+   "meaning": "危険牌。待ち伏せの伏兵に見立てる",
+   "usage": "伏兵の危険牌は、抱えて回るが良い。",
+   "source": "https://ja.wiktionary.org/wiki/伏兵",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "外堀の端牌",
+   "meaning": "一・九の端牌。城の外側の外堀に見立てる",
+   "usage": "外堀の端牌から、順に切って参る。",
+   "source": "https://ja.wikipedia.org/wiki/堀",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "本丸の中張牌",
+   "meaning": "二〜八の中張牌。城の中心の本丸に見立てる",
+   "usage": "本丸の中張牌は、手の要でござる。",
+   "source": "https://ja.wikipedia.org/wiki/本丸",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "兜首のドラ",
+   "meaning": "ドラ。兜を着けた身分ある武者の首＝大きな手柄に見立てる",
+   "usage": "兜首のドラが二枚、押す値打ちがござる。",
+   "source": "https://kotobank.jp/word/%E5%85%9C%E9%A6%96",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "総大将の親",
+   "meaning": "親。全軍を率いる総大将に見立てる",
+   "usage": "総大将の親番ゆえ、押す値打ちがござる。",
+   "source": "https://ja.wikipedia.org/wiki/総大将",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "手勢の十三枚",
+   "meaning": "手牌十三枚。手元の兵＝手勢に見立てる",
+   "usage": "手勢の十三枚、まだ形が見えぬでござる。",
+   "source": "https://ja.wiktionary.org/wiki/手勢",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "援軍のツモ",
+   "meaning": "ツモ。加勢に来る援軍に見立てる",
+   "usage": "援軍のツモを待つより、守りが先でござる。",
+   "source": "https://ja.wiktionary.org/wiki/援軍",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "布陣の配牌",
+   "meaning": "配牌。戦の前の陣の配り＝布陣に見立てる",
+   "usage": "布陣の配牌が良い、攻めて参る。",
+   "source": "https://ja.wiktionary.org/wiki/布陣",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "一番槍の立直",
+   "meaning": "最初の立直。戦で最初に槍を付けた手柄に見立てる",
+   "usage": "一番槍の立直を取れば、場は我が方でござる。",
+   "source": "https://ja.wikipedia.org/wiki/一番槍",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "勝鬨の和了",
+   "meaning": "和了。勝ち戦で上げる鬨の声に見立てる",
+   "usage": "勝鬨の和了まで、あと一枚でござる。",
+   "source": "https://ja.wikipedia.org/wiki/鬨",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "鎬を削る",
+   "meaning": "激しく競り合う（刀の鎬が削れるほど斬り合う）",
+   "usage": "鎬を削る場ゆえ、一枚の差が物を言うでござる。",
+   "source": "https://kotobank.jp/word/%E9%8E%AC%E3%82%92%E5%89%8A%E3%82%8B",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "鍔迫り合い",
+   "meaning": "互いに譲らぬ競り合い",
+   "usage": "鍔迫り合いの局面、引けば負けでござる。",
+   "source": "https://ja.wikipedia.org/wiki/鍔迫り合い",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "切羽詰まる",
+   "meaning": "追い詰められて身動きが取れぬ（切羽は鍔を挟む金具）",
+   "usage": "切羽詰まる前に、盾を一枚残すが良い。",
+   "source": "https://ja.wiktionary.org/wiki/切羽詰まる",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "付け焼き刃",
+   "meaning": "急ごしらえで、すぐ剥がれる力",
+   "usage": "付け焼き刃の形では、押し切れぬでござる。",
+   "source": "https://ja.wiktionary.org/wiki/付け焼き刃",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "抜き差しならぬ",
+   "meaning": "退くも進むもできぬ（刀が抜けも差せもせぬ）",
+   "usage": "抜き差しならぬ手ゆえ、腹を決めて押すが良い。",
+   "source": "https://kotobank.jp/word/%E6%8A%9C%E3%81%8D%E5%B7%AE%E3%81%97%E3%81%AA%E3%82%89%E3%81%AA%E3%81%84",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "反りが合わぬ",
+   "meaning": "相性が悪い（刀の反りと鞘が合わぬ）",
+   "usage": "反りが合わぬ牌は、手に置けぬでござる。",
+   "source": "https://kotobank.jp/word/%E5%8F%8D%E3%82%8A%E3%81%8C%E5%90%88%E3%82%8F%E3%81%AA%E3%81%84",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "太刀打ちできぬ",
+   "meaning": "まともに張り合えぬ",
+   "usage": "遠い手では、太刀打ちできぬでござる。",
+   "source": "https://kotobank.jp/word/%E5%A4%AA%E5%88%80%E6%89%93%E3%81%A1",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "伝家の宝刀",
+   "meaning": "いざという時にだけ使う切り札",
+   "usage": "伝家の宝刀は、大一番で抜くものでござる。",
+   "source": "https://ja.wiktionary.org/wiki/伝家の宝刀",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "諸刃の剣",
+   "meaning": "役にも立つが、己も傷つく恐れがある",
+   "usage": "押しは諸刃の剣、形を見て決めるが良い。",
+   "source": "https://ja.wiktionary.org/wiki/諸刃の剣",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "背水の陣",
+   "meaning": "退路を断って決死で当たる",
+   "usage": "背水の陣ゆえ、退く道は無いでござる。",
+   "source": "https://ja.wiktionary.org/wiki/背水の陣",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "天王山",
+   "meaning": "勝負の分かれ目（山崎の戦いの天王山）",
+   "usage": "天王山の一局、先に取った方が勝つでござる。",
+   "source": "https://ja.wiktionary.org/wiki/天王山",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "外堀を埋める",
+   "meaning": "目当ての前に、周りの妨げから取り除く",
+   "usage": "外堀を埋めてこそ、本丸に届くでござる。",
+   "source": "https://kotobank.jp/word/%E5%A4%96%E5%A0%80%E3%82%92%E5%9F%8B%E3%82%81%E3%82%8B",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "多勢に無勢",
+   "meaning": "少人数では大勢に敵わぬ",
+   "usage": "三人が攻めておる。多勢に無勢でござる。",
+   "source": "https://ja.wiktionary.org/wiki/多勢に無勢",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "刀折れ矢尽きる",
+   "meaning": "戦う手立てが尽きる",
+   "usage": "刀折れ矢尽きる前に、引くのも武略でござる。",
+   "source": "https://ja.wiktionary.org/wiki/刀折れ矢尽きる",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "三十六計逃げるに如かず",
+   "meaning": "形勢が悪ければ逃げるのが最上の策",
+   "usage": "三十六計逃げるに如かず、守りでござる。",
+   "source": "https://ja.wiktionary.org/wiki/三十六計逃げるに如かず",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "勝って兜の緒を締めよ",
+   "meaning": "勝っても油断せず気を引き締める",
+   "usage": "勝って兜の緒を締めよ、と申すでござる。",
+   "source": "https://ja.wiktionary.org/wiki/勝って兜の緒を締めよ",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "武士に二言はない",
+   "meaning": "一度言った事は翻さぬ",
+   "usage": "武士に二言は無い。攻めと申せば攻めでござる。",
+   "source": "https://kotobank.jp/word/%E6%AD%A6%E5%A3%AB%E3%81%AB%E4%BA%8C%E8%A8%80%E3%81%AF%E3%81%AA%E3%81%84",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "武士は食わねど高楊枝",
+   "meaning": "貧しくとも気位を高く保つ",
+   "usage": "武士は食わねど高楊枝、安手でも胸を張るが良い。",
+   "source": "https://ja.wiktionary.org/wiki/武士は食わねど高楊枝",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "敵に塩を送る",
+   "meaning": "争う相手を助ける（謙信が信玄に塩を送った話）",
+   "usage": "甘い牌を切れば、敵に塩を送る事になるでござる。",
+   "source": "https://ja.wikipedia.org/wiki/敵に塩を送る",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "矢面に立つ",
+   "meaning": "攻めをまともに受ける立場に立つ",
+   "usage": "親の立直の矢面に立つのは、損でござる。",
+   "source": "https://kotobank.jp/word/%E7%9F%A2%E9%9D%A2%E3%81%AB%E7%AB%8B%E3%81%A4",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "一矢報いる",
+   "meaning": "敵の攻めに、わずかでもやり返す",
+   "usage": "一矢報いる形は、まだ残っておるでござる。",
+   "source": "https://kotobank.jp/word/%E4%B8%80%E7%9F%A2%E3%82%92%E5%A0%B1%E3%81%84%E3%82%8B",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "旗色が悪い",
+   "meaning": "形勢が不利（戦場の旗の様子から）",
+   "usage": "旗色が悪いゆえ、守りを固めなされ。",
+   "source": "https://kotobank.jp/word/%E6%97%97%E8%89%B2",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "いざ鎌倉",
+   "meaning": "一大事が起きた時（鎌倉へ馳せ参じる御家人の心得）",
+   "usage": "いざ鎌倉という時の盾を、一枚残すが良い。",
+   "source": "https://ja.wikipedia.org/wiki/いざ鎌倉",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "一所懸命",
+   "meaning": "賜った一か所の領地を命がけで守る",
+   "usage": "一所懸命に守った形ゆえ、残すが良い。",
+   "source": "https://ja.wiktionary.org/wiki/一所懸命",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "兵は神速を尊ぶ",
+   "meaning": "戦は何より素早さが大事",
+   "usage": "兵は神速を尊ぶ。早い手は押すが良い。",
+   "source": "https://ja.wiktionary.org/wiki/兵は神速を尊ぶ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "彼を知り己を知れば百戦殆うからず",
+   "meaning": "敵と味方の実情を知れば負けぬ（孫子）",
+   "usage": "彼を知り己を知れば、百戦殆うからずでござる。",
+   "source": "https://ja.wikipedia.org/wiki/孫子_(書物)",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "勝負は時の運",
+   "meaning": "勝ち負けは巡り合わせで、力どおりにはならぬ",
+   "usage": "勝負は時の運、形が良ければ押すまででござる。",
+   "source": "https://ja.wiktionary.org/wiki/勝負は時の運",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "小田原評定",
+   "meaning": "長引くばかりで決まらぬ相談",
+   "usage": "小田原評定は無用、早く決めるが良い。",
+   "source": "https://ja.wiktionary.org/wiki/小田原評定",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "洞ヶ峠",
+   "meaning": "形勢を見て有利な側に付こうと様子を見る",
+   "usage": "洞ヶ峠を決め込むのも、一つの手でござる。",
+   "source": "https://ja.wikipedia.org/wiki/洞ヶ峠",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "三日天下",
+   "meaning": "ごく短い間しか保てぬ天下（明智光秀の故事）",
+   "usage": "先に和了っても、守らねば三日天下でござる。",
+   "source": "https://ja.wiktionary.org/wiki/三日天下",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "肉を切らせて骨を断つ",
+   "meaning": "己も傷つく覚悟で、相手に大きな痛手を与える",
+   "usage": "肉を切らせて骨を断つ、押して参る。",
+   "source": "https://ja.wiktionary.org/wiki/肉を切らせて骨を断つ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "弁慶の泣き所",
+   "meaning": "強い者にもある唯一の弱み",
+   "usage": "嵌張は、弁慶の泣き所でござる。",
+   "source": "https://ja.wiktionary.org/wiki/弁慶の泣き所",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "火蓋を切る",
+   "meaning": "戦いを始める（火縄銃の火蓋を開く）",
+   "usage": "戦の火蓋は切られた、後は押すのみでござる。",
+   "source": "https://kotobank.jp/word/%E7%81%AB%E8%93%8B%E3%82%92%E5%88%87%E3%82%8B",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "横槍が入る",
+   "meaning": "脇から邪魔が入る（合戦で横から槍を突き入れる）",
+   "usage": "横槍の立直が入った、形を見直すが良い。",
+   "source": "https://ja.wiktionary.org/wiki/横槍を入れる",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "出陣いたす",
+   "meaning": "攻めに出る",
+   "usage": "形は整うた、出陣いたす。",
+   "source": "https://ja.wiktionary.org/wiki/出陣",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "討って出る",
+   "meaning": "こちらから攻めに出る",
+   "usage": "討って出るが良い、手は熟しておる。",
+   "source": "https://ja.wiktionary.org/wiki/打って出る",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "斬り込む",
+   "meaning": "相手の構えへ踏み込んで攻める",
+   "usage": "筒子の真ん中へ、斬り込むが良い。",
+   "source": "https://kotobank.jp/word/%E5%88%87%E8%BE%BC%E3%82%80",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "押して参る",
+   "meaning": "押し通して進む（「推して参る」の言い回しから）",
+   "usage": "両面が残った、押して参る。",
+   "source": "",
+   "fits": "attack",
+   "made": true
+  },
+  {
+   "drawer": "どうする",
+   "word": "先陣を切る",
+   "meaning": "誰より先に仕掛ける",
+   "usage": "先陣を切って、立直と参る。",
+   "source": "https://ja.wiktionary.org/wiki/先陣",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "名乗りを上げる",
+   "meaning": "立直で聴牌を名乗り出る",
+   "usage": "聴牌したら、立直で名乗りを上げるが良い。",
+   "source": "https://kotobank.jp/word/%E5%90%8D%E4%B9%97%E3%82%8A%E3%82%92%E4%B8%8A%E3%81%92%E3%82%8B",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "采配を振る",
+   "meaning": "先頭に立って指図する",
+   "usage": "親番ゆえ、采配を振って攻めるが良い。",
+   "source": "https://ja.wikipedia.org/wiki/采配",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "一騎打ちに出る",
+   "meaning": "一対一で勝負する",
+   "usage": "立直には立直、一騎打ちに出るが良い。",
+   "source": "https://ja.wikipedia.org/wiki/一騎討ち",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "鯉口を切る",
+   "meaning": "すぐ抜けるよう刀の鞘口を緩める＝構えておく",
+   "usage": "あと一枚、鯉口を切っておくが良い。",
+   "source": "https://ja.wiktionary.org/wiki/鯉口を切る",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "狼煙を上げる",
+   "meaning": "事を起こす合図をする",
+   "usage": "役牌を鳴いて、狼煙を上げるが良い。",
+   "source": "https://ja.wikipedia.org/wiki/狼煙",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "討ち取りに参る",
+   "meaning": "相手を倒しに行く",
+   "usage": "満貫の手ゆえ、討ち取りに参る。",
+   "source": "https://ja.wiktionary.org/wiki/討ち取る",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "助太刀を得る",
+   "meaning": "鳴いて加勢を受ける",
+   "usage": "鳴いて助太刀を得るが良い。",
+   "source": "https://ja.wiktionary.org/wiki/助太刀",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "駒を進める",
+   "meaning": "次の段へ進む",
+   "usage": "形が良い、一歩駒を進めるが良い。",
+   "source": "https://kotobank.jp/word/%E9%A7%92%E3%82%92%E9%80%B2%E3%82%81%E3%82%8B",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "受けて立つ",
+   "meaning": "挑まれた勝負に応じる",
+   "usage": "受けて立つが良い、形は負けておらぬ。",
+   "source": "https://kotobank.jp/word/%E5%8F%97%E3%81%91%E3%81%A6%E7%AB%8B%E3%81%A4",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "籠城いたす",
+   "meaning": "城に立て籠もって守る",
+   "usage": "籠城いたす、盾は三枚ござる。",
+   "source": "https://ja.wikipedia.org/wiki/籠城",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "陣を固める",
+   "meaning": "守りの構えを固くする",
+   "usage": "陣を固めなされ、親が攻めておる。",
+   "source": "https://ja.wikipedia.org/wiki/陣",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "殿を務める",
+   "meaning": "退く軍の最後尾で追手を防ぐ",
+   "usage": "安全牌で殿を務めつつ、退くが良い。",
+   "source": "https://ja.wiktionary.org/wiki/殿",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "盾を構える",
+   "meaning": "安全牌を前に出して守る",
+   "usage": "盾を構えなされ、立直が入ったでござる。",
+   "source": "https://ja.wikipedia.org/wiki/盾",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "兵糧を蓄える",
+   "meaning": "長い守りに備えて安全牌を貯める",
+   "usage": "安全牌の兵糧を蓄えなされ。",
+   "source": "https://ja.wikipedia.org/wiki/兵糧",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "城門を閉ざす",
+   "meaning": "攻めを止めて守りに徹する",
+   "usage": "城門を閉ざし、嵐の過ぎるを待つが良い。",
+   "source": "https://ja.wikipedia.org/wiki/城門",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "刀を鞘に収める",
+   "meaning": "攻めをやめる",
+   "usage": "刀を鞘に収め、守りに回るが良い。",
+   "source": "https://ja.wikipedia.org/wiki/鞘",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "手綱を締める",
+   "meaning": "勝手に走らぬよう引き締める",
+   "usage": "手綱を締めなされ、押し過ぎでござる。",
+   "source": "https://kotobank.jp/word/%E6%89%8B%E7%B6%B1%E3%82%92%E7%B7%A0%E3%82%81%E3%82%8B",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "見切る",
+   "meaning": "見込みが無いと判じて捨てる／太刀筋を見極める",
+   "usage": "遠い手は、早めに見切るが良い。",
+   "source": "https://ja.wiktionary.org/wiki/見切る",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "間合を計る",
+   "meaning": "相手との距離を測って、出る時を待つ",
+   "usage": "間合を計るが良い、聴牌はまだ遠うござる。",
+   "source": "https://ja.wikipedia.org/wiki/間合い",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "物見を出す",
+   "meaning": "敵の様子を探る",
+   "usage": "まず物見を出し、河を読むが良い。",
+   "source": "https://ja.wiktionary.org/wiki/物見",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "正眼に構える",
+   "meaning": "剣先を相手の目に向ける中段の構え＝攻守どちらにも動ける形",
+   "usage": "正眼に構え、様子を見るが良い。",
+   "source": "https://ja.wikipedia.org/wiki/五行の構え",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "一刀両断にする",
+   "meaning": "迷わず、きっぱり片を付ける",
+   "usage": "迷いは一刀両断、端から切るが良い。",
+   "source": "https://ja.wiktionary.org/wiki/一刀両断",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "残心を保つ",
+   "meaning": "打った後も気を抜かずに構える",
+   "usage": "切った後も残心を保ち、河を見るが良い。",
+   "source": "https://ja.wikipedia.org/wiki/残心",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "陣を敷く",
+   "meaning": "構えを定めて備える",
+   "usage": "字牌を残して、守りの陣を敷くが良い。",
+   "source": "https://kotobank.jp/word/%E5%B8%83%E9%99%A3",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜でござる",
+   "meaning": "言い切りの語尾（名詞＋でござる）",
+   "usage": "攻めでござる。",
+   "source": "https://president.jp/articles/-/33975",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜にござる",
+   "meaning": "言い切りの語尾（家老の形・名詞＋にござる）",
+   "usage": "守りにござる。",
+   "source": "",
+   "fits": "both",
+   "made": true
+  },
+  {
+   "drawer": "締め",
+   "word": "〜てござる",
+   "meaning": "「〜ている」の武家の形（ござる＝補助動詞「ある」「いる」の丁寧語）",
+   "usage": "形は整うてござる。",
+   "source": "https://kotobank.jp/word/%E5%BE%A1%E5%BA%A7%E3%82%8B",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜なされ",
+   "meaning": "勧め・指図の語尾（「なさる」の古風な命令形）",
+   "usage": "守りを固めなされ。",
+   "source": "https://kotobank.jp/word/%E7%82%BA%E3%81%95%E3%82%8B-590264",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜が良い",
+   "meaning": "勧めの語尾（動詞＋が良い）",
+   "usage": "迷わず押すが良い。",
+   "source": "https://serai.jp/hobby/1265991",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ゆえ",
+   "meaning": "理由のつなぎ（〜だから）",
+   "usage": "形が悪いゆえ、守りでござる。",
+   "source": "https://kotobank.jp/word/%E6%95%85",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "いざ",
+   "meaning": "事を始める時の掛け声",
+   "usage": "いざ、攻めて参ろう。",
+   "source": "https://kotobank.jp/word/%E3%81%84%E3%81%96",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "御意",
+   "meaning": "承知・同意の返事",
+   "usage": "御意。守りでござる。",
+   "source": "https://ja.wiktionary.org/wiki/御意",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "左様",
+   "meaning": "そのとおり、の相づち",
+   "usage": "左様、攻め時でござる。",
+   "source": "https://serai.jp/hobby/1265991",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜と申す",
+   "meaning": "「〜と言う」の改まった形",
+   "usage": "勝負は時の運と申す。",
+   "source": "https://serai.jp/hobby/1265991",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜いたす",
+   "meaning": "「する」の改まった形",
+   "usage": "最後までお供いたす。",
+   "source": "https://ja.wiktionary.org/wiki/致す",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜て参る",
+   "meaning": "「〜て行く」の改まった形",
+   "usage": "一色に染めて参る。",
+   "source": "https://ja.wiktionary.org/wiki/参る",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜所存",
+   "meaning": "「〜するつもり」の改まった形",
+   "usage": "最後まで押し通す所存でござる。",
+   "source": "https://ja.wiktionary.org/wiki/所存",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜つかまつる",
+   "meaning": "「する」のへりくだった古い形",
+   "usage": "一手、指南つかまつる。",
+   "source": "https://kotobank.jp/word/%E4%BB%95%E3%82%8B",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "かたじけない",
+   "meaning": "ありがたい、恐れ多い",
+   "usage": "良いツモが来た、かたじけない。",
+   "source": "https://ja.wiktionary.org/wiki/かたじけない",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "天晴れ",
+   "meaning": "見事だ、と褒める声",
+   "usage": "天晴れな形でござる。",
+   "source": "https://ja.wiktionary.org/wiki/天晴れ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "お見事",
+   "meaning": "出来映えを褒める声",
+   "usage": "お見事、聴牌でござる。",
+   "source": "https://ja.wiktionary.org/wiki/見事",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "無念",
+   "meaning": "悔しい、心残りだ",
+   "usage": "無念なれど、守りでござる。",
+   "source": "https://ja.wiktionary.org/wiki/無念",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "不覚を取る",
+   "meaning": "油断して失敗する",
+   "usage": "押せば、不覚を取るでござる。",
+   "source": "https://kotobank.jp/word/%E4%B8%8D%E8%A6%9A%E3%82%92%E5%8F%96%E3%82%8B",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "是非に及ばず",
+   "meaning": "良し悪しを論じるまでもない、やむを得ぬ（信長の言葉と伝わる）",
+   "usage": "是非に及ばず、守りでござる。",
+   "source": "https://ja.wikipedia.org/wiki/本能寺の変",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "武運を祈る",
+   "meaning": "戦の運を祈る、の送り言葉",
+   "usage": "押すと決めたら、武運を祈るでござる。",
+   "source": "https://ja.wiktionary.org/wiki/武運",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "大儀であった",
+   "meaning": "ご苦労であった、のねぎらい",
+   "usage": "長い守り、大儀でござった。",
+   "source": "https://ja.wiktionary.org/wiki/大儀",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "心得た",
+   "meaning": "承知した",
+   "usage": "心得た、攻めでござる。",
+   "source": "https://ja.wiktionary.org/wiki/心得る",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "いざ尋常に勝負",
+   "meaning": "潔く、正々堂々と勝負しよう",
+   "usage": "いざ尋常に、勝負でござる。",
+   "source": "https://kotobank.jp/word/%E5%B0%8B%E5%B8%B8",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "相違ござらぬ",
+   "meaning": "間違いない",
+   "usage": "攻め時に、相違ござらぬ。",
+   "source": "https://ja.wiktionary.org/wiki/相違",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "面目ない",
+   "meaning": "恥ずかしくて顔向けできぬ",
+   "usage": "放銃しては、面目ないでござる。",
+   "source": "https://ja.wiktionary.org/wiki/面目ない",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "御免こうむる",
+   "meaning": "断る、遠慮する",
+   "usage": "深追いは、御免こうむるでござる。",
+   "source": "https://ja.wiktionary.org/wiki/御免",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "油断は禁物",
+   "meaning": "気の緩みは避けねばならぬ",
+   "usage": "親の河が静かでも、油断は禁物でござる。",
+   "source": "https://ja.wiktionary.org/wiki/禁物",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "然らば",
+   "meaning": "それならば、のつなぎ",
+   "usage": "然らば、守りに回るでござる。",
+   "source": "https://ja.wiktionary.org/wiki/然らば",
+   "fits": "defend"
+  }
+ ]
+}

@@ -1,0 +1,817 @@
+{
+ "dialect": "miyazaki",
+ "name": "②宮崎",
+ "made": "2026-12-02",
+ "note": "枠 四百六十一・方言の行「②宮崎」の言葉の蓄え（四つの引き出し）。語尾と形は reports/kuchou-*.md の ②宮崎（っちゃ・っちゃが・じゃ・が・ど・〜ね・〜ない・〜んか・〜やんせ・ぢゃす・ござんす）に合わせた。source は語・形・見立ての元の語が載っている頁（2026-12-02 に取って字を確かめた）で、例の文そのものの用例ではない。「何を」の呼び名は牌の名＋宮崎の語の組み合わせを今回作った物。椎葉村方言語彙集（山の集落）の語は浜の人物と土地がずれる。made:true は元の頁が取れなかった語。fits は attack／defense／both。",
+ "counts": {
+  "何を": 24,
+  "なぜ": 26,
+  "どうする": 26,
+  "締め": 24
+ },
+ "total": 100,
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "一本釣りの単騎",
+   "meaning": "単騎待ち（一枚だけを狙う待ち）。カツオの一本釣りに見立てる",
+   "usage": "一本釣りの単騎で待つっちゃが。",
+   "source": "https://ja.wikipedia.org/wiki/カツオ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "鳥山の一索",
+   "meaning": "一索（鳥の絵の牌）。魚の群れの上に立つ鳥山に見立てる",
+   "usage": "鳥山の一索が重なったら、攻め時じゃ。",
+   "source": "https://ja.wikipedia.org/wiki/鳥山",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "日向夏の白",
+   "meaning": "白。日向夏の白い内皮に見立てる",
+   "usage": "日向夏の白は、二枚あるかい残すが。",
+   "source": "https://ja.wikipedia.org/wiki/ヒュウガナツ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "完熟マンゴーの中",
+   "meaning": "中（赤い字の牌）。宮崎の完熟マンゴーに見立てる",
+   "usage": "完熟マンゴーの中は、てげ値打ちがあるが。",
+   "source": "https://ja.wikipedia.org/wiki/マンゴー",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "飫肥杉の發",
+   "meaning": "發（緑の字の牌）。日南の飫肥杉に見立てる",
+   "usage": "飫肥杉の發から切りね。",
+   "source": "https://ja.wikipedia.org/wiki/飫肥杉",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "朝日の東",
+   "meaning": "東。日向＝「朝日の直射す国」から",
+   "usage": "朝日の東は、親なら残すっちゃが。",
+   "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/area_stories/miyazaki.html",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "夕日の西",
+   "meaning": "西。日向＝「夕日の日照る国」から",
+   "usage": "夕日の西は、盾に持っちょるが。",
+   "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/area_stories/miyazaki.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "日南の南",
+   "meaning": "南。県の最南端の県南（日南・串間）から",
+   "usage": "日南の南から、先に切りねよ。",
+   "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/area_stories/miyazaki.html",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "高千穂の北",
+   "meaning": "北。県北の高千穂から",
+   "usage": "高千穂の北は、安全やかい残すが。",
+   "source": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/area_stories/miyazaki.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "鬼の洗濯板の索子",
+   "meaning": "索子（筋の並ぶ牌）。青島の鬼の洗濯板に見立てる",
+   "usage": "鬼の洗濯板の索子が、てげ並んぢょる。",
+   "source": "https://ja.wikipedia.org/wiki/青島_(宮崎県)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "網元の雀頭",
+   "meaning": "雀頭（手の頭）。網子を束ねる網元に見立てる",
+   "usage": "網元の雀頭は、もう決まっちょるが。",
+   "source": "https://ja.wikipedia.org/wiki/網元",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "網子の面子",
+   "meaning": "面子（三枚一組）。網元の下で働く網子の組に見立てる",
+   "usage": "網子の面子が、あと一つ足りんが。",
+   "source": "https://ja.wikipedia.org/wiki/網元",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "潮目の両面",
+   "meaning": "両面待ち。魚の集まる潮目（潮境）に見立てる",
+   "usage": "潮目の両面は、よう釣れるど。",
+   "source": "https://ja.wikipedia.org/wiki/潮境",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "凪の安全牌",
+   "meaning": "安全牌。風の止んだ凪に見立てる",
+   "usage": "凪の安全牌を、一枚持っちょるが。",
+   "source": "https://ja.wikipedia.org/wiki/凪",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "時化の危険牌",
+   "meaning": "危険牌。海の荒れる時化に見立てる",
+   "usage": "時化の危険牌は、切らんで持っちょるが。",
+   "source": "https://ja.wikipedia.org/wiki/時化",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "外道の浮き牌",
+   "meaning": "浮き牌。狙っていないのに釣れた魚＝外道に見立てる",
+   "usage": "外道の浮き牌から、切りね。",
+   "source": "https://ja.wiktionary.org/wiki/外道",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "雑魚の一九牌",
+   "meaning": "孤立した一九牌。入り混じった小魚＝雑魚に見立てる",
+   "usage": "雑魚の一九牌は、先に海へ戻しね。",
+   "source": "https://ja.wiktionary.org/wiki/雑魚",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "撒き餌の捨て牌",
+   "meaning": "相手の誘いの捨て牌。魚を寄せる撒き餌に見立てる",
+   "usage": "撒き餌の捨て牌には、食いつかんが。",
+   "source": "https://ja.wikipedia.org/wiki/まき餌",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "大漁旗のドラ",
+   "meaning": "ドラ。大漁で帰る船が掲げる大漁旗に見立てる",
+   "usage": "大漁旗のドラが、二枚も来ちょるっちゃ。",
+   "source": "https://ja.wikipedia.org/wiki/大漁旗",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "戻りガツオの赤五",
+   "meaning": "赤五。脂の乗る戻り鰹に見立てる",
+   "usage": "戻りガツオの赤五は、手放さんが。",
+   "source": "https://ja.wikipedia.org/wiki/カツオ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "延縄の多面待ち",
+   "meaning": "多面待ち。枝縄をたくさん下げる延縄に見立てる",
+   "usage": "延縄の多面待ちなら、どれか食うど。",
+   "source": "https://ja.wikipedia.org/wiki/延縄",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "灯台の現物",
+   "meaning": "現物（確かな安全牌）。船を導く灯台に見立てる",
+   "usage": "灯台の現物を頼りに、港へ戻るが。",
+   "source": "https://ja.wikipedia.org/wiki/灯台",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "ふてー手",
+   "meaning": "大きい手（フテー＝大きい）",
+   "usage": "ふてー手じゃ、押していこーや。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "いお",
+   "meaning": "上がり牌の呼び名（イウォ＝魚）",
+   "usage": "待ちよったいおが、やっと来たが。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "てげてげ",
+   "meaning": "ほどほど・適当に",
+   "usage": "欲はてげてげでいっちゃが。",
+   "source": "https://kumanichi.com/articles/1238352",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "てげ",
+   "meaning": "とても",
+   "usage": "てげ危ねーかい、止めるが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "よだきい",
+   "meaning": "面倒くさい",
+   "usage": "よだきい形は、早めに捨てるが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "のさん",
+   "meaning": "つらい・嫌だ",
+   "usage": "愚形ばっかりで、のさんが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "おじい",
+   "meaning": "怖い・恐ろしい",
+   "usage": "親のリーチは、おじいかい降りるが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "しんきねー",
+   "meaning": "いらいらする",
+   "usage": "聴牌が遠いと、しんきねーが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "はげらしい",
+   "meaning": "悔しい・忌々しい",
+   "usage": "振り込んだら、はげらしいかい守るが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ひったまがる",
+   "meaning": "とても驚く（ひっ＋たまがる）",
+   "usage": "裏ドラ三枚で、ひったまがったが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ほんじゃまこち",
+   "meaning": "本当に",
+   "usage": "ほんじゃまこち、いい形になったっちゃが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "げなげな言葉は嘘やげな",
+   "meaning": "推測や伝聞ばかりを戒める言い習わし",
+   "usage": "げなげな言葉は嘘やげな、河を見て決めるが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "日向時間",
+   "meaning": "のんびりした時間の感覚",
+   "usage": "日向時間で構えちょったら、間に合わんが。",
+   "source": "https://www.fun-japan.jp/jp/articles/13420",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "いもがらぼくと",
+   "meaning": "見た目は立派だが中は柔らかい（お人よし）",
+   "usage": "いもがらぼくとの手じゃ、無理はせんが。",
+   "source": "https://ja.wikipedia.org/wiki/いもがらぼくと",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜かい",
+   "meaning": "〜から（理由・中部以南）",
+   "usage": "二枚切れちょるかい、待ちは薄いが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜けんど",
+   "meaning": "〜けれど（逆接）",
+   "usage": "形はいいけんど、巡目が遅いが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜ごたる",
+   "meaning": "〜のようだ",
+   "usage": "下家は染め手のごたる。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜げな",
+   "meaning": "〜だそうだ・〜らしい（伝聞・推測）",
+   "usage": "上家はもう聴牌げな。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜よる",
+   "meaning": "〜している最中（進行）",
+   "usage": "下家が萬子を集めよるかい、絞るが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "青竹割ったよーな",
+   "meaning": "潔い（椎葉の定型句）",
+   "usage": "青竹割ったよーに、すぱっと降りるが。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "待てば海路の日和あり",
+   "meaning": "待てば好機が来る",
+   "usage": "待てば海路の日和ありじゃ、一巡待つが。",
+   "source": "https://ja.wiktionary.org/wiki/待てば海路の日和あり",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "逃がした魚は大きい",
+   "meaning": "取り逃がした物は大きく見える",
+   "usage": "見逃した牌は、逃がした魚で大きいが。",
+   "source": "https://ja.wiktionary.org/wiki/逃がした魚は大きい",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "海老で鯛を釣る",
+   "meaning": "小さい元手で大きい得を取る",
+   "usage": "安い鳴きで、海老で鯛を釣るっちゃ。",
+   "source": "https://ja.wiktionary.org/wiki/海老で鯛を釣る",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "腐っても鯛",
+   "meaning": "良い物は傷んでも値打ちがある",
+   "usage": "腐っても鯛じゃ、ドラは最後まで持つが。",
+   "source": "https://ja.wiktionary.org/wiki/腐っても鯛",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "急がば回れ",
+   "meaning": "急ぐ時ほど確かな道を",
+   "usage": "急がば回れじゃ、一回降りるが。",
+   "source": "https://ja.wiktionary.org/wiki/急がば回れ",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "二兎を追う者は一兎をも得ず",
+   "meaning": "二つを狙うと両方逃がす",
+   "usage": "二兎を追えば、一兎も得んど。",
+   "source": "https://ja.wiktionary.org/wiki/二兎を追う者は一兎をも得ず",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "後の祭り",
+   "meaning": "手遅れ",
+   "usage": "振り込んでからじゃ、後の祭りやが。",
+   "source": "https://ja.wiktionary.org/wiki/後の祭り",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "潮時",
+   "meaning": "ちょうどよい頃合い",
+   "usage": "今が降りる潮時じゃが。",
+   "source": "https://ja.wiktionary.org/wiki/潮時",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜ね",
+   "meaning": "軽い命令（連用形＋ね）",
+   "usage": "端の牌から、はよ切りね。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜ねよ",
+   "meaning": "軽い命令＋よ",
+   "usage": "安全牌を一枚、持ちねよ。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜ない",
+   "meaning": "〜なさい（連用形＋ない）",
+   "usage": "相手の河を、よう読みない。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜んか",
+   "meaning": "〜しなさい（否定の問いの形の命令）",
+   "usage": "リーチが来たら、はよー降りんか。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜こーや",
+   "meaning": "〜しようよ（誘い）",
+   "usage": "両面じゃ、押していこーや。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜てくれやんせ",
+   "meaning": "〜てください（丁寧な頼み）",
+   "usage": "字牌から切ってくれやんせ。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜やんせ",
+   "meaning": "〜なさいませ（尊敬やんすの命令形）",
+   "usage": "安全牌を一枚、残しやんせ。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜てくれんの",
+   "meaning": "〜てくれないか（くだけた頼み）",
+   "usage": "ドラは最後まで残してくれんの。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜てくんない",
+   "meaning": "〜てください（椎葉の丁寧な頼み）",
+   "usage": "筋を数えてくんない。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜てみらんの",
+   "meaning": "〜てごらん",
+   "usage": "一つ鳴いてみらんの。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜ちょる",
+   "meaning": "〜ている（存続・状態）",
+   "usage": "盾は二枚、持っちょるが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜きる",
+   "meaning": "〜できる（能力可能）",
+   "usage": "両面なら、最後まで押しきるが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "よう〜ん",
+   "meaning": "〜できない",
+   "usage": "愚形じゃ、よう押さんが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "なおす",
+   "meaning": "片付ける",
+   "usage": "いらん字牌は、先になおしね。",
+   "source": "https://kumanichi.com/articles/1238356",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "がまだす",
+   "meaning": "がんばる・精を出す",
+   "usage": "あと一巡、がまだしね。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "気をつけーよー",
+   "meaning": "気をつけなさいよ",
+   "usage": "親の河に、気をつけーよー。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "用心せにゃー",
+   "meaning": "用心しなければ",
+   "usage": "ドラ筋には、用心せにゃー。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "にぐる",
+   "meaning": "逃げる",
+   "usage": "親のリーチが来たら、にぐるが。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "待っときない",
+   "meaning": "待っていなさい",
+   "usage": "もいっとき、待っときない。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "どんげかせんといかん",
+   "meaning": "どうにかしないといけない",
+   "usage": "愚形は、どんげかせんといかんが。",
+   "source": "https://ja.wikipedia.org/wiki/諸県弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜ごつある",
+   "meaning": "〜したい（意志形＋ごつある）",
+   "usage": "あと一枚じゃ、上がろうごつある。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "潮目を読む",
+   "meaning": "場の流れの変わり目を見る",
+   "usage": "潮目を読んで、押し引きを決めるっちゃ。",
+   "source": "https://ja.wikipedia.org/wiki/潮境",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "流れに棹さす",
+   "meaning": "流れに乗って進む",
+   "usage": "流れに棹さして、押していくが。",
+   "source": "https://ja.wiktionary.org/wiki/流れに棹さす",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "大船に乗る",
+   "meaning": "安心して任せる",
+   "usage": "大船に乗ったつもりで、任せね。",
+   "source": "https://ja.wiktionary.org/wiki/大船に乗る",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "港へ戻る",
+   "meaning": "降りる（守りに回る）の言い換え",
+   "usage": "時化の前に、港へ戻りね。",
+   "source": "",
+   "fits": "defense",
+   "made": true
+  },
+  {
+   "drawer": "どうする",
+   "word": "舵を切る",
+   "meaning": "方針を変える",
+   "usage": "守りへ舵を切りね。",
+   "source": "",
+   "fits": "defense",
+   "made": true
+  },
+  {
+   "drawer": "締め",
+   "word": "〜っちゃ",
+   "meaning": "〜のだ",
+   "usage": "押すなら今やっちゃ。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜っちゃが",
+   "meaning": "〜んだよ",
+   "usage": "待ちは三面あるっちゃが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜じゃ",
+   "meaning": "〜だ（断定・ぢゃ）",
+   "usage": "あと一枚で聴牌じゃ。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜が",
+   "meaning": "〜よ（終止形に付く・語尾下げ）",
+   "usage": "字牌から切るが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜じ",
+   "meaning": "〜よ（県央・語尾上げ）",
+   "usage": "当たり牌は、まだ山に残っちょったじ。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ど",
+   "meaning": "〜だろう（推量）",
+   "usage": "押せば、後悔するど。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ぢゃろ",
+   "meaning": "〜だろう",
+   "usage": "上家は聴牌ぢゃろ。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やっちゃろ",
+   "meaning": "〜なのだろう",
+   "usage": "対面は染め手やっちゃろ。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜と？",
+   "meaning": "〜の？（問い）",
+   "usage": "まだ押すと？",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "どんげけ？",
+   "meaning": "どうだい？（県北の柔らかい問い）",
+   "usage": "手の具合はどんげけ？",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜こっせん？",
+   "meaning": "〜くない？（軽く同意を求める）",
+   "usage": "嵌張待ちは、よだきこっせん？",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ぢゃす",
+   "meaning": "〜です（中部の丁寧）",
+   "usage": "あと一枚で聴牌ぢゃす。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ござんす",
+   "meaning": "〜ございます",
+   "usage": "攻め時でござんす。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜じゃわ",
+   "meaning": "〜だわ（性別を問わない わ）",
+   "usage": "大物じゃわ。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ちょるよ",
+   "meaning": "〜ているよ",
+   "usage": "いい形になっちょるよ。",
+   "source": "https://smartlog.jp/195416",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜っちゃない？",
+   "meaning": "〜くない？・〜じゃない？",
+   "usage": "待ちが薄いっちゃない？",
+   "source": "https://www.fun-japan.jp/jp/articles/13420",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜っちゃわ",
+   "meaning": "〜なんだよね",
+   "usage": "愚形ばっかりで、やべっちゃわ。",
+   "source": "https://www.fun-japan.jp/jp/articles/13420",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜っちゃろね",
+   "meaning": "〜だったんだろうね",
+   "usage": "当たり牌は何じゃったっちゃろね。",
+   "source": "https://www.fun-japan.jp/jp/articles/13420",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜なせぇ",
+   "meaning": "〜ですね（椎葉の丁寧）",
+   "usage": "配牌がえーなせぇ。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜もんねー",
+   "meaning": "〜だものね",
+   "usage": "字牌は安全じゃもんねー。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜のー",
+   "meaning": "〜ねえ（詠嘆）",
+   "usage": "親のリーチは、おとろしーのー。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "遠いも遠い",
+   "meaning": "とても遠い（言葉を重ねる強調）",
+   "usage": "今度の手は、上がりが遠いも遠いなぁ。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "んど",
+   "meaning": "おや・まあ（感嘆詞）",
+   "usage": "んど、ドラが三枚も重なったが。",
+   "source": "https://ja.wikipedia.org/wiki/宮崎弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "だんだんなせー",
+   "meaning": "ありがとう（椎葉の挨拶）",
+   "usage": "いい牌を、だんだんなせー。",
+   "source": "https://www2.ninjal.ac.jp/past-projects/chiikibunka/pdf/shiiba2019.pdf",
+   "fits": "attack"
+  }
+ ]
+}

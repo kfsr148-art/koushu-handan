@@ -1,0 +1,831 @@
+{
+ "dialect": "aomori",
+ "name": "⑥青森（津軽）",
+ "made": "2026-12-02",
+ "note": "枠 四百六十一・方言の行 ⑥青森（津軽）の四つの引き出し。語り口は reports/kuchou-*.md ⑥青森の決め（言い切り「だ」・誘う「べ」・「びょん」は読みと見込みだけ・理由「はんで」・丁寧な命令「連用形＋へ」）。source は語・形が載っている頁（黒石観光協会の津軽弁の頁・ウィキペディア津軽弁・青森県警察の方言標語・各事物の頁）で、例の文そのものの用例ではない。例の文の活用（濁り・否定・て形）は元の型への当てはめを含む。「何を」の呼び名は、元のある津軽の語と牌の名の組み合わせを今回作った（made は語の元が無い物だけに付ける＝0）。fits は attack／defense／both（枠 四百五十六の表は defend と綴っている）。",
+ "counts": {
+  "何を": 25,
+  "なぜ": 25,
+  "どうする": 25,
+  "締め": 27
+ },
+ "total": 102,
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "まっこのドラ",
+   "meaning": "ドラ。まっこ＝お年玉（もらって嬉しい上乗せ）",
+   "usage": "まっこのドラ、二枚あるはんで押すべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/matter",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "ほたこの安牌",
+   "meaning": "取っておく安全牌。ほたこ＝へそくり",
+   "usage": "ほたこの安牌、一枚持っておくべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/matter",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "だらこの手",
+   "meaning": "安い手。だらこ＝小銭",
+   "usage": "だらこの手だはんで、早ぐ降りるべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/matter",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "ずぐりの筒子",
+   "meaning": "筒子。ずぐり＝こま（丸い物）",
+   "usage": "ずぐりの筒子、端から切るべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/matter",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "すがまの索子",
+   "meaning": "索子。すがま＝つらら（細長い物）",
+   "usage": "すがまの索子、ずっぱど集めるべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/matter",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "びだの白",
+   "meaning": "白。びだ＝めんこ（無地の平たい札）",
+   "usage": "びだの白、先に切るべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/matter",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "りんごの中",
+   "meaning": "中（赤い字の牌）。赤く色づくりんごに見立てる",
+   "usage": "りんごの中、二枚そろうまで持つべ。",
+   "source": "https://ja.wikipedia.org/wiki/リンゴ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "王林の發",
+   "meaning": "發（緑の字の牌）。黄緑色のりんご「王林」に見立てる",
+   "usage": "王林の發、重なったら鳴ぐべ。",
+   "source": "https://ja.wikipedia.org/wiki/王林_(リンゴ)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "めごこの赤五",
+   "meaning": "赤五。めごこ＝可愛い子",
+   "usage": "めごこの赤五、大事に持つべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/person",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "あんこの一",
+   "meaning": "一（数の頭）。あんこ＝長男。＊暗刻と音が同じ",
+   "usage": "あんこの一、浮いでらはんで切るべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/person",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "よでこの九",
+   "meaning": "九（数の末）。よでこ＝末っ子",
+   "usage": "よでこの九、先に切るべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/person",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "けやぐの牌",
+   "meaning": "くっつく相方の牌（対子・塔子の相手）。けやぐ＝友達",
+   "usage": "けやぐの牌、来るまで待つべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/person",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "はんちゃの字牌",
+   "meaning": "身を包む守りの字牌。はんちゃ＝綿入りはんてん。＊半荘と音が同じ",
+   "usage": "はんちゃの字牌、二枚持って降りるべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/matter",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "がちゃめぎの形",
+   "meaning": "愚形（嵌張・辺張）。がちゃめぎ＝ぬかるみ",
+   "usage": "がちゃめぎの形だはんで、押せば危ねびょん。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "けんどの筋",
+   "meaning": "筋。けんど＝道",
+   "usage": "けんどの筋、まず確かめるべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/matter",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "げっぱの一枚",
+   "meaning": "山に残る最後の一枚の待ち。げっぱ＝いちばんあと",
+   "usage": "げっぱの一枚待ちだば、降りるべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "じゃっぱの牌",
+   "meaning": "手に残った余りの牌。じゃっぱ＝雑把・魚の粗",
+   "usage": "じゃっぱの牌から、先になげるべ。",
+   "source": "https://ja.wikipedia.org/wiki/じゃっぱ汁",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "けの汁の手",
+   "meaning": "細かくばらばらな手。けの汁＝細かく刻んだ具の汁",
+   "usage": "けの汁の手だはんで、守るべ。",
+   "source": "https://ja.wikipedia.org/wiki/けの汁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "鏡絵の手",
+   "meaning": "表に見せる攻めの手。扇ねぷたの表の絵＝鏡絵",
+   "usage": "鏡絵の手だ、ヤーヤドーで押すべ。",
+   "source": "https://ja.wikipedia.org/wiki/弘前ねぷた",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "見送りの牌",
+   "meaning": "鳴かずに見送る牌。扇ねぷたの裏の絵＝見送り絵",
+   "usage": "見送りの牌だ、黙って流すべ。",
+   "source": "https://ja.wikipedia.org/wiki/弘前ねぷた",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "お岩木山の手",
+   "meaning": "大物手。岩木山＝津軽富士・お岩木山",
+   "usage": "お岩木山の手だじゃ、けっぱるべ。",
+   "source": "https://ja.wikipedia.org/wiki/岩木山",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "こぎんの順子",
+   "meaning": "目を数えて一つずつ作る順子。こぎん刺し＝目を数えて刺す刺し子",
+   "usage": "こぎんの順子、目数えで刺すべ。",
+   "source": "https://ja.wikipedia.org/wiki/こぎん刺し",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "唐塗の手",
+   "meaning": "塗りと研ぎを重ねて育てる手。唐塗＝津軽塗の代表の技",
+   "usage": "唐塗の手だ、研いで待つべ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽漆器",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "ストーブ列車の手",
+   "meaning": "遅い手。津軽鉄道の冬のストーブ列車",
+   "usage": "ストーブ列車の手だば、ゆったど行ぐべ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽鉄道",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "地吹雪の場",
+   "meaning": "先の見えない危ない場（他家のリーチの後）",
+   "usage": "地吹雪の場だはんで、降りるべ。",
+   "source": "https://ja.wikipedia.org/wiki/吹雪",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "だびょんより、まず確認",
+   "meaning": "「だろう」で打たず先に確かめる（県警の標語「だびょん ごったより まず確認」）",
+   "usage": "だびょんより、まず確認だ。河ば見ろ。",
+   "source": "https://www.police.pref.aomori.jp/keimubu/kouhou/hyougo.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "まぐられるぐらいがちょんどいい",
+   "meaning": "追い越されるくらいがちょうどいい（標語「まぐるんだば まぐられるぐらいが ちょんどいい」）",
+   "usage": "まぐられるぐらいがちょんどいいはんで、待つべ。",
+   "source": "https://www.police.pref.aomori.jp/keimubu/kouhou/hyougo.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "からぽねやめば事故のもど",
+   "meaning": "確かめを怠ければ事故のもと（標語「安全確認 からぽねやめば 事故のもど」）",
+   "usage": "筋の確認、からぽねやめば事故のもどだ。",
+   "source": "https://www.police.pref.aomori.jp/keimubu/kouhou/hyougo.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "わんつかの「かもしれない」",
+   "meaning": "少しの「かもしれない」を持つ（標語「わんつかの かもしれないを 持ってけせ」）",
+   "usage": "わんつかの「かもしれない」、持って打つべ。",
+   "source": "https://www.police.pref.aomori.jp/keimubu/kouhou/hyougo.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ゆとりで待でば、いっとまが",
+   "meaning": "ゆとりで待てばほんの少しの間（標語「赤信号 ゆとりで待でば いっとまが」）",
+   "usage": "ゆとりで待でば、いっとまがだ。",
+   "source": "https://www.police.pref.aomori.jp/keimubu/kouhou/hyougo.html",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "わんつかだはんで",
+   "meaning": "「少しだから」と甘く見る（標語・ウィクショナリーの用例）",
+   "usage": "わんつかだはんでと押せば、放銃だびょん。",
+   "source": "https://en.wiktionary.org/wiki/だはんで",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "じょっぱり",
+   "meaning": "意地っぱり",
+   "usage": "じょっぱりで押せば、後悔するびょん。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "けっぱる",
+   "meaning": "がんばる",
+   "usage": "聴牌だはんで、けっぱる値打ちあるじゃ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "あずましい",
+   "meaning": "気持ちがいい・落ち着く",
+   "usage": "安牌二枚あれば、あずましいじゃ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "まいね",
+   "meaning": "だめ",
+   "usage": "愚形のままだばまいねはんで、降りるべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "うだで",
+   "meaning": "大変だ",
+   "usage": "親の満貫さ放銃せば、うだでじゃ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "いだわしぃ",
+   "meaning": "もったいない",
+   "usage": "ドラ切るのは、いだわしぃじゃ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "けね",
+   "meaning": "簡単",
+   "usage": "両面二つだば、聴牌はけねじゃ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "へずね",
+   "meaning": "苦しい",
+   "usage": "嵌張ばしだば、へずねびょん。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ばくせ",
+   "meaning": "くやしい",
+   "usage": "降りで上がり逃せば、ばくせじゃ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "さだだ",
+   "meaning": "困ったこと",
+   "usage": "安牌が尽きれば、さだだじゃ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "えふりこぎ",
+   "meaning": "見栄っぱり",
+   "usage": "えふりこぎの高め狙いは、遠回りだ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ほんずねぇ",
+   "meaning": "ドジだ",
+   "usage": "筋も見ねんで切るのは、ほんずねぇじゃ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ちゃかし",
+   "meaning": "そそっかしい",
+   "usage": "ちゃかしの早切りは、放銃のもどだ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "からきじ",
+   "meaning": "わがまま",
+   "usage": "からきじで押せば、点棒まがすびょん。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "きまげる",
+   "meaning": "腹が立つ（標語「きまげでも…」）",
+   "usage": "きまげでも、押し返せば損だ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "よげ",
+   "meaning": "多い",
+   "usage": "待ちの枚数よげだはんで、押すべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "かっつぐ",
+   "meaning": "追いつく",
+   "usage": "あと一枚でかっつぐはんで、押すべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "津軽の馬鹿塗り",
+   "meaning": "馬鹿丁寧に塗りを重ねる津軽塗の異名",
+   "usage": "津軽の馬鹿塗りだ、丁寧に重ねれば勝つ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽漆器",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ねぷたは鏡絵と見送り",
+   "meaning": "扇ねぷたは表（鏡絵）と裏（見送り絵）で一台＝攻めと守りの両方",
+   "usage": "ねぷたは鏡絵と見送りだ、攻守そろえるべ。",
+   "source": "https://ja.wikipedia.org/wiki/弘前ねぷた",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "押すべ",
+   "meaning": "押そう（終止形＋べ＝意志・勧誘。「食べるべ！」）",
+   "usage": "両面の聴牌だ、押すべ。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "降りるべ",
+   "meaning": "降りよう（「食べるべ！」の型）",
+   "usage": "親のリーチだはんで、降りるべ。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜ねば",
+   "meaning": "〜しなければ（「はやぐとろけねば」「あるがねば」）",
+   "usage": "押す前に、筋ば確かめねば。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "きいつけへ",
+   "meaning": "気をつけなさい（連用形＋へ＝丁寧な命令。標語「きいつけへ」）",
+   "usage": "親のリーチだ、きいつけへ。",
+   "source": "https://www.police.pref.aomori.jp/keimubu/kouhou/hyougo.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜へ",
+   "meaning": "〜しなさい（連用形＋へ。「読みへ」「おぎへ」）",
+   "usage": "切る前に、河ば見へ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜てけへ",
+   "meaning": "〜してください（「かいでけへ」）",
+   "usage": "あと一巡、待ってけへ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜でけろ",
+   "meaning": "〜してくれ（標語「つけでけろ」・「けろ」＝ください）",
+   "usage": "安牌は一枚、残してけろ。",
+   "source": "https://www.police.pref.aomori.jp/keimubu/kouhou/hyougo.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜せ",
+   "meaning": "〜しろ（「する」の命令形。「手伝いせ！」）",
+   "usage": "先に字牌の整理せ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜ば見ろ",
+   "meaning": "〜を見ろ（標語「前ば見ろ」・一段の命令は「ろ」）",
+   "usage": "河ば見ろ。筋ば見ろ。",
+   "source": "https://www.police.pref.aomori.jp/keimubu/kouhou/hyougo.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "とろける",
+   "meaning": "片づける",
+   "usage": "浮いだ字牌、はやぐとろけねば。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "なげる",
+   "meaning": "捨てる",
+   "usage": "浮いだ牌は、先になげるべ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ちょす",
+   "meaning": "さわる・いじる",
+   "usage": "対子ばちょせば、形崩れるびょん。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "かだる",
+   "meaning": "参加する（勝負に加わる）",
+   "usage": "聴牌したはんで、勝負さかだるべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ねまる",
+   "meaning": "座る（腰を据えて待つ）",
+   "usage": "安牌持って、ねまって待つべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "たなぐ",
+   "meaning": "持つ",
+   "usage": "役牌の対子、たなぐべ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "はっける",
+   "meaning": "走る（早上がりへ走る）",
+   "usage": "安手だば、はっけるべ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ほろごる",
+   "meaning": "払い落とす",
+   "usage": "嵌張の塔子、ほろごるべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ふんじゃらむ",
+   "meaning": "やっつける",
+   "usage": "親の連荘、ふんじゃらむべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "すぐだまる",
+   "meaning": "ちぢこまる（身を固めて守る）",
+   "usage": "リーチ来たら、すぐだまって守るべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "のれそれ",
+   "meaning": "おもいっきり・全力で",
+   "usage": "満貫見えだら、のれそれ押すべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ゆったど",
+   "meaning": "ゆっくりと",
+   "usage": "手遠いはんで、ゆったど構えるべ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "しかへる",
+   "meaning": "教える・知らせる",
+   "usage": "河が、待ちばしかへるびょん。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ぬぐだまる",
+   "meaning": "あたたまる（点棒が増える）",
+   "usage": "点棒でぬぐだまったら、守るべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/action",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "けっぱれ",
+   "meaning": "頑張れ",
+   "usage": "あと一枚だ、けっぱれ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜ばいいんず",
+   "meaning": "〜すればいいのよ（「こうせばいいんず！」）",
+   "usage": "迷ったら、字牌から切ればいいんず。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜べ。",
+   "meaning": "意志・勧誘の締め（決める・誘う文）",
+   "usage": "満貫の形だ、最後まで押すべ。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜だ。",
+   "meaning": "言い切り（断定は共通語と同じ「だ」）",
+   "usage": "親のリーチだ。守りだ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜びょん。",
+   "meaning": "推量（〜だろう）。読み・見込みの文だけに付ける",
+   "usage": "筋だはんで、通るびょん。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜だびょん。",
+   "meaning": "名詞＋推量（「…だびょん」＝だろう）",
+   "usage": "待ちは、たぶん索子だびょん。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜じゃ。",
+   "meaning": "文末の動詞・形容詞に付いて強める（「さびじゃ」）",
+   "usage": "親の河、危ねじゃ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "んだ。",
+   "meaning": "そうだ",
+   "usage": "んだ。攻めの形だ。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "んだじゃ！",
+   "meaning": "そうだった！",
+   "usage": "んだじゃ！ドラは東だ。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "んだっきゃ。",
+   "meaning": "そうだよね",
+   "usage": "形いいはんで押すべ、んだっきゃ。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "んだびょん。",
+   "meaning": "そう思うよ（そうだろう）",
+   "usage": "んだびょん。降りる方が得だびょん。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜んだべ？",
+   "meaning": "〜んだろう？（尻上がりで質問「行くんだべ？」）",
+   "usage": "両面の方ば残すんだべ？",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜はんで。",
+   "meaning": "〜から（理由で止める。「電話したはんで」）",
+   "usage": "降りるべ。安牌あるはんで。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜んず。",
+   "meaning": "〜のよ（「結婚したんず」）",
+   "usage": "筋ば見で切ったんず。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜べし！",
+   "meaning": "〜しよう・すべし（標語「わだるべし！」「守るべし」）",
+   "usage": "安牌持って、守るべし！",
+   "source": "https://www.police.pref.aomori.jp/keimubu/kouhou/hyougo.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜の！",
+   "meaning": "〜といいね（「晴れればいいの！」）",
+   "usage": "次でツモればいいの！",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "へば！",
+   "meaning": "じゃあね（別れの一言）",
+   "usage": "次の局で取り返すべ。へば！",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "わいは！",
+   "meaning": "あらまぁ！（驚きの一言。「わぃはぁ」）",
+   "usage": "わいは！役満の形だじゃ。",
+   "source": "https://www.rinya.maff.go.jp/tohoku/syo/tugaru/jouhouhatushin/waiha/index.html",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "おろ～",
+   "meaning": "おやまぁ～",
+   "usage": "おろ～、ドラ三枚だ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "どすべぇ。",
+   "meaning": "どうしよう",
+   "usage": "安牌が尽きた、どすべぇ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "だはんで、",
+   "meaning": "だから（文の頭の接続詞。「だはんで、言ったべやー」）",
+   "usage": "だはんで、降りるって言ったべ。",
+   "source": "https://en.wiktionary.org/wiki/だはんで",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "したばって、",
+   "meaning": "だけど",
+   "usage": "形はいい。したばって、親が怖いびょん。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "せば、",
+   "meaning": "だったら",
+   "usage": "せば、筋から切るべ。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "まんず、",
+   "meaning": "本当に・とても",
+   "usage": "まんず、いい形だじゃ。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "いねいね",
+   "meaning": "い〜よ、い〜よ",
+   "usage": "いねいね、安手で流すべ。",
+   "source": "https://kuroishi.or.jp/about-2/profile/welcome_jun/tugaruben/expressions",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜でごす。",
+   "meaning": "〜でございます（弘前の丁寧な形・丁寧な人格だけ）",
+   "usage": "あと一枚で聴牌でごす。",
+   "source": "https://ja.wikipedia.org/wiki/津軽弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ねし。",
+   "meaning": "〜ね（津軽の丁寧語「よぐ来てけだねし」・お嬢様の語）",
+   "usage": "守りが先だねし。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ねは。",
+   "meaning": "〜ですよね（弘前の年配女性の上品な形・マダムの語）",
+   "usage": "早めに守りに回るねは。",
+   "source": "https://kuroishi.or.jp/about-2/welcome_jun/tugaruben/ending",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "ヤーヤドー！",
+   "meaning": "弘前ねぷたの進行の掛け声",
+   "usage": "攻めだ。ヤーヤドー！",
+   "source": "https://ja.wikipedia.org/wiki/弘前ねぷた",
+   "fits": "attack"
+  }
+ ]
+}

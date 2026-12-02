@@ -1,0 +1,911 @@
+{
+ "dialect": "osaka",
+ "name": "④大阪",
+ "made": "2026-12-02",
+ "note": "枠 四百六十一・④大阪の行の言葉の蓄え（四つの引き出し）。口調は reports/kuchou-*.md の ④大阪の節に合わせた（軍師＝連用形＋や／ずんだ＝連用形＋な・ねん／先生＝なはれ／執事＝船場のだす・でおます・だんさん／お嬢様＝ごわす・お〜やしとくれやす／マダム＝とくなはれ・まっせ／一姫＝てえな）。人格を限る語は meaning に「〜だけ」「〜の形」と書いた。source は 2026-12-02 に取って、語か形が載っている事を確かめた頁で、例の文そのものの用例ではない。「何を」の呼び名は、牌の名と大阪の物の名を今回組み合わせた形で、source は大阪の物の側の頁（組み合わせの形ごとの元は無い）。fits は attack／defense／both。",
+ "counts": {
+  "何を": 27,
+  "なぜ": 28,
+  "どうする": 26,
+  "締め": 31
+ },
+ "total": 112,
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "さらぴんの白",
+   "meaning": "白（図柄の無い牌）。さらぴん＝真っ新の品",
+   "usage": "さらぴんの白は、鳴ける間だけ持っときや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "紅しょうがの赤五",
+   "meaning": "赤五（赤い五の牌）。たこ焼きに入れる紅しょうがに見立てる",
+   "usage": "紅しょうがの赤五は、最後まで抱えとき。",
+   "source": "https://ja.wikipedia.org/wiki/たこ焼き",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "青のりの發",
+   "meaning": "發（緑の字の牌）。たこ焼きに振る青のりに見立てる",
+   "usage": "青のりの發が重なったら、押しや。",
+   "source": "https://ja.wikipedia.org/wiki/たこ焼き",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "たこ焼きのピンズ",
+   "meaning": "筒子（丸の並ぶ牌）。丸いたこ焼きに見立てる",
+   "usage": "たこ焼きのピンズが連なったら、攻めや。",
+   "source": "https://ja.wikipedia.org/wiki/たこ焼き",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "串のソーズ",
+   "meaning": "索子（竹の棒の牌）。串カツの串に見立てる",
+   "usage": "串のソーズは、端から外しとき。",
+   "source": "https://ja.wikipedia.org/wiki/串カツ",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "大福帳のマンズ",
+   "meaning": "萬子（漢数字の牌）。商家が数字を書き付けた帳面に見立てる",
+   "usage": "大福帳のマンズで染めたら、高うなるで。",
+   "source": "https://ja.wikipedia.org/wiki/大福帳",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "キタの北",
+   "meaning": "北（風牌）。大阪の繁華街キタ（梅田）に掛ける",
+   "usage": "キタの北は、一枚きりなら先に切りや。",
+   "source": "https://ja.wikipedia.org/wiki/キタ",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "ミナミの南",
+   "meaning": "南（風牌）。大阪の繁華街ミナミ（難波）に掛ける",
+   "usage": "ミナミの南が二枚あるなら、残しとき。",
+   "source": "https://ja.wikipedia.org/wiki/ミナミ",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "東西屋の東と西",
+   "meaning": "東と西（風牌）。東西屋＝ちんどん屋の古い呼び名",
+   "usage": "東西屋の東と西は、守りに置いとき。",
+   "source": "https://ja.wikipedia.org/wiki/チンドン屋",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "どんつきの一九",
+   "meaning": "端牌（一と九）。どんつき＝突き当たり",
+   "usage": "どんつきの一九は、守りの盾になるで。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "二度漬けの待ち",
+   "meaning": "二度受け（同じ牌を二つの形で待つかぶり）。串カツの二度漬け禁止に掛ける",
+   "usage": "二度漬けの待ちは、枚数が減って損や。",
+   "source": "https://ja.wikipedia.org/wiki/串カツ",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "夫婦善哉の対子",
+   "meaning": "対子（同じ牌二枚）。一人前を二つの椀で出すぜんざい",
+   "usage": "夫婦善哉の対子は、二つで一人前や。",
+   "source": "https://ja.wikipedia.org/wiki/夫婦善哉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "祝うて三度の暗刻",
+   "meaning": "暗刻（同じ牌三枚）。大阪締めの「祝うて三度」に掛ける",
+   "usage": "祝うて三度の暗刻ができたら、押しや。",
+   "source": "https://ja.wikipedia.org/wiki/天神祭",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "福笹のドラ",
+   "meaning": "ドラ。十日戎で授かる福笹に見立てる",
+   "usage": "福笹のドラが二枚や。商売繁盛の手やで。",
+   "source": "https://ja.wikipedia.org/wiki/今宮戎神社",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "ビリケンさんのドラ",
+   "meaning": "ドラ。願いがかなうと言われる通天閣の像に見立てる",
+   "usage": "ビリケンさんのドラは、抱えて攻めや。",
+   "source": "https://ja.wikipedia.org/wiki/ビリケン",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "丁稚の浮き牌",
+   "meaning": "孤立牌。商家でいちばん下の奉公人に見立てる",
+   "usage": "丁稚の浮き牌から、先に出しとき。",
+   "source": "https://ja.wikipedia.org/wiki/丁稚",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "手代のターツ",
+   "meaning": "ターツ（あと一枚で面子）。丁稚の上の奉公人に見立てる",
+   "usage": "手代のターツは、あと一枚で番頭や。",
+   "source": "https://ja.wikipedia.org/wiki/丁稚",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "番頭の面子",
+   "meaning": "出来上がった面子。店を任される番頭に見立てる",
+   "usage": "番頭の面子が三つあったら、押してええ。",
+   "source": "https://ja.wikipedia.org/wiki/丁稚",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "のれん分けの和了",
+   "meaning": "和了。番頭が自分の店を持つ暖簾分けに見立てる",
+   "usage": "のれん分けの和了まで、あと一枚や。",
+   "source": "https://ja.wikipedia.org/wiki/丁稚",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "のれんの役牌",
+   "meaning": "役牌。店の信用を表す暖簾に見立てる",
+   "usage": "のれんの役牌は、店の信用やで。",
+   "source": "https://ja.wikipedia.org/wiki/暖簾",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "道頓堀の河",
+   "meaning": "河（捨て牌の並び）。道頓堀の川に見立てる",
+   "usage": "道頓堀の河を見て、通る筋を探しや。",
+   "source": "https://ja.wikipedia.org/wiki/道頓堀",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "天保山の山",
+   "meaning": "残りの少ない牌山。低い山で知られる天保山に見立てる",
+   "usage": "山が天保山になったら、降りとき。",
+   "source": "https://ja.wikipedia.org/wiki/天保山",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "太閤の大物手",
+   "meaning": "大物手。太閤（秀吉）の大きさに見立てる",
+   "usage": "太閤の大物手が見えたら、いてまえ。",
+   "source": "https://ja.wikipedia.org/wiki/太閤",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "だんない牌",
+   "meaning": "安全牌。だんない＝差し支えない",
+   "usage": "だんない牌を一枚、手になおしとき。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "えげつない牌",
+   "meaning": "危険牌。えげつない＝露骨な・あくどい",
+   "usage": "えげつない牌は、勝負手の時だけ押しや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "しょうもない手",
+   "meaning": "安手。しょうもない＝つまらない",
+   "usage": "しょうもない手なら、早めに降りとき。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "べべた",
+   "meaning": "最下位（ラス）",
+   "usage": "べべたの時こそ、大きい手を狙いや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "始末",
+   "meaning": "倹約。西鶴『日本永代蔵』の「始末男」",
+   "usage": "始末が肝心や。点棒は大事に使いや。",
+   "source": "https://ja.wiktionary.org/wiki/始末",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "才覚",
+   "meaning": "工夫して稼ぐ知恵。『日本永代蔵』の章の題にある語",
+   "usage": "才覚の見せ所や。待ちを広う取りや。",
+   "source": "https://ja.wikipedia.org/wiki/日本永代蔵",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "胸算用",
+   "meaning": "心の中の見積もり。西鶴『世間胸算用』",
+   "usage": "胸算用したら、押して得な手やで。",
+   "source": "https://ja.wikipedia.org/wiki/日本永代蔵",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "見切り千両",
+   "meaning": "損を早く見切るのは千両の値打ち（相場の格言）",
+   "usage": "見切り千両や。遠い手は早う畳みや。",
+   "source": "https://kotobank.jp/word/見切り千両-1811372",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "商いは牛の涎",
+   "meaning": "商いは細く長く気長に続けよ、の諺",
+   "usage": "商いは牛の涎や。細う長う上がりや。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "安物買いの銭失い",
+   "meaning": "安い物は結局損になる、の諺",
+   "usage": "安物買いの銭失いや。安手の押しは損やで。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "残り福",
+   "meaning": "十日戎の三日目（後宴）の呼び名。残り物に福",
+   "usage": "残り福や。終盤の一枚に福があるで。",
+   "source": "https://ja.wikipedia.org/wiki/今宮戎神社",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "一寸先は闇",
+   "meaning": "先の事は分からない（上方いろはかるたの「い」）",
+   "usage": "一寸先は闇や。安全牌を一枚持っとき。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "二階から目薬",
+   "meaning": "遠回りで効き目が無い（上方いろはかるた）",
+   "usage": "遠い手で押すんは、二階から目薬や。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "まかぬ種は生えぬ",
+   "meaning": "元手を掛けねば実りは無い（上方いろはかるた）",
+   "usage": "まかぬ種は生えぬ。ターツを育てや。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "餅は餅屋",
+   "meaning": "得手の事は得手の者に（上方いろはかるた）",
+   "usage": "餅は餅屋や。染め手は色を絞りや。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "仏の顔も三度",
+   "meaning": "何度も甘えは通らない（上方いろはかるた）",
+   "usage": "仏の顔も三度や。三枚目の無筋は止めとき。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "足元から鳥が立つ",
+   "meaning": "身近で急に事が起こる（上方いろはかるた）",
+   "usage": "足元から鳥が立つで。下家の鳴きを見とき。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "闇に鉄砲",
+   "meaning": "当てずっぽう（上方いろはかるた）",
+   "usage": "読まんと押すんは、闇に鉄砲やで。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "猫に小判",
+   "meaning": "値打ちが活きない（上方いろはかるた）",
+   "usage": "使えんドラは猫に小判や。早う切りや。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "大阪の食い倒れ",
+   "meaning": "飲み食いに財をつぶす大阪人の評。鳴き（喰い）に掛ける。ずんだには当てない",
+   "usage": "食い倒れやで。鳴きすぎたら守りが薄なる。",
+   "source": "https://ja.wikipedia.org/wiki/大阪",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "もうかりまっか",
+   "meaning": "儲かりますか。大阪弁の代名詞とされる挨拶",
+   "usage": "もうかりまっか。親の連荘は稼ぎ時や。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "やまこ張る",
+   "meaning": "はったり・虚勢を張る（船場の話者の談話）",
+   "usage": "安手でやまこ張っても、すぐ読まれるで。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "なんぼ",
+   "meaning": "いくら・いくつ",
+   "usage": "待ちがなんぼ残っとるか、数えてみ。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "いらち",
+   "meaning": "せっかち・短気者",
+   "usage": "いらちは損するで。一巡待ってみ。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ええかっこしい",
+   "meaning": "見栄を張る人",
+   "usage": "ええかっこしいで押したら、高うつくで。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "てれこ",
+   "meaning": "あべこべ・逆さま",
+   "usage": "切る順がてれこや。字牌から先やで。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "しゃあない",
+   "meaning": "仕方がない",
+   "usage": "振り込みはしゃあない。次で取り返しや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "どんならん",
+   "meaning": "どうにもならない",
+   "usage": "四枚切れてどんならん。待ちを替えや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ややこしい",
+   "meaning": "厄介だ・紛らわしい",
+   "usage": "河がややこしい時は、現物からやで。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "けったい",
+   "meaning": "奇妙・変",
+   "usage": "けったいな捨て方や。染め手かもしれんで。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ぎょうさん",
+   "meaning": "数が多い",
+   "usage": "受けがぎょうさんある形は、強いで。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "張ってはる",
+   "meaning": "張っていらっしゃる。尊敬の「はる」",
+   "usage": "上家が張ってはるさかい、筋を追いや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "切りや",
+   "meaning": "切りなさい。連用形＋や（促しの命令・軍師の形）",
+   "usage": "一枚きりの字牌から切りや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "切りな",
+   "meaning": "切りなさい。連用形＋な（ずんだの形）",
+   "usage": "端の牌から切りな。早う進むで。",
+   "source": "https://web.mit.edu/kansai/4.FunctionalGrammar/3.Imperatives/2.Grammar/1G.html",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "よう見なはれ",
+   "meaning": "よく見なさい。尊敬「なはる」の命令（先生の形）",
+   "usage": "河をよう見なはれ。筋が見えます。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "お切りなはれ",
+   "meaning": "お切りなさい。お＋連用形＋なはれ（執事の形・型の当てはめ）",
+   "usage": "現物からお切りなはれ、だんさん。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "持っとくなはれ",
+   "meaning": "持っておいてください。〜とく（れ）なはれ（マダムの形）",
+   "usage": "安全牌を一枚、持っとくなはれ。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "お切りやしとくれやす",
+   "meaning": "お切りくださいませ。お〜やしとくれやす（お嬢様の形・型の当てはめ）",
+   "usage": "筋の牌からお切りやしとくれやす。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "抱えといてえな",
+   "meaning": "抱えておいてよ。〜てえな（甘えた頼み・一姫の形）",
+   "usage": "ドラは抱えといてえな。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "置いとき",
+   "meaning": "置いておきなさい。〜とく＋連用形の命令",
+   "usage": "安全牌を一枚、置いとき。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "やめとき",
+   "meaning": "やめておきなさい",
+   "usage": "無筋を三枚も押すんは、やめとき。",
+   "source": "https://web.mit.edu/kansai/4.FunctionalGrammar/3.Imperatives/2.Grammar/1G.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "数えてみ",
+   "meaning": "数えてみなさい。〜てみ",
+   "usage": "残りの枚数を数えてみ。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "鳴かんでもええ",
+   "meaning": "鳴かなくてもよい。〜んでもええ",
+   "usage": "無理に鳴かんでもええ。門前で行きや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "降りなあかん",
+   "meaning": "降りなければいけない。〜なあかん",
+   "usage": "親のリーチには、降りなあかん。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "押さんとあかん",
+   "meaning": "押さないといけない。〜んとあかん",
+   "usage": "高い手の聴牌は、押さんとあかん。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ぼちぼち行こか",
+   "meaning": "そろそろ行こうか",
+   "usage": "形が整うた。ぼちぼち行こか。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "降りとこ",
+   "meaning": "降りておこう。〜とこ（意志）",
+   "usage": "安手やさかい、降りとこ。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "リーチしいや",
+   "meaning": "リーチしなさい。する の連用形命令「しい」＋や",
+   "usage": "聴牌したら、リーチしいや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ほかす",
+   "meaning": "捨てる",
+   "usage": "浮いた字牌は、先にほかしや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "なおす",
+   "meaning": "しまう・片付ける",
+   "usage": "現物は一枚、手になおしとき。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "いらう",
+   "meaning": "いじる・触る",
+   "usage": "できた面子は、いらわんと置いとき。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "いてまえ",
+   "meaning": "やってしまえ（行ってしまえ）",
+   "usage": "ドラ三枚や。いてまえ。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "いわす",
+   "meaning": "やり込める・やっつける",
+   "usage": "大きい手で、トップをいわしや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "あんじょう回す",
+   "meaning": "上手く回す。あんじょう＝上手に",
+   "usage": "あんじょう回して、聴牌を取りや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "始末する",
+   "meaning": "倹約する",
+   "usage": "点棒は始末して、安全に回しや。",
+   "source": "https://ja.wiktionary.org/wiki/始末",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "そろばんを弾く",
+   "meaning": "損得を計算する",
+   "usage": "そろばん弾いて、得な方を選びや。",
+   "source": "https://ja.wikipedia.org/wiki/そろばん",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ひっくり返す",
+   "meaning": "逆転する。たこ焼きを千枚通しで返す所作",
+   "usage": "たこ焼きみたいに、終盤でひっくり返しや。",
+   "source": "https://dic.nicovideo.jp/a/%E3%81%9F%E3%81%93%E7%84%BC%E3%81%8D",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "まけとく",
+   "meaning": "値引きしておく（負けとく）。安手を譲るに掛ける",
+   "usage": "千点はまけとき。大きい手を待ちや。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜や。",
+   "meaning": "〜だ。常体の断定",
+   "usage": "あと一枚で、満貫の聴牌や。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やで",
+   "meaning": "〜だよ。「なのやで」「にゃやで」の形と丁寧体には付けない",
+   "usage": "筋は通りやすいんやで。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ねん",
+   "meaning": "〜のだ（ずんだの形）",
+   "usage": "待ちが広いさかい、押すねん。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜んや",
+   "meaning": "〜のだ",
+   "usage": "現物があるうちは、守れるんや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やろ",
+   "meaning": "〜だろう（推量・読み）",
+   "usage": "三枚切れや。待ちは薄いやろ。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やんか",
+   "meaning": "〜じゃないか（主張）",
+   "usage": "ドラが二枚あるやんか。押しや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜わ",
+   "meaning": "文末の「わ」（下降調・男女とも）",
+   "usage": "安手やさかい、降りるわ。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜で",
+   "meaning": "〜よ（軽い主張）",
+   "usage": "親の現物は、次も通るで。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜がな",
+   "meaning": "〜じゃないか（訴え・慰め）",
+   "usage": "まだ一枚残っとるがな。粘りや。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "ぼちぼちでんな",
+   "meaning": "まあまあですね。「もうかりまっか」の受け",
+   "usage": "ぼちぼちでんな。手は悪うないで。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜まっせ",
+   "meaning": "〜ますよ（マダム・執事の形）",
+   "usage": "押せば、高うつきまっせ。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜まへん",
+   "meaning": "〜ません",
+   "usage": "筋やさかい、まず当たりまへん。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "あきまへんな",
+   "meaning": "駄目ですね。「あかん」の丁寧",
+   "usage": "あきまへんな、待ちが枯れてます。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜まっしゃろ",
+   "meaning": "〜ますでしょう",
+   "usage": "一枚切れの字牌なら、通りまっしゃろ。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜まっか",
+   "meaning": "〜ますか",
+   "usage": "待ちは何枚、残ってまっか。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜だす",
+   "meaning": "〜です（船場・執事だけ）",
+   "usage": "現物が二枚、守りは十分だす。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜でおます",
+   "meaning": "〜でございます（船場・執事だけ）",
+   "usage": "ドラ三枚、押しどころでおます。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜でござりまっせ",
+   "meaning": "〜でございますよ（船場の番頭・執事だけ）",
+   "usage": "満貫の手でござりまっせ、だんさん。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜でごわす",
+   "meaning": "〜です（船場の商家の丁寧語・お嬢様だけ）",
+   "usage": "安全牌が二枚、ひと安心でごわす。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "ごわへん",
+   "meaning": "ございません（お嬢様だけ）",
+   "usage": "通る筋が、もうごわへん。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やさかい",
+   "meaning": "〜だから（理由）",
+   "usage": "親番やさかい、押す値打ちがあるで。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜よって",
+   "meaning": "〜から（理由・大阪）",
+   "usage": "字牌は通りやすいよって、残しとき。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "そや。",
+   "meaning": "そうだ（ずんだの口癖）",
+   "usage": "そや。端から切るんが早いねん。",
+   "source": "https://ja.wikipedia.org/wiki/大阪弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "ほな",
+   "meaning": "それでは",
+   "usage": "ほな、現物から行こか。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "まいど。",
+   "meaning": "大阪の商いの挨拶（一姫の口癖）",
+   "usage": "まいど。親番は稼ぎ時やで。",
+   "source": "https://jlect.com/entry/411/maido",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "どや。",
+   "meaning": "どうだ",
+   "usage": "どや。三面張の聴牌やで。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "知らんけど",
+   "meaning": "断言を和らげる添え言葉",
+   "usage": "筋やから通るやろ。知らんけど。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "打ちましょ",
+   "meaning": "大阪締め（手打ち）の掛け声",
+   "usage": "打ちましょ。聴牌や、もひとつ攻めや。",
+   "source": "https://ja.wikipedia.org/wiki/天神祭",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "商売繁盛や",
+   "meaning": "えべっさんの決まり文句に掛けた締め",
+   "usage": "親の連荘で、商売繁盛や。",
+   "source": "https://ja.wikipedia.org/wiki/今宮戎神社",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "あんじょう頼んまっさ",
+   "meaning": "うまくお願いします。〜まっさ",
+   "usage": "守りは、あんじょう頼んまっさ。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "はばかりさん",
+   "meaning": "労をねぎらう挨拶",
+   "usage": "流局や。はばかりさん、よう守った。",
+   "source": "https://ja.wikipedia.org/wiki/近畿方言",
+   "fits": "defense"
+  }
+ ]
+}

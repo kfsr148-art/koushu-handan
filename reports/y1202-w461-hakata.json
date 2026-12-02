@@ -1,0 +1,967 @@
+{
+ "dialect": "hakata",
+ "name": "③博多",
+ "made": "2026-12-02",
+ "note": "枠 四百六十一・方言の行 ③博多 の言葉の蓄え（四つの引き出し）。枠 四百五十六の標準の行と同じ形（persona の代わりに dialect）。source は、語・形・見立ての元になる物が載っている頁（2026-12-02 に取って字を確かめた）で、例の一文そのものの用例ではない。「何を」の呼び名は、元のある博多の語と牌の名を今回組み合わせた形。fits は attack／defense／both（四百五十六の表は defend と書いている）。note のある語は、人格の表の決め（使わない言葉・被り）で使える人格が限られる。例の一文は方言の行の素の語り口で、人格の一人称や語尾（にゃ 等）は付けていない。",
+ "counts": {
+  "何を": 29,
+  "なぜ": 29,
+  "どうする": 29,
+  "締め": 30
+ },
+ "total": 117,
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "舁き棒の両面",
+   "meaning": "両面塔子。山笠を支える舁き棒（かきぼう）に見立てる",
+   "usage": "舁き棒の両面は、折らんで持っときんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/kakibou/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "棒鼻の端牌",
+   "meaning": "一・九の端牌。舁き棒の端＝棒鼻（ぼうはな）に見立てる",
+   "usage": "棒鼻の端牌から、先に切りんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/bouhana/",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "台上がりの親",
+   "meaning": "親。山の台に上がって指揮を執る役＝台上がりに見立てる",
+   "usage": "台上がりの親が攻めよーけん、降りろう。",
+   "source": "https://www.hakata-yamakasa.net/word/daiagari/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "鼻取りの雀頭",
+   "meaning": "雀頭。山の舵を取る役＝鼻取りに見立てる",
+   "usage": "鼻取りの雀頭が決まったけん、進むばい。",
+   "source": "https://www.hakata-yamakasa.net/word/hanatori/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "後押しのドラ",
+   "meaning": "ドラ。山の後ろから押す人々＝後押しに見立てる",
+   "usage": "後押しのドラが二枚あるけん、押しんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/atooshi/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "先走りの字牌",
+   "meaning": "序盤に先に出て行く孤立した字牌。山の前を進む者＝先走りに見立てる",
+   "usage": "先走りの字牌から、はよ出しんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/sakibashiri/",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "見送りの安牌",
+   "meaning": "安全牌。山の後ろ側＝見送りに見立てる（前は「表」）",
+   "usage": "見送りの安牌ば、一枚持っときんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/miokuri/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "一番山のリーチ",
+   "meaning": "先制リーチ。最初に櫛田入りする一番山に見立てる",
+   "usage": "一番山のリーチば、先に掛けんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多祇園山笠",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "勢い水のツモ",
+   "meaning": "手が進む良いツモ。山と舁き手に掛ける水＝勢い水（きおいみず）に見立てる",
+   "usage": "勢い水のツモが来たけん、押すばい。",
+   "source": "https://www.hakata-yamakasa.net/word/kioimizu/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "廻り止めの聴牌",
+   "meaning": "聴牌。追い山の終点＝廻り止めに見立てる",
+   "usage": "廻り止めの聴牌まで、あと一枚たい。",
+   "source": "https://www.hakata-yamakasa.net/word/mawaridome/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "山留めの配牌",
+   "meaning": "配牌。舁き出しの出発点＝山留めに見立てる",
+   "usage": "山留めの配牌が重かけん、守りんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/yamadome/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "献上柄の順子",
+   "meaning": "順子。独鈷・華皿・縞が並ぶ博多織の献上柄に見立てる",
+   "usage": "献上柄の順子が二つ、よう並んどーよ。",
+   "source": "https://www.hakata-yamakasa.net/word/kenjo-gara/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "博多帯の対子",
+   "meaning": "対子。締め心地に定評のある博多帯に見立てる",
+   "usage": "博多帯の対子は、締めて離さんとよ。",
+   "source": "https://ja.wikipedia.org/wiki/博多織",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "素焼きの白",
+   "meaning": "白。色を付ける前の博多人形（素焼きの土人形）に見立てる",
+   "usage": "素焼きの白は、対子なら残しんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多人形",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "明太子の中",
+   "meaning": "中。唐辛子で漬けた辛子明太子の赤に見立てる",
+   "usage": "明太子の中が重なったけん、鳴きんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/辛子明太子",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "ニラの發",
+   "meaning": "發。もつ鍋に入れるニラの緑に見立てる",
+   "usage": "ニラの發は、一枚きりなら切りんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/もつ鍋",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "屋台の浮き牌",
+   "meaning": "孤立牌。中洲の屋台に見立てる（畳む＝切る、は今回の見立て）",
+   "usage": "屋台の浮き牌は、早めに畳みんしゃい。",
+   "source": "https://www.gltjp.com/ja/directory/item/14348/",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "中洲のネオンの赤五",
+   "meaning": "赤ドラの五。那珂川沿いのネオンに見立てる",
+   "usage": "中洲のネオンの赤五は、手に残しんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/中洲",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "那珂川の筋",
+   "meaning": "筋（安全度の目安）。中洲の脇を流れる川筋に見立てる",
+   "usage": "那珂川の筋ば頼りに、一枚通しんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/中洲",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "ごりょんさんの盾",
+   "meaning": "守りに残す安牌。商家を守る奥さん＝ごりょんさんに見立てる",
+   "usage": "ごりょんさんの盾が二枚あるけん、安心たい。",
+   "source": "https://www.hakata-yamakasa.net/word/goryonsan/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "山のぼせの手",
+   "meaning": "攻め一本の手。山笠に夢中な人＝山のぼせに見立てる",
+   "usage": "山のぼせの手やけん、押すしかなかろうもん。",
+   "source": "https://www.hakata-yamakasa.net/word/yamanobose/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "流の色",
+   "meaning": "染め手で寄せる一色。山笠を出す町の組＝流（ながれ）に見立てる",
+   "usage": "流の色が揃うたけん、染めに行きんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/流 (博多)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "きゅうりの牌",
+   "meaning": "切ってはいけない危険牌。山笠の間は口にしない胡瓜に見立てる",
+   "usage": "きゅうりの牌は、終わるまで出さんとよ。",
+   "source": "https://www.hakata-yamakasa.net/word/kyuuri/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "がめ煮の手",
+   "meaning": "ばらばらを寄せ集めた手。具を寄せ集めて煮るがめ煮に見立てる",
+   "usage": "がめ煮の手やけん、無理せんで降りろう。",
+   "source": "https://ja.wikipedia.org/wiki/がめ煮",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "しゃもじの対子",
+   "meaning": "ポン材の対子。どんたくで叩いて鳴らすしゃもじに見立てる",
+   "usage": "しゃもじの対子は、出たら叩きんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多どんたく",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "ふとい手",
+   "meaning": "大きい手（高い手）。ふとい＝大きい",
+   "usage": "ふとい手やけん、最後まで舁きんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "こまい手",
+   "meaning": "小さい手（安い手）。こまい＝小さい",
+   "usage": "こまい手やけん、深追いせんで降りろう。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "えずい牌",
+   "meaning": "怖い牌（危険牌）。えずい＝怖い",
+   "usage": "えずい牌は、手の奥になおしときんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "やわい嵌張",
+   "meaning": "弱い形の嵌張。やわい＝柔らかい",
+   "usage": "やわい嵌張は、先に外しんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "山笠のあるけん博多たい",
+   "meaning": "名物があるからこそ、という言い回し（山笠の名文句）",
+   "usage": "山笠のあるけん博多たい、ドラのあるけん押すとよ。",
+   "source": "https://www.hakata-yamakasa.net/word/yamakasa-no-aruken/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "手一本入れたら異議なし",
+   "meaning": "博多手一本には「後日異議を唱えない」含みがある＝決めたら迷わない",
+   "usage": "手一本入れたら異議なし、決めたら押しんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/手締め",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "祝いめでたは一番山だけ",
+   "meaning": "祝い唄の合唱は一番山だけの特権＝先に着いた者の得",
+   "usage": "祝いめでたは一番山だけ、先に張った者の得たい。",
+   "source": "https://www.hakata-yamakasa.net/word/iwai-medeta/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "枝も栄ゆりゃ葉も繁る",
+   "meaning": "博多祝い唄の句。元が良ければ先も伸びる",
+   "usage": "枝も栄ゆりゃ葉も繁る、よか形は伸びるとよ。",
+   "source": "https://ja.wikipedia.org/wiki/博多祝い唄",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "酒は呑め呑め呑むならば",
+   "meaning": "黒田節の句。やるなら徹底してやる",
+   "usage": "酒は呑め呑め、押すなら最後まで押しんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/黒田節",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ナシもカキも放生会",
+   "meaning": "秋の放生会の言い回し。時期が来れば何でも出そろう",
+   "usage": "ナシもカキも放生会、終盤は何でも出るけんね。",
+   "source": "https://ja.wikipedia.org/wiki/放生会",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "どんたくは休みの日",
+   "meaning": "どんたくの元はオランダ語の日曜日（zondag）＝休むのも大事",
+   "usage": "どんたくは休みの日、降りるとも仕事のうちたい。",
+   "source": "https://ja.wikipedia.org/wiki/博多どんたく",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "きゅうりを食べたけんたい",
+   "meaning": "禁を破って失敗すると言われる文句＝危ない事をした報い",
+   "usage": "危なか牌で振ったら、きゅうりを食べたけんたい。",
+   "source": "https://www.hakata-yamakasa.net/word/kyuuri/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "鼻取りは四人の連係",
+   "meaning": "舵取りは四人の連係が大事＝一人（一枚）では決まらない",
+   "usage": "鼻取りは四人の連係たい、牌も一枚では進まんと。",
+   "source": "https://www.hakata-yamakasa.net/word/hanatori/",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "後押しだけでは速うならん",
+   "meaning": "後押しを増やしても速くなるとは限らない＝ドラだけでは上がれない",
+   "usage": "後押しだけ増やしても、形が悪かと進まんとよ。",
+   "source": "https://www.hakata-yamakasa.net/word/atooshi/",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "追い越しはせん",
+   "meaning": "今の山笠は前の山を追い越さない＝無理に追わない",
+   "usage": "追い越しはせんとが今の山、無理に追わんでよか。",
+   "source": "https://www.hakata-yamakasa.net/word/oikoshi/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "表は櫛田を向く",
+   "meaning": "山の表は必ず櫛田神社の方を向く＝向きを一つに決める",
+   "usage": "表は櫛田ば向くもん、手の向きも一つに決めんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/omote/",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "山にのぼせる",
+   "meaning": "山笠に夢中になる＝熱くなって周りが見えなくなる",
+   "usage": "山にのぼせたら、相手のリーチが見えんごとなるとよ。",
+   "source": "https://www.hakata-yamakasa.net/word/yamanobose/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "しょんなか",
+   "meaning": "仕方ない（しょんない）",
+   "usage": "配牌が悪かとはしょんなか、守って次たい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "つまらん",
+   "meaning": "だめだ・役に立たない",
+   "usage": "端牌ばかり抱えとってもつまらんけん、切りんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "both",
+   "note": "文の終わりには置かない（止めの形になるため）"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "いっちょん",
+   "meaning": "（打ち消しと組んで）少しも・全然",
+   "usage": "いっちょん進まん手やけん、降りて次ば待ちんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜げなけん",
+   "meaning": "〜だそうだから（伝聞のげな＋けん）",
+   "usage": "親のリーチは高かげなけん、降りときんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜ごたーけん",
+   "meaning": "〜みたいだから（推定のごたー＋けん）",
+   "usage": "相手は聴牌しとるごたーけん、筋ば切りんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense",
+   "note": "「ごたーけん」と続けた形そのものの用例は元に無い（ごたー と けん は別々に載る）"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜やけん",
+   "meaning": "〜だから（や＋けん）",
+   "usage": "親やけん、安か手でも連荘の値打ちがあるとよ。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack",
+   "note": "丁寧体の文末には付けない（執事・マダム・先生の表の決め）"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜ばってん",
+   "meaning": "〜けれども（逆接）",
+   "usage": "ドラはあるばってん形が悪か、欲ばらんどきんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜っちゃけど",
+   "meaning": "〜んだけど（ばってんより軽い）",
+   "usage": "押したかっちゃけど、親のリーチやけん降りろう。",
+   "source": "https://hatarakuzo.com/news/?p=3584",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "よかろうもん",
+   "meaning": "いいじゃないか（強めの言い切り）",
+   "usage": "形がよかけん、一枚ぐらい押してもよかろうもん。",
+   "source": "https://hatarakuzo.com/news/?p=3584",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "腹かく",
+   "meaning": "腹を立てる",
+   "usage": "振り込んで腹かいたら、次の手まで崩れるとよ。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "たまがる",
+   "meaning": "びっくりする",
+   "usage": "たまがるごと高か手やけん、押す値打ちがあるとよ。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "おっせこっせする",
+   "meaning": "時間に追われてばたばたする",
+   "usage": "終盤におっせこっせせんごと、安牌ば先に持つと。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "あせがる",
+   "meaning": "急ぐ",
+   "usage": "あせがって鳴いたら、手が安うなるけんね。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "がめくり込む",
+   "meaning": "寄せ集める（がめ煮の名の由来）",
+   "usage": "何でもがめくり込んだら、手が重うなるとよ。",
+   "source": "https://ja.wikipedia.org/wiki/がめ煮",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "まどう",
+   "meaning": "弁償する＝振り込みの払いを一人で持つ",
+   "usage": "放銃は一人でまどうとやけん、降りんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜たっちゃ",
+   "meaning": "〜ても・〜たって",
+   "usage": "今から追うたっちゃ間に合わんけん、降りろう。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜んしゃい",
+   "meaning": "〜なさい（丁寧な命令。連用形に付く）",
+   "usage": "端の字牌から切りんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "both",
+   "note": "博多の丁寧な命令の決め。「なっせ」（熊本）と「〜ない」（宮崎と同じ字）は入れていない"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜やい",
+   "meaning": "〜して（軽い命令。連用形に付く）",
+   "usage": "安牌ば一枚、持っときやい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense",
+   "note": "丁寧でない人格（ずんだ）向け"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜てんやい",
+   "meaning": "〜してみて（軽い命令）",
+   "usage": "嵌張ば外して、両面に替えてんやい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜てんしゃい",
+   "meaning": "〜してみなさい（丁寧な命令）",
+   "usage": "一枚だけ、押してんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack",
+   "note": "元の頁に要検証の注あり。マダムの行の形"
+  },
+  {
+   "drawer": "どうする",
+   "word": "連用形＋ー（切りー）",
+   "meaning": "〜しな（若い世代の柔らかい命令）",
+   "usage": "字牌から切りー。",
+   "source": "https://doi.org/10.18910/23209",
+   "fits": "both",
+   "note": "元は論文の頁（福岡市方言の連用形命令）。「切りー」は同じ型の当てはめ。軍師の行の形"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜れ（降りれ）",
+   "meaning": "一段動詞の命令（食べれ・調べれの型）",
+   "usage": "親のリーチやけん、すぐ降りれ。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜ろう（降りろう）",
+   "meaning": "一段動詞の誘い（寝ろうの型）",
+   "usage": "安牌の無かけん、いっしょに降りろう。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜とかな",
+   "meaning": "〜しておかないと（持って行っとかなの型）",
+   "usage": "安牌ば一枚、持っとかなよ。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜らないかん",
+   "meaning": "〜しなければいけない（寝らないかんの型）",
+   "usage": "親のリーチには、降りらないかんとよ。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜ちゃらん？",
+   "meaning": "〜してくれない？（頼み）",
+   "usage": "字牌ば先に切っちゃらん？",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜んごと",
+   "meaning": "〜しないように",
+   "usage": "振り込まんごと、現物から切りんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "なんかなし",
+   "meaning": "とにかく（まず〜してみろ）",
+   "usage": "なんかなし、端牌から切ってみれ。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "なおす",
+   "meaning": "片付ける・仕舞う",
+   "usage": "安牌は手の端になおしときんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "からう",
+   "meaning": "背負う",
+   "usage": "危なか牌ば一枚からうて、押しんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "はわく",
+   "meaning": "ほうきで掃く",
+   "usage": "いらん字牌は、序盤にはわいときんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "こずむ",
+   "meaning": "積み上げる",
+   "usage": "同じ色ばこずんで、染めに行きんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "かたる",
+   "meaning": "仲間に入る・加わる",
+   "usage": "鳴いて勝負にかたりんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack",
+   "note": "元の頁の語釈は「仲間に入れる」"
+  },
+  {
+   "drawer": "どうする",
+   "word": "きびる",
+   "meaning": "縛る・束ねる",
+   "usage": "同じ色は一つにきびって、持ちんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ほがす",
+   "meaning": "穴を開ける",
+   "usage": "出来た面子はほがさんで、浮き牌ば切りんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "こぎる",
+   "meaning": "値切る",
+   "usage": "高か手ば鳴いてこぎらんで、門前で行きんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "のうならかす",
+   "meaning": "なくす",
+   "usage": "雀頭ばのうならかさんごと、持っときんしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ぞろびく",
+   "meaning": "引きずる",
+   "usage": "負けた局ばぞろびかんで、次ば見んしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "舁く（かく）",
+   "meaning": "山笠を担ぐ",
+   "usage": "重か手でも、最後まで舁きんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/kaku/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "肩を入れる",
+   "meaning": "舁き棒に肩を乗せる（担ぐ構えに入る）",
+   "usage": "聴牌したら、肩ば入れて押しんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/kata-o-ireru/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "棒に付く",
+   "meaning": "山を動かす前に持ち場で構える（スタンバイ）",
+   "usage": "一向聴やけん、棒に付いて待ちんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/bounitsuku/",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "手一本を入れる",
+   "meaning": "博多手一本で区切りを付ける（「締める」でなく「入れる」と言う）",
+   "usage": "上がったら、手一本入れて次に行きんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/te-ippon/",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "清道を廻る",
+   "meaning": "清道旗を回って抜ける＝危ない所を回って進む",
+   "usage": "危なか所は、清道ば廻るごと回りんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/seidou/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "山見する",
+   "meaning": "山笠を見物する＝見に回る",
+   "usage": "手の悪か局は、山見しときんしゃい。",
+   "source": "https://www.hakata-yamakasa.net/word/yamami/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "試し舁き",
+   "meaning": "本番の前に舁いて締まり具合を確かめる",
+   "usage": "押す前に、試し舁きで一枚通してんやい。",
+   "source": "https://www.hakata-yamakasa.net/word/tameshi-gaki/",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ばい",
+   "meaning": "聞き手に告げる言い切り（〜よ）",
+   "usage": "あと一枚で聴牌ばい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack",
+   "note": "軍師向け。ずんだ・一姫・丁寧体の人格では使わない（表の決め）"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜たい",
+   "meaning": "言い切り（〜だよ）",
+   "usage": "勝負所たい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack",
+   "note": "軍師向け。ずんだ・一姫・丁寧体の人格では使わない（表の決め）"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ったい",
+   "meaning": "〜んだ（見よーったいの型）",
+   "usage": "相手は染めに行きよーったい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense",
+   "note": "「たい」の仲間。使える人格は「〜たい」と同じ"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜たいね",
+   "meaning": "〜なんだよ（女性の言い方）",
+   "usage": "勝負所たいね。",
+   "source": "https://blog.ncbank.co.jp/posts/typical-fukuoka-dialect/",
+   "fits": "attack",
+   "note": "「たい」の仲間。使える人格は「〜たい」と同じ"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜っちゃん",
+   "meaning": "〜んだ（若い世代の言い切り）",
+   "usage": "両面が残っとーっちゃん。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜っちゃんね",
+   "meaning": "〜んだよね",
+   "usage": "形はよかっちゃんね。",
+   "source": "https://hatarakuzo.com/news/?p=3584",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜とよ",
+   "meaning": "〜のよ（女性の言い切り）",
+   "usage": "押したら後悔するとよ。",
+   "source": "https://hatarakuzo.com/news/?p=3584",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜と？",
+   "meaning": "〜の？（問い）",
+   "usage": "まだ押すと？",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜とや？",
+   "meaning": "〜のか？（確かめ）",
+   "usage": "まだ字牌ば持っとうとや？",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ろうもん",
+   "meaning": "〜だろう（強めの言い切り）",
+   "usage": "降りてもよかろうもん。",
+   "source": "https://blog.ncbank.co.jp/posts/typical-fukuoka-dialect/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜くさ",
+   "meaning": "〜さ（当たり前くさの型）",
+   "usage": "親は押すと、当たり前くさ。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やな",
+   "meaning": "〜だね（ナ行の文末詞）",
+   "usage": "聴牌やな。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やー",
+   "meaning": "詠嘆（〜だろうなあ）",
+   "usage": "もう降りてよかろうやー。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜げな",
+   "meaning": "〜らしい（伝聞）",
+   "usage": "親は聴牌げな。",
+   "source": "https://hatarakuzo.com/news/?p=3584",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ごたーね",
+   "meaning": "〜みたいだね（推定）",
+   "usage": "相手は聴牌しとうごたーね。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜とぞ",
+   "meaning": "〜んだぞ",
+   "usage": "親が攻めよるとぞ。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やけんね",
+   "meaning": "〜だからね",
+   "usage": "親の連荘は大きかけんね。",
+   "source": "https://blog.ncbank.co.jp/posts/typical-fukuoka-dialect/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜とー",
+   "meaning": "〜ている（知っとる→しっとー）",
+   "usage": "両面が二つ残っとー。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜よー",
+   "meaning": "〜している最中（降りよーの型）",
+   "usage": "相手は染めに寄せよー。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "よか、よか。",
+   "meaning": "いい、いい。",
+   "usage": "降りて次たい。よか、よか。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense",
+   "note": "マダムの口癖「よかよか。」と同じ字"
+  },
+  {
+   "drawer": "締め",
+   "word": "よかよ",
+   "meaning": "いいよ（相づち・許し）",
+   "usage": "一枚ぐらい押してよかよ。",
+   "source": "https://citiesinsider.com/country/japan/fukuoka/fukuoka-local-dialects/ja",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "よかばい",
+   "meaning": "いいよ（言い切り）",
+   "usage": "守りで十分、よかばい。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "defense",
+   "note": "「ばい」の仲間。使える人格は「〜ばい」と同じ"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ですね",
+   "meaning": "博多の人が敬語として使う言い切り",
+   "usage": "正念場ですね。",
+   "source": "https://hatarakuzo.com/news/?p=3584",
+   "fits": "both",
+   "note": "お嬢様の形。執事では被るので使わない（表の決め）"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜んしゃった",
+   "meaning": "〜なさった（相手の行為の尊敬）",
+   "usage": "親がリーチば掛けんしゃった。",
+   "source": "https://hatarakuzo.com/news/?p=3584",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜よんしゃー",
+   "meaning": "〜していらっしゃる（尊敬）",
+   "usage": "親が攻めよんしゃー。",
+   "source": "https://hatarakuzo.com/news/?p=3584",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "ふてえがってえ",
+   "meaning": "驚いた時の一言",
+   "usage": "ドラが三枚、ふてえがってえ。",
+   "source": "https://ja.wikipedia.org/wiki/博多弁",
+   "fits": "attack",
+   "note": "ずんだの口癖（頭に置く形）と同じ字"
+  },
+  {
+   "drawer": "締め",
+   "word": "よーてさんど",
+   "meaning": "博多手一本の結びの句「祝うて三度」",
+   "usage": "上がったら、よーてさんどで締めたい。",
+   "source": "https://ja.wikipedia.org/wiki/手締め",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "おっしょい",
+   "meaning": "山笠を舁く時の掛け声",
+   "usage": "押す番たい、おっしょい。",
+   "source": "https://ja.wikipedia.org/wiki/博多祇園山笠",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "オイサ",
+   "meaning": "山笠の掛け声（オイサ、オイサ）",
+   "usage": "オイサ、オイサで最後まで舁くばい。",
+   "source": "https://www.hakata-yamakasa.net/word/oisa/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "祝いめでた",
+   "meaning": "博多祝い唄。めでたい時に唄う",
+   "usage": "上がれたら、祝いめでたたい。",
+   "source": "https://www.hakata-yamakasa.net/word/iwai-medeta/",
+   "fits": "attack"
+  }
+ ]
+}

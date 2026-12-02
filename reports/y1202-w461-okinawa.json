@@ -1,0 +1,898 @@
+{
+ "dialect": "okinawa",
+ "name": "⑦沖縄",
+ "made": "2026-12-02",
+ "note": "枠 四百六十一・方言の行 ⑦沖縄 の言葉の蓄え（四つの引き出し）。枠 四百五十六の標準の行と同じ形（persona の代わりに dialect）。source は、語・形・見立ての元になる物が載っている頁（2026-12-02 に取って字を機械で確かめた）で、例の一文そのものの用例ではない。沖縄語の形はウィキブックス「沖縄語」（首里の言葉に寄せた教科書）と JLect の辞書の頁に拠る。JLect の source は語を引いた検索の頁。note に「型の当てはめ」とある語は、元の頁の活用の型を別の動詞に当てた形で、その形そのものの用例は取っていない。「何を」の呼び名は、元のある沖縄の語と牌の名を今回組み合わせた形。例の一文は、口調の表の乙の決め（元のある所だけ沖縄語）より沖縄語に寄せて組んである（助詞 や・ぬ・んかい・くとぅ、命令形、終助詞 どー・やー・よー）。本体に入れる時は、人格の表の決め（使わない言葉・一人称・丁寧さ）を先に当てる。fits は attack／defense／both（四百五十六の表は defend と書いている）。",
+ "counts": {
+  "何を": 27,
+  "なぜ": 25,
+  "どうする": 28,
+  "締め": 27
+ },
+ "total": 107,
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "東（あがり）",
+   "meaning": "東。沖縄語で東は「あがり」。上がりと同じ音になる",
+   "usage": "東（あがり）や、あがりぬ牌やん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "西（いり）",
+   "meaning": "西。沖縄語で西は「いり」（日の入りの方）",
+   "usage": "西（いり）や、まじ切（ち）れー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "南（ふぇー）",
+   "meaning": "南。沖縄語で南は「ふぇー」",
+   "usage": "南（ふぇー）や二枚あくとぅ、持（む）てー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "attack",
+   "note": "「あくとぅ」（あるから）は あん＋くとぅ の型の当てはめ"
+  },
+  {
+   "drawer": "何を",
+   "word": "北（にし）",
+   "meaning": "北。沖縄語で北は「にし」。西と聞き違えやすい",
+   "usage": "北（にし）や西あらん、北やいびーん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "いちぇーかじぬ風牌",
+   "meaning": "行逢風（いちぇーかじ）＝悪い霊が吹かせ病を運ぶ風。場に出ていない風牌",
+   "usage": "いちぇーかじぬ風牌や、あやっさんどー。",
+   "source": "https://www.jlect.com/search.php?r=chance&l=okinawa&group=words",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "玉（たま）ぬ牌",
+   "meaning": "玉（たま）＝玉・丸い物。筒子の呼び名",
+   "usage": "玉（たま）ぬ牌、うふぉーくあんどー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "竹（だき）ぬ牌",
+   "meaning": "竹（だき）。索子の呼び名",
+   "usage": "竹（だき）ぬ牌から、まじ切（ち）れー。",
+   "source": "https://www.jlect.com/search.php?r=bamboo&l=okinawa&group=words",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "ヤンバルクイナぬ一索",
+   "meaning": "ほとんど飛べない鳥。手から飛んでいかない一索",
+   "usage": "ヤンバルクイナぬ一索や、飛（とぅ）ばん。",
+   "source": "https://ja.wikipedia.org/wiki/ヤンバルクイナ",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "まやーぬ牌",
+   "meaning": "猫（まやー）。ひとりで歩く一枚＝孤立した牌",
+   "usage": "まやーぬ牌や、ふぇーく切（ち）れー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "はぶぬ牌",
+   "meaning": "はぶ＝蛇（ハブ）。噛まれる牌＝危ない牌",
+   "usage": "はぶぬ牌や、手んかい持（む）っちょーけー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "石敢當ぬ牌",
+   "meaning": "突き当たりに置く魔よけ。まっすぐ来る魔物を止める＝安牌",
+   "usage": "石敢當ぬ牌、一枚持（む）っちょーけー。",
+   "source": "https://ja.wikipedia.org/wiki/石敢當",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "シーサーぬ対子",
+   "meaning": "一対で置く魔除けの獅子。雀頭・対子",
+   "usage": "シーサーぬ対子や、雀頭やいびーん。",
+   "source": "https://ja.wikipedia.org/wiki/シーサー",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "グスクぬ石垣",
+   "meaning": "グスク（城）の城壁。安牌を並べた守りの壁",
+   "usage": "グスクぬ石垣やん、安牌三枚あんどー。",
+   "source": "https://ja.wikipedia.org/wiki/グスク",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "御嶽（うたき）ぬ牌",
+   "meaning": "御嶽＝祈りの聖域。手を付けずに置く牌（ドラ・役牌）",
+   "usage": "御嶽ぬ牌やくとぅ、ドラや持（む）てー。",
+   "source": "https://ja.wikipedia.org/wiki/御嶽_(沖縄)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "三線ぬ三本",
+   "meaning": "男絃・中絃・女絃の三本の弦。三枚並んだ順子",
+   "usage": "二三四ぬ順子や、三線ぬ三本やん。",
+   "source": "https://ja.wikipedia.org/wiki/三線",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "カヌチ棒ぬ一枚",
+   "meaning": "大綱挽で女綱と男綱をつなぐ棒。嵌張の真ん中を埋める一枚",
+   "usage": "嵌張や、カヌチ棒ぬ一枚待ちやん。",
+   "source": "https://ja.wikipedia.org/wiki/那覇大綱挽まつり",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "ろーほー待ち",
+   "meaning": "ろーほー＝両方。両面待ち",
+   "usage": "ろーほー待ちやくとぅ、リーチさびら。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "古酒（クース）ぬ手",
+   "meaning": "泡盛は寝かせるほどうまくなる。じっくり育てる手",
+   "usage": "古酒（クース）ぬ手やくとぅ、よーんなー行（い）か。",
+   "source": "https://ja.wikipedia.org/wiki/泡盛",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "チャンプルーぬ手",
+   "meaning": "チャンプルー＝ごちゃ混ぜ。ばらばらの配牌",
+   "usage": "チャンプルーぬ手や、まじ守（まむ）いんどー。",
+   "source": "https://ja.wikipedia.org/wiki/チャンプルー",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "うんけーぬ牌",
+   "meaning": "うんけー＝旧盆のお迎え。迎える牌＝自摸の牌",
+   "usage": "うんけーぬ牌、んーでーよー。",
+   "source": "https://www.jlect.com/search.php?r=gather&l=okinawa&group=words",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "うーくいぬ牌",
+   "meaning": "うーくい＝旧盆のお送り。送り出す牌＝捨てる牌",
+   "usage": "うーくいぬ牌や、安牌から切（ち）れー。",
+   "source": "https://www.jlect.com/search.php?r=gather&l=okinawa&group=words",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "かりーぬ牌",
+   "meaning": "かりー（嘉例）＝めでたさ・縁起。ドラや役牌",
+   "usage": "かりーぬ牌やん、ドラ二枚あんどー。",
+   "source": "https://www.jlect.com/search.php?r=luck&l=okinawa&group=words",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "ふぃしぬ牌",
+   "meaning": "ふぃし（干瀬）＝潮が引くと出る岩。河に見えていない危ない牌",
+   "usage": "ふぃしぬ牌や、河んかい見（み）ーらん。",
+   "source": "https://www.jlect.com/search.php?r=tide&l=okinawa&group=words",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "残（ぬく）い",
+   "meaning": "残り。山や待ちの残りの枚数",
+   "usage": "待ちぬ残（ぬく）いや、二枚びけーんやん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "しこーい",
+   "meaning": "準備。聴牌の構え",
+   "usage": "とー、しこーい終（う）わい。聴牌やん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/連用形",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "てぃち",
+   "meaning": "敵（てぃち）。ほかの三人",
+   "usage": "てぃちぬリーチやん、まじ守（まむ）れー。",
+   "source": "https://www.jlect.com/search.php?r=enemy&l=okinawa&group=words",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "ニライカナイぬ牌",
+   "meaning": "海の彼方・海の底にある異界。海底牌",
+   "usage": "海底や、ニライカナイぬ牌やいびーん。",
+   "source": "https://ja.wikipedia.org/wiki/ニライカナイ",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "命（ぬち）どぅ宝",
+   "meaning": "命こそ宝。振り込まなければ次の局がある",
+   "usage": "命（ぬち）どぅ宝やん、まじ守（まむ）れー。",
+   "source": "https://ja.wikipedia.org/wiki/命どぅ宝",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "なんくるないさ",
+   "meaning": "何とかなる。元は「まくとぅそーけー（正しい事をすれば）」と対の句",
+   "usage": "なんくるないさ。まじゅん行（い）か。",
+   "source": "https://www.jlect.com/search.php?r=alone&l=okinawa&group=words",
+   "fits": "attack",
+   "note": "軍師×沖縄の口癖と同じ字。「何とかなるさ」だけの意味では使わない（kuchou-shurui.md 三の44）"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "誠（まくとぅ）する人や後や何時迄ん",
+   "meaning": "教訓歌の一節。正直に打つ人は後々まで栄える",
+   "usage": "誠（まくとぅ）する人や、後（あとぅ）や何時迄（いちまでぃ）ん。",
+   "source": "https://ja.wikipedia.org/wiki/てぃんさぐぬ花",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "夜走らす船や子ぬ方星目当てぃ",
+   "meaning": "教訓歌の一節。夜の船は北極星を目当てにする＝待ちを一つ決めて進む",
+   "usage": "船や子（に）ぬ方星（ふぁぶし）目当てぃ、手や待ち目当てぃ。",
+   "source": "https://ja.wikipedia.org/wiki/てぃんさぐぬ花",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "宝玉やてぃん磨かにば錆す",
+   "meaning": "教訓歌の一節。宝玉でも磨かなければ錆びる＝良い配牌も育てなければ上がれない",
+   "usage": "配牌ぬ宝玉やてぃん、磨（みが）かにば錆（さび）す。",
+   "source": "https://ja.wikipedia.org/wiki/てぃんさぐぬ花",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "為しば何事ん成ゆる",
+   "meaning": "教訓歌の一節。為せば何事も成る",
+   "usage": "為（な）しば成（な）ゆる事（くとぅ）やん。押し時やん。",
+   "source": "https://ja.wikipedia.org/wiki/てぃんさぐぬ花",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "人ぬ善し悪しや後どぅ知ゆる",
+   "meaning": "教訓歌の一節。善し悪しは後になって分かる＝一局の結果で決めない",
+   "usage": "手ぬ善（ゆ）し悪（あ）しや、後（あとぅ）どぅ知ゆる。",
+   "source": "https://ja.wikipedia.org/wiki/てぃんさぐぬ花",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "良かる程稲や畔枕い",
+   "meaning": "教訓歌の一節。よく実る稲ほど頭を垂れる＝勝っている時ほど慎む",
+   "usage": "トップ目や、良（ゆ）かる程（ふどぅ）稲や畔（あぶし）枕いやん。",
+   "source": "https://ja.wikipedia.org/wiki/てぃんさぐぬ花",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "親ぬ寄し事や肝に染みり",
+   "meaning": "教訓歌の一節。親の教えは心に染めよ。親のリーチに掛けて言える",
+   "usage": "親（うや）ぬ寄（ゆ）し事（ぐとぅ）や肝（ちむ）に染（す）みり。親リーチやん。",
+   "source": "https://ja.wikipedia.org/wiki/てぃんさぐぬ花",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "いちゃりばちょーでー",
+   "meaning": "行逢えば兄弟。同じ卓の四人は兄弟＝恨みっこなし",
+   "usage": "いちゃりばちょーでー。同じ卓ぬ皆（んな）やん。",
+   "source": "https://www.jlect.com/search.php?r=proverb&l=okinawa&group=words",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "てーげー",
+   "meaning": "突き詰めず、程々の良い加減で。安手でも上がれば足りる",
+   "usage": "てーげーやん。安手やてぃん、あがいんどー。",
+   "source": "https://ja.wikipedia.org/wiki/テーゲー",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ウチナータイム",
+   "meaning": "予定より遅れる沖縄の時間の感覚。遅い聴牌でも焦らない",
+   "usage": "ウチナータイムやん、聴牌やよーんなー。",
+   "source": "https://ja.wikipedia.org/wiki/ウチナータイム",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "マジムンや真っ直ぐちゅーん",
+   "meaning": "魔物（マジムン）は直進する。危ない牌は筋どおりに来る",
+   "usage": "マジムンや真っ直ぐちゅーんどー、安牌要（い）ーん。",
+   "source": "https://ja.wikipedia.org/wiki/石敢當",
+   "fits": "defense",
+   "note": "句は今回組んだ（元は「マジムンは直進する性質を持つ」）"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "シーサーぬ口",
+   "meaning": "口の開いた方は福を招き入れ、閉じた方は災いを入れない。攻めと守りは一対",
+   "usage": "シーサーぬ口や、片方や福、片方や守りやん。",
+   "source": "https://ja.wikipedia.org/wiki/シーサー",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ちゃーならん",
+   "meaning": "どうにもならない・お手上げ。降りる訳",
+   "usage": "ちゃーならん手やん、ふぇーく休（ゆく）れー。",
+   "source": "https://dic.nicovideo.jp/a/琉球方言",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "あとぅさち",
+   "meaning": "後先。順序・優先・あとの結果",
+   "usage": "あとぅさち違（たが）いねー、大事（でーじ）ないん。",
+   "source": "https://www.jlect.com/search.php?r=behind&l=okinawa&group=words",
+   "fits": "both",
+   "note": "「違いねー」（違えたら）は活用表のネー条件形の型の当てはめ"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "うんち",
+   "meaning": "運気（うんち）。運・巡り合わせ",
+   "usage": "うんちぬあくとぅ、なま行（い）けー。",
+   "source": "https://www.jlect.com/search.php?r=fate&l=okinawa&group=words",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "遠（とぅー）さてぃ大事（でーじ）やん",
+   "meaning": "遠くて大変だ。上がりまでが遠い手",
+   "usage": "あがりぬ遠（とぅー）さてぃ、大事（でーじ）やんやー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/形容詞のティ形",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "あやっさん",
+   "meaning": "危ない",
+   "usage": "生牌ぬ字牌や、あやっさんどー。",
+   "source": "https://www.jlect.com/search.php?r=dangerous&l=okinawa&group=words",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜くとぅ",
+   "meaning": "〜だから（理由）",
+   "usage": "ドラぬ二枚あくとぅ、行（い）ちゅん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/連用形",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜しが",
+   "meaning": "〜だけど（逆接）",
+   "usage": "手やゆたさしが、親ぬリーチやん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/連体形",
+   "fits": "defense",
+   "note": "「ゆたさしが」は例の「うじらーさしが」と同じ型"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "カタブイ",
+   "meaning": "片降い。空の片方だけ降る雨＝危ないのは卓の片側だけ",
+   "usage": "カタブイやん、あやっさる所（とぅくる）や片方びけーん。",
+   "source": "https://ja.wikipedia.org/wiki/夕立",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "あしがちゃー",
+   "meaning": "せっかちな人。早いリーチの打ち手",
+   "usage": "あしがちゃーや、ふぇーくリーチすんどー。",
+   "source": "https://www.jlect.com/search.php?r=patience&l=okinawa&group=words",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ばちくゎいん",
+   "meaning": "ついている・図に当たる",
+   "usage": "ばちくゎいんどー、一発ツモやん。",
+   "source": "https://www.jlect.com/search.php?r=lucky&l=okinawa&group=words",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "守礼ぬ邦",
+   "meaning": "守礼門の額の字「守禮之邦」。礼を守る国＝守りを大事にする",
+   "usage": "守礼ぬ邦やくとぅ、まじ守（まむ）いん。",
+   "source": "https://ja.wikipedia.org/wiki/守礼門",
+   "fits": "defense",
+   "note": "守礼（礼を守る）を守りに掛けた洒落"
+  },
+  {
+   "drawer": "どうする",
+   "word": "切（ち）り",
+   "meaning": "切れ（命令形1・きつい命令）",
+   "usage": "字牌から切（ち）り。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/活用表",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "切（ち）れー",
+   "meaning": "切って（命令形2・柔らかい命令）",
+   "usage": "まじ、まやーぬ牌から切（ち）れー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/活用表",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "切（ち）っちくぃみそーれー",
+   "meaning": "切ってください（ティ形「ちっち」＋くぃみそーれー）",
+   "usage": "安牌から切（ち）っちくぃみそーれー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/依頼表現",
+   "fits": "defense",
+   "note": "ティ形「ちっち」は活用表。丁寧な依頼なのでマダム・先生向き"
+  },
+  {
+   "drawer": "どうする",
+   "word": "切（ち）っちくぃみしぇーびれー",
+   "meaning": "お切りください（尊敬の依頼。目上へ）",
+   "usage": "字牌から切（ち）っちくぃみしぇーびれー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/依頼表現",
+   "fits": "both",
+   "note": "執事・お嬢様向き"
+  },
+  {
+   "drawer": "どうする",
+   "word": "切（ち）ら",
+   "meaning": "切ろう（志向形）",
+   "usage": "聴牌やくとぅ、ドラ切（ち）ら。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/活用表",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "切（ち）らに？",
+   "meaning": "切らない？（否定の問いで誘う）",
+   "usage": "まじゅん字牌から切（ち）らに？",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/活用表",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "切（ち）っちょーけー",
+   "meaning": "切っておいて（-oocuN の命令形2）",
+   "usage": "北（にし）や、ふぇーく切（ち）っちょーけー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/準備・放置「-oocuN」",
+   "fits": "both",
+   "note": "「ちっちょーちゅん」は活用表にある。命令形2は ゆどーけー の型の当てはめ"
+  },
+  {
+   "drawer": "どうする",
+   "word": "持（む）っちょーけー",
+   "meaning": "持っておいて",
+   "usage": "安牌一枚、手んかい持（む）っちょーけー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/準備・放置「-oocuN」",
+   "fits": "defense",
+   "note": "ティ形「持っち」は依頼表現の頁。-oocuN の命令形2は型の当てはめ"
+  },
+  {
+   "drawer": "どうする",
+   "word": "持（む）てー",
+   "meaning": "持って（タ行の命令形2）",
+   "usage": "役牌ぬ対子や持（む）てー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/活用表",
+   "fits": "attack",
+   "note": "勝ちゅん→かてー と同じタ行の型の当てはめ"
+  },
+  {
+   "drawer": "どうする",
+   "word": "持（む）っちくぃみしぇーびれー",
+   "meaning": "お持ちください（頁の解答にそのままある形）",
+   "usage": "安牌や持（む）っちくぃみしぇーびれー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/依頼表現",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "置（う）けー",
+   "meaning": "置いて（カ行の命令形2）",
+   "usage": "ドラや手んかい置（う）けー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/活用表",
+   "fits": "attack",
+   "note": "書ちゅん→かけー と同じカ行の型の当てはめ（否定「うかん」は -oocuN の頁）"
+  },
+  {
+   "drawer": "どうする",
+   "word": "取（とぅ）れー",
+   "meaning": "取って（命令形2）。鳴いて取る",
+   "usage": "三枚目やくとぅ、ポンっし取（とぅ）れー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/活用表",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "んーでー",
+   "meaning": "見て（命令形2）。「よー」を付けるとさらに柔らかい",
+   "usage": "河ぬ牌、んーでーよー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/命令形",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "んーちくぃみそーれー",
+   "meaning": "見てください（頁の解答にそのままある形）",
+   "usage": "てぃちぬ河、んーちくぃみそーれー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/依頼表現",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "んーちょーけー",
+   "meaning": "見ておいて",
+   "usage": "親ぬ河、まじんーちょーけー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/活用表",
+   "fits": "defense",
+   "note": "命令形2は ゆどーけー の型の当てはめ"
+  },
+  {
+   "drawer": "どうする",
+   "word": "待（ま）てー",
+   "meaning": "待って",
+   "usage": "両面までぃ待（ま）てー。",
+   "source": "https://www.jlect.com/search.php?r=wait&l=okinawa&group=words",
+   "fits": "attack",
+   "note": "まちゅん（JLect）をタ行の型（かてー）に当てはめた"
+  },
+  {
+   "drawer": "どうする",
+   "word": "守（まむ）れー",
+   "meaning": "守って",
+   "usage": "親ぬリーチやん、守（まむ）れー。",
+   "source": "https://www.jlect.com/search.php?r=protect&l=okinawa&group=words",
+   "fits": "defense",
+   "note": "まむいん（JLect）をラ行の型（とぅれー）に当てはめた"
+  },
+  {
+   "drawer": "どうする",
+   "word": "捨（し）てぃれー",
+   "meaning": "捨てて",
+   "usage": "まやーぬ牌や捨（し）てぃれー。",
+   "source": "https://www.jlect.com/search.php?r=discard&l=okinawa&group=words",
+   "fits": "both",
+   "note": "してぃーん（JLect）を うきーん→うきれー の型に当てはめた"
+  },
+  {
+   "drawer": "どうする",
+   "word": "行（い）けー",
+   "meaning": "行って（命令形2）。押す",
+   "usage": "聴牌やん、行（い）けー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/活用表",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "行（い）か",
+   "meaning": "行こう（志向形）",
+   "usage": "ドラ三枚あくとぅ、まじゅん行（い）か。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/志向形",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "さびら",
+   "meaning": "しましょう（志向形のビーン体）",
+   "usage": "とー、まじゅんリーチさびら。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/志向形",
+   "fits": "attack",
+   "note": "丁寧体の人格向き"
+  },
+  {
+   "drawer": "どうする",
+   "word": "勝（か）た",
+   "meaning": "勝とう（志向形）",
+   "usage": "高（たか）さる手やん、勝（か）た。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/志向形",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "休（ゆく）れー",
+   "meaning": "休んで。手を止めて降りる",
+   "usage": "手ぬ遠（とぅー）さくとぅ、休（ゆく）れー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "defense",
+   "note": "ゆくいん をラ行の型（とぅれー）に当てはめた"
+  },
+  {
+   "drawer": "どうする",
+   "word": "〜ぶさん",
+   "meaning": "〜したい（連用形＋ぶさん）",
+   "usage": "わんねー満貫あがいぶさんどー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/禁止",
+   "fits": "attack",
+   "note": "「あがい」は あがいん（JLect）の連用形の型の当てはめ"
+  },
+  {
+   "drawer": "どうする",
+   "word": "切（ち）らがやー",
+   "meaning": "切ろうかな（志向形＋がやー）",
+   "usage": "西（いり）とぅ北（にし）とー、じる切（ち）らがやー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/比較",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "にじれー",
+   "meaning": "こらえて。押したい所を我慢する",
+   "usage": "なまや、にじれー。次ぬ局あんどー。",
+   "source": "https://www.jlect.com/search.php?r=endure&l=okinawa&group=words",
+   "fits": "defense",
+   "note": "にじーん（JLect）を命令形2の型に当てはめた"
+  },
+  {
+   "drawer": "どうする",
+   "word": "あがら",
+   "meaning": "上がろう",
+   "usage": "安手やてぃん、ふぇーくあがら。",
+   "source": "https://www.jlect.com/search.php?r=finished&l=okinawa&group=words",
+   "fits": "attack",
+   "note": "あがいん（JLect）をラ行の志向形（とぅら）の型に当てはめた"
+  },
+  {
+   "drawer": "どうする",
+   "word": "まじゅん巡（みぐ）いびらに？",
+   "meaning": "一緒に巡りませんか（頁の例文の形）。回して打つ誘い",
+   "usage": "危（あぶ）なさくとぅ、まじゅん巡（みぐ）いびらに？",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/否定疑問文の勧誘・命令",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やん。",
+   "meaning": "〜だ（名詞の断定・普通体）",
+   "usage": "あと一枚で聴牌やん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/名詞文",
+   "fits": "attack",
+   "note": "軍師・ずんだ・一姫・先生の表の①と同じ形"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やいびーん。",
+   "meaning": "〜です（名詞の断定・丁寧体）",
+   "usage": "待ちや両面やいびーん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/名詞文",
+   "fits": "attack",
+   "note": "執事・お嬢様・マダム向き"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜どー。",
+   "meaning": "〜よ（強める終助詞）",
+   "usage": "親ぬリーチや、あやっさんどー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やー。",
+   "meaning": "〜ね（終助詞）",
+   "usage": "待ちぬゆたさんやー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜よー。",
+   "meaning": "〜ね（聞き手への訴え。命令形の後ろにも付く）",
+   "usage": "安牌、持（む）っちょーけーよー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/依頼表現",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜どーやー？",
+   "meaning": "〜よね？（確かめる終助詞）",
+   "usage": "聴牌やいびーんどーやー？",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/否定疑問文の勧誘・命令",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜がやー。",
+   "meaning": "〜かな（疑いを表す終助詞）",
+   "usage": "てぃちぬ待ちや、近（ちか）さがやー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/比較",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やみ？",
+   "meaning": "〜か？（名詞述語の問い）",
+   "usage": "待ちや両面やみ？",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/活用表",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "うっさやん。",
+   "meaning": "以上だ。言い終わりの締め",
+   "usage": "押し時や今（なま）やん。うっさやん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/アーニ形",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "ゆたさるぐとぅ うにげーさびら。",
+   "meaning": "よろしくお願いします",
+   "usage": "次ぬ局ん、ゆたさるぐとぅうにげーさびら。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/名詞文",
+   "fits": "both",
+   "note": "執事の表の決まり文句「うにげーさびら」と同じ元"
+  },
+  {
+   "drawer": "締め",
+   "word": "にふぇーでーびる。",
+   "meaning": "ありがとうございます",
+   "usage": "一発ツモやいびーん。にふぇーでーびる。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "attack",
+   "note": "一姫の表は「にふぇーでーびる」を使わない言葉に入れている"
+  },
+  {
+   "drawer": "締め",
+   "word": "ちばりよー。",
+   "meaning": "頑張れー（命令形＋よー）",
+   "usage": "あと一枚やん。ちばりよー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/依頼表現",
+   "fits": "attack",
+   "note": "ずんだ×沖縄の口癖と同じ字"
+  },
+  {
+   "drawer": "締め",
+   "word": "あんやんやー。",
+   "meaning": "そうだね",
+   "usage": "降り時やん。あんやんやー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "とー、",
+   "meaning": "さあ（始める時の感動詞）。文の頭に置く",
+   "usage": "とー、リーチやん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/連用形",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "だー、",
+   "meaning": "さあ（相手に動作や注意を促す感動詞）",
+   "usage": "だー、んーでー。ドラ表示牌やん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/命令形",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "しむさ。",
+   "meaning": "いいよ・それでよい",
+   "usage": "安手やてぃん、しむさ。",
+   "source": "https://www.jlect.com/search.php?r=OK&l=okinawa&group=words",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "じょーとー。",
+   "meaning": "上等。よく出来た",
+   "usage": "満貫やん。じょーとー。",
+   "source": "https://www.jlect.com/search.php?r=good&l=okinawa&group=words",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "かりー。",
+   "meaning": "嘉例。めでたい・乾杯",
+   "usage": "役満聴牌やん。かりー。",
+   "source": "https://www.jlect.com/search.php?r=luck&l=okinawa&group=words",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "あきさみよー。",
+   "meaning": "あらまあ（驚き）",
+   "usage": "あきさみよー、親ぬ倍満やん。",
+   "source": "https://www.jlect.com/search.php?r=surprise&l=okinawa&group=words",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "はっさ。",
+   "meaning": "うわあ（驚き呆れる感動詞）",
+   "usage": "はっさ、ドラ四枚やん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "ぐぶりーさびら。",
+   "meaning": "失礼します（御無礼さびら）",
+   "usage": "ロンやいびーん。ぐぶりーさびら。",
+   "source": "https://www.jlect.com/search.php?r=leave&l=okinawa&group=words",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "わっさいびーたん。",
+   "meaning": "ごめんなさい",
+   "usage": "放銃やいびーん。わっさいびーたん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/単語帳(沖縄語引き)",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜さないぃー。",
+   "meaning": "〜しようね（志向形＋いぃー。同輩・目下へ軽く同意を求める）",
+   "usage": "次や守りさないぃー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/志向形",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜行（い）かうぅー。",
+   "meaning": "〜して行こう（志向形＋うぅー。自分の意志だけに使う）",
+   "usage": "わーがリーチっし行（い）かうぅー。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/志向形",
+   "fits": "attack",
+   "note": "一人称「わー」は頁の例文の形（わーが）。軍師の表は一人称「わん」"
+  },
+  {
+   "drawer": "締め",
+   "word": "ちびらーさん。",
+   "meaning": "見事だ・立派だ",
+   "usage": "三色やん。ちびらーさん。",
+   "source": "https://www.jlect.com/search.php?r=surprise&l=okinawa&group=words",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜でぃちやん。",
+   "meaning": "〜するつもりだ",
+   "usage": "わんねー守（まむ）いんでぃちやん。",
+   "source": "https://ja.wikibooks.org/wiki/沖縄語/準備・放置「-oocuN」",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "唐船ドーイぬ番",
+   "meaning": "カチャーシーの定番曲でエイサーのトリ。最後の局の締め",
+   "usage": "オーラスやん。唐船ドーイぬ番やいびーん。",
+   "source": "https://ja.wikipedia.org/wiki/唐船ドーイ",
+   "fits": "attack"
+  }
+ ]
+}
