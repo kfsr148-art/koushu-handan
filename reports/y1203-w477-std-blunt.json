@@ -1,0 +1,2395 @@
+[
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「端牌が多い手」と言って、国士の芽なのだ。十三種のうち、いま{n}種。真ん中の牌から切って、{turn}巡目までに聴牌へ、青葉城から打って出るのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「端牌が多い手」と言って、国士の芽なのだ。十三種のうち、いま{n}種そろっているのだ。真ん中の牌から切って、端の牌と字牌を残すのだ。",
+  "wordsUsed": [
+   "w071 青葉城から打って出るのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と言って、国士の芽なのだ。十三種のうち、いま{n}種。真ん中の牌から切って、端の牌と字牌を残すのだ。",
+  "wordsUsedBeforeW477": [
+   "w050 端牌が多い手"
+  ],
+  "beforeW477": "「端牌が多い手」と言って、国士の芽なのだ。十三種のうち、いま{n}種。真ん中の牌から切って、{turn}巡目までに聴牌を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "国士の芽なのだ。えだまめを一粒ずつ集めるみたいに、いま十三種のうち{n}種。真ん中の牌から切って、{turn}巡目までに聴牌へ、白河の関を越えるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "国士の芽なのだ、十三種のうち{n}種あるのだ。えだまめを一粒ずつそろえるみたいに、端の牌と字牌を残すのだ。真ん中の牌から切るのだ。",
+  "wordsUsed": [
+   "w079 白河の関を越えるのだ"
+  ],
+  "colorUsed": [
+   "えだまめ"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "国士の芽なのだ。えだまめを一粒ずつ集めるみたいに、いま十三種のうち{n}種。真ん中の牌から切って、端の牌と字牌を残すのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "国士の芽なのだ。えだまめを一粒ずつ集めるみたいに、いま十三種のうち{n}種。真ん中の牌から切って、{turn}巡目までに聴牌を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "役満の芽が見えているのだ。残すのは、役に使う牌。使わない牌から切って、{turn}巡目までに聴牌を目指して全ツッパなのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "役満の芽が見えているのだ。その役に使う牌を残して、使わない牌から切るのだ。",
+  "wordsUsed": [
+   "w061 全ツッパなのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "役満の芽が見えているのだ。残すのは、役に使う牌。使わない牌から切るのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "役満の芽が見えているのだ。残すのは、役に使う牌。使わない牌から切って、{turn}巡目までに聴牌を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "役満の芽なのだ。鳩が豆鉄砲を食った顔をさせる、とっておきの手。役に使う牌を残して、{turn}巡目までに聴牌を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "役満の芽なのだ、お盆のずんだ餅みたいなとっておきなのだ。その役に使う牌を残して、使わない牌から切るのだ。",
+  "wordsUsed": [
+   "w098 鳩が豆鉄砲を食ったよう"
+  ],
+  "colorUsed": [
+   "お盆",
+   "ずんだ餅"
+  ],
+  "sentences": 3,
+  "longestSentence": 27,
+  "turnAdded": true,
+  "beforeTurn": "役満の芽なのだ。お盆のずんだ餅みたいな、とっておきの手。役に使う牌を残して、使わない牌から切るのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "役満の芽なのだ。お盆のずんだ餅みたいな、とっておきの手。役に使う牌を残して、{turn}巡目までに聴牌を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「七対子の道」が見える、重ね餅の対子が{n}組の手。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が{n}組、「七対子の道」が見えているのだ。対子は崩さずに、一枚の牌を入れ替えるのだ。",
+  "wordsUsed": [
+   "w018 重ね餅の〈牌の名〉"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "「七対子の道」が見える、対子{n}組の手。対子は残して、一枚きりの牌を入れ替えるのだ。",
+  "wordsUsedBeforeW477": [
+   "w088 七対子の道"
+  ],
+  "beforeW477": "「七対子の道」が見える、対子{n}組の手。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "七対子の形なのだ。ずんだシェイクみたいに、混ぜれば化ける対子{n}組。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "七対子の形なのだ、対子が{n}組あるのだ。えだまめの粒みたいに、二枚ずつそろえるのだ。対子は崩さず、一枚の牌を入れ替えるのだ。",
+  "wordsUsed": [
+   "w059 ずんだシェイク"
+  ],
+  "colorUsed": [
+   "えだまめ"
+  ],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "七対子の形なのだ。えだまめの粒みたいに、対子が{n}組。対子は残して、一枚きりの牌を入れ替えるのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "七対子の形なのだ。えだまめの粒みたいに、対子が{n}組。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "刻子が{n}組に対子が{m}組、「対々和の形」。順子になりそうな牌から切って、{turn}巡目までに一向聴へ、杵を振り下ろすのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "刻子が{n}組、対子が{m}組、「対々和の形」なのだ。順子になりそうな牌から切って、刻子と対子を残すのだ。",
+  "wordsUsed": [
+   "w068 杵を振り下ろすのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "刻子が{n}組に対子が{m}組、「対々和の形」。順子になりそうな牌から切って、刻子と対子を残すのだ。",
+  "wordsUsedBeforeW477": [
+   "w090 対々和の形"
+  ],
+  "beforeW477": "刻子が{n}組に対子が{m}組、「対々和の形」。順子になりそうな牌から切って、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "対々和の形なのだ。刻子が{n}組に、対子が{m}組。厚切りの牛タンみたいに同じ牌を厚く残して、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "対々和の形なのだ、刻子が{n}組、対子が{m}組あるのだ。ずんだ餅を並べるみたいに同じ牌を残して、順子になりそうな牌から切るのだ。",
+  "wordsUsed": [
+   "w038 厚切りの牛タン"
+  ],
+  "colorUsed": [
+   "ずんだ餅"
+  ],
+  "sentences": 3,
+  "longestSentence": 39,
+  "turnAdded": true,
+  "beforeTurn": "対々和の形なのだ。刻子が{n}組に、対子が{m}組。ずんだ餅を並べるみたいに同じ牌を残して、順子になりそうな牌から切るのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対々和の形なのだ。刻子が{n}組に、対子が{m}組。ずんだ餅を並べるみたいに同じ牌を残して、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "端の牌と字牌は、{n}枚だけ。「タンヤオの形」と言って、さやの真ん中、リャンからパーの牌で作る手。大豆は畑の肉、小さくても力持ちなのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "端の牌と字牌が{n}枚しかないのだ。「タンヤオの形」と言って、2〜8で作る手なのだ。",
+  "wordsUsed": [
+   "w011 さやの真ん中（二〜八）",
+   "w108 畑の肉"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w091 タンヤオの形"
+  ],
+  "beforeW477": "端の牌と字牌は、{n}枚だけ。「タンヤオの形」と言って、リャンからパーの牌で作る手なのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "端の牌と字牌は{n}枚だけなのだ。萩の月みたいに、真ん中の牌がぎっしり詰まった手。「断么九の素材」と言うのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "端の牌と字牌は{n}枚だけなのだ。えだまめみたいに、真ん中の牌がぎっしりなのだ。「断么九の素材」と言うのだ。",
+  "wordsUsed": [
+   "w056 萩の月"
+  ],
+  "colorUsed": [
+   "えだまめ"
+  ],
+  "sentences": 3,
+  "longestSentence": 23,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w030 断么九の素材"
+  ],
+  "beforeW477": "端の牌と字牌は{n}枚だけなのだ。えだまめみたいに、真ん中の牌がぎっしり。「断么九の素材」と言うのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と言う通り、棚からぼた餅の手。受けの広い方を残して、{turn}巡目までに聴牌へ、今が収穫なのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「配牌一向聴は天の恵み」と言うのだ。あと一枚で聴牌なのだ。受けの広い方を残して、まっすぐ押すのだ。",
+  "wordsUsed": [
+   "w089 棚から牡丹餅",
+   "w074 収穫なのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "「配牌一向聴は天の恵み」と言うのだ。あと一枚で聴牌。受けの広い方を残して、まっすぐ押すのだ。",
+  "wordsUsedBeforeW477": [
+   "w066 配牌一向聴は天の恵み"
+  ],
+  "beforeW477": "「配牌一向聴は天の恵み」と言う通りの手。受けの広い方を残して、{turn}巡目までに聴牌を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "配牌で一向聴なのだ！ 白石温麺みたいに短い、茹で上がりの手。受けの広い方を残して、{turn}巡目までに聴牌を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "あと一枚で聴牌なのだ！ えだまめがもうすぐ茹で上がるところなのだ。受けの広い方を残して、まっすぐ押すのだ。",
+  "wordsUsed": [
+   "w048 白石温麺",
+   "w032 茹で上がり"
+  ],
+  "colorUsed": [
+   "えだまめ"
+  ],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "あと一枚で聴牌なのだ！ えだまめが、もうすぐ茹で上がるところ。受けの広い方を残して、まっすぐ押すのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "配牌で一向聴なのだ！ えだまめが、もうすぐ茹で上がるところ。受けの広い方を残して、{turn}巡目までに聴牌を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "雪かきみたいに片づける、つながらない牌が{n}枚。「孤立牌から切れ」と言う通り先に切って、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "つながらない牌が{n}枚あるのだ。「孤立牌から切れ」と言う通り、そこから切って形を作るのだ。",
+  "wordsUsed": [
+   "w052 雪かき"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "つながらない牌が、{n}枚。「孤立牌から切れ」と言う通り、先に切って形を作るのだ。",
+  "wordsUsedBeforeW477": [
+   "w005 孤立牌から切れ"
+  ],
+  "beforeW477": "つながらない牌が、{n}枚。「孤立牌から切れ」と言う通り先に切って、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "「猫牌が四枚」と言って、こぼれ豆のつながらない牌が{n}枚。えだまめの薄皮をむくみたいに先に切って、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「猫牌が四枚」と言って、つながらない牌が{n}枚あるのだ。えだまめの薄皮をむくみたいに、そこから切って形を作るのだ。",
+  "wordsUsed": [
+   "w015 こぼれ豆の〈牌の名〉",
+   "w030 薄皮むき"
+  ],
+  "colorUsed": [
+   "えだまめ",
+   "薄皮"
+  ],
+  "sentences": 2,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "「猫牌が四枚」と言って、つながらない牌が{n}枚。えだまめの薄皮をむくみたいに、先に切って形を作るのだ。",
+  "wordsUsedBeforeW477": [
+   "w097 猫牌が四枚"
+  ],
+  "beforeW477": "「猫牌が四枚」と言って、つながらない牌が{n}枚。えだまめの薄皮をむくみたいに先に切って、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「ドラ持ち」と言って、光のページェントみたいにドラが光る、打点の高い手なのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w044 光のページェント"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 38,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w055 ドラ持ち"
+  ],
+  "beforeW477": "「ドラ持ち」と言って、打点の高い手なのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "はらこ飯のいくらみたいに、ごちそうのドラが乗って打点が高いのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w055 はらこ飯",
+   "w028 ごちそうのドラ"
+  ],
+  "colorUsed": [
+   "ずんだ餅",
+   "餡"
+  ],
+  "sentences": 1,
+  "longestSentence": 31,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "餡たっぷりのずんだ餅みたいに、ドラがあって打点が高いのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「受け入れが広い」と言って、わんこそばみたいに次々と有効牌が入る手なのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w049 わんこそば"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 36,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w074 受け入れが広い"
+  ],
+  "beforeW477": "「受け入れが広い」と言って、有効牌の種類が多い手なのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "受け入れが広くて、どの牌が来てもうれしい手。ボクにおまかせなのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "受け入れが広いのだ、どの牌が来てもうれしい手なのだ。",
+  "wordsUsed": [
+   "w086 ボクにおまかせなのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 21,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "受け入れが広くて、どの牌が来てもうれしい手なのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「両面を残せ」と言って、両開きの良い形がそろっているのだ。",
+  "changed": true,
+  "round": 2,
+  "before": "良い形がそろっているのだ。「両面を残せ」と言う通り、このまとまりは崩さないのだ。",
+  "wordsUsed": [
+   "w021 両開きの〈二枚〉"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 28,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w008 両面を残せ"
+  ],
+  "beforeW477": "「両面を残せ」と言って、良い形がそろっているのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "さやに三粒そろった豆みたいに、良い形がそろっているのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w033 三粒ざや"
+  ],
+  "colorUsed": [
+   "えだまめ"
+  ],
+  "sentences": 1,
+  "longestSentence": 27,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "粒のそろったえだまめみたいに、良い形がそろっているのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "守りに使える牌が少ないのだ。一山百文と笑われても、ボクは進む。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少ないのだ。だから、押すのだ。",
+  "wordsUsed": [
+   "w095 白河以北一山百文"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 16,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "守りに使える牌が少ないのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "守りに使える牌が少ない手。「仁に過ぐれば弱くなる」と政宗公も言うのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少ないのだ。それなら迷わないで、前に出るのだ。",
+  "wordsUsed": [
+   "w092 仁に過ぐれば弱くなる"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 21,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "守りに使える牌が少なくて、さやの薄いえだまめみたいな手なのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "こぼれ豆の浮いた牌が少なくて、すっきりした手なのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w015 こぼれ豆の〈牌の名〉"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 25,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "浮いた牌が少なくて、すっきりした手なのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "薄皮むきが済んだ豆みたいに、浮いた牌が少ないのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w030 薄皮むき"
+  ],
+  "colorUsed": [
+   "えだまめ",
+   "薄皮"
+  ],
+  "sentences": 1,
+  "longestSentence": 24,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "薄皮をむき終えたえだまめみたいに、浮いた牌が少ないのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "対子が多くて、ずんだアローみたいに一直線の手が見えているのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w058 ずんだアロー"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 30,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が多くて、手が見えているのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "対子が多くて、曇りなき心の月みたいに行き先が見える手なのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が多いのだ、どこへ行く手かボクにも見えるのだ。",
+  "wordsUsed": [
+   "w093 曇りなき心の月"
+  ],
+  "colorUsed": [
+   "ボク"
+  ],
+  "sentences": 1,
+  "longestSentence": 29,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が多くて、どこへ行く手かボクにも見えるのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「一色は三色に勝る」と言って、七夕の吹き流しみたいに染めの形が見えているのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "染めの形が見えているのだ。「一色は三色に勝る」と言うのだ。",
+  "wordsUsed": [
+   "w037 七夕の吹き流し"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 38,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w029 一色は三色に勝る"
+  ],
+  "beforeW477": "「一色は三色に勝る」と言って、染めの形が見えているのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "豆名月の月みたいに、あと少しで一色に満ちる染めの形が見えているのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w060 豆名月"
+  ],
+  "colorUsed": [
+   "ずんだ",
+   "餡"
+  ],
+  "sentences": 1,
+  "longestSentence": 33,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "ずんだの餡みたいに一色でそろう、染めの形が見えているのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "まず{cut}から切って、{turn}巡目までに一向聴へ、押し引きは押しなのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w066 押し引きは押しなのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "まず{cut}から切るといいのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "まず{cut}から切って、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "{cut}から切って、{turn}巡目までに一向聴へ、ずんだアロー発射なのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "{cut}から切るのだ、それで手が前に進むのだ。",
+  "wordsUsed": [
+   "w067 ずんだアロー発射なのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "{cut}から切ると、手が前に進むのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{cut}から切って、{turn}巡目までに一向聴へ手を進めるのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「混一色の道」が見える、{yomi}が{n}枚の手。{yomi}と字牌で染めて、{turn}巡目までに一向聴へ、手を大きく見せるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "{yomi}が{n}枚あるのだ。「混一色の道」と言うのだ。ほかの色から切って、{yomi}と字牌を残して染めるのだ。",
+  "wordsUsed": [
+   "w083 手を大きく見せるのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "「混一色の道」が見える、{yomi}が{n}枚の手。ほかの色から切って、{yomi}と字牌を残して染めるのだ。",
+  "wordsUsedBeforeW477": [
+   "w026 混一色の道"
+  ],
+  "beforeW477": "「混一色の道」が見える、{yomi}が{n}枚の手。{yomi}と字牌で染めて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "{yomi}が{n}枚あるのだ。七夕の吹き流しみたいに、一色がずらりと並ぶ手。ほかの色から豆まきで切って、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "{yomi}が{n}枚あるのだ。ずんだの餡みたいに、一色に染めるのだ。ほかの色から切って、{yomi}と字牌を残すのだ。",
+  "wordsUsed": [
+   "w037 七夕の吹き流し",
+   "w073 豆まきなのだ"
+  ],
+  "colorUsed": [
+   "ずんだ",
+   "餡"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "{yomi}が{n}枚あるのだ。ずんだの餡みたいに、一色に染める手。ほかの色から切って、{yomi}と字牌を残すのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{yomi}が{n}枚あるのだ。ずんだの餡みたいに、一色に染める手。ほかの色から切って、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「ポン材」になる、重ね餅の{lab}の対子。出たらすぐ鳴いて、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子があるのだ。「ポン材」と言うのだ。出たらすぐ鳴いて、役を決めるのだ。",
+  "wordsUsed": [
+   "w018 重ね餅の〈牌の名〉"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 27,
+  "turnAdded": true,
+  "beforeTurn": "「ポン材」になる、{lab}の対子。出たらすぐ鳴いて、役を決めるのだ。",
+  "wordsUsedBeforeW477": [
+   "w031 ポン材"
+  ],
+  "beforeW477": "「ポン材」になる、{lab}の対子。出たらすぐ鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "{lab}の対子があるのだ。つきたての餅みたいに、熱いうちが大事な手。出たらすぐ鳴いて役を決めて、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子があるのだ。出たらすぐ「ポン」なのだ、ボクなら待たないのだ。それで役が決まるのだ。",
+  "wordsUsed": [
+   "w035 つきたての餅"
+  ],
+  "colorUsed": [
+   "ボク"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子があるのだ。ボクなら、出たらすぐ「ポン」。鳴けば役が決まるのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{lab}の対子があるのだ。ボクなら、出たらすぐ「ポン」。鳴いて役を決めて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "役が無くて、このままだと上がれない手。{turn}巡目までの聴牌を目指して、即リーか、鳴いて役を付けるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "役が無いから、このままだと上がれないのだ。立直か、鳴いて役を付けるのだ。",
+  "wordsUsed": [
+   "w063 即リーなのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "役が無くて、このままだと上がれない手。立直か、鳴いて役を付けるのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "役が無くて、このままだと上がれない手。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けるのだ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "このままだと上がれないのだ。「蒔かぬ種は生えぬ」と言う通り、足りないのは役。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "このままだと上がれないのだ。餡の無いずんだ餅みたいに、役が足りないのだ。立直か、鳴いて役を付けるのだ。",
+  "wordsUsed": [
+   "w105 蒔かぬ種は生えぬ"
+  ],
+  "colorUsed": [
+   "ずんだ餅",
+   "餡"
+  ],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "このままだと上がれないのだ。餡の無いずんだ餅みたいに、足りないのは役。立直か、鳴いて役を付けるのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "このままだと上がれないのだ。餡の無いずんだ餅みたいに、足りないのは役。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けるのだ。"
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "九種九牌。迷わず流すのが基本、しけの日は港で待つのだ。",
+  "changed": true,
+  "round": 2,
+  "before": "九種九牌なのだ。迷わず流すのが基本なのだ。",
+  "wordsUsed": [
+   "w082 しけの日は港で待つのだ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "九種九牌。迷わず流すのが基本なのだ。",
+  "sentences": 2,
+  "longestSentence": 21
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "九種九牌。国士は9種だと約2%だから、流して、なまはげが来る前に帰るのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "九種九牌なのだ。国士は9種だと約2%だから、ボクなら流すのだ。",
+  "wordsUsed": [
+   "w077 なまはげが来る前に帰るのだ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "九種九牌。国士は9種だと約2%だから、ボクなら流すのだ。",
+  "sentences": 2,
+  "longestSentence": 31
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "やませが吹いた田んぼみたいに実りの小さい、打点の安い手。開いた口へぼた餅とは、いかないのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "遠い上に、打点も安いのだ。がんばっても、ごほうびが小さいのだ。",
+  "wordsUsed": [
+   "w053 やませ",
+   "w107 開いた口へ牡丹餅"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "がんばってもごほうびの小さい、打点の安い手なのだ。",
+  "sentences": 2,
+  "longestSentence": 27
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "「降りる勇気」と言って、笹かまみたいに平たくて打点の安い手なのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "遠くて安い手なのだ。「降りる勇気」と言うのだ。ボクなら無理はしないのだ。",
+  "wordsUsed": [
+   "w039 笹かまぼこ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w085 降りる勇気"
+  ],
+  "beforeW477": "「降りる勇気」と言って、上がっても打点の安い手なのだ。",
+  "sentences": 1,
+  "longestSentence": 32
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "まだ青い豆みたいに、上がりまで遠い手。ボクの出番は、まだ先なのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "この手は、まだ畑にいる枝豆なのだ。上がりまで遠いのだ。",
+  "wordsUsed": [
+   "w034 青い豆",
+   "w112 ボクの出番"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "この手は、まだ畑にいる枝豆みたいに、上がりまで遠いのだ。",
+  "sentences": 2,
+  "longestSentence": 18
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "「三向聴は見切り所」と言って、蔵王の樹氷みたいに上がりまで遠い手。桃栗三年柿八年なのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "上がりは遠いのだ。「三向聴は見切り所」と言うのだ。早めに見切るのだ。",
+  "wordsUsed": [
+   "w043 蔵王の樹氷",
+   "w099 桃栗三年柿八年"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w069 三向聴は見切り所"
+  ],
+  "beforeW477": "「三向聴は見切り所」と言って、上がりまで遠い手なのだ。",
+  "sentences": 2,
+  "longestSentence": 32
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "具の足りない芋煮会の鍋みたいに、すき間の空いた形でまとまらないのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w036 芋煮会",
+   "w022 すき間の空いた〈二枚〉"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "粒のそろわない枝豆みたいに、形が悪くてまとまらないのだ。",
+  "sentences": 1,
+  "longestSentence": 33
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "「愚形を嫌え」と言って、独眼竜みたいに片側だけの端づまりで伸びにくい手なのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "形が悪いのだ。「愚形を嫌え」と言うのだ。この手は伸びにくいのだ。",
+  "wordsUsed": [
+   "w042 独眼竜",
+   "w023 端づまりの〈二枚〉"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w007 愚形を嫌え"
+  ],
+  "beforeW477": "「愚形を嫌え」と言って、形が悪くて伸びにくい手なのだ。",
+  "sentences": 1,
+  "longestSentence": 38
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "字牌と端の牌が多くて、かまくらにこもるみたいに守れるのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w050 かまくら"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "字牌と端の牌が多くて、さやの厚い枝豆みたいに守れるのだ。",
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "「ベタオリの準備」と言って、字牌と端の牌が多くて牡蠣の殻みたいに固く守れるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「ベタオリの準備」と言うのだ。字牌と端の牌が多くて、守れるのだ。",
+  "wordsUsed": [
+   "w057 牡蠣の殻"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w080 ベタオリの準備"
+  ],
+  "beforeW477": "「ベタオリの準備」と言って、字牌と端の牌が多くて守れるのだ。",
+  "sentences": 1,
+  "longestSentence": 39
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "安全牌が少なくて、どんと祭の裸参りみたいに守りが薄いのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w046 どんと祭の裸参り"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "安全牌が少なくて、さやの無い豆みたいに心細いのだ。",
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "「現物はまだ無い」と言って、安全牌が少ない手。伊達の薄着は風邪のもとなのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「現物はまだ無い」と言うのだ。安全牌が少ないから、気をつけるのだ。",
+  "wordsUsed": [
+   "w091 伊達の薄着"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w082 現物はまだ無い"
+  ],
+  "beforeW477": "「現物はまだ無い」と言って、安全牌が少ないのだ。",
+  "sentences": 2,
+  "longestSentence": 22
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "対子が多くて、囲炉裏の火みたいに消さずに守りに回せるのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w051 囲炉裏"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が多くて、ふたつぶ入りのさやみたいに守りに回せるのだ。",
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "対子が多くて、同じ牌が二枚ずつあるから守りに回せる手。まめに守れば、まめに暮らせるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が多いのだ。同じ牌が二枚ずつあるから、守りに回せるのだ。",
+  "wordsUsed": [
+   "w100 まめ（忠実）"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が多くて、同じ牌が二枚ずつあるから守りに回せるのだ。",
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "切るのは、まずこぼれ豆の{cut}から。お守りの{keep}は大事に残しておくのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "まず{cut}から切るといいのだ。{keep}は大事に残しておくのだ。",
+  "wordsUsed": [
+   "w015 こぼれ豆の〈牌の名〉",
+   "w026 お守りの〈牌の名〉"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "切るのは、まず{cut}から。{keep}は大事に残しておくのだ。",
+  "sentences": 2,
+  "longestSentence": 19
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と言うのだ。まず{cut}から。{keep}は残して、石の上にも三年なのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「孤立牌から切れ」と言うのだ。まず{cut}なのだ。{keep}は残すのだ。",
+  "wordsUsed": [
+   "w113 石の上にも三年"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w005 孤立牌から切れ"
+  ],
+  "beforeW477": "「孤立牌から切れ」と言うのだ。まず{cut}から。{keep}は残すのだ。",
+  "sentences": 3,
+  "longestSentence": 19
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "対子が3組以上。同じ牌を2回続けて切れるから、餅は餅屋、降りる時の盾を任せるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が3組以上あるのだ。同じ牌を2回続けて切れるから、降りる時の盾になるのだ。",
+  "wordsUsed": [
+   "w087 餅は餅屋"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が3組以上。同じ牌を2回続けて切れるから、降りる時の盾になるのだ。",
+  "sentences": 2,
+  "longestSentence": 32
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "重ね餅の対子は、ふたつぶ入りのさや。同じ牌を2回続けて切れるから、降りる時の盾になるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子は、同じ牌を2回続けて切れるのだ。ふたつぶ入りのさやみたいに、2回守れるのだ。",
+  "wordsUsed": [
+   "w018 重ね餅の〈牌の名〉"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子は、ふたつぶ入りのさや。同じ牌を2回続けて切れるから、降りる時の盾になるのだ。",
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "対子が3組以上。同じ牌を2回続けて切れるから、安全牌の代わり。雨にも負けず、風にも負けずなのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が3組以上あるのだ。同じ牌を2回続けて切れるから、安全牌の代わりになるのだ。",
+  "wordsUsed": [
+   "w094 雨ニモマケズ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が3組以上。同じ牌を2回続けて切れるから、安全牌の代わりになるのだ。",
+  "sentences": 3,
+  "longestSentence": 22
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れる牌。「腹が減っては戦ができぬ」と言うから、安全牌が足りない分をうめてくれるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子は、同じ牌を2回続けて切れるのだ。安全牌が足りない分を、うめてくれるのだ。",
+  "wordsUsed": [
+   "w104 腹が減っては戦ができぬ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子は、同じ牌を2回続けて切れる牌。安全牌が足りない分を、うめてくれるのだ。",
+  "sentences": 2,
+  "longestSentence": 37
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "追うのは一兎だけ。対子は安全牌に回して、臼を据えるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "二兎は追わないのだ。対子は、安全牌に回すのだ。",
+  "wordsUsed": [
+   "w069 臼を据えるのだ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "追うのは一兎だけ。対子は、安全牌に回すのだ。",
+  "sentences": 2,
+  "longestSentence": 18
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "ボクの流儀は腹八分目に医者いらず、二兎の対子は定石どおり安全牌に回すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "定石では、二兎の対子は安全牌に回すのだ。よくばらないのが、ボクの流儀なのだ。",
+  "wordsUsed": [
+   "w102 腹八分目に医者いらず"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "ボクの流儀は腹八分目、二兎の対子は定石どおり安全牌に回すのだ。",
+  "sentences": 1,
+  "longestSentence": 36
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "{keep}は重ね餅の対子。根雪が解けるまで待つみたいに、最後まで抱えておくのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w018 重ね餅の〈牌の名〉",
+   "w080 根雪が解けるまで待つのだ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{keep}は対子だから、最後まで抱えておくのだ。",
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "{keep}は対子。仙台味噌みたいに寝かせて、最後まで残すのだ。終わったら、ずんだ餅が食べたい。",
+  "changed": true,
+  "round": 1,
+  "before": "{keep}は対子なのだ。とっておきのずんだ餅みたいに、最後まで残すのだ。",
+  "wordsUsed": [
+   "w047 仙台味噌",
+   "w110 ずんだ餅が食べたいのだ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{keep}は対子。とっておきのずんだ餅みたいに、最後まで残すのだ。",
+  "sentences": 3,
+  "longestSentence": 21
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "浮いているのは、ドラ。絵に描いた餅だから、定石どおり先に切るのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "ドラが浮いているのだ。定石では、持たずに切るのだ。",
+  "wordsUsed": [
+   "w088 絵に描いた餅"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "浮いているのは、ドラ。定石どおり、先に切るのだ。",
+  "sentences": 2,
+  "longestSentence": 21
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "「ドラ浮き」と言って、もったいなくても浮いたドラは先に切るのだ。豆の気持ちにも、なってほしい。",
+  "changed": true,
+  "round": 1,
+  "before": "「ドラ浮き」と言うのだ。もったいなくても、持たずに切るのだ。",
+  "wordsUsed": [
+   "w111 豆の気持ち"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w058 ドラ浮き"
+  ],
+  "beforeW477": "「ドラ浮き」と言って、もったいなくても浮いたドラは先に切るのだ。",
+  "sentences": 2,
+  "longestSentence": 31
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "ドラの近くの牌は、6巡目までは切って、過ぎたら抱える回し打ちなのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w064 回し打ちなのだ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "ドラの近くの牌は、6巡目までは切って、過ぎたら抱えるのだ。",
+  "sentences": 1,
+  "longestSentence": 33
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "「ドラそば」と言って、ドラの近くの牌の話。6巡目までは切って、過ぎたら抱える、竿燈の釣り合いなのだ。",
+  "changed": true,
+  "round": 2,
+  "before": "「ドラそば」と言うのだ。6巡目までは切るのだ。過ぎたら抱えるのだ。",
+  "wordsUsed": [
+   "w078 竿燈の釣り合いなのだ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w059 ドラそば"
+  ],
+  "beforeW477": "「ドラそば」と言って、ドラの近くの牌の話。6巡目までは切って、過ぎたら抱えるのだ。",
+  "sentences": 2,
+  "longestSentence": 28
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "お守りの字牌は、降りる時に切るために、最後までとっておくのだ。残り物には福がある。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w026 お守りの〈牌の名〉",
+   "w101 残り物には福がある"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "字牌は、降りる時に切るために、最後までとっておくのだ。",
+  "sentences": 2,
+  "longestSentence": 30
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "「安全牌を温存」と言って、字牌は降りる時用に最後まで残すのだ。待てば海路の日和あり。",
+  "changed": true,
+  "round": 1,
+  "before": "「安全牌を温存」と言うのだ。字牌は降りる時用に、最後まで残すのだ。",
+  "wordsUsed": [
+   "w106 待てば海路の日和あり"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w081 安全牌を温存"
+  ],
+  "beforeW477": "「安全牌を温存」と言って、字牌は降りる時用に最後まで残すのだ。",
+  "sentences": 2,
+  "longestSentence": 30
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "伊達者は、引き際も粋。6巡目までに、字牌と端と対子を合わせて7枚ためて、冬ごもりなのだ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w109 伊達者",
+   "w075 冬ごもりなのだ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "6巡目までに、字牌と端と対子を、合わせて7枚ためておくのだ。",
+  "sentences": 2,
+  "longestSentence": 32
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "6巡目までに、字牌と端と対子を7枚ためて、雪囲いを立てるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「ベタオリの準備」と言うのだ。6巡目までに、字牌と端と対子を7枚にするのだ。",
+  "wordsUsed": [
+   "w072 雪囲いを立てるのだ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "6巡目までに、字牌と端と対子を7枚、さやに豆を詰めるみたいにためるのだ。",
+  "sentences": 1,
+  "longestSentence": 30
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「端のターツ」と言って、チャンタの芽なのだ。端の牌か字牌の絡む組が、{n}組。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴へ、伊達に攻めるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「端のターツ」と言って、チャンタの芽なのだ。端の牌か字牌の絡む組が、{n}組あるのだ。四・五・六の牌から切って、その組を残すのだ。",
+  "wordsUsed": [
+   "w070 伊達に攻めるのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "「端のターツ」と言って、チャンタの芽なのだ。端の牌か字牌の絡む組が、{n}組。スー・ウー・ローの牌から切って、端と字牌の組を残すのだ。",
+  "wordsUsedBeforeW477": [
+   "w053 端のターツ"
+  ],
+  "beforeW477": "「端のターツ」と言って、チャンタの芽なのだ。端の牌か字牌の絡む組が、{n}組。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "端の牌か字牌の絡む組が{n}組、チャンタの芽なのだ。薄皮むきみたいに、真ん中から外す手。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "チャンタの芽なのだ、端の牌か字牌の絡む組が{n}組あるのだ。えだまめの薄皮を取るみたいに、四・五・六の牌から切って、その組を残すのだ。",
+  "wordsUsed": [
+   "w030 薄皮むき"
+  ],
+  "colorUsed": [
+   "薄皮"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "チャンタの芽なのだ。端の牌か字牌の絡む組が、{n}組。豆の薄皮を取るみたいにスー・ウー・ローの牌から切って、端と字牌の組を残すのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "端の牌か字牌の絡む組が{n}組、チャンタの芽なのだ。豆の薄皮を取るみたいに、真ん中から外す手。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "さや並びの{lab}が二組ぶん重なっているのだ。一盃口の芽。鳴かないで重なった並びを残して、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の並びが二組ぶん、重なっているのだ。一盃口の芽なのだ。鳴かないで、この並びの牌を残すのだ。",
+  "wordsUsed": [
+   "w020 さや並びの〈数の並び〉"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の並びが二組ぶん重なっているのだ。一盃口の芽。鳴かないで、重なった並びを残すのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{lab}の並びが二組ぶん重なっているのだ。一盃口の芽。鳴かないで重なった並びを残して、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "一盃口の芽なのだ。ひとめぼれの新米みたいに粒がそろった、{lab}の並びが二組。鳴かないで重なった並びを残して、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "一盃口の芽なのだ、{lab}の並びが重なっているのだ。さやの中にえだまめが二つぶ並ぶみたいに、同じ順子を二つ作る役なのだ。鳴かないで、この並びの牌を残すのだ。",
+  "wordsUsed": [
+   "w054 ひとめぼれ"
+  ],
+  "colorUsed": [
+   "さや"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "一盃口の芽なのだ。さやに豆が二つぶ並ぶみたいに、{lab}の並びが二組。鳴かないで、重なった並びを残すのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "一盃口の芽なのだ。さやに豆が二つぶ並ぶみたいに、{lab}の並びが二組。鳴かないで重なった並びを残して、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「両面を残せ」と言うのだ。両開きの組が{n}組、平和の芽。鳴かないで両面と雀頭を残して、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「両面を残せ」と言うのだ。両面の組が{n}組、平和の芽なのだ。鳴かないで、両面と雀頭を残すのだ。",
+  "wordsUsed": [
+   "w021 両開きの〈二枚〉"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "「両面を残せ」と言うのだ。両面の組が{n}組、平和の芽。鳴かないで、両面と雀頭を残すのだ。",
+  "wordsUsedBeforeW477": [
+   "w008 両面を残せ"
+  ],
+  "beforeW477": "「両面を残せ」と言うのだ。両面の組が{n}組、平和の芽。鳴かないで両面と雀頭を残して、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "平和の芽なのだ。両面の組が{n}組、どっちの端に来てもいい形。鳴かないで両面と雀頭を残して、{turn}巡目までに一向聴へ、すずめ踊りで進むのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "平和の芽なのだ、両面の組が{n}組あるのだ。両面はどっちの端に来てもいいから、ボクは好きなのだ。鳴かないで、両面と雀頭を残すのだ。",
+  "wordsUsed": [
+   "w076 すずめ踊りで進むのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 39,
+  "turnAdded": true,
+  "beforeTurn": "平和の芽なのだ。両面の組が{n}組、どっちの端に来てもいい形。鳴かないで、両面と雀頭を残すのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "平和の芽なのだ。両面の組が{n}組、どっちの端に来てもいい形。鳴かないで両面と雀頭を残して、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "{lab}の対子が一組あるのだ。「ポン材」と言って、花より団子で鳴けば役になる牌。三枚目が出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子が一組あるのだ。「ポン材」と言って、鳴けば役になるのだ。対子は切らないで、三枚目が出たら鳴くのだ。",
+  "wordsUsed": [
+   "w103 花より団子"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子が一組あるのだ。「ポン材」と言って、鳴けば役になる牌。対子は残して、三枚目が出たら鳴くのだ。",
+  "wordsUsedBeforeW477": [
+   "w031 ポン材"
+  ],
+  "beforeW477": "{lab}の対子が一組あるのだ。「ポン材」と言って、鳴けば役になる牌。三枚目が出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "{lab}の対子が一組あるのだ。三枚そろえば役になる、看板の役牌。ボクなら三枚目が出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子が一組あるのだ。三枚そろえば役になる、とっておきの二枚なのだ。ボクなら切らないで、三枚目が出たら鳴くのだ。",
+  "wordsUsed": [
+   "w025 看板の役牌"
+  ],
+  "colorUsed": [
+   "ボク"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子が一組あるのだ。三枚そろえば役になる、とっておきの二枚。ボクなら対子は残して、三枚目が出たら鳴くのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{lab}の対子が一組あるのだ。三枚そろえば役になる、とっておきの二枚。ボクなら三枚目が出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "{lab}と{lab2}、「役牌が二組」なのだ。一組鳴けば役、二組なら仙台初売りみたいに打点も上がる牌。出た方から鳴いて、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}と{lab2}、「役牌が二組」なのだ。一組鳴けば役が付いて、二組なら打点も上がるのだ。どっちも切らないで、出た方から鳴くのだ。",
+  "wordsUsed": [
+   "w045 仙台初売り"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 27,
+  "turnAdded": true,
+  "beforeTurn": "{lab}と{lab2}、「役牌が二組」なのだ。一組鳴けば役、二組なら打点も上がる牌。どっちも残して、出た方から鳴くのだ。",
+  "wordsUsedBeforeW477": [
+   "w032 役牌が二組"
+  ],
+  "beforeW477": "{lab}と{lab2}、「役牌が二組」なのだ。一組鳴けば役、二組なら打点も上がる牌。出た方から鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "{lab}と{lab2}の対子があるのだ。ずんだ餅がふた皿あるみたいに、うれしい二組。先に出た方から鳴いて、{turn}巡目までに一向聴へ、田植えを済ませるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}と{lab2}の対子があるのだ。ずんだ餅がふた皿あるみたいに、どっちもうれしいのだ。どっちも切らないで、先に出た方から鳴くのだ。",
+  "wordsUsed": [
+   "w085 田植えを済ませるのだ"
+  ],
+  "colorUsed": [
+   "ずんだ餅"
+  ],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "{lab}と{lab2}の対子があるのだ。ずんだ餅がふた皿あるみたいに、うれしい二組。どっちも残して、先に出た方から鳴くのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{lab}と{lab2}の対子があるのだ。ずんだ餅がふた皿あるみたいに、うれしい二組。先に出た方から鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "孤立した字牌と端の牌が{n}枚、すりつぶす前の豆みたいにばらばらな配牌。「安全牌を温存」と言って、字牌と端っこ豆のイーとキューは手元に残すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "孤立した字牌と端の牌が{n}枚、まとまりの少ない配牌なのだ。「安全牌を温存」と言うのだ。字牌と端の牌は、手元に残すのだ。",
+  "wordsUsed": [
+   "w031 すりつぶし",
+   "w013 端っこ豆の一と九"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 36,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w081 安全牌を温存"
+  ],
+  "beforeW477": "孤立した字牌と端の牌が{n}枚、まとまりの少ない配牌。「安全牌を温存」と言って、字牌と端の牌は手元に残すのだ。"
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "孤立した字牌と端の牌が{n}枚あるのだ。松島の島みたいに、ばらばらに浮いた配牌。字牌と端の牌は残して、ふらふらかわすのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "孤立した字牌と端の牌が{n}枚あるのだ。さやから出たえだまめみたいに、ばらばらの配牌なのだ。字牌と端の牌は、ボクなら残しておくのだ。",
+  "wordsUsed": [
+   "w041 松島の島々",
+   "w084 ふらふらかわすのだ"
+  ],
+  "colorUsed": [
+   "えだまめ",
+   "さや",
+   "ボク"
+  ],
+  "sentences": 3,
+  "longestSentence": 20,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "孤立した字牌と端の牌が{n}枚あるのだ。さやから出たえだまめみたいに、ばらばらの配牌。字牌と端の牌は、ボクなら残しておくのだ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「小三元の気配」と言うのだ。豆名月みたいにあと少しで満ちる、{lab}と{lab2}が二枚以上ずつ。出たら鳴いて刻子にして、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「小三元の気配」と言うのだ。{lab}と{lab2}が、二枚以上ずつあるのだ。どっちも切らないで、出たら鳴いて刻子にするのだ。",
+  "wordsUsed": [
+   "w060 豆名月"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "「小三元の気配」と言うのだ。{lab}と{lab2}が、二枚以上ずつ。どっちも残して、出たら鳴いて刻子にするのだ。",
+  "wordsUsedBeforeW477": [
+   "w034 小三元の気配"
+  ],
+  "beforeW477": "「小三元の気配」と言うのだ。{lab}と{lab2}が、二枚以上ずつ。出たら鳴いて刻子にして、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "小三元の芽なのだ。{lab}と{lab2}が二枚以上ずつ、残りの一種は雀頭。三色餅の三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 2,
+  "before": "小三元の芽なのだ、{lab}と{lab2}が二枚以上ずつあるのだ。残りの一種が雀頭になれば、小三元なのだ。ボクなら三元牌は切らないで、出たら鳴くのだ。",
+  "wordsUsed": [
+   "w009 三色餅の白・發・中"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "小三元の芽なのだ。{lab}と{lab2}が、二枚以上ずつ。残りの一種は雀頭にして、三元牌は出たら鳴くのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "小三元の芽なのだ。{lab}と{lab2}が二枚以上ずつ、残りの一種は雀頭。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「大三元の入り口」と言うのだ。白いお餅の白、發、紅の中が、三種とも二枚以上。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「大三元の入り口」と言うのだ。白・發・中が、三種とも二枚以上あるのだ。三種とも切らないで、出たら鳴いて刻子にするのだ。",
+  "wordsUsed": [
+   "w006 白いお餅の白",
+   "w007 紅の中"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "「大三元の入り口」と言うのだ。白・發・中が、三種とも二枚以上。三元牌は残して、出たら鳴いて刻子にするのだ。",
+  "wordsUsedBeforeW477": [
+   "w033 大三元の入り口"
+  ],
+  "beforeW477": "「大三元の入り口」と言うのだ。白・發・中が、三種とも二枚以上。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "大三元の芽なのだ。三色餅の白・發・中が三種とも二枚以上、お盆とお彼岸がいっしょに来たみたいな手。三元牌は出たら鳴いて、{turn}巡目までに一向聴へ、大漁旗を揚げるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "大三元の芽なのだ、白・發・中が三種とも二枚以上あるのだ。お盆とお彼岸がいっしょに来たみたいな手なのだ。三元牌は切らないで、出たら鳴くのだ。",
+  "wordsUsed": [
+   "w009 三色餅の白・發・中",
+   "w081 大漁旗を揚げるのだ"
+  ],
+  "colorUsed": [
+   "お盆",
+   "お彼岸"
+  ],
+  "sentences": 3,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "大三元の芽なのだ。白・發・中が三種とも二枚以上、お盆とお彼岸がいっしょに来たみたいな手。三元牌は残して、出たら鳴くのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "大三元の芽なのだ。白・發・中が三種とも二枚以上、お盆とお彼岸がいっしょに来たみたいな手。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「字一色の香り」と言うのだ。字牌が{n}枚、対子も重なった手。数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ、伊達に攻めるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「字一色の香り」と言うのだ。字牌が{n}枚、対子も重なっているのだ。数牌から切って、字牌は出たら鳴くのだ。",
+  "wordsUsed": [
+   "w070 伊達に攻めるのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "「字一色の香り」と言うのだ。字牌が{n}枚、対子も重なった手。数牌から切って、字牌は出たら鳴くのだ。",
+  "wordsUsedBeforeW477": [
+   "w046 字一色の香り"
+  ],
+  "beforeW477": "「字一色の香り」と言うのだ。字牌が{n}枚、対子も重なった手。数牌から切って字牌は鳴き、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "字一色の芽なのだ。字牌が{n}枚、煎り豆に花が咲くみたいな字牌だけの手。数牌から切って字牌は鳴き、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "字一色の芽なのだ、字牌が{n}枚もあるのだ。えだまめだけをすりつぶすずんだみたいに、字牌だけで作る手なのだ。数牌から切って、字牌は出たら鳴くのだ。",
+  "wordsUsed": [
+   "w097 煎り豆に花が咲く"
+  ],
+  "colorUsed": [
+   "えだまめ",
+   "ずんだ"
+  ],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "字一色の芽なのだ。字牌が{n}枚、えだまめだけで作るずんだみたいに字牌だけの手。数牌から切って、字牌は出たら鳴くのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "字一色の芽なのだ。字牌が{n}枚、えだまめだけで作るずんだみたいに字牌だけの手。数牌から切って字牌は鳴き、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「四喜の夢」って言うのだ。風牌が{n}種、二枚以上ずつ。雨にも負けず、風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「四喜の夢」って言うのだ。風牌が{n}種、二枚以上ずつあるのだ。風牌は切らないで、出たら鳴いて刻子にするのだ。",
+  "wordsUsed": [
+   "w094 雨ニモマケズ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "「四喜の夢」って言うのだ。風牌が{n}種、二枚以上ずつ。風牌は残して、出たら鳴いて刻子にするのだ。",
+  "wordsUsedBeforeW477": [
+   "w039 四喜の夢"
+  ],
+  "beforeW477": "「四喜の夢」って言うのだ。風牌が{n}種、二枚以上ずつ。風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "小四喜の芽なのだ。風牌が{n}種、二枚以上ずつある鳴子こけしみたいな手。ボクなら風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "小四喜の芽なのだ、風牌が{n}種、二枚以上ずつあるのだ。三種を刻子に、残りの一種を雀頭にする手なのだ。ボクなら風牌は切らないで、出たら鳴くのだ。",
+  "wordsUsed": [
+   "w040 鳴子こけし"
+  ],
+  "colorUsed": [
+   "ボク"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "小四喜の芽なのだ。風牌が{n}種、二枚以上ずつある手。ボクなら風牌は残して、出たら鳴くのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "小四喜の芽なのだ。風牌が{n}種、二枚以上ずつある手。ボクなら風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「風牌が四種そろい」と言って、どれも二枚以上あるのだ。四種とも刻子になれば、大四喜。風牌は出たら鳴いて、{turn}巡目までに一向聴へ、手を大きく見せるのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「風牌が四種そろい」と言って、どれも二枚以上あるのだ。四種とも刻子になれば、大四喜なのだ。風牌は切らないで、出たら鳴くのだ。",
+  "wordsUsed": [
+   "w083 手を大きく見せるのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "「風牌が四種そろい」と言って、どれも二枚以上あるのだ。四種とも刻子になれば、大四喜。風牌は残して、出たら鳴くのだ。",
+  "wordsUsedBeforeW477": [
+   "w038 風牌が四種そろい"
+  ],
+  "beforeW477": "「風牌が四種そろい」と言って、どれも二枚以上あるのだ。四種とも刻子になれば、大四喜。風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "大四喜の芽なのだ。東・南・西・北がどれも二枚以上、四種とも刻子にすれば満ちる豆名月の手。ボクなら風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "大四喜の芽なのだ、東・南・西・北がどれも二枚以上あるのだ。四種とも刻子にする、とびきりの手なのだ。ボクなら風牌は切らないのだ。",
+  "wordsUsed": [
+   "w060 豆名月"
+  ],
+  "colorUsed": [
+   "ボク"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "大四喜の芽なのだ。東・南・西・北がどれも二枚以上、四種とも刻子にするとびきりの手。ボクなら風牌は残して、出たら鳴くのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "大四喜の芽なのだ。東・南・西・北がどれも二枚以上、四種とも刻子にするとびきりの手。ボクなら風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「一色は三色に勝る」と言うのだ。{yomi}が{n}枚、七夕の吹き流しみたいに並ぶ九蓮宝燈の芽。鳴かないでほかの色と字牌から切って、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「一色は三色に勝る」と言うのだ。{yomi}が{n}枚、九蓮宝燈の芽なのだ。鳴かないで、ほかの色と字牌から切るのだ。",
+  "wordsUsed": [
+   "w037 七夕の吹き流し"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "「一色は三色に勝る」と言うのだ。{yomi}が{n}枚、九蓮宝燈の芽。鳴かないで、ほかの色と字牌から切るのだ。",
+  "wordsUsedBeforeW477": [
+   "w029 一色は三色に勝る"
+  ],
+  "beforeW477": "「一色は三色に勝る」と言うのだ。{yomi}が{n}枚、九蓮宝燈の芽。鳴かないでほかの色と字牌から切って、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "九蓮宝燈の芽なのだ、{yomi}が{n}枚。イーとキューを三枚ずつ、さやの真ん中のリャンからパーを一枚ずつそろえる手。ボクなら鳴かないでほかの色と字牌から切って、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "九蓮宝燈の芽なのだ、{yomi}が{n}枚あるのだ。一と九を三枚ずつ、二から八を一枚ずつそろえる手なのだ。ボクなら鳴かないで、ほかの色と字牌から切るのだ。",
+  "wordsUsed": [
+   "w011 さやの真ん中（二〜八）"
+  ],
+  "colorUsed": [
+   "ボク"
+  ],
+  "sentences": 3,
+  "longestSentence": 40,
+  "turnAdded": true,
+  "beforeTurn": "九蓮宝燈の芽なのだ、{yomi}が{n}枚。イーとキューを三枚ずつ、リャンからパーを一枚ずつそろえる手。ボクなら鳴かないで、ほかの色と字牌から切るのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "九蓮宝燈の芽なのだ、{yomi}が{n}枚。イーとキューを三枚ずつ、リャンからパーを一枚ずつそろえる手。ボクなら鳴かないでほかの色と字牌から切って、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "緑の牌が{n}枚、緑一色の芽なのだ。「發は緑のやつ」って言って、竹串のソーズのリャン・サン・スー・ロー・パーも緑の牌。ほかの牌から切って、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "緑の牌が{n}枚、緑一色の芽なのだ。「發は緑のやつ」って呼ぶ人もいるのだ。索子の二・三・四・六・八と發のほかから、切るのだ。",
+  "wordsUsed": [
+   "w002 竹串のソーズ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 40,
+  "turnAdded": true,
+  "beforeTurn": "緑の牌が{n}枚、緑一色の芽なのだ。「發は緑のやつ」って呼ぶ人もいるくらい。ソーズのリャン・サン・スー・ロー・パーと發を残すのだ。",
+  "wordsUsedBeforeW477": [
+   "w041 發は緑のやつ"
+  ],
+  "beforeW477": "緑の牌が{n}枚、緑一色の芽なのだ。「發は緑のやつ」って言って、ソーズのリャン・サン・スー・ロー・パーも緑の牌。ほかの牌から切って、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "緑一色の芽なのだ、ずんだの餡とおんなじ色の牌が{n}枚。緑の牌は、ずんだ色のソーズのリャン・サン・スー・ロー・パーとずんだ色の發。ボクならほかの牌から切って、{turn}巡目までに一向聴を目指すのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "緑一色の芽なのだ、緑の牌が{n}枚あるのだ。ずんだの餡とおんなじ緑だから、ボクの大好きな手なのだ。索子の二・三・四・六・八と發を残すのだ。",
+  "wordsUsed": [
+   "w005 ずんだ色の索子（二・三・四・六・八索）",
+   "w004 ずんだ色の發"
+  ],
+  "colorUsed": [
+   "ずんだ",
+   "餡",
+   "ボク"
+  ],
+  "sentences": 3,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "緑一色の芽なのだ。緑の牌が{n}枚、ずんだの餡とおんなじ色でボクの大好きな手。ソーズのリャン・サン・スー・ロー・パーと發を残すのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "緑一色の芽なのだ、ずんだの餡とおんなじ色の牌が{n}枚。緑の牌は、ソーズのリャン・サン・スー・ロー・パーと發。ボクならほかの牌から切って、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 1,
+  "text": "「端牌が多い手」と言って、清老頭の芽なのだ。イーとキューの牌が、いま{n}枚。イーとキューは出たら鳴いて、{turn}巡目までに一向聴へ、杵を振り下ろすのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "「端牌が多い手」と言って、清老頭の芽なのだ。一と九の牌が、いま{n}枚あるのだ。一と九は切らないで、出たら鳴いて刻子にするのだ。",
+  "wordsUsed": [
+   "w068 杵を振り下ろすのだ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 37,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と言って、清老頭の芽なのだ。イーとキューの牌が、いま{n}枚。イーとキューは残して、出たら鳴いて刻子にするのだ。",
+  "wordsUsedBeforeW477": [
+   "w050 端牌が多い手"
+  ],
+  "beforeW477": "「端牌が多い手」と言って、清老頭の芽なのだ。イーとキューの牌が、いま{n}枚。イーとキューは出たら鳴いて、{turn}巡目までに一向聴を目指すのだ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "ずんだ",
+  "personaKey": "blunt",
+  "variant": 2,
+  "text": "清老頭の芽なのだ。イーとキューの牌が{n}枚、さやの両はしの豆だけ集めたみたいな手。リャンからパーの牌と字牌から切って、{turn}巡目までに一向聴へ、豆まきなのだ。",
+  "changed": true,
+  "round": 1,
+  "before": "清老頭の芽なのだ、一と九の牌が{n}枚もあるのだ。さやの両はしのえだまめだけ集めるみたいな手なのだ。二から八の牌と字牌から切るのだ。",
+  "wordsUsed": [
+   "w073 豆まきなのだ"
+  ],
+  "colorUsed": [
+   "さや"
+  ],
+  "sentences": 3,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "清老頭の芽なのだ。イーとキューの牌が{n}枚、さやの両はしの豆だけ集めたみたいな手。リャンからパーの牌と字牌から切るのだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "清老頭の芽なのだ。イーとキューの牌が{n}枚、さやの両はしの豆だけ集めたみたいな手。リャンからパーの牌と字牌から切って、{turn}巡目までに一向聴を目指すのだ。"
+ }
+]

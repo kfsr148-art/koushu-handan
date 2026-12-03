@@ -1,0 +1,2265 @@
+[
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「端牌が多い手」と申しましてね、国士の芽ですわ。十三種のうち、いま{n}種そろっていますの。アン・ギャルド、真ん中の牌から切って、{turn}巡目までに聴牌へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w077 アン・ギャルド（en garde）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と申しましてね、国士の芽ですわ。十三種のうち、いま{n}種そろっていますの。真ん中の牌から切って、端の牌と字牌をお残しなさいな。",
+  "mahjongWordsKept": [
+   "w050 端牌が多い手"
+  ],
+  "beforeW477": "「端牌が多い手」と申しましてね、国士の芽ですわ。十三種のうち、いま{n}種そろっていますの。真ん中の牌から切って、{turn}巡目までに聴牌へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "シャンパンの栓を抜くときが近い、国士の芽ですの。十三種のうち{n}種、もうそろっていますわ。ア・ラタック、真ん中の牌から切って、{turn}巡目までに聴牌を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "モナミ、国士の芽ですの。十三種のうち{n}種、もうそろっていますのよ。真ん中の牌から切りなさいな、端の牌と字牌は手放さないの。",
+  "wordsUsed": [
+   "w046 シャンパン",
+   "w067 ア・ラタック（à l’attaque）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "国士の芽ですの。十三種のうち{n}種、もうそろっていますわ。真ん中の牌から切って、端の牌と字牌はお残しなさいな。",
+  "beforeW477": "国士の芽ですの。十三種のうち{n}種、もうそろっていますわ。真ん中の牌から切って、{turn}巡目までに聴牌を目指しなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "マニフィーク、役満の芽が見えていますの。幸運は大胆な者に微笑む、と言いますわ。役に使う牌を残して、{turn}巡目までに聴牌へ進めなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "役満の芽が見えていますの。その役に使う牌を残して、使わない牌からお切りなさいな。",
+  "wordsUsed": [
+   "w072 マニフィーク（magnifique）",
+   "w114 La fortune sourit aux audacieux"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "役満の芽が見えていますの。役に使う牌を残して、使わない牌からお切りなさいな。",
+  "beforeW477": "役満の芽が見えていますの。役に使う牌を残して、{turn}巡目までに聴牌へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "トレビアン、当たり年のヴィンテージのような役満の芽ですわ。役に使う牌だけ残しなさいな。使わない牌から切って、{turn}巡目までに聴牌を目指しますの。",
+  "changed": true,
+  "round": 1,
+  "before": "トレビアン、役満の芽ですわ、モナミ。その役に使う牌だけ残しなさいな。使わない牌から切りますの。",
+  "wordsUsed": [
+   "w068 トレビアン（très bien）",
+   "w042 ヴィンテージ"
+  ],
+  "colorUsed": [
+   "トレビアン"
+  ],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "トレビアン、役満の芽ですわ。役に使う牌だけ残しなさいな。切るのは、使わない牌からですの。",
+  "beforeW477": "トレビアン、役満の芽ですわ。役に使う牌だけ残しなさいな。使わない牌から切って、{turn}巡目までに聴牌を目指しますの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "対子のパ・ド・ドゥが{n}組、「七対子の道」が見えていますのよ。オン・ニ・ヴァ、一枚きりの牌を入れ替えて、{turn}巡目までに聴牌へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w014 対子のパ・ド・ドゥ",
+   "w066 オン・ニ・ヴァ（on y va）"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "対子が{n}組、「七対子の道」が見えていますのよ。対子は崩さずに、一枚の牌を入れ替えなさいな。",
+  "mahjongWordsKept": [
+   "w088 七対子の道"
+  ],
+  "beforeW477": "対子が{n}組、「七対子の道」が見えていますのよ。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "七対子の形ですの。対子が{n}組、ランウェイにおそろいが並んでシックですわ、ウィ。一枚きりの牌だけ入れ替えて、{turn}巡目までに聴牌へ進めなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "七対子の形ですの、対子が{n}組。二枚ずつ揃えるのがシックですわ、ウィ。対子は崩さず、一枚の牌だけ入れ替えなさいな。",
+  "wordsUsed": [
+   "w053 ランウェイ",
+   "w069 ウィ（oui）"
+  ],
+  "colorUsed": [
+   "シック",
+   "ウィ"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "七対子の形ですの。対子が{n}組、おそろいが並んでシックですわ、ウィ。対子は残して、一枚きりの牌だけ入れ替えなさいな。",
+  "beforeW477": "七対子の形ですの。対子が{n}組、おそろいが並んでシックですわ、ウィ。一枚きりの牌だけ入れ替えて、{turn}巡目までに聴牌へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "刻子の三つ星が{n}組、対子が{m}組、「対々和の形」ですのよ。アレ、順子になりそうな牌から切って、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w015 刻子の三つ星",
+   "w063 アレ（allez）"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "刻子が{n}組、対子が{m}組、「対々和の形」ですのよ。順子になりそうな牌から切って、刻子と対子をお残しなさいな。",
+  "mahjongWordsKept": [
+   "w090 対々和の形"
+  ],
+  "beforeW477": "刻子が{n}組、対子が{m}組、「対々和の形」ですのよ。順子になりそうな牌から切って、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "セ・パルティ、対々和の形ですの。刻子が{n}組に対子が{m}組、ソースの決まった一皿のようですわ。順子になりそうな牌から切って、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "対々和の形ですの、モナミ。刻子が{n}組に対子が{m}組、揃いの牌はエレガントですわ。順子になりそうな牌から切って、揃いは残しなさいな。",
+  "wordsUsed": [
+   "w065 セ・パルティ（c’est parti）",
+   "w038 ソース"
+  ],
+  "colorUsed": [
+   "エレガント"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "対々和の形ですの。刻子が{n}組に対子が{m}組、揃いの牌はエレガントですわ。順子になりそうな牌から切って、揃いの牌は残しなさいな。",
+  "beforeW477": "対々和の形ですの。刻子が{n}組に対子が{m}組、揃いの牌はエレガントですわ。順子になりそうな牌から切って、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "イーソーのコックのような端の牌と字牌が、{n}枚しかございませんの。「タンヤオの形」と申しましてね、リャンからパーの牌で作る手ですのよ。ボジョレー・ヌーヴォーのように、早さが命ですわ。",
+  "changed": true,
+  "round": 1,
+  "before": "端の牌と字牌が{n}枚しかございませんの。「タンヤオの形」と申しましてね、2〜8で作る手ですのよ。",
+  "wordsUsed": [
+   "w001 イーソーのコック",
+   "w047 ボジョレー・ヌーヴォー"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 33,
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w091 タンヤオの形"
+  ],
+  "beforeW477": "端の牌と字牌が{n}枚しかございませんの。「タンヤオの形」と申しましてね、リャンからパーの牌で作る手ですのよ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "イーピンのカマンベールのような端の牌と字牌は、{n}枚だけですの。真ん中の牌ばかりで、プレタポルテのようにすっきりした手ですわ。「断么九の素材」と申しますの。",
+  "changed": true,
+  "round": 1,
+  "before": "端の牌と字牌は{n}枚だけですの、モナミ。真ん中の牌ばかりの、すっきりした手ですわ。「断么九の素材」と申しますの。",
+  "wordsUsed": [
+   "w006 イーピンのカマンベール",
+   "w049 プレタポルテ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 20,
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w030 断么九の素材"
+  ],
+  "beforeW477": "端の牌と字牌は{n}枚だけですの。真ん中の牌ばかりの、すっきりした手ですわ。「断么九の素材」と申しますの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と申しますの。鉄は熱いうちに打つもの、と言いますわ。ヴィット、受けの広い方を残して、{turn}巡目までに聴牌へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w101 Il faut battre le fer pendant qu’il est chaud",
+   "w071 ヴィット（vite）"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "「配牌一向聴は天の恵み」と申しますの。あと一枚で聴牌ですのよ。受けの広い方を残して、まっすぐ押しなさいな。",
+  "mahjongWordsKept": [
+   "w066 配牌一向聴は天の恵み"
+  ],
+  "beforeW477": "「配牌一向聴は天の恵み」と申しますの。受けの広い方を残して、{turn}巡目までに聴牌へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "セ・トレ・ボン、配牌で一向聴、デセールまであと一皿ですわ。受けの広い方を残して、{turn}巡目までに聴牌へ進めますの、ウィ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w037 デセール",
+   "w069 ウィ（oui）"
+  ],
+  "colorUsed": [
+   "セ・トレ・ボン",
+   "ウィ"
+  ],
+  "sentences": 2,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "セ・トレ・ボン、あと一枚で聴牌ですわ。受けの広い方を残しなさいな。まっすぐ押しますの、ウィ。",
+  "beforeW477": "セ・トレ・ボン、配牌で一向聴ですわ。受けの広い方を残して、{turn}巡目までに聴牌へ進めますの、ウィ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「孤立牌から切れ」と申しましてね、浮き牌のガルニチュールが{n}枚ですわ。ボン・クラージュ、先に切って、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "つながらない牌が{n}枚ありますの。「孤立牌から切れ」と申します通り、そこから切って形をお作りなさいな。",
+  "wordsUsed": [
+   "w020 浮き牌のガルニチュール",
+   "w076 ボン・クラージュ（bon courage）"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "つながらない牌が{n}枚ありますの。「孤立牌から切れ」と申します通り、先に切って形をお作りなさいな。",
+  "mahjongWordsKept": [
+   "w005 孤立牌から切れ"
+  ],
+  "beforeW477": "「孤立牌から切れ」と申しましてね、つながらない牌が{n}枚ですわ。先に切って、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "「猫牌が四枚」ですの。つながらない牌が{n}枚、抱えていても形になりませんわ。アン・ナヴァン、先に切って、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "「猫牌が四枚」ですの、つながらない牌が{n}枚。ノン、抱えていても形になりませんわ。そこから切って、形を作りなさいな。",
+  "wordsUsed": [
+   "w064 アン・ナヴァン（en avant）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "「猫牌が四枚」ですの。つながらない牌が{n}枚、抱えていても形になりませんわ。先に切って、形を作りなさいな。",
+  "mahjongWordsKept": [
+   "w097 猫牌が四枚"
+  ],
+  "beforeW477": "「猫牌が四枚」ですの。つながらない牌が{n}枚、抱えていても形になりませんわ。先に切って、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「ドラ持ち」と申しましてね、ドラのトリュフで打点の高い手ですのよ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w012 ドラのトリュフ"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 24,
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w055 ドラ持ち"
+  ],
+  "beforeW477": "「ドラ持ち」と申しましてね、打点の高い手ですのよ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "ドラがあって、打点が高いんですの。エスプリの利いた、お値打ちの手ですわ、ウィ。",
+  "changed": true,
+  "round": 1,
+  "before": "ドラがあって、打点が高いんですの。安い手では終わらせませんわよ、モナミ。",
+  "wordsUsed": [
+   "w055 エスプリ",
+   "w069 ウィ（oui）"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 16,
+  "turnAdded": false,
+  "beforeW477": "ドラがあって、打点が高いんですの。お値打ちの手ですわ、ウィ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「受け入れが広い」と申しましてね、牌山のカーヴに有効牌が多く眠る手ですのよ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w027 牌山のカーヴ"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 31,
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w074 受け入れが広い"
+  ],
+  "beforeW477": "「受け入れが広い」と申しましてね、有効牌の種類が多い手ですのよ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "テロワールの良い畑のように、受け入れが広いんですの。どの牌が来てもウィと言える手ですわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w041 テロワール",
+   "w069 ウィ（oui）"
+  ],
+  "colorUsed": [
+   "ウィ"
+  ],
+  "sentences": 1,
+  "longestSentence": 29,
+  "turnAdded": false,
+  "beforeW477": "受け入れが広いんですの、どの牌が来てもウィと言える手ですわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「両面を残せ」と申しますの。ミザンプラスの済んだ厨房のように、良い形がそろっていますのよ。",
+  "changed": true,
+  "round": 2,
+  "before": "良い形がそろっていますの。「両面を残せ」と申します通り、このまとまりは崩さないの。",
+  "wordsUsed": [
+   "w030 ミザンプラス"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 13,
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w008 両面を残せ"
+  ],
+  "beforeW477": "「両面を残せ」と申しますの。良い形がそろっていますのよ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "良い形がそろっていますの。エッフェル塔の鉄骨のように無駄のない手ですわ、ウィ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w059 エッフェル塔",
+   "w069 ウィ（oui）"
+  ],
+  "colorUsed": [
+   "エレガント",
+   "ウィ"
+  ],
+  "sentences": 2,
+  "longestSentence": 19,
+  "turnAdded": false,
+  "beforeW477": "良い形がそろっていますの。無駄のない、エレガントな手ですわ、ウィ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "守りに使える牌が少ないのよ。危険を冒さぬ者は何も得ない、と言いますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少ないんですの。だから、押しますわ。",
+  "wordsUsed": [
+   "w093 Qui ne risque rien n’a rien"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 13,
+  "turnAdded": false,
+  "beforeW477": "守りに使える牌が少ないのよ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "守りに使える牌が少ないんですの。賭けはもう済んだ、引き返す道のない手ですわ、ウィ。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少ないのよ、モナミ。それなら前へ出るだけですわ、ウィ。",
+  "wordsUsed": [
+   "w108 Les jeux sont faits",
+   "w069 ウィ（oui）"
+  ],
+  "colorUsed": [
+   "ウィ"
+  ],
+  "sentences": 2,
+  "longestSentence": 15,
+  "turnAdded": false,
+  "beforeW477": "守りに使える牌が少ないんですの。引き返す道のない手ですわ、ウィ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "浮き牌のガルニチュールが少ない、無駄のない手ですの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w020 浮き牌のガルニチュール"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 19,
+  "turnAdded": false,
+  "beforeW477": "浮いた牌が少なくて、無駄のない手ですの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "浮いた牌が少ないんですの。余計な物を持たないのが、ランウェイのシックですわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w053 ランウェイ"
+  ],
+  "colorUsed": [
+   "シック"
+  ],
+  "sentences": 2,
+  "longestSentence": 17,
+  "turnAdded": false,
+  "beforeW477": "浮いた牌が少ないんですの。余計な物を持たないのがシックですわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "対子のパ・ド・ドゥが多くて、手が見えていますの。抜いたワインは飲むもの、と言いますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w014 対子のパ・ド・ドゥ",
+   "w121 Quand le vin est tiré, il faut le boire"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 16,
+  "turnAdded": false,
+  "beforeW477": "対子が多くて、手が見えていますの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "対子が多いんですの。行き先はもう見えて、人生はバラ色ですわ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が多いんですの、行き先はもう見えていますわ、モナミ。",
+  "wordsUsed": [
+   "w123 La vie en rose"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 14,
+  "turnAdded": false,
+  "beforeW477": "対子が多いんですの。行き先は、もう見えていますわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "牌と色のマリアージュ、染めの形が見えていますの。「一色は三色に勝る」と申しますのよ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w045 マリアージュ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 17,
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w029 一色は三色に勝る"
+  ],
+  "beforeW477": "染めの形が見えていますの。「一色は三色に勝る」と申しますのよ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "染めの形が見えていますの。一色でまとまる手は、ランウェイでも映えてエレガントですわ、ウィ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w053 ランウェイ",
+   "w069 ウィ（oui）"
+  ],
+  "colorUsed": [
+   "エレガント",
+   "ウィ"
+  ],
+  "sentences": 2,
+  "longestSentence": 21,
+  "turnAdded": false,
+  "beforeW477": "染めの形が見えていますの。一色でまとまる手は、エレガントですわ、ウィ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "食欲は食べるうちに湧く、と言いますわ。ボナペティ、まず{cut}から切って、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w098 L’appétit vient en mangeant",
+   "w075 ボナペティ（bon appétit）"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "まず{cut}からお切りなさいな。",
+  "beforeW477": "まず{cut}から切って、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "クロワッサンは焼きたてが命ですわ。切るのは{cut}から、{turn}巡目までに一向聴を目指しますの。",
+  "changed": true,
+  "round": 1,
+  "before": "切るのは{cut}からですの。それで手が前へ進みますわ。",
+  "wordsUsed": [
+   "w039 クロワッサン"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "切るのは{cut}からですの。手が前へ進みますわ。",
+  "beforeW477": "切るのは{cut}から、{turn}巡目までに一向聴を目指しますの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "{yomi}が{n}枚ありますの。「混一色の道」と申しますのよ。パルフェ、{yomi}と字牌で染めて、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w073 パルフェ（parfait）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "{yomi}が{n}枚ありますの。「混一色の道」と申しますのよ。ほかの色から切って、{yomi}と字牌を残して染めなさいな。",
+  "mahjongWordsKept": [
+   "w026 混一色の道"
+  ],
+  "beforeW477": "{yomi}が{n}枚ありますの。「混一色の道」と申しますのよ。{yomi}と字牌で染めて、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "{yomi}が{n}枚ありますの。オートクチュールの装いは、一色でまとめるのがシックですわ。アン・ナヴァン、ほかの色から切って、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "{yomi}が{n}枚ありますの、モナミ。装いは一色でまとめるのがシックですわ。ほかの色から切って、{yomi}と字牌で染めなさいな。",
+  "wordsUsed": [
+   "w048 オートクチュール",
+   "w064 アン・ナヴァン（en avant）"
+  ],
+  "colorUsed": [
+   "シック"
+  ],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "{yomi}が{n}枚ありますの。装いは一色でまとめるのがシックですわ。ほかの色から切って、{yomi}と字牌で染めなさいな。",
+  "beforeW477": "{yomi}が{n}枚ありますの。装いは一色でまとめるのがシックですわ。ほかの色から切って、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "役牌のグリフ、{lab}の対子がありますの。「ポン材」と申しますのよ。ヴィット、出たらすぐ鳴いて、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w028 役牌のグリフ",
+   "w071 ヴィット（vite）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子がありますの。「ポン材」と申しますのよ。出たらすぐ鳴いて、役をお決めなさいな。",
+  "mahjongWordsKept": [
+   "w031 ポン材"
+  ],
+  "beforeW477": "{lab}の対子がありますの。「ポン材」と申しますのよ。出たらすぐ鳴いて、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "{lab}の対子がありますの。マルシェは朝が勝負ですわ。出たらためらわず鳴きなさいな、{turn}巡目までに一向聴へ進めますわ、ウィ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子がありますの、モナミ。出たらためらわず、すぐ鳴きなさいな。それで役が決まりますわ、ウィ。",
+  "wordsUsed": [
+   "w057 マルシェ",
+   "w069 ウィ（oui）"
+  ],
+  "colorUsed": [
+   "ウィ"
+  ],
+  "sentences": 2,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子がありますの。出たらためらわず、すぐ鳴きなさいな。役が決まりますわ、ウィ。",
+  "beforeW477": "{lab}の対子がありますの。出たらためらわず鳴きなさいな、{turn}巡目までに一向聴へ進めますわ、ウィ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "役が無くて、このままだと上がれませんの。勇敢な心に不可能はない、と言いますわ。アレ、{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w113 À cœur vaillant rien d’impossible",
+   "w063 アレ（allez）"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "役が無くて、このままだと上がれませんの。立直か、鳴いて役を付けなさいな。",
+  "beforeW477": "役が無くて、このままだと上がれませんの。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けなさいな。"
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "ノン、このままでは上がれませんわ。役が一つも無いんですの。ヴィット、{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "ノン、このままでは上がれませんわ。役が一つも無いんですの。立直か、鳴いて役を付けなさいな、モナミ。",
+  "wordsUsed": [
+   "w071 ヴィット（vite）"
+  ],
+  "colorUsed": [
+   "ノン"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "ノン、このままでは上がれませんわ。役が一つも無いんですの。立直か、鳴いて役を付けなさいな。",
+  "beforeW477": "ノン、このままでは上がれませんわ。役が一つも無いんですの。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けなさいな。"
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "九種九牌ですの。アントラクト、未練は残さず流しなさいな。雨の後は良い天気、と言いますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w085 アントラクト（entracte）",
+   "w103 Après la pluie, le beau temps"
+  ],
+  "turnAdded": false,
+  "beforeW477": "九種九牌ですの。未練は残さず、流しなさいな。"
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "九種九牌ですの。国士は9種だと約2%。ジュ・パス、流すのが基本よ。熊の毛皮は、仕留めてから売るものですわ。",
+  "changed": true,
+  "round": 1,
+  "before": "九種九牌ですの。国士は9種だと約2%。流すのが基本よ、モナミ。",
+  "wordsUsed": [
+   "w089 ジュ・パス（je passe）",
+   "w104 Il ne faut pas vendre la peau de l’ours avant de l’avoir tué"
+  ],
+  "turnAdded": false,
+  "beforeW477": "九種九牌ですの。国士は9種だと約2%。流すのが基本よ。"
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "アミューズだけの軽い一皿のような、打点の安い手ですの。ろうそく代にもならない勝負、と言いますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "遠い上に、打点も安いんですの。骨折り損になりますわよ。",
+  "wordsUsed": [
+   "w033 アミューズ",
+   "w112 Le jeu n’en vaut pas la chandelle"
+  ],
+  "turnAdded": false,
+  "beforeW477": "骨折り損になりそうな、打点の安い手ですの。"
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "「降りる勇気」と申しますの。上がっても、スフレのようにしぼむ打点の安い手ですわ。",
+  "changed": true,
+  "round": 1,
+  "before": "遠くて安い手ですの。「降りる勇気」と申しますの。引き際を見せなさいな。",
+  "wordsUsed": [
+   "w035 スフレ"
+  ],
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w085 降りる勇気"
+  ],
+  "beforeW477": "「降りる勇気」と申しますの。上がっても、打点の安い手ですわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "この手は上がりまで遠くて、フォン・ド・ヴォーのように煮込みが長いんですのよ。パリは一日にして成らず、と言いますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w031 フォン・ド・ヴォー",
+   "w092 Paris ne s’est pas fait en un jour"
+  ],
+  "turnAdded": false,
+  "beforeW477": "この手は上がりまで遠くて、待ちくたびれてしまいますわよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "「三向聴は見切り所」と申しますの。上がりまで遠い、仮縫いの途中の手ですわ。",
+  "changed": true,
+  "round": 1,
+  "before": "「三向聴は見切り所」と申しますの。遠い手は、早めに見切りなさいな、モナミ。",
+  "wordsUsed": [
+   "w050 仮縫い"
+  ],
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w069 三向聴は見切り所"
+  ],
+  "beforeW477": "「三向聴は見切り所」と申しますの。上がりまで、遠い手ですわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "シルエットの崩れた服のように、形がちぐはぐですの。ペンチャンのキュルドサックのように、まとまりませんのよ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w051 シルエット",
+   "w025 ペンチャンのキュルドサック"
+  ],
+  "turnAdded": false,
+  "beforeW477": "形がちぐはぐで、まとまりませんのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "「愚形を嫌え」と申しますの。カンチャンのアントルメのように形が悪くて、伸びにくい手なのよ。",
+  "changed": true,
+  "round": 1,
+  "before": "形が悪いんですの。「愚形を嫌え」と申しますの。伸びにくい手なのよ。",
+  "wordsUsed": [
+   "w023 カンチャンのアントルメ"
+  ],
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w007 愚形を嫌え"
+  ],
+  "beforeW477": "「愚形を嫌え」と申しますの。形が悪くて、伸びにくい手なのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "字牌のモノグラムと端牌のテラス席が多くて、慌てずに守れますのよ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w010 字牌のモノグラム",
+   "w019 端牌のテラス席"
+  ],
+  "turnAdded": false,
+  "beforeW477": "字牌と端の牌が多くて、慌てずに守れますのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "「ベタオリの準備」と申しますの。字牌と端が多くて、リトル・ブラック・ドレスのように頼もしいわね。たゆたえども沈まず、パリの合言葉ですわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w052 リトル・ブラック・ドレス",
+   "w115 Fluctuat nec mergitur"
+  ],
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w080 ベタオリの準備"
+  ],
+  "beforeW477": "「ベタオリの準備」と申しますの。字牌と端が多くて、頼もしいわね。"
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "オーララ、安全牌のパラプリュイが少なくて、雨の日に手ぶらで出かけるようなものよ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w088 オーララ（oh là là）",
+   "w018 安全牌のパラプリュイ"
+  ],
+  "turnAdded": false,
+  "beforeW477": "安全牌が少なくて、傘を持たずに出かけるようなものよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "「現物はまだ無い」と申しますの。安全牌が少ないのよ。やけどした猫は、冷たい水も怖がりますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "「現物はまだ無い」と申しますの。安全牌が少ないのよ、用心なさいな。",
+  "wordsUsed": [
+   "w102 Chat échaudé craint l’eau froide"
+  ],
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w082 現物はまだ無い"
+  ],
+  "beforeW477": "「現物はまだ無い」と申しますの。安全牌が少ないのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "対子がたくさんありますの。ペアの牌は、サロンの聞き役のように守りに回せますのよ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w054 サロン"
+  ],
+  "turnAdded": false,
+  "beforeW477": "対子がたくさんありますの。ペアの牌は、守りに回せますのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "対子が多いんですの。二枚ずつあれば、ソムリエのように落ち着いて守りに回せますわよ。手の中の一つは、約束の二つに勝りますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w058 ソムリエ",
+   "w106 Un tiens vaut mieux que deux tu l’auras"
+  ],
+  "turnAdded": false,
+  "beforeW477": "対子が多いんですの。二枚ずつあれば、守りに回せますわよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "オ・ルヴォワール、まず{cut}からお切りなさいな。{keep}は残しておきますの。治すより防ぐが勝る、と言いますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w082 オ・ルヴォワール（au revoir）",
+   "w094 Mieux vaut prévenir que guérir"
+  ],
+  "turnAdded": false,
+  "beforeW477": "まず{cut}からお切りなさいな。{keep}は残しておきますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と申しますの。ドゥースマン、まず浮き牌のガルニチュールの{cut}よ。{keep}は残しておきなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "「孤立牌から切れ」と申しますの。まず{cut}よ。{keep}は手放さないことね。",
+  "wordsUsed": [
+   "w081 ドゥースマン（doucement）",
+   "w020 浮き牌のガルニチュール"
+  ],
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w005 孤立牌から切れ"
+  ],
+  "beforeW477": "「孤立牌から切れ」と申しますの。まず{cut}よ。{keep}は残しておきなさいな。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "対子が3組以上あるんですの。同じ牌を2回続けて切れるから、降りる時の盾になりますのよ。最後に笑う者が、いちばんよく笑いますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w100 Rira bien qui rira le dernier"
+  ],
+  "turnAdded": false,
+  "beforeW477": "対子が3組以上あるんですの。同じ牌を2回続けて切れるから、降りる時の盾になりますのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れますの。降りる時の盾を、二枚お持ちなのよ。待てる人に、すべては程よく届きますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w097 Tout vient à point à qui sait attendre"
+  ],
+  "turnAdded": false,
+  "beforeW477": "対子は、同じ牌を2回続けて切れますの。降りる時の盾を、二枚お持ちなのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "対子が3組以上あるんですの。同じ牌を2回続けて切れるから、安全牌のパラプリュイの代わりになりますのよ。卵は一つの籠に盛らないものですわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w018 安全牌のパラプリュイ",
+   "w117 Mettre tous ses œufs dans le même panier"
+  ],
+  "turnAdded": false,
+  "beforeW477": "対子が3組以上あるんですの。同じ牌を2回続けて切れるから、安全牌の代わりになりますのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れますの。コンフィのように寝かせて、安全牌の代わりに取っておきなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w036 コンフィ"
+  ],
+  "turnAdded": false,
+  "beforeW477": "対子は、同じ牌を2回続けて切れますの。安全牌の代わりに、取っておきなさいな。"
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "追うのは一兎だけよ。二兎目はノン・メルシー、対子は安全牌に回しますの。狩りに出る者は席を失う、と言いますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "二兎は追わないことね。対子は、安全牌に回しますの。",
+  "wordsUsed": [
+   "w079 ノン・メルシー（non merci）",
+   "w116 Qui va à la chasse perd sa place"
+  ],
+  "turnAdded": false,
+  "beforeW477": "追うのは一兎だけよ。対子は、安全牌に回しますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "定石では、二兎の対子は安全牌に回しますの。サ・スフィ、風を蒔く者は嵐を刈り取りますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "定石では、二兎の対子は安全牌に回しますの。欲は控えめが素敵よ、モナミ。",
+  "wordsUsed": [
+   "w084 サ・スフィ（ça suffit）",
+   "w120 Qui sème le vent récolte la tempête"
+  ],
+  "turnAdded": false,
+  "beforeW477": "定石では、二兎の対子は安全牌に回しますの。欲は控えめが素敵よ。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "{keep}は対子ですもの、ボンヌ・ニュイ、最後まで抱えておきますの。夜は知恵を運ぶ、と言いますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w090 ボンヌ・ニュイ（bonne nuit）",
+   "w107 La nuit porte conseil"
+  ],
+  "turnAdded": false,
+  "beforeW477": "{keep}は対子ですもの、最後まで抱えておきますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "{keep}は対子ですの。コンソメが澄むまで待つように、最後まで手放さずにいなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w032 コンソメ"
+  ],
+  "turnAdded": false,
+  "beforeW477": "{keep}は対子ですの。最後まで手放さずにいなさいな。"
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "タン・ピ、ドラが浮いていますの。定石どおり、先に切りますのよ。セ・ラ・ヴィ、人生は思うままになりませんわ。",
+  "changed": true,
+  "round": 1,
+  "before": "ドラが浮いていますの。定石では、持たずに切りますのよ。",
+  "wordsUsed": [
+   "w087 タン・ピ（tant pis）",
+   "w110 C’est la vie"
+  ],
+  "turnAdded": false,
+  "beforeW477": "ドラが浮いていますの。定石どおり、先に切りますのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "「ドラ浮き」と申しますの。アデュー、惜しいドラほど、ブショネになる前にお切りなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "「ドラ浮き」と申しますの。未練は禁物よ、持たずにお切りなさいな。",
+  "wordsUsed": [
+   "w083 アデュー（adieu）",
+   "w044 ブショネ"
+  ],
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w058 ドラ浮き"
+  ],
+  "beforeW477": "「ドラ浮き」と申しますの。惜しいドラほど、先にお切りなさいな。"
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "何事にもふさわしい時がある、と言いますわ。アタンシオン、ドラの近くの牌は、6巡目までは切って、過ぎたら抱えますのよ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w122 Il y a un temps pour tout",
+   "w080 アタンシオン（attention）"
+  ],
+  "turnAdded": false,
+  "beforeW477": "ドラの近くの牌は、6巡目までは切って、過ぎたら抱えますのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "「ドラそば」と申しますの。プリュダンス、ドラの近くの牌は、6巡目までは切りなさいな。過ぎたら、デキャンタージュのように寝かせて抱えるのよ。",
+  "changed": true,
+  "round": 2,
+  "before": "「ドラそば」と申しますの。6巡目までは切りなさいな。過ぎたら抱えるのよ。",
+  "wordsUsed": [
+   "w091 プリュダンス（prudence）",
+   "w043 デキャンタージュ"
+  ],
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w059 ドラそば"
+  ],
+  "beforeW477": "「ドラそば」と申しますの。ドラの近くの牌は、6巡目までは切りなさいな。過ぎたら抱えるのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "字牌のモノグラムは、降りる時に河のセーヌへ流すために、最後まで取っておきなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w010 字牌のモノグラム",
+   "w026 河のセーヌ"
+  ],
+  "turnAdded": false,
+  "beforeW477": "字牌は、降りる時に切るために、最後まで取っておきなさいな。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "「安全牌を温存」と申しますの。字牌はルトレットの時まで、お手元に残すのよ。用心は安全の母、と言いますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "「安全牌を温存」と申しますの。字牌は降りる時まで、手放さないことね。",
+  "wordsUsed": [
+   "w086 ルトレット（retraite）",
+   "w095 Prudence est mère de sûreté"
+  ],
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w081 安全牌を温存"
+  ],
+  "beforeW477": "「安全牌を温存」と申しますの。字牌は降りる時まで、お手元に残すのよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "少しずつ、鳥は巣を作りますわ。6巡目までに、字牌と端と対子を、合わせて7枚そろえなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w096 Petit à petit, l’oiseau fait son nid"
+  ],
+  "turnAdded": false,
+  "beforeW477": "6巡目までに、字牌と端と対子を、合わせて7枚そろえなさいな。"
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "終電のメトロは待ってくれませんわ。6巡目までに、字牌と端と対子を7枚、安全牌のパラプリュイとしてそろえておくのよ。",
+  "changed": true,
+  "round": 1,
+  "before": "「ベタオリの準備」と申しますの。6巡目までに、字牌と端と対子を7枚にするのよ。",
+  "wordsUsed": [
+   "w056 メトロ",
+   "w018 安全牌のパラプリュイ"
+  ],
+  "turnAdded": false,
+  "beforeW477": "6巡目までに、字牌と端と対子を7枚、雨の日の傘としてそろえておくのよ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「端のターツ」と申しましてね、チャンタの芽ですわ。端牌のテラス席か字牌の絡む組が、{n}組ありますの。アレ、スー・ウー・ローの牌から切って、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "「端のターツ」と申しましてね、チャンタの芽ですわ。端の牌か字牌の絡む組が、{n}組ありますの。四・五・六の牌から切って、その組をお残しなさいな。",
+  "wordsUsed": [
+   "w019 端牌のテラス席",
+   "w063 アレ（allez）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "「端のターツ」と申しましてね、チャンタの芽ですわ。端の牌か字牌の絡む組が、{n}組ありますの。スー・ウー・ローの牌から切って、端と字牌の組をお残しなさいな。",
+  "mahjongWordsKept": [
+   "w053 端のターツ"
+  ],
+  "beforeW477": "「端のターツ」と申しましてね、チャンタの芽ですわ。端の牌か字牌の絡む組が、{n}組ありますの。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "少しずつ鳥が巣を作るような、チャンタの芽ですの。端の牌か字牌の絡む組が{n}組、端で揃えるのがシックですわ。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "チャンタの芽ですの、モナミ。端の牌か字牌の絡む組が{n}組、端で揃えるのがシックですわ。四・五・六の牌から切りなさいな。",
+  "wordsUsed": [
+   "w096 Petit à petit, l’oiseau fait son nid"
+  ],
+  "colorUsed": [
+   "シック"
+  ],
+  "sentences": 3,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "チャンタの芽ですの。端の牌か字牌の絡む組が{n}組、端で揃えるのがシックですわ。スー・ウー・ローの牌から切りなさいな。",
+  "beforeW477": "チャンタの芽ですの。端の牌か字牌の絡む組が{n}組、端で揃えるのがシックですわ。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "{lab}の順子のフルコースが二組ぶん、重なっていますの。一盃口の芽ですわ。パルフェ、鳴かずに重なった並びを残して、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の並びが二組ぶん、重なっていますの。一盃口の芽ですわ。鳴かずに、この並びの牌をお残しなさいな。",
+  "wordsUsed": [
+   "w017 順子のフルコース",
+   "w073 パルフェ（parfait）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の並びが二組ぶん、重なっていますの。一盃口の芽ですわ。鳴かずに、重なった並びをお残しなさいな。",
+  "beforeW477": "{lab}の並びが二組ぶん、重なっていますの。一盃口の芽ですわ。鳴かずに重なった並びを残して、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "{lab}の並びが重なっていますの。同じ順子を二つ揃える一盃口、マリアージュの見事な役ですわ。鳴かずに重なった並びを残して、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の並びが重なっていますの、モナミ。同じ順子を二つ揃える一盃口、エレガントな役ですわ。鳴かずに、この並びの牌を残しなさいな。",
+  "wordsUsed": [
+   "w045 マリアージュ"
+  ],
+  "colorUsed": [
+   "エレガント"
+  ],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の並びが重なっていますの。同じ順子を二つ揃える一盃口、エレガントな役ですわ。鳴かずに、重なった並びを残しなさいな。",
+  "beforeW477": "{lab}の並びが重なっていますの。同じ順子を二つ揃える一盃口、エレガントな役ですわ。鳴かずに重なった並びを残して、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「両面を残せ」と申しますの。リャンメンのフランス窓が{n}組、平和の芽ですわ。鳴かずに両面と雀頭のアベックを残して、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w024 リャンメンのフランス窓",
+   "w013 雀頭のアベック"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "「両面を残せ」と申しますの。両面の組が{n}組、平和の芽ですわ。鳴かずに、両面と雀頭をお残しなさいな。",
+  "mahjongWordsKept": [
+   "w008 両面を残せ"
+  ],
+  "beforeW477": "「両面を残せ」と申しますの。両面の組が{n}組、平和の芽ですわ。鳴かずに両面と雀頭を残して、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "ウィ、平和の芽ですわ。両面の組が{n}組、順子のフルコースだけで作るすっきりした手ですの。鳴かずに両面と雀頭を残して、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w069 ウィ（oui）",
+   "w017 順子のフルコース"
+  ],
+  "colorUsed": [
+   "ウィ"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "ウィ、平和の芽ですわ。両面の組が{n}組、順子だけで作るすっきりした手ですの。鳴かずに、両面と雀頭を残しなさいな。",
+  "beforeW477": "ウィ、平和の芽ですわ。両面の組が{n}組、順子だけで作るすっきりした手ですの。鳴かずに両面と雀頭を残して、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "{lab}の対子が一組ありますの。「ポン材」と申しましてね、鳴けば役になりますのよ。アン・ギャルド、三枚目が出たら鳴いて、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w077 アン・ギャルド（en garde）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子が一組ありますの。「ポン材」と申しましてね、鳴けば役になりますのよ。対子は切らずに、三枚目が出たら鳴きなさいな。",
+  "mahjongWordsKept": [
+   "w031 ポン材"
+  ],
+  "beforeW477": "{lab}の対子が一組ありますの。「ポン材」と申しましてね、鳴けば役になりますのよ。三枚目が出たら鳴いて、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "{lab}の対子が一組ありますの。三枚そろえば、ヴォワラ、役牌のグリフになりますのよ。出たら鳴いて、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子が一組ありますの、モナミ。三枚そろえば、それだけで役になりますのよ。対子は切らずに、出たら鳴きなさいな。",
+  "wordsUsed": [
+   "w070 ヴォワラ（voilà）",
+   "w028 役牌のグリフ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 27,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子が一組ありますの。三枚そろえば、役になりますのよ。対子は残して、出たら鳴きなさいな。",
+  "beforeW477": "{lab}の対子が一組ありますの。三枚そろえば、役になりますのよ。出たら鳴いて、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "{lab}と{lab2}、「役牌が二組」ですのよ。一組鳴けば役が付いて、二組なら打点も上がりますの。マニフィーク、出た方から鳴いて、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w072 マニフィーク（magnifique）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "{lab}と{lab2}、「役牌が二組」ですのよ。一組鳴けば役が付いて、二組なら打点も上がりますの。どちらも切らずに、出た方から鳴きなさいな。",
+  "mahjongWordsKept": [
+   "w032 役牌が二組"
+  ],
+  "beforeW477": "{lab}と{lab2}、「役牌が二組」ですのよ。一組鳴けば役が付いて、二組なら打点も上がりますの。出た方から鳴いて、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "トレビアン、{lab}と{lab2}の対子ですわ。一組で役、二組ならフランベのように打点も燃え上がりますの。先に出た方から鳴いて、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w068 トレビアン（très bien）",
+   "w034 フランベ"
+  ],
+  "colorUsed": [
+   "トレビアン"
+  ],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "トレビアン、{lab}と{lab2}の対子ですわ。一組で役、二組なら打点も上がりますの。どちらも切らずに、先に出た方から鳴きなさいな。",
+  "beforeW477": "トレビアン、{lab}と{lab2}の対子ですわ。一組で役、二組なら打点も上がりますの。先に出た方から鳴いて、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "字牌のソリテールと孤立した端の牌が{n}枚、まとまりの少ない配牌ですの。「安全牌を温存」と申しますのよ。字牌と端の牌は、手元にお残しなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w029 字牌のソリテール"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": false,
+  "mahjongWordsKept": [
+   "w081 安全牌を温存"
+  ],
+  "beforeW477": "孤立した字牌と端の牌が{n}枚、まとまりの少ない配牌ですの。「安全牌を温存」と申しますのよ。字牌と端の牌は、手元にお残しなさいな。"
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "ノン、蚤の市のがらくたのような、まとまりの少ない配牌ですわ。孤立した字牌と端の牌が、{n}枚もありますの。字牌と端の牌は、お手元に残しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "ノン、まとまりの少ない配牌ですわ。孤立した字牌と端の牌が、{n}枚もありますの。字牌と端の牌は残しなさいな、モナミ。",
+  "wordsUsed": [
+   "w078 ノン（non）",
+   "w062 蚤の市"
+  ],
+  "colorUsed": [
+   "ノン"
+  ],
+  "sentences": 3,
+  "longestSentence": 23,
+  "turnAdded": false,
+  "beforeW477": "ノン、まとまりの少ない配牌ですわ。孤立した字牌と端の牌が、{n}枚もありますの。字牌と端の牌は、お手元に残しなさいな。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「小三元の気配」と申しますの。{lab}と{lab2}が、二枚以上ずつありますのよ。出たら鳴いて刻子の三つ星にして、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w015 刻子の三つ星"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "「小三元の気配」と申しますの。{lab}と{lab2}が、二枚以上ずつありますのよ。どちらも切らずに、出たら鳴いて刻子になさいな。",
+  "mahjongWordsKept": [
+   "w034 小三元の気配"
+  ],
+  "beforeW477": "「小三元の気配」と申しますの。{lab}と{lab2}が、二枚以上ずつありますのよ。出たら鳴いて刻子にして、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "小三元の芽ですの。{lab}と{lab2}が二枚以上ずつ、ベル・エポックのように華やかな手ですわ。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "小三元の芽ですの、モナミ。{lab}と{lab2}が二枚以上ずつ、華のある手ですわ。三元牌は切らずに、出たら鳴きなさいな。",
+  "wordsUsed": [
+   "w061 ベル・エポック"
+  ],
+  "colorUsed": [
+   "華"
+  ],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "小三元の芽ですの。{lab}と{lab2}が二枚以上ずつ、華のある手ですわ。三元牌は残して、出たら鳴きなさいな。",
+  "beforeW477": "小三元の芽ですの。{lab}と{lab2}が二枚以上ずつ、華のある手ですわ。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「大三元の入り口」と申しますの。白・發と中のルージュが、三種とも二枚以上ありますのよ。ア・ラタック、三元牌は出たら鳴いて、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "「大三元の入り口」と申しますの。白・發・中が、三種とも二枚以上ありますのよ。三種とも切らずに、出たら鳴いて刻子になさいな。",
+  "wordsUsed": [
+   "w004 中のルージュ",
+   "w067 ア・ラタック（à l’attaque）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "「大三元の入り口」と申しますの。白・發・中が、三種とも二枚以上ありますのよ。三元牌は残して、出たら鳴いて刻子になさいな。",
+  "mahjongWordsKept": [
+   "w033 大三元の入り口"
+  ],
+  "beforeW477": "「大三元の入り口」と申しますの。白・發・中が、三種とも二枚以上ありますのよ。三元牌は出たら鳴いて、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "セ・トレ・ボン、大三元の芽ですわ。白・發・中が、三種とも二枚以上ありますの。三元牌のトリコロールは出たら鳴いて、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "セ・トレ・ボン、大三元の芽ですわ。白・發・中が、三種とも二枚以上ありますの。三元牌は切らずに、出たら鳴きなさいな、モナミ。",
+  "wordsUsed": [
+   "w005 三元牌のトリコロール"
+  ],
+  "colorUsed": [
+   "セ・トレ・ボン"
+  ],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "セ・トレ・ボン、大三元の芽ですわ。白・發・中が、三種とも二枚以上ありますの。三元牌は残して、出たら鳴きなさいな。",
+  "beforeW477": "セ・トレ・ボン、大三元の芽ですわ。白・發・中が、三種とも二枚以上ありますの。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「字一色の香り」と申しますの。字牌が{n}枚、対子のパ・ド・ドゥも重なっていますのよ。ア・ラタック、数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w014 対子のパ・ド・ドゥ",
+   "w067 ア・ラタック（à l’attaque）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "「字一色の香り」と申しますの。字牌が{n}枚、対子も重なっていますのよ。数牌から切って、字牌は出たら鳴きなさいな。",
+  "mahjongWordsKept": [
+   "w046 字一色の香り"
+  ],
+  "beforeW477": "「字一色の香り」と申しますの。字牌が{n}枚、対子も重なっていますのよ。数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "高貴な者には務めがある、字一色の芽ですの。字牌が{n}枚、字牌だけで装うなんてエレガントですわ。数牌から切って字牌は鳴き、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "字一色の芽ですの、モナミ。字牌が{n}枚、字牌だけで装うなんてエレガントですわ。数牌から切って、字牌は出たら鳴きなさいな。",
+  "wordsUsed": [
+   "w109 Noblesse oblige"
+  ],
+  "colorUsed": [
+   "エレガント"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "字一色の芽ですの。字牌が{n}枚、字牌だけで装うなんてエレガントですわ。数牌から切って、字牌は出たら鳴きなさいな。",
+  "beforeW477": "字一色の芽ですの。字牌が{n}枚、字牌だけで装うなんてエレガントですわ。数牌から切って字牌は鳴き、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「四喜の夢」と申しますの。風牌が{n}種、二枚以上ずつありますのよ。オン・ニ・ヴァ、風牌は出たら鳴いて、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w066 オン・ニ・ヴァ（on y va）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "「四喜の夢」と申しますの。風牌が{n}種、二枚以上ずつありますのよ。風牌は切らずに、出たら鳴いて刻子になさいな。",
+  "mahjongWordsKept": [
+   "w039 四喜の夢"
+  ],
+  "beforeW477": "「四喜の夢」と申しますの。風牌が{n}種、二枚以上ずつありますのよ。風牌は出たら鳴いて、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "ウィ、望むことはできること、小四喜の芽ですわ。風牌が{n}種、二枚以上ずつありますの。風牌は出たら鳴いて、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "ウィ、小四喜の芽ですわ。風牌が{n}種、二枚以上ずつありますの。風牌は切らずに、出たら鳴きなさいな、モナミ。",
+  "wordsUsed": [
+   "w069 ウィ（oui）",
+   "w119 Vouloir, c’est pouvoir"
+  ],
+  "colorUsed": [
+   "ウィ"
+  ],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "ウィ、小四喜の芽ですわ。風牌が{n}種、二枚以上ずつありますの。風牌は残して、出たら鳴きなさいな。",
+  "beforeW477": "ウィ、小四喜の芽ですわ。風牌が{n}種、二枚以上ずつありますの。風牌は出たら鳴いて、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「風牌が四種そろい」と申しましてね、どれも二枚以上ですの。四種とも刻子の三つ星になれば、大四喜ですわ。マニフィーク、風牌は出たら鳴いて、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w015 刻子の三つ星",
+   "w072 マニフィーク（magnifique）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "「風牌が四種そろい」と申しましてね、どれも二枚以上ですの。四種とも刻子になれば、大四喜ですわ。風牌は切らずに、出たら鳴きなさいな。",
+  "mahjongWordsKept": [
+   "w038 風牌が四種そろい"
+  ],
+  "beforeW477": "「風牌が四種そろい」と申しましてね、どれも二枚以上ですの。四種とも刻子になれば、大四喜ですわ。風牌は出たら鳴いて、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "トレビアン、大四喜の芽ですわ。東・南・西・北が、どれも二枚以上ありますの。サンテ、風牌は出たら鳴いて、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "トレビアン、大四喜の芽ですわ、モナミ。東・南・西・北が、どれも二枚以上ありますの。風牌は切らずに、出たら鳴きなさいな。",
+  "wordsUsed": [
+   "w068 トレビアン（très bien）",
+   "w074 サンテ（santé）"
+  ],
+  "colorUsed": [
+   "トレビアン"
+  ],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "トレビアン、大四喜の芽ですわ。東・南・西・北が、どれも二枚以上ありますの。風牌は残して、出たら鳴きなさいな。",
+  "beforeW477": "トレビアン、大四喜の芽ですわ。東・南・西・北が、どれも二枚以上ありますの。風牌は出たら鳴いて、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「一色は三色に勝る」と申しますの。{yomi}が{n}枚、九蓮宝燈の芽ですわ。アレ、鳴かずにほかの色と字牌から切って、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w063 アレ（allez）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "「一色は三色に勝る」と申しますの。{yomi}が{n}枚、九蓮宝燈の芽ですわ。鳴かずに、ほかの色と字牌からお切りなさいな。",
+  "mahjongWordsKept": [
+   "w029 一色は三色に勝る"
+  ],
+  "beforeW477": "「一色は三色に勝る」と申しますの。{yomi}が{n}枚、九蓮宝燈の芽ですわ。鳴かずにほかの色と字牌から切って、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "九蓮宝燈の芽ですの。{yomi}が{n}枚、一色でイーからキューまで装うオートクチュールですわ。鳴かずにほかの色と字牌から切って、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "九蓮宝燈の芽ですの、モナミ。{yomi}が{n}枚、一色で一から九まで装うのがシックですわ。鳴かずに、ほかの色と字牌から切りなさいな。",
+  "wordsUsed": [
+   "w048 オートクチュール"
+  ],
+  "colorUsed": [
+   "シック"
+  ],
+  "sentences": 3,
+  "longestSentence": 37,
+  "turnAdded": true,
+  "beforeTurn": "九蓮宝燈の芽ですの。{yomi}が{n}枚、一色でイーからキューまで装うのがシックですわ。鳴かずに、ほかの色と字牌から切りなさいな。",
+  "beforeW477": "九蓮宝燈の芽ですの。{yomi}が{n}枚、一色でイーからキューまで装うのがシックですわ。鳴かずにほかの色と字牌から切って、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "緑の牌が{n}枚、緑一色の芽ですの。「發は緑のやつ」と申しましてね、ソーズのリャン・サン・スー・ロー・パーも緑ですわ。アン・ナヴァン、ほかの牌から切って、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "緑の牌が{n}枚、緑一色の芽ですの。「發は緑のやつ」と呼ぶ方もいらっしゃいますの。索子の二・三・四・六・八と發のほかから、お切りなさいな。",
+  "wordsUsed": [
+   "w064 アン・ナヴァン（en avant）"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 40,
+  "turnAdded": true,
+  "beforeTurn": "緑の牌が{n}枚、緑一色の芽ですの。「發は緑のやつ」と呼ぶ方もいらっしゃいますわ。ソーズのリャン・サン・スー・ロー・パーと發をお残しなさいな。",
+  "mahjongWordsKept": [
+   "w041 發は緑のやつ"
+  ],
+  "beforeW477": "緑の牌が{n}枚、緑一色の芽ですの。「發は緑のやつ」と申しましてね、ソーズのリャン・サン・スー・ロー・パーも緑ですわ。ほかの牌から切って、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "緑の牌が{n}枚、緑の装いが素敵な緑一色の芽ですの。緑の牌は、ソーズのリャン・サン・スー・ロー・パーと發のアブサンですわ。ほかの牌から切って、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "緑一色の芽ですの、モナミ。緑の牌が{n}枚、緑でまとめた装いが素敵ですわ。索子の二・三・四・六・八と發を残しなさいな。",
+  "wordsUsed": [
+   "w003 發のアブサン"
+  ],
+  "colorUsed": [
+   "素敵"
+  ],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "緑一色の芽ですの。緑の牌が{n}枚、緑でまとめた装いが素敵ですわ。ソーズのリャン・サン・スー・ロー・パーと發を残しなさいな。",
+  "beforeW477": "緑の牌が{n}枚、緑の装いが素敵な緑一色の芽ですの。緑の牌は、ソーズのリャン・サン・スー・ロー・パーと發ですわ。ほかの牌から切って、{turn}巡目までに一向聴を目指しなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 1,
+  "text": "「端牌が多い手」と申しましてね、清老頭の芽ですわ。イーとキューの牌が、いま{n}枚ありますの。端牌のテラス席は出たら鳴いて、{turn}巡目までに一向聴へ進めなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "「端牌が多い手」と申しましてね、清老頭の芽ですわ。一と九の牌が、いま{n}枚ありますの。一と九は切らずに、出たら鳴いて刻子になさいな。",
+  "wordsUsed": [
+   "w019 端牌のテラス席"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と申しましてね、清老頭の芽ですわ。イーとキューの牌が、いま{n}枚ありますの。イーとキューは残して、出たら鳴いて刻子になさいな。",
+  "mahjongWordsKept": [
+   "w050 端牌が多い手"
+  ],
+  "beforeW477": "「端牌が多い手」と申しましてね、清老頭の芽ですわ。イーとキューの牌が、いま{n}枚ありますの。イーとキューは出たら鳴いて、{turn}巡目までに一向聴へ進めなさいな。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "マダム",
+  "personaKey": "french",
+  "variant": 2,
+  "text": "清老頭の芽ですの。イーとキューの牌が{n}枚、端牌のテラス席だけで揃えるなんてトレビアンですわ。リャンからパーの牌と字牌から切って、{turn}巡目までに一向聴を目指しなさいな。",
+  "changed": true,
+  "round": 1,
+  "before": "清老頭の芽ですの、モナミ。一と九の牌が{n}枚、端だけで揃えるなんてトレビアンですわ。二から八の牌と字牌から切りなさいな。",
+  "wordsUsed": [
+   "w019 端牌のテラス席",
+   "w068 トレビアン（très bien）"
+  ],
+  "colorUsed": [
+   "トレビアン"
+  ],
+  "sentences": 3,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "清老頭の芽ですの。イーとキューの牌が{n}枚、端だけで揃えるなんてトレビアンですわ。リャンからパーの牌と字牌から切りなさいな。",
+  "beforeW477": "清老頭の芽ですの。イーとキューの牌が{n}枚、端だけで揃えるなんてトレビアンですわ。リャンからパーの牌と字牌から切って、{turn}巡目までに一向聴を目指しなさいな。"
+ }
+]
