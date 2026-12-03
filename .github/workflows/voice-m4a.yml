@@ -15,6 +15,7 @@ on:
 permissions:
   contents: write
   actions: write   # 押し戻した後に配りの走り（state-deploy.yml）を呼ぶ（2026-11-19）
+  statuses: write  # 枠 495：分担ごとの進み具合（作った本数／残り）を commit の状態 voice-m4a/s<N> に置く（見張りの見込みが読む）
 concurrency:
   group: koushu-voice-m4a
   cancel-in-progress: false
@@ -51,6 +52,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
           SHARDS: '10'
           OUT_DIR: ${{ github.workspace }}/out
+          GH_TOKEN: ${{ github.token }}   # 枠 495：進み具合を置くだけに使う（tools/voice-m4a.js の progress）
         run: node tools/voice-m4a.js
       - uses: actions/upload-artifact@v4
         if: always()
