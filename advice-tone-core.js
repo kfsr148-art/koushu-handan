@@ -1126,6 +1126,7 @@ function advMix(items, tone, dial, polite, call) {
   const all = [];
   items.forEach(function (it) { split(it.text || '').ss.forEach(function (s, j) { all.push({ it: it, j: j, s: s }); }); });
   all.forEach(function (x, a) {
+    if (x.it.w) { return; }   // 枠 四百七十七：書いた文（w）は書き替えない
     let body = x.s.replace(/[。！？]+$/, ''); const end = x.s.slice(body.length);
     let tailCall = '';
     if (call && body.slice(-call.length - 1) === '、' + call) { tailCall = '、' + call; body = body.slice(0, -tailCall.length); }
@@ -1178,10 +1179,10 @@ function advTalk(lines, tone, dial, hasEnd) {   // hasEnd＝終わりの一言�
         if (kl && (kl[tk.id] !== undefined || (kd && kl[kd] !== undefined))) { x = (kl[tk.id] !== undefined) ? kl[tk.id] : kl[kd]; kfix = true; }
       }
       if (tk.head) { (x.match(/[^。！？]*[。！？]/g) || []).forEach(function (q) { ends4.push(advEndKey(q)); }); }   // v1506：頭の一言の語尾も、続く文の語尾選びの控えに入れる（同じ語尾が三文続かないように）
-      items.push({ li: li, ti: ti, text: x, v: kfix ? -2 : (v >= 0 ? vv : v), alt: kfix, term: !!tk.term, changed: x !== tk.t }); text += x;
+      items.push({ li: li, ti: ti, text: x, v: kfix ? -2 : (v >= 0 ? vv : v), alt: kfix, term: !!tk.term, changed: x !== tk.t, w: !!tk.w }); text += x;
     });
   });
-  if (chara && lines.side === 'a' && advKScene(chara.k) === 'cheer' && advKuseOk(chara.k, tone, dial) && items.length) { let c = chara.k + '。'; if (bk && bk.yoji) { c = bk.fx(c); } items.push({ conn: true, slot: 3, text: c }); text += c; }   // 枠 三百六十五：励ましは攻めの締め
+  if (chara && lines.side === 'a' && advKScene(chara.k) === 'cheer' && advKuseOk(chara.k, tone, dial) && items.length && !items.some(function (x) { return x.w; })) { let c = chara.k + '。'; if (bk && bk.yoji) { c = bk.fx(c); } items.push({ conn: true, slot: 3, text: c }); text += c; }   // 枠 三百六十五：励ましは攻めの締め
   if (chara && chara.c && !lines.noAddr) { for (let q = items.length - 1; q >= 0; q--) { const it = items[q]; if (!it.conn && it.term && (it.v >= 0 || it.v === -2)) { if (/[。！？]$/.test(it.text)) { it.text = it.text.slice(0, -1) + '、' + chara.c + it.text.slice(-1); it.changed = true; text = ''; } break; } } }
   /* 枠 三百二十四（2026-11-26）：隣り合う二文が同じ方言の語尾で終わる時は、あとの文の方言を外して人物の語尾のままにする（語尾をすげ替えるだけにしない）。
      前の文が書いた字（頭の一言・口癖）でも同じ。三つ続く時は真ん中が外れて、方言の語尾は一つおきになる。 */
@@ -1189,6 +1190,7 @@ function advTalk(lines, tone, dial, hasEnd) {   // hasEnd＝終わりの一言�
     const origOf = function (it) { return (!it.conn && (it.v >= 0 || it.v === -2) && it.li !== undefined && lines[it.li] && lines[it.li][it.ti] && !lines[it.li][it.ti].lit && !lines[it.li][it.ti].head && !lines[it.li][it.ti].fx) ? lines[it.li][it.ti].t : null; };
     const lastKey = function (t) { const q = (t || '').match(/[^。！？]*[。！？]+/g) || []; return q.length ? advEndKey(q[q.length - 1]) : null; };
     items.forEach(function (it) {
+      if (it.w) { const lw = lastKey(it.text); prevKey = lw === null ? '' : lw; prevIt = it; sawConn = false; return; }   // 枠 四百七十七：書いた文（w）は直さない（語尾は次の文の見比べにだけ使う）
       const ss0 = (it.text || '').match(/[^。！？]*[。！？]+/g) || [];
       if (!ss0.length) { if (it.conn) { sawConn = true; } return; }   // つなぎ（文の終わりが無い）は前の語尾を覚えたまま。間につなぎが入ったかは sawConn
       if (origOf(it) === null && ss0.length > 1) { const j0 = ss0.join(''), rem = it.text.slice(j0.length); let ch = false; for (let j = 1; j < ss0.length; j++) { const kj = advEndKey(ss0[j]); if (kj && kj === advEndKey(ss0[j - 1]) && ADV_DE_SAFE.test(kj)) { const m1 = /^(.*?)([。！？…]*)$/.exec(ss0[j - 1]); if (m1[1].length > kj.length) { ss0[j - 1] = m1[1].slice(0, -kj.length) + m1[2]; ch = true; } } } if (ch) { it.text = ss0.join('') + rem; it.changed = true; } }   // 書いた字の中の隣り合う二文が同じ語尾なら、前の文を体言止めにする
@@ -1196,7 +1198,7 @@ function advTalk(lines, tone, dial, hasEnd) {   // hasEnd＝終わりの一言�
       if (k0 && k0 === prevKey) {
         if (o !== null) { it.text = o; it.v = -1; it.changed = false; it.alt = true; }
         else if (prevIt && origOf(prevIt) !== null && lastKey(prevIt.text) === prevKey) { const po = origOf(prevIt); prevIt.text = po; prevIt.v = -1; prevIt.changed = false; prevIt.alt = true; }   // あとが書いた字なら、前の方を外す
-        else if (prevIt && lastKey(prevIt.text) === prevKey) {   // どちらも書いた字：語尾ごとに ①つなぐ（前の文の語尾を取って「、」でつなぎ、語尾は最後に一回）②体言止め ③問いかけ の順で直す（枠 三百二十八）
+        else if (prevIt && !prevIt.w && lastKey(prevIt.text) === prevKey) {   // どちらも書いた字：語尾ごとに ①つなぐ（前の文の語尾を取って「、」でつなぎ、語尾は最後に一回）②体言止め ③問いかけ の順で直す（枠 三百二十八）
           const qs = prevIt.text.match(/[^。！？]*[。！？]+/g) || [], ls = qs[qs.length - 1], mk = /^(.*?)([。！？…]*)$/.exec(ls), bd = mk[1], kk0 = advEndKey(bd), kk = (kk0 === 'ござる') ? ((/(でござるぞ|ござるぞ|でござる|ござる)$/.exec(bd) || [])[1] || kk0) : kk0, rl = function (to) { const p = prevIt.text.lastIndexOf(ls); if (p >= 0) { prevIt.text = prevIt.text.slice(0, p) + to + prevIt.text.slice(p + ls.length); prevIt.changed = true; } };
           if (kk && ADV_DE_SAFE.test(kk) && bd.length > kk.length) { rl(bd.slice(0, -kk.length) + mk[2]); }   // ②語尾を取って体言止め
           else if (kk) {
