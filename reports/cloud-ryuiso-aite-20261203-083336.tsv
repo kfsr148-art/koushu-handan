@@ -1,0 +1,700 @@
+# 雲で回した 緑一色（索子の染め手から） の相手あり測り（20261203-083336 UTC・push/base の腕・同じ山）。
+本	周	枠	腕	席	配牌	結果	役満	形和了	和了型	役名	放銃先リーチ	受リーチ	点棒	巡目	打数	見切り	件
+0	1	gs9	push	3	s3s3s6s6z6s4s2s8s3s5s9s0s9	和了	0	0	ツモ	翻牌 發+混一色		0	4000	6	6	0	ryuiso
+0	1	gs9	base	3	s3s3s6s6z6s4s2s8s3s5s9s0s9	和了	0	0	ツモ	清一色+ドラ+赤ドラ		1	13000	6	6		ryuiso
+0	1	gs11	push	1	z6s6s4s6s8s2s8z6s2s3s4s1s9	放銃					1	1	-12000	18	18	0	ryuiso
+0	1	gs11	base	1	z6s6s4s6s8s2s8z6s2s3s4s1s9	流局						1	1500	18	17		ryuiso
+0	2	gs9	push	3	s2s2s3s8s8s6z6s3z6s1s5s7s7	無関係						1	0	7	6	0	ryuiso
+0	2	gs9	base	3	s2s2s3s8s8s6z6s3z6s1s5s7s7	被ツモ						1	-700	11	10		ryuiso
+0	2	gs11	push	1	z6z6s8z6s8s2s6s6s3s2s6s7s9	和了	1	1	ロン	緑一色		0	32000	15	15	0	ryuiso
+0	2	gs11	base	1	z6z6s8z6s8s2s6s6s3s2s6s7s9	和了	0	0	ツモ	立直+門前清自摸和+翻牌 發+混一色+裏ドラ		0	17000	7	6		ryuiso
+0	3	gs9	push	2	s4z6s3s2s3s6s3s4z6s9s9s7s7	被ツモ						1	-4000	13	13	0	ryuiso
+0	3	gs9	base	2	s4z6s3s2s3s6s3s4z6s9s9s7s7	流局						1	1500	18	18		ryuiso
+0	3	gs11	push	2	s6s3z6s4s4s3z6z6s6s8z6s9s1	無関係						1	0	17	17	0	ryuiso
+0	3	gs11	base	2	s6s3z6s4s4s3z6z6s6s8z6s9s1	無関係						1	0	14	14		ryuiso
+0	4	gs9	push	2	s3s3s6z6s4s2z6s6s4s5s7s5s9	放銃					1	1	-7700	11	12	0	ryuiso
+0	4	gs9	base	2	s3s3s6z6s4s2z6s6s4s5s7s5s9	和了	0	0	ツモ	立直+門前清自摸和+混一色		0	9000	7	6		ryuiso
+0	4	gs11	push	3	s3z6s3s2s4s8z6s6s6s8s2s9s7	和了	1	1	ツモ	緑一色		0	32000	4	3	0	ryuiso
+0	4	gs11	base	3	s3z6s3s2s4s8z6s6s6s8s2s9s7	和了	0	0	ツモ	翻牌 發+混一色		0	4000	9	8		ryuiso
+0	5	gs9	push	2	s2s8s3s8s4s8s8s3z6s7s0s9s5	被ツモ						1	-700	9	9	0	ryuiso
+0	5	gs9	base	2	s2s8s3s8s4s8s8s3z6s7s0s9s5	和了	0	0	ロン	立直+清一色+赤ドラ		0	17000	9	8		ryuiso
+0	5	gs11	push	3	s4s8s3z6s3s3s2s4z6s4s3s9s7	和了	0	0	ロン	混一色		0	5200	1	0	0	ryuiso
+0	5	gs11	base	3	s4s8s3z6s3s3s2s4z6s4s3s9s7	和了	0	0	ロン	混一色		0	5200	1	0		ryuiso
+0	6	gs9	push	2	s8z6s8s8s6s6s6s3s4s1s0s5s7	被ツモ						1	-2600	15	15	0	ryuiso
+0	6	gs9	base	2	s8z6s8s8s6s6s6s3s4s1s0s5s7	和了	0	0	ツモ	清一色+赤ドラ		1	13000	9	8		ryuiso
+0	6	gs11	push	2	s3s4s8z6s4s6z6s2s3s8z6s7s9	和了	1	1	ロン	緑一色		1	33000	10	10	0	ryuiso
+0	6	gs11	base	2	s3s4s8z6s4s6z6s2s3s8z6s7s9	和了	0	0	ツモ	立直+門前清自摸和+翻牌 發+混一色+ドラ		0	13000	15	14		ryuiso
+0	7	gs9	push	3	s3s2s6s2s6s3s8s4s3s5s7s5s0	放銃					1	1	-12000	14	15	0	ryuiso
+0	7	gs9	base	3	s3s2s6s2s6s3s8s4s3s5s7s5s0	和了	0	0	ロン	ダブル立直+清一色+赤ドラ		1	17000	8	7		ryuiso
+0	7	gs11	push	2	s6s3s4s2z6z6s6s3s3s8s4s0s7	和了	1	1	ロン	緑一色		1	32000	10	10	0	ryuiso
+0	7	gs11	base	2	s6s3s4s2z6z6s6s3s3s8s4s0s7	和了	0	0	ロン	ダブル立直+混一色+ドラ+赤ドラ+裏ドラ		0	17000	5	5		ryuiso
+0	8	gs9	push	2	z6s4s3s2s6s2s3s6s6s5s1s5s7	和了	0	0	ロン	翻牌 發+混一色		0	8000	4	4	0	ryuiso
+0	8	gs9	base	2	z6s4s3s2s6s2s3s6s6s5s1s5s7	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+混一色		0	13000	9	8		ryuiso
+0	8	gs11	push	2	s4s2s8z6s8s6s4s3s3s3s2s7s5	放銃					1	1	-8000	17	17	0	ryuiso
+0	8	gs11	base	2	s4s2s8z6s8s6s4s3s3s3s2s7s5	和了	0	0	ロン	立直+一発+断幺九+一盃口+裏ドラ		1	10000	11	10		ryuiso
+0	9	gs9	push	3	s3s3s8s3z6z6s6s8s2s7s9s9s5	無関係						1	0	8	7	0	ryuiso
+0	9	gs9	base	3	s3s3s8s3z6z6s6s8s2s7s9s9s5	和了	0	0	ツモ	ダブル立直+門前清自摸和+翻牌 發+三暗刻+混一色		0	17000	5	4		ryuiso
+0	9	gs11	push	3	s4s8s4s6s2s2z6z6s8s6s4s7s9	被ツモ						1	-1300	15	14	0	ryuiso
+0	9	gs11	base	3	s4s8s4s6s2s2z6z6s8s6s4s7s9	和了	0	0	ロン	立直+七対子+ドラ		1	10000	11	10		ryuiso
+0	10	gs9	push	1	s2z6s6s8z6s4s3s3s4s9s9s5s7	和了	0	0	ロン	翻牌 發+混一色+ドラ		1	14000	6	5	0	ryuiso
+0	10	gs9	base	1	s2z6s6s8z6s4s3s3s4s9s9s5s7	和了	0	0	ロン	ダブル立直+翻牌 發+混一色+ドラ		1	18000	8	7		ryuiso
+0	10	gs11	push	2	z6s8s6s6s4s4s3s3s4s3z6s7s7	和了	0	0	ロン	翻牌 發+混一色		0	3900	3	3	0	ryuiso
+0	10	gs11	base	2	z6s8s6s6s4s4s3s3s4s3z6s7s7	放銃					1	1	-12000	17	17		ryuiso
+0	11	gs9	push	3	z6s8s6s6s4s3z6s2s8s7s9s5s1	無関係						1	0	9	8	0	ryuiso
+0	11	gs9	base	3	z6s8s6s6s4s3z6s2s8s7s9s5s1	和了	0	0	ツモ	立直+門前清自摸和+一気通貫+混一色+裏ドラ		0	17000	7	6		ryuiso
+0	11	gs11	push	2	s4s2z6s2s3s3s2s8s2s4s3s0s5	和了	1	1	ツモ	緑一色		1	33000	10	10	0	ryuiso
+0	11	gs11	base	2	s4s2z6s2s3s3s2s8s2s4s3s0s5	和了	0	0	ロン	ダブル立直+一盃口+清一色+赤ドラ		0	17000	4	3		ryuiso
+0	12	gs9	push	2	s8s2z6s6s6s4s2z6s2s5s9s9s7	和了	0	0	ロン	翻牌 發+混一色		0	8000	2	1	0	ryuiso
+0	12	gs9	base	2	s8s2z6s6s6s4s2z6s2s5s9s9s7	和了	0	0	ロン	ダブル立直+一発+翻牌 發+混一色		0	13000	2	1		ryuiso
+0	12	gs11	push	1	z6s8s8s6z6z6s4s2z6s4s3s9s5	被ツモ						1	-4000	18	18	0	ryuiso
+0	12	gs11	base	1	z6s8s8s6z6z6s4s2z6s4s3s9s5	和了	0	0	ロン	立直+翻牌 發+ドラ+赤ドラ		0	9000	4	3		ryuiso
+0	13	gs9	push	3	z6z6z6s3s8s6s4s4s8s1s5s9s0	和了	0	0	ツモ	門前清自摸和+翻牌 發+混一色+赤ドラ		1	13000	13	12	0	ryuiso
+0	13	gs9	base	3	z6z6z6s3s8s6s4s4s8s1s5s9s0	被ツモ						1	-2000	10	10		ryuiso
+0	13	gs11	push	2	z6s4s3s3s6s6s6z6s4s2z6s0s9	和了	0	0	ツモ	門前清自摸和+翻牌 發+赤ドラ		0	5200	2	1	0	ryuiso
+0	13	gs11	base	2	z6s4s3s3s6s6s6z6s4s2z6s0s9	和了	0	0	ツモ	嶺上開花+翻牌 發+混一色+赤ドラ		0	8000	3	2		ryuiso
+0	14	gs9	push	1	z6s3s2s8s6z6s6s8s3s9s1s9s5	和了	1	1	ロン	緑一色		0	32000	9	10	0	ryuiso
+0	14	gs9	base	1	z6s3s2s8s6z6s6s8s3s9s1s9s5	和了	0	0	ロン	翻牌 發+混一色		0	5200	4	5		ryuiso
+0	14	gs11	push	1	s6s8s8s2s3s6s4s4s3z6z6s9s9	和了	1	1	ツモ	緑一色		0	32000	7	7	0	ryuiso
+0	14	gs11	base	1	s6s8s8s2s3s6s4s4s3z6z6s9s9	流局						0	1500	18	18		ryuiso
+0	15	gs9	push	3	s3s4s8s8s2s6s2s4z6s1s1s9s5	無関係						0	0	12	12	0	ryuiso
+0	15	gs9	base	3	s3s4s8s8s2s6s2s4z6s1s1s9s5	放銃					0	0	-3900	5	5		ryuiso
+0	15	gs11	push	1	s2s6s4z6s4z6s8s2s8s2s4s1s7	和了	1	1	ツモ	緑一色		0	32000	9	9	0	ryuiso
+0	15	gs11	base	1	s2s6s4z6s4z6s8s2s8s2s4s1s7	和了	0	0	ロン	ダブル立直+翻牌 發+混一色		0	13000	5	5		ryuiso
+0	16	gs9	push	2	s3z6s2s2s8s6s6s6s6s7s1s7s1	被ツモ						0	-500	8	8	0	ryuiso
+0	16	gs9	base	2	s3z6s2s2s8s6s6s6s6s7s1s7s1	和了	0	0	ロン	一気通貫+清一色+ドラ		1	16000	8	9		ryuiso
+0	16	gs11	push	1	s3s2s8s6z6z6s3z6s2s8z6s9s9	被ツモ						1	-6000	8	9	0	ryuiso
+0	16	gs11	base	1	s3s2s8s6z6z6s3z6s2s8z6s9s9	被ツモ						0	-3900	7	7		ryuiso
+0	17	gs9	push	3	s2z6s3s6s6s8s3z6s3s9s7s1s0	和了	0	0	ロン	翻牌 發+混一色+ドラ+赤ドラ		0	8000	5	5	0	ryuiso
+0	17	gs9	base	3	s2z6s3s6s6s8s3z6s3s9s7s1s0	和了	0	0	ロン	翻牌 發+混一色+ドラ+赤ドラ		0	8000	5	5		ryuiso
+0	17	gs11	push	1	s3z6s4s6s2s4s8s3s8s8s8s9s7	流局						1	-1500	18	18	0	ryuiso
+0	17	gs11	base	1	s3z6s4s6s2s4s8s3s8s8s8s9s7	和了	0	0	ロン	ダブル立直+一盃口+混一色		1	14000	7	7		ryuiso
+0	18	gs9	push	3	s3s6z6s8z6s4s2s3z6s1s1s9s9	放銃					1	1	-3900	11	11	0	ryuiso
+0	18	gs9	base	3	s3s6z6s8z6s4s2s3z6s1s1s9s9	和了	0	0	ロン	翻牌 發+混一色+ドラ+赤ドラ		1	12000	14	14		ryuiso
+0	18	gs11	push	3	s6z6s8z6s6s6s3s8s3s2s4s9s7	流局						1	1500	18	18	0	ryuiso
+0	18	gs11	base	3	s6z6s8z6s6s6s3s8s3s2s4s9s7	和了	0	0	ツモ	立直+門前清自摸和+一盃口+混一色		0	13000	13	12		ryuiso
+0	19	gs9	push	2	z6s3s8z6s6s6s4s2s8s1s1s9s1	和了	1	1	ロン	緑一色		0	32000	11	12	0	ryuiso
+0	19	gs9	base	2	z6s3s8z6s6s6s4s2s8s1s1s9s1	被ツモ						1	-1000	9	9		ryuiso
+0	19	gs11	push	1	s8s4s4s4s6z6s2z6s3s3s6s1s7	流局						1	1500	18	19	0	ryuiso
+0	19	gs11	base	1	s8s4s4s4s6z6s2z6s3s3s6s1s7	和了	0	0	ツモ	翻牌 發+混一色		1	5000	4	4		ryuiso
+0	20	gs9	push	2	s3z6s6z6s6z6s2s8s4s9s1s0s1	放銃					1	1	-3900	11	12	0	ryuiso
+0	20	gs9	base	2	s3z6s6z6s6z6s2s8s4s9s1s0s1	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		1	9700	8	8		ryuiso
+0	20	gs11	push	3	s2s3s2s4s8s4s6s8z6s8z6s1s7	和了	1	1	ロン	緑一色		0	32000	6	6	0	ryuiso
+0	20	gs11	base	3	s2s3s2s4s8s4s6s8z6s8z6s1s7	和了	1	1	ロン	緑一色		0	32000	6	6		ryuiso
+0	21	gs9	push	3	s4s3s2s6s3s4s6s8s3s5s9s7s1	放銃					1	1	-2600	12	12	1	ryuiso
+0	21	gs9	base	3	s4s3s2s6s3s4s6s8s3s5s9s7s1	和了	0	0	ロン	ダブル立直+一盃口+一気通貫+清一色+ドラ		0	25000	16	15		ryuiso
+0	21	gs11	push	2	s6s8z6s2s2s8s3s4z6z6s6s9s7	和了	1	1	ロン	緑一色		0	32000	13	13	0	ryuiso
+0	21	gs11	base	2	s6s8z6s2s2s8s3s4z6z6s6s9s7	和了	0	0	ロン	翻牌 發+混一色		0	3900	6	6		ryuiso
+0	22	gs9	push	2	s2z6s8s4s3s8s2s4z6s1s7s9s0	放銃					1	1	-3900	15	17	0	ryuiso
+0	22	gs9	base	2	s2z6s8s4s3s8s2s4z6s1s7s9s0	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		0	7700	3	3		ryuiso
+0	22	gs11	push	1	s2s8z6z6s4s3s6s2s6s3z6s9s1	無関係						1	0	10	10	0	ryuiso
+0	22	gs11	base	1	s2s8z6z6s4s3s6s2s6s3z6s9s1	和了	0	0	ロン	ダブル立直+翻牌 發+混一色		0	13000	4	3		ryuiso
+0	23	gs9	push	1	s3s3s8s2s2s3s6s6z6s9s1s5s0	無関係						0	0	10	12	0	ryuiso
+0	23	gs9	base	1	s3s3s8s2s2s3s6s6z6s9s1s5s0	和了	0	0	ロン	清一色+赤ドラ		0	12000	8	9		ryuiso
+0	23	gs11	push	1	s2s2s4s4s2s3s2z6s3s8s4s0s1	放銃					1	1	-2600	10	11	0	ryuiso
+0	23	gs11	base	1	s2s2s4s4s2s3s2z6s3s8s4s0s1	和了	0	0	ロン	立直+一盃口+清一色+赤ドラ		1	18000	12	12		ryuiso
+0	24	gs9	push	2	z6s6z6s6z6s8s6s4s4s7s1s9s5	無関係						1	0	7	7	0	ryuiso
+0	24	gs9	base	2	z6s6z6s6z6s8s6s4s4s7s1s9s5	和了	0	0	ツモ	立直+門前清自摸和+翻牌 發		0	6200	9	8		ryuiso
+0	24	gs11	push	2	z6s2s6s2s3s3s6s3s6s4s4s5s5	和了	0	0	ロン	混一色		0	5200	3	2	0	ryuiso
+0	24	gs11	base	2	z6s2s6s2s3s3s6s3s6s4s4s5s5	和了	0	0	ツモ	ダブル立直+門前清自摸和+平和+清一色		0	17000	6	5		ryuiso
+0	25	gs9	push	1	s6s3z6s2s8s6s2s8s4s7s9s1s5	無関係						0	0	8	8	0	ryuiso
+0	25	gs9	base	1	s6s3z6s2s8s6s2s8s4s7s9s1s5	和了	0	0	ロン	立直+一発+一気通貫+混一色		0	13000	3	3		ryuiso
+0	25	gs11	push	1	s6s2s2s8s3z6s2s4s6s3z6s1s7	和了	1	1	ロン	緑一色		0	32000	5	6	0	ryuiso
+0	25	gs11	base	1	s6s2s2s8s3z6s2s4s6s3z6s1s7	和了	0	0	ツモ	ダブル立直+一発+門前清自摸和+一盃口+混一色+赤ドラ+裏ドラ		0	17000	2	1		ryuiso
+0	26	gs9	push	2	s3s6s8s8s2s2s4s8z6s5s7s1s1	放銃					0	0	-3900	12	13	0	ryuiso
+0	26	gs9	base	2	s3s6s8s8s2s2s4s8z6s5s7s1s1	和了	0	0	ロン	清一色		0	8000	7	7		ryuiso
+0	26	gs11	push	2	s8s4s8s3s2z6s6s3s8z6s6s5s9	被ツモ						1	-2000	16	15	0	ryuiso
+0	26	gs11	base	2	s8s4s8s3s2z6s6s3s8z6s6s5s9	流局						0	1500	18	18		ryuiso
+0	27	gs9	push	1	s4s3s3s8s3s4z6s8z6s5s1s5s1	放銃					1	1	-5200	14	16	0	ryuiso
+0	27	gs9	base	1	s4s3s3s8s3s4z6s8z6s5s1s5s1	被ツモ						1	-4000	14	13		ryuiso
+0	27	gs11	push	2	s3s4s6s6s2s2s2z6s6s8s4s7s0	無関係						0	0	7	7	0	ryuiso
+0	27	gs11	base	2	s3s4s6s6s2s2s2z6s6s8s4s7s0	被ツモ						0	-700	7	7		ryuiso
+0	28	gs9	push	3	z6s3z6s8s8s3s2s6s8s7s1s5s9	和了	0	0	ツモ	翻牌 發+混一色		0	4000	4	3	0	ryuiso
+0	28	gs9	base	3	z6s3z6s8s8s3s2s6s8s7s1s5s9	和了	0	0	ツモ	翻牌 發+一気通貫+混一色		0	7900	4	3		ryuiso
+0	28	gs11	push	2	s2s6s8s3s2s8z6z6s4s8s3s7s9	被ツモ						1	-4000	8	8	0	ryuiso
+0	28	gs11	base	2	s2s6s8s3s2s8z6z6s4s8s3s7s9	被ツモ						1	-4000	8	8		ryuiso
+0	29	gs9	push	3	s6s8s8s2z6z6s3z6s6s9s7s5s1	無関係						0	0	5	6	0	ryuiso
+0	29	gs9	base	3	s6s8s8s2z6z6s3z6s6s9s7s5s1	放銃					0	0	-3900	5	6		ryuiso
+0	29	gs11	push	3	s4s6z6s2s3z6z6s6s8s2s4s1s1	無関係						1	0	8	9	0	ryuiso
+0	29	gs11	base	3	s4s6z6s2s3z6z6s6s8s2s4s1s1	放銃					1	1	-8000	9	9		ryuiso
+0	30	gs9	push	3	s3z6s4s8s2z6z6s6s4s9s7s1s7	流局						0	1500	18	17	0	ryuiso
+0	30	gs9	base	3	s3z6s4s8s2z6z6s6s4s9s7s1s7	和了	0	0	ツモ	ダブル立直+門前清自摸和+翻牌 發+混一色+裏ドラ		0	17000	5	4		ryuiso
+0	30	gs11	push	2	z6s2s2s3z6s6s8s8s6z6s3s7s5	和了	1	1	ロン	緑一色		1	33000	17	16	0	ryuiso
+0	30	gs11	base	2	z6s2s2s3z6s6s8s8s6z6s3s7s5	和了	0	0	ツモ	翻牌 發+混一色		1	6200	7	6		ryuiso
+0	31	gs9	push	2	s8s3z6s3s4z6s2s4s8s5s5s1s5	和了	0	0	ツモ	門前清自摸和+混一色+ドラ		0	12000	7	6	0	ryuiso
+0	31	gs9	base	2	s8s3z6s3s4z6s2s4s8s5s5s1s5	和了	0	0	ツモ	立直+門前清自摸和+混一色+ドラ		0	13000	7	6		ryuiso
+0	31	gs11	push	2	s4z6s4s8s3s3s2s4s2s2s2s9s1	放銃					1	1	-3900	8	8	0	ryuiso
+0	31	gs11	base	2	s4z6s4s8s3s3s2s4s2s2s2s9s1	放銃					1	1	-3900	8	8		ryuiso
+0	32	gs9	push	1	s6s4s2s2z6z6s3s2s3s7s1s1s9	和了	0	0	ツモ	門前清自摸和+一盃口+混一色		0	8000	3	2	0	ryuiso
+0	32	gs9	base	1	s6s4s2s2z6z6s3s2s3s7s1s1s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+混一色		0	13000	3	2		ryuiso
+0	32	gs11	push	1	s2z6s6s2z6s8s2s2z6s4s6s5s9	放銃					1	1	-3900	9	10	0	ryuiso
+0	32	gs11	base	1	s2z6s6s2z6s8s2s2z6s4s6s5s9	和了	0	0	ツモ	立直+門前清自摸和+翻牌 發+混一色+裏ドラ		0	13000	7	7		ryuiso
+0	33	gs9	push	2	s8z6s8s8s4s3s2s3z6s7s5s7s9	被ツモ						1	-500	11	11	0	ryuiso
+0	33	gs9	base	2	s8z6s8s8s4s3s2s3z6s7s5s7s9	和了	0	0	ロン	ダブル立直+一盃口+混一色		0	13000	4	3		ryuiso
+0	33	gs11	push	2	s3s3s3z6s2s4s4s6s6z6z6s9s7	放銃					0	0	-8000	6	7	0	ryuiso
+0	33	gs11	base	2	s3s3s3z6s2s4s4s6s6z6z6s9s7	無関係						0	0	8	9		ryuiso
+0	34	gs9	push	1	s2s8s6s4z6s2z6s2z6s1s7s7s9	被ツモ						0	-300	7	7	0	ryuiso
+0	34	gs9	base	1	s2s8s6s4z6s2z6s2z6s1s7s7s9	放銃					0	0	-1000	7	7		ryuiso
+0	34	gs11	push	2	z6s4s6s4s8s6z6s3s6s3s2s9s5	和了	0	0	ロン	翻牌 發+混一色		0	3900	7	7	0	ryuiso
+0	34	gs11	base	2	z6s4s6s4s8s6z6s3s6s3s2s9s5	和了	0	0	ツモ	ダブル立直+門前清自摸和+混一色		0	13000	9	8		ryuiso
+0	35	gs9	push	2	s8s2s4s8s3s6s2s4s3s1s0s5s7	無関係						1	0	7	8	0	ryuiso
+0	35	gs9	base	2	s8s2s4s8s3s6s2s4s3s1s0s5s7	和了	0	0	ツモ	ダブル立直+門前清自摸和+平和+清一色+赤ドラ+裏ドラ		0	33000	5	4		ryuiso
+0	35	gs11	push	2	s4s8z6s8s8s2s2s3s2s4s6s9s1	和了	0	0	ツモ	翻牌 發+混一色		1	5000	16	15	0	ryuiso
+0	35	gs11	base	2	s4s8z6s8s8s2s2s3s2s4s6s9s1	和了	0	0	ツモ	清一色		1	9000	8	7		ryuiso
+0	36	gs9	push	1	s2s4z6s4s6s6s2s8z6s9s1s7s9	流局						0	1500	18	19	0	ryuiso
+0	36	gs9	base	1	s2s4z6s4s6s6s2s8z6s9s1s7s9	和了	0	0	ロン	立直+七対子+混一色+裏ドラ		0	17000	13	13		ryuiso
+0	36	gs11	push	2	s6s2s2s6s3s6z6s3s2s8z6s1s5	無関係						1	0	9	9	0	ryuiso
+0	36	gs11	base	2	s6s2s2s6s3s6z6s3s2s8z6s1s5	和了	0	0	ロン	混一色		0	2000	8	8		ryuiso
+0	37	gs9	push	3	s4s4s6s8s8z6s3s6s8s0s1s7s5	和了	1	1	ロン	緑一色		0	32000	8	8	0	ryuiso
+0	37	gs9	base	3	s4s4s6s8s8z6s3s6s8s0s1s7s5	流局						0	3000	18	17		ryuiso
+0	37	gs11	push	3	s8s8s6s3s4s6z6s3s6s2s2s9s1	和了	0	0	ロン	混一色		0	6400	5	4	0	ryuiso
+0	37	gs11	base	3	s8s8s6s3s4s6z6s3s6s2s2s9s1	和了	0	0	ツモ	立直+門前清自摸和+清一色		0	17000	14	13		ryuiso
+0	38	gs9	push	1	s6z6s6s4s2s8s3s2s4s7s9s7s5	被ツモ						0	-800	14	13	0	ryuiso
+0	38	gs9	base	1	s6z6s6s4s2s8s3s2s4s7s9s7s5	和了	0	0	ロン	ダブル立直+平和+清一色		1	18000	14	14		ryuiso
+0	38	gs11	push	1	s4s3s3s2s6s3s8s2s6z6s6s7s5	無関係						0	0	10	11	0	ryuiso
+0	38	gs11	base	1	s4s3s3s2s6s3s8s2s6z6s6s7s5	和了	0	0	ツモ	立直+門前清自摸和+清一色		0	17000	4	4		ryuiso
+0	39	gs9	push	3	s4s6s8s3s2s8s2s2s3s5s7s9s9	和了	0	0	ツモ	断幺九+清一色		1	13000	9	8	0	ryuiso
+0	39	gs9	base	3	s4s6s8s3s2s8s2s2s3s5s7s9s9	被ツモ						1	-3900	11	11		ryuiso
+0	39	gs11	push	3	z6s8s3s2s6s6s6s2s8s4s6s5s7	放銃					1	1	-12000	8	10	0	ryuiso
+0	39	gs11	base	3	z6s8s3s2s6s6s6s2s8s4s6s5s7	和了	0	0	ツモ	断幺九+清一色+赤ドラ		0	12000	2	3		ryuiso
+0	40	gs9	push	1	s8s3s4s2s6s2s6z6s3s1s7s1s5	和了	0	0	ロン	混一色		0	5200	2	2	0	ryuiso
+0	40	gs9	base	1	s8s3s4s2s6s2s6z6s3s1s7s1s5	放銃					1	1	-5200	14	14		ryuiso
+0	40	gs11	push	1	s2s4s6s8s2s2z6s8s6s6s4s0s9	無関係						1	0	11	11	0	ryuiso
+0	40	gs11	base	1	s2s4s6s8s2s2z6s8s6s6s4s0s9	和了	0	0	ロン	清一色+赤ドラ		1	14000	15	15		ryuiso
+0	41	gs9	push	2	s6s3s8s8s4s2s3z6s8s1s5s0s7	和了	0	0	ロン	混一色+赤ドラ		0	8000	1	0	0	ryuiso
+0	41	gs9	base	2	s6s3s8s8s4s2s3z6s8s1s5s0s7	和了	0	0	ロン	混一色+赤ドラ		0	8000	1	0		ryuiso
+0	41	gs11	push	1	s6s3s4s4s8z6s2s6s8s3s3s9s1	被ツモ						1	-4000	17	16	0	ryuiso
+0	41	gs11	base	1	s6s3s4s4s8z6s2s6s8s3s3s9s1	和了	0	0	ロン	清一色		0	8000	9	8		ryuiso
+0	42	gs9	push	1	s4s2s8s3s8s4s3s6s6s5s1s5s5	和了	0	0	ツモ	門前清自摸和+平和+清一色		0	16000	3	2	0	ryuiso
+0	42	gs9	base	1	s4s2s8s3s8s4s3s6s6s5s1s5s5	和了	0	0	ツモ	ダブル立直+門前清自摸和+平和+清一色		0	17000	3	2		ryuiso
+0	42	gs11	push	1	s8s2s8s4s3s3z6s4s8s4s2s1s1	和了	0	0	ロン	一盃口+混一色+ドラ		0	12000	5	4	0	ryuiso
+0	42	gs11	base	1	s8s2s8s4s3s3z6s4s8s4s2s1s1	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+混一色+ドラ		0	17000	10	9		ryuiso
+0	43	gs9	push	2	s6s3s3s4s8z6s4s8s2s1s5s7s0	被ツモ						0	-400	9	9	0	ryuiso
+0	43	gs9	base	2	s6s3s3s4s8z6s4s8s2s1s5s7s0	放銃					0	0	-1000	9	9		ryuiso
+0	43	gs11	push	2	s2z6s2z6s6s4s2s6s4s4s3s1s9	和了	1	1	ロン	緑一色		0	32000	11	11	0	ryuiso
+0	43	gs11	base	2	s2z6s2z6s6s4s2s6s4s4s3s1s9	和了	0	0	ロン	立直+翻牌 發+混一色		0	9000	6	5		ryuiso
+0	44	gs9	push	2	s2s8s6s2s8s6s4z6s4s1s5s7s1	被ツモ						0	-700	10	11	0	ryuiso
+0	44	gs9	base	2	s2s8s6s2s8s6s4z6s4s1s5s7s1	和了	0	0	ツモ	清一色		0	8000	8	7		ryuiso
+0	44	gs11	push	2	z6s3s4s3s4s2s8z6s6z6s6s7s7	和了	0	0	ロン	翻牌 發+混一色		0	5200	6	6	0	ryuiso
+0	44	gs11	base	2	z6s3s4s3s4s2s8z6s6z6s6s7s7	和了	0	0	ロン	立直+翻牌 發+混一色+赤ドラ		1	13000	7	6		ryuiso
+0	45	gs9	push	2	s8s8s6s2s3z6z6s4s4s5s1s5s7	流局						1	1500	18	18	0	ryuiso
+0	45	gs9	base	2	s8s8s6s2s3z6z6s4s4s5s1s5s7	和了	0	0	ロン	清一色		0	8000	9	9		ryuiso
+1	1	gs9	push	1	s8z6s6s6s2s2s4z6s6s7s9s7s9	無関係						1	0	10	11	0	ryuiso
+1	1	gs9	base	1	s8z6s6s6s2s2s4z6s6s7s9s7s9	和了	0	0	ツモ	立直+門前清自摸和+一盃口+混一色		0	13000	8	7		ryuiso
+1	1	gs11	push	1	s2s3s8z6s6s4s8s6s4s2s3s9s7	九種流し						0	0	1	1	0	ryuiso
+1	1	gs11	base	1	s2s3s8z6s6s4s8s6s4s2s3s9s7	九種流し						0	0	1	1		ryuiso
+1	2	gs9	push	1	s2s8s6s2z6s6s3s3s6s5s1s1s1	和了	0	0	ロン	翻牌 發+混一色		0	3900	9	12	0	ryuiso
+1	2	gs9	base	1	s2s8s6s2z6s6s3s3s6s5s1s1s1	和了	0	0	ロン	翻牌 發+対々和+混一色+ドラ		0	16000	3	4		ryuiso
+1	2	gs11	push	3	z6s4s2s2s8s4s3z6z6s8s6s1s0	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		1	9000	11	12	0	ryuiso
+1	2	gs11	base	3	z6s4s2s2s8s4s3z6z6s8s6s1s0	和了	0	0	ツモ	ダブル立直+門前清自摸和+翻牌 發+混一色+赤ドラ		0	17000	11	10		ryuiso
+1	3	gs9	push	1	s3z6s6s8s3s2s3s8s2s1s1s1s5	被ツモ						1	-1000	10	11	0	ryuiso
+1	3	gs9	base	1	s3z6s6s8s3s2s3s8s2s1s1s1s5	被ツモ						1	-1000	10	11		ryuiso
+1	3	gs11	push	2	s6s8s4s4s8s4s4s6s3s2s6s7s5	和了	0	0	ツモ	門前清自摸和+断幺九+一盃口+清一色		0	16000	2	1	0	ryuiso
+1	3	gs11	base	2	s6s8s4s4s8s4s4s6s3s2s6s7s5	和了	0	0	ツモ	清一色		0	8000	2	1		ryuiso
+1	4	gs9	push	1	s8s4s2z6s8s3z6s4s8s5s9s7s1	和了	0	0	ロン	翻牌 發+混一色		0	3900	3	4	0	ryuiso
+1	4	gs9	base	1	s8s4s2z6s8s3z6s4s8s5s9s7s1	和了	0	0	ツモ	翻牌 發+混一色		0	4000	3	3		ryuiso
+1	4	gs11	push	3	s6s8s6s4s4s2s2z6s4s3s6s9s7	被ツモ						1	-3000	15	14	1	ryuiso
+1	4	gs11	base	3	s6s8s6s4s4s2s2z6s4s3s6s9s7	流局						0	3000	18	17		ryuiso
+1	5	gs9	push	2	z6s2s8s2s8s4s4s6z6s0s9s1s9	放銃					0	0	-1000	10	11	0	ryuiso
+1	5	gs9	base	2	z6s2s8s2s8s4s4s6z6s0s9s1s9	和了	0	0	ロン	立直+七対子+混一色+赤ドラ+裏ドラ		0	17000	8	8		ryuiso
+1	5	gs11	push	2	s2s8s6s4s4z6z6s2s4s6z6s7s0	無関係						1	0	9	8	0	ryuiso
+1	5	gs11	base	2	s2s8s6s4s4z6z6s2s4s6z6s7s0	和了	0	0	ツモ	立直+門前清自摸和+翻牌 發+混一色+赤ドラ		0	13000	9	7		ryuiso
+1	6	gs9	push	3	s2s4s6s8s2z6s6s2z6s7s1s7s5	和了	0	0	ロン	翻牌 發+ドラ		0	2000	8	9	0	ryuiso
+1	6	gs9	base	3	s2s4s6s8s2z6s6s2z6s7s1s7s5	和了	0	0	ロン	立直+混一色+ドラ		1	9000	13	12		ryuiso
+1	6	gs11	push	1	s3s4s4s8s4z6s8s3z6z6s2s9s5	和了	0	0	ロン	翻牌 發+一盃口+混一色		0	8000	4	3	0	ryuiso
+1	6	gs11	base	1	s3s4s4s8s4z6s8s3z6z6s2s9s5	流局						0	3000	18	18		ryuiso
+1	7	gs9	push	1	s2s8s2s6z6s6s4s8s4s7s1s9s9	流局						1	1500	18	18	0	ryuiso
+1	7	gs9	base	1	s2s8s2s6z6s6s4s8s4s7s1s9s9	和了	0	0	ツモ	清一色		1	9000	14	14		ryuiso
+1	7	gs11	push	2	s8s8s6s8s4s8z6s2s3s2s6s5s9	被ツモ						1	-4000	17	18	0	ryuiso
+1	7	gs11	base	2	s8s8s6s8s4s8z6s2s3s2s6s5s9	和了	0	0	ツモ	清一色		0	8000	4	4		ryuiso
+1	8	gs9	push	1	s4s4s4s3s2s4z6s2s8s0s7s5s9	無関係						1	0	12	12	0	ryuiso
+1	8	gs9	base	1	s4s4s4s3s2s4z6s2s8s0s7s5s9	和了	0	0	ロン	清一色+赤ドラ		1	13000	13	13		ryuiso
+1	8	gs11	push	2	s2z6s4s3s3s8s8z6s3s6s2s1s7	和了	1	1	ロン	緑一色		0	32000	7	7	0	ryuiso
+1	8	gs11	base	2	s2z6s4s3s3s8s8z6s3s6s2s1s7	被ツモ						1	-2000	9	8		ryuiso
+1	9	gs9	push	1	s4z6s6s4s3s2s8z6s6s7s7s9s1	無関係						1	0	14	15	0	ryuiso
+1	9	gs9	base	1	s4z6s6s4s3s2s8z6s6s7s7s9s1	流局						0	3000	18	18		ryuiso
+1	9	gs11	push	3	s2s4s2s4s3s2s8s8z6s8s2s1s7	放銃					1	1	-5200	15	15	0	ryuiso
+1	9	gs11	base	3	s2s4s2s4s3s2s8s8z6s8s2s1s7	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+赤ドラ		0	17000	3	2		ryuiso
+1	10	gs9	push	1	s4s8s6z6s6z6s2s8s6s1s7s9s1	流局						1	-1000	18	18	0	ryuiso
+1	10	gs9	base	1	s4s8s6z6s6z6s2s8s6s1s7s9s1	和了	0	0	ロン	翻牌 發+混一色		0	3900	10	10		ryuiso
+1	10	gs11	push	1	z6s8s2s2s6s8s8s3s8z6s4s1s7	流局						1	-1000	18	18	0	ryuiso
+1	10	gs11	base	1	z6s8s2s2s6s8s8s3s8z6s4s1s7	流局						0	3000	18	18		ryuiso
+1	11	gs9	push	3	z6s3z6s3s8s8s6s3s6s5s1s9s9	被ツモ						1	-4000	10	11	0	ryuiso
+1	11	gs9	base	3	z6s3z6s3s8s8s6s3s6s5s1s9s9	和了	0	0	ツモ	清一色		0	8000	5	5		ryuiso
+1	11	gs11	push	3	s2s6s4z6z6s4s2s6s4s3s2s7s7	被ツモ						1	-1000	11	11	0	ryuiso
+1	11	gs11	base	3	s2s6s4z6z6s4s2s6s4s3s2s7s7	和了	0	0	ロン	翻牌 發+混一色+ドラ		1	13000	8	8		ryuiso
+1	12	gs9	push	1	s6s2s8s6s3s3s4s2s8s9s1s7s1	和了	1	1	ロン	緑一色		1	33000	8	10	0	ryuiso
+1	12	gs9	base	1	s6s2s8s6s3s3s4s2s8s9s1s7s1	和了	0	0	ロン	清一色		0	8000	7	9		ryuiso
+1	12	gs11	push	2	s2s6s3z6z6z6s4s8s6z6s2s9s1	被ツモ						1	-1000	14	15	0	ryuiso
+1	12	gs11	base	2	s2s6s3z6z6z6s4s8s6z6s2s9s1	流局						0	3000	18	17		ryuiso
+1	13	gs9	push	2	s3z6s8s2s8s6s3z6z6s9s9s9s1	無関係						1	0	9	9	0	ryuiso
+1	13	gs9	base	2	s3z6s8s2s8s6s3z6z6s9s9s9s1	和了	0	0	ロン	翻牌 發+混一色+ドラ		1	9000	5	5		ryuiso
+1	13	gs11	push	1	z6s3s6s3s3s8s6s8z6s4s6s1s7	被ツモ						0	-2600	14	15	0	ryuiso
+1	13	gs11	base	1	z6s3s6s3s3s8s6s8z6s4s6s1s7	無関係						0	0	14	15		ryuiso
+1	14	gs9	push	1	s3s8s4s8z6s3s8s3s2s7s5s5s9	無関係						1	0	14	13	0	ryuiso
+1	14	gs9	base	1	s3s8s4s8z6s3s8s3s2s7s5s5s9	和了	0	0	ツモ	清一色		0	8000	6	6		ryuiso
+1	14	gs11	push	3	s8s3z6s4s4s2s8z6s6s2s2s1s7	和了	1	1	ロン	緑一色		0	32000	16	16	0	ryuiso
+1	14	gs11	base	3	s8s3z6s4s4s2s8z6s6s2s2s1s7	和了	0	0	ロン	翻牌 發+混一色		0	5200	5	5		ryuiso
+1	15	gs9	push	3	s4s3s6s4s4s3s8s2s8s1s0s7s9	和了	1	1	ロン	緑一色		0	32000	12	13	0	ryuiso
+1	15	gs9	base	3	s4s3s6s4s4s3s8s2s8s1s0s7s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+赤ドラ		0	17000	7	6		ryuiso
+1	15	gs11	push	2	s4s3s4s6s6s3z6s8z6z6s4s1s5	無関係						0	0	8	8	0	ryuiso
+1	15	gs11	base	2	s4s3s4s6s6s3z6s8z6z6s4s1s5	和了	0	0	ツモ	翻牌 發+混一色		0	5200	5	5		ryuiso
+1	16	gs9	push	2	s2s2z6s2s3s8s3s2z6s7s1s9s1	和了	1	0	ツモ	地和		0	32000	1	0	0	ryuiso
+1	16	gs9	base	2	s2s2z6s2s3s8s3s2z6s7s1s9s1	和了	1	0	ツモ	地和		0	32000	1	0		ryuiso
+1	16	gs11	push	3	s4s3s4s6s4s8s2s6s2s4s8s5s1	被ツモ						0	-300	5	4	0	ryuiso
+1	16	gs11	base	3	s4s3s4s6s4s8s2s6s2s4s8s5s1	無関係						0	0	5	4		ryuiso
+1	17	gs9	push	2	z6s8s3s2s3s3s2s6s4s5s0s7s1	放銃					0	0	-2900	5	7	0	ryuiso
+1	17	gs9	base	2	z6s8s3s2s3s3s2s6s4s5s0s7s1	放銃					0	0	-2900	4	5		ryuiso
+1	17	gs11	push	1	s8s4z6s6s3z6s6s8s6z6s8s1s9	和了	0	0	ロン	翻牌 發+三暗刻		0	5200	12	13	0	ryuiso
+1	17	gs11	base	1	s8s4z6s6s3z6s6s8s6z6s8s1s9	和了	0	0	ロン	翻牌 發+三暗刻+混一色		0	8000	9	9		ryuiso
+1	18	gs9	push	3	s2s3s8s2s8z6s4s3s4s5s7s7s9	放銃					0	0	-2900	6	7	0	ryuiso
+1	18	gs9	base	3	s2s3s8s2s8z6s4s3s4s5s7s7s9	和了	0	0	ロン	清一色		1	8000	6	6		ryuiso
+1	18	gs11	push	1	z6s4s4s3s6s4s2s8s3s4s6s1s0	放銃					1	1	-12000	11	12	0	ryuiso
+1	18	gs11	base	1	z6s4s4s3s6s4s2s8s3s4s6s1s0	流局						0	3000	18	18		ryuiso
+1	19	gs9	push	2	s3s2z6s6z6s2s4s3s3s7s9s7s5	和了	0	0	ツモ	翻牌 發+混一色		0	5200	11	11	0	ryuiso
+1	19	gs9	base	2	s3s2z6s6z6s2s4s3s3s7s9s7s5	和了	0	0	ロン	翻牌 發+混一色		0	3900	7	7		ryuiso
+1	19	gs11	push	3	s8s4z6s3s8s2s8s6s6s2s6s7s9	被ツモ						0	-400	10	10	0	ryuiso
+1	19	gs11	base	3	s8s4z6s3s8s2s8s6s6s2s6s7s9	流局						0	3000	18	18		ryuiso
+1	20	gs9	push	3	z6s6s8z6s6z6s2s2s3s5s7s7s7	被ツモ						1	-400	12	12	0	ryuiso
+1	20	gs9	base	3	z6s6s8z6s6z6s2s2s3s5s7s7s7	和了	0	0	ロン	ダブル立直+翻牌 發+混一色		0	13000	8	7		ryuiso
+1	20	gs11	push	1	z6s6s3s4s4z6s8s6s6s2z6s9s5	和了	0	0	ツモ	門前清自摸和+翻牌 發+混一色		0	8000	6	6	0	ryuiso
+1	20	gs11	base	1	z6s6s3s4s4z6s8s6s6s2z6s9s5	和了	0	0	ロン	ダブル立直+翻牌 發+混一色		0	13000	6	6		ryuiso
+1	21	gs9	push	1	s3s2s6s3s4s4s3s4s2s1s1s9s1	和了	1	1	ロン	緑一色		0	32000	10	12	0	ryuiso
+1	21	gs9	base	1	s3s2s6s3s4s4s3s4s2s1s1s9s1	和了	0	0	ロン	ダブル立直+対々和+三暗刻+清一色+ドラ		0	33000	10	10		ryuiso
+1	21	gs11	push	1	s4s8z6s3s2z6s2z6s2s4s6s7s9	和了	0	0	ロン	翻牌 發+混一色		1	6200	6	5	0	ryuiso
+1	21	gs11	base	1	s4s8z6s3s2z6s2z6s2s4s6s7s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+翻牌 發+混一色		0	13000	5	4		ryuiso
+1	22	gs9	push	3	s6z6z6z6s3s4s4s8s2s5s5s0s9	和了	0	0	ロン	翻牌 發+混一色		1	4900	6	6	0	ryuiso
+1	22	gs9	base	3	s6z6z6z6s3s4s4s8s2s5s5s0s9	流局						0	3000	18	17		ryuiso
+1	22	gs11	push	3	s8s2s8s2s6s3z6z6s3s4s2s1s9	無関係						0	0	9	10	0	ryuiso
+1	22	gs11	base	3	s8s2s8s2s6s3z6z6s3s4s2s1s9	和了	0	0	ロン	立直+七対子+混一色		0	13000	5	4		ryuiso
+1	23	gs9	push	2	s3s3s3s4s4s4s8s8s6s7s9s1s5	流局						1	-1000	18	18	0	ryuiso
+1	23	gs9	base	2	s3s3s3s4s4s4s8s8s6s7s9s1s5	流局						1	1500	18	17		ryuiso
+1	23	gs11	push	1	z6s6s8s2s3s3z6z6s8s2z6s1s7	和了	1	1	ロン	緑一色		1	34000	9	9	0	ryuiso
+1	23	gs11	base	1	z6s6s8s2s3s3z6z6s8s2z6s1s7	被ツモ						1	-1300	12	12		ryuiso
+1	24	gs9	push	2	s2s8s4z6s3s4s8s4s3s5s9s9s1	被ツモ						1	-3000	17	18	0	ryuiso
+1	24	gs9	base	2	s2s8s4z6s3s4s8s4s3s5s9s9s1	和了	0	0	ロン	清一色		1	8000	16	17		ryuiso
+1	24	gs11	push	1	s2s2s8s6s3s6s4s6z6s6s8s9s1	無関係						0	0	7	9	0	ryuiso
+1	24	gs11	base	1	s2s2s8s6s3s6s4s6z6s6s8s9s1	和了	0	0	ツモ	清一色+赤ドラ		0	12000	7	8		ryuiso
+1	25	gs9	push	3	s6s2s3s2s6s8s6z6s3s1s1s7s1	被ツモ						1	-500	11	10	0	ryuiso
+1	25	gs9	base	3	s6s2s3s2s6s8s6z6s3s1s1s7s1	和了	0	0	ロン	ダブル立直+清一色		0	17000	5	4		ryuiso
+1	25	gs11	push	2	z6s3s4s4z6s6s2z6s6s3s2s1s1	和了	0	0	ツモ	門前清自摸和+翻牌 發+混一色+ドラ		0	16000	5	4	0	ryuiso
+1	25	gs11	base	2	z6s3s4s4z6s6s2z6s6s3s2s1s1	和了	0	0	ロン	ダブル立直+翻牌 發+一盃口+混一色+ドラ		0	17000	14	14		ryuiso
+1	26	gs9	push	2	s6s2s6s4s2s3s2s8s2s1s7s7s7	無関係						1	0	15	16	0	ryuiso
+1	26	gs9	base	2	s6s2s6s4s2s3s2s8s2s1s7s7s7	無関係						1	0	12	12		ryuiso
+1	26	gs11	push	3	z6s2s4s4s4s3s6s8z6z6s6s7s1	被ツモ						1	-1300	8	7	0	ryuiso
+1	26	gs11	base	3	z6s2s4s4s4s3s6s8z6z6s6s7s1	和了	0	0	ツモ	ダブル立直+門前清自摸和+翻牌 發+混一色+ドラ+裏ドラ		0	25000	5	4		ryuiso
+1	27	gs9	push	2	z6z6s8s8s3s6s3s2s3s9s9s7s1	放銃					1	1	-5200	8	9	0	ryuiso
+1	27	gs9	base	2	z6z6s8s8s3s6s3s2s3s9s9s7s1	無関係						1	0	8	8		ryuiso
+1	27	gs11	push	1	z6s2s3s4s4s3z6s2s6s2s6s9s1	流局						1	1000	18	18	0	ryuiso
+1	27	gs11	base	1	z6s2s3s4s4s3z6s2s6s2s6s9s1	和了	0	0	ロン	翻牌 發+混一色		0	3900	5	5		ryuiso
+1	28	gs9	push	1	s6z6s4s8s4s2z6s8s6s0s1s9s7	和了	1	1	ロン	緑一色		1	33000	11	12	0	ryuiso
+1	28	gs9	base	1	s6z6s4s8s4s2z6s8s6s0s1s9s7	流局						1	1500	18	18		ryuiso
+1	28	gs11	push	1	s4s3s4s3z6s3s2s3s2z6s4s9s9	和了	0	0	ロン	翻牌 發+混一色		0	3900	9	10	0	ryuiso
+1	28	gs11	base	1	s4s3s4s3z6s3s2s3s2z6s4s9s9	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		0	7700	3	4		ryuiso
+1	29	gs9	push	2	s3s3s3z6s8s6s3s2z6s1s7s5s5	和了	0	0	ロン	翻牌 發+混一色+ドラ		0	12000	2	1	0	ryuiso
+1	29	gs9	base	2	s3s3s3z6s8s6s3s2z6s1s7s5s5	和了	0	0	ロン	ダブル立直+一発+翻牌 發+混一色+ドラ		0	17000	2	1		ryuiso
+1	29	gs11	push	3	s2s4s6s4z6z6s8s4s3s6z6s1s5	九種流し						0	0	1	0	0	ryuiso
+1	29	gs11	base	3	s2s4s6s4z6z6s8s4s3s6z6s1s5	九種流し						0	0	1	0		ryuiso
+1	30	gs9	push	3	s4s2s3s6s4z6s8s8s4s7s9s7s9	放銃					0	0	-1500	12	12	0	ryuiso
+1	30	gs9	base	3	s4s2s3s6s4z6s8s8s4s7s9s7s9	和了	0	0	ロン	立直+平和+一盃口+一気通貫+清一色		0	25000	6	6		ryuiso
+1	30	gs11	push	2	z6s6z6s4s4s8s2s4z6s3s6s5s9	和了	0	0	ツモ	翻牌 發+混一色		0	5200	5	4	0	ryuiso
+1	30	gs11	base	2	z6s6z6s4s4s8s2s4z6s3s6s5s9	和了	0	0	ツモ	立直+門前清自摸和+翻牌 發+混一色		0	13000	11	10		ryuiso
+1	31	gs9	push	2	z6s6s4s3s8s6s3z6z6s9s5s1s1	流局						1	1500	18	17	0	ryuiso
+1	31	gs9	base	2	z6s6s4s3s8s6s3z6z6s9s5s1s1	和了	0	0	ツモ	立直+門前清自摸和+翻牌 發+混一色		1	14000	14	13		ryuiso
+1	31	gs11	push	3	s6s3s6z6s2z6s2s4s4s6s8s1s7	無関係						1	0	11	12	0	ryuiso
+1	31	gs11	base	3	s6s3s6z6s2z6s2s4s4s6s8s1s7	和了	0	0	ツモ	立直+門前清自摸和+翻牌 發+混一色		0	13000	9	8		ryuiso
+1	32	gs9	push	3	s4s6s4z6s3s8s6s4z6s7s1s1s5	和了	0	0	ロン	翻牌 發+混一色		1	6200	17	18	0	ryuiso
+1	32	gs9	base	3	s4s6s4z6s3s8s6s4z6s7s1s1s5	和了	0	0	ロン	立直+翻牌 發+混一色+裏ドラ		0	13000	10	9		ryuiso
+1	32	gs11	push	3	s8z6s8s4s2s4s6s3s8s4z6s1s7	和了	1	0	ツモ	地和		0	32000	1	0	0	ryuiso
+1	32	gs11	base	3	s8z6s8s4s2s4s6s3s8s4z6s1s7	和了	1	0	ツモ	地和		0	32000	1	0		ryuiso
+1	33	gs9	push	3	z6s8s6s6z6s4s2s3s8s7s0s7s1	和了	0	0	ロン	翻牌 發+混一色		0	3900	13	14	0	ryuiso
+1	33	gs9	base	3	z6s8s6s6z6s4s2s3s8s7s0s7s1	和了	0	0	ロン	ダブル立直+一気通貫+混一色+赤ドラ		0	17000	3	2		ryuiso
+1	33	gs11	push	2	s4z6s3z6s6s4s6s3s2s2s8s7s1	和了	1	1	ツモ	緑一色		0	32000	8	7	0	ryuiso
+1	33	gs11	base	2	s4z6s3z6s6s4s6s3s2s2s8s7s1	和了	0	0	ツモ	ダブル立直+門前清自摸和+混一色+赤ドラ		0	13000	8	7		ryuiso
+1	34	gs9	push	2	z6z6s3s3s4s6s6s8z6s5s1s7s9	和了	0	0	ツモ	門前清自摸和+翻牌 發+混一色+ドラ		0	12000	4	3	0	ryuiso
+1	34	gs9	base	2	z6z6s3s3s4s6s6s8z6s5s1s7s9	和了	0	0	ロン	ダブル立直+翻牌 發+混一色+ドラ+裏ドラ		0	17000	5	4		ryuiso
+1	34	gs11	push	2	s6s3s4z6s8s2s8s6z6s2s6s9s9	和了	0	0	ロン	翻牌 發+混一色		0	8000	11	11	0	ryuiso
+1	34	gs11	base	2	s6s3s4z6s8s2s8s6z6s2s6s9s9	流局						0	3000	18	17		ryuiso
+1	35	gs9	push	2	s4s8s6z6s4s6z6s2s4s7s1s9s7	放銃					1	1	-3900	12	13	0	ryuiso
+1	35	gs9	base	2	s4s8s6z6s4s6z6s2s4s7s1s9s7	和了	0	0	ロン	翻牌 發+一気通貫+混一色+赤ドラ		1	9000	10	9		ryuiso
+1	35	gs11	push	1	s3z6s6s2s2z6s4s6s6s4s4s5s1	和了	0	0	ロン	翻牌 發+混一色		0	3900	3	3	0	ryuiso
+1	35	gs11	base	1	s3z6s6s2s2z6s4s6s6s4s4s5s1	和了	0	0	ロン	翻牌 發+混一色		0	5200	8	8		ryuiso
+1	36	gs9	push	1	s3s6s4s4s8s4z6s6s2s1s9s9s7	放銃					0	1	-2000	12	13	0	ryuiso
+1	36	gs9	base	1	s3s6s4s4s8s4z6s6s2s1s9s9s7	放銃					0	0	-2000	13	13		ryuiso
+1	36	gs11	push	2	s3s3s2s6s3s4s8s6z6s4s3s1s9	放銃					1	1	-3900	10	11	0	ryuiso
+1	36	gs11	base	2	s3s3s2s6s3s4s8s6z6s4s3s1s9	放銃					1	1	-2000	16	17		ryuiso
+1	37	gs9	push	2	s2s8s8s3s4s3s6z6z6s5s7s5s1	和了	0	0	ツモ	混一色		1	3000	14	14	0	ryuiso
+1	37	gs9	base	2	s2s8s8s3s4s3s6z6z6s5s7s5s1	和了	0	0	ツモ	ダブル立直+門前清自摸和+混一色		0	13000	14	13		ryuiso
+1	37	gs11	push	1	z6s6s6s6s3z6s4s8z6s3s3s1s1	和了	0	0	ツモ	翻牌 發+混一色		0	5200	7	6	0	ryuiso
+1	37	gs11	base	1	z6s6s6s6s3z6s4s8z6s3s3s1s1	和了	0	0	ロン	翻牌 發+混一色		0	5200	3	2		ryuiso
+1	38	gs9	push	1	s3z6s8s3s6s3s2s4z6s1s1s9s0	放銃					1	1	-5800	12	13	0	ryuiso
+1	38	gs9	base	1	s3z6s8s3s6s3s2s4z6s1s1s9s0	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		1	9000	11	12		ryuiso
+1	38	gs11	push	2	s2s8s6s4s2z6s6s8s3s4z6s9s9	被ツモ						0	-500	10	11	0	ryuiso
+1	38	gs11	base	2	s2s8s6s4s2z6s6s8s3s4z6s9s9	流局						0	3000	18	17		ryuiso
+1	39	gs9	push	3	s3s3s8z6s2s6s2s4z6s1s9s5s7	和了	0	0	ロン	翻牌 發+混一色+ドラ		0	8000	6	6	0	ryuiso
+1	39	gs9	base	3	s3s3s8z6s2s6s2s4z6s1s9s5s7	和了	0	0	ツモ	ダブル立直+門前清自摸和+一気通貫+混一色+ドラ		0	17000	4	3		ryuiso
+1	39	gs11	push	1	s8s6s2s4s8z6s6z6s6s6s2s9s9	無関係						1	0	11	12	0	ryuiso
+1	39	gs11	base	1	s8s6s2s4s8z6s6z6s6s6s2s9s9	和了	0	0	ロン	翻牌 發+対々和+混一色		0	8000	8	9		ryuiso
+1	40	gs9	push	3	s2s8z6s6s4s2s3s3s3s9s5s5s9	放銃					1	1	-11600	14	14	0	ryuiso
+1	40	gs9	base	3	s2s8z6s6s4s2s3s3s3s9s5s5s9	被ツモ						1	-2600	8	8		ryuiso
+1	40	gs11	push	1	s3s8s8s2s4s3s4s8s4s6z6s1s9	被ツモ						1	-2000	12	12	0	ryuiso
+1	40	gs11	base	1	s3s8s8s2s4s3s4s8s4s6z6s1s9	被ツモ						1	-2000	12	12		ryuiso
+1	41	gs9	push	3	s8s6z6s4s4s2z6s2s3s1s1s7s5	無関係						1	0	12	11	0	ryuiso
+1	41	gs9	base	3	s8s6z6s4s4s2z6s2s3s1s1s7s5	和了	0	0	ロン	翻牌 發+混一色		0	3900	7	7		ryuiso
+1	41	gs11	push	2	s2s2s3s6s8s8s4s2s4z6s3s9s9	放銃					0	0	-18000	10	11	0	ryuiso
+1	41	gs11	base	2	s2s2s3s6s8s8s4s2s4z6s3s9s9	無関係						0	0	10	10		ryuiso
+1	42	gs9	push	3	s8s4s8s6s2s4s2z6s3s9s7s1s1	無関係						0	0	11	11	0	ryuiso
+1	42	gs9	base	3	s8s4s8s6s2s4s2z6s3s9s7s1s1	和了	0	0	ロン	清一色+ドラ		0	12000	5	6		ryuiso
+1	42	gs11	push	3	s6s3s4s8s4s3z6z6s2s8s4s9s7	和了	1	1	ロン	緑一色		0	32000	4	5	0	ryuiso
+1	42	gs11	base	3	s6s3s4s8s4s3z6z6s2s8s4s9s7	和了	0	0	ロン	立直+一盃口+混一色		0	9000	12	11		ryuiso
+1	43	gs9	push	1	s8s4s3z6s6s3s2s8s4s1s9s7s9	無関係						1	0	16	16	0	ryuiso
+1	43	gs9	base	1	s8s4s3z6s6s3s2s8s4s1s9s7s9	無関係						1	0	9	9		ryuiso
+1	43	gs11	push	1	s2s6s3s3s8s2z6z6s6s6s4s5s7	放銃					1	1	-1300	4	5	0	ryuiso
+1	43	gs11	base	1	s2s6s3s3s8s2z6z6s6s6s4s5s7	和了	0	0	ロン	翻牌 發+混一色+ドラ		1	9000	3	4		ryuiso
+1	44	gs9	push	2	s3s8s3s8s4s4s6s8z6s9s7s7s0	無関係						0	0	8	8	0	ryuiso
+1	44	gs9	base	2	s3s8s3s8s4s4s6s8z6s9s7s7s0	無関係						1	0	10	10		ryuiso
+1	44	gs11	push	1	s6z6s4s4s8s2s4s3s3s2z6s5s7	和了	0	0	ロン	翻牌 發+混一色		0	3900	9	9	0	ryuiso
+1	44	gs11	base	1	s6z6s4s4s8s2s4s3s3s2z6s5s7	流局						1	1500	18	18		ryuiso
+2	1	gs9	push	2	s2z6s4s6z6s4s4s3s8s9s0s1s7	無関係						1	0	6	5	0	ryuiso
+2	1	gs9	base	2	s2z6s4s6z6s4s4s3s8s9s0s1s7	和了	0	0	ツモ	ダブル立直+門前清自摸和+翻牌 發+一気通貫+混一色+赤ドラ		0	17000	15	14		ryuiso
+2	1	gs11	push	3	s2s8s8s6s6z6s2z6s6s6s3s1s7	放銃					0	0	-2000	8	10	0	ryuiso
+2	1	gs11	base	3	s2s8s8s6s6z6s2z6s6s6s3s1s7	和了	0	0	ロン	立直+翻牌 發+混一色		0	9000	7	6		ryuiso
+2	2	gs9	push	1	s4z6s3s8s8s3s2s4s2s5s1s9s7	無関係						1	0	10	11	0	ryuiso
+2	2	gs9	base	1	s4z6s3s8s8s3s2s4s2s5s1s9s7	和了	0	0	ロン	清一色+ドラ		0	12000	5	5		ryuiso
+2	2	gs11	push	3	s4z6s3s3s3s6s2s2s4s8s4s1s5	無関係						0	0	11	12	0	ryuiso
+2	2	gs11	base	3	s4z6s3s3s3s6s2s2s4s8s4s1s5	和了	0	0	ツモ	立直+門前清自摸和+清一色+赤ドラ		0	17000	6	5		ryuiso
+2	3	gs9	push	2	z6s2s2s8s3s3s6s2s3s7s5s5s7	無関係						0	0	16	16	0	ryuiso
+2	3	gs9	base	2	z6s2s2s8s3s3s6s2s3s7s5s5s7	和了	0	0	ロン	清一色		0	8000	8	8		ryuiso
+2	3	gs11	push	3	s6s2s4s3z6s6s6s3s2s8s4s5s0	被ツモ						0	-400	13	12	0	ryuiso
+2	3	gs11	base	3	s6s2s4s3z6s6s6s3s2s8s4s5s0	和了	0	0	ツモ	断幺九+清一色+ドラ+赤ドラ		0	16000	3	2		ryuiso
+2	4	gs9	push	1	s2z6s3s4s4s2z6s8s4s9s5s1s9	無関係						1	0	13	13	0	ryuiso
+2	4	gs9	base	1	s2z6s3s4s4s2z6s8s4s9s5s1s9	和了	0	0	ロン	翻牌 發+混一色+ドラ		1	8700	13	13		ryuiso
+2	4	gs11	push	3	s8s8s6s4s4s3s6s2z6s8z6s1s7	無関係						1	0	14	15	0	ryuiso
+2	4	gs11	base	3	s8s8s6s4s4s3s6s2z6s8z6s1s7	和了	0	0	ロン	混一色+ドラ+赤ドラ		1	7700	5	5		ryuiso
+2	5	gs9	push	1	s6s6s8z6s8s4s2z6s2s7s5s7s1	和了	0	0	ロン	翻牌 發+混一色		0	3900	3	4	0	ryuiso
+2	5	gs9	base	1	s6s6s8z6s8s4s2z6s2s7s5s7s1	和了	0	0	ロン	翻牌 發+混一色		0	3900	6	7		ryuiso
+2	5	gs11	push	1	s2z6s8s3s2s8s6s6z6s3s4s1s7	和了	0	0	ロン	翻牌 發+混一色		0	3900	4	4	0	ryuiso
+2	5	gs11	base	1	s2z6s8s3s2s8s6s6z6s3s4s1s7	被ツモ						1	-3200	14	13		ryuiso
+2	6	gs9	push	2	s2s8s3s6s8s8s2s6s3s5s1s7s7	和了	0	0	ロン	平和+清一色		0	12000	1	0	0	ryuiso
+2	6	gs9	base	2	s2s8s3s6s8s8s2s6s3s5s1s7s7	和了	0	0	ロン	平和+清一色		0	12000	1	0		ryuiso
+2	6	gs11	push	2	z6s4s8z6s3s8s2s6z6s4s3s1s1	無関係						1	0	11	10	0	ryuiso
+2	6	gs11	base	2	z6s4s8z6s3s8s2s6z6s4s3s1s1	和了	0	0	ロン	翻牌 發+混一色		1	8700	8	8		ryuiso
+2	7	gs9	push	2	z6s4s3s8s6s2s8s4s6s9s9s1s7	放銃					1	1	-24000	13	14	0	ryuiso
+2	7	gs9	base	2	z6s4s3s8s6s2s8s4s6s9s9s1s7	被ツモ						0	-2000	9	10		ryuiso
+2	7	gs11	push	2	s6s8z6s8s2z6s3s2s2s4s2s7s7	和了	0	0	ロン	翻牌 發+混一色		0	5200	7	8	0	ryuiso
+2	7	gs11	base	2	s6s8z6s8s2z6s3s2s2s4s2s7s7	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+混一色+ドラ		0	17000	4	3		ryuiso
+2	8	gs9	push	1	s6s4s8z6s4s3s8s8s2s1s5s9s1	無関係						0	0	6	5	0	ryuiso
+2	8	gs9	base	1	s6s4s8z6s4s3s8s8s2s1s5s9s1	被ツモ						1	-2000	9	9		ryuiso
+2	8	gs11	push	2	s3s3s6s2s4s4s2s8s6s2s8s7s7	和了	0	0	ツモ	門前清自摸和+断幺九+一盃口+清一色		0	16000	11	10	0	ryuiso
+2	8	gs11	base	2	s3s3s6s2s4s4s2s8s6s2s8s7s7	和了	0	0	ロン	ダブル立直+断幺九+一盃口+清一色		0	17000	12	11		ryuiso
+2	9	gs9	push	1	s8s3z6s3s4s4s8s6z6s9s9s7s7	放銃					1	1	-12000	17	18	0	ryuiso
+2	9	gs9	base	1	s8s3z6s3s4s4s8s6z6s9s9s7s7	流局						1	1500	18	18		ryuiso
+2	9	gs11	push	3	s2s6s6s3s6s8s3s3s4s8s4s9s7	放銃					1	1	-2000	9	9	0	ryuiso
+2	9	gs11	base	3	s2s6s6s3s6s8s3s3s4s8s4s9s7	流局						1	1500	18	17		ryuiso
+2	10	gs9	push	1	s8s4s2z6s3z6s8s6s2s7s7s9s1	和了	1	0	ツモ	地和		0	32000	1	0	0	ryuiso
+2	10	gs9	base	1	s8s4s2z6s3z6s8s6s2s7s7s9s1	和了	1	0	ツモ	地和		0	32000	1	0		ryuiso
+2	10	gs11	push	3	s4s3s2s6s3s8s8s6s2s4s4s7s1	和了	0	0	ツモ	門前清自摸和+一盃口+清一色		0	16000	3	2	0	ryuiso
+2	10	gs11	base	3	s4s3s2s6s3s8s8s6s2s4s4s7s1	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色		0	17000	3	2		ryuiso
+2	11	gs9	push	3	s4s3s4s6s8s2s4s3s8s1s5s7s0	放銃					0	0	-3900	9	10	0	ryuiso
+2	11	gs9	base	3	s4s3s4s6s8s2s4s3s8s1s5s7s0	流局						1	1500	18	17		ryuiso
+2	11	gs11	push	2	s6s3s6s3s4s4s2s3s6z6s6s1s7	被ツモ						1	-3000	17	17	0	ryuiso
+2	11	gs11	base	2	s6s3s6s3s4s4s2s3s6z6s6s1s7	和了	0	0	ロン	清一色		1	8000	4	4		ryuiso
+2	12	gs9	push	2	s6s8s6s3s6z6s2s4s4s7s7s9s7	流局						0	-1000	18	18	0	ryuiso
+2	12	gs9	base	2	s6s8s6s3s6z6s2s4s4s7s7s9s7	和了	0	0	ツモ	清一色+赤ドラ		1	13000	11	10		ryuiso
+2	12	gs11	push	2	s6s6s4s3s6s4s8z6s3s8s8s7s9	被ツモ						1	-2000	16	16	1	ryuiso
+2	12	gs11	base	2	s6s6s4s3s6s4s8z6s3s8s8s7s9	放銃					0	0	-2900	7	7		ryuiso
+2	13	gs9	push	1	s6z6s3s4s4s8s2z6s8s9s1s5s7	無関係						1	0	6	7	0	ryuiso
+2	13	gs9	base	1	s6z6s3s4s4s8s2z6s8s9s1s5s7	和了	0	0	ロン	翻牌 發+混一色		0	3900	3	4		ryuiso
+2	13	gs11	push	1	s4s2s6s8s8s2s3s4s4z6s6s7s5	無関係						1	0	10	10	0	ryuiso
+2	13	gs11	base	1	s4s2s6s8s8s2s3s4s4z6s6s7s5	放銃					1	1	-6400	4	4		ryuiso
+2	14	gs9	push	1	s2s6z6s6s4s2s8s8s3s9s7s9s7	無関係						1	0	9	9	0	ryuiso
+2	14	gs9	base	1	s2s6z6s6s4s2s8s8s3s9s7s9s7	放銃					0	0	-8000	7	8		ryuiso
+2	14	gs11	push	2	s3z6s6s2s3s8s8s4s2s3s6s7s7	放銃					1	1	-5800	8	9	0	ryuiso
+2	14	gs11	base	2	s3z6s6s2s3s8s8s4s2s3s6s7s7	和了	0	0	ロン	断幺九+清一色+ドラ		0	16000	3	3		ryuiso
+2	15	gs9	push	3	s4z6s6z6s2s3s3z6s4s1s9s1s5	無関係						0	0	5	5	0	ryuiso
+2	15	gs9	base	3	s4z6s6z6s2s3s3z6s4s1s9s1s5	放銃					0	0	-2000	5	5		ryuiso
+2	15	gs11	push	3	s2s8s2s4s3z6z6z6s3s6s8s7s0	和了	0	0	ロン	翻牌 發+混一色+ドラ+赤ドラ		0	12000	1	0	0	ryuiso
+2	15	gs11	base	3	s2s8s2s4s3z6z6z6s3s6s8s7s0	和了	0	0	ロン	翻牌 發+混一色+ドラ+赤ドラ		0	12000	1	0		ryuiso
+2	16	gs9	push	2	s4s6s6s4s8s3s2s4s3s7s7s1s9	放銃					1	1	-18000	14	15	0	ryuiso
+2	16	gs9	base	2	s4s6s6s4s8s3s2s4s3s7s7s1s9	流局						0	3000	18	17		ryuiso
+2	16	gs11	push	1	s3s8s6s4s6s8s4s6s8z6s4s7s5	被ツモ						1	-1000	16	16	0	ryuiso
+2	16	gs11	base	1	s3s8s6s4s6s8s4s6s8z6s4s7s5	無関係						0	0	7	7		ryuiso
+2	17	gs9	push	3	s4s3s6z6s6s8s4s3s6s5s7s1s1	放銃					1	1	-2600	11	11	0	ryuiso
+2	17	gs9	base	3	s4s3s6z6s6s8s4s3s6s5s7s1s1	流局						1	1500	18	17		ryuiso
+2	17	gs11	push	2	s4s8s2s2z6s4s6s6z6s6s4s9s7	和了	0	0	ロン	混一色		0	6400	4	3	0	ryuiso
+2	17	gs11	base	2	s4s8s2s2z6s4s6s6z6s6s4s9s7	和了	0	0	ロン	立直+混一色		0	9000	4	3		ryuiso
+2	18	gs9	push	3	s3s8s6s6s4s3s6s8s2s1s9s7s9	放銃					1	1	-1600	7	8	0	ryuiso
+2	18	gs9	base	3	s3s8s6s6s4s3s6s8s2s1s9s7s9	放銃					1	1	-1600	5	5		ryuiso
+2	18	gs11	push	1	s8s6s4s3s2s8z6s6s6s2s6s1s1	無関係						1	0	12	12	0	ryuiso
+2	18	gs11	base	1	s8s6s4s3s2s8z6s6s6s2s6s1s1	和了	0	0	ロン	立直+一盃口+清一色+ドラ		0	17000	11	10		ryuiso
+2	19	gs9	push	3	z6s8s6z6s4s8s3s4s4s1s9s9s0	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		1	8700	13	14	0	ryuiso
+2	19	gs9	base	3	z6s8s6z6s4s8s3s4s4s1s9s9s0	放銃					1	1	-12000	9	10		ryuiso
+2	19	gs11	push	3	s2z6z6s6s4s8s6s4s3s2s2s5s7	和了	1	0	ツモ	地和		0	32000	1	0	0	ryuiso
+2	19	gs11	base	3	s2z6z6s6s4s8s6s4s3s2s2s5s7	和了	1	0	ツモ	地和		0	32000	1	0		ryuiso
+2	20	gs9	push	2	s2s2s6s8s8s8s6s3z6s5s9s9s7	放銃					1	1	-8000	14	14	0	ryuiso
+2	20	gs9	base	2	s2s2s6s8s8s8s6s3z6s5s9s9s7	被ツモ						0	-2000	6	8		ryuiso
+2	20	gs11	push	3	s2s8s3s2s6s2s4s8s6s6s8s0s1	和了	0	0	ツモ	門前清自摸和+断幺九+清一色+赤ドラ		0	16000	10	10	0	ryuiso
+2	20	gs11	base	3	s2s8s3s2s6s2s4s8s6s6s8s0s1	和了	0	0	ロン	ダブル立直+三暗刻+清一色+赤ドラ+裏ドラ		0	25000	7	6		ryuiso
+2	21	gs9	push	2	z6s3s6s6s4s3s3s2s3s7s1s7s5	無関係						0	0	12	13	0	ryuiso
+2	21	gs9	base	2	z6s3s6s6s4s3s3s2s3s7s1s7s5	和了	0	0	ツモ	立直+門前清自摸和		0	3000	7	6		ryuiso
+2	21	gs11	push	1	s4s8z6z6s4s2s2s3z6s6s3s5s5	放銃					0	0	-11600	10	12	0	ryuiso
+2	21	gs11	base	1	s4s8z6z6s4s2s2s3z6s6s3s5s5	被ツモ						1	-3200	10	9		ryuiso
+2	22	gs9	push	1	s8s2s6s3s6s3s4z6s4s1s7s7s5	放銃					1	1	-8000	7	7	0	ryuiso
+2	22	gs9	base	1	s8s2s6s3s6s3s4z6s4s1s7s7s5	放銃					1	1	-8000	9	9		ryuiso
+2	22	gs11	push	3	z6s6s8s8s6z6s3s4s8s3z6s1s9	無関係						0	0	5	5	0	ryuiso
+2	22	gs11	base	3	z6s6s8s8s6z6s3s4s8s3z6s1s9	和了	0	0	ロン	翻牌 發		1	2600	8	7		ryuiso
+2	23	gs9	push	3	s3s2s8s2z6s3s6s2s6s9s5s9s7	放銃					1	1	-5200	7	7	0	ryuiso
+2	23	gs9	base	3	s3s2s8s2z6s3s6s2s6s9s5s9s7	放銃					0	0	-5200	5	5		ryuiso
+2	23	gs11	push	3	s3s3s2s4s6s4s4s6s8s8s2s7s5	和了	0	0	ロン	平和+断幺九+一盃口+清一色		0	16000	1	0	0	ryuiso
+2	23	gs11	base	3	s3s3s2s4s6s4s4s6s8s8s2s7s5	和了	0	0	ロン	平和+断幺九+一盃口+清一色		0	16000	1	0		ryuiso
+2	24	gs9	push	1	s3s3z6s4s8s3s4s3z6s0s9s1s9	和了	0	0	ツモ	翻牌 發+混一色+赤ドラ		0	7900	8	8	0	ryuiso
+2	24	gs9	base	1	s3s3z6s4s8s3s4s3z6s0s9s1s9	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		1	8700	8	9		ryuiso
+2	24	gs11	push	3	z6s3s4s2z6s6s4z6s6s3s4s5s5	流局						0	-1500	18	17	0	ryuiso
+2	24	gs11	base	3	z6s3s4s2z6s6s4z6s6s3s4s5s5	流局						0	3000	18	17		ryuiso
+2	25	gs9	push	2	z6s4s2s8s6s4s6s2s8s9s9s9s5	放銃					1	1	-7700	10	11	0	ryuiso
+2	25	gs9	base	2	z6s4s2s8s6s4s6s2s8s9s9s9s5	放銃					0	0	-1000	9	10		ryuiso
+2	25	gs11	push	1	s6s3s6s4s8s2z6s2s4z6z6s0s9	無関係						0	0	12	12	0	ryuiso
+2	25	gs11	base	1	s6s3s6s4s8s2z6s2s4z6z6s0s9	和了	0	0	ロン	立直+翻牌 發+一盃口+混一色+赤ドラ+裏ドラ		0	17000	7	6		ryuiso
+2	26	gs9	push	1	z6s3s6s4s3s4s8s6s8s9s5s1s0	放銃					1	1	-7700	12	13	0	ryuiso
+2	26	gs9	base	1	z6s3s6s4s3s4s8s6s8s9s5s1s0	被ツモ						1	-6000	15	14		ryuiso
+2	26	gs11	push	1	s2s6s6z6s2z6s4s4s2s8s8s7s1	和了	1	1	ロン	緑一色		0	32000	6	6	0	ryuiso
+2	26	gs11	base	1	s2s6s6z6s2z6s4s4s2s8s8s7s1	和了	1	1	ロン	緑一色		0	32000	6	6		ryuiso
+2	27	gs9	push	1	z6s4s6s4z6s3s4s2s8s1s7s5s9	和了	0	0	ロン	翻牌 發+一気通貫+混一色		0	12000	1	1	0	ryuiso
+2	27	gs9	base	1	z6s4s6s4z6s3s4s2s8s1s7s5s9	和了	0	0	ロン	ダブル立直+一発+翻牌 發+一気通貫+混一色		0	17000	1	1		ryuiso
+2	27	gs11	push	1	s4s3z6s2s6s4s2s3s6s8s4s9s7	無関係						0	0	8	9	0	ryuiso
+2	27	gs11	base	1	s4s3z6s2s6s4s2s3s6s8s4s9s7	和了	0	0	ロン	立直+一盃口+清一色		0	17000	12	12		ryuiso
+2	28	gs9	push	1	s3s3s6z6s2z6s8s3s4s5s9s7s9	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		0	8000	5	4	0	ryuiso
+2	28	gs9	base	1	s3s3s6z6s2z6s8s3s4s5s9s7s9	和了	0	0	ロン	ダブル立直+混一色		0	9000	5	5		ryuiso
+2	28	gs11	push	2	s3s8z6s2s2s4s8s3z6s4s3s0s1	和了	0	0	ロン	一盃口+混一色		1	9000	10	9	0	ryuiso
+2	28	gs11	base	2	s3s8z6s2s2s4s8s3z6s4s3s0s1	和了	0	0	ツモ	ダブル立直+一発+門前清自摸和+混一色+赤ドラ		0	17000	2	1		ryuiso
+2	29	gs9	push	2	s4s6s8s2s3s8z6s6s2s1s9s5s9	和了	0	0	ロン	翻牌 發+混一色		0	3900	9	10	0	ryuiso
+2	29	gs9	base	2	s4s6s8s2s3s8z6s6s2s1s9s5s9	和了	0	0	ツモ	清一色		0	8000	6	6		ryuiso
+2	29	gs11	push	1	s2s4z6s6s8s4s8z6s3s6z6s9s7	流局						1	-1000	18	18	0	ryuiso
+2	29	gs11	base	1	s2s4z6s6s8s4s8z6s3s6z6s9s7	流局						0	3000	18	18		ryuiso
+2	30	gs9	push	3	s8s3s6s4s3s2z6s8z6s1s7s5s9	放銃					0	0	-2900	9	11	0	ryuiso
+2	30	gs9	base	3	s8s3s6s4s3s2z6s8z6s1s7s5s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+混一色		0	13000	11	10		ryuiso
+2	30	gs11	push	1	s4s3s6s2s6s4s8z6s2z6s4s5s9	被ツモ						1	-1000	13	13	0	ryuiso
+2	30	gs11	base	1	s4s3s6s2s6s4s8z6s2z6s4s5s9	被ツモ						1	-1000	13	12		ryuiso
+2	31	gs9	push	1	s2z6s4s2s3s6z6s8s3s7s1s5s1	和了	0	0	ロン	翻牌 發+赤ドラ		0	2000	6	6	0	ryuiso
+2	31	gs9	base	1	s2z6s4s2s3s6z6s8s3s7s1s5s1	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+混一色		0	13000	3	2		ryuiso
+2	31	gs11	push	3	s2s6s2s3s6s3s4s4z6s6s8s7s1	被ツモ						0	-400	6	6	0	ryuiso
+2	31	gs11	base	3	s2s6s2s3s6s3s4s4z6s6s8s7s1	流局						0	1500	18	18		ryuiso
+2	32	gs9	push	3	s3s2s2s6s4s8s3z6s4s7s9s9s5	放銃					0	0	-3900	17	18	0	ryuiso
+2	32	gs9	base	3	s3s2s2s6s4s8s3z6s4s7s9s9s5	和了	0	0	ツモ	ダブル立直+門前清自摸和+平和+清一色+ドラ		0	25000	7	6		ryuiso
+2	32	gs11	push	3	s4s8z6s6s2s3s6s8s4s2s3s7s9	和了	0	0	ロン	混一色+二盃口		0	12000	3	2	0	ryuiso
+2	32	gs11	base	3	s4s8z6s6s2s3s6s8s4s2s3s7s9	和了	0	0	ロン	ダブル立直+平和+二盃口+清一色		0	25000	6	5		ryuiso
+2	33	gs9	push	2	z6s3s2s4s4s2s4s6s2s1s5s7s7	被ツモ						1	-2000	8	7	0	ryuiso
+2	33	gs9	base	2	z6s3s2s4s4s2s4s6s2s1s5s7s7	被ツモ						1	-2000	8	7		ryuiso
+2	33	gs11	push	2	s2z6s6s8s2s4s8s2s3s3z6s0s7	和了	1	1	ロン	緑一色		0	32000	9	10	0	ryuiso
+2	33	gs11	base	2	s2z6s6s8s2s4s8s2s3s3z6s0s7	和了	0	0	ツモ	立直+門前清自摸和+翻牌 發+混一色+赤ドラ		0	13000	9	8		ryuiso
+2	34	gs9	push	3	s8z6s8s6s2s4s3s4s4s0s9s7s9	放銃					0	0	-1000	17	18	0	ryuiso
+2	34	gs9	base	3	s8z6s8s6s2s4s3s4s4s0s9s7s9	和了	0	0	ロン	清一色+赤ドラ		0	12000	13	13		ryuiso
+2	34	gs11	push	1	s2s2s6s3z6s3z6s2s6s4s6s9s1	和了	0	0	ロン	翻牌 發+混一色+ドラ		0	12000	6	6	0	ryuiso
+2	34	gs11	base	1	s2s2s6s3z6s3z6s2s6s4s6s9s1	放銃					0	0	-1000	14	14		ryuiso
+2	35	gs9	push	2	z6s6z6s4s4z6s4s2s3s1s9s9s5	放銃					0	0	-2900	7	8	0	ryuiso
+2	35	gs9	base	2	z6s6z6s4s4z6s4s2s3s1s9s9s5	和了	0	0	ツモ	ダブル立直+門前清自摸和+翻牌 發+混一色		0	13000	3	2		ryuiso
+2	35	gs11	push	3	s8s6s3s6z6s3s8z6s2z6s3s0s1	放銃					0	0	-2000	6	6	0	ryuiso
+2	35	gs11	base	3	s8s6s3s6z6s3s8z6s2z6s3s0s1	無関係						0	0	5	5		ryuiso
+2	36	gs9	push	1	s3s6s6s3s4z6s3s8s8s9s5s7s1	被ツモ						1	-2000	16	16	0	ryuiso
+2	36	gs9	base	1	s3s6s6s3s4z6s3s8s8s9s5s7s1	和了	0	0	ロン	清一色		1	9000	13	13		ryuiso
+2	36	gs11	push	2	s6s8z6s3s2s6s6s2s2s2s4s9s7	被ツモ						1	-1300	9	8	0	ryuiso
+2	36	gs11	base	2	s6s8z6s3s2s6s6s2s2s2s4s9s7	和了	0	0	ロン	立直+混一色+裏ドラ		0	13000	12	12		ryuiso
+2	37	gs9	push	2	s8z6s8z6s4s2z6s3s8s1s5s9s1	被ツモ						0	-500	12	12	1	ryuiso
+2	37	gs9	base	2	s8z6s8z6s4s2z6s3s8s1s5s9s1	和了	0	0	ロン	翻牌 發+混一色+ドラ		0	8000	2	2		ryuiso
+2	37	gs11	push	1	z6s4s2s4s6s2s4s8s3z6s8s9s5	放銃					1	1	-2600	8	8	0	ryuiso
+2	37	gs11	base	1	z6s4s2s4s6s2s4s8s3z6s8s9s5	放銃					1	1	-2600	8	8		ryuiso
+2	38	gs9	push	2	s8s4s2s3s6z6s8z6s3s1s7s9s5	和了	0	0	ツモ	翻牌 發+混一色		0	4000	5	4	0	ryuiso
+2	38	gs9	base	2	s8s4s2s3s6z6s8z6s3s1s7s9s5	和了	0	0	ロン	翻牌 發+混一色+ドラ		0	8000	5	5		ryuiso
+2	38	gs11	push	2	s2z6s4s3s4s6s3s4s2s8s3s1s1	無関係						0	0	8	8	0	ryuiso
+2	38	gs11	base	2	s2z6s4s3s4s6s3s4s2s8s3s1s1	無関係						0	0	8	8		ryuiso
+2	39	gs9	push	2	z6s3s6s3s8s6z6s3z6s9s5s1s0	無関係						0	0	13	13	0	ryuiso
+2	39	gs9	base	2	z6s3s6s3s8s6z6s3z6s9s5s1s0	和了	0	0	ツモ	立直+門前清自摸和+七対子+赤ドラ+裏ドラ		0	13000	6	5		ryuiso
+2	39	gs11	push	2	s2s6s8s2s4s3s3z6s8s8s4s5s7	無関係						1	0	7	7	0	ryuiso
+2	39	gs11	base	2	s2s6s8s2s4s3s3z6s8s8s4s5s7	和了	0	0	ツモ	ダブル立直+門前清自摸和+断幺九+清一色+裏ドラ		0	25000	15	14		ryuiso
+2	40	gs9	push	2	s8s3s3s4s3s3s2s2z6s1s1s1s7	放銃					1	1	-2000	17	18	0	ryuiso
+2	40	gs9	base	2	s8s3s3s4s3s3s2s2z6s1s1s1s7	和了	0	0	ツモ	立直+門前清自摸和+清一色		0	17000	5	4		ryuiso
+2	40	gs11	push	2	s3s6s2s6s4s4s8z6z6s3s4s5s7	被ツモ						0	-2000	13	14	0	ryuiso
+2	40	gs11	base	2	s3s6s2s6s4s4s8z6z6s3s4s5s7	和了	0	0	ツモ	ダブル立直+一発+門前清自摸和+一盃口+混一色		0	17000	2	1		ryuiso
+2	41	gs9	push	3	s3z6s2s4s4s8z6s8s3s0s5s5s7	無関係						1	0	8	7	0	ryuiso
+2	41	gs9	base	3	s3z6s2s4s4s8z6s8s3s0s5s5s7	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		0	7700	3	3		ryuiso
+2	41	gs11	push	2	s4s4z6z6s6s4z6s2s6s8s2s9s5	無関係						0	0	8	8	0	ryuiso
+2	41	gs11	base	2	s4s4z6z6s6s4z6s2s6s8s2s9s5	和了	0	0	ツモ	立直+門前清自摸和+翻牌 發+混一色		1	14000	16	15		ryuiso
+2	42	gs9	push	3	s3z6z6s4s4s2s8s8s3s7s9s1s0	流局						1	-1000	18	18	0	ryuiso
+2	42	gs9	base	3	s3z6z6s4s4s2s8s8s3s7s9s1s0	流局						1	1000	18	18		ryuiso
+2	42	gs11	push	3	z6s2s2s3s8z6z6s6s8s6z6s9s1	被ツモ						1	-500	12	11	0	ryuiso
+2	42	gs11	base	3	z6s2s2s3s8z6z6s6s8s6z6s9s1	無関係						1	0	10	10		ryuiso
+2	43	gs9	push	2	s6s2s4s6s8z6s4s2s4s1s5s9s5	無関係						0	0	6	6	0	ryuiso
+2	43	gs9	base	2	s6s2s4s6s8z6s4s2s4s1s5s9s5	和了	0	0	ツモ	立直+門前清自摸和+一盃口+清一色+裏ドラ		1	26000	15	14		ryuiso
+2	43	gs11	push	1	z6z6s2s4s8s8s2z6s3s6s3s7s1	和了	0	0	ロン	翻牌 發+混一色		0	8000	8	7	0	ryuiso
+2	43	gs11	base	1	z6z6s2s4s8s8s2z6s3s6s3s7s1	和了	0	0	ロン	ダブル立直+翻牌 發+混一色		0	13000	8	7		ryuiso
+2	44	gs9	push	1	s3s4s4s6s3z6s8z6s3s7s5s7s5	和了	0	0	ロン	翻牌 發+混一色		0	3900	2	3	0	ryuiso
+2	44	gs9	base	1	s3s4s4s6s3z6s8z6s3s7s5s7s5	和了	0	0	ロン	翻牌 發+混一色		0	3900	2	3		ryuiso
+2	44	gs11	push	2	s8s2s3s3s8s6s6s4s6s2s3s7s7	流局						1	-1000	18	18	0	ryuiso
+2	44	gs11	base	2	s8s2s3s3s8s6s6s4s6s2s3s7s7	流局						1	1000	18	17		ryuiso
+3	1	gs9	push	1	z6s4s3s2s3s4s4s2s8s5s7s7s9	流局						1	-1500	18	19	0	ryuiso
+3	1	gs9	base	1	z6s4s3s2s3s4s4s2s8s5s7s7s9	和了	0	0	ロン	立直+清一色		0	13000	8	8		ryuiso
+3	1	gs11	push	1	s4z6s3s2s4s8s3z6s8s2s8s7s9	和了	1	1	ロン	緑一色		0	32000	5	6	0	ryuiso
+3	1	gs11	base	1	s4z6s3s2s4s8s3z6s8s2s8s7s9	被ツモ						0	-3000	18	18		ryuiso
+3	2	gs9	push	3	s8s4s4s2s8z6s2s6s3s5s7s7s0	放銃					1	1	-4800	12	12	0	ryuiso
+3	2	gs9	base	3	s8s4s4s2s8z6s2s6s3s5s7s7s0	和了	0	0	ツモ	清一色+赤ドラ		0	12000	6	5		ryuiso
+3	2	gs11	push	1	z6s6s6z6s6s3s8s8s3s8s8s7s1	流局						1	-1500	18	18	0	ryuiso
+3	2	gs11	base	1	z6s6s6z6s6s3s8s8s3s8s8s7s1	和了	0	0	ロン	ダブル立直+翻牌 發+混一色		0	13000	5	5		ryuiso
+3	3	gs9	push	3	z6s4s6s4z6s3z6s6s4s9s5s1s5	和了	0	0	ツモ	翻牌 發+混一色		0	5200	5	5	0	ryuiso
+3	3	gs9	base	3	z6s4s6s4z6s3z6s6s4s9s5s1s5	放銃					0	0	-2900	10	9		ryuiso
+3	3	gs11	push	1	z6s4s8s6z6s8s4s3s2s6z6s5s1	和了	1	1	ツモ	緑一色		0	32000	5	5	0	ryuiso
+3	3	gs11	base	1	z6s4s8s6z6s8s4s3s2s6z6s5s1	和了	0	0	ロン	ダブル立直+翻牌 發+一盃口+混一色+ドラ+赤ドラ		0	17000	8	8		ryuiso
+3	4	gs9	push	2	s4s2s8s4s8s3s2s6s4s9s7s0s9	放銃					1	1	-12000	8	8	0	ryuiso
+3	4	gs9	base	2	s4s2s8s4s8s3s2s6s4s9s7s0s9	被ツモ						1	-3000	12	13		ryuiso
+3	4	gs11	push	3	s8s6s8s2z6s4z6s8s6s3z6s1s9	放銃					1	1	-3900	7	7	0	ryuiso
+3	4	gs11	base	3	s8s6s8s2z6s4z6s8s6s3z6s1s9	和了	0	0	ロン	立直+翻牌 發+混一色		1	9000	12	11		ryuiso
+3	5	gs9	push	2	s8s3s6s3s8z6s3s8s4s9s9s5s5	無関係						1	0	10	9	0	ryuiso
+3	5	gs9	base	2	s8s3s6s3s8z6s3s8s4s9s9s5s5	流局						1	1000	18	17		ryuiso
+3	5	gs11	push	1	z6s3s6s4s4s6s3s6s2s8z6s9s1	放銃					1	1	-2000	11	11	0	ryuiso
+3	5	gs11	base	1	z6s3s6s4s4s6s3s6s2s8z6s9s1	放銃					0	1	-11600	15	15		ryuiso
+3	6	gs9	push	3	s6s3s2s2s6s4z6s3s3s5s0s9s9	被ツモ						0	-4000	17	17	0	ryuiso
+3	6	gs9	base	3	s6s3s2s2s6s4z6s3s3s5s0s9s9	和了	0	0	ロン	清一色+赤ドラ		0	12000	7	6		ryuiso
+3	6	gs11	push	1	s4s6s4s6s8s2z6z6s8z6s3s1s1	被ツモ						1	-1300	9	9	0	ryuiso
+3	6	gs11	base	1	s4s6s4s6s8s2z6z6s8z6s3s1s1	被ツモ						1	-1300	9	9		ryuiso
+3	7	gs9	push	2	s6s3s3s6z6z6s4s8s3s1s9s1s5	和了	0	0	ロン	翻牌 發+混一色		0	3900	4	5	0	ryuiso
+3	7	gs9	base	2	s6s3s3s6z6z6s4s8s3s1s9s1s5	和了	0	0	ロン	立直+一発+翻牌 發+混一色		0	13000	3	3		ryuiso
+3	7	gs11	push	1	s6s4s3s2s6s3s8s3z6z6s4s5s5	和了	0	0	ツモ	翻牌 發+混一色+ドラ		0	12000	3	3	0	ryuiso
+3	7	gs11	base	1	s6s4s3s2s6s3s8s3z6z6s4s5s5	和了	0	0	ツモ	翻牌 發+混一色+ドラ		0	12000	3	3		ryuiso
+3	8	gs9	push	1	s6s3s8s2s3z6z6s8z6s1s7s1s1	和了	0	0	ロン	翻牌 發+混一色+ドラ		1	9000	15	15	0	ryuiso
+3	8	gs9	base	1	s6s3s8s2s3z6z6s8z6s1s7s1s1	流局						0	3000	18	18		ryuiso
+3	8	gs11	push	1	s3s8s4s4s8s3s6s3s8s2s4s5s1	和了	0	0	ロン	断幺九+三暗刻+清一色		0	16000	4	3	0	ryuiso
+3	8	gs11	base	1	s3s8s4s4s8s3s6s3s8s2s4s5s1	和了	0	0	ロン	ダブル立直+断幺九+清一色		1	18000	10	10		ryuiso
+3	9	gs9	push	3	s4z6s4s8s4s3s3z6s2s5s7s9s9	放銃					1	1	-8000	10	10	0	ryuiso
+3	9	gs9	base	3	s4z6s4s8s4s3s3z6s2s5s7s9s9	和了	0	0	ツモ	立直+門前清自摸和+一盃口+混一色		0	13000	6	5		ryuiso
+3	9	gs11	push	2	s3s8s6s8s6s2s2z6s4s6z6s0s9	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		0	8000	5	4	0	ryuiso
+3	9	gs11	base	2	s3s8s6s8s6s2s2z6s4s6z6s0s9	和了	0	0	ロン	立直+翻牌 發+混一色+赤ドラ+裏ドラ		0	17000	9	8		ryuiso
+3	10	gs9	push	1	s8s6s4s2s8s2s3z6s4s9s1s7s1	放銃					1	1	-2900	7	8	0	ryuiso
+3	10	gs9	base	1	s8s6s4s2s8s2s3z6s4s9s1s7s1	放銃					1	1	-12000	7	9		ryuiso
+3	10	gs11	push	3	s6s3s3z6s2s8s8s4s8s6s6s5s1	和了	0	0	ロン	混一色		0	6400	5	5	0	ryuiso
+3	10	gs11	base	3	s6s3s3z6s2s8s8s4s8s6s6s5s1	和了	0	0	ロン	ダブル立直+混一色		0	9000	7	6		ryuiso
+3	11	gs9	push	2	z6s2s8s6s6s6s3s4s2s7s7s9s5	流局						1	-1000	18	17	0	ryuiso
+3	11	gs9	base	2	z6s2s8s6s6s6s3s4s2s7s7s9s5	和了	0	0	ツモ	立直+門前清自摸和+平和+赤ドラ		0	6200	8	7		ryuiso
+3	11	gs11	push	1	s8s2s4s3s3s8s8s3s2s6z6s9s1	和了	0	0	ロン	混一色		0	2000	11	12	0	ryuiso
+3	11	gs11	base	1	s8s2s4s3s3s8s8s3s2s6z6s9s1	無関係						1	0	6	7		ryuiso
+3	12	gs9	push	2	s6s4z6s2s3s8z6s4s6s1s1s9s7	放銃					1	1	-6800	10	10	0	ryuiso
+3	12	gs9	base	2	s6s4z6s2s3s8z6s4s6s1s1s9s7	和了	0	0	ロン	立直+一盃口+混一色		0	9000	13	13		ryuiso
+3	12	gs11	push	1	s8s2s6s4s6s3s6s4s8z6s3s1s7	被ツモ						0	-1000	11	12	0	ryuiso
+3	12	gs11	base	1	s8s2s6s4s6s3s6s4s8z6s3s1s7	和了	0	0	ツモ	清一色+ドラ		1	13000	11	11		ryuiso
+3	13	gs9	push	1	s6s8z6s4s4s3s3s6z6s9s9s1s7	被ツモ						0	-300	16	18	0	ryuiso
+3	13	gs9	base	1	s6s8z6s4s4s3s3s6z6s9s9s1s7	被ツモ						0	-300	14	17		ryuiso
+3	13	gs11	push	1	s3s4s6s4s8s2z6s3s8s2s6s1s1	無関係						1	0	15	15	0	ryuiso
+3	13	gs11	base	1	s3s4s6s4s8s2z6s3s8s2s6s1s1	和了	0	0	ロン	ダブル立直+七対子+混一色		0	13000	8	7		ryuiso
+3	14	gs9	push	2	s3s6s6s2s8s3s6s4s8s0s5s9s7	無関係						0	0	9	9	0	ryuiso
+3	14	gs9	base	2	s3s6s6s2s8s3s6s4s8s0s5s9s7	無関係						0	0	8	8		ryuiso
+3	14	gs11	push	3	s4s4s2z6s4s6s8s6s2z6s3s1s5	流局						1	1500	18	18	0	ryuiso
+3	14	gs11	base	3	s4s4s2z6s4s6s8s6s2z6s3s1s5	流局						1	-1000	18	18		ryuiso
+3	15	gs9	push	2	s3z6s8s2s3s3s4s8s6s5s0s9s9	流局						1	-1500	18	18	0	ryuiso
+3	15	gs9	base	2	s3z6s8s2s3s3s4s8s6s5s0s9s9	和了	0	0	ロン	清一色+赤ドラ		1	14000	13	13		ryuiso
+3	15	gs11	push	3	s3s2z6s3z6s6s2s8s2s4z6s5s9	放銃					0	0	-1000	5	4	0	ryuiso
+3	15	gs11	base	3	s3s2z6s3z6s6s2s8s2s4z6s5s9	放銃					0	0	-1000	5	4		ryuiso
+3	16	gs9	push	2	s8s4z6s3s8s6s3s4s2s1s7s5s9	無関係						0	0	7	8	0	ryuiso
+3	16	gs9	base	2	s8s4z6s3s8s6s3s4s2s1s7s5s9	和了	0	0	ツモ	立直+門前清自摸和+一気通貫+混一色+赤ドラ		0	17000	10	9		ryuiso
+3	16	gs11	push	2	s2z6s4s6z6s4s6s4s2s4s2s5s7	被ツモ						1	-2000	12	12	0	ryuiso
+3	16	gs11	base	2	s2z6s4s6z6s4s6s4s2s4s2s5s7	和了	0	0	ツモ	ダブル立直+門前清自摸和+混一色		0	13000	6	5		ryuiso
+3	17	gs9	push	3	z6s4s3s8s2s2s8z6s3s5s7s1s1	和了	0	0	ツモ	翻牌 發+混一色		0	4000	3	2	0	ryuiso
+3	17	gs9	base	3	z6s4s3s8s2s2s8z6s3s5s7s1s1	被ツモ						0	-3900	16	15		ryuiso
+3	17	gs11	push	1	s4s2s3s4z6s3s6s6s4s8s3s1s5	無関係						1	0	11	12	0	ryuiso
+3	17	gs11	base	1	s4s2s3s4z6s3s6s6s4s8s3s1s5	無関係						1	0	11	12		ryuiso
+3	18	gs9	push	3	s3s4s2s6s4z6s8s2s2s9s9s1s7	無関係						0	0	8	7	0	ryuiso
+3	18	gs9	base	3	s3s4s2s6s4z6s8s2s2s9s9s1s7	被ツモ						0	-4000	15	15		ryuiso
+3	18	gs11	push	1	s4z6s3s4s6s6z6s2s3s8s6s7s5	和了	0	0	ロン	混一色		1	6200	5	5	0	ryuiso
+3	18	gs11	base	1	s4z6s3s4s6s6z6s2s3s8s6s7s5	和了	0	0	ロン	ダブル立直+混一色		1	10000	5	5		ryuiso
+3	19	gs9	push	1	s2s6s2z6s2s4s4s4s8s1s9s1s7	放銃					0	0	-3900	7	7	0	ryuiso
+3	19	gs9	base	1	s2s6s2z6s2s4s4s4s8s1s9s1s7	和了	0	0	ツモ	清一色		1	9000	5	5		ryuiso
+3	19	gs11	push	1	s2s8s3s2s6s6s3s8s8s6s3s1s7	和了	1	1	ロン	緑一色		0	32000	4	4	0	ryuiso
+3	19	gs11	base	1	s2s8s3s2s6s6s3s8s8s6s3s1s7	和了	0	0	ツモ	断幺九+清一色		0	12000	11	10		ryuiso
+3	20	gs9	push	3	s6s3s2s6s3s4s2s3z6s9s0s7s5	無関係						0	0	11	11	0	ryuiso
+3	20	gs9	base	3	s6s3s2s6s3s4s2s3z6s9s0s7s5	流局						0	3000	18	17		ryuiso
+3	20	gs11	push	1	s8s2z6z6s4s4s3s3s4z6s3s0s7	和了	0	0	ロン	翻牌 發+混一色		1	4900	16	16	0	ryuiso
+3	20	gs11	base	1	s8s2z6z6s4s4s3s3s4z6s3s0s7	和了	0	0	ロン	ダブル立直+翻牌 發+混一色+赤ドラ		1	14000	8	8		ryuiso
+3	21	gs9	push	3	s4s2s8s2s2s4s8z6s6s5s9s1s1	流局						1	-1000	18	18	0	ryuiso
+3	21	gs9	base	3	s4s2s8s2s2s4s8z6s6s5s9s1s1	流局						0	3000	18	17		ryuiso
+3	21	gs11	push	1	s3s3s6z6z6s2s2s6s8s8s8s9s5	和了	1	1	ロン	緑一色		1	33000	16	17	0	ryuiso
+3	21	gs11	base	1	s3s3s6z6z6s2s2s6s8s8s8s9s5	被ツモ						0	-1000	12	13		ryuiso
+3	22	gs9	push	3	s6s8s4s3z6z6s6s4s4s9s9s1s5	流局						1	-1000	17	18	0	ryuiso
+3	22	gs9	base	3	s6s8s4s3z6z6s6s4s4s9s9s1s5	和了	0	0	ロン	翻牌 發+混一色+ドラ		0	7700	9	9		ryuiso
+3	22	gs11	push	3	s4s4s8s3s6s3s6s2s8z6s2s7s9	和了	1	1	ツモ	緑一色		0	32000	9	9	0	ryuiso
+3	22	gs11	base	3	s4s4s8s3s6s3s6s2s8z6s2s7s9	流局						0	3000	18	17		ryuiso
+3	23	gs9	push	1	s8s8s2z6s3z6s2s4s4s0s1s5s1	無関係						0	0	7	8	0	ryuiso
+3	23	gs9	base	1	s8s8s2z6s3z6s2s4s4s0s1s5s1	流局						1	1500	18	18		ryuiso
+3	23	gs11	push	1	s3z6s3s8s4s8s6s4s4s6z6s1s7	無関係						0	0	4	4	0	ryuiso
+3	23	gs11	base	1	s3z6s3s8s4s8s6s4s4s6z6s1s7	被ツモ						1	-300	10	11		ryuiso
+3	24	gs9	push	1	s6s3s4s4s8s2z6s2s6s1s9s9s5	被ツモ						1	-1000	11	12	0	ryuiso
+3	24	gs9	base	1	s6s3s4s4s8s2z6s2s6s1s9s9s5	和了	0	0	ロン	清一色		0	8000	7	7		ryuiso
+3	24	gs11	push	1	s2z6z6s3s4s3s2s8s6z6s2s7s9	和了	0	0	ロン	翻牌 發+混一色		0	8000	6	6	0	ryuiso
+3	24	gs11	base	1	s2z6z6s3s4s3s2s8s6z6s2s7s9	和了	0	0	ロン	ダブル立直+翻牌 發+混一色+裏ドラ		1	14000	7	6		ryuiso
+3	25	gs9	push	2	s6s2s3s3s6z6s8s4s8s0s9s1s5	放銃					1	1	-5200	11	13	0	ryuiso
+3	25	gs9	base	2	s6s2s3s3s6z6s8s4s8s0s9s1s5	和了	0	0	ロン	翻牌 發+混一色+ドラ+赤ドラ		0	8000	5	5		ryuiso
+3	25	gs11	push	3	s3z6s8s6s2s3s4s2s8s6s6s7s1	放銃					1	1	-7700	10	12	0	ryuiso
+3	25	gs11	base	3	s3z6s8s6s2s3s4s2s8s6s6s7s1	流局						0	3000	18	17		ryuiso
+3	26	gs9	push	1	z6s3s4s2s8s3z6s4s8s7s7s9s1	放銃					1	1	-8000	14	15	0	ryuiso
+3	26	gs9	base	1	z6s3s4s2s8s3z6s4s8s7s7s9s1	無関係						1	0	8	8		ryuiso
+3	26	gs11	push	1	s2s3s6z6s4z6s2s8s6s3s4s5s5	放銃					1	1	-5200	9	9	0	ryuiso
+3	26	gs11	base	1	s2s3s6z6s4z6s2s8s6s3s4s5s5	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+混一色+ドラ		0	17000	8	7		ryuiso
+3	27	gs9	push	3	s3s2s6s3s8s8s4s4z6s1s7s1s9	被ツモ						0	-500	7	7	0	ryuiso
+3	27	gs9	base	3	s3s2s6s3s8s8s4s4z6s1s7s1s9	被ツモ						0	-500	7	7		ryuiso
+3	27	gs11	push	3	s8s8s6s2z6s6s3s3s2z6s6s7s7	放銃					0	1	-2000	13	14	0	ryuiso
+3	27	gs11	base	3	s8s8s6s2z6s6s3s3s2z6s6s7s7	被ツモ						1	-1000	16	16		ryuiso
+3	28	gs9	push	2	z6s2s3s6s3s8s8z6s2s0s5s5s1	和了	0	0	ロン	混一色		0	2000	3	3	0	ryuiso
+3	28	gs9	base	2	z6s2s3s6s3s8s8z6s2s0s5s5s1	和了	0	0	ツモ	ダブル立直+門前清自摸和+翻牌 發+混一色+赤ドラ+裏ドラ		1	26000	15	14		ryuiso
+3	28	gs11	push	1	s3s6s8s8s3s4s2s3s2s4s8s1s5	和了	0	0	ロン	断幺九+清一色		0	12000	4	5	0	ryuiso
+3	28	gs11	base	1	s3s6s8s8s3s4s2s3s2s4s8s1s5	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		0	17000	8	7		ryuiso
+3	29	gs9	push	3	s3s2s2s6s2s6s4s4s4s1s5s1s7	放銃					0	1	-18000	12	11	0	ryuiso
+3	29	gs9	base	3	s3s2s2s6s2s6s4s4s4s1s5s1s7	和了	0	0	ツモ	立直+門前清自摸和+平和+一盃口+清一色		0	17000	14	12		ryuiso
+3	29	gs11	push	1	s2s8z6s8z6z6s4s2s6z6s3s1s9	放銃					1	1	-12000	11	12	0	ryuiso
+3	29	gs11	base	1	s2s8z6s8z6z6s4s2s6z6s3s1s9	和了	0	0	ロン	翻牌 發+混一色		0	7700	7	7		ryuiso
+3	30	gs9	push	2	s8s4s3z6s4s4z6s2s8s1s9s5s1	被ツモ						1	-2000	13	14	0	ryuiso
+3	30	gs9	base	2	s8s4s3z6s4s4z6s2s8s1s9s5s1	放銃					1	1	-8000	13	14		ryuiso
+3	30	gs11	push	2	z6s4s8s3s6s3s3s8s2s6s2s7s5	無関係						1	0	15	16	1	ryuiso
+3	30	gs11	base	2	z6s4s8s3s6s3s3s8s2s6s2s7s5	和了	0	0	ロン	立直+断幺九+ドラ		0	9000	10	9		ryuiso
+3	31	gs9	push	2	s6s6s3s4s2s2s3s6s8s7s9s9s7	被ツモ						0	-300	17	18	0	ryuiso
+3	31	gs9	base	2	s6s6s3s4s2s2s3s6s8s7s9s9s7	和了	0	0	ロン	清一色		0	8000	6	6		ryuiso
+3	31	gs11	push	2	s3s4z6s4z6s2s6s8z6s8z6s5s9	放銃					1	1	-1300	4	5	0	ryuiso
+3	31	gs11	base	2	s3s4z6s4z6s2s6s8z6s8z6s5s9	和了	0	0	ツモ	立直+一発+門前清自摸和+翻牌 發		0	9000	3	2		ryuiso
+3	32	gs9	push	3	s2z6s6s2s3s6z6s8z6s7s9s1s1	和了	0	0	ロン	翻牌 發+一盃口+混一色		0	8000	4	3	0	ryuiso
+3	32	gs9	base	3	s2z6s6s2s3s6z6s8z6s7s9s1s1	和了	0	0	ロン	ダブル立直+翻牌 發+一盃口+混一色		1	13000	5	4		ryuiso
+3	32	gs11	push	3	s8z6s4s4s3s4z6s6s4s6s3s0s9	放銃					0	1	-3900	13	13	0	ryuiso
+3	32	gs11	base	3	s8z6s4s4s3s4z6s6s4s6s3s0s9	流局						1	1500	18	17		ryuiso
+3	33	gs9	push	2	s8s8s2s3s6s4s4z6z6s7s9s1s5	放銃					1	1	-3900	6	6	0	ryuiso
+3	33	gs9	base	2	s8s8s2s3s6s4s4z6z6s7s9s1s5	流局						1	1500	18	18		ryuiso
+3	33	gs11	push	3	s3s4s3s8s4s2z6s8s8s6s6s1s5	放銃					0	0	-3900	8	9	0	ryuiso
+3	33	gs11	base	3	s3s4s3s8s4s2z6s8s8s6s6s1s5	流局						0	3000	18	17		ryuiso
+3	34	gs9	push	3	s2s4s6s4s8s6s2s2z6s7s1s9s9	和了	0	0	ロン	一盃口+混一色		0	8000	7	6	0	ryuiso
+3	34	gs9	base	3	s2s4s6s4s8s6s2s2z6s7s1s9s9	和了	0	0	ロン	立直+一盃口+清一色		0	17000	14	14		ryuiso
+3	34	gs11	push	2	s6z6s3s2s2s6z6z6s6s3s4s1s9	和了	1	1	ロン	緑一色		0	32000	9	10	0	ryuiso
+3	34	gs11	base	2	s6z6s3s2s2s6z6z6s6s3s4s1s9	和了	0	0	ロン	ダブル立直+翻牌 發+混一色		0	13000	2	2		ryuiso
+3	35	gs9	push	3	s2s6s4s3z6z6s2s6s3s1s1s0s7	和了	1	1	ツモ	緑一色		1	33000	13	13	0	ryuiso
+3	35	gs9	base	3	s2s6s4s3z6z6s2s6s3s1s1s0s7	和了	0	0	ツモ	ダブル立直+門前清自摸和+混一色+赤ドラ		0	13000	7	6		ryuiso
+3	35	gs11	push	2	s4s3s8s3s2s4s6s2s8s8s2s7s1	和了	1	0	ツモ	地和		0	32000	1	0	0	ryuiso
+3	35	gs11	base	2	s4s3s8s3s2s4s6s2s8s8s2s7s1	和了	1	0	ツモ	地和		0	32000	1	0		ryuiso
+3	36	gs9	push	2	s8z6s6s3s3s2s2s8s8s9s5s1s7	和了	0	0	ロン	混一色		0	5200	3	3	0	ryuiso
+3	36	gs9	base	2	s8z6s6s3s3s2s2s8s8s9s5s1s7	和了	0	0	ロン	立直+一発+清一色+裏ドラ		0	17000	3	2		ryuiso
+3	36	gs11	push	3	s2s6s3s8s3s2s2s3s4s4s6s7s5	和了	1	1	ロン	緑一色		1	33000	13	12	0	ryuiso
+3	36	gs11	base	3	s2s6s3s8s3s2s2s3s4s4s6s7s5	放銃					1	1	-4800	7	7		ryuiso
+3	37	gs9	push	1	s4z6s4s2s2z6z6s6z6s9s9s0s1	被ツモ						1	-700	17	17	0	ryuiso
+3	37	gs9	base	1	s4z6s4s2s2z6z6s6z6s9s9s0s1	無関係						1	0	17	17		ryuiso
+3	37	gs11	push	3	s6s2s8s3s3s8s2s6s3s3s2s7s5	無関係						1	0	7	6	0	ryuiso
+3	37	gs11	base	3	s6s2s8s3s3s8s2s6s3s3s2s7s5	無関係						1	0	7	6		ryuiso
+3	38	gs9	push	3	s4z6s2s8s6s4s4s8s3s5s9s7s5	流局						1	-1500	18	18	0	ryuiso
+3	38	gs9	base	3	s4z6s2s8s6s4s4s8s3s5s9s7s5	和了	0	0	ロン	ダブル立直+清一色		0	17000	9	8		ryuiso
+3	38	gs11	push	3	s8s2s4s3s2s8z6z6s3s4z6s1s5	和了	0	0	ロン	翻牌 發+混一色		0	8000	8	8	0	ryuiso
+3	38	gs11	base	3	s8s2s4s3s2s8z6z6s3s4z6s1s5	流局						0	3000	18	17		ryuiso
+3	39	gs9	push	2	z6s2s3s6z6s4s8s6z6s7s7s0s5	放銃					1	1	-7700	12	12	0	ryuiso
+3	39	gs9	base	2	z6s2s3s6z6s4s8s6z6s7s7s0s5	和了	0	0	ロン	ダブル立直+混一色+赤ドラ		1	14000	8	7		ryuiso
+3	39	gs11	push	2	s6s2s3s2s8s2z6z6s4z6s6s1s9	無関係						1	0	12	12	0	ryuiso
+3	39	gs11	base	2	s6s2s3s2s8s2z6z6s4z6s6s1s9	無関係						0	0	7	6		ryuiso
+3	40	gs9	push	3	z6s3s4s8s2s3s4s2s6s9s7s7s7	和了	0	0	ロン	一盃口+混一色		0	8000	4	3	0	ryuiso
+3	40	gs9	base	3	z6s3s4s8s2s3s4s2s6s9s7s7s7	和了	0	0	ツモ	ダブル立直+門前清自摸和+平和+一気通貫+清一色+裏ドラ		0	33000	6	5		ryuiso
+3	40	gs11	push	1	s8s6s3z6z6s2s4s4s4s3s4s7s0	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		0	8000	3	3	0	ryuiso
+3	40	gs11	base	1	s8s6s3z6z6s2s4s4s4s3s4s7s0	和了	0	0	ロン	ダブル立直+翻牌 發+混一色+赤ドラ		0	13000	3	3		ryuiso
+3	41	gs9	push	1	s4s6s3s3z6s2s8z6z6s5s9s7s1	和了	0	0	ロン	翻牌 發+混一色+ドラ		1	9000	7	7	0	ryuiso
+3	41	gs9	base	1	s4s6s3s3z6s2s8z6z6s5s9s7s1	和了	0	0	ロン	ダブル立直+翻牌 發+混一色+ドラ		1	15000	9	9		ryuiso
+3	41	gs11	push	2	z6z6s6s2z6s6s2s2s8s8s8s9s7	無関係						0	0	11	11	0	ryuiso
+3	41	gs11	base	2	z6z6s6s2z6s6s2s2s8s8s8s9s7	和了	0	0	ロン	ダブル立直+翻牌 發+三暗刻+混一色		0	17000	7	6		ryuiso
+3	42	gs9	push	1	z6s6s6s2s8s4z6s4s6s7s9s1s7	無関係						1	0	13	13	0	ryuiso
+3	42	gs9	base	1	z6s6s6s2s8s4z6s4s6s7s9s1s7	和了	0	0	ロン	混一色+ドラ+赤ドラ		0	8000	11	12		ryuiso
+3	42	gs11	push	3	s2s3s2s4s3z6s6z6s3s3s2s9s9	被ツモ						1	-2000	8	8	0	ryuiso
+3	42	gs11	base	3	s2s3s2s4s3z6s6z6s3s3s2s9s9	和了	0	0	ロン	立直+翻牌 發+混一色		0	9000	4	4		ryuiso

@@ -1,0 +1,710 @@
+# 雲で回した 字一色 の相手あり測り（20261203-083336 UTC・push/base の腕・同じ山）。
+本	周	枠	腕	席	配牌	結果	役満	形和了	和了型	役名	放銃先リーチ	受リーチ	点棒	巡目	打数	見切り	件
+0	1	zp4	push	2	z2z2z4z4z3z3z7z7p1p8s2p3m6	放銃					1	1	-8000	7	7	0	tsuiso
+0	1	zp4	base	2	z2z2z4z4z3z3z7z7p1p8s2p3m6	被ツモ						1	-2000	17	17		tsuiso
+0	1	zk2p2	push	1	z3z3z3z7z7z7z2z2z5z5m3p9s9	和了	0	0	ロン	自風 南+翻牌 中+混全帯幺九+三暗刻+混一色		0	16000	5	5	0	tsuiso
+0	1	zk2p2	base	1	z3z3z3z7z7z7z2z2z5z5m3p9s9	和了	0	0	ロン	立直+自風 南+翻牌 中+混全帯幺九+三暗刻+混一色+裏ドラ		0	33000	8	7		tsuiso
+0	2	zp4	push	1	z1z1z5z5z6z6z3z3m4m6p4s9s8	被ツモ						0	-500	12	13	0	tsuiso
+0	2	zp4	base	1	z1z1z5z5z6z6z3z3m4m6p4s9s8	被ツモ						0	-500	12	13		tsuiso
+0	2	zk2p2	push	1	z3z3z3z5z5z5z2z2z1z1p5m2m5	和了	0	0	ツモ	門前清自摸和+場風 東+翻牌 白+三暗刻+混一色		0	16000	9	9	0	tsuiso
+0	2	zk2p2	base	1	z3z3z3z5z5z5z2z2z1z1p5m2m5	和了	0	0	ロン	場風 東+翻牌 白+混一色		1	9000	13	13		tsuiso
+0	3	zp4	push	1	z6z6z5z5z3z3z2z2p4p5p1s1m1	和了	0	0	ロン	自風 南+翻牌 白+混一色		0	8000	5	6	0	tsuiso
+0	3	zp4	base	1	z6z6z5z5z3z3z2z2p4p5p1s1m1	和了	0	0	ロン	自風 南+翻牌 白+混一色		0	8000	5	6		tsuiso
+0	3	zk2p2	push	3	z1z1z1z5z5z5z7z7z3z3p6p0m3	和了	0	0	ロン	場風 東+翻牌 白+翻牌 中+混一色+ドラ		0	16000	3	4	0	tsuiso
+0	3	zk2p2	base	3	z1z1z1z5z5z5z7z7z3z3p6p0m3	和了	0	0	ロン	場風 東+翻牌 白+翻牌 中+混一色+ドラ+赤ドラ		0	16000	7	8		tsuiso
+0	4	zp4	push	1	z5z5z4z4z1z1z2z2m4s2m6p6m1	無関係						0	0	7	10	0	tsuiso
+0	4	zp4	base	1	z5z5z4z4z1z1z2z2m4s2m6p6m1	和了	0	0	ロン	自風 南+翻牌 白+対々和+混一色+赤ドラ		1	13000	15	17		tsuiso
+0	4	zk2p2	push	3	z4z4z4z1z1z1z2z2z7z7p3m0m1	無関係						1	0	1	0	0	tsuiso
+0	4	zk2p2	base	3	z4z4z4z1z1z1z2z2z7z7p3m0m1	無関係						1	0	1	0		tsuiso
+0	5	zp4	push	2	z4z4z1z1z5z5z7z7p1s2p3s6p3	放銃					1	1	-7700	9	10	0	tsuiso
+0	5	zp4	base	2	z4z4z1z1z5z5z7z7p1s2p3s6p3	被ツモ						0	-2000	7	8		tsuiso
+0	5	zk2p2	push	2	z2z2z2z5z5z5z7z7z6z6p4m1s7	放銃					1	1	-7700	14	14	0	tsuiso
+0	5	zk2p2	base	2	z2z2z2z5z5z5z7z7z6z6p4m1s7	放銃					1	1	-8000	14	14		tsuiso
+0	6	zp4	push	2	z4z4z1z1z2z2z7z7m3s5s7p2s4	無関係						0	0	9	10	0	tsuiso
+0	6	zp4	base	2	z4z4z1z1z2z2z7z7m3s5s7p2s4	和了	0	0	ツモ	場風 東+翻牌 中+混一色		1	9000	5	5		tsuiso
+0	6	zk2p2	push	2	z5z5z5z7z7z7z1z1z6z6p8p8m8	被ツモ						1	-2000	9	8	0	tsuiso
+0	6	zk2p2	base	2	z5z5z5z7z7z7z1z1z6z6p8p8m8	和了	1	0	ロン	大三元		0	32000	6	6		tsuiso
+0	7	zp4	push	2	z6z6z3z3z5z5z4z4s0p9m1s1m7	無関係						1	0	12	13	0	tsuiso
+0	7	zp4	base	2	z6z6z3z3z5z5z4z4s0p9m1s1m7	和了	0	0	ツモ	翻牌 白+翻牌 發+混一色		1	10000	10	10		tsuiso
+0	7	zk2p2	push	2	z3z3z3z6z6z6z7z7z1z1m2p1m5	放銃					1	1	-5800	10	10	0	tsuiso
+0	7	zk2p2	base	2	z3z3z3z6z6z6z7z7z1z1m2p1m5	放銃					1	1	-5800	10	10		tsuiso
+0	8	zp4	push	1	z3z3z4z4z6z6z7z7s9s3m4p9s8	放銃					0	0	-3900	11	13	0	tsuiso
+0	8	zp4	base	1	z3z3z4z4z6z6z7z7s9s3m4p9s8	和了	0	0	ロン	翻牌 發+混全帯幺九+混一色+ドラ		0	8000	5	6		tsuiso
+0	8	zk2p2	push	1	z2z2z2z4z4z4z3z3z6z6p6m5p3	和了	1	1	ロン	字一色		0	32000	5	6	0	tsuiso
+0	8	zk2p2	base	1	z2z2z2z4z4z4z3z3z6z6p6m5p3	和了	0	0	ロン	自風 南+翻牌 發+対々和+混老頭+混一色		0	16000	7	8		tsuiso
+0	9	zp4	push	3	z5z5z4z4z2z2z1z1s8m4m6s4s2	流局						1	1000	18	18	0	tsuiso
+0	9	zp4	base	3	z5z5z4z4z2z2z1z1s8m4m6s4s2	和了	0	0	ロン	場風 東+翻牌 白+混一色		1	9000	11	11		tsuiso
+0	9	zk2p2	push	3	z5z5z5z7z7z7z6z6z4z4s2p9m8	和了	1	0	ツモ	大三元		0	32000	2	2	0	tsuiso
+0	9	zk2p2	base	3	z5z5z5z7z7z7z6z6z4z4s2p9m8	和了	1	0	ロン	大三元		0	32000	6	7		tsuiso
+0	10	zp4	push	2	z7z7z5z5z1z1z6z6p7s6m3p7s2	被ツモ						1	-1000	13	14	0	tsuiso
+0	10	zp4	base	2	z7z7z5z5z1z1z6z6p7s6m3p7s2	被ツモ						1	-2000	9	10		tsuiso
+0	10	zk2p2	push	1	z6z6z6z5z5z5z1z1z7z7p4p2m2	和了	0	0	ロン	場風 東+翻牌 白+翻牌 發+混全帯幺九+小三元+混一色		0	16000	3	3	0	tsuiso
+0	10	zk2p2	base	1	z6z6z6z5z5z5z1z1z7z7p4p2m2	和了	1	0	ツモ	大三元		0	32000	12	13		tsuiso
+0	11	zp4	push	3	z5z5z1z1z4z4z7z7p6s4m4p7s6	和了	0	0	ツモ	場風 東+自風 北+翻牌 中+混一色		0	8000	7	6	0	tsuiso
+0	11	zp4	base	3	z5z5z1z1z4z4z7z7p6s4m4p7s6	和了	0	0	ツモ	場風 東+自風 北+翻牌 中+混一色		1	9000	7	6		tsuiso
+0	11	zk2p2	push	2	z7z7z7z3z3z3z5z5z6z6s5s4p4	和了	0	0	ロン	自風 西+翻牌 發+翻牌 中+小三元+混一色		0	16000	2	1	0	tsuiso
+0	11	zk2p2	base	2	z7z7z7z3z3z3z5z5z6z6s5s4p4	和了	0	0	ロン	ダブル立直+一発+自風 西+翻牌 發+翻牌 中+小三元+混一色		0	25000	2	1		tsuiso
+0	12	zp4	push	1	z1z1z5z5z6z6z2z2p8s4s9p1p2	無関係						1	0	12	13	0	tsuiso
+0	12	zp4	base	1	z1z1z5z5z6z6z2z2p8s4s9p1p2	和了	0	0	ツモ	場風 東+自風 南+翻牌 發+混一色+ドラ		1	13000	8	8		tsuiso
+0	12	zk2p2	push	3	z5z5z5z6z6z6z3z3z1z1p8s8m2	放銃					1	1	-7700	7	7	0	tsuiso
+0	12	zk2p2	base	3	z5z5z5z6z6z6z3z3z1z1p8s8m2	和了	0	0	ロン	場風 東+翻牌 白+翻牌 發+混全帯幺九+混一色+ドラ		0	24000	5	5		tsuiso
+0	13	zp4	push	2	z2z2z1z1z6z6z7z7m4s3p4m8m4	和了	0	0	ロン	場風 東+翻牌 發+翻牌 中+対々和+混一色		0	12000	6	6	0	tsuiso
+0	13	zp4	base	2	z2z2z1z1z6z6z7z7m4s3p4m8m4	和了	0	0	ロン	場風 東+翻牌 發+翻牌 中+対々和+混一色		0	12000	6	6		tsuiso
+0	13	zk2p2	push	3	z6z6z6z5z5z5z1z1z4z4s1s3s5	無関係						0	0	9	10	0	tsuiso
+0	13	zk2p2	base	3	z6z6z6z5z5z5z1z1z4z4s1s3s5	和了	0	0	ツモ	自風 北+翻牌 白+翻牌 發+混全帯幺九+混一色		0	12000	4	3		tsuiso
+0	14	zp4	push	3	z5z5z3z3z2z2z4z4s7s2p7s9p5	無関係						0	0	14	15	0	tsuiso
+0	14	zp4	base	3	z5z5z3z3z2z2z4z4s7s2p7s9p5	和了	0	0	ツモ	自風 北+翻牌 白+混一色		1	10000	11	11		tsuiso
+0	14	zk2p2	push	1	z2z2z2z1z1z1z5z5z6z6p5m5p8	和了	0	0	ツモ	場風 東+自風 南+翻牌 發+混一色		0	8000	2	2	0	tsuiso
+0	14	zk2p2	base	1	z2z2z2z1z1z1z5z5z6z6p5m5p8	和了	0	0	ツモ	場風 東+自風 南+翻牌 發+混一色		0	8000	2	2		tsuiso
+0	15	zp4	push	2	z5z5z4z4z3z3z7z7p4m7s3s1s2	放銃					1	1	-7700	7	8	0	tsuiso
+0	15	zp4	base	2	z5z5z4z4z3z3z7z7p4m7s3s1s2	無関係						1	0	12	12		tsuiso
+0	15	zk2p2	push	1	z5z5z5z4z4z4z3z3z1z1p7m4s5	和了	1	1	ロン	字一色		1	33000	3	3	0	tsuiso
+0	15	zk2p2	base	1	z5z5z5z4z4z4z3z3z1z1p7m4s5	放銃					1	1	-12000	3	4		tsuiso
+0	16	zp4	push	2	z7z7z4z4z1z1z6z6s2m9s6s9m0	放銃					1	1	-5800	10	11	0	tsuiso
+0	16	zp4	base	2	z7z7z4z4z1z1z6z6s2m9s6s9m0	被ツモ						0	-300	8	7		tsuiso
+0	16	zk2p2	push	3	z1z1z1z5z5z5z7z7z3z3p6s2s8	被ツモ						1	-2000	9	10	0	tsuiso
+0	16	zk2p2	base	3	z1z1z1z5z5z5z7z7z3z3p6s2s8	和了	0	0	ロン	場風 東+翻牌 白+翻牌 中+混一色		0	8000	5	5		tsuiso
+0	17	zp4	push	2	z2z2z3z3z5z5z4z4p7m4s9s8p1	無関係						1	0	14	14	0	tsuiso
+0	17	zp4	base	2	z2z2z3z3z5z5z4z4p7m4s9s8p1	放銃					0	1	-1000	10	12		tsuiso
+0	17	zk2p2	push	3	z4z4z4z1z1z1z6z6z5z5p9p9s4	和了	1	1	ツモ	字一色		1	34000	8	7	0	tsuiso
+0	17	zk2p2	base	3	z4z4z4z1z1z1z6z6z5z5p9p9s4	流局						1	1500	18	17		tsuiso
+0	18	zp4	push	3	z4z4z2z2z6z6z3z3m3p1s6m8p6	放銃					1	1	-8000	5	6	0	tsuiso
+0	18	zp4	base	3	z4z4z2z2z6z6z3z3m3p1s6m8p6	被ツモ						1	-2000	5	4		tsuiso
+0	18	zk2p2	push	2	z4z4z4z3z3z3z5z5z7z7m2p7m7	和了	0	0	ツモ	自風 西+翻牌 白+翻牌 中+対々和+混一色+ドラ		1	17000	14	14	0	tsuiso
+0	18	zk2p2	base	2	z4z4z4z3z3z3z5z5z7z7m2p7m7	流局						0	1000	18	19		tsuiso
+0	19	zp4	push	3	z3z3z5z5z7z7z4z4m9p9m6s2m8	被ツモ						1	-2000	13	12	0	tsuiso
+0	19	zp4	base	3	z3z3z5z5z7z7z4z4m9p9m6s2m8	被ツモ						1	-2000	13	12		tsuiso
+0	19	zk2p2	push	2	z1z1z1z5z5z5z7z7z6z6s2m5p4	和了	1	1	ツモ	大三元+字一色		0	64000	5	5	0	tsuiso
+0	19	zk2p2	base	2	z1z1z1z5z5z5z7z7z6z6s2m5p4	和了	0	0	ロン	場風 東+翻牌 白+翻牌 發+小三元+混一色		0	12000	3	3		tsuiso
+0	20	zp4	push	2	z4z4z1z1z3z3z6z6s3m8p9p7m5	放銃					0	0	-5200	8	10	0	tsuiso
+0	20	zp4	base	2	z4z4z1z1z3z3z6z6s3m8p9p7m5	流局						1	0	13	15		tsuiso
+0	20	zk2p2	push	1	z1z1z1z4z4z4z5z5z3z3s0p7p1	和了	0	0	ロン	場風 東+混一色+赤ドラ		0	8000	5	6	0	tsuiso
+0	20	zk2p2	base	1	z1z1z1z4z4z4z5z5z3z3s0p7p1	和了	0	0	ロン	場風 東+翻牌 白+対々和+混一色		1	13000	6	7		tsuiso
+0	21	zp4	push	1	z3z3z1z1z5z5z6z6s4s4s3m3m3	和了	0	0	ツモ	場風 東+翻牌 白+混一色+赤ドラ		1	9000	4	4	0	tsuiso
+0	21	zp4	base	1	z3z3z1z1z5z5z6z6s4s4s3m3m3	放銃					1	1	-12000	7	7		tsuiso
+0	21	zk2p2	push	3	z1z1z1z7z7z7z3z3z4z4s4s2s1	和了	1	1	ツモ	小四喜+字一色		1	65000	5	4	0	tsuiso
+0	21	zk2p2	base	3	z1z1z1z7z7z7z3z3z4z4s4s2s1	和了	0	0	ツモ	自風 北+翻牌 中+混一色		1	9000	7	7		tsuiso
+0	22	zp4	push	3	z3z3z4z4z6z6z5z5m6m9p5s5p3	無関係						1	0	16	17	0	tsuiso
+0	22	zp4	base	3	z3z3z4z4z6z6z5z5m6m9p5s5p3	和了	0	0	ロン	自風 北+翻牌 白+混一色+ドラ		1	9000	10	11		tsuiso
+0	22	zk2p2	push	1	z2z2z2z1z1z1z4z4z3z3m6m6s6	和了	1	0	ロン	大四喜		0	64000	2	2	0	tsuiso
+0	22	zk2p2	base	1	z2z2z2z1z1z1z4z4z3z3m6m6s6	和了	1	0	ロン	大四喜		0	64000	2	2		tsuiso
+0	23	zp4	push	1	z2z2z7z7z4z4z6z6m6m8m9s3m9	被ツモ						0	-300	7	9	0	tsuiso
+0	23	zp4	base	1	z2z2z7z7z4z4z6z6m6m8m9s3m9	無関係						0	0	6	8		tsuiso
+0	23	zk2p2	push	1	z7z7z7z3z3z3z1z1z6z6s5m6p2	無関係						0	0	10	12	0	tsuiso
+0	23	zk2p2	base	1	z7z7z7z3z3z3z1z1z6z6s5m6p2	和了	0	0	ロン	場風 東+翻牌 中+混一色		0	8000	6	6		tsuiso
+0	24	zp4	push	1	z1z1z5z5z3z3z2z2p1m6m5s4p1	無関係						0	0	11	12	0	tsuiso
+0	24	zp4	base	1	z1z1z5z5z3z3z2z2p1m6m5s4p1	無関係						1	0	11	13		tsuiso
+0	24	zk2p2	push	2	z1z1z1z6z6z6z7z7z2z2m3s9m9	被ツモ						1	-8000	10	10	0	tsuiso
+0	24	zk2p2	base	2	z1z1z1z6z6z6z7z7z2z2m3s9m9	和了	0	0	ツモ	場風 東+翻牌 發+翻牌 中+混一色		1	9000	7	7		tsuiso
+0	25	zp4	push	1	z3z3z2z2z7z7z4z4m1s4p7p2m9	和了	0	0	ロン	自風 南+翻牌 中+混全帯幺九+混一色		0	8000	6	6	0	tsuiso
+0	25	zp4	base	1	z3z3z2z2z7z7z4z4m1s4p7p2m9	放銃					0	0	-8000	8	11		tsuiso
+0	25	zk2p2	push	1	z4z4z4z2z2z2z1z1z5z5s5p8m8	和了	0	0	ロン	場風 東+自風 南+混全帯幺九+混一色		0	12000	3	3	0	tsuiso
+0	25	zk2p2	base	1	z4z4z4z2z2z2z1z1z5z5s5p8m8	流局						0	3000	18	17		tsuiso
+0	26	zp4	push	1	z2z2z7z7z3z3z4z4m8s4p8s4s5	放銃					0	0	-2000	10	12	0	tsuiso
+0	26	zp4	base	1	z2z2z7z7z3z3z4z4m8s4p8s4s5	無関係						0	0	5	6		tsuiso
+0	26	zk2p2	push	3	z6z6z6z1z1z1z4z4z5z5p4s3p6	和了	1	1	ロン	字一色		0	32000	15	14	0	tsuiso
+0	26	zk2p2	base	3	z6z6z6z1z1z1z4z4z5z5p4s3p6	和了	0	0	ツモ	立直+門前清自摸和+場風 東+自風 北+翻牌 發+三暗刻+混一色+赤ドラ		0	25000	16	15		tsuiso
+0	27	zp4	push	1	z6z6z3z3z5z5z7z7m5m8s9s7p6	和了	0	0	ツモ	翻牌 白+翻牌 發+混全帯幺九+小三元+混一色		0	12000	3	3	0	tsuiso
+0	27	zp4	base	1	z6z6z3z3z5z5z7z7m5m8s9s7p6	和了	0	0	ツモ	翻牌 白+翻牌 發+混全帯幺九+小三元+混一色		0	12000	3	3		tsuiso
+0	27	zk2p2	push	3	z7z7z7z6z6z6z5z5z1z1s5s6s9	被ツモ						0	-400	6	6	0	tsuiso
+0	27	zk2p2	base	3	z7z7z7z6z6z6z5z5z1z1s5s6s9	和了	1	0	ロン	大三元		1	34000	13	12		tsuiso
+0	28	zp4	push	3	z4z4z1z1z2z2z6z6m5p7m1s2s2	和了	0	0	ロン	場風 東+自風 北+翻牌 發+対々和+混一色		1	13000	12	13	0	tsuiso
+0	28	zp4	base	3	z4z4z1z1z2z2z6z6m5p7m1s2s2	和了	0	0	ロン	場風 東+自風 北+翻牌 發+対々和+混一色		1	13000	12	13		tsuiso
+0	28	zk2p2	push	1	z2z2z2z5z5z5z6z6z4z4m5m4s4	和了	0	0	ツモ	門前清自摸和+自風 南+翻牌 白+翻牌 發+三暗刻+混一色		0	16000	6	6	0	tsuiso
+0	28	zk2p2	base	1	z2z2z2z5z5z5z6z6z4z4m5m4s4	和了	0	0	ロン	立直+自風 南+翻牌 白+翻牌 發+混一色		0	13000	6	6		tsuiso
+0	29	zp4	push	1	z1z1z2z2z7z7z5z5m7m7m6p9p3	和了	0	0	ロン	場風 東+自風 南+翻牌 白+翻牌 中+対々和+混一色		0	16000	6	6	0	tsuiso
+0	29	zp4	base	1	z1z1z2z2z7z7z5z5m7m7m6p9p3	和了	0	0	ロン	自風 南+翻牌 白+翻牌 中+混一色		0	8000	5	6		tsuiso
+0	29	zk2p2	push	3	z2z2z2z3z3z3z5z5z1z1p9s9p6	和了	1	1	ロン	小四喜+字一色		0	64000	6	6	0	tsuiso
+0	29	zk2p2	base	3	z2z2z2z3z3z3z5z5z1z1p9s9p6	和了	1	1	ロン	小四喜+字一色		0	64000	6	6		tsuiso
+0	30	zp4	push	3	z6z6z2z2z4z4z5z5s6m1p1p6p9	放銃					0	0	-1500	10	12	0	tsuiso
+0	30	zp4	base	3	z6z6z2z2z4z4z5z5s6m1p1p6p9	放銃					0	0	-2900	8	10		tsuiso
+0	30	zk2p2	push	1	z5z5z5z1z1z1z2z2z4z4s8s3p4	和了	0	0	ツモ	場風 東+自風 南+翻牌 白+混一色		0	8000	2	2	0	tsuiso
+0	30	zk2p2	base	1	z5z5z5z1z1z1z2z2z4z4s8s3p4	和了	0	0	ツモ	場風 東+自風 南+翻牌 白+混一色		0	8000	2	2		tsuiso
+0	31	zp4	push	1	z6z6z5z5z7z7z4z4m4s9p1s4s2	放銃					1	1	-2600	13	13	0	tsuiso
+0	31	zp4	base	1	z6z6z5z5z7z7z4z4m4s9p1s4s2	無関係						1	0	7	7		tsuiso
+0	31	zk2p2	push	1	z1z1z1z2z2z2z3z3z7z7p8p9s6	放銃					1	1	-3900	10	11	0	tsuiso
+0	31	zk2p2	base	1	z1z1z1z2z2z2z3z3z7z7p8p9s6	被ツモ						1	-1000	7	7		tsuiso
+0	32	zp4	push	1	z2z2z4z4z5z5z6z6m3p5m6p8s5	無関係						0	0	9	10	0	tsuiso
+0	32	zp4	base	1	z2z2z4z4z5z5z6z6m3p5m6p8s5	和了	0	0	ツモ	自風 南+翻牌 白+混一色		1	9000	12	12		tsuiso
+0	32	zk2p2	push	1	z7z7z7z1z1z1z6z6z3z3m2m8s5	被ツモ						1	-3000	8	8	0	tsuiso
+0	32	zk2p2	base	1	z7z7z7z1z1z1z6z6z3z3m2m8s5	放銃					1	1	-8000	8	9		tsuiso
+0	33	zp4	push	2	z2z2z1z1z5z5z7z7m1m7s5s3p5	和了	0	0	ツモ	場風 東+翻牌 中+混一色		0	8000	7	8	0	tsuiso
+0	33	zp4	base	2	z2z2z1z1z5z5z7z7m1m7s5s3p5	和了	0	0	ツモ	場風 東+翻牌 中+混一色		0	8000	7	8		tsuiso
+0	33	zk2p2	push	2	z1z1z1z2z2z2z7z7z3z3s0s2s1	被ツモ						1	-3000	8	8	0	tsuiso
+0	33	zk2p2	base	2	z1z1z1z2z2z2z7z7z3z3s0s2s1	被ツモ						1	-3000	8	8		tsuiso
+0	34	zp4	push	3	z5z5z6z6z2z2z7z7s2s4p6s1m1	被ツモ						1	-2000	13	13	0	tsuiso
+0	34	zp4	base	3	z5z5z6z6z2z2z7z7s2s4p6s1m1	流局						1	1000	18	18		tsuiso
+0	34	zk2p2	push	2	z7z7z7z5z5z5z3z3z1z1s7m1m8	放銃					0	0	-3900	10	11	0	tsuiso
+0	34	zk2p2	base	2	z7z7z7z5z5z5z3z3z1z1s7m1m8	和了	0	0	ロン	場風 東+翻牌 白+翻牌 中+混全帯幺九+混一色		0	12000	6	7		tsuiso
+0	35	zp4	push	1	z6z6z5z5z4z4z3z3p1m9p9p6m6	流局						1	-1000	18	20	0	tsuiso
+0	35	zp4	base	1	z6z6z5z5z4z4z3z3p1m9p9p6m6	和了	0	0	ロン	翻牌 白+混全帯幺九+混一色		0	8000	7	8		tsuiso
+0	35	zk2p2	push	1	z5z5z5z2z2z2z7z7z3z3m1s5p3	放銃					0	1	-7700	15	17	0	tsuiso
+0	35	zk2p2	base	1	z5z5z5z2z2z2z7z7z3z3m1s5p3	放銃					0	0	-2600	7	8		tsuiso
+0	36	zp4	push	1	z6z6z4z4z1z1z5z5p3m5s0m6p4	被ツモ						1	-6000	11	12	0	tsuiso
+0	36	zp4	base	1	z6z6z4z4z1z1z5z5p3m5s0m6p4	放銃					0	1	-1000	9	11		tsuiso
+0	36	zk2p2	push	2	z2z2z2z3z3z3z7z7z5z5p8s2s2	放銃					1	1	-5800	7	7	0	tsuiso
+0	36	zk2p2	base	2	z2z2z2z3z3z3z7z7z5z5p8s2s2	放銃					1	1	-11600	4	4		tsuiso
+0	37	zp4	push	1	z4z4z3z3z2z2z5z5p1m1m3p5m2	和了	0	0	ロン	自風 南+混全帯幺九+混一色		0	8000	4	4	0	tsuiso
+0	37	zp4	base	1	z4z4z3z3z2z2z5z5p1m1m3p5m2	和了	0	0	ロン	自風 南+混全帯幺九+混一色		0	8000	4	4		tsuiso
+0	37	zk2p2	push	3	z3z3z3z4z4z4z2z2z7z7m3p6m3	和了	0	0	ロン	自風 北+翻牌 中+対々和+混一色		0	12000	3	2	0	tsuiso
+0	37	zk2p2	base	3	z3z3z3z4z4z4z2z2z7z7m3p6m3	和了	0	0	ロン	自風 北+翻牌 中+対々和+混一色		0	12000	3	2		tsuiso
+0	38	zp4	push	1	z5z5z3z3z4z4z1z1m6p9p6s1p5	和了	0	0	ロン	場風 東+混一色		0	5200	4	6	0	tsuiso
+0	38	zp4	base	1	z5z5z3z3z4z4z1z1m6p9p6s1p5	和了	0	0	ロン	場風 東+混一色		1	5200	5	7		tsuiso
+0	38	zk2p2	push	3	z5z5z5z7z7z7z4z4z6z6s9s8s8	無関係						0	0	7	7	0	tsuiso
+0	38	zk2p2	base	3	z5z5z5z7z7z7z4z4z6z6s9s8s8	無関係						0	0	7	7		tsuiso
+0	39	zp4	push	3	z6z6z4z4z5z5z3z3p5m5p1s8s2	無関係						1	0	11	13	0	tsuiso
+0	39	zp4	base	3	z6z6z4z4z5z5z3z3p5m5p1s8s2	被ツモ						0	-700	8	10		tsuiso
+0	39	zk2p2	push	3	z5z5z5z7z7z7z3z3z6z6s2s0s2	和了	1	0	ロン	大三元		0	32000	3	2	0	tsuiso
+0	39	zk2p2	base	3	z5z5z5z7z7z7z3z3z6z6s2s0s2	和了	1	0	ロン	大三元		0	33000	3	2		tsuiso
+0	40	zp4	push	3	z3z3z6z6z2z2z7z7m2p2p6m8p9	和了	1	1	ロン	字一色		1	33000	9	10	0	tsuiso
+0	40	zp4	base	3	z3z3z6z6z2z2z7z7m2p2p6m8p9	被ツモ						1	-2600	3	3		tsuiso
+0	40	zk2p2	push	3	z1z1z1z5z5z5z6z6z7z7p5m8s7	和了	0	0	ツモ	門前清自摸和+場風 東+翻牌 白+翻牌 發+混全帯幺九+三暗刻+小三元+混一色		0	32000	5	4	0	tsuiso
+0	40	zk2p2	base	3	z1z1z1z5z5z5z6z6z7z7p5m8s7	和了	0	0	ツモ	立直+門前清自摸和+場風 東+翻牌 白+翻牌 發+混全帯幺九+三暗刻+小三元+混一色		0	33000	5	4		tsuiso
+0	41	zp4	push	3	z2z2z4z4z7z7z3z3m6m4s3m9s4	和了	0	0	ロン	翻牌 中+混一色		0	5200	3	4	0	tsuiso
+0	41	zp4	base	3	z2z2z4z4z7z7z3z3m6m4s3m9s4	和了	0	0	ロン	翻牌 中+混一色		0	5200	3	4		tsuiso
+0	41	zk2p2	push	2	z6z6z6z5z5z5z1z1z2z2p5s9m4	和了	0	0	ロン	場風 東+翻牌 白+翻牌 發+混一色		1	9000	13	12	0	tsuiso
+0	41	zk2p2	base	2	z6z6z6z5z5z5z1z1z2z2p5s9m4	流局						1	-1000	18	19		tsuiso
+0	42	zp4	push	3	z2z2z3z3z1z1z5z5m9p4s1p7p6	放銃					1	1	-5200	11	12	0	tsuiso
+0	42	zp4	base	3	z2z2z3z3z1z1z5z5m9p4s1p7p6	和了	0	0	ロン	場風 東+混一色+赤ドラ		1	9000	6	7		tsuiso
+0	42	zk2p2	push	2	z2z2z2z1z1z1z6z6z3z3m1m5m3	放銃					1	1	-3900	9	10	0	tsuiso
+0	42	zk2p2	base	2	z2z2z2z1z1z1z6z6z3z3m1m5m3	和了	0	0	ロン	場風 東+自風 西+翻牌 發+対々和+混一色+ドラ		1	17000	9	9		tsuiso
+0	43	zp4	push	2	z7z7z2z2z3z3z5z5m3p1s1s1m0	放銃					1	1	-18000	10	11	0	tsuiso
+0	43	zp4	base	2	z7z7z2z2z3z3z5z5m3p1s1s1m0	無関係						0	0	11	14		tsuiso
+0	43	zk2p2	push	3	z1z1z1z7z7z7z4z4z3z3p4p8p5	被ツモ						1	-2000	13	13	0	tsuiso
+0	43	zk2p2	base	3	z1z1z1z7z7z7z4z4z3z3p4p8p5	和了	0	0	ツモ	嶺上開花+場風 東+翻牌 中+混一色		0	8000	3	2		tsuiso
+0	44	zp4	push	1	z4z4z5z5z2z2z7z7s8m9p0s8s2	被ツモ						1	-2000	12	14	0	tsuiso
+0	44	zp4	base	1	z4z4z5z5z2z2z7z7s8m9p0s8s2	和了	0	0	ロン	翻牌 白+翻牌 中+対々和+混一色		0	12000	6	7		tsuiso
+0	44	zk2p2	push	3	z5z5z5z3z3z3z6z6z2z2s2p5p5	被ツモ						0	-2000	11	11	0	tsuiso
+0	44	zk2p2	base	3	z5z5z5z3z3z3z6z6z2z2s2p5p5	和了	0	0	ロン	立直+一発+翻牌 白+対々和+三暗刻+混一色		0	17000	3	2		tsuiso
+0	45	zp4	push	2	z5z5z1z1z2z2z6z6s2m5s4p9s1	無関係						0	0	6	7	0	tsuiso
+0	45	zp4	base	2	z5z5z1z1z2z2z6z6s2m5s4p9s1	放銃					0	0	-3900	5	6		tsuiso
+0	45	zk2p2	push	3	z7z7z7z6z6z6z2z2z4z4m6s8m5	放銃					0	0	-1000	7	7	0	tsuiso
+0	45	zk2p2	base	3	z7z7z7z6z6z6z2z2z4z4m6s8m5	放銃					1	1	-8000	15	15		tsuiso
+1	1	zp4	push	3	z6z6z1z1z7z7z5z5p2m6p9s5s4	無関係						1	0	14	14	0	tsuiso
+1	1	zp4	base	3	z6z6z1z1z7z7z5z5p2m6p9s5s4	和了	0	0	ロン	場風 東+翻牌 白+翻牌 發+小三元+混一色+ドラ		0	16000	8	9		tsuiso
+1	1	zk2p2	push	2	z6z6z6z2z2z2z1z1z3z3p8s8m3	和了	0	0	ロン	場風 東+自風 西+翻牌 發+対々和+混一色		0	12000	3	3	0	tsuiso
+1	1	zk2p2	base	2	z6z6z6z2z2z2z1z1z3z3p8s8m3	和了	0	0	ロン	場風 東+自風 西+翻牌 發+対々和+混一色+ドラ		0	16000	7	7		tsuiso
+1	2	zp4	push	3	z7z7z1z1z6z6z4z4m4s1s2m6p7	被ツモ						1	-4000	12	13	0	tsuiso
+1	2	zp4	base	3	z7z7z1z1z6z6z4z4m4s1s2m6p7	無関係						1	0	12	13		tsuiso
+1	2	zk2p2	push	3	z7z7z7z2z2z2z4z4z5z5s9p6s9	放銃					0	1	-2400	6	6	0	tsuiso
+1	2	zk2p2	base	3	z7z7z7z2z2z2z4z4z5z5s9p6s9	和了	0	0	ツモ	立直+門前清自摸和+七対子+ドラ		0	13000	9	8		tsuiso
+1	3	zp4	push	3	z4z4z3z3z6z6z7z7s9s3m8s6s1	無関係						0	0	6	6	0	tsuiso
+1	3	zp4	base	3	z4z4z3z3z6z6z7z7s9s3m8s6s1	和了	0	0	ロン	翻牌 發+翻牌 中+混一色		0	8000	6	6		tsuiso
+1	3	zk2p2	push	3	z2z2z2z6z6z6z3z3z4z4m5s5p5	被ツモ						1	-4000	11	11	0	tsuiso
+1	3	zk2p2	base	3	z2z2z2z6z6z6z3z3z4z4m5s5p5	和了	0	0	ロン	自風 北+翻牌 發+対々和+混一色		0	12000	3	3		tsuiso
+1	4	zp4	push	1	z5z5z6z6z2z2z3z3s1s3m3s3s7	和了	0	0	ロン	自風 南+翻牌 白+翻牌 發+対々和+混老頭+混一色		0	16000	2	4	0	tsuiso
+1	4	zp4	base	1	z5z5z6z6z2z2z3z3s1s3m3s3s7	和了	0	0	ロン	自風 南+翻牌 白+翻牌 發+対々和+混一色		0	12000	2	3		tsuiso
+1	4	zk2p2	push	3	z5z5z5z7z7z7z3z3z1z1s3m2m1	被ツモ						1	-2000	6	6	0	tsuiso
+1	4	zk2p2	base	3	z5z5z5z7z7z7z3z3z1z1s3m2m1	無関係						1	0	8	7		tsuiso
+1	5	zp4	push	3	z7z7z5z5z2z2z4z4s2m0m9m2m6	無関係						0	0	8	9	0	tsuiso
+1	5	zp4	base	3	z7z7z5z5z2z2z4z4s2m0m9m2m6	和了	0	0	ツモ	翻牌 白+翻牌 中+混一色+赤ドラ		1	9000	9	9		tsuiso
+1	5	zk2p2	push	2	z2z2z2z7z7z7z6z6z5z5m2s4m1	和了	1	0	ロン	大三元		0	32000	2	2	0	tsuiso
+1	5	zk2p2	base	2	z2z2z2z7z7z7z6z6z5z5m2s4m1	被ツモ						1	-8000	12	12		tsuiso
+1	6	zp4	push	3	z7z7z1z1z5z5z4z4p3p9p6p8s5	和了	1	1	ロン	字一色		0	32000	9	11	0	tsuiso
+1	6	zp4	base	3	z7z7z1z1z5z5z4z4p3p9p6p8s5	和了	0	0	ロン	場風 東+自風 北+翻牌 白+翻牌 中+対々和+混一色+ドラ		0	16000	12	14		tsuiso
+1	6	zk2p2	push	2	z4z4z4z3z3z3z6z6z2z2m3s0p5	放銃					1	1	-2000	16	17	0	tsuiso
+1	6	zk2p2	base	2	z4z4z4z3z3z3z6z6z2z2m3s0p5	流局						1	1500	18	18		tsuiso
+1	7	zp4	push	3	z1z1z7z7z2z2z4z4p7p4m3p9m3	和了	0	0	ロン	場風 東+自風 北+翻牌 中+対々和+混老頭+混一色		0	16000	3	4	0	tsuiso
+1	7	zp4	base	3	z1z1z7z7z2z2z4z4p7p4m3p9m3	和了	0	0	ロン	場風 東+自風 北+翻牌 中+対々和+混一色		0	12000	2	3		tsuiso
+1	7	zk2p2	push	1	z7z7z7z5z5z5z3z3z4z4s9s9m9	和了	0	0	ロン	翻牌 白+翻牌 中+対々和+混老頭+混一色		1	17000	4	4	0	tsuiso
+1	7	zk2p2	base	1	z7z7z7z5z5z5z3z3z4z4s9s9m9	和了	0	0	ロン	翻牌 白+翻牌 中+対々和+混老頭+混一色		1	17000	4	4		tsuiso
+1	8	zp4	push	1	z1z1z3z3z4z4z6z6s1m2s2p2p6	流局						0	1000	18	20	1	tsuiso
+1	8	zp4	base	1	z1z1z3z3z4z4z6z6s1m2s2p2p6	無関係						0	0	12	13		tsuiso
+1	8	zk2p2	push	3	z7z7z7z4z4z4z5z5z3z3m4s2s4	放銃					0	0	-1000	8	10	0	tsuiso
+1	8	zk2p2	base	3	z7z7z7z4z4z4z5z5z3z3m4s2s4	和了	0	0	ロン	自風 北+翻牌 中+対々和+混一色		1	13000	8	9		tsuiso
+1	9	zp4	push	1	z6z6z2z2z4z4z5z5p7m3p4s1s4	無関係						1	0	8	9	0	tsuiso
+1	9	zp4	base	1	z6z6z2z2z4z4z5z5p7m3p4s1s4	和了	0	0	ツモ	自風 南+翻牌 發+混一色+ドラ		1	13000	8	8		tsuiso
+1	9	zk2p2	push	2	z4z4z4z3z3z3z6z6z7z7s7p9s1	無関係						1	0	11	12	0	tsuiso
+1	9	zk2p2	base	2	z4z4z4z3z3z3z6z6z7z7s7p9s1	無関係						0	0	6	6		tsuiso
+1	10	zp4	push	2	z1z1z6z6z5z5z3z3m8p2p0s0p1	放銃					1	1	-1300	5	6	0	tsuiso
+1	10	zp4	base	2	z1z1z6z6z5z5z3z3m8p2p0s0p1	無関係						1	0	8	9		tsuiso
+1	10	zk2p2	push	2	z3z3z3z7z7z7z5z5z1z1m5s8p8	流局						1	1000	18	18	1	tsuiso
+1	10	zk2p2	base	2	z3z3z3z7z7z7z5z5z1z1m5s8p8	和了	0	0	ロン	立直+一発+場風 東+自風 西+翻牌 中+混全帯幺九+混一色		0	17000	7	6		tsuiso
+1	11	zp4	push	1	z3z3z6z6z7z7z1z1m1s3s9m6s8	放銃					0	0	-8000	10	14	0	tsuiso
+1	11	zp4	base	1	z3z3z6z6z7z7z1z1m1s3s9m6s8	無関係						0	0	9	10		tsuiso
+1	11	zk2p2	push	3	z3z3z3z6z6z6z2z2z5z5m3s0p1	和了	0	0	ロン	翻牌 白+翻牌 發+混一色+ドラ+赤ドラ		0	12000	10	11	0	tsuiso
+1	11	zk2p2	base	3	z3z3z3z6z6z6z2z2z5z5m3s0p1	放銃					0	0	-8000	7	8		tsuiso
+1	12	zp4	push	1	z1z1z4z4z3z3z2z2p9s7m1m3p9	被ツモ						0	-1300	12	14	0	tsuiso
+1	12	zp4	base	1	z1z1z4z4z3z3z2z2p9s7m1m3p9	和了	1	0	ロン	小四喜		0	32000	8	10		tsuiso
+1	12	zk2p2	push	3	z3z3z3z2z2z2z4z4z1z1m4p4m4	和了	1	0	ツモ	小四喜		0	32000	3	3	0	tsuiso
+1	12	zk2p2	base	3	z3z3z3z2z2z2z4z4z1z1m4p4m4	和了	1	0	ツモ	小四喜		0	32000	3	3		tsuiso
+1	13	zp4	push	3	z2z2z7z7z4z4z1z1s2m6p4s9s0	被ツモ						1	-2000	3	4	0	tsuiso
+1	13	zp4	base	3	z2z2z7z7z4z4z1z1s2m6p4s9s0	流局						1	-1000	18	17		tsuiso
+1	13	zk2p2	push	2	z3z3z3z1z1z1z5z5z2z2m4m2p5	放銃					0	0	-1000	6	8	0	tsuiso
+1	13	zk2p2	base	2	z3z3z3z1z1z1z5z5z2z2m4m2p5	和了	0	0	ロン	場風 東+自風 西+翻牌 白+対々和+混一色		0	12000	3	4		tsuiso
+1	14	zp4	push	1	z5z5z6z6z1z1z3z3s8p5m7p4s6	被ツモ						0	-3000	10	12	0	tsuiso
+1	14	zp4	base	1	z5z5z6z6z1z1z3z3s8p5m7p4s6	和了	0	0	ツモ	場風 東+翻牌 白+翻牌 發+混一色		0	8000	6	7		tsuiso
+1	14	zk2p2	push	1	z6z6z6z3z3z3z4z4z5z5s9m5m9	放銃					0	0	-1500	9	9	0	tsuiso
+1	14	zk2p2	base	1	z6z6z6z3z3z3z4z4z5z5s9m5m9	放銃					0	0	-3900	11	12		tsuiso
+1	15	zp4	push	3	z5z5z2z2z6z6z4z4p8s2s6p6m8	被ツモ						1	-3000	16	17	0	tsuiso
+1	15	zp4	base	3	z5z5z2z2z6z6z4z4p8s2s6p6m8	和了	0	0	ロン	自風 北+翻牌 白+翻牌 發+混一色		0	8000	4	6		tsuiso
+1	15	zk2p2	push	3	z7z7z7z2z2z2z1z1z4z4p8m2p9	無関係						1	0	4	5	0	tsuiso
+1	15	zk2p2	base	3	z7z7z7z2z2z2z1z1z4z4p8m2p9	無関係						1	0	4	5		tsuiso
+1	16	zp4	push	1	z6z6z3z3z2z2z1z1m4p9p8s3p9	放銃					0	1	-7700	12	14	0	tsuiso
+1	16	zp4	base	1	z6z6z3z3z2z2z1z1m4p9p8s3p9	和了	0	0	ツモ	場風 東+自風 南+翻牌 發+対々和+混老頭+混一色		0	16000	11	12		tsuiso
+1	16	zk2p2	push	3	z5z5z5z1z1z1z7z7z6z6m7m1m1	被ツモ						1	-3000	9	9	0	tsuiso
+1	16	zk2p2	base	3	z5z5z5z1z1z1z7z7z6z6m7m1m1	放銃					1	1	-7700	5	5		tsuiso
+1	17	zp4	push	1	z3z3z1z1z5z5z7z7p8m1p8s6m7	放銃					1	1	-12000	5	7	0	tsuiso
+1	17	zp4	base	1	z3z3z1z1z5z5z7z7p8m1p8s6m7	和了	0	0	ロン	翻牌 白+翻牌 中+対々和+混一色		0	12000	6	7		tsuiso
+1	17	zk2p2	push	1	z1z1z1z2z2z2z6z6z5z5m0m1p9	放銃					1	1	-2600	7	8	0	tsuiso
+1	17	zk2p2	base	1	z1z1z1z2z2z2z6z6z5z5m0m1p9	放銃					1	1	-2600	7	8		tsuiso
+1	18	zp4	push	1	z3z3z1z1z2z2z5z5p1s6s1m7s6	和了	1	1	ロン	字一色		1	33000	18	18	0	tsuiso
+1	18	zp4	base	1	z3z3z1z1z2z2z5z5p1s6s1m7s6	流局						1	1500	18	18		tsuiso
+1	18	zk2p2	push	1	z4z4z4z2z2z2z5z5z7z7p6s8p6	和了	0	0	ロン	自風 南+翻牌 白+翻牌 中+対々和+混一色		0	12000	2	1	0	tsuiso
+1	18	zk2p2	base	1	z4z4z4z2z2z2z5z5z7z7p6s8p6	和了	0	0	ロン	自風 南+翻牌 白+翻牌 中+対々和+混一色		0	12000	2	1		tsuiso
+1	19	zp4	push	2	z5z5z6z6z7z7z2z2m6s8s7s0m0	和了	0	0	ツモ	翻牌 白+翻牌 發+混全帯幺九+小三元+混一色		0	12000	9	9	0	tsuiso
+1	19	zp4	base	2	z5z5z6z6z7z7z2z2m6s8s7s0m0	和了	0	0	ロン	翻牌 白+翻牌 發+小三元+混一色+赤ドラ		0	12000	6	7		tsuiso
+1	19	zk2p2	push	2	z1z1z1z5z5z5z6z6z2z2p4p1s5	無関係						1	0	11	11	0	tsuiso
+1	19	zk2p2	base	2	z1z1z1z5z5z5z6z6z2z2p4p1s5	和了	0	0	ツモ	場風 東+翻牌 白+翻牌 發+対々和+三暗刻+混一色+赤ドラ		0	16000	8	7		tsuiso
+1	20	zp4	push	3	z7z7z1z1z2z2z5z5s9s8p2m8p1	流局						1	-1500	18	18	0	tsuiso
+1	20	zp4	base	3	z7z7z1z1z2z2z5z5s9s8p2m8p1	被ツモ						1	-3000	13	13		tsuiso
+1	20	zk2p2	push	1	z5z5z5z4z4z4z1z1z3z3s9p3p8	無関係						1	0	9	9	0	tsuiso
+1	20	zk2p2	base	1	z5z5z5z4z4z4z1z1z3z3s9p3p8	無関係						1	0	9	9		tsuiso
+1	21	zp4	push	3	z5z5z1z1z6z6z7z7p2m1m8s3m3	無関係						1	0	14	16	0	tsuiso
+1	21	zp4	base	3	z5z5z1z1z6z6z7z7p2m1m8s3m3	和了	1	0	ロン	大三元		0	32000	10	13		tsuiso
+1	21	zk2p2	push	2	z1z1z1z6z6z6z5z5z3z3m5s6m3	和了	0	0	ロン	場風 東+自風 西+翻牌 發+混一色+ドラ		0	16000	3	3	0	tsuiso
+1	21	zk2p2	base	2	z1z1z1z6z6z6z5z5z3z3m5s6m3	和了	0	0	ロン	立直+場風 東+自風 西+翻牌 發+混一色+ドラ		0	17000	5	5		tsuiso
+1	22	zp4	push	2	z7z7z2z2z1z1z3z3s2p4m1s1s8	無関係						0	0	8	10	0	tsuiso
+1	22	zp4	base	2	z7z7z2z2z1z1z3z3s2p4m1s1s8	和了	0	0	ツモ	場風 東+翻牌 中+混一色+ドラ		1	13000	14	14		tsuiso
+1	22	zk2p2	push	2	z4z4z4z7z7z7z5z5z2z2s5m6p6	無関係						1	0	10	10	0	tsuiso
+1	22	zk2p2	base	2	z4z4z4z7z7z7z5z5z2z2s5m6p6	和了	0	0	ロン	翻牌 白+翻牌 中+混全帯幺九+混一色+ドラ		0	16000	6	6		tsuiso
+1	23	zp4	push	1	z3z3z6z6z5z5z1z1m7p7m3p8m9	放銃					0	0	-3900	7	9	0	tsuiso
+1	23	zp4	base	1	z3z3z6z6z5z5z1z1m7p7m3p8m9	被ツモ						0	-1000	14	15		tsuiso
+1	23	zk2p2	push	2	z1z1z1z6z6z6z3z3z5z5s5p4p4	和了	0	0	ロン	場風 東+自風 西+翻牌 白+翻牌 發+対々和+混一色		0	16000	3	3	0	tsuiso
+1	23	zk2p2	base	2	z1z1z1z6z6z6z3z3z5z5s5p4p4	和了	0	0	ロン	場風 東+自風 西+翻牌 白+翻牌 發+対々和+混一色		0	16000	3	3		tsuiso
+1	24	zp4	push	3	z7z7z4z4z1z1z5z5p2s7s5s6s8	和了	0	0	ロン	自風 北+翻牌 白+翻牌 中+混一色		1	9000	6	6	0	tsuiso
+1	24	zp4	base	3	z7z7z4z4z1z1z5z5p2s7s5s6s8	和了	0	0	ロン	自風 北+翻牌 白+翻牌 中+混一色		1	9000	6	6		tsuiso
+1	24	zk2p2	push	2	z2z2z2z1z1z1z4z4z6z6m9p6m8	和了	0	0	ロン	場風 東+翻牌 發+混一色+ドラ		0	12000	4	4	0	tsuiso
+1	24	zk2p2	base	2	z2z2z2z1z1z1z4z4z6z6m9p6m8	和了	0	0	ロン	場風 東+翻牌 發+対々和+混老頭+混一色+ドラ		0	16000	3	3		tsuiso
+1	25	zp4	push	3	z4z4z5z5z2z2z3z3s3m1p6s9m5	和了	1	1	ロン	字一色		1	34000	14	14	0	tsuiso
+1	25	zp4	base	3	z4z4z5z5z2z2z3z3s3m1p6s9m5	放銃					1	1	-12000	10	11		tsuiso
+1	25	zk2p2	push	2	z2z2z2z6z6z6z5z5z3z3p8m3s3	和了	1	1	ロン	字一色		1	33000	9	9	0	tsuiso
+1	25	zk2p2	base	2	z2z2z2z6z6z6z5z5z3z3p8m3s3	和了	0	0	ツモ	自風 西+翻牌 白+翻牌 發+混全帯幺九+混一色		0	12000	8	8		tsuiso
+1	26	zp4	push	1	z6z6z7z7z5z5z1z1s8m7m8p2m4	無関係						1	0	17	18	0	tsuiso
+1	26	zp4	base	1	z6z6z7z7z5z5z1z1s8m7m8p2m4	無関係						0	0	11	12		tsuiso
+1	26	zk2p2	push	2	z7z7z7z1z1z1z2z2z5z5s8m3m7	放銃					1	1	-2600	13	14	0	tsuiso
+1	26	zk2p2	base	2	z7z7z7z1z1z1z2z2z5z5s8m3m7	和了	0	0	ロン	場風 東+翻牌 中+混全帯幺九+混一色		0	8000	3	2		tsuiso
+1	27	zp4	push	3	z1z1z6z6z7z7z5z5p2m2s7s1p8	流局						1	1500	18	19	0	tsuiso
+1	27	zp4	base	3	z1z1z6z6z7z7z5z5p2m2s7s1p8	無関係						1	0	14	14		tsuiso
+1	27	zk2p2	push	3	z1z1z1z6z6z6z7z7z5z5m4p6s9	被ツモ						0	-1000	6	6	0	tsuiso
+1	27	zk2p2	base	3	z1z1z1z6z6z6z7z7z5z5m4p6s9	被ツモ						0	-500	8	9		tsuiso
+1	28	zp4	push	3	z6z6z4z4z5z5z2z2s6p4p3s4s1	放銃					1	1	-7700	7	9	0	tsuiso
+1	28	zp4	base	3	z6z6z4z4z5z5z2z2s6p4p3s4s1	和了	0	0	ロン	自風 北+翻牌 發+混一色		0	8000	2	3		tsuiso
+1	28	zk2p2	push	3	z3z3z3z2z2z2z1z1z4z4s9s3s1	和了	1	1	ツモ	大四喜+字一色		0	96000	10	9	0	tsuiso
+1	28	zk2p2	base	3	z3z3z3z2z2z2z1z1z4z4s9s3s1	和了	1	0	ロン	小四喜		0	32000	6	6		tsuiso
+1	29	zp4	push	1	z6z6z3z3z7z7z4z4p4s2p9p3p5	流局						1	-1000	18	19	0	tsuiso
+1	29	zp4	base	1	z6z6z3z3z7z7z4z4p4s2p9p3p5	放銃					1	1	-2000	6	6		tsuiso
+1	29	zk2p2	push	1	z4z4z4z7z7z7z1z1z5z5m6s3s8	放銃					1	1	-7700	8	9	0	tsuiso
+1	29	zk2p2	base	1	z4z4z4z7z7z7z1z1z5z5m6s3s8	和了	0	0	ロン	立直+翻牌 白+翻牌 中+混全帯幺九+混一色+ドラ		1	18000	13	12		tsuiso
+1	30	zp4	push	2	z2z2z1z1z5z5z6z6s9p2s4p6s7	無関係						0	0	6	7	0	tsuiso
+1	30	zp4	base	2	z2z2z1z1z5z5z6z6s9p2s4p6s7	和了	0	0	ロン	翻牌 白+翻牌 發+混一色		0	8000	8	9		tsuiso
+1	30	zk2p2	push	1	z1z1z1z6z6z6z3z3z4z4m1p4p4	和了	1	1	ロン	小四喜+字一色		0	64000	7	7	0	tsuiso
+1	30	zk2p2	base	1	z1z1z1z6z6z6z3z3z4z4m1p4p4	和了	0	0	ロン	場風 東+翻牌 發+対々和+混一色		0	12000	3	4		tsuiso
+1	31	zp4	push	1	z1z1z6z6z5z5z4z4s1s6p7s9s7	被ツモ						0	-1600	7	8	0	tsuiso
+1	31	zp4	base	1	z1z1z6z6z5z5z4z4s1s6p7s9s7	和了	0	0	ロン	場風 東+翻牌 發+混一色		0	8000	7	8		tsuiso
+1	31	zk2p2	push	2	z5z5z5z4z4z4z1z1z3z3m7s9p8	和了	0	0	ツモ	場風 東+翻牌 白+混全帯幺九+混一色		0	8000	3	3	0	tsuiso
+1	31	zk2p2	base	2	z5z5z5z4z4z4z1z1z3z3m7s9p8	和了	0	0	ツモ	場風 東+翻牌 白+混全帯幺九+混一色		0	8000	3	3		tsuiso
+1	32	zp4	push	1	z6z6z3z3z4z4z1z1p6p6p0s4p1	和了	0	0	ロン	場風 東+混一色+赤ドラ		0	8000	7	9	0	tsuiso
+1	32	zp4	base	1	z6z6z3z3z4z4z1z1p6p6p0s4p1	和了	0	0	ツモ	場風 東+混一色+赤ドラ		1	9000	12	13		tsuiso
+1	32	zk2p2	push	3	z4z4z4z3z3z3z1z1z6z6s6p6s9	被ツモ						1	-4000	13	12	0	tsuiso
+1	32	zk2p2	base	3	z4z4z4z3z3z3z1z1z6z6s6p6s9	和了	0	0	ロン	場風 東+自風 北+対々和+混一色		0	12000	15	15		tsuiso
+1	33	zp4	push	1	z4z4z5z5z3z3z7z7s5s3m1m7s3	被ツモ						0	-700	8	9	0	tsuiso
+1	33	zp4	base	1	z4z4z5z5z3z3z7z7s5s3m1m7s3	和了	0	0	ツモ	ダブル立直+門前清自摸和+七対子		0	9000	4	4		tsuiso
+1	33	zk2p2	push	1	z7z7z7z6z6z6z4z4z3z3s4p9m8	和了	0	0	ツモ	翻牌 發+翻牌 中+対々和+混一色		1	13000	8	8	0	tsuiso
+1	33	zk2p2	base	1	z7z7z7z6z6z6z4z4z3z3s4p9m8	和了	0	0	ロン	翻牌 發+混一色+赤ドラ		1	9000	11	11		tsuiso
+1	34	zp4	push	1	z5z5z2z2z3z3z7z7p2p9m9s8s9	和了	0	0	ロン	自風 南+翻牌 白+翻牌 中+混全帯幺九+混一色		0	12000	3	4	0	tsuiso
+1	34	zp4	base	1	z5z5z2z2z3z3z7z7p2p9m9s8s9	無関係						1	0	14	16		tsuiso
+1	34	zk2p2	push	2	z3z3z3z4z4z4z5z5z7z7m8m3m5	和了	0	0	ロン	自風 西+翻牌 白+翻牌 中+対々和+混一色		0	12000	12	13	0	tsuiso
+1	34	zk2p2	base	2	z3z3z3z4z4z4z5z5z7z7m8m3m5	和了	0	0	ロン	自風 西+翻牌 白+翻牌 中+混一色+ドラ		0	12000	9	10		tsuiso
+1	35	zp4	push	1	z5z5z6z6z2z2z7z7m4m3m4p4m4	無関係						0	0	4	4	0	tsuiso
+1	35	zp4	base	1	z5z5z6z6z2z2z7z7m4m3m4p4m4	無関係						0	0	4	4		tsuiso
+1	35	zk2p2	push	3	z5z5z5z3z3z3z7z7z6z6s3s2s6	和了	0	0	ロン	翻牌 白+翻牌 發+混全帯幺九+小三元+混一色		0	12000	6	6	0	tsuiso
+1	35	zk2p2	base	3	z5z5z5z3z3z3z7z7z6z6s3s2s6	放銃					1	1	-7700	12	13		tsuiso
+1	36	zp4	push	1	z6z6z3z3z4z4z7z7s7s8p8s2m2	被ツモ						1	-1000	14	15	0	tsuiso
+1	36	zp4	base	1	z6z6z3z3z4z4z7z7s7s8p8s2m2	無関係						0	0	5	7		tsuiso
+1	36	zk2p2	push	3	z4z4z4z3z3z3z5z5z1z1m7s2s3	放銃					1	1	-2000	6	7	0	tsuiso
+1	36	zk2p2	base	3	z4z4z4z3z3z3z5z5z1z1m7s2s3	和了	0	0	ツモ	場風 東+自風 北+翻牌 白+混一色		0	8000	4	4		tsuiso
+1	37	zp4	push	1	z1z1z5z5z4z4z3z3p3s6p7p8p7	放銃					1	1	-12000	7	8	0	tsuiso
+1	37	zp4	base	1	z1z1z5z5z4z4z3z3p3s6p7p8p7	被ツモ						1	-6000	8	8		tsuiso
+1	37	zk2p2	push	3	z7z7z7z3z3z3z2z2z4z4p2m1m1	和了	0	0	ロン	自風 北+翻牌 中+対々和+混老頭+混一色		0	16000	1	1	0	tsuiso
+1	37	zk2p2	base	3	z7z7z7z3z3z3z2z2z4z4p2m1m1	和了	0	0	ロン	自風 北+翻牌 中+対々和+混老頭+混一色		0	16000	1	1		tsuiso
+1	38	zp4	push	2	z6z6z2z2z3z3z7z7p2s4s3s3m5	和了	0	0	ツモ	自風 西+翻牌 中+混一色		0	8000	3	4	0	tsuiso
+1	38	zp4	base	2	z6z6z2z2z3z3z7z7p2s4s3s3m5	和了	0	0	ツモ	自風 西+翻牌 中+混一色		0	8000	3	4		tsuiso
+1	38	zk2p2	push	1	z6z6z6z4z4z4z1z1z5z5p2p2p5	和了	0	0	ロン	場風 東+翻牌 白+翻牌 發+対々和+混一色+ドラ		0	16000	2	2	0	tsuiso
+1	38	zk2p2	base	1	z6z6z6z4z4z4z1z1z5z5p2p2p5	和了	0	0	ロン	場風 東+翻牌 白+翻牌 發+対々和+混一色+ドラ		0	16000	2	2		tsuiso
+1	39	zp4	push	1	z5z5z1z1z2z2z3z3s8s5m3p1m7	無関係						1	0	8	8	0	tsuiso
+1	39	zp4	base	1	z5z5z1z1z2z2z3z3s8s5m3p1m7	無関係						1	0	9	9		tsuiso
+1	39	zk2p2	push	1	z2z2z2z7z7z7z3z3z6z6m3m5m4	和了	0	0	ロン	自風 南+翻牌 發+翻牌 中+混一色		0	12000	1	0	0	tsuiso
+1	39	zk2p2	base	1	z2z2z2z7z7z7z3z3z6z6m3m5m4	和了	0	0	ロン	自風 南+翻牌 發+翻牌 中+混一色		0	12000	1	0		tsuiso
+1	40	zp4	push	3	z4z4z1z1z3z3z5z5m4s9p6s7s4	和了	0	0	ロン	場風 東+自風 北+翻牌 白+対々和+混一色		0	12000	9	9	0	tsuiso
+1	40	zp4	base	3	z4z4z1z1z3z3z5z5m4s9p6s7s4	放銃					1	1	-5200	13	14		tsuiso
+1	40	zk2p2	push	2	z1z1z1z7z7z7z6z6z4z4s9m4m5	放銃					1	1	-2600	11	12	0	tsuiso
+1	40	zk2p2	base	2	z1z1z1z7z7z7z6z6z4z4s9m4m5	和了	0	0	ロン	場風 東+翻牌 發+翻牌 中+対々和+混一色		0	12000	8	8		tsuiso
+1	41	zp4	push	2	z3z3z6z6z5z5z7z7m1m2s4m8s9	和了	1	1	ロン	大三元+字一色		0	64000	8	10	0	tsuiso
+1	41	zp4	base	2	z3z3z6z6z5z5z7z7m1m2s4m8s9	和了	1	0	ロン	大三元		0	32000	8	10		tsuiso
+1	41	zk2p2	push	1	z4z4z4z2z2z2z6z6z3z3p7p2m6	無関係						0	0	9	10	0	tsuiso
+1	41	zk2p2	base	1	z4z4z4z2z2z2z6z6z3z3p7p2m6	和了	0	0	ロン	自風 南+翻牌 發+混全帯幺九+混一色		0	8000	4	4		tsuiso
+1	42	zp4	push	2	z3z3z4z4z5z5z6z6m1s9m6p8p2	流局						1	1500	18	19	0	tsuiso
+1	42	zp4	base	2	z3z3z4z4z5z5z6z6m1s9m6p8p2	被ツモ						0	-2000	5	5		tsuiso
+1	42	zk2p2	push	1	z3z3z3z7z7z7z1z1z5z5s9s6s5	被ツモ						1	-1300	15	16	1	tsuiso
+1	42	zk2p2	base	1	z3z3z3z7z7z7z1z1z5z5s9s6s5	和了	0	0	ロン	翻牌 白+翻牌 中+混一色		0	8000	9	9		tsuiso
+1	43	zp4	push	3	z5z5z2z2z6z6z4z4m8p8p7p8s2	和了	0	0	ロン	自風 北+翻牌 白+翻牌 發+対々和+混一色		0	12000	6	7	0	tsuiso
+1	43	zp4	base	3	z5z5z2z2z6z6z4z4m8p8p7p8s2	和了	0	0	ロン	翻牌 白+翻牌 發+混全帯幺九+混一色		0	8000	5	6		tsuiso
+1	43	zk2p2	push	1	z1z1z1z2z2z2z4z4z6z6p9m6s2	放銃					0	0	-2000	7	8	0	tsuiso
+1	43	zk2p2	base	1	z1z1z1z2z2z2z4z4z6z6p9m6s2	無関係						1	0	15	16		tsuiso
+1	44	zp4	push	3	z3z3z6z6z4z4z1z1p0m5p1s6p7	無関係						0	0	7	7	0	tsuiso
+1	44	zp4	base	3	z3z3z6z6z4z4z1z1p0m5p1s6p7	和了	0	0	ロン	場風 東+自風 北+翻牌 發+対々和+混一色+赤ドラ		0	16000	10	11		tsuiso
+1	44	zk2p2	push	1	z6z6z6z4z4z4z7z7z5z5s9m3s2	流局						1	1000	18	18	0	tsuiso
+1	44	zk2p2	base	1	z6z6z6z4z4z4z7z7z5z5s9m3s2	和了	1	0	ツモ	大三元		0	32000	3	3		tsuiso
+1	45	zp4	push	1	z5z5z2z2z4z4z7z7p9s6p8m9m7	被ツモ						1	-1300	12	14	0	tsuiso
+1	45	zp4	base	1	z5z5z2z2z4z4z7z7p9s6p8m9m7	無関係						0	0	6	8		tsuiso
+1	45	zk2p2	push	2	z4z4z4z2z2z2z6z6z1z1p5s6m4	和了	0	0	ロン	翻牌 發+混一色+ドラ		0	12000	6	6	0	tsuiso
+1	45	zk2p2	base	2	z4z4z4z2z2z2z6z6z1z1p5s6m4	和了	0	0	ロン	翻牌 發+対々和+混一色+ドラ		0	16000	7	7		tsuiso
+2	1	zp4	push	3	z2z2z3z3z4z4z5z5m9p0m2m5s9	無関係						1	0	6	7	0	tsuiso
+2	1	zp4	base	3	z2z2z3z3z4z4z5z5m9p0m2m5s9	和了	0	0	ロン	自風 北+翻牌 白+混一色		1	9000	6	6		tsuiso
+2	1	zk2p2	push	1	z4z4z4z1z1z1z7z7z2z2m7p3p8	無関係						1	0	7	7	0	tsuiso
+2	1	zk2p2	base	1	z4z4z4z1z1z1z7z7z2z2m7p3p8	無関係						1	0	8	8		tsuiso
+2	2	zp4	push	2	z7z7z1z1z4z4z5z5s5s8m9p4p6	流局						1	1000	18	19	0	tsuiso
+2	2	zp4	base	2	z7z7z1z1z4z4z5z5s5s8m9p4p6	放銃					0	0	-1000	14	16		tsuiso
+2	2	zk2p2	push	2	z3z3z3z1z1z1z4z4z5z5m2s9s2	被ツモ						0	-3000	13	14	0	tsuiso
+2	2	zk2p2	base	2	z3z3z3z1z1z1z4z4z5z5m2s9s2	和了	0	0	ロン	場風 東+自風 西+翻牌 白+混一色+ドラ		0	16000	8	8		tsuiso
+2	3	zp4	push	1	z5z5z1z1z7z7z3z3s6s1p9s2m9	被ツモ						1	-2000	12	12	0	tsuiso
+2	3	zp4	base	1	z5z5z1z1z7z7z3z3s6s1p9s2m9	被ツモ						1	-2000	12	12		tsuiso
+2	3	zk2p2	push	2	z1z1z1z6z6z6z5z5z4z4m1p3s1	無関係						0	0	9	9	0	tsuiso
+2	3	zk2p2	base	2	z1z1z1z6z6z6z5z5z4z4m1p3s1	放銃					1	1	-2600	11	11		tsuiso
+2	4	zp4	push	1	z2z2z1z1z5z5z4z4s9m5m3p7p8	無関係						1	0	10	11	0	tsuiso
+2	4	zp4	base	1	z2z2z1z1z5z5z4z4s9m5m3p7p8	和了	0	0	ロン	場風 東+自風 南+翻牌 白+混一色+ドラ		1	17000	7	8		tsuiso
+2	4	zk2p2	push	1	z1z1z1z4z4z4z2z2z7z7m7s9s6	被ツモ						0	-1000	6	6	0	tsuiso
+2	4	zk2p2	base	1	z1z1z1z4z4z4z2z2z7z7m7s9s6	無関係						0	0	6	6		tsuiso
+2	5	zp4	push	3	z2z2z6z6z3z3z5z5p7s2s7s6s6	和了	0	0	ロン	翻牌 白+翻牌 發+混一色+ドラ		0	8000	4	4	0	tsuiso
+2	5	zp4	base	3	z2z2z6z6z3z3z5z5p7s2s7s6s6	和了	0	0	ロン	翻牌 白+翻牌 發+混一色+ドラ		0	8000	4	4		tsuiso
+2	5	zk2p2	push	2	z5z5z5z2z2z2z3z3z7z7s8m1s2	放銃					0	0	-1500	9	9	0	tsuiso
+2	5	zk2p2	base	2	z5z5z5z2z2z2z3z3z7z7s8m1s2	放銃					0	0	-1500	9	9		tsuiso
+2	6	zp4	push	2	z4z4z3z3z5z5z1z1s7s8m9m6s7	放銃					1	1	-8000	14	15	0	tsuiso
+2	6	zp4	base	2	z4z4z3z3z5z5z1z1s7s8m9m6s7	和了	0	0	ツモ	場風 東+自風 西+混全帯幺九+混一色		1	9000	10	10		tsuiso
+2	6	zk2p2	push	3	z2z2z2z3z3z3z4z4z7z7m5m2s7	放銃					1	1	-1300	14	14	0	tsuiso
+2	6	zk2p2	base	3	z2z2z2z3z3z3z4z4z7z7m5m2s7	無関係						0	0	9	10		tsuiso
+2	7	zp4	push	3	z3z3z7z7z6z6z4z4s2m5m3p9s2	和了	0	0	ロン	自風 北+翻牌 發+翻牌 中+混一色		1	9000	6	6	0	tsuiso
+2	7	zp4	base	3	z3z3z7z7z6z6z4z4s2m5m3p9s2	放銃					1	1	-6400	11	13		tsuiso
+2	7	zk2p2	push	2	z4z4z4z3z3z3z7z7z1z1s6p5p7	和了	1	1	ロン	字一色		1	33000	15	15	0	tsuiso
+2	7	zk2p2	base	2	z4z4z4z3z3z3z7z7z1z1s6p5p7	被ツモ						1	-500	17	17		tsuiso
+2	8	zp4	push	3	z4z4z1z1z3z3z7z7m4m4s5m6p8	無関係						1	0	10	10	0	tsuiso
+2	8	zp4	base	3	z4z4z1z1z3z3z7z7m4m4s5m6p8	放銃					1	1	-5200	12	13		tsuiso
+2	8	zk2p2	push	1	z3z3z3z5z5z5z2z2z1z1s2p8s3	被ツモ						1	-1300	11	10	0	tsuiso
+2	8	zk2p2	base	1	z3z3z3z5z5z5z2z2z1z1s2p8s3	被ツモ						1	-1300	11	10		tsuiso
+2	9	zp4	push	2	z3z3z4z4z5z5z1z1p8p4s3m4p6	和了	0	0	ツモ	場風 東+翻牌 白+混一色		0	8000	8	9	1	tsuiso
+2	9	zp4	base	2	z3z3z4z4z5z5z1z1p8p4s3m4p6	和了	0	0	ロン	場風 東+翻牌 白+混一色		0	8000	6	7		tsuiso
+2	9	zk2p2	push	2	z1z1z1z4z4z4z5z5z2z2p6p6s6	和了	1	1	ロン	字一色		0	32000	10	10	0	tsuiso
+2	9	zk2p2	base	2	z1z1z1z4z4z4z5z5z2z2p6p6s6	和了	0	0	ロン	場風 東+翻牌 白+対々和+混一色		0	12000	5	5		tsuiso
+2	10	zp4	push	2	z7z7z6z6z2z2z4z4m9s4p2s3m2	無関係						0	0	7	8	0	tsuiso
+2	10	zp4	base	2	z7z7z6z6z2z2z4z4m9s4p2s3m2	無関係						0	0	7	8		tsuiso
+2	10	zk2p2	push	2	z2z2z2z7z7z7z3z3z1z1s8s0s5	放銃					1	1	-15900	11	11	0	tsuiso
+2	10	zk2p2	base	2	z2z2z2z7z7z7z3z3z1z1s8s0s5	被ツモ						0	-1000	13	13		tsuiso
+2	11	zp4	push	1	z6z6z5z5z4z4z2z2m4s2p8s7p7	和了	0	0	ツモ	自風 南+翻牌 白+混一色		1	9000	6	6	0	tsuiso
+2	11	zp4	base	1	z6z6z5z5z4z4z2z2m4s2p8s7p7	和了	0	0	ロン	自風 南+翻牌 白+混全帯幺九+混一色		0	8000	6	7		tsuiso
+2	11	zk2p2	push	1	z7z7z7z3z3z3z6z6z2z2s9m8s3	被ツモ						1	-1300	4	5	0	tsuiso
+2	11	zk2p2	base	1	z7z7z7z3z3z3z6z6z2z2s9m8s3	被ツモ						1	-1300	4	5		tsuiso
+2	12	zp4	push	2	z3z3z2z2z4z4z5z5p9s1p7p5s2	被ツモ						1	-1000	11	12	0	tsuiso
+2	12	zp4	base	2	z3z3z2z2z4z4z5z5p9s1p7p5s2	無関係						1	0	11	11		tsuiso
+2	12	zk2p2	push	1	z1z1z1z4z4z4z3z3z7z7p2m9m9	放銃					1	1	-11600	8	10	0	tsuiso
+2	12	zk2p2	base	1	z1z1z1z4z4z4z3z3z7z7p2m9m9	和了	0	0	ロン	場風 東+翻牌 中+対々和+混老頭+混一色		0	16000	6	7		tsuiso
+2	13	zp4	push	1	z3z3z6z6z5z5z7z7m9s9m2s7p1	和了	1	1	ロン	大三元+字一色		1	65000	10	12	0	tsuiso
+2	13	zp4	base	1	z3z3z6z6z5z5z7z7m9s9m2s7p1	和了	1	0	ツモ	大三元		0	32000	11	13		tsuiso
+2	13	zk2p2	push	2	z2z2z2z7z7z7z1z1z5z5m6s3p9	被ツモ						1	-4000	9	9	0	tsuiso
+2	13	zk2p2	base	2	z2z2z2z7z7z7z1z1z5z5m6s3p9	被ツモ						1	-4000	9	9		tsuiso
+2	14	zp4	push	3	z6z6z4z4z1z1z7z7s1s5p7p1s7	放銃					1	1	-2600	14	16	1	tsuiso
+2	14	zp4	base	3	z6z6z4z4z1z1z7z7s1s5p7p1s7	放銃					1	1	-2600	14	16		tsuiso
+2	14	zk2p2	push	1	z6z6z6z7z7z7z2z2z3z3s4m7m6	和了	0	0	ツモ	自風 南+翻牌 發+翻牌 中+混一色		0	8000	4	3	0	tsuiso
+2	14	zk2p2	base	1	z6z6z6z7z7z7z2z2z3z3s4m7m6	和了	0	0	ツモ	自風 南+翻牌 發+翻牌 中+混一色		0	8000	4	3		tsuiso
+2	15	zp4	push	1	z4z4z3z3z1z1z6z6p4p4m4m0m5	和了	0	0	ロン	翻牌 發+混一色		1	6200	7	7	0	tsuiso
+2	15	zp4	base	1	z4z4z3z3z1z1z6z6p4p4m4m0m5	無関係						1	0	16	16		tsuiso
+2	15	zk2p2	push	1	z5z5z5z2z2z2z3z3z7z7s3m8p3	和了	1	1	ロン	字一色		0	32000	7	8	0	tsuiso
+2	15	zk2p2	base	1	z5z5z5z2z2z2z3z3z7z7s3m8p3	和了	1	1	ロン	字一色		0	32000	7	8		tsuiso
+2	16	zp4	push	2	z2z2z6z6z5z5z1z1s6s0m6p5p9	放銃					1	1	-8000	6	8	0	tsuiso
+2	16	zp4	base	2	z2z2z6z6z5z5z1z1s6s0m6p5p9	和了	0	0	ロン	翻牌 白+翻牌 發+混一色+赤ドラ		1	9000	7	8		tsuiso
+2	16	zk2p2	push	1	z7z7z7z5z5z5z1z1z4z4s2s3m8	無関係						1	0	10	11	0	tsuiso
+2	16	zk2p2	base	1	z7z7z7z5z5z5z1z1z4z4s2s3m8	放銃					1	1	-5200	5	6		tsuiso
+2	17	zp4	push	3	z1z1z7z7z6z6z4z4s3s8p7p8p3	和了	0	0	ツモ	場風 東+自風 北+翻牌 發+混全帯幺九+混一色+ドラ		0	16000	6	6	0	tsuiso
+2	17	zp4	base	3	z1z1z7z7z6z6z4z4s3s8p7p8p3	和了	0	0	ロン	場風 東+翻牌 發+翻牌 中+混全帯幺九+混一色+ドラ		0	16000	9	10		tsuiso
+2	17	zk2p2	push	3	z3z3z3z1z1z1z6z6z5z5m1m3s4	放銃					1	1	-3900	5	5	0	tsuiso
+2	17	zk2p2	base	3	z3z3z3z1z1z1z6z6z5z5m1m3s4	和了	0	0	ロン	場風 東+翻牌 發+対々和+混老頭+混一色		1	17000	4	4		tsuiso
+2	18	zp4	push	2	z3z3z5z5z2z2z6z6s5p7m8m0m1	被ツモ						1	-3000	9	10	0	tsuiso
+2	18	zp4	base	2	z3z3z5z5z2z2z6z6s5p7m8m0m1	流局						1	-1000	18	17		tsuiso
+2	18	zk2p2	push	1	z1z1z1z3z3z3z6z6z5z5m6m3p3	和了	0	0	ツモ	場風 東+翻牌 白+翻牌 發+対々和+混一色		0	12000	6	5	0	tsuiso
+2	18	zk2p2	base	1	z1z1z1z3z3z3z6z6z5z5m6m3p3	和了	0	0	ツモ	場風 東+翻牌 白+翻牌 發+混一色		0	8000	14	14		tsuiso
+2	19	zp4	push	3	z7z7z3z3z5z5z6z6p9p5m9p7m7	被ツモ						1	-1600	10	11	0	tsuiso
+2	19	zp4	base	3	z7z7z3z3z5z5z6z6p9p5m9p7m7	和了	1	0	ツモ	大三元		0	32000	7	7		tsuiso
+2	19	zk2p2	push	3	z4z4z4z3z3z3z2z2z7z7m3s1s4	和了	0	0	ツモ	自風 北+混全帯幺九+混一色+ドラ		1	9000	8	8	0	tsuiso
+2	19	zk2p2	base	3	z4z4z4z3z3z3z2z2z7z7m3s1s4	和了	0	0	ロン	自風 北+翻牌 中+混全帯幺九+混一色+ドラ		0	16000	3	4		tsuiso
+2	20	zp4	push	2	z1z1z3z3z5z5z2z2m5p2p3m8p7	和了	0	0	ツモ	場風 東+自風 西+混全帯幺九+混一色+ドラ		0	12000	6	6	0	tsuiso
+2	20	zp4	base	2	z1z1z3z3z5z5z2z2m5p2p3m8p7	和了	0	0	ロン	場風 東+自風 西+混全帯幺九+混一色+ドラ		0	12000	5	5		tsuiso
+2	20	zk2p2	push	3	z7z7z7z3z3z3z6z6z2z2s3m1p6	無関係						1	0	13	14	0	tsuiso
+2	20	zk2p2	base	3	z7z7z7z3z3z3z6z6z2z2s3m1p6	和了	0	0	ツモ	翻牌 發+翻牌 中+対々和+混一色		0	12000	13	13		tsuiso
+2	21	zp4	push	2	z1z1z7z7z3z3z2z2s3m2p3s9m5	無関係						1	0	12	14	0	tsuiso
+2	21	zp4	base	2	z1z1z7z7z3z3z2z2s3m2p3s9m5	無関係						0	0	10	11		tsuiso
+2	21	zk2p2	push	2	z1z1z1z6z6z6z5z5z4z4m5s3s3	放銃					0	1	-1000	7	8	0	tsuiso
+2	21	zk2p2	base	2	z1z1z1z6z6z6z5z5z4z4m5s3s3	放銃					0	1	-1000	6	7		tsuiso
+2	22	zp4	push	1	z7z7z3z3z1z1z6z6p1s8s9s5m9	被ツモ						1	-2000	5	6	0	tsuiso
+2	22	zp4	base	1	z7z7z3z3z1z1z6z6p1s8s9s5m9	被ツモ						1	-2000	5	6		tsuiso
+2	22	zk2p2	push	3	z1z1z1z5z5z5z4z4z6z6s3s3m8	放銃					1	1	-8000	13	14	0	tsuiso
+2	22	zk2p2	base	3	z1z1z1z5z5z5z4z4z6z6s3s3m8	和了	0	0	ロン	場風 東+自風 北+翻牌 白+翻牌 發+対々和+混一色		1	17000	11	11		tsuiso
+2	23	zp4	push	3	z4z4z5z5z6z6z7z7p6m7p9p7p2	和了	1	1	ツモ	大三元+字一色		1	65000	11	12	0	tsuiso
+2	23	zp4	base	3	z4z4z5z5z6z6z7z7p6m7p9p7p2	放銃					0	0	-11600	13	14		tsuiso
+2	23	zk2p2	push	1	z1z1z1z7z7z7z4z4z2z2m1m7p7	放銃					1	1	-7700	2	2	0	tsuiso
+2	23	zk2p2	base	1	z1z1z1z7z7z7z4z4z2z2m1m7p7	被ツモ						1	-2600	4	4		tsuiso
+2	24	zp4	push	3	z1z1z5z5z2z2z6z6m9s7p9m1s5	無関係						0	0	9	10	0	tsuiso
+2	24	zp4	base	3	z1z1z5z5z2z2z6z6m9s7p9m1s5	和了	0	0	ロン	場風 東+翻牌 白+混一色		0	8000	6	8		tsuiso
+2	24	zk2p2	push	1	z5z5z5z3z3z3z4z4z2z2m2p8s2	和了	1	1	ツモ	字一色		0	32000	8	9	0	tsuiso
+2	24	zk2p2	base	1	z5z5z5z3z3z3z4z4z2z2m2p8s2	和了	0	0	ロン	自風 南+翻牌 白+混全帯幺九+混一色		1	10000	7	8		tsuiso
+2	25	zp4	push	1	z1z1z2z2z4z4z3z3s6s1s2m1m7	無関係						1	0	8	9	0	tsuiso
+2	25	zp4	base	1	z1z1z2z2z4z4z3z3s6s1s2m1m7	放銃					1	1	-3900	10	11		tsuiso
+2	25	zk2p2	push	1	z2z2z2z6z6z6z7z7z3z3s8s4s4	放銃					0	0	-1500	7	8	0	tsuiso
+2	25	zk2p2	base	1	z2z2z2z6z6z6z7z7z3z3s8s4s4	和了	0	0	ツモ	自風 南+翻牌 發+翻牌 中+対々和+三暗刻+混一色		0	16000	7	7		tsuiso
+2	26	zp4	push	1	z3z3z1z1z7z7z5z5s8m8s9p3p4	和了	0	0	ロン	場風 東+翻牌 白+翻牌 中+混全帯幺九+三暗刻+混一色+ドラ		1	34000	11	10	0	tsuiso
+2	26	zp4	base	1	z3z3z1z1z7z7z5z5s8m8s9p3p4	和了	0	0	ツモ	立直+門前清自摸和+場風 東+翻牌 白+翻牌 中+三暗刻+混一色+ドラ		1	35000	15	14		tsuiso
+2	26	zk2p2	push	3	z5z5z5z4z4z4z1z1z7z7p1m1m6	被ツモ						0	-1000	17	17	0	tsuiso
+2	26	zk2p2	base	3	z5z5z5z4z4z4z1z1z7z7p1m1m6	和了	0	0	ツモ	自風 北+翻牌 白+翻牌 中+混一色+ドラ		1	17000	14	15		tsuiso
+2	27	zp4	push	2	z1z1z6z6z5z5z7z7s4m8m2p2m1	和了	1	0	ロン	大三元		0	32000	5	4	0	tsuiso
+2	27	zp4	base	2	z1z1z6z6z5z5z7z7s4m8m2p2m1	無関係						1	0	13	12		tsuiso
+2	27	zk2p2	push	2	z2z2z2z6z6z6z3z3z4z4p9p1s7	和了	0	0	ロン	翻牌 發+混一色		0	6400	5	5	0	tsuiso
+2	27	zk2p2	base	2	z2z2z2z6z6z6z3z3z4z4p9p1s7	和了	0	0	ロン	翻牌 發+混一色		0	7700	9	10		tsuiso
+2	28	zp4	push	3	z4z4z3z3z1z1z7z7s6s2s1p7m6	和了	0	0	ツモ	場風 東+自風 北+混一色+ドラ		1	9000	9	9	0	tsuiso
+2	28	zp4	base	3	z4z4z3z3z1z1z7z7s6s2s1p7m6	被ツモ						1	-1000	13	12		tsuiso
+2	28	zk2p2	push	2	z2z2z2z4z4z4z6z6z3z3s5p1p8	流局						1	1000	18	18	0	tsuiso
+2	28	zk2p2	base	2	z2z2z2z4z4z4z6z6z3z3s5p1p8	被ツモ						1	-300	16	15		tsuiso
+2	29	zp4	push	2	z4z4z2z2z3z3z7z7m1p6p7s9p6	被ツモ						1	-3000	13	15	0	tsuiso
+2	29	zp4	base	2	z4z4z2z2z3z3z7z7m1p6p7s9p6	和了	0	0	ロン	自風 西+翻牌 中+混一色		1	8000	6	8		tsuiso
+2	29	zk2p2	push	1	z7z7z7z4z4z4z6z6z5z5m3m7m2	和了	0	0	ロン	翻牌 發+翻牌 中+混全帯幺九+小三元+混一色		0	12000	3	3	0	tsuiso
+2	29	zk2p2	base	1	z7z7z7z4z4z4z6z6z5z5m3m7m2	和了	0	0	ロン	翻牌 發+翻牌 中+混全帯幺九+小三元+混一色		0	12000	3	3		tsuiso
+2	30	zp4	push	3	z1z1z3z3z2z2z5z5s4m2p8m9m8	被ツモ						1	-1300	16	17	1	tsuiso
+2	30	zp4	base	3	z1z1z3z3z2z2z5z5s4m2p8m9m8	被ツモ						1	-2000	16	17		tsuiso
+2	30	zk2p2	push	2	z2z2z2z6z6z6z5z5z4z4p3m4m0	被ツモ						1	-8000	5	5	0	tsuiso
+2	30	zk2p2	base	2	z2z2z2z6z6z6z5z5z4z4p3m4m0	被ツモ						1	-8000	5	5		tsuiso
+2	31	zp4	push	3	z2z2z4z4z6z6z5z5m7m2p5p8p4	無関係						1	0	9	11	1	tsuiso
+2	31	zp4	base	3	z2z2z4z4z6z6z5z5m7m2p5p8p4	和了	0	0	ツモ	自風 北+翻牌 白+翻牌 發+混一色+ドラ		0	12000	5	6		tsuiso
+2	31	zk2p2	push	2	z3z3z3z5z5z5z2z2z1z1m9m5m4	和了	0	0	ロン	場風 東+自風 西+翻牌 白+混一色+赤ドラ		0	12000	5	5	0	tsuiso
+2	31	zk2p2	base	2	z3z3z3z5z5z5z2z2z1z1m9m5m4	和了	0	0	ロン	ダブル立直+場風 東+自風 西+翻牌 白+混一色		0	17000	5	5		tsuiso
+2	32	zp4	push	2	z6z6z1z1z7z7z2z2s6p4m6p9p5	放銃					1	1	-2600	8	9	0	tsuiso
+2	32	zp4	base	2	z6z6z1z1z7z7z2z2s6p4m6p9p5	和了	0	0	ツモ	場風 東+翻牌 中+混一色+赤ドラ		1	9000	14	14		tsuiso
+2	32	zk2p2	push	2	z1z1z1z3z3z3z4z4z6z6m0s8p6	被ツモ						1	-2000	10	9	0	tsuiso
+2	32	zk2p2	base	2	z1z1z1z3z3z3z4z4z6z6m0s8p6	被ツモ						1	-3200	6	6		tsuiso
+2	33	zp4	push	1	z3z3z2z2z1z1z6z6m0s2s7p4m3	無関係						1	0	18	19	0	tsuiso
+2	33	zp4	base	1	z3z3z2z2z1z1z6z6m0s2s7p4m3	和了	0	0	ロン	自風 南+翻牌 發+混一色+赤ドラ		1	9000	12	13		tsuiso
+2	33	zk2p2	push	3	z6z6z6z2z2z2z1z1z5z5p3m1p2	放銃					1	1	-3900	7	7	0	tsuiso
+2	33	zk2p2	base	3	z6z6z6z2z2z2z1z1z5z5p3m1p2	和了	0	0	ツモ	立直+門前清自摸和+翻牌 白+翻牌 發+混全帯幺九+三暗刻+混一色		1	26000	10	9		tsuiso
+2	34	zp4	push	2	z3z3z6z6z7z7z4z4s6m3p6s9m6	和了	1	1	ロン	字一色		0	32000	6	7	0	tsuiso
+2	34	zp4	base	2	z3z3z6z6z7z7z4z4s6m3p6s9m6	被ツモ						0	-500	7	7		tsuiso
+2	34	zk2p2	push	1	z4z4z4z5z5z5z1z1z2z2s2p4m6	無関係						1	0	13	14	0	tsuiso
+2	34	zk2p2	base	1	z4z4z4z5z5z5z1z1z2z2s2p4m6	和了	0	0	ロン	場風 東+翻牌 白+対々和+混一色+ドラ		1	16000	8	9		tsuiso
+2	35	zp4	push	3	z2z2z3z3z1z1z6z6m6m3p8s9m7	無関係						0	0	10	13	0	tsuiso
+2	35	zp4	base	3	z2z2z3z3z1z1z6z6m6m3p8s9m7	和了	0	0	ロン	場風 東+混一色		0	5200	4	5		tsuiso
+2	35	zk2p2	push	3	z4z4z4z2z2z2z3z3z5z5m8p4s9	和了	0	0	ロン	自風 北+翻牌 白+対々和+混一色		0	12000	4	4	0	tsuiso
+2	35	zk2p2	base	3	z4z4z4z2z2z2z3z3z5z5m8p4s9	和了	0	0	ロン	自風 北+翻牌 白+対々和+混一色		0	12000	4	4		tsuiso
+2	36	zp4	push	2	z1z1z7z7z4z4z5z5p2m2p6m4s2	被ツモ						1	-4000	8	10	0	tsuiso
+2	36	zp4	base	2	z1z1z7z7z4z4z5z5p2m2p6m4s2	被ツモ						1	-4000	8	10		tsuiso
+2	36	zk2p2	push	2	z5z5z5z1z1z1z2z2z6z6m2p7p2	無関係						0	0	9	10	0	tsuiso
+2	36	zk2p2	base	2	z5z5z5z1z1z1z2z2z6z6m2p7p2	被ツモ						1	-3000	6	6		tsuiso
+2	37	zp4	push	1	z4z4z3z3z1z1z2z2m9p9s4s6p8	被ツモ						1	-1000	12	13	0	tsuiso
+2	37	zp4	base	1	z4z4z3z3z1z1z2z2m9p9s4s6p8	和了	1	0	ツモ	小四喜		1	33000	10	12		tsuiso
+2	37	zk2p2	push	3	z6z6z6z1z1z1z5z5z3z3p5m9m4	無関係						1	0	9	8	0	tsuiso
+2	37	zk2p2	base	3	z6z6z6z1z1z1z5z5z3z3p5m9m4	和了	0	0	ロン	場風 東+翻牌 白+翻牌 發+対々和+三暗刻+混一色+ドラ		0	24000	6	6		tsuiso
+2	38	zp4	push	2	z4z4z1z1z3z3z6z6m3p1p5p7s5	被ツモ						0	-500	7	9	0	tsuiso
+2	38	zp4	base	2	z4z4z1z1z3z3z6z6m3p1p5p7s5	和了	0	0	ロン	場風 東+自風 西+混一色		0	8000	3	4		tsuiso
+2	38	zk2p2	push	1	z5z5z5z2z2z2z3z3z6z6s9s8s6	放銃					0	0	-5200	4	5	0	tsuiso
+2	38	zk2p2	base	1	z5z5z5z2z2z2z3z3z6z6s9s8s6	被ツモ						1	-2000	11	12		tsuiso
+2	39	zp4	push	3	z3z3z1z1z7z7z6z6s2s3s6p6m8	和了	0	0	ロン	場風 東+翻牌 中+混全帯幺九+混一色		0	8000	6	8	0	tsuiso
+2	39	zp4	base	3	z3z3z1z1z7z7z6z6s2s3s6p6m8	和了	0	0	ロン	場風 東+翻牌 中+混全帯幺九+混一色		0	8000	6	8		tsuiso
+2	39	zk2p2	push	1	z5z5z5z2z2z2z7z7z1z1p8m1s3	和了	0	0	ロン	場風 東+自風 南+翻牌 白+翻牌 中+対々和+混一色+ドラ		0	16000	4	4	0	tsuiso
+2	39	zk2p2	base	1	z5z5z5z2z2z2z7z7z1z1p8m1s3	和了	0	0	ロン	場風 東+自風 南+翻牌 白+翻牌 中+対々和+混一色+ドラ		0	16000	4	4		tsuiso
+2	40	zp4	push	3	z5z5z1z1z4z4z7z7m3s1m1s9p8	無関係						1	0	13	14	0	tsuiso
+2	40	zp4	base	3	z5z5z1z1z4z4z7z7m3s1m1s9p8	和了	0	0	ツモ	場風 東+翻牌 白+翻牌 中+混一色		0	8000	10	11		tsuiso
+2	40	zk2p2	push	1	z5z5z5z4z4z4z2z2z7z7s4m4m5	和了	1	1	ロン	字一色		0	32000	10	11	0	tsuiso
+2	40	zk2p2	base	1	z5z5z5z4z4z4z2z2z7z7s4m4m5	和了	0	0	ツモ	自風 南+翻牌 白+翻牌 中+対々和+三暗刻+混一色		0	16000	3	3		tsuiso
+2	41	zp4	push	2	z2z2z7z7z3z3z1z1s5p3p3p9s6	和了	0	0	ツモ	場風 東+自風 西+翻牌 中+混一色		0	8000	8	9	0	tsuiso
+2	41	zp4	base	2	z2z2z7z7z3z3z1z1s5p3p3p9s6	放銃					0	0	-5800	5	7		tsuiso
+2	41	zk2p2	push	1	z7z7z7z2z2z2z3z3z6z6s4s6p8	和了	1	1	ロン	大三元+字一色		0	64000	6	7	0	tsuiso
+2	41	zk2p2	base	1	z7z7z7z2z2z2z3z3z6z6s4s6p8	和了	0	0	ロン	立直+自風 南+翻牌 發+翻牌 中+混全帯幺九+三暗刻+混一色		1	25000	7	6		tsuiso
+2	42	zp4	push	1	z3z3z2z2z7z7z6z6p5s1p4m1m2	無関係						0	0	9	12	0	tsuiso
+2	42	zp4	base	1	z3z3z2z2z7z7z6z6p5s1p4m1m2	和了	0	0	ロン	自風 南+翻牌 發+混一色+ドラ		0	8000	4	5		tsuiso
+2	42	zk2p2	push	2	z3z3z3z5z5z5z6z6z1z1p4s2m9	和了	0	0	ロン	場風 東+自風 西+翻牌 白+翻牌 發+対々和+混一色+赤ドラ		0	16000	6	6	0	tsuiso
+2	42	zk2p2	base	2	z3z3z3z5z5z5z6z6z1z1p4s2m9	和了	0	0	ツモ	場風 東+自風 西+翻牌 白+翻牌 發+対々和+混一色+赤ドラ		0	16000	5	4		tsuiso
+2	43	zp4	push	1	z3z3z6z6z7z7z4z4s7s2p2m0m8	和了	1	1	ロン	字一色		0	32000	14	16	0	tsuiso
+2	43	zp4	base	1	z3z3z6z6z7z7z4z4s7s2p2m0m8	和了	0	0	ツモ	翻牌 發+混全帯幺九+混一色+ドラ		0	12000	4	5		tsuiso
+2	43	zk2p2	push	2	z1z1z1z2z2z2z5z5z3z3p5p9s7	和了	0	0	ロン	場風 東+自風 西+混全帯幺九+混一色		0	8000	6	6	0	tsuiso
+2	43	zk2p2	base	2	z1z1z1z2z2z2z5z5z3z3p5p9s7	流局						1	0	17	17		tsuiso
+2	44	zp4	push	3	z4z4z6z6z2z2z5z5p8s4s8m8p3	放銃					0	1	-11600	12	13	0	tsuiso
+2	44	zp4	base	3	z4z4z6z6z2z2z5z5p8s4s8m8p3	放銃					0	0	-2000	13	15		tsuiso
+2	44	zk2p2	push	2	z1z1z1z7z7z7z5z5z3z3p1p9p6	流局						1	-1000	18	18	0	tsuiso
+2	44	zk2p2	base	2	z1z1z1z7z7z7z5z5z3z3p1p9p6	放銃					0	0	-8000	10	10		tsuiso
+3	1	zp4	push	2	z3z3z2z2z5z5z6z6p6s2m2p3p9	無関係						1	0	7	8	0	tsuiso
+3	1	zp4	base	2	z3z3z2z2z5z5z6z6p6s2m2p3p9	放銃					0	0	-1500	7	7		tsuiso
+3	1	zk2p2	push	1	z1z1z1z7z7z7z5z5z6z6p3s4s3	和了	0	0	ロン	場風 東+翻牌 發+翻牌 中+小三元+混一色		1	13000	10	11	0	tsuiso
+3	1	zk2p2	base	1	z1z1z1z7z7z7z5z5z6z6p3s4s3	放銃					1	1	-7700	11	12		tsuiso
+3	2	zp4	push	1	z6z6z1z1z2z2z4z4m4p0p8m3s2	放銃					1	1	-8000	17	19	1	tsuiso
+3	2	zp4	base	1	z6z6z1z1z2z2z4z4m4p0p8m3s2	和了	0	0	ツモ	嶺上開花+場風 東+自風 南+混一色		0	8000	9	10		tsuiso
+3	2	zk2p2	push	2	z7z7z7z1z1z1z2z2z3z3m1m6p3	和了	0	0	ツモ	場風 東+自風 西+翻牌 中+混一色		1	9000	8	8	0	tsuiso
+3	2	zk2p2	base	2	z7z7z7z1z1z1z2z2z3z3m1m6p3	和了	0	0	ツモ	場風 東+自風 西+翻牌 中+混一色		0	8000	7	7		tsuiso
+3	3	zp4	push	2	z4z4z7z7z5z5z6z6m9p4s1p7p8	和了	1	0	ロン	大三元		0	32000	3	4	0	tsuiso
+3	3	zp4	base	2	z4z4z7z7z5z5z6z6m9p4s1p7p8	和了	1	0	ロン	大三元		0	32000	3	4		tsuiso
+3	3	zk2p2	push	1	z6z6z6z1z1z1z2z2z7z7m8p4m1	被ツモ						1	-3000	6	7	0	tsuiso
+3	3	zk2p2	base	1	z6z6z6z1z1z1z2z2z7z7m8p4m1	和了	0	0	ロン	場風 東+翻牌 發+翻牌 中+混一色+赤ドラ		1	14000	8	8		tsuiso
+3	4	zp4	push	2	z1z1z3z3z5z5z6z6p8m4m1m9p6	被ツモ						1	-300	9	10	0	tsuiso
+3	4	zp4	base	2	z1z1z3z3z5z5z6z6p8m4m1m9p6	和了	0	0	ロン	場風 東+翻牌 白+翻牌 發+対々和+混一色		0	12000	6	6		tsuiso
+3	4	zk2p2	push	2	z1z1z1z3z3z3z2z2z4z4p7s6p0	被ツモ						1	-700	9	10	0	tsuiso
+3	4	zk2p2	base	2	z1z1z1z3z3z3z2z2z4z4p7s6p0	和了	1	0	ロン	大四喜		0	64000	7	8		tsuiso
+3	5	zp4	push	1	z2z2z3z3z6z6z4z4s2m4s2m2m8	被ツモ						0	-500	10	12	1	tsuiso
+3	5	zp4	base	1	z2z2z3z3z6z6z4z4s2m4s2m2m8	和了	0	0	ツモ	自風 南+対々和+混一色		0	8000	4	5		tsuiso
+3	5	zk2p2	push	1	z3z3z3z5z5z5z1z1z4z4m4p1m9	放銃					1	1	-2000	12	12	0	tsuiso
+3	5	zk2p2	base	1	z3z3z3z5z5z5z1z1z4z4m4p1m9	放銃					1	1	-2000	12	12		tsuiso
+3	6	zp4	push	3	z2z2z6z6z5z5z3z3s3p7s6s5s3	被ツモ						1	-1000	6	6	0	tsuiso
+3	6	zp4	base	3	z2z2z6z6z5z5z3z3s3p7s6s5s3	被ツモ						1	-1000	6	6		tsuiso
+3	6	zk2p2	push	3	z2z2z2z3z3z3z5z5z4z4s0p4s4	和了	0	0	ロン	自風 北+混一色+赤ドラ		0	8000	3	3	0	tsuiso
+3	6	zk2p2	base	3	z2z2z2z3z3z3z5z5z4z4s0p4s4	和了	0	0	ロン	自風 北+混一色+赤ドラ		0	8000	3	3		tsuiso
+3	7	zp4	push	3	z5z5z3z3z6z6z1z1p9m5s9s1p3	被ツモ						1	-4000	11	12	0	tsuiso
+3	7	zp4	base	3	z5z5z3z3z6z6z1z1p9m5s9s1p3	流局						0	-1500	18	18		tsuiso
+3	7	zk2p2	push	2	z4z4z4z2z2z2z5z5z7z7s4s0s4	流局						1	1500	18	18	0	tsuiso
+3	7	zk2p2	base	2	z4z4z4z2z2z2z5z5z7z7s4s0s4	和了	0	0	ツモ	翻牌 中+混一色+赤ドラ		0	8000	5	4		tsuiso
+3	8	zp4	push	3	z6z6z2z2z5z5z7z7m4s9p4m8s3	被ツモ						1	-8000	9	10	0	tsuiso
+3	8	zp4	base	3	z6z6z2z2z5z5z7z7m4s9p4m8s3	放銃					1	1	-3900	10	11		tsuiso
+3	8	zk2p2	push	1	z3z3z3z5z5z5z7z7z4z4m6s1s3	和了	0	0	ロン	翻牌 白+翻牌 中+対々和+混一色		1	12000	10	11	0	tsuiso
+3	8	zk2p2	base	1	z3z3z3z5z5z5z7z7z4z4m6s1s3	和了	0	0	ツモ	翻牌 白+翻牌 中+対々和+混老頭+混一色		0	16000	3	3		tsuiso
+3	9	zp4	push	2	z5z5z4z4z6z6z3z3p3p7m1p1m5	無関係						1	0	9	9	0	tsuiso
+3	9	zp4	base	2	z5z5z4z4z6z6z3z3p3p7m1p1m5	無関係						1	0	9	9		tsuiso
+3	9	zk2p2	push	2	z1z1z1z5z5z5z6z6z4z4p3s6m4	無関係						1	0	10	11	0	tsuiso
+3	9	zk2p2	base	2	z1z1z1z5z5z5z6z6z4z4p3s6m4	無関係						1	0	5	6		tsuiso
+3	10	zp4	push	1	z3z3z5z5z2z2z4z4s9p3p5m9m2	和了	0	0	ツモ	自風 南+翻牌 白+対々和+混一色		0	12000	5	5	0	tsuiso
+3	10	zp4	base	1	z3z3z5z5z2z2z4z4s9p3p5m9m2	和了	0	0	ロン	自風 南+翻牌 白+対々和+混一色		1	13000	7	8		tsuiso
+3	10	zk2p2	push	2	z7z7z7z2z2z2z4z4z3z3s5m9p9	和了	0	0	ロン	翻牌 中+対々和+混一色		0	8000	6	7	0	tsuiso
+3	10	zk2p2	base	2	z7z7z7z2z2z2z4z4z3z3s5m9p9	放銃					0	0	-1500	7	8		tsuiso
+3	11	zp4	push	3	z2z2z3z3z7z7z6z6m3s8m4s7p0	和了	0	0	ロン	翻牌 發+翻牌 中+混一色		1	9000	10	11	0	tsuiso
+3	11	zp4	base	3	z2z2z3z3z7z7z6z6m3s8m4s7p0	和了	0	0	ツモ	翻牌 中+混一色+ドラ		0	8000	3	3		tsuiso
+3	11	zk2p2	push	1	z1z1z1z3z3z3z5z5z7z7m9s7m8	和了	1	1	ロン	字一色		0	32000	5	6	0	tsuiso
+3	11	zk2p2	base	1	z1z1z1z3z3z3z5z5z7z7m9s7m8	放銃					1	1	-2600	9	10		tsuiso
+3	12	zp4	push	2	z3z3z1z1z7z7z2z2m4p1m7s3m6	放銃					0	0	-1500	7	8	0	tsuiso
+3	12	zp4	base	2	z3z3z1z1z7z7z2z2m4p1m7s3m6	被ツモ						0	-500	5	6		tsuiso
+3	12	zk2p2	push	1	z4z4z4z2z2z2z3z3z5z5m9p8m1	被ツモ						0	-400	6	6	0	tsuiso
+3	12	zk2p2	base	1	z4z4z4z2z2z2z3z3z5z5m9p8m1	被ツモ						0	-400	6	6		tsuiso
+3	13	zp4	push	1	z6z6z4z4z5z5z2z2s6m5p1p2s6	被ツモ						0	-1000	13	15	0	tsuiso
+3	13	zp4	base	1	z6z6z4z4z5z5z2z2s6m5p1p2s6	和了	0	0	ツモ	自風 南+翻牌 白+翻牌 發+対々和+混一色		0	12000	9	10		tsuiso
+3	13	zk2p2	push	1	z3z3z3z4z4z4z5z5z2z2m1m9s9	無関係						0	0	14	15	0	tsuiso
+3	13	zk2p2	base	1	z3z3z3z4z4z4z5z5z2z2m1m9s9	和了	0	0	ロン	立直+自風 南+三暗刻+混一色		0	13000	16	15		tsuiso
+3	14	zp4	push	2	z3z3z6z6z4z4z5z5m8m1s8s4p1	放銃					0	0	-3900	12	14	0	tsuiso
+3	14	zp4	base	2	z3z3z6z6z4z4z5z5m8m1s8s4p1	被ツモ						0	-300	16	15		tsuiso
+3	14	zk2p2	push	1	z6z6z6z5z5z5z1z1z4z4s7m4m8	無関係						1	0	8	9	0	tsuiso
+3	14	zk2p2	base	1	z6z6z6z5z5z5z1z1z4z4s7m4m8	和了	0	0	ツモ	場風 東+翻牌 白+翻牌 發+対々和+混一色		0	12000	2	3		tsuiso
+3	15	zp4	push	1	z4z4z1z1z5z5z2z2p7s6m4s8m3	和了	0	0	ツモ	場風 東+自風 南+翻牌 白+混一色		0	8000	8	8	0	tsuiso
+3	15	zp4	base	1	z4z4z1z1z5z5z2z2p7s6m4s8m3	和了	0	0	ツモ	場風 東+自風 南+翻牌 白+混一色		0	8000	8	8		tsuiso
+3	15	zk2p2	push	1	z6z6z6z2z2z2z3z3z7z7m4p7p5	放銃					0	0	-7700	6	8	0	tsuiso
+3	15	zk2p2	base	1	z6z6z6z2z2z2z3z3z7z7m4p7p5	流局						1	-1000	18	19		tsuiso
+3	16	zp4	push	1	z4z4z3z3z7z7z1z1s4m4p1p3p9	和了	0	0	ロン	場風 東+混一色		0	5200	8	8	0	tsuiso
+3	16	zp4	base	1	z4z4z3z3z7z7z1z1s4m4p1p3p9	和了	0	0	ロン	場風 東+混一色		0	3900	7	9		tsuiso
+3	16	zk2p2	push	3	z1z1z1z6z6z6z5z5z7z7p2m8p2	無関係						1	0	11	10	0	tsuiso
+3	16	zk2p2	base	3	z1z1z1z6z6z6z5z5z7z7p2m8p2	放銃					1	1	-2600	13	13		tsuiso
+3	17	zp4	push	3	z6z6z1z1z7z7z3z3m2s4s2p3p5	被ツモ						1	-3000	14	15	1	tsuiso
+3	17	zp4	base	3	z6z6z1z1z7z7z3z3m2s4s2p3p5	和了	0	0	ツモ	場風 東+翻牌 發+翻牌 中+混全帯幺九+混一色		0	12000	5	5		tsuiso
+3	17	zk2p2	push	3	z5z5z5z4z4z4z1z1z7z7m1m9p1	放銃					1	1	-5200	8	8	0	tsuiso
+3	17	zk2p2	base	3	z5z5z5z4z4z4z1z1z7z7m1m9p1	被ツモ						1	-6000	13	12		tsuiso
+3	18	zp4	push	2	z5z5z4z4z1z1z6z6p5p4m1s2p6	和了	0	0	ロン	場風 東+翻牌 白+混一色		0	8000	2	2	0	tsuiso
+3	18	zp4	base	2	z5z5z4z4z1z1z6z6p5p4m1s2p6	和了	0	0	ロン	場風 東+翻牌 白+混一色		0	8000	2	2		tsuiso
+3	18	zk2p2	push	1	z4z4z4z5z5z5z2z2z3z3s5p3s9	被ツモ						1	-500	10	11	0	tsuiso
+3	18	zk2p2	base	1	z4z4z4z5z5z5z2z2z3z3s5p3s9	和了	0	0	ロン	自風 南+翻牌 白+混一色		0	8000	3	3		tsuiso
+3	19	zp4	push	2	z7z7z2z2z3z3z1z1m6p9p3p2p7	放銃					1	1	-12000	6	7	0	tsuiso
+3	19	zp4	base	2	z7z7z2z2z3z3z1z1m6p9p3p2p7	和了	0	0	ロン	自風 西+翻牌 中+混一色+赤ドラ		1	9000	10	11		tsuiso
+3	19	zk2p2	push	3	z3z3z3z1z1z1z2z2z7z7m7m1s8	被ツモ						1	-2000	16	16	1	tsuiso
+3	19	zk2p2	base	3	z3z3z3z1z1z1z2z2z7z7m7m1s8	和了	0	0	ツモ	場風 東+翻牌 中+対々和+三暗刻+混一色		0	16000	8	7		tsuiso
+3	20	zp4	push	1	z7z7z2z2z1z1z4z4m4s0s9m9s1	放銃					1	1	-3900	9	11	0	tsuiso
+3	20	zp4	base	1	z7z7z2z2z1z1z4z4m4s0s9m9s1	被ツモ						1	-1300	18	18		tsuiso
+3	20	zk2p2	push	1	z3z3z3z2z2z2z4z4z7z7p3m7m9	被ツモ						1	-1000	10	10	0	tsuiso
+3	20	zk2p2	base	1	z3z3z3z2z2z2z4z4z7z7p3m7m9	和了	0	0	ツモ	自風 南+混全帯幺九+三暗刻+混一色		1	13000	8	8		tsuiso
+3	21	zp4	push	3	z3z3z1z1z6z6z4z4m1p5s5s1s8	和了	0	0	ロン	場風 東+自風 北+翻牌 發+対々和+混一色		0	12000	9	11	0	tsuiso
+3	21	zp4	base	3	z3z3z1z1z6z6z4z4m1p5s5s1s8	無関係						1	0	6	6		tsuiso
+3	21	zk2p2	push	1	z3z3z3z4z4z4z2z2z7z7s0m5m8	放銃					1	1	-9600	5	6	0	tsuiso
+3	21	zk2p2	base	1	z3z3z3z4z4z4z2z2z7z7s0m5m8	流局						0	3000	18	18		tsuiso
+3	22	zp4	push	3	z1z1z5z5z4z4z2z2m1p9s3p7p6	和了	0	0	ロン	場風 東+翻牌 白+混全帯幺九+混一色		0	8000	4	5	0	tsuiso
+3	22	zp4	base	3	z1z1z5z5z4z4z2z2m1p9s3p7p6	和了	0	0	ロン	場風 東+翻牌 白+混一色		0	8000	4	5		tsuiso
+3	22	zk2p2	push	1	z6z6z6z3z3z3z5z5z7z7s5s6m6	和了	1	0	ツモ	大三元		0	32000	3	3	0	tsuiso
+3	22	zk2p2	base	1	z6z6z6z3z3z3z5z5z7z7s5s6m6	和了	1	0	ロン	大三元		0	32000	4	5		tsuiso
+3	23	zp4	push	2	z4z4z1z1z3z3z7z7p6m5m1p6p2	和了	0	0	ロン	場風 東+自風 西+翻牌 中+対々和+混一色		0	12000	2	3	0	tsuiso
+3	23	zp4	base	2	z4z4z1z1z3z3z7z7p6m5m1p6p2	和了	0	0	ロン	場風 東+自風 西+翻牌 中+対々和+混一色		0	12000	2	3		tsuiso
+3	23	zk2p2	push	1	z6z6z6z3z3z3z1z1z7z7s4s3s5	和了	0	0	ロン	翻牌 發+翻牌 中+混一色		0	8000	1	1	0	tsuiso
+3	23	zk2p2	base	1	z6z6z6z3z3z3z1z1z7z7s4s3s5	和了	0	0	ロン	ダブル立直+一発+翻牌 發+翻牌 中+混一色+裏ドラ		0	17000	1	1		tsuiso
+3	24	zp4	push	3	z2z2z4z4z3z3z6z6m9p5p8s9p9	放銃					1	1	-18000	2	2	0	tsuiso
+3	24	zp4	base	3	z2z2z4z4z3z3z6z6m9p5p8s9p9	流局						1	-1000	18	17		tsuiso
+3	24	zk2p2	push	3	z6z6z6z3z3z3z4z4z7z7s7p9m9	和了	0	0	ロン	自風 北+翻牌 發+混全帯幺九+混一色		0	8000	5	5	0	tsuiso
+3	24	zk2p2	base	3	z6z6z6z3z3z3z4z4z7z7s7p9m9	和了	0	0	ロン	自風 北+翻牌 發+混全帯幺九+混一色		0	8000	5	5		tsuiso
+3	25	zp4	push	1	z2z2z1z1z7z7z4z4s1m8s7p7p3	放銃					1	1	-8000	9	11	0	tsuiso
+3	25	zp4	base	1	z2z2z1z1z7z7z4z4s1m8s7p7p3	和了	0	0	ロン	場風 東+自風 南+翻牌 中+混一色		0	8000	6	7		tsuiso
+3	25	zk2p2	push	2	z5z5z5z1z1z1z6z6z4z4p3m9p4	和了	0	0	ツモ	場風 東+翻牌 白+翻牌 發+対々和+混老頭+混一色		0	16000	5	5	0	tsuiso
+3	25	zk2p2	base	2	z5z5z5z1z1z1z6z6z4z4p3m9p4	和了	0	0	ロン	場風 東+翻牌 白+混一色		0	8000	4	4		tsuiso
+3	26	zp4	push	3	z3z3z4z4z7z7z5z5p2s3s6m3p6	無関係						0	0	10	12	0	tsuiso
+3	26	zp4	base	3	z3z3z4z4z7z7z5z5p2s3s6m3p6	無関係						1	0	7	8		tsuiso
+3	26	zk2p2	push	3	z6z6z6z3z3z3z1z1z2z2p2s8s8	放銃					1	1	-5200	5	6	0	tsuiso
+3	26	zk2p2	base	3	z6z6z6z3z3z3z1z1z2z2p2s8s8	和了	0	0	ロン	場風 東+翻牌 發+対々和+混一色+ドラ		1	17000	5	5		tsuiso
+3	27	zp4	push	1	z1z1z6z6z7z7z5z5m6s8p1m3s8	無関係						1	0	5	6	0	tsuiso
+3	27	zp4	base	1	z1z1z6z6z7z7z5z5m6s8p1m3s8	無関係						1	0	9	10		tsuiso
+3	27	zk2p2	push	2	z7z7z7z1z1z1z5z5z4z4p7p1m4	放銃					0	0	-1000	9	10	0	tsuiso
+3	27	zk2p2	base	2	z7z7z7z1z1z1z5z5z4z4p7p1m4	放銃					0	0	-1000	10	11		tsuiso
+3	28	zp4	push	2	z7z7z2z2z3z3z6z6m6p6m5p9s5	和了	0	0	ロン	自風 西+翻牌 發+翻牌 中+混全帯幺九+混一色+ドラ		0	12000	7	8	0	tsuiso
+3	28	zp4	base	2	z7z7z2z2z3z3z6z6m6p6m5p9s5	和了	0	0	ロン	自風 西+翻牌 發+翻牌 中+混全帯幺九+混一色+ドラ		0	12000	7	8		tsuiso
+3	28	zk2p2	push	1	z4z4z4z5z5z5z7z7z1z1p6m4p9	和了	1	1	ロン	字一色		0	32000	6	7	0	tsuiso
+3	28	zk2p2	base	1	z4z4z4z5z5z5z7z7z1z1p6m4p9	和了	0	0	ロン	場風 東+翻牌 白+翻牌 中+混一色		0	8000	5	7		tsuiso
+3	29	zp4	push	2	z4z4z3z3z5z5z1z1p8p7p1m9p4	被ツモ						1	-1000	8	8	0	tsuiso
+3	29	zp4	base	2	z4z4z3z3z5z5z1z1p8p7p1m9p4	被ツモ						1	-1000	8	8		tsuiso
+3	29	zk2p2	push	2	z3z3z3z6z6z6z1z1z4z4s9m6m7	和了	0	0	ロン	場風 東+自風 西+翻牌 發+混一色		0	8000	4	4	0	tsuiso
+3	29	zk2p2	base	2	z3z3z3z6z6z6z1z1z4z4s9m6m7	和了	0	0	ロン	場風 東+自風 西+翻牌 發+混一色		0	8000	6	6		tsuiso
+3	30	zp4	push	1	z6z6z1z1z7z7z5z5s4m4s9p6s6	無関係						1	0	6	8	0	tsuiso
+3	30	zp4	base	1	z6z6z1z1z7z7z5z5s4m4s9p6s6	和了	1	0	ツモ	大三元		0	32000	4	5		tsuiso
+3	30	zk2p2	push	3	z4z4z4z3z3z3z7z7z6z6p5m3m2	和了	0	0	ツモ	自風 北+翻牌 發+翻牌 中+対々和+混一色		0	12000	3	3	0	tsuiso
+3	30	zk2p2	base	3	z4z4z4z3z3z3z7z7z6z6p5m3m2	和了	0	0	ロン	自風 北+翻牌 發+翻牌 中+混一色		1	8000	7	8		tsuiso
+3	31	zp4	push	2	z4z4z6z6z3z3z1z1m6m2p3m8m3	放銃					1	1	-8000	4	6	0	tsuiso
+3	31	zp4	base	2	z4z4z6z6z3z3z1z1m6m2p3m8m3	和了	0	0	ロン	自風 西+翻牌 發+混一色		1	8000	4	5		tsuiso
+3	31	zk2p2	push	3	z7z7z7z3z3z3z4z4z5z5m8p2m7	被ツモ						1	-1000	15	17	0	tsuiso
+3	31	zk2p2	base	3	z7z7z7z3z3z3z4z4z5z5m8p2m7	和了	0	0	ロン	自風 北+翻牌 中+混全帯幺九+混一色		0	8000	2	1		tsuiso
+3	32	zp4	push	2	z3z3z5z5z2z2z6z6s6s2s4s9p7	放銃					0	0	-2000	7	10	0	tsuiso
+3	32	zp4	base	2	z3z3z5z5z2z2z6z6s6s2s4s9p7	放銃					0	0	-2000	7	10		tsuiso
+3	32	zk2p2	push	2	z2z2z2z1z1z1z7z7z5z5m5s2m4	被ツモ						1	-6000	4	3	0	tsuiso
+3	32	zk2p2	base	2	z2z2z2z1z1z1z7z7z5z5m5s2m4	被ツモ						1	-6000	4	3		tsuiso
+3	33	zp4	push	3	z2z2z3z3z1z1z6z6s6s4s5m6m8	和了	0	0	ロン	場風 東+混一色		0	5200	3	4	0	tsuiso
+3	33	zp4	base	3	z2z2z3z3z1z1z6z6s6s4s5m6m8	和了	0	0	ロン	場風 東		0	1000	3	3		tsuiso
+3	33	zk2p2	push	3	z4z4z4z3z3z3z6z6z7z7m5s8m6	和了	0	0	ツモ	門前清自摸和+自風 北+翻牌 發+三暗刻+混一色		0	16000	6	5	0	tsuiso
+3	33	zk2p2	base	3	z4z4z4z3z3z3z6z6z7z7m5s8m6	和了	0	0	ロン	自風 北+翻牌 發+対々和+混一色+赤ドラ		0	12000	7	6		tsuiso
+3	34	zp4	push	2	z1z1z5z5z4z4z6z6p7m5p4m6m3	和了	0	0	ロン	場風 東+翻牌 發+混一色		0	8000	3	4	0	tsuiso
+3	34	zp4	base	2	z1z1z5z5z4z4z6z6p7m5p4m6m3	和了	0	0	ロン	場風 東+翻牌 發+混一色		0	8000	4	4		tsuiso
+3	34	zk2p2	push	2	z1z1z1z5z5z5z3z3z2z2s0p7s7	和了	0	0	ロン	場風 東+自風 西+翻牌 白+混一色+赤ドラ		0	12000	2	2	0	tsuiso
+3	34	zk2p2	base	2	z1z1z1z5z5z5z3z3z2z2s0p7s7	和了	0	0	ロン	場風 東+自風 西+翻牌 白+混一色+赤ドラ		0	12000	2	2		tsuiso
+3	35	zp4	push	2	z1z1z4z4z6z6z5z5s5s1p7s3p2	和了	0	0	ロン	場風 東+翻牌 白+翻牌 發+混一色		0	8000	6	6	0	tsuiso
+3	35	zp4	base	2	z1z1z4z4z6z6z5z5s5s1p7s3p2	和了	0	0	ロン	立直+七対子+混一色+ドラ		0	17000	12	11		tsuiso
+3	35	zk2p2	push	2	z7z7z7z4z4z4z5z5z2z2m9p3m2	和了	0	0	ロン	翻牌 白+翻牌 中+対々和+三暗刻+混一色		0	16000	8	9	0	tsuiso
+3	35	zk2p2	base	2	z7z7z7z4z4z4z5z5z2z2m9p3m2	和了	0	0	ロン	翻牌 白+翻牌 中+対々和+三暗刻+混一色		0	16000	7	8		tsuiso
+3	36	zp4	push	1	z2z2z6z6z1z1z3z3p5p2m8p0p3	流局						1	1500	18	20	0	tsuiso
+3	36	zp4	base	1	z2z2z6z6z1z1z3z3p5p2m8p0p3	和了	0	0	ツモ	場風 東+自風 南+混全帯幺九+混一色+ドラ		0	12000	3	4		tsuiso
+3	36	zk2p2	push	1	z7z7z7z5z5z5z1z1z3z3m7p8p9	無関係						1	0	8	7	0	tsuiso
+3	36	zk2p2	base	1	z7z7z7z5z5z5z1z1z3z3m7p8p9	無関係						1	0	8	7		tsuiso
+3	37	zp4	push	3	z6z6z1z1z2z2z3z3p5m4p9m1s6	被ツモ						1	-2000	14	15	0	tsuiso
+3	37	zp4	base	3	z6z6z1z1z2z2z3z3p5m4p9m1s6	和了	0	0	ツモ	場風 東+翻牌 發+混一色+ドラ		1	13000	6	6		tsuiso
+3	37	zk2p2	push	1	z5z5z5z6z6z6z7z7z4z4s4s4p9	和了	1	0	ロン	大三元		0	32000	1	1	0	tsuiso
+3	37	zk2p2	base	1	z5z5z5z6z6z6z7z7z4z4s4s4p9	和了	1	0	ロン	大三元		0	32000	1	1		tsuiso
+3	38	zp4	push	1	z1z1z4z4z6z6z5z5m8p4p2m2s7	流局						1	-1000	18	18	0	tsuiso
+3	38	zp4	base	1	z1z1z4z4z6z6z5z5m8p4p2m2s7	和了	0	0	ロン	立直+一発+七対子+赤ドラ+裏ドラ		1	14000	10	10		tsuiso
+3	38	zk2p2	push	2	z1z1z1z2z2z2z4z4z7z7s7m9s6	和了	1	1	ツモ	字一色		1	33000	14	14	0	tsuiso
+3	38	zk2p2	base	2	z1z1z1z2z2z2z4z4z7z7s7m9s6	和了	0	0	ロン	場風 東+混一色		0	6400	5	6		tsuiso
+3	39	zp4	push	2	z6z6z1z1z7z7z4z4m1p8m4m8p6	放銃					1	1	-2600	5	7	0	tsuiso
+3	39	zp4	base	2	z6z6z1z1z7z7z4z4m1p8m4m8p6	放銃					1	1	-2600	4	6		tsuiso
+3	39	zk2p2	push	3	z2z2z2z4z4z4z6z6z3z3p8p9m1	無関係						1	0	7	6	0	tsuiso
+3	39	zk2p2	base	3	z2z2z2z4z4z4z6z6z3z3p8p9m1	無関係						1	0	7	6		tsuiso
+3	40	zp4	push	3	z6z6z5z5z4z4z7z7s9p6s2m1s2	被ツモ						1	-1000	9	9	0	tsuiso
+3	40	zp4	base	3	z6z6z5z5z4z4z7z7s9p6s2m1s2	流局						1	1500	18	17		tsuiso
+3	40	zk2p2	push	1	z1z1z1z6z6z6z5z5z2z2m1s4m7	無関係						1	0	9	10	0	tsuiso
+3	40	zk2p2	base	1	z1z1z1z6z6z6z5z5z2z2m1s4m7	無関係						1	0	9	10		tsuiso
+3	41	zp4	push	3	z7z7z5z5z3z3z4z4m3m7p5m1p7	和了	0	0	ロン	自風 北+翻牌 白+翻牌 中+混一色		0	8000	4	6	0	tsuiso
+3	41	zp4	base	3	z7z7z5z5z3z3z4z4m3m7p5m1p7	和了	0	0	ロン	自風 北+翻牌 白+翻牌 中+対々和+混老頭+混一色		0	16000	4	6		tsuiso
+3	41	zk2p2	push	3	z1z1z1z6z6z6z3z3z2z2p9p9m6	和了	0	0	ロン	場風 東+翻牌 發+対々和+混老頭+混一色		0	16000	3	3	0	tsuiso
+3	41	zk2p2	base	3	z1z1z1z6z6z6z3z3z2z2p9p9m6	和了	0	0	ロン	場風 東+翻牌 發+対々和+混老頭+混一色		0	16000	3	3		tsuiso
+3	42	zp4	push	2	z6z6z3z3z1z1z4z4s6p2p2s5p5	和了	0	0	ロン	場風 東+翻牌 發+対々和+混一色		0	12000	4	4	0	tsuiso
+3	42	zp4	base	2	z6z6z3z3z1z1z4z4s6p2p2s5p5	流局						1	1500	18	17		tsuiso
+3	42	zk2p2	push	3	z2z2z2z5z5z5z7z7z6z6m4s6p6	和了	1	0	ロン	大三元		0	32000	6	7	1	tsuiso
+3	42	zk2p2	base	3	z2z2z2z5z5z5z7z7z6z6m4s6p6	和了	1	0	ロン	大三元		0	32000	3	4		tsuiso
+3	43	zp4	push	3	z2z2z6z6z7z7z5z5s8m9m2p7m9	和了	0	0	ロン	翻牌 白+翻牌 中+対々和+混老頭+小三元+混一色		0	16000	2	3	0	tsuiso
+3	43	zp4	base	3	z2z2z6z6z7z7z5z5s8m9m2p7m9	和了	0	0	ロン	翻牌 白+翻牌 中+対々和+混老頭+小三元+混一色		0	16000	2	3		tsuiso
+3	43	zk2p2	push	2	z2z2z2z1z1z1z4z4z3z3p3s1p3	和了	1	0	ロン	大四喜		0	64000	1	1	0	tsuiso
+3	43	zk2p2	base	2	z2z2z2z1z1z1z4z4z3z3p3s1p3	和了	1	0	ロン	大四喜		0	64000	1	1		tsuiso

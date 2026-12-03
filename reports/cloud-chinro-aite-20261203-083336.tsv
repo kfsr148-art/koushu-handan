@@ -1,0 +1,694 @@
+# 雲で回した 清老頭 の相手あり測り（20261203-083336 UTC・push/base の腕・同じ山）。
+本	周	枠	腕	席	配牌	結果	役満	形和了	和了型	役名	放銃先リーチ	受リーチ	点棒	巡目	打数	見切り	件
+0	1	rp4	push	3	s1s1m9m9p1p1p9p9z2z6z4p3s5	放銃					0	0	-1000	8	10	0	chinro
+0	1	rp4	base	3	s1s1m9m9p1p1p9p9z2z6z4p3s5	放銃					0	1	-2000	9	9		chinro
+0	1	rk2p2	push	3	s1s1s1m9m9m9m1m1s9s9s6z6p3	流局						1	1000	18	18	0	chinro
+0	1	rk2p2	base	3	s1s1s1m9m9m9m1m1s9s9s6z6p3	和了	0	0	ロン	立直+対々和+三暗刻+裏ドラ		1	18000	9	9		chinro
+0	2	rp4	push	2	s1s1p9p9p1p1m9m9s4z3z4m3s7	放銃					0	1	-7700	15	15	0	chinro
+0	2	rp4	base	2	s1s1p9p9p1p1m9m9s4z3z4m3s7	和了	0	0	ツモ	嶺上開花+対々和+混老頭		0	8000	5	6		chinro
+0	2	rk2p2	push	1	s9s9s9s1s1s1p9p9m1m1z3m4p7	和了	0	0	ロン	純全帯幺九		0	3200	7	7	0	chinro
+0	2	rk2p2	base	1	s9s9s9s1s1s1p9p9m1m1z3m4p7	和了	0	0	ロン	純全帯幺九		0	3200	7	7		chinro
+0	3	rp4	push	2	p1p1m1m1s9s9p9p9s4p4m8p6s2	放銃					1	1	-7700	11	12	0	chinro
+0	3	rp4	base	2	p1p1m1m1s9s9p9p9s4p4m8p6s2	無関係						1	0	6	6		chinro
+0	3	rk2p2	push	1	s9s9s9p9p9p9m1m1p1p1z1z7p6	和了	0	0	ツモ	純全帯幺九		1	4200	6	5	0	chinro
+0	3	rk2p2	base	1	s9s9s9p9p9p9m1m1p1p1z1z7p6	放銃					1	1	-2000	15	16		chinro
+0	4	rp4	push	1	s1s1p1p1m9m9m1m1m7m8s6p5m0	流局						1	1000	18	19	0	chinro
+0	4	rp4	base	1	s1s1p1p1m9m9m1m1m7m8s6p5m0	放銃					0	0	-7700	11	13		chinro
+0	4	rk2p2	push	3	s1s1s1m1m1m1m9m9p1p1m8s3z6	無関係						0	0	18	19	1	chinro
+0	4	rk2p2	base	3	s1s1s1m1m1m1m9m9p1p1m8s3z6	和了	1	1	ロン	清老頭		0	32000	5	5		chinro
+0	5	rp4	push	3	p9p9m1m1m9m9p1p1p7m2z2m5s4	放銃					0	0	-2000	10	11	0	chinro
+0	5	rp4	base	3	p9p9m1m1m9m9p1p1p7m2z2m5s4	被ツモ						1	-500	10	10		chinro
+0	5	rk2p2	push	3	p1p1p1s1s1s1p9p9s9s9z6m5z7	和了	0	0	ロン	対々和		0	3200	5	6	0	chinro
+0	5	rk2p2	base	3	p1p1p1s1s1s1p9p9s9s9z6m5z7	放銃					0	1	-12000	10	12		chinro
+0	6	rp4	push	1	p1p1p9p9m9m9s1s1s5p4m8z2p4	無関係						1	0	11	12	0	chinro
+0	6	rp4	base	1	p1p1p9p9m9m9s1s1s5p4m8z2p4	無関係						0	0	11	13		chinro
+0	6	rk2p2	push	2	p1p1p1p9p9p9m1m1s1s1m6p3s8	放銃					1	1	-5800	10	11	0	chinro
+0	6	rk2p2	base	2	p1p1p1p9p9p9m1m1s1s1m6p3s8	被ツモ						1	-2600	7	7		chinro
+0	7	rp4	push	2	s9s9m1m1p1p1s1s1z1z5p8m3m3	放銃					1	1	-7700	6	7	0	chinro
+0	7	rp4	base	2	s9s9m1m1p1p1s1s1z1z5p8m3m3	放銃					0	0	-2000	8	9		chinro
+0	7	rk2p2	push	1	m1m1m1m9m9m9p9p9s1s1s6m3z6	和了	0	0	ロン	三暗刻		1	4900	12	12	0	chinro
+0	7	rk2p2	base	1	m1m1m1m9m9m9p9p9s1s1s6m3z6	放銃					0	1	-1500	13	13		chinro
+0	8	rp4	push	2	s1s1m1m1s9s9p1p1z2z2s7m2z4	無関係						1	0	12	12	0	chinro
+0	8	rp4	base	2	s1s1m1m1s9s9p1p1z2z2s7m2z4	和了	0	0	ロン	対々和+混老頭		0	8000	2	4		chinro
+0	8	rk2p2	push	2	m9m9m9p1p1p1s9s9p9p9m4m2p8	被ツモ						1	-4000	17	17	0	chinro
+0	8	rk2p2	base	2	m9m9m9p1p1p1s9s9p9p9m4m2p8	被ツモ						0	-1000	7	7		chinro
+0	9	rp4	push	1	m9m9p9p9p1p1s1s1p5s5s7p2s7	和了	0	0	ロン	純全帯幺九		0	2600	4	5	0	chinro
+0	9	rp4	base	1	m9m9p9p9p1p1s1s1p5s5s7p2s7	無関係						1	0	10	10		chinro
+0	9	rk2p2	push	2	s1s1s1p1p1p1p9p9m9m9m3z4m6	和了	0	0	ロン	対々和+混老頭		0	8000	6	7	0	chinro
+0	9	rk2p2	base	2	s1s1s1p1p1p1p9p9m9m9m3z4m6	無関係						0	0	10	10		chinro
+0	10	rp4	push	3	m1m1p9p9s9s9s1s1m0p6z2z4z4	和了	0	0	ロン	対々和+混老頭		0	8000	6	6	0	chinro
+0	10	rp4	base	3	m1m1p9p9s9s9s1s1m0p6z2z4z4	放銃					0	0	-1000	11	11		chinro
+0	10	rk2p2	push	1	p9p9p9s1s1s1p1p1m1m1s2p7p5	無関係						1	0	10	12	0	chinro
+0	10	rk2p2	base	1	p9p9p9s1s1s1p1p1m1m1s2p7p5	被ツモ						1	-3000	16	17		chinro
+0	11	rp4	push	2	p1p1p9p9m1m1s1s1m7m4s2s7m4	無関係						1	0	11	13	1	chinro
+0	11	rp4	base	2	p1p1p9p9m1m1s1s1m7m4s2s7m4	被ツモ						1	-4000	10	10		chinro
+0	11	rk2p2	push	3	p1p1p1s1s1s1m9m9p9p9m2m5s3	放銃					0	1	-7700	10	10	0	chinro
+0	11	rk2p2	base	3	p1p1p1s1s1s1m9m9p9p9m2m5s3	無関係						1	0	12	11		chinro
+0	12	rp4	push	2	s1s1p1p1m9m9m1m1s3z5p0s3z6	無関係						0	0	11	12	0	chinro
+0	12	rp4	base	2	s1s1p1p1m9m9m1m1s3z5p0s3z6	和了	0	0	ロン	立直+七対子+ドラ+赤ドラ		1	14000	14	14		chinro
+0	12	rk2p2	push	1	p9p9p9m9m9m9m1m1p1p1p8p3p3	和了	0	0	ロン	対々和+三暗刻		0	8000	4	4	0	chinro
+0	12	rk2p2	base	1	p9p9p9m9m9m9m1m1p1p1p8p3p3	和了	0	0	ロン	対々和		0	3200	3	4		chinro
+0	13	rp4	push	3	s1s1p9p9s9s9m9m9s4z2z1s6m4	放銃					0	0	-2900	7	8	0	chinro
+0	13	rp4	base	3	s1s1p9p9s9s9m9m9s4z2z1s6m4	放銃					0	0	-2000	8	9		chinro
+0	13	rk2p2	push	3	s1s1s1m9m9m9p9p9p1p1s2m7p5	放銃					0	0	-5800	13	15	0	chinro
+0	13	rk2p2	base	3	s1s1s1m9m9m9p9p9p1p1s2m7p5	無関係						0	0	12	11		chinro
+0	14	rp4	push	2	m1m1m9m9s1s1s9s9s8m3s5m5z4	放銃					1	1	-14600	13	15	0	chinro
+0	14	rp4	base	2	m1m1m9m9s1s1s9s9s8m3s5m5z4	被ツモ						1	-2000	11	11		chinro
+0	14	rk2p2	push	1	p1p1p1m9m9m9m1m1s1s1m8z3p5	放銃					1	1	-5200	8	8	0	chinro
+0	14	rk2p2	base	1	p1p1p1m9m9m9m1m1s1s1m8z3p5	放銃					1	1	-5200	8	8		chinro
+0	15	rp4	push	2	m9m9s1s1p9p9m1m1z5z2p6z4m8	放銃					0	0	-2000	12	15	0	chinro
+0	15	rp4	base	2	m9m9s1s1p9p9m1m1z5z2p6z4m8	放銃					0	0	-9600	12	12		chinro
+0	15	rk2p2	push	3	s9s9s9s1s1s1m1m1m9m9z5m8m7	和了	0	0	ツモ	対々和		0	3200	8	8	0	chinro
+0	15	rk2p2	base	3	s9s9s9s1s1s1m1m1m9m9z5m8m7	和了	0	0	ロン	立直		0	2600	6	5		chinro
+0	16	rp4	push	3	m1m1m9m9p9p9s9s9p8s6m6z6z7	無関係						1	0	8	7	0	chinro
+0	16	rp4	base	3	m1m1m9m9p9p9s9s9p8s6m6z6z7	無関係						1	0	10	9		chinro
+0	16	rk2p2	push	3	p1p1p1m1m1m1m9m9s9s9m2p4s4	和了	0	0	ロン	対々和		1	4200	5	6	0	chinro
+0	16	rk2p2	base	3	p1p1p1m1m1m1m9m9s9s9m2p4s4	無関係						1	0	10	10		chinro
+0	17	rp4	push	3	m1m1m9m9s1s1s9s9p3z2s2z2m7	放銃					0	1	-3900	10	11	0	chinro
+0	17	rp4	base	3	m1m1m9m9s1s1s9s9p3z2s2z2m7	被ツモ						1	-3000	14	13		chinro
+0	17	rk2p2	push	1	s1s1s1m9m9m9p1p1s9s9z7p3z6	無関係						1	0	12	12	0	chinro
+0	17	rk2p2	base	1	s1s1s1m9m9m9p1p1s9s9z7p3z6	無関係						0	0	13	13		chinro
+0	18	rp4	push	2	m9m9s9s9p9p9s1s1p4s6z5p2s3	被ツモ						1	-3900	6	7	0	chinro
+0	18	rp4	base	2	m9m9s9s9p9p9s1s1p4s6z5p2s3	無関係						1	0	6	6		chinro
+0	18	rk2p2	push	1	p1p1p1s1s1s1m9m9m1m1s3s8p7	無関係						0	0	8	8	0	chinro
+0	18	rk2p2	base	1	p1p1p1s1s1s1m9m9m1m1s3s8p7	和了	0	0	ロン	純全帯幺九		1	3600	7	6		chinro
+0	19	rp4	push	1	s1s1m9m9p9p9m1m1p4s6s7p8m6	被ツモ						1	-2000	7	8	0	chinro
+0	19	rp4	base	1	s1s1m9m9p9p9m1m1p4s6s7p8m6	流局						1	-1500	18	17		chinro
+0	19	rk2p2	push	2	p9p9p9s9s9s9m1m1p1p1m6m5m6	無関係						0	0	8	7	0	chinro
+0	19	rk2p2	base	2	p9p9p9s9s9s9m1m1p1p1m6m5m6	放銃					1	1	-8000	18	18		chinro
+0	20	rp4	push	1	p9p9s9s9s1s1m1m1z3z5m2p3p6	被ツモ						1	-500	12	14	1	chinro
+0	20	rp4	base	1	p9p9s9s9s1s1m1m1z3z5m2p3p6	被ツモ						1	-500	12	12		chinro
+0	20	rk2p2	push	2	p1p1p1s1s1s1s9s9p9p9p8p3p2	放銃					1	1	-1600	13	14	0	chinro
+0	20	rk2p2	base	2	p1p1p1s1s1s1s9s9p9p9p8p3p2	和了	0	0	ロン	純全帯幺九		0	2600	7	7		chinro
+0	21	rp4	push	3	s1s1p1p1m1m1p9p9p4z7p2s3p2	和了	0	0	ロン	三色同刻+純全帯幺九		0	8000	7	9	0	chinro
+0	21	rp4	base	3	s1s1p1p1m1m1p9p9p4z7p2s3p2	放銃					0	0	-2000	7	7		chinro
+0	21	rk2p2	push	2	p1p1p1m1m1m1s9s9s1s1z5z3p5	和了	0	0	ロン	翻牌 白+対々和+三色同刻+混老頭+ドラ		0	16000	9	9	0	chinro
+0	21	rk2p2	base	2	p1p1p1m1m1m1s9s9s1s1z5z3p5	和了	0	0	ロン	翻牌 白+対々和+三色同刻+混老頭+ドラ		0	16000	9	9		chinro
+0	22	rp4	push	2	s1s1m9m9p1p1s9s9p7m4z2s7p8	放銃					1	1	-11600	8	9	0	chinro
+0	22	rp4	base	2	s1s1m9m9p1p1s9s9p7m4z2s7p8	被ツモ						1	-1300	11	10		chinro
+0	22	rk2p2	push	1	m1m1m1p9p9p9s9s9p1p1p8z7z6	無関係						0	0	8	11	0	chinro
+0	22	rk2p2	base	1	m1m1m1p9p9p9s9s9p1p1p8z7z6	和了	0	0	ロン	対々和		0	3200	6	8		chinro
+0	23	rp4	push	1	s1s1p9p9s9s9m1m1m3p2s5m6s6	無関係						0	0	13	14	0	chinro
+0	23	rp4	base	1	s1s1p9p9s9s9m1m1m3p2s5m6s6	和了	0	0	ロン	立直		0	2600	13	13		chinro
+0	23	rk2p2	push	1	m9m9m9m1m1m1s9s9s1s1s4z4p3	放銃					1	1	-2600	7	8	0	chinro
+0	23	rk2p2	base	1	m9m9m9m1m1m1s9s9s1s1s4z4p3	和了	0	0	ツモ	立直+門前清自摸和+三暗刻		0	9000	14	13		chinro
+0	24	rp4	push	1	p9p9m9m9s1s1s9s9s4z7p2p5m5	放銃					0	1	-1500	12	13	0	chinro
+0	24	rp4	base	1	p9p9m9m9s1s1s9s9s4z7p2p5m5	被ツモ						1	-4000	12	12		chinro
+0	24	rk2p2	push	1	p9p9p9m1m1m1s9s9p1p1s5p2s7	放銃					0	0	-2000	7	8	0	chinro
+0	24	rk2p2	base	1	p9p9p9m1m1m1s9s9p1p1s5p2s7	和了	0	0	ロン	立直		0	2600	6	6		chinro
+0	25	rp4	push	3	s9s9m1m1s1s1p9p9p4p2m8m2z7	和了	0	0	ロン	七対子		0	1600	3	2	0	chinro
+0	25	rp4	base	3	s9s9m1m1s1s1p9p9p4p2m8m2z7	和了	0	0	ロン	立直+七対子		0	4200	7	6		chinro
+0	25	rk2p2	push	3	m1m1m1s1s1s1p1p1s9s9s8s3p5	被ツモ						0	-3000	5	5	0	chinro
+0	25	rk2p2	base	3	m1m1m1s1s1s1p1p1s9s9s8s3p5	放銃					0	1	-2900	13	15		chinro
+0	26	rp4	push	2	p1p1s1s1m1m1p9p9z6p2p2s7m7	放銃					1	1	-2600	8	9	0	chinro
+0	26	rp4	base	2	p1p1s1s1m1m1p9p9z6p2p2s7m7	流局						0	1500	18	17		chinro
+0	26	rk2p2	push	2	s1s1s1p1p1p1m1m1s9s9m8z5p5	流局						0	0	1	1	0	chinro
+0	26	rk2p2	base	2	s1s1s1p1p1p1m1m1s9s9m8z5p5	流局						0	0	1	1		chinro
+0	27	rp4	push	3	s1s1m1m1s9s9m9m9m0p6z7s2p3	無関係						0	0	7	7	0	chinro
+0	27	rp4	base	3	s1s1m1m1s9s9m9m9m0p6z7s2p3	和了	0	0	ツモ	立直+門前清自摸和+七対子+赤ドラ		1	10000	7	5		chinro
+0	27	rk2p2	push	3	s9s9s9p9p9p9p1p1m9m9p7z3s2	放銃					0	0	-2000	10	11	0	chinro
+0	27	rk2p2	base	3	s9s9s9p9p9p9p1p1m9m9p7z3s2	和了	0	0	ロン	三色同刻+純全帯幺九		0	8000	4	4		chinro
+0	28	rp4	push	1	s1s1p1p1m1m1s9s9z4m4p4p7p6	被ツモ						1	-2000	12	14	0	chinro
+0	28	rp4	base	1	s1s1p1p1m1m1s9s9z4m4p4p7p6	被ツモ						0	-2000	8	7		chinro
+0	28	rk2p2	push	1	p9p9p9s9s9s9p1p1s1s1z4m5p2	放銃					1	1	-5800	14	16	0	chinro
+0	28	rk2p2	base	1	p9p9p9s9s9s9p1p1s1s1z4m5p2	和了	0	0	ツモ	三暗刻		0	3200	5	4		chinro
+0	29	rp4	push	1	p9p9m1m1m9m9s1s1s3p6s7p2s4	無関係						0	0	7	9	0	chinro
+0	29	rp4	base	1	p9p9m1m1m9m9s1s1s3p6s7p2s4	放銃					1	1	-14000	14	15		chinro
+0	29	rk2p2	push	1	m1m1m1p9p9p9p1p1m9m9p4s8p8	無関係						0	0	7	8	0	chinro
+0	29	rk2p2	base	1	m1m1m1p9p9p9p1p1m9m9p4s8p8	和了	0	0	ロン	立直		1	3600	9	9		chinro
+0	30	rp4	push	1	p9p9p1p1m9m9m1m1z3m6s2z5z1	無関係						1	0	7	7	0	chinro
+0	30	rp4	base	1	p9p9p1p1m9m9m1m1z3m6s2z5z1	放銃					0	1	-1500	10	10		chinro
+0	30	rk2p2	push	1	p9p9p9m9m9m9m1m1p1p1s5s8p7	放銃					0	0	-1500	9	11	0	chinro
+0	30	rk2p2	base	1	p9p9p9m9m9m9m1m1p1p1s5s8p7	無関係						1	0	8	8		chinro
+0	31	rp4	push	1	m1m1s9s9p1p1m9m9s2m5s3m5s8	放銃					0	0	-11600	8	10	0	chinro
+0	31	rp4	base	1	m1m1s9s9p1p1m9m9s2m5s3m5s8	放銃					0	0	-5800	4	4		chinro
+0	31	rk2p2	push	3	s9s9s9m9m9m9p1p1s1s1s7m7m5	被ツモ						1	-6000	9	9	0	chinro
+0	31	rk2p2	base	3	s9s9s9m9m9m9p1p1s1s1s7m7m5	和了	0	0	ロン	純全帯幺九		0	2600	6	6		chinro
+0	32	rp4	push	2	m9m9p1p1m1m1s1s1m3m3s6z5m7	流局						1	1500	18	18	0	chinro
+0	32	rp4	base	2	m9m9p1p1m1m1s1s1m3m3s6z5m7	放銃					1	1	-2000	17	17		chinro
+0	32	rk2p2	push	3	s1s1s1p9p9p9s9s9m1m1s6m3z4	放銃					1	1	-12000	8	10	0	chinro
+0	32	rk2p2	base	3	s1s1s1p9p9p9s9s9m1m1s6m3z4	被ツモ						1	-2000	11	12		chinro
+0	33	rp4	push	1	p1p1m9m9s1s1s9s9z3s0s4z7z6	流局						1	-1500	18	19	0	chinro
+0	33	rp4	base	1	p1p1m9m9s1s1s9s9z3s0s4z7z6	流局						0	3000	18	18		chinro
+0	33	rk2p2	push	3	p9p9p9p1p1p1m9m9s9s9z2m8m6	和了	0	0	ツモ	門前清自摸和+三暗刻		1	8400	12	11	0	chinro
+0	33	rk2p2	base	3	p9p9p9p1p1p1m9m9s9s9z2m8m6	和了	0	0	ロン	立直		0	2600	6	5		chinro
+0	34	rp4	push	2	p1p1m1m1s1s1p9p9m7s6z4m2m8	和了	0	0	ロン	対々和+三色同刻+赤ドラ		1	9000	10	11	0	chinro
+0	34	rp4	base	2	p1p1m1m1s1s1p9p9m7s6z4m2m8	放銃					0	0	-3900	11	12		chinro
+0	34	rk2p2	push	1	m9m9m9s1s1s1p9p9s9s9m4m3p6	和了	1	1	ロン	清老頭		0	32000	9	10	0	chinro
+0	34	rk2p2	base	1	m9m9m9s1s1s1p9p9s9s9m4m3p6	和了	0	0	ツモ	立直+一発+門前清自摸和+三暗刻+裏ドラ		0	17000	5	4		chinro
+0	35	rp4	push	2	p1p1s1s1p9p9m1m1m5s4s7s3p2	被ツモ						0	-1000	11	12	0	chinro
+0	35	rp4	base	2	p1p1s1s1p9p9m1m1m5s4s7s3p2	放銃					0	0	-3900	10	12		chinro
+0	35	rk2p2	push	1	s9s9s9p1p1p1m9m9p9p9z5m8m4	流局						1	-1000	18	18	1	chinro
+0	35	rk2p2	base	1	s9s9s9p1p1p1m9m9p9p9z5m8m4	放銃					1	1	-6400	14	14		chinro
+0	36	rp4	push	2	s1s1m1m1p9p9m9m9z7p3z1m6m6	被ツモ						1	-2000	11	12	0	chinro
+0	36	rp4	base	2	s1s1m1m1p9p9m9m9z7p3z1m6m6	流局						1	-1000	18	18		chinro
+0	36	rk2p2	push	1	s1s1s1m1m1m1m9m9p9p9p8p7p3	被ツモ						1	-8000	11	11	0	chinro
+0	36	rk2p2	base	1	s1s1s1m1m1m1m9m9p9p9p8p7p3	和了	0	0	ロン	ダブル立直+ドラ+裏ドラ		0	17000	6	6		chinro
+0	37	rp4	push	2	m1m1p9p9s1s1p1p1m4s2s4z1s3	九種流し						0	0	1	1	0	chinro
+0	37	rp4	base	2	m1m1p9p9s1s1p1p1m4s2s4z1s3	九種流し						0	0	1	1		chinro
+0	37	rk2p2	push	3	m9m9m9m1m1m1p1p1s1s1m4p7m7	和了	1	1	ロン	清老頭		0	32000	11	11	0	chinro
+0	37	rk2p2	base	3	m9m9m9m1m1m1p1p1s1s1m4p7m7	被ツモ						0	-3900	9	9		chinro
+0	38	rp4	push	2	m9m9m1m1s9s9p9p9z7s2p4p4m6	無関係						0	0	6	7	0	chinro
+0	38	rp4	base	2	m9m9m1m1s9s9p9p9z7s2p4p4m6	和了	0	0	ロン	立直+七対子+ドラ		0	9000	12	11		chinro
+0	38	rk2p2	push	3	m9m9m9s1s1s1p9p9s9s9m3z3s6	無関係						0	0	10	10	0	chinro
+0	38	rk2p2	base	3	m9m9m9s1s1s1p9p9s9s9m3z3s6	被ツモ						1	-300	8	8		chinro
+0	39	rp4	push	2	s9s9p9p9m1m1p1p1s5m3s3z6p2	被ツモ						1	-2000	5	5	0	chinro
+0	39	rp4	base	2	s9s9p9p9m1m1p1p1s5m3s3z6p2	和了	0	0	ツモ	嶺上開花+純全帯幺九		0	6400	10	10		chinro
+0	39	rk2p2	push	1	s9s9s9m9m9m9p9p9m1m1s4p6s3	無関係						1	0	6	7	0	chinro
+0	39	rk2p2	base	1	s9s9s9m9m9m9p9p9m1m1s4p6s3	無関係						1	0	10	10		chinro
+0	40	rp4	push	2	p9p9m9m9s1s1m1m1s3m2s8z4s6	和了	1	1	ロン	清老頭		1	33000	10	12	0	chinro
+0	40	rp4	base	2	p9p9m9m9s1s1m1m1s3m2s8z4s6	被ツモ						1	-2000	15	14		chinro
+0	40	rk2p2	push	1	p1p1p1s9s9s9p9p9m9m9z4p8s8	無関係						1	0	15	17	0	chinro
+0	40	rk2p2	base	1	p1p1p1s9s9s9p9p9m9m9z4p8s8	流局						0	3000	18	19		chinro
+0	41	rp4	push	2	m1m1p1p1m9m9s9s9s2z3z5s5p3	被ツモ						1	-6000	13	13	0	chinro
+0	41	rp4	base	2	m1m1p1p1m9m9s9s9s2z3z5s5p3	和了	0	0	ツモ	立直+門前清自摸和+七対子+ドラ+赤ドラ		0	13000	9	8		chinro
+0	41	rk2p2	push	3	p9p9p9s1s1s1s9s9m1m1m8p8p2	無関係						1	0	8	8	0	chinro
+0	41	rk2p2	base	3	p9p9p9s1s1s1s9s9m1m1m8p8p2	無関係						1	0	12	11		chinro
+0	42	rp4	push	3	s1s1s9s9m9m9p1p1p5z5p7z1p8	被ツモ						0	-700	6	8	0	chinro
+0	42	rp4	base	3	s1s1s9s9m9m9p1p1p5z5p7z1p8	被ツモ						1	-1000	15	14		chinro
+0	42	rk2p2	push	3	m1m1m1p1p1p1m9m9s9s9p2m4z7	和了	1	1	ロン	清老頭		0	32000	11	12	0	chinro
+0	42	rk2p2	base	3	m1m1m1p1p1p1m9m9s9s9p2m4z7	無関係						1	0	11	11		chinro
+0	43	rp4	push	3	s1s1m1m1m9m9p9p9z3s2m3m0z6	無関係						0	0	10	12	0	chinro
+0	43	rp4	base	3	s1s1m1m1m9m9p9p9z3s2m3m0z6	無関係						1	0	8	9		chinro
+0	43	rk2p2	push	2	m9m9m9m1m1m1p9p9s9s9s4m2p2	放銃					0	0	-8000	10	12	0	chinro
+0	43	rk2p2	base	2	m9m9m9m1m1m1p9p9s9s9s4m2p2	被ツモ						0	-500	15	17		chinro
+0	44	rp4	push	3	s9s9m1m1p1p1s1s1p6p3m4s4z5	無関係						1	0	8	9	0	chinro
+0	44	rp4	base	3	s9s9m1m1p1p1s1s1p6p3m4s4z5	被ツモ						1	-3000	5	5		chinro
+0	44	rk2p2	push	1	p1p1p1s1s1s1s9s9m1m1p7z5m3	無関係						0	0	8	8	0	chinro
+0	44	rk2p2	base	1	p1p1p1s1s1s1s9s9m1m1p7z5m3	和了	0	0	ロン	立直+三暗刻+三色同刻+ドラ		0	17000	10	10		chinro
+1	1	rp4	push	3	s1s1m9m9m1m1s9s9m4p3s2z5m8	放銃					1	1	-3900	5	5	0	chinro
+1	1	rp4	base	3	s1s1m9m9m1m1s9s9m4p3s2z5m8	無関係						1	0	6	5		chinro
+1	1	rk2p2	push	3	s1s1s1s9s9s9p1p1p9p9p0z1z5	和了	0	0	ツモ	場風 東+対々和+三暗刻+混老頭+ドラ		1	17000	11	10	0	chinro
+1	1	rk2p2	base	3	s1s1s1s9s9s9p1p1p9p9p0z1z5	無関係						1	0	8	7		chinro
+1	2	rp4	push	3	p9p9p1p1s1s1s9s9z2z1p3z7z5	無関係						0	0	5	5	0	chinro
+1	2	rp4	base	3	p9p9p1p1s1s1s9s9z2z1p3z7z5	無関係						0	0	9	9		chinro
+1	2	rk2p2	push	1	m9m9m9p9p9p9p1p1m1m1s4s4s7	和了	0	0	ロン	純全帯幺九		1	3600	9	9	0	chinro
+1	2	rk2p2	base	1	m9m9m9p9p9p9p1p1m1m1s4s4s7	流局						1	-1000	18	18		chinro
+1	3	rp4	push	1	s1s1p9p9p1p1m9m9s7m7m4p6z7	無関係						0	0	7	9	0	chinro
+1	3	rp4	base	1	s1s1p9p9p1p1m9m9s7m7m4p6z7	無関係						1	0	10	10		chinro
+1	3	rk2p2	push	3	p1p1p1p9p9p9s9s9m1m1m4z2s4	無関係						1	0	10	10	0	chinro
+1	3	rk2p2	base	3	p1p1p1p9p9p9s9s9m1m1m4z2s4	被ツモ						1	-700	8	8		chinro
+1	4	rp4	push	1	p1p1s9s9p9p9m1m1s0z1z3p7z1	和了	0	0	ロン	場風 東+対々和+混老頭		0	8000	6	7	0	chinro
+1	4	rp4	base	1	p1p1s9s9p9p9m1m1s0z1z3p7z1	被ツモ						1	-500	11	11		chinro
+1	4	rk2p2	push	2	m1m1m1s1s1s1p9p9p1p1s4m8m3	和了	0	0	ロン	三色同刻+ドラ		0	8000	4	4	0	chinro
+1	4	rk2p2	base	2	m1m1m1s1s1s1p9p9p1p1s4m8m3	和了	0	0	ロン	立直+三色同刻+ドラ		1	13000	9	9		chinro
+1	5	rp4	push	1	p9p9s1s1s9s9p1p1m5z1z6z2z4	被ツモ						1	-700	5	6	0	chinro
+1	5	rp4	base	1	p9p9s1s1s9s9p1p1m5z1z6z2z4	無関係						1	0	9	9		chinro
+1	5	rk2p2	push	2	m1m1m1s9s9s9m9m9p1p1m8s2p6	和了	0	0	ロン	純全帯幺九		0	3200	4	4	0	chinro
+1	5	rk2p2	base	2	m1m1m1s9s9s9m9m9p1p1m8s2p6	和了	0	0	ロン	純全帯幺九		0	3200	4	4		chinro
+1	6	rp4	push	2	s9s9s1s1m9m9p9p9s4m6p2z6s5	無関係						0	0	13	14	0	chinro
+1	6	rp4	base	2	s9s9s1s1m9m9p9p9s4m6p2z6s5	和了	0	0	ロン	三色同刻+純全帯幺九		0	8000	13	15		chinro
+1	6	rk2p2	push	2	m9m9m9m1m1m1p9p9s9s9p2s3p6	放銃					0	0	-2000	4	4	0	chinro
+1	6	rk2p2	base	2	m9m9m9m1m1m1p9p9s9s9p2s3p6	和了	0	0	ロン	純全帯幺九		0	2600	5	5		chinro
+1	7	rp4	push	1	p9p9p1p1s1s1m9m9z7m3m2p2p8	放銃					0	0	-2000	8	10	0	chinro
+1	7	rp4	base	1	p9p9p1p1s1s1m9m9z7m3m2p2p8	和了	0	0	ロン	純全帯幺九		0	2000	10	12		chinro
+1	7	rk2p2	push	2	p1p1p1m1m1m1s1s1m9m9z4z6z7	無関係						1	0	9	9	0	chinro
+1	7	rk2p2	base	2	p1p1p1m1m1m1s1s1m9m9z4z6z7	無関係						1	0	11	10		chinro
+1	8	rp4	push	2	m9m9p1p1p9p9s9s9p7s5z6m6z2	無関係						0	0	16	16	1	chinro
+1	8	rp4	base	2	m9m9p1p1p9p9s9s9p7s5z6m6z2	無関係						1	0	15	15		chinro
+1	8	rk2p2	push	1	m9m9m9s9s9s9s1s1m1m1m3m7p2	無関係						0	0	15	16	0	chinro
+1	8	rk2p2	base	1	m9m9m9s9s9s9s1s1m1m1m3m7p2	被ツモ						0	-300	8	9		chinro
+1	9	rp4	push	3	m1m1s1s1p9p9s9s9s4z3p3z4p0	放銃					1	1	-8000	6	7	0	chinro
+1	9	rp4	base	3	m1m1s1s1p9p9s9s9s4z3p3z4p0	和了	0	0	ロン	純全帯幺九		0	2600	6	6		chinro
+1	9	rk2p2	push	3	p9p9p9s1s1s1m1m1m9m9s4p3z3	無関係						1	0	7	7	0	chinro
+1	9	rk2p2	base	3	p9p9p9s1s1s1m1m1m9m9s4p3z3	無関係						1	0	8	7		chinro
+1	10	rp4	push	1	p9p9s1s1p1p1s9s9s7z6z4z3p8	被ツモ						1	-2000	12	12	0	chinro
+1	10	rp4	base	1	p9p9s1s1p1p1s9s9s7z6z4z3p8	和了	0	0	ツモ	立直+嶺上開花+門前清自摸和+三暗刻		1	10000	17	16		chinro
+1	10	rk2p2	push	1	s1s1s1s9s9s9p9p9m9m9p5p2z4	無関係						0	0	7	6	0	chinro
+1	10	rk2p2	base	1	s1s1s1s9s9s9p9p9m9m9p5p2z4	放銃					0	0	-1000	7	7		chinro
+1	11	rp4	push	1	p9p9m1m1p1p1s1s1p5s2p7m0p4	無関係						1	0	6	6	0	chinro
+1	11	rp4	base	1	p9p9m1m1p1p1s1s1p5s2p7m0p4	放銃					1	1	-12000	10	12		chinro
+1	11	rk2p2	push	2	p9p9p9m1m1m1m9m9p1p1s5z2p2	無関係						0	0	9	10	0	chinro
+1	11	rk2p2	base	2	p9p9p9m1m1m1m9m9p1p1s5z2p2	無関係						1	0	5	6		chinro
+1	12	rp4	push	2	s9s9m9m9p9p9s1s1p4m3z6z6m4	和了	1	1	ロン	清老頭		0	32000	9	10	0	chinro
+1	12	rp4	base	2	s9s9m9m9p9p9s1s1p4m3z6z6m4	被ツモ						1	-300	9	10		chinro
+1	12	rk2p2	push	2	p1p1p1m1m1m1s9s9m9m9p3z3p8	放銃					0	0	-1500	13	15	0	chinro
+1	12	rk2p2	base	2	p1p1p1m1m1m1s9s9m9m9p3z3p8	和了	0	0	ツモ	立直+一発+門前清自摸和+三暗刻+ドラ+裏ドラ		0	17000	8	7		chinro
+1	13	rp4	push	3	s1s1s9s9m1m1p1p1z5s7p7s2z5	放銃					0	0	-7700	8	9	0	chinro
+1	13	rp4	base	3	s1s1s9s9m1m1p1p1z5s7p7s2z5	無関係						0	0	9	8		chinro
+1	13	rk2p2	push	3	m9m9m9s9s9s9s1s1p1p1z6m6s5	和了	0	0	ロン	対々和+三暗刻		0	8000	9	9	0	chinro
+1	13	rk2p2	base	3	m9m9m9s9s9s9s1s1p1p1z6m6s5	放銃					1	1	-8000	10	10		chinro
+1	14	rp4	push	1	m9m9p9p9s9s9m1m1s3s8p2m4p2	被ツモ						1	-300	14	15	0	chinro
+1	14	rp4	base	1	m9m9p9p9s9s9m1m1s3s8p2m4p2	被ツモ						1	-2000	13	13		chinro
+1	14	rk2p2	push	3	s1s1s1s9s9s9m9m9m1m1m4s8p7	和了	0	0	ロン	対々和+三暗刻		0	8000	4	3	0	chinro
+1	14	rk2p2	base	3	s1s1s1s9s9s9m9m9m1m1m4s8p7	放銃					1	1	-8000	9	9		chinro
+1	15	rp4	push	2	m9m9m1m1p1p1s1s1m2p3p4m4s8	放銃					0	0	-1500	7	9	0	chinro
+1	15	rp4	base	2	m9m9m1m1p1p1s1s1m2p3p4m4s8	放銃					1	1	-8000	14	15		chinro
+1	15	rk2p2	push	2	m9m9m9s9s9s9p9p9m1m1m6z2m3	和了	0	0	ツモ	対々和+三色同刻+混老頭		0	12000	6	7	0	chinro
+1	15	rk2p2	base	2	m9m9m9s9s9s9p9p9m1m1m6z2m3	放銃					0	0	-5800	12	15		chinro
+1	16	rp4	push	3	s9s9s1s1m1m1m9m9m2p5p8s3s8	放銃					0	0	-2000	5	6	0	chinro
+1	16	rp4	base	3	s9s9s1s1m1m1m9m9m2p5p8s3s8	被ツモ						1	-2000	7	6		chinro
+1	16	rk2p2	push	3	m9m9m9p1p1p1s1s1s9s9p6z7z6	放銃					1	1	-3900	12	12	0	chinro
+1	16	rk2p2	base	3	m9m9m9p1p1p1s1s1s9s9p6z7z6	被ツモ						1	-6000	11	11		chinro
+1	17	rp4	push	3	s9s9m1m1m9m9p1p1s6z5s4p4p6	被ツモ						1	-2000	13	14	0	chinro
+1	17	rp4	base	3	s9s9m1m1m9m9p1p1s6z5s4p4p6	被ツモ						1	-2000	9	8		chinro
+1	17	rk2p2	push	2	s9s9s9m1m1m1p9p9s1s1p0s6p5	被ツモ						0	-2000	13	14	0	chinro
+1	17	rk2p2	base	2	s9s9s9m1m1m1p9p9s1s1p0s6p5	流局						1	1000	18	19		chinro
+1	18	rp4	push	1	p9p9s9s9p1p1m1m1m3z2p3s3p2	無関係						1	0	10	11	0	chinro
+1	18	rp4	base	1	p9p9s9s9p1p1m1m1m3z2p3s3p2	無関係						0	0	7	7		chinro
+1	18	rk2p2	push	3	p1p1p1p9p9p9s9s9m9m9m4m8m5	無関係						1	0	7	7	0	chinro
+1	18	rk2p2	base	3	p1p1p1p9p9p9s9s9m9m9m4m8m5	無関係						1	0	6	5		chinro
+1	19	rp4	push	3	p1p1m9m9m1m1s9s9m8m4p2z7s7	和了	0	0	ロン	対々和+混老頭		1	9000	8	8	0	chinro
+1	19	rp4	base	3	p1p1m9m9m1m1s9s9m8m4p2z7s7	流局						1	-1000	18	17		chinro
+1	19	rk2p2	push	1	m1m1m1p1p1p1p9p9m9m9z4s5p4	和了	0	0	ロン	対々和		1	4200	12	12	0	chinro
+1	19	rk2p2	base	1	m1m1m1p1p1p1p9p9m9m9z4s5p4	和了	0	0	ロン	対々和		1	4200	12	12		chinro
+1	20	rp4	push	3	m9m9p1p1p9p9s9s9s7m4p4m8p8	和了	0	0	ロン	対々和+三色同刻		0	8000	10	11	0	chinro
+1	20	rp4	base	3	m9m9p1p1p9p9s9s9s7m4p4m8p8	無関係						1	0	10	10		chinro
+1	20	rk2p2	push	2	s1s1s1p9p9p9m1m1m9m9z2m2z3	和了	0	0	ロン	対々和		0	3200	4	4	0	chinro
+1	20	rk2p2	base	2	s1s1s1p9p9p9m1m1m9m9z2m2z3	和了	0	0	ロン	対々和		0	3200	4	4		chinro
+1	21	rp4	push	3	p9p9s9s9m1m1p1p1z1s4s2m8z5	無関係						0	0	14	15	0	chinro
+1	21	rp4	base	3	p9p9s9s9m1m1p1p1z1s4s2m8z5	無関係						0	0	14	12		chinro
+1	21	rk2p2	push	3	m9m9m9s9s9s9m1m1p1p1p4p8p3	無関係						0	0	7	8	0	chinro
+1	21	rk2p2	base	3	m9m9m9s9s9s9m1m1p1p1p4p8p3	被ツモ						1	-3000	12	12		chinro
+1	22	rp4	push	1	s1s1p9p9p1p1s9s9z4p4s3p8s6	和了	0	0	ツモ	対々和+三暗刻		1	9000	10	11	1	chinro
+1	22	rp4	base	1	s1s1p9p9p1p1s9s9z4p4s3p8s6	被ツモ						1	-4000	15	14		chinro
+1	22	rk2p2	push	2	m1m1m1p9p9p9p1p1s1s1p5z6m8	和了	0	0	ロン	対々和+三暗刻+ドラ		0	12000	5	5	0	chinro
+1	22	rk2p2	base	2	m1m1m1p9p9p9p1p1s1s1p5z6m8	被ツモ						1	-2600	9	10		chinro
+1	23	rp4	push	1	s1s1p9p9p1p1m1m1z7m2p8z1m8	放銃					1	1	-8000	12	14	0	chinro
+1	23	rp4	base	1	s1s1p9p9p1p1m1m1z7m2p8z1m8	無関係						1	0	9	9		chinro
+1	23	rk2p2	push	2	s1s1s1m9m9m9m1m1p9p9s4z7z3	無関係						1	0	10	12	0	chinro
+1	23	rk2p2	base	2	s1s1s1m9m9m9m1m1p9p9s4z7z3	無関係						0	0	8	8		chinro
+1	24	rp4	push	2	m1m1s9s9s1s1p9p9z5s5m3s8p4	放銃					1	1	-1300	9	11	0	chinro
+1	24	rp4	base	2	m1m1s9s9s1s1p9p9z5s5m3s8p4	無関係						1	0	15	15		chinro
+1	24	rk2p2	push	3	p9p9p9m9m9m9s1s1p1p1z4z4s2	和了	0	0	ロン	対々和+三暗刻+混老頭		1	13000	7	7	0	chinro
+1	24	rk2p2	base	3	p9p9p9m9m9m9s1s1p1p1z4z4s2	流局						0	3000	18	17		chinro
+1	25	rp4	push	2	p9p9s9s9s1s1p1p1z1p8z5m8m8	放銃					0	0	-2900	9	11	0	chinro
+1	25	rp4	base	2	p9p9s9s9s1s1p1p1z1p8z5m8m8	流局						0	1500	18	17		chinro
+1	25	rk2p2	push	2	s1s1s1m9m9m9p9p9s9s9m5s6s8	被ツモ						1	-3000	9	9	0	chinro
+1	25	rk2p2	base	2	s1s1s1m9m9m9p9p9s9s9m5s6s8	和了	0	0	ロン	対々和+三色同刻		0	8000	7	7		chinro
+1	26	rp4	push	2	m1m1s9s9p1p1m9m9m0z7z4p8z3	被ツモ						0	-1000	12	13	0	chinro
+1	26	rp4	base	2	m1m1s9s9p1p1m9m9m0z7z4p8z3	流局						1	-1500	18	18		chinro
+1	26	rk2p2	push	2	s9s9s9p9p9p9p1p1m9m9z7s6z3	被ツモ						1	-3000	12	12	0	chinro
+1	26	rk2p2	base	2	s9s9s9p9p9p9p1p1m9m9z7s6z3	流局						1	-1000	18	17		chinro
+1	27	rp4	push	1	s9s9m1m1p1p1p9p9m4m6p2s2m4	放銃					1	1	-12000	2	2	0	chinro
+1	27	rp4	base	1	s9s9m1m1p1p1p9p9m4m6p2s2m4	被ツモ						1	-3000	6	5		chinro
+1	27	rk2p2	push	2	m9m9m9s9s9s9m1m1p9p9p4s8s4	和了	1	1	ツモ	清老頭		0	32000	8	8	0	chinro
+1	27	rk2p2	base	2	m9m9m9s9s9s9m1m1p9p9p4s8s4	和了	0	0	ロン	対々和+三色同刻		0	8000	7	7		chinro
+1	28	rp4	push	1	p9p9m9m9p1p1s9s9z7z2z6m5m7	和了	0	0	ロン	対々和+三色同刻+混老頭		0	12000	5	6	0	chinro
+1	28	rp4	base	1	p9p9m9m9p1p1s9s9z7z2z6m5m7	和了	0	0	ロン	対々和+三色同刻+混老頭		0	12000	5	7		chinro
+1	28	rk2p2	push	1	m9m9m9s1s1s1p1p1p9p9s4z1p7	和了	0	0	ロン	一盃口+純全帯幺九		1	9000	5	4	0	chinro
+1	28	rk2p2	base	1	m9m9m9s1s1s1p1p1p9p9s4z1p7	和了	0	0	ロン	立直+一発+一盃口+純全帯幺九		1	14000	5	4		chinro
+1	29	rp4	push	3	p1p1m1m1s1s1p9p9m8m2m2s2m5	被ツモ						0	-300	5	5	0	chinro
+1	29	rp4	base	3	p1p1m1m1s1s1p9p9m8m2m2s2m5	被ツモ						0	-300	5	4		chinro
+1	29	rk2p2	push	2	m1m1m1s9s9s9s1s1p9p9p6s8s4	和了	1	1	ロン	清老頭		0	32000	8	8	0	chinro
+1	29	rk2p2	base	2	m1m1m1s9s9s9s1s1p9p9p6s8s4	和了	0	0	ツモ	対々和+三暗刻		0	8000	7	7		chinro
+1	30	rp4	push	2	m1m1s9s9p1p1p9p9p5m2p2s6m2	無関係						0	0	6	5	0	chinro
+1	30	rp4	base	2	m1m1s9s9p1p1p9p9p5m2p2s6m2	放銃					1	1	-2600	11	11		chinro
+1	30	rk2p2	push	1	s9s9s9p1p1p1s1s1m1m1p5z2m3	放銃					1	1	-5200	3	4	0	chinro
+1	30	rk2p2	base	1	s9s9s9p1p1p1s1s1m1m1p5z2m3	放銃					1	1	-5200	3	4		chinro
+1	31	rp4	push	2	s9s9m9m9p9p9m1m1p5p6z7s4s7	無関係						0	0	8	9	0	chinro
+1	31	rp4	base	2	s9s9m9m9p9p9m1m1p5p6z7s4s7	被ツモ						1	-4000	12	13		chinro
+1	31	rk2p2	push	3	s9s9s9s1s1s1p9p9m9m9p7z3m7	被ツモ						1	-4000	5	5	0	chinro
+1	31	rk2p2	base	3	s9s9s9s1s1s1p9p9m9m9p7z3m7	被ツモ						1	-4000	5	5		chinro
+1	32	rp4	push	2	p9p9p1p1s1s1m9m9p5z7s5m4m4	放銃					1	1	-7700	8	8	0	chinro
+1	32	rp4	base	2	p9p9p1p1s1s1m9m9p5z7s5m4m4	放銃					1	1	-12000	7	7		chinro
+1	32	rk2p2	push	2	m9m9m9p1p1p1p9p9s1s1m2z4s8	放銃					0	0	-12000	13	14	0	chinro
+1	32	rk2p2	base	2	m9m9m9p1p1p1p9p9s1s1m2z4s8	被ツモ						1	-1300	12	13		chinro
+1	33	rp4	push	1	m9m9s9s9s1s1p9p9m8z3s7z3p4	被ツモ						1	-2000	14	17	0	chinro
+1	33	rp4	base	1	m9m9s9s9s1s1p9p9m8z3s7z3p4	無関係						1	0	7	8		chinro
+1	33	rk2p2	push	2	s1s1s1m9m9m9p1p1m1m1z2s3m5	被ツモ						1	-6000	8	8	0	chinro
+1	33	rk2p2	base	2	s1s1s1m9m9m9p1p1m1m1z2s3m5	無関係						1	0	9	8		chinro
+1	34	rp4	push	1	m9m9s1s1p9p9m1m1m5z4z6p8p2	放銃					0	0	-3900	6	8	0	chinro
+1	34	rp4	base	1	m9m9s1s1p9p9m1m1m5z4z6p8p2	無関係						0	0	8	9		chinro
+1	34	rk2p2	push	1	m1m1m1s9s9s9p9p9p1p1s5z3z7	被ツモ						1	-2000	10	9	0	chinro
+1	34	rk2p2	base	1	m1m1m1s9s9s9p9p9p1p1s5z3z7	放銃					0	0	-1000	8	9		chinro
+1	35	rp4	push	1	s9s9s1s1p1p1m9m9z7z4s3s0s4	無関係						0	0	4	4	0	chinro
+1	35	rp4	base	1	s9s9s1s1p1p1m9m9z7z4s3s0s4	無関係						0	0	3	2		chinro
+1	35	rk2p2	push	2	s1s1s1p9p9p9p1p1m1m1s6p5m8	流局						0	0	10	12	0	chinro
+1	35	rk2p2	base	2	s1s1s1p9p9p9p1p1m1m1s6p5m8	放銃					0	0	-2900	9	10		chinro
+1	36	rp4	push	1	m1m1p9p9s9s9p1p1m6m4p7z1p4	放銃					1	1	-11600	7	8	0	chinro
+1	36	rp4	base	1	m1m1p9p9s9s9p1p1m6m4p7z1p4	和了	0	0	ロン	立直+七対子		1	5200	10	9		chinro
+1	36	rk2p2	push	1	s9s9s9m1m1m1m9m9s1s1s4p8m6	和了	0	0	ツモ	立直+一発+門前清自摸和+三暗刻		1	10000	16	15	1	chinro
+1	36	rk2p2	base	1	s9s9s9m1m1m1m9m9s1s1s4p8m6	被ツモ						0	-2000	10	11		chinro
+1	37	rp4	push	2	p9p9m9m9p1p1s9s9z2z7p2p4m8	和了	0	0	ツモ	純全帯幺九		0	2700	7	7	0	chinro
+1	37	rp4	base	2	p9p9m9m9p1p1s9s9z2z7p2p4m8	被ツモ						1	-300	8	8		chinro
+1	37	rk2p2	push	3	m9m9m9p1p1p1s9s9s1s1p5m5m4	和了	1	1	ロン	清老頭		0	32000	8	7	0	chinro
+1	37	rk2p2	base	3	m9m9m9p1p1p1s9s9s1s1p5m5m4	和了	0	0	ロン	立直+対々和+三暗刻+ドラ+裏ドラ		0	25000	5	4		chinro
+1	38	rp4	push	3	m1m1m9m9s9s9p1p1m0m3s2s2p6	放銃					0	0	-5800	9	10	0	chinro
+1	38	rp4	base	3	m1m1m9m9s9s9p1p1m0m3s2s2p6	和了	0	0	ツモ	立直+門前清自摸和+七対子+ドラ+赤ドラ		1	14000	10	9		chinro
+1	38	rk2p2	push	3	p9p9p9m1m1m1m9m9s9s9p6z7p5	放銃					1	1	-2000	15	15	0	chinro
+1	38	rk2p2	base	3	p9p9p9m1m1m1m9m9s9s9p6z7p5	被ツモ						1	-1300	8	7		chinro
+1	39	rp4	push	3	p9p9s9s9s1s1m1m1m3s8m7p8m6	無関係						1	0	12	13	0	chinro
+1	39	rp4	base	3	p9p9s9s9s1s1m1m1m3s8m7p8m6	放銃					0	0	-5800	6	6		chinro
+1	39	rk2p2	push	1	m1m1m1s1s1s1p9p9s9s9s3s4s8	被ツモ						1	-1000	17	18	0	chinro
+1	39	rk2p2	base	1	m1m1m1s1s1s1p9p9s9s9s3s4s8	被ツモ						0	-400	12	12		chinro
+1	40	rp4	push	1	s1s1p9p9s9s9m1m1p6z5z6p8s7	無関係						1	0	5	5	0	chinro
+1	40	rp4	base	1	s1s1p9p9s9s9m1m1p6z5z6p8s7	無関係						1	0	5	5		chinro
+1	40	rk2p2	push	1	m1m1m1s9s9s9s1s1p9p9m4m2z4	和了	1	1	ロン	清老頭		0	32000	8	9	0	chinro
+1	40	rk2p2	base	1	m1m1m1s9s9s9s1s1p9p9m4m2z4	無関係						0	0	11	11		chinro
+1	41	rp4	push	2	m9m9p1p1m1m1s9s9s7z7z1m7z7	和了	0	0	ツモ	対々和+混老頭		0	8000	7	8	0	chinro
+1	41	rp4	base	2	m9m9p1p1m1m1s9s9s7z7z1m7z7	和了	0	0	ロン	立直+七対子+混老頭		0	9000	5	5		chinro
+1	41	rk2p2	push	1	p9p9p9p1p1p1m9m9s1s1p2p5m2	和了	0	0	ツモ	門前清自摸和+三暗刻+純全帯幺九+ドラ		0	16000	10	10	0	chinro
+1	41	rk2p2	base	1	p9p9p9p1p1p1m9m9s1s1p2p5m2	無関係						1	0	9	10		chinro
+1	42	rp4	push	1	m9m9s1s1m1m1s9s9p8p5p3z6p2	被ツモ						1	-500	10	11	0	chinro
+1	42	rp4	base	1	m9m9s1s1m1m1s9s9p8p5p3z6p2	被ツモ						0	-500	7	9		chinro
+1	42	rk2p2	push	2	m1m1m1p9p9p9s1s1s9s9p6s3m6	被ツモ						0	-1000	5	7	0	chinro
+1	42	rk2p2	base	2	m1m1m1p9p9p9s1s1s9s9p6s3m6	無関係						0	0	10	10		chinro
+1	43	rp4	push	3	p1p1s9s9s1s1m1m1z3m8z6z1s2	被ツモ						1	-2000	13	15	0	chinro
+1	43	rp4	base	3	p1p1s9s9s1s1m1m1z3m8z6z1s2	被ツモ						1	-3000	9	8		chinro
+1	43	rk2p2	push	1	s1s1s1p1p1p1m1m1s9s9m8z1p4	和了	0	0	ロン	三色同刻+ドラ+赤ドラ		0	12000	6	6	0	chinro
+1	43	rk2p2	base	1	s1s1s1p1p1p1m1m1s9s9m8z1p4	和了	0	0	ロン	三色同刻+ドラ+赤ドラ		0	12000	6	6		chinro
+1	44	rp4	push	2	p1p1m1m1s1s1m9m9z5p6p7s7m7	和了	0	0	ロン	対々和		0	2600	15	17	1	chinro
+1	44	rp4	base	2	p1p1m1m1s1s1m9m9z5p6p7s7m7	被ツモ						1	-8000	18	18		chinro
+1	44	rk2p2	push	3	m1m1m1p1p1p1p9p9s9s9p3m5m4	和了	0	0	ツモ	門前清自摸和+三暗刻+ドラ		0	8000	10	10	0	chinro
+1	44	rk2p2	base	3	m1m1m1p1p1p1p9p9s9s9p3m5m4	和了	0	0	ツモ	立直+門前清自摸和+三暗刻		0	9000	10	9		chinro
+2	1	rp4	push	3	s1s1p1p1p9p9m1m1p8p2m0m2s2	無関係						1	0	11	13	0	chinro
+2	1	rp4	base	3	s1s1p1p1p9p9m1m1p8p2m0m2s2	無関係						1	0	12	11		chinro
+2	1	rk2p2	push	1	s9s9s9p1p1p1s1s1m9m9s3s2p8	放銃					0	0	-1000	4	5	0	chinro
+2	1	rk2p2	base	1	s9s9s9p1p1p1s1s1m9m9s3s2p8	和了	0	0	ロン	立直+一発+純全帯幺九+裏ドラ		0	13000	5	5		chinro
+2	2	rp4	push	2	p9p9m1m1p1p1s1s1p6m7s5z2p3	放銃					0	0	-2000	10	11	0	chinro
+2	2	rp4	base	2	p9p9m1m1p1p1s1s1p6m7s5z2p3	被ツモ						1	-1300	15	14		chinro
+2	2	rk2p2	push	3	s1s1s1m1m1m1p1p1p9p9m4p8m5	被ツモ						1	-2000	7	6	0	chinro
+2	2	rk2p2	base	3	s1s1s1m1m1m1p1p1p9p9m4p8m5	被ツモ						1	-2000	7	6		chinro
+2	3	rp4	push	2	m9m9m1m1s1s1p9p9p2z6z4p4z1	被ツモ						0	-2000	11	13	0	chinro
+2	3	rp4	base	2	m9m9m1m1s1s1p9p9p2z6z4p4z1	被ツモ						1	-8000	13	13		chinro
+2	3	rk2p2	push	3	p1p1p1p9p9p9s1s1s9s9m8s3m3	放銃					0	0	-1000	13	14	0	chinro
+2	3	rk2p2	base	3	p1p1p1p9p9p9s1s1s9s9m8s3m3	和了	0	0	ツモ	純全帯幺九+ドラ		0	6400	14	14		chinro
+2	4	rp4	push	2	p1p1s9s9s1s1m1m1z3s2p6z5s2	和了	0	0	ロン	七対子+ドラ		0	6400	4	4	0	chinro
+2	4	rp4	base	2	p1p1s9s9s1s1m1m1z3s2p6z5s2	和了	0	0	ロン	立直+七対子+ドラ+裏ドラ		0	13000	9	8		chinro
+2	4	rk2p2	push	2	m1m1m1s9s9s9s1s1p9p9z2p8s2	和了	1	1	ロン	清老頭		0	32000	8	9	0	chinro
+2	4	rk2p2	base	2	m1m1m1s9s9s9s1s1p9p9z2p8s2	放銃					0	1	-2900	4	4		chinro
+2	5	rp4	push	1	m9m9p1p1s9s9p9p9m4m3s2s7z5	被ツモ						1	-2000	11	12	1	chinro
+2	5	rp4	base	1	m9m9p1p1s9s9p9p9m4m3s2s7z5	無関係						0	0	8	7		chinro
+2	5	rk2p2	push	3	p9p9p9m9m9m9s1s1s9s9s2z6z6	和了	0	0	ロン	純全帯幺九		0	2600	6	6	0	chinro
+2	5	rk2p2	base	3	p9p9p9m9m9m9s1s1s9s9s2z6z6	和了	0	0	ロン	ダブル立直+翻牌 發+混全帯幺九		0	9000	3	2		chinro
+2	6	rp4	push	2	s1s1s9s9m1m1p9p9z2s6m2m7s7	被ツモ						1	-4000	11	12	0	chinro
+2	6	rp4	base	2	s1s1s9s9m1m1p9p9z2s6m2m7s7	和了	0	0	ロン	立直+七対子		0	4200	9	9		chinro
+2	6	rk2p2	push	2	s1s1s1p9p9p9s9s9m1m1m2m5z5	無関係						1	0	16	16	0	chinro
+2	6	rk2p2	base	2	s1s1s1p9p9p9s9s9m1m1m2m5z5	和了	0	0	ロン	立直+一発+三暗刻+ドラ+裏ドラ		0	13000	4	3		chinro
+2	7	rp4	push	3	m9m9p1p1m1m1s9s9m0z3p2p4m3	放銃					0	0	-1000	9	10	0	chinro
+2	7	rp4	base	3	m9m9p1p1m1m1s9s9m0z3p2p4m3	被ツモ						1	-2000	18	17		chinro
+2	7	rk2p2	push	2	m9m9m9s1s1s1s9s9p1p1m0z2p2	放銃					0	1	-3900	12	13	0	chinro
+2	7	rk2p2	base	2	m9m9m9s1s1s1s9s9p1p1m0z2p2	放銃					0	0	-2000	6	7		chinro
+2	8	rp4	push	2	p9p9s9s9m1m1m9m9p8m6z6z3m2	被ツモ						0	-1000	11	12	0	chinro
+2	8	rp4	base	2	p9p9s9s9m1m1m9m9p8m6z6z3m2	被ツモ						0	-500	11	11		chinro
+2	8	rk2p2	push	1	s1s1s1p9p9p9s9s9m1m1m7p7p6	放銃					1	1	-8000	9	10	0	chinro
+2	8	rk2p2	base	1	s1s1s1p9p9p9s9s9m1m1m7p7p6	和了	0	0	ツモ	立直+一発+門前清自摸和+裏ドラ		0	9000	7	6		chinro
+2	9	rp4	push	1	s9s9m1m1p9p9m9m9m4s3m2p8z7	被ツモ						1	-700	3	4	0	chinro
+2	9	rp4	base	1	s9s9m1m1p9p9m9m9m4s3m2p8z7	被ツモ						1	-700	5	4		chinro
+2	9	rk2p2	push	1	m1m1m1p9p9p9p1p1m9m9p6z1m7	被ツモ						1	-4000	9	9	0	chinro
+2	9	rk2p2	base	1	m1m1m1p9p9p9p1p1m9m9p6z1m7	和了	0	0	ツモ	立直+門前清自摸和		1	4700	13	12		chinro
+2	10	rp4	push	1	p1p1m9m9p9p9s1s1z2p6z3s3m4	和了	0	0	ロン	自風 南+対々和+混老頭+ドラ		0	16000	10	11	0	chinro
+2	10	rp4	base	1	p1p1m9m9p9p9s1s1z2p6z3s3m4	流局						1	1500	18	18		chinro
+2	10	rk2p2	push	3	m1m1m1p1p1p1s9s9s1s1m2z7s2	和了	0	0	ロン	対々和+三色同刻+混老頭		0	12000	10	11	0	chinro
+2	10	rk2p2	base	3	m1m1m1p1p1p1s9s9s1s1m2z7s2	和了	0	0	ロン	三色同刻+ドラ		0	5200	5	5		chinro
+2	11	rp4	push	3	m1m1p1p1s1s1m9m9s5p5z7m6s6	被ツモ						1	-300	8	9	0	chinro
+2	11	rp4	base	3	m1m1p1p1s1s1m9m9s5p5z7m6s6	被ツモ						1	-300	8	9		chinro
+2	11	rk2p2	push	2	p9p9p9p1p1p1m9m9s9s9m8m2p7	和了	0	0	ロン	純全帯幺九		0	2600	3	4	0	chinro
+2	11	rk2p2	base	2	p9p9p9p1p1p1m9m9s9s9m8m2p7	和了	0	0	ロン	立直+一発+純全帯幺九		0	9000	2	2		chinro
+2	12	rp4	push	2	p1p1s9s9p9p9m9m9m3m7m3p8m8	流局						1	1500	18	19	0	chinro
+2	12	rp4	base	2	p1p1s9s9p9p9m9m9m3m7m3p8m8	無関係						1	0	9	8		chinro
+2	12	rk2p2	push	2	p9p9p9p1p1p1m1m1s1s1s2p2m5	放銃					0	1	-7700	14	15	0	chinro
+2	12	rk2p2	base	2	p9p9p9p1p1p1m1m1s1s1s2p2m5	和了	0	0	ロン	対々和+赤ドラ		0	6400	5	5		chinro
+2	13	rp4	push	1	p9p9s1s1s9s9m1m1z7m7s4s8m3	放銃					1	1	-2600	12	14	0	chinro
+2	13	rp4	base	1	p9p9s1s1s9s9m1m1z7m7s4s8m3	和了	0	0	ロン	立直+七対子+裏ドラ		0	9000	9	9		chinro
+2	13	rk2p2	push	1	p9p9p9s9s9s9m9m9s1s1m2s3p2	被ツモ						0	-500	12	13	0	chinro
+2	13	rk2p2	base	1	p9p9p9s9s9s9m9m9s1s1m2s3p2	無関係						0	0	12	14		chinro
+2	14	rp4	push	2	m1m1p1p1p9p9m9m9z5s7s7p8p2	被ツモ						1	-6000	8	8	0	chinro
+2	14	rp4	base	2	m1m1p1p1p9p9m9m9z5s7s7p8p2	流局						1	-1000	18	18		chinro
+2	14	rk2p2	push	1	m9m9m9m1m1m1s1s1s9s9z6s8s7	和了	0	0	ロン	純全帯幺九		1	3600	3	3	0	chinro
+2	14	rk2p2	base	1	m9m9m9m1m1m1s1s1s9s9z6s8s7	和了	0	0	ロン	純全帯幺九		1	3600	3	3		chinro
+2	15	rp4	push	1	m9m9p9p9s9s9p1p1p4s7s6z2p3	放銃					1	1	-2900	10	12	0	chinro
+2	15	rp4	base	1	m9m9p9p9s9s9p1p1p4s7s6z2p3	被ツモ						0	-500	7	9		chinro
+2	15	rk2p2	push	3	p9p9p9s9s9s9m1m1s1s1s8p6z6	無関係						0	0	9	10	0	chinro
+2	15	rk2p2	base	3	p9p9p9s9s9s9m1m1s1s1s8p6z6	和了	0	0	ロン	純全帯幺九		0	3200	7	9		chinro
+2	16	rp4	push	1	s9s9p1p1m1m1p9p9p3z3z4m5m3	放銃					1	1	-2600	7	8	0	chinro
+2	16	rp4	base	1	s9s9p1p1m1m1p9p9p3z3z4m5m3	流局						0	3000	18	18		chinro
+2	16	rk2p2	push	1	s1s1s1s9s9s9p9p9m9m9m0s7z5	流局						1	-1500	18	18	0	chinro
+2	16	rk2p2	base	1	s1s1s1s9s9s9p9p9m9m9m0s7z5	和了	0	0	ロン	立直+赤ドラ		1	5200	7	7		chinro
+2	17	rp4	push	3	p9p9m1m1m9m9p1p1s7m8m5p7z3	流局						1	1500	18	19	0	chinro
+2	17	rp4	base	3	p9p9m1m1m9m9p1p1s7m8m5p7z3	無関係						0	0	12	12		chinro
+2	17	rk2p2	push	3	s9s9s9p1p1p1m1m1s1s1z1s4p6	和了	0	0	ツモ	対々和+三色同刻+混老頭		0	12000	10	10	0	chinro
+2	17	rk2p2	base	3	s9s9s9p1p1p1m1m1s1s1z1s4p6	和了	0	0	ツモ	純全帯幺九		1	5000	7	7		chinro
+2	18	rp4	push	3	p1p1p9p9m9m9m1m1m7z7z5p8s3	放銃					1	1	-10000	8	9	0	chinro
+2	18	rp4	base	3	p1p1p9p9m9m9m1m1m7z7z5p8s3	被ツモ						0	-500	13	13		chinro
+2	18	rk2p2	push	3	s1s1s1p9p9p9m9m9m1m1p7m5s4	被ツモ						0	-500	12	13	0	chinro
+2	18	rk2p2	base	3	s1s1s1p9p9p9m9m9m1m1p7m5s4	被ツモ						1	-500	11	11		chinro
+2	19	rp4	push	2	p1p1p9p9m9m9m1m1m4s6m7s7z2	放銃					1	1	-12000	5	6	0	chinro
+2	19	rp4	base	2	p1p1p9p9m9m9m1m1m4s6m7s7z2	流局						1	1000	18	17		chinro
+2	19	rk2p2	push	2	s9s9s9m9m9m9m1m1p9p9s4m2z2	和了	0	0	ツモ	門前清自摸和+三暗刻		0	6400	7	6	0	chinro
+2	19	rk2p2	base	2	s9s9s9m9m9m9m1m1p9p9s4m2z2	和了	0	0	ロン	対々和		0	3200	7	7		chinro
+2	20	rp4	push	2	m9m9p9p9s1s1s9s9z3z6s7z2p4	放銃					0	0	-1000	5	7	0	chinro
+2	20	rp4	base	2	m9m9p9p9s1s1s9s9z3z6s7z2p4	無関係						1	0	12	11		chinro
+2	20	rk2p2	push	2	s1s1s1m9m9m9s9s9p1p1s7s4s0	無関係						1	0	10	11	0	chinro
+2	20	rk2p2	base	2	s1s1s1m9m9m9s9s9p1p1s7s4s0	和了	0	0	ロン	立直+一発+赤ドラ+裏ドラ		0	9000	2	2		chinro
+2	21	rp4	push	3	p1p1s1s1m1m1s9s9s4z7z7m8m6	放銃					0	0	-1000	6	7	0	chinro
+2	21	rp4	base	3	p1p1s1s1m1m1s9s9s4z7z7m8m6	無関係						1	0	9	10		chinro
+2	21	rk2p2	push	3	p9p9p9s1s1s1m1m1m9m9s5p2z6	放銃					1	1	-2600	14	14	0	chinro
+2	21	rk2p2	base	3	p9p9p9s1s1s1m1m1m9m9s5p2z6	和了	0	0	ロン	立直		1	2600	7	6		chinro
+2	22	rp4	push	3	s1s1m9m9m1m1p1p1p7p4z3p2s4	和了	0	0	ツモ	三色同刻+純全帯幺九		0	8000	12	13	0	chinro
+2	22	rp4	base	3	s1s1m9m9m1m1p1p1p7p4z3p2s4	放銃					1	1	-2000	5	7		chinro
+2	22	rk2p2	push	1	m1m1m1m9m9m9s9s9s1s1s8z7m2	被ツモ						1	-2000	12	12	0	chinro
+2	22	rk2p2	base	1	m1m1m1m9m9m9s9s9s1s1s8z7m2	被ツモ						1	-2000	12	12		chinro
+2	23	rp4	push	3	s1s1p9p9m9m9s9s9m5z3z5z6s3	被ツモ						0	-500	12	13	0	chinro
+2	23	rp4	base	3	s1s1p9p9m9m9s9s9m5z3z5z6s3	被ツモ						0	-300	11	10		chinro
+2	23	rk2p2	push	3	p1p1p1m9m9m9s1s1m1m1z4z3z5	放銃					0	0	-1000	8	8	0	chinro
+2	23	rk2p2	base	3	p1p1p1m9m9m9s1s1m1m1z4z3z5	被ツモ						0	-500	11	11		chinro
+2	24	rp4	push	2	s1s1m1m1m9m9s9s9z3m8z2p6s7	無関係						1	0	12	12	0	chinro
+2	24	rp4	base	2	s1s1m1m1m9m9s9s9z3m8z2p6s7	放銃					0	0	-12000	12	12		chinro
+2	24	rk2p2	push	2	m1m1m1s9s9s9p1p1m9m9z1m4s2	被ツモ						0	-500	12	13	0	chinro
+2	24	rk2p2	base	2	m1m1m1s9s9s9p1p1m9m9z1m4s2	和了	0	0	ロン	純全帯幺九		0	2600	3	4		chinro
+2	25	rp4	push	3	m1m1p1p1s1s1s9s9s8z4z3s7p3	無関係						0	0	10	11	0	chinro
+2	25	rp4	base	3	m1m1p1p1s1s1s9s9s8z4z3s7p3	放銃					0	0	-2900	7	7		chinro
+2	25	rk2p2	push	2	s1s1s1p9p9p9m9m9s9s9p6m8z7	和了	0	0	ロン	対々和+三色同刻		0	8000	9	10	0	chinro
+2	25	rk2p2	base	2	s1s1s1p9p9p9m9m9s9s9p6m8z7	放銃					0	0	-2900	8	10		chinro
+2	26	rp4	push	2	m1m1p9p9s1s1m9m9m6p8m3z6z3	被ツモ						1	-2000	16	18	0	chinro
+2	26	rp4	base	2	m1m1p9p9s1s1m9m9m6p8m3z6z3	和了	0	0	ロン	翻牌 發+対々和+混老頭		1	9000	11	13		chinro
+2	26	rk2p2	push	2	m9m9m9m1m1m1p1p1p9p9m2s6p6	放銃					0	0	-2000	8	9	0	chinro
+2	26	rk2p2	base	2	m9m9m9m1m1m1p1p1p9p9m2s6p6	流局						1	-1000	18	18		chinro
+2	27	rp4	push	3	s9s9p1p1s1s1m9m9s2z6p0z5s4	被ツモ						0	-1000	7	8	0	chinro
+2	27	rp4	base	3	s9s9p1p1s1s1m9m9s2z6p0z5s4	被ツモ						1	-2000	8	8		chinro
+2	27	rk2p2	push	3	s1s1s1m9m9m9m1m1p9p9m3s7s8	被ツモ						0	-1000	10	12	0	chinro
+2	27	rk2p2	base	3	s1s1s1m9m9m9m1m1p9p9m3s7s8	和了	0	0	ロン	純全帯幺九		1	3600	8	8		chinro
+2	28	rp4	push	1	p9p9p1p1m9m9s9s9p6s6m7s5p4	無関係						0	0	10	11	0	chinro
+2	28	rp4	base	1	p9p9p1p1m9m9s9s9p6s6m7s5p4	無関係						1	0	9	9		chinro
+2	28	rk2p2	push	1	m9m9m9m1m1m1s9s9p9p9m4m7m6	和了	0	0	ロン	三暗刻		1	4900	9	9	0	chinro
+2	28	rk2p2	base	1	m9m9m9m1m1m1s9s9p9p9m4m7m6	和了	0	0	ツモ	立直+門前清自摸和+三暗刻+ドラ		1	10000	11	10		chinro
+2	29	rp4	push	3	p1p1s9s9m1m1p9p9z4z1z5m2m8	放銃					0	0	-2000	8	10	0	chinro
+2	29	rp4	base	3	p1p1s9s9m1m1p9p9z4z1z5m2m8	無関係						1	0	9	9		chinro
+2	29	rk2p2	push	1	s9s9s9p1p1p1m1m1p9p9z6p0s6	被ツモ						0	-1000	9	10	0	chinro
+2	29	rk2p2	base	1	s9s9s9p1p1p1m1m1p9p9z6p0s6	放銃					1	1	-5200	7	8		chinro
+2	30	rp4	push	1	s1s1p9p9p1p1m9m9m3m4z6z3z1	流局						1	-1000	18	18	0	chinro
+2	30	rp4	base	1	s1s1p9p9p1p1m9m9m3m4z6z3z1	被ツモ						1	-2000	18	17		chinro
+2	30	rk2p2	push	1	m1m1m1s9s9s9s1s1p9p9p5p2m2	無関係						0	0	12	14	0	chinro
+2	30	rk2p2	base	1	m1m1m1s9s9s9s1s1p9p9p5p2m2	放銃					0	0	-11600	8	10		chinro
+2	31	rp4	push	2	m1m1m9m9p1p1s1s1m6s4z6z1s6	無関係						0	0	9	11	0	chinro
+2	31	rp4	base	2	m1m1m9m9p1p1s1s1m6s4z6z1s6	放銃					0	0	-1000	14	15		chinro
+2	31	rk2p2	push	1	p1p1p1s1s1s1m1m1p9p9m3p8p2	放銃					0	0	-5200	15	17	1	chinro
+2	31	rk2p2	base	1	p1p1p1s1s1s1m1m1p9p9m3p8p2	和了	0	0	ツモ	対々和+三暗刻		0	8000	5	5		chinro
+2	32	rp4	push	2	s9s9p1p1m9m9p9p9s3s4s6p3p8	放銃					1	1	-12000	9	11	0	chinro
+2	32	rp4	base	2	s9s9p1p1m9m9p9p9s3s4s6p3p8	被ツモ						0	-1000	14	14		chinro
+2	32	rk2p2	push	1	m9m9m9p1p1p1s1s1s9s9s7s4s8	無関係						0	0	12	13	0	chinro
+2	32	rk2p2	base	1	m9m9m9p1p1p1s1s1s9s9s7s4s8	和了	0	0	ツモ	立直+門前清自摸和+三暗刻		0	9000	6	5		chinro
+2	33	rp4	push	1	p1p1p9p9s9s9m9m9m3s7z5s0p2	放銃					1	1	-12000	14	15	0	chinro
+2	33	rp4	base	1	p1p1p9p9s9s9m9m9m3s7z5s0p2	放銃					0	0	-12000	14	15		chinro
+2	33	rk2p2	push	1	p9p9p9p1p1p1s9s9s1s1z5m6z5	和了	1	1	ロン	清老頭		1	33000	4	5	0	chinro
+2	33	rk2p2	base	1	p9p9p9p1p1p1s9s9s1s1z5m6z5	和了	0	0	ロン	翻牌 白+対々和+混老頭		0	8000	4	4		chinro
+2	34	rp4	push	3	s9s9p9p9m9m9m1m1p7p3s8m6m6	無関係						0	0	4	5	0	chinro
+2	34	rp4	base	3	s9s9p9p9m9m9m1m1p7p3s8m6m6	無関係						1	0	8	7		chinro
+2	34	rk2p2	push	2	s9s9s9m9m9m9s1s1p1p1s7m5s2	無関係						0	0	10	9	0	chinro
+2	34	rk2p2	base	2	s9s9s9m9m9m9s1s1p1p1s7m5s2	和了	0	0	ロン	立直+純全帯幺九+ドラ		0	9000	15	14		chinro
+2	35	rp4	push	1	s9s9s1s1p1p1m1m1p7s6p3s7p2	無関係						0	0	4	7	0	chinro
+2	35	rp4	base	1	s9s9s1s1p1p1m1m1p7s6p3s7p2	被ツモ						0	-2000	12	14		chinro
+2	35	rk2p2	push	1	p9p9p9m9m9m9m1m1s1s1z4s7m2	流局						0	0	1	1	0	chinro
+2	35	rk2p2	base	1	p9p9p9m9m9m9m1m1s1s1z4s7m2	流局						0	0	1	1		chinro
+2	36	rp4	push	2	p9p9p1p1m1m1m9m9m5p7s8m2m2	流局						1	1000	18	20	0	chinro
+2	36	rp4	base	2	p9p9p1p1m1m1m9m9m5p7s8m2m2	被ツモ						0	-500	10	9		chinro
+2	36	rk2p2	push	2	p9p9p9s9s9s9m9m9s1s1s6s7p2	被ツモ						1	-1300	13	14	0	chinro
+2	36	rk2p2	base	2	p9p9p9s9s9s9m9m9s1s1s6s7p2	和了	0	0	ツモ	純全帯幺九		0	3200	9	9		chinro
+2	37	rp4	push	3	s9s9m9m9p1p1p9p9z1m6s7s8z3	和了	0	0	ツモ	三色同刻		0	3200	7	6	0	chinro
+2	37	rp4	base	3	s9s9m9m9p1p1p9p9z1m6s7s8z3	無関係						1	0	14	13		chinro
+2	37	rk2p2	push	2	s1s1s1s9s9s9p9p9m1m1m5p4p7	被ツモ						1	-2000	8	7	0	chinro
+2	37	rk2p2	base	2	s1s1s1s9s9s9p9p9m1m1m5p4p7	和了	0	0	ツモ	立直+門前清自摸和+ドラ		0	9000	12	11		chinro
+2	38	rp4	push	3	s9s9p9p9m1m1m9m9s6z7z5s2m8	被ツモ						1	-3900	13	14	0	chinro
+2	38	rp4	base	3	s9s9p9p9m1m1m9m9s6z7z5s2m8	被ツモ						0	-2000	5	4		chinro
+2	38	rk2p2	push	2	p1p1p1m9m9m9p9p9s1s1p7m8p8	放銃					0	0	-2900	8	9	0	chinro
+2	38	rk2p2	base	2	p1p1p1m9m9m9p9p9s1s1p7m8p8	無関係						0	0	7	6		chinro
+2	39	rp4	push	3	m1m1s1s1p1p1s9s9s4s8p7p5s7	流局						0	-1500	18	18	0	chinro
+2	39	rp4	base	3	m1m1s1s1p1p1s9s9s4s8p7p5s7	無関係						1	0	10	9		chinro
+2	39	rk2p2	push	1	m9m9m9s1s1s1m1m1s9s9s4z7p4	放銃					0	1	-1000	5	6	0	chinro
+2	39	rk2p2	base	1	m9m9m9s1s1s1m1m1s9s9s4z7p4	被ツモ						1	-4000	10	9		chinro
+2	40	rp4	push	1	s9s9p9p9s1s1p1p1p7z7m8m6s4	被ツモ						1	-2000	11	13	0	chinro
+2	40	rp4	base	1	s9s9p9p9s1s1p1p1p7z7m8m6s4	放銃					1	1	-11600	17	17		chinro
+2	40	rk2p2	push	3	s1s1s1m9m9m9m1m1p9p9z5s3z5	無関係						1	0	11	12	0	chinro
+2	40	rk2p2	base	3	s1s1s1m9m9m9m1m1p9p9z5s3z5	和了	0	0	ロン	翻牌 白+対々和+混老頭		0	8000	3	3		chinro
+2	41	rp4	push	3	s1s1p1p1m9m9m1m1s2p5s3p4z5	放銃					0	0	-3900	10	12	0	chinro
+2	41	rp4	base	3	s1s1p1p1m9m9m1m1s2p5s3p4z5	和了	0	0	ロン	三色同刻		0	2600	11	12		chinro
+2	41	rk2p2	push	3	s9s9s9s1s1s1m1m1p9p9s8s2s7	放銃					0	1	-1000	15	17	0	chinro
+2	41	rk2p2	base	3	s9s9s9s1s1s1m1m1p9p9s8s2s7	和了	0	0	ロン	純全帯幺九		0	4500	5	5		chinro
+2	42	rp4	push	3	m9m9m1m1s9s9s1s1p6z4z3z5p4	無関係						0	0	5	4	0	chinro
+2	42	rp4	base	3	m9m9m1m1s9s9s1s1p6z4z3z5p4	無関係						0	0	5	4		chinro
+2	42	rk2p2	push	3	p1p1p1p9p9p9m1m1s9s9z7s3m7	和了	0	0	ロン	対々和+三暗刻+ドラ		0	12000	9	8	0	chinro
+2	42	rk2p2	base	3	p1p1p1p9p9p9m1m1s9s9z7s3m7	和了	0	0	ロン	立直+対々和+三暗刻+ドラ		0	17000	7	7		chinro
+2	43	rp4	push	3	p9p9m1m1m9m9s9s9z5s8s8s5m0	被ツモ						1	-700	8	9	0	chinro
+2	43	rp4	base	3	p9p9m1m1m9m9s9s9z5s8s8s5m0	流局						0	3000	18	17		chinro
+2	43	rk2p2	push	3	p9p9p9p1p1p1s1s1s9s9s8z3s7	和了	1	1	ロン	清老頭		0	32000	9	9	0	chinro
+2	43	rk2p2	base	3	p9p9p9p1p1p1s1s1s9s9s8z3s7	放銃					1	1	-12000	11	11		chinro
+3	1	rp4	push	3	p1p1s9s9m1m1m9m9m8m4s6m7s2	無関係						1	0	16	17	0	chinro
+3	1	rp4	base	3	p1p1s9s9m1m1m9m9m8m4s6m7s2	和了	0	0	ロン	純全帯幺九		1	3600	12	13		chinro
+3	1	rk2p2	push	3	m1m1m1m9m9m9p9p9p1p1s7z4z5	和了	0	0	ロン	対々和+三暗刻+混老頭		0	12000	4	3	0	chinro
+3	1	rk2p2	base	3	m1m1m1m9m9m9p9p9p1p1s7z4z5	和了	0	0	ロン	対々和+三暗刻		0	8000	7	7		chinro
+3	2	rp4	push	2	s9s9p9p9m9m9m1m1z4z3s2s4p8	無関係						1	0	11	13	0	chinro
+3	2	rp4	base	2	s9s9p9p9m9m9m1m1z4z3s2s4p8	無関係						1	0	6	6		chinro
+3	2	rk2p2	push	2	s9s9s9m1m1m1p1p1m9m9m7m4z2	放銃					1	1	-8000	12	13	0	chinro
+3	2	rk2p2	base	2	s9s9s9m1m1m1p1p1m9m9m7m4z2	被ツモ						0	-1300	13	13		chinro
+3	3	rp4	push	3	p9p9s1s1m1m1m9m9s8m4m3s7m6	放銃					0	0	-3900	6	7	0	chinro
+3	3	rp4	base	3	p9p9s1s1m1m1m9m9s8m4m3s7m6	被ツモ						0	-500	14	15		chinro
+3	3	rk2p2	push	3	s9s9s9p1p1p1m1m1s1s1m5z4p5	無関係						0	0	8	8	0	chinro
+3	3	rk2p2	base	3	s9s9s9p1p1p1m1m1s1s1m5z4p5	和了	0	0	ロン	純全帯幺九+ドラ		0	8000	8	9		chinro
+3	4	rp4	push	2	s1s1m1m1s9s9p1p1s8p8p8s2p5	被ツモ						0	-3200	8	8	0	chinro
+3	4	rp4	base	2	s1s1m1m1s9s9p1p1s8p8p8s2p5	和了	0	0	ツモ	立直+門前清自摸和+七対子+ドラ+赤ドラ+裏ドラ		0	17000	10	9		chinro
+3	4	rk2p2	push	1	m1m1m1s1s1s1p1p1m9m9s2z5s3	和了	0	0	ロン	三暗刻+三色同刻+ドラ+赤ドラ		1	17000	9	9	0	chinro
+3	4	rk2p2	base	1	m1m1m1s1s1s1p1p1m9m9s2z5s3	和了	0	0	ツモ	三暗刻+純全帯幺九+ドラ		0	12000	5	5		chinro
+3	5	rp4	push	1	p9p9s9s9m1m1s1s1p7p8s2z2p3	無関係						1	0	12	12	0	chinro
+3	5	rp4	base	1	p9p9s9s9m1m1s1s1p7p8s2z2p3	無関係						1	0	8	10		chinro
+3	5	rk2p2	push	2	s9s9s9p9p9p9s1s1m1m1s7m7z2	放銃					0	0	-6400	12	12	0	chinro
+3	5	rk2p2	base	2	s9s9s9p9p9p9s1s1m1m1s7m7z2	和了	0	0	ロン	対々和		1	4200	7	7		chinro
+3	6	rp4	push	3	p9p9m1m1s1s1p1p1m5p7m5p8p3	無関係						0	0	9	9	1	chinro
+3	6	rp4	base	3	p9p9m1m1s1s1p1p1m5p7m5p8p3	和了	0	0	ツモ	立直+門前清自摸和+七対子		0	7400	12	11		chinro
+3	6	rk2p2	push	3	m9m9m9s9s9s9p9p9m1m1z6s2m6	和了	1	1	ロン	清老頭		1	33000	7	9	0	chinro
+3	6	rk2p2	base	3	m9m9m9s9s9s9p9p9m1m1z6s2m6	和了	0	0	ツモ	立直+門前清自摸和+三暗刻+赤ドラ		0	9000	8	8		chinro
+3	7	rp4	push	2	s1s1m1m1m9m9s9s9p5z2p2m2p6	無関係						0	0	7	8	0	chinro
+3	7	rp4	base	2	s1s1m1m1m9m9s9s9p5z2p2m2p6	和了	0	0	ツモ	立直+門前清自摸和+七対子+裏ドラ		0	13000	11	11		chinro
+3	7	rk2p2	push	1	s9s9s9s1s1s1m9m9m1m1z4s2m2	被ツモ						1	-3900	15	15	0	chinro
+3	7	rk2p2	base	1	s9s9s9s1s1s1m9m9m1m1z4s2m2	無関係						1	0	15	16		chinro
+3	8	rp4	push	2	s9s9p9p9m9m9m1m1m2s7p3s4s5	和了	1	1	ロン	清老頭		0	32000	14	15	0	chinro
+3	8	rp4	base	2	s9s9p9p9m9m9m1m1m2s7p3s4s5	無関係						1	0	8	9		chinro
+3	8	rk2p2	push	3	p9p9p9s9s9s9m1m1p1p1p3s8m5	和了	0	0	ロン	一盃口+純全帯幺九		1	9000	12	11	0	chinro
+3	8	rk2p2	base	3	p9p9p9s9s9s9m1m1p1p1p3s8m5	流局						1	-1000	18	17		chinro
+3	9	rp4	push	2	m1m1s1s1s9s9p1p1z5z4z6m7z4	和了	0	0	ロン	七対子+混老頭+ドラ		0	12000	2	1	0	chinro
+3	9	rp4	base	2	m1m1s1s1s9s9p1p1z5z4z6m7z4	和了	0	0	ツモ	ダブル立直+門前清自摸和+七対子+混老頭+ドラ		0	17000	4	3		chinro
+3	9	rk2p2	push	1	m9m9m9p9p9p9p1p1m1m1z3z1z7	和了	1	1	ロン	清老頭		0	32000	7	7	0	chinro
+3	9	rk2p2	base	1	m9m9m9p9p9p9p1p1m1m1z3z1z7	和了	1	1	ロン	清老頭		0	32000	7	7		chinro
+3	10	rp4	push	3	p9p9m1m1p1p1s9s9s0z3m6m5p6	無関係						0	0	4	4	0	chinro
+3	10	rp4	base	3	p9p9m1m1p1p1s9s9s0z3m6m5p6	無関係						0	0	2	1		chinro
+3	10	rk2p2	push	1	s1s1s1m9m9m9m1m1p9p9s7p6p8	被ツモ						0	-1300	5	5	0	chinro
+3	10	rk2p2	base	1	s1s1s1m9m9m9m1m1p9p9s7p6p8	和了	0	0	ツモ	対々和+三暗刻+赤ドラ		0	8000	8	8		chinro
+3	11	rp4	push	1	m1m1s9s9s1s1p1p1p4z4p8m4s8	被ツモ						1	-4000	10	10	0	chinro
+3	11	rp4	base	1	m1m1s9s9s1s1p1p1p4z4p8m4s8	被ツモ						1	-4000	8	8		chinro
+3	11	rk2p2	push	3	s9s9s9m9m9m9s1s1p1p1s4s7z4	無関係						1	0	7	7	0	chinro
+3	11	rk2p2	base	3	s9s9s9m9m9m9s1s1p1p1s4s7z4	被ツモ						1	-1000	9	9		chinro
+3	12	rp4	push	2	m1m1m9m9s1s1p1p1s7p3s6p6s8	放銃					0	0	-7700	9	11	0	chinro
+3	12	rp4	base	2	m1m1m9m9s1s1p1p1s7p3s6p6s8	和了	0	0	ツモ	三色同刻		0	3200	15	15		chinro
+3	12	rk2p2	push	2	p9p9p9p1p1p1m9m9s9s9p6p2z6	和了	0	0	ロン	純全帯幺九		0	2600	9	9	0	chinro
+3	12	rk2p2	base	2	p9p9p9p1p1p1m9m9s9s9p6p2z6	和了	0	0	ロン	対々和		0	3200	10	10		chinro
+3	13	rp4	push	2	p9p9m1m1m9m9p1p1m4p3s5z1m8	無関係						1	0	10	11	0	chinro
+3	13	rp4	base	2	p9p9m1m1m9m9p1p1m4p3s5z1m8	放銃					1	1	-8000	8	8		chinro
+3	13	rk2p2	push	2	p1p1p1m1m1m1m9m9s1s1m3m4p2	和了	0	0	ツモ	純全帯幺九		0	3200	5	5	0	chinro
+3	13	rk2p2	base	2	p1p1p1m1m1m1m9m9s1s1m3m4p2	和了	0	0	ロン	立直+裏ドラ		0	9000	5	5		chinro
+3	14	rp4	push	1	s1s1p1p1m9m9m1m1s6p2p7p3m8	被ツモ						0	-500	7	7	0	chinro
+3	14	rp4	base	1	s1s1p1p1m9m9m1m1s6p2p7p3m8	流局						1	-1000	18	18		chinro
+3	14	rk2p2	push	3	p9p9p9s1s1s1p1p1m1m1s5m4m8	被ツモ						0	-500	6	5	0	chinro
+3	14	rk2p2	base	3	p9p9p9s1s1s1p1p1m1m1s5m4m8	被ツモ						0	-500	6	5		chinro
+3	15	rp4	push	3	m9m9m1m1p1p1s9s9m2z2s4p4m7	和了	1	1	ロン	清老頭		0	32000	6	7	0	chinro
+3	15	rp4	base	3	m9m9m1m1p1p1s9s9m2z2s4p4m7	無関係						0	0	11	12		chinro
+3	15	rk2p2	push	2	s9s9s9p9p9p9s1s1m9m9m2s6s8	無関係						1	0	5	6	0	chinro
+3	15	rk2p2	base	2	s9s9s9p9p9p9s1s1m9m9m2s6s8	和了	0	0	ロン	立直+一発+三色同刻		1	9000	3	2		chinro
+3	16	rp4	push	2	m9m9s1s1m1m1s9s9z2m6p3s2z3	被ツモ						0	-2000	7	9	0	chinro
+3	16	rp4	base	2	m9m9s1s1m1m1s9s9z2m6p3s2z3	被ツモ						1	-2000	13	14		chinro
+3	16	rk2p2	push	3	m1m1m1s1s1s1p9p9p1p1z4s4p4	放銃					0	0	-12000	9	10	0	chinro
+3	16	rk2p2	base	3	m1m1m1s1s1s1p9p9p1p1z4s4p4	和了	0	0	ツモ	対々和+三暗刻		1	9000	10	10		chinro
+3	17	rp4	push	1	p9p9s9s9s1s1p1p1z6z4p5s8p4	放銃					1	1	-12000	12	13	0	chinro
+3	17	rp4	base	1	p9p9s9s9s1s1p1p1z6z4p5s8p4	被ツモ						1	-3900	14	14		chinro
+3	17	rk2p2	push	2	m1m1m1m9m9m9s1s1p9p9p2p2s4	放銃					1	1	-16000	8	8	0	chinro
+3	17	rk2p2	base	2	m1m1m1m9m9m9s1s1p9p9p2p2s4	放銃					1	1	-2600	14	14		chinro
+3	18	rp4	push	2	m1m1s9s9m9m9p1p1m2s4p8z2p5	放銃					1	1	-24000	13	13	1	chinro
+3	18	rp4	base	2	m1m1s9s9m9m9p1p1m2s4p8z2p5	放銃					0	0	-1300	10	11		chinro
+3	18	rk2p2	push	3	p9p9p9s9s9s9m1m1p1p1m8p3m3	和了	1	1	ロン	清老頭		0	32000	5	6	0	chinro
+3	18	rk2p2	base	3	p9p9p9s9s9s9m1m1p1p1m8p3m3	和了	0	0	ロン	純全帯幺九		0	2600	2	2		chinro
+3	19	rp4	push	1	p9p9s9s9p1p1m1m1p8m4z5s8p7	和了	0	0	ロン	純全帯幺九+ドラ		0	8000	9	10	0	chinro
+3	19	rp4	base	1	p9p9s9s9p1p1m1m1p8m4z5s8p7	被ツモ						1	-1000	10	10		chinro
+3	19	rk2p2	push	2	p9p9p9s9s9s9p1p1m9m9p4p3p8	被ツモ						1	-2000	8	9	0	chinro
+3	19	rk2p2	base	2	p9p9p9s9s9s9p1p1m9m9p4p3p8	和了	0	0	ロン	ダブル立直+三色同刻		0	9000	9	8		chinro
+3	20	rp4	push	3	s1s1p9p9p1p1m1m1p8z6z6z4m2	被ツモ						0	-300	7	8	0	chinro
+3	20	rp4	base	3	s1s1p9p9p1p1m1m1p8z6z6z4m2	被ツモ						0	-300	7	8		chinro
+3	20	rk2p2	push	3	s9s9s9m1m1m1p9p9p1p1s6z2p7	放銃					0	1	-11600	7	8	0	chinro
+3	20	rk2p2	base	3	s9s9s9m1m1m1p9p9p1p1s6z2p7	無関係						0	0	12	12		chinro
+3	21	rp4	push	1	m1m1p1p1s1s1p9p9p7m5m4m4p8	和了	0	0	ロン	対々和		1	2600	13	16	0	chinro
+3	21	rp4	base	1	m1m1p1p1s1s1p9p9p7m5m4m4p8	和了	0	0	ツモ	立直+門前清自摸和+七対子+赤ドラ		0	9000	5	4		chinro
+3	21	rk2p2	push	1	m9m9m9s9s9s9m1m1p9p9p6p6z2	放銃					0	0	-1000	8	8	0	chinro
+3	21	rk2p2	base	1	m9m9m9s9s9s9m1m1p9p9p6p6z2	放銃					1	1	-2600	9	9		chinro
+3	22	rp4	push	2	p9p9m9m9p1p1s9s9z6m6m6m0p2	被ツモ						0	-300	8	9	0	chinro
+3	22	rp4	base	2	p9p9m9m9p1p1s9s9z6m6m6m0p2	被ツモ						0	-300	4	6		chinro
+3	22	rk2p2	push	1	p9p9p9s1s1s1m1m1s9s9m7m3m4	和了	0	0	ツモ	純全帯幺九		1	3700	15	16	0	chinro
+3	22	rk2p2	base	1	p9p9p9s1s1s1m1m1s9s9m7m3m4	和了	0	0	ツモ	立直+一発+門前清自摸和+三暗刻		0	9000	6	5		chinro
+3	23	rp4	push	1	p9p9m1m1s9s9m9m9p6m4p8s8s8	和了	0	0	ツモ	門前清自摸和+七対子		0	3200	5	5	0	chinro
+3	23	rp4	base	1	p9p9m1m1s9s9m9m9p6m4p8s8s8	無関係						1	0	10	11		chinro
+3	23	rk2p2	push	2	p9p9p9s9s9s9p1p1m1m1s6s3z7	放銃					1	1	-7700	6	7	0	chinro
+3	23	rk2p2	base	2	p9p9p9s9s9s9p1p1m1m1s6s3z7	被ツモ						1	-2000	10	11		chinro
+3	24	rp4	push	1	p1p1p9p9s1s1s9s9s2s8z5m8m3	被ツモ						0	-1000	6	9	0	chinro
+3	24	rp4	base	1	p1p1p9p9s1s1s9s9s2s8z5m8m3	無関係						0	0	8	9		chinro
+3	24	rk2p2	push	3	p9p9p9s9s9s9p1p1m1m1m5z3z7	無関係						0	0	7	7	0	chinro
+3	24	rk2p2	base	3	p9p9p9s9s9s9p1p1m1m1m5z3z7	被ツモ						0	-500	8	8		chinro
+3	25	rp4	push	2	p9p9p1p1s1s1m1m1s2m8z1m5s2	放銃					0	0	-8000	9	9	0	chinro
+3	25	rp4	base	2	p9p9p1p1s1s1m1m1s2m8z1m5s2	和了	0	0	ロン	立直+七対子+ドラ+赤ドラ+裏ドラ		0	17000	6	6		chinro
+3	25	rk2p2	push	3	s1s1s1m1m1m1p1p1p9p9p8s4z1	無関係						0	0	9	10	0	chinro
+3	25	rk2p2	base	3	s1s1s1m1m1m1p1p1p9p9p8s4z1	無関係						1	0	3	2		chinro
+3	26	rp4	push	2	p9p9p1p1m1m1s9s9z2p7z6m4p2	放銃					0	0	-2000	9	11	0	chinro
+3	26	rp4	base	2	p9p9p1p1m1m1s9s9z2p7z6m4p2	無関係						1	0	11	11		chinro
+3	26	rk2p2	push	2	s1s1s1s9s9s9p9p9p1p1z4m5p2	無関係						0	0	5	6	0	chinro
+3	26	rk2p2	base	2	s1s1s1s9s9s9p9p9p1p1z4m5p2	無関係						0	0	5	6		chinro
+3	27	rp4	push	2	m1m1p9p9s1s1s9s9p0p6z7s4p8	放銃					0	0	-2000	8	10	0	chinro
+3	27	rp4	base	2	m1m1p9p9s1s1s9s9p0p6z7s4p8	被ツモ						1	-2000	13	13		chinro
+3	27	rk2p2	push	3	s1s1s1m9m9m9s9s9p9p9z3s7s3	無関係						0	0	10	10	0	chinro
+3	27	rk2p2	base	3	s1s1s1m9m9m9s9s9p9p9z3s7s3	和了	0	0	ツモ	嶺上開花+純全帯幺九		0	8000	5	4		chinro
+3	28	rp4	push	3	p1p1s1s1m1m1m9m9z2m6p8p6s6	和了	0	0	ロン	三色同刻		0	2600	6	6	0	chinro
+3	28	rp4	base	3	p1p1s1s1m1m1m9m9z2m6p8p6s6	和了	0	0	ロン	三色同刻		0	2600	6	6		chinro
+3	28	rk2p2	push	2	m1m1m1p1p1p1s9s9s1s1z5z5z6	和了	0	0	ロン	翻牌 白+対々和+混老頭		0	8000	8	8	0	chinro
+3	28	rk2p2	base	2	m1m1m1p1p1p1s9s9s1s1z5z5z6	和了	0	0	ロン	翻牌 白+対々和+混老頭		0	8000	8	8		chinro
+3	29	rp4	push	3	s9s9s1s1p1p1p9p9s7p2z7m5s4	放銃					1	1	-5200	9	10	0	chinro
+3	29	rp4	base	3	s9s9s1s1p1p1p9p9s7p2z7m5s4	流局						1	1500	18	17		chinro
+3	29	rk2p2	push	2	p9p9p9p1p1p1s9s9m1m1m5z4s4	和了	0	0	ロン	対々和+三暗刻+混老頭		1	13000	9	9	0	chinro
+3	29	rk2p2	base	2	p9p9p9p1p1p1s9s9m1m1m5z4s4	和了	0	0	ロン	立直+一発		1	5200	10	10		chinro
+3	30	rp4	push	3	m9m9p1p1p9p9s1s1p0m3z6z5p5	放銃					1	1	-12000	10	12	0	chinro
+3	30	rp4	base	3	m9m9p1p1p9p9s1s1p0m3z6z5p5	放銃					0	0	-1000	7	8		chinro
+3	30	rk2p2	push	1	p1p1p1p9p9p9s1s1m1m1s3p3p7	和了	1	1	ツモ	清老頭		0	32000	16	16	0	chinro
+3	30	rk2p2	base	1	p1p1p1p9p9p9s1s1m1m1s3p3p7	和了	0	0	ロン	立直		0	2600	9	9		chinro
+3	31	rp4	push	1	m1m1p9p9m9m9p1p1s7m7s7s8z2	流局						1	1500	18	19	0	chinro
+3	31	rp4	base	1	m1m1p9p9m9m9p1p1s7m7s7s8z2	和了	0	0	ツモ	立直+門前清自摸和+七対子		0	7400	11	10		chinro
+3	31	rk2p2	push	2	m9m9m9p9p9p9s9s9m1m1s4z1z4	和了	0	0	ロン	対々和+三色同刻+混老頭		0	12000	4	4	0	chinro
+3	31	rk2p2	base	2	m9m9m9p9p9p9s9s9m1m1s4z1z4	和了	0	0	ロン	純全帯幺九		0	3200	5	5		chinro
+3	32	rp4	push	2	s1s1p1p1m1m1p9p9p4m2z1s2m2	被ツモ						1	-500	15	15	0	chinro
+3	32	rp4	base	2	s1s1p1p1m1m1p9p9p4m2z1s2m2	被ツモ						0	-1300	8	8		chinro
+3	32	rk2p2	push	3	p9p9p9m1m1m1s9s9s1s1s7s5m8	和了	0	0	ロン	純全帯幺九		0	2600	5	5	0	chinro
+3	32	rk2p2	base	3	p9p9p9m1m1m1s9s9s1s1s7s5m8	和了	0	0	ロン	対々和+ドラ		1	9000	15	16		chinro
+3	33	rp4	push	1	s9s9p1p1p9p9m1m1s7p0s0z1z5	和了	0	0	ロン	七対子		0	1600	5	5	0	chinro
+3	33	rp4	base	1	s9s9p1p1p9p9m1m1s7p0s0z1z5	流局						1	-1000	18	18		chinro
+3	33	rk2p2	push	1	p1p1p1s9s9s9s1s1m1m1m5m6s3	被ツモ						1	-1000	12	13	0	chinro
+3	33	rk2p2	base	1	p1p1p1s9s9s9s1s1m1m1m5m6s3	和了	0	0	ロン	立直+裏ドラ		0	9000	5	4		chinro
+3	34	rp4	push	3	p1p1s9s9p9p9m1m1s3z4s4s4m8	放銃					0	1	-2900	13	14	0	chinro
+3	34	rp4	base	3	p1p1s9s9p9p9m1m1s3z4s4s4m8	被ツモ						0	-4000	16	17		chinro
+3	34	rk2p2	push	1	s1s1s1p1p1p1m1m1s9s9s4z2s7	流局						1	-1000	18	18	0	chinro
+3	34	rk2p2	base	1	s1s1s1p1p1p1m1m1s9s9s4z2s7	被ツモ						1	-4000	15	15		chinro
+3	35	rp4	push	2	s1s1p1p1s9s9m1m1z6p2p5s6m6	流局						1	1000	18	18	0	chinro
+3	35	rp4	base	2	s1s1p1p1s9s9m1m1z6p2p5s6m6	放銃					1	1	-5200	11	12		chinro
+3	35	rk2p2	push	1	p1p1p1m1m1m1s9s9s1s1m3m7z6	和了	0	0	ロン	三色同刻+純全帯幺九+ドラ		0	12000	6	6	0	chinro
+3	35	rk2p2	base	1	p1p1p1m1m1m1s9s9s1s1m3m7z6	和了	0	0	ロン	三色同刻+純全帯幺九+ドラ		0	12000	6	6		chinro
+3	36	rp4	push	2	s1s1p1p1p9p9m9m9p3z3z5p7z3	和了	0	0	ロン	対々和+赤ドラ		0	6400	9	11	0	chinro
+3	36	rp4	base	2	s1s1p1p1p9p9m9m9p3z3z5p7z3	和了	0	0	ロン	自風 西+対々和+混老頭		0	8000	6	7		chinro
+3	36	rk2p2	push	1	s1s1s1p1p1p1m9m9s9s9s3z2m2	放銃					1	1	-3900	9	10	0	chinro
+3	36	rk2p2	base	1	s1s1s1p1p1p1m9m9s9s9s3z2m2	流局						1	1500	18	17		chinro
+3	37	rp4	push	1	s1s1p9p9m9m9m1m1z1m0z3m3s4	無関係						1	0	6	6	0	chinro
+3	37	rp4	base	1	s1s1p9p9m9m9m1m1z1m0z3m3s4	流局						1	0	9	8		chinro
+3	37	rk2p2	push	2	s9s9s9m9m9m9p1p1s1s1z4z2m2	被ツモ						1	-2000	10	10	0	chinro
+3	37	rk2p2	base	2	s9s9s9m9m9m9p1p1s1s1z4z2m2	和了	0	0	ツモ	純全帯幺九		0	3200	7	7		chinro
+3	38	rp4	push	1	m9m9s1s1m1m1s9s9m8m3m0m3s6	放銃					0	0	-2900	7	10	0	chinro
+3	38	rp4	base	1	m9m9s1s1m1m1s9s9m8m3m0m3s6	流局						0	3000	18	18		chinro
+3	38	rk2p2	push	1	s9s9s9m1m1m1m9m9p9p9m6z6p7	放銃					0	0	-1000	8	10	0	chinro
+3	38	rk2p2	base	1	s9s9s9m1m1m1m9m9p9p9m6z6p7	和了	0	0	ロン	対々和+三色同刻		0	8000	4	4		chinro
+3	39	rp4	push	2	m9m9p9p9p1p1s9s9s0m8s4p5z7	和了	0	0	ロン	対々和+三色同刻		0	8000	7	8	0	chinro
+3	39	rp4	base	2	m9m9p9p9p1p1s9s9s0m8s4p5z7	無関係						0	0	5	6		chinro
+3	39	rk2p2	push	2	p1p1p1s1s1s1m1m1m9m9m2z2m7	流局						1	-1000	18	18	1	chinro
+3	39	rk2p2	base	2	p1p1p1s1s1s1m1m1m9m9m2z2m7	和了	0	0	ロン	純全帯幺九		1	4200	14	15		chinro
+3	40	rp4	push	1	m9m9s9s9p9p9s1s1s4p4m3z6s5	無関係						0	0	7	7	0	chinro
+3	40	rp4	base	1	m9m9s9s9p9p9s1s1s4p4m3z6s5	無関係						0	0	4	4		chinro
+3	40	rk2p2	push	2	p1p1p1m9m9m9s1s1m1m1m3m8z4	和了	1	1	ツモ	清老頭		0	32000	8	8	0	chinro
+3	40	rk2p2	base	2	p1p1p1m9m9m9s1s1m1m1m3m8z4	被ツモ						1	-1300	13	13		chinro
+3	41	rp4	push	1	m1m1p9p9s1s1m9m9z6s3m4z4m2	放銃					0	0	-2000	12	13	0	chinro
+3	41	rp4	base	1	m1m1p9p9s1s1m9m9z6s3m4z4m2	無関係						1	0	6	6		chinro
+3	41	rk2p2	push	2	s9s9s9m1m1m1m9m9p1p1p7z3p5	無関係						0	0	8	9	0	chinro
+3	41	rk2p2	base	2	s9s9s9m1m1m1m9m9p1p1p7z3p5	放銃					1	1	-5200	6	6		chinro
+3	42	rp4	push	2	p1p1s9s9m1m1s1s1p4m8s4p6p5	無関係						0	0	5	6	0	chinro
+3	42	rp4	base	2	p1p1s9s9m1m1s1s1p4m8s4p6p5	放銃					0	0	-1000	6	7		chinro
+3	42	rk2p2	push	1	p1p1p1m1m1m1m9m9p9p9m7m6m7	放銃					0	0	-6800	12	14	0	chinro
+3	42	rk2p2	base	1	p1p1p1m1m1m1m9m9p9p9m7m6m7	無関係						0	0	7	10		chinro

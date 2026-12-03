@@ -1,0 +1,1052 @@
+# 雲で回した 九蓮宝燈（清一色の配牌から） の相手あり測り（20261203-083336 UTC・push/pushX/base の腕・同じ山）。
+本	周	枠	腕	席	配牌	結果	役満	形和了	和了型	役名	放銃先リーチ	受リーチ	点棒	巡目	打数	見切り	件
+0	1	cn2	push	3	p1p1p1p3p3p4p5p6p7p7p8p9p9	和了	0	0	ロン	清一色		0	12000	11	12	0	churen
+0	1	cn2	pushX	3	p1p1p1p3p3p4p5p6p7p7p8p9p9	放銃					1	1	-18000	13	14	0	churen
+0	1	cn2	base	3	p1p1p1p3p3p4p5p6p7p7p8p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色		1	18000	11	10		churen
+0	1	cn4	push	2	p1p1p2p2p4p5p0p8p8p9p9p9p9	放銃					0	0	-2000	9	10	0	churen
+0	1	cn4	pushX	2	p1p1p2p2p4p5p0p8p8p9p9p9p9	放銃					0	0	-2000	9	10	0	churen
+0	1	cn4	base	2	p1p1p2p2p4p5p0p8p8p9p9p9p9	和了	0	0	ロン	清一色+赤ドラ		1	13000	8	8		churen
+0	2	cn2	push	3	m1m1m1m1m2m3m4m4m5m6m7m8m9	放銃					0	0	-1000	11	12	0	churen
+0	2	cn2	pushX	3	m1m1m1m1m2m3m4m4m5m6m7m8m9	放銃					0	0	-1000	11	12	0	churen
+0	2	cn2	base	3	m1m1m1m1m2m3m4m4m5m6m7m8m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一気通貫+清一色		0	25000	4	3		churen
+0	2	cn4	push	1	p1p1p3p4p0p5p5p6p8p8p8p9p9	放銃					1	1	-3900	11	12	0	churen
+0	2	cn4	pushX	1	p1p1p3p4p0p5p5p6p8p8p8p9p9	放銃					1	1	-3900	11	12	0	churen
+0	2	cn4	base	1	p1p1p3p4p0p5p5p6p8p8p8p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	7	8		churen
+0	3	cn2	push	2	s1s1s2s3s3s4s5s5s6s7s8s9s9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	12	12	0	churen
+0	3	cn2	pushX	2	s1s1s2s3s3s4s5s5s6s7s8s9s9	無関係						0	0	13	13	0	churen
+0	3	cn2	base	2	s1s1s2s3s3s4s5s5s6s7s8s9s9	和了	0	0	ロン	清一色		0	8000	6	6		churen
+0	3	cn4	push	1	s1s1s1s1s2s2s2s3s4s4s8s9s9	無関係						1	0	10	10	0	churen
+0	3	cn4	pushX	1	s1s1s1s1s2s2s2s3s4s4s8s9s9	無関係						1	0	10	10	0	churen
+0	3	cn4	base	1	s1s1s1s1s2s2s2s3s4s4s8s9s9	被ツモ						1	-700	15	15		churen
+0	4	cn2	push	2	s1s1s1s3s4s0s5s5s6s7s8s9s9	和了	0	0	ロン	清一色+赤ドラ		0	12000	2	1	0	churen
+0	4	cn2	pushX	2	s1s1s1s3s4s0s5s5s6s7s8s9s9	流局						0	3000	18	17	1	churen
+0	4	cn2	base	2	s1s1s1s3s4s0s5s5s6s7s8s9s9	和了	0	0	ロン	ダブル立直+一発+清一色+赤ドラ		0	17000	2	1		churen
+0	4	cn4	push	2	m1m1m1m3m4m5m6m6m8m8m8m8m9	無関係						0	0	9	9	0	churen
+0	4	cn4	pushX	2	m1m1m1m3m4m5m6m6m8m8m8m8m9	無関係						0	0	9	9	0	churen
+0	4	cn4	base	2	m1m1m1m3m4m5m6m6m8m8m8m8m9	放銃					1	1	-8000	12	12		churen
+0	5	cn2	push	3	p1p1p1p2p3p4p4p5p6p8p8p9p9	和了	0	0	ロン	清一色		0	12000	2	1	0	churen
+0	5	cn2	pushX	3	p1p1p1p2p3p4p4p5p6p8p8p9p9	無関係						0	0	8	7	0	churen
+0	5	cn2	base	3	p1p1p1p2p3p4p4p5p6p8p8p9p9	和了	0	0	ロン	ダブル立直+一発+清一色		0	17000	2	1		churen
+0	5	cn4	push	3	s1s1s1s1s2s3s5s0s7s7s7s9s9	被ツモ						1	-3000	18	18	0	churen
+0	5	cn4	pushX	3	s1s1s1s1s2s3s5s0s7s7s7s9s9	被ツモ						1	-3000	18	18	0	churen
+0	5	cn4	base	3	s1s1s1s1s2s3s5s0s7s7s7s9s9	和了	0	0	ロン	ダブル立直+清一色+赤ドラ		0	17000	12	11		churen
+0	6	cn2	push	3	m1m1m2m3m3m4m5m6m6m7m9m9m9	和了	0	0	ロン	清一色		1	13000	13	12	0	churen
+0	6	cn2	pushX	3	m1m1m2m3m3m4m5m6m6m7m9m9m9	流局						1	1500	18	17	0	churen
+0	6	cn2	base	3	m1m1m2m3m3m4m5m6m6m7m9m9m9	和了	0	0	ツモ	立直+門前清自摸和+清一色+ドラ		0	17000	16	15		churen
+0	6	cn4	push	1	s1s1s1s2s2s2s3s0s5s6s7s7s9	無関係						1	0	15	15	0	churen
+0	6	cn4	pushX	1	s1s1s1s2s2s2s3s0s5s6s7s7s9	無関係						1	0	15	15	0	churen
+0	6	cn4	base	1	s1s1s1s2s2s2s3s0s5s6s7s7s9	流局						0	3000	18	18		churen
+0	7	cn2	push	3	s1s1s2s3s3s4s5s6s7s7s8s9s9	被ツモ						1	-1000	9	8	0	churen
+0	7	cn2	pushX	3	s1s1s2s3s3s4s5s6s7s7s8s9s9	被ツモ						1	-1000	9	8	0	churen
+0	7	cn2	base	3	s1s1s2s3s3s4s5s6s7s7s8s9s9	和了	0	0	ロン	清一色		0	8000	5	4		churen
+0	7	cn4	push	3	s1s1s2s3s3s5s7s7s8s8s8s9s9	放銃					1	1	-3900	6	6	1	churen
+0	7	cn4	pushX	3	s1s1s2s3s3s5s7s7s8s8s8s9s9	放銃					1	1	-3900	6	6	1	churen
+0	7	cn4	base	3	s1s1s2s3s3s5s7s7s8s8s8s9s9	被ツモ						1	-2600	6	6		churen
+0	8	cn2	push	1	p1p1p1p3p3p5p6p7p8p8p9p9p9	和了	0	0	ロン	清一色		0	12000	6	6	0	churen
+0	8	cn2	pushX	1	p1p1p1p3p3p5p6p7p8p8p9p9p9	和了	1	1	ロン	九蓮宝燈		1	32000	9	9	0	churen
+0	8	cn2	base	1	p1p1p1p3p3p5p6p7p8p8p9p9p9	和了	0	0	ロン	ダブル立直+清一色		0	17000	7	7		churen
+0	8	cn4	push	2	p1p1p1p2p4p4p5p0p6p8p8p8p9	和了	0	0	ロン	清一色		0	12000	6	5	0	churen
+0	8	cn4	pushX	2	p1p1p1p2p4p4p5p0p6p8p8p8p9	流局						1	1000	18	18	0	churen
+0	8	cn4	base	2	p1p1p1p2p4p4p5p0p6p8p8p8p9	和了	0	0	ツモ	立直+門前清自摸和+一盃口+清一色+赤ドラ		0	17000	16	15		churen
+0	9	cn2	push	3	m1m1m2m3m0m6m7m7m8m9m9m9m9	和了	0	0	ツモ	門前清自摸和+清一色+赤ドラ		0	16000	3	2	0	churen
+0	9	cn2	pushX	3	m1m1m2m3m0m6m7m7m8m9m9m9m9	和了	1	1	ツモ	九蓮宝燈		0	32000	7	6	0	churen
+0	9	cn2	base	3	m1m1m2m3m0m6m7m7m8m9m9m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+赤ドラ		0	17000	3	2		churen
+0	9	cn4	push	1	s1s1s2s4s4s4s6s7s8s8s8s9s9	無関係						1	0	12	11	0	churen
+0	9	cn4	pushX	1	s1s1s2s4s4s4s6s7s8s8s8s9s9	無関係						1	0	12	11	0	churen
+0	9	cn4	base	1	s1s1s2s4s4s4s6s7s8s8s8s9s9	放銃					0	1	-2000	12	12		churen
+0	10	cn2	push	1	p1p1p3p3p4p5p6p7p8p8p9p9p9	和了	0	0	ツモ	門前清自摸和+一盃口+清一色		0	16000	9	9	0	churen
+0	10	cn2	pushX	1	p1p1p3p3p4p5p6p7p8p8p9p9p9	和了	0	0	ツモ	立直+門前清自摸和+平和+一盃口+清一色+ドラ+裏ドラ		0	33000	15	17	1	churen
+0	10	cn2	base	1	p1p1p3p3p4p5p6p7p8p8p9p9p9	和了	0	0	ツモ	清一色		0	8000	8	8		churen
+0	10	cn4	push	2	m1m1m2m4m4m5m6m6m7m7m7m9m9	放銃					0	1	-1000	9	9	0	churen
+0	10	cn4	pushX	2	m1m1m2m4m4m5m6m6m7m7m7m9m9	放銃					0	1	-1000	9	9	0	churen
+0	10	cn4	base	2	m1m1m2m4m4m5m6m6m7m7m7m9m9	放銃					0	1	-1000	9	9		churen
+0	11	cn2	push	2	p1p1p1p1p2p3p5p6p6p8p9p9p9	和了	1	1	ロン	九蓮宝燈		0	32000	9	8	0	churen
+0	11	cn2	pushX	2	p1p1p1p1p2p3p5p6p6p8p9p9p9	和了	1	1	ロン	九蓮宝燈		0	32000	9	8	0	churen
+0	11	cn2	base	2	p1p1p1p1p2p3p5p6p6p8p9p9p9	和了	1	1	ロン	九蓮宝燈		0	33000	7	7		churen
+0	11	cn4	push	1	s1s1s1s1s2s2s4s4s4s5s6s8s9	無関係						1	0	15	14	0	churen
+0	11	cn4	pushX	1	s1s1s1s1s2s2s4s4s4s5s6s8s9	無関係						1	0	15	14	0	churen
+0	11	cn4	base	1	s1s1s1s1s2s2s4s4s4s5s6s8s9	和了	0	0	ロン	清一色		1	10000	13	14		churen
+0	12	cn2	push	2	s1s1s1s2s3s3s4s5s6s6s8s9s9	無関係						0	0	7	7	0	churen
+0	12	cn2	pushX	2	s1s1s1s2s3s3s4s5s6s6s8s9s9	無関係						0	0	7	7	0	churen
+0	12	cn2	base	2	s1s1s1s2s3s3s4s5s6s6s8s9s9	放銃					1	1	-5200	7	7		churen
+0	12	cn4	push	1	s1s1s1s3s3s3s0s6s6s8s8s9s9	和了	1	1	ロン	九蓮宝燈		1	34000	16	16	0	churen
+0	12	cn4	pushX	1	s1s1s1s3s3s3s0s6s6s8s8s9s9	和了	1	1	ロン	九蓮宝燈		1	34000	16	16	0	churen
+0	12	cn4	base	1	s1s1s1s3s3s3s0s6s6s8s8s9s9	和了	0	0	ロン	清一色+赤ドラ		0	12000	6	7		churen
+0	13	cn2	push	3	m1m1m1m2m3m4m5m0m8m9m9m9m9	和了	0	0	ロン	清一色+赤ドラ		0	12000	3	2	0	churen
+0	13	cn2	pushX	3	m1m1m1m2m3m4m5m0m8m9m9m9m9	放銃					1	1	-9600	9	9	0	churen
+0	13	cn2	base	3	m1m1m1m2m3m4m5m0m8m9m9m9m9	和了	0	0	ロン	立直+清一色+ドラ+赤ドラ		0	25000	9	8		churen
+0	13	cn4	push	1	s1s1s2s3s4s4s6s6s7s7s8s8s9	和了	0	0	ロン	一盃口+清一色		1	13000	12	12	0	churen
+0	13	cn4	pushX	1	s1s1s2s3s4s4s6s6s7s7s8s8s9	和了	0	0	ロン	立直+一発+一気通貫+清一色+裏ドラ		1	27000	13	13	1	churen
+0	13	cn4	base	1	s1s1s2s3s4s4s6s6s7s7s8s8s9	流局						0	3000	18	18		churen
+0	14	cn2	push	3	m1m1m2m3m4m5m5m6m7m7m8m9m9	被ツモ						1	-3900	8	7	0	churen
+0	14	cn2	pushX	3	m1m1m2m3m4m5m5m6m7m7m8m9m9	被ツモ						1	-3900	8	7	0	churen
+0	14	cn2	base	3	m1m1m2m3m4m5m5m6m7m7m8m9m9	和了	0	0	ロン	一気通貫+清一色		1	13000	8	7		churen
+0	14	cn4	push	2	s1s3s5s5s6s6s6s7s7s8s9s9s9	和了	0	0	ロン	一盃口+清一色		0	12000	4	3	0	churen
+0	14	cn4	pushX	2	s1s3s5s5s6s6s6s7s7s8s9s9s9	被ツモ						1	-3900	16	15	0	churen
+0	14	cn4	base	2	s1s3s5s5s6s6s6s7s7s8s9s9s9	流局						0	3000	18	17		churen
+0	15	cn2	push	2	p1p1p1p2p3p4p5p6p6p6p7p8p9	和了	0	0	ロン	一気通貫+清一色		0	16000	2	1	0	churen
+0	15	cn2	pushX	2	p1p1p1p2p3p4p5p6p6p6p7p8p9	流局						0	3000	18	17	1	churen
+0	15	cn2	base	2	p1p1p1p2p3p4p5p6p6p6p7p8p9	和了	0	0	ロン	ダブル立直+一発+一気通貫+清一色+裏ドラ		0	25000	2	1		churen
+0	15	cn4	push	3	s1s1s2s2s0s6s6s6s7s8s8s9s9	放銃					0	0	-1300	15	15	0	churen
+0	15	cn4	pushX	3	s1s1s2s2s0s6s6s6s7s8s8s9s9	放銃					0	0	-1300	15	15	0	churen
+0	15	cn4	base	3	s1s1s2s2s0s6s6s6s7s8s8s9s9	和了	0	0	ツモ	対々和+清一色		0	12000	10	10		churen
+0	16	cn2	push	3	m1m1m1m1m2m4m5m6m6m8m9m9m9	和了	0	0	ロン	清一色		0	12000	3	2	0	churen
+0	16	cn2	pushX	3	m1m1m1m1m2m4m5m6m6m8m9m9m9	無関係						0	0	17	17	0	churen
+0	16	cn2	base	3	m1m1m1m1m2m4m5m6m6m8m9m9m9	和了	0	0	ロン	立直+清一色		1	13000	8	7		churen
+0	16	cn4	push	2	m1m2m3m3m4m4m6m7m7m8m8m9m9	放銃					1	1	-24000	11	11	0	churen
+0	16	cn4	pushX	2	m1m2m3m3m4m4m6m7m7m8m8m9m9	放銃					1	1	-24000	11	11	0	churen
+0	16	cn4	base	2	m1m2m3m3m4m4m6m7m7m8m8m9m9	放銃					1	1	-24000	11	11		churen
+0	17	cn2	push	2	p1p1p2p3p4p4p0p5p6p7p8p9p9	和了	0	0	ロン	立直+一発+平和+ドラ+赤ドラ		0	9000	17	16	1	churen
+0	17	cn2	pushX	2	p1p1p2p3p4p4p0p5p6p7p8p9p9	和了	0	0	ロン	立直+一発+平和+ドラ+赤ドラ		0	9000	17	16	1	churen
+0	17	cn2	base	2	p1p1p2p3p4p4p0p5p6p7p8p9p9	和了	0	0	ツモ	清一色+赤ドラ		0	12000	5	5		churen
+0	17	cn4	push	2	m1m1m3m4m5m5m5m6m6m7m7m9m9	和了	0	0	ツモ	門前清自摸和+一盃口+清一色		0	16000	3	2	0	churen
+0	17	cn4	pushX	2	m1m1m3m4m5m5m5m6m6m7m7m9m9	被ツモ						0	-2000	17	17	0	churen
+0	17	cn4	base	2	m1m1m3m4m5m5m5m6m6m7m7m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色		0	17000	3	2		churen
+0	18	cn2	push	2	s1s1s1s3s3s4s5s6s7s8s8s9s9	和了	1	1	ロン	九蓮宝燈		1	33000	7	6	0	churen
+0	18	cn2	pushX	2	s1s1s1s3s3s4s5s6s7s8s8s9s9	和了	1	1	ロン	九蓮宝燈		1	33000	7	6	0	churen
+0	18	cn2	base	2	s1s1s1s3s3s4s5s6s7s8s8s9s9	和了	0	0	ロン	ダブル立直+一盃口+清一色		1	17000	7	6		churen
+0	18	cn4	push	3	p1p1p2p2p3p3p5p5p0p7p8p9p9	和了	0	0	ツモ	立直+門前清自摸和+一盃口+清一色+赤ドラ		0	17000	4	2	1	churen
+0	18	cn4	pushX	3	p1p1p2p2p3p3p5p5p0p7p8p9p9	和了	0	0	ツモ	立直+門前清自摸和+一盃口+清一色+赤ドラ		0	17000	4	2	1	churen
+0	18	cn4	base	3	p1p1p2p2p3p3p5p5p0p7p8p9p9	和了	0	0	ツモ	立直+門前清自摸和+一盃口+清一色+赤ドラ		0	17000	4	2		churen
+0	19	cn2	push	1	s1s1s1s2s2s3s3s5s6s7s8s9s9	無関係						1	0	10	9	0	churen
+0	19	cn2	pushX	1	s1s1s1s2s2s3s3s5s6s7s8s9s9	無関係						1	0	10	9	0	churen
+0	19	cn2	base	1	s1s1s1s2s2s3s3s5s6s7s8s9s9	放銃					1	1	-7700	12	12		churen
+0	19	cn4	push	2	s1s1s3s4s5s5s0s6s6s7s7s8s9	和了	0	0	ロン	平和+清一色+赤ドラ		1	17000	12	11	0	churen
+0	19	cn4	pushX	2	s1s1s3s4s5s5s0s6s6s7s7s8s9	流局						1	1500	18	17	1	churen
+0	19	cn4	base	2	s1s1s3s4s5s5s0s6s6s7s7s8s9	流局						1	1500	18	17		churen
+0	20	cn2	push	3	p1p2p3p3p4p4p0p6p7p8p9p9p9	和了	1	0	ツモ	地和		0	32000	1	0	0	churen
+0	20	cn2	pushX	3	p1p2p3p3p4p4p0p6p7p8p9p9p9	被ツモ						0	-700	12	12	1	churen
+0	20	cn2	base	3	p1p2p3p3p4p4p0p6p7p8p9p9p9	和了	1	0	ツモ	地和		0	32000	1	0		churen
+0	20	cn4	push	1	p1p1p1p2p2p2p2p3p3p4p5p8p9	無関係						0	0	4	4	1	churen
+0	20	cn4	pushX	1	p1p1p1p2p2p2p2p3p3p4p5p8p9	無関係						0	0	4	4	1	churen
+0	20	cn4	base	1	p1p1p1p2p2p2p2p3p3p4p5p8p9	流局						0	3000	18	17		churen
+0	21	cn2	push	2	m1m1m1m2m2m3m3m4m6m7m8m9m9	和了	0	0	ロン	清一色		0	12000	6	5	0	churen
+0	21	cn2	pushX	2	m1m1m1m2m2m3m3m4m6m7m8m9m9	被ツモ						1	-3000	13	13	0	churen
+0	21	cn2	base	2	m1m1m1m2m2m3m3m4m6m7m8m9m9	和了	0	0	ロン	ダブル立直+一発+清一色		0	17000	2	1		churen
+0	21	cn4	push	2	m1m1m1m1m3m3m5m5m5m6m8m9m9	無関係						0	0	10	9	0	churen
+0	21	cn4	pushX	2	m1m1m1m1m3m3m5m5m5m6m8m9m9	無関係						0	0	10	9	0	churen
+0	21	cn4	base	2	m1m1m1m1m3m3m5m5m5m6m8m9m9	和了	0	0	ロン	清一色+ドラ		0	12000	8	8		churen
+0	22	cn2	push	3	s1s1s2s3s4s4s5s5s6s8s9s9s9	放銃					1	1	-3900	11	11	0	churen
+0	22	cn2	pushX	3	s1s1s2s3s4s4s5s5s6s8s9s9s9	放銃					1	1	-3900	11	11	0	churen
+0	22	cn2	base	3	s1s1s2s3s4s4s5s5s6s8s9s9s9	放銃					1	1	-3900	11	11		churen
+0	22	cn4	push	2	p1p1p1p1p2p3p3p5p5p0p8p9p9	放銃					0	0	-12000	9	10	1	churen
+0	22	cn4	pushX	2	p1p1p1p1p2p3p3p5p5p0p8p9p9	放銃					0	0	-12000	9	10	1	churen
+0	22	cn4	base	2	p1p1p1p1p2p3p3p5p5p0p8p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	1	1		churen
+0	23	cn2	push	3	p1p1p1p3p0p6p7p8p8p8p9p9p9	和了	0	0	ツモ	門前清自摸和+清一色+ドラ+赤ドラ		0	24000	4	3	0	churen
+0	23	cn2	pushX	3	p1p1p1p3p0p6p7p8p8p8p9p9p9	和了	1	1	ツモ	九蓮宝燈		0	32000	9	7	0	churen
+0	23	cn2	base	3	p1p1p1p3p0p6p7p8p8p8p9p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+ドラ+赤ドラ		0	33000	4	3		churen
+0	23	cn4	push	3	s1s1s2s6s6s6s7s8s8s9s9s9s9	被ツモ						1	-2000	12	12	0	churen
+0	23	cn4	pushX	3	s1s1s2s6s6s6s7s8s8s9s9s9s9	被ツモ						1	-2000	12	12	0	churen
+0	23	cn4	base	3	s1s1s2s6s6s6s7s8s8s9s9s9s9	被ツモ						1	-2000	9	9		churen
+0	24	cn2	push	1	p1p1p2p3p4p5p7p7p7p8p9p9p9	放銃					0	0	-2000	6	7	0	churen
+0	24	cn2	pushX	1	p1p1p2p3p4p5p7p7p7p8p9p9p9	放銃					0	0	-2000	6	7	0	churen
+0	24	cn2	base	1	p1p1p2p3p4p5p7p7p7p8p9p9p9	無関係						1	0	7	8		churen
+0	24	cn4	push	3	s1s1s1s1s3s3s3s4s4s7s8s9s9	和了	0	0	ロン	清一色		0	12000	4	4	0	churen
+0	24	cn4	pushX	3	s1s1s1s1s3s3s3s4s4s7s8s9s9	流局						1	1000	18	18	0	churen
+0	24	cn4	base	3	s1s1s1s1s3s3s3s4s4s7s8s9s9	放銃					1	1	-12000	6	6		churen
+0	25	cn2	push	3	p1p1p1p2p3p4p4p0p6p6p7p8p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	8	7	0	churen
+0	25	cn2	pushX	3	p1p1p1p2p3p4p4p0p6p6p7p8p9	放銃					1	1	-2600	14	14	0	churen
+0	25	cn2	base	3	p1p1p1p2p3p4p4p0p6p6p7p8p9	流局						0	3000	18	17		churen
+0	25	cn4	push	2	m1m1m2m2m3m3m4m4m6m6m8m9m9	和了	0	0	ロン	七対子+清一色+ドラ		0	16000	3	3	0	churen
+0	25	cn4	pushX	2	m1m1m2m2m3m3m4m4m6m6m8m9m9	被ツモ						1	-2000	8	7	1	churen
+0	25	cn4	base	2	m1m1m2m2m3m3m4m4m6m6m8m9m9	被ツモ						1	-4000	14	13		churen
+0	26	cn2	push	3	s1s1s1s1s2s3s5s6s6s7s8s9s9	和了	0	0	ロン	清一色		0	12000	3	2	0	churen
+0	26	cn2	pushX	3	s1s1s1s1s2s3s5s6s6s7s8s9s9	放銃					0	0	-5800	11	10	1	churen
+0	26	cn2	base	3	s1s1s1s1s2s3s5s6s6s7s8s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		0	17000	5	4		churen
+0	26	cn4	push	3	s1s1s2s2s3s3s3s4s5s6s6s7s8	和了	0	0	ロン	清一色		0	12000	4	3	0	churen
+0	26	cn4	pushX	3	s1s1s2s2s3s3s3s4s5s6s6s7s8	放銃					0	0	-1000	8	8	0	churen
+0	26	cn4	base	3	s1s1s2s2s3s3s3s4s5s6s6s7s8	和了	0	0	ロン	ダブル立直+平和+一盃口+清一色		1	17000	13	12		churen
+0	27	cn2	push	3	p1p1p2p3p4p0p6p7p7p8p8p9p9	和了	1	0	ツモ	地和		0	32000	1	0	0	churen
+0	27	cn2	pushX	3	p1p1p2p3p4p0p6p7p7p8p8p9p9	和了	1	1	ロン	九蓮宝燈		1	33000	10	10	0	churen
+0	27	cn2	base	3	p1p1p2p3p4p0p6p7p7p8p8p9p9	和了	1	0	ツモ	地和		0	32000	1	0		churen
+0	27	cn4	push	3	s1s1s1s2s2s3s6s6s6s6s7s9s9	無関係						1	0	12	11	0	churen
+0	27	cn4	pushX	3	s1s1s1s2s2s3s6s6s6s6s7s9s9	無関係						1	0	12	11	0	churen
+0	27	cn4	base	3	s1s1s1s2s2s3s6s6s6s6s7s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色		0	17000	7	6		churen
+0	28	cn2	push	1	s1s1s1s2s3s3s5s6s6s8s9s9s9	放銃					0	0	-2900	5	6	0	churen
+0	28	cn2	pushX	1	s1s1s1s2s3s3s5s6s6s8s9s9s9	放銃					0	0	-2900	5	6	0	churen
+0	28	cn2	base	1	s1s1s1s2s3s3s5s6s6s8s9s9s9	無関係						0	0	5	6		churen
+0	28	cn4	push	1	p1p1p2p2p3p4p4p4p5p7p7p9p9	放銃					1	1	-2600	8	8	0	churen
+0	28	cn4	pushX	1	p1p1p2p2p3p4p4p4p5p7p7p9p9	放銃					1	1	-2600	8	8	0	churen
+0	28	cn4	base	1	p1p1p2p2p3p4p4p4p5p7p7p9p9	放銃					1	1	-2600	8	8		churen
+0	29	cn2	push	3	s1s1s1s2s4s0s6s6s8s9s9s9s9	放銃					1	1	-7700	14	14	0	churen
+0	29	cn2	pushX	3	s1s1s1s2s4s0s6s6s8s9s9s9s9	放銃					1	1	-7700	14	14	0	churen
+0	29	cn2	base	3	s1s1s1s2s4s0s6s6s8s9s9s9s9	流局						1	-1000	18	17		churen
+0	29	cn4	push	1	s1s1s2s3s3s4s4s4s5s7s8s8s9	無関係						1	0	9	9	1	churen
+0	29	cn4	pushX	1	s1s1s2s3s3s4s4s4s5s7s8s8s9	無関係						1	0	9	9	1	churen
+0	29	cn4	base	1	s1s1s2s3s3s4s4s4s5s7s8s8s9	和了	0	0	ロン	立直+一盃口+一気通貫+清一色+ドラ		1	25000	8	8		churen
+0	30	cn2	push	2	m1m1m1m3m0m5m5m6m7m8m9m9m9	和了	0	0	ロン	清一色+赤ドラ		0	12000	3	3	0	churen
+0	30	cn2	pushX	2	m1m1m1m3m0m5m5m6m7m8m9m9m9	放銃					0	0	-2000	9	10	0	churen
+0	30	cn2	base	2	m1m1m1m3m0m5m5m6m7m8m9m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+赤ドラ+裏ドラ		0	25000	3	2		churen
+0	30	cn4	push	2	s1s1s1s1s3s4s4s4s4s5s7s9s9	和了	0	0	ツモ	門前清自摸和+清一色		1	13000	9	8	0	churen
+0	30	cn4	pushX	2	s1s1s1s1s3s4s4s4s4s5s7s9s9	被ツモ						1	-3000	13	13	0	churen
+0	30	cn4	base	2	s1s1s1s1s3s4s4s4s4s5s7s9s9	和了	0	0	ツモ	立直+門前清自摸和+清一色+裏ドラ		1	18000	9	8		churen
+0	31	cn2	push	2	m1m1m1m2m4m0m6m8m8m9m9m9m9	被ツモ						0	-400	17	17	0	churen
+0	31	cn2	pushX	2	m1m1m1m2m4m0m6m8m8m9m9m9m9	被ツモ						0	-400	17	17	0	churen
+0	31	cn2	base	2	m1m1m1m2m4m0m6m8m8m9m9m9m9	和了	0	0	ロン	清一色+赤ドラ		0	12000	11	11		churen
+0	31	cn4	push	2	p1p1p3p4p5p5p0p6p8p8p8p9p9	放銃					0	0	-1500	8	9	0	churen
+0	31	cn4	pushX	2	p1p1p3p4p5p5p0p6p8p8p8p9p9	放銃					0	0	-1500	8	9	0	churen
+0	31	cn4	base	2	p1p1p3p4p5p5p0p6p8p8p8p9p9	和了	0	0	ロン	清一色+ドラ+赤ドラ		0	12000	7	7		churen
+0	32	cn2	push	2	s1s1s1s2s3s3s5s6s6s8s9s9s9	和了	1	1	ロン	九蓮宝燈		0	32000	7	6	0	churen
+0	32	cn2	pushX	2	s1s1s1s2s3s3s5s6s6s8s9s9s9	和了	1	1	ロン	九蓮宝燈		0	32000	7	6	0	churen
+0	32	cn2	base	2	s1s1s1s2s3s3s5s6s6s8s9s9s9	流局						0	3000	18	17		churen
+0	32	cn4	push	2	p1p1p2p2p2p4p5p0p7p9p9p9p9	無関係						1	0	8	7	1	churen
+0	32	cn4	pushX	2	p1p1p2p2p2p4p5p0p7p9p9p9p9	無関係						1	0	8	7	1	churen
+0	32	cn4	base	2	p1p1p2p2p2p4p5p0p7p9p9p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	5	4		churen
+0	33	cn2	push	3	p1p1p2p4p5p6p7p7p8p9p9p9p9	和了	0	0	ロン	清一色		1	13000	8	8	0	churen
+0	33	cn2	pushX	3	p1p1p2p4p5p6p7p7p8p9p9p9p9	放銃					0	1	-1500	11	12	0	churen
+0	33	cn2	base	3	p1p1p2p4p5p6p7p7p8p9p9p9p9	被ツモ						1	-1000	13	12		churen
+0	33	cn4	push	3	m1m1m1m1m3m3m4m7m8m8m8m9m9	無関係						0	0	6	5	0	churen
+0	33	cn4	pushX	3	m1m1m1m1m3m3m4m7m8m8m8m9m9	無関係						0	0	6	5	0	churen
+0	33	cn4	base	3	m1m1m1m1m3m3m4m7m8m8m8m9m9	和了	0	0	ツモ	立直+門前清自摸和+清一色+ドラ		0	17000	9	8		churen
+0	34	cn2	push	3	p1p1p1p2p2p3p3p4p5p6p7p9p9	和了	0	0	ロン	清一色		0	12000	5	4	0	churen
+0	34	cn2	pushX	3	p1p1p1p2p2p3p3p4p5p6p7p9p9	放銃					1	1	-3900	9	9	0	churen
+0	34	cn2	base	3	p1p1p1p2p2p3p3p4p5p6p7p9p9	和了	0	0	ロン	ダブル立直+平和+一盃口+清一色		0	17000	3	2		churen
+0	34	cn4	push	3	s1s1s3s6s6s6s7s7s7s8s9s9s9	放銃					0	0	-12000	13	13	0	churen
+0	34	cn4	pushX	3	s1s1s3s6s6s6s7s7s7s8s9s9s9	放銃					0	0	-12000	13	13	0	churen
+0	34	cn4	base	3	s1s1s3s6s6s6s7s7s7s8s9s9s9	和了	0	0	ロン	立直+三暗刻+清一色		0	17000	7	6		churen
+0	35	cn2	push	3	s1s1s2s2s3s4s4s5s6s7s8s9s9	和了	0	0	ロン	平和+一盃口+一気通貫+清一色+ドラ		0	24000	6	5	0	churen
+0	35	cn2	pushX	3	s1s1s2s2s3s4s4s5s6s7s8s9s9	和了	0	0	ツモ	立直+門前清自摸和+平和+一盃口+清一色+ドラ		1	26000	17	16	1	churen
+0	35	cn2	base	3	s1s1s2s2s3s4s4s5s6s7s8s9s9	和了	0	0	ツモ	立直+門前清自摸和+平和+一盃口+一気通貫+清一色+ドラ		0	33000	13	12		churen
+0	35	cn4	push	3	m1m1m1m1m2m2m5m0m6m9m9m9m9	和了	0	0	ツモ	門前清自摸和+清一色		1	14000	13	12	0	churen
+0	35	cn4	pushX	3	m1m1m1m1m2m2m5m0m6m9m9m9m9	無関係						1	0	15	14	0	churen
+0	35	cn4	base	3	m1m1m1m1m2m2m5m0m6m9m9m9m9	和了	0	0	ツモ	立直+門前清自摸和+清一色+赤ドラ+裏ドラ		1	18000	8	7		churen
+0	36	cn2	push	2	p1p1p1p2p3p4p4p0p5p7p8p9p9	和了	0	0	ロン	清一色		1	13000	14	13	0	churen
+0	36	cn2	pushX	2	p1p1p1p2p3p4p4p0p5p7p8p9p9	放銃					0	1	-5200	15	15	0	churen
+0	36	cn2	base	2	p1p1p1p2p3p4p4p0p5p7p8p9p9	和了	0	0	ロン	立直+一発+一盃口+清一色+赤ドラ		1	18000	12	12		churen
+0	36	cn4	push	2	s1s3s4s0s5s6s6s6s7s7s9s9s9	和了	0	0	ロン	一盃口+清一色		0	12000	6	6	0	churen
+0	36	cn4	pushX	2	s1s3s4s0s5s6s6s6s7s7s9s9s9	和了	0	0	ロン	立直+一気通貫+清一色		0	17000	8	8	1	churen
+0	36	cn4	base	2	s1s3s4s0s5s6s6s6s7s7s9s9s9	流局						0	1500	18	18		churen
+0	37	cn2	push	1	m1m1m2m2m3m3m0m6m7m8m9m9m9	無関係						0	0	13	13	1	churen
+0	37	cn2	pushX	1	m1m1m2m2m3m3m0m6m7m8m9m9m9	無関係						0	0	13	13	1	churen
+0	37	cn2	base	1	m1m1m2m2m3m3m0m6m7m8m9m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色+赤ドラ		0	25000	3	2		churen
+0	37	cn4	push	3	m1m1m1m2m2m2m4m0m5m5m8m9m9	放銃					1	1	-12000	10	10	0	churen
+0	37	cn4	pushX	3	m1m1m1m2m2m2m4m0m5m5m8m9m9	放銃					1	1	-12000	10	10	0	churen
+0	37	cn4	base	3	m1m1m1m2m2m2m4m0m5m5m8m9m9	放銃					1	1	-12000	10	10		churen
+0	38	cn2	push	1	m1m1m1m3m3m4m5m6m8m8m9m9m9	和了	0	0	ツモ	門前清自摸和+三暗刻+清一色		0	16000	4	3	0	churen
+0	38	cn2	pushX	1	m1m1m1m3m3m4m5m6m8m8m9m9m9	和了	1	1	ロン	九蓮宝燈		0	32000	9	10	0	churen
+0	38	cn2	base	1	m1m1m1m3m3m4m5m6m8m8m9m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+三暗刻+清一色		0	25000	4	3		churen
+0	38	cn4	push	1	s1s1s1s1s3s4s4s5s6s6s7s7s9	無関係						1	0	10	11	1	churen
+0	38	cn4	pushX	1	s1s1s1s1s3s4s4s5s6s6s7s7s9	無関係						1	0	10	11	1	churen
+0	38	cn4	base	1	s1s1s1s1s3s4s4s5s6s6s7s7s9	和了	0	0	ロン	清一色+赤ドラ		1	13000	12	13		churen
+0	39	cn2	push	3	m1m1m1m2m3m3m4m4m0m6m7m9m9	被ツモ						1	-1000	6	5	0	churen
+0	39	cn2	pushX	3	m1m1m1m2m3m3m4m4m0m6m7m9m9	被ツモ						1	-1000	6	5	0	churen
+0	39	cn2	base	3	m1m1m1m2m3m3m4m4m0m6m7m9m9	放銃					1	1	-3900	17	17		churen
+0	39	cn4	push	1	s1s1s2s3s3s3s4s7s8s8s8s9s9	放銃					1	1	-5200	8	8	0	churen
+0	39	cn4	pushX	1	s1s1s2s3s3s3s4s7s8s8s8s9s9	放銃					1	1	-5200	8	8	0	churen
+0	39	cn4	base	1	s1s1s2s3s3s3s4s7s8s8s8s9s9	流局						0	3000	18	18		churen
+0	40	cn2	push	3	s1s1s1s1s2s3s3s4s6s7s8s9s9	和了	0	0	ロン	清一色+ドラ		0	12000	1	0	0	churen
+0	40	cn2	pushX	3	s1s1s1s1s2s3s3s4s6s7s8s9s9	無関係						0	0	5	4	0	churen
+0	40	cn2	base	3	s1s1s1s1s2s3s3s4s6s7s8s9s9	和了	0	0	ロン	清一色+ドラ		0	12000	1	0		churen
+0	40	cn4	push	2	s1s1s2s0s6s6s7s7s7s7s8s9s9	被ツモ						1	-1000	12	12	0	churen
+0	40	cn4	pushX	2	s1s1s2s0s6s6s7s7s7s7s8s9s9	被ツモ						1	-1000	12	12	0	churen
+0	40	cn4	base	2	s1s1s2s0s6s6s7s7s7s7s8s9s9	和了	0	0	ロン	清一色+赤ドラ		0	12000	4	4		churen
+0	41	cn2	push	1	p1p1p2p3p5p6p6p6p7p8p9p9p9	無関係						0	0	5	5	0	churen
+0	41	cn2	pushX	1	p1p1p2p3p5p6p6p6p7p8p9p9p9	無関係						0	0	5	5	0	churen
+0	41	cn2	base	1	p1p1p2p3p5p6p6p6p7p8p9p9p9	無関係						0	0	5	5		churen
+0	41	cn4	push	2	s1s1s2s3s6s6s7s7s8s8s8s9s9	和了	0	0	ロン	一盃口+清一色+ドラ		0	16000	5	5	0	churen
+0	41	cn4	pushX	2	s1s1s2s3s6s6s7s7s8s8s8s9s9	無関係						0	0	15	15	0	churen
+0	41	cn4	base	2	s1s1s2s3s6s6s7s7s8s8s8s9s9	和了	0	0	ロン	立直+一発+一盃口+清一色+ドラ		0	25000	5	5		churen
+0	42	cn2	push	2	s1s1s1s1s2s3s4s4s5s6s8s9s9	無関係						0	0	16	16	0	churen
+0	42	cn2	pushX	2	s1s1s1s1s2s3s4s4s5s6s8s9s9	無関係						0	0	16	16	0	churen
+0	42	cn2	base	2	s1s1s1s1s2s3s4s4s5s6s8s9s9	無関係						0	0	8	9		churen
+0	42	cn4	push	1	s1s1s2s2s3s3s4s4s5s0s7s9s9	和了	0	0	ツモ	門前清自摸和+一盃口+清一色		0	16000	8	7	0	churen
+0	42	cn4	pushX	1	s1s1s2s2s3s3s4s4s5s0s7s9s9	流局						1	1500	18	18	1	churen
+0	42	cn4	base	1	s1s1s2s2s3s3s4s4s5s0s7s9s9	和了	0	0	ロン	ダブル立直+七対子+清一色+赤ドラ		0	25000	6	5		churen
+0	43	cn2	push	2	p1p1p2p3p4p5p6p6p7p7p8p9p9	放銃					0	0	-2900	4	4	0	churen
+0	43	cn2	pushX	2	p1p1p2p3p4p5p6p6p7p7p8p9p9	放銃					0	0	-2900	4	4	0	churen
+0	43	cn2	base	2	p1p1p2p3p4p5p6p6p7p7p8p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		0	17000	4	3		churen
+0	43	cn4	push	2	m1m2m2m3m4m4m5m7m7m9m9m9m9	放銃					1	1	-5200	10	10	1	churen
+0	43	cn4	pushX	2	m1m2m2m3m4m4m5m7m7m9m9m9m9	放銃					1	1	-5200	10	10	1	churen
+0	43	cn4	base	2	m1m2m2m3m4m4m5m7m7m9m9m9m9	和了	0	0	ツモ	清一色+赤ドラ		1	13000	14	13		churen
+0	44	cn2	push	2	p1p1p1p2p2p2p3p4p5p7p9p9p9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	5	4	0	churen
+0	44	cn2	pushX	2	p1p1p1p2p2p2p3p4p5p7p9p9p9	和了	1	1	ツモ	九蓮宝燈		0	32000	8	7	0	churen
+0	44	cn2	base	2	p1p1p1p2p2p2p3p4p5p7p9p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		0	17000	5	4		churen
+0	44	cn4	push	1	s1s2s2s3s3s4s4s6s6s7s8s9s9	被ツモ						1	-1000	10	10	1	churen
+0	44	cn4	pushX	1	s1s2s2s3s3s4s4s6s6s7s8s9s9	被ツモ						1	-1000	10	10	1	churen
+0	44	cn4	base	1	s1s2s2s3s3s4s4s6s6s7s8s9s9	和了	0	0	ロン	ダブル立直+清一色+裏ドラ		1	18000	13	12		churen
+0	45	cn2	push	2	s1s1s1s2s3s5s5s6s7s8s8s9s9	和了	0	0	ロン	清一色		0	8000	5	5	1	churen
+0	45	cn2	pushX	2	s1s1s1s2s3s5s5s6s7s8s8s9s9	和了	0	0	ロン	清一色		0	8000	5	5	1	churen
+0	45	cn2	base	2	s1s1s1s2s3s5s5s6s7s8s8s9s9	和了	0	0	ロン	清一色		1	9000	9	9		churen
+0	45	cn4	push	1	p2p3p3p3p4p4p6p7p7p8p9p9p9	和了	0	0	ロン	清一色		0	8000	9	11	1	churen
+0	45	cn4	pushX	1	p2p3p3p3p4p4p6p7p7p8p9p9p9	和了	0	0	ロン	清一色		0	8000	9	11	1	churen
+0	45	cn4	base	1	p2p3p3p3p4p4p6p7p7p8p9p9p9	被ツモ						1	-3000	13	13		churen
+1	1	cn2	push	3	m1m1m1m2m3m4m4m4m5m6m7m9m9	和了	0	0	ロン	清一色		0	12000	4	3	0	churen
+1	1	cn2	pushX	3	m1m1m1m2m3m4m4m4m5m6m7m9m9	放銃					1	1	-8000	10	10	0	churen
+1	1	cn2	base	3	m1m1m1m2m3m4m4m4m5m6m7m9m9	和了	0	0	ロン	ダブル立直+清一色		0	17000	5	4		churen
+1	1	cn4	push	3	p1p1p1p1p2p2p3p7p7p8p8p9p9	和了	0	0	ツモ	門前清自摸和+一盃口+清一色		0	16000	11	10	0	churen
+1	1	cn4	pushX	3	p1p1p1p1p2p2p3p7p7p8p8p9p9	無関係						0	0	12	11	0	churen
+1	1	cn4	base	3	p1p1p1p1p2p2p3p7p7p8p8p9p9	放銃					0	0	-2000	12	12		churen
+1	2	cn2	push	3	m1m1m1m2m3m4m4m5m6m7m8m8m9	流局						1	1500	18	17	1	churen
+1	2	cn2	pushX	3	m1m1m1m2m3m4m4m5m6m7m8m8m9	流局						1	1500	18	17	1	churen
+1	2	cn2	base	3	m1m1m1m2m3m4m4m5m6m7m8m8m9	無関係						1	0	13	12		churen
+1	2	cn4	push	2	s1s1s2s3s3s0s5s6s6s7s7s9s9	和了	0	0	ロン	立直+二盃口+清一色		0	17000	8	7	1	churen
+1	2	cn4	pushX	2	s1s1s2s3s3s0s5s6s6s7s7s9s9	和了	0	0	ロン	立直+二盃口+清一色		0	17000	8	7	1	churen
+1	2	cn4	base	2	s1s1s2s3s3s0s5s6s6s7s7s9s9	流局						1	1500	18	17		churen
+1	3	cn2	push	1	p1p1p2p2p3p3p4p6p7p8p9p9p9	和了	0	0	ロン	一盃口+清一色		0	12000	3	2	0	churen
+1	3	cn2	pushX	1	p1p1p2p2p3p3p4p6p7p8p9p9p9	和了	1	1	ロン	九蓮宝燈		0	32000	10	10	0	churen
+1	3	cn2	base	1	p1p1p2p2p3p3p4p6p7p8p9p9p9	和了	0	0	ロン	ダブル立直+一盃口+清一色		0	17000	6	5		churen
+1	3	cn4	push	2	m2m3m3m4m5m5m7m8m8m9m9m9m9	和了	0	0	ロン	清一色		1	13000	9	8	0	churen
+1	3	cn4	pushX	2	m2m3m3m4m5m5m7m8m8m9m9m9m9	流局						1	1500	18	17	0	churen
+1	3	cn4	base	2	m2m3m3m4m5m5m7m8m8m9m9m9m9	和了	0	0	ロン	立直+清一色+赤ドラ		1	19000	12	12		churen
+1	4	cn2	push	2	p1p1p2p3p3p4p4p5p6p7p8p9p9	和了	0	0	ツモ	門前清自摸和+一盃口+清一色		1	17000	10	9	0	churen
+1	4	cn2	pushX	2	p1p1p2p3p3p4p4p5p6p7p8p9p9	無関係						1	0	13	12	0	churen
+1	4	cn2	base	2	p1p1p2p3p3p4p4p5p6p7p8p9p9	流局						0	3000	18	17		churen
+1	4	cn4	push	1	p1p2p4p6p7p7p7p8p8p9p9p9p9	和了	0	0	ロン	清一色+ドラ		0	12000	8	8	0	churen
+1	4	cn4	pushX	1	p1p2p4p6p7p7p7p8p8p9p9p9p9	被ツモ						0	-2600	12	13	0	churen
+1	4	cn4	base	1	p1p2p4p6p7p7p7p8p8p9p9p9p9	和了	0	0	ツモ	立直+門前清自摸和+一盃口+清一色+ドラ		0	17000	10	9		churen
+1	5	cn2	push	2	p1p1p2p3p3p4p5p6p7p7p8p9p9	放銃					1	1	-2600	16	16	1	churen
+1	5	cn2	pushX	2	p1p1p2p3p3p4p5p6p7p7p8p9p9	放銃					1	1	-2600	16	16	1	churen
+1	5	cn2	base	2	p1p1p2p3p3p4p5p6p7p7p8p9p9	和了	0	0	ロン	清一色		0	8000	3	3		churen
+1	5	cn4	push	2	m1m1m3m4m4m4m5m7m7m8m8m9m9	和了	0	0	ツモ	門前清自摸和+平和+一盃口+清一色		1	17000	8	7	0	churen
+1	5	cn4	pushX	2	m1m1m3m4m4m4m5m7m7m8m8m9m9	被ツモ						1	-2000	16	15	1	churen
+1	5	cn4	base	2	m1m1m3m4m4m4m5m7m7m8m8m9m9	流局						0	3000	18	17		churen
+1	6	cn2	push	2	s1s1s1s2s2s3s5s0s6s7s8s9s9	和了	0	0	ロン	清一色+赤ドラ		0	12000	2	2	0	churen
+1	6	cn2	pushX	2	s1s1s1s2s2s3s5s0s6s7s8s9s9	放銃					0	1	-2900	9	9	0	churen
+1	6	cn2	base	2	s1s1s1s2s2s3s5s0s6s7s8s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+赤ドラ		0	17000	12	11		churen
+1	6	cn4	push	1	p1p1p2p2p2p4p4p0p6p9p9p9p9	和了	0	0	ツモ	門前清自摸和+一盃口+清一色+赤ドラ		0	16000	7	6	0	churen
+1	6	cn4	pushX	1	p1p1p2p2p2p4p4p0p6p9p9p9p9	無関係						0	0	12	12	0	churen
+1	6	cn4	base	1	p1p1p2p2p2p4p4p0p6p9p9p9p9	流局						0	3000	18	17		churen
+1	7	cn2	push	3	p1p1p1p2p3p4p5p6p6p7p7p8p9	和了	0	0	ロン	清一色		0	12000	4	3	0	churen
+1	7	cn2	pushX	3	p1p1p1p2p3p4p5p6p6p7p7p8p9	被ツモ						1	-1000	17	17	1	churen
+1	7	cn2	base	3	p1p1p1p2p3p4p5p6p6p7p7p8p9	流局						0	3000	18	17		churen
+1	7	cn4	push	2	s1s1s1s1s3s4s0s5s6s6s6s7s9	無関係						0	0	9	9	0	churen
+1	7	cn4	pushX	2	s1s1s1s1s3s4s0s5s6s6s6s7s9	無関係						0	0	9	9	0	churen
+1	7	cn4	base	2	s1s1s1s1s3s4s0s5s6s6s6s7s9	和了	0	0	ツモ	立直+嶺上開花+門前清自摸和+清一色+ドラ+赤ドラ		0	25000	10	9		churen
+1	8	cn2	push	3	s1s2s3s3s4s5s6s7s7s8s9s9s9	和了	0	0	ロン	平和+清一色		0	12000	1	0	0	churen
+1	8	cn2	pushX	3	s1s2s3s3s4s5s6s7s7s8s9s9s9	無関係						1	0	17	17	1	churen
+1	8	cn2	base	3	s1s2s3s3s4s5s6s7s7s8s9s9s9	和了	0	0	ロン	平和+清一色		0	12000	1	0		churen
+1	8	cn4	push	1	s1s3s4s4s5s6s7s7s7s8s8s9s9	放銃					1	1	-5800	7	7	0	churen
+1	8	cn4	pushX	1	s1s3s4s4s5s6s7s7s7s8s8s9s9	放銃					1	1	-5800	7	7	0	churen
+1	8	cn4	base	1	s1s3s4s4s5s6s7s7s7s8s8s9s9	放銃					1	1	-11600	11	11		churen
+1	9	cn2	push	2	m1m2m3m3m4m4m5m6m7m8m9m9m9	和了	0	0	ロン	平和+一気通貫+清一色+赤ドラ		0	16000	3	3	0	churen
+1	9	cn2	pushX	2	m1m2m3m3m4m4m5m6m7m8m9m9m9	無関係						0	0	6	5	0	churen
+1	9	cn2	base	2	m1m2m3m3m4m4m5m6m7m8m9m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		0	17000	4	3		churen
+1	9	cn4	push	1	m1m1m2m2m2m4m4m6m6m7m9m9m9	無関係						1	0	14	15	0	churen
+1	9	cn4	pushX	1	m1m1m2m2m2m4m4m6m6m7m9m9m9	無関係						1	0	14	15	0	churen
+1	9	cn4	base	1	m1m1m2m2m2m4m4m6m6m7m9m9m9	和了	0	0	ロン	清一色		0	8000	6	7		churen
+1	10	cn2	push	1	s1s1s1s1s2s3s4s5s6s7s7s9s9	和了	0	0	ロン	清一色		0	12000	6	6	0	churen
+1	10	cn2	pushX	1	s1s1s1s1s2s3s4s5s6s7s7s9s9	和了	1	1	ロン	九蓮宝燈		0	32000	15	15	0	churen
+1	10	cn2	base	1	s1s1s1s1s2s3s4s5s6s7s7s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		0	17000	15	14		churen
+1	10	cn4	push	3	s1s2s2s3s3s4s5s7s7s8s8s9s9	和了	0	0	ロン	一盃口+清一色+ドラ		0	16000	3	2	0	churen
+1	10	cn4	pushX	3	s1s2s2s3s3s4s5s7s7s8s8s9s9	放銃					0	0	-12000	15	14	1	churen
+1	10	cn4	base	3	s1s2s2s3s3s4s5s7s7s8s8s9s9	放銃					0	0	-7700	15	14		churen
+1	11	cn2	push	1	p1p1p1p1p2p3p4p4p5p7p8p9p9	被ツモ						0	-1000	9	8	1	churen
+1	11	cn2	pushX	1	p1p1p1p1p2p3p4p4p5p7p8p9p9	被ツモ						0	-1000	9	8	1	churen
+1	11	cn2	base	1	p1p1p1p1p2p3p4p4p5p7p8p9p9	無関係						0	0	7	6		churen
+1	11	cn4	push	2	p1p1p1p2p2p5p5p6p8p8p8p9p9	和了	0	0	ツモ	門前清自摸和+三暗刻+清一色+ドラ		0	24000	3	2	0	churen
+1	11	cn4	pushX	2	p1p1p1p2p2p5p5p6p8p8p8p9p9	放銃					1	1	-12000	10	11	0	churen
+1	11	cn4	base	2	p1p1p1p2p2p5p5p6p8p8p8p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+三暗刻+清一色+ドラ+裏ドラ		0	33000	3	2		churen
+1	12	cn2	push	1	m1m1m1m2m2m3m3m4m5m6m8m9m9	無関係						0	0	10	11	0	churen
+1	12	cn2	pushX	1	m1m1m1m2m2m3m3m4m5m6m8m9m9	無関係						0	0	10	11	0	churen
+1	12	cn2	base	1	m1m1m1m2m2m3m3m4m5m6m8m9m9	和了	0	0	ツモ	立直+一発+門前清自摸和+清一色		0	17000	5	4		churen
+1	12	cn4	push	2	s1s1s3s3s4s4s5s5s7s7s8s9s9	和了	0	0	ロン	二盃口+清一色		0	16000	5	5	0	churen
+1	12	cn4	pushX	2	s1s1s3s3s4s4s5s5s7s7s8s9s9	放銃					0	1	-3900	7	8	0	churen
+1	12	cn4	base	2	s1s1s3s3s4s4s5s5s7s7s8s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+二盃口+清一色		0	25000	5	4		churen
+1	13	cn2	push	2	p1p1p2p2p3p5p6p7p7p8p9p9p9	和了	0	0	ツモ	門前清自摸和+一盃口+清一色+ドラ+赤ドラ		0	24000	6	5	0	churen
+1	13	cn2	pushX	2	p1p1p2p2p3p5p6p7p7p8p9p9p9	被ツモ						0	-6000	14	13	1	churen
+1	13	cn2	base	2	p1p1p2p2p3p5p6p7p7p8p9p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色+ドラ+赤ドラ		0	33000	6	5		churen
+1	13	cn4	push	3	p1p2p3p4p5p5p5p6p6p8p8p9p9	和了	0	0	ロン	清一色		0	8000	6	6	1	churen
+1	13	cn4	pushX	3	p1p2p3p4p5p5p5p6p6p8p8p9p9	和了	0	0	ロン	清一色		0	8000	6	6	1	churen
+1	13	cn4	base	3	p1p2p3p4p5p5p5p6p6p8p8p9p9	和了	0	0	ロン	清一色		0	8000	6	6		churen
+1	14	cn2	push	1	m1m1m1m2m3m4m4m5m7m8m8m9m9	和了	0	0	ロン	一盃口+清一色		1	13000	7	7	0	churen
+1	14	cn2	pushX	1	m1m1m1m2m3m4m4m5m7m8m8m9m9	無関係						1	0	8	8	0	churen
+1	14	cn2	base	1	m1m1m1m2m3m4m4m5m7m8m8m9m9	和了	0	0	ロン	立直+一盃口+清一色+裏ドラ		0	17000	4	4		churen
+1	14	cn4	push	3	p1p1p2p3p3p3p4p4p0p5p8p9p9	被ツモ						0	-500	9	8	1	churen
+1	14	cn4	pushX	3	p1p1p2p3p3p3p4p4p0p5p8p9p9	被ツモ						0	-500	9	8	1	churen
+1	14	cn4	base	3	p1p1p2p3p3p3p4p4p0p5p8p9p9	和了	0	0	ツモ	立直+門前清自摸和+一盃口+清一色+赤ドラ		0	17000	6	5		churen
+1	15	cn2	push	1	s1s1s1s1s3s4s0s6s7s7s8s9s9	和了	0	0	ロン	清一色+赤ドラ		1	13000	7	7	0	churen
+1	15	cn2	pushX	1	s1s1s1s1s3s4s0s6s7s7s8s9s9	放銃					1	1	-3900	16	16	0	churen
+1	15	cn2	base	1	s1s1s1s1s3s4s0s6s7s7s8s9s9	和了	0	0	ロン	清一色+赤ドラ		1	13000	6	6		churen
+1	15	cn4	push	2	p1p1p1p2p2p4p5p5p6p8p8p8p9	放銃					0	0	-2000	10	11	0	churen
+1	15	cn4	pushX	2	p1p1p1p2p2p4p5p5p6p8p8p8p9	放銃					0	0	-2000	10	11	0	churen
+1	15	cn4	base	2	p1p1p1p2p2p4p5p5p6p8p8p8p9	無関係						0	0	10	11		churen
+1	16	cn2	push	3	p1p1p1p1p2p2p3p4p0p7p8p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	8	8	1	churen
+1	16	cn2	pushX	3	p1p1p1p1p2p2p3p4p0p7p8p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	8	8	1	churen
+1	16	cn2	base	3	p1p1p1p1p2p2p3p4p0p7p8p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	8	8		churen
+1	16	cn4	push	1	m1m1m2m2m3m4m4m5m6m6m7m7m8	和了	0	0	ロン	一盃口+清一色		1	12000	2	2	0	churen
+1	16	cn4	pushX	1	m1m1m2m2m3m4m4m5m6m6m7m7m8	被ツモ						1	-3000	5	5	0	churen
+1	16	cn4	base	1	m1m1m2m2m3m4m4m5m6m6m7m7m8	和了	0	0	ロン	ダブル立直+一盃口+清一色		1	17000	2	2		churen
+1	17	cn2	push	1	p1p1p3p4p5p6p6p7p8p9p9p9p9	和了	0	0	ロン	一盃口+清一色		0	12000	10	10	0	churen
+1	17	cn2	pushX	1	p1p1p3p4p5p6p6p7p8p9p9p9p9	放銃					0	0	-12000	13	14	0	churen
+1	17	cn2	base	1	p1p1p3p4p5p6p6p7p8p9p9p9p9	被ツモ						1	-8000	12	11		churen
+1	17	cn4	push	1	m1m2m2m2m3m3m5m6m7m7m8m9m9	和了	0	0	ロン	平和+一盃口+清一色		1	17000	11	10	0	churen
+1	17	cn4	pushX	1	m1m2m2m2m3m3m5m6m7m7m8m9m9	流局						1	1000	18	18	0	churen
+1	17	cn4	base	1	m1m2m2m2m3m3m5m6m7m7m8m9m9	和了	0	0	ロン	立直+平和+一盃口+清一色		1	18000	11	10		churen
+1	18	cn2	push	1	s1s1s1s2s3s3s4s4s5s6s7s8s9	和了	0	0	ロン	平和+一気通貫+清一色		0	16000	2	2	0	churen
+1	18	cn2	pushX	1	s1s1s1s2s3s3s4s4s5s6s7s8s9	流局						1	1500	18	18	0	churen
+1	18	cn2	base	1	s1s1s1s2s3s3s4s4s5s6s7s8s9	和了	0	0	ロン	ダブル立直+平和+一気通貫+清一色		0	25000	2	2		churen
+1	18	cn4	push	1	s1s1s1s2s2s2s4s8s8s8s9s9s9	和了	1	0	ツモ	四暗刻単騎		0	64000	2	1	0	churen
+1	18	cn4	pushX	1	s1s1s1s2s2s2s4s8s8s8s9s9s9	無関係						0	0	7	7	0	churen
+1	18	cn4	base	1	s1s1s1s2s2s2s4s8s8s8s9s9s9	和了	1	0	ツモ	四暗刻単騎		0	65000	2	1		churen
+1	19	cn2	push	1	s1s1s2s3s4s5s5s6s6s7s8s9s9	和了	0	0	ロン	一盃口+清一色		0	12000	3	3	0	churen
+1	19	cn2	pushX	1	s1s1s2s3s4s5s5s6s6s7s8s9s9	放銃					1	1	-11600	17	17	0	churen
+1	19	cn2	base	1	s1s1s2s3s4s5s5s6s6s7s8s9s9	被ツモ						1	-2600	6	6		churen
+1	19	cn4	push	1	m1m2m2m2m3m3m3m4m5m6m7m9m9	和了	0	0	ロン	平和+一盃口+清一色		0	16000	5	5	0	churen
+1	19	cn4	pushX	1	m1m2m2m2m3m3m3m4m5m6m7m9m9	和了	0	0	ツモ	立直+門前清自摸和+平和+一盃口+清一色		0	17000	13	12	1	churen
+1	19	cn4	base	1	m1m2m2m2m3m3m3m4m5m6m7m9m9	流局						0	3000	18	18		churen
+1	20	cn2	push	2	p1p1p1p2p3p5p0p6p7p9p9p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	3	3	0	churen
+1	20	cn2	pushX	2	p1p1p1p2p3p5p0p6p7p9p9p9p9	被ツモ						1	-1300	9	8	0	churen
+1	20	cn2	base	2	p1p1p1p2p3p5p0p6p7p9p9p9p9	被ツモ						1	-1300	9	8		churen
+1	20	cn4	push	1	m1m1m1m2m2m2m3m4m4m7m7m9m9	無関係						0	0	8	8	0	churen
+1	20	cn4	pushX	1	m1m1m1m2m2m2m3m4m4m7m7m9m9	無関係						0	0	8	8	0	churen
+1	20	cn4	base	1	m1m1m1m2m2m2m3m4m4m7m7m9m9	無関係						0	0	4	4		churen
+1	21	cn2	push	1	s1s1s1s2s3s3s3s4s5s6s7s8s9	和了	0	0	ロン	清一色		0	12000	1	1	0	churen
+1	21	cn2	pushX	1	s1s1s1s2s3s3s3s4s5s6s7s8s9	放銃					0	0	-3900	12	13	1	churen
+1	21	cn2	base	1	s1s1s1s2s3s3s3s4s5s6s7s8s9	無関係						1	0	14	13		churen
+1	21	cn4	push	1	m1m1m2m3m3m3m0m5m7m7m8m9m9	放銃					0	0	-3900	5	6	0	churen
+1	21	cn4	pushX	1	m1m1m2m3m3m3m0m5m7m7m8m9m9	放銃					0	0	-3900	5	6	0	churen
+1	21	cn4	base	1	m1m1m2m3m3m3m0m5m7m7m8m9m9	放銃					1	1	-8000	7	7		churen
+1	22	cn2	push	1	m1m1m2m3m3m4m5m6m7m7m8m9m9	和了	0	0	ロン	平和+一盃口+一気通貫+清一色		0	16000	3	3	0	churen
+1	22	cn2	pushX	1	m1m1m2m3m3m4m5m6m7m7m8m9m9	放銃					0	0	-2000	11	11	0	churen
+1	22	cn2	base	1	m1m1m2m3m3m4m5m6m7m7m8m9m9	流局						0	3000	18	18		churen
+1	22	cn4	push	1	p1p1p2p3p3p3p4p4p6p7p7p9p9	和了	0	0	ロン	清一色		0	8000	11	11	1	churen
+1	22	cn4	pushX	1	p1p1p2p3p3p3p4p4p6p7p7p9p9	和了	0	0	ロン	清一色		0	8000	11	11	1	churen
+1	22	cn4	base	1	p1p1p2p3p3p3p4p4p6p7p7p9p9	和了	0	0	ツモ	清一色		0	8000	11	11		churen
+1	23	cn2	push	1	m1m1m2m3m4m4m4m6m7m8m9m9m9	和了	0	0	ロン	清一色		0	12000	6	6	0	churen
+1	23	cn2	pushX	1	m1m1m2m3m4m4m4m6m7m8m9m9m9	無関係						1	0	13	13	1	churen
+1	23	cn2	base	1	m1m1m2m3m4m4m4m6m7m8m9m9m9	流局						0	3000	18	17		churen
+1	23	cn4	push	2	p1p1p1p1p2p4p4p6p6p8p8p9p9	流局						1	-1000	18	18	0	churen
+1	23	cn4	pushX	2	p1p1p1p1p2p4p4p6p6p8p8p9p9	流局						1	-1000	18	18	0	churen
+1	23	cn4	base	2	p1p1p1p1p2p4p4p6p6p8p8p9p9	和了	1	0	ツモ	四暗刻		0	33000	12	11		churen
+1	24	cn2	push	3	m1m1m1m2m3m5m6m7m7m7m8m9m9	和了	0	0	ロン	一盃口+清一色		0	12000	8	7	0	churen
+1	24	cn2	pushX	3	m1m1m1m2m3m5m6m7m7m7m8m9m9	流局						0	1500	18	17	1	churen
+1	24	cn2	base	3	m1m1m1m2m3m5m6m7m7m7m8m9m9	流局						0	3000	18	17		churen
+1	24	cn4	push	3	s1s1s1s1s2s2s2s3s4s4s8s9s9	被ツモ						0	-1000	8	8	0	churen
+1	24	cn4	pushX	3	s1s1s1s1s2s2s2s3s4s4s8s9s9	被ツモ						0	-1000	8	8	0	churen
+1	24	cn4	base	3	s1s1s1s1s2s2s2s3s4s4s8s9s9	和了	0	0	ツモ	清一色		0	8000	6	6		churen
+1	25	cn2	push	3	m1m2m3m3m3m4m5m6m7m8m9m9m9	和了	0	0	ロン	平和+清一色		0	12000	5	4	0	churen
+1	25	cn2	pushX	3	m1m2m3m3m3m4m5m6m7m8m9m9m9	放銃					1	1	-9600	7	7	0	churen
+1	25	cn2	base	3	m1m2m3m3m3m4m5m6m7m8m9m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一気通貫+清一色		0	25000	12	11		churen
+1	25	cn4	push	2	m1m1m2m3m5m6m6m6m8m8m8m9m9	放銃					1	1	-5200	12	12	0	churen
+1	25	cn4	pushX	2	m1m1m2m3m5m6m6m6m8m8m8m9m9	放銃					1	1	-5200	12	12	0	churen
+1	25	cn4	base	2	m1m1m2m3m5m6m6m6m8m8m8m9m9	和了	0	0	ロン	立直+清一色		1	15000	11	11		churen
+1	26	cn2	push	2	s1s1s1s2s4s4s0s6s6s7s8s9s9	和了	0	0	ツモ	門前清自摸和+清一色+赤ドラ		1	17000	8	7	0	churen
+1	26	cn2	pushX	2	s1s1s1s2s4s4s0s6s6s7s8s9s9	放銃					1	1	-8000	8	8	0	churen
+1	26	cn2	base	2	s1s1s1s2s4s4s0s6s6s7s8s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+赤ドラ+裏ドラ		1	26000	8	7		churen
+1	26	cn4	push	3	s1s1s1s1s2s2s3s3s4s4s0s8s9	無関係						0	0	11	10	0	churen
+1	26	cn4	pushX	3	s1s1s1s1s2s2s3s3s4s4s0s8s9	無関係						0	0	11	10	0	churen
+1	26	cn4	base	3	s1s1s1s1s2s2s3s3s4s4s0s8s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+平和+一盃口+清一色+赤ドラ+裏ドラ		0	33000	3	2		churen
+1	27	cn2	push	1	p1p1p1p2p2p3p4p5p5p6p8p9p9	無関係						0	0	9	10	0	churen
+1	27	cn2	pushX	1	p1p1p1p2p2p3p4p5p5p6p8p9p9	無関係						0	0	9	10	0	churen
+1	27	cn2	base	1	p1p1p1p2p2p3p4p5p5p6p8p9p9	和了	0	0	ロン	清一色		0	8000	6	8		churen
+1	27	cn4	push	2	p1p1p1p1p4p4p5p5p5p6p8p9p9	無関係						1	0	11	11	1	churen
+1	27	cn4	pushX	2	p1p1p1p1p4p4p5p5p5p6p8p9p9	無関係						1	0	11	11	1	churen
+1	27	cn4	base	2	p1p1p1p1p4p4p5p5p5p6p8p9p9	和了	0	0	ロン	清一色		0	8000	8	8		churen
+1	28	cn2	push	1	s1s1s2s2s2s3s4s6s7s8s9s9s9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	2	1	0	churen
+1	28	cn2	pushX	1	s1s1s2s2s2s3s4s6s7s8s9s9s9	無関係						1	0	17	16	1	churen
+1	28	cn2	base	1	s1s1s2s2s2s3s4s6s7s8s9s9s9	和了	0	0	ツモ	ダブル立直+一発+門前清自摸和+清一色		0	17000	2	1		churen
+1	28	cn4	push	3	m1m1m3m3m3m5m6m6m6m7m8m9m9	放銃					1	1	-5800	4	4	0	churen
+1	28	cn4	pushX	3	m1m1m3m3m3m5m6m6m6m7m8m9m9	放銃					1	1	-5800	4	4	0	churen
+1	28	cn4	base	3	m1m1m3m3m3m5m6m6m6m7m8m9m9	放銃					1	1	-5800	4	4		churen
+1	29	cn2	push	2	s1s1s2s3s4s0s7s7s8s8s9s9s9	無関係						0	0	12	12	0	churen
+1	29	cn2	pushX	2	s1s1s2s3s4s0s7s7s8s8s9s9s9	無関係						0	0	12	12	0	churen
+1	29	cn2	base	2	s1s1s2s3s4s0s7s7s8s8s9s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+平和+一盃口+清一色+赤ドラ		0	25000	11	10		churen
+1	29	cn4	push	3	s1s1s1s4s4s5s0s6s8s8s8s9s9	和了	0	0	ツモ	門前清自摸和+清一色+ドラ+赤ドラ		0	16000	2	1	0	churen
+1	29	cn4	pushX	3	s1s1s1s4s4s5s0s6s8s8s8s9s9	無関係						0	0	8	8	0	churen
+1	29	cn4	base	3	s1s1s1s4s4s5s0s6s8s8s8s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色+ドラ+赤ドラ		0	33000	4	3		churen
+1	30	cn2	push	1	m1m1m2m3m5m6m7m7m8m8m9m9m9	和了	0	0	ロン	清一色+ドラ		0	16000	15	15	0	churen
+1	30	cn2	pushX	1	m1m1m2m3m5m6m7m7m8m8m9m9m9	無関係						0	0	18	18	0	churen
+1	30	cn2	base	1	m1m1m2m3m5m6m7m7m8m8m9m9m9	和了	0	0	ツモ	立直+一発+門前清自摸和+平和+清一色+ドラ+裏ドラ		0	33000	2	1		churen
+1	30	cn4	push	1	p1p1p1p2p2p3p3p3p0p8p8p9p9	放銃					0	0	-2900	8	9	0	churen
+1	30	cn4	pushX	1	p1p1p1p2p2p3p3p3p0p8p8p9p9	放銃					0	0	-2900	8	9	0	churen
+1	30	cn4	base	1	p1p1p1p2p2p3p3p3p0p8p8p9p9	和了	1	0	ツモ	四暗刻		0	33000	10	9		churen
+1	31	cn2	push	2	p1p1p1p2p2p4p6p7p7p8p9p9p9	和了	1	1	ロン	九蓮宝燈		1	33000	13	13	0	churen
+1	31	cn2	pushX	2	p1p1p1p2p2p4p6p7p7p8p9p9p9	和了	1	1	ロン	九蓮宝燈		1	33000	13	13	0	churen
+1	31	cn2	base	2	p1p1p1p2p2p4p6p7p7p8p9p9p9	和了	0	0	ツモ	清一色		0	8000	10	11		churen
+1	31	cn4	push	3	s1s2s2s2s3s3s0s6s7s8s8s9s9	和了	0	0	ツモ	立直+門前清自摸和+一盃口+一気通貫+清一色+赤ドラ		0	25000	5	4	1	churen
+1	31	cn4	pushX	3	s1s2s2s2s3s3s0s6s7s8s8s9s9	和了	0	0	ツモ	立直+門前清自摸和+一盃口+一気通貫+清一色+赤ドラ		0	25000	5	4	1	churen
+1	31	cn4	base	3	s1s2s2s2s3s3s0s6s7s8s8s9s9	和了	0	0	ツモ	清一色+赤ドラ		0	12000	9	8		churen
+1	32	cn2	push	1	m1m1m2m3m3m0m6m7m7m8m9m9m9	流局						1	1000	18	18	0	churen
+1	32	cn2	pushX	1	m1m1m2m3m3m0m6m7m7m8m9m9m9	流局						1	1000	18	18	0	churen
+1	32	cn2	base	1	m1m1m2m3m3m0m6m7m7m8m9m9m9	流局						0	3000	18	18		churen
+1	32	cn4	push	3	m1m1m2m4m4m4m5m5m7m9m9m9m9	被ツモ						1	-3000	13	13	0	churen
+1	32	cn4	pushX	3	m1m1m2m4m4m4m5m5m7m9m9m9m9	被ツモ						1	-3000	13	13	0	churen
+1	32	cn4	base	3	m1m1m2m4m4m4m5m5m7m9m9m9m9	被ツモ						0	-1600	18	17		churen
+1	33	cn2	push	2	p1p1p2p3p4p5p6p6p7p7p8p9p9	和了	0	0	ロン	清一色+ドラ		0	16000	2	1	0	churen
+1	33	cn2	pushX	2	p1p1p2p3p4p5p6p6p7p7p8p9p9	放銃					1	1	-5800	15	15	0	churen
+1	33	cn2	base	2	p1p1p2p3p4p5p6p6p7p7p8p9p9	和了	0	0	ロン	ダブル立直+一発+清一色+ドラ		0	25000	2	1		churen
+1	33	cn4	push	3	p1p1p2p2p3p3p4p5p0p6p8p8p9	無関係						1	0	7	6	0	churen
+1	33	cn4	pushX	3	p1p1p2p2p3p3p4p5p0p6p8p8p9	無関係						1	0	7	6	0	churen
+1	33	cn4	base	3	p1p1p2p2p3p3p4p5p0p6p8p8p9	被ツモ						0	-1000	9	8		churen
+1	34	cn2	push	3	m1m1m2m3m3m4m5m6m6m7m8m9m9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	3	2	0	churen
+1	34	cn2	pushX	3	m1m1m2m3m3m4m5m6m6m7m8m9m9	被ツモ						1	-6000	16	16	0	churen
+1	34	cn2	base	3	m1m1m2m3m3m4m5m6m6m7m8m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色		0	17000	6	5		churen
+1	34	cn4	push	2	p1p1p3p5p0p6p7p7p7p8p8p9p9	和了	0	0	ロン	一盃口+清一色+赤ドラ		0	16000	6	5	0	churen
+1	34	cn4	pushX	2	p1p1p3p5p0p6p7p7p7p8p8p9p9	流局						1	1500	18	18	0	churen
+1	34	cn4	base	2	p1p1p3p5p0p6p7p7p7p8p8p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色+赤ドラ		0	25000	7	6		churen
+1	35	cn2	push	3	s1s1s1s2s3s4s5s5s6s7s7s9s9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	12	12	0	churen
+1	35	cn2	pushX	3	s1s1s1s2s3s4s5s5s6s7s7s9s9	無関係						0	0	13	13	0	churen
+1	35	cn2	base	3	s1s1s1s2s3s4s5s5s6s7s7s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色		0	17000	4	3		churen
+1	35	cn4	push	3	s1s1s1s4s4s0s5s5s7s9s9s9s9	和了	0	0	ロン	三暗刻+清一色+赤ドラ		0	16000	10	9	0	churen
+1	35	cn4	pushX	3	s1s1s1s4s4s0s5s5s7s9s9s9s9	放銃					1	1	-12000	17	17	0	churen
+1	35	cn4	base	3	s1s1s1s4s4s0s5s5s7s9s9s9s9	和了	0	0	ロン	ダブル立直+三暗刻+清一色+赤ドラ		0	25000	8	7		churen
+1	36	cn2	push	2	p1p1p1p3p3p3p5p6p7p8p9p9p9	和了	1	0	ツモ	地和		0	32000	1	0	0	churen
+1	36	cn2	pushX	2	p1p1p1p3p3p3p5p6p7p8p9p9p9	放銃					0	0	-2000	10	13	0	churen
+1	36	cn2	base	2	p1p1p1p3p3p3p5p6p7p8p9p9p9	和了	1	0	ツモ	地和		0	32000	1	0		churen
+1	36	cn4	push	2	p1p1p4p4p6p6p6p7p8p8p9p9p9	放銃					0	0	-2000	6	6	1	churen
+1	36	cn4	pushX	2	p1p1p4p4p6p6p6p7p8p8p9p9p9	放銃					0	0	-2000	6	6	1	churen
+1	36	cn4	base	2	p1p1p4p4p6p6p6p7p8p8p9p9p9	和了	0	0	ロン	対々和+清一色		0	12000	4	4		churen
+1	37	cn2	push	2	m1m1m1m2m3m4m4m6m8m8m9m9m9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	2	1	0	churen
+1	37	cn2	pushX	2	m1m1m1m2m3m4m4m6m8m8m9m9m9	流局						1	1500	18	18	0	churen
+1	37	cn2	base	2	m1m1m1m2m3m4m4m6m8m8m9m9m9	和了	0	0	ツモ	ダブル立直+一発+門前清自摸和+清一色+裏ドラ		0	25000	2	1		churen
+1	37	cn4	push	1	s1s1s1s1s2s2s3s5s7s8s8s8s9	和了	0	0	ロン	立直+一発+清一色		0	17000	7	9	1	churen
+1	37	cn4	pushX	1	s1s1s1s1s2s2s3s5s7s8s8s8s9	和了	0	0	ロン	立直+一発+清一色		0	17000	7	9	1	churen
+1	37	cn4	base	1	s1s1s1s1s2s2s3s5s7s8s8s8s9	和了	0	0	ロン	立直+一発+清一色		0	17000	7	9		churen
+1	38	cn2	push	2	s1s1s2s3s5s5s6s6s7s8s9s9s9	無関係						1	0	8	8	0	churen
+1	38	cn2	pushX	2	s1s1s2s3s5s5s6s6s7s8s9s9s9	無関係						1	0	8	8	0	churen
+1	38	cn2	base	2	s1s1s2s3s5s5s6s6s7s8s9s9s9	流局						0	3000	18	18		churen
+1	38	cn4	push	1	m1m1m2m2m3m3m4m5m5m9m9m9m9	流局						1	1500	18	18	0	churen
+1	38	cn4	pushX	1	m1m1m2m2m3m3m4m5m5m9m9m9m9	流局						1	1500	18	18	0	churen
+1	38	cn4	base	1	m1m1m2m2m3m3m4m5m5m9m9m9m9	和了	0	0	ツモ	清一色		1	9000	12	12		churen
+1	39	cn2	push	1	p1p1p1p2p2p3p5p6p7p7p9p9p9	和了	0	0	ロン	清一色		0	12000	5	5	0	churen
+1	39	cn2	pushX	1	p1p1p1p2p2p3p5p6p7p7p9p9p9	被ツモ						1	-6000	13	12	0	churen
+1	39	cn2	base	1	p1p1p1p2p2p3p5p6p7p7p9p9p9	和了	0	0	ツモ	立直+門前清自摸和+清一色		0	17000	8	7		churen
+1	39	cn4	push	1	p1p2p2p2p4p0p5p5p6p7p8p9p9	放銃					0	0	-5800	6	7	0	churen
+1	39	cn4	pushX	1	p1p2p2p2p4p0p5p5p6p7p8p9p9	放銃					0	0	-5800	6	7	0	churen
+1	39	cn4	base	1	p1p2p2p2p4p0p5p5p6p7p8p9p9	和了	0	0	ロン	清一色+赤ドラ		1	13000	7	7		churen
+1	40	cn2	push	2	m1m1m2m3m4m5m5m6m7m8m8m9m9	和了	0	0	ロン	清一色		1	14000	13	12	0	churen
+1	40	cn2	pushX	2	m1m1m2m3m4m5m5m6m7m8m8m9m9	無関係						1	0	17	16	0	churen
+1	40	cn2	base	2	m1m1m2m3m4m5m5m6m7m8m8m9m9	和了	0	0	ロン	清一色		1	9000	12	12		churen
+1	40	cn4	push	1	m1m2m2m2m3m4m4m5m7m7m9m9m9	和了	0	0	ロン	清一色+ドラ		1	12000	7	6	0	churen
+1	40	cn4	pushX	1	m1m2m2m2m3m4m4m5m7m7m9m9m9	被ツモ						1	-6000	8	7	1	churen
+1	40	cn4	base	1	m1m2m2m2m3m4m4m5m7m7m9m9m9	和了	0	0	ロン	立直+一発+清一色+ドラ		1	17000	7	6		churen
+1	41	cn2	push	3	p1p1p2p4p5p5p6p7p7p8p9p9p9	無関係						0	0	13	13	0	churen
+1	41	cn2	pushX	3	p1p1p2p4p5p5p6p7p7p8p9p9p9	無関係						0	0	13	13	0	churen
+1	41	cn2	base	3	p1p1p2p4p5p5p6p7p7p8p9p9p9	被ツモ						0	-2000	12	12		churen
+1	41	cn4	push	3	m1m2m2m3m3m3m4m6m6m7m8m9m9	和了	0	0	ロン	平和+一盃口+清一色		0	16000	3	2	0	churen
+1	41	cn4	pushX	3	m1m2m2m3m3m3m4m6m6m7m8m9m9	被ツモ						1	-6000	9	9	0	churen
+1	41	cn4	base	3	m1m2m2m3m3m3m4m6m6m7m8m9m9	和了	0	0	ロン	ダブル立直+平和+一盃口+清一色		0	17000	4	3		churen
+1	42	cn2	push	1	s1s1s2s3s4s6s6s7s8s8s9s9s9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	6	5	0	churen
+1	42	cn2	pushX	1	s1s1s2s3s4s6s6s7s8s8s9s9s9	無関係						0	0	10	10	0	churen
+1	42	cn2	base	1	s1s1s2s3s4s6s6s7s8s8s9s9s9	和了	0	0	ロン	ダブル立直+一盃口+清一色+裏ドラ		1	18000	6	6		churen
+1	42	cn4	push	2	p1p1p1p1p2p4p0p5p5p5p8p9p9	放銃					1	1	-18000	12	12	0	churen
+1	42	cn4	pushX	2	p1p1p1p1p2p4p0p5p5p5p8p9p9	放銃					1	1	-18000	12	12	0	churen
+1	42	cn4	base	2	p1p1p1p1p2p4p0p5p5p5p8p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	9	9		churen
+1	43	cn2	push	3	p1p1p1p2p4p5p6p7p7p7p8p9p9	和了	0	0	ロン	清一色		0	12000	5	4	0	churen
+1	43	cn2	pushX	3	p1p1p1p2p4p5p6p7p7p7p8p9p9	和了	1	1	ツモ	九蓮宝燈		0	32000	6	5	0	churen
+1	43	cn2	base	3	p1p1p1p2p4p5p6p7p7p7p8p9p9	和了	1	1	ツモ	九蓮宝燈		0	33000	6	5		churen
+1	43	cn4	push	3	m1m2m3m3m5m6m6m6m7m8m8m9m9	放銃					0	0	-1000	9	9	0	churen
+1	43	cn4	pushX	3	m1m2m3m3m5m6m6m6m7m8m8m9m9	放銃					0	0	-1000	9	9	0	churen
+1	43	cn4	base	3	m1m2m3m3m5m6m6m6m7m8m8m9m9	無関係						0	0	13	13		churen
+1	44	cn2	push	3	m1m1m2m3m4m5m6m6m7m7m8m9m9	和了	0	0	ロン	清一色+ドラ		0	16000	5	5	0	churen
+1	44	cn2	pushX	3	m1m1m2m3m4m5m6m6m7m7m8m9m9	放銃					0	1	-11600	7	7	0	churen
+1	44	cn2	base	3	m1m1m2m3m4m5m6m6m7m7m8m9m9	放銃					0	0	-11600	7	7		churen
+1	44	cn4	push	2	m1m1m1m1m3m4m4m5m5m8m8m9m9	和了	0	0	ロン	清一色		0	12000	7	7	0	churen
+1	44	cn4	pushX	2	m1m1m1m1m3m4m4m5m5m8m8m9m9	被ツモ						1	-6000	15	15	0	churen
+1	44	cn4	base	2	m1m1m1m1m3m4m4m5m5m8m8m9m9	和了	0	0	ロン	立直+一発+清一色		0	17000	5	4		churen
+2	1	cn2	push	3	m1m1m2m3m4m6m6m7m8m9m9m9m9	和了	0	0	ロン	清一色		0	12000	7	6	0	churen
+2	1	cn2	pushX	3	m1m1m2m3m4m6m6m7m8m9m9m9m9	和了	1	1	ツモ	九蓮宝燈		1	33000	13	12	0	churen
+2	1	cn2	base	3	m1m1m2m3m4m6m6m7m8m9m9m9m9	流局						0	3000	18	17		churen
+2	1	cn4	push	1	m1m1m2m3m3m4m4m0m6m6m7m8m8	無関係						1	0	11	11	0	churen
+2	1	cn4	pushX	1	m1m1m2m3m3m4m4m0m6m6m7m8m8	無関係						1	0	11	11	0	churen
+2	1	cn4	base	1	m1m1m2m3m3m4m4m0m6m6m7m8m8	放銃					1	1	-8000	13	13		churen
+2	2	cn2	push	2	p1p1p1p2p2p3p3p4p5p7p9p9p9	和了	0	0	ロン	清一色		0	12000	6	5	0	churen
+2	2	cn2	pushX	2	p1p1p1p2p2p3p3p4p5p7p9p9p9	被ツモ						1	-700	17	16	0	churen
+2	2	cn2	base	2	p1p1p1p2p2p3p3p4p5p7p9p9p9	被ツモ						1	-1300	7	6		churen
+2	2	cn4	push	3	p1p1p1p1p2p2p2p4p4p5p7p8p9	和了	0	0	ロン	清一色		0	12000	4	4	0	churen
+2	2	cn4	pushX	3	p1p1p1p1p2p2p2p4p4p5p7p8p9	放銃					1	1	-12000	9	9	0	churen
+2	2	cn4	base	3	p1p1p1p1p2p2p2p4p4p5p7p8p9	和了	0	0	ツモ	立直+門前清自摸和+清一色+ドラ		1	18000	4	3		churen
+2	3	cn2	push	3	m1m1m1m2m2m2m3m4m7m8m9m9m9	和了	0	0	ロン	清一色		0	12000	2	1	0	churen
+2	3	cn2	pushX	3	m1m1m1m2m2m2m3m4m7m8m9m9m9	無関係						0	0	5	5	0	churen
+2	3	cn2	base	3	m1m1m1m2m2m2m3m4m7m8m9m9m9	和了	0	0	ロン	ダブル立直+一発+清一色+裏ドラ		0	17000	2	1		churen
+2	3	cn4	push	1	m2m3m3m4m5m5m6m7m7m8m8m9m9	和了	0	0	ロン	清一色+ドラ		0	12000	6	6	1	churen
+2	3	cn4	pushX	1	m2m3m3m4m5m5m6m7m7m8m8m9m9	和了	0	0	ロン	清一色+ドラ		0	12000	6	6	1	churen
+2	3	cn4	base	1	m2m3m3m4m5m5m6m7m7m8m8m9m9	和了	0	0	ロン	清一色+ドラ		0	12000	6	6		churen
+2	4	cn2	push	3	m1m1m2m3m3m4m6m7m8m8m9m9m9	被ツモ						1	-1300	14	13	1	churen
+2	4	cn2	pushX	3	m1m1m2m3m3m4m6m7m8m8m9m9m9	被ツモ						1	-1300	14	13	1	churen
+2	4	cn2	base	3	m1m1m2m3m3m4m6m7m8m8m9m9m9	流局						0	1500	18	17		churen
+2	4	cn4	push	2	s1s2s2s3s4s4s5s7s7s9s9s9s9	放銃					0	0	-2900	8	8	0	churen
+2	4	cn4	pushX	2	s1s2s2s3s4s4s5s7s7s9s9s9s9	放銃					0	0	-2900	8	8	0	churen
+2	4	cn4	base	2	s1s2s2s3s4s4s5s7s7s9s9s9s9	被ツモ						1	-3000	12	11		churen
+2	5	cn2	push	1	s1s1s1s1s2s3s5s6s8s9s9s9s9	和了	0	0	ロン	清一色+ドラ		0	12000	11	11	0	churen
+2	5	cn2	pushX	1	s1s1s1s1s2s3s5s6s8s9s9s9s9	無関係						1	0	15	15	0	churen
+2	5	cn2	base	1	s1s1s1s1s2s3s5s6s8s9s9s9s9	和了	0	0	ロン	清一色+ドラ		0	12000	2	2		churen
+2	5	cn4	push	1	p1p1p2p2p2p2p3p0p5p6p7p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	7	6	0	churen
+2	5	cn4	pushX	1	p1p1p2p2p2p2p3p0p5p6p7p9p9	被ツモ						1	-4000	10	9	1	churen
+2	5	cn4	base	1	p1p1p2p2p2p2p3p0p5p6p7p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	4	4		churen
+2	6	cn2	push	2	s1s1s1s2s2s4s4s0s6s7s8s9s9	放銃					0	0	-12000	5	5	0	churen
+2	6	cn2	pushX	2	s1s1s1s2s2s4s4s0s6s7s8s9s9	放銃					0	0	-12000	5	5	0	churen
+2	6	cn2	base	2	s1s1s1s2s2s4s4s0s6s7s8s9s9	無関係						0	0	4	4		churen
+2	6	cn4	push	2	p1p2p3p5p5p6p6p8p8p8p9p9p9	被ツモ						1	-1300	8	7	1	churen
+2	6	cn4	pushX	2	p1p2p3p5p5p6p6p8p8p8p9p9p9	被ツモ						1	-1300	8	7	1	churen
+2	6	cn4	base	2	p1p2p3p5p5p6p6p8p8p8p9p9p9	被ツモ						1	-1300	8	7		churen
+2	7	cn2	push	2	p1p2p2p3p4p5p0p6p7p8p9p9p9	和了	0	0	ロン	清一色+ドラ+赤ドラ		0	16000	6	7	0	churen
+2	7	cn2	pushX	2	p1p2p2p3p4p5p0p6p7p8p9p9p9	放銃					0	0	-12000	14	16	1	churen
+2	7	cn2	base	2	p1p2p2p3p4p5p0p6p7p8p9p9p9	和了	0	0	ツモ	立直+門前清自摸和+平和+一気通貫+清一色+ドラ+赤ドラ		0	33000	6	5		churen
+2	7	cn4	push	2	p1p3p4p0p5p6p6p7p7p8p8p9p9	和了	0	0	ツモ	門前清自摸和+平和+一盃口+清一色		0	16000	3	2	0	churen
+2	7	cn4	pushX	2	p1p3p4p0p5p6p6p7p7p8p8p9p9	被ツモ						0	-300	12	13	0	churen
+2	7	cn4	base	2	p1p3p4p0p5p6p6p7p7p8p8p9p9	和了	0	0	ツモ	立直+一発+門前清自摸和+平和+一盃口+清一色+赤ドラ+裏ドラ		0	33000	3	2		churen
+2	8	cn2	push	2	s1s1s2s2s3s3s4s5s6s7s9s9s9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	7	7	0	churen
+2	8	cn2	pushX	2	s1s1s2s2s3s3s4s5s6s7s9s9s9	無関係						0	0	9	9	0	churen
+2	8	cn2	base	2	s1s1s2s2s3s3s4s5s6s7s9s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		0	17000	7	6		churen
+2	8	cn4	push	1	m1m1m2m3m3m4m4m6m6m7m8m8m9	和了	0	0	ロン	清一色		0	12000	4	4	0	churen
+2	8	cn4	pushX	1	m1m1m2m3m3m4m4m6m6m7m8m8m9	和了	0	0	ロン	立直+平和+一盃口		0	4900	11	12	1	churen
+2	8	cn4	base	1	m1m1m2m3m3m4m4m6m6m7m8m8m9	和了	0	0	ロン	立直+平和+二盃口+清一色		0	25000	6	5		churen
+2	9	cn2	push	2	p1p1p1p2p3p3p4p5p0p6p8p9p9	和了	0	0	ロン	清一色		0	12000	5	4	0	churen
+2	9	cn2	pushX	2	p1p1p1p2p3p3p4p5p0p6p8p9p9	放銃					0	0	-7700	9	9	1	churen
+2	9	cn2	base	2	p1p1p1p2p3p3p4p5p0p6p8p9p9	和了	0	0	ツモ	立直+門前清自摸和+清一色+赤ドラ+裏ドラ		0	17000	14	13		churen
+2	9	cn4	push	2	s2s2s3s4s5s5s6s6s6s7s8s9s9	被ツモ						1	-1000	8	7	0	churen
+2	9	cn4	pushX	2	s2s2s3s4s5s5s6s6s6s7s8s9s9	被ツモ						1	-1000	8	7	0	churen
+2	9	cn4	base	2	s2s2s3s4s5s5s6s6s6s7s8s9s9	放銃					1	1	-2600	8	8		churen
+2	10	cn2	push	2	p1p1p1p2p3p4p6p7p7p8p8p9p9	和了	0	0	ロン	一盃口+一気通貫+清一色+ドラ+赤ドラ		1	24000	8	7	0	churen
+2	10	cn2	pushX	2	p1p1p1p2p3p4p6p7p7p8p8p9p9	流局						1	1000	18	17	0	churen
+2	10	cn2	base	2	p1p1p1p2p3p4p6p7p7p8p8p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+ドラ		1	18000	11	10		churen
+2	10	cn4	push	1	m1m1m1m2m2m3m3m4m4m5m6m6m9	放銃					0	0	-7700	13	13	0	churen
+2	10	cn4	pushX	1	m1m1m1m2m2m3m3m4m4m5m6m6m9	放銃					0	0	-7700	13	13	0	churen
+2	10	cn4	base	1	m1m1m1m2m2m3m3m4m4m5m6m6m9	放銃					1	1	-12000	7	7		churen
+2	11	cn2	push	3	s1s1s1s2s3s3s4s5s6s6s7s9s9	被ツモ						0	-1000	10	9	0	churen
+2	11	cn2	pushX	3	s1s1s1s2s3s3s4s5s6s6s7s9s9	被ツモ						0	-1000	10	9	0	churen
+2	11	cn2	base	3	s1s1s1s2s3s3s4s5s6s6s7s9s9	和了	0	0	ツモ	立直+一発+門前清自摸和+清一色		0	17000	4	3		churen
+2	11	cn4	push	1	p1p1p3p3p4p5p6p6p6p8p8p9p9	放銃					1	1	-5200	11	11	0	churen
+2	11	cn4	pushX	1	p1p1p3p3p4p5p6p6p6p8p8p9p9	放銃					1	1	-5200	11	11	0	churen
+2	11	cn4	base	1	p1p1p3p3p4p5p6p6p6p8p8p9p9	和了	0	0	ツモ	清一色		0	8000	11	10		churen
+2	12	cn2	push	3	m1m1m1m2m2m3m4m0m5m6m7m9m9	和了	0	0	ロン	清一色+赤ドラ		0	12000	2	1	0	churen
+2	12	cn2	pushX	3	m1m1m1m2m2m3m4m0m5m6m7m9m9	放銃					0	1	-8000	13	13	0	churen
+2	12	cn2	base	3	m1m1m1m2m2m3m4m0m5m6m7m9m9	和了	0	0	ロン	ダブル立直+清一色+赤ドラ		0	17000	8	7		churen
+2	12	cn4	push	2	p1p1p1p1p4p4p6p7p7p7p9p9p9	和了	0	0	ロン	三暗刻+清一色		0	16000	3	2	0	churen
+2	12	cn4	pushX	2	p1p1p1p1p4p4p6p7p7p7p9p9p9	被ツモ						1	-2000	16	15	0	churen
+2	12	cn4	base	2	p1p1p1p1p4p4p6p7p7p7p9p9p9	和了	0	0	ツモ	嶺上開花+門前清自摸和+三暗刻+清一色+ドラ		0	32000	2	1		churen
+2	13	cn2	push	1	m1m1m1m2m3m4m6m6m7m7m8m9m9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	6	5	0	churen
+2	13	cn2	pushX	1	m1m1m1m2m3m4m6m6m7m7m8m9m9	無関係						0	0	12	13	0	churen
+2	13	cn2	base	1	m1m1m1m2m3m4m6m6m7m7m8m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+赤ドラ		0	17000	6	5		churen
+2	13	cn4	push	1	p1p1p2p2p2p2p3p0p5p7p8p9p9	和了	0	0	ロン	二盃口+清一色+赤ドラ		1	16000	11	11	0	churen
+2	13	cn4	pushX	1	p1p1p2p2p2p2p3p0p5p7p8p9p9	放銃					1	1	-8000	14	14	0	churen
+2	13	cn4	base	1	p1p1p2p2p2p2p3p0p5p7p8p9p9	流局						0	3000	18	18		churen
+2	14	cn2	push	1	p1p1p1p1p2p3p0p5p6p7p8p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	3	3	0	churen
+2	14	cn2	pushX	1	p1p1p1p1p2p3p0p5p6p7p8p9p9	無関係						0	0	11	10	0	churen
+2	14	cn2	base	1	p1p1p1p1p2p3p0p5p6p7p8p9p9	放銃					1	1	-3900	11	11		churen
+2	14	cn4	push	1	s1s1s1s3s0s5s5s6s7s7s8s8s9	和了	0	0	ロン	清一色+赤ドラ		1	12000	4	3	0	churen
+2	14	cn4	pushX	1	s1s1s1s3s0s5s5s6s7s7s8s8s9	放銃					1	1	-7700	10	10	0	churen
+2	14	cn4	base	1	s1s1s1s3s0s5s5s6s7s7s8s8s9	和了	0	0	ツモ	ダブル立直+一発+門前清自摸和+清一色+赤ドラ		0	25000	2	1		churen
+2	15	cn2	push	1	s1s1s1s2s3s4s4s6s7s7s8s9s9	放銃					0	0	-7700	8	9	0	churen
+2	15	cn2	pushX	1	s1s1s1s2s3s4s4s6s7s7s8s9s9	放銃					0	0	-7700	8	9	0	churen
+2	15	cn2	base	1	s1s1s1s2s3s4s4s6s7s7s8s9s9	放銃					0	0	-7700	8	9		churen
+2	15	cn4	push	2	m1m1m3m3m4m4m6m8m8m9m9m9m9	被ツモ						1	-2000	13	13	0	churen
+2	15	cn4	pushX	2	m1m1m3m3m4m4m6m8m8m9m9m9m9	被ツモ						1	-2000	13	13	0	churen
+2	15	cn4	base	2	m1m1m3m3m4m4m6m8m8m9m9m9m9	被ツモ						1	-2000	13	13		churen
+2	16	cn2	push	2	s1s1s1s2s3s4s6s7s8s8s8s9s9	無関係						0	0	4	4	0	churen
+2	16	cn2	pushX	2	s1s1s1s2s3s4s6s7s8s8s8s9s9	無関係						0	0	4	4	0	churen
+2	16	cn2	base	2	s1s1s1s2s3s4s6s7s8s8s8s9s9	無関係						0	0	10	10		churen
+2	16	cn4	push	3	m1m1m1m3m3m4m4m4m5m6m7m7m9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	3	2	0	churen
+2	16	cn4	pushX	3	m1m1m1m3m3m4m4m4m5m6m7m7m9	流局						0	3000	18	17	0	churen
+2	16	cn4	base	3	m1m1m1m3m3m4m4m4m5m6m7m7m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		0	17000	3	2		churen
+2	17	cn2	push	1	p1p1p1p2p2p4p5p6p7p8p8p9p9	無関係						0	0	5	5	0	churen
+2	17	cn2	pushX	1	p1p1p1p2p2p4p5p6p7p8p8p9p9	無関係						0	0	5	5	0	churen
+2	17	cn2	base	1	p1p1p1p2p2p4p5p6p7p8p8p9p9	被ツモ						1	-3000	9	9		churen
+2	17	cn4	push	3	p1p1p1p1p4p5p0p6p6p8p8p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	13	12	0	churen
+2	17	cn4	pushX	3	p1p1p1p1p4p5p0p6p6p8p8p9p9	流局						1	1500	18	17	0	churen
+2	17	cn4	base	3	p1p1p1p1p4p5p0p6p6p8p8p9p9	和了	0	0	ロン	清一色+赤ドラ		1	13000	7	7		churen
+2	18	cn2	push	1	m1m1m1m2m4m5m0m6m8m9m9m9m9	和了	1	1	ツモ	九蓮宝燈		1	33000	9	9	0	churen
+2	18	cn2	pushX	1	m1m1m1m2m4m5m0m6m8m9m9m9m9	和了	1	1	ツモ	九蓮宝燈		1	33000	9	9	0	churen
+2	18	cn2	base	1	m1m1m1m2m4m5m0m6m8m9m9m9m9	和了	1	1	ツモ	九蓮宝燈		1	34000	9	9		churen
+2	18	cn4	push	3	p1p3p3p3p3p4p6p7p8p8p9p9p9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	6	5	0	churen
+2	18	cn4	pushX	3	p1p3p3p3p3p4p6p7p8p8p9p9p9	流局						1	1500	18	17	0	churen
+2	18	cn4	base	3	p1p3p3p3p3p4p6p7p8p8p9p9p9	被ツモ						0	-300	12	11		churen
+2	19	cn2	push	1	m1m1m1m2m3m4m4m0m6m6m7m8m9	和了	0	0	ロン	一盃口+一気通貫+清一色+赤ドラ		0	16000	4	4	0	churen
+2	19	cn2	pushX	1	m1m1m1m2m3m4m4m0m6m6m7m8m9	流局						1	1500	18	18	0	churen
+2	19	cn2	base	1	m1m1m1m2m3m4m4m0m6m6m7m8m9	和了	0	0	ツモ	ダブル立直+海底摸月+門前清自摸和+清一色+赤ドラ		0	25000	18	17		churen
+2	19	cn4	push	2	s1s2s2s3s4s4s4s5s6s7s7s9s9	被ツモ						1	-3000	11	10	1	churen
+2	19	cn4	pushX	2	s1s2s2s3s4s4s4s5s6s7s7s9s9	被ツモ						1	-3000	11	10	1	churen
+2	19	cn4	base	2	s1s2s2s3s4s4s4s5s6s7s7s9s9	和了	0	0	ロン	立直+清一色		1	14000	13	12		churen
+2	20	cn2	push	1	m1m1m2m2m3m4m5m6m8m8m9m9m9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	11	10	0	churen
+2	20	cn2	pushX	1	m1m1m2m2m3m4m5m6m8m8m9m9m9	無関係						0	0	12	12	0	churen
+2	20	cn2	base	1	m1m1m2m2m3m4m5m6m8m8m9m9m9	流局						0	3000	18	18		churen
+2	20	cn4	push	2	m1m1m2m2m2m3m4m4m5m7m8m8m9	和了	0	0	ロン	清一色		0	12000	4	3	0	churen
+2	20	cn4	pushX	2	m1m1m2m2m2m3m4m4m5m7m8m8m9	放銃					0	0	-2000	5	5	0	churen
+2	20	cn4	base	2	m1m1m2m2m2m3m4m4m5m7m8m8m9	被ツモ						1	-2000	7	6		churen
+2	21	cn2	push	2	m1m2m3m4m4m5m6m7m7m8m9m9m9	和了	0	0	ロン	平和+清一色		0	12000	3	2	0	churen
+2	21	cn2	pushX	2	m1m2m3m4m4m5m6m7m7m8m9m9m9	被ツモ						1	-2000	9	8	0	churen
+2	21	cn2	base	2	m1m2m3m4m4m5m6m7m7m8m9m9m9	和了	0	0	ロン	ダブル立直+平和+清一色+裏ドラ		1	17000	4	3		churen
+2	21	cn4	push	2	m1m1m2m2m2m3m0m5m6m6m9m9m9	放銃					0	0	-1000	7	8	0	churen
+2	21	cn4	pushX	2	m1m1m2m2m2m3m0m5m6m6m9m9m9	放銃					0	0	-1000	7	8	0	churen
+2	21	cn4	base	2	m1m1m2m2m2m3m0m5m6m6m9m9m9	放銃					0	0	-1000	7	8		churen
+2	22	cn2	push	3	p1p1p1p3p3p4p5p6p6p8p9p9p9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	4	3	0	churen
+2	22	cn2	pushX	3	p1p1p1p3p3p4p5p6p6p8p9p9p9	和了	1	1	ロン	九蓮宝燈		1	33000	10	10	0	churen
+2	22	cn2	base	3	p1p1p1p3p3p4p5p6p6p8p9p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		0	17000	4	3		churen
+2	22	cn4	push	2	m1m1m2m4m4m5m5m6m7m7m7m9m9	無関係						1	0	11	10	1	churen
+2	22	cn4	pushX	2	m1m1m2m4m4m5m5m6m7m7m7m9m9	無関係						1	0	11	10	1	churen
+2	22	cn4	base	2	m1m1m2m4m4m5m5m6m7m7m7m9m9	和了	0	0	ロン	清一色		0	8000	10	10		churen
+2	23	cn2	push	1	p1p1p1p1p2p3p6p7p8p9p9p9p9	和了	0	0	ロン	清一色		1	12000	8	8	0	churen
+2	23	cn2	pushX	1	p1p1p1p1p2p3p6p7p8p9p9p9p9	和了	1	1	ツモ	九蓮宝燈		1	34000	12	11	0	churen
+2	23	cn2	base	1	p1p1p1p1p2p3p6p7p8p9p9p9p9	和了	0	0	ロン	ダブル立直+清一色		1	17000	10	10		churen
+2	23	cn4	push	1	m1m1m1m2m3m4m4m4m6m6m8m8m9	放銃					0	0	-3900	3	4	0	churen
+2	23	cn4	pushX	1	m1m1m1m2m3m4m4m4m6m6m8m8m9	放銃					0	0	-3900	3	4	0	churen
+2	23	cn4	base	1	m1m1m1m2m3m4m4m4m6m6m8m8m9	和了	0	0	ツモ	立直+門前清自摸和+三暗刻+清一色		0	17000	5	5		churen
+2	24	cn2	push	2	m1m1m1m1m2m3m4m5m7m8m8m9m9	和了	0	0	ロン	一盃口+清一色+ドラ		0	16000	1	1	0	churen
+2	24	cn2	pushX	2	m1m1m1m1m2m3m4m5m7m8m8m9m9	被ツモ						0	-1000	14	14	1	churen
+2	24	cn2	base	2	m1m1m1m1m2m3m4m5m7m8m8m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色+ドラ+裏ドラ		0	25000	9	8		churen
+2	24	cn4	push	1	s1s3s4s5s6s6s8s8s8s9s9s9s9	和了	0	0	ロン	清一色		0	12000	11	11	0	churen
+2	24	cn4	pushX	1	s1s3s4s5s6s6s8s8s8s9s9s9s9	放銃					1	1	-12000	14	14	0	churen
+2	24	cn4	base	1	s1s3s4s5s6s6s8s8s8s9s9s9s9	和了	0	0	ロン	立直+河底撈魚+清一色		1	18000	18	17		churen
+2	25	cn2	push	1	p1p1p1p2p3p3p4p5p6p9p9p9p9	和了	1	1	ロン	九蓮宝燈		0	32000	3	3	0	churen
+2	25	cn2	pushX	1	p1p1p1p2p3p3p4p5p6p9p9p9p9	和了	1	1	ロン	九蓮宝燈		0	32000	3	3	0	churen
+2	25	cn2	base	1	p1p1p1p2p3p3p4p5p6p9p9p9p9	流局						0	3000	18	18		churen
+2	25	cn4	push	2	p1p1p1p1p3p3p4p5p0p8p8p9p9	和了	0	0	ロン	一盃口+清一色		0	12000	10	10	0	churen
+2	25	cn4	pushX	2	p1p1p1p1p3p3p4p5p0p8p8p9p9	無関係						0	0	15	16	0	churen
+2	25	cn4	base	2	p1p1p1p1p3p3p4p5p0p8p8p9p9	和了	0	0	ロン	立直+一盃口+清一色+赤ドラ		1	17000	17	17		churen
+2	26	cn2	push	1	s1s1s3s4s4s5s6s7s7s8s9s9s9	流局						1	1500	18	18	1	churen
+2	26	cn2	pushX	1	s1s1s3s4s4s5s6s7s7s8s9s9s9	流局						1	1500	18	18	1	churen
+2	26	cn2	base	1	s1s1s3s4s4s5s6s7s7s8s9s9s9	和了	0	0	ツモ	清一色+ドラ		0	12000	4	4		churen
+2	26	cn4	push	2	m1m1m2m2m3m4m4m0m5m6m6m8m9	放銃					0	0	-4100	7	8	0	churen
+2	26	cn4	pushX	2	m1m1m2m2m3m4m4m0m5m6m6m8m9	放銃					0	0	-4100	7	8	0	churen
+2	26	cn4	base	2	m1m1m2m2m3m4m4m0m5m6m6m8m9	放銃					0	0	-4100	7	8		churen
+2	27	cn2	push	2	p1p1p2p3p3p4p5p6p7p8p8p9p9	放銃					0	0	-8000	5	6	0	churen
+2	27	cn2	pushX	2	p1p1p2p3p3p4p5p6p7p8p8p9p9	放銃					0	0	-8000	5	6	0	churen
+2	27	cn2	base	2	p1p1p2p3p3p4p5p6p7p8p8p9p9	放銃					0	0	-8000	5	6		churen
+2	27	cn4	push	3	p1p1p4p4p5p6p6p6p7p8p8p9p9	和了	0	0	ロン	清一色		0	12000	6	6	0	churen
+2	27	cn4	pushX	3	p1p1p4p4p5p6p6p6p7p8p8p9p9	放銃					0	0	-11600	12	13	1	churen
+2	27	cn4	base	3	p1p1p4p4p5p6p6p6p7p8p8p9p9	和了	0	0	ロン	清一色		0	8000	5	5		churen
+2	28	cn2	push	1	m1m1m2m2m3m4m0m6m7m7m8m9m9	和了	0	0	ツモ	立直+門前清自摸和+平和+一盃口+一気通貫+清一色+赤ドラ+裏ドラ		1	34000	12	12	1	churen
+2	28	cn2	pushX	1	m1m1m2m2m3m4m0m6m7m7m8m9m9	和了	0	0	ツモ	立直+門前清自摸和+平和+一盃口+一気通貫+清一色+赤ドラ+裏ドラ		1	34000	12	12	1	churen
+2	28	cn2	base	1	m1m1m2m2m3m4m0m6m7m7m8m9m9	放銃					1	1	-7700	12	12		churen
+2	28	cn4	push	3	p1p2p2p3p3p5p6p6p7p7p8p9p9	和了	0	0	ツモ	門前清自摸和+平和+清一色		0	16000	2	1	0	churen
+2	28	cn4	pushX	3	p1p2p2p3p3p5p6p6p7p7p8p9p9	放銃					0	0	-2900	8	8	0	churen
+2	28	cn4	base	3	p1p2p2p3p3p5p6p6p7p7p8p9p9	和了	0	0	ロン	ダブル立直+平和+清一色+裏ドラ		1	26000	9	8		churen
+2	29	cn2	push	2	m1m1m2m3m3m4m5m5m7m8m9m9m9	和了	0	0	ロン	一盃口+一気通貫+清一色		0	16000	8	8	0	churen
+2	29	cn2	pushX	2	m1m1m2m3m3m4m5m5m7m8m9m9m9	無関係						0	0	9	9	0	churen
+2	29	cn2	base	2	m1m1m2m3m3m4m5m5m7m8m9m9m9	放銃					1	1	-8000	8	9		churen
+2	29	cn4	push	3	p1p1p1p2p2p2p3p3p4p6p6p9p9	被ツモ						0	-500	10	10	0	churen
+2	29	cn4	pushX	3	p1p1p1p2p2p2p3p3p4p6p6p9p9	被ツモ						0	-500	10	10	0	churen
+2	29	cn4	base	3	p1p1p1p2p2p2p3p3p4p6p6p9p9	被ツモ						0	-500	10	10		churen
+2	30	cn2	push	1	p1p1p1p2p3p4p4p0p5p6p8p9p9	和了	0	0	ロン	清一色		1	13000	15	15	0	churen
+2	30	cn2	pushX	1	p1p1p1p2p3p4p4p0p5p6p8p9p9	流局						1	1500	18	18	1	churen
+2	30	cn2	base	1	p1p1p1p2p3p4p4p0p5p6p8p9p9	和了	0	0	ロン	清一色+赤ドラ		1	13000	7	7		churen
+2	30	cn4	push	2	m1m1m2m2m3m3m4m4m5m5m7m9m9	和了	0	0	ロン	立直+七対子+清一色+裏ドラ		0	25000	6	5	1	churen
+2	30	cn4	pushX	2	m1m1m2m2m3m3m4m4m5m5m7m9m9	和了	0	0	ロン	立直+七対子+清一色+裏ドラ		0	25000	6	5	1	churen
+2	30	cn4	base	2	m1m1m2m2m3m3m4m4m5m5m7m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+七対子+清一色+裏ドラ		0	33000	6	5		churen
+2	31	cn2	push	3	m1m1m1m1m2m3m4m4m5m6m8m9m9	和了	0	0	ロン	清一色		0	12000	6	6	0	churen
+2	31	cn2	pushX	3	m1m1m1m1m2m3m4m4m5m6m8m9m9	無関係						0	0	8	8	0	churen
+2	31	cn2	base	3	m1m1m1m1m2m3m4m4m5m6m8m9m9	流局						0	3000	18	17		churen
+2	31	cn4	push	3	s1s2s2s5s6s7s7s7s7s8s9s9s9	無関係						1	0	10	10	0	churen
+2	31	cn4	pushX	3	s1s2s2s5s6s7s7s7s7s8s9s9s9	無関係						1	0	10	10	0	churen
+2	31	cn4	base	3	s1s2s2s5s6s7s7s7s7s8s9s9s9	和了	0	0	ツモ	立直+門前清自摸和+一気通貫+清一色		0	17000	10	9		churen
+2	32	cn2	push	3	m1m1m1m2m2m3m4m4m5m6m7m8m9	和了	0	0	ロン	清一色		0	12000	3	2	0	churen
+2	32	cn2	pushX	3	m1m1m1m2m2m3m4m4m5m6m7m8m9	放銃					0	0	-2900	6	5	0	churen
+2	32	cn2	base	3	m1m1m1m2m2m3m4m4m5m6m7m8m9	和了	0	0	ロン	立直+清一色		0	13000	4	3		churen
+2	32	cn4	push	1	m1m1m3m3m5m5m6m6m7m8m8m9m9	放銃					1	1	-3900	11	11	0	churen
+2	32	cn4	pushX	1	m1m1m3m3m5m5m6m6m7m8m8m9m9	放銃					1	1	-3900	11	11	0	churen
+2	32	cn4	base	1	m1m1m3m3m5m5m6m6m7m8m8m9m9	無関係						1	0	13	13		churen
+2	33	cn2	push	2	s1s1s1s2s3s4s5s6s6s7s7s9s9	被ツモ						0	-300	8	9	0	churen
+2	33	cn2	pushX	2	s1s1s1s2s3s4s5s6s6s7s7s9s9	被ツモ						0	-300	8	9	0	churen
+2	33	cn2	base	2	s1s1s1s2s3s4s5s6s6s7s7s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		0	17000	11	10		churen
+2	33	cn4	push	3	s1s1s2s4s4s5s8s8s8s9s9s9s9	放銃					1	1	-12000	4	4	0	churen
+2	33	cn4	pushX	3	s1s1s2s4s4s5s8s8s8s9s9s9s9	放銃					1	1	-12000	4	4	0	churen
+2	33	cn4	base	3	s1s1s2s4s4s5s8s8s8s9s9s9s9	放銃					1	1	-12000	4	4		churen
+2	34	cn2	push	2	p1p1p1p1p2p3p4p6p8p9p9p9p9	和了	0	0	ロン	清一色		1	13000	9	9	0	churen
+2	34	cn2	pushX	2	p1p1p1p1p2p3p4p6p8p9p9p9p9	放銃					1	1	-8000	10	10	0	churen
+2	34	cn2	base	2	p1p1p1p1p2p3p4p6p8p9p9p9p9	放銃					1	1	-8000	9	9		churen
+2	34	cn4	push	2	s1s2s3s3s6s7s7s8s8s9s9s9s9	和了	0	0	ロン	立直+一盃口+清一色		0	17000	15	14	1	churen
+2	34	cn4	pushX	2	s1s2s3s3s6s7s7s8s8s9s9s9s9	和了	0	0	ロン	立直+一盃口+清一色		0	17000	15	14	1	churen
+2	34	cn4	base	2	s1s2s3s3s6s7s7s8s8s9s9s9s9	放銃					1	1	-8000	12	12		churen
+2	35	cn2	push	1	p1p1p1p1p3p4p0p6p7p7p9p9p9	和了	0	0	ツモ	門前清自摸和+清一色+ドラ+赤ドラ		0	16000	6	6	0	churen
+2	35	cn2	pushX	1	p1p1p1p1p3p4p0p6p7p7p9p9p9	放銃					0	0	-1000	14	15	0	churen
+2	35	cn2	base	1	p1p1p1p1p3p4p0p6p7p7p9p9p9	和了	0	0	ロン	立直+清一色+ドラ+赤ドラ+裏ドラ		1	26000	15	15		churen
+2	35	cn4	push	3	s1s2s2s3s4s4s4s0s5s6s7s9s9	放銃					0	0	-3900	9	9	0	churen
+2	35	cn4	pushX	3	s1s2s2s3s4s4s4s0s5s6s7s9s9	放銃					0	0	-3900	9	9	0	churen
+2	35	cn4	base	3	s1s2s2s3s4s4s4s0s5s6s7s9s9	無関係						0	0	12	12		churen
+2	36	cn2	push	2	m1m1m1m1m2m3m4m5m5m6m8m9m9	和了	0	0	ロン	清一色		0	12000	11	12	0	churen
+2	36	cn2	pushX	2	m1m1m1m1m2m3m4m5m5m6m8m9m9	和了	1	1	ロン	九蓮宝燈		1	33000	18	18	0	churen
+2	36	cn2	base	2	m1m1m1m1m2m3m4m5m5m6m8m9m9	和了	0	0	ロン	清一色		0	8000	7	8		churen
+2	36	cn4	push	1	p1p1p1p4p4p6p6p7p7p8p8p9p9	和了	0	0	ツモ	門前清自摸和+一盃口+清一色		0	16000	5	4	0	churen
+2	36	cn4	pushX	1	p1p1p1p4p4p6p6p7p7p8p8p9p9	被ツモ						1	-3000	13	13	0	churen
+2	36	cn4	base	1	p1p1p1p4p4p6p6p7p7p8p8p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色		0	17000	5	4		churen
+2	37	cn2	push	3	p1p1p1p2p3p3p4p5p7p8p8p9p9	放銃					1	1	-2600	7	7	0	churen
+2	37	cn2	pushX	3	p1p1p1p2p3p3p4p5p7p8p8p9p9	放銃					1	1	-2600	7	7	0	churen
+2	37	cn2	base	3	p1p1p1p2p3p3p4p5p7p8p8p9p9	被ツモ						0	-1000	12	11		churen
+2	37	cn4	push	2	m1m1m2m3m5m5m6m6m7m7m7m9m9	流局						0	3000	18	17	1	churen
+2	37	cn4	pushX	2	m1m1m2m3m5m5m6m6m7m7m7m9m9	流局						0	3000	18	17	1	churen
+2	37	cn4	base	2	m1m1m2m3m5m5m6m6m7m7m7m9m9	和了	0	0	ツモ	清一色		0	8000	4	3		churen
+2	38	cn2	push	2	p1p1p2p2p4p0p6p7p8p8p9p9p9	放銃					0	0	-1000	6	7	0	churen
+2	38	cn2	pushX	2	p1p1p2p2p4p0p6p7p8p8p9p9p9	放銃					0	0	-1000	6	7	0	churen
+2	38	cn2	base	2	p1p1p2p2p4p0p6p7p8p8p9p9p9	和了	0	0	ロン	立直+一盃口+清一色+赤ドラ		0	17000	6	6		churen
+2	38	cn4	push	2	s1s1s2s2s4s5s5s8s8s9s9s9s9	放銃					1	1	-2600	12	12	0	churen
+2	38	cn4	pushX	2	s1s1s2s2s4s5s5s8s8s9s9s9s9	放銃					1	1	-2600	12	12	0	churen
+2	38	cn4	base	2	s1s1s2s2s4s5s5s8s8s9s9s9s9	被ツモ						1	-2000	16	16		churen
+2	39	cn2	push	1	m1m1m2m3m3m4m0m6m7m7m8m9m9	被ツモ						1	-2000	8	8	0	churen
+2	39	cn2	pushX	1	m1m1m2m3m3m4m0m6m7m7m8m9m9	被ツモ						1	-2000	8	8	0	churen
+2	39	cn2	base	1	m1m1m2m3m3m4m0m6m7m7m8m9m9	放銃					1	1	-5200	8	8		churen
+2	39	cn4	push	1	m1m2m4m6m6m6m7m7m7m8m9m9m9	無関係						0	0	10	11	0	churen
+2	39	cn4	pushX	1	m1m2m4m6m6m6m7m7m7m8m9m9m9	無関係						0	0	10	11	0	churen
+2	39	cn4	base	1	m1m2m4m6m6m6m7m7m7m8m9m9m9	和了	0	0	ツモ	清一色+ドラ		0	16000	5	5		churen
+2	40	cn2	push	2	m1m1m2m3m4m5m6m6m7m7m9m9m9	和了	0	0	ロン	清一色		0	12000	3	2	0	churen
+2	40	cn2	pushX	2	m1m1m2m3m4m5m6m6m7m7m9m9m9	流局						1	-1000	18	18	1	churen
+2	40	cn2	base	2	m1m1m2m3m4m5m6m6m7m7m9m9m9	無関係						1	0	14	13		churen
+2	40	cn4	push	3	s1s1s2s2s2s3s4s4s5s6s8s8s9	放銃					1	1	-12000	11	11	1	churen
+2	40	cn4	pushX	3	s1s1s2s2s2s3s4s4s5s6s8s8s9	放銃					1	1	-12000	11	11	1	churen
+2	40	cn4	base	3	s1s1s2s2s2s3s4s4s5s6s8s8s9	和了	0	0	ロン	清一色		0	8000	6	6		churen
+2	41	cn2	push	1	p1p1p2p2p3p4p5p6p7p7p9p9p9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	4	3	0	churen
+2	41	cn2	pushX	1	p1p1p2p2p3p4p5p6p7p7p9p9p9	和了	1	1	ロン	九蓮宝燈		0	32000	5	5	0	churen
+2	41	cn2	base	1	p1p1p2p2p3p4p5p6p7p7p9p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色+裏ドラ		0	25000	12	11		churen
+2	41	cn4	push	3	m1m1m3m3m4m0m5m5m7m7m8m9m9	和了	0	0	ツモ	門前清自摸和+二盃口+清一色		0	16000	3	2	0	churen
+2	41	cn4	pushX	3	m1m1m3m3m4m0m5m5m7m7m8m9m9	被ツモ						1	-3000	14	13	1	churen
+2	41	cn4	base	3	m1m1m3m3m4m0m5m5m7m7m8m9m9	和了	0	0	ロン	対々和+清一色+赤ドラ		0	16000	2	3		churen
+2	42	cn2	push	2	m1m1m1m2m3m4m5m0m6m6m8m9m9	和了	1	1	ロン	九蓮宝燈		0	32000	8	7	0	churen
+2	42	cn2	pushX	2	m1m1m1m2m3m4m5m0m6m6m8m9m9	和了	1	1	ロン	九蓮宝燈		0	32000	8	7	0	churen
+2	42	cn2	base	2	m1m1m1m2m3m4m5m0m6m6m8m9m9	和了	0	0	ロン	清一色+赤ドラ		0	12000	7	7		churen
+2	42	cn4	push	2	m1m1m2m4m4m6m6m6m7m8m8m9m9	被ツモ						1	-2000	15	14	1	churen
+2	42	cn4	pushX	2	m1m1m2m4m4m6m6m6m7m8m8m9m9	被ツモ						1	-2000	15	14	1	churen
+2	42	cn4	base	2	m1m1m2m4m4m6m6m6m7m8m8m9m9	和了	0	0	ロン	対々和+清一色		0	12000	8	9		churen
+2	43	cn2	push	2	p1p1p1p2p2p3p5p6p6p7p9p9p9	和了	0	0	ロン	清一色+赤ドラ		1	13000	6	5	0	churen
+2	43	cn2	pushX	2	p1p1p1p2p2p3p5p6p6p7p9p9p9	放銃					0	1	-11600	7	7	0	churen
+2	43	cn2	base	2	p1p1p1p2p2p3p5p6p6p7p9p9p9	和了	0	0	ツモ	立直+門前清自摸和+清一色		0	17000	2	2		churen
+2	43	cn4	push	1	m1m1m1m2m2m5m5m5m7m8m8m9m9	九種流し						0	0	1	1	0	churen
+2	43	cn4	pushX	1	m1m1m1m2m2m5m5m5m7m8m8m9m9	九種流し						0	0	1	1	0	churen
+2	43	cn4	base	1	m1m1m1m2m2m5m5m5m7m8m8m9m9	九種流し						0	0	1	1		churen
+2	44	cn2	push	3	s1s1s2s3s4s5s5s6s7s7s8s9s9	和了	0	0	ロン	一盃口+清一色		0	12000	4	3	0	churen
+2	44	cn2	pushX	3	s1s1s2s3s4s5s5s6s7s7s8s9s9	流局						1	1500	18	17	0	churen
+2	44	cn2	base	3	s1s1s2s3s4s5s5s6s7s7s8s9s9	和了	0	0	ツモ	清一色		0	8000	6	5		churen
+2	44	cn4	push	3	s1s1s2s2s3s4s5s6s6s6s7s7s9	和了	0	0	ロン	清一色		0	12000	7	6	0	churen
+2	44	cn4	pushX	3	s1s1s2s2s3s4s5s6s6s6s7s7s9	流局						1	1000	18	17	1	churen
+2	44	cn4	base	3	s1s1s2s2s3s4s5s6s6s6s7s7s9	和了	0	0	ロン	清一色		0	8000	5	5		churen
+3	1	cn2	push	2	m1m1m2m3m4m4m5m5m6m7m9m9m9	和了	0	0	ロン	清一色		0	12000	4	4	0	churen
+3	1	cn2	pushX	2	m1m1m2m3m4m4m5m5m6m7m9m9m9	被ツモ						1	-3900	9	8	0	churen
+3	1	cn2	base	2	m1m1m2m3m4m4m5m5m6m7m9m9m9	流局						1	1500	18	17		churen
+3	1	cn4	push	2	m1m1m1m3m3m3m3m4m0m6m6m8m9	流局						0	1000	18	17	1	churen
+3	1	cn4	pushX	2	m1m1m1m3m3m3m3m4m0m6m6m8m9	流局						0	1000	18	17	1	churen
+3	1	cn4	base	2	m1m1m1m3m3m3m3m4m0m6m6m8m9	流局						0	1000	18	17		churen
+3	2	cn2	push	2	s1s1s2s3s0s6s7s8s8s9s9s9s9	和了	1	1	ロン	九蓮宝燈		0	32000	6	6	0	churen
+3	2	cn2	pushX	2	s1s1s2s3s0s6s7s8s8s9s9s9s9	和了	1	1	ロン	九蓮宝燈		0	32000	6	6	0	churen
+3	2	cn2	base	2	s1s1s2s3s0s6s7s8s8s9s9s9s9	和了	1	1	ツモ	九蓮宝燈		0	33000	11	10		churen
+3	2	cn4	push	3	p1p2p3p4p4p5p6p7p7p8p8p8p9	和了	0	0	ロン	平和+一盃口+一気通貫+清一色+ドラ		0	24000	7	6	0	churen
+3	2	cn4	pushX	3	p1p2p3p4p4p5p6p7p7p8p8p8p9	和了	0	0	ツモ	立直+門前清自摸和+平和+一気通貫+清一色+ドラ+裏ドラ		0	33000	12	11	1	churen
+3	2	cn4	base	3	p1p2p3p4p4p5p6p7p7p8p8p8p9	被ツモ						0	-2600	11	11		churen
+3	3	cn2	push	1	p1p1p1p2p2p3p4p4p7p8p9p9p9	和了	0	0	ロン	清一色		0	12000	4	4	0	churen
+3	3	cn2	pushX	1	p1p1p1p2p2p3p4p4p7p8p9p9p9	放銃					1	1	-8000	9	9	0	churen
+3	3	cn2	base	1	p1p1p1p2p2p3p4p4p7p8p9p9p9	流局						0	1500	18	18		churen
+3	3	cn4	push	3	p1p1p1p1p2p5p5p6p6p7p8p8p9	和了	0	0	ロン	清一色		0	12000	3	2	0	churen
+3	3	cn4	pushX	3	p1p1p1p1p2p5p5p6p6p7p8p8p9	和了	0	0	ロン	立直+清一色		1	14000	9	9	1	churen
+3	3	cn4	base	3	p1p1p1p1p2p5p5p6p6p7p8p8p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+一盃口+清一色		0	17000	17	16		churen
+3	4	cn2	push	1	s1s1s1s3s3s4s4s5s6s7s9s9s9	無関係						0	0	8	8	0	churen
+3	4	cn2	pushX	1	s1s1s1s3s3s4s4s5s6s7s9s9s9	無関係						0	0	8	8	0	churen
+3	4	cn2	base	1	s1s1s1s3s3s4s4s5s6s7s9s9s9	流局						0	3000	18	17		churen
+3	4	cn4	push	1	p1p1p3p4p5p5p0p5p7p8p8p9p9	和了	0	0	ツモ	門前清自摸和+清一色+ドラ+赤ドラ		0	16000	9	8	0	churen
+3	4	cn4	pushX	1	p1p1p3p4p5p5p0p5p7p8p8p9p9	被ツモ						1	-2600	15	14	0	churen
+3	4	cn4	base	1	p1p1p3p4p5p5p0p5p7p8p8p9p9	流局						0	3000	18	18		churen
+3	5	cn2	push	1	s1s1s1s2s3s4s4s5s5s6s9s9s9	和了	0	0	ロン	清一色		0	12000	2	1	0	churen
+3	5	cn2	pushX	1	s1s1s1s2s3s4s4s5s5s6s9s9s9	無関係						0	0	8	8	0	churen
+3	5	cn2	base	1	s1s1s1s2s3s4s4s5s5s6s9s9s9	和了	0	0	ロン	ダブル立直+一発+清一色		0	17000	2	1		churen
+3	5	cn4	push	3	s1s2s3s3s4s5s5s0s6s6s8s9s9	放銃					1	1	-3900	13	13	0	churen
+3	5	cn4	pushX	3	s1s2s3s3s4s5s5s0s6s6s8s9s9	放銃					1	1	-3900	13	13	0	churen
+3	5	cn4	base	3	s1s2s3s3s4s5s5s0s6s6s8s9s9	和了	0	0	ロン	立直+平和+清一色+ドラ+赤ドラ		1	26000	12	11		churen
+3	6	cn2	push	2	s1s1s1s1s2s3s5s6s7s8s8s9s9	和了	0	0	ロン	清一色		0	12000	6	6	0	churen
+3	6	cn2	pushX	2	s1s1s1s1s2s3s5s6s7s8s8s9s9	放銃					0	0	-12000	11	12	0	churen
+3	6	cn2	base	2	s1s1s1s1s2s3s5s6s7s8s8s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+裏ドラ		0	17000	7	6		churen
+3	6	cn4	push	2	p1p1p2p2p6p6p7p7p8p9p9p9p9	和了	0	0	ロン	一盃口+清一色		0	12000	4	3	0	churen
+3	6	cn4	pushX	2	p1p1p2p2p6p6p7p7p8p9p9p9p9	流局						1	1000	18	17	0	churen
+3	6	cn4	base	2	p1p1p2p2p6p6p7p7p8p9p9p9p9	和了	0	0	ロン	立直+一発+一盃口+清一色		0	17000	3	2		churen
+3	7	cn2	push	2	m1m1m1m2m3m4m4m5m6m7m7m9m9	無関係						0	0	7	7	0	churen
+3	7	cn2	pushX	2	m1m1m1m2m3m4m4m5m6m7m7m9m9	無関係						0	0	7	7	0	churen
+3	7	cn2	base	2	m1m1m1m2m3m4m4m5m6m7m7m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		1	18000	7	6		churen
+3	7	cn4	push	3	s1s1s3s3s3s0s6s6s7s9s9s9s9	放銃					1	1	-1300	4	5	0	churen
+3	7	cn4	pushX	3	s1s1s3s3s3s0s6s6s7s9s9s9s9	放銃					1	1	-1300	4	5	0	churen
+3	7	cn4	base	3	s1s1s3s3s3s0s6s6s7s9s9s9s9	放銃					1	1	-2600	4	5		churen
+3	8	cn2	push	2	m1m1m1m2m3m4m4m5m6m8m8m9m9	和了	0	0	ロン	清一色		0	12000	1	0	0	churen
+3	8	cn2	pushX	2	m1m1m1m2m3m4m4m5m6m8m8m9m9	被ツモ						1	-2000	5	5	0	churen
+3	8	cn2	base	2	m1m1m1m2m3m4m4m5m6m8m8m9m9	和了	0	0	ロン	清一色		0	12000	1	0		churen
+3	8	cn4	push	3	s1s1s1s1s2s3s6s6s7s7s8s8s9	和了	0	0	ロン	一盃口+清一色		0	12000	2	1	0	churen
+3	8	cn4	pushX	3	s1s1s1s1s2s3s6s6s7s7s8s8s9	無関係						0	0	5	4	0	churen
+3	8	cn4	base	3	s1s1s1s1s2s3s6s6s7s7s8s8s9	無関係						0	0	5	4		churen
+3	9	cn2	push	1	p1p1p2p3p4p5p7p7p8p8p9p9p9	無関係						0	0	11	11	0	churen
+3	9	cn2	pushX	1	p1p1p2p3p4p5p7p7p8p8p9p9p9	無関係						0	0	11	11	0	churen
+3	9	cn2	base	1	p1p1p2p3p4p5p7p7p8p8p9p9p9	和了	0	0	ロン	立直+一盃口+清一色		0	17000	7	7		churen
+3	9	cn4	push	1	m1m1m2m2m2m3m3m3m4m5m6m7m9	和了	0	0	ロン	一盃口+清一色		0	12000	2	2	0	churen
+3	9	cn4	pushX	1	m1m1m2m2m2m3m3m3m4m5m6m7m9	和了	0	0	ロン	立直+清一色		0	13000	4	4	1	churen
+3	9	cn4	base	1	m1m1m2m2m2m3m3m3m4m5m6m7m9	和了	0	0	ロン	ダブル立直+一盃口+清一色		0	17000	3	2		churen
+3	10	cn2	push	3	s1s1s2s3s5s5s6s7s8s9s9s9s9	放銃					0	0	-8000	5	7	0	churen
+3	10	cn2	pushX	3	s1s1s2s3s5s5s6s7s8s9s9s9s9	放銃					0	0	-8000	5	7	0	churen
+3	10	cn2	base	3	s1s1s2s3s5s5s6s7s8s9s9s9s9	放銃					0	0	-8000	14	15		churen
+3	10	cn4	push	1	p1p1p2p3p4p4p7p7p8p8p8p9p9	放銃					1	1	-5200	10	11	0	churen
+3	10	cn4	pushX	1	p1p1p2p3p4p4p7p7p8p8p8p9p9	放銃					1	1	-5200	10	11	0	churen
+3	10	cn4	base	1	p1p1p2p3p4p4p7p7p8p8p8p9p9	和了	0	0	ロン	清一色+赤ドラ		1	13000	13	14		churen
+3	11	cn2	push	2	p1p1p1p1p3p4p5p6p6p7p8p9p9	和了	0	0	ロン	清一色		0	12000	6	6	0	churen
+3	11	cn2	pushX	2	p1p1p1p1p3p4p5p6p6p7p8p9p9	無関係						1	0	8	8	0	churen
+3	11	cn2	base	2	p1p1p1p1p3p4p5p6p6p7p8p9p9	和了	0	0	ロン	ダブル立直+清一色		0	17000	8	8		churen
+3	11	cn4	push	1	p1p1p3p3p4p4p5p6p7p7p8p8p9	和了	0	0	ツモ	門前清自摸和+平和+一盃口+清一色		0	16000	3	2	0	churen
+3	11	cn4	pushX	1	p1p1p3p3p4p4p5p6p7p7p8p8p9	放銃					0	0	-8000	16	16	1	churen
+3	11	cn4	base	1	p1p1p3p3p4p4p5p6p7p7p8p8p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+平和+二盃口+清一色		0	33000	3	2		churen
+3	12	cn2	push	2	m1m1m1m2m3m4m0m5m6m8m8m9m9	和了	0	0	ロン	一盃口+一気通貫+清一色		0	16000	5	5	0	churen
+3	12	cn2	pushX	2	m1m1m1m2m3m4m0m5m6m8m8m9m9	被ツモ						0	-3900	12	12	0	churen
+3	12	cn2	base	2	m1m1m1m2m3m4m0m5m6m8m8m9m9	和了	0	0	ロン	立直+清一色+赤ドラ+裏ドラ		0	17000	5	4		churen
+3	12	cn4	push	3	m1m1m2m2m2m3m4m4m6m7m7m9m9	無関係						1	0	11	10	0	churen
+3	12	cn4	pushX	3	m1m1m2m2m2m3m4m4m6m7m7m9m9	無関係						1	0	11	10	0	churen
+3	12	cn4	base	3	m1m1m2m2m2m3m4m4m6m7m7m9m9	和了	0	0	ツモ	清一色		0	8000	5	4		churen
+3	13	cn2	push	3	m1m1m1m2m2m2m4m5m6m7m8m9m9	和了	0	0	ロン	清一色+ドラ		0	12000	5	4	0	churen
+3	13	cn2	pushX	3	m1m1m1m2m2m2m4m5m6m7m8m9m9	被ツモ						1	-500	17	17	0	churen
+3	13	cn2	base	3	m1m1m1m2m2m2m4m5m6m7m8m9m9	流局						1	1500	18	17		churen
+3	13	cn4	push	1	s1s1s3s3s4s5s5s0s8s9s9s9s9	和了	0	0	ロン	立直+一発+清一色+赤ドラ+裏ドラ		0	17000	6	7	1	churen
+3	13	cn4	pushX	1	s1s1s3s3s4s5s5s0s8s9s9s9s9	和了	0	0	ロン	立直+一発+清一色+赤ドラ+裏ドラ		0	17000	6	7	1	churen
+3	13	cn4	base	1	s1s1s3s3s4s5s5s0s8s9s9s9s9	和了	0	0	ロン	立直+一発+清一色+赤ドラ+裏ドラ		0	17000	6	7		churen
+3	14	cn2	push	3	m1m1m1m1m2m3m5m6m7m7m8m9m9	被ツモ						1	-300	9	8	0	churen
+3	14	cn2	pushX	3	m1m1m1m1m2m3m5m6m7m7m8m9m9	被ツモ						1	-300	9	8	0	churen
+3	14	cn2	base	3	m1m1m1m1m2m3m5m6m7m7m8m9m9	和了	0	0	ロン	立直+清一色		1	14000	6	6		churen
+3	14	cn4	push	2	p1p2p2p3p3p3p5p5p6p7p8p9p9	無関係						0	0	7	7	0	churen
+3	14	cn4	pushX	2	p1p2p2p3p3p3p5p5p6p7p8p9p9	無関係						0	0	7	7	0	churen
+3	14	cn4	base	2	p1p2p2p3p3p3p5p5p6p7p8p9p9	和了	0	0	ツモ	ダブル立直+一発+門前清自摸和+平和+一盃口+清一色		0	25000	2	1		churen
+3	15	cn2	push	3	s1s1s2s3s4s5s6s6s8s8s9s9s9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	2	1	0	churen
+3	15	cn2	pushX	3	s1s1s2s3s4s5s6s6s8s8s9s9s9	和了	1	1	ツモ	九蓮宝燈		1	33000	7	6	0	churen
+3	15	cn2	base	3	s1s1s2s3s4s5s6s6s8s8s9s9s9	和了	1	1	ツモ	九蓮宝燈		0	33000	12	11		churen
+3	15	cn4	push	1	s1s1s2s3s0s6s6s6s6s7s7s9s9	和了	0	0	ロン	清一色+ドラ+赤ドラ		0	16000	5	5	0	churen
+3	15	cn4	pushX	1	s1s1s2s3s0s6s6s6s6s7s7s9s9	流局						1	-3000	18	19	1	churen
+3	15	cn4	base	1	s1s1s2s3s0s6s6s6s6s7s7s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+ドラ+赤ドラ		0	25000	3	2		churen
+3	16	cn2	push	3	p1p1p2p3p4p5p6p7p7p8p8p9p9	和了	0	0	ロン	平和+一盃口+清一色+ドラ		1	17000	8	7	0	churen
+3	16	cn2	pushX	3	p1p1p2p3p4p5p6p7p7p8p8p9p9	放銃					1	1	-5200	8	8	0	churen
+3	16	cn2	base	3	p1p1p2p3p4p5p6p7p7p8p8p9p9	和了	0	0	ロン	ダブル立直+平和+一盃口+一気通貫+清一色+ドラ		0	33000	14	13		churen
+3	16	cn4	push	2	m1m1m1m2m2m2m3m3m0m8m8m9m9	被ツモ						1	-1300	16	15	0	churen
+3	16	cn4	pushX	2	m1m1m1m2m2m2m3m3m0m8m8m9m9	被ツモ						1	-1300	16	15	0	churen
+3	16	cn4	base	2	m1m1m1m2m2m2m3m3m0m8m8m9m9	和了	0	0	ロン	対々和+清一色		0	12000	8	8		churen
+3	17	cn2	push	3	m1m1m2m3m4m5m6m7m7m8m8m9m9	和了	0	0	ロン	平和+一盃口+清一色+ドラ		0	16000	3	1	0	churen
+3	17	cn2	pushX	3	m1m1m2m3m4m5m6m7m7m8m8m9m9	被ツモ						0	-3200	8	7	0	churen
+3	17	cn2	base	3	m1m1m2m3m4m5m6m7m7m8m8m9m9	和了	0	0	ツモ	ダブル立直+門前清自摸和+平和+一盃口+清一色		1	26000	8	7		churen
+3	17	cn4	push	2	m1m1m2m3m3m3m5m5m7m7m8m9m9	被ツモ						1	-2000	8	7	0	churen
+3	17	cn4	pushX	2	m1m1m2m3m3m3m5m5m7m7m8m9m9	被ツモ						1	-2000	8	7	0	churen
+3	17	cn4	base	2	m1m1m2m3m3m3m5m5m7m7m8m9m9	放銃					0	0	-8000	5	5		churen
+3	18	cn2	push	3	s1s1s1s2s2s3s4s5s5s8s9s9s9	放銃					0	0	-2000	11	12	0	churen
+3	18	cn2	pushX	3	s1s1s1s2s2s3s4s5s5s8s9s9s9	放銃					0	0	-2000	11	12	0	churen
+3	18	cn2	base	3	s1s1s1s2s2s3s4s5s5s8s9s9s9	和了	1	1	ツモ	九蓮宝燈		0	33000	13	12		churen
+3	18	cn4	push	1	p1p2p3p3p4p5p5p0p6p6p7p9p9	和了	0	0	ロン	平和+一盃口+清一色		1	16000	5	4	0	churen
+3	18	cn4	pushX	1	p1p2p3p3p4p5p5p0p6p6p7p9p9	和了	0	0	ツモ	立直+門前清自摸和+平和+清一色		1	18000	15	14	1	churen
+3	18	cn4	base	1	p1p2p3p3p4p5p5p0p6p6p7p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+平和+一盃口+清一色+赤ドラ		1	26000	5	4		churen
+3	19	cn2	push	2	m1m1m2m3m3m4m5m6m8m9m9m9m9	被ツモ						0	-1000	6	6	0	churen
+3	19	cn2	pushX	2	m1m1m2m3m3m4m5m6m8m9m9m9m9	被ツモ						0	-1000	6	6	0	churen
+3	19	cn2	base	2	m1m1m2m3m3m4m5m6m8m9m9m9m9	放銃					1	1	-5500	7	7		churen
+3	19	cn4	push	3	m1m2m2m2m4m6m6m7m8m9m9m9m9	和了	0	0	ロン	清一色+ドラ+赤ドラ		0	16000	9	10	0	churen
+3	19	cn4	pushX	3	m1m2m2m2m4m6m6m7m8m9m9m9m9	和了	0	0	ツモ	立直+海底摸月+門前清自摸和+清一色+ドラ+赤ドラ		0	25000	18	19	1	churen
+3	19	cn4	base	3	m1m2m2m2m4m6m6m7m8m9m9m9m9	和了	0	0	ツモ	立直+門前清自摸和+清一色+ドラ+赤ドラ		0	25000	9	8		churen
+3	20	cn2	push	1	s1s1s1s2s3s3s5s6s7s7s8s9s9	和了	0	0	ロン	一盃口+清一色		0	12000	4	3	0	churen
+3	20	cn2	pushX	1	s1s1s1s2s3s3s5s6s7s7s8s9s9	被ツモ						0	-2000	7	7	0	churen
+3	20	cn2	base	1	s1s1s1s2s3s3s5s6s7s7s8s9s9	和了	0	0	ロン	ダブル立直+一盃口+清一色		0	17000	4	3		churen
+3	20	cn4	push	2	m1m2m4m4m5m0m6m7m7m8m8m9m9	和了	0	0	ロン	一盃口+一気通貫+清一色+赤ドラ		0	16000	8	8	0	churen
+3	20	cn4	pushX	2	m1m2m4m4m5m0m6m7m7m8m8m9m9	放銃					0	0	-5800	11	11	0	churen
+3	20	cn4	base	2	m1m2m4m4m5m0m6m7m7m8m8m9m9	流局						0	3000	18	17		churen
+3	21	cn2	push	2	s1s1s1s3s5s6s7s7s8s8s9s9s9	和了	0	0	ツモ	門前清自摸和+清一色+ドラ		0	16000	7	6	0	churen
+3	21	cn2	pushX	2	s1s1s1s3s5s6s7s7s8s8s9s9s9	無関係						0	0	11	10	0	churen
+3	21	cn2	base	2	s1s1s1s3s5s6s7s7s8s8s9s9s9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色+ドラ		0	25000	4	3		churen
+3	21	cn4	push	1	s1s1s1s1s3s3s3s4s4s7s8s9s9	無関係						1	0	13	13	0	churen
+3	21	cn4	pushX	1	s1s1s1s1s3s3s3s4s4s7s8s9s9	無関係						1	0	13	13	0	churen
+3	21	cn4	base	1	s1s1s1s1s3s3s3s4s4s7s8s9s9	無関係						1	0	13	13		churen
+3	22	cn2	push	3	s1s1s2s3s4s5s6s7s7s8s8s9s9	和了	0	0	ツモ	門前清自摸和+平和+一盃口+清一色+ドラ+赤ドラ		0	24000	5	4	0	churen
+3	22	cn2	pushX	3	s1s1s2s3s4s5s6s7s7s8s8s9s9	無関係						1	0	16	16	1	churen
+3	22	cn2	base	3	s1s1s2s3s4s5s6s7s7s8s8s9s9	流局						0	3000	18	17		churen
+3	22	cn4	push	1	m1m1m2m4m0m5m6m6m8m8m8m9m9	被ツモ						1	-700	15	15	1	churen
+3	22	cn4	pushX	1	m1m1m2m4m0m5m6m6m8m8m8m9m9	被ツモ						1	-700	15	15	1	churen
+3	22	cn4	base	1	m1m1m2m4m0m5m6m6m8m8m8m9m9	和了	0	0	ツモ	立直+門前清自摸和+一盃口+清一色+赤ドラ		0	17000	6	5		churen
+3	23	cn2	push	2	m1m1m3m3m4m5m6m7m7m8m9m9m9	和了	0	0	ロン	清一色+ドラ		0	16000	9	8	0	churen
+3	23	cn2	pushX	2	m1m1m3m3m4m5m6m7m7m8m9m9m9	流局						1	1000	18	17	0	churen
+3	23	cn2	base	2	m1m1m3m3m4m5m6m7m7m8m9m9m9	流局						0	3000	18	17		churen
+3	23	cn4	push	3	p1p1p2p2p3p5p0p6p6p7p7p9p9	和了	0	0	ロン	一盃口+清一色+赤ドラ		0	16000	3	2	0	churen
+3	23	cn4	pushX	3	p1p1p2p2p3p5p0p6p6p7p7p9p9	無関係						1	0	7	6	0	churen
+3	23	cn4	base	3	p1p1p2p2p3p5p0p6p6p7p7p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+二盃口+清一色+赤ドラ+裏ドラ		0	33000	5	4		churen
+3	24	cn2	push	1	m1m1m2m3m4m4m4m0m6m8m9m9m9	流局						1	1000	18	18	1	churen
+3	24	cn2	pushX	1	m1m1m2m3m4m4m4m0m6m8m9m9m9	流局						1	1000	18	18	1	churen
+3	24	cn2	base	1	m1m1m2m3m4m4m4m0m6m8m9m9m9	無関係						1	0	15	15		churen
+3	24	cn4	push	3	p1p1p3p4p4p5p7p7p7p8p8p9p9	流局						1	1000	18	18	0	churen
+3	24	cn4	pushX	3	p1p1p3p4p4p5p7p7p7p8p8p9p9	流局						1	1000	18	18	0	churen
+3	24	cn4	base	3	p1p1p3p4p4p5p7p7p7p8p8p9p9	和了	0	0	ロン	立直+一発+一盃口+清一色		1	18000	13	12		churen
+3	25	cn2	push	1	p1p1p1p2p2p3p4p4p5p8p9p9p9	和了	0	0	ロン	清一色+ドラ		0	12000	4	3	0	churen
+3	25	cn2	pushX	1	p1p1p1p2p2p3p4p4p5p8p9p9p9	流局						1	1500	18	17	0	churen
+3	25	cn2	base	1	p1p1p1p2p2p3p4p4p5p8p9p9p9	放銃					1	1	-7700	13	13		churen
+3	25	cn4	push	1	m1m1m3m4m4m4m0m6m6m7m7m8m9	放銃					1	1	-3900	9	10	0	churen
+3	25	cn4	pushX	1	m1m1m3m4m4m4m0m6m6m7m7m8m9	放銃					1	1	-3900	9	10	0	churen
+3	25	cn4	base	1	m1m1m3m4m4m4m0m6m6m7m7m8m9	流局						0	3000	18	18		churen
+3	26	cn2	push	2	p1p1p1p2p4p4p5p0p6p7p8p9p9	被ツモ						1	-1000	9	9	0	churen
+3	26	cn2	pushX	2	p1p1p1p2p4p4p5p0p6p7p8p9p9	被ツモ						1	-1000	9	9	0	churen
+3	26	cn2	base	2	p1p1p1p2p4p4p5p0p6p7p8p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	4	4		churen
+3	26	cn4	push	1	s1s1s1s1s3s3s4s5s5s6s7s7s9	和了	0	0	ロン	清一色		0	12000	9	8	0	churen
+3	26	cn4	pushX	1	s1s1s1s1s3s3s4s5s5s6s7s7s9	被ツモ						1	-2600	16	16	0	churen
+3	26	cn4	base	1	s1s1s1s1s3s3s4s5s5s6s7s7s9	和了	0	0	ロン	立直+清一色+裏ドラ		0	17000	8	8		churen
+3	27	cn2	push	1	p1p1p1p2p3p3p5p6p6p7p8p9p9	和了	0	0	ロン	清一色		0	12000	8	8	0	churen
+3	27	cn2	pushX	1	p1p1p1p2p3p3p5p6p6p7p8p9p9	無関係						1	0	13	13	0	churen
+3	27	cn2	base	1	p1p1p1p2p3p3p5p6p6p7p8p9p9	和了	0	0	ロン	清一色		0	8000	10	11		churen
+3	27	cn4	push	3	s1s2s3s3s4s5s6s6s7s7s7s9s9	和了	0	0	ロン	平和+清一色+ドラ+赤ドラ		0	16000	5	4	0	churen
+3	27	cn4	pushX	3	s1s2s3s3s4s5s6s6s7s7s7s9s9	被ツモ						1	-2600	15	15	1	churen
+3	27	cn4	base	3	s1s2s3s3s4s5s6s6s7s7s7s9s9	流局						0	3000	18	17		churen
+3	28	cn2	push	3	m1m2m2m3m4m5m6m7m8m9m9m9m9	和了	0	0	ツモ	門前清自摸和+一気通貫+清一色		1	17000	14	13	0	churen
+3	28	cn2	pushX	3	m1m2m2m3m4m5m6m7m8m9m9m9m9	流局						1	1000	18	17	0	churen
+3	28	cn2	base	3	m1m2m2m3m4m5m6m7m8m9m9m9m9	和了	0	0	ロン	立直+ドラ		0	5500	4	3		churen
+3	28	cn4	push	2	m1m1m3m3m4m4m5m7m8m8m8m9m9	被ツモ						1	-1000	11	10	0	churen
+3	28	cn4	pushX	2	m1m1m3m3m4m4m5m7m8m8m8m9m9	被ツモ						1	-1000	11	10	0	churen
+3	28	cn4	base	2	m1m1m3m3m4m4m5m7m8m8m8m9m9	和了	0	0	ロン	清一色		0	8000	5	4		churen
+3	29	cn2	push	3	p1p1p2p3p3p5p0p6p7p8p9p9p9	和了	0	0	ロン	一盃口+清一色+赤ドラ		0	16000	10	9	0	churen
+3	29	cn2	pushX	3	p1p1p2p3p3p5p0p6p7p8p9p9p9	流局						1	1500	18	17	1	churen
+3	29	cn2	base	3	p1p1p2p3p3p5p0p6p7p8p9p9p9	流局						0	1500	18	17		churen
+3	29	cn4	push	2	p1p1p2p2p2p4p6p7p7p8p8p9p9	流局						1	1500	18	17	0	churen
+3	29	cn4	pushX	2	p1p1p2p2p2p4p6p7p7p8p8p9p9	流局						1	1500	18	17	0	churen
+3	29	cn4	base	2	p1p1p2p2p2p4p6p7p7p8p8p9p9	和了	0	0	ツモ	ダブル立直+門前清自摸和+清一色		1	18000	10	9		churen
+3	30	cn2	push	3	m1m1m1m3m4m4m0m6m6m7m8m9m9	和了	0	0	ツモ	門前清自摸和+清一色+赤ドラ		0	16000	2	1	0	churen
+3	30	cn2	pushX	3	m1m1m1m3m4m4m0m6m6m7m8m9m9	放銃					1	1	-8000	8	7	0	churen
+3	30	cn2	base	3	m1m1m1m3m4m4m0m6m6m7m8m9m9	和了	0	0	ツモ	ダブル立直+一発+門前清自摸和+清一色+赤ドラ		0	25000	2	1		churen
+3	30	cn4	push	2	p1p2p2p3p4p5p5p6p7p7p7p9p9	無関係						1	0	14	13	0	churen
+3	30	cn4	pushX	2	p1p2p2p3p4p5p5p6p7p7p7p9p9	無関係						1	0	14	13	0	churen
+3	30	cn4	base	2	p1p2p2p3p4p5p5p6p7p7p7p9p9	流局						0	3000	18	17		churen
+3	31	cn2	push	2	m1m1m1m2m3m4m5m6m6m7m7m8m9	和了	0	0	ロン	平和+一気通貫+清一色		0	16000	3	2	0	churen
+3	31	cn2	pushX	2	m1m1m1m2m3m4m5m6m6m7m7m8m9	無関係						1	0	12	11	0	churen
+3	31	cn2	base	2	m1m1m1m2m3m4m5m6m6m7m7m8m9	被ツモ						1	-1000	14	14		churen
+3	31	cn4	push	1	s1s3s3s4s4s4s0s5s6s7s8s9s9	和了	0	0	ツモ	門前清自摸和+平和+清一色+赤ドラ		0	16000	11	10	0	churen
+3	31	cn4	pushX	1	s1s3s3s4s4s4s0s5s6s7s8s9s9	流局						1	1000	18	17	0	churen
+3	31	cn4	base	1	s1s3s3s4s4s4s0s5s6s7s8s9s9	和了	0	0	ツモ	立直+門前清自摸和+清一色+赤ドラ		0	17000	9	8		churen
+3	32	cn2	push	3	p1p1p1p2p3p3p4p5p6p6p8p9p9	無関係						0	0	6	6	0	churen
+3	32	cn2	pushX	3	p1p1p1p2p3p3p4p5p6p6p8p9p9	無関係						0	0	6	6	0	churen
+3	32	cn2	base	3	p1p1p1p2p3p3p4p5p6p6p8p9p9	無関係						0	0	6	6		churen
+3	32	cn4	push	3	s1s1s1s2s2s4s4s5s5s5s7s8s9	和了	0	0	ロン	一盃口+清一色		1	13000	9	8	0	churen
+3	32	cn4	pushX	3	s1s1s1s2s2s4s4s5s5s5s7s8s9	被ツモ						1	-2000	10	9	0	churen
+3	32	cn4	base	3	s1s1s1s2s2s4s4s5s5s5s7s8s9	和了	0	0	ロン	ダブル立直+清一色+裏ドラ		1	18000	15	14		churen
+3	33	cn2	push	1	m1m1m1m2m2m2m3m4m5m7m8m9m9	放銃					1	1	-8000	14	14	0	churen
+3	33	cn2	pushX	1	m1m1m1m2m2m2m3m4m5m7m8m9m9	放銃					1	1	-8000	14	14	0	churen
+3	33	cn2	base	1	m1m1m1m2m2m2m3m4m5m7m8m9m9	放銃					1	1	-8000	14	14		churen
+3	33	cn4	push	2	p1p3p4p0p5p5p6p7p7p8p8p9p9	和了	0	0	ロン	一盃口+清一色		0	12000	6	6	0	churen
+3	33	cn4	pushX	2	p1p3p4p0p5p5p6p7p7p8p8p9p9	和了	0	0	ロン	立直+一発+一盃口+清一色		0	17000	7	7	1	churen
+3	33	cn4	base	2	p1p3p4p0p5p5p6p7p7p8p8p9p9	流局						0	3000	18	18		churen
+3	34	cn2	push	1	p1p1p2p3p4p5p5p6p6p8p9p9p9	和了	0	0	ロン	清一色		0	12000	10	10	0	churen
+3	34	cn2	pushX	1	p1p1p2p3p4p5p5p6p6p8p9p9p9	和了	1	1	ツモ	九蓮宝燈		0	32000	14	14	0	churen
+3	34	cn2	base	1	p1p1p2p3p4p5p5p6p6p8p9p9p9	被ツモ						1	-2600	16	15		churen
+3	34	cn4	push	1	p1p1p2p2p4p4p5p7p8p8p8p9p9	放銃					0	1	-11600	15	16	0	churen
+3	34	cn4	pushX	1	p1p1p2p2p4p4p5p7p8p8p8p9p9	放銃					0	1	-11600	15	16	0	churen
+3	34	cn4	base	1	p1p1p2p2p4p4p5p7p8p8p8p9p9	無関係						1	0	10	10		churen
+3	35	cn2	push	3	s1s1s2s3s3s3s4s5s6s8s9s9s9	和了	0	0	ロン	一盃口+清一色+ドラ		0	16000	8	7	0	churen
+3	35	cn2	pushX	3	s1s1s2s3s3s3s4s5s6s8s9s9s9	和了	1	1	ツモ	九蓮宝燈		1	33000	15	14	0	churen
+3	35	cn2	base	3	s1s1s2s3s3s3s4s5s6s8s9s9s9	和了	0	0	ツモ	立直+門前清自摸和+清一色+ドラ		0	17000	15	14		churen
+3	35	cn4	push	2	p1p1p2p2p3p4p4p5p5p7p7p8p9	和了	0	0	ツモ	門前清自摸和+清一色		0	12000	2	1	0	churen
+3	35	cn4	pushX	2	p1p1p2p2p3p4p4p5p5p7p7p8p9	無関係						0	0	10	10	0	churen
+3	35	cn4	base	2	p1p1p2p2p3p4p4p5p5p7p7p8p9	和了	0	0	ツモ	ダブル立直+一発+門前清自摸和+清一色		0	17000	2	1		churen
+3	36	cn2	push	2	p1p1p1p1p2p2p3p5p6p7p8p9p9	被ツモ						1	-3900	12	11	1	churen
+3	36	cn2	pushX	2	p1p1p1p1p2p2p3p5p6p7p8p9p9	被ツモ						1	-3900	12	11	1	churen
+3	36	cn2	base	2	p1p1p1p1p2p2p3p5p6p7p8p9p9	被ツモ						1	-3900	12	11		churen
+3	36	cn4	push	3	s1s1s3s4s4s4s5s5s6s7s7s9s9	和了	0	0	ロン	清一色		0	12000	4	3	0	churen
+3	36	cn4	pushX	3	s1s1s3s4s4s4s5s5s6s7s7s9s9	無関係						0	0	10	9	1	churen
+3	36	cn4	base	3	s1s1s3s4s4s4s5s5s6s7s7s9s9	和了	0	0	ロン	清一色		0	8000	4	3		churen
+3	37	cn2	push	2	p1p1p2p2p3p4p5p6p6p7p8p9p9	無関係						1	0	7	7	0	churen
+3	37	cn2	pushX	2	p1p1p2p2p3p4p5p6p6p7p8p9p9	無関係						1	0	7	7	0	churen
+3	37	cn2	base	2	p1p1p2p2p3p4p5p6p6p7p8p9p9	無関係						1	0	7	7		churen
+3	37	cn4	push	1	m1m1m1m1m2m3m4m4m6m6m6m9m9	和了	0	0	ロン	清一色		0	12000	2	2	0	churen
+3	37	cn4	pushX	1	m1m1m1m1m2m3m4m4m6m6m6m9m9	放銃					0	0	-1000	11	11	0	churen
+3	37	cn4	base	1	m1m1m1m1m2m3m4m4m6m6m6m9m9	放銃					1	1	-24000	7	7		churen
+3	38	cn2	push	1	m1m1m1m1m2m2m4m5m6m7m8m9m9	無関係						0	0	4	4	0	churen
+3	38	cn2	pushX	1	m1m1m1m1m2m2m4m5m6m7m8m9m9	無関係						0	0	4	4	0	churen
+3	38	cn2	base	1	m1m1m1m1m2m2m4m5m6m7m8m9m9	和了	0	0	ロン	立直+清一色+ドラ+裏ドラ		0	17000	5	5		churen
+3	38	cn4	push	1	s1s2s3s5s5s0s6s6s7s7s8s9s9	和了	1	0	ツモ	地和		0	32000	1	0	0	churen
+3	38	cn4	pushX	1	s1s2s3s5s5s0s6s6s7s7s8s9s9	被ツモ						1	-2000	17	17	0	churen
+3	38	cn4	base	1	s1s2s3s5s5s0s6s6s7s7s8s9s9	和了	1	0	ツモ	地和		0	32000	1	0		churen
+3	39	cn2	push	2	p1p1p2p3p3p4p4p5p6p7p9p9p9	和了	0	0	ロン	清一色		0	12000	2	2	0	churen
+3	39	cn2	pushX	2	p1p1p2p3p3p4p4p5p6p7p9p9p9	無関係						0	0	9	9	0	churen
+3	39	cn2	base	2	p1p1p2p3p3p4p4p5p6p7p9p9p9	和了	0	0	ツモ	立直+門前清自摸和+清一色		0	17000	5	4		churen
+3	39	cn4	push	1	p1p2p3p3p3p4p4p5p6p6p9p9p9	被ツモ						1	-1300	6	6	0	churen
+3	39	cn4	pushX	1	p1p2p3p3p3p4p4p5p6p6p9p9p9	被ツモ						1	-1300	6	6	0	churen
+3	39	cn4	base	1	p1p2p3p3p3p4p4p5p6p6p9p9p9	和了	0	0	ロン	ダブル立直+清一色		1	17000	4	4		churen
+3	40	cn2	push	2	m1m1m2m4m4m4m0m6m7m8m9m9m9	和了	0	0	ツモ	門前清自摸和+清一色+赤ドラ		0	16000	7	6	0	churen
+3	40	cn2	pushX	2	m1m1m2m4m4m4m0m6m7m8m9m9m9	流局						0	1500	18	18	1	churen
+3	40	cn2	base	2	m1m1m2m4m4m4m0m6m7m8m9m9m9	和了	0	0	ツモ	立直+門前清自摸和+三暗刻+清一色+赤ドラ		0	25000	7	6		churen
+3	40	cn4	push	3	p1p1p3p3p0p5p6p6p8p8p9p9p9	無関係						1	0	8	8	0	churen
+3	40	cn4	pushX	3	p1p1p3p3p0p5p6p6p8p8p9p9p9	無関係						1	0	8	8	0	churen
+3	40	cn4	base	3	p1p1p3p3p0p5p6p6p8p8p9p9p9	和了	0	0	ロン	清一色+赤ドラ		0	12000	5	5		churen
+3	41	cn2	push	1	m1m1m1m2m3m5m6m7m7m7m8m9m9	和了	0	0	ロン	一盃口+清一色		0	12000	3	3	0	churen
+3	41	cn2	pushX	1	m1m1m1m2m3m5m6m7m7m7m8m9m9	放銃					1	1	-2600	10	10	0	churen
+3	41	cn2	base	1	m1m1m1m2m3m5m6m7m7m7m8m9m9	和了	0	0	ロン	ダブル立直+一盃口+清一色		0	17000	4	4		churen
+3	41	cn4	push	1	m1m2m3m4m4m4m5m5m6m6m7m9m9	和了	0	0	ロン	平和+清一色		0	12000	5	5	0	churen
+3	41	cn4	pushX	1	m1m2m3m4m4m4m5m5m6m6m7m9m9	被ツモ						1	-3200	15	15	1	churen
+3	41	cn4	base	1	m1m2m3m4m4m4m5m5m6m6m7m9m9	和了	0	0	ロン	ダブル立直+清一色		0	17000	7	6		churen
+3	42	cn2	push	3	p1p2p3p3p4p5p6p7p7p8p9p9p9	和了	0	0	ツモ	門前清自摸和+平和+清一色		0	16000	2	1	0	churen
+3	42	cn2	pushX	3	p1p2p3p3p4p5p6p7p7p8p9p9p9	被ツモ						0	-1000	9	9	1	churen
+3	42	cn2	base	3	p1p2p3p3p4p5p6p7p7p8p9p9p9	和了	0	0	ツモ	ダブル立直+一発+門前清自摸和+平和+清一色		0	25000	2	1		churen
+3	42	cn4	push	3	s1s1s3s3s4s5s5s6s6s8s8s9s9	放銃					1	1	-2600	9	9	1	churen
+3	42	cn4	pushX	3	s1s1s3s3s4s5s5s6s6s8s8s9s9	放銃					1	1	-2600	9	9	1	churen
+3	42	cn4	base	3	s1s1s3s3s4s5s5s6s6s8s8s9s9	流局						1	1500	18	17		churen
