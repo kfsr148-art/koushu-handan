@@ -1,0 +1,79 @@
+name: 方言ごとに声の欠けを数える
+# 枠 502（2026-12-04）：書いた文の道で方言に変わった部品の声（(予)になる声）の欠けを、標準＋八方言に分けて同時に数える。
+#   一つの方言を一つの走りで tools/w500-count.js（本体の advCompose をそのまま回す）を WORK_S 秒。
+#   数えるだけ。声は作らない・消さない・main へ押さない。結果は走りの成果物（miss-<方言>.json と合わせた all.json・summary.md）。
+on:
+  workflow_dispatch:
+    inputs:
+      work_s:
+        description: '一つの方言を回す秒'
+        required: false
+        default: '1100'
+permissions:
+  contents: read
+concurrency:
+  group: koushu-w502-count
+  cancel-in-progress: false
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        dial: [std, miyazaki, hakata, osaka, kyoto, aomori, okinawa, bushi, yoji]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/
+            /koushu-handan.html
+            /voice-used.txt
+            /*.m4a
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: 数える
+        env:
+          DIAL: ${{ matrix.dial }}
+          REPO: ${{ github.workspace }}
+        run: |
+          mkdir -p out
+          timeout 1500 node tools/w500-count.js "${{ github.event.inputs.work_s }}" "out/miss-${{ matrix.dial }}.json" | tee "out/log-${{ matrix.dial }}.md"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: miss-${{ matrix.dial }}
+          path: out
+          retention-days: 5
+  collect:
+    needs: count
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: miss-*
+          path: got
+          merge-multiple: true
+      - name: 合わせる
+        run: |
+          node -e '
+          const fs=require("fs");const all={};const rows=[];
+          for(const f of fs.readdirSync("got").filter(f=>/^miss-.*[.]json$/.test(f)).sort()){
+            const m=JSON.parse(fs.readFileSync("got/"+f,"utf8"));let ch=0;for(const k in m)ch+=m[k].length;
+            const log=fs.existsSync("got/"+f.replace("miss-","log-").replace(".json",".md"))?fs.readFileSync("got/"+f.replace("miss-","log-").replace(".json",".md"),"utf8"):"";
+            const curve=(log.split("## 頭打ちの見え方")[1]||"").split("##")[0].trim().split("\n").slice(-3).join(" ");
+            rows.push("| "+f.slice(5,-5)+" | "+Object.keys(m).length+" | "+(ch*0.559/1024).toFixed(1)+" | "+curve+" |");Object.assign(all,m);}
+          let ch=0;for(const k in all)ch+=all[k].length;
+          const out=["# 枠502 方言ごとの声の欠け","","| 方言 | 欠け 本 | MB | 終わりの三分（分・組・欠け） |","|---|---|---|---|"].concat(rows).concat(["","- 合わせた欠け **"+Object.keys(all).length+"** 本・字 "+ch+"・見込み "+(ch*0.559/1024).toFixed(1)+"MB"]);
+          fs.mkdirSync("res",{recursive:true});fs.writeFileSync("res/all.json",JSON.stringify(all));fs.writeFileSync("res/summary.md",out.join("\n"));console.log(out.join("\n"));
+          '
+          cat res/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w502-result
+          path: res
+          retention-days: 7

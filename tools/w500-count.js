@@ -28,7 +28,8 @@ const TARGET=['advy-39e9af3f','advy-5a0109ef','advy-2bcee71a'];
 const rec=new Map(); let curCtx=null;
 g.__rec=function(nm,text,base,p){ if(!rec.has(nm)) rec.set(nm,{text,base,n:0,ctx:curCtx}); rec.get(nm).n++; };
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-const TONES=X.ADV_TONE_KEYS, DIALS=['','miyazaki','hakata','osaka','kyoto','aomori','okinawa','bushi','yoji'], MODES=['n','d','t'];
+const DIALS0=['','miyazaki','hakata','osaka','kyoto','aomori','okinawa','bushi','yoji'];   // 枠 502：DIAL を渡すとその方言だけ（std は標準）
+const TONES=X.ADV_TONE_KEYS, DIALS=(process.env.DIAL===undefined)?DIALS0:[process.env.DIAL==='std'?'':process.env.DIAL], MODES=['n','d','t'];
 const VK=['butler','strategist','blunt','lady','french','ichihime','sensei'];
 const WORDS=new Set(); const WW=X.ADV_W477_WORDS; for(const d in WW)for(const t in WW[d])for(const s in WW[d][t])WW[d][t][s].forEach(a=>a.forEach(id=>WORDS.add(id)));
 const WL=[...new Set((fs.readFileSync(R+'koushu-handan.html','utf8').match(/advw-w[0-9]+/g)||[]).map(x=>x.slice(5)))];
