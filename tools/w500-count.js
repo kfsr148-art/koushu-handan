@@ -3,9 +3,10 @@
    使い方（リポジトリ直下で）: node w500-count.js <秒> [欠けの名と字を書くjson]  */
 const fs=require('fs'),vm=require('vm');const R=require('path').resolve(process.env.REPO||process.cwd()).split(String.fromCharCode(92)).join('/')+'/';
 const L=fs.readFileSync(R+'koushu-handan.html','utf8').split('\n');
-let body=L.slice(1780,13151).map(l=>l.replace('const nm = it.changed ? advDialVoice(it.text) : p.base;','const nm = it.changed ? advDialVoice(it.text) : p.base; if(it.changed && globalThis.__rec) globalThis.__rec(nm, it.text, p.base, p);'));
+const ST=L.findIndex(l=>l.startsWith("document.addEventListener('DOMContentLoaded', function () {")), EN=L.findIndex((l,i)=>i>ST&&l.startsWith("</script>")), AF=L.findIndex(l=>l.startsWith("  function adviceFor("));   // 枠 501：行の番号を決め打ちしない（v1567 で 1780・13151・4441 と同じ）
+let body=L.slice(ST,EN).map(l=>l.replace('const nm = it.changed ? advDialVoice(it.text) : p.base;','const nm = it.changed ? advDialVoice(it.text) : p.base; if(it.changed && globalThis.__rec) globalThis.__rec(nm, it.text, p.base, p);'));
 // insert export after advWVariants end (html line 4442 -> index 4441-1780)
-const idx=4442-1781; if(!/^  }$/.test(body[idx]))throw 'bad '+body[idx];
+const idx=AF-1-ST; if(!/^  }$/.test(body[idx]))throw 'bad '+body[idx];
 body.splice(1,0,'  globalThis.__X=()=>({advCompose,advWSegs,advWText,advWVariants,advTalk,advParts,advHeadCands,advWordParts,advDialVoice,ADV_W477, ADV_W477_WORDS, advWLines, advBigLine,ADV_TONE_KEYS, ADV_OMO, toneCodeName, setTone:function(t,d,m){currentTone=t;currentDialect=d;currentTaunt=m;}, setFlags:function(b,p,dr){lastBorderline=b;lastPhoenix=p;lastDragon=dr;} });');
 function P(){const f=function(){return p;};const p=new Proxy(f,{get(t,k){if(k===Symbol.toPrimitive)return()=>'';if(k==='length')return 0;if(k==='then')return undefined;return p;},set(){return true},apply(){return p},construct(){return p},has(){return true}});return p;}
 const st0=P();const st=new Proxy(st0,{get(t,k){if(k==='addEventListener')return (ev,cb)=>{if(ev==='DOMContentLoaded'){try{cb()}catch(e){console.error('CBERR',String(e.stack).slice(0,400))}}};return st0[k];}});
