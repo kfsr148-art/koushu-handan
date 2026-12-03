@@ -430,6 +430,20 @@ head('① 構文');
 
 /* ブラウザを使わない部分（作り値と字面）。通常の回でも --static の回でも同じ物を回す。 */
 function staticParts() {
+  /* ---- ⑤の四十 v294（枠 495）：声づくりが何回の走りに分かれる時、頭の終了予定に「・全部はH時MM分」（kumo の「全部の終わり HH:MM」・panel-core.js の kumoAllSec） ---- */
+  head('⑤の四十 雲待ちの頭の終了予定に全部の終わり（声づくりが何回かに分かれる時だけ）');
+  {
+    try {
+      const PCk = require(path.join(path.dirname(SRC), 'panel-core.js'));
+      const at = (h, m) => { const d = new Date(2026, 11, 3, h, m, 0, 0); return Math.floor(d.getTime() / 1000); };
+      const now = at(19, 50), k1 = '雲：声づくり・見込み 20:20・声 1200/6888本・全部の終わり 20:45', k0 = '雲：声づくり・見込み 20:20・声 1200/6888本';
+      const a1 = PCk.kumoAllSec(k1, now), a0 = PCk.kumoAllSec(k0, now), e1 = PCk.kumoEtaSec(k1, now);
+      const fsrc = cutFn(html, 'endPredText');
+      const wired = fsrc.indexOf('core().kumoAllSec(lastKumo, nowSec)') >= 0 && fsrc.indexOf("'・全部は'") >= 0 && fsrc.indexOf('ka > kumoEtaSec()') >= 0;
+      if (a1 === at(20, 45) && a0 === 0 && e1 === at(20, 20) && PCk.kumoAllSec(k1, at(20, 50)) === 0 && wired) { ok('kumoAllSec：「全部の終わり 20:45」を刻に・無ければ 0・過ぎたら 0／見込み（kumoEtaSec）は 20:20 のまま／endPredText は全部の終わりが雲の見込みより後の時だけ「・全部はH時MM分」を足す'); }
+      else { ng('全部の終わりが違う：' + JSON.stringify({ a1, a0, e1, wired })); }
+    } catch (e) { ng('⑤の四十が回らない：' + e.message); }
+  }
   /* ---- ⑤の十二 まとめて写すの頭の現況（v196・枠G）：状態の言葉＋終わる見込みの刻（件名の頭の一語でなく） ---- */
   head('⑤の十二 まとめて写すの頭の現況は状態の言葉と見込みの刻（作り値・字面）');
   {

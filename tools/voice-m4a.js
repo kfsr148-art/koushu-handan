@@ -45,6 +45,18 @@ function exists(n) {   // 直下か reports/voice-m4a-out* に、もう m4a が�
   if (!_doneDirs) { try { _doneDirs = fs.readdirSync(path.join(ROOT, 'reports')).filter(d => /^voice-m4a-out/.test(d)).map(d => path.join(ROOT, 'reports', d)); } catch (e) { _doneDirs = []; } }
   return _doneDirs.some(d => fs.existsSync(path.join(d, f)));
 }
+/* 枠 495（2026-12-03）：進み具合を commit の状態（statuses・文脈 voice-m4a/s<分担>）に一行で置く。見張り（~/.claude/kumo-wait.ps1 の Get-VoiceEta）が読み、残り本数×一本の秒で見込みを出し直す。
+   ＊置くのは「名簿を数えた時」「作り始めた時」「60秒おき」「終わり」。state は常に success（印を赤や黄にしない）。置けなくても声づくりは止めない。
+   ＊description：r=走りの番号 ok=作った本数 f=失敗 mine=この分担の残り（始めの数） el=作り始めからの秒 t0=作り始め（epoch・0＝まだ） max=区切りの秒 e=終わったら1 */
+const PROG = { r: process.env.GITHUB_RUN_ID || '', ok: 0, f: 0, mine: 0, t0: 0, e: 0 }; let _progAt = 0;
+async function progress(force) {
+  const tok = process.env.GH_TOKEN, repo = process.env.GITHUB_REPOSITORY, sha = process.env.GITHUB_SHA;
+  if (!tok || !repo || !sha || !PROG.r) { return; }
+  const now = Date.now(); if (!force && now - _progAt < 60000) { return; } _progAt = now;
+  const el = PROG.t0 ? Math.round(now / 1000 - PROG.t0) : 0;
+  const description = 'r=' + PROG.r + ' ok=' + PROG.ok + ' f=' + PROG.f + ' mine=' + PROG.mine + ' el=' + el + ' t0=' + PROG.t0 + ' max=' + MAX_SEC + ' e=' + PROG.e;
+  try { await fetch('https://api.github.com/repos/' + repo + '/statuses/' + sha, { method: 'POST', headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'User-Agent': 'koushu-voice' }, body: JSON.stringify({ state: 'success', context: 'voice-m4a/s' + SHARD, description }), signal: AbortSignal.timeout(10000) }); } catch (e) { /* 置けなくても続ける */ }
+}
 function lines(f) { return fs.readFileSync(path.join(ROOT, f), 'utf8').split(/\r?\n/).filter(l => l && l[0] !== '#').map(l => l.split('\t')); }
 async function waitUp() { for (let i = 0; i < 90; i++) { try { const r = await fetch(BASE + '/version'); if (r.ok) return await r.text(); } catch (e) { /* まだ */ } await new Promise(r => setTimeout(r, 2000)); } throw new Error('エンジンが立たない'); }
 async function synth(text) {
@@ -65,6 +77,7 @@ async function synth(text) {
   todo = todo.filter(x => x[0]).sort((a, b) => a[0] < b[0] ? -1 : 1);
   const mine = todo.filter((x, i) => i % SHARDS === SHARD && !exists(x[0]));
   console.log(KIND + ' 名簿 ' + todo.length + '本／この分担 ' + SHARD + '/' + SHARDS + ' のこり ' + mine.length + '本');
+  PROG.mine = mine.length; if (!mine.length) { PROG.e = 1; } await progress(true);
   if (!mine.length) { console.log('この分担は全部できている'); return; }
   const synthMode = KIND !== 'convert';
   if (synthMode) {
@@ -73,6 +86,7 @@ async function synth(text) {
     console.log('エンジンの版: ' + await waitUp()); try { const ud = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'voice-user-dict.json'), 'utf8')); for (const w of ud) { const r = await fetch(BASE + '/user_dict_word?surface=' + encodeURIComponent(w.surface) + '&pronunciation=' + encodeURIComponent(w.pronunciation) + '&accent_type=' + (w.accent_type || 0), { method: 'POST' }); console.log('ユーザー辞書：' + w.surface + '→' + w.pronunciation + '（' + r.status + '）'); } } catch (e) { console.log('ユーザー辞書を入れられなかった：' + e.message); }   // 2026-11-19：読み違いの言葉をユーザー辞書で直す（voice-user-dict.json）
   }
   const t0 = Date.now(); let ok = 0, bytes = 0, fail = 0;
+  PROG.t0 = Math.round(t0 / 1000); await progress(true);
   for (const [name, text] of mine) {
     if ((Date.now() - t0) / 1000 > MAX_SEC) { console.log('時間の区切り（' + MAX_SEC + '秒）で切る'); break; }
     try {
@@ -82,7 +96,9 @@ async function synth(text) {
       bytes += toM4a(pcm, path.join(OUT, stem(name) + '.m4a')); ok++;
     } catch (e) { fail++; console.log('失敗 ' + name + ' ' + String(e.message).slice(0, 80)); }
     if (ok % 100 === 0 && ok) { console.log(ok + '本済み（' + Math.round((Date.now() - t0) / 1000) + '秒）'); }
+    PROG.ok = ok; PROG.f = fail; await progress(false);
   }
+  PROG.ok = ok; PROG.f = fail; PROG.e = 1; await progress(true);
   console.log('\n作った声 ' + ok + '本・' + (bytes / 1048576).toFixed(1) + 'MB（AAC ' + BITRATE + '）／失敗 ' + fail + '／のこり ' + (mine.length - ok - fail) + '本');
   if (synthMode) { try { sh('docker rm -f vv || true'); } catch (e) { /* */ } }
 })().catch(e => { console.log('失敗: ' + e.message); process.exit(1); });
