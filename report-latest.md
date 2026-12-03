@@ -1,15 +1,15 @@
-﻿# 再起動-2（r1203-0328・後の測り）
+﻿# 再起動-2（r1204-0340・後の測り）
 
-**終わり** — 2026-12-03 03:28（VAIO）。毎週土曜の起こしで再起動し、起き上がった。
+**終わり** — 2026-12-04 03:40（VAIO）。毎週土曜の起こしで再起動し、起き上がった。
 
 | | 前 | 後 | 差 |
 |---|---|---|---|
-| 空き物理メモリ | 4504MB | **3816MB** | -688MB |
-| claude | 692MB | **4MB** | -688MB |
+| 空き物理メモリ | 4318MB | **3943MB** | -375MB |
+| claude | 732MB | **95MB** | -637MB |
 
-起き上がった刻 … 12/03/2026 03:02:22
-claude が起きた刻 … 2026-12-03 03:27:06（1本）
-前の測りの刻 … 2026-12-03 03:00:08
+起き上がった刻 … 12/04/2026 03:02:27
+claude が起きた刻 … 2026-12-04 03:27:51（1本）
+前の測りの刻 … 2026-12-04 03:00:09
 
 ---
 
@@ -18,30 +18,30 @@ claude が起きた刻 … 2026-12-03 03:27:06（1本）
 ## 控えの一覧（reports/・新しい順に20件）
 
 ＊report-latest.md は毎回上書きするので、**印ごとの控えを `reports/` に残してある**。
-　ここに出るのは新しい20件。全部で **1433件**ある。
+　ここに出るのは新しい20件。全部で **1459件**ある。
 　raw で読める（下の名を押すとその控えへ飛ぶ）。
 
 | 控え | 書いた刻 | 題 |
 |---|---|---|
-| [`r1203-0328-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1203-0328-2.md) | 12-03 03:28 | 再起動-2（r1203-0328・後の測り） |
-| [`y1203-w477-fix476.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w477-fix476.md) | 12-03 02:49 | 枠 四百七十七・段二：四百七十六の「用例の無い形・意味が動いた文」をウェブで当てた |
-| [`y1130-w437-sensei-notes.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1130-w437-sensei-notes.md) | 12-02 18:34 | 先生の判定の一言：編集役の控え（枠 四百三十七・全部読み・2026-12-02） |
-| [`y1130-w437-ichihime-notes.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1130-w437-ichihime-notes.md) | 12-02 18:30 | 一姫の判定の一言：編集役の控え（枠 四百三十七・2026-11-30／控えの書き直し 2026-12-02） |
-| [`y1130-w437-french-notes.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1130-w437-french-notes.md) | 12-02 18:29 | マダムの判定の一言：編集役の控え（枠 四百三十七・2026-11-30／控えは 2026-12-02 に書き直し） |
-| [`y1202-w466.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w466.md) | 12-02 16:31 | 枠 四百六十六：使用量のリセットの後に止まった窓を起こす件（棚 #44） |
-| [`y1202-w465-467.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w465-467.md) | 12-02 16:25 | 枠 四百六十七：四百六十五（白枠の作り直し）を止めて戻した・四百六十三の札が出なかった訳 |
-| [`r1202-1536-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1202-1536-2.md) | 12-02 15:36 | 再起動-2（r1202-1536・後の測り） |
-| [`r1202-1527-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1202-1527-2.md) | 12-02 15:27 | 再起動-2（r1202-1527・後の測り） |
-| [`y1202-w464.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w464.md) | 12-02 11:45 | 枠 四百六十四：毎朝の控えの預け（ClaudeHomeBackup）が 11-27 から押せていない件 |
-| [`y1202-w463.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w463.md) | 12-02 11:35 | 枠 四百六十三：棚43 方言の段（標準の文672を方言8つへ・検査0件まで） |
-| [`y1202-w461.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w461.md) | 12-02 11:35 | 枠 四百六十一：棚36 方言8つの言葉の蓄え（四つの引き出し・元URL付き） |
-| [`y1202-w463-yoji.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w463-yoji.md) | 12-02 11:20 | 枠 四百六十三：標準の助言の文を ⑨幼児 の行に崩した |
-| [`y1202-w463-bushi.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w463-bushi.md) | 12-02 11:16 | 枠 四百六十三：標準の助言の文を ⑧武士 の行に直した |
-| [`y1202-w463-aomori.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w463-aomori.md) | 12-02 11:05 | 枠 四百六十三：標準の助言の文を ⑥青森（津軽） の行に訛らせた |
-| [`y1202-w461-okinawa.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w461-okinawa.md) | 12-02 11:04 | 枠 四百六十一：方言の行 ⑦沖縄 の言葉の蓄え（四つの引き出し・元URL付き） |
-| [`y1202-w461-yoji.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w461-yoji.md) | 12-02 11:03 | 枠 四百六十一：方言の行 ⑨幼児 の言葉の蓄え（四つの引き出し・元URL付き） |
-| [`y1202-w463-okinawa.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w463-okinawa.md) | 12-02 11:03 | 枠 四百六十三：標準の助言の文を ⑦沖縄 に訛らせた（672文） |
-| [`y1202-w461-bushi.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w461-bushi.md) | 12-02 10:55 | 枠 四百六十一：方言の行 ⑧武士 の言葉の蓄え（四つの引き出し・元URL付き） |
-| [`y1202-w463-osaka.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1202-w463-osaka.md) | 12-02 10:54 | 枠 四百六十三：標準の助言の文を ④大阪 の行に訛らせた |
+| [`r1204-0340-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1204-0340-2.md) | 12-04 03:40 | 再起動-2（r1204-0340・後の測り） |
+| [`r1204-0329-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1204-0329-2.md) | 12-04 03:29 | 再起動-2（r1204-0329・後の測り） |
+| [`y1203-w494-voice-add.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w494-voice-add.md) | 12-03 20:27 | 枠 四百九十四：棚46・56 の声を 492 の次の走りに載せる（2026-12-03） |
+| [`y1203-w493-voice-reach.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w493-voice-reach.md) | 12-03 20:19 | 枠 四百九十三（棚 38）：公開している声のうち、本体が呼ばない物の数（2026-12-03・数えるだけ） |
+| [`y1203-w492-voice-plan.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w492-voice-plan.md) | 12-03 19:46 | 枠 四百九十二：書いた助言の文（ADV_W477）の声の計画（2026-12-03） |
+| [`y1203-w483-yakuman-text.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w483-yakuman-text.md) | 12-03 18:22 | 枠 四百八十三 残りの役満（字一色・小四喜・大四喜・九蓮宝燈・緑一色・清老頭）の文の書き直し（測りに合わせる） |
+| [`y1203-w483-yakuman.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w483-yakuman.md) | 12-03 17:58 | 枠 四百八十三 棚26 残りの役満 相手あり測り（雲 run 47067388048・枝 cloud-out の reports/cloud-yakuman-rest-aite-run-20261203-083336.md・落ちた 0） |
+| [`y1203-w483-text.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w483-text.md) | 12-03 17:49 | 枠 四百八十三 役牌の対子1・2組・悪い配牌・小三元・大三元の文の書き直し（測りに合わせる） |
+| [`y1203-w483-sangen.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w483-sangen.md) | 12-03 17:31 | 枠 四百八十三 棚25 小三元・大三元 相手あり測り（雲・枝 cloud-out の reports/cloud-sangen2-aite-20261203-080823.tsv） |
+| [`y1203-w481-warui.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w481-warui.md) | 12-03 17:06 | 枠 四百八十一 棚35 ⑤悪い配牌（孤立した么九牌5・7枚）相手あり測り（雲 run 47059704284・枝 cloud-out の reports/cloud-warui-aite-20261203-074044.tsv） |
+| [`y1203-w481-text.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w481-text.md) | 12-03 16:50 | 枠 四百八十一 棚35 チャンタ・一盃口・平和（攻め）の文の書き直し（測りに合わせる） |
+| [`y1203-w481-yakuhai.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w481-yakuhai.md) | 12-03 16:38 | 枠 四百八十一 棚35 ④役牌の対子1・2組 相手あり測り（雲 run 47056122912・枝 cloud-out の reports/cloud-yakuhai-aite-20261203-071434.tsv） |
+| [`y1203-w481-text-gap.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w481-text-gap.md) | 12-03 16:26 | 枠 四百八十一 棚35 下書きの文と測りの食い違い（文を書く段の前の控え） |
+| [`y1203-w481-pinfu.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w481-pinfu.md) | 12-03 16:12 | 枠 四百八十一 棚35 ③平和 相手あり測り（雲・枝 cloud-out の reports/cloud-pinfu-aite-20261203-064819.tsv） |
+| [`y1203-w477-step4-plan.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w477-step4-plan.md) | 12-03 16:01 | 枠 四百七十七 段四 本体へ入れる設計（読むだけの下調べ・本体は未変更） |
+| [`y1203-w481-ipeko.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w481-ipeko.md) | 12-03 15:42 | 枠 四百八十一 棚35 ②一盃口・二盃口 相手あり測り（雲 run・枝 cloud-out の reports/cloud-ipeko-aite-20261203-061806.tsv） |
+| [`y1203-w481-chantai.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w481-chantai.md) | 12-03 15:16 | 枠 四百八十一 棚35 ①チャンタ・純チャン 相手あり測り（雲 run 47045282018・枝 cloud-out の reports/cloud-chantai-aite-20261203-055023.tsv） |
+| [`y1203-w477-dia-yoji.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w477-dia-yoji.md) | 12-03 14:52 | 枠 四百七十七 段1：⑨幼児 の672文を新しい標準の上に作り直した |
+| [`y1203-w477-dia-bushi.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w477-dia-bushi.md) | 12-03 14:48 | 枠 四百七十七 段1：方言の行 ⑧武士 を、新しい標準の上に作り直した |
+| [`y1203-w477-dia-kyoto.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w477-dia-kyoto.md) | 12-03 10:19 | 枠 四百七十七 段1：方言 ⑤京都 の672文を、新しい標準の上に作り直した |
 
 <!-- 控えの一覧 ここまで -->
