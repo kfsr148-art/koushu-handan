@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1564">
+<html lang="ja" data-ver="1565">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1456,7 +1456,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1564</div>
+  <div id="verTag">v1565</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -3876,7 +3876,8 @@ function advDecodeWav(ab) {
      字が変わらない部品・牌の名・数字は方言なしの声のまま。方言の声が無い時（読み込めない時）は fb（方言なしの声）へ落とす。 */
   /* 部品 → { t:その人格の字, base:元の声の名, term:文の終わりで終わるか } の並び（牌・数字・場面の語りを含む）。advTalk へ渡す（v1495） */
   function advParts(tok, tone){
-    if(tok && typeof tok === 'object' && tok.lit !== undefined) return [tok.w ? { t: tok.lit, base: ADV_W477_VOICE ? advDialVoice(tok.lit) : '', term: false, lit: true, w: true, nc: true } : { t: tok.lit, base: advDialVoice(tok.lit), term: false, lit: true }];   // v1503：面白みの一言（書いた字のまま）。枠 四百七十七：書いた文（w）は声の旗が降りている間は声なし
+    if(tok && typeof tok === 'object' && tok.lit !== undefined && tok.w && tok.segs && tok.segs.length) return tok.segs.map(function(s){ return { t: s.t, base: s.v, term: false, lit: true, w: true, nc: true }; });   // 枠 四百九十二：書いた文の声は切れ端と入れ物の声を並べる（ADV_W477_VOICE の間だけ segs がある）
+    if(tok && typeof tok === 'object' && tok.lit !== undefined) return [tok.w ?{ t: tok.lit, base: ADV_W477_VOICE ? advDialVoice(tok.lit) : '', term: false, lit: true, w: true, nc: true } : { t: tok.lit, base: advDialVoice(tok.lit), term: false, lit: true }];   // v1503：面白みの一言（書いた字のまま）。枠 四百七十七：書いた文（w）は声の旗が降りている間は声なし
     const names = advTokNames(tok, tone), tm = function(t, b){ return { t: t, base: b, term: /[。！？]$/.test(t) }; };
     if(typeof tok === 'string') return [Object.assign(tm(advTokText(tok, tone), names[0]), { id: tok })];   // v1509：部品id（文の種類 ADV_KIND を引く）
     if(tok.sc){
@@ -3927,7 +3928,7 @@ function advDecodeWav(ab) {
     const mkLines = function(ls, om, word, nc, hd, noEnd){
       const big = ctx.big ? advBigLine(tone, dial, ctx.attack) : '';   // v1509：大物手の一言（攻め）／惜しむ一言（守り）。判定の一言の前に、同じ行の書いた字で置く（詰めの段でも落ちない）。字が空なら出ない
       const base = [big ? [{ lit: big }, { lit: hd }] : [{ lit: hd }]].concat(ls);   // v1506：頭は判定の一言（結論はこの一言で一度だけ言う）
-      const toks = base.map(function(l){ return l.map(function(t){ return (t && typeof t === 'object' && t.ws) ? { lit: advWText(t, tone, dial, ctx), w: true } : t; }); });   // 枠 四百七十七：書いた文の場面は、人格・方言の字に替える
+      const toks = base.map(function(l){ return l.map(function(t){ return (t && typeof t === 'object' && t.ws) ? { lit: advWText(t, tone, dial, ctx), w: true, segs: ADV_W477_VOICE ? advWSegs(t, tone, dial, ctx) : null } : t; }); });   // 枠 四百七十七：書いた文の場面は、人格・方言の字に替える
       if(om && om.kind === 'inline'){ const cp = advCutPos(toks); if(cp) toks[cp[0]].splice(cp[1] + 1, 0, { lit: om.text }); }
       else if(om && om.kind === 'front'){ toks.splice(1, 0, [{ lit: om.text }]); }
       else if(om && om.kind === 'end'){ toks.push([{ lit: om.text }]); }
@@ -4289,6 +4290,28 @@ function advDecodeWav(ab) {
     const row = advWRow(tone, dial, tok.ws); if(!row) return '';
     const f = tok.f || {}, v = function(k){ return (f[k] === undefined || f[k] === null) ? '' : String(f[k]); };
     return (row[advWV(ctx, tok.ws)] || row[0] || '').replace(/\{n\}/g, v('n')).replace(/\{m\}/g, v('m')).replace(/\{turn\}/g, v('turn')).replace(/\{cut\}/g, v('cut')).replace(/\{yomi\}/g, v('yomi')).replace(/\{lab\}/g, v('lab')).replace(/\{lab2\}/g, v('lab2')).replace(/\{keep\}/g, v('keep'));
+  }
+  /* 枠 四百九十二：書いた文の声。文を {入れ物} で切り、切れ端は字の印の声（advy-<8桁>・台本 voice-plan/w492-add.json）、入れ物は今ある声
+     （数＝advn-<数>・牌と字牌＝advt-<符号>・「と」＝advd-and・色＝color-<色>・ほかの字＝advy-<8桁>）で読む。字は advWText と一字も違わない。 */
+  function advWSlotVoice(k, val){
+    if(/^(n|m|turn)$/.test(k) && /^[0-9]+$/.test(val)) return [{ t: val, v: 'advn-' + val }];
+    if(k === 'yomi'){ const su = ({ '萬': 'man', '筒': 'pin', '索': 'sou' })[val.charAt(0)]; return [{ t: val, v: su ? 'color-' + su : advDialVoice(val) }]; }
+    const code = function(nm){ const cs = ['E', 'S', 'W', 'N', 'P', 'F', 'C']; ['m', 'p', 's'].forEach(function(s){ for(let i = 1; i <= 9; i++) cs.push(s + i); }); for(let i = 0; i < cs.length; i++){ if(toneCodeName(cs[i]) === nm) return cs[i]; } return ''; };
+    const out = [];
+    val.split('と').forEach(function(nm, i){ if(i) out.push({ t: 'と', v: 'advd-and' }); if(!nm) return; const c = code(nm); out.push({ t: nm, v: c ? 'advt-' + c : advDialVoice(nm) }); });
+    return out;
+  }
+  function advWSegs(tok, tone, dial, ctx){
+    const row = advWRow(tone, dial, tok.ws); if(!row) return [];
+    const f = tok.f || {}, out = [];
+    (row[advWV(ctx, tok.ws)] || row[0] || '').split(/(\{(?:n|m|turn|cut|yomi|lab|lab2|keep)\})/).forEach(function(p){
+      if(!p) return;
+      const k = /^\{([a-z0-9]+)\}$/.exec(p);
+      if(!k){ out.push({ t: p, v: /[^\s、。！？「」『』（）…・ー,.!?]/.test(p) ? advDialVoice(p) : '' }); return; }   // 句読点だけの切れ端は声なし
+      const val = (f[k[1]] === undefined || f[k[1]] === null) ? '' : String(f[k[1]]);
+      if(val) advWSlotVoice(k[1], val).forEach(function(x){ out.push(x); });
+    });
+    return out;
   }
   /* 書いた文の中にある麻雀の言葉の番号（ADV_W477_WORDS）。言葉の行で同じ語を重ねないため */
   function advWWords(ls, tone, dial, ctx){
