@@ -3783,7 +3783,7 @@
   "persona": "軍師",
   "personaKey": "strategist",
   "variant": 1,
-  "text": "浮いた牌が少なく、手に無駄が無い。勝って兜の緒を締めよ、と言う。",
+  "text": "浮いた牌が少なく、手に無駄が無い。勝って兜の緒を締めよ、と申す。",
   "changed": true,
   "round": 0,
   "wordsUsed": [
@@ -3800,7 +3800,8 @@
   "wordsUsedDia": [
    "勝って兜の緒を締めよ"
   ],
-  "dressed": false
+  "dressed": false,
+  "dupFix": "w477 方言どうし同じ字の解消"
  },
  {
   "side": "攻め",
@@ -4772,7 +4773,7 @@
   "persona": "軍師",
   "personaKey": "strategist",
   "variant": 2,
-  "text": "対子は、同じ牌を2回続けて切れる。安全牌の盾が足りぬ陣では、対子が代わりを務める。",
+  "text": "対子は、同じ牌を2回続けて切れる。安全牌の盾が足りぬ陣では、対子が代わりを務めるでござる。",
   "changed": true,
   "round": 1,
   "before": "対子は、同じ牌を2回続けて切れる。安全牌の足りぬ陣では、これが代わりの盾だ。",
@@ -4787,7 +4788,8 @@
   "dialect": "bushi",
   "std": "対子は、同じ牌を2回続けて切れる。安全牌の盾が足りぬ陣では、対子が代わりを務めるぞ。",
   "wordsUsedDia": [],
-  "dressed": false
+  "dressed": false,
+  "dupFix": "w477 方言どうし同じ字の解消"
  },
  {
   "side": "守り",
@@ -10342,7 +10344,7 @@
   "persona": "お嬢様",
   "personaKey": "lady",
   "variant": 1,
-  "text": "カンチャンの飛び石のように形が悪くて、お行儀よくまとまりません。",
+  "text": "カンチャンの飛び石のように形が悪くて、お行儀よくまとまりませぬ。",
   "changed": false,
   "round": 0,
   "wordsUsed": [
@@ -10354,7 +10356,8 @@
   "dialect": "bushi",
   "std": "カンチャンの飛び石のように形が悪くて、お行儀よくまとまりませんわ。",
   "wordsUsedDia": [],
-  "dressed": false
+  "dressed": false,
+  "dupFix": "w477 方言どうし同じ字の解消"
  },
  {
   "side": "守り",
