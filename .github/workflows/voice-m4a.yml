@@ -33,6 +33,7 @@ jobs:
           sparse-checkout: |
             /tools/
             /voice-plan/
+            /voice-archived.txt
             /adpcm.js
             /reports/voice-m4a-out/
             /adv*.wav.wav

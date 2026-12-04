@@ -75,6 +75,9 @@ async function synth(text) {
     todo = fs.readdirSync(ROOT).filter(f => /^(adv|color-).*\.wav\.wav$/.test(f) && (!/^advy-/.test(f) || plan.has(f))).sort().map(f => [f, null]);
   } else { throw new Error('KIND?'); }
   todo = todo.filter(x => x[0]).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  /* 枠 507：voice-archived.txt（枝 voice-archive へ移した呼ばれない声）の名は作り直さない */
+  const arcP = path.join(ROOT, 'voice-archived.txt'); const arc = new Set(fs.existsSync(arcP) ? fs.readFileSync(arcP, 'utf8').split(/\r?\n/).map(s => s.trim().replace(/[.]m4a$/, '')).filter(Boolean) : []);
+  todo = todo.filter(x => !arc.has(stem(x[0])));
   const mine = todo.filter((x, i) => i % SHARDS === SHARD && !exists(x[0]));
   console.log(KIND + ' 名簿 ' + todo.length + '本／この分担 ' + SHARD + '/' + SHARDS + ' のこり ' + mine.length + '本');
   PROG.mine = mine.length; if (!mine.length) { PROG.e = 1; } await progress(true);

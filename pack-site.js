@@ -26,6 +26,8 @@ function makeManifest(dialJson, advTxt) {
   const d = JSON.parse(fs.readFileSync(dialJson || path.join(ROOT, 'voice-advice-dial.json'), 'utf8'));
   Object.keys(d).forEach(k => names.add(k.replace(/[.]wav[.]wav$/, '') + '.m4a'));   // v1506：声の名は .m4a
   fs.readFileSync(advTxt || path.join(ROOT, 'voice-advice.txt'), 'utf8').split(/\r?\n/).forEach(l => { if (!l || l[0] === '#') { return; } const n = l.split('\t')[0].replace(/[.]wav[.]wav$/, '') + '.m4a'; if (isManaged(n)) { names.add(n); } });
+  /* 枠 507（2026-12-04・棚 38）：本体が一度も呼ばない声は枝 voice-archive へ移して直下から外した。その名（voice-archived.txt・一行一名・.m4a 付き）は台帳に入れない（戻す時はこの表から名を消し、枝から直下へ戻す） */
+  const arcP = path.join(ROOT, 'voice-archived.txt'); if (fs.existsSync(arcP)) { fs.readFileSync(arcP, 'utf8').split(/\r?\n/).map(s => s.trim()).filter(Boolean).forEach(n => names.delete(n)); }
   fs.writeFileSync(path.join(ROOT, 'voice-used.txt'), [...names].sort().join('\n') + '\n');
   return names.size;
 }
