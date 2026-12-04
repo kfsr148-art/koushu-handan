@@ -9,6 +9,10 @@ on:
         description: '一本の子を回す秒'
         required: false
         default: '1150'
+      seed_base:
+        description: '種の始まり（二本目以降は別の数にする）'
+        required: false
+        default: '5070'
 permissions:
   contents: read
 concurrency:
@@ -38,7 +42,7 @@ jobs:
         run: |
           mkdir -p out
           for k in 0 1 2 3; do
-            seed=$((5070 + ${{ matrix.shard }} * 10 + k))
+            seed=$((${{ github.event.inputs.seed_base }} + ${{ matrix.shard }} * 10 + k))
             timeout 1500 node --max-old-space-size=3072 tools/w507-reach.js --worker $seed out/w${{ matrix.shard }}-$k.json &
           done
           wait
