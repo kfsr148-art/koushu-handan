@@ -1,15 +1,15 @@
-﻿# 再起動-2（r1204-0340・後の測り）
+﻿# 再起動-2（r1204-1632・後の測り）
 
-**終わり** — 2026-12-04 03:40（VAIO）。毎週土曜の起こしで再起動し、起き上がった。
+**終わり** — 2026-12-04 16:32（VAIO）。毎週土曜の起こしで再起動し、起き上がった。
 
 | | 前 | 後 | 差 |
 |---|---|---|---|
-| 空き物理メモリ | 4318MB | **3943MB** | -375MB |
-| claude | 732MB | **95MB** | -637MB |
+| 空き物理メモリ | 3855MB | **3799MB** | -56MB |
+| claude | 588MB | **245MB** | -343MB |
 
-起き上がった刻 … 12/04/2026 03:02:27
-claude が起きた刻 … 2026-12-04 03:27:51（1本）
-前の測りの刻 … 2026-12-04 03:00:09
+起き上がった刻 … 12/04/2026 16:02:15
+claude が起きた刻 … 2026-12-04 16:26:52（1本）
+前の測りの刻 … 2026-12-04 16:00:08
 
 ---
 
@@ -18,11 +18,14 @@ claude が起きた刻 … 2026-12-04 03:27:51（1本）
 ## 控えの一覧（reports/・新しい順に20件）
 
 ＊report-latest.md は毎回上書きするので、**印ごとの控えを `reports/` に残してある**。
-　ここに出るのは新しい20件。全部で **1459件**ある。
+　ここに出るのは新しい20件。全部で **1462件**ある。
 　raw で読める（下の名を押すとその控えへ飛ぶ）。
 
 | 控え | 書いた刻 | 題 |
 |---|---|---|
+| [`r1204-1632-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1204-1632-2.md) | 12-04 16:32 | 再起動-2（r1204-1632・後の測り） |
+| [`r1204-1627-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1204-1627-2.md) | 12-04 16:27 | 再起動-2（r1204-1627・後の測り） |
+| [`w507-voice-archive.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w507-voice-archive.md) | 12-04 14:16 | 枠 507（棚 38）：呼ばれない声を枝 voice-archive へ移した（2026-12-04 14:16） |
 | [`r1204-0340-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1204-0340-2.md) | 12-04 03:40 | 再起動-2（r1204-0340・後の測り） |
 | [`r1204-0329-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1204-0329-2.md) | 12-04 03:29 | 再起動-2（r1204-0329・後の測り） |
 | [`y1203-w494-voice-add.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w494-voice-add.md) | 12-03 20:27 | 枠 四百九十四：棚46・56 の声を 492 の次の走りに載せる（2026-12-03） |
@@ -40,8 +43,5 @@ claude が起きた刻 … 2026-12-04 03:27:51（1本）
 | [`y1203-w477-step4-plan.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w477-step4-plan.md) | 12-03 16:01 | 枠 四百七十七 段四 本体へ入れる設計（読むだけの下調べ・本体は未変更） |
 | [`y1203-w481-ipeko.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w481-ipeko.md) | 12-03 15:42 | 枠 四百八十一 棚35 ②一盃口・二盃口 相手あり測り（雲 run・枝 cloud-out の reports/cloud-ipeko-aite-20261203-061806.tsv） |
 | [`y1203-w481-chantai.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w481-chantai.md) | 12-03 15:16 | 枠 四百八十一 棚35 ①チャンタ・純チャン 相手あり測り（雲 run 47045282018・枝 cloud-out の reports/cloud-chantai-aite-20261203-055023.tsv） |
-| [`y1203-w477-dia-yoji.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w477-dia-yoji.md) | 12-03 14:52 | 枠 四百七十七 段1：⑨幼児 の672文を新しい標準の上に作り直した |
-| [`y1203-w477-dia-bushi.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w477-dia-bushi.md) | 12-03 14:48 | 枠 四百七十七 段1：方言の行 ⑧武士 を、新しい標準の上に作り直した |
-| [`y1203-w477-dia-kyoto.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w477-dia-kyoto.md) | 12-03 10:19 | 枠 四百七十七 段1：方言 ⑤京都 の672文を、新しい標準の上に作り直した |
 
 <!-- 控えの一覧 ここまで -->
