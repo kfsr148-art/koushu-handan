@@ -1,0 +1,87 @@
+name: 呼ばれない声を数える（枠507）
+# 枠 507（2026-12-04・棚 38）：公開の声のうち、本体が一度も呼ばない物を、手を配って全部の人格×方言×語り口（デレ・ツン含む）で回して数える。
+#   tools/w507-reach.js（w493-voice-reach.js の写し）を八つの分担×四本の子で同時に回し、まとめの段で合わせる。
+#   数えるだけ。声は作らない・消さない・main へ押さない。結果は走りの成果物 w507-result（w507-uncalled.json・w507-summary.md）。
+on:
+  workflow_dispatch:
+    inputs:
+      work_s:
+        description: '一本の子を回す秒'
+        required: false
+        default: '1150'
+permissions:
+  contents: read
+concurrency:
+  group: koushu-w507-reach
+  cancel-in-progress: false
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/
+            /koushu-handan.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: 回す
+        env:
+          WORK_S: ${{ github.event.inputs.work_s }}
+        run: |
+          mkdir -p out
+          for k in 0 1 2 3; do
+            seed=$((5070 + ${{ matrix.shard }} * 10 + k))
+            timeout 1500 node --max-old-space-size=3072 tools/w507-reach.js --worker $seed out/w${{ matrix.shard }}-$k.json &
+          done
+          wait
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w507-part-${{ matrix.shard }}
+          path: out
+          retention-days: 5
+  collect:
+    needs: count
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/
+            /koushu-handan.html
+            /pack-site.js
+            /voice-used.txt
+            /voice-advice-dial.json
+            /voice-plan/
+            /*.m4a
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: w507-part-*
+          path: got
+          merge-multiple: true
+      - name: 合わせる
+        env:
+          OUT_DIR: res
+        run: |
+          node --max-old-space-size=4096 tools/w507-reach.js --report got
+          cat res/w507-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w507-result
+          path: res
+          retention-days: 7
