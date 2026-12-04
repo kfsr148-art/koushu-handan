@@ -5,7 +5,7 @@
 const fs=require('fs'),vm=require('vm');const R=require('path').resolve(__dirname,'..').split(String.fromCharCode(92)).join('/')+'/';
 const L=fs.readFileSync(process.env.KH||(R+'koushu-handan.html'),'utf8').split('\n');
 const ST=L.findIndex(l=>l.startsWith("document.addEventListener('DOMContentLoaded', function () {")), EN=L.findIndex((l,i)=>i>ST&&l.startsWith("</script>")), AF=L.findIndex(l=>l.startsWith("  function adviceFor("));   // 枠 501：行の番号を決め打ちしない（v1567 で 1780・13151・4441 と同じ）
-let body=L.slice(ST,EN).map(l=>l.replace('const nm = it.changed ? advDialVoice(it.text) : p.base;','const nm = it.changed ? advDialVoice(it.text) : p.base; if(it.changed && globalThis.__rec) globalThis.__rec(nm, it.text, p.base, p);'));
+let body=L.slice(ST,EN).map(l=>l.replace("function advDialVoice(text) { return 'advy-' + advHash(text); }","function advDialVoice(text) { const __n = 'advy-' + advHash(text); if (globalThis.__recDV) globalThis.__recDV(__n, text); return __n; }")).map(l=>l.replace('const nm = it.changed ? advDialVoice(it.text) : p.base;','const nm = it.changed ? advDialVoice(it.text) : p.base; if(it.changed && globalThis.__rec) globalThis.__rec(nm, it.text, p.base, p);'));
 // insert export after advWVariants end (html line 4442 -> index 4441-1780)
 const idx=AF-1-ST; if(!/^  }$/.test(body[idx]))throw 'bad '+body[idx];
 body.splice(1,0,'  globalThis.__X=()=>({advCompose,advWSegs,advWText,advWVariants,advTalk,advParts,advHeadCands,advWordParts,advDialVoice,DIALECT_WORDS,TONE_WORDS,ADV_W477, ADV_W477_WORDS, advWLines, advBigLine,ADV_TONE_KEYS, ADV_OMO, toneCodeName, setTone:function(t,d,m){currentTone=t;currentDialect=d;currentTaunt=m;}, setFlags:function(b,p,dr){lastBorderline=b;lastPhoenix=p;lastDragon=dr;} });');

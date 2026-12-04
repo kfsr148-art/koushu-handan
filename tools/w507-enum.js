@@ -6,6 +6,7 @@ const dial = process.argv[2] === 'std' ? '' : process.argv[2]; const TONES = X.A
 const KEYS = new Set(); for (const t in (X.ADV_W477[dial] || X.ADV_W477[''] || {})) for (const k in X.ADV_W477[dial][t]) KEYS.add(k);
 const OMOS = []; for (const k in X.ADV_OMO) for (const s in X.ADV_OMO[k]) OMOS.push(s);
 const names = new Set(); let runs = 0, errs = 0; const t0 = Date.now();
+const texts = {}; X.__g.__recDV = (n, t) => { if (!(n in texts)) texts[n] = t; };   // 声の名→字（作り直しの台本に使う）
 for (const tone of TONES) for (const tm of ['', 'dere', 'tsun']) for (let fl = 0; fl < 4; fl++) for (const at of [true, false]) {
   X.setTone(tone, dial, tm); X.setFlags(fl === 1, fl === 2, fl === 3); const m = tm === 'dere' ? 'd' : tm === 'tsun' ? 't' : 'n';
   const uniq = [...new Set(X.advHeadCands(at, tone, dial, m))];
@@ -17,5 +18,5 @@ for (const tone of TONES) for (const tm of ['', 'dere', 'tsun']) for (let fl = 0
     runs++;
   }
 }
-fs.writeFileSync(process.argv[3], JSON.stringify({ dial: process.argv[2], runs, errs, keys: KEYS.size, names: [...names] }));
+fs.writeFileSync(process.argv[3], JSON.stringify({ dial: process.argv[2], runs, errs, keys: KEYS.size, names: [...names], texts: Object.fromEntries([...names].filter(n => n in texts).map(n => [n, texts[n]])) }));
 console.log(process.argv[2], 'runs', runs, 'errs', errs, 'keys', KEYS.size, 'names', names.size, 'sec', Math.round((Date.now() - t0) / 1000));
