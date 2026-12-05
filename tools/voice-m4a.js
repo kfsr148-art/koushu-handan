@@ -40,7 +40,7 @@ function fix(s) {
 const stem = n => n.replace(/\.wav\.wav$/, '');
 let _doneDirs = null;
 /* 枠 509：voice-plan/redo.txt（名<TAB>読み）に在る声は、直下に在っても読みを直して作り直す。作った時は今の読みと前の読み（「のこ」を「残」へ戻した字）の audio_query のカナを OUT/kana-s<分担>.tsv に残す（札の頭の例・ノコ／ザン／ダンの数え） */
-const REDO = new Map(); try { fs.readFileSync(path.join(ROOT, 'voice-plan', 'redo.txt'), 'utf8').split(String.fromCharCode(10)).forEach(l => { l = l.trim(); if (!l || l[0] === '#') return; const x = l.split(String.fromCharCode(9)); if (x.length >= 2) REDO.set(x[0], x[x.length - 1]); }); } catch (e) { /* 無ければ何もしない */ }
+const REDO = new Map(); const REDO_OLD = new Map();   /* 枠 511：三つ欄（名<TAB>前の読み<TAB>今の読み）なら、前の読みのカナはその欄から取る */ try { fs.readFileSync(path.join(ROOT, 'voice-plan', 'redo.txt'), 'utf8').split(String.fromCharCode(10)).forEach(l => { l = l.trim(); if (!l || l[0] === '#') return; const x = l.split(String.fromCharCode(9)); if (x.length >= 2) { REDO.set(x[0], x[x.length - 1]); if (x.length >= 3) REDO_OLD.set(x[0], x[1]); } }); } catch (e) { /* 無ければ何もしない */ }
 let _lastKana = '';
 async function kanaOf(text) { const q = await (await fetch(BASE + '/audio_query?speaker=' + SPEAKER + '&text=' + encodeURIComponent(text), { method: 'POST' })).json(); return q.kana || ''; }
 function exists(n) {   // 直下か reports/voice-m4a-out* に、もう m4a が在るか
@@ -101,7 +101,7 @@ async function synth(text) {
     if ((Date.now() - t0) / 1000 > MAX_SEC) { console.log('時間の区切り（' + MAX_SEC + '秒）で切る'); break; }
     try {
       let pcm;
-      if (synthMode) { if (!text) { continue; } pcm = fix(ADPCM.decode(await synth(text)).s); if (REDO.has(name)) { let old = ''; try { old = await kanaOf(text.replace(/のこ/g, '残')); } catch (e) { old = '?'; } fs.appendFileSync(path.join(OUT, 'kana-s' + SHARD + '.tsv'), [name, old, _lastKana].join(String.fromCharCode(9)) + String.fromCharCode(10)); } }
+      if (synthMode) { if (!text) { continue; } pcm = fix(ADPCM.decode(await synth(text)).s); if (REDO.has(name)) { let old = ''; try { old = await kanaOf(REDO_OLD.has(name) ? REDO_OLD.get(name) : text.replace(/のこ/g, '残')); } catch (e) { old = '?'; } fs.appendFileSync(path.join(OUT, 'kana-s' + SHARD + '.tsv'), [name, old, _lastKana].join(String.fromCharCode(9)) + String.fromCharCode(10)); } }
       else { pcm = ADPCM.decode(fs.readFileSync(path.join(ROOT, name))).s; }
       bytes += toM4a(pcm, path.join(OUT, stem(name) + '.m4a')); ok++;
     } catch (e) { fail++; console.log('失敗 ' + name + ' ' + String(e.message).slice(0, 80)); }
