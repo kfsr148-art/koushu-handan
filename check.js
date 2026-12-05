@@ -321,6 +321,8 @@ section('④', '音声ファイルの突き合わせ', () => {
     /* v1497：方言の声は、人物ごとの語尾に組み直したので、声（約6,300本）が未作成の間は「無い」を落とさず数だけ知らせる（字が先・声は部品の元の声へ落ちる）。声ができたら advNames へ戻す（台帳：人物の声）。 */
     const dialNames = [];
     try { require('./voice-advice-dial.js').entries().forEach((v, k) => dialNames.push(k.replace(/[.]wav[.]wav$/, ''))); } catch (e) { ng('方言の声の台本が読めない: ' + e.message); }
+    /* 枠 508：枠 507 で公開から外して枝 voice-archive へ移した声（voice-archived.txt・本体が一度も呼ばない）は、pack-site.js と同じに数えない */
+    { const arcP = path.join(ROOT, 'voice-archived.txt'); if (fs.existsSync(arcP)) { const arc = new Set(fs.readFileSync(arcP, 'utf8').split(/\r?\n/).map(s => s.trim().replace(/[.]m4a$/, '')).filter(Boolean)); for (let i = dialNames.length - 1; i >= 0; i--) if (arc.has(dialNames[i])) dialNames.splice(i, 1); } }
     dialNames.forEach(n => advNames.push(n));   // v1498：方言の声（人物の語尾）6,291本が揃ったので、無ければNGに戻す
     const miss = [];
     advNames.forEach(n => { const cands = []; dirs.forEach(d => seps.forEach(sep => exts.forEach(ext => cands.push(d + n + sep + ext)))); const hit = cands.find(c => fs.existsSync(path.join(ROOT, c))); if (hit) used.add(hit.replace(/\\/g, '/')); else miss.push(n); });
