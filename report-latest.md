@@ -1,15 +1,15 @@
-﻿# 再起動-2（r1206-1532・後の測り）
+﻿# 再起動-2（r1207-0332・後の測り）
 
-**終わり** — 2026-12-06 15:32（VAIO）。毎週土曜の起こしで再起動し、起き上がった。
+**終わり** — 2026-12-07 03:32（VAIO）。毎週土曜の起こしで再起動し、起き上がった。
 
 | | 前 | 後 | 差 |
 |---|---|---|---|
-| 空き物理メモリ | 3796MB | **4000MB** | +204MB |
-| claude | 352MB | **246MB** | -106MB |
+| 空き物理メモリ | 4686MB | **3604MB** | -1082MB |
+| claude | 361MB | **4MB** | -357MB |
 
-起き上がった刻 … 12/06/2026 15:02:01
-claude が起きた刻 … 2026-12-06 15:25:32（1本）
-前の測りの刻 … 2026-12-06 15:00:07
+起き上がった刻 … 12/07/2026 03:02:17
+claude が起きた刻 … 2026-12-07 03:32:02（1本）
+前の測りの刻 … 2026-12-07 03:00:10
 
 ---
 
@@ -18,11 +18,12 @@ claude が起きた刻 … 2026-12-06 15:25:32（1本）
 ## 控えの一覧（reports/・新しい順に20件）
 
 ＊report-latest.md は毎回上書きするので、**印ごとの控えを `reports/` に残してある**。
-　ここに出るのは新しい20件。全部で **1468件**ある。
+　ここに出るのは新しい20件。全部で **1469件**ある。
 　raw で読める（下の名を押すとその控えへ飛ぶ）。
 
 | 控え | 書いた刻 | 題 |
 |---|---|---|
+| [`r1207-0332-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1207-0332-2.md) | 12-07 03:33 | 再起動-2（r1207-0332・後の測り） |
 | [`r1206-1532-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1206-1532-2.md) | 12-06 15:32 | 再起動-2（r1206-1532・後の測り） |
 | [`r1206-1526-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1206-1526-2.md) | 12-06 15:26 | 再起動-2（r1206-1526・後の測り） |
 | [`r1206-0332-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1206-0332-2.md) | 12-06 03:32 | 再起動-2（r1206-0332・後の測り） |
@@ -42,6 +43,5 @@ claude が起きた刻 … 2026-12-06 15:25:32（1本）
 | [`y1203-w483-text.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w483-text.md) | 12-03 17:49 | 枠 四百八十三 役牌の対子1・2組・悪い配牌・小三元・大三元の文の書き直し（測りに合わせる） |
 | [`y1203-w483-sangen.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w483-sangen.md) | 12-03 17:31 | 枠 四百八十三 棚25 小三元・大三元 相手あり測り（雲・枝 cloud-out の reports/cloud-sangen2-aite-20261203-080823.tsv） |
 | [`y1203-w481-warui.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w481-warui.md) | 12-03 17:06 | 枠 四百八十一 棚35 ⑤悪い配牌（孤立した么九牌5・7枚）相手あり測り（雲 run 47059704284・枝 cloud-out の reports/cloud-warui-aite-20261203-074044.tsv） |
-| [`y1203-w481-text.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/y1203-w481-text.md) | 12-03 16:50 | 枠 四百八十一 棚35 チャンタ・一盃口・平和（攻め）の文の書き直し（測りに合わせる） |
 
 <!-- 控えの一覧 ここまで -->
