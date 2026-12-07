@@ -345,6 +345,8 @@ function redThree(d, now) {
         .filter(function (c) { const at = Date.parse(String(c[0]).replace(' ', 'T') + '+09:00') / 1000; return c.length >= 4 && at > now - 3 * 86400 && !/^(済|時間切|該当せず|未了：手を付けた)/.test(String(c[c.length - 1])) && /調べ|読むだけ|洗い出し|照らし|突き合わせ/.test(String(c[2] || '')); });
       if (pick.length) { o.push({ k: 'idle', t: '手伝い0本なのに拾える件が' + pick.length + '件：' + String(pick[0][2] || '').replace(/^（[^）]*）/, '').slice(0, 24) }); }
     }
+    // 2026-12-07 橋の枠 535：同じ手伝いが二度落ちた時は出し直さず赤（helper-watch.js が helpers-ledger.json の byKey[*].red に書く・24時間）
+    try { const HL = JSON.parse(fs.readFileSync(path.join(home, 'helpers-ledger.json'), 'utf8')); Object.keys(HL.byKey || {}).forEach(function (k) { const x = HL.byKey[k], f = (x && x.fails) || []; if (x && x.red && f.length && now - Number(f[f.length - 1].at) < 86400) { o.push({ k: 'helper', t: String(x.red).slice(0, 80) }); } }); } catch (e) { }
     const ws = path.join(home, 'watch-status.log');
     if (fs.existsSync(ws)) { const age = now - Math.floor(fs.statSync(ws).mtimeMs / 1000); if (age > 360) { o.push({ k: 'watch', t: '見張りが止まった：watch-notify の足跡が' + Math.floor(age / 60) + '分動かない' }); } }
   } catch (e) { }
