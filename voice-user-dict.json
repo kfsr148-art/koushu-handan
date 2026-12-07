@@ -1,3 +1,6 @@
 [
- {"surface": "浮き", "pronunciation": "ウキ", "accent_type": 0, "why": "VOICEVOX が「うわき」と読む（2026-11-19 本人の指示）"}
+ {"surface": "浮き", "pronunciation": "ウキ", "accent_type": 0, "why": "VOICEVOX が「うわき」と読む（2026-11-19 本人の指示）"},
+ {"surface": "ジキョク", "pronunciation": "ジキョク", "accent_type": 0, "why": "枠 512 の残り：次局は読みの表でジキョクに替えても「ジキヨク」と読まれた（9本）。一語として辞書に入れて切れ目を防ぐ"},
+ {"surface": "オチトオシュ", "pronunciation": "オチトオシュ", "accent_type": 0, "why": "枠 512 の残り：幼児の「押ち通しゅ」を読みの表でオチトオシュに替えても「オチトオシユ」と読まれた（10本）"},
+ {"surface": "タチュ", "pronunciation": "タチュ", "accent_type": 0, "why": "枠 512 の残り：幼児の「立ちゅ（鳥跡を濁さず）」の読みタチュが崩れた"}
 ]
