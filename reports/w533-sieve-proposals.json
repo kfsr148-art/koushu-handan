@@ -1,0 +1,1602 @@
+[
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.chanta[0]",
+  "before": "端の牌か字牌の絡む組が{n}組あっても、狙うと点も和了も下がりますゆえ。",
+  "after": "端の牌か字牌の絡む組が{n}組あっても、狙うと点が約3,000点下がりますゆえ。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.chanta[1]",
+  "before": "寄せにいくと、点も和了も下がるのでございます。",
+  "after": "寄せにいくと、点が約3,000点下がるのでございます。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.chanta[0]",
+  "before": "外堀の端の牌か字牌の絡む組が{n}組でも、寄せると点も和了も下がるぞ。",
+  "after": "外堀の端の牌か字牌の絡む組が{n}組でも、寄せると点が約3,000点下がるぞ。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.chanta[1]",
+  "before": "端の牌か字牌の絡む組が{n}組あっても、狙えば点も和了も下がるぞ。",
+  "after": "端の牌か字牌の絡む組が{n}組あっても、狙えば点が約3,000点下がるぞ。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.chanta[0]",
+  "before": "端の牌か字牌の絡む組が{n}組でも、伊達に寄せると点も和了も下がる。",
+  "after": "端の牌か字牌の絡む組が{n}組でも、伊達に寄せると点が約3,000点下がる。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.chanta[1]",
+  "before": "真ん中を外してまで寄せると、点も和了も下がる。",
+  "after": "真ん中を外してまで寄せると、点が約3,000点下がる。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.chanta[0]",
+  "before": "端の牌か字牌の絡む組が{n}組あっても、狙うと点も和了も下がりますわ。",
+  "after": "端の牌か字牌の絡む組が{n}組あっても、狙うと点が約3,000点下がりますわ。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.chanta[1]",
+  "before": "端牌のお詰めか字牌の絡む組が{n}組でも、寄せると点も和了も下がりますの。",
+  "after": "端牌のお詰めか字牌の絡む組が{n}組でも、寄せると約3,000点の損ですの。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.chanta[0]",
+  "before": "端牌のテラス席か字牌の絡む組が{n}組でも、狙うと点も和了も下がりますの。",
+  "after": "端牌のテラス席か字牌の絡む組が{n}組でも、狙うと約3,000点の損ですの。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.chanta[1]",
+  "before": "端の牌か字牌の絡む組が{n}組でも、寄せると点も和了も下がりますわ。",
+  "after": "端の牌か字牌の絡む組が{n}組でも、寄せると点が約3,000点下がりますわ。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.chanta[0]",
+  "before": "端の牌か字牌の絡む組が{n}組でも、狙うと点も和了も下がる。",
+  "after": "端の牌か字牌の絡む組が{n}組でも、狙うと点が約3,000点下がる。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.chanta[1]",
+  "before": "端の牌か字牌の絡む組が{n}組でも、狙いにいくと点も和了も下がる。",
+  "after": "端の牌か字牌の絡む組が{n}組でも、狙いにいくと点が約3,000点下がる。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.chanta[0]",
+  "before": "端の牌か字牌の絡む組が{n}組あっても、寄せると点も和了も下がります。",
+  "after": "端の牌か字牌の絡む組が{n}組あっても、寄せると点が約3,000点下がります。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.chanta[1]",
+  "before": "端の牌か字牌の絡む組が{n}組でも、狙うと点も和了も下がります。",
+  "after": "端の牌か字牌の絡む組が{n}組でも、狙うと点が約3,000点下がります。",
+  "why": "w481 チャンタ表：push−base 点 −2,978〜−3,500（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.ipeko[0]",
+  "before": "重なりにこだわると、和了も点も下がりますゆえ。",
+  "after": "重なりにこだわると、和了率が約10pt下がりますゆえ。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.ipeko[1]",
+  "before": "{lab}の並びが重なっても、寄せにいくと和了も点も下がりますゆえ。",
+  "after": "{lab}の並びが重なっても、寄せにいくと和了率が約10pt下がりますゆえ。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.ipeko[0]",
+  "before": "重なりにこだわると、和了も点も下がるぞ。",
+  "after": "重なりにこだわると、和了率が約10pt下がるぞ。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.ipeko[1]",
+  "before": "{lab}の並びが重なっても、狙えば和了も点も下がるぞ。",
+  "after": "{lab}の並びが重なっても、狙えば和了率が約10pt下がるぞ。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.ipeko[0]",
+  "before": "重なりにこだわると、和了も点も下がる。",
+  "after": "重なりにこだわると、和了率が約10pt下がる。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.ipeko[1]",
+  "before": "{lab}の並びが重なっても、寄せると和了も点も下がる。",
+  "after": "{lab}の並びが重なっても、寄せると和了率が約10pt下がる。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.ipeko[0]",
+  "before": "重なりにこだわると、和了も点も下がりますわ。",
+  "after": "重なりにこだわると、和了率が約10pt下がりますわ。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.ipeko[1]",
+  "before": "{lab}の並びが重なっても、寄せると和了も点も下がりますの。",
+  "after": "{lab}の並びが重なっても、寄せると和了率が約10pt下がりますの。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.ipeko[0]",
+  "before": "{lab}のフルコースが重なっても、寄せると和了も点も下がりますの。",
+  "after": "{lab}のフルコースが重なっても、寄せると和了率が約10pt下がりますの。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.ipeko[1]",
+  "before": "{lab}の並びが重なっても、狙いにいくと和了も点も下がりますわ。",
+  "after": "{lab}の並びが重なっても、狙いにいくと和了率が約10pt下がりますわ。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.ipeko[0]",
+  "before": "重なりにこだわると、和了も点も下がる。",
+  "after": "重なりにこだわると、和了率が約10pt下がる。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.ipeko[1]",
+  "before": "{lab}の並びが重なっても、狙うと和了も点も下がる。",
+  "after": "{lab}の並びが重なっても、狙うと和了率が約10pt下がる。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.ipeko[0]",
+  "before": "重なりにこだわると、和了も点も下がります。",
+  "after": "重なりにこだわると、和了率が約10pt下がります。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.ipeko[1]",
+  "before": "{lab}の並びが重なっても、狙うと和了も点も下がります。",
+  "after": "{lab}の並びが重なっても、狙うと和了率が約10pt下がります。",
+  "why": "w481 一盃口表：push/pushD−base 和了 −9〜−17pt（点は −1,200〜−4,400・枠により誤差の端）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.pinfu[0]",
+  "before": "ダマのまま寄せますと、点が下がりますゆえ。",
+  "after": "ダマのまま寄せますと、点が約1,300点下がりますゆえ。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.pinfu[1]",
+  "before": "両面の組が{n}組あっても、ダマで寄せると点が下がりますゆえ。",
+  "after": "両面の組が{n}組あっても、ダマで寄せると点が約1,300点下がりますゆえ。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.pinfu[0]",
+  "before": "ダマで寄せると、点が下がるぞ。",
+  "after": "ダマで寄せると、点が約1,300点下がるぞ。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.pinfu[1]",
+  "before": "両面の組が{n}組あっても、ダマで寄せれば点が下がるぞ。",
+  "after": "両面の組が{n}組あっても、ダマで寄せれば点が約1,300点下がるぞ。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.pinfu[0]",
+  "before": "ダマのまま寄せると、点が下がる。",
+  "after": "ダマのまま寄せると、点が約1,300点下がる。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.pinfu[1]",
+  "before": "両面の組が{n}組でも、ダマで寄せると点が下がる。",
+  "after": "両面の組が{n}組でも、ダマで寄せると点が約1,300点下がる。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.pinfu[0]",
+  "before": "ダマのまま寄せますと、点が下がりますわ。",
+  "after": "ダマのまま寄せますと、点が約1,300点下がりますわ。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.pinfu[1]",
+  "before": "観音開きの両面が{n}組あっても、ダマで寄せると点が下がりますの。",
+  "after": "観音開きの両面が{n}組あっても、ダマで寄せると点が約1,300点下がりますの。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.pinfu[0]",
+  "before": "ダマのまま寄せると、点が下がりますの。",
+  "after": "ダマのまま寄せると、点が約1,300点下がりますの。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.pinfu[1]",
+  "before": "両面の組が{n}組でも、ダマで寄せると点が下がりますの。",
+  "after": "両面の組が{n}組でも、ダマで寄せると点が約1,300点下がりますの。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.pinfu[0]",
+  "before": "ダマのまま寄せると、点が下がる。",
+  "after": "ダマのまま寄せると、点が約1,300点下がる。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.pinfu[1]",
+  "before": "両面の組が{n}組でも、ダマで寄せると点が下がる。",
+  "after": "両面の組が{n}組でも、ダマで寄せると点が約1,300点下がる。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.pinfu[0]",
+  "before": "ダマのまま寄せると、点が下がるのです。",
+  "after": "ダマのまま寄せると、点が約1,300点下がるのです。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.pinfu[1]",
+  "before": "両面の組が{n}組あっても、ダマで寄せると点が下がります。",
+  "after": "両面の組が{n}組あっても、ダマで寄せると点が約1,300点下がります。",
+  "why": "w481 平和表：pushD−base 点 −1,132〜−1,389（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.yakuhai1[0]",
+  "before": "鳴いても最後まで押し通しますと、点が下がりますゆえ。",
+  "after": "鳴いても最後まで押し通しますと、点が約800点下がりますゆえ。",
+  "why": "w481 役牌表 yh1：push−base 点 −809±459"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.yakuhai1[1]",
+  "before": "「果報は寝て待て」と申しますが、門前で待つと和了も点もいちばん下がりますゆえ。",
+  "after": "「果報は寝て待て」と申しますが、門前で待つと和了率が約18pt下がりますゆえ。",
+  "why": "w481 役牌表 yh1：pushM−base 和了 −18.5pt（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.yakuhai1[0]",
+  "before": "鳴かずに門前で待てば、和了も点もいちばん下がるぞ。",
+  "after": "鳴かずに門前で待てば、和了率が約18pt下がるぞ。",
+  "why": "w481 役牌表 yh1：pushM−base 和了 −18.5pt（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.yakuhai1[1]",
+  "before": "ただ最後まで押し通せば、点が下がるぞ。",
+  "after": "ただ最後まで押し通せば、点が約800点下がるぞ。",
+  "why": "w481 役牌表 yh1：push−base 点 −809±459"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.yakuhai1[0]",
+  "before": "花より団子で鳴かないと、和了も点もいちばん下がる。",
+  "after": "花より団子で鳴かないと、和了率が約18pt下がる。",
+  "why": "w481 役牌表 yh1：pushM−base 和了 −18.5pt（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.yakuhai1[1]",
+  "before": "ただ最後まで押し通すと、点が下がる。",
+  "after": "ただ最後まで押し通すと、点が約800点下がる。",
+  "why": "w481 役牌表 yh1：push−base 点 −809±459"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.yakuhai1[0]",
+  "before": "鳴かずに門前で待つと、和了も点もいちばん下がりますわ。",
+  "after": "鳴かずに門前で待つと、和了率が約18pt下がりますわ。",
+  "why": "w481 役牌表 yh1：pushM−base 和了 −18.5pt（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.yakuhai1[1]",
+  "before": "ただ最後まで押し通すと、点が下がりますの。",
+  "after": "ただ最後まで押し通すと、点が約800点下がりますの。",
+  "why": "w481 役牌表 yh1：push−base 点 −809±459"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.yakuhai1[0]",
+  "before": "鳴かずに門前で待つと、和了も点もいちばん下がりますの。",
+  "after": "鳴かずに門前で待つと、和了率が約18pt下がりますの。",
+  "why": "w481 役牌表 yh1：pushM−base 和了 −18.5pt（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.yakuhai1[1]",
+  "before": "ただ最後まで押し通すと、点が下がりますの。",
+  "after": "ただ最後まで押し通すと、点が約800点下がりますの。",
+  "why": "w481 役牌表 yh1：push−base 点 −809±459"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.yakuhai1[0]",
+  "before": "鳴かずに門前で待つと、和了も点もいちばん下がる。",
+  "after": "鳴かずに門前で待つと、和了率が約18pt下がる。",
+  "why": "w481 役牌表 yh1：pushM−base 和了 −18.5pt（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.yakuhai1[1]",
+  "before": "ただ最後まで押し通すと、点が下がる。",
+  "after": "ただ最後まで押し通すと、点が約800点下がる。",
+  "why": "w481 役牌表 yh1：push−base 点 −809±459"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.yakuhai1[0]",
+  "before": "鳴かずに門前で待つと、和了も点もいちばん下がるのです。",
+  "after": "鳴かずに門前で待つと、和了率が約18pt下がるのです。",
+  "why": "w481 役牌表 yh1：pushM−base 和了 −18.5pt（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.yakuhai1[1]",
+  "before": "ただ最後まで押し通すと、点が下がります。",
+  "after": "ただ最後まで押し通すと、点が約800点下がります。",
+  "why": "w481 役牌表 yh1：push−base 点 −809±459"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.yakuhai2[0]",
+  "before": "鳴かずに門前で待ちますと、和了も点もいちばん下がりますゆえ。",
+  "after": "鳴かずに門前で待ちますと、和了率が約26pt下がりますゆえ。",
+  "why": "w481 役牌表 yh2：pushM−base 和了 −26.3pt"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.yakuhai2[1]",
+  "before": "ただ最後まで押し通しますと、点が下がりますゆえ。",
+  "after": "ただ最後まで押し通しますと、点が約1,200点下がりますゆえ。",
+  "why": "w481 役牌表 yh2：push−base 点 −1,198±512"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.yakuhai2[0]",
+  "before": "鳴かずに門前で待てば、和了も点もいちばん下がるぞ。",
+  "after": "鳴かずに門前で待てば、和了率が約26pt下がるぞ。",
+  "why": "w481 役牌表 yh2：pushM−base 和了 −26.3pt"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.yakuhai2[1]",
+  "before": "ただ全軍突撃で押し通せば、点が下がるぞ。",
+  "after": "ただ全軍突撃で押し通せば、点が約1,200点下がるぞ。",
+  "why": "w481 役牌表 yh2：push−base 点 −1,198±512"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.yakuhai2[0]",
+  "before": "仙台初売りでも鳴かずに待つと、和了も点もいちばん下がる。",
+  "after": "仙台初売りでも鳴かずに待つと、和了率が約26pt下がる。",
+  "why": "w481 役牌表 yh2：pushM−base 和了 −26.3pt"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.yakuhai2[1]",
+  "before": "ただ最後まで押し通すと、点が下がる。",
+  "after": "ただ最後まで押し通すと、点が約1,200点下がる。",
+  "why": "w481 役牌表 yh2：push−base 点 −1,198±512"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.yakuhai2[0]",
+  "before": "鳴かずに門前で待つと、和了も点もいちばん下がりますわ。",
+  "after": "鳴かずに門前で待つと、和了率が約26pt下がりますわ。",
+  "why": "w481 役牌表 yh2：pushM−base 和了 −26.3pt"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.yakuhai2[1]",
+  "before": "ただ最後まで押し通すと、点が下がりますの。",
+  "after": "ただ最後まで押し通すと、点が約1,200点下がりますの。",
+  "why": "w481 役牌表 yh2：push−base 点 −1,198±512"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.yakuhai2[0]",
+  "before": "鳴かずに門前で待つと、和了も点もいちばん下がりますの。",
+  "after": "鳴かずに門前で待つと、和了率が約26pt下がりますの。",
+  "why": "w481 役牌表 yh2：pushM−base 和了 −26.3pt"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.yakuhai2[1]",
+  "before": "フランベのように最後まで押し通すと、点が下がりますわ。",
+  "after": "フランベのように最後まで押し通すと、点が約1,200点下がりますわ。",
+  "why": "w481 役牌表 yh2：push−base 点 −1,198±512"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.yakuhai2[0]",
+  "before": "鳴かずに門前で待つと、和了も点もいちばん下がる。",
+  "after": "鳴かずに門前で待つと、和了率が約26pt下がる。",
+  "why": "w481 役牌表 yh2：pushM−base 和了 −26.3pt"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.yakuhai2[1]",
+  "before": "ただ最後まで押し通すと、点が下がる。",
+  "after": "ただ最後まで押し通すと、点が約1,200点下がる。",
+  "why": "w481 役牌表 yh2：push−base 点 −1,198±512"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.yakuhai2[0]",
+  "before": "鳴かずに門前で待つと、和了も点もいちばん下がるのです。",
+  "after": "鳴かずに門前で待つと、和了率が約26pt下がるのです。",
+  "why": "w481 役牌表 yh2：pushM−base 和了 −26.3pt"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.yakuhai2[1]",
+  "before": "覚えておきましょう、最後まで押し通すと点が下がるのです。",
+  "after": "覚えておきましょう、最後まで押し通すと点が約1,200点下がるのです。",
+  "why": "w481 役牌表 yh2：push−base 点 −1,198±512"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.warui[0]",
+  "before": "初手から守りに回りますと、点がいちばん下がりますゆえ。",
+  "after": "初手から守りに回りますと、点が約1,000点下がりますゆえ。",
+  "why": "w481 悪い配牌表：fold−base 点 −668〜−1,207（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.warui[1]",
+  "before": "「待てば海路の日和あり」と申し、最初から守るのがいちばん損ゆえ。",
+  "after": "「待てば海路の日和あり」と申し、最初から守るのが約1,000点の損ゆえ。",
+  "why": "同上"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.warui[0]",
+  "before": "初手から守勢に回れば、点がいちばん下がるぞ。",
+  "after": "初手から守勢に回れば、点が約1,000点下がるぞ。",
+  "why": "w481 悪い配牌表：fold−base 点 −668〜−1,207（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.warui[1]",
+  "before": "臥薪嘗胆、最初から守るのがいちばんの損だ。",
+  "after": "臥薪嘗胆、最初から守るのが約1,000点の損だ。",
+  "why": "同上"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.warui[0]",
+  "before": "すりつぶす前の豆みたいでも、初手から守ると点がいちばん下がる。",
+  "after": "すりつぶす前の豆みたいでも、初手から守ると点が約1,000点下がる。",
+  "why": "w481 悪い配牌表：fold−base 点 −668〜−1,207（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.warui[1]",
+  "before": "最初から守るのが、いちばん損な打ち方。",
+  "after": "最初から守るのが、約1,000点損な打ち方。",
+  "why": "同上"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.warui[0]",
+  "before": "高みの見物を初手から決めると、点がいちばん下がりますわ。",
+  "after": "高みの見物を初手から決めると、点が約1,000点下がりますわ。",
+  "why": "w481 悪い配牌表：fold−base 点 −668〜−1,207（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.warui[1]",
+  "before": "最初から守るのが、いちばん損な打ち方ですわ。",
+  "after": "最初から守るのが、約1,000点損な打ち方ですわ。",
+  "why": "同上"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.warui[0]",
+  "before": "初手から守りに回ると、点がいちばん下がりますわ。",
+  "after": "初手から守りに回ると、点が約1,000点下がりますわ。",
+  "why": "w481 悪い配牌表：fold−base 点 −668〜−1,207（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.warui[1]",
+  "before": "最初から守るのが、いちばん損な打ち方ですわ。",
+  "after": "最初から守るのが、約1,000点損な打ち方ですわ。",
+  "why": "同上"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.warui[0]",
+  "before": "初手から守りに回ると、点がいちばん下がる。",
+  "after": "初手から守りに回ると、点が約1,000点下がる。",
+  "why": "w481 悪い配牌表：fold−base 点 −668〜−1,207（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.warui[1]",
+  "before": "最初から守るのが、いちばん損な打ち方。",
+  "after": "最初から守るのが、約1,000点損な打ち方。",
+  "why": "同上"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.warui[0]",
+  "before": "初手から自習にすると、点がいちばん下がるのです。",
+  "after": "初手から自習にすると、点が約1,000点下がるのです。",
+  "why": "w481 悪い配牌表：fold−base 点 −668〜−1,207（誤差の外）"
+ },
+ {
+  "shelf": 35,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.warui[1]",
+  "before": "最初から見学に回るのが、いちばん損な打ち方です。",
+  "after": "最初から見学に回るのが、約1,000点損な打ち方です。",
+  "why": "同上"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.shosangen[0]",
+  "before": "家宝と決めて押し通しますと、点が下がりますゆえ。",
+  "after": "家宝と決めて押し通しますと、点が約1,000点下がりますゆえ。",
+  "why": "w483 三元表：push−base 点 −945〜−1,212（誤差の端）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.shosangen[1]",
+  "before": "三元牌を鳴かずに門前で待ちますと、和了も点もいちばん下がりますゆえ。",
+  "after": "三元牌を鳴かずに門前で待ちますと、和了率が約20pt下がりますゆえ。",
+  "why": "w483 三元表：pushM−base 和了 −17〜−31pt（sg2p・sg2p1a・sg1t1p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.shosangen[0]",
+  "before": "小三元に決めて押せば、点が下がるぞ。",
+  "after": "小三元に決めて押せば、点が約1,000点下がるぞ。",
+  "why": "w483 三元表：push−base 点 −945〜−1,212（誤差の端）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.shosangen[1]",
+  "before": "三元牌を鳴かずに門前で待てば、和了も点もいちばん下がるぞ。",
+  "after": "三元牌を鳴かずに門前で待てば、和了率が約20pt下がるぞ。",
+  "why": "w483 三元表：pushM−base 和了 −17〜−31pt（sg2p・sg2p1a・sg1t1p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.shosangen[0]",
+  "before": "豆名月を待つように決めて押すと、点が下がる。",
+  "after": "豆名月を待つように決めて押すと、点が約1,000点下がる。",
+  "why": "w483 三元表：push−base 点 −945〜−1,212（誤差の端）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.shosangen[1]",
+  "before": "三色餅を鳴かずに門前で待つと、和了も点もいちばん下がる。",
+  "after": "三色餅を鳴かずに門前で待つと、和了率が約20pt下がる。",
+  "why": "w483 三元表：pushM−base 和了 −17〜−31pt（sg2p・sg2p1a・sg1t1p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.shosangen[0]",
+  "before": "小三元に決めて押すと、点が下がりますわ。",
+  "after": "小三元に決めて押すと、点が約1,000点下がりますわ。",
+  "why": "w483 三元表：push−base 点 −945〜−1,212（誤差の端）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.shosangen[1]",
+  "before": "三元牌を鳴かずに門前で待つと、和了も点もいちばん下がりますの。",
+  "after": "三元牌を鳴かずに門前で待つと、和了率が約20pt下がりますの。",
+  "why": "w483 三元表：pushM−base 和了 −17〜−31pt（sg2p・sg2p1a・sg1t1p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.shosangen[0]",
+  "before": "小三元に決めて押すと、点が下がりますわ。",
+  "after": "小三元に決めて押すと、点が約1,000点下がりますわ。",
+  "why": "w483 三元表：push−base 点 −945〜−1,212（誤差の端）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.shosangen[1]",
+  "before": "ベル・エポックの三元牌も鳴かずに待つと、和了も点もいちばん下がりますわ。",
+  "after": "ベル・エポックの三元牌も鳴かずに待つと、和了率が約20pt下がりますわ。",
+  "why": "w483 三元表：pushM−base 和了 −17〜−31pt（sg2p・sg2p1a・sg1t1p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.shosangen[0]",
+  "before": "決めて押すと、点が下がる。",
+  "after": "決めて押すと、点が約1,000点下がる。",
+  "why": "w483 三元表：push−base 点 −945〜−1,212（誤差の端）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.shosangen[1]",
+  "before": "三毛の三元牌を鳴かずに待つと、和了も点もいちばん下がる。",
+  "after": "三毛の三元牌を鳴かずに待つと、和了率が約20pt下がる。",
+  "why": "w483 三元表：pushM−base 和了 −17〜−31pt（sg2p・sg2p1a・sg1t1p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.shosangen[0]",
+  "before": "決めて押すと、点が下がるのです。",
+  "after": "決めて押すと、点が約1,000点下がるのです。",
+  "why": "w483 三元表：push−base 点 −945〜−1,212（誤差の端）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.shosangen[1]",
+  "before": "光陰矢の如し、三元牌を鳴かずに待つと和了も点もいちばん下がるのです。",
+  "after": "光陰矢の如し、三元牌を鳴かずに待つと和了率が約20pt下がるのです。",
+  "why": "w483 三元表：pushM−base 和了 −17〜−31pt（sg2p・sg2p1a・sg1t1p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.daisangen[0]",
+  "before": "三元牌を鳴いて向かいますと、役満の和了が増えますゆえ。",
+  "after": "三元牌を鳴いて向かいますと、役満の和了が約16pt増えますゆえ。",
+  "why": "w483 三元表 sg2t1p：push−base 大三元 +15.9pt（sg1t2p は +3.3pt）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.daisangen[1]",
+  "before": "銀器を門前で抱えたままですと、点がいちばん下がりますゆえ。",
+  "after": "銀器を門前で抱えたままですと、点が約6,500点下がりますゆえ。",
+  "why": "w483 三元表：pushM−base 点 −6,564（sg2t1p）〜−10,193（sg1t2p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.daisangen[0]",
+  "before": "三元牌を鳴いて向かえば、役満の和了が増えるぞ。",
+  "after": "三元牌を鳴いて向かえば、役満の和了が約16pt増えるぞ。",
+  "why": "w483 三元表 sg2t1p：push−base 大三元 +15.9pt（sg1t2p は +3.3pt）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.daisangen[1]",
+  "before": "門前で抱えたままなら、点がいちばん下がるぞ。",
+  "after": "門前で抱えたままなら、点が約6,500点下がるぞ。",
+  "why": "w483 三元表：pushM−base 点 −6,564（sg2t1p）〜−10,193（sg1t2p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.daisangen[0]",
+  "before": "三元牌を鳴いて向かうと、役満の和了が増える。",
+  "after": "三元牌を鳴いて向かうと、役満の和了が約16pt増える。",
+  "why": "w483 三元表 sg2t1p：push−base 大三元 +15.9pt（sg1t2p は +3.3pt）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.daisangen[1]",
+  "before": "門前で抱えたままだと、点がいちばん下がる。",
+  "after": "門前で抱えたままだと、点が約6,500点下がる。",
+  "why": "w483 三元表：pushM−base 点 −6,564（sg2t1p）〜−10,193（sg1t2p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.daisangen[0]",
+  "before": "三元牌を鳴いて向かうと、役満の和了が増えますわ。",
+  "after": "三元牌を鳴いて向かうと、役満の和了が約16pt増えますわ。",
+  "why": "w483 三元表 sg2t1p：push−base 大三元 +15.9pt（sg1t2p は +3.3pt）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.daisangen[1]",
+  "before": "門前で抱えたままですと、点がいちばん下がりますの。",
+  "after": "門前で抱えたままですと、点が約6,500点下がりますの。",
+  "why": "w483 三元表：pushM−base 点 −6,564（sg2t1p）〜−10,193（sg1t2p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.daisangen[0]",
+  "before": "三元牌を鳴いて向かうと、役満の和了が増えますの。",
+  "after": "三元牌を鳴いて向かうと、役満の和了が約16pt増えますの。",
+  "why": "w483 三元表 sg2t1p：push−base 大三元 +15.9pt（sg1t2p は +3.3pt）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.daisangen[1]",
+  "before": "門前で抱えたままですと、点がいちばん下がりますの。",
+  "after": "門前で抱えたままですと、点が約6,500点下がりますの。",
+  "why": "w483 三元表：pushM−base 点 −6,564（sg2t1p）〜−10,193（sg1t2p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.daisangen[0]",
+  "before": "三元牌を鳴いて向かうと、役満の和了が増える。",
+  "after": "三元牌を鳴いて向かうと、役満の和了が約16pt増える。",
+  "why": "w483 三元表 sg2t1p：push−base 大三元 +15.9pt（sg1t2p は +3.3pt）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.daisangen[1]",
+  "before": "門前で抱えたままだと、点がいちばん下がる。",
+  "after": "門前で抱えたままだと、点が約6,500点下がる。",
+  "why": "w483 三元表：pushM−base 点 −6,564（sg2t1p）〜−10,193（sg1t2p）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.daisangen[0]",
+  "before": "三元牌を鳴いて向かうと、役満の和了が増えます。",
+  "after": "三元牌を鳴いて向かうと、役満の和了が約16pt増えます。",
+  "why": "w483 三元表 sg2t1p：push−base 大三元 +15.9pt（sg1t2p は +3.3pt）"
+ },
+ {
+  "shelf": 25,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.daisangen[1]",
+  "before": "門前で抱えたままだと、点がいちばん下がるのです。",
+  "after": "門前で抱えたままだと、点が約6,500点下がるのです。",
+  "why": "w483 三元表：pushM−base 点 −6,564（sg2t1p）〜−10,193（sg1t2p）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.tsuiso[0]",
+  "before": "狙って打ちますと、和了がぐっと減りますゆえ。",
+  "after": "狙って打ちますと、和了率が約20pt減りますゆえ。",
+  "why": "w483 役満表 字一色：push−base 和了 −22.0pt（zp4）・−18.6pt（zk2p2）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.tsuiso[1]",
+  "before": "「人事を尽くして天命を待つ」、狙っても点は普通打ちを越えませんゆえ。",
+  "after": "「人事を尽くして天命を待つ」、狙えば和了率が約20pt減りますゆえ。",
+  "why": "w483 役満表 字一色：push−base 和了 −22.0pt（zp4）・−18.6pt（zk2p2）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.tsuiso[0]",
+  "before": "狙って突破を図れば、和了がぐっと減るぞ。",
+  "after": "狙って突破を図れば、和了率が約20pt減るぞ。",
+  "why": "w483 役満表 字一色：push−base 和了 −22.0pt（zp4）・−18.6pt（zk2p2）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.tsuiso[1]",
+  "before": "狙っても、点は普通打ちを越えんぞ。",
+  "after": "狙っても、和了率が約20pt減り、点も普通打ちを越えんぞ。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.tsuiso[0]",
+  "before": "狙うと、和了がぐっと減る。",
+  "after": "狙うと、和了率が約20pt減る。",
+  "why": "w483 役満表 字一色：push−base 和了 −22.0pt（zp4）・−18.6pt（zk2p2）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.tsuiso[1]",
+  "before": "狙っても、点は普通打ちを越えない。",
+  "after": "狙っても、和了率が約20pt減り、点も普通打ちを越えない。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.tsuiso[0]",
+  "before": "快刀乱麻と狙うと、和了がぐっと減りますわ。",
+  "after": "快刀乱麻と狙うと、和了率が約20pt減りますわ。",
+  "why": "w483 役満表 字一色：push−base 和了 −22.0pt（zp4）・−18.6pt（zk2p2）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.tsuiso[1]",
+  "before": "勇往邁進で狙っても、点は普通打ちを越えませんの。",
+  "after": "勇往邁進で狙っても、和了率が約20pt減り、点も普通打ちを越えませんの。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.tsuiso[0]",
+  "before": "ア・ラタックと狙うと、和了がぐっと減りますわ。",
+  "after": "ア・ラタックと狙うと、和了率が約20pt減りますわ。",
+  "why": "w483 役満表 字一色：push−base 和了 −22.0pt（zp4）・−18.6pt（zk2p2）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.tsuiso[1]",
+  "before": "狙っても、点は普通打ちを越えませんわ。",
+  "after": "狙っても、和了率が約20pt減り、点も普通打ちを越えませんわ。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.tsuiso[0]",
+  "before": "狙うと、和了がぐっと減る。",
+  "after": "狙うと、和了率が約20pt減る。",
+  "why": "w483 役満表 字一色：push−base 和了 −22.0pt（zp4）・−18.6pt（zk2p2）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.tsuiso[1]",
+  "before": "狙っても、点は普通打ちを越えない。",
+  "after": "狙っても、和了率が約20pt減り、点も普通打ちを越えない。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.tsuiso[0]",
+  "before": "狙うと、和了がぐっと減るのです。",
+  "after": "狙うと、和了率が約20pt減るのです。",
+  "why": "w483 役満表 字一色：push−base 和了 −22.0pt（zp4）・−18.6pt（zk2p2）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.tsuiso[1]",
+  "before": "狙っても、点は普通打ちを越えません。",
+  "after": "狙っても、和了率が約20pt減り、点も普通打ちを越えません。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.shosushi[0]",
+  "before": "向かいましても、点は普通打ちと同じほどゆえ。",
+  "after": "向かいましても、点は普通打ちとの差が約200点ほどゆえ。",
+  "why": "w483 役満表 四喜和 xk1p2：push−base 点 +227±1,218（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.shosushi[1]",
+  "before": "対子だけで向かいますと、和了も点も下がりますゆえ。",
+  "after": "対子だけで向かいますと、点が約1,000点下がりますゆえ。",
+  "why": "w483 役満表 四喜和 xp2：push−base 点 −968±914・和了 −9.7pt"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.shosushi[0]",
+  "before": "向かっても、点は普通打ちと同じほどだ。",
+  "after": "向かっても、点は普通打ちとの差が約200点ほどだ。",
+  "why": "w483 役満表 四喜和 xk1p2：push−base 点 +227±1,218（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.shosushi[1]",
+  "before": "対子だけで向かえば、和了も点も下がるぞ。",
+  "after": "対子だけで向かえば、点が約1,000点下がるぞ。",
+  "why": "w483 役満表 四喜和 xp2：push−base 点 −968±914・和了 −9.7pt"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.shosushi[0]",
+  "before": "雨にも負けず向かっても、点は普通打ちと同じくらい。",
+  "after": "雨にも負けず向かっても、点は普通打ちとの差が約200点ほど。",
+  "why": "w483 役満表 四喜和 xk1p2：push−base 点 +227±1,218（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.shosushi[1]",
+  "before": "鳴子こけしみたいに対子だけで向かうと、和了も点も下がる。",
+  "after": "鳴子こけしみたいに対子だけで向かうと、点が約1,000点下がる。",
+  "why": "w483 役満表 四喜和 xp2：push−base 点 −968±914・和了 −9.7pt"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.shosushi[0]",
+  "before": "花道を進んでも、点は普通打ちと同じほどですわ。",
+  "after": "花道を進んでも、点は普通打ちとの差が約200点ほどですわ。",
+  "why": "w483 役満表 四喜和 xk1p2：push−base 点 +227±1,218（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.shosushi[1]",
+  "before": "対子だけで向かうと、和了も点も下がりますの。",
+  "after": "対子だけで向かうと、点が約1,000点下がりますの。",
+  "why": "w483 役満表 四喜和 xp2：push−base 点 −968±914・和了 −9.7pt"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.shosushi[0]",
+  "before": "オン・ニ・ヴァと向かっても、点は普通打ちと同じほどですわ。",
+  "after": "オン・ニ・ヴァと向かっても、点は普通打ちとの差が約200点ほどですわ。",
+  "why": "w483 役満表 四喜和 xk1p2：push−base 点 +227±1,218（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.shosushi[1]",
+  "before": "望むことはできることでも、対子だけで向かうと和了も点も下がりますわ。",
+  "after": "望むことはできることでも、対子だけで向かうと点が約1,000点下がりますわ。",
+  "why": "w483 役満表 四喜和 xp2：push−base 点 −968±914・和了 −9.7pt"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.shosushi[0]",
+  "before": "四喜の夢を追っても、点は普通打ちと同じくらい。",
+  "after": "四喜の夢を追っても、点は普通打ちとの差が約200点ほど。",
+  "why": "w483 役満表 四喜和 xk1p2：push−base 点 +227±1,218（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.shosushi[1]",
+  "before": "のどをゴロゴロ鳴らして対子だけで向かうと、和了も点も下がる。",
+  "after": "のどをゴロゴロ鳴らして対子だけで向かうと、点が約1,000点下がる。",
+  "why": "w483 役満表 四喜和 xp2：push−base 点 −968±914・和了 −9.7pt"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.shosushi[0]",
+  "before": "向かっても、点は普通打ちと同じほどです。",
+  "after": "向かっても、点は普通打ちとの差が約200点ほどです。",
+  "why": "w483 役満表 四喜和 xk1p2：push−base 点 +227±1,218（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.shosushi[1]",
+  "before": "雨垂れ石を穿つと言っても、対子だけで向かうと和了も点も下がるのです。",
+  "after": "雨垂れ石を穿つと言っても、対子だけで向かうと点が約1,000点下がるのです。",
+  "why": "w483 役満表 四喜和 xp2：push−base 点 −968±914・和了 −9.7pt"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.daisushi[0]",
+  "before": "向かいましても、点は普通打ちと同じほどゆえ。",
+  "after": "向かいましても、点は普通打ちとの差が約200点ほどゆえ。",
+  "why": "w483 四喜和 xk1p2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.daisushi[1]",
+  "before": "対子だけで向かいますと、和了も点も下がりますゆえ。",
+  "after": "対子だけで向かいますと、点が約1,000点下がりますゆえ。",
+  "why": "w483 四喜和 xp2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.daisushi[0]",
+  "before": "向かっても、点は普通打ちと同じほどだ。",
+  "after": "向かっても、点は普通打ちとの差が約200点ほどだ。",
+  "why": "w483 四喜和 xk1p2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.daisushi[1]",
+  "before": "北の浮き兵が対子だけで向かえば、和了も点も下がるぞ。",
+  "after": "北の浮き兵が対子だけで向かえば、点が約1,000点下がるぞ。",
+  "why": "w483 四喜和 xp2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.daisushi[0]",
+  "before": "向かっても、点は普通打ちと同じくらい。",
+  "after": "向かっても、点は普通打ちとの差が約200点ほど。",
+  "why": "w483 四喜和 xk1p2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.daisushi[1]",
+  "before": "豆名月を待つように対子だけで向かうと、和了も点も下がる。",
+  "after": "豆名月を待つように対子だけで向かうと、点が約1,000点下がる。",
+  "why": "w483 四喜和 xp2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.daisushi[0]",
+  "before": "向かっても、点は普通打ちと同じほどですわ。",
+  "after": "向かっても、点は普通打ちとの差が約200点ほどですわ。",
+  "why": "w483 四喜和 xk1p2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.daisushi[1]",
+  "before": "対子だけで向かうと、和了も点も下がりますの。",
+  "after": "対子だけで向かうと、点が約1,000点下がりますの。",
+  "why": "w483 四喜和 xp2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.daisushi[0]",
+  "before": "刻子の三つ星で向かっても、点は普通打ちと同じほどですわ。",
+  "after": "刻子の三つ星で向かっても、点は普通打ちとの差が約200点ほどですわ。",
+  "why": "w483 四喜和 xk1p2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.daisushi[1]",
+  "before": "対子だけで向かうと、和了も点も下がりますわ。",
+  "after": "対子だけで向かうと、点が約1,000点下がりますわ。",
+  "why": "w483 四喜和 xp2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.daisushi[0]",
+  "before": "おやつの時間と向かっても、点は普通打ちと同じくらい。",
+  "after": "おやつの時間と向かっても、点は普通打ちとの差が約200点ほど。",
+  "why": "w483 四喜和 xk1p2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.daisushi[1]",
+  "before": "千客万来でも対子だけで向かうと、和了も点も下がる。",
+  "after": "千客万来でも対子だけで向かうと、点が約1,000点下がる。",
+  "why": "w483 四喜和 xp2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.daisushi[0]",
+  "before": "向かっても、点は普通打ちと同じほどです。",
+  "after": "向かっても、点は普通打ちとの差が約200点ほどです。",
+  "why": "w483 四喜和 xk1p2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.daisushi[1]",
+  "before": "対子だけで向かうと、和了も点も下がるのです。",
+  "after": "対子だけで向かうと、点が約1,000点下がるのです。",
+  "why": "w483 四喜和 xp2 の数（大四喜だけの測りは無い）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.churen[0]",
+  "before": "ドレスコードを一つの形に絞りますと、点がひどく下がりますゆえ。",
+  "after": "ドレスコードを一つの形に絞りますと、点が約8,000点下がりますゆえ。",
+  "why": "w483 役満表 九蓮：pushX−base 点 −8,347（cn2）・−10,391（cn4）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.churen[1]",
+  "before": "清一色で何でも和了れば、点は普通打ちと同じほどゆえ。",
+  "after": "清一色で何でも和了れば、点は普通打ちとの差が約1,300点ほどゆえ。",
+  "why": "w483 九蓮 cn2：push−base −1,301±1,711（誤差の内）。cn4 は −4,358±1,805 で誤差の外＝「同じほど」と言えない"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.churen[0]",
+  "before": "虎穴に入っても形だけを待てば、点がひどく下がるぞ。",
+  "after": "虎穴に入っても形だけを待てば、点が約8,000点下がるぞ。",
+  "why": "w483 役満表 九蓮：pushX−base 点 −8,347（cn2）・−10,391（cn4）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.churen[1]",
+  "before": "清一色で広く和了れば、点は普通打ちと同じほどだ。",
+  "after": "清一色で広く和了れば、点は普通打ちとの差が約1,300点ほどだ。",
+  "why": "w483 九蓮 cn2：push−base −1,301±1,711（誤差の内）。cn4 は −4,358±1,805 で誤差の外＝「同じほど」と言えない"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.churen[0]",
+  "before": "七夕の吹き流しみたいな形だけを待つと、点がひどく下がる。",
+  "after": "七夕の吹き流しみたいな形だけを待つと、点が約8,000点下がる。",
+  "why": "w483 役満表 九蓮：pushX−base 点 −8,347（cn2）・−10,391（cn4）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.churen[1]",
+  "before": "さやの真ん中も使って清一色で広く和了れば、点は普通打ちと同じくらい。",
+  "after": "さやの真ん中も使って清一色で広く和了れば、点は普通打ちとの差が約1,300点ほど。",
+  "why": "w483 九蓮 cn2：push−base −1,301±1,711（誤差の内）。cn4 は −4,358±1,805 で誤差の外＝「同じほど」と言えない"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.churen[0]",
+  "before": "晴れ舞台の形だけを待つと、点がひどく下がりますわ。",
+  "after": "晴れ舞台の形だけを待つと、点が約8,000点下がりますわ。",
+  "why": "w483 役満表 九蓮：pushX−base 点 −8,347（cn2）・−10,391（cn4）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.churen[1]",
+  "before": "{yomi}が{n}枚の清一色で広く和了れば、点は普通打ちと同じほどですの。",
+  "after": "{yomi}が{n}枚の清一色で広く和了れば、点の差は約1,300点ほどですの。",
+  "why": "w483 役満表 九蓮：pushX−base 点 −8,347（cn2）・−10,391（cn4）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.churen[0]",
+  "before": "形だけを待つと、点がひどく下がりますわ。",
+  "after": "形だけを待つと、点が約8,000点下がりますわ。",
+  "why": "w483 役満表 九蓮：pushX−base 点 −8,347（cn2）・−10,391（cn4）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.churen[1]",
+  "before": "オートクチュールの清一色で広く和了れば、点は普通打ちと同じほどですわ。",
+  "after": "オートクチュールの清一色で広く和了れば、点の差は約1,300点ほどですわ。",
+  "why": "w483 役満表 九蓮：pushX−base 点 −8,347（cn2）・−10,391（cn4）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.churen[0]",
+  "before": "三毛猫のオスみたいな形だけを待つと、点がひどく下がる。",
+  "after": "三毛猫のオスみたいな形だけを待つと、点が約8,000点下がる。",
+  "why": "w483 役満表 九蓮：pushX−base 点 −8,347（cn2）・−10,391（cn4）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.churen[1]",
+  "before": "しっぽ並びの清一色で広く和了れば、点は普通打ちと同じくらい。",
+  "after": "しっぽ並びの清一色で広く和了れば、点は普通打ちとの差が約1,300点ほど。",
+  "why": "w483 九蓮 cn2：push−base −1,301±1,711（誤差の内）。cn4 は −4,358±1,805 で誤差の外＝「同じほど」と言えない"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.churen[0]",
+  "before": "蛍雪の功でも形だけを待つと、点がひどく下がるのです。",
+  "after": "蛍雪の功でも形だけを待つと、点が約8,000点下がるのです。",
+  "why": "w483 役満表 九蓮：pushX−base 点 −8,347（cn2）・−10,391（cn4）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.churen[1]",
+  "before": "清一色で広く和了れば、点は普通打ちと同じほどです。",
+  "after": "清一色で広く和了れば、点は普通打ちとの差が約1,300点ほどです。",
+  "why": "w483 九蓮 cn2：push−base −1,301±1,711（誤差の内）。cn4 は −4,358±1,805 で誤差の外＝「同じほど」と言えない"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.ryuiso[0]",
+  "before": "一気呵成に狙いますと、和了がぐっと減りますゆえ。",
+  "after": "一気呵成に狙いますと、和了率が約30pt減りますゆえ。",
+  "why": "w483 役満表 緑一色：push−base 和了 −36.0pt（gs9）・−21.3pt（gs11）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.ryuiso[1]",
+  "before": "狙いましても、点は普通打ちを越えませんゆえ。",
+  "after": "狙いましても、和了率が約30pt減り、点も普通打ちを越えませんゆえ。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.ryuiso[0]",
+  "before": "狙えば、和了がぐっと減るぞ。",
+  "after": "狙えば、和了率が約30pt減るぞ。",
+  "why": "w483 役満表 緑一色：push−base 和了 −36.0pt（gs9）・−21.3pt（gs11）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.ryuiso[1]",
+  "before": "鋒矢の陣で狙っても、点は普通打ちを越えんぞ。",
+  "after": "鋒矢の陣で狙っても、和了率が約30pt減り、点も普通打ちを越えんぞ。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.ryuiso[0]",
+  "before": "狙うと、和了がぐっと減る。",
+  "after": "狙うと、和了率が約30pt減る。",
+  "why": "w483 役満表 緑一色：push−base 和了 −36.0pt（gs9）・−21.3pt（gs11）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.ryuiso[1]",
+  "before": "ずんだの餡で狙っても、点は普通打ちを越えない。",
+  "after": "ずんだの餡で狙っても、和了率が約30pt減り、点も普通打ちを越えない。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.ryuiso[0]",
+  "before": "威風堂々と狙うと、和了がぐっと減りますわ。",
+  "after": "威風堂々と狙うと、和了率が約30pt減りますわ。",
+  "why": "w483 役満表 緑一色：push−base 和了 −36.0pt（gs9）・−21.3pt（gs11）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.ryuiso[1]",
+  "before": "狙っても、点は普通打ちを越えませんの。",
+  "after": "狙っても、和了率が約30pt減り、点も普通打ちを越えませんの。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.ryuiso[0]",
+  "before": "アン・ナヴァンと狙うと、和了がぐっと減りますわ。",
+  "after": "アン・ナヴァンと狙うと、和了率が約30pt減りますわ。",
+  "why": "w483 役満表 緑一色：push−base 和了 −36.0pt（gs9）・−21.3pt（gs11）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.ryuiso[1]",
+  "before": "素敵な緑で狙っても、点は普通打ちを越えませんわ。",
+  "after": "素敵な緑で狙っても、和了率が約30pt減り、点も普通打ちを越えませんわ。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.ryuiso[0]",
+  "before": "狙うと、和了がぐっと減る。",
+  "after": "狙うと、和了率が約30pt減る。",
+  "why": "w483 役満表 緑一色：push−base 和了 −36.0pt（gs9）・−21.3pt（gs11）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.ryuiso[1]",
+  "before": "猫の目色の發まで狙っても、点は普通打ちを越えない。",
+  "after": "猫の目色の發まで狙っても、和了率が約30pt減り、点も普通打ちを越えない。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.ryuiso[0]",
+  "before": "狙うと、和了がぐっと減るのです。",
+  "after": "狙うと、和了率が約30pt減るのです。",
+  "why": "w483 役満表 緑一色：push−base 和了 −36.0pt（gs9）・−21.3pt（gs11）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.ryuiso[1]",
+  "before": "注目、狙っても点は普通打ちを越えません。",
+  "after": "注目、狙っても和了率が約30pt減り、点も普通打ちを越えません。",
+  "why": "同上"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.chinroto[0]",
+  "before": "晴れ舞台へ向かいましても、点は普通打ちと同じほどゆえ。",
+  "after": "晴れ舞台へ向かいましても、点は普通打ちとの差が約300点ほどゆえ。",
+  "why": "w483 役満表 清老頭 rk2p2：push−base 点 +291±1,702（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.butler.chinroto[1]",
+  "before": "テーブルセッティングを対子だけで急ぎますと、点が下がりますゆえ。",
+  "after": "テーブルセッティングを対子だけで急ぎますと、点が約650点下がりますゆえ。",
+  "why": "w483 清老頭 rp4：push−base 点 −654±1,280（誤差の内＝「下がる」は測りで言い切れない）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.chinroto[0]",
+  "before": "向かっても、点は普通打ちと同じほどだ。",
+  "after": "向かっても、点は普通打ちとの差が約300点ほどだ。",
+  "why": "w483 役満表 清老頭 rk2p2：push−base 点 +291±1,702（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.strategist.chinroto[1]",
+  "before": "対子だけで向かえば、点が下がるぞ。",
+  "after": "対子だけで向かえば、点が約650点下がるぞ。",
+  "why": "w483 清老頭 rp4：push−base 点 −654±1,280（誤差の内＝「下がる」は測りで言い切れない）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.chinroto[0]",
+  "before": "向かっても、点は普通打ちと同じくらい。",
+  "after": "向かっても、点は普通打ちとの差が約300点ほど。",
+  "why": "w483 役満表 清老頭 rk2p2：push−base 点 +291±1,702（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.blunt.chinroto[1]",
+  "before": "対子だけで向かうと、点が下がる。",
+  "after": "対子だけで向かうと、点が約650点下がる。",
+  "why": "w483 清老頭 rp4：push−base 点 −654±1,280（誤差の内＝「下がる」は測りで言い切れない）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.chinroto[0]",
+  "before": "イーピンのお月さまで向かっても、点は普通打ちと同じほどですわ。",
+  "after": "イーピンのお月さまで向かっても、点は普通打ちとの差が約300点ほどですわ。",
+  "why": "w483 役満表 清老頭 rk2p2：push−base 点 +291±1,702（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.lady.chinroto[1]",
+  "before": "初釜を急いで対子だけで向かうと、点が下がりますの。",
+  "after": "初釜を急いで対子だけで向かうと、点が約650点下がりますの。",
+  "why": "w483 清老頭 rp4：push−base 点 −654±1,280（誤差の内＝「下がる」は測りで言い切れない）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.chinroto[0]",
+  "before": "向かっても、点は普通打ちと同じほどですわ。",
+  "after": "向かっても、点は普通打ちとの差が約300点ほどですわ。",
+  "why": "w483 役満表 清老頭 rk2p2：push−base 点 +291±1,702（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.french.chinroto[1]",
+  "before": "対子だけで向かうと、点が下がりますわ。",
+  "after": "対子だけで向かうと、点が約650点下がりますわ。",
+  "why": "w483 清老頭 rp4：push−base 点 −654±1,280（誤差の内＝「下がる」は測りで言い切れない）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.chinroto[0]",
+  "before": "待ち伏せで向かっても、点は普通打ちと同じくらい。",
+  "after": "待ち伏せで向かっても、点は普通打ちとの差が約300点ほど。",
+  "why": "w483 役満表 清老頭 rk2p2：push−base 点 +291±1,702（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.ichihime.chinroto[1]",
+  "before": "対子だけで向かうと、点が下がる。",
+  "after": "対子だけで向かうと、点が約650点下がる。",
+  "why": "w483 清老頭 rp4：push−base 点 −654±1,280（誤差の内＝「下がる」は測りで言い切れない）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.chinroto[0]",
+  "before": "向かっても、点は普通打ちと同じほどです。",
+  "after": "向かっても、点は普通打ちとの差が約300点ほどです。",
+  "why": "w483 役満表 清老頭 rk2p2：push−base 点 +291±1,702（誤差の内）"
+ },
+ {
+  "shelf": 26,
+  "kind": "測った数の一文（std・案）",
+  "where": "koushu-handan.html ADV_W477.std.sensei.chinroto[1]",
+  "before": "対子だけで向かうと、点が下がるのです。",
+  "after": "対子だけで向かうと、点が約650点下がるのです。",
+  "why": "w483 清老頭 rp4：push−base 点 −654±1,280（誤差の内＝「下がる」は測りで言い切れない）"
+ },
+ {
+  "shelf": 43,
+  "kind": "聞き違え（決め足し三の二）",
+  "where": "koushu-handan.html ADV_W477.aomori.butler.yakuhai[0]",
+  "before": "まさにポン材、{lab}の対子をたないでおります。",
+  "after": "まさにポン材、{lab}の対子がございます。",
+  "why": "津軽の「たなぐ（持つ）」の「たないで」が、耳では「持たないで」（打ち消し）に聞こえる。案は標準の文に戻す形（w463 の「執事×青森は標準のまま」の決めにも合う）。方言の言い方を残すなら、終わりが「ない」に聞こえない形を本人が選ぶ"
+ },
+ {
+  "shelf": 43,
+  "kind": "聞き違え（決め足し三の二）",
+  "where": "koushu-handan.html ADV_W477.aomori.butler.yakuhai1[1]",
+  "before": "{lab}の対子を一組たないで、出ましたらポンして危ない時は引きます。",
+  "after": "{lab}の対子が一組、出ましたらポンして、危ない時は引くのでございます。",
+  "why": "同上。v1573 の見本 局60 に実際に出ている（「中の対子を一組たないで」）"
+ },
+ {
+  "shelf": 36,
+  "kind": "場面に合う一語（案）",
+  "where": "koushu-handan.html ADV_W477.bushi.butler.daisangen[0]",
+  "before": "白旗の白も發も中も二枚以上、大三元へ向かってよいのにござる。",
+  "after": "白も發も中も二枚以上、大三元へ向かってよいのにござる。",
+  "why": "「白旗」は降参の意味で、攻めの大三元の文に合わない（w461 武士の語の fits は defend）。言葉の選びは本人。別案：攻めに合う武士の語に替える"
+ },
+ {
+  "shelf": 36,
+  "kind": "場面に合う一語（案）",
+  "where": "koushu-handan.html ADV_W477.bushi.sensei.daisangen[1]",
+  "before": "白旗の白・發・赤備えの中が二枚以上、大三元へ向かいます。",
+  "after": "白・發・赤備えの中が二枚以上、大三元へ向かいます。",
+  "why": "同上"
+ }
+]
