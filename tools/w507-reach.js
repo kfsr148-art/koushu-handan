@@ -187,7 +187,9 @@ function report(parts, el) {
     ['a', 'd'].forEach(sd => ['d', 't'].forEach(m => [0, 1, 2].forEach(i => tn('advc-' + t + '-' + sd + '-' + m + '-' + i, t).forEach(n => shape.add(n)))));
   });
   let w492 = []; ['w492-add.json', 'w502-add.json', 'w504-add.json', 'w504g-add.json'].forEach(f => { try { w492 = w492.concat(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'voice-plan', f), 'utf8')))); } catch (e) { console.log('（' + f + ' が読めない）'); } }); const w492s = new Set(w492);
-  const called = new Set([...dyn, ...pool, ...shape, ...w492]);
+  /* 枠 513：書いた字を advMix が方言で書き替えた名（実機は先にこれを取りに行き、無ければ (予) で標準の声へ落ちる）を、組み立てと同じ作り方で全部数えて足す */
+  const mix = new Set(require(path.join(__dirname, 'w513-mixreach.js')).names);
+  const called = new Set([...dyn, ...pool, ...shape, ...w492, ...mix]);
   /* 字面で本体に在るか（呼ばないうえに、本体の字にも無い物）：標準は名か部品id、方言は声の字（台本 voice-advice-dial.json）が本体の字に在るか */
   const src = fs.readFileSync(HTML, 'utf8').replace(/data:[a-z/+]+;base64,[A-Za-z0-9+/=]+/g, '');
   const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'voice-advice-dial.json'), 'utf8'));
