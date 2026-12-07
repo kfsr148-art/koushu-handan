@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: 'dial（方言の声）／parts（人格の部品）／convert（今の声を AAC へ）'
+        description: 'dial（方言の声）／parts（人格の部品）／convert（今の声を AAC へ）／kana（声は作らず今使う声の読みのカナだけ・枠 512）'
         required: true
         default: 'dial'
 permissions:
@@ -34,6 +34,7 @@ jobs:
             /tools/
             /voice-plan/
             /voice-archived.txt
+            /voice-used.txt
             /adpcm.js
             /reports/voice-m4a-out/
             /adv*.wav.wav

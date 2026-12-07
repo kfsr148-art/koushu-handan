@@ -76,6 +76,10 @@ async function synth(text) {
   let todo = [];   // [名, 字（作る時だけ）]
   if (KIND === 'dial') { todo = lines('voice-plan/dial.txt'); }
   else if (KIND === 'parts') { todo = lines('voice-plan/parts.txt'); }
+  else if (KIND === 'kana') {   /* 枠 512：声は作らず、今使う声（voice-used.txt）の読みのカナだけを OUT/kana-all-s<分担>.tsv（名<TAB>読み<TAB>カナ）に書く */
+    const used = new Set(fs.readFileSync(path.join(ROOT, 'voice-used.txt'), 'utf8').split(/\r?\n/).map(x => x.trim().replace(/[.]m4a$/, '')).filter(Boolean));
+    todo = lines('voice-plan/dial.txt').concat(lines('voice-plan/parts.txt')).filter(x => x[1] && used.has(stem(x[0])));
+  }
   else if (KIND === 'convert') {
     const plan = new Set(lines('voice-plan/dial.txt').map(x => x[0]));
     todo = fs.readdirSync(ROOT).filter(f => /^(adv|color-).*\.wav\.wav$/.test(f) && (!/^advy-/.test(f) || plan.has(f))).sort().map(f => [f, null]);
@@ -85,7 +89,7 @@ async function synth(text) {
   /* 枠 507：voice-archived.txt（枝 voice-archive へ移した呼ばれない声）の名は作り直さない */
   const arcP = path.join(ROOT, 'voice-archived.txt'); const arc = new Set(fs.existsSync(arcP) ? fs.readFileSync(arcP, 'utf8').split(/\r?\n/).map(s => s.trim().replace(/[.]m4a$/, '')).filter(Boolean) : []);
   todo = todo.filter(x => !arc.has(stem(x[0])));
-  const mine = todo.filter((x, i) => i % SHARDS === SHARD && !exists(x[0]));
+  const mine = todo.filter((x, i) => i % SHARDS === SHARD && (KIND === 'kana' || !exists(x[0])));
   console.log(KIND + ' 名簿 ' + todo.length + '本／この分担 ' + SHARD + '/' + SHARDS + ' のこり ' + mine.length + '本');
   PROG.mine = mine.length; if (!mine.length) { PROG.e = 1; } await progress(true);
   if (!mine.length) { console.log('この分担は全部できている'); return; }
@@ -97,6 +101,11 @@ async function synth(text) {
   }
   const t0 = Date.now(); let ok = 0, bytes = 0, fail = 0;
   PROG.t0 = Math.round(t0 / 1000); await progress(true);
+  if (KIND === 'kana') {   /* 枠 512 */
+    const kf = path.join(OUT, 'kana-all-s' + SHARD + '.tsv'); fs.writeFileSync(kf, '');
+    for (const [name, text] of mine) { try { fs.appendFileSync(kf, [name, text, await kanaOf(text)].join(String.fromCharCode(9)) + String.fromCharCode(10)); ok++; } catch (e) { fail++; } PROG.ok = ok; PROG.f = fail; await progress(false); }
+    PROG.e = 1; await progress(true); console.log('カナ ' + ok + '本／失敗 ' + fail); try { sh('docker rm -f vv || true'); } catch (e) { /* */ } return;
+  }
   for (const [name, text] of mine) {
     if ((Date.now() - t0) / 1000 > MAX_SEC) { console.log('時間の区切り（' + MAX_SEC + '秒）で切る'); break; }
     try {
