@@ -2106,6 +2106,13 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     ['失敗の訳は公開の版と比べる', "fetch('panel-ver.txt?_chk='", '公開の版を読んでいない'],
     ['失敗の訳は why= の行で', "'\\nwhy=' + extra",              'why= の行を足していない'],
     ['失敗の訳は絵だけ',     "(t0.tagName === 'IMG') ? imgWhy(t0) : null", '絵の失敗にだけ掛けていない'],
+    /* v297（枠 534）：今の枠の手伝いを表の仕事の箱に日本語名で・528 の赤三つ・state.json が6分古い時の見張りの止まり */
+    ['手伝いは元の枠の箱に',   "oExtra.push({ c: 'help', t: '└ 手伝い：' + String(y.jname || y.desc || '名なし') + mn })", '今の枠の手伝いを表の仕事の箱に出していない'],
+    ['手伝いは枠の番号で結ぶ', "String(y.frame || '') === cf", '手伝いを枠の番号で結んでいない'],
+    ['赤三つを箱に',          "oExtra.push({ c: 'bad', t: String(x.t) })", 'panelView.red を赤で出していない'],
+    ['赤三つを読む',          'lastRed = (d.panelView && Array.isArray(d.panelView.red)) ? d.panelView.red : []', 'panelView.red を読んでいない'],
+    ['見張りの止まりを赤で',   'nS - lastStateAt > 360', 'state.json が6分古い時の赤が無い'],
+    ['手伝いの行の字下げ',     '.progbox .m.help{padding-left:1.2em', '手伝いの行が字下げされていない'],
   ];
   for (const [name, needle, msg] of need) {
     if (html.indexOf(needle) >= 0) { ok(name); } else { ng(name + ' … ' + msg); }
