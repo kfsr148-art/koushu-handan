@@ -2100,6 +2100,12 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     ['頭の枠は二通りとも80px', '#runcat{width:80px; height:80px', '頭の枠が 80x80 でない'],
     ['題の行の高さを固定',  'min-height:80px;', '題の行の高さの固定が無い'],
     ['ヨシ待ちの字は題の行へ', 'headWait',              '題の行の三つ目が無い'],
+    /* v296（枠 523）：絵の読み込み失敗の知らせに訳を足す仕掛け。取り直し（no-store）・版の食い違い・why= の行・絵だけに掛ける所を字面で見張る */
+    ['失敗の訳の仕掛け',     'function imgWhy(el)',             '訳を取る関数が無い'],
+    ['失敗の訳は取り直しで', "fetch(src, { cache: 'no-store' })", '同じ道を no-store で取り直していない'],
+    ['失敗の訳は公開の版と比べる', "fetch('panel-ver.txt?_chk='", '公開の版を読んでいない'],
+    ['失敗の訳は why= の行で', "'\\nwhy=' + extra",              'why= の行を足していない'],
+    ['失敗の訳は絵だけ',     "(t0.tagName === 'IMG') ? imgWhy(t0) : null", '絵の失敗にだけ掛けていない'],
   ];
   for (const [name, needle, msg] of need) {
     if (html.indexOf(needle) >= 0) { ok(name); } else { ng(name + ' … ' + msg); }
