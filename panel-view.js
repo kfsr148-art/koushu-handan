@@ -234,6 +234,58 @@ function weekJobUpdate(d, now) {
   if (r.finish) { try { fs.appendFileSync(path.join(home, 'job-week-history.tsv'), [r.finish.at, r.finish.mikomi, r.finish.delta, r.finish.minutes, (r.finish.cost === null || r.finish.cost === undefined) ? '' : r.finish.cost.toFixed(3)].join(String.fromCharCode(9)) + String.fromCharCode(10)); } catch (e) { } }
   return r.view;
 }
+// 枠 515（棚 45）：今走っている枠一つの5時間枠（rl の five_hour）の使用量。始まりは job-sync.js の frame-in が ~/.claude/frame-use.json に控えた
+//   受け取り時の five_hour の%と resets_at。見張りの呼びのたびに frame-use-live.json へ「最後に見た%と resets_at・リセット前に使った分の足し」を書き継ぐ。
+//   ＊fuseStep は純粋（ファイルを触らない）。リセット（resets_at が10分を越えて進んだ・resets_at が無ければ%が下がった）をまたいだら、
+//     その窓で使った分（窓の最後に見た% − 窓の始まり。始まりの窓は受け取り時の%・後の窓は 0）を carried に足す。
+//     窓の最後の値を一度も見ていない（始まりの後に一度も見ずにリセットを越えた）時は、その窓は100%まで使ったと見て足し、guess（見当）を立てる。
+function fuseStep(rec, smp) {
+  const r = Object.assign({}, rec || {});
+  if (!smp || typeof smp.pct !== 'number' || !isFinite(smp.pct)) { return r; }
+  const reset = Number(smp.reset) || 0;
+  if (typeof r.startPct !== 'number') { return { startPct: smp.pct, startReset: reset, lastPct: smp.pct, lastReset: reset, carried: 0, guess: false, resets: 0, seen: false, late: true }; }
+  if (typeof r.lastPct !== 'number') { r.lastPct = r.startPct; r.lastReset = Number(r.startReset) || 0; }
+  r.carried = Number(r.carried) || 0; r.resets = Number(r.resets) || 0;
+  const lr = Number(r.lastReset) || 0;
+  const crossed = (reset > 0 && lr > 0) ? (reset - lr > 600) : (smp.pct < r.lastPct);
+  if (crossed) {
+    const seg0 = r.resets === 0 ? r.startPct : 0;
+    if (r.seen) { r.carried += Math.max(0, r.lastPct - seg0); } else { r.carried += Math.max(0, 100 - seg0); r.guess = true; }
+    r.resets += 1;
+  }
+  r.lastPct = smp.pct; if (reset > 0) { r.lastReset = reset; } r.seen = true;
+  return r;
+}
+// 始まり（{pct, reset}）から見た値の並びを畳む。検査の作り値もこれで通す
+function fuseCalc(start, samples) {
+  let r = (start && typeof start.pct === 'number') ? { startPct: start.pct, startReset: Number(start.reset) || 0, lastPct: start.pct, lastReset: Number(start.reset) || 0, carried: 0, guess: false, resets: 0, seen: false } : {};
+  (Array.isArray(samples) ? samples : []).forEach(s => { r = fuseStep(r, s); });
+  return r;
+}
+function fuseUsed(r) { if (!r || typeof r.startPct !== 'number') { return null; } return (Number(r.carried) || 0) + Math.max(0, (typeof r.lastPct === 'number' ? r.lastPct : r.startPct) - ((Number(r.resets) || 0) === 0 ? r.startPct : 0)); }
+// パネルの表の仕事の箱に出す一行。shared＝この枠の間に同時に走った枠がある（含めた枠・下請けや雲に手を付けた枠）
+function fuseLine(r, shared) {
+  const u = fuseUsed(r); if (u === null) { return ''; }
+  const R = x => Math.round(x);
+  return 'この枠で使った分 ' + (r.guess ? '約' : '') + R(u) + '%（' + (r.late ? '見始め' : '始まり') + R(r.startPct) + '%→' + (r.resets ? (r.resets > 1 ? 'リセット' + r.resets + '回→' : 'リセット→') : '') + '今' + R(r.lastPct) + '%' + (r.guess ? '・リセット前は100%と見た' : '') + '）' + (shared ? '・同時に走った枠の分と分けられない' : '');
+}
+function frameUseUpdate(d, now) {
+  const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude');
+  const rdj = f => { try { return JSON.parse(fs.readFileSync(path.join(home, f), 'utf8').replace(/^\uFEFF/, '')); } catch (e) { return null; } };
+  let job = '', frames = [], pend = 0;
+  try { const t = fs.readFileSync(path.join(home, 'job-steps.txt'), 'utf8').replace(/^\uFEFF/, ''); job = ((/^仕事:[ ]*(.*)$/m.exec(t) || [])[1] || '').trim(); frames = ((/^枠:[ ]*(.*)$/m.exec(t) || [])[1] || '').split(/[・,、]/).map(x => x.trim()).filter(x => /^20[0-9]{2}-/.test(x)); pend = (t.match(/^\[(?!x\])[^\]]*\]/gm) || []).length; } catch (e) { }
+  const live = rdj('frame-use-live.json') || {};
+  if (!job || !frames.length || !pend) { if (live.key) { try { fs.writeFileSync(path.join(home, 'frame-use-live.json'), '{}'); } catch (e) { } } return null; }
+  const key = frames.slice().sort()[0], led = rdj('frame-use.json') || {}, st = (led.frames && led.frames[key]) || null;
+  let rec = (live.key === key && live.rec) ? live.rec : ((st && typeof st.startPct === 'number') ? fuseCalc({ pct: st.startPct, reset: st.startReset }, []) : {});
+  const u = rdj('usage.json');
+  try { const at = Date.parse(u.at || ''), fh = u.rate_limits && u.rate_limits.five_hour; if (fh && typeof fh.used_percentage === 'number' && at > 0 && Date.now() - at < 30 * 60 * 1000 && !(st && st.recAt && at < Date.parse(String(st.recAt).replace(' ', 'T')) - 60000)) { rec = fuseStep(rec, { pct: fh.used_percentage, reset: Number(fh.resets_at) || 0 }); } } catch (e) { }
+  const handed = (d && d.foot && Array.isArray(d.foot.handedList)) ? d.foot.handedList.length : 0;
+  const shared = !!(live.key === key && live.shared) || frames.length > 1 || handed > 0;
+  try { fs.writeFileSync(path.join(home, 'frame-use-live.json'), JSON.stringify({ key: key, rec: rec, shared: shared, at: now || Math.floor(Date.now() / 1000) })); } catch (e) { }
+  const used = fuseUsed(rec);
+  return used === null ? null : { key: key, line: fuseLine(rec, shared), used: Math.round(used), start: rec.startPct, now: rec.lastPct, resets: rec.resets || 0, guess: !!rec.guess, shared: shared };
+}
 // 枠 三百七十五（v277）：頭の字の「何をしているか・なぜか」。窓が枠を受けた時に控え（~/.claude/work-note.txt）へ「ねこ: <平たい普通の言葉の一文>」と書く（鍵の名はそのまま）。枠の番号は外す。行が無ければ空。
 function nyaLine() {
   try {
@@ -313,7 +365,7 @@ function allView(d, now) {
 }
 
 // 字の組み立ては panel-core.js の物をそのまま出す（panel-check.js・endat の検査が読む口。写しではない）
-module.exports = { modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
+module.exports = { modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
 
 if (require.main === module) {
   // 使い方：node panel-view.js <state.json の道> [<出し先の道>]  出し先が無ければ標準出力（PowerShell の文字化けを避けるため、見張りは道を渡す）
@@ -323,7 +375,7 @@ if (require.main === module) {
   if (!d.ura) { try { d.ura = JSON.parse(fs.readFileSync(path.join(require('os').homedir(), '.claude', 'ura-out.json'), 'utf8').replace(/^﻿/, '')); } catch (e) { } }
   // v203（枠 五十）：表と裏方の全部終わる見込みは、隣の endat.js で組む（~/.claude の台帳・段の台帳・下請けと雲の控えを読む）。こけたら eta 無しで今までどおり
   if (!d.eta) { try { d.eta = require(path.join(ROOT, 'endat.js')).compute(d); } catch (e) { } }
-  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')); try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
+  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')); try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   try { pvo.frameUse = frameUseUpdate(d); } catch (e) { pvo.frameUse = null; }   /* 枠 515（棚 45）：今の枠の5時間枠の使用量 */   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
   const out = JSON.stringify(pvo);
   if (process.argv[3]) { fs.writeFileSync(process.argv[3], out, 'utf8'); } else { process.stdout.write(out); }
 }

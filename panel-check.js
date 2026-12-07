@@ -915,7 +915,7 @@ function staticParts() {
       const SRCN = ['core', 'paintStateLine', 'gaugeHtml', 'endShort', 'uraCount', 'boxSpec', 'headEta', 'etaRow', 'uraGroups', 'waitEtaRow', 'pad2s', 'mkEndSec', 'modelText'], src = SRCN.map(n => cutFn(H, n));   /* v210：包み（一行）も切り出す・panel-core.js は window.PanelCore で渡す */
       if (src.some(x => !x)) { ng('切り出せない関数がある（' + SRCN.filter((n, i) => !src[i]).join('・') + '）'); }
       else {
-        const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel'];
+        const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel', 'lastFrameUse'];
         const fp = new Function('S', 'var window = S.win, ' + VARS.map(v => v + ' = S.' + v).join(', ') + ';' + LF + 'function $(id) { return S.el[id] || null; }' + LF + "function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }" + LF + "function stateLineText() { return ''; }" + LF + "function headText() { return ''; }" + LF + "function paintHeadAct(hw) { hw.textContent = headText(); }" + LF + src.join(LF) + LF + 'paintStateLine();');
         const paint = (d, ura, open, ov) => {
           const el = { progBox: { innerHTML: '', className: '' }, btnSteps: { className: '', textContent: '', setAttribute: function () { } }, stLine: { hidden: true, innerHTML: '' }, headWait: { textContent: '' } };
@@ -2191,6 +2191,24 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     }
     if (html.indexOf('id="weekJob"') >= 0 && html.indexOf('id="wjEst"') >= 0 && html.indexOf('panelView.weekJob') >= 0 && html.indexOf('.weekjob[hidden]{display:none;}') >= 0 && html.indexOf('id="wjEnd"') >= 0 && html.indexOf("eAt ? ('終了予定 ' + eAt) : ''") >= 0 && html.indexOf('.weekjob .wj-end:empty{display:none;}') >= 0 && html.indexOf('.wj-end:empty{display:none;}') >= 0) { ok('パネル：「返事パネル」の字の下に #weekJob（見込み・今まで）を state.json の panelView.weekJob から出す字面がある'); }
     else { ng('パネルの週の使用量の字面が無い'); }
+  }
+  /* v295（枠 515・棚 45）：今の枠の5時間枠の使用量（fuseStep・fuseCalc は純粋）。作り値：リセット前の最後の値が分かる時（80→95→リセット→10＝25%）／分からない時（80→リセット→10＝(100-80)+10＝約30%・見当の印）／
+     リセットなし（18→22→30＝12%）／resets_at が無く%が下がった時もリセットと見る（80→90→5＝15%）／二度のリセット（70→90→R→60→R→5＝20+60+5＝85%）／同時に走った枠の一言。パネルは表の仕事のゲージの下に panelView.frameUse.line を出す字面がある */
+  {
+    const PVf = require(path.join(path.dirname(SRC), 'panel-view.js')), R1 = 1796629800, R2 = R1 + 18000, R3 = R2 + 18000;
+    const fa = PVf.fuseCalc({ pct: 80, reset: R1 }, [{ pct: 95, reset: R1 }, { pct: 10, reset: R2 }]), fb = PVf.fuseCalc({ pct: 80, reset: R1 }, [{ pct: 10, reset: R2 }]);
+    const fc = PVf.fuseCalc({ pct: 18, reset: R1 }, [{ pct: 22, reset: R1 }, { pct: 30, reset: R1 + 30 }]), fd = PVf.fuseCalc({ pct: 80, reset: 0 }, [{ pct: 90, reset: 0 }, { pct: 5, reset: 0 }]);
+    const fe = PVf.fuseCalc({ pct: 70, reset: R1 }, [{ pct: 90, reset: R1 }, { pct: 60, reset: R2 }, { pct: 5, reset: R3 }]), fn = PVf.fuseCalc(null, []);
+    const fl = PVf.fuseStep({}, { pct: 33, reset: R1 });
+    const goodF = PVf.fuseUsed(fa) === 25 && !fa.guess && PVf.fuseLine(fa, false) === 'この枠で使った分 25%（始まり80%→リセット→今10%）'
+      && PVf.fuseUsed(fb) === 30 && fb.guess === true && PVf.fuseLine(fb, false) === 'この枠で使った分 約30%（始まり80%→リセット→今10%・リセット前は100%と見た）'
+      && PVf.fuseUsed(fc) === 12 && PVf.fuseLine(fc, false) === 'この枠で使った分 12%（始まり18%→今30%）' && PVf.fuseLine(fc, true) === 'この枠で使った分 12%（始まり18%→今30%）・同時に走った枠の分と分けられない'
+      && PVf.fuseUsed(fd) === 15 && PVf.fuseUsed(fe) === 85 && fe.resets === 2 && /リセット2回→今5%/.test(PVf.fuseLine(fe, false))
+      && PVf.fuseUsed(fn) === null && PVf.fuseLine(fn, false) === '' && fl.late === true && PVf.fuseLine(fl, false) === 'この枠で使った分 0%（見始め33%→今33%）';
+    if (goodF) { ok('今の枠の5時間枠の使用量：リセット前の最後の値が分かる時 80→95→R→10＝25%／分からない時 80→R→10＝約30%（100%と見た）／リセットなし 12%／resets_at 無しで%が下がればリセット 15%／二度のリセット 85%／同時に走った枠の一言／始まりが無ければ見始め'); }
+    else { ng('今の枠の5時間枠の使用量の数え方が違う：' + JSON.stringify([PVf.fuseUsed(fa), PVf.fuseUsed(fb), PVf.fuseUsed(fc), PVf.fuseUsed(fd), PVf.fuseUsed(fe), PVf.fuseLine(fb, false), PVf.fuseLine(fl, false)])); }
+    if (html.indexOf("var lastFrameUse = '';") >= 0 && html.indexOf("d.panelView.frameUse.line") >= 0 && html.indexOf("if (id === 'omoteSec' && lastFrameUse) { r.push({ c: 'fuse', t: lastFrameUse }); }") >= 0 && html.indexOf("if (r.c === 'fuse') { return '<div class=\"pb pg-u\"><span class=\"pg-use\" id=\"frameUse\">' + esc(r.t)") >= 0 && /\.progbox \.pg-use\{[^}]*white-space:normal;[^}]*\}/.test(html)) { ok('パネルは表の仕事のゲージの下に panelView.frameUse.line を一行出す字面がある（折り返して切らない）'); }
+    else { ng('パネルの「この枠で使った分」の字面が無い'); }
   }
   /* v225（枠 百六十二）：棚（panelView.shelf）。shelf.json から n・pct・items が組まれ、無ければ null。パネルは釦を「棚 N件・約M%」にし、直近に終わった三件は「くわしく」の rows に入る字面がある */
   {
