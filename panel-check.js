@@ -2113,6 +2113,9 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     ['赤三つを読む',          'lastRed = (d.panelView && Array.isArray(d.panelView.red)) ? d.panelView.red : []', 'panelView.red を読んでいない'],
     ['見張りの止まりを赤で',   'nS - lastStateAt > 360', 'state.json が6分古い時の赤が無い'],
     ['手伝いの行の字下げ',     '.progbox .m.help{padding-left:1.2em', '手伝いの行が字下げされていない'],
+    /* v298（枠 541 三・545）：ヨシ待ち0件の釦を出さない・表の仕事の箱の赤い行をとなりの小さい行と同じ字に */
+    ['ヨシ待ち0件は釦を出さない', "dbx.classList.toggle('hide', lastYoshiOpen.length === 0 && h.textContent === '👈 ヨシ待ち 0件')", 'ヨシ待ちが0件でも釦が出ている'],
+    ['表の仕事の赤い行は小さい字', '.progbox #omoteSec .m.bad{font-size:14px; font-weight:400; line-height:1.5;}', '表の仕事の箱の赤い行がとなりの行より大きい・太い'],
   ];
   for (const [name, needle, msg] of need) {
     if (html.indexOf(needle) >= 0) { ok(name); } else { ng(name + ' … ' + msg); }
