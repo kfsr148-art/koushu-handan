@@ -79,6 +79,7 @@ jobs:
             /tools/
             /voice-yomi-fix.json
             /voice-yomi-allow.txt
+            /reports/voice-kana.tsv
             /*.m4a
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
@@ -113,6 +114,9 @@ jobs:
           fi
           # 出来た声は直下へ移す（reports/voice-m4a-out には置かない）
           cp collected/*.m4a .
+          # 枠 555：作った声のカナを声のカナの台帳（reports/voice-kana.tsv）へ差し替え・書き足す。check.yml がこの台帳を読みの物差しに掛ける
+          KM2=$(find collected -name 'kana-made-s*.tsv' 2>/dev/null | sort)
+          if [ -n "$KM2" ] && [ -f tools/voice-kana-merge.js ]; then node tools/voice-kana-merge.js reports/voice-kana.tsv $KM2 && git add -- reports/voice-kana.tsv; fi
           # 台帳（voice-used.txt）の声が直下に全部在るかを突き合わせる。欠けが在れば、揃うまで配りは呼ばない
           MISSING=$(while read -r f; do if [ -n "$f" ] && [ ! -f "$f" ]; then echo "$f"; fi; done < voice-used.txt | wc -l)
           echo "台帳の欠け ${MISSING}本"
@@ -120,7 +124,7 @@ jobs:
           git config user.email "koushu-voice-bot@users.noreply.github.com"
           git add -- ./*.m4a
           # 枠 三百五十八：押す前の見張り。足す物は直下の *.m4a だけ。ほかの物が混じっていたら押さず、ntfy で知らせて止まる（枝の作りかけが main へ運ばれて配信が止まった 11-25 の再発を防ぐ）
-          OTHER=$(git diff --cached --name-only | grep -v -E '^[^/]+[.]m4a$' || true)
+          OTHER=$(git diff --cached --name-only | grep -v -E '^[^/]+[.]m4a$|^reports/voice-kana[.]tsv$' || true)
           if [ -n "$OTHER" ]; then
             echo "押さない：直下の *.m4a 以外が混じっている：$OTHER"
             curl -s -H "Title: voice-m4a: stopped before push (non-m4a mixed)" -d "workflow=${{ github.workflow }} ref=${{ github.ref }} mixed: $(echo "$OTHER" | head -5 | tr '\n' ' ')" "https://ntfy.sh/${{ secrets.NTFY_TOPIC }}" > /dev/null || true
