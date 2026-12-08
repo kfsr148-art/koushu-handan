@@ -331,9 +331,13 @@ function modelView() {
 //   SHADOW_HOME＝作り値の皿。
 function redThree(d, now) {
   const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), o = [];
+  // 2026-12-09 枠 564：詰まり番（~/.claude/tsumari-ban.js・毎分）が tsumari-now.json に出す行（①鈴だけで枠なし・②急ぎが割り込めない・③空回り・④受領が無い・⑤番の起こし直し）。
+  //   新しい（5分以内）間は、受け取り3分超と鈴だけで枠なしはここを読まずに詰まり番の行を出す（同じ事を二か所で見ない）。古い・無い時は今までの見方に戻る。
+  let tb = null; try { tb = JSON.parse(fs.readFileSync(path.join(home, 'tsumari-now.json'), 'utf8')); if (!tb || !Array.isArray(tb.items) || !(now - Number(tb.at) >= -120 && now - Number(tb.at) < 300)) { tb = null; } } catch (e) { tb = null; }
+  if (tb) { tb.items.forEach(function (x) { if (x && x.t) { o.push({ k: String(x.k || 'tsumari'), t: String(x.t).slice(0, 80) }); } }); }
   try {
     const nl = String.fromCharCode(10), tab = String.fromCharCode(9);
-    fs.readFileSync(path.join(home, 'inbox.txt'), 'utf8').split(nl).forEach(function (l) {
+    if (!tb) fs.readFileSync(path.join(home, 'inbox.txt'), 'utf8').split(nl).forEach(function (l) {
       const m = /^\[ \] ([0-9]{4})-([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2}):([0-9]{2})[ ]+(.*)$/.exec(l.replace(/\r$/, ''));
       if (!m || !/橋（合図|急ぎ|止め/.test(m[7])) { return; }
       const at = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5], +m[6]) / 1000;
@@ -351,7 +355,7 @@ function redThree(d, now) {
     if (fs.existsSync(ws)) { const age = now - Math.floor(fs.statSync(ws).mtimeMs / 1000); if (age > 360) { o.push({ k: 'watch', t: '見張りが止まった：watch-notify の足跡が' + Math.floor(age / 60) + '分動かない' }); } }
   } catch (e) { }
   // 2026-12-09 枠 556 五：鈴だけで枠なし（bridge-ledger.js --none が bell-noframe.json に {at, mark, hm} を書く・枠を受けた呼びで消す）。6時間で出さない。inbox.txt が無くても出すので外の try に置く。
-  try { const BN = JSON.parse(fs.readFileSync(path.join(home, 'bell-noframe.json'), 'utf8')), ba = Number(BN && BN.at); if (ba > 0 && now - ba >= 0 && now - ba < 21600) { o.push({ k: 'bellnoframe', t: '鈴だけで枠なし（' + (String(BN.hm || '') || '刻不明') + ' の鈴・橋に新しい枠が無い）' }); } } catch (e) { }
+  if (!tb) try { const BN = JSON.parse(fs.readFileSync(path.join(home, 'bell-noframe.json'), 'utf8')), ba = Number(BN && BN.at); if (ba > 0 && now - ba >= 0 && now - ba < 21600) { o.push({ k: 'bellnoframe', t: '鈴だけで枠なし（' + (String(BN.hm || '') || '刻不明') + ' の鈴・橋に新しい枠が無い）' }); } } catch (e) { }
   return o;
 }
 function panelView(d, notices, ntfySent, now) {
