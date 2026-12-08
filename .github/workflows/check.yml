@@ -205,6 +205,11 @@ jobs:
           node-version: 24
       - name: 呼びうる名−声のある名＝0
         run: node tools/w549-reach.js ${{ matrix.dial }} all "$RUNNER_TEMP/reach.json" --check
+      # 枠 555：声の読み違い。声のカナの台帳（reports/voice-kana.tsv・雲の voice-m4a が声を作るたびに差し替える）を読みの物差しに掛け、
+      #   1本でも違えば落ちて配信が止まる。既知の残り（小さいャュョを大きく読む声）は voice-yomi-allow.txt。std の回だけで一度回す。
+      - name: 声のカナが正しい読みと合う（読み違い＝0）
+        if: matrix.dial == 'std'
+        run: node tools/voice-yomi-gate.js --kana reports/voice-kana.tsv --fix voice-yomi-fix.json --allow voice-yomi-allow.txt --out "$RUNNER_TEMP/yomi-gate.tsv"
 
   # ---- 二段半：検査を通った印（check-pass）を進める（2026-11-22・枠 七十で配信の段から外へ出した）----
   #   ＊前は配信の段（群れ group: pages の中）で進めていた。群れの「待ち」は一本だけで、後から札と状態の配信が並ぶと
