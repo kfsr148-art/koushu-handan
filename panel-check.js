@@ -915,7 +915,7 @@ function staticParts() {
       const SRCN = ['core', 'paintStateLine', 'gaugeHtml', 'endShort', 'uraCount', 'boxSpec', 'headEta', 'etaRow', 'uraGroups', 'waitEtaRow', 'pad2s', 'mkEndSec', 'modelText'], src = SRCN.map(n => cutFn(H, n));   /* v210：包み（一行）も切り出す・panel-core.js は window.PanelCore で渡す */
       if (src.some(x => !x)) { ng('切り出せない関数がある（' + SRCN.filter((n, i) => !src[i]).join('・') + '）'); }
       else {
-        const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel', 'lastFrameUse'];
+        const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel', 'lastFrameUse', 'lastSplit'];
         const fp = new Function('S', 'var window = S.win, ' + VARS.map(v => v + ' = S.' + v).join(', ') + ';' + LF + 'function $(id) { return S.el[id] || null; }' + LF + "function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }" + LF + "function stateLineText() { return ''; }" + LF + "function headText() { return ''; }" + LF + "function paintHeadAct(hw) { hw.textContent = headText(); }" + LF + src.join(LF) + LF + 'paintStateLine();');
         const paint = (d, ura, open, ov) => {
           const el = { progBox: { innerHTML: '', className: '' }, btnSteps: { className: '', textContent: '', setAttribute: function () { } }, stLine: { hidden: true, innerHTML: '' }, headWait: { textContent: '' } };
@@ -1132,6 +1132,9 @@ function staticParts() {
       const CARDS = [[], [C1, C2], [C3, CN], [C1, C2, C3, C4, CN]], NTFYS = [[], [N1, N2], [N3], [N4, N5], [N1, N2, N3, N4, N5]], READS = ['', '2026-11-22 02:22:10', '2026-11-22 03:10:22', '2026-11-22 04:30:00', 'ばらばら'];
       const URAS = [null, { sub: { running: 1, items: [{ id: 'a' }], recent: [] }, cloud: { running: [], recent: [] } }];
       const STATS = ['', '作業中', '検査中', '待ち', 'ヨシ待ち', '動きなし', '止まり（使用量・13:00 にリセット）', '手待ち'];
+      /* v299（枠 551）：総当たりの間は panelView を空の作り値の皿（SHADOW_HOME・KS_HOME）で回す。生の ~/.claude と koushu-state を読むと、redThree が毎回 inbox.txt・orders-open.tsv（合わせて約1.4MB）を読み、9600組で数十分かかって --static が終わらなかった */
+      const keepSH4 = process.env.SHADOW_HOME, keepKS4 = process.env.KS_HOME, dirSH4 = fs.mkdtempSync(path.join(require('os').tmpdir(), 'koushu-pc4-')); process.env.SHADOW_HOME = dirSH4; process.env.KS_HOME = dirSH4;
+      try {
       let n = 0, badN = 0, seenL = {}, seenH = {};
       CARDS.forEach(cards => NTFYS.forEach(ntfys => READS.forEach(rd => STATS.forEach(st => URAS.forEach(ura => [0, NOW - 60, NOW - 400].forEach(ow => [0, 1].forEach(k => {
         const d = { stat: st, detail: '残りの段 2・次「作り値」（なし）', ura: ura, cardOwedAt: ow, cardOwedEta: ow ? ow + 150 : 0, kumo: k ? '雲：検査 見込み 23:59' : '', cloud: st === '' ? '検査中：v1 の走り' : '', senkoReadAt: rd };
@@ -1145,6 +1148,7 @@ function staticParts() {
       /* 端末だけの入力：本人が端末で押した写した印はパネルだけが知る（panelView は senkoReadAt だけ）。差はこの一つだけで、basis に書いてある */
       const cpd = panelOf({ stat: '手待ち' }, [C4], [], [keyOf(C4)]), cpv = PV.panelView({ stat: '手待ち' }, [C4], [], NOW);
       if (cpd.left === 0 && cpv.left === 1 && /写した」印は含まない/.test(cpv.basis)) { ok('端末の写した印だけは端末の中（パネル 0件／panelView 1件）。panelView の basis にその旨が載る'); } else { ng('端末の写した印の扱いが違う：' + cpd.left + '／' + cpv.left); }
+      } finally { if (keepSH4 === undefined) { delete process.env.SHADOW_HOME; } else { process.env.SHADOW_HOME = keepSH4; } if (keepKS4 === undefined) { delete process.env.KS_HOME; } else { process.env.KS_HOME = keepKS4; } try { fs.rmSync(dirSH4, { recursive: true, force: true }); } catch (e) { } }
     }
   }
   /* ---- ⑤の二十六 v211（本人の枠 七十八・七十九）：底のボタンは四つ×二段の八つを一つの決め（.btn4row）で並べる／まとめて写すは隠さず上の段の四つ目／押し通知や板の行をボタンの上に足さない。
@@ -2552,6 +2556,16 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       if (!bad.length && wiredY && TXm.ASK === '問いを出しています' && TXm.ASK_LATE === '問いの札が届いていません') { ok('上と下のヨシ待ちは同じ一つの数：' + n + '通り（作業中／待ち／手待ち／検査中／ヨシ待ち × 届いた問いの札 0・1・2）で食い違い 0 件・窓がヨシ待ちで札が0件の間は「' + TXm.ASK + '」（緑の服の猫・黄）・5分を越えたら「' + TXm.ASK_LATE + '」（赤）・panelView の head も同じ'); }
       else { ng('上と下のヨシ待ちが食い違う ' + bad.length + ' 件' + (wiredY ? '' : '（panel.html・panel-view.js の配りが足りない）') + '：' + bad.slice(0, 4).join(' ／ ')); }
     }
+  }
+  /* v299（枠 551 四）：表の仕事の箱の割りの一行（panel-core.js の splitOf）。「2本：…」→2・「割らない：…」→数なし・空→行なし・割り直しの刻は残す・パネルはゲージの下に出す */
+  {
+    const SP = PCORE.splitOf, LF2 = String.fromCharCode(10);
+    const s1 = SP({ steps: { job: 'x', rows: [], split: '2本：パネルを手伝い一本／窓は job-sync の段を受け持つ・CLAUDE.md の決めも窓／順：CLAUDE.md と試しの枠は一本ずつ' } });
+    const s2 = SP({ steps: { split: '割らない：一つの台本だけ' } }), s3 = SP({ steps: { split: '' } }), s4 = SP({}), s5 = SP('3本：a／b（割り直し 12:34・前は 2本：c）');
+    const wired = cutFn(html, 'applySteps').indexOf('core().splitOf(') >= 0 && html.indexOf("if (id === 'omoteSec' && lastSplit) { r.push({ c: 'split', t: lastSplit }); }") >= 0;
+    const good = s1.n === 2 && /^割り 2本：パネルを手伝い一本/.test(s1.text) && /…$/.test(s1.text) && s2.n === null && s2.text === '割らない：一つの台本だけ' && s3.text === '' && s4.text === '' && s5.n === 3 && s5.text === '割り 3本：a／b（割り直し 12:34）' && s1.text.indexOf(LF2) < 0;
+    if (good && wired) { ok('割りの一行（splitOf）：「2本：…」→割り 2本（長い本文は「…」）・「割らない：…」→数なし・そのまま・空／無し→行なし・割り直し HH:MM は残す・パネルは表の仕事の箱のゲージの下に出す'); }
+    else { ng('割りの一行が違う' + (wired ? '' : '（panel.html の配りが足りない）') + '：' + JSON.stringify([s1, s2, s3, s4, s5])); }
   }
   /* v210：panel-core.js の指定（?_v=）と中の VER も同じ数（違うと古い取り置きを掴むか、部品と本の版がずれる） */
   { const vSrc = pick(html, '<script src="panel-core.js?_v=', '"'); if (vSrc && vSrc === vScript && PCORE.VER === vScript) { ok('panel-core.js の指定（?_v=' + vSrc + '）と中の VER（' + PCORE.VER + '）も同じ版'); } else { ng('panel-core.js の版がずれた（?_v=' + vSrc + '・VER ' + PCORE.VER + '・PANEL_VER ' + vScript + '）'); } }

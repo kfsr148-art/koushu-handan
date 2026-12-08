@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '298';
+  var VER = '299';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -201,6 +201,20 @@
     var pend = rows.filter(function (x) { return s(x.k) !== 'x'; }), dn = rows.filter(function (x) { return s(x.k) === 'x'; });
     return { from: 'rows', job: s(S.job).trim(), total: rows.length, done: dn.length, now: pend[0] ? s(pend[0].t).trim() : '', nowK: pend[0] ? s(pend[0].k) : '', last: dn.length ? s(dn[dn.length - 1].t).trim() : '', next: pend[1] ? s(pend[1].t).trim() : '' };
   }
+  /* 割り（v299・枠 551 四）：state.json の steps.split（job-sync.js が書く）を表の仕事の箱の一行にする。v＝state か字。
+     「2本：…」→ n=2・「割り 2本：…」／「割らない：…」→ n=null・そのまま／末尾の「（割り直し HH:MM・前は …）」は「（割り直し HH:MM）」で残す／空→ text ''（行を出さない）。本文は36字で「…」 */
+  function splitOf(v) {
+    var x = (v && typeof v === 'object') ? ((v.steps && typeof v.steps === 'object') ? v.steps.split : '') : v;
+    var t = String(x == null ? '' : x).replace(/[ 　\t\r\n]+/g, ' ').trim(), re = '';
+    if (!t) { return { n: null, text: '' }; }
+    var rm = t.match(/（割り直し[ 　]*([0-9]{1,2}:[0-9]{2})[^）]*）[ ]*$/);
+    if (rm) { re = '割り直し ' + rm[1]; t = t.slice(0, rm.index).trim(); }
+    var nm = t.match(/^([0-9]+)本[：:]?[ ]*/), n = nm ? Number(nm[1]) : null, body = nm ? t.slice(nm[0].length).trim() : t;
+    if (body.length > 36) { body = body.slice(0, 36) + '…'; }
+    var text = (n !== null) ? ('割り ' + n + '本' + (body ? '：' + body : '')) : body;
+    if (re) { text += '（' + re + '）'; }
+    return { n: n, text: text };
+  }
   /* 公開の版の一行（v212・本人の枠 七十七）：state.json の pubVer（見張りが compare-dest.js の控えから運ぶ・公開の panel-ver.txt の実物）。
      段の字（「v208 を公開し直す」）からは読まない。o＝{ pubVer, pubVerAt（その版を初めて見た刻）, coreVer（手元の部品の版） }。pubVer が無ければ空 */
   function pubLine(o) {
@@ -356,7 +370,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, splitOf: splitOf, pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });
