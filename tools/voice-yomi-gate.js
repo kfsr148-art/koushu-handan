@@ -342,6 +342,10 @@ function main() {
   const fixes = loadFixes(get('--fix') || 'voice-yomi-fix.json');
   const rows = []; files.forEach(f => fs.readFileSync(f, 'utf8').split(/\r?\n/).forEach(l => { if (l && l[0] !== '#') { const c = l.split('\t'); rows.push([c[0], c[1] || '', c.slice(2).join('\t')]); } }));
   const r = run(rows, fixes);
+  /* 枠 555：--allow <名の一覧>。既知の残り（小さいャュョを大きく読む声・直し方が立たない物）だけを止めずに数える。新しい読み違いは今までどおり落とす */
+  const allowF = get('--allow'); let allowed = 0;
+  if (allowF && fs.existsSync(allowF)) { const A = new Set(fs.readFileSync(allowF, 'utf8').split(/\r?\n/).map(s => s.trim().replace(/[.](wav[.]wav|m4a)$/, '')).filter(s => s && s[0] !== '#')); const keep = r.diffs.filter(d => !A.has(String(d[0]).replace(/[.](wav[.]wav|m4a)$/, ''))); allowed = r.diffs.length - keep.length; r.diffs = keep; }
+  if (allowed) console.log('既知の残り（--allow）で止めなかった ' + allowed + '本');
   const out = get('--out');
   if (out) { fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true }); fs.writeFileSync(out, '# 名\t字\t今のカナ\t正しいカナ\tどの語\t訳\n' + r.diffs.map(d => d.join('\t')).join('\n') + (r.diffs.length ? '\n' : '')); }
   console.log('読んだ ' + files.length + '本の tsv・' + r.total + '行／合う ' + r.ok + '／違い ' + r.diffs.length + '／カナ無し ' + r.empty + '／判じられない所を含む行 ' + r.withUnk);

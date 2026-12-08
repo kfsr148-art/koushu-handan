@@ -76,6 +76,9 @@ jobs:
           sparse-checkout: |
             /reports/voice-m4a-out/
             /voice-used.txt
+            /tools/
+            /voice-yomi-fix.json
+            /voice-yomi-allow.txt
             /*.m4a
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
@@ -88,6 +91,26 @@ jobs:
           N=$(find collected -name '*.m4a' 2>/dev/null | wc -l)
           echo "出来た声 ${N}本"
           if [ "$N" -eq 0 ]; then echo "新しい声は無かった"; exit 0; fi
+          # 枠 555：読みの関門。作った声のカナ（kana-made-s*.tsv）をまとめて tools/voice-yomi-gate.js に掛け、終了1なら押さずに落とす。関門の台本かカナが無い時は飛ばす。kind=kana の時は呼ばない
+          if [ "${{ github.event.inputs.kind }}" != "kana" ] && [ -f tools/voice-yomi-gate.js ]; then
+            KM=$(find collected -name 'kana-made-s*.tsv' 2>/dev/null | sort)
+            if [ -n "$KM" ]; then
+              mkdir -p reports/voice-m4a-out
+              cat $KM > kana-made-all.tsv
+              echo "読みの関門：カナ $(wc -l < kana-made-all.tsv)行"
+              set +e
+              node tools/voice-yomi-gate.js --kana 'kana-made-all.tsv' --fix voice-yomi-fix.json --allow voice-yomi-allow.txt --out reports/voice-m4a-out/yomi-gate.tsv
+              GATE=$?
+              set -e
+              rm -f kana-made-all.tsv
+              if [ "$GATE" -eq 1 ]; then echo "押さない：読みの関門で読み違いが見つかった（reports/voice-m4a-out/yomi-gate.tsv）"; head -20 reports/voice-m4a-out/yomi-gate.tsv 2>/dev/null || true; exit 1; fi
+              if [ "$GATE" -ne 0 ]; then echo "読みの関門が走れなかった（終了 ${GATE}）・押さない"; exit 1; fi
+            else
+              echo "読みの関門：カナの tsv が無いので飛ばす"
+            fi
+          else
+            echo "読みの関門：飛ばす（kind=kana か tools/voice-yomi-gate.js が無い）"
+          fi
           # 出来た声は直下へ移す（reports/voice-m4a-out には置かない）
           cp collected/*.m4a .
           # 台帳（voice-used.txt）の声が直下に全部在るかを突き合わせる。欠けが在れば、揃うまで配りは呼ばない
