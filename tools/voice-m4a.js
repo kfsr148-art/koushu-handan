@@ -110,7 +110,7 @@ async function synth(text) {
     if ((Date.now() - t0) / 1000 > MAX_SEC) { console.log('時間の区切り（' + MAX_SEC + '秒）で切る'); break; }
     try {
       let pcm;
-      if (synthMode) { if (!text) { continue; } pcm = fix(ADPCM.decode(await synth(text)).s); if (REDO.has(name)) { let old = ''; try { old = await kanaOf(REDO_OLD.has(name) ? REDO_OLD.get(name) : text.replace(/のこ/g, '残')); } catch (e) { old = '?'; } fs.appendFileSync(path.join(OUT, 'kana-s' + SHARD + '.tsv'), [name, old, _lastKana].join(String.fromCharCode(9)) + String.fromCharCode(10)); } }
+      if (synthMode) { if (!text) { continue; } pcm = fix(ADPCM.decode(await synth(text)).s); /* 枠 555：作った声は全部、audio_query のカナを OUT/kana-made-s<分担>.tsv（名<TAB>読みの字<TAB>カナ）に残す（読みの関門 tools/voice-yomi-gate.js が読む） */ try { fs.appendFileSync(path.join(OUT, 'kana-made-s' + SHARD + '.tsv'), [name, String(text).replace(/[\t\r\n]/g, ' '), _lastKana].join(String.fromCharCode(9)) + String.fromCharCode(10)); } catch (e) { /* 残せなくても声づくりは止めない */ } if (REDO.has(name)) { let old = ''; try { old = await kanaOf(REDO_OLD.has(name) ? REDO_OLD.get(name) : text.replace(/のこ/g, '残')); } catch (e) { old = '?'; } fs.appendFileSync(path.join(OUT, 'kana-s' + SHARD + '.tsv'), [name, old, _lastKana].join(String.fromCharCode(9)) + String.fromCharCode(10)); } }
       else { pcm = ADPCM.decode(fs.readFileSync(path.join(ROOT, name))).s; }
       bytes += toM4a(pcm, path.join(OUT, stem(name) + '.m4a')); ok++;
     } catch (e) { fail++; console.log('失敗 ' + name + ' ' + String(e.message).slice(0, 80)); }
