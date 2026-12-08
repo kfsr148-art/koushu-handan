@@ -151,8 +151,8 @@ const ROW = {};
 [['ア', 'アカサタナハマヤラワガザダバパャァヮ'], ['イ', 'イキシチニヒミリギジヂビピィ'], ['ウ', 'ウクスツヌフムユルグズヅブプュゥヴ'], ['エ', 'エケセテネヘメレゲゼデベペェ'], ['オ', 'オコソトノホモヨロヲゴゾドボポョォ']]
   .forEach(([v, cs]) => { for (const c of cs) ROW[c] = v; });
 ROW['ン'] = 'n';
-function plain(s) {   // 片仮名だけにして、表記の揺れを寄せる
-  return kata(s).replace(/[^ァ-ヴー]/g, '').replace(/[ァィゥェォ]/g, c => 'アイウエオ'['ァィゥェォ'.indexOf(c)]).replace(/ヲ/g, 'オ').replace(/ヅ/g, 'ズ').replace(/ヂ/g, 'ジ').replace(/ヵ/g, 'カ').replace(/ヶ/g, 'ケ').replace(/ッ/g, '');
+function plain(s) {   // 片仮名だけにして、表記の揺れを寄せる（枠 556：ヴ・ヴァ行は VOICEVOX がバ行で書くので寄せる）
+  return kata(s).replace(/[^ァ-ヴー]/g, '').replace(/ヴ([ァィェォ]?)/g, (m, v) => v ? 'バビベボ'['ァィェォ'.indexOf(v)] : 'ブ').replace(/[ァィゥェォ]/g, c => 'アイウエオ'['ァィゥェォ'.indexOf(c)]).replace(/ヲ/g, 'オ').replace(/ヅ/g, 'ズ').replace(/ヂ/g, 'ジ').replace(/ヵ/g, 'カ').replace(/ヶ/g, 'ケ').replace(/ッ/g, '');
 }
 function dropLong(prev, c) { if (!prev || prev === 'n') return false; if (c === 'ー') return true; if (!'アイウエオ'.includes(c)) return false; return c === prev || (c === 'ウ' && prev === 'オ') || (c === 'イ' && prev === 'エ'); }
 function canon(s) {   // 今のカナ（VOICEVOX）→ 比べる形
@@ -226,8 +226,16 @@ function build(text, fixes) {
       if (!unk) { const ps = products(lists, 400); if (ps) { const c2 = Array.from(new Set(ps.map(canon))); if (c2.some(x => /[ャュョ]/.test(x))) small = { cands: c2, bigs: c2.filter(x => /[ャュョ]/.test(x)).map(x => canon(toBig(x))).filter(x => x.length >= 3) }; } }
       segs.push({ s: run, kind: 'kanji', strict: false, len: run.length * 6, show, unknown: unk, small }); i = j; continue;
     }
-    if (/[ぁ-ゖァ-ヺー]/.test(c)) {   // 仮名の続き
-      let j = i; while (j < n && /[ぁ-ゖァ-ヺー]/.test(t[j]) && !(fixed[j] && j > i)) j++;
+    /* 枠 556：片仮名の続き（字の中の片仮名語・直し表で片仮名に替えた語＝ケンカ 等）は、その片仮名がそのままカナに出ているかを見る（strict）。
+       長音・促音・小書きの母音（ァィゥェォ）の揺れは両側を寄せて許し、頭の母音は前の拍に溶けてもよい（litRe）。一字だけの片仮名は見ない */
+    if (/[ァ-ヺ]/.test(c)) {
+      let j = i; while (j < n && /[ァ-ヺー]/.test(t[j]) && !(fixed[j] && j > i)) j++;
+      const run = t.slice(i, j); const p = plain(run);
+      if (p.replace(/ー/g, '').length >= 2) { segs.push({ s: run, kind: 'kata', strict: true, re: litRe(run), show: p }); i = j; continue; }
+      segs.push({ s: run, kind: 'kana', strict: false, len: run.length * 2 + 2, show: p, smallList: [] }); i = j; continue;
+    }
+    if (/[ぁ-ゖー]/.test(c)) {   // 仮名の続き（平仮名）
+      let j = i; while (j < n && /[ぁ-ゖー]/.test(t[j]) && !(fixed[j] && j > i)) j++;
       const run = t.slice(i, j); const p = plain(run);
       // 小さい ャュョ の拍を、前後一拍ずつ付けて切り出す（びょん→ビョン／大きく読めば ビヨン）
       const ms = []; for (const ch of p) { if ('ャュョ'.includes(ch) && ms.length) ms[ms.length - 1] += ch; else ms.push(ch); }
@@ -324,7 +332,18 @@ function selfTest() {
     ['お引きを。', "オ'ビキオ", false],
     ['今日は大人しく素人の家で七夕だ。', "キョ'オワ/オトナシク/シロウトノ/イエデ/タナバタダ", true],
     ['暗槓した方が槓しないより高い。', "アンカン'/シタ/ホ'オガ/カン'シナイヨリ/タカ'イ", true],
-    ['暗槓した方が槓しないより高い。', "アンカン'/シタ/ホ'オガ/シナイヨリ/タカ'イ", false]
+    ['暗槓した方が槓しないより高い。', "アンカン'/シタ/ホ'オガ/シナイヨリ/タカ'イ", false],
+    /* 枠 556：片仮名の語（直し表で 喧嘩→ケンカ にした所・字の中のリーチ・ドラ）も見る */
+    ['「金持ちケンカせず」と申します。', "カネモ_チケ'ンカ/セ'ズ、ト'/モオシマ'_ス", true],
+    ['「金持ちケンカせず」と申します。', "カネモ_チゲ'ンカ/セ'ズ、ト'/モオシマ'_ス", false],
+    ['ここでリーチだにゃ。', "ココデ/リ'イチダニャ", true],
+    ['ここでリーチだにゃ。', "ココデ/リ'ッチダニャ", true],
+    ['ここでリーチだにゃ。', "ココデ/リ'インダニャ", false],
+    ['ドラを抱えるのだ。', "ド'ラオ/カカエ'ルノダ", true],
+    ['ドラを抱えるのだ。', "ト'ラオ/カカエ'ルノダ", false],
+    ['ウォーミングアップでござる。', "ウォ'ーミングアップデゴザ'ル", true],
+    ['ホーラ率が下がるのでございます。', "ホオラ'リツガ/サガ'ル/ノデゴザイマ'_ス", true],
+    ['ホーラ率が下がるのでございます。', "ホラ'リツガ/サガ'ル/ノデゴザイマ'_ス", true]
   ];
   let good = 0;
   cases.forEach(([t, k, want]) => { const r = judge(t, k, fixes); const pass = r.ok === want; if (pass) good++; console.log((pass ? 'よし ' : 'だめ ') + (want ? '通るはず ' : '落ちるはず') + ' ' + (r.ok ? '通った' : '落ちた（' + r.word + '／正しい ' + r.show + '）') + '  ' + t + ' ｜ ' + k); });

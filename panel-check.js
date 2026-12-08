@@ -2479,6 +2479,21 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       if (good && b2 === null && b3 === null) { ok('影の仕事の箱：走っている間だけ載る（3/4・金額なし）・済んだら null・10分より古い走行中も null'); }
       else { ng('影の仕事の箱が違う：走行中 ' + JSON.stringify(b1) + '／済 ' + JSON.stringify(b2) + '／古い ' + JSON.stringify(b3)); }
     } finally { if (keep === undefined) { delete process.env.SHADOW_HOME; } else { process.env.SHADOW_HOME = keep; } try { fsx.rmSync(dir, { recursive: true, force: true }); } catch (e) { } }
+    /* 枠 556 五：鈴だけで枠なし（bell-noframe.json）。作り値の印で赤が出る／6時間を過ぎた印・印なしでは出ない。パネルは panelView.red を表の仕事の箱の赤い行（14px・400・1.5）でそのまま出す */
+    const dirB = fsx.mkdtempSync(pth.join(os.tmpdir(), 'koushu-bell-')), keepB = process.env.SHADOW_HOME;
+    try {
+      process.env.SHADOW_HOME = dirB;
+      const dir = dirB, nowS = Math.floor(Date.now() / 1000), PV = require(pth.join(path.dirname(SRC), 'panel-view.js'));
+      const fb = (r) => (r || []).filter(x => x && x.k === 'bellnoframe');
+      const r0 = fb(PV.panelView({}, [], [], nowS).red);
+      fsx.writeFileSync(pth.join(dir, 'bell-noframe.json'), JSON.stringify({ at: nowS - 60, mark: '2026-12-09 03:46:10', hm: '03:46' }));
+      const r1 = fb(PV.panelView({}, [], [], nowS).red);
+      fsx.writeFileSync(pth.join(dir, 'bell-noframe.json'), JSON.stringify({ at: nowS - 21601, mark: '2026-12-08 21:46:10', hm: '21:46' }));
+      const r2 = fb(PV.panelView({}, [], [], nowS).red);
+      const css = /#omoteSec \.m\.bad\{font-size:14px; font-weight:400; line-height:1\.5;\}/.test(html) && html.indexOf("oExtra.push({ c: 'bad', t: String(x.t) })") >= 0;
+      if (r0.length === 0 && r1.length === 1 && r1[0].t === '鈴だけで枠なし（03:46 の鈴・橋に新しい枠が無い）' && r2.length === 0 && css) { ok('鈴だけで枠なし：印なしは出ない・1分前の印で赤「' + r1[0].t + '」・6時間を過ぎた印は出ない・パネルは表の仕事の箱の赤い行（14px・400・1.5）で出す（枠 556 五）'); }
+      else { ng('鈴だけで枠なしの赤が違う：印なし ' + JSON.stringify(r0) + '／1分前 ' + JSON.stringify(r1) + '／6時間超 ' + JSON.stringify(r2) + (css ? '' : '（パネルの赤い行の字面・字の形が無い）')); }
+    } finally { if (keepB === undefined) { delete process.env.SHADOW_HOME; } else { process.env.SHADOW_HOME = keepB; } try { fsx.rmSync(dirB, { recursive: true, force: true }); } catch (e) { } }
     if (html.indexOf("secH('shadowSec'") >= 0 && html.indexOf('lastShadowBox') >= 0 && html.indexOf('id="shadowLine"') < 0) { ok('パネルは三つ目の箱 shadowSec を出す字面がある（影の一行 #shadowLine は無い）'); }
     else { ng('パネルの影の仕事の箱の字面が無い／古い #shadowLine が残っている'); }
   }

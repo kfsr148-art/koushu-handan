@@ -78,7 +78,7 @@ async function synth(text) {
   else if (KIND === 'parts') { todo = lines('voice-plan/parts.txt'); }
   else if (KIND === 'kana') {   /* 枠 512：声は作らず、今使う声（voice-used.txt）の読みのカナだけを OUT/kana-all-s<分担>.tsv（名<TAB>読み<TAB>カナ）に書く */
     const used = new Set(fs.readFileSync(path.join(ROOT, 'voice-used.txt'), 'utf8').split(/\r?\n/).map(x => x.trim().replace(/[.]m4a$/, '')).filter(Boolean));
-    todo = lines('voice-plan/dial.txt').concat(lines('voice-plan/parts.txt')).filter(x => x[1] && used.has(stem(x[0])));
+    todo = lines('voice-plan/dial.txt').concat(lines('voice-plan/parts.txt')).concat(fs.existsSync(path.join(ROOT, 'voice-plan/kana-extra.txt')) ? lines('voice-plan/kana-extra.txt') : []).filter(x => x[1] && used.has(stem(x[0])));   // 枠 556：名簿に字の無い今使う声（voice-advice.txt から組んだ kana-extra.txt）もカナを出す
   }
   else if (KIND === 'convert') {
     const plan = new Set(lines('voice-plan/dial.txt').map(x => x[0]));

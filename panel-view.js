@@ -350,6 +350,8 @@ function redThree(d, now) {
     const ws = path.join(home, 'watch-status.log');
     if (fs.existsSync(ws)) { const age = now - Math.floor(fs.statSync(ws).mtimeMs / 1000); if (age > 360) { o.push({ k: 'watch', t: '見張りが止まった：watch-notify の足跡が' + Math.floor(age / 60) + '分動かない' }); } }
   } catch (e) { }
+  // 2026-12-09 枠 556 五：鈴だけで枠なし（bridge-ledger.js --none が bell-noframe.json に {at, mark, hm} を書く・枠を受けた呼びで消す）。6時間で出さない。inbox.txt が無くても出すので外の try に置く。
+  try { const BN = JSON.parse(fs.readFileSync(path.join(home, 'bell-noframe.json'), 'utf8')), ba = Number(BN && BN.at); if (ba > 0 && now - ba >= 0 && now - ba < 21600) { o.push({ k: 'bellnoframe', t: '鈴だけで枠なし（' + (String(BN.hm || '') || '刻不明') + ' の鈴・橋に新しい枠が無い）' }); } } catch (e) { }
   return o;
 }
 function panelView(d, notices, ntfySent, now) {

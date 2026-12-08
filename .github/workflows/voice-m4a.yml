@@ -135,6 +135,9 @@ jobs:
             if git push -q origin HEAD:main; then
               echo "押し戻した"
               if [ "$MISSING" -ne 0 ]; then echo "声が揃っていないので、配りは呼ばない（同じ命令をもう一度起こせば続きから作る）"; exit 1; fi
+              # 枠 557 二：新しい名の声が公開の荷の台帳（voice-used.txt）にまだ無い時は、検査と配信を起こさない（12-08 13:29 の落ち＝台帳の作り直しより先に検査が走り ④ が11本で落ちた）。台帳を作り直した押しが check.yml を起こす
+              NOTIN=$(for f in collected/*.m4a; do b=$(basename "$f"); grep -qxF "$b" voice-used.txt || echo "$b"; done | wc -l)
+              if [ "$NOTIN" -ne 0 ]; then echo "公開の荷の台帳に無い新しい声 ${NOTIN}本：検査と配信は台帳の作り直しの押しに任せる（ここでは起こさない）"; exit 0; fi
               # 2026-11-19 13:50 本人の枠：声を直下へ移して押した時だけ、検査と配信（check.yml）を起こす。押す物が無い（0本）時は上で抜けるので何も起こさない
               GH_TOKEN="${{ github.token }}" gh workflow run check.yml --ref main -R "$GITHUB_REPOSITORY" && echo '検査と配信を起こした' || { echo '検査と配信を起こせなかった'; exit 1; }
               exit 0
