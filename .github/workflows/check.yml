@@ -185,6 +185,27 @@ jobs:
             --data-binary @- \
             "https://ntfy.sh/${{ secrets.NTFY_TOPIC }}" > /dev/null || true
 
+  # ---- 二段の三：本体が呼びうる声の名に、声が全部あるか（2026-12-08・枠 549 四）----
+  #   ＊tools/w549-reach.js が本体の advCompose を全部の人格×組み合わせで回し、方言ごとに「呼びうる名−声のある名（直下の .m4a／.wav.wav）」を数える。
+  #     1本でも漏れがあれば落ちて配信が止まる（漏れると方言の声の代わりに標準の声が鳴る・枠 549 で 650本見つかった）。方言ごとに並べて回す。
+  voice-reach:
+    name: 声の漏れ（${{ matrix.dial }}）
+    needs: scope
+    if: needs.scope.outputs.heavy == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        dial: [aomori, bushi, hakata, kyoto, miyazaki, okinawa, osaka, std, yoji]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: 呼びうる名−声のある名＝0
+        run: node tools/w549-reach.js ${{ matrix.dial }} all "$RUNNER_TEMP/reach.json" --check
+
   # ---- 二段半：検査を通った印（check-pass）を進める（2026-11-22・枠 七十で配信の段から外へ出した）----
   #   ＊前は配信の段（群れ group: pages の中）で進めていた。群れの「待ち」は一本だけで、後から札と状態の配信が並ぶと
   #     待っていた配信の段は取り下げられる（cancel-in-progress: false でも、待ちの側は取り下げられる）。
@@ -192,8 +213,8 @@ jobs:
   #   ＊群れの外で先に進めておけば、どの配信が後に走っても、通った版が配られる。
   pass:
     name: 印（check-pass）を進める
-    needs: [scope, check, check-ui]
-    if: needs.scope.outputs.heavy == '1' && needs.check.result == 'success' && needs.check-ui.result == 'success'
+    needs: [scope, check, check-ui, voice-reach]
+    if: needs.scope.outputs.heavy == '1' && needs.check.result == 'success' && needs.check-ui.result == 'success' && needs.voice-reach.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -224,8 +245,8 @@ jobs:
   #   ＊本体の回（heavy=1）… check が success の回だけ配信する。
   deploy:
     name: deploy（種類:${{ needs.scope.outputs.kind }}）
-    needs: [scope, check, check-ui, pass]
-    if: always() && needs.scope.result == 'success' && (needs.scope.outputs.heavy == '0' || (needs.check.result == 'success' && needs.check-ui.result == 'success'))
+    needs: [scope, check, check-ui, voice-reach, pass]
+    if: always() && needs.scope.result == 'success' && (needs.scope.outputs.heavy == '0' || (needs.check.result == 'success' && needs.check-ui.result == 'success' && needs.voice-reach.result == 'success'))
     # ---- 打ち切らず、順に通し切る（2026-09-18・配信の譲り-1 乙）----
     #   ＊前は cancel-in-progress: true で「最後の一本が配信する」形だった。ところが
     #     **押しが続くかぎり「最後」が来ない**ので、山の間は一本も通らず飢える。
@@ -388,7 +409,7 @@ jobs:
       # 検査が通ったのに先端が進んでいて配りを飛ばした回は、印を進めた後に配りの走り（state-deploy.yml）を呼ぶ（2026-11-19）。
       #   ＊先端は雲の走りの reports/ の押し戻しなど。その押しの配りは印が進む前に走るので、検査の済んだ本体・パネルを古い印の版へ戻して配っていた（v168 が出なかった 02:51）。
       - name: 先端が進んで飛ばした回は、配りの走りを呼ぶ
-        if: always() && needs.scope.outputs.heavy == '1' && needs.check.result == 'success' && needs.check-ui.result == 'success' && steps.tip.outputs.stale == '1'
+        if: always() && needs.scope.outputs.heavy == '1' && needs.check.result == 'success' && needs.check-ui.result == 'success' && needs.voice-reach.result == 'success' && steps.tip.outputs.stale == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run state-deploy.yml --ref main -R "$GITHUB_REPOSITORY" && echo '配りの走りを呼んだ' || echo '配りの走りを呼べなかった'
