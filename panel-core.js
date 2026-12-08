@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '299';
+  var VER = '300';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -215,6 +215,38 @@
     if (re) { text += '（' + re + '）'; }
     return { n: n, text: text };
   }
+  /* 司令塔（v300・枠 553 四）：state.json の steps.shirei（「<model>｜<割り方の一行>」・全角の縦棒）→ {model, text}。縦棒が無ければ model ''。空→null */
+  function shireiOf(v) {
+    var x = (v && typeof v === 'object') ? ((v.steps && typeof v.steps === 'object') ? v.steps.shirei : '') : v;
+    var t = String(x == null ? '' : x).replace(/[ 　\t\r\n]+/g, ' ').trim();
+    if (!t) { return null; }
+    var i = t.indexOf('｜');
+    if (i < 0) { return { model: '', text: t }; }
+    var m = t.slice(0, i).trim(), b = t.slice(i + 1).trim();
+    if (!b) { return null; }
+    return { model: m, text: b };
+  }
+  /* 働き手（v300・枠 553 四）：state.json の steps.hataraki（[{n,m,w,s:"HH:MM",min,st:"済"|"走"|"落"}]）→ 三つまで {name, model, what, min, state}。
+     state は 済／走り中／落ち。min が無ければ s（今日の HH:MM・今より先なら前の日）から now まで（分）。s も無ければ null */
+  function hatarakiOf(v, now) {
+    var a = (v && typeof v === 'object' && !Array.isArray(v)) ? ((v.steps && typeof v.steps === 'object') ? v.steps.hataraki : null) : v;
+    if (!Array.isArray(a)) { return []; }
+    var s = function (x) { return String(x == null ? '' : x).replace(/[ 　\t\r\n]+/g, ' ').trim(); };
+    var nd = (now instanceof Date) ? now : new Date(now == null ? NaN : now);   /* 今の刻は呼ぶ側が渡す（部品の中で今の刻を取らない）。無ければ min は null */
+    var ST = { '済': '済', '走': '走り中', '走り中': '走り中', '落': '落ち', '落ち': '落ち' };
+    return a.filter(function (o) { return o && typeof o === 'object'; }).slice(0, 3).map(function (o) {
+      var min = (o.min === null || o.min === undefined || o.min === '' || isNaN(Number(o.min))) ? null : Math.max(0, Math.round(Number(o.min)));
+      if (min === null) {
+        var hm = s(o.s).match(/^([0-9]{1,2}):([0-9]{2})$/);
+        if (hm && !isNaN(nd.getTime())) {
+          var d = (nd.getHours() * 60 + nd.getMinutes()) - (Number(hm[1]) * 60 + Number(hm[2]));
+          if (d < 0) { d += 1440; }
+          min = d;
+        }
+      }
+      return { name: s(o.n), model: s(o.m), what: s(o.w), min: min, state: ST[s(o.st)] || s(o.st) };
+    });
+  }
   /* 公開の版の一行（v212・本人の枠 七十七）：state.json の pubVer（見張りが compare-dest.js の控えから運ぶ・公開の panel-ver.txt の実物）。
      段の字（「v208 を公開し直す」）からは読まない。o＝{ pubVer, pubVerAt（その版を初めて見た刻）, coreVer（手元の部品の版） }。pubVer が無ければ空 */
   function pubLine(o) {
@@ -370,7 +402,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, splitOf: splitOf, pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });

@@ -915,7 +915,7 @@ function staticParts() {
       const SRCN = ['core', 'paintStateLine', 'gaugeHtml', 'endShort', 'uraCount', 'boxSpec', 'headEta', 'etaRow', 'uraGroups', 'waitEtaRow', 'pad2s', 'mkEndSec', 'modelText'], src = SRCN.map(n => cutFn(H, n));   /* v210：包み（一行）も切り出す・panel-core.js は window.PanelCore で渡す */
       if (src.some(x => !x)) { ng('切り出せない関数がある（' + SRCN.filter((n, i) => !src[i]).join('・') + '）'); }
       else {
-        const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel', 'lastFrameUse', 'lastSplit'];
+        const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel', 'lastFrameUse', 'lastSplit', 'lastCrew'];
         const fp = new Function('S', 'var window = S.win, ' + VARS.map(v => v + ' = S.' + v).join(', ') + ';' + LF + 'function $(id) { return S.el[id] || null; }' + LF + "function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }" + LF + "function stateLineText() { return ''; }" + LF + "function headText() { return ''; }" + LF + "function paintHeadAct(hw) { hw.textContent = headText(); }" + LF + src.join(LF) + LF + 'paintStateLine();');
         const paint = (d, ura, open, ov) => {
           const el = { progBox: { innerHTML: '', className: '' }, btnSteps: { className: '', textContent: '', setAttribute: function () { } }, stLine: { hidden: true, innerHTML: '' }, headWait: { textContent: '' } };
@@ -2566,6 +2566,20 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     const good = s1.n === 2 && /^割り 2本：パネルを手伝い一本/.test(s1.text) && /…$/.test(s1.text) && s2.n === null && s2.text === '割らない：一つの台本だけ' && s3.text === '' && s4.text === '' && s5.n === 3 && s5.text === '割り 3本：a／b（割り直し 12:34）' && s1.text.indexOf(LF2) < 0;
     if (good && wired) { ok('割りの一行（splitOf）：「2本：…」→割り 2本（長い本文は「…」）・「割らない：…」→数なし・そのまま・空／無し→行なし・割り直し HH:MM は残す・パネルは表の仕事の箱のゲージの下に出す'); }
     else { ng('割りの一行が違う' + (wired ? '' : '（panel.html の配りが足りない）') + '：' + JSON.stringify([s1, s2, s3, s4, s5])); }
+  }
+  /* v300（枠 553 四）：割りの一行の下の司令塔と働き手（panel-core.js の shireiOf・hatarakiOf）。空→null／[]・「fable｜割る：2本」→{fable, 割る：2本}・min が無ければ s から今まで・走→走り中・パネルは割りと同じ .m の行 */
+  {
+    const SH = PCORE.shireiOf, HK = PCORE.hatarakiOf, NOW = new Date(2026, 11, 8, 17, 50, 0);
+    const a1 = SH({ steps: { shirei: '' } }), a2 = SH({}), a3 = SH({ steps: { shirei: 'fable｜割る：2本' } }), a4 = SH('割らない：軽い');
+    const h1 = HK({ steps: { hataraki: [] } }, NOW), h2 = HK({}, NOW);
+    const h3 = HK({ steps: { hataraki: [{ n: 'hataraki-1', m: 'opus', w: '読み', s: '17:40', min: null, st: '走' }, { n: 'hataraki-2', m: 'sonnet', w: '測り', s: '17:00', min: 12, st: '済' }, { n: 'hataraki-3', m: 'opus', w: 'x', s: '17:45', min: null, st: '落' }, { n: 'hataraki-4', m: 'opus', w: 'y', s: '17:45', min: 1, st: '済' }] } }, NOW);
+    const good = a1 === null && a2 === null && a3 && a3.model === 'fable' && a3.text === '割る：2本' && a4 && a4.model === '' && a4.text === '割らない：軽い' && Array.isArray(h1) && h1.length === 0 && Array.isArray(h2) && h2.length === 0
+      && h3.length === 3 && h3[0].min === 10 && h3[0].state === '走り中' && h3[0].name === 'hataraki-1' && h3[0].model === 'opus' && h3[0].what === '読み' && h3[1].min === 12 && h3[1].state === '済' && h3[2].min === 5 && h3[2].state === '落ち';
+    const cr = cutFn(html, 'crewRows'), wired = cutFn(html, 'applySteps').indexOf('core().shireiOf(') >= 0 && cutFn(html, 'applySteps').indexOf('core().hatarakiOf(') >= 0 && html.indexOf("if (id === 'omoteSec') { (lastCrew || []).forEach(function (t) { r.push({ c: 'split', t: t }); }); }") >= 0 && !!cr;
+    let rows = null; try { rows = new Function(cr + '\nreturn crewRows;')()(a3, h3); } catch (e) { rows = null; }
+    const rowsOk = rows && rows.length === 4 && rows[0] === '司令塔（fable）：割る：2本' && rows[1] === 'hataraki-1（opus）：読み・10分・走り中' && new Function(cr + '\nreturn crewRows;')()(null, []).length === 0;
+    if (good && wired && rowsOk) { ok('司令塔と働き手（shireiOf・hatarakiOf）：空→行なし・「fable｜割る：2本」→司令塔（fable）・縦棒なし→司令塔だけ・min が無ければ始まりから10分・走→走り中・済・落ち・三つまで・パネルは割りの一行の下に同じ .progbox .m の字で出す'); }
+    else { ng('司令塔と働き手の行が違う' + (wired ? '' : '（panel.html の配りが足りない）') + '：' + JSON.stringify([a1, a2, a3, a4, h3, rows])); }
   }
   /* v210：panel-core.js の指定（?_v=）と中の VER も同じ数（違うと古い取り置きを掴むか、部品と本の版がずれる） */
   { const vSrc = pick(html, '<script src="panel-core.js?_v=', '"'); if (vSrc && vSrc === vScript && PCORE.VER === vScript) { ok('panel-core.js の指定（?_v=' + vSrc + '）と中の VER（' + PCORE.VER + '）も同じ版'); } else { ng('panel-core.js の版がずれた（?_v=' + vSrc + '・VER ' + PCORE.VER + '・PANEL_VER ' + vScript + '）'); } }
