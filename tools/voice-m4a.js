@@ -38,6 +38,8 @@ function fix(s) {
   return o;
 }
 const stem = n => n.replace(/\.wav\.wav$/, '');
+const VR = require(path.join(ROOT, 'pack-site.js')).voiceRel;   // 枠 586：声の置き場は voicePath の道（pack-site.js が tools/voice-path.js を通す）。古い直下も見る
+const voiceAt = n => [path.join(ROOT, VR(n) || n), path.join(ROOT, n)].find(p => fs.existsSync(p)) || null;
 let _doneDirs = null;
 /* 枠 509：voice-plan/redo.txt（名<TAB>読み）に在る声は、直下に在っても読みを直して作り直す。作った時は今の読みと前の読み（「のこ」を「残」へ戻した字）の audio_query のカナを OUT/kana-s<分担>.tsv に残す（札の頭の例・ノコ／ザン／ダンの数え） */
 const REDO = new Map(); const REDO_OLD = new Map();   /* 枠 511：三つ欄（名<TAB>前の読み<TAB>今の読み）なら、前の読みのカナはその欄から取る */ try { fs.readFileSync(path.join(ROOT, 'voice-plan', 'redo.txt'), 'utf8').split(String.fromCharCode(10)).forEach(l => { l = l.trim(); if (!l || l[0] === '#') return; const x = l.split(String.fromCharCode(9)); if (x.length >= 2) { REDO.set(x[0], x[x.length - 1]); if (x.length >= 3) REDO_OLD.set(x[0], x[1]); } }); } catch (e) { /* 無ければ何もしない */ }
@@ -46,7 +48,7 @@ async function kanaOf(text) { const q = await (await fetch(BASE + '/audio_query?
 function exists(n) {   // 直下か reports/voice-m4a-out* に、もう m4a が在るか
   if (REDO.has(n)) { return false; }
   const f = stem(n) + '.m4a';
-  if (fs.existsSync(path.join(ROOT, f))) { return true; }
+  if (voiceAt(f)) { return true; }   // 枠 586：voicePath の道か直下
   if (!_doneDirs) { try { _doneDirs = fs.readdirSync(path.join(ROOT, 'reports')).filter(d => /^voice-m4a-out/.test(d)).map(d => path.join(ROOT, 'reports', d)); } catch (e) { _doneDirs = []; } }
   return _doneDirs.some(d => fs.existsSync(path.join(d, f)));
 }
@@ -82,7 +84,8 @@ async function synth(text) {
   }
   else if (KIND === 'convert') {
     const plan = new Set(lines('voice-plan/dial.txt').map(x => x[0]));
-    todo = fs.readdirSync(ROOT).filter(f => /^(adv|color-).*\.wav\.wav$/.test(f) && (!/^advy-/.test(f) || plan.has(f))).sort().map(f => [f, null]);
+    const names = new Set(fs.readdirSync(ROOT)); const walkV = d => { try { fs.readdirSync(d, { withFileTypes: true }).forEach(e => { if (e.isDirectory()) walkV(path.join(d, e.name)); else names.add(e.name); }); } catch (e) { /* voice/ が無ければ直下だけ */ } }; walkV(path.join(ROOT, 'voice'));   // 枠 586：voice/ の下も名で拾う
+    todo = [...names].filter(f => /^(adv|color-).*\.wav\.wav$/.test(f) && (!/^advy-/.test(f) || plan.has(f))).sort().map(f => [f, null]);
   } else { throw new Error('KIND?'); }
   if (KIND === 'dial' && REDO.size) { const have = new Map(todo.map((x, i) => [x[0], i])); REDO.forEach((t, n) => { if (have.has(n)) { todo[have.get(n)] = [n, t]; } else { todo.push([n, t]); } }); console.log('作り直し（voice-plan/redo.txt） ' + REDO.size + '本'); }
   todo = todo.filter(x => x[0]).sort((a, b) => a[0] < b[0] ? -1 : 1);
@@ -111,7 +114,7 @@ async function synth(text) {
     try {
       let pcm;
       if (synthMode) { if (!text) { continue; } pcm = fix(ADPCM.decode(await synth(text)).s); /* 枠 555：作った声は全部、audio_query のカナを OUT/kana-made-s<分担>.tsv（名<TAB>読みの字<TAB>カナ）に残す（読みの関門 tools/voice-yomi-gate.js が読む） */ try { fs.appendFileSync(path.join(OUT, 'kana-made-s' + SHARD + '.tsv'), [name, String(text).replace(/[\t\r\n]/g, ' '), _lastKana].join(String.fromCharCode(9)) + String.fromCharCode(10)); } catch (e) { /* 残せなくても声づくりは止めない */ } if (REDO.has(name)) { let old = ''; try { old = await kanaOf(REDO_OLD.has(name) ? REDO_OLD.get(name) : text.replace(/のこ/g, '残')); } catch (e) { old = '?'; } fs.appendFileSync(path.join(OUT, 'kana-s' + SHARD + '.tsv'), [name, old, _lastKana].join(String.fromCharCode(9)) + String.fromCharCode(10)); } }
-      else { pcm = ADPCM.decode(fs.readFileSync(path.join(ROOT, name))).s; }
+      else { pcm = ADPCM.decode(fs.readFileSync(voiceAt(name))).s; }   // 枠 586：voicePath の道、無ければ直下
       bytes += toM4a(pcm, path.join(OUT, stem(name) + '.m4a')); ok++;
     } catch (e) { fail++; console.log('失敗 ' + name + ' ' + String(e.message).slice(0, 80)); }
     if (ok % 100 === 0 && ok) { console.log(ok + '本済み（' + Math.round((Date.now() - t0) / 1000) + '秒）'); }

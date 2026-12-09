@@ -11,7 +11,7 @@
    ＊wav は 24kHz・mono・16bit だけを受ける。 */
 'use strict';
 const fs = require('fs'), path = require('path');
-const DIR = __dirname;
+const DIR = fs.existsSync(path.join(__dirname, 'voice', 'wav')) ? path.join(__dirname, 'voice', 'wav') : __dirname;   // 枠 586：wav.wav の声は voice/wav/ へ移した（入力も出力もそこ）
 const RATE = 24000;
 const THR = 500;            // 声とみなす振幅
 const TARGET_RMS = 1700;    // 声のある所の二乗平均の目標（既存の声は 1200〜1900）

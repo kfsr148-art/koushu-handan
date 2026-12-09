@@ -1,0 +1,434 @@
+ファイル	行	指し先（名か組み方）	じか名／道つき／組み立て	公開に要る／手元の道具／使い捨て	メモ
+koushu-handan.html	2017,2014-2024	attack,defend,yoshi,dame,0,star,hash,1〜13 を 候補 [""|"voice/"] × [".","  ."] × [wav.wav,wav,m4a,mp3]（頭に d + n）	組み立て	公開に要る	_preloadVoices。直下を先に、無ければ voice/ を探す＝いまの形で voice/ に移しても拾える。0〜13 はここで使われている（名は 0 と String(n)）
+koushu-handan.html	2072	{name}.wav.wav / {name} .wav.wav / {name}.wav（保険の直下だけ）	組み立て	公開に要る	playVoice の保険。直下のみで voice/ を見ない（先の preload が voice/ で読めていれば通る）
+koushu-handan.html	4647	{name}.wav.wav と voice/{name}.wav.wav（name＝scene-nashi／scene-yakuhai／scene-some-{man,pin,sou}-{6..13}）	組み立て	公開に要る	場面の声。voice/ も見る
+koushu-handan.html	2139,2172	scene-some-{man|pin|sou}-{n}（名の頭 scene-）	組み立て	公開に要る	sceneVoiceName。2172 行は ADV_TEXT の表（名→字・声そのものを指す字面）
+koushu-handan.html	4172-4174	{nm}.m4a を fetch → 無ければ {nm}.wav.wav を fetch（相対・直下だけ・voice/ を見ない）	組み立て	公開に要る	advFetchVoice。ここが助言の声 31,000 本超の唯一の取り口。nm の頭は adv-teiseki / adva- / advd- / advs- / advw-wNNN / advc-{人格}-{a|d}-{n|t|d}-{0-2} / advn-{数} / advt-{牌} / advh-{人格}-{a|d} / advk-{人格} / advx-{人格}-{字の id}・advx-ga・advx-{人格}-scene-… / advy-{字の hash}（advDialVoice・3460 行）。3947・3948・3952-3958・4005・4367・4392・4396 行で組む
+koushu-handan.html	10	manifest.json	じか名	公開に要る	<link rel=manifest>。相対。apple-touch-icon は本体では data: で埋め込み（9 行）
+koushu-handan.html	13193	templates.json	じか名	公開に要る	fetch(templates.json)。相対・無ければ黙って続く（牌の見本）
+koushu-handan.html	13687,13675	{ページの dir}ver.txt	組み立て	公開に要る	更新確認。ページと同じ道の ver.txt を取る。道を変えると更新が配信されない（作法22）
+koushu-handan.html	15586,15599	phone-gate-kit.zip	じか名	公開に要る	説明欄の download リンク（相対）
+index.html	10	apple-touch-icon.png	じか名	公開に要る	相対 link
+index.html	11	manifest.json	じか名	公開に要る	相対 link
+index.html	15,27,31	koushu-handan.html	じか名	公開に要る	入口の遷移
+manifest.json	5	koushu-handan.html（start_url）	じか名	公開に要る	
+manifest.json	12	apple-touch-icon.png（icons.src）	じか名	公開に要る	
+reader.html	65,131	attack.wav.wav／defend.wav.wav	じか名	公開に要る	直下だけ・voice/ を見ない。audio の src
+reader.html	101,131	{scene 名}.wav.wav（HEAD で有無を見て鳴らす）	組み立て	公開に要る	直下だけ。scene-nashi／scene-yakuhai／scene-some-… を HEAD
+reader.html	35,303,344	koushu-handan.html	じか名	公開に要る	戻りリンクと iframe src
+panel.html	16	panel-icon.png	じか名	公開に要る	apple-touch-icon
+panel.html	768	panel-core.js?_v=304	じか名	公開に要る	script src（相対）
+panel.html	801,568	panel-ver.txt?_chk=…	じか名	公開に要る	相対。更新確認の元
+panel.html	786,833	https://…github.io/koushu-handan/ver.txt／raw…/stable/ver.txt	道つき	公開に要る	本体の版の確認。道を変えると壊れる
+panel.html	2368,2454,2480-2504	cat0-w〜cat4-w.png・cat-sleep-w.png・genba-cat-80.png・genba-taiki-80.png・yoshi-machi-t-240.png・yoshi-machi2-t-240.png	じか名	公開に要る	相対。el.src に代入
+panel.html	2403 付近	yoshi-cat-icon.png	じか名	公開に要る	コメント内の言及（使い先を確認する事）
+panel.html	888,951,956,981,992,2066,2629,3339,3628,3632,3702,3752	koushu-state の公開側（estimates/notices/seen/board/beats/ntfy-sent/latest-name/usage/notices-archive/archive-count/pipe-warn/state.json）	道つき	手元の道具	別 repo（koushu-state）の絶対 URL。koushu-handan の一番上の同名ファイルは書く側（~/.claude の押し送り）の置き場＝一番上に残す
+usage-widget.js	24,153,154,155	…github.io/koushu-handan/{usage.json,ver.txt,panel.html,（URL_IMG+）cat2-white.png・cat-sleep-white.png・genba-cat-80.png・cat4-white.png}	道つき	公開に要る	iPhone の Scriptable が取る絶対 URL。絵は URL_IMG + 名で直下から
+usage-widget-loader.js	27	…github.io/koushu-handan/usage-widget.js	道つき	公開に要る	Scriptable が毎回取る
+pack-site.js	16,27-29,50-56	直下の advy-/advx-…{m4a,wav.wav}（正規表現 MANAGED と rel===name）・voice-used.txt・voice-advice-dial.json・voice-advice.txt・voice-archived.txt・直下の *.tsv	組み立て	手元の道具	公開の荷を組む。**rel === name（＝直下）で声と tsv を絞る**。walk は全部コピーするので voice/ 以下は台帳の絞りを通らず全部載る（直すなら MANAGED と rel 判定）
+check.js	353-358,328,282,270	直下と voice/ の *.wav/*.m4a/*.mp3 を readdir・実在照合（dirs＝["","voice/"]）	組み立て	使い捨て	孤児検査。本体は advice の声を直下しか見ないのに check は voice/ も許す＝食い違い。移すなら本体と一緒に直す
+check.js	203-205	本体の fetch の字面の実在（ROOT 直下）	道つき	使い捨て	
+tools/safari-m4a.js	21	BASE + {n}.m4a（BASE＝公開ページの道）	組み立て	手元の道具	雲の Safari 標本。直下の m4a
+tools/voice-m4a.js	8,40-48,85,115	出力は OUT/{名}.m4a。入力は ROOT 直下の adv*.wav.wav／color-*.wav.wav（readdir）	組み立て	手元の道具	雲の声づくり（voice-m4a.yml）。cp collected/*.m4a . と git add ./*.m4a で直下へ戻す（yml 126・116 行）
+tools/voice-24k.js	4	出力 $OUT_DIR/{名}.m4a	組み立て	手元の道具	voice-24k.yml が直下へ cp・git add ./*.m4a
+.github/workflows/voice-m4a.yml	41-43,83,92,116,125,129,139	sparse-checkout に /adv*.wav.wav /color-*.wav.wav /*.m4a・cp collected/*.m4a .・git add -- ./*.m4a・「直下の *.m4a 以外が混じっていたら押さない」の見張り・voice-used.txt 突き合わせ	道つき	手元の道具	雲。声の置き場を変えるとここ全部（sparse・cp・add・見張り）を直す
+.github/workflows/voice-24k.yml	26,59,68-80	/*.m4a・cp collected/*.m4a .・git add -- ./*.m4a・直下の *.m4a 以外の見張り	道つき	手元の道具	同上
+.github/workflows/w502-count.yml	32	sparse /*.m4a	道つき	使い捨て	過去の数え
+.github/workflows/w507-reach.yml	71	sparse /*.m4a	道つき	使い捨て	過去の到達数え。tools/w549-reach.js が直下の .m4a／.wav.wav を数える（check.yml 189 行）
+.github/workflows/history-rewrite.yml	7,176	履歴の声のパス（.m4a・.wav・.wav.wav・.ogg）	道つき	使い捨て	履歴の書き換え用（枠 507 付近）
+.github/workflows/check.yml	28-37,294,373-375	paths-ignore の直下の名（state.json 等）・FILES 一覧・pack-site.js 実行	じか名	手元の道具	paths-ignore は直下の json/txt だけ。声を voice/ へ移した押しは paths-ignore に入らず check が走る（本体の回かの判定は scope-pick.js 12-13 行の正規表現）
+.github/workflows/state-deploy.yml	16-24,63,94	paths 直下の state.json 等・FILES（本体・panel・check 系の名）	じか名	手元の道具	koushu-state への配り。直下の名のまま
+phone-gate-kit/phone-gate.js	66-97	ページ要求の道をそのまま SITE+/<道> に写して取る（既定 …github.io/koushu-handan）。名は koushu-handan.html だけ literal。声は名を決め打たない	道つき	公開に要る	**道つきで配れば動く**：本体が voice/xxx.m4a を取りに来れば SITE/voice/xxx.m4a を取る。公開側に voice/ があること
+phone-gate-kit/README.md・kumi.html	—	templates.json・dora-templates.json（kit 内の sets/ と tiles/）	じか名	手元の道具	kit 内の相対。repo の一番上のものではない（本体の templates.json は別）
+IMG_8974.png	—	（どこからも指されていない）	—	使い捨て	文字列探索で 0 件（本体・panel・reader・直下 js・tools・workflows・kit・受け口）
+.githooks/pre-push	4	check.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+.githooks/pre-push	23	koushu-handan.html	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+.githooks/pre-push	33	usage-widget-loader.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+.github/workflows/battle.yml	9	core-battle-log.tsv	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/battle.yml	5,69	core-battle.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/battle.yml	6	package.json	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	87,294	adv-check.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	13,33	board.json	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/check.yml	294	cdp-run.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	87,294	check-all.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	87,294	check.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	294	help-count.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	10,15,87,294	koushu-handan.html	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	13,30,323,351	notices.json	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/check.yml	36	ntfy-latest.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	37	ntfy-sent.json	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/check.yml	294	orders-count-test.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	294	orders-count.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	371,372,373,375	pack-site.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	171,173,294	panel-check.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	294,359	panel-core.js	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/check.yml	294,353,359	panel-ver.txt	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/check.yml	80,294,359	panel.html	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	13,35	pipe-warn.json	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/check.yml	86,294	scope-pick-test.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	86,89,294	scope-pick.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	294	state-decide-test.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	294	state-decide.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	13,29,351	state.json	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/check.yml	13,32	status.md	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/check.yml	294	usage-widget-loader.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	294	usage-widget.js	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/check.yml	13,34	usage.json	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/check.yml	10,15,87,294	ver.txt	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/check.yml	80,371	voice-used.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	209,212	voice-yomi-allow.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	212	voice-yomi-fix.json	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/check.yml	167,169,294	widget-check.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/history-rewrite.yml	240,245	voice-used.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/job.yml	26,45	adv-check.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/job.yml	26,46	check-all.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/job.yml	26,44	check.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/job.yml	26,43	koushu-handan.html	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/job.yml	23,29,42,87,102	panel-check.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/job.yml	41	panel-core.js	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/job.yml	23,40	panel.html	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/mitate-fold.yml	25	mitate-fold.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/mitate-kazoe.yml	25	mitate-kazoe.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/mitate-kazoe.yml	25,30	mitate-kazoe.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/neko.yml	5,51,59,67	core-battle-log-10k.tsv	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/neko.yml	7	koushu-handan.html	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/neko.yml	54	neko-rate.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/neko.yml	62	neko-rate2.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/neko.yml	67	neko-split.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/post-publish.yml	2,5,79,83,143,145	koushu-handan.html	じか名+道つき	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/post-publish.yml	147,148,149	state.json	道つき	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/post-publish.yml	2,5,9,49,55,59	ver.txt	じか名+道つき	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/safari-m4a.yml	19,20	pack-site.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/state-deploy.yml	63	adv-check.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/state-deploy.yml	20	board.json	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/state-deploy.yml	63	check-all.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/state-deploy.yml	63	check.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/state-deploy.yml	63	koushu-handan.html	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/state-deploy.yml	3,17	notices.json	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/state-deploy.yml	23	ntfy-latest.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/state-deploy.yml	24	ntfy-sent.json	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/state-deploy.yml	104,106	pack-site.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/state-deploy.yml	63	panel-check.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/state-deploy.yml	63,94	panel-core.js	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/state-deploy.yml	94	panel-ver.txt	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/state-deploy.yml	63,94	panel.html	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/state-deploy.yml	22	pipe-warn.json	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/state-deploy.yml	3,16	state.json	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/state-deploy.yml	19	status.md	じか名	手元の道具	雲の走り（.github/workflows）。／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+.github/workflows/state-deploy.yml	63	usage-widget-loader.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/state-deploy.yml	63	usage-widget.js	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/state-deploy.yml	21	usage.json	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/state-deploy.yml	63	ver.txt	じか名	手元の道具	雲の走り（.github/workflows）。／外から決まった道で読まれる名（残す）
+.github/workflows/state-deploy.yml	63	widget-check.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/voice-24k.yml	25,62,76,77,78	pack-site.js	じか名+道つき	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/voice-24k.yml	26,60,78	voice-used.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/voice-m4a.yml	39	adpcm.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/voice-m4a.yml	41,85,119,120,126	pack-site.js	じか名+道つき	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/voice-m4a.yml	36	voice-archived.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/voice-m4a.yml	38,80,124,126,143,144	voice-used.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/voice-m4a.yml	37	voice-user-dict.json	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/voice-m4a.yml	83,107	voice-yomi-allow.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/voice-m4a.yml	82,107	voice-yomi-fix.json	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/w502-count.yml	30	koushu-handan.html	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/w502-count.yml	31	voice-used.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/w507-enum.yml	24	koushu-handan.html	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/w507-reach.yml	34,66	koushu-handan.html	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/w507-reach.yml	67	pack-site.js	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/w507-reach.yml	69	voice-advice-dial.json	じか名	手元の道具	雲の走り（.github/workflows）。
+.github/workflows/w507-reach.yml	68	voice-used.txt	じか名	手元の道具	雲の走り（.github/workflows）。
+adpcm-web.js	3	adpcm.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+adpcm-web.js	2	check.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+adpcm-web.js	2	koushu-handan.html	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+adpcm.js	4	koushu-handan.html	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+adv-check.js	29,198	check.js	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+adv-check.js	27,48	koushu-handan.html	道つき+じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+advice-441.js	2,15	advice-tone-core.js	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+advice-441.js	3	check.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+advice-441.js	14	voice-advice-catalog.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+advice-chara-audit.js	3,11	advice-talk-sim.js	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+advice-chara-audit.js	12	advice-tone-core.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+advice-chara-audit.js	37	voice-advice-catalog.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+advice-talk-sim.js	5,9	advice-tone-core.js	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+advice-talk-sim.js	7	voice-advice-catalog.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+advice-talk-sim.js	4	voice-advice-dial.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+advice-tone-core.js	868	advice-talk-sim.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+advice-tone-core.js	2	check.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+advice-tone-core.js	2	koushu-handan.html	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+advice-tone-core.js	4,1467	voice-advice-catalog.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+asset-proof.js	15	CLAUDE.md	じか名	使い捨て	
+asset-proof.js	10,23	koushu-handan.html	じか名+道つき	使い捨て	
+cat-black.js	11	cat-white.js	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-black.js	6,22	panel-icon-white.png	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-frames-white.js	16	cat-black.js	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-frames-white.js	32	cat-sleep-w.png	じか名	使い捨て	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+cat-frames-white.js	32	cat-sleep.png	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-frames-white.js	16	cat-white.js	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-frames-white.js	27	cat0-w.png	じか名	使い捨て	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+cat-frames-white.js	27	cat0.png	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-frames-white.js	28	cat1-w.png	じか名	使い捨て	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+cat-frames-white.js	28	cat1.png	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-frames-white.js	29	cat2-w.png	じか名	使い捨て	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+cat-frames-white.js	29	cat2.png	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-frames-white.js	30	cat3-w.png	じか名	使い捨て	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+cat-frames-white.js	30	cat3.png	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-frames-white.js	31	cat4-w.png	じか名	使い捨て	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+cat-frames-white.js	31	cat4.png	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-white.js	29	cat-sleep-white.png	じか名	使い捨て	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+cat-white.js	6,29	cat-sleep.png	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-white.js	28	cat2-white.png	じか名	使い捨て	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+cat-white.js	6,28	cat2.png	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-white.js	30	cat4-white.png	じか名	使い捨て	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+cat-white.js	6,30	cat4.png	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-white.js	31	panel-icon-white.png	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+cat-white.js	8,31	panel-icon.png	じか名	使い捨て	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+cdp-run.js	1	panel-check.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+char_export.js	10	CLAUDE.md	じか名	使い捨て	字面ヒット（コメントの言及を含む）
+char_export.js	6,36,37	koushu-handan.html	じか名+道つき	使い捨て	字面ヒット（コメントの言及を含む）
+check-all.js	4,55,119	adv-check.js	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check-all.js	3,54,58,76,81,82,87	check.js	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	1379	CLAUDE.md	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	311,313,315,316	adpcm-web.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	299,301,303,304,305,306,678	advice-tone-core.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	26,29	check-all.js	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	2003,2011,2015,2016	first-sense-base.json	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	9,37,65,168,261	koushu-handan.html	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	324,328,332,334	pack-site.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	38,126	ver.txt	道つき+じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／外から決まった道で読まれる名（残す）
+check.js	290,293,298	voice-advice-catalog.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	320,323	voice-advice-dial.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	331	voice-advice-dial.txt	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	331	voice-advice-only.txt	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	330	voice-advice-persona.js	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	331	voice-advice.txt	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	324,325	voice-archived.txt	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	278	voice-join.js	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+check.js	332,335,338	voice-used.txt	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+core-battle.js	33	core-battle-log.tsv	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+core-battle.js	5,13,27,37,130,141	core-probe.js	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+core-battle.js	5,159	koushu-handan.html	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+core-battle.js	9	package.json	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+core-crosscheck.js	21	core-probe.js	道つき	手元の道具	
+core-crosscheck.js	23,155	koushu-handan.html	道つき+じか名	手元の道具	
+core-probe.js	12	CLAUDE.md	じか名	使い捨て	
+core-probe.js	5,24	koushu-handan.html	じか名+道つき	使い捨て	
+endat.js	20,78,79	estimates.json	じか名	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+endat.js	11,86	panel-core.js	じか名	手元の道具	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+endat.js	3	panel-view.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+endat.js	3,4,7,8,11,16,18,86,99,114,123	state.json	じか名	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+estimates.js	3,21,30,113	estimates.json	じか名+道つき	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+estimates.js	63	report-latest.md	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+head-proof.js	9,16	CLAUDE.md	じか名	使い捨て	
+head-proof.js	3	asset-proof.js	じか名	使い捨て	
+head-proof.js	6	char_export.js	じか名	使い捨て	
+head-proof.js	11,24	koushu-handan.html	じか名+道つき	使い捨て	
+mitate-fold.js	8,9,100	check.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+mitate-fold.js	20	koushu-handan.html	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+mitate-kazoe.js	17	koushu-handan.html	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+mitate-kazoe.js	5	mitate.txt	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+neko-rate.js	17	core-probe.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+neko-rate.js	8,18	koushu-handan.html	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+neko-rate2.js	10	core-battle.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+neko-rate2.js	20	core-probe.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+neko-rate2.js	12,21	koushu-handan.html	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+neko-split.js	1,20	core-battle-log-10k.tsv	じか名+道つき	手元の道具	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+neko-split.js	9	core-battle.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+neko-split.js	15	core-probe.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+orders-count-test.js	1,5,26,86	orders-count.js	じか名+道つき	使い捨て	
+orders-count-test.js	1	panel-check.js	じか名	使い捨て	
+panel-broken-probe.js	4	notices.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-broken-probe.js	4,19	panel.html	じか名+道つき	使い捨て	
+panel-broken-probe.js	4	state.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-broken-probe.js	4	usage.json	じか名	使い捨て	外から決まった道で読まれる名（残す）
+panel-check.js	2591	CLAUDE.md	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	2095	archive-count.txt	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-check.js	115	board.json	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-check.js	1038,2099	cat-sleep-w.png	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／外から決まった道で読まれる名（残す）
+panel-check.js	2098	cat0-w.png	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／外から決まった道で読まれる名（残す）
+panel-check.js	344,348,1337	cdp-run.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	77,262	check.js	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	824,837,861,872,1070,1078,1189,1231,1236,1248,1259,1264,1265	endat.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	708,712,716	fix-loop.json	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-check.js	1038,2150,2153	genba-cat-80.png	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／外から決まった道で読まれる名（残す）
+panel-check.js	649,995,1038	genba-taiki-80.png	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／外から決まった道で読まれる名（残す）
+panel-check.js	534	koushu-handan.html	道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	2088	notices-archive.json	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-check.js	114,741	notices.json	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-check.js	124,741	ntfy-sent.json	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-check.js	419,421	orders-count-test.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	1116,1117,1119	pack-site.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	45,46,47,343,433,437,572,584,586,593,603,628,637,663,710,739,740,780,900,1095,1096,1097,1098,1102,1107,1109,1110,1111,1112,1113,1115,1119,1120,1187,1247,2057,2069,2170,2588,2598,2668,2669	panel-core.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／外から決まった道で読まれる名（残す）
+panel-check.js	148	panel-probe.js	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	113,1393,2110,2202,2203,2204	panel-ver.txt	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／外から決まった道で読まれる名（残す）
+panel-check.js	45,589,597,710,734,735,739,772,773,776,779,780,837,872,1044,1078,1096,1101,1102,1107,1193,1264,1265,2059,2208,2231,2252,2318,2327,2338,2354,2465,2483,2499,2515,2585	panel-view.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	1,3,24,42,45,46,405,589,590,595,617,618,624,650,651,693,694,737,739,780,781,796,1096,1102,1107,1209,1281,1307,1393,1394,1926,1939,2289,2299,2304,2475,2551,2585,2596,2610	panel.html	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	2092	pipe-warn.json	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-check.js	413,415	scope-pick-test.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	1117	scope-pick.js	道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	122	seen.json	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-check.js	425,426,1850	state-decide-test.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	411,1193,1204,1206,1340	state-decide.js	じか名+道つき	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	123,587,593,790,793,809,822,857,914,954,1187,1221,1224,1247,1317,1340,2113,2118	state.json	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-check.js	128	usage.json	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／外から決まった道で読まれる名（残す）
+panel-check.js	130	ver.txt	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／外から決まった道で読まれる名（残す）
+panel-check.js	993	yoshi-machi-240.png	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	994,995,1030	yoshi-machi-t-240.png	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／外から決まった道で読まれる名（残す）
+panel-check.js	993	yoshi-machi2-240.png	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	993	yoshi-machi2-soroe-240.png	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合
+panel-check.js	994,995,1030	yoshi-machi2-t-240.png	じか名	使い捨て	検査（雲 check.yml が回す）。字面・実在照合／外から決まった道で読まれる名（残す）
+panel-core.js	272,323,341,361	endat.js	じか名	公開に要る	字面ヒット（コメントの言及を含む）
+panel-core.js	393	fix-loop.json	じか名	公開に要る	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+panel-core.js	11	panel-check.js	じか名	公開に要る	字面ヒット（コメントの言及を含む）
+panel-core.js	11,250	panel-ver.txt	じか名	公開に要る	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+panel-core.js	4	panel-view.js	じか名	公開に要る	字面ヒット（コメントの言及を含む）
+panel-core.js	3,11	panel.html	じか名	公開に要る	字面ヒット（コメントの言及を含む）
+panel-core.js	193	state-decide.js	じか名	公開に要る	字面ヒット（コメントの言及を含む）
+panel-core.js	23,192,195,204,218,229,250,259,275,278,280,323,342,360	state.json	じか名	公開に要る	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+panel-mach-probe.js	4	notices.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-mach-probe.js	4,13	panel.html	じか名+道つき	使い捨て	
+panel-mach-probe.js	4	state.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-mach-probe.js	4	usage.json	じか名	使い捨て	外から決まった道で読まれる名（残す）
+panel-mail-probe.js	54	board.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-mail-probe.js	53	notices.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-mail-probe.js	7	panel-probe.js	じか名	使い捨て	
+panel-mail-probe.js	52	panel-ver.txt	じか名	使い捨て	外から決まった道で読まれる名（残す）
+panel-mail-probe.js	7,19	panel.html	じか名+道つき	使い捨て	
+panel-mail-probe.js	55	seen.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-mail-probe.js	56	state.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-mail-probe.js	60	usage.json	じか名	使い捨て	外から決まった道で読まれる名（残す）
+panel-mail-probe.js	62	ver.txt	じか名	使い捨て	外から決まった道で読まれる名（残す）
+panel-probe.js	93	board.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-probe.js	87	notices.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-probe.js	86	panel-ver.txt	じか名	使い捨て	外から決まった道で読まれる名（残す）
+panel-probe.js	10,25	panel.html	じか名+道つき	使い捨て	
+panel-probe.js	94	seen.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-probe.js	95	state.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-probe.js	96	usage.json	じか名	使い捨て	外から決まった道で読まれる名（残す）
+panel-probe.js	98	ver.txt	じか名	使い捨て	外から決まった道で読まれる名（残す）
+panel-subj-probe.js	52	board.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-subj-probe.js	51	notices.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-subj-probe.js	50	panel-ver.txt	じか名	使い捨て	外から決まった道で読まれる名（残す）
+panel-subj-probe.js	16	panel.html	道つき	使い捨て	
+panel-subj-probe.js	53	seen.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-subj-probe.js	54	state.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+panel-subj-probe.js	56	usage.json	じか名	使い捨て	外から決まった道で読まれる名（残す）
+panel-subj-probe.js	58	ver.txt	じか名	使い捨て	外から決まった道で読まれる名（残す）
+panel-view.js	390,393,411,427,428	endat.js	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+panel-view.js	314,329	fix-loop.json	じか名+道つき	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+panel-view.js	13,24,429	notices.json	じか名	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+panel-view.js	13,24,429	ntfy-sent.json	じか名	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+panel-view.js	418	panel-check.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+panel-view.js	5,6,9,10,12,17,418	panel-core.js	じか名+道つき	手元の道具	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+panel-view.js	9	panel-ver.txt	じか名	手元の道具	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+panel-view.js	1,5,53	panel.html	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+panel-view.js	3,4,11,12,13,23,24,347,391,422	state.json	じか名	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+panel-view.js	243,298	usage.json	じか名	手元の道具	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+phone-gate-kit/README.md	28,32	templates.json	じか名	手元の道具	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+phone-gate-kit/kumi.html	53	koushu-handan.html	じか名	公開に要る	字面ヒット（コメントの言及を含む）
+phone-gate-kit/kumi.html	50,246,248	templates.json	じか名	公開に要る	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+phone-gate-kit/phone-gate.js	97,101,107,188	koushu-handan.html	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+reports-index.js	3,5,10,18,54,67,68,89,95	report-latest.md	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+scope-pick-test.js	10	CLAUDE.md	じか名	使い捨て	
+scope-pick-test.js	13	adv-check.js	じか名	使い捨て	
+scope-pick-test.js	14	check-all.js	じか名	使い捨て	
+scope-pick-test.js	12,20,21,24	check.js	じか名	使い捨て	
+scope-pick-test.js	11,21	koushu-handan.html	じか名	使い捨て	
+scope-pick-test.js	18	notices.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+scope-pick-test.js	7	orders-count-test.js	じか名	使い捨て	
+scope-pick-test.js	7	orders-count.js	じか名	使い捨て	
+scope-pick-test.js	1,5,14,20,21	panel-check.js	じか名	使い捨て	
+scope-pick-test.js	6	panel-core.js	じか名	使い捨て	外から決まった道で読まれる名（残す）
+scope-pick-test.js	5,7,9,10	panel-ver.txt	じか名	使い捨て	外から決まった道で読まれる名（残す）
+scope-pick-test.js	5,7,9,10,11,12,15,20,21,24	panel.html	じか名	使い捨て	
+scope-pick-test.js	10	report-latest.md	じか名	使い捨て	
+scope-pick-test.js	3,22,25	scope-pick.js	道つき+じか名	使い捨て	
+scope-pick-test.js	7	state-decide-test.js	じか名	使い捨て	
+scope-pick-test.js	7	state-decide.js	じか名	使い捨て	
+scope-pick-test.js	18,24	state.json	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+scope-pick-test.js	18	status.md	じか名	使い捨て	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す
+scope-pick-test.js	8	usage-widget-loader.js	じか名	使い捨て	
+scope-pick-test.js	8,9,24	usage-widget.js	じか名	使い捨て	外から決まった道で読まれる名（残す）
+scope-pick-test.js	11,16	ver.txt	じか名	使い捨て	外から決まった道で読まれる名（残す）
+scope-pick-test.js	8	widget-check.js	じか名	使い捨て	
+scope-pick.js	6,8	adv-check.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+scope-pick.js	6,8	check-all.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+scope-pick.js	6,8	check.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+scope-pick.js	6	koushu-handan.html	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+scope-pick.js	10	panel-core.js	じか名	手元の道具	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+scope-pick.js	10	panel.html	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+scope-pick.js	6	ver.txt	じか名	手元の道具	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+seen-set.js	31	notices.json	道つき	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+seen-set.js	2,8,30,66,115,124,125	seen.json	じか名+道つき	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+seen-set.js	5	state.json	じか名	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+serifu-extract.js	7,15	koushu-handan.html	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+serifu-extract.js	17,241,362,363	serifu-adv.txt	道つき+じか名	手元の道具	字面ヒット（コメントの言及を含む）
+serifu-extract.js	3,5,8,16,360,361	serifu.txt	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+shot-all.js	52,235,421,437	check.js	じか名	使い捨て	
+shot-all.js	566,696	index.html	道つき	使い捨て	
+shot-all.js	4,50,55,217,549	koushu-handan.html	じか名+道つき	使い捨て	
+shot-all.js	397,400,401	reader.html	じか名+道つき	使い捨て	
+shot-all.js	618	ver.txt	じか名	使い捨て	外から決まった道で読まれる名（残す）
+state-decide-test.js	36,38	help-count.js	じか名+道つき	使い捨て	
+state-decide-test.js	1	panel-check.js	じか名	使い捨て	
+state-decide-test.js	1,4,68	state-decide.js	じか名+道つき	使い捨て	
+state-decide.js	11,32	help-count.js	道つき+じか名	手元の道具	字面ヒット（コメントの言及を含む）
+state-decide.js	84	state.json	じか名	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+state-line.js	99,104	orders-count.js	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+state-line.js	6	report-latest.md	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+state-line.js	2,5,29,32,34,48,52,59	state.json	じか名	手元の道具	記録の名（koushu-state へ押す物・書くのは ~/.claude 側）。一番上に残す／字面ヒット（コメントの言及を含む）
+state-line.js	30	usage.json	じか名	手元の道具	外から決まった道で読まれる名（残す）／字面ヒット（コメントの言及を含む）
+tools/advice-kotoba-count.js	17	koushu-handan.html	道つき	手元の道具	
+tools/advice-sample.js	10,189,209	koushu-handan.html	じか名+道つき	手元の道具	
+tools/advice-sample.js	208	ver.txt	道つき	手元の道具	外から決まった道で読まれる名（残す）
+tools/advice-shots.js	13	koushu-handan.html	道つき	手元の道具	
+tools/advice-shots.js	14	ver.txt	道つき	手元の道具	外から決まった道で読まれる名（残す）
+tools/advice-sift-extra.js	78	advice-tone-core.js	道つき	手元の道具	
+tools/cut-test.js	8	koushu-handan.html	道つき	使い捨て	
+tools/hotspots.js	3,25,26	advice-tone-core.js	じか名	手元の道具	
+tools/hotspots.js	26	check.js	じか名	手元の道具	
+tools/hotspots.js	25,26	koushu-handan.html	じか名	手元の道具	
+tools/hotspots.js	26	panel-check.js	じか名	手元の道具	
+tools/hotspots.js	25,26	panel-core.js	じか名	手元の道具	外から決まった道で読まれる名（残す）
+tools/hotspots.js	26	panel-ver.txt	じか名	手元の道具	外から決まった道で読まれる名（残す）
+tools/hotspots.js	26	panel-view.js	じか名	手元の道具	
+tools/hotspots.js	25,26	panel.html	じか名	手元の道具	
+tools/hotspots.js	26	serifu-adv.txt	じか名	手元の道具	
+tools/hotspots.js	26	serifu.txt	じか名	手元の道具	
+tools/hotspots.js	26	usage-widget-loader.js	じか名	手元の道具	
+tools/hotspots.js	26	ver.txt	じか名	手元の道具	外から決まった道で読まれる名（残す）
+tools/hotspots.js	26	voice-advice-dial.json	じか名	手元の道具	
+tools/hotspots.js	26	voice-used.txt	じか名	手元の道具	
+tools/hotspots.js	26	widget-check.js	じか名	手元の道具	
+tools/post-publish-decide.js	8,10,31,33,34,35	koushu-handan.html	じか名	手元の道具	
+tools/post-publish-decide.js	8,10,31,33,34,35	ver.txt	じか名	手元の道具	外から決まった道で読まれる名（残す）
+tools/post-publish-test.js	3,7	koushu-handan.html	じか名	使い捨て	
+tools/safari-m4a.js	10,11	pack-site.js	じか名+道つき	手元の道具	
+tools/safari-m4a.js	16,18	ver.txt	じか名	手元の道具	外から決まった道で読まれる名（残す）
+tools/voice-24k.js	11	pack-site.js	道つき+じか名	手元の道具	
+tools/voice-24k.js	2,13	voice-used.txt	じか名+道つき	手元の道具	
+tools/voice-m4a.js	14	adpcm.js	道つき	手元の道具	
+tools/voice-m4a.js	41	pack-site.js	道つき+じか名	手元の道具	
+tools/voice-m4a.js	83	voice-advice.txt	じか名	手元の道具	
+tools/voice-m4a.js	92,93	voice-archived.txt	じか名+道つき	手元の道具	
+tools/voice-m4a.js	81,82	voice-used.txt	じか名+道つき	手元の道具	
+tools/voice-m4a.js	103	voice-user-dict.json	道つき	手元の道具	
+tools/voice-yomi-gate.js	4,12,314,358,361	voice-yomi-fix.json	じか名+道つき	手元の道具	
+voice-advice-catalog.js	91,92,98,99	advice-tone-core.js	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-catalog.js	88,89	voice-advice-open.js	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-catalog.js	95,96,99	voice-advice-persona.js	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-catalog.js	3,6,110,111	voice-advice.txt	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-dial.js	23	advice-talk-sim.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-dial.js	3,23	advice-tone-core.js	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-dial.js	7,11,13,37,42	voice-advice-dial.json	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-dial.js	7,39,42	voice-advice-dial.txt	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-dial.js	12,33	voice-advice-persona.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-open.js	9	voice-advice-catalog.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-persona.js	5	adpcm.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-persona.js	8	advice-tone-core.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-persona.js	6	voice-advice-catalog.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-persona.js	5	voice-pieces.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+voice-advice-persona.js	17,18	voice-yomi-fix.json	じか名+道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-pieces.js	11	adpcm.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-pieces.js	10	voice-advice-catalog.js	道つき	手元の道具	字面ヒット（コメントの言及を含む）
+voice-pieces.js	4	voice-join.js	じか名	手元の道具	字面ヒット（コメントの言及を含む）
+widget-check.js	3,31,117	usage-widget-loader.js	じか名+道つき	使い捨て	
+widget-check.js	3,30,117,125,141	usage-widget.js	じか名+道つき	使い捨て	外から決まった道で読まれる名（残す）

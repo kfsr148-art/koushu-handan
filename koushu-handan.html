@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1580">
+<html lang="ja" data-ver="1581">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1455,7 +1455,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1580</div>
+  <div id="verTag">v1581</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -2012,7 +2012,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const _voiceReady = {};       // name -> true(読込成功) / false(失敗)
   function _showVoiceCredit(){ const el = document.getElementById('voiceCredit'); if (el) el.style.display = 'block'; }
   const VOICE_EXTS = ['wav.wav','wav','m4a','mp3'];   // 形式：wav.wav(二重拡張子・実在する形)→wav→m4a→mp3
-  const VOICE_DIRS = ['','voice/'];                  // 置き場所：リポジトリ直下→voice/ フォルダ内、両方探す
+  const VOICE_DIRS = ['voice/wav/','','voice/'];                  // 置き場所：リポジトリ直下→voice/ フォルダ内、両方探す
   function _preloadVoices(){
     const names = ['attack','defend','yoshi','dame','0','star','hash'].concat(Array.from({length:13}, (_,i)=>String(i+1)));
     names.forEach(n => {
@@ -2069,7 +2069,7 @@ document.addEventListener('DOMContentLoaded', function () {
       let ab = a;
       if (!ab) {
         // preloadが拾えていない場合の保険：直下の二重拡張子（空白なし→空白あり）を順に起こす
-        const guess = [name + '.wav.wav', name + ' .wav.wav', name + '.wav', name + ' .wav'];
+        const guess = ['voice/wav/' + name + '.wav.wav', name + '.wav.wav', name + ' .wav.wav', name + '.wav', name + ' .wav'];
         for (const g of guess){ try { ab = new Audio(g); ab.preload = 'auto'; _audio[name] = ab; break; } catch(e){} }
       }
       if (ab) {
@@ -4170,8 +4170,20 @@ function advDecodeWav(ab) {
     });
   }
   function advFetchVoice(nm){
-    return fetch(nm + '.m4a').then(function(r){ if(!r.ok) throw new Error(nm); return r.arrayBuffer(); }).then(advDecodeM4a)
-      .catch(function(){ return fetch(nm + '.wav.wav').then(function(r){ if(!r.ok) throw new Error(nm); return r.arrayBuffer(); }).then(advDecodeWav); });
+    /* 枠 586：声は一番上から voice/ の下へ移した（tools/voice-path.js と同じ決め）。新しい道を先に、無ければ一番上の古い道を見る。 */
+    const p = advVoicePath(nm);
+    const get = function(u, dec){ return fetch(u).then(function(r){ if(!r.ok) throw new Error(nm); return r.arrayBuffer(); }).then(dec); };
+    return get(p + '.m4a', advDecodeM4a)
+      .catch(function(){ return get(nm + '.m4a', advDecodeM4a); })
+      .catch(function(){ return get(p + '.wav.wav', advDecodeWav); })
+      .catch(function(){ return get(nm + '.wav.wav', advDecodeWav); });
+  }
+  /* 枠 586：声の置き場の決め（tools/voice-path.js の写し）。advy-<16進> は voice/advy/<1字目>/、advx-<人格>- は voice/advx/<人格>/、他は voice/<最初の - の前>/、- の無い名は voice/wav/。 */
+  function advVoicePath(nm){
+    let m = /^advy-([0-9a-f])/.exec(nm); if(m) return 'voice/advy/' + m[1] + '/' + nm;
+    m = /^advx-([^-]+)-/.exec(nm); if(m) return 'voice/advx/' + m[1] + '/' + nm;
+    m = /^([^-]+)-/.exec(nm); if(m) return 'voice/' + m[1] + '/' + nm;
+    return 'voice/wav/' + nm;
   }
   /* v1506：麻雀の言葉（手の形で選ぶ98語）。条件は配られた13枚・判定の結果・ドラだけ。段（細かさ）が一番高い当たりを出し、同じ段が複数なら前に出した物を避ける。 */
   const ADV_WORD_ENGINE = (function(){
@@ -4644,7 +4656,7 @@ function advDecodeWav(ab) {
       playVerdict(attack); return;
     }
     if(_sceneAudio[name]){ _doPlayAudio(_sceneAudio[name]); return; }
-    const cands = [name + '.wav.wav', 'voice/' + name + '.wav.wav'];
+    const cands = ['voice/wav/' + name + '.wav.wav', name + '.wav.wav', 'voice/' + name + '.wav.wav'];
     let i = 0;
     const tryNext = function(){
       if(i >= cands.length){ _sceneMiss[name] = true; if(seq === _sceneSeq) playVerdict(attack); return; }

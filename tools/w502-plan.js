@@ -13,7 +13,7 @@ const have = new Set(plan.split(/\r?\n/).map(l => l.split('\t')[0].replace(/[.]w
 const add = {}; const lines = []; let ch = 0;
 Object.keys(all).sort().forEach(k => {
   if (!/^advy-[0-9a-f]{8}$/.test(k)) return;
-  if (fs.existsSync(k + '.m4a') || have.has(k)) return;
+  if (require('./voice-path.js').voiceExists('.', k + '.m4a') || have.has(k)) return;   // 枠 586：voice/… か古い直下
   add[k] = all[k]; lines.push(k + '.wav.wav\t' + say(all[k])); ch += all[k].length;
 });
 fs.writeFileSync('voice-plan/w502-add.json', JSON.stringify(add));

@@ -158,7 +158,7 @@ function report(parts, el) {
   const { isManaged, readManifest } = require(path.join(ROOT, 'pack-site.js'));
   const man = readManifest();
   const P = {};
-  fs.readdirSync(ROOT).filter(f => /\.m4a$/.test(f)).forEach(f => { if (isManaged(f) && !man.has(f)) return; P[f.slice(0, -4)] = fs.statSync(path.join(ROOT, f)).size; });
+  for (const [f, full] of require('./voice-path.js').listVoices(ROOT)) { if (!/\.m4a$/.test(f)) continue; if (isManaged(f) && !man.has(f)) continue; P[f.slice(0, -4)] = fs.statSync(full).size; }   // 枠 586：voice/… と古い直下
   const pub = Object.keys(P);
   /* 動かして集めた名 */
   const dyn = new Set(); let calls = 0, hands = 0, nulls = 0, wpath = 0;

@@ -45,15 +45,16 @@ for (const id of Object.keys(T)) {
   const src = path.join(DIR, 'reports', 'voice-advice-out', id + '.wav.wav');
   if (!fs.existsSync(src)) { console.log('素の声が無い: ' + id); process.exitCode = 1; continue; }
   const r = fix(readWav(src));
-  if (/^advx-/.test(id)) { fs.writeFileSync(path.join(DIR, id + '.wav.wav'), ADPCM.encode(r.s, RATE)); }
-  else { writeWav(path.join(DIR, id + '.wav.wav'), r.s); }
+  const dst = path.join(DIR, require('./tools/voice-path.js').voicePath(id + '.wav.wav') || (id + '.wav.wav')); fs.mkdirSync(path.dirname(dst), { recursive: true });   // 枠 586：声の道へ書く
+  if (/^advx-/.test(id)) { fs.writeFileSync(dst, ADPCM.encode(r.s, RATE)); }
+  else { writeWav(dst, r.s); }
   const sec = r.s.length / RATE; if (sec > maxSec) { maxSec = sec; longest = id; }
   n++;
 }
 for (let k = 0; k <= 13; k++) {
-  const src = path.join(DIR, k + '.wav.wav');
+  const src = [path.join(DIR, 'voice', 'wav', k + '.wav.wav'), path.join(DIR, k + '.wav.wav')].find(p => fs.existsSync(p)) || path.join(DIR, k + '.wav.wav');   // 枠 586：voice/wav/ か古い直下
   if (!fs.existsSync(src)) { console.log('数字の声が無い: ' + k); process.exitCode = 1; continue; }
-  writeWav(path.join(DIR, 'advn-' + k + '.wav.wav'), fix(readWav(src)).s);
+  { const dst = path.join(DIR, require('./tools/voice-path.js').voicePath('advn-' + k + '.wav.wav') || ('advn-' + k + '.wav.wav')); fs.mkdirSync(path.dirname(dst), { recursive: true }); writeWav(dst, fix(readWav(src)).s); }   // 枠 586：声の道へ書く
   n++;
 }
 console.log('置いた声 ' + n + '本（部品 ' + Object.keys(T).length + '＋数字 14）／いちばん長い部品 ' + longest + ' ' + maxSec.toFixed(2) + '秒');
