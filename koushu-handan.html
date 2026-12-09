@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1585">
+<html lang="ja" data-ver="1586">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1453,7 +1453,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1585</div>
+  <div id="verTag">v1586</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -4173,7 +4173,7 @@ function advDecodeWav(ab) {
     const get = function(u, dec){ return fetch(u).then(function(r){ if(!r.ok) throw new Error(nm); return r.arrayBuffer(); }).then(dec); };
     return get(p + '.m4a', advDecodeM4a)
       .catch(function(){ return get(nm + '.m4a', advDecodeM4a); })
-      .catch(function(){ return get(p + '.wav.wav', advDecodeWav); })
+      .catch(function(){ return get((/^advy-/.test(nm) ? p : 'voice/wav/' + nm) + '.wav.wav', advDecodeWav); })   /* 枠 603：.wav.wav は advy の外なら voice/wav/（tools/voice-path.js の決め4）。color-man 等が voice/color/ を見て欠けていた */
       .catch(function(){ return get(nm + '.wav.wav', advDecodeWav); });
   }
   /* 枠 586：声の置き場の決め（tools/voice-path.js の写し）。advy-<16進> は voice/advy/<1字目>/、advx-<人格>- は voice/advx/<人格>/、他は voice/<最初の - の前>/、- の無い名は voice/wav/。 */
