@@ -58,7 +58,7 @@ function humanOpView(now) {
     let items;
     if (fs.existsSync(ho)) { items = require(ho).view({ home: home, now: now }); }
     else { const o = JSON.parse(fs.readFileSync(path.join(home, 'human-op-open.json'), 'utf8').replace(/^﻿/, '')); items = (o && Array.isArray(o.items)) ? o.items : []; }
-    return (items || []).filter(x => x && typeof x.line === 'string' && x.line).slice(0, 5).map(x => ({ frame: String(x.frame || ''), line: x.line.slice(0, 80), at: String(x.at || ''), op: String(x.op || '') }));
+    return (items || []).filter(x => x && typeof x.line === 'string' && x.line).slice(0, 5).map(x => ({ frame: String(x.frame || ''), line: x.line.slice(0, 1000), at: String(x.at || ''), op: String(x.op || '') }));
   } catch (e) { return []; }
 }
 function yoshiOpenList() {

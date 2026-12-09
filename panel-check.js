@@ -2659,11 +2659,22 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
         && rz.order === 'halfRow' && rz.html === '' && rz.red === '🙋 オヌシが黒い窓に打つ一行：a|赤い行';
     }
     const rec = /#ybPop \.yb-row button\.yb-rec\{border:4px solid #fff; box-shadow:0 0 0 2px rgba\(255,255,255,\.3\); font-weight:700;\}/.test(html) && /#ybPop \.yb-row button\{[^}]*font-size:14px;/.test(html);
-    const same = rec && styleLine.indexOf('border:4px solid #fff;box-shadow:0 0 0 2px rgba(255,255,255,.3);') >= 0 && styleLine.indexOf('font-size:14px;font-weight:700;') >= 0 && styleLine.indexOf('color:inherit;') >= 0 && styleLine.indexOf('min-height:44px;') >= 0;
+    const same = rec && styleLine.indexOf('border:4px solid #fff;box-shadow:0 0 0 2px rgba(255,255,255,.3);') >= 0 && styleLine.indexOf('font-size:13px;font-weight:700;') >= 0 && styleLine.indexOf('color:inherit;') >= 0 && styleLine.indexOf('min-height:44px;') >= 0;
     const wired = cutFn(html, 'paintYoshiBtn').indexOf('try { paintHumanOp(); } catch (e) { }') >= 0 && html.indexOf('lastHumanOp = hopList(d);') >= 0 && hP.indexOf('navigator.clipboard.writeText(text)') >= 0 && hP.indexOf('fallback(text)') >= 0
       && !/id="hopBox"/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''));
     if (good && same && wired) { ok('本人が黒い窓に打つ一行（humanOp）：0件→箱を作らない・赤い行はそのまま／1件・2件→ヨシの釦の段の上に yb-rec と同じ白の太枠で上から一件ずつ・赤い行の🙋は外す・押せば写す（clipboard・fallback）'); }
     else { ng('本人が黒い窓に打つ一行の白枠が違う（出方 ' + good + '・白枠の見た目 ' + same + '・配り ' + wired + '）：' + det); }
+    /* 枠 589：白枠の字は iPhone の幅（390px）で折り返して全文が出る：字は 13px 以下・行の高さは中身なり。一行固定（nowrap）・…で切る（ellipsis・line-clamp）・高さ固定・隠す（overflow:hidden）・字の切り詰め（slice 等）をしない。長い一行（200字）も切らずに出る */
+    {
+      const fs589 = /font-size:([0-9]+)px;/.exec(styleLine), px589 = fs589 ? Number(fs589[1]) : 99;
+      const wrap589 = styleLine.indexOf('white-space:normal;') >= 0 && styleLine.indexOf('overflow-wrap:anywhere;') >= 0 && styleLine.indexOf('height:auto;') >= 0
+        && !/nowrap|ellipsis|line-clamp|max-height|overflow:hidden|[^-]height:[0-9]/.test(styleLine);
+      const cut589 = !/\.slice\(|\.substr|\.substring\(|…/.test(hH) && /esc\(x\.line\)/.test(hH) && hP.indexOf('String(x.line)') >= 0 && !/\.slice\(|\.substr/.test(hL);
+      let long589 = false; const L589 = 'あ'.repeat(120) + '1 その共有のリンクを止める 2 二つ目を空にする 3 出し直して窓へ' + 'い'.repeat(46);
+      if (res) { const rL = res({ panelView: { red: RED(1), humanOp: [{ frame: '589', line: L589 }] } }); long589 = rL.html.indexOf('🙋 オヌシが黒い窓に打つ一行：' + L589 + '</button>') >= 0; }
+      if (px589 <= 13 && wrap589 && cut589 && long589) { ok('白枠の字は iPhone の幅で折り返して全文：字 ' + px589 + 'px（13px 以下）・行の高さは中身なり・nowrap／ellipsis／line-clamp／高さ固定／隠すなし・字の切り詰めなし・長い一行（' + L589.length + '字）も全文（枠 589）'); }
+      else { ng('白枠の字が iPhone の幅で切れる書き方（字 ' + px589 + 'px・折り返し ' + wrap589 + '・切り詰めなし ' + cut589 + '・長い一行 ' + long589 + '）（枠 589）'); }
+    }
   }
   /* v210：panel-core.js の指定（?_v=）と中の VER も同じ数（違うと古い取り置きを掴むか、部品と本の版がずれる） */
   { const vSrc = pick(html, '<script src="panel-core.js?_v=', '"'); if (vSrc && vSrc === vScript && PCORE.VER === vScript) { ok('panel-core.js の指定（?_v=' + vSrc + '）と中の VER（' + PCORE.VER + '）も同じ版'); } else { ng('panel-core.js の版がずれた（?_v=' + vSrc + '・VER ' + PCORE.VER + '・PANEL_VER ' + vScript + '）'); } }
