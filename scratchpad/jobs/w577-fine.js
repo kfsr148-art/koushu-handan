@@ -57,3 +57,14 @@ module.exports = {
     blunt: '届かない：見る入力は goodShapes（bestShapeOneSuit の分解・または七対子の対子数の整数）だけで、丸める前の値が無い。面子と塔子の内訳を副キーにすると良形の重み付けを作ることになる。線ちょうど＝3と4の境に手が固まる。'
   }
 };
+
+/* 枠 580：届かなかった5人（ずんだ・先生＝w580-a／兎・マダム＝w580-b／一姫＝w580-c）。数えている物の一つ一つを牌の数だけで細かい点にした並べ。
+   先頭は今の数のまま（今の線で攻めだった手は攻めのまま）。人柄・手の番号・くじは使わない。 */
+['w580-a.js', 'w580-b.js', 'w580-c.js'].forEach(function (f) {
+  const m = require(require('path').join(__dirname, f));
+  Object.keys(m.fine || {}).forEach(function (k) {
+    module.exports.fine[k] = m.fine[k];
+    if (module.exports.keys.indexOf(k) < 0) { module.exports.keys.push(k); }
+  });
+  Object.keys(m.note || {}).forEach(function (k) { module.exports.note[k] = m.note[k]; });
+});
