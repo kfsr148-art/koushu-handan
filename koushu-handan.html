@@ -6764,17 +6764,16 @@ function advDecodeWav(ab) {
       return [Math.max(sn.man, sn.pin, sn.sou)];
     }
     if(k === 'cat'){
-      const real = tiles.filter(function(t){ return t.suit === 'man' || t.suit === 'pin' || t.suit === 'sou'; });
+      /* 副キー：孤立の決め（countIsolatedRealTiles と同じ字面・check.js ⑮）で潰している「いちばん近い相手までの差」を戻した和。猫の牌は9 */
       let s = 0;
-      tiles.forEach(function(t){ if(t.suit === 'cat') s += 9; });
-      real.forEach(function(t){
-        const same = real.filter(function(o){ return o.suit === t.suit; });
-        const hasNeighbor = same.some(function(o){ return o !== t && Math.abs(o.num - t.num) <= 2 && o.num !== t.num; });
-        const hasDup = same.filter(function(o){ return o.num === t.num; }).length > 1;
-        if(hasNeighbor || hasDup) return;
-        let d = 9;
-        same.forEach(function(o){ if(o !== t && o.num !== t.num) d = Math.min(d, Math.abs(o.num - t.num)); });
-        s += d;
+      tiles.forEach(function(t){
+        if(t.suit === 'cat'){ s += 9; return; }
+        if(t.suit === 'man' || t.suit === 'pin' || t.suit === 'sou'){
+          const same = tiles.filter(function(o){ return o.suit === t.suit; });
+          const hasNeighbor = same.some(function(o){ return o !== t && Math.abs(o.num - t.num) <= 2 && o.num !== t.num; });
+          const hasDup = same.filter(function(o){ return o.num === t.num; }).length > 1;
+          if(!hasNeighbor && !hasDup){ let d = 9; same.forEach(function(o){ if(o !== t && o.num !== t.num) d = Math.min(d, Math.abs(o.num - t.num)); }); s += d; }
+        }
       });
       return [-catN, -s];
     }
