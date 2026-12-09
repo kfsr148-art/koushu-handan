@@ -12,6 +12,7 @@ const KEYS = ['butler', 'strategist', 'blunt', 'lady', 'french', 'ichihime', 'se
 const only = k => { const o = {}; KEYS.forEach(x => { o[x] = (x === k) ? 5 : 0; }); return o; };
 const all = n => { const o = {}; KEYS.forEach(x => { o[x] = n; }); return o; };
 const CASES = [['all5', all(5)], ['all0', all(0)]].concat(['butler', 'strategist', 'lady', 'cat', 'eda', 'ai', 'oomoto', 'blunt'].map(k => ['solo-' + k, only(k)]));
+// 二回目（v1575 の直し後）：一人だけ（人柄でない審判・大元）と全員0で、人柄の助言の行が出ないかを見る
 const HANDS = [0, 1, 2];
 const PROBE = `
 ${common.FIXED_JS}

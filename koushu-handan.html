@@ -3715,6 +3715,7 @@ function advDecodeWav(ab) {
   const ADV_JUDGES = ['butler','strategist','blunt','lady','french','ichihime','sensei'];
   function advKey(t){ return t.suit === 'honor' ? t.code : ({ man:'m', pin:'p', sou:'s' }[t.suit] + t.num); }
   function advSpeaker(a, attack, catN){
+    if(a && a.judgeMode === 'solo' && ADV_JUDGES.indexOf(a.judgeWho) >= 0) return a.judgeWho;   // 一人だけ（v1575）：その審判が話す
     const side = attack ? 'a' : 'd';
     let best = '', bw = -1;
     tenLeans(a, catN).forEach(function(x){
@@ -4474,7 +4475,7 @@ function advDecodeWav(ab) {
     try {
       if(!a || a.tooMany) return null;
       const tone = advTone();
-      const sc = attack ? sceneAdvice(a, tiles) : null;
+      const sc = (attack && a.judgeMode !== 'solo') ? sceneAdvice(a, tiles) : null;   // 一人だけの時は場面の審判を立てない（v1575）
       let key, lines, scene = '', wl = null, ol = null;
       if(ADV_W477_ON){   // 枠 四百七十七：書いた文の道（見方の審判と場面の声の名は今までどおり）
         const sorted = watchSortHand(tiles.slice());
@@ -11636,8 +11637,10 @@ function advDecodeWav(ab) {
       const tOne = TURN_BY_SHANTEN[sh] || 8;
       return '撤退予約線：' + tOne + '巡目までに一向聴。届かなければ守りへ回る';
     })();
-    const _adv = adviceFor(a, hand, attack);   // 全判定の助言（v1484）。三場面が当たる手は今まで通り
-    if(_adv && _adv.audio){ playAdvice(_adv, attack); } else { playVerdictOrScene(attack, attack ? sceneVoiceName(a, hand) : ''); }   // 判定を声で告げる（攻めの三場面は長い声。v1480）（盤面から目を上げずに結果を受け取れる）
+    // v1575（枠 577）：猫の気まぐれと、人柄でない審判の一人だけの時は人柄の助言を出さない（声は判定の汎用の声だけ）
+    const _jHide = (a.judgeMode === 'cat') || (a.judgeMode === 'solo' && !TONE_WORDS[a.judgeWho]);
+    const _adv = _jHide ? null : adviceFor(a, hand, attack);   // 全判定の助言（v1484）。三場面が当たる手は今まで通り
+    if(_adv && _adv.audio){ playAdvice(_adv, attack); } else { playVerdictOrScene(attack, (attack && !_jHide) ? sceneVoiceName(a, hand) : ''); }   // 判定を声で告げる（攻めの三場面は長い声。v1480）（盤面から目を上げずに結果を受け取れる）
     lastAttack = attack;
     window._lastA = a;   // 人柄を切り替えたときに材料の一行を引き直すため
     /* 四つの目が「黙る帯」でも枚数を言えるように、数えた値だけ控える（2026-09-14・釦の押せ-2）。
@@ -11847,7 +11850,7 @@ function advDecodeWav(ab) {
         ${retreatLine ? `<div class="retreat-line" style="font-size:10px !important; color:#c9b98a; margin-top:6px; letter-spacing:.04em;">${retreatLine}</div>` : ''}
         ${_sceneAdv ? `<div class="tone-angle scene-line" style="font-size:10px !important; color:rgba(243,236,224,0.92); margin-top:4px; letter-spacing:.04em;">${sayHTML(_sceneAdv.key, _sceneAdv.text)}</div>` : ''}
         ${(a.judgeMode === 'solo' && a.judgeWho !== 'oomoto' && !TONE_WORDS[a.judgeWho]) ? (function(){ /* 一人だけ（道具の審判）：今ある一言を、判定と同じ向きの時だけ出す（v1575） */ const x = tenLeans(a, effectiveCatN).find(function(q){ return q.key === a.judgeWho; }); return (x && x.say && x.lean === (attack ? 'a' : 'd')) ? `<div class="tone-angle" style="font-size:10px !important; color:rgba(243,236,224,0.92); margin-top:4px; letter-spacing:.04em;">${sayHTML(a.judgeWho, x.say)}</div>` : ''; })() : ''}
-        <div class="tone-angle" style="font-size:10px !important; color:rgba(243,236,224,0.7); margin-top:4px; letter-spacing:.04em;${toneAngleLine(a) ? '' : ' display:none;'}">${sayHTML(currentTone, toneAngleLine(a))}</div>
+        <div class="tone-angle" style="font-size:10px !important; color:rgba(243,236,224,0.7); margin-top:4px; letter-spacing:.04em;${(toneAngleLine(a) && !_jHide) ? '' : ' display:none;'}">${sayHTML(currentTone, toneAngleLine(a))}</div>
         <div class="tone-row">
           <button type="button" class="tone-btn${currentTone==='butler'?' active':''}" data-tone="butler" onclick="window.setTone('butler')">執事</button>
           <button type="button" class="tone-btn${currentTone==='strategist'?' active':''}" data-tone="strategist" onclick="window.setTone('strategist')">軍師</button>
