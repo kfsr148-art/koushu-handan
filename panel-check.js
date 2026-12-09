@@ -2120,9 +2120,22 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     /* v298（枠 541 三・545）：ヨシ待ち0件の釦を出さない・表の仕事の箱の赤い行をとなりの小さい行と同じ字に */
     ['ヨシ待ち0件は釦を出さない', "dbx.classList.toggle('hide', lastYoshiOpen.length === 0 && h.textContent === '👈 ヨシ待ち 0件')", 'ヨシ待ちが0件でも釦が出ている'],
     ['表の仕事の赤い行は小さい字', '.progbox #omoteSec .m.bad{font-size:14px; font-weight:400; line-height:1.5;}', '表の仕事の箱の赤い行がとなりの行より大きい・太い'],
+    /* v304（枠 570・571）：札の題と本文・上の見出し・残りの字の漢数字を算用数字で出す */
+    ['使用量の帯の箱', '<div class="usage-band" id="usageBand" hidden></div>', '使用量の帯の箱が無い'],
+    ['使用量の帯は panelView.usageBand から', "d.panelView.usageBand.text : ''; if (ubx) { ubx.hidden = !ubv;", '使用量の帯を panelView から出していない・無い時に隠していない'],
+    ['札の本文は算用数字で', "esc(k570(d.message)) + '</p></li>'", '札の本文の漢数字を替えていない'],
+    ['札の題は算用数字で', 'esc(k570(headOf(d)))', '札の題の漢数字を替えていない'],
+    ['上の見出しは算用数字で', "return (typeof k570 === 'function' ? k570 : String)(core().headText(headObj()));", '上の見出しの漢数字を替えていない'],
   ];
   for (const [name, needle, msg] of need) {
     if (html.indexOf(needle) >= 0) { ok(name); } else { ng(name + ' … ' + msg); }
+  }
+  { /* v304（枠 570・571）：k570 の働き（数えは替え・決まった言い方は替えない） */
+    const i0 = html.indexOf('var k570 = (function () {'), i1 = i0 >= 0 ? html.indexOf('} catch (e) { return function (t) { return t; }; } })();', i0) : -1;
+    let f = null; try { if (i1 > i0) { f = new Function(html.slice(i0, i1) + '} catch (e) { return function (t) { return t; }; } })(); return k570;')(); } } catch (e) { f = null; }
+    const pairs = [['残り三つ', '残り3つ'], ['二本', '2本'], ['565 二：受け取り', '565 2：受け取り'], ['一人で', '一人で'], ['一度に', '一度に'], ['一手', '一手']];
+    const bad = f ? pairs.filter(p => f(p[0]) !== p[1]).map(p => p[0] + '→' + f(p[0])) : ['k570 が読めない'];
+    if (bad.length === 0) { ok('漢数字の替え（数えは替え・決まった言い方は替えない）'); } else { ng('漢数字の替え … ' + bad.join('・')); }
   }
   /* 頭の36pxの枠に、ヨシ待ち専用の絵を置かない（2026-09-12・ヨシの猫-8）。
      ＊2026-09-07 から 09-12 まで、ここには影絵・ドット絵・顔が入れ替わりで置かれていた。
