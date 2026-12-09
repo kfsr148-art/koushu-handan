@@ -912,10 +912,10 @@ function staticParts() {
       const g3 = fg(U3);
       if (g3.run.join('|') === '下請け：台帳の整理（01:12〜）' && g3.wait.join('|') === '雲：札と状態の配信（01:19〜・待ち）' && g3.done.join('|') === '下請け：パネル直し（01:01〜01:20・終）|雲：自動検査と配信（01:12〜01:20・落ちた・落ちた段：速い版）') { ok('裏方の一本ずつ：動作中＝進行中・待ち＝予定・終／落ちた＝完了（落ちた段の名も）'); } else { ng('裏方の分け方が違う：' + JSON.stringify(g3)); }
       /* paintStateLine を偽の器で回す（state.json の panelView を通した値で） */
-      const SRCN = ['core', 'paintStateLine', 'gaugeHtml', 'endShort', 'uraCount', 'boxSpec', 'headEta', 'etaRow', 'uraGroups', 'waitEtaRow', 'pad2s', 'mkEndSec', 'modelText'], src = SRCN.map(n => cutFn(H, n));   /* v210：包み（一行）も切り出す・panel-core.js は window.PanelCore で渡す */
+      const SRCN = ['core', 'paintStateLine', 'gaugeHtml', 'endShort', 'uraCount', 'boxSpec', 'headEta', 'etaRow', 'uraGroups', 'waitEtaRow', 'pad2s', 'mkEndSec', 'modelText', 'crewRows', 'omoteRows', 'omoteRowsOf'], src = SRCN.map(n => cutFn(H, n));   /* 枠 566：表の仕事の箱の行は一覧（omoteRows）から */   /* v210：包み（一行）も切り出す・panel-core.js は window.PanelCore で渡す */
       if (src.some(x => !x)) { ng('切り出せない関数がある（' + SRCN.filter((n, i) => !src[i]).join('・') + '）'); }
       else {
-        const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel', 'lastFrameUse', 'lastSplit', 'lastCrew'];
+        const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel', 'lastStateObj', 'lastStatePulledAt'];   /* 枠 566：lastFrameUse・lastSplit・lastCrew は state の控え（lastStateObj）に一つにした */
         const fp = new Function('S', 'var window = S.win, ' + VARS.map(v => v + ' = S.' + v).join(', ') + ';' + LF + 'function $(id) { return S.el[id] || null; }' + LF + "function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }" + LF + "function stateLineText() { return ''; }" + LF + "function headText() { return ''; }" + LF + "function paintHeadAct(hw) { hw.textContent = headText(); }" + LF + src.join(LF) + LF + 'paintStateLine();');
         const paint = (d, ura, open, ov) => {
           const el = { progBox: { innerHTML: '', className: '' }, btnSteps: { className: '', textContent: '', setAttribute: function () { } }, stLine: { hidden: true, innerHTML: '' }, headWait: { textContent: '' } };
@@ -2111,11 +2111,11 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     ['失敗の訳は why= の行で', "'\\nwhy=' + extra",              'why= の行を足していない'],
     ['失敗の訳は絵だけ',     "(t0.tagName === 'IMG') ? imgWhy(t0) : null", '絵の失敗にだけ掛けていない'],
     /* v297（枠 534）：今の枠の手伝いを表の仕事の箱に日本語名で・528 の赤三つ・state.json が6分古い時の見張りの止まり */
-    ['手伝いは元の枠の箱に',   "oExtra.push({ c: 'help', t: '└ 手伝い：' + String(y.jname || y.desc || '名なし') + mn })", '今の枠の手伝いを表の仕事の箱に出していない'],
+    ['手伝いは元の枠の箱に',   "o.push('└ 手伝い：' + String(y.jname || y.desc || '名なし') + mn)", '今の枠の手伝いを表の仕事の箱に出していない'],   /* 枠 566：行は一覧（omoteRows）の help */
     ['手伝いは枠の番号で結ぶ', "String(y.frame || '') === cf", '手伝いを枠の番号で結んでいない'],
-    ['赤三つを箱に',          "oExtra.push({ c: 'bad', t: String(x.t) })", 'panelView.red を赤で出していない'],
-    ['赤三つを読む',          'lastRed = (d.panelView && Array.isArray(d.panelView.red)) ? d.panelView.red : []', 'panelView.red を読んでいない'],
-    ['見張りの止まりを赤で',   'nS - lastStateAt > 360', 'state.json が6分古い時の赤が無い'],
+    ['赤三つを箱に',          "{ key: 'red', cls: 'bad', gauge: false, from: function (d) { return (Array.isArray(pv(d).red) ? pv(d).red : []).filter(function (x) { return x && x.t; }).map(function (x) { return String(x.t); }); } }", 'panelView.red を赤で出していない'],
+    ['赤三つを読む',          "var pv = function (d) { return (d && d.panelView && typeof d.panelView === 'object') ? d.panelView : {}; };", 'panelView を読んでいない'],
+    ['見張りの止まりを赤で',   "var at = (typeof d.at === 'number') ? d.at : 0; return (at > 0 && c.now - at > 360)", 'state.json が6分古い時の赤が無い'],
     ['手伝いの行の字下げ',     '.progbox .m.help{padding-left:1.2em', '手伝いの行が字下げされていない'],
     /* v298（枠 541 三・545）：ヨシ待ち0件の釦を出さない・表の仕事の箱の赤い行をとなりの小さい行と同じ字に */
     ['ヨシ待ち0件は釦を出さない', "dbx.classList.toggle('hide', lastYoshiOpen.length === 0 && h.textContent === '👈 ヨシ待ち 0件')", 'ヨシ待ちが0件でも釦が出ている'],
@@ -2227,7 +2227,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       && PVf.fuseUsed(fn) === null && PVf.fuseLine(fn, false) === '' && fl.late === true && PVf.fuseLine(fl, false) === 'この枠で使った分 0%（見始め33%→今33%）';
     if (goodF) { ok('今の枠の5時間枠の使用量：リセット前の最後の値が分かる時 80→95→R→10＝25%／分からない時 80→R→10＝約30%（100%と見た）／リセットなし 12%／resets_at 無しで%が下がればリセット 15%／二度のリセット 85%／同時に走った枠の一言／始まりが無ければ見始め'); }
     else { ng('今の枠の5時間枠の使用量の数え方が違う：' + JSON.stringify([PVf.fuseUsed(fa), PVf.fuseUsed(fb), PVf.fuseUsed(fc), PVf.fuseUsed(fd), PVf.fuseUsed(fe), PVf.fuseLine(fb, false), PVf.fuseLine(fl, false)])); }
-    if (html.indexOf("var lastFrameUse = '';") >= 0 && html.indexOf("d.panelView.frameUse.line") >= 0 && html.indexOf("if (id === 'omoteSec' && lastFrameUse) { r.push({ c: 'fuse', t: lastFrameUse }); }") >= 0 && html.indexOf("if (r.c === 'fuse') { return '<div class=\"pb pg-u\"><span class=\"pg-use\" id=\"frameUse\">' + esc(r.t)") >= 0 && /\.progbox \.pg-use\{[^}]*white-space:normal;[^}]*\}/.test(html)) { ok('パネルは表の仕事のゲージの下に panelView.frameUse.line を一行出す字面がある（折り返して切らない）'); }
+    if (html.indexOf("{ key: 'frameUse', cls: 'fuse', gauge: true, from: function (d) { var f = pv(d).frameUse; return (f && typeof f.line === 'string') ? f.line : ''; } }") >= 0 && html.indexOf("if (id === 'omoteSec') { omoteRowsOf(true, oC).forEach(function (x) { r.push(x); }); }") >= 0 && html.indexOf("if (r.c === 'fuse') { return '<div class=\"pb pg-u\"><span class=\"pg-use\" id=\"frameUse\">' + esc(r.t)") >= 0 && /\.progbox \.pg-use\{[^}]*white-space:normal;[^}]*\}/.test(html)) { ok('パネルは表の仕事のゲージの下に panelView.frameUse.line を一行出す字面がある（折り返して切らない）'); }
     else { ng('パネルの「この枠で使った分」の字面が無い'); }
   }
   /* v225（枠 百六十二）：棚（panelView.shelf）。shelf.json から n・pct・items が組まれ、無ければ null。パネルは釦を「棚 N件・約M%」にし、直近に終わった三件は「くわしく」の rows に入る字面がある */
@@ -2490,7 +2490,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       const r1 = fb(PV.panelView({}, [], [], nowS).red);
       fsx.writeFileSync(pth.join(dir, 'bell-noframe.json'), JSON.stringify({ at: nowS - 21601, mark: '2026-12-08 21:46:10', hm: '21:46' }));
       const r2 = fb(PV.panelView({}, [], [], nowS).red);
-      const css = /#omoteSec \.m\.bad\{font-size:14px; font-weight:400; line-height:1\.5;\}/.test(html) && html.indexOf("oExtra.push({ c: 'bad', t: String(x.t) })") >= 0;
+      const css = /#omoteSec \.m\.bad\{font-size:14px; font-weight:400; line-height:1\.5;\}/.test(html) && html.indexOf("{ key: 'red', cls: 'bad', gauge: false,") >= 0;   /* 枠 566：赤い行は一覧（omoteRows）の red */
       if (r0.length === 0 && r1.length === 1 && r1[0].t === '鈴だけで枠なし（03:46 の鈴・橋に新しい枠が無い）' && r2.length === 0 && css) { ok('鈴だけで枠なし：印なしは出ない・1分前の印で赤「' + r1[0].t + '」・6時間を過ぎた印は出ない・パネルは表の仕事の箱の赤い行（14px・400・1.5）で出す（枠 556 五）'); }
       else { ng('鈴だけで枠なしの赤が違う：印なし ' + JSON.stringify(r0) + '／1分前 ' + JSON.stringify(r1) + '／6時間超 ' + JSON.stringify(r2) + (css ? '' : '（パネルの赤い行の字面・字の形が無い）')); }
     } finally { if (keepB === undefined) { delete process.env.SHADOW_HOME; } else { process.env.SHADOW_HOME = keepB; } try { fsx.rmSync(dirB, { recursive: true, force: true }); } catch (e) { } }
@@ -2577,7 +2577,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     const SP = PCORE.splitOf, LF2 = String.fromCharCode(10);
     const s1 = SP({ steps: { job: 'x', rows: [], split: '2本：パネルを手伝い一本／窓は job-sync の段を受け持つ・CLAUDE.md の決めも窓／順：CLAUDE.md と試しの枠は一本ずつ' } });
     const s2 = SP({ steps: { split: '割らない：一つの台本だけ' } }), s3 = SP({ steps: { split: '' } }), s4 = SP({}), s5 = SP('3本：a／b（割り直し 12:34・前は 2本：c）');
-    const wired = cutFn(html, 'applySteps').indexOf('core().splitOf(') >= 0 && html.indexOf("if (id === 'omoteSec' && lastSplit) { r.push({ c: 'split', t: lastSplit }); }") >= 0;
+    const wired = cutFn(html, 'omoteRows').indexOf("{ key: 'split', cls: 'split', gauge: true, from: function (d) { return core().splitOf(d || {}).text; } }") >= 0 && html.indexOf("if (id === 'omoteSec') { omoteRowsOf(true, oC).forEach(function (x) { r.push(x); }); }") >= 0;   /* 枠 566：行は一覧（omoteRows）から */
     const good = s1.n === 2 && /^割り 2本：パネルを手伝い一本/.test(s1.text) && /…$/.test(s1.text) && s2.n === null && s2.text === '割らない：一つの台本だけ' && s3.text === '' && s4.text === '' && s5.n === 3 && s5.text === '割り 3本：a／b（割り直し 12:34）' && s1.text.indexOf(LF2) < 0;
     if (good && wired) { ok('割りの一行（splitOf）：「2本：…」→割り 2本（長い本文は「…」）・「割らない：…」→数なし・そのまま・空／無し→行なし・割り直し HH:MM は残す・パネルは表の仕事の箱のゲージの下に出す'); }
     else { ng('割りの一行が違う' + (wired ? '' : '（panel.html の配りが足りない）') + '：' + JSON.stringify([s1, s2, s3, s4, s5])); }
@@ -2590,11 +2590,34 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     const h3 = HK({ steps: { hataraki: [{ n: 'hataraki-1', m: 'opus', w: '読み', s: '17:40', min: null, st: '走' }, { n: 'hataraki-2', m: 'sonnet', w: '測り', s: '17:00', min: 12, st: '済' }, { n: 'hataraki-3', m: 'opus', w: 'x', s: '17:45', min: null, st: '落' }, { n: 'hataraki-4', m: 'opus', w: 'y', s: '17:45', min: 1, st: '済' }] } }, NOW);
     const good = a1 === null && a2 === null && a3 && a3.model === 'fable' && a3.text === '割る：2本' && a4 && a4.model === '' && a4.text === '割らない：軽い' && Array.isArray(h1) && h1.length === 0 && Array.isArray(h2) && h2.length === 0
       && h3.length === 3 && h3[0].min === 10 && h3[0].state === '走り中' && h3[0].name === 'hataraki-1' && h3[0].model === 'opus' && h3[0].what === '読み' && h3[1].min === 12 && h3[1].state === '済' && h3[2].min === 5 && h3[2].state === '落ち';
-    const cr = cutFn(html, 'crewRows'), wired = cutFn(html, 'applySteps').indexOf('core().shireiOf(') >= 0 && cutFn(html, 'applySteps').indexOf('core().hatarakiOf(') >= 0 && html.indexOf("if (id === 'omoteSec') { (lastCrew || []).forEach(function (t) { r.push({ c: 'split', t: t }); }); }") >= 0 && !!cr;
+    const cr = cutFn(html, 'crewRows'), wired = cutFn(html, 'omoteRows').indexOf("{ key: 'crew', cls: 'split', gauge: true, from: function (d, c) { return crewRows(core().shireiOf(d || {}), core().hatarakiOf(d || {}, c.pulledAt || new Date())); } }") >= 0 && html.indexOf("if (id === 'omoteSec') { omoteRowsOf(true, oC).forEach(function (x) { r.push(x); }); }") >= 0 && !!cr;   /* 枠 566：行は一覧（omoteRows）から */
     let rows = null; try { rows = new Function(cr + '\nreturn crewRows;')()(a3, h3); } catch (e) { rows = null; }
     const rowsOk = rows && rows.length === 4 && rows[0] === '司令塔（fable）：割る：2本' && rows[1] === 'hataraki-1（opus）：読み・10分・走り中' && new Function(cr + '\nreturn crewRows;')()(null, []).length === 0;
     if (good && wired && rowsOk) { ok('司令塔と働き手（shireiOf・hatarakiOf）：空→行なし・「fable｜割る：2本」→司令塔（fable）・縦棒なし→司令塔だけ・min が無ければ始まりから10分・走→走り中・済・落ち・三つまで・パネルは割りの一行の下に同じ .progbox .m の字で出す'); }
     else { ng('司令塔と働き手の行が違う' + (wired ? '' : '（panel.html の配りが足りない）') + '：' + JSON.stringify([a1, a2, a3, a4, h3, rows])); }
+  }
+  /* 枠 566：表の仕事の箱の行は一つの一覧（omoteRows）から描く。並び・class・出る段（ゲージの下／後ろ）を一覧で見張り、試しに一覧へ一行足すと、描く関数（paintStateLine・applySteps・pullState・omoteRowsOf）に触らずに箱へ出ること */
+  {
+    const LF3 = String.fromCharCode(10), oR = cutFn(html, 'omoteRows'), oF = cutFn(html, 'omoteRowsOf'), cR = cutFn(html, 'crewRows'), pS = cutFn(html, 'paintStateLine'), pU = cutFn(html, 'pullState'), aS = cutFn(html, 'applySteps');
+    const mk = (rowsSrc) => new Function('PC', 'var window = { PanelCore: PC }, lastStateObj = {}, lastStatePulledAt = null;' + LF3 + "function core() { return window.PanelCore; }" + LF3 + "function jobTitleText() { return '枠 566：試し'; }" + LF3 + cR + LF3 + rowsSrc + LF3 + oF + LF3 + 'return { rows: omoteRows, of: function (d, g, c) { lastStateObj = d; return omoteRowsOf(g, c); } };')(PCORE);
+    const NOWS = 1796781427, D = { at: NOWS - 900, steps: { split: '2本：a／b', shirei: 'fable｜割る：2本', hataraki: [{ n: 'hataraki-1', m: 'opus', w: '読み', s: '10:40', min: 3, st: '走' }] }, ura: { sub: { items: [{ desc: 'x', start: '10:39', startAt: NOWS - 600, frame: 566, jname: '枠 566：手伝い' }] } }, panelView: { frameUse: { line: 'この枠で使った分 2%' }, red: [{ t: '赤い行' }, null] } };
+    const C = { now: NOWS, pulledAt: new Date(NOWS * 1000), wait: { t: '見込み 記入待ち（着手から90秒以内）', c: '' } };
+    let A = null, T = null, rowsOk = false, trialOk = false;
+    try {
+      A = mk(oR); const R = A.rows(), keys = R.map(r => r.key).join(','), cls = R.map(r => r.cls + (r.gauge ? '+' : '-')).join(',');
+      const g = A.of(D, true, C).map(x => x.c + ':' + x.t).join('|'), x = A.of(D, false, C).map(x => x.c + ':' + x.t).join('|');
+      rowsOk = keys === 'frameUse,split,crew,mikomiWait,help,red,watchStop' && cls === 'fuse+,split+,split+,-,help-,bad-,bad-' && R.every(r => typeof r.from === 'function') && new Set(R.map(r => r.key)).size === R.length
+        && g === 'fuse:この枠で使った分 2%|split:割り 2本：a／b|split:司令塔（fable）：割る：2本|split:hataraki-1（opus）：読み・3分・走り中'
+        && x === ':見込み 記入待ち（着手から90秒以内）|help:└ 手伝い：枠 566：手伝い（10分）|bad:赤い行|bad:見張りが止まった：状態の書き出しが15分止まっている'
+        && A.of({ at: NOWS }, true, { now: NOWS }).length === 0 && A.of({ at: NOWS }, false, { now: NOWS }).length === 0;
+      const at = oR.indexOf("      { key: 'mikomiWait',"), add = "      { key: 'trial', cls: 'split', gauge: true, from: function (d) { return '試しの行'; } },";
+      T = mk(oR.slice(0, at) + add + LF3 + oR.slice(at)); const tg = T.of(D, true, C);
+      trialOk = at > 0 && tg.length === 5 && tg[4].c === 'split' && tg[4].t === '試しの行' && T.of(D, false, C).length === 4;
+    } catch (e) { note('一覧を回せない：' + e.message); }
+    const wired = !!oR && !!oF && pS.indexOf("if (id === 'omoteSec') { omoteRowsOf(true, oC).forEach(function (x) { r.push(x); }); }") >= 0 && pS.indexOf('oExtra = omoteRowsOf(false, oC)') >= 0
+      && !/lastFrameUse|lastSplit|lastCrew|lastRed|lastStateAt/.test(html) && pU.indexOf('panelView.red') < 0 && pU.indexOf('frameUse') < 0 && aS.indexOf('lastStateObj = d || {}; lastStatePulledAt = new Date();') >= 0;
+    if (rowsOk && trialOk && wired) { ok('表の仕事の箱の行は一覧（omoteRows）から：並び 使った分・割り・司令塔と働き手（ゲージの下）／記入待ち・手伝い・赤・見張りの止まり（ゲージの後ろ）・class も前と同じ・試しに一行足すと描く関数に触らずにゲージの下の末尾へ出る'); }
+    else { ng('表の仕事の箱の行の一覧が違う（並び ' + rowsOk + '・一行足す試し ' + trialOk + '・配り ' + wired + '）'); }
   }
   /* v210：panel-core.js の指定（?_v=）と中の VER も同じ数（違うと古い取り置きを掴むか、部品と本の版がずれる） */
   { const vSrc = pick(html, '<script src="panel-core.js?_v=', '"'); if (vSrc && vSrc === vScript && PCORE.VER === vScript) { ok('panel-core.js の指定（?_v=' + vSrc + '）と中の VER（' + PCORE.VER + '）も同じ版'); } else { ng('panel-core.js の版がずれた（?_v=' + vSrc + '・VER ' + PCORE.VER + '・PANEL_VER ' + vScript + '）'); } }
