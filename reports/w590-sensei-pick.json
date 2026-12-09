@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-09T16:14:33.582Z",
+  "pick": "A",
+  "orders": {
+    "A": [
+      "naki",
+      "iso",
+      "acc",
+      "sh"
+    ],
+    "B": [
+      "iso",
+      "acc",
+      "sh",
+      "naki"
+    ],
+    "C": [
+      "acc",
+      "iso",
+      "sh",
+      "naki"
+    ],
+    "D": [
+      "sh",
+      "acc",
+      "iso",
+      "naki"
+    ],
+    "E": [
+      "naki",
+      "sh",
+      "acc",
+      "iso"
+    ],
+    "F": [
+      "iso",
+      "naki",
+      "acc",
+      "sh"
+    ]
+  },
+  "line": [
+    5,
+    0,
+    0,
+    27,
+    -4
+  ],
+  "share": {
+    "fit": 0.49981508875739644,
+    "chk": 0.4933530280649926
+  },
+  "src": "function(ctx){\n      /* 枠 590：先生＝いちばん多い色の厚さを、牌の数だけの5つ（枚数・鳴きが絡むか・孤立・受け入れ（残り込み）・向聴）で細かくした並べ。並べ順 [\"naki\",\"iso\",\"acc\",\"sh\"] */\n      var ORD = [\"naki\",\"iso\",\"acc\",\"sh\"];\n      var a = ctx.a, tiles = ctx.tiles;\n      var cc = { man: [0,0,0,0,0,0,0,0,0,0], pin: [0,0,0,0,0,0,0,0,0,0], sou: [0,0,0,0,0,0,0,0,0,0] };\n      tiles.forEach(function(t){ if(cc[t.suit]) cc[t.suit][t.num]++; });\n      var tot = {}; [\"man\",\"pin\",\"sou\"].forEach(function(s){ tot[s] = cc[s].reduce(function(x, y){ return x + y; }, 0); });\n      var mx = Math.max(tot.man, tot.pin, tot.sou);\n      var naki = ((a.directions || []).some(function(d){ return /混一色|清一色|への染め/.test(d); }) ? 2 : 0) + (a.yakuhaiPair ? 1 : 0);\n      var sh = -(a.baseShanten);\n      function key(c){\n        var iso = 0, acc = 0, n, k;\n        for(n = 1; n <= 9; n++){\n          if(c[n] === 1){ var near = 0; for(k = n - 2; k <= n + 2; k++){ if(k !== n && k >= 1 && k <= 9 && c[k] > 0) near++; } if(!near) iso++; }\n          var reach = 0; for(k = n - 2; k <= n + 2; k++){ if(k >= 1 && k <= 9 && c[k] > 0) reach = 1; }\n          if(reach) acc += Math.max(0, 4 - c[n]);\n        }\n        var v = { naki: naki, iso: -iso, acc: acc, sh: sh };\n        return [mx].concat(ORD.map(function(q){ return v[q]; }));\n      }\n      var best = null;\n      [\"man\",\"pin\",\"sou\"].forEach(function(s){\n        if(tot[s] !== mx || mx === 0) return;\n        var kk = key(cc[s]);\n        if(!best){ best = kk; return; }\n        for(var i = 0; i < kk.length; i++){ if(kk[i] !== best[i]){ if(kk[i] > best[i]) best = kk; break; } }\n      });\n      return best || [0].concat(ORD.map(function(q){ return (q === \"naki\") ? naki : (q === \"sh\" ? sh : 0); }));\n    }"
+}
