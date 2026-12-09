@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1583">
+<html lang="ja" data-ver="1584">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1455,7 +1455,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1583</div>
+  <div id="verTag">v1584</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -15629,13 +15629,25 @@ window.ssCanvasTap = function(e){
 <div class="step">
 <svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
 <rect x="6" y="6" width="108" height="62" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="14" y="22" fill="#e8e2d0" font-size="8">GitHub CLI（gh）</text>
+<rect x="14" y="30" width="86" height="16" rx="2" fill="#000"/>
+<text x="20" y="41" fill="#4fae6a" font-size="7">gh auth login</text>
+<ellipse cx="57" cy="38" rx="46" ry="12" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<rect x="40" y="70" width="40" height="6" fill="#8a7f5c"/>
+</svg>
+<div class="tx"><b>3</b>　番地を置く「秘密の gist」のために、GitHub のアカウント（無料）と GitHub CLI を用意します。github.com でアカウントを作り、cli.github.com から Windows 用を落として入れ終えたら、黒い窓（スタートで「cmd」と打って開く）に <b>gh auth login</b> と打ちます。問いには「GitHub.com」→「HTTPS」→「Login with a web browser」を選び、ブラウザでログインします。一度だけで済みます。</div>
+</div>
+
+<div class="step">
+<svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+<rect x="6" y="6" width="108" height="62" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
 <rect x="16" y="18" width="30" height="24" rx="3" fill="#d9c98a"/>
 <rect x="16" y="14" width="14" height="6" rx="2" fill="#d9c98a"/>
 <text x="52" y="30" fill="#e8e2d0" font-size="7">受け口の一式</text>
 <text x="52" y="42" fill="#8a8470" font-size="6">（zip を展開）</text>
 <ellipse cx="60" cy="30" rx="50" ry="18" fill="none" stroke="#ff5a4a" stroke-width="2"/>
 </svg>
-<div class="tx"><b>3</b>　受け口の一式を落とします。ファイル名：<a href="phone-gate-kit.zip" download style="color:#d9c98a;">phone-gate-kit.zip</a>（ここを押すと落とせます）<br>落としたら、分かりやすい場所（デスクトップなど）で展開（右クリック→すべて展開）します。</div>
+<div class="tx"><b>4</b>　受け口の一式を落とします。ファイル名：<a href="phone-gate-kit.zip" download style="color:#d9c98a;">phone-gate-kit.zip</a>（ここを押すと落とせます）<br>落としたら、分かりやすい場所（デスクトップなど）で展開（右クリック→すべて展開）します。</div>
 </div>
 
 <div class="step">
@@ -15648,7 +15660,7 @@ window.ssCanvasTap = function(e){
 <rect x="16" y="54" width="88" height="10" rx="2" fill="#000"/>
 <text x="20" y="62" fill="#4fae6a" font-size="6">黒い窓が開く</text>
 </svg>
-<div class="tx"><b>4</b>　展開した中の「始めのファイル」をダブルクリックして開きます。黒い窓が出ます。この窓は閉じずに置いておきます。ファイル名：<a href="phone-gate-kit.zip" download style="color:#d9c98a;">phone-gate-kit.zip</a>（ここを押すと落とせます）<br>
+<div class="tx"><b>5</b>　展開した中の「始めのファイル」をダブルクリックして開きます。黒い窓が出ます。この窓は閉じずに置いておきます。ファイル名：初めては <b>start-gate-setup.cmd</b>（控えの頁も開く）、次からは <b>start-gate.cmd</b>。<br>
 <span class="note">Windows の「保護されました」の画面が出たら、「詳細情報」→「実行」を押します。</span></div>
 </div>
 
@@ -15662,7 +15674,7 @@ window.ssCanvasTap = function(e){
 <polygon points="116,45 108,40 108,50" fill="#4fae6a"/>
 <text x="62" y="38" fill="#d9c98a" font-size="7">番地が届く</text>
 </svg>
-<div class="tx"><b>5</b>　始めのファイルが動き出すと、あなたのパソコン専用の番地ができ、iPhone のショートカットへ届きます。届き方：受け口が起きるたびに、新しい番地をあなたの秘密の gist へ書きます。ショートカットは毎回そこから番地を引くので、iPhone 側で入れ直す事はありません。</div>
+<div class="tx"><b>6</b>　始めのファイルが動き出すと、あなたのパソコン専用の番地ができ、iPhone のショートカットへ届きます。届き方：受け口が起きるたびに、新しい番地をあなたの秘密の gist へ書きます。ショートカットは毎回そこから番地を引くので、iPhone 側で入れ直す事はありません。</div>
 </div>
 
 <div class="step">
@@ -15673,7 +15685,7 @@ window.ssCanvasTap = function(e){
 <rect x="30" y="70" width="60" height="6" fill="#8a7f5c"/>
 <text x="26" y="86" fill="#d9c98a" font-size="7">打つ間はつけたまま</text>
 </svg>
-<div class="tx"><b>6</b>　助言をもらいたい間は、パソコンをつけたままにし、黒い窓も閉じません。電源を切る・寝かせる・窓を閉じると、丸い釦を押しても返事が来なくなります。</div>
+<div class="tx"><b>7</b>　助言をもらいたい間は、パソコンをつけたままにし、黒い窓も閉じません。電源を切る・寝かせる・窓を閉じると、丸い釦を押しても返事が来なくなります。</div>
 </div>
 
 <h3>三　つまずきやすい所</h3>

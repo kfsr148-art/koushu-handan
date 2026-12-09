@@ -112,7 +112,7 @@ function shootAndRun(browser, tmp) {
         if (stuck.length) bad++;
         s.note = cur.note || '';
         steps.push(s); cur.small = []; cur.stuck = []; cur.note = '';
-        try { const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: VW, height: Math.max(VH, a.docH), scale: 1 } }); fs.mkdirSync(OUTD, { recursive: true }); fs.writeFileSync(path.join(OUTD, nn + '-' + name + '.png'), Buffer.from(r.data, 'base64')); } catch (e) { s.note += ' 写し失敗：' + e.message; }
+        try { const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: VW, height: Math.max(VH, a.docH), scale: 1 } }); fs.mkdirSync(OUTD, { recursive: true }); fs.writeFileSync(path.join(OUTD, 'step' + nn + '.png'),   /* 名は ASCII だけ（雲の tar が日本語の名で落ちた・枠 591） */ Buffer.from(r.data, 'base64')); } catch (e) { s.note += ' 写し失敗：' + e.message; }
         flush();
       };
       const statusText = () => ev("document.getElementById('status').innerText");

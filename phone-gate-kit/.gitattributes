@@ -1,0 +1,4 @@
+# 配る一式の改行（枠 591）：Windows の .cmd は CRLF（ラベルと goto が LF で狂う）、Mac の .command は LF（CRLF だと bash が else で落ちる）
+*.cmd text eol=crlf
+*.command text eol=lf
+.gitattributes export-ignore
