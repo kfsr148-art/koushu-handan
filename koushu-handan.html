@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1584">
+<html lang="ja" data-ver="1585">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1437,8 +1437,6 @@
 </script>
   <div id="titleScreen">
     <h1>🀄️タイトル画面</h1>
-    <div class="title-catch" style="max-width:360px; color:var(--bone); font-size:clamp(11px, 2.8vh, 14px); line-height:1.45; text-align:left; font-weight:bold;">麻雀を打ちながら丸い釦を一回押すだけで、その配牌で攻めるか守るかを声で教えてくれる。</div>
-    <div class="title-need" style="max-width:360px; color:#c9b98a; font-size:clamp(10px, 2.4vh, 12px); line-height:1.45; text-align:left; margin:0.6vh 0 0.4vh;">要る物は、iPhone の丸い釦と自分のパソコンだけ。無料で、用意の手順は⚙️ 設定にある。</div>
     <button type="button" class="title-btn" onclick="window.closeTitleScreen(); window.ssMarkTool();">🀄️配牌攻守判定</button>
     <button type="button" class="title-btn" onclick="window.closeTitleScreen(); window.watchOpen();">⚓ 船長の見張り台</button>
     <button type="button" class="title-btn" onclick="window.closeTitleScreen(); window.advStart();">🚢 ミシシッピー現場猫事件</button>
@@ -1455,7 +1453,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1584</div>
+  <div id="verTag">v1585</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -15464,6 +15462,7 @@ window.ssCanvasTap = function(e){
 </style>
 
 <h3>◆ 麻雀の助言（iPhone の丸い釦）</h3>
+<div>要る物は、iPhone の丸い釦と自分のパソコンだけ。無料で、用意の手順は⚙️ 設定にある。</div>
 <div>iPhone の画面に出した丸い釦（AssistiveTouch）を一回押すと、その時の画面をあなた自身のパソコンへ送り、配牌を読んで判定し、ずんだもんの声で助言を返します。画面の写真はあなたのパソコンにだけ届きます。</div>
 <div class="note">用意する物：iPhone（ショートカットのアプリが入っているもの）・Windows のパソコン（打っている間はつけたままにします）。</div>
 
