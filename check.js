@@ -364,6 +364,10 @@ section('④', '音声ファイルの突き合わせ', () => {
   const RETIRED = /^(advo-|advy-|advc-[ad]-[ndt]-[0-9]\.)/;   // v1495：ひと続きの話に組み直して使わなくなった方言の声（advy-…・台本に無い物）も、消さずに残す
   /* v1506：声は m4a（AAC）が正本。同名の .wav.wav（古い形）が参照されている名なら、同名の .m4a も参照されている物として数える */
   { const ub2 = new Set([...used].map(baseOf)); onDisk.forEach(f => { if (/[.]m4a$/.test(f) && ub2.has(baseOf(f).replace(/[.]m4a$/, '.wav.wav'))) used.add(f); }); }   // 枠 586：wav.wav と m4a は置き場が違うので名で突き合わせる
+  /* 枠 603：voice/gate/ の断りの声（枠 597）は本体でなく受け口（phone-gate-kit/phone-gate.js）が 'voice/gate/gate-err-' + 種類 + '.m4a' で読む。受け口の種類の並びに名がある物を参照に数える */
+  { let gs = ''; try { gs = fs.readFileSync(path.join(ROOT, 'phone-gate-kit', 'phone-gate.js'), 'utf8'); } catch (e) { }
+    const gk = /voice\/gate\/gate-err-/.test(gs) ? (([...gs.slice(Math.max(0, gs.indexOf('voice/gate/gate-err-') - 400), gs.indexOf('voice/gate/gate-err-')).matchAll(/\[('[a-z]+'(?:, *'[a-z]+')*)\]/g)].pop() || [])[1] || '').replace(/'/g, '').split(/, */).filter(Boolean) : [];
+    onDisk.forEach(f => { const m = /^voice\/gate\/gate-err-([a-z]+)\.m4a$/.exec(f); if (m && gk.includes(m[1])) used.add(f); }); }
   const retired = onDisk.filter(f => !used.has(f) && RETIRED.test(baseOf(f)));
   const orphans = onDisk.filter(f => !used.has(f) && !RETIRED.test(baseOf(f)));
   if (retired.length) note('引退した声（残してある）: ' + retired.length + '個');
