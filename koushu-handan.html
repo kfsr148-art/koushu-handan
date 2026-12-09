@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1574">
+<html lang="ja" data-ver="1575">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1456,7 +1456,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1574</div>
+  <div id="verTag">v1575</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -6704,6 +6704,134 @@ function advDecodeWav(ab) {
     }
     return { from: a.verdict, to: s > 0 ? 'attack' : (s < 0 ? 'defend' : a.verdict), score: s };
   }
+  /* v1575（枠 577）：審判の重みの表（設定の「審判の重み」）。本人の数 0〜10（既定5）を v1523 の重み（REVOTE_W）に ÷5 で掛ける。
+     ・全員5＝revoteVerdict そのまま（今の判定と一字も違わない）。全員を同じ数にしても和の符号は変わらないので判定は変わらない。
+     ・0＝その審判を外す（票を数えない）。大元（analyze の点数の判定）が1以上の間は、決め直す手（際どい手・良形あと1つ）も同点の戻り先も今のまま。
+       大元を0にした時だけ、残った審判の票で全部の手を決める（国士・役満の芽の上書きも大元の物なので外れる）。票が割れて同点なら猫の気まぐれ。
+     ・全員0＝猫の気まぐれ（攻守を無作為）。
+     ・一人だけ1以上＝その審判の数を半々の線（2,706局の偶数局で引いた・JUDGE_SOLO_LINE）と比べて全部の手を決める。
+       線を引けない審判（数が飛び飛びで半々に届かない）は JUDGE_SOLO_LINE に無く、一人だけでも票の形のまま。
+     ・審判ごとの数は雲の台本 scratchpad/jobs/judge-fine-run.js（JUDGES の m と w577-fine.js）と同じ式。見る所は今の審判のまま。 */
+  const JUDGE_W_KEYS = ['butler', 'strategist', 'blunt', 'lady', 'french', 'ichihime', 'sensei', 'cat', 'eda', 'ai', 'usagi', 'oomoto'];
+  const JUDGE_W_NAMES = { butler: '執事', strategist: '軍師', blunt: 'ずんだ', lady: 'お嬢様', french: 'マダム', ichihime: '一姫', sensei: '先生', cat: '現場猫', eda: '枝豆', ai: '紳士（AI）', usagi: '兎', oomoto: '大元（点数の判定）' };
+  const JUDGE_SOLO_LINE = { butler: [0, 2], strategist: [-1], lady: [1, 3], cat: [-2, -10], eda: [2], ai: [-44], oomoto: [0, 1, -1, 27, 2, -3] };   /* reports/cloud-judge-fine-run-20261209-093521.md の「引いた線」 */
+  function judgeWeightsLoad(){
+    let o = {};
+    try{ o = JSON.parse(localStorage.getItem('judgeWeights') || '{}') || {}; }catch(e){ o = {}; }
+    const u = {};
+    JUDGE_W_KEYS.forEach(function(k){ const n = Number(o[k]); u[k] = (o[k] !== undefined && isFinite(n) && n >= 0 && n <= 10) ? Math.round(n) : 5; });
+    return u;
+  }
+  function judgeWeightsSave(u){ try{ localStorage.setItem('judgeWeights', JSON.stringify(u)); }catch(e){} }
+  function judgeLexCmp(x, y){
+    const n = Math.max(x.length, y.length);
+    for(let i = 0; i < n; i++){
+      const p = (typeof x[i] === 'number') ? x[i] : -Infinity, q = (typeof y[i] === 'number') ? y[i] : -Infinity;
+      if(p < q) return -1;
+      if(p > q) return 1;
+    }
+    return 0;
+  }
+  function judgeSoloNumber(k, a, tiles, catN){
+    const c = {};
+    tiles.forEach(function(x){ if(x.suit !== 'cat') c[x.code] = (c[x.code] || 0) + 1; });
+    const pairKinds = Object.keys(c).filter(function(q){ return c[q] >= 2; }).length;
+    if(k === 'butler'){
+      return [a.doraValue, tiles.filter(function(t){ return t.suit === 'honor' && (t.code === 'P' || t.code === 'F' || t.code === 'C'); }).length];
+    }
+    if(k === 'strategist'){
+      const sh = a.baseShanten, acc = a.acceptTiles || 0;
+      return [sh <= 2 ? 1e6 + acc : (sh === 3 ? acc - 30 : (sh === 4 ? acc - 70 : -1e6 + acc))];
+    }
+    if(k === 'blunt') return [a.goodShapes];
+    if(k === 'lady') return [((a.baseShanten <= 3) ? 5 : 6) - ((a.defHonors || 0) + (a.defTerminals || 0)), a.baseShanten];   /* 副キー：向聴の「3以下／4以上」の潰しを戻した向聴そのもの */
+    if(k === 'french'){
+      const used = {};
+      (a.shapeTiles || []).forEach(function(x){ const q = (x.suit === 'honor') ? ('h' + x.code) : (x.suit + x.num); used[q] = (used[q] || 0) + (x.n || 1); });
+      let fl = 0;
+      tiles.forEach(function(x){
+        if(x.suit === 'cat') return;
+        const q = (x.suit === 'honor') ? ('h' + x.code) : (x.suit + x.num);
+        if(used[q] > 0){ used[q]--; return; }
+        if(x.suit !== 'honor' && x.num >= 2 && x.num <= 8) fl++;
+      });
+      return [-fl];
+    }
+    if(k === 'ichihime') return [((a.yakumanReach || a.kokushiSeen) ? 100 : 0) + (a.yakuhaiPair ? 10 : 0) + pairKinds];
+    if(k === 'sensei'){
+      const sn = { man: 0, pin: 0, sou: 0 };
+      tiles.forEach(function(x){ if(sn[x.suit] !== undefined) sn[x.suit]++; });
+      return [Math.max(sn.man, sn.pin, sn.sou)];
+    }
+    if(k === 'cat'){
+      const real = tiles.filter(function(t){ return t.suit === 'man' || t.suit === 'pin' || t.suit === 'sou'; });
+      let s = 0;
+      tiles.forEach(function(t){ if(t.suit === 'cat') s += 9; });
+      real.forEach(function(t){
+        const same = real.filter(function(o){ return o.suit === t.suit; });
+        const hasNeighbor = same.some(function(o){ return o !== t && Math.abs(o.num - t.num) <= 2 && o.num !== t.num; });
+        const hasDup = same.filter(function(o){ return o.num === t.num; }).length > 1;
+        if(hasNeighbor || hasDup) return;
+        let d = 9;
+        same.forEach(function(o){ if(o !== t && o.num !== t.num) d = Math.min(d, Math.abs(o.num - t.num)); });
+        s += d;
+      });
+      return [-catN, -s];
+    }
+    if(k === 'eda') return [pairKinds];
+    if(k === 'ai'){
+      const om = tiles.filter(function(x){ return x.suit === 'honor' && c[x.code] === 1; }).length;
+      const yaochu = tiles.filter(function(x){ return x.suit === 'honor' || x.num === 1 || x.num === 9; }).length;
+      return [-(om * 20 + yaochu)];
+    }
+    if(k === 'usagi') return [a.fillWeak === 0 ? 0 : -(a.fillWeak * 2 + ((a.fillGood >= 3 && a.goodShapes <= 3) ? 1 : 0))];
+    if(k === 'oomoto'){
+      const atk = a.verdict === 'attack' ? 1 : 0;
+      const shapeOK = a.goodShapes >= a.shapeNeeded;
+      let tier;
+      if(atk) tier = (a.kokushiSeen || a.yakumanReach) ? 2 : (shapeOK ? 1 : 0);
+      else tier = (a.kyushu && !a.kokushiSeen && !a.yakumanReach) ? 0 : (shapeOK ? 2 : 1);
+      return [atk, tier, a.goodShapes - a.shapeNeeded, a.acceptTiles || 0, a.doraValue || 0, -(a.baseShanten)];
+    }
+    return [0];
+  }
+  /* 「判定する」から呼ぶ。戻り：{ mode: 'default'|'weighted'|'solo'|'cat', who, rv }。rv は revoteVerdict と同じ形（無ければ null＝analyze のまま）。
+     tiles は判定した手牌（tenLeans が外の hand を読むのと同じ手牌）。 */
+  function judgeDecide(a, catN, tiles){
+    const u = judgeWeightsLoad();
+    if(JUDGE_W_KEYS.every(function(k){ return u[k] === 5; })) return { mode: 'default', rv: revoteVerdict(a, catN) };
+    if(!a || a.tooMany) return { mode: 'default', rv: null };
+    const on = JUDGE_W_KEYS.filter(function(k){ return u[k] > 0; });
+    const whim = function(){ return { from: a.verdict, to: (Math.random() < 0.5) ? 'attack' : 'defend', score: 0, whim: true }; };
+    if(on.length === 0) return { mode: 'cat', rv: whim() };
+    if(on.length === 1 && JUDGE_SOLO_LINE[on[0]]){
+      const k = on[0];
+      const atk = judgeLexCmp(judgeSoloNumber(k, a, tiles, catN), JUDGE_SOLO_LINE[k]) >= 0;
+      return { mode: 'solo', who: k, rv: { from: a.verdict, to: atk ? 'attack' : 'defend', score: 0, solo: k } };
+    }
+    const oomotoOn = u.oomoto > 0;
+    if(oomotoOn){
+      if(a.kokushiSeen || a.yakumanReach) return { mode: 'weighted', rv: null };
+      if(!(a.borderline || a.goodShapes - a.shapeNeeded === -1)) return { mode: 'weighted', rv: null };
+    }
+    const W = {};
+    Object.keys(REVOTE_W).forEach(function(j){ W[j] = { a: REVOTE_W[j].a * u[j] / 5, d: REVOTE_W[j].d * u[j] / 5 }; });
+    const v = {};
+    tenLeans(a, catN).forEach(function(x){ if(W[x.key] && u[x.key] > 0) v[x.key] = x.lean || ''; });
+    const J = Object.keys(REVOTE_W);
+    let s = 0;
+    J.forEach(function(j){ if(v[j] === 'a') s += W[j].a; else if(v[j] === 'd') s -= W[j].d; });
+    for(let x = 0; x < J.length; x++){
+      for(let y = x + 1; y < J.length; y++){
+        const i = J[x], j = J[y];
+        if(!v[i] || v[i] !== v[j]) continue;
+        const side = v[i], bonus = (1 - REVOTE_K[i][j]) * Math.sqrt(W[i][side] * W[j][side]);
+        s += (side === 'a') ? bonus : -bonus;
+      }
+    }
+    if(s === 0 && !oomotoOn) return { mode: 'cat', rv: whim() };
+    return { mode: 'weighted', rv: { from: a.verdict, to: s > 0 ? 'attack' : (s < 0 ? 'defend' : a.verdict), score: s } };
+  }
   /* 受付ページの撮り直しの見極め（v1477）。照合の牌の並び（13枚の key）を、盤面に出さずに「判定する」と同じ形
      （analyze() の後に②で決め直す）で判定し、攻守（'attack'／'defend'）だけを返す。
      ドラは0（撮った時点ではドラ表示牌がまだ決まっていない）。盤面の手牌は判定の間だけ差し替えて戻す（watchAnalyzeTiles と同じ）。記録・画面には触らない。 */
@@ -6732,10 +6860,14 @@ function advDecodeWav(ab) {
     /* 審判の票で判定を決め直した手（v1473・y1114-0526 で全文を見せて裁定） */
     voteAttack:       '形のまとまりは{n}つで、必要な{m}つにあと一つ足りません。ただ審判たちの票が攻めに傾いたので、判定は攻めです。',
     voteDefendWide:   '形のまとまりは{n}つで、必要な{m}つに足りません。受けは{r}枚と広いのですが、審判たちの票が守りに傾いたので、判定は守りです。',
-    voteAttackNarrow: '形のまとまりは足りていますが、受けが{r}枚と狭い手です。ただ審判たちの票が攻めに傾いたので、判定は攻めです。'
+    voteAttackNarrow: '形のまとまりは足りていますが、受けが{r}枚と狭い手です。ただ審判たちの票が攻めに傾いたので、判定は攻めです。',
+    /* 設定の「審判の重み」を全員0にした時（v1575・枠 577 の字のまま） */
+    catWhim:          '審判不在・猫の気まぐれ'
   };
   function mascotSay(a){
     if(!a) return '';
+    if(a.judgeMode === 'cat') return MASCOT_WORDS.catWhim;            /* 全員0（v1575） */
+    if(a.judgeMode === 'solo' && a.judgeWho !== 'oomoto') return '';  /* 一人だけ：判定獣は喋らない（その審判の絵と言葉で出す） */
     const atk = (a.verdict === 'attack');
     let s;
     if(a.kokushiSeen || a.yakumanReach){
@@ -11144,6 +11276,10 @@ function advDecodeWav(ab) {
     ledgerBtn.textContent = '猫牌率';
     ledgerBtn.style.cssText = 'padding:6px 12px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
     ledgerBtn.onclick = function(){ haipaiLedgerOpen(); };
+    const weightBtn = document.createElement('button');   // v1575（枠 577）：審判の重み
+    weightBtn.type = 'button';
+    weightBtn.textContent = '審判の重み';
+    weightBtn.onclick = function(){ judgeWeightOpen(); };
     const kotobaBtn = document.createElement('button');
     kotobaBtn.type = 'button';
     kotobaBtn.textContent = '言葉の一覧';
@@ -11171,12 +11307,12 @@ function advDecodeWav(ab) {
       }catch(e){}
     };
     buttonRow.appendChild(switchBtn); buttonRow.appendChild(edamameBtn); buttonRow.appendChild(shinshiBtn); buttonRow.appendChild(usagiBtn);
-    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
+    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
     // ── ボタンの整列：2列のグリッド。長いラベルの4つは横いっぱい、短い4つは2列に揃える ──
     // 列は minmax(0,1fr)。ただの 1fr だと、格子の項目が中身の min-content まで列を押し広げるので、
     // 狭い画面（568x320）で二列ぶんが器を超え、右端のボタンが枠の外へはみ出していた。
     buttonRow.style.cssText = 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%; max-width:340px; box-sizing:border-box;';
-    [switchBtn, edamameBtn, shinshiBtn, usagiBtn, ledgerBtn, misdiagBtn, kotobaBtn, jibakuBtn, close].forEach(function(b){
+    [switchBtn, edamameBtn, shinshiBtn, usagiBtn, ledgerBtn, weightBtn, misdiagBtn, kotobaBtn, jibakuBtn, close].forEach(function(b){
       // 字は折り返させる。nowrap のままだと、いちばん長い札（▶ ずんだもんと現場猫）の min-content が
       // 列より広くなり、狭い画面で枠からはみ出す。折り返せば列の幅に収まり、字も削らずに済む。
       b.style.cssText = 'padding:7px 8px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; line-height:1.25; text-align:center; width:100%; box-sizing:border-box;';
@@ -11184,6 +11320,7 @@ function advDecodeWav(ab) {
     // 三群の見分け：枠色で分ける。スイッチ=金茶(既定 #8a7f5c)／記録=青灰／再生=赤茶
     [ledgerBtn, misdiagBtn].forEach(function(b){ b.style.borderColor = '#5c7f8a'; });
     jibakuBtn.style.borderColor = '#8a5c62';
+    weightBtn.style.gridColumn = 'span 2'; weightBtn.style.minHeight = '44px';   // 一つ足して奇数になった分は横いっぱいに（空きの升を作らない）
     close.style.gridColumn = 'span 2';
     rightCol.appendChild(buttonRow);
     row.appendChild(artWrap); row.appendChild(rightCol);
@@ -11236,6 +11373,79 @@ function advDecodeWav(ab) {
     glossaryEl.style.display = 'flex';
   }
   window.glossaryOpen = glossaryOpen;
+  /* v1575（枠 577）：設定の「審判の重み」。11人＋大元を 0〜10 で（既定は全員5＝今の判定と同じ）。保存は localStorage の judgeWeights。
+     0＝その審判を外す／全員0＝猫の気まぐれ／一人だけ1以上＝その審判の半々の線だけで決める（線を引けない審判は票の形のまま）。決め方は judgeDecide。 */
+  let judgeWeightEl = null;
+  function judgeWeightBuild(){
+    const ov = document.createElement('div');
+    ov.id = 'judgeWeightOverlay';
+    ov.style.cssText = 'display:none; position:fixed; inset:0; z-index:100000; background:#0c0f12; color:#e8e2d0; flex-direction:column; align-items:center; padding:14px; box-sizing:border-box; overflow-y:auto;';
+    const sheet = document.createElement('div');
+    sheet.style.cssText = 'width:100%; max-width:420px; font-size:11px; line-height:1.5;';
+    const head = document.createElement('div');
+    head.style.cssText = 'display:flex; align-items:center; gap:10px; margin-bottom:6px;';
+    const ttl = document.createElement('span');
+    ttl.textContent = '◆ 審判の重み';
+    ttl.style.cssText = 'font-size:12px; font-weight:bold;';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '閉じる ✕';
+    close.style.cssText = 'margin-left:auto; min-height:44px; padding:6px 12px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
+    close.onclick = function(){ ov.style.display = 'none'; catRoomOpen(); };
+    head.appendChild(ttl); head.appendChild(close);
+    const hint = document.createElement('div');
+    hint.style.cssText = 'color:#c9b98a; margin-bottom:8px;';
+    hint.textContent = '全員5で今の判定と同じ。0はその審判を外す。全員0は猫の気まぐれ。一人だけ1以上なら、その審判だけで決める。';
+    const list = document.createElement('div');
+    list.style.cssText = 'display:flex; flex-direction:column; gap:8px;';
+    const u = judgeWeightsLoad();
+    const btnCss = 'width:44px; height:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:16px; flex:0 0 auto;';
+    const status = document.createElement('div');
+    status.style.cssText = 'margin-top:8px; color:#c9b98a; min-height:1.5em;';
+    const showStatus = function(){
+      const on = JUDGE_W_KEYS.filter(function(k){ return u[k] > 0; });
+      if(on.length === 0) status.textContent = '今：審判不在・猫の気まぐれ';
+      else if(on.length === 1) status.textContent = JUDGE_SOLO_LINE[on[0]] ? ('今：' + JUDGE_W_NAMES[on[0]] + 'だけ') : ('今：' + JUDGE_W_NAMES[on[0]] + 'だけ（半々の線を引けない審判なので、票の形のまま）');
+      else status.textContent = JUDGE_W_KEYS.every(function(k){ return u[k] === 5; }) ? '今：全員5（今の判定と同じ）' : '';
+    };
+    const vals = {};
+    JUDGE_W_KEYS.forEach(function(k){
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex; align-items:center; gap:8px;';
+      const nm = document.createElement('span');
+      nm.textContent = JUDGE_W_NAMES[k];
+      nm.style.cssText = 'flex:1 1 auto; min-width:0;';
+      const minus = document.createElement('button');
+      minus.type = 'button'; minus.textContent = '−'; minus.style.cssText = btnCss;
+      const val = document.createElement('span');
+      val.style.cssText = 'width:2.2em; text-align:center; font-size:13px; font-weight:bold;';
+      val.textContent = String(u[k]);
+      vals[k] = val;
+      const plus = document.createElement('button');
+      plus.type = 'button'; plus.textContent = '＋'; plus.style.cssText = btnCss;
+      const set = function(n){ u[k] = Math.max(0, Math.min(10, n)); val.textContent = String(u[k]); judgeWeightsSave(u); showStatus(); };
+      minus.onclick = function(){ set(u[k] - 1); };
+      plus.onclick = function(){ set(u[k] + 1); };
+      row.appendChild(nm); row.appendChild(minus); row.appendChild(val); row.appendChild(plus);
+      list.appendChild(row);
+    });
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.textContent = '全員5に戻す';
+    reset.style.cssText = 'margin-top:10px; width:100%; min-height:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px;';
+    reset.onclick = function(){ JUDGE_W_KEYS.forEach(function(k){ u[k] = 5; vals[k].textContent = '5'; }); judgeWeightsSave(u); showStatus(); };
+    showStatus();
+    sheet.appendChild(head); sheet.appendChild(hint); sheet.appendChild(list); sheet.appendChild(reset); sheet.appendChild(status);
+    ov.appendChild(sheet);
+    document.body.appendChild(ov);
+    return ov;
+  }
+  function judgeWeightOpen(){
+    if(!judgeWeightEl){ judgeWeightEl = judgeWeightBuild(); }
+    if(catRoomEl){ catRoomEl.style.display = 'none'; }
+    judgeWeightEl.style.display = 'flex';
+  }
+  window.judgeWeightOpen = judgeWeightOpen;
   document.getElementById('judgeBtn').onclick = () => {
     if(window.ssFixNote) window.ssFixNote(hand);   // v1573（枠 520 三・棚37 の①）：写真で読んだ13枚との差を控える
     // ランダム点灯中は、判定の刹那に人柄・口調を抽選
@@ -11256,8 +11466,15 @@ function advDecodeWav(ab) {
     const effectiveCatN = catN + countIsolatedRealTiles(hand.filter(t => t.suit !== 'cat'));
 
     // 際どい手と良形があと1つ足りない手だけ、審判の重み付きの票で決め直す（v1473）。以下の記録・虎・カードは決め直した判定に従う
-    const _rv = revoteVerdict(a, effectiveCatN);
-    if(_rv){ a.revote = _rv; a.verdict = _rv.to; }
+    // v1575（枠 577）：設定の「審判の重み」が全員5の間は revoteVerdict そのまま。変えてあれば重み・一人だけ・猫の気まぐれで決める
+    const _jd = judgeDecide(a, effectiveCatN, hand);
+    window._judgeMode = _jd;
+    const _rv = _jd.rv;
+    if(_rv && (_jd.mode === 'solo' || _jd.mode === 'cat')){
+      // 一人だけ・猫の気まぐれは票の決め直しでないので a.revote は立てない（判定獣の「審判たちの票が…」を出さない）
+      a.verdict = _rv.to; a.judgeMode = _jd.mode; a.judgeWho = _jd.who || '';
+      if(_jd.mode === 'solo' && TONE_WORDS[_jd.who]) currentTone = _jd.who;   // 人柄の審判は、その人柄の言葉で出す
+    } else if(_rv){ a.revote = _rv; a.verdict = _rv.to; }
 
     // 判定を押した手を、三本の物差しの値と一緒に自動で記録に足す（猫牌率で集計）
     try{
@@ -11620,8 +11837,9 @@ function advDecodeWav(ab) {
           return `<div class="verdict-zones" style="--vz-a: clamp(var(--vz-min), calc(var(--vz-pair) * ${vzRatio.toFixed(3)}), calc(var(--vz-pair) - var(--vz-min)));">
             <div class="vz vz-atk">${atkSide}</div>
             <div class="vz-mid">
-              <div class="verdict-mascot" onclick="window.mascotTap(event)">${attack ? (a.yakumanReach ? '🐦‍🔥' : (a.kokushiSeen ? '🐉' : '🐅')) : ((a.defHonors + a.defTerminals) >= 2 ? '🐑' : '🐭')}</div>
+              ${(a.judgeMode === 'solo' && a.judgeWho !== 'oomoto') ? '<div class="verdict-mascot judge-solo">' + (function(){ const k = a.judgeWho; const x = L.find(function(q){ return q.key === k; }); const img = (typeof ADV_FACE_IMG !== 'undefined' && ADV_FACE_IMG[k]) ? ADV_FACE_IMG[k] : (k === 'cat' && typeof CAT_TILE_GENBA !== 'undefined' ? CAT_TILE_GENBA : (k === 'usagi' ? USAGI_IMG : null)); return img ? '<img src="' + img + '" alt="' + JUDGE_W_NAMES[k] + '" style="width:1.3em; height:1.3em; object-fit:contain;">' : ((x && x.mark) || JUDGE_W_NAMES[k]); })() + '</div>' : `<div class="verdict-mascot" onclick="window.mascotTap(event)">${attack ? (a.yakumanReach ? '🐦‍🔥' : (a.kokushiSeen ? '🐉' : '🐅')) : ((a.defHonors + a.defTerminals) >= 2 ? '🐑' : '🐭')}</div>`}
               <div class="verdict-kanji">${attack?'攻':'守'}</div>
+              ${a.judgeMode === 'cat' ? '<div class="judge-note" style="font-size:10px; color:#c9b98a;">' + MASCOT_WORDS.catWhim + '</div>' : ((a.judgeMode === 'solo' && a.judgeWho !== 'oomoto') || (a.judgeMode === 'solo') ? '<div class="judge-note" style="font-size:10px; color:#c9b98a;">' + JUDGE_W_NAMES[a.judgeWho] + '</div>' : '')}
             </div>
             <div class="vz vz-def">${defSide}</div>
           </div>`;
@@ -11629,6 +11847,7 @@ function advDecodeWav(ab) {
         <!-- 台詞は行の外。列に入れると幅が狭まって余計に折れ、カードが縦に太る -->
         ${retreatLine ? `<div class="retreat-line" style="font-size:10px !important; color:#c9b98a; margin-top:6px; letter-spacing:.04em;">${retreatLine}</div>` : ''}
         ${_sceneAdv ? `<div class="tone-angle scene-line" style="font-size:10px !important; color:rgba(243,236,224,0.92); margin-top:4px; letter-spacing:.04em;">${sayHTML(_sceneAdv.key, _sceneAdv.text)}</div>` : ''}
+        ${(a.judgeMode === 'solo' && a.judgeWho !== 'oomoto' && !TONE_WORDS[a.judgeWho]) ? (function(){ /* 一人だけ（道具の審判）：今ある一言を、判定と同じ向きの時だけ出す（v1575） */ const x = tenLeans(a, effectiveCatN).find(function(q){ return q.key === a.judgeWho; }); return (x && x.say && x.lean === (attack ? 'a' : 'd')) ? `<div class="tone-angle" style="font-size:10px !important; color:rgba(243,236,224,0.92); margin-top:4px; letter-spacing:.04em;">${sayHTML(a.judgeWho, x.say)}</div>` : ''; })() : ''}
         <div class="tone-angle" style="font-size:10px !important; color:rgba(243,236,224,0.7); margin-top:4px; letter-spacing:.04em;${toneAngleLine(a) ? '' : ' display:none;'}">${sayHTML(currentTone, toneAngleLine(a))}</div>
         <div class="tone-row">
           <button type="button" class="tone-btn${currentTone==='butler'?' active':''}" data-tone="butler" onclick="window.setTone('butler')">執事</button>
