@@ -36,5 +36,19 @@
     ],
     "ask": [],
     "defaultMode": "acceptEdits"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node C:/Users/user/.claude/naoshi-bag-hook.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }
