@@ -40,7 +40,7 @@ async function main() {
   html = html.replace(/<head>/i, () => '<head><base href="' + SITE + '">').replace(/<\/body>/i, () => PROBE + '</body>');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'koushu-w586-'));
   const file = path.join(tmp, 'page.html'); fs.writeFileSync(file, html);
-  const args = ['--headless=new', '--no-sandbox', '--disable-gpu', '--autoplay-policy=no-user-gesture-required', '--disable-web-security', '--user-data-dir=' + path.join(tmp, 'p'), '--virtual-time-budget=60000', '--dump-dom', 'file://' + file];
+  const args = ['--headless=new', '--no-sandbox', '--disable-gpu', '--autoplay-policy=no-user-gesture-required', '--disable-web-security', '--user-data-dir=' + path.join(tmp, 'p'), '--timeout=45000', '--dump-dom', 'file://' + file];
   const rr = cp.spawnSync(browser, args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: 180000, killSignal: 'SIGKILL' });
   const hit = /W586RES:([A-Za-z0-9+/=]+):W586END/.exec(rr.stdout || '');
   fs.rmSync(tmp, { recursive: true, force: true });
