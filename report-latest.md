@@ -1,15 +1,15 @@
-﻿# 再起動-2（r1209-0345・後の測り）
+﻿# 再起動-2（r1210-0343・後の測り）
 
-**終わり** — 2026-12-09 03:45（VAIO）。定時の再起動（毎日 03:00・2026-12-07 に 15:00 の分を止めた）で再起動し、起き上がった。
+**終わり** — 2026-12-10 03:43（VAIO）。定時の再起動（毎日 03:00・2026-12-07 に 15:00 の分を止めた）で再起動し、起き上がった。
 
 | | 前 | 後 | 差 |
 |---|---|---|---|
-| 空き物理メモリ | 3583MB | **3718MB** | +135MB |
-| claude | 675MB | **166MB** | -509MB |
+| 空き物理メモリ | 4547MB | **3523MB** | -1024MB |
+| claude | 498MB | **24MB** | -474MB |
 
-起き上がった刻 … 12/09/2026 03:02:28
-claude が起きた刻 … 2026-12-09 03:29:23（1本）
-前の測りの刻 … 2026-12-09 03:00:11
+起き上がった刻 … 12/10/2026 03:02:58
+claude が起きた刻 … 2026-12-10 03:41:05（1本）
+前の測りの刻 … 2026-12-10 03:00:25
 
 ---
 
@@ -18,11 +18,20 @@ claude が起きた刻 … 2026-12-09 03:29:23（1本）
 ## 控えの一覧（reports/・新しい順に20件）
 
 ＊report-latest.md は毎回上書きするので、**印ごとの控えを `reports/` に残してある**。
-　ここに出るのは新しい20件。全部で **1480件**ある。
+　ここに出るのは新しい20件。全部で **1489件**ある。
 　raw で読める（下の名を押すとその控えへ飛ぶ）。
 
 | 控え | 書いた刻 | 題 |
 |---|---|---|
+| [`r1210-0343-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1210-0343-2.md) | 12-10 03:43 | 再起動-2（r1210-0343・後の測り） |
+| [`w590-sensei.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w590-sensei.md) | 12-10 01:18 | 枠 590：先生の一人の時の線を細かくした（雲・2,706局） |
+| [`w586-refs.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w586-refs.md) | 12-09 23:41 | 枠 586 の読む調べ：一番上のファイルを指している所（読むだけ・何も動かしていない） |
+| [`w582-setsu-shitagaki.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w582-setsu-shitagaki.md) | 12-09 21:09 | 枠 582 段5：説明書に足す節の下書き「他のゲームで使う」 |
+| [`cloud-judge-fine-run-20261209-103208.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/cloud-judge-fine-run-20261209-103208.md) | 12-09 19:34 | 雲で回した：`judge-fine-run.js` |
+| [`cloud-judge-fine-run-20261209-093521.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/cloud-judge-fine-run-20261209-093521.md) | 12-09 18:36 | 雲で回した：`judge-fine-run.js` |
+| [`cloud-judge-fine-run-20261209-092448.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/cloud-judge-fine-run-20261209-092448.md) | 12-09 18:26 | 雲で回した：`judge-fine-run.js` |
+| [`cloud-judge-solo-run-20261209-062855.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/cloud-judge-solo-run-20261209-062855.md) | 12-09 16:34 | 雲で回した：`judge-solo-run.js` |
+| [`w537-measure.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w537-measure.md) | 12-09 13:14 | 枠 537 確かめ（読むだけ・直していない） |
 | [`r1209-0345-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1209-0345-2.md) | 12-09 03:45 | 再起動-2（r1209-0345・後の測り） |
 | [`r1209-0333-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1209-0333-2.md) | 12-09 03:33 | 再起動-2（r1209-0333・後の測り） |
 | [`r1208-0330-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1208-0330-2.md) | 12-08 03:30 | 再起動-2（r1208-0330・後の測り） |
@@ -34,14 +43,5 @@ claude が起きた刻 … 2026-12-09 03:29:23（1本）
 | [`w532-claude-md-draft.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w532-claude-md-draft.md) | 12-07 19:43 | 枠 528〜532：CLAUDE.md に足す決めの案（窓は書けなかった＝権限の見張りが止めた。本人が貼るか、窓に許しを出す） |
 | [`w533-stalls.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w533-stalls.md) | 12-07 19:40 | 枠 533：今日（2026-12-07）止まった・詰まった所の洗い出しと、塞がった穴・残る穴 |
 | [`w524-agree-cloud.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w524-agree-cloud.md) | 12-07 18:50 | 雲で回した：`w524-agree.js` |
-| [`r1206-0332-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1206-0332-2.md) | 12-07 12:28 | 再起動-2（r1206-0332・後の測り） |
-| [`r1207-0332-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1207-0332-2.md) | 12-07 12:28 | 再起動-2（r1207-0332・後の測り） |
-| [`r1206-1532-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1206-1532-2.md) | 12-07 12:28 | 再起動-2（r1206-1532・後の測り） |
-| [`r1206-1526-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1206-1526-2.md) | 12-06 15:26 | 再起動-2（r1206-1526・後の測り） |
-| [`r1205-0328-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1205-0328-2.md) | 12-05 22:31 | 再起動-2（r1205-0328・後の測り） |
-| [`r1205-1527-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1205-1527-2.md) | 12-05 15:27 | 再起動-2（r1205-1527・後の測り） |
-| [`r1205-0338-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1205-0338-2.md) | 12-05 03:38 | 再起動-2（r1205-0338・後の測り） |
-| [`r1204-1632-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1204-1632-2.md) | 12-04 16:32 | 再起動-2（r1204-1632・後の測り） |
-| [`r1204-1627-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1204-1627-2.md) | 12-04 16:27 | 再起動-2（r1204-1627・後の測り） |
 
 <!-- 控えの一覧 ここまで -->
