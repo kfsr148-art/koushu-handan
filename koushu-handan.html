@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1575">
+<html lang="ja" data-ver="1576">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1456,7 +1456,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1575</div>
+  <div id="verTag">v1576</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -6705,7 +6705,7 @@ function advDecodeWav(ab) {
     }
     return { from: a.verdict, to: s > 0 ? 'attack' : (s < 0 ? 'defend' : a.verdict), score: s };
   }
-  /* v1575（枠 577）：審判の重みの表（設定の「審判の重み」）。本人の数 0〜10（既定5）を v1523 の重み（REVOTE_W）に ÷5 で掛ける。
+  /* v1575（枠 577）・v1576（枠 580）：審判の重みの表（設定の「審判の重み」）。本人の数 0〜10（既定5）を v1523 の重み（REVOTE_W）に ÷5 で掛ける。
      ・全員5＝revoteVerdict そのまま（今の判定と一字も違わない）。全員を同じ数にしても和の符号は変わらないので判定は変わらない。
      ・0＝その審判を外す（票を数えない）。大元（analyze の点数の判定）が1以上の間は、決め直す手（際どい手・良形あと1つ）も同点の戻り先も今のまま。
        大元を0にした時だけ、残った審判の票で全部の手を決める（国士・役満の芽の上書きも大元の物なので外れる）。票が割れて同点なら猫の気まぐれ。
@@ -6715,7 +6715,7 @@ function advDecodeWav(ab) {
      ・審判ごとの数は雲の台本 scratchpad/jobs/judge-fine-run.js（JUDGES の m と w577-fine.js）と同じ式。見る所は今の審判のまま。 */
   const JUDGE_W_KEYS = ['butler', 'strategist', 'blunt', 'lady', 'french', 'ichihime', 'sensei', 'cat', 'eda', 'ai', 'usagi', 'oomoto'];
   const JUDGE_W_NAMES = { butler: '執事', strategist: '軍師', blunt: 'ずんだ', lady: 'お嬢様', french: 'マダム', ichihime: '一姫', sensei: '先生', cat: '現場猫', eda: '枝豆', ai: '紳士（AI）', usagi: '兎', oomoto: '大元（点数の判定）' };
-  const JUDGE_SOLO_LINE = { butler: [0, 2], strategist: [-1], lady: [1, 3], cat: [-2, -10], eda: [2], ai: [-44], oomoto: [0, 1, -1, 27, 2, -3] };   /* reports/cloud-judge-fine-run-20261209-093521.md の「引いた線」 */
+  const JUDGE_SOLO_LINE = { butler: [0, 2], strategist: [-1], blunt: [3, 1207, 807, 200, 200, -1, -1, -1, -1], lady: [1, 3], french: [-3, 22, 20, 9, -4], ichihime: [2, 0, 0, 4, 7, 0, 2, 71, -4], cat: [-2, -10], eda: [2], ai: [-44], usagi: [-2, 4, 8, 4, -2, 6, 69], oomoto: [0, 1, -1, 27, 2, -3] };   /* reports/cloud-judge-fine-run-20261209-093521.md・-103208.md の「引いた線」（枠 580） */
   function judgeWeightsLoad(){
     let o = {};
     try{ o = JSON.parse(localStorage.getItem('judgeWeights') || '{}') || {}; }catch(e){ o = {}; }
@@ -6733,7 +6733,399 @@ function advDecodeWav(ab) {
     }
     return 0;
   }
+  /* v1576（枠 580）：届かなかった5人（ずんだ・先生＝w580-a／兎・マダム＝w580-b／一姫＝w580-c）の並べ。
+     雲の台本 scratchpad/jobs/w580-a.js・w580-b.js・w580-c.js と同じ字面（module.exports を return にしただけ）。数えている物の一つ一つを牌の数だけで細かい点にする。
+     w580-a の blocksOneSuit は本体の toneBlocksOneSuit を呼ぶ包み（分解の写しを増やさない・check.js ⑭）。 */
+  const JUDGE_FINE580 = {};
+  (function(){ const m = (function(){
+    // 枠 580（hataraki-1）：ずんだ（blunt）と先生（sensei）の並べる数。
+    //   形：fine[key](ctx) → [今の数, 細かい点…]。ctx = { a, h, catN, tiles }（judge-fine-run.js と同じ）。
+    //   先頭は今の数そのもの（judge-fine-run.js の JUDGES の m と同じ）。細かい点は今の数が同じ手の間だけを並べる副キー。
+    //   見ている物は変えない：ずんだ＝goodShapes に数えた良形の一つ一つ／先生＝いちばん多い色（oneSuitMax の色）の牌の一つ一つ。
+    //   細かい点は牌の数だけで出す（残り枚数＝見えている13枚から数えた残り・面子／塔子への絡み・端か真ん中か）。
+    //   他の審判・大元の数は混ぜない。向きはどちらも「生きているほど攻め」（今の数の向き＝多いほど攻め と同じ）。
+
+    /* 本体 6926〜6956行 toneBlocksOneSuit の写し（bestShapeOneSuit 5180〜5209行と同じ規則・check.js ⑭ が字面で見張る）。
+       analyze が goodShapes を数えた分解と同じ分解を、ブロックの形つきで取るために使う。 */
+    function blocksOneSuit(c) {
+      const p = toneBlocksOneSuit(c);
+      return { good: p.filter(function (x) { return x.t === '順子' || x.t === '暗刻' || x.t === '対子' || x.t === '両面'; }).length, path: p };
+    }
+
+    /* 手の数え：数牌は色ごとの 1〜9 の枚数（赤5は5）、字牌は種類ごとの枚数。猫の牌は数えない（analyze の rhand と同じ）。 */
+    function counts(tiles) {
+      const cc = { man: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], pin: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], sou: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
+      const hon = {};
+      tiles.forEach(t => {
+        if (t.suit === 'cat') { return; }
+        if (t.suit === 'honor') { hon[t.code] = (hon[t.code] || 0) + 1; } else { cc[t.suit][t.num]++; }
+      });
+      return { cc, hon };
+    }
+    const left = (c, n) => (n >= 1 && n <= 9) ? Math.max(0, 4 - c[n]) : 0;   /* 見えている13枚から数えた残り */
+    const center = n => Math.min(n - 1, 9 - n);                                /* 端 0 〜 真ん中（5）4 */
+    const PAD = 7;
+    function tail(v) { const s = v.slice().sort((x, y) => y - x); while (s.length < PAD) { s.push(-1); } return s.slice(0, PAD); }
+
+    /* ---------------- ずんだ ----------------
+       数えている物：a.goodShapes＝良形（順子・暗刻・対子・両面、字牌の対子／暗刻）の数（本体 5171・5214〜5226行）。
+       七対子に向かう手は「揃った対子の数」に置き替わる（5640〜5649行）。
+       良形一つ一つの生き具合（大きいほど生きている）：
+         面子（順子・暗刻・字牌の暗刻）… 1000＋真ん中の牌の center（もう出来ているので塔子より上）
+         両面 (n,n+1) … 100×（n−1 と n+2 の残り枚数の和・0〜8）＋ 二枚の center の和
+         対子（数牌）… 100×（同じ牌の残り・0〜2）＋ 2×center
+         字牌の対子 … 100×（残り）
+       七対子の向きの手：揃った対子それぞれ 100×（残り）＋ 2×center（字牌は 0）。
+       並べる数＝[goodShapes, 生き具合の和, 生き具合を大きい順に7つ]。 */
+    function bluntLives(a, tiles) {
+      const { cc, hon } = counts(tiles);
+      /* 面子手の分解（analyze と同じ規則） */
+      const std = [];
+      let stdGood = 0;
+      Object.keys(hon).forEach(code => {
+        const c = hon[code];
+        if (c >= 3) { std.push(1000); stdGood++; }
+        else if (c === 2) { std.push(100 * (4 - c)); stdGood++; }
+      });
+      ['man', 'pin', 'sou'].forEach(su => {
+        const c = cc[su];
+        const r = blocksOneSuit(c.slice());
+        stdGood += r.good;
+        r.path.forEach(b => {
+          if (b.t === '順子' || b.t === '暗刻') { std.push(1000 + center(b.n[1])); }
+          else if (b.t === '両面') { std.push(100 * (left(c, b.n[0] - 1) + left(c, b.n[1] + 1)) + center(b.n[0]) + center(b.n[1])); }
+          else if (b.t === '対子') { std.push(100 * left(c, b.n[0]) + 2 * center(b.n[0])); }
+        });
+      });
+      if (stdGood === a.goodShapes) { return { route: 'std', lives: std }; }
+      /* 七対子の向き（goodShapes＝揃った対子の数 p2）：対子一つ一つ */
+      const ch = [];
+      Object.keys(hon).forEach(code => { if (hon[code] >= 2) { ch.push(100 * Math.max(0, 4 - hon[code])); } });
+      ['man', 'pin', 'sou'].forEach(su => { for (let n = 1; n <= 9; n++) { if (cc[su][n] >= 2) { ch.push(100 * left(cc[su], n) + 2 * center(n)); } } });
+      return { route: 'chiitoi', lives: ch };
+    }
+
+    /* ---------------- 先生 ----------------
+       数えている物：萬・筒・索のうちいちばん多い色の枚数 oneSuitMax（本体 6610〜6611行、6620行 oneSuitMax >= 6）。
+       その色の牌一つ一つの生き具合（大きいほど生きている）：
+         役どころ … 面子に入る 3／両面・対子に入る 2／嵌張・辺張に入る 1／どれにも入らない 0（その色だけの分解・上の写し）
+         受け … その牌の ±2 以内（同じ色・自分を含む）の牌の残り枚数の和（引いた時につながる枚数・端ほど少ない）
+         一枚の点＝100×役どころ＋受け
+       いちばん多い色が二つ以上ある時は、点の並びが大きい方の色を取る（どちらも oneSuitMax の色）。
+       並べる数＝[oneSuitMax, 一枚の点の和, 一枚の点を大きい順に7つ]。 */
+    function senseiSuit(c) {
+      const per = [];
+      const r = blocksOneSuit(c.slice());
+      for (let n = 1; n <= 9; n++) {
+        if (!c[n]) { continue; }
+        let acc = 0;
+        for (let k = n - 2; k <= n + 2; k++) { acc += left(c, k); }
+        /* 同じ番号の牌が複数ある時は役どころを番号の中で大きい順に配る（入らない枚は 0） */
+        const vs = [];
+        r.path.forEach(b => { const v = (b.t === '順子' || b.t === '暗刻') ? 3 : ((b.t === '両面' || b.t === '対子') ? 2 : 1); b.n.forEach(x => { if (x === n) { vs.push(v); } }); });
+        while (vs.length < c[n]) { vs.push(0); }
+        vs.forEach(v => per.push(100 * v + acc));
+      }
+      const sum = per.reduce((x, y) => x + y, 0);
+      return [sum].concat(tail(per));
+    }
+    function senseiFine(tiles) {
+      const { cc } = counts(tiles);
+      const n = { man: cc.man.reduce((x, y) => x + y, 0), pin: cc.pin.reduce((x, y) => x + y, 0), sou: cc.sou.reduce((x, y) => x + y, 0) };
+      const mx = Math.max(n.man, n.pin, n.sou);
+      let best = null;
+      ['man', 'pin', 'sou'].forEach(su => {
+        if (n[su] !== mx || mx === 0) { return; }
+        const k = senseiSuit(cc[su]);
+        if (!best) { best = k; return; }
+        for (let i = 0; i < k.length; i++) { if (k[i] !== best[i]) { if (k[i] > best[i]) { best = k; } break; } }
+      });
+      return best || [0].concat(tail([]));
+    }
+
+    return {
+      fine: {
+        blunt: (ctx) => { const L = bluntLives(ctx.a, ctx.tiles).lives; return [ctx.a.goodShapes, L.reduce((x, y) => x + y, 0)].concat(tail(L)); },
+        sensei: (ctx) => [ctx.h.oneSuitMax].concat(senseiFine(ctx.tiles))
+      },
+      note: {
+        blunt: '良形の一つ一つの生き具合：面子1000＋真ん中の度合い／両面 100×（両側の残り枚数）＋真ん中の度合い／対子 100×（残り）＋2×真ん中の度合い（七対子の向きの手は揃った対子それぞれ）。並べる数＝[goodShapes, 生き具合の和, 大きい順に7つ]。',
+        sensei: 'いちばん多い色の牌の一つ一つの生き具合：100×役どころ（面子3・両面対子2・嵌張辺張1・浮き0）＋受け（±2以内の同じ色の残り枚数）。並べる数＝[oneSuitMax, 点の和, 大きい順に7つ]。'
+      },
+      _test: { bluntLives, senseiFine }
+    };
+
+  })(); Object.keys(m.fine).forEach(function(k){ JUDGE_FINE580[k] = m.fine[k]; }); })();
+  (function(){ const m = (function(){
+    // 枠 580（hataraki-2）：兎（usagi）とマダム（french）の「並べる数」を、見ている物の一つ一つが
+    //   どれだけ生きているか（牌の数だけ：残り枚数・受け入れ枚数・面子への絡み）で細かくした物。
+    //   fine[key](ctx) → [今の数（judge-fine-run.js の JUDGES の m と同じ値）, 細かい点…]。攻め＝辞書順で大きい。
+    //   ctx = { a: analyze の戻り, h: handStats の戻り, catN, tiles: parseHand(配牌) }。
+    //   人柄・言葉・他の審判・大元の判定・手の番号・くじは使わない。本体の値は a.fillWeak 等を読むだけ。
+    //   残り枚数＝4 − 自分の13枚の中のその牌の枚数（場は見ない）。
+
+    const SUITS = ['man', 'pin', 'sou'];
+    function counts(tiles) {
+      const c = { man: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], pin: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], sou: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
+      const hc = {};
+      tiles.forEach(t => {
+        if (c[t.suit]) { c[t.suit][t.num]++; }
+        else if (t.suit === 'honor') { hc[t.code] = (hc[t.code] || 0) + 1; }
+      });
+      return { c, hc };
+    }
+    const rest = (arr, n) => (n >= 1 && n <= 9 ? Math.max(0, 4 - arr[n]) : 0);
+
+    /* ---------------- マダム ----------------
+       見ている物：浮き牌＝a.shapeTiles（良形に使った牌）に入らない 2〜8 の数牌（tenLeans 本体 6596〜6608 行。
+       judge-fine-run.js の handStats も同じ数え方）。今の数＝−fl。
+       一枚ずつの生き具合（大きいほど生きている＝浮きが軽い＝攻め寄り。今の数「浮きが少ないほど攻め」と同じ向き）：
+         n1＝隣（±1）の牌の残り枚数の和（引けば両面・辺張の塔子になる見込み）
+         n2＝一つ飛び（±2）の牌の残り枚数の和（引けば嵌張になる見込み）
+         n0＝その牌そのものの残り枚数（引けば対子）
+         mid＝−|数−5|（真ん中寄りほど大きい）
+       並べる数＝[−fl, 和n1, 和n2, 和n0, 和mid]。浮き牌が無い手は細かい点が全部 0。 */
+    function floaters(tiles, a) {
+      const used = {};
+      (a.shapeTiles || []).forEach(x => { const k = (x.suit === 'honor') ? ('h' + x.code) : (x.suit + x.num); used[k] = (used[k] || 0) + (x.n || 1); });
+      const out = [];
+      tiles.forEach(x => {
+        if (x.suit === 'cat') { return; }
+        const k = (x.suit === 'honor') ? ('h' + x.code) : (x.suit + x.num);
+        if (used[k] > 0) { used[k]--; return; }
+        if (x.suit !== 'honor' && x.num >= 2 && x.num <= 8) { out.push(x); }
+      });
+      return out;
+    }
+    function french(ctx) {
+      const fl = floaters(ctx.tiles, ctx.a);
+      const { c } = counts(ctx.tiles);
+      let s1 = 0, s2 = 0, s0 = 0, mid = 0;
+      fl.forEach(t => {
+        const arr = c[t.suit], n = t.num;
+        s1 += rest(arr, n - 1) + rest(arr, n + 1);
+        s2 += rest(arr, n - 2) + rest(arr, n + 2);
+        s0 += rest(arr, n);
+        mid -= Math.abs(n - 5);
+      });
+      return [-fl.length, s1, s2, s0, mid];
+    }
+
+    /* ---------------- 兎 ----------------
+       見ている物：a.fillRemain（面子4枠の残り）・a.fillGood（好形で埋まる枠）・a.fillWeak（愚形どまりの枠）・a.goodShapes
+       （usagiLean 本体 6575〜6582 行。数えるのは analyze の blockProfile 5266〜5315 行・fillRemain/fillGood/fillWeak 5317〜5319 行）。
+       今の数＝ fillWeak 0 なら 0、そうでなければ −(fillWeak×2 ＋ ⑤の旗)。
+       一つ一つの枠の生き具合＝その塔子の受け入れ枚数（待ち牌の残り枚数）：
+         嵌張 n,n+2 → n+1 の残り／辺張 12 → 3 の残り・89 → 7 の残り（愚形）
+         両面 n,n+1 → n−1 と n+2 の残り／対子 → その牌の残り（好形。字牌の対子も同じ）
+       blockProfile と同じ分け方（雀頭の仮置き・面子最大・塔子最大・好形最大・4枠を超えた塔子は愚形から捨てる・
+       雀頭が無ければ好形→愚形の順に一つを雀頭へ）を、どの塔子かまで控えて組み直す。数（面子・好形・愚形の数）が
+       同じ分け方が幾つもある時は、受け入れの多い方（愚形の和→好形の和）を取る。捨てる・雀頭へ回す塔子は受け入れの少ない方から。
+       詰まる枠（fillWeak 個）＝残した愚形のうち受け入れの多い方から fillWeak 個／埋まる枠（fillGood 個）も同じ。
+       並べる数＝[今の数, 詰まる枠の受け入れの和, 埋まる枠の受け入れの和, 詰まる嵌張の伸び牌（n−1・n+3 で両面になる牌）の残りの和,
+                 −空いた枠（fillRemain−fillGood−fillWeak）, 詰まる塔子の牌そのものの残りの和, 塔子にも面子にも入らない牌の ±1・±2 の残りの和（字牌は自分の残り）]。
+       （詰まる塔子は 受け入れ×10000＋伸び×100＋牌の残り の一つの数で持って並べ、返す時に分ける。）
+       受け入れが多いほど詰まりが軽い＝攻め寄り（今の数「詰まる枠が少ないほど攻め」と同じ向き）。 */
+    function suitDecomps(cc, full) {
+      /* 一つの色の分け方を全部出し、(面子, 好形, 愚形) ごとに受け入れの多い物を一つ残す（各塔子の受け入れの並びも持つ）。 */
+      const byKey = {};
+      const g = [], w = [], f = [];
+      const c = cc.slice();
+      const accBoth = (n) => rest(full, n - 1) + rest(full, n + 2);
+      function rec(i, melds) {
+        if (i > 9) {
+          const key = melds + ',' + g.length + ',' + w.length;
+          const ws = w.slice().sort((x, y) => y - x), gs = g.slice().sort((x, y) => y - x);
+          const sw = ws.reduce((p, q) => p + q, 0), sg = gs.reduce((p, q) => p + q, 0);
+          const fp = f.reduce((p, n) => p + rest(full, n - 2) + rest(full, n - 1) + rest(full, n + 1) + rest(full, n + 2), 0);
+          const cur = byKey[key];
+          if (!cur || sw > cur.sw || (sw === cur.sw && (sg > cur.sg || (sg === cur.sg && fp > cur.fp)))) { byKey[key] = { melds, good: gs, weak: ws, sw, sg, fp }; }
+          return;
+        }
+        if (c[i] === 0) { rec(i + 1, melds); return; }
+        if (c[i] >= 3) { c[i] -= 3; rec(i, melds + 1); c[i] += 3; }
+        if (i <= 7 && c[i] > 0 && c[i + 1] > 0 && c[i + 2] > 0) { c[i]--; c[i + 1]--; c[i + 2]--; rec(i, melds + 1); c[i]++; c[i + 1]++; c[i + 2]++; }
+        if (c[i] >= 2) { c[i] -= 2; g.push(rest(full, i)); rec(i, melds); g.pop(); c[i] += 2; }
+        if (i <= 8 && c[i] > 0 && c[i + 1] > 0) {
+          const pen = (i === 1) || (i + 1 === 9);
+          c[i]--; c[i + 1]--;
+          if (pen) { w.push((i === 1 ? rest(full, 3) : rest(full, 7)) * 10000 + rest(full, i) + rest(full, i + 1)); rec(i, melds); w.pop(); }
+          else { g.push(accBoth(i)); rec(i, melds); g.pop(); }
+          c[i]++; c[i + 1]++;
+        }
+        if (i <= 7 && c[i] > 0 && c[i + 2] > 0) { c[i]--; c[i + 2]--; w.push(rest(full, i + 1) * 10000 + ((i - 1 >= 2 ? rest(full, i - 1) : 0) + (i + 3 <= 8 ? rest(full, i + 3) : 0)) * 100 + rest(full, i) + rest(full, i + 2)); rec(i, melds); w.pop(); c[i]++; c[i + 2]++; }
+        c[i]--; f.push(i); rec(i, melds); f.pop(); c[i]++;
+      }
+      rec(1, 0);
+      /* 本体の decomposeSuitMW と同じく、面子の数ごとに「塔子の総数最大→好形最大」の (好形, 愚形) 一つだけを残す。 */
+      const pick = {};
+      Object.values(byKey).forEach(d => {
+        const p = pick[d.melds], tat = d.good.length + d.weak.length;
+        if (!p || tat > p.good.length + p.weak.length || (tat === p.good.length + p.weak.length && d.good.length > p.good.length)) { pick[d.melds] = d; }
+      });
+      return Object.values(pick);
+    }
+    function usagiFrames(tiles) {
+      const { c: c0, hc: hc0 } = counts(tiles);
+      const pairCands = [];
+      SUITS.forEach(s => { for (let n = 1; n <= 9; n++) { if (c0[s][n] >= 2) { pairCands.push({ s, n }); } } });
+      Object.keys(hc0).forEach(h => { if (hc0[h] >= 2) { pairCands.push({ h }); } });
+      pairCands.push(null);
+      let best = null;
+      const desc = (x, y) => y - x;
+      for (const pc of pairCands) {
+        const c = { man: c0.man.slice(), pin: c0.pin.slice(), sou: c0.sou.slice() };
+        const hc = Object.assign({}, hc0);
+        let hasPair = false;
+        if (pc) { hasPair = true; if (pc.h) { hc[pc.h] -= 2; } else { c[pc.s][pc.n] -= 2; } }
+        const front = SUITS.map(s => suitDecomps(c[s], c0[s]));
+        let honMeld = 0, honFp = 0; const honGood = [];
+        Object.keys(hc).forEach(h => { if (hc[h] >= 3) { honMeld++; } else if (hc[h] === 2) { honGood.push(Math.max(0, 4 - hc0[h])); } else if (hc[h] === 1) { honFp += Math.max(0, 4 - hc0[h]); } });
+        for (const A of front[0]) for (const B of front[1]) for (const C of front[2]) {
+          const melds = A.melds + B.melds + C.melds + honMeld;
+          let good = A.good.concat(B.good, C.good, honGood).sort(desc);
+          let weak = A.weak.concat(B.weak, C.weak).sort(desc);
+          let over = melds + good.length + weak.length - 4;
+          if (over > 0) { const cw = Math.min(weak.length, over); weak = weak.slice(0, weak.length - cw); over -= cw; const cg = Math.min(good.length, over); good = good.slice(0, good.length - cg); }
+          let effPair = hasPair;
+          if (!hasPair) {
+            if (good.length > 0) { good = good.slice(0, good.length - 1); effPair = true; }
+            else if (weak.length > 0) { weak = weak.slice(0, weak.length - 1); effPair = true; }
+          }
+          const sw = weak.reduce((p, q) => p + q, 0), sg = good.reduce((p, q) => p + q, 0);
+          const fp = A.fp + B.fp + C.fp + honFp;
+          const score = [effPair ? 1 : 0, melds, melds + good.length + weak.length, good.length, sw, sg, fp];
+          let better = !best;
+          if (!better) { for (let i = 0; i < score.length; i++) { if (score[i] !== best.score[i]) { better = score[i] > best.score[i]; break; } } }
+          if (better) { best = { melds, good, weak, fp, score }; }
+        }
+      }
+      if (!best) { return { remain: 4, good: [], weak: [], fp: 0 }; }
+      const remain = Math.max(0, 4 - best.melds);
+      const fg = Math.min(best.good.length, remain);
+      const fw = Math.min(best.weak.length, Math.max(0, remain - fg));
+      return { remain, good: best.good.slice(0, fg), weak: best.weak.slice(0, fw), fp: best.fp };
+    }
+    function usagi(ctx) {
+      const a = ctx.a;
+      const now = (a.fillWeak === 0 ? 0 : -(a.fillWeak * 2 + ((a.fillGood >= 3 && a.goodShapes <= 3) ? 1 : 0)));
+      const fr = usagiFrames(ctx.tiles.filter(t => t.suit !== 'cat'));
+      const sw = fr.weak.reduce((p, q) => p + q, 0), sg = fr.good.reduce((p, q) => p + q, 0);
+      const empty = Math.max(0, a.fillRemain - a.fillGood - a.fillWeak);
+      return [now, Math.floor(sw / 10000), sg, Math.floor(sw / 100) % 100, -empty, sw % 100, fr.fp];
+    }
+
+    return {
+      keys: ['usagi', 'french'],
+      fine: { usagi, french },
+      _frames: usagiFrames,
+      note: {
+        usagi: '細かくした：詰まる枠（fillWeak）・埋まる枠（fillGood）の一つ一つを塔子の受け入れ枚数（待ち牌の残り＝4−手の中の枚数）で数えた。並べる数＝[今の数, 詰まる枠の受け入れの和, 埋まる枠の受け入れの和, 詰まる嵌張の両面への伸び牌の残りの和, −空いた枠, 詰まる塔子の牌そのものの残りの和, 塔子にも面子にも入らない牌のくっつく残りの和]。塔子は blockProfile と同じ分け方を、どの塔子かまで控えて組み直した（本体の数と1600手で食い違い0・数が同じ分け方は受け入れの多い方）。受け入れが多いほど攻め寄り。',
+        french: '細かくした：浮き牌の一枚ずつを、隣（±1）の残り枚数の和・一つ飛び（±2）の残り枚数の和・その牌の残り枚数・真ん中寄り（−|数−5|）で数えた。並べる数＝[−fl, 和隣の残り, 和一つ飛びの残り, 和同じ牌の残り, 和真ん中寄り]。くっつく見込みが多いほど浮きが軽い＝攻め寄り。'
+      }
+    };
+
+  })(); Object.keys(m.fine).forEach(function(k){ JUDGE_FINE580[k] = m.fine[k]; }); })();
+  (function(){ const m = (function(){
+    // 枠 580（hataraki-3）：一姫の「並べる数」。fine.ichihime(ctx) → [今の数, 細かい点…]。
+    //   ctx = { a: analyze の戻り, h: handStats の戻り, catN, tiles: parseHand(配牌) }（judge-fine-run.js の ctx と同じ）。
+    //   先頭＝今の数（judge-fine-run.js の JUDGES.ichihime.m と同じ式）。辞書順で比べるので、今の数が違う手の大小は崩れない。
+    //   細かい点は一姫が見ている物（役満・国士の芽／三元牌の対子／同じ牌が2枚以上ある種類）一つ一つの「生き具合」を
+    //   牌の数だけで数えた物。人柄・言葉・他の審判・大元の判定・手の番号・くじは使わない。向きは全部「大きいほど攻め」。
+
+    const YAKUHAI = new Set(['P', 'F', 'C']);   /* 本体 1876行 YAKUHAI（白・發・中） */
+
+    function counts(tiles) {
+      const c = {};
+      tiles.forEach(t => { if (t.suit !== 'cat') { c[t.code] = (c[t.code] || 0) + 1; } });
+      return c;
+    }
+    /* 同じ色の数牌の枚数（num → 枚数） */
+    function suitMap(tiles, suit) {
+      const m = {};
+      tiles.forEach(t => { if (t.suit === suit) { m[t.num] = (m[t.num] || 0) + 1; } });
+      return m;
+    }
+
+    /* 役満・国士の芽の生き具合（本体 5575〜5634行の材料を牌の数で）：么九の種類（国士の近さ）と、
+       字牌・三元牌の重なり。今の数が 100 台の手の間だけで効く。 */
+    function yakumanLife(a, tiles, c) {
+      if (!(a.yakumanReach || a.kokushiSeen)) { return 0; }
+      const yaoKinds = Object.keys(c).filter(k => {
+        const t = tiles.find(x => x.code === k);
+        return t && (t.suit === 'honor' || t.num === 1 || t.num === 9);
+      }).length;
+      const trip = Object.keys(c).filter(k => c[k] >= 3).length;
+      return yaoKinds * 10 + trip;
+    }
+
+    /* 対子（2枚以上ある種類）一つ一つの生き具合。
+       返す物：{ sumCnt, live, tie, mid }
+         sumCnt … 2枚以上ある種類の枚数の和（pairKinds が 2/3/4 枚を 1 に潰す所を戻す・刻子は既に面子＝生きている）
+         live   … 対子（ちょうど2枚）ごとの「刻子になる見込み」＝残り枚数（4−手の枚数）を、同じ牌を使う手の他の塊が
+                   食っていないかで数え直した物。13枚から見えている牌だけで数える：
+                   その牌の残りは 2 枚。隣（±1・±2）の牌が手にあると、その牌は順子にも取られ得る＝対子として生きる道が増える。
+         tie    … 面子・塔子への絡み：対子の牌の ±1・±2 にある同じ色の牌の種類の数（字牌は 0）。多いほど面子にも使える。
+         mid    … 端か真ん中か：数牌は min(n−1, 9−n)（1・9 は 0、5 は 4）。字牌は 0。真ん中ほど絡む道が多い。 */
+    function pairLife(tiles, c) {
+      let sumCnt = 0, live = 0, tie = 0, mid = 0;
+      Object.keys(c).forEach(k => {
+        const n = c[k]; if (n < 2) { return; }
+        sumCnt += n;
+        const t = tiles.find(x => x.code === k);
+        const rest = 4 - n;                      /* 13枚から見て、まだ山にある見込みの枚数 */
+        if (t.suit === 'honor') { live += rest * 2; return; }   /* 字牌の対子は鳴いて刻子にする道だけ＝残り枚数そのまま（重み 2 で数牌と揃える） */
+        const sm = suitMap(tiles, t.suit);
+        let kinds = 0;
+        [-2, -1, 1, 2].forEach(d => { if (sm[t.num + d]) { kinds++; } });
+        tie += kinds;
+        mid += Math.min(t.num - 1, 9 - t.num);
+        live += rest * 2 - (kinds > 0 ? 0 : 1);  /* 隣の無い数牌の対子は刻子にする道だけ＝字牌より一段下（ポンの効く字牌が上） */
+      });
+      return { sumCnt, live, tie, mid };
+    }
+
+    /* 三元牌の対子の生き具合：三元牌ごとの枚数の和（本体 5464行で 2枚以上を 1 に潰している所を戻す）。 */
+    function dragonLife(c) {
+      let s = 0;
+      YAKUHAI.forEach(k => { if ((c[k] || 0) >= 2) { s += c[k]; } });
+      return s;
+    }
+
+    function ichihime(ctx) {
+      const { a, h, tiles } = ctx;
+      const head = ((a.yakumanReach || a.kokushiSeen) ? 100 : 0) + (a.yakuhaiPair ? 10 : 0) + h.pairKinds;
+      const c = counts(tiles);
+      const p = pairLife(tiles, c);
+      return [
+        head,
+        yakumanLife(a, tiles, c),   /* 役満・国士の芽 */
+        dragonLife(c),              /* 役牌の対子（三元牌の枚数） */
+        p.sumCnt,                   /* 対子の枚数の和（刻子を上に） */
+        p.live,                     /* 刻子になる見込み（残り枚数） */
+        p.tie,                      /* 面子・塔子への絡み */
+        p.mid,                      /* 端か真ん中か */
+        a.acceptTiles || 0,         /* 受け入れ枚数（広いほど攻め） */
+        -(a.baseShanten)            /* 向聴（近いほど攻め） */
+      ];
+    }
+
+    return {
+      fine: { ichihime },
+      note: {
+        ichihime: '細かくした：先頭は今の数（役満・国士100＋役牌の対子10＋対子の種類）。その下に、役満・国士の芽（么九の種類×10＋刻子の数）／三元牌の対子の枚数／2枚以上ある種類の枚数の和／対子の刻子になる見込み（残り枚数・隣の無い数牌の対子は一段下）／対子の面子・塔子への絡み（±1・±2 の牌の種類）／対子の真ん中寄り（min(n−1,9−n)）／受け入れ枚数／−向聴 の順。どれも牌の数だけ・大きいほど攻め。'
+      }
+    };
+
+  })(); Object.keys(m.fine).forEach(function(k){ JUDGE_FINE580[k] = m.fine[k]; }); })();
   function judgeSoloNumber(k, a, tiles, catN){
+    if(JUDGE_FINE580[k]){   /* 枠 580 の5人：数えている物の一つ一つを牌の数だけで細かい点にした並べ（雲の台本と同じ式） */
+      const sn0 = { man: 0, pin: 0, sou: 0 };
+      tiles.forEach(function(x){ if(sn0[x.suit] !== undefined) sn0[x.suit]++; });
+      const c0 = {};
+      tiles.forEach(function(x){ if(x.suit !== 'cat') c0[x.code] = (c0[x.code] || 0) + 1; });
+      return JUDGE_FINE580[k]({ a: a, h: { oneSuitMax: Math.max(sn0.man, sn0.pin, sn0.sou), pairKinds: Object.keys(c0).filter(function(q){ return c0[q] >= 2; }).length }, catN: catN, tiles: tiles });
+    }
     const c = {};
     tiles.forEach(function(x){ if(x.suit !== 'cat') c[x.code] = (c[x.code] || 0) + 1; });
     const pairKinds = Object.keys(c).filter(function(q){ return c[q] >= 2; }).length;
