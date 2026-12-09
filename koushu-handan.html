@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1582">
+<html lang="ja" data-ver="1583">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1455,7 +1455,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1582</div>
+  <div id="verTag">v1583</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -6778,7 +6778,7 @@ function advDecodeWav(ab) {
      ・審判ごとの数は雲の台本 scratchpad/jobs/judge-fine-run.js（JUDGES の m と w577-fine.js）と同じ式。見る所は今の審判のまま。 */
   const JUDGE_W_KEYS = ['butler', 'strategist', 'blunt', 'lady', 'french', 'ichihime', 'sensei', 'cat', 'eda', 'ai', 'usagi', 'oomoto'];
   const JUDGE_W_NAMES = { butler: '執事', strategist: '軍師', blunt: 'ずんだ', lady: 'お嬢様', french: 'マダム', ichihime: '一姫', sensei: '先生', cat: '現場猫', eda: '枝豆', ai: '紳士（AI）', usagi: '兎', oomoto: '大元（点数の判定）' };
-  const JUDGE_SOLO_LINE = { butler: [0, 2], strategist: [-1], blunt: [3, 1207, 807, 200, 200, -1, -1, -1, -1], lady: [1, 3], french: [-3, 22, 20, 9, -4], ichihime: [2, 0, 0, 4, 7, 0, 2, 71, -4], cat: [-2, -10], eda: [2], ai: [-44], usagi: [-2, 4, 8, 4, -2, 6, 69], oomoto: [0, 1, -1, 27, 2, -3] };   /* reports/cloud-judge-fine-run-20261209-093521.md・-103208.md の「引いた線」（枠 580） */
+  const JUDGE_SOLO_LINE = { butler: [0, 2], strategist: [-1], blunt: [3, 1207, 807, 200, 200, -1, -1, -1, -1], lady: [1, 3], french: [-3, 22, 20, 9, -4], ichihime: [2, 0, 0, 4, 7, 0, 2, 71, -4], sensei: [5, 0, 0, 27, -4], cat: [-2, -10], eda: [2], ai: [-44], usagi: [-2, 4, 8, 4, -2, 6, 69], oomoto: [0, 1, -1, 27, 2, -3] };   /* reports/cloud-judge-fine-run-20261209-093521.md・-103208.md の「引いた線」（枠 580） */
   function judgeWeightsLoad(){
     let o = {};
     try{ o = JSON.parse(localStorage.getItem('judgeWeights') || '{}') || {}; }catch(e){ o = {}; }
@@ -7181,6 +7181,35 @@ function advDecodeWav(ab) {
     };
 
   })(); Object.keys(m.fine).forEach(function(k){ JUDGE_FINE580[k] = m.fine[k]; }); })();
+  JUDGE_FINE580.sensei = function(ctx){
+      /* 枠 590：先生＝いちばん多い色の厚さを、牌の数だけの5つ（枚数・鳴きが絡むか・孤立・受け入れ（残り込み）・向聴）で細かくした並べ。並べ順 ["naki","iso","acc","sh"] */
+      var ORD = ["naki","iso","acc","sh"];
+      var a = ctx.a, tiles = ctx.tiles;
+      var cc = { man: [0,0,0,0,0,0,0,0,0,0], pin: [0,0,0,0,0,0,0,0,0,0], sou: [0,0,0,0,0,0,0,0,0,0] };
+      tiles.forEach(function(t){ if(cc[t.suit]) cc[t.suit][t.num]++; });
+      var tot = {}; ["man","pin","sou"].forEach(function(s){ tot[s] = cc[s].reduce(function(x, y){ return x + y; }, 0); });
+      var mx = Math.max(tot.man, tot.pin, tot.sou);
+      var naki = ((a.directions || []).some(function(d){ return /混一色|清一色|への染め/.test(d); }) ? 2 : 0) + (a.yakuhaiPair ? 1 : 0);
+      var sh = -(a.baseShanten);
+      function key(c){
+        var iso = 0, acc = 0, n, k;
+        for(n = 1; n <= 9; n++){
+          if(c[n] === 1){ var near = 0; for(k = n - 2; k <= n + 2; k++){ if(k !== n && k >= 1 && k <= 9 && c[k] > 0) near++; } if(!near) iso++; }
+          var reach = 0; for(k = n - 2; k <= n + 2; k++){ if(k >= 1 && k <= 9 && c[k] > 0) reach = 1; }
+          if(reach) acc += Math.max(0, 4 - c[n]);
+        }
+        var v = { naki: naki, iso: -iso, acc: acc, sh: sh };
+        return [mx].concat(ORD.map(function(q){ return v[q]; }));
+      }
+      var best = null;
+      ["man","pin","sou"].forEach(function(s){
+        if(tot[s] !== mx || mx === 0) return;
+        var kk = key(cc[s]);
+        if(!best){ best = kk; return; }
+        for(var i = 0; i < kk.length; i++){ if(kk[i] !== best[i]){ if(kk[i] > best[i]) best = kk; break; } }
+      });
+      return best || [0].concat(ORD.map(function(q){ return (q === "naki") ? naki : (q === "sh" ? sh : 0); }));
+    };   /* 枠 590 先生 */
   function judgeSoloNumber(k, a, tiles, catN){
     if(JUDGE_FINE580[k]){   /* 枠 580 の5人：数えている物の一つ一つを牌の数だけで細かい点にした並べ（雲の台本と同じ式） */
       const sn0 = { man: 0, pin: 0, sou: 0 };
