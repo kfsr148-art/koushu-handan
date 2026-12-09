@@ -7,6 +7,9 @@
 const { webkit } = require('playwright');
 const BASE = process.env.BASE || 'https://kfsr148-art.github.io/koushu-handan/';
 const NAMES = (process.env.NAMES || '').split(',').filter(Boolean);
+/* 枠 586：声は voice/… のフォルダへ分けた。取る道は voicePath（pack-site.js が tools/voice-path.js を通す）を先に、無ければ古い直下の名 */
+const VR = require(require('path').join(__dirname, '..', 'pack-site.js')).voiceRel;
+const URLS = NAMES.map(n => ({ n, urls: [VR(n + '.m4a'), n + '.m4a'] }));
 (async () => {
   const br = await webkit.launch();
   const pg = await br.newPage();
@@ -16,9 +19,9 @@ const NAMES = (process.env.NAMES || '').split(',').filter(Boolean);
   const res = await pg.evaluate(async (names) => {
     const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     const out = [];
-    for (const n of names) {
+    for (const { n, urls } of names) {
       try {
-        const r = await fetch(n + '.m4a');
+        let r = await fetch(urls[0]); if (!r.ok && urls[1] !== urls[0]) { r = await fetch(urls[1]); }   // 枠 586：voicePath の道、無ければ直下
         if (!r.ok) { out.push({ n, ok: false, why: 'HTTP ' + r.status }); continue; }
         const ab = await r.arrayBuffer();
         const ctx = new AC(1, 1, 24000);
@@ -29,7 +32,7 @@ const NAMES = (process.env.NAMES || '').split(',').filter(Boolean);
       } catch (e) { out.push({ n, ok: false, why: String(e && e.message || e) }); }
     }
     return out;
-  }, NAMES);
+  }, URLS);
   let bad = 0;
   res.forEach(r => { console.log((r.ok && r.rms > 0.005 ? 'OK ' : 'NG ') + JSON.stringify(r)); if (!(r.ok && r.rms > 0.005)) bad++; });
   console.log('標本', res.length, '本／鳴らない', bad, '本');

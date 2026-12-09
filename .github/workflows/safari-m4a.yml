@@ -15,7 +15,9 @@ jobs:
         with:
           sparse-checkout: |
             tools/safari-m4a.js
-          sparse-checkout-cone-mode: false
+            tools/voice-path.js
+            pack-site.js
+          sparse-checkout-cone-mode: false   # 枠 586：声の道（voicePath）を組むのに pack-site.js と tools/voice-path.js を使う
       - uses: actions/setup-node@v4
         with:
           node-version: '20'

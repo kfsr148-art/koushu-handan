@@ -29,8 +29,9 @@ jobs:
             /tools/
             /koushu-handan.html
             /voice-used.txt
+            /voice/
             /*.m4a
-          sparse-checkout-cone-mode: false
+          sparse-checkout-cone-mode: false   # 枠 586：声は voice/… へ分けた（古い直下も残す）
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

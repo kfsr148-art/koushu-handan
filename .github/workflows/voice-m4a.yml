@@ -38,10 +38,12 @@ jobs:
             /voice-used.txt
             /adpcm.js
             /reports/voice-m4a-out/
+            /pack-site.js
+            /voice/
             /adv*.wav.wav
             /color-*.wav.wav
             /*.m4a
-          sparse-checkout-cone-mode: false
+          sparse-checkout-cone-mode: false   # 枠 586：声は voice/…（tools/voice-path.js の道）。古い直下の声も読む間は残す
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -80,8 +82,10 @@ jobs:
             /voice-yomi-fix.json
             /voice-yomi-allow.txt
             /reports/voice-kana.tsv
+            /pack-site.js
+            /voice/
             /*.m4a
-          sparse-checkout-cone-mode: false
+          sparse-checkout-cone-mode: false   # 枠 586：声は voice/…（tools/voice-path.js の道）
       - uses: actions/download-artifact@v4
         with:
           pattern: out-*
@@ -112,21 +116,22 @@ jobs:
           else
             echo "読みの関門：飛ばす（kind=kana か tools/voice-yomi-gate.js が無い）"
           fi
-          # 出来た声は直下へ移す（reports/voice-m4a-out には置かない）
-          cp collected/*.m4a .
+          # 出来た声は置き場へ移す（reports/voice-m4a-out には置かない）。枠 586：置き場は voicePath の道（voice/advy/<1字>/… 等・pack-site.js の voiceRel が tools/voice-path.js を通す）
+          node -e "const VR=require('./pack-site.js').voiceRel,fs=require('fs'),p=require('path');let n=0;for(const f of fs.readdirSync('collected'))if(/[.]m4a$/.test(f)){const to=VR(f);fs.mkdirSync(p.dirname(to),{recursive:true});fs.copyFileSync(p.join('collected',f),to);n++;}console.log('置き場へ '+n+'本');"
           # 枠 555：作った声のカナを声のカナの台帳（reports/voice-kana.tsv）へ差し替え・書き足す。check.yml がこの台帳を読みの物差しに掛ける
           KM2=$(find collected -name 'kana-made-s*.tsv' 2>/dev/null | sort)
           if [ -n "$KM2" ] && [ -f tools/voice-kana-merge.js ]; then node tools/voice-kana-merge.js reports/voice-kana.tsv $KM2 && git add -- reports/voice-kana.tsv; fi
           # 台帳（voice-used.txt）の声が直下に全部在るかを突き合わせる。欠けが在れば、揃うまで配りは呼ばない
-          MISSING=$(while read -r f; do if [ -n "$f" ] && [ ! -f "$f" ]; then echo "$f"; fi; done < voice-used.txt | wc -l)
+          # 枠 586：在り処は voicePath の道、無ければ古い直下
+          MISSING=$(node -e "const VR=require('./pack-site.js').voiceRel,fs=require('fs');console.log(fs.readFileSync('voice-used.txt','utf8').split(/\r?\n/).map(s=>s.trim()).filter(Boolean).filter(f=>!fs.existsSync(VR(f))&&!fs.existsSync(f)).length)")
           echo "台帳の欠け ${MISSING}本"
           git config user.name "koushu-voice-bot"
           git config user.email "koushu-voice-bot@users.noreply.github.com"
-          git add -- ./*.m4a
+          git add -A -- voice/
           # 枠 三百五十八：押す前の見張り。足す物は直下の *.m4a だけ。ほかの物が混じっていたら押さず、ntfy で知らせて止まる（枝の作りかけが main へ運ばれて配信が止まった 11-25 の再発を防ぐ）
-          OTHER=$(git diff --cached --name-only | grep -v -E '^[^/]+[.]m4a$|^reports/voice-kana[.]tsv$' || true)
+          OTHER=$(git diff --cached --name-only | grep -v -E '^voice/.+[.]m4a$|^reports/voice-kana[.]tsv$' || true)   # 枠 586：足す物は voice/ の下の *.m4a だけ
           if [ -n "$OTHER" ]; then
-            echo "押さない：直下の *.m4a 以外が混じっている：$OTHER"
+            echo "押さない：voice/ の下の *.m4a 以外が混じっている：$OTHER"
             curl -s -H "Title: voice-m4a: stopped before push (non-m4a mixed)" -d "workflow=${{ github.workflow }} ref=${{ github.ref }} mixed: $(echo "$OTHER" | head -5 | tr '\n' ' ')" "https://ntfy.sh/${{ secrets.NTFY_TOPIC }}" > /dev/null || true
             exit 1
           fi

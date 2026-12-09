@@ -16,6 +16,9 @@ const ROOT = __dirname, OUT = process.env.PACK_OUT || path.join(ROOT, '_site');
 const MANAGED = /^(advy|advx)-.*\.(wav\.wav|m4a)$/;   // 台帳で絞る声（方言の声・人格の部品の声）。v1506 から声は m4a（AAC）。古い .wav.wav も台帳に無ければ載せない
 const SKIP_TOP = new Set(['.git', '.github', 'node_modules', 'scratchpad', '_site', 'reports', 'shots']);   // 枠 二百六十七（本人の答え y1124-2117）：記録（reports/）と画面写し（shots/）は公開に載せない（ツールに要らない物・約50MB）。直下の .tsv も外す（下の walk）
 const isManaged = f => MANAGED.test(f);
+/* 枠 586：声は voice/… のフォルダへ分けた。道は tools/voice-path.js の voicePath(名) だけで組む（まだ無い間だけ同じ決めの控えで動く） */
+const voicePath = (() => { try { return require(path.join(ROOT, 'tools', 'voice-path.js')).voicePath; } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') { throw e; } return n => /^advy-/.test(n) ? 'voice/advy/' + n.charAt(5) + '/' + n : (/^advx-.*[.]m4a$/.test(n) ? 'voice/advx/' + n.split('-')[1] + '/' + n : (/[.]m4a$/.test(n) ? 'voice/' + n.replace(/[.]m4a$/, '').split('-')[0] + '/' + n : (/[.]wav[.]wav$/.test(n) ? 'voice/wav/' + n : n))); } })();
+const voiceRel = n => { const p = voicePath(n); if (!p) { return null; } return (path.isAbsolute(p) ? path.relative(ROOT, p) : p).split(path.sep).join('/'); };   // 根からの道（/ 区切り）
 function readManifest() {
   const p = path.join(ROOT, 'voice-used.txt');
   if (!fs.existsSync(p)) { return null; }
@@ -24,8 +27,8 @@ function readManifest() {
 function makeManifest(dialJson, advTxt) {
   const names = new Set();
   const d = JSON.parse(fs.readFileSync(dialJson || path.join(ROOT, 'voice-advice-dial.json'), 'utf8'));
-  Object.keys(d).forEach(k => names.add(k.replace(/[.]wav[.]wav$/, '') + '.m4a'));   // v1506：声の名は .m4a
-  fs.readFileSync(advTxt || path.join(ROOT, 'voice-advice.txt'), 'utf8').split(/\r?\n/).forEach(l => { if (!l || l[0] === '#') { return; } const n = l.split('\t')[0].replace(/[.]wav[.]wav$/, '') + '.m4a'; if (isManaged(n)) { names.add(n); } });
+  Object.keys(d).forEach(k => names.add(path.basename(k).replace(/[.]wav[.]wav$/, '') + '.m4a'));   // v1506：声の名は .m4a
+  fs.readFileSync(advTxt || path.join(ROOT, 'voice-advice.txt'), 'utf8').split(/\r?\n/).forEach(l => { if (!l || l[0] === '#') { return; } const n = path.basename(l.split('\t')[0]).replace(/[.]wav[.]wav$/, '') + '.m4a'; if (isManaged(n)) { names.add(n); } });
   /* 枠 507（2026-12-04・棚 38）：本体が一度も呼ばない声は枝 voice-archive へ移して直下から外した。その名（voice-archived.txt・一行一名・.m4a 付き）は台帳に入れない（戻す時はこの表から名を消し、枝から直下へ戻す） */
   const arcP = path.join(ROOT, 'voice-archived.txt'); if (fs.existsSync(arcP)) { fs.readFileSync(arcP, 'utf8').split(/\r?\n/).map(s => s.trim()).filter(Boolean).forEach(n => names.delete(n)); }
   fs.writeFileSync(path.join(ROOT, 'voice-used.txt'), [...names].sort().join('\n') + '\n');
@@ -49,8 +52,9 @@ function pack() {
     const size = fs.statSync(full).size;
     if (/^reports\//.test(rel) && /\.(wav(\.wav)?|m4a)$/.test(name)) { skipReports++; skipReportsBytes += size; return; }
     if (rel === name && /\.tsv$/.test(name)) { skipTsv++; skipTsvBytes += size; return; }   // 直下の記録（.tsv）は公開に載せない
-    if (rel === name && isManaged(name)) { if (!man.has(name)) { skipManaged++; skipManagedBytes += size; return; } have.add(name); }
-    const kind = /^advy-/.test(name) && rel === name ? 'advy' : (/^advx-/.test(name) && rel === name ? 'advx' : (/^(koushu-handan|panel)\.html$/.test(rel) ? 'html' : 'other')); parts[kind].n++; parts[kind].b += size;
+    const atVoice = rel === name || rel === voiceRel(name);   // 枠 586：声は voicePath の道（古い直下の置き場も数える）
+    if (atVoice && isManaged(name)) { if (!man.has(name)) { skipManaged++; skipManagedBytes += size; return; } have.add(name); }
+    const kind = /^advy-/.test(name) && atVoice ? 'advy' : (/^advx-/.test(name) && atVoice ? 'advx' : (/^(koushu-handan|panel)\.html$/.test(rel) ? 'html' : 'other')); parts[kind].n++; parts[kind].b += size;
     if (!DRY) { const to = path.join(OUT, rel); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(full, to); }
     n++; bytes += size;
   });
@@ -66,14 +70,14 @@ function pack() {
   if (!DRY) { fs.writeFileSync(path.join(OUT, 'site-size.json'), JSON.stringify(info)); }
   console.log('内訳：方言の声 ' + parts.advy.n + '本 ' + mbOf(parts.advy) + 'MB・人格の声 ' + parts.advx.n + '本 ' + mbOf(parts.advx) + 'MB・本体と画面の html ' + mbOf(parts.html) + 'MB・ほか ' + parts.other.n + '本 ' + mbOf(parts.other) + 'MB' + (info.prevMb !== null ? '／前の配信 ' + info.prevMb + 'MB から ' + (mb - info.prevMb) + 'MB' : ''));
   if (!DRY) { fs.writeFileSync(path.join(ROOT, 'site-size.txt'), mb + '\n'); }
-  if (missing.length) { console.error('台帳の声が直下に無い（荷から欠ける）：' + missing.slice(0, 5).join(', ')); process.exit(2); }
+  if (missing.length) { console.error('台帳の声が置き場（voicePath の道）に無い（荷から欠ける）：' + missing.slice(0, 5).join(', ')); process.exit(2); }
 }
-module.exports = { isManaged, readManifest };
+module.exports = { isManaged, readManifest, voicePath, voiceRel };
 if (require.main === module) {
   const a = process.argv.slice(2);
   if (a[0] === '--make-manifest') { console.log('voice-used.txt ' + makeManifest(a[1], a[2]) + '本'); }
   else if (a[0] === '--verify') {
     const man = readManifest(); if (!man) { console.error('voice-used.txt が無い'); process.exit(1); }
-    const miss = [...man].filter(x => !fs.existsSync(path.join(ROOT, x))); console.log('台帳 ' + man.size + '本／直下に無い ' + miss.length + '本'); process.exit(miss.length ? 2 : 0);
+    const miss = [...man].filter(x => !fs.existsSync(path.join(ROOT, voiceRel(x))) && !fs.existsSync(path.join(ROOT, x)));   /* 枠 586：voicePath の道、無ければ直下 */ console.log('台帳 ' + man.size + '本／置き場に無い ' + miss.length + '本'); process.exit(miss.length ? 2 : 0);
   } else { pack(); }
 }

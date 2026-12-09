@@ -325,7 +325,8 @@ section('④', '音声ファイルの突き合わせ', () => {
     { const arcP = path.join(ROOT, 'voice-archived.txt'); if (fs.existsSync(arcP)) { const arc = new Set(fs.readFileSync(arcP, 'utf8').split(/\r?\n/).map(s => s.trim().replace(/[.]m4a$/, '')).filter(Boolean)); for (let i = dialNames.length - 1; i >= 0; i--) if (arc.has(dialNames[i])) dialNames.splice(i, 1); } }
     dialNames.forEach(n => advNames.push(n));   // v1498：方言の声（人物の語尾）6,291本が揃ったので、無ければNGに戻す
     const miss = [];
-    advNames.forEach(n => { const cands = []; dirs.forEach(d => seps.forEach(sep => exts.forEach(ext => cands.push(d + n + sep + ext)))); const hit = cands.find(c => fs.existsSync(path.join(ROOT, c))); if (hit) used.add(hit.replace(/\\/g, '/')); else miss.push(n); });
+    const VR = require('./pack-site.js').voiceRel;   // 枠 586：声は voice/… へ分けた。道は voicePath（pack-site.js が tools/voice-path.js を通して出す）
+    advNames.forEach(n => { const cands = []; dirs.forEach(d => seps.forEach(sep => exts.forEach(ext => cands.push(d + n + sep + ext)))); const hit = cands.find(c => fs.existsSync(path.join(ROOT, c))) || [VR(n + '.m4a'), VR(n + '.wav.wav')].find(c => fs.existsSync(path.join(ROOT, c))); if (hit) used.add(hit.replace(/\\/g, '/')); else miss.push(n); });
     /* 声の台本（読み）に「漢字（カナ）」の括弧が残っていない（y1116・立直（リーチ）を二回読む件）：台本の読みの列に括弧が一つも無いこと。声の台本を新しく作る時は voice-advice-persona.js の say() を必ず通す。 */
     { let pn = 0; ['voice-advice.txt', 'voice-advice-dial.txt', 'voice-advice-only.txt'].forEach(f => { const p = path.join(ROOT, f); if (!fs.existsSync(p)) return; fs.readFileSync(p, 'utf8').split(/\r?\n/).forEach(l => { if (!l || l[0] === '#') return; const cols = l.split('\t'); if (/[（）]/.test(cols[cols.length - 1])) pn++; }); }); if (pn === 0) ok('声の台本の読みに括弧が残っていない'); else ng('声の台本の読みに括弧が残っている ' + pn + '行（say() を通していない・漢字（カナ）を二回読む）'); }
     /* 公開の荷（y1117-1900）：本体が使う助言の声（advy-・advx-）が全部、台帳 voice-used.txt に在ること。無いと pack-site.js が荷から外し、公開で声が鳴らない。 */
@@ -353,14 +354,18 @@ section('④', '音声ファイルの突き合わせ', () => {
   fs.readdirSync(ROOT).forEach(f => { if (audioRe.test(f)) onDisk.push(f); });
   const voiceDir = path.join(ROOT, 'voice');
   if (fs.existsSync(voiceDir)) {
-    fs.readdirSync(voiceDir).forEach(f => { if (audioRe.test(f)) onDisk.push('voice/' + f); });
+    const walkV = (d, rel) => fs.readdirSync(d, { withFileTypes: true }).forEach(e => { if (e.isDirectory()) walkV(path.join(d, e.name), rel + e.name + '/'); else if (audioRe.test(e.name)) onDisk.push(rel + e.name); });   // 枠 586：voice/ の下はフォルダに分けたので奥まで見る
+    walkV(voiceDir, 'voice/');
   }
+  /* 枠 586：声は名でなく道（voice/advy/0/… 等）に置き場が変わる。参照と在り処は名（道の最後）で突き合わせる */
+  const baseOf = f => f.split('/').pop();
+  { const ub = new Set([...used].map(baseOf)); onDisk.forEach(f => { if (!used.has(f) && ub.has(baseOf(f))) used.add(f); }); }
   /* 引退した声（v1492）：助言の頭の一言を「見る所＋言い切り」に組み替えたため、前の形（advo-…）と、人格を分ける前の終わりの一言（advc-a-n-0 の形）は使わなくなった。消さずに残す決め（git の履歴に残る物は消さない）。 */
   const RETIRED = /^(advo-|advy-|advc-[ad]-[ndt]-[0-9]\.)/;   // v1495：ひと続きの話に組み直して使わなくなった方言の声（advy-…・台本に無い物）も、消さずに残す
   /* v1506：声は m4a（AAC）が正本。同名の .wav.wav（古い形）が参照されている名なら、同名の .m4a も参照されている物として数える */
-  onDisk.forEach(f => { if (/[.]m4a$/.test(f) && used.has(f.replace(/[.]m4a$/, '.wav.wav'))) used.add(f); });
-  const retired = onDisk.filter(f => !used.has(f) && RETIRED.test(f));
-  const orphans = onDisk.filter(f => !used.has(f) && !RETIRED.test(f));
+  { const ub2 = new Set([...used].map(baseOf)); onDisk.forEach(f => { if (/[.]m4a$/.test(f) && ub2.has(baseOf(f).replace(/[.]m4a$/, '.wav.wav'))) used.add(f); }); }   // 枠 586：wav.wav と m4a は置き場が違うので名で突き合わせる
+  const retired = onDisk.filter(f => !used.has(f) && RETIRED.test(baseOf(f)));
+  const orphans = onDisk.filter(f => !used.has(f) && !RETIRED.test(baseOf(f)));
   if (retired.length) note('引退した声（残してある）: ' + retired.length + '個');
   if (orphans.length === 0) ok('孤児ファイルなし（' + onDisk.length + '個すべて参照されている' + (retired.length ? '・引退した声 ' + retired.length + '個を除く' : '') + '）');
   else ng('どの名前からも参照されない音声 ' + orphans.length + '件: ' + orphans.join(', '));

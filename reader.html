@@ -62,7 +62,7 @@
      判定した直後の声だけをこのページ（window.ssReaderVoice）に頼む。読み直すと押した操作の効き目が消えるため。 */
 (function(){
   var msg = document.getElementById('msg');
-  var VOICES = { attack: 'attack.wav.wav', defend: 'defend.wav.wav' };
+  var VOICES = { attack: 'voice/wav/attack.wav.wav', defend: 'voice/wav/defend.wav.wav' };   // 枠 586：声は voice/wav/ へ移した
   /* 攻めの三場面の声（v1480・voice-scenes.txt）。ファイルが置かれていれば、判定の声の代わりに本体が鳴らしてもらう。
      置かれていない名前は聞こえず、本体が今までの attack の声を鳴らす（ssReaderHas が false を返す）。 */
   var SCENE = ['scene-nashi', 'scene-yakuhai'];
@@ -98,7 +98,7 @@
     }catch(e){}
     /* 場面の声は鳴らさずに、置いてあるかだけを確かめる。在る物だけ sceneOk を立てる。 */
     SCENE.forEach(function(k){
-      try{ fetch(k + '.wav.wav', { method: 'HEAD' }).then(function(r){ sceneOk[k] = !!r.ok; }, function(){ sceneOk[k] = false; }); }catch(e){}
+      try{ fetch('voice/wav/' + k + '.wav.wav', { method: 'HEAD' }).then(function(r){ sceneOk[k] = !!r.ok; }, function(){ sceneOk[k] = false; }); }catch(e){}
     });
     try{
       if(window.speechSynthesis){ var u = new SpeechSynthesisUtterance(' '); u.volume = 0; window.speechSynthesis.speak(u); }
@@ -128,7 +128,7 @@
   window.ssReaderVoice = function(name, text, rate){
     if(!appShown()) return false;
     hush();
-    var file = VOICES[name] || (sceneOk[name] === true ? name + '.wav.wav' : '');
+    var file = VOICES[name] || (sceneOk[name] === true ? 'voice/wav/' + name + '.wav.wav' : '');
     if(player && file){
       try{
         player.src = file;

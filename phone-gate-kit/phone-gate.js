@@ -67,7 +67,17 @@ const T = { '.html': 'text/html;charset=utf-8', '.js': 'text/javascript', '.m4a'
 // 本体と部品（声の m4a・絵）の取り方：SITE が http(s) なら公開の所から取って data/site-cache に溜める。手元のフォルダなら、そこから読む
 const REMOTE = /^https?:\/\//.test(SITE);
 let siteVer = null;
+/* 枠 586：声は voice/… のフォルダへ分けた。キットが置き場の中にあれば tools/voice-path.js の voicePath を使い、外で使う時だけ同じ決めの控えで組む。
+   取る時は、頼まれた道 → 無ければもう一方（声の道なら直下の名・直下の名なら voicePath の道）の順に探す（新しい公開でも古い公開でも見つかる） */
+const voicePath = (() => { try { return require(path.join(HERE, '..', 'tools', 'voice-path.js')).voicePath; } catch (e) { return n => /^advy-/.test(n) ? 'voice/advy/' + n.charAt(5) + '/' + n : (/^advx-.*[.]m4a$/.test(n) ? 'voice/advx/' + n.split('-')[1] + '/' + n : (/[.]m4a$/.test(n) ? 'voice/' + n.replace(/[.]m4a$/, '').split('-')[0] + '/' + n : (/[.]wav[.]wav$/.test(n) ? 'voice/wav/' + n : n))); } })();
+const isVoice = u => /[.](m4a|wav)$/.test(u);
 async function getFile(u) {
+  const b = await getFile1(u);
+  if (b || !isVoice(u)) return b;
+  const base = u.split('/').pop(), alt = u.indexOf('/') >= 0 ? base : String(voicePath(base)).split(path.sep).join('/');
+  return alt && alt !== u ? getFile1(alt) : null;
+}
+async function getFile1(u) {
   if (!REMOTE) {
     const f = path.resolve(SITE, u);
     if (!f.startsWith(path.resolve(SITE) + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return null;

@@ -16,7 +16,8 @@ const KEYS = new Set(); for (const t in tbl) for (const k in tbl[t]) KEYS.add(k)
 const OMOS = []; for (const k in X.ADV_OMO) for (const s in X.ADV_OMO[k]) OMOS.push(s);
 const texts = {}; X.__g.__recDV = (n, t) => { if (!(n in texts)) texts[n] = t; };
 const prim = new Map();   // 本命の名 → {fb, tone}
-const have = n => fs.existsSync(n + '.m4a') || fs.existsSync(n + '.wav.wav');   // 色の声（color-…）は .wav.wav で置いてある
+const VE = require('./voice-path.js').voiceExists;   // 枠 586：声は voice/… へ分けた（古い直下も見る）
+const have = n => VE('.', n + '.m4a') || VE('.', n + '.wav.wav');   // 色の声（color-…）は .wav.wav で置いてある
 let runs = 0, errs = 0; const t0 = Date.now();
 for (const tone of tones) for (const tm of ['', 'dere', 'tsun']) for (let fl = 0; fl < 4; fl++) for (const at of [true, false]) {
   X.setTone(tone, dial, tm); X.setFlags(fl === 1, fl === 2, fl === 3); const m = tm === 'dere' ? 'd' : tm === 'tsun' ? 't' : 'n';
