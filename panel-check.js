@@ -2115,7 +2115,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     ['手伝いは枠の番号で結ぶ', "String(y.frame || '') === cf", '手伝いを枠の番号で結んでいない'],
     ['赤三つを箱に',          "{ key: 'red', cls: 'bad', gauge: false, from: function (d) { var hop = hopList(d).length > 0; return (Array.isArray(pv(d).red) ? pv(d).red : []).filter(function (x) { return x && x.t && !(hop && x.k === 'humanop'); }).map(function (x) { return String(x.t); }); } }", 'panelView.red を赤で出していない'],   /* 枠 565：白枠に humanOp が出ている間は red の k:'humanop' を外す */
     ['赤三つを読む',          "var pv = function (d) { return (d && d.panelView && typeof d.panelView === 'object') ? d.panelView : {}; };", 'panelView を読んでいない'],
-    ['見張りの止まりを赤で',   "var at = (typeof d.at === 'number') ? d.at : 0; return (at > 0 && c.now - at > 360)", 'state.json が6分古い時の赤が無い'],
+    ['見張りの止まりを赤で',   "var at = (typeof d.at === 'number') ? d.at : 0; var al = (typeof d.aliveSec === 'number' && d.aliveSec > 0 && d.aliveSec <= 1800) ? d.aliveSec : 0; return (at > 0 && c.now - at - al > 360)", 'state.json が6分古い時の赤が無い（枠 569：aliveSec を引いて数える）'],
     ['手伝いの行の字下げ',     '.progbox .m.help{padding-left:1.2em', '手伝いの行が字下げされていない'],
     /* v298（枠 541 三・545）：ヨシ待ち0件の釦を出さない・表の仕事の箱の赤い行をとなりの小さい行と同じ字に */
     ['ヨシ待ち0件は釦を出さない', "dbx.classList.toggle('hide', lastYoshiOpen.length === 0 && h.textContent === '👈 ヨシ待ち 0件')", 'ヨシ待ちが0件でも釦が出ている'],
