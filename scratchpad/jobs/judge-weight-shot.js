@@ -40,8 +40,9 @@ window.addEventListener('load', function(){ setTimeout(function(){
         res.mode = window._judgeMode ? window._judgeMode.mode : '';
         res.kanji = q('.verdict-kanji'); res.note = q('.judge-note');
         res.mid = mid ? (mid.querySelector('img') ? ('絵:' + mid.querySelector('img').alt) : mid.textContent.trim()) : '';
-        res.lines = card ? [].slice.call(card.querySelectorAll('.tone-angle')).map(function(e){ return (e.textContent || '').replace(/\\s+/g, ' ').trim(); }).filter(Boolean) : [];
+        res.lines = card ? [].slice.call(card.querySelectorAll('.tone-angle')).filter(function(e){ return getComputedStyle(e).display !== 'none'; }).map(function(e){ return (e.textContent || '').replace(/\\s+/g, ' ').trim(); }).filter(Boolean) : [];
       } catch (e) { res.err = String(e && e.message || e); }
+      if (h[2] === 's') return;   /* 絵を撮る回は印を置かない（印が画面を覆って判定カードが写らなかった） */
       var d = document.createElement('div'); d.textContent = 'KHSH_BEGIN' + btoa(unescape(encodeURIComponent(JSON.stringify(res)))) + 'KHSH_END'; document.body.appendChild(d);
     }, 600);
   } catch (e) { res.err = String(e && e.message || e); var d2 = document.createElement('div'); d2.textContent = 'KHSH_BEGIN' + btoa(unescape(encodeURIComponent(JSON.stringify(res)))) + 'KHSH_END'; document.body.appendChild(d2); }
@@ -73,7 +74,7 @@ for (const [name, w] of CASES) {
     let m = { err: '結果を取り出せない' };
     if (hit) { try { m = JSON.parse(Buffer.from(hit[1], 'base64').toString('utf8')); } catch (e) { m = { err: '結果を読めない' }; } }
     const png = path.join(OUTD, name + '-' + i + '.png');
-    cp.spawnSync(browser, base('844,390').concat(['--user-data-dir=' + path.join(tmp, 'p2-' + n), '--virtual-time-budget=15000', '--screenshot=' + png, url]), { encoding: 'utf8', timeout: 60000 });
+    cp.spawnSync(browser, base('844,390').concat(['--user-data-dir=' + path.join(tmp, 'p2-' + n), '--virtual-time-budget=15000', '--screenshot=' + png, url + '|s']), { encoding: 'utf8', timeout: 60000 });
     n++;
     console.log('| ' + name + ' | ' + i + ' | ' + (m.err ? '落ち：' + m.err : m.mode) + ' | ' + (m.kanji || '') + ' | ' + (m.mid || '') + ' | ' + (m.note || '') + ' | ' + ((m.lines || []).join(' ／ ').slice(0, 80)) + ' | ' + (fs.existsSync(png) ? 'reports/w577-shots/' + name + '-' + i + '.png' : '無し') + ' |');
   }
