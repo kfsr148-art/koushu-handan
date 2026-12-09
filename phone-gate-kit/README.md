@@ -14,8 +14,24 @@ iPhone のショートカットが雀魂の画面を撮る → 自分の秘密�
 | `lib/m4a.js` | AAC の枠を m4a に包む（外の道具を使わない）。 |
 | `lib/dora-reader.js` | 本体のドラ読みが読めない時だけ、見本を足して読み直す一片。 |
 | `lib/pieces.js` | 判定の窓に置く小さな一片（無音の WAV）。 |
-| `tiles/templates-mirror.json` / `tiles/dora-templates.json` | 牌とドラ表示牌の見本。 |
+| `sets/<組名>/` | ゲームごとの組（切り抜く割合と見本）。`sets/jantama/` が雀魂の組で既定。下の「組」を参照。 |
+| `tiles/templates-mirror.json` / `tiles/dora-templates.json` | 前の置き場の見本（`sets/jantama/` と同じ中身。受け口はもう読まない）。 |
 | `data/`（初回に出来る） | 自分の合言葉 `key.txt`・gist の控え `gist.json`・記録 `gate.log`・本体と声の写し `site-cache/`・判定の窓の設定。**人に渡さない。** |
+
+## 組（雀魂以外のゲームを読む）
+`config.json` の `"set": "<組名>"`（既定 `jantama`）で選ぶ。受け口は `data/sets/<組名>/kumi.json` を先に、無ければ `sets/<組名>/kumi.json` を読む。自分で作った組は `data/sets/` の下に置く（一式を新しくしても上書きされない）。組の名は英数字と `-` `_` だけ。
+```
+sets/<組名>/kumi.json
+{ "name": "表示名",
+  "hand": { "x1": 0.18, "y1": 0.848, "x2": 0.80, "y2": 1.0, "n": 13 },
+  "dora": { "x1": 0.078, "y1": 0.062, "x2": 0.108, "y2": 0.147 },
+  "tiles": "templates.json", "dora_tiles": "dora-templates.json" }
+```
+- 割合は、画面の真ん中から縦横比 `frame.aspect`（既定 2.167＝19.5:9）で取った範囲の幅・高さに対する 0〜1。縦画面は横に回してから測る。
+- `hand`＝手牌の帯を切り抜く範囲（13枚と少しの余白。自摸の14枚目が離れて入っていてもよい）。`n` は 13 だけ。`dora`＝ドラ表示牌の一枚目のまわり。
+- `templates.json`＝牌の見本（鍵 m1〜m9・p1〜p9・s1〜s9・m5r・p5r・s5r・E S W N P F C → 本体の `ssTileFeature` の特徴＝24x32 の RGB を並べた 2304 個の数）。`dora-templates.json`＝ドラの見本（同じ形・無くてもよい）。
+- 書かなくてよい欄：`frame`（`aspect`・`width`）と `check`（手牌が見えるかの関門。`white`＝白い割合を見る範囲と `lum`・`min`、`last`＝13枚目の淡さ）。`check` が無ければ `hand` の範囲の白い割合 0.3 以上で通す。雀魂の値は `sets/jantama/kumi.json`。
+- 本体の読みは「白い面の牌が13枚、横一列」を前提にしている（面が白くない牌・13枚でない手は読めない）。
 
 ## 頼っている物
 - Node.js 22 以上、Edge か Chrome、cloudflared（無料の使い捨ての抜け道・アカウント不要）。

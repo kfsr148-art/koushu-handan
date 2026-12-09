@@ -102,22 +102,42 @@ const page = http.createServer(async (q, res) => {
   res.writeHead(200, { 'Content-Type': T[path.extname(u)], 'Content-Length': b.length, 'Cache-Control': 'no-store' });
   res.end(q.method === 'HEAD' ? undefined : b);
 });
-// 画面一枚から、手牌13枚とドラ表示牌を切り抜く（横幅を 1760 に揃える）
+// ---- 組（どのゲームの画面を読むか）：config の set（既定 jantama）。data/sets/<組名>（使う人が作った物）を先に、無ければ sets/<組名> を読む ----
+const SET_NAME = String(env.PHONE_GATE_SET || CFG.set || 'jantama').trim();
+function loadSet(name) {
+  if (!/^[A-Za-z0-9_-]+$/.test(name)) throw new Error('組の名は英数字と - _ だけにしてください：' + name);
+  const dir = [path.join(DATA, 'sets', name), path.join(HERE, 'sets', name)].find(d => fs.existsSync(path.join(d, 'kumi.json')));
+  if (!dir) throw new Error('組 ' + name + ' が無い（data/sets/' + name + '/kumi.json か sets/' + name + '/kumi.json を置いてください）');
+  const k = JSON.parse(fs.readFileSync(path.join(dir, 'kumi.json'), 'utf8'));
+  const rect = (r, what) => { if (!r || !['x1', 'y1', 'x2', 'y2'].every(q => typeof r[q] === 'number' && r[q] >= 0 && r[q] <= 1) || r.x2 <= r.x1 || r.y2 <= r.y1) throw new Error('組 ' + name + ' の ' + what + ' の割合が読めない（0〜1 で x1<x2・y1<y2）'); return r; };
+  rect(k.hand, 'hand'); rect(k.dora, 'dora');
+  if ((k.hand.n || 13) !== 13) throw new Error('組 ' + name + ' の hand.n は 13 だけ（本体の読みが13枚に決まっている）');
+  const file = (f, what) => { const p = path.resolve(dir, String(f || '')); if (!f || !p.startsWith(path.resolve(dir) + path.sep)) throw new Error('組 ' + name + ' の ' + what + ' は組のフォルダの中のファイル名にしてください'); return p; };
+  const fr = k.frame || {}, ck = k.check || {};
+  const K = { hand: k.hand, dora: k.dora, aspect: fr.aspect > 0 ? fr.aspect : 2.167, width: fr.width > 0 ? fr.width : 1760,
+    white: ck.white ? Object.assign({ w: 104, h: 16, lum: 165, min: 0.6 }, rect(ck.white, 'check.white')) : { x1: k.hand.x1, y1: k.hand.y1, x2: k.hand.x2, y2: k.hand.y2, w: 104, h: 16, lum: 165, min: 0.3 },
+    last: ck.last ? Object.assign({ w: 8, h: 12, lum: 175, chroma: 40, min: 0.45 }, rect(ck.last, 'check.last')) : null };
+  return { name, title: k.name || name, dir, K, tiles: file(k.tiles, 'tiles'), dora: k.dora_tiles ? file(k.dora_tiles, 'dora_tiles') : null };
+}
+let SET = null;
+try { SET = loadSet(SET_NAME); } catch (e) { log('組が読めないので起きない：' + e.message); process.exit(1); }
+// 画面一枚から、手牌13枚とドラ表示牌を切り抜く（横幅を組の frame.width に揃える。雀魂は 1760）。切る割合は組の kumi.json（K）
 const CROP = `window.__aacPhone = async function(ab, dither){ var ctx = new OfflineAudioContext(1,1,48000), buf = await ctx.decodeAudioData(ab.slice(0)), x = buf.getChannelData(0).slice(), out = [], fail = null, src = 0; for (var i = 0; i < x.length; i++) { src = Math.max(src, Math.abs(x[i])); x[i] += (Math.random() - 0.5) * dither; }
   var enc = new AudioEncoder({ output: function(c){ var u = new Uint8Array(c.byteLength); c.copyTo(u); var s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); out.push(btoa(s)) }, error: function(e){ fail = e } }); enc.configure({ codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 1, bitrate: 96000, aac: { format: 'adts' } });
   for (var p = 0; p < x.length; p += 1024) { var part = new Float32Array(1024); part.set(x.subarray(p, Math.min(p + 1024, x.length))); var d = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: 1024, numberOfChannels: 1, timestamp: Math.round(p / 48000 * 1e6), data: part }); enc.encode(d); d.close() } await enc.flush(); enc.close(); if (fail) throw fail; return { frames: out, src: src } };
 window.__peak = async function(b64){ var s = atob(b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); var b = await new OfflineAudioContext(1,1,48000).decodeAudioData(u.buffer), x = b.getChannelData(0), m = 0; for (var j = 0; j < x.length; j++) m = Math.max(m, Math.abs(x[j])); return m };
 window.__errWav = function(){ var R = 24000, one = R * 0.35, n = Math.round(R * 1.6), b = window.__silenceWav(n / R), v = new DataView(b); for (var k = 0; k < 3; k++) for (var i = 0; i < one * 0.7; i++) v.setInt16(44 + 2 * Math.round(k * one + i + R * 0.2), Math.round(9000 * Math.sin(2 * Math.PI * 220 * i / R) * Math.min(1, i / 240)), true); return b; };
-window.__crop = async function(url, turn){
+window.__crop = async function(url, turn, K){
   const im = new Image(); await new Promise((r, j) => { im.onload = r; im.onerror = () => j(new Error('画像を開けない')); im.src = url; });
   let w = im.naturalWidth, h = im.naturalHeight, src = im;
   if (h > w) { const c = document.createElement('canvas'); c.width = h; c.height = w; const g = c.getContext('2d'); if (turn > 0) { g.translate(h, 0); g.rotate(Math.PI / 2); } else { g.translate(0, w); g.rotate(-Math.PI / 2); } g.drawImage(im, 0, 0); src = c; const t = w; w = h; h = t; }
-  const cw = Math.min(w, h * 2.167), ch = cw / 2.167, ox = (w - cw) / 2, oy = (h - ch) / 2, W = 1760, H = W / 2.167;
+  const cw = Math.min(w, h * K.aspect), ch = cw / K.aspect, ox = (w - cw) / 2, oy = (h - ch) / 2, W = K.width, H = W / K.aspect;
   const part = (x0, y0, x1, y1) => { const c = document.createElement('canvas'); c.width = Math.round(W * (x1 - x0)); c.height = Math.round(H * (y1 - y0)); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, ox + cw * x0, oy + ch * y0, cw * (x1 - x0), ch * (y1 - y0), 0, 0, c.width, c.height); return c; };
   const rate = (c, sw, sh, ok) => { const s = document.createElement('canvas'); s.width = sw; s.height = sh; const g = s.getContext('2d'); g.drawImage(c, 0, 0, sw, sh); const d = g.getImageData(0, 0, sw, sh).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (ok(d[i], d[i+1], d[i+2])) n++; return n / (sw * sh); };
-  const white = rate(part(0.184, 0.855, 0.713, 0.995), 104, 16, (r, g, b) => (r + g + b) / 3 > 165);
-  const pale = rate(part(0.676, 0.870, 0.708, 0.985), 8, 12, (r, g, b) => (r + g + b) / 3 > 175 && Math.max(r, g, b) - Math.min(r, g, b) < 40);
-  return JSON.stringify({ size: im.naturalWidth + 'x' + im.naturalHeight, white: Math.round(white * 100) / 100, pale: Math.round(pale * 100) / 100, hand: white >= 0.6 && pale >= 0.45, strip: part(0.180, 0.848, 0.800, 1.000).toDataURL('image/png'), dora: part(0.078, 0.062, 0.108, 0.147).toDataURL('image/png') });
+  const A = K.white, B = K.last, R = z => part(z.x1, z.y1, z.x2, z.y2);
+  const white = rate(R(A), A.w, A.h, (r, g, b) => (r + g + b) / 3 > A.lum);
+  const pale = B ? rate(R(B), B.w, B.h, (r, g, b) => (r + g + b) / 3 > B.lum && Math.max(r, g, b) - Math.min(r, g, b) < B.chroma) : null;
+  return JSON.stringify({ size: im.naturalWidth + 'x' + im.naturalHeight, white: Math.round(white * 100) / 100, pale: pale === null ? null : Math.round(pale * 100) / 100, hand: white >= A.min && (!B || pale >= B.min), strip: R(K.hand).toDataURL('image/png'), dora: R(K.dora).toDataURL('image/png') });
 };`;
 // ---- 判定の窓（Edge か Chrome をヘッドレスで） ----
 function findBrowser() {
@@ -139,7 +159,7 @@ async function closeBrowser() {
   } catch (e) { }
 }
 async function openJudge() {
-  const tpl = fs.readFileSync(path.join(HERE, 'tiles', 'templates-mirror.json'), 'utf8');
+  const tpl = fs.readFileSync(SET.tiles, 'utf8');
   const prof = path.join(DATA, 'judge-profile'), portFile = path.join(prof, 'DevToolsActivePort');
   fs.rmSync(portFile, { force: true });
   const br = findBrowser();
@@ -158,9 +178,9 @@ async function openJudge() {
   await send('Page.navigate', { url: 'http://127.0.0.1:' + P_PAGE + '/koushu-handan.html' });
   let ready = false; for (let k = 0; k < 120 && !ready; k++) { await wait(500); ready = await ev("document.readyState==='complete' && typeof window.ssTakeHandoff==='function'"); }
   if (!ready) throw new Error('本体が開けない（網につながっているか、config.json の site を見てください）');
-  try { const dt = fs.readFileSync(path.join(HERE, 'tiles', 'dora-templates.json'), 'utf8'); await ev(require('./lib/dora-reader.js') + ';window.__wrapDora(' + dt + ')'); } catch (e) { log('ドラの見本は使わない：' + e.message); }
+  try { if (!SET.dora) throw new Error('組に dora_tiles が無い'); const dt = fs.readFileSync(SET.dora, 'utf8'); await ev(require('./lib/dora-reader.js') + ';window.__wrapDora(' + dt + ')'); } catch (e) { log('ドラの見本は使わない：' + e.message); }
   errSound = await encode('window.__errWav()');
-  log('判定の窓の用意ができた');
+  log('判定の窓の用意ができた（組：' + SET.title + '・' + SET.name + '）');
 }
 // 声が作れない時に返す音（低い三回のブッ）。ショートカットの「サウンドを再生」は字を鳴らせないので、音で分かる形にする
 let errSound = null;
@@ -203,8 +223,8 @@ async function setVoice(choice) {
 async function advise(buf, type, wantVoice, choice) {
   const t0 = Date.now();
   const url = 'data:' + type + ';base64,' + buf.toString('base64');
-  let c = JSON.parse(await ev('window.__crop(' + JSON.stringify(url) + ',1)'));
-  if (!c.hand) { const d = JSON.parse(await ev('window.__crop(' + JSON.stringify(url) + ',-1)')); if (d.hand) c = d; }
+  let c = JSON.parse(await ev('window.__crop(' + JSON.stringify(url) + ',1,' + JSON.stringify(SET.K) + ')'));
+  if (!c.hand) { const d = JSON.parse(await ev('window.__crop(' + JSON.stringify(url) + ',-1,' + JSON.stringify(SET.K) + ')')); if (d.hand) c = d; }
   if (!c.hand) { log('手牌の列が見えない（' + c.size + '・白 ' + c.white + '・13枚目 ' + c.pale + '）'); return { ok: false, text: '手牌が見つかりません。局の始まりの画面でもう一度叩いてください。' }; }
   await setVoice(wantVoice ? choice : null);
   await ev('window.__ADVBLOB=null; window.__ADVFAIL=null; window.__ADVLACK=[]; window.__ADV=null; window._lastA=null; window._ssLastDora=null; var p=document.getElementById("ssDoraPick"); if(p) p.style.display="none"; window.ssTakeHandoff(' + JSON.stringify(c.strip) + ',' + JSON.stringify(c.dora) + '); 1');
