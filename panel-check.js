@@ -912,7 +912,7 @@ function staticParts() {
       const g3 = fg(U3);
       if (g3.run.join('|') === '下請け：台帳の整理（01:12〜）' && g3.wait.join('|') === '雲：札と状態の配信（01:19〜・待ち）' && g3.done.join('|') === '下請け：パネル直し（01:01〜01:20・終）|雲：自動検査と配信（01:12〜01:20・落ちた・落ちた段：速い版）') { ok('裏方の一本ずつ：動作中＝進行中・待ち＝予定・終／落ちた＝完了（落ちた段の名も）'); } else { ng('裏方の分け方が違う：' + JSON.stringify(g3)); }
       /* paintStateLine を偽の器で回す（state.json の panelView を通した値で） */
-      const SRCN = ['core', 'paintStateLine', 'gaugeHtml', 'endShort', 'uraCount', 'boxSpec', 'headEta', 'etaRow', 'uraGroups', 'waitEtaRow', 'pad2s', 'mkEndSec', 'modelText', 'crewRows', 'omoteRows', 'omoteRowsOf'], src = SRCN.map(n => cutFn(H, n));   /* 枠 566：表の仕事の箱の行は一覧（omoteRows）から */   /* v210：包み（一行）も切り出す・panel-core.js は window.PanelCore で渡す */
+      const SRCN = ['core', 'paintStateLine', 'gaugeHtml', 'endShort', 'uraCount', 'boxSpec', 'headEta', 'etaRow', 'uraGroups', 'waitEtaRow', 'pad2s', 'mkEndSec', 'modelText', 'crewRows', 'hopList', 'omoteRows', 'omoteRowsOf'], src = SRCN.map(n => cutFn(H, n));   /* 枠 565：赤い行の一覧は hopList で humanop を外す */   /* 枠 566：表の仕事の箱の行は一覧（omoteRows）から */   /* v210：包み（一行）も切り出す・panel-core.js は window.PanelCore で渡す */
       if (src.some(x => !x)) { ng('切り出せない関数がある（' + SRCN.filter((n, i) => !src[i]).join('・') + '）'); }
       else {
         const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel', 'lastStateObj', 'lastStatePulledAt'];   /* 枠 566：lastFrameUse・lastSplit・lastCrew は state の控え（lastStateObj）に一つにした */
@@ -2113,7 +2113,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     /* v297（枠 534）：今の枠の手伝いを表の仕事の箱に日本語名で・528 の赤三つ・state.json が6分古い時の見張りの止まり */
     ['手伝いは元の枠の箱に',   "o.push('└ 手伝い：' + String(y.jname || y.desc || '名なし') + mn)", '今の枠の手伝いを表の仕事の箱に出していない'],   /* 枠 566：行は一覧（omoteRows）の help */
     ['手伝いは枠の番号で結ぶ', "String(y.frame || '') === cf", '手伝いを枠の番号で結んでいない'],
-    ['赤三つを箱に',          "{ key: 'red', cls: 'bad', gauge: false, from: function (d) { return (Array.isArray(pv(d).red) ? pv(d).red : []).filter(function (x) { return x && x.t; }).map(function (x) { return String(x.t); }); } }", 'panelView.red を赤で出していない'],
+    ['赤三つを箱に',          "{ key: 'red', cls: 'bad', gauge: false, from: function (d) { var hop = hopList(d).length > 0; return (Array.isArray(pv(d).red) ? pv(d).red : []).filter(function (x) { return x && x.t && !(hop && x.k === 'humanop'); }).map(function (x) { return String(x.t); }); } }", 'panelView.red を赤で出していない'],   /* 枠 565：白枠に humanOp が出ている間は red の k:'humanop' を外す */
     ['赤三つを読む',          "var pv = function (d) { return (d && d.panelView && typeof d.panelView === 'object') ? d.panelView : {}; };", 'panelView を読んでいない'],
     ['見張りの止まりを赤で',   "var at = (typeof d.at === 'number') ? d.at : 0; return (at > 0 && c.now - at > 360)", 'state.json が6分古い時の赤が無い'],
     ['手伝いの行の字下げ',     '.progbox .m.help{padding-left:1.2em', '手伝いの行が字下げされていない'],
@@ -2598,7 +2598,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
   }
   /* 枠 566：表の仕事の箱の行は一つの一覧（omoteRows）から描く。並び・class・出る段（ゲージの下／後ろ）を一覧で見張り、試しに一覧へ一行足すと、描く関数（paintStateLine・applySteps・pullState・omoteRowsOf）に触らずに箱へ出ること */
   {
-    const LF3 = String.fromCharCode(10), oR = cutFn(html, 'omoteRows'), oF = cutFn(html, 'omoteRowsOf'), cR = cutFn(html, 'crewRows'), pS = cutFn(html, 'paintStateLine'), pU = cutFn(html, 'pullState'), aS = cutFn(html, 'applySteps');
+    const LF3 = String.fromCharCode(10), oR = cutFn(html, 'omoteRows'), oF = cutFn(html, 'omoteRowsOf'), cR = cutFn(html, 'crewRows') + LF3 + cutFn(html, 'hopList'), pS = cutFn(html, 'paintStateLine'), pU = cutFn(html, 'pullState'), aS = cutFn(html, 'applySteps');
     const mk = (rowsSrc) => new Function('PC', 'var window = { PanelCore: PC }, lastStateObj = {}, lastStatePulledAt = null;' + LF3 + "function core() { return window.PanelCore; }" + LF3 + "function jobTitleText() { return '枠 566：試し'; }" + LF3 + cR + LF3 + rowsSrc + LF3 + oF + LF3 + 'return { rows: omoteRows, of: function (d, g, c) { lastStateObj = d; return omoteRowsOf(g, c); } };')(PCORE);
     const NOWS = 1796781427, D = { at: NOWS - 900, steps: { split: '2本：a／b', shirei: 'fable｜割る：2本', hataraki: [{ n: 'hataraki-1', m: 'opus', w: '読み', s: '10:40', min: 3, st: '走' }] }, ura: { sub: { items: [{ desc: 'x', start: '10:39', startAt: NOWS - 600, frame: 566, jname: '枠 566：手伝い' }] } }, panelView: { frameUse: { line: 'この枠で使った分 2%' }, red: [{ t: '赤い行' }, null] } };
     const C = { now: NOWS, pulledAt: new Date(NOWS * 1000), wait: { t: '見込み 記入待ち（着手から90秒以内）', c: '' } };
@@ -2618,6 +2618,39 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       && !/lastFrameUse|lastSplit|lastCrew|lastRed|lastStateAt/.test(html) && pU.indexOf('panelView.red') < 0 && pU.indexOf('frameUse') < 0 && aS.indexOf('lastStateObj = d || {}; lastStatePulledAt = new Date();') >= 0;
     if (rowsOk && trialOk && wired) { ok('表の仕事の箱の行は一覧（omoteRows）から：並び 使った分・割り・司令塔と働き手（ゲージの下）／記入待ち・手伝い・赤・見張りの止まり（ゲージの後ろ）・class も前と同じ・試しに一行足すと描く関数に触らずにゲージの下の末尾へ出る'); }
     else { ng('表の仕事の箱の行の一覧が違う（並び ' + rowsOk + '・一行足す試し ' + trialOk + '・配り ' + wired + '）'); }
+  }
+  /* 枠 565：本人が黒い窓に打つ一行（panelView.humanOp）は、ヨシの釦の段（#halfRow）のすぐ上に yb-rec と同じ白の太枠で一件ずつ出す。0件なら箱を作らない（前と一字も違わない）。出ている間は赤い行（red の k:'humanop'）を外す。押すと一行を写す */
+  {
+    const LF4 = String.fromCharCode(10), hL = cutFn(html, 'hopList'), hH = cutFn(html, 'hopHtml'), hP = cutFn(html, 'paintHumanOp'), oR4 = cutFn(html, 'omoteRows'), oF4 = cutFn(html, 'omoteRowsOf'), cR4 = cutFn(html, 'crewRows');
+    const styleLine = (html.match(/  var HOP_BTN_STYLE = '[^'\n]*';/) || [''])[0];
+    let res = null;
+    try {
+      res = new Function('PC', 'var window = { PanelCore: PC }, lastStateObj = {}, lastStatePulledAt = null, lastHumanOp = [], hopCopied = -1, kids = [];' + LF4
+        + "function core() { return window.PanelCore; } function jobTitleText() { return ''; } function fallback() { } var navigator = {};" + LF4
+        + "function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }" + LF4
+        + "var row = { id: 'halfRow' }, par = { insertBefore: function (b, r) { kids.splice(kids.indexOf(r), 0, b); b.parentNode = par; }, removeChild: function (b) { kids.splice(kids.indexOf(b), 1); b.parentNode = null; } }; row.parentNode = par; kids.push(row);" + LF4
+        + "function $(id) { return id === 'halfRow' ? row : null; } var document = { getElementById: function (id) { for (var i = 0; i < kids.length; i++) { if (kids[i].id === id) { return kids[i]; } } return null; }, createElement: function () { return { id: '', innerHTML: '', setAttribute: function (k, v) { this[k] = v; } }; } };" + LF4
+        + styleLine + LF4 + hL + LF4 + hH + LF4 + hP + LF4 + cR4 + LF4 + oR4 + LF4 + oF4 + LF4
+        + "return function (d) { lastHumanOp = hopList(d); paintHumanOp(); lastStateObj = d; var b = document.getElementById('hopBox'); return { order: kids.map(function (k) { return k.id; }).join(','), html: b ? b.innerHTML : '', red: omoteRowsOf(false, { now: 0 }).filter(function (x) { return x.c === 'bad'; }).map(function (x) { return x.t; }).join('|') }; };")(PCORE);
+    } catch (e) { note('白枠の一行を回せない：' + e.message); }
+    const RED = (n) => [].concat(n ? [{ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：a' }] : [], [{ k: 'x', t: '赤い行' }]);
+    const HO = [{ frame: '567', line: 'a<b' }, { frame: '568', line: '二つ目' }];
+    let good = false, det = '';
+    if (res) {
+      const r0 = res({ panelView: { red: RED(0), humanOp: [] } }), r1 = res({ panelView: { red: RED(1), humanOp: HO.slice(0, 1) } }), r2 = res({ panelView: { red: RED(1), humanOp: HO } }), rz = res({ panelView: { red: RED(1), humanOp: [] } });
+      const bt = (h) => (h.match(/<button[^>]*class="hop-rec"[^>]*>[^<]*(?:&lt;[^<]*)*<\/button>/g) || []);
+      det = JSON.stringify([r0, r1.order, r2.order, rz]);
+      good = r0.order === 'halfRow' && r0.html === '' && r0.red === '赤い行'
+        && r1.order === 'hopBox,halfRow' && bt(r1.html).length === 1 && r1.html.indexOf('🙋 オヌシが黒い窓に打つ一行：a&lt;b') >= 0 && r1.red === '赤い行'
+        && r2.order === 'hopBox,halfRow' && bt(r2.html).length === 2 && r2.html.indexOf('a&lt;b') < r2.html.indexOf('二つ目') && r2.red === '赤い行'
+        && rz.order === 'halfRow' && rz.html === '' && rz.red === '🙋 オヌシが黒い窓に打つ一行：a|赤い行';
+    }
+    const rec = /#ybPop \.yb-row button\.yb-rec\{border:4px solid #fff; box-shadow:0 0 0 2px rgba\(255,255,255,\.3\); font-weight:700;\}/.test(html) && /#ybPop \.yb-row button\{[^}]*font-size:14px;/.test(html);
+    const same = rec && styleLine.indexOf('border:4px solid #fff;box-shadow:0 0 0 2px rgba(255,255,255,.3);') >= 0 && styleLine.indexOf('font-size:14px;font-weight:700;') >= 0 && styleLine.indexOf('color:inherit;') >= 0 && styleLine.indexOf('min-height:44px;') >= 0;
+    const wired = cutFn(html, 'paintYoshiBtn').indexOf('try { paintHumanOp(); } catch (e) { }') >= 0 && html.indexOf('lastHumanOp = hopList(d);') >= 0 && hP.indexOf('navigator.clipboard.writeText(text)') >= 0 && hP.indexOf('fallback(text)') >= 0
+      && !/id="hopBox"/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''));
+    if (good && same && wired) { ok('本人が黒い窓に打つ一行（humanOp）：0件→箱を作らない・赤い行はそのまま／1件・2件→ヨシの釦の段の上に yb-rec と同じ白の太枠で上から一件ずつ・赤い行の🙋は外す・押せば写す（clipboard・fallback）'); }
+    else { ng('本人が黒い窓に打つ一行の白枠が違う（出方 ' + good + '・白枠の見た目 ' + same + '・配り ' + wired + '）：' + det); }
   }
   /* v210：panel-core.js の指定（?_v=）と中の VER も同じ数（違うと古い取り置きを掴むか、部品と本の版がずれる） */
   { const vSrc = pick(html, '<script src="panel-core.js?_v=', '"'); if (vSrc && vSrc === vScript && PCORE.VER === vScript) { ok('panel-core.js の指定（?_v=' + vSrc + '）と中の VER（' + PCORE.VER + '）も同じ版'); } else { ng('panel-core.js の版がずれた（?_v=' + vSrc + '・VER ' + PCORE.VER + '・PANEL_VER ' + vScript + '）'); } }
