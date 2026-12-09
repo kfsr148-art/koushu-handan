@@ -1,0 +1,19 @@
+{
+  "_読み方": "これを config.json という名で写して、自分の物に書き替える。書かない欄は既定のまま動く（config.json が無くても動く）。",
+  "githubToken": "",
+  "_githubToken": "番地を置く秘密の gist を書くための、自分の GitHub のトークン（権限は gist だけ）。空なら gh CLI（gh auth login 済み）を使う。環境変数 GITHUB_TOKEN でも渡せる。",
+  "gistId": "",
+  "_gistId": "空なら初回に新しい秘密の gist を作り、番号を data/gist.json に控える。別のパソコンへ移す時だけ、前の gist の番号を書く。",
+  "key": "",
+  "_key": "合言葉（16字以上）。空なら初回に20字を作って data/key.txt に置く。環境変数 PHONE_GATE_KEY でも渡せる。",
+  "site": "https://kfsr148-art.github.io/koushu-handan",
+  "_site": "攻守判断の本体と声を取る所。公開の頁のまま使う。手元にリポジトリを置いた時はそのフォルダの道でもよい。",
+  "ports": { "page": 18729, "api": 18731, "setup": 18732 },
+  "_ports": "page＝本体の写しを判定の窓へ配る口／api＝受け口（抜け道はここへつなぐ）／setup＝家の中だけの控えの頁。どれもこのパソコンの中か家の網だけ。",
+  "browser": "",
+  "_browser": "判定に使う Edge か Chrome の道。空なら自分で探す。",
+  "cloudflared": "",
+  "_cloudflared": "cloudflared の道。空なら、この一式の中の cloudflared(.exe)、無ければ PATH の物。",
+  "keepShots": false,
+  "_keepShots": "true なら届いた画面を data/shots に7日・300枚まで取っておく。既定は取っておかない。"
+}

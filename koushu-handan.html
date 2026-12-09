@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1576">
+<html lang="ja" data-ver="1577">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -434,14 +434,11 @@
     color: rgba(243,236,224,0.75); cursor: pointer; font-family: inherit;
   }
 
-  /* テンプレ登録を開いている間は、取込の画面（写真・読取牌の列・釦の段）を隠し、登録の板だけを画面いっぱいに出す（v1463） */
   /* ドラ表示牌を押す場面（v1472）：牌の箱は44px以上（外箱＝当たり判定・中身＝牌の絵。作法10） */
   .ss-dp-row { display: flex; gap: 8px; justify-content: center; }
   .ss-dp-btn { width: 46px; height: 46px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .ss-dp-btn .dora-face { pointer-events: none; }
   .ss-dp-btn:active .dora-face { transform: translateY(1px); }
-  #ssOverlay.ss-tpl-open > :not(#ssTplPanel) { display: none !important; }
-  #ssOverlay.ss-tpl-open > #ssTplPanel { position: fixed !important; inset: 0; width: auto !important; max-width: none !important; max-height: none !important; border: 0 !important; border-radius: 0 !important; }
 
   /* ---- inline picker (手牌のすぐ下に置く統合盤面) ---- */
   .picker-inline {
@@ -1456,7 +1453,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1576</div>
+  <div id="verTag">v1577</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -1747,7 +1744,6 @@
       <button class="btn btn-clear" id="clearBtn">リセット</button>
       <button type="button" class="btn btn-group" id="tauntBtn" onclick="window.toggleTaunt()">ノーマル</button>
       <button class="btn btn-shuffle" id="shuffleBtn">配牌</button>
-      <button type="button" class="btn btn-group" id="ssBtn" onclick="window.ssReceive()">読取</button>
     </div>
 
     <div class="value-col">
@@ -5042,8 +5038,7 @@ function advDecodeWav(ab) {
   }
   window.resetBoard = resetBoard;   // 判定後に生成される次局ボタンのonclickから呼ぶため外へ公開
 
-  // 判定後の下の二つの釦（v1471・席を丸ごと外した）。左の「配牌攻守判定」は盤面を流して「配牌」の釦と同じく配り直し、
-  // 右の「読取」は下の段の読取と同じく受付ページへ（window.ssReceive）。
+  // 判定後の下の二つの釦（v1471・席を丸ごと外した）。「配牌攻守判定」は盤面を流して「配牌」の釦と同じく配り直す（枠 581 で右の「読取」は外した）。
   function nextDeal(){
     resetBoard();   // 牌・ドラ・入力・判定を流す
     shuffleHand();  // 「配牌」の釦と同じ
@@ -8018,11 +8013,7 @@ function advDecodeWav(ab) {
     engine: { title: '◆ このツール、何がすごいの？', body: null },   // 既存の engineHelpOverlay をそのまま開く
     koushu: { title: '◆ 配牌攻守判定', body:
       '<b>これは何？</b><br>ハイパイ（配牌）13枚を入力すると、攻めるべきか守るべきかを一言で返す判定機。向聴数（シャンテンスウ）と受け入れ枚数を、可能な手の分け方をしらみつぶしに数えて答えを出す、このツールの中核。<br><br>' +
-      '雀魂で配牌をもらった直後、「この手、行っていいの？」と迷う数秒のために作った。難しい計算はぜんぶこちらで済ませて、答えだけ渡す道具。<br><br>' +
-      '<b>写真読取が、いちばんの見どころ。</b><br>配牌を一枚ずつ入力するのは、少し手間だ。だから写真読取をつけた。雀魂の配牌スクショを撮って渡せば、13枚をそのまま読み取って判定へ流す。手入力は要らない。<br><br>' +
-      'それに——<b>枠を手で合わせれば、雀魂のほかのアプリやゲームの牌姿でも読み取れる。</b>手牌の左端と右端を二点そっと押して、枠の位置を教えるだけ。13等分して切り出すところは、ゲームの種類を選ばない。雀魂のために作った機能だけれど、そこは思いのほか幅広く使える。<br><br>' +
-      'ただ、牌の中身を見分ける部分は、あらかじめお手本の牌を覚えさせてある。別のゲームや別のスキンで使いたいときは、その牌姿を自分でお手本として登録する。ここで大事なのは、登録しただけだと消えること。スマホはしばらく開かないと覚えた内容を忘れてしまうので、登録したら必ず「固定保存」でファイルに書き出しておく。次からはそのファイルを「読み込み」で戻せばいい。少し手間はかかるけれど、一度仕込んでファイルに保存しておけば、別の牌でも読めるようになる。切り出しはどこでも、見分けはひと仕込み——そんな二段構えになっている。<br><br>' +
-      '正直に言えば、枠合わせは二点タップがシビアで、別のゲームなら牌を何十種も撮り直すことになる。「誰でも気軽に」ではなく、やる気のある人がひと通り仕込めば、という道具だ。' },
+      '雀魂で配牌をもらった直後、「この手、行っていいの？」と迷う数秒のために作った。難しい計算はぜんぶこちらで済ませて、答えだけ渡す道具。' },
     watch: { title: '◆ 船長の見張り台', body:
       '<b>これは何？</b><br>攻守判定の見極めを、クイズ形式で練習できる部屋。船長猫の出す配牌に対して自分で「攻め」か「守り」かを答え、正誤をその場で確かめながら感覚を鍛える。<br><br>' +
       '負けなし、行動力の消費もなし。答え合わせ役は本物の判定エンジンなので、練習の答えそのものが信用できる。' },
@@ -11672,6 +11663,10 @@ function advDecodeWav(ab) {
     weightBtn.type = 'button';
     weightBtn.textContent = '審判の重み';
     weightBtn.onclick = function(){ judgeWeightOpen(); };
+    const phoneBtn = document.createElement('button');   // v1577（枠 581）：麻雀の助言（iPhone の丸い釦）の説明書
+    phoneBtn.type = 'button';
+    phoneBtn.textContent = '麻雀の助言（iPhone の丸い釦）';
+    phoneBtn.onclick = function(){ phoneAdviceOpen(); };
     const kotobaBtn = document.createElement('button');
     kotobaBtn.type = 'button';
     kotobaBtn.textContent = '言葉の一覧';
@@ -11699,12 +11694,12 @@ function advDecodeWav(ab) {
       }catch(e){}
     };
     buttonRow.appendChild(switchBtn); buttonRow.appendChild(edamameBtn); buttonRow.appendChild(shinshiBtn); buttonRow.appendChild(usagiBtn);
-    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
+    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
     // ── ボタンの整列：2列のグリッド。長いラベルの4つは横いっぱい、短い4つは2列に揃える ──
     // 列は minmax(0,1fr)。ただの 1fr だと、格子の項目が中身の min-content まで列を押し広げるので、
     // 狭い画面（568x320）で二列ぶんが器を超え、右端のボタンが枠の外へはみ出していた。
     buttonRow.style.cssText = 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%; max-width:340px; box-sizing:border-box;';
-    [switchBtn, edamameBtn, shinshiBtn, usagiBtn, ledgerBtn, weightBtn, misdiagBtn, kotobaBtn, jibakuBtn, close].forEach(function(b){
+    [switchBtn, edamameBtn, shinshiBtn, usagiBtn, ledgerBtn, weightBtn, phoneBtn, misdiagBtn, kotobaBtn, jibakuBtn, close].forEach(function(b){
       // 字は折り返させる。nowrap のままだと、いちばん長い札（▶ ずんだもんと現場猫）の min-content が
       // 列より広くなり、狭い画面で枠からはみ出す。折り返せば列の幅に収まり、字も削らずに済む。
       b.style.cssText = 'padding:7px 8px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; line-height:1.25; text-align:center; width:100%; box-sizing:border-box;';
@@ -11712,7 +11707,7 @@ function advDecodeWav(ab) {
     // 三群の見分け：枠色で分ける。スイッチ=金茶(既定 #8a7f5c)／記録=青灰／再生=赤茶
     [ledgerBtn, misdiagBtn].forEach(function(b){ b.style.borderColor = '#5c7f8a'; });
     jibakuBtn.style.borderColor = '#8a5c62';
-    weightBtn.style.gridColumn = 'span 2'; weightBtn.style.minHeight = '44px';   // 一つ足して奇数になった分は横いっぱいに（空きの升を作らない）
+    weightBtn.style.gridColumn = 'span 2'; weightBtn.style.minHeight = '44px';   phoneBtn.style.gridColumn = 'span 2'; phoneBtn.style.minHeight = '44px';   /* v1577：同じく横いっぱい */   // 一つ足して奇数になった分は横いっぱいに（空きの升を作らない）
     close.style.gridColumn = 'span 2';
     rightCol.appendChild(buttonRow);
     row.appendChild(artWrap); row.appendChild(rightCol);
@@ -11765,6 +11760,38 @@ function advDecodeWav(ab) {
     glossaryEl.style.display = 'flex';
   }
   window.glossaryOpen = glossaryOpen;
+  /* v1577（枠 581）：設定の「麻雀の助言（iPhone の丸い釦）」。中身は本体の末尾の <template id="phoneAdviceTpl"> を写して出すだけ（言葉の一覧と同じ作り）。 */
+  let phoneAdviceEl = null;
+  function phoneAdviceOpen(){
+    if(!phoneAdviceEl){
+      const ov = document.createElement('div');
+      ov.id = 'phoneAdviceOverlay';
+      ov.style.cssText = 'display:none; position:fixed; inset:0; z-index:100000; background:#0c0f12; color:#e8e2d0; flex-direction:column; align-items:center; padding:14px; box-sizing:border-box; overflow-y:auto;';
+      const sheet = document.createElement('div');
+      sheet.style.cssText = 'width:100%; max-width:620px; text-align:left; font-size:11px; line-height:1.55;';
+      const head = document.createElement('div');
+      head.style.cssText = 'display:flex; align-items:center; gap:10px; margin-bottom:8px;';
+      const ttl = document.createElement('span');
+      ttl.textContent = '◆ 麻雀の助言（iPhone の丸い釦）';
+      ttl.style.cssText = 'font-size:12px; font-weight:bold;';
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = '閉じる ✕';
+      close.style.cssText = 'margin-left:auto; padding:6px 12px; min-height:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
+      close.onclick = function(){ ov.style.display = 'none'; catRoomOpen(); };
+      head.appendChild(ttl); head.appendChild(close);
+      const body = document.createElement('div');
+      const tpl = document.getElementById('phoneAdviceTpl');
+      if(tpl){ body.appendChild(tpl.content.cloneNode(true)); }
+      sheet.appendChild(head); sheet.appendChild(body);
+      ov.appendChild(sheet);
+      document.body.appendChild(ov);
+      phoneAdviceEl = ov;
+    }
+    if(catRoomEl){ catRoomEl.style.display = 'none'; }
+    phoneAdviceEl.style.display = 'flex';
+  }
+  window.phoneAdviceOpen = phoneAdviceOpen;
   /* v1575（枠 577）：設定の「審判の重み」。11人＋大元を 0〜10 で（既定は全員5＝今の判定と同じ）。保存は localStorage の judgeWeights。
      0＝その審判を外す／全員0＝猫の気まぐれ／一人だけ1以上＝その審判の半々の線だけで決める（線を引けない審判は票の形のまま）。決め方は judgeDecide。 */
   let judgeWeightEl = null;
@@ -12308,7 +12335,6 @@ function advDecodeWav(ab) {
         </div>
         <div class="next-hand-row">
           <button type="button" class="nh-btn" onclick="window.nextDeal();">配牌攻守判定</button>
-          <button type="button" class="nh-btn" onclick="window.ssReceive();">読取</button>
         </div>
       </div>`;
     v.classList.remove('pass');   // 多牌の素通り設定を解除（次の配牌へボタンを押せるように）
@@ -12516,20 +12542,6 @@ function advDecodeWav(ab) {
 
 /* ==== スクショ読取 ①画像読み込みの土台 (v754) ==== */
 window.ssImg = null;
-window.ssFileChosen = function(ev){
-  var f = ev.target.files && ev.target.files[0];
-  if(!f) return;
-  var url = URL.createObjectURL(f);
-  var img = new Image();
-  img.onload = function(){
-    window.ssImg = img;
-    window.ssShow();
-    URL.revokeObjectURL(url);
-  };
-  img.onerror = function(){ URL.revokeObjectURL(url); };
-  img.src = url;
-  ev.target.value = '';
-};
 window.ssShow = function(){
   var ov = document.getElementById('ssOverlay');
   var cv = document.getElementById('ssCanvas');
@@ -12621,31 +12633,6 @@ window.ssShowMsg = function(t){
   var gob2 = document.getElementById('ssGoBtn');
   if(gob2) gob2.style.display = 'none';
 };
-window.ssZonePaste = function(e){
-  e.preventDefault();
-  e.stopPropagation();
-  var cd = e.clipboardData;
-  var blob = null, i;
-  if(cd && cd.files && cd.files.length){
-    for(i = 0; i < cd.files.length; i++){
-      if(cd.files[i].type.indexOf('image/') === 0){ blob = cd.files[i]; break; }
-    }
-  }
-  if(!blob && cd && cd.items){
-    for(i = 0; i < cd.items.length; i++){
-      if(cd.items[i].kind === 'file' && cd.items[i].type.indexOf('image/') === 0){ blob = cd.items[i].getAsFile(); break; }
-    }
-  }
-  if(blob){ window.ssBlobToShow(blob); }
-  else { window.ssShowMsg('貼り付けの中に画像が見つかりません。写真アプリで写真を開き、共有から「コピー」してから貼り付けてください'); }
-};
-window.ssBlobToShow = function(blob){
-  var url = URL.createObjectURL(blob);
-  var img = new Image();
-  img.onload = function(){ window.ssImg = img; window.ssShow(); URL.revokeObjectURL(url); };
-  img.onerror = function(){ URL.revokeObjectURL(url); window.ssShowMsg('画像を読み込めませんでした'); };
-  img.src = url;
-};
 /* 既定の手牌枠（雀魂・本人スキン。牌譜/実戦とも同位置。IMG_8440/IMG_8784実測 v761） */
 window.SS_DEFAULT_CALIB = { x1:0.1855, y1:0.8592, x2:0.7105, y2:0.9924 };
 window.ssActiveCalib = null; /* この写真の間だけ効く一時枠。次の読込で既定へ戻る */
@@ -12656,13 +12643,6 @@ window.ssGetCalib = function(){
 };
 window.ssMarkTool = function(){
   try{ localStorage.setItem('ssResumeAt', String(Date.now())); }catch(e){}
-};
-window.ssGoReader = function(){
-  window.ssMarkTool();
-  try{ if(window.ssStopVoices) window.ssStopVoices(); }catch(e){}   /* 受付ページへ戻る前に、鳴っている声を止める（v1483） */
-  /* 受付ページの枠の中で開いている時は、枠を重ねず受付ページそのものを開き直す（v1469） */
-  try{ if(window.top !== window){ window.top.location.href = 'reader.html'; return; } }catch(e){}
-  location.href = 'reader.html';
 };
 /* ==== ②キャリブレーションUI (v759) ==== */
 window.ssScale = 1;
@@ -13158,176 +13138,7 @@ window.ssTileFeature = function(img, r){
   for(var i = 0; i < d.length; i += 4){ out.push(d[i], d[i+1], d[i+2]); }
   return out;
 };
-window.ssTplSelected = 0;
-window.ssTplOpen = function(){
-  if(!window.ssImg) return;
-  var panel = document.getElementById('ssTplPanel');
-  if(!panel) return;
-  try{ localStorage.setItem('ssTplMode', '1'); }catch(e){}
-  var ovT = document.getElementById('ssOverlay');
-  if(ovT){ window._ssTplBackScroll = ovT.scrollTop; ovT.classList.add('ss-tpl-open'); }
-  panel.style.display = 'block';
-  panel.scrollTop = 0;
-  window.ssTplSelected = 0;
-  window.ssTplRenderStrip();
-  window.ssTplRenderKeys();
-  window.ssTplRenderProg();
-  window.ssTplRenderReview();
-};
-window.ssTplClose = function(){
-  var panel = document.getElementById('ssTplPanel');
-  if(panel) panel.style.display = 'none';
-  var ovT = document.getElementById('ssOverlay');
-  if(ovT){ ovT.classList.remove('ss-tpl-open'); ovT.scrollTop = window._ssTplBackScroll || 0; }
-  try{ localStorage.removeItem('ssTplMode'); }catch(e){}
-};
-window.ssTplNextPhoto = function(){
-  try{ localStorage.setItem('ssTplMode', '1'); }catch(e){}
-  window.ssGoReader();
-};
-window.ssTplReset = function(){
-  window.ssTplSave({});
-  window.ssTplRenderKeys();
-  window.ssTplRenderProg();
-};
-window.ssTplRenderStrip = function(){
-  var img = window.ssImg;
-  var cv = document.getElementById('ssTplStrip');
-  if(!img || !cv) return;
-  var tiles = window.ssCutTiles(window.ssGetCalib());
-  var gap = 3, pad = 4;
-  var cw = 56;
-  var ar = tiles[0].sh / tiles[0].sw;
-  var ch = Math.round(cw * ar);
-  cv.width = pad * 2 + cw * 13 + gap * 12;
-  cv.height = pad * 2 + ch;
-  var g = cv.getContext('2d');
-  g.fillStyle = '#141a28'; g.fillRect(0, 0, cv.width, cv.height);
-  window._ssTplRects = [];
-  for(var i = 0; i < 13; i++){
-    var t = tiles[i], dx = pad + i * (cw + gap);
-    g.drawImage(window.ssTileSrc(), t.sx, t.sy, t.sw, t.sh, dx, pad, cw, ch);
-    g.lineWidth = 2;
-    g.strokeStyle = (i === window.ssTplSelected) ? 'rgba(90,230,130,0.95)' : 'rgba(243,236,224,0.25)';
-    g.strokeRect(dx + 1, pad + 1, cw - 2, ch - 2);
-    window._ssTplRects.push({ x0: dx, x1: dx + cw });
-  }
-  if(!cv._tap){
-    cv.addEventListener('click', function(e){
-      var r = cv.getBoundingClientRect();
-      var sc = cv.width / r.width;
-      var x = (e.clientX - r.left) * sc;
-      var rs = window._ssTplRects || [];
-      for(var i = 0; i < rs.length; i++){ if(x >= rs[i].x0 && x < rs[i].x1){ window.ssTplSelected = i; window.ssTplRenderStrip(); break; } }
-    });
-    cv._tap = true;
-  }
-};
-window.ssTplRenderKeys = function(){
-  var box = document.getElementById('ssTplKeys');
-  if(!box) return;
-  var have = window.ssTplLoad();
-  box.innerHTML = '';
-  window.SS_TPL_KEYS.forEach(function(k){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = window.SS_TPL_LABEL[k];
-    var done = !!have[k];
-    b.style.cssText = 'font-size:11px; padding:4px 6px; border-radius:4px; border:1px solid ' +
-      (done ? 'rgba(90,230,130,0.8)' : 'rgba(243,236,224,0.3)') + '; background:' +
-      (done ? 'rgba(40,90,55,0.6)' : '#1c2233') + '; color:#f3ece0; font-family:var(--sans);';
-    b.onclick = function(){ window.ssTplAssign(k); };
-    box.appendChild(b);
-  });
-};
-window.ssTplRenderProg = function(){
-  var el = document.getElementById('ssTplProg');
-  if(!el) return;
-  var have = window.ssTplLoad();
-  var missing = window.SS_TPL_KEYS.filter(function(k){ return !have[k]; });
-  var n = window.SS_TPL_KEYS.length - missing.length;
-  if(missing.length === 0){
-    el.textContent = '37種すべて揃いました。「閉じる」で戻れば、もう自動で判定できます';
-  } else {
-    var names = missing.map(function(k){ return window.SS_TPL_LABEL[k]; }).join(' ');
-    el.textContent = '37種中 ' + n + '種。残り' + missing.length + '種：' + names + '（無い牌が写った写真は「別の写真」で足せます）';
-  }
-};
-window.ssTplAssign = function(key){
-  var img = window.ssImg;
-  if(!img) return;
-  var tiles = window.ssCutTiles(window.ssGetCalib());
-  var r = tiles[window.ssTplSelected || 0];
-  if(!r) return;
-  var have = window.ssTplLoad();
-  have[key] = window.ssTileFeature(window.ssTileSrc(), r);
-  window.ssTplSave(have);
-  window.ssTplRenderKeys();
-  window.ssTplRenderProg();
-  window.ssTplRenderReview();
-};
-window.ssTplFeatureToCanvas = function(feat){
-  var w = window.SS_TPL_W, h = window.SS_TPL_H;
-  var c = document.createElement('canvas'); c.width = w; c.height = h;
-  var g = c.getContext('2d');
-  var id = g.createImageData(w, h);
-  for(var i = 0, j = 0; i < feat.length; i += 3, j += 4){
-    id.data[j] = feat[i]; id.data[j+1] = feat[i+1]; id.data[j+2] = feat[i+2]; id.data[j+3] = 255;
-  }
-  g.putImageData(id, 0, 0);
-  return c;
-};
-window.ssTplRenderReview = function(){
-  var box = document.getElementById('ssTplReview');
-  if(!box) return;
-  var have = window.ssTplLoad();
-  box.innerHTML = '';
-  var keys = window.SS_TPL_KEYS.filter(function(k){ return !!have[k]; });
-  if(keys.length === 0){
-    box.innerHTML = '<div style="color:rgba(243,236,224,.6); font-size:11px; font-family:var(--sans);">まだ何も登録されていません</div>';
-    return;
-  }
-  keys.forEach(function(k){
-    var cell = document.createElement('div');
-    cell.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer;';
-    var src = window.ssTplFeatureToCanvas(have[k]);
-    var view = document.createElement('canvas');
-    view.width = 36; view.height = 48;
-    view.style.cssText = 'border:1px solid rgba(243,236,224,.3); border-radius:3px;';
-    view.getContext('2d').drawImage(src, 0, 0, 36, 48);
-    var lab = document.createElement('div');
-    lab.textContent = window.SS_TPL_LABEL[k];
-    lab.style.cssText = 'font-size:10px; color:#f3ece0; font-family:var(--sans);';
-    cell.appendChild(view); cell.appendChild(lab);
-    cell.onclick = function(){ window.ssTplDelete(k); };
-    box.appendChild(cell);
-  });
-};
-window.ssTplDelete = function(key){
-  var have = window.ssTplLoad();
-  if(have[key]){ delete have[key]; window.ssTplSave(have); }
-  window.ssTplRenderReview();
-  window.ssTplRenderKeys();
-  window.ssTplRenderProg();
-};
 /* ==== テンプレの固定保存（書き出し／読み込み）(v769) ==== */
-window.ssTplExport = function(){
-  var have = window.ssTplLoad();
-  var json = JSON.stringify(have);
-  var blob = new Blob([json], { type: 'application/json' });
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement('a');
-  a.href = url; a.download = 'templates.json';
-  document.body.appendChild(a); a.click();
-  document.body.removeChild(a);
-  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-  var info = document.getElementById('ssTplProg');
-  if(info) info.textContent = 'templates.json を書き出しました。reader.html と同じ場所へ置けば、消えても起動時に読み戻します';
-};
-window.ssTplImportPick = function(){
-  var f = document.getElementById('ssTplFile');
-  if(f) f.click();
-};
 window.ssTplApplyImported = function(obj){
   if(!obj || typeof obj !== 'object') return false;
   var cur = window.ssTplLoad();
@@ -13338,25 +13149,6 @@ window.ssTplApplyImported = function(obj){
   });
   window.ssTplSave(cur);
   return true;
-};
-window.ssTplImportFile = function(ev){
-  var f = ev.target.files && ev.target.files[0];
-  if(!f) return;
-  var rd = new FileReader();
-  rd.onload = function(){
-    try{
-      var obj = JSON.parse(rd.result);
-      window.ssTplApplyImported(obj);
-      window.ssTplRenderKeys(); window.ssTplRenderProg(); window.ssTplRenderReview();
-      var info = document.getElementById('ssTplProg');
-      if(info) info.textContent = '読み込みました。' + document.querySelectorAll('#ssTplReview > div').length + '種が入っています';
-    }catch(e){
-      var info2 = document.getElementById('ssTplProg');
-      if(info2) info2.textContent = 'このファイルは読めませんでした。templates.json を選んでください';
-    }
-  };
-  rd.readAsText(f);
-  ev.target.value = '';
 };
 /* 起動時：ローカルにテンプレが無ければ、同じ場所の templates.json から読み戻す */
 window.ssTplSeedFromServer = function(){
@@ -13787,17 +13579,6 @@ window.ssDoraPicked = function(code){
   var jb = document.getElementById('judgeBtn');
   if(jb && !jb.disabled) jb.click();
 };
-window.ssCalibStart = function(){
-  if(!window.ssImg) return;
-  window.ssCalibStep = 1;
-  window.ssCalibP1 = null;
-  window.ssQuadStep = 0;
-  window.ssQuadPts = null;
-  window.ssFitView(false);   /* 枠合わせの間は盤面全体を映す（v1460） */
-  window.ssRedraw();
-  var info = document.getElementById('ssInfo');
-  if(info) info.textContent = '左端の牌の左上をタップしてください';
-};
 window.ssCanvasTap = function(e){
   if(window.ssQuadStep && window.ssQuadPts && window.ssImg){ window.ssQuadTap(e); return; }   /* 四隅合わせ（v1464） */
   if(!window.ssCalibStep || !window.ssImg) return;
@@ -13832,12 +13613,6 @@ window.ssCanvasTap = function(e){
     window.ssDrawFrame(calib);
     if(info) info.textContent = 'この写真だけ枠を直しました。次の写真では既定へ戻ります（牌1枚 約' + Math.round((ix - p1.x) / 13) + '×' + Math.round(iy - p1.y) + 'px）';
   }
-};
-/* 下の段の「読取」：途中の画面（貼り付けの枠）を挟まず、すぐ受付ページ（カメラで撮る／写真を選ぶ）へ（v1470）。
-   テンプレ登録の続きではないので、その印は外してから飛ぶ。 */
-window.ssReceive = function(){
-  try{ localStorage.removeItem('ssTplMode'); }catch(e){}
-  window.ssGoReader();
 };
 </script>
 <script>
@@ -13891,24 +13666,6 @@ window.ssReceive = function(){
     <canvas id="ssCutCanvas" style="border:2px solid var(--gold); border-radius:4px; background:#141a28;"></canvas>
     <div id="ssCutDoneMsg" style="color:var(--gold); font-size:12px; font-family:var(--sans); white-space:nowrap;">写真で取込完了</div>
   </div>
-  <div id="ssTplPanel" style="display:none; width:96vw; max-width:960px; max-height:80vh; overflow:auto; background:#0f1420; border:1px solid rgba(243,236,224,.25); border-radius:8px; padding:8px; box-sizing:border-box;">
-    <canvas id="ssTplStrip" style="width:100%; border-radius:4px; background:#141a28;"></canvas>
-    <div id="ssTplProg" style="color:rgba(243,236,224,.85); font-size:11px; font-family:var(--sans); margin:6px 0; text-align:center;"></div>
-    <div id="ssTplKeys" style="display:flex; flex-wrap:wrap; gap:3px; justify-content:center;"></div>
-    <div id="ssTplReviewWrap" style="margin-top:8px;">
-      <div style="color:rgba(243,236,224,.7); font-size:10px; font-family:var(--sans); text-align:center; margin-bottom:4px;">登録済みの牌姿です。違う牌が入っていたらタップで消せます</div>
-      <div id="ssTplReview" style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;"></div>
-    </div>
-    <div style="position:sticky; bottom:0; text-align:center; margin-top:8px; padding-top:8px; background:linear-gradient(transparent, #0f1420 30%);">
-      <button type="button" class="btn btn-go" onclick="window.ssTplNextPhoto()">📷 別の写真</button>
-      <button type="button" class="btn btn-group" onclick="window.ssTplExport()">💾 固定保存</button>
-      <button type="button" class="btn btn-group" onclick="window.ssTplImportPick()">📂 読み込み</button>
-      <button type="button" class="btn btn-clear" onclick="window.ssTplClose()">閉じる</button>
-      <button type="button" class="btn btn-group" onclick="window.ssTplReset()">全消去</button>
-      <input type="file" id="ssTplFile" accept="application/json,.json" style="display:none" onchange="window.ssTplImportFile(event)">
-    </div>
-  </div>
-  <button type="button" id="ssPickBtn" class="btn btn-group" style="display:none;" onclick="window.ssGoReader()">📷 写真から選ぶ</button>
 <script>
 /* ==================== ミニゲーム「一索の鳥」 ====================
    一索の鳥を捕まえる。鳥は台詞を持たない（吹き出しも文字も出さない）。
@@ -15618,14 +15375,8 @@ window.ssReceive = function(){
   };
 })();
 </script>
-  <div id="ssPasteZone" contenteditable="true" inputmode="none" spellcheck="false" style="display:none; min-width:250px; max-width:80vw; padding:12px 16px; border:1px dashed rgba(243,236,224,0.55); border-radius:8px; color:rgba(243,236,224,0.9); font-size:12px; font-family:var(--sans); text-align:center; -webkit-user-select:text; user-select:text;">ここを長押しして「ペースト」ですわ</div>
   <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px 12px; align-items:center; position:sticky; bottom:0; flex-shrink:0; width:100%; box-sizing:border-box; padding:6px 8px calc(6px + env(safe-area-inset-bottom)); background:rgba(8,10,18,0.96); z-index:1;">
     <span id="ssInfo" style="color:rgba(243,236,224,0.8); font-size:11px; font-family:var(--sans);"></span>
-    <button type="button" id="ssCalibBtn" class="btn btn-group" style="display:none;" onclick="window.ssCalibStart()">枠合わせ</button>
-    <button type="button" id="ssQuadBtn" class="btn btn-group" style="display:none;" onclick="window.ssQuadStart(false)">四隅合わせ</button>
-    <button type="button" id="ssCutBtn" class="btn btn-group" style="display:none;" onclick="window.ssCutShow()">読取牌表示</button>
-    <button type="button" id="ssTplBtn" class="btn btn-group" style="display:none;" onclick="window.ssTplOpen()">テンプレ登録</button>
-    <button type="button" id="ssGoBtn" class="btn btn-go" style="display:none; background:linear-gradient(180deg,#e0392b,#a8241a); box-shadow:0 4px 0 #6e1610, 0 6px 14px rgba(0,0,0,0.35);" onclick="window.ssRecognize()">写真取込牌で判定</button>
     <button type="button" class="btn btn-clear" onclick="window.ssClose()">閉じる</button>
   </div>
 </div>
@@ -15634,6 +15385,260 @@ window.ssReceive = function(){
   <div id="ssDoraGrid" style="display:flex; flex-direction:column; gap:4px; align-items:center;"></div>
   <button type="button" id="ssDoraNone" class="btn btn-clear" style="min-height:44px;" onclick="window.ssDoraPicked(null)">ドラなしで判定</button>
 </div>
-<input type="file" id="ssFile" accept="image/*" style="display:none" onchange="window.ssFileChosen(event)">
+<template id="phoneAdviceTpl">
+<div id="phoneAdviceBlock" style="max-width:620px; background:#0c0f12; color:#e8e2d0; font-size:11px; line-height:1.55; text-align:left;">
+<style>
+#phoneAdviceBlock h3{font-size:12px; margin:14px 0 6px; border-bottom:1px solid #8a7f5c; padding-bottom:3px;}
+#phoneAdviceBlock h4{font-size:11px; margin:10px 0 4px; color:#d9c98a;}
+#phoneAdviceBlock ol{margin:4px 0 4px 18px; padding:0;}
+#phoneAdviceBlock li{margin:3px 0;}
+#phoneAdviceBlock .step{display:flex; gap:10px; align-items:flex-start; margin:8px 0; padding:6px; border:1px solid #2c3644; border-radius:8px;}
+#phoneAdviceBlock .step svg{flex:0 0 auto; background:#151a20; border-radius:6px;}
+#phoneAdviceBlock .step .tx{flex:1 1 auto; min-width:0;}
+#phoneAdviceBlock .gap{color:#e0a060;}
+#phoneAdviceBlock .note{color:#b8b090;}
+</style>
+
+<h3>◆ 麻雀の助言（iPhone の丸い釦）</h3>
+<div>iPhone の画面に出した丸い釦（AssistiveTouch）を一回押すと、その時の画面をあなた自身のパソコンへ送り、配牌を読んで判定し、ずんだもんの声で助言を返します。画面の写真はあなたのパソコンにだけ届きます。</div>
+<div class="note">用意する物：iPhone（ショートカットのアプリが入っているもの）・Windows のパソコン（打っている間はつけたままにします）。</div>
+
+<h3>一　iPhone 側の手順</h3>
+
+<div class="step">
+<svg width="90" height="150" viewBox="0 0 90 150" aria-hidden="true">
+<rect x="3" y="3" width="84" height="144" rx="12" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="10" y="20" fill="#e8e2d0" font-size="8">設定</text>
+<text x="10" y="40" fill="#8a8470" font-size="7">一般</text>
+<text x="10" y="56" fill="#8a8470" font-size="7">画面表示と明るさ</text>
+<rect x="6" y="64" width="78" height="14" rx="3" fill="#2c3644"/>
+<text x="10" y="74" fill="#e8e2d0" font-size="7">アクセシビリティ</text>
+<ellipse cx="45" cy="71" rx="42" ry="10" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<text x="10" y="94" fill="#8a8470" font-size="7">壁紙</text>
+<text x="10" y="110" fill="#8a8470" font-size="7">Siri</text>
+</svg>
+<div class="tx"><b>1</b>　設定アプリを開き、「アクセシビリティ」を押します（赤丸の所）。下のほうにあります。</div>
+</div>
+
+<div class="step">
+<svg width="90" height="150" viewBox="0 0 90 150" aria-hidden="true">
+<rect x="3" y="3" width="84" height="144" rx="12" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="10" y="20" fill="#e8e2d0" font-size="8">アクセシビリティ</text>
+<text x="10" y="40" fill="#8a8470" font-size="7">VoiceOver</text>
+<text x="10" y="56" fill="#8a8470" font-size="7">ズーム</text>
+<rect x="6" y="64" width="78" height="14" rx="3" fill="#2c3644"/>
+<text x="10" y="74" fill="#e8e2d0" font-size="7">タッチ</text>
+<ellipse cx="45" cy="71" rx="42" ry="10" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<text x="10" y="94" fill="#8a8470" font-size="7">Face ID と注視</text>
+<text x="10" y="110" fill="#8a8470" font-size="7">スイッチコントロール</text>
+</svg>
+<div class="tx"><b>2</b>　「タッチ」を押します。</div>
+</div>
+
+<div class="step">
+<svg width="90" height="150" viewBox="0 0 90 150" aria-hidden="true">
+<rect x="3" y="3" width="84" height="144" rx="12" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="10" y="20" fill="#e8e2d0" font-size="8">タッチ</text>
+<text x="10" y="40" fill="#8a8470" font-size="7">VoiceOver タッチ</text>
+<rect x="6" y="48" width="78" height="14" rx="3" fill="#2c3644"/>
+<text x="10" y="58" fill="#e8e2d0" font-size="7">AssistiveTouch</text>
+<ellipse cx="38" cy="55" rx="38" ry="10" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<text x="10" y="80" fill="#8a8470" font-size="7">タッチ調整</text>
+<text x="10" y="96" fill="#8a8470" font-size="7">タップして起動</text>
+</svg>
+<div class="tx"><b>3</b>　「AssistiveTouch」を押します。</div>
+</div>
+
+<div class="step">
+<svg width="90" height="150" viewBox="0 0 90 150" aria-hidden="true">
+<rect x="3" y="3" width="84" height="144" rx="12" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="10" y="20" fill="#e8e2d0" font-size="8">AssistiveTouch</text>
+<text x="10" y="42" fill="#e8e2d0" font-size="7">AssistiveTouch</text>
+<rect x="56" y="34" width="24" height="12" rx="6" fill="#4fae6a"/>
+<circle cx="74" cy="40" r="5" fill="#fff"/>
+<circle cx="68" cy="40" r="11" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<text x="10" y="64" fill="#8a8470" font-size="7">メニューをカスタマイズ</text>
+<text x="10" y="82" fill="#8a8470" font-size="7">カスタムアクション</text>
+<circle cx="76" cy="128" r="9" fill="#555" stroke="#aaa"/>
+<circle cx="76" cy="128" r="4" fill="#ddd"/>
+</svg>
+<div class="tx"><b>4</b>　いちばん上の「AssistiveTouch」をオンにします（緑になります）。画面の端に灰色の丸い釦が出ます。</div>
+</div>
+
+<div class="step">
+<svg width="90" height="150" viewBox="0 0 90 150" aria-hidden="true">
+<rect x="3" y="3" width="84" height="144" rx="12" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="10" y="20" fill="#e8e2d0" font-size="8">AssistiveTouch</text>
+<text x="10" y="38" fill="#8a8470" font-size="7">メニューをカスタマイズ</text>
+<text x="10" y="54" fill="#8a8470" font-size="6">カスタムアクション</text>
+<rect x="6" y="60" width="78" height="14" rx="3" fill="#2c3644"/>
+<text x="10" y="70" fill="#e8e2d0" font-size="7">シングルタップ</text>
+<text x="62" y="70" fill="#8a8470" font-size="6">メニューを開く</text>
+<ellipse cx="30" cy="67" rx="28" ry="10" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<text x="10" y="92" fill="#8a8470" font-size="7">ダブルタップ</text>
+<text x="10" y="108" fill="#8a8470" font-size="7">長押し</text>
+</svg>
+<div class="tx"><b>5</b>　下へ進み、「カスタムアクション」の中の「シングルタップ」を押します。</div>
+</div>
+
+<div class="step">
+<svg width="90" height="150" viewBox="0 0 90 150" aria-hidden="true">
+<rect x="3" y="3" width="84" height="144" rx="12" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="10" y="20" fill="#e8e2d0" font-size="8">シングルタップ</text>
+<text x="10" y="38" fill="#8a8470" font-size="7">なし</text>
+<text x="10" y="52" fill="#8a8470" font-size="7">メニューを開く</text>
+<text x="10" y="66" fill="#8a8470" font-size="7">スクリーンショット</text>
+<text x="10" y="80" fill="#8a8470" font-size="6">ショートカット</text>
+<rect x="6" y="86" width="78" height="14" rx="3" fill="#2c3644"/>
+<text x="10" y="96" fill="#e8e2d0" font-size="7">麻雀の助言</text>
+<ellipse cx="35" cy="93" rx="30" ry="9" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<text x="66" y="96" fill="#4fae6a" font-size="8">v</text>
+</svg>
+<div class="tx"><b>6</b>　一覧の下のほうの「ショートカット」の欄から「麻雀の助言」を選びます（右にチェックが付きます）。これで丸い釦を一回押すだけで助言が始まります。<br><span class="note">「麻雀の助言」がまだ一覧に無い時は、先に次の手順でショートカットを入れます。</span></div>
+</div>
+
+<h4>ショートカット「麻雀の助言」を入れる</h4>
+<div class="step">
+<svg width="90" height="150" viewBox="0 0 90 150" aria-hidden="true">
+<rect x="3" y="3" width="84" height="144" rx="12" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="10" y="20" fill="#e8e2d0" font-size="8">ショートカット</text>
+<rect x="10" y="30" width="70" height="40" rx="6" fill="#2c3644"/>
+<text x="16" y="48" fill="#e8e2d0" font-size="8">麻雀の助言</text>
+<rect x="18" y="82" width="54" height="16" rx="8" fill="#3a78c8"/>
+<text x="24" y="93" fill="#fff" font-size="7">ショートカットを追加</text>
+<ellipse cx="45" cy="90" rx="30" ry="11" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+</svg>
+<div class="tx"><b>7</b>　配られた共有のリンク（icloud.com/shortcuts で始まるもの）を iPhone の Safari で開き、「ショートカットを追加」を押します。<br>
+<b>8</b>　初めて走らせる時に、あなたのパソコンの番地を入れる所が出ます。入れ方：初回だけ、パソコンで「start-gate-setup.cmd」を開きます。家の Wi-Fi の中だけで30分見られる控えの頁が出るので、iPhone でその頁を開き、「番地の取り先」（あなた自身の秘密の gist の道）と合言葉を「写す」釦で写して、ショートカットの入力欄に貼ります。番地そのものは受け口が起きるたびに gist へ書き直されるので、ショートカットに入れるのは一度だけです。<br>
+<span class="note">番地は他の人に見せないでください（あなたのパソコンの受け口への入口です）。</span></div>
+</div>
+
+<h3>二　パソコン側の手順</h3>
+
+<div class="step">
+<svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+<rect x="6" y="6" width="108" height="62" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="14" y="22" fill="#e8e2d0" font-size="8">Node.js をダウンロード</text>
+<rect x="14" y="30" width="70" height="16" rx="4" fill="#3a78c8"/>
+<text x="20" y="41" fill="#fff" font-size="7">LTS（推奨版）</text>
+<ellipse cx="49" cy="38" rx="40" ry="12" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<rect x="40" y="70" width="40" height="6" fill="#8a7f5c"/>
+</svg>
+<div class="tx"><b>1</b>　Node を入れます。ブラウザで nodejs.org を開き、「LTS」と書いてある緑か青の釦から落として、そのまま「次へ」で入れ終えます（Windows 版）。</div>
+</div>
+
+<div class="step">
+<svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+<rect x="6" y="6" width="108" height="62" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="14" y="22" fill="#e8e2d0" font-size="8">cloudflared（Windows）</text>
+<rect x="14" y="30" width="86" height="16" rx="4" fill="#3a78c8"/>
+<text x="20" y="41" fill="#fff" font-size="7">windows-amd64.msi</text>
+<ellipse cx="57" cy="38" rx="46" ry="12" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<rect x="40" y="70" width="40" height="6" fill="#8a7f5c"/>
+</svg>
+<div class="tx"><b>2</b>　cloudflared（無料の抜け道の道具）を入れます。Cloudflare の公式の配布の頁（GitHub の cloudflared の「Releases」）から、Windows 用の msi（windows-amd64）を落として開き、そのまま入れ終えます。会員登録は要りません。</div>
+</div>
+
+<div class="step">
+<svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+<rect x="6" y="6" width="108" height="62" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<rect x="16" y="18" width="30" height="24" rx="3" fill="#d9c98a"/>
+<rect x="16" y="14" width="14" height="6" rx="2" fill="#d9c98a"/>
+<text x="52" y="30" fill="#e8e2d0" font-size="7">受け口の一式</text>
+<text x="52" y="42" fill="#8a8470" font-size="6">（zip を展開）</text>
+<ellipse cx="60" cy="30" rx="50" ry="18" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+</svg>
+<div class="tx"><b>3</b>　受け口の一式を落とします。ファイル名：<a href="phone-gate-kit.zip" download style="color:#d9c98a;">phone-gate-kit.zip</a>（ここを押すと落とせます）<br>落としたら、分かりやすい場所（デスクトップなど）で展開（右クリック→すべて展開）します。</div>
+</div>
+
+<div class="step">
+<svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+<rect x="6" y="6" width="108" height="62" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<rect x="16" y="16" width="88" height="14" rx="3" fill="#2c3644"/>
+<text x="22" y="26" fill="#e8e2d0" font-size="7">start-...（始めのファイル）</text>
+<ellipse cx="60" cy="23" rx="48" ry="11" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<text x="16" y="48" fill="#8a8470" font-size="6">ダブルクリックで開く</text>
+<rect x="16" y="54" width="88" height="10" rx="2" fill="#000"/>
+<text x="20" y="62" fill="#4fae6a" font-size="6">黒い窓が開く</text>
+</svg>
+<div class="tx"><b>4</b>　展開した中の「始めのファイル」をダブルクリックして開きます。黒い窓が出ます。この窓は閉じずに置いておきます。ファイル名：<a href="phone-gate-kit.zip" download style="color:#d9c98a;">phone-gate-kit.zip</a>（ここを押すと落とせます）<br>
+<span class="note">Windows の「保護されました」の画面が出たら、「詳細情報」→「実行」を押します。</span></div>
+</div>
+
+<div class="step">
+<svg width="170" height="90" viewBox="0 0 170 90" aria-hidden="true">
+<rect x="6" y="14" width="46" height="62" rx="6" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="12" y="48" fill="#e8e2d0" font-size="7">パソコン</text>
+<rect x="118" y="14" width="46" height="62" rx="8" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="124" y="48" fill="#e8e2d0" font-size="7">iPhone</text>
+<line x1="54" y1="45" x2="116" y2="45" stroke="#4fae6a" stroke-width="2"/>
+<polygon points="116,45 108,40 108,50" fill="#4fae6a"/>
+<text x="62" y="38" fill="#d9c98a" font-size="7">番地が届く</text>
+</svg>
+<div class="tx"><b>5</b>　始めのファイルが動き出すと、あなたのパソコン専用の番地ができ、iPhone のショートカットへ届きます。届き方：受け口が起きるたびに、新しい番地をあなたの秘密の gist へ書きます。ショートカットは毎回そこから番地を引くので、iPhone 側で入れ直す事はありません。</div>
+</div>
+
+<div class="step">
+<svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+<rect x="14" y="10" width="92" height="56" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<circle cx="60" cy="38" r="12" fill="none" stroke="#4fae6a" stroke-width="3"/>
+<line x1="60" y1="26" x2="60" y2="34" stroke="#4fae6a" stroke-width="3"/>
+<rect x="30" y="70" width="60" height="6" fill="#8a7f5c"/>
+<text x="26" y="86" fill="#d9c98a" font-size="7">打つ間はつけたまま</text>
+</svg>
+<div class="tx"><b>6</b>　助言をもらいたい間は、パソコンをつけたままにし、黒い窓も閉じません。電源を切る・寝かせる・窓を閉じると、丸い釦を押しても返事が来なくなります。</div>
+</div>
+
+<h3>三　つまずきやすい所</h3>
+
+<div class="step">
+<svg width="90" height="100" viewBox="0 0 90 100" aria-hidden="true">
+<rect x="3" y="3" width="84" height="94" rx="12" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="10" y="22" fill="#e8e2d0" font-size="7">接続を許可しますか？</text>
+<rect x="12" y="34" width="66" height="16" rx="4" fill="#2c3644"/>
+<text x="18" y="45" fill="#e8e2d0" font-size="7">許可しない</text>
+<rect x="12" y="58" width="66" height="16" rx="4" fill="#3a78c8"/>
+<text x="18" y="69" fill="#fff" font-size="7">常に許可</text>
+<ellipse cx="45" cy="66" rx="38" ry="11" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+</svg>
+<div class="tx"><b>ア　初めの「送ってよいか」の問い</b><br>初めて丸い釦を押すと、「（ショートカットが）接続を許可しますか」という問いが出ます。「常に許可」（または「許可」）を押します。「許可しない」を押すと動かなくなるので、その時は、ショートカットのアプリで「麻雀の助言」を長押し→「詳細」から許可を入れ直します。</div>
+</div>
+
+<div class="step">
+<svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+<rect x="14" y="10" width="92" height="56" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="40" y="44" fill="#8a8470" font-size="16">zzz</text>
+<rect x="30" y="70" width="60" height="6" fill="#8a7f5c"/>
+</svg>
+<div class="tx"><b>イ　パソコンが寝る</b><br>パソコンが眠ると返事が来なくなります。Windows の「設定」→「システム」→「電源とバッテリー」で、「画面とスリープ」の電源につないでいる時のスリープを「なし」にします。ノートパソコンはふたを閉じても寝ない設定（「ふたを閉じた時の動作」を「何もしない」）にします。</div>
+</div>
+
+<div class="step">
+<svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+<rect x="6" y="14" width="46" height="40" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="12" y="38" fill="#e8e2d0" font-size="7">番地 A</text>
+<polygon points="58,34 72,28 72,40" fill="#ff5a4a"/>
+<rect x="76" y="14" width="40" height="40" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="82" y="38" fill="#e8e2d0" font-size="7">番地 B</text>
+<text x="10" y="76" fill="#d9c98a" font-size="7">始めのファイルを開き直す</text>
+</svg>
+<div class="tx"><b>ウ　番地が変わる</b><br>黒い窓を閉じた・パソコンを再起動した時などは、番地が新しくなります。助言が返らなくなったら、始めのファイルをもう一度開き直します。（番地がショートカットへ自分で届く形なら、開き直すだけで直ります。）</div>
+</div>
+
+<div class="note">助言が返らない時は、まず「パソコンがついているか」「黒い窓が開いたままか」「始めのファイルを開き直したか」の順で見ます。</div>
+
+<h3>四　お金について</h3>
+<div>この仕組みに、お金はかかりません。Node も cloudflared も無料で、会員登録や支払いの入力は要りません。</div>
+
+<h3>五　配る用ショートカットの作り方（配る本人の作業）</h3>
+<ol>
+<li>自分のショートカット「麻雀の助言」を開き、中に入っている自分の番地（URL の欄）を控えて、それが他の人に渡らないようにします（番地は配る物に残さない）。</li>
+<li>その番地の欄を、「入力を求める」（使う人が初めに自分の番地を入れる所）に置き換えます。入れ方：初回だけ、パソコンで「start-gate-setup.cmd」を開きます。家の Wi-Fi の中だけで30分見られる控えの頁が出るので、iPhone でその頁を開き、「番地の取り先」（あなた自身の秘密の gist の道）と合言葉を「写す」釦で写して、ショートカットの入力欄に貼ります。番地そのものは受け口が起きるたびに gist へ書き直されるので、ショートカットに入れるのは一度だけです。</li>
+<li>合言葉の欄など、自分専用の字が他に残っていないかを、全部のアクションを上から見て確かめます。</li>
+<li>ショートカットの右上の「…」→「共有」→「iCloud リンクをコピー」で、共有のリンクを出します。</li>
+<li>出たリンクを配ります。使う人は、一の 7・8 の手順で入れます。</li>
+</ol>
+</div>
+</template>
 </body>
 </html>
