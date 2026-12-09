@@ -36,15 +36,22 @@ function isoDistSum(tiles) {
   return s;
 }
 
+
 module.exports = {
-  keys: ['butler', 'cat'],
+  keys: ['butler', 'cat', 'lady'],
   fine: {
     butler: (ctx) => [ctx.a.doraValue, dragonTiles(ctx.tiles)],
-    cat: (ctx) => [-ctx.catN, -isoDistSum(ctx.tiles)]
+    cat: (ctx) => [-ctx.catN, -isoDistSum(ctx.tiles)],
+    /* お嬢様：線 defLine = (baseShanten <= 3) ? 5 : 6（tenLeans 6604行）が向聴を 3以下／4以上 の二つに潰している。
+       潰す前＝baseShanten そのもの。今の線は向聴が遠いほど高い（盾が多くても攻めに残る）ので、同じ向き＝向聴が大きいほど攻め。 */
+    lady: (ctx) => [((ctx.a.baseShanten <= 3) ? 5 : 6) - ctx.h.def, ctx.a.baseShanten]
   },
   note: {
     butler: '細かくできた：yakuhaiValue が三元牌の枚数を「2枚以上か」で潰している所を戻し、三元牌の枚数を副キーに（多いほど攻め）。',
     cat: '細かくできた：孤立の決め「差が2以内の相手が有るか」で潰している距離を戻し、孤立した牌の差の和（小さいほど攻め・猫の牌は9）を副キーに。',
+    lady: '細かくできた：線 defLine が向聴を「3以下／4以上」で潰している所を戻し、baseShanten を副キーに（今の線と同じ向き＝向聴が大きいほど攻め）。向聴が同じなら盾の数も決まるので、これより細かくはならない。',
+    french: '届かない：見る入力は浮き牌の数 fl（shapeTiles に入らない 2〜8 の数牌の枚数）だけ。牌ごとに「良形に入るか」のあり／なしで、丸める前の値が無い。嵌張・辺張に入る牌と離れた牌を分けるには弱形の牌の一覧（a に無い）を組み直すことになり、新しい分解の決まりになる。線ちょうど＝浮き牌3枚に手が固まる。',
+    ichihime: '届かない：pairKinds が2枚・3枚・4枚を1に潰す所を戻す（2枚以上ある種類の枚数の和）と線ちょうどは少し減る（手元300局の決める用で190→168）が、塊の本体は「対子がちょうど二つ」（枚数の和4・決める用の約26%）で、一姫の入力（同じ牌の枚数・三元牌の対子・役満の芽）ではこれ以上割れない。半々は手元600局の決める用で [2,5] 26.6%／[2,4] 52.5% の間で届かないので keys に入れない。',
     usagi: '届かない：見る入力は fillWeak・fillGood・fillRemain・goodShapes（analyze の分解で数えた整数）だけ。fillWeak は min で枠の数に縛るが、縛りの外の愚形は「詰まる枠」ではなく目線が変わる。線ちょうど＝fillWeak 0 と 1 の境に手が固まる。',
     sensei: '届かない：見る入力は一色の枚数の最大（oneSuitMax・整数）だけ。他の二色の枚数を副キーにすると、13枚から引いて字牌の枚数を足すのと同じになり、入力が増える。線ちょうど＝5枚と6枚の境に手が固まる。',
     blunt: '届かない：見る入力は goodShapes（bestShapeOneSuit の分解・または七対子の対子数の整数）だけで、丸める前の値が無い。面子と塔子の内訳を副キーにすると良形の重み付けを作ることになる。線ちょうど＝3と4の境に手が固まる。'
