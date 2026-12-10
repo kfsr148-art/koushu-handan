@@ -3,15 +3,49 @@
 //                                          [--seme a.gif] [--mamori b.gif] [--out reports/w625-seg]
 //   状態：seme（攻め・赤）／mamori（守り・青）／matsu（待ち・灰）。GIF を渡した状態は GIF を輪にして 1秒ずつ切る。
 //   出す物：<out>/<状態>-<番号>.ts（きっちり 1.000 秒・頭がキーフレーム）／<状態>.m3u8（VOD の確かめ用）／reports/w625-seg.md
+//   枠 632：--shape L|m|s（既定 L）。L＝今のまま（--size で縮めて余白を埋める）。m・s は下の SHAPES の数で
+//   GIF の中を切り出し、白い台へ重ねてから out の寸法へ縮める（m・s では --size を使わない）。--md で控えの置き場。
 'use strict';
+// ── 切る位置（元絵の画素で。crop は GIF から切る枠 {x,y,w,h}、at は台の上の置き場 {x,y}）──
+//   seme 元絵 302x340：字「攻」x16-84,y122-186／「め」y186-250、子 x92-282,y38-330
+//   mamori 元絵 305x367：字「守」x16-84,y134-198／「り」y196-260、子 x96-286,y44-360
+//   m（中）＝字の柱を子の左に寄せ、子は頭から腿まで。台 262x212/220 → out 320x260（白で詰め）
+//   s（小）＝字を横に並べ（攻め・守り）、子は頭から胸まで。台 320x140 → out 320x140
+const SHAPES = {
+  m: {
+    out: [320, 260],
+    seme: { canvas: [262, 212], parts: [
+      { crop: { x: 14, y: 116, w: 72, h: 140 }, at: { x: 0, y: 36 } },
+      { crop: { x: 92, y: 38, w: 190, h: 212 }, at: { x: 72, y: 0 } }] },
+    mamori: { canvas: [262, 220], parts: [
+      { crop: { x: 14, y: 128, w: 72, h: 140 }, at: { x: 0, y: 40 } },
+      { crop: { x: 96, y: 44, w: 190, h: 220 }, at: { x: 72, y: 0 } }] }
+  },
+  s: {
+    out: [320, 140],
+    seme: { canvas: [320, 140], parts: [
+      { crop: { x: 16, y: 122, w: 68, h: 64 }, at: { x: 0, y: 38 } },
+      { crop: { x: 16, y: 186, w: 68, h: 64 }, at: { x: 68, y: 38 } },
+      { crop: { x: 96, y: 38, w: 184, h: 140 }, at: { x: 136, y: 0 } }] },
+    mamori: { canvas: [320, 140], parts: [
+      { crop: { x: 16, y: 134, w: 68, h: 64 }, at: { x: 0, y: 38 } },
+      { crop: { x: 16, y: 196, w: 68, h: 64 }, at: { x: 68, y: 38 } },
+      { crop: { x: 100, y: 48, w: 184, h: 140 }, at: { x: 136, y: 0 } }] }
+  }
+};
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const a = process.argv.slice(2);
 function opt(n, d) { const i = a.indexOf('--' + n); return i >= 0 ? a[i + 1] : d; }
-const SIZE = opt('size', '320x180'), SEGS = parseInt(opt('segs', '3'), 10), FPS = parseInt(opt('fps', '30'), 10);
+const SHAPE = opt('shape', 'L');
+if (SHAPE !== 'L' && !SHAPES[SHAPE]) { console.error('--shape は L|m|s'); process.exit(2); }
+const SIZE = SHAPE === 'L' ? opt('size', '320x180') : SHAPES[SHAPE].out.join('x');
+const SEGS = parseInt(opt('segs', '3'), 10), FPS = parseInt(opt('fps', '30'), 10);
 const SILENT = a.includes('--silent-audio');
 const OUT = path.resolve(ROOT, opt('out', 'reports/w625-seg'));
+const MD = path.resolve(ROOT, opt('md', 'reports/w625-seg.md'));
 const [W, H] = SIZE.split('x').map(Number);
+if (W % 2 || H % 2) { console.error('寸法は偶数：' + SIZE); process.exit(2); }
 fs.mkdirSync(OUT, { recursive: true });
 function sh(c) { return cp.execSync(c, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 }).toString(); }
 try { sh('ffmpeg -version'); } catch (e) { cp.execSync('sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg', { stdio: 'inherit' }); }
@@ -35,7 +69,20 @@ STATES.forEach(st => {
     let vin, vf;
     if (st.gif) {
       vin = `-stream_loop -1 -i "${st.gif}"`;
-      vf = `[0:v]fps=${FPS},trim=start=${i}:duration=1,setpts=PTS-STARTPTS,scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=black,format=yuv420p[v]`;
+      const head = `[0:v]fps=${FPS},trim=start=${i}:duration=1,setpts=PTS-STARTPTS`;
+      const sp = SHAPE === 'L' ? null : SHAPES[SHAPE][st.id];
+      if (!sp) {
+        vf = `${head},scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=black,format=yuv420p[v]`;
+      } else {
+        // 切り出した部分を白い台へ重ね、out の寸法へ縮めて白で詰める
+        const n = sp.parts.length, [CW, CH] = sp.canvas;
+        let f = `${head},split=${n}${sp.parts.map((p, k) => '[s' + k + ']').join('')};`;
+        f += sp.parts.map((p, k) => `[s${k}]crop=${p.crop.w}:${p.crop.h}:${p.crop.x}:${p.crop.y}[c${k}]`).join(';') + ';';
+        f += `color=c=white:s=${CW}x${CH}:r=${FPS}:d=1[b0]`;
+        sp.parts.forEach((p, k) => { f += `;[b${k}][c${k}]overlay=x=${p.at.x}:y=${p.at.y}:shortest=1[b${k + 1}]`; });
+        f += `;[b${n}]scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=white,setsar=1,format=yuv420p[v]`;
+        vf = f;
+      }
     } else {
       // 輪になる絵：地の色＋切れの番号に合わせて動く白い帯（SEGS 秒で一周）＋字
       vin = `-f lavfi -i color=c=${st.color}:s=${W}x${H}:r=${FPS}:d=1`;
@@ -67,12 +114,13 @@ STATES.forEach(st => {
   const tf = path.join(OUT, '.' + st.id + '.txt'); if (fs.existsSync(tf)) fs.unlinkSync(tf);
 });
 const md = [
-  '# w625 マスコットの切れ（雲で作成）', '',
-  `- 大きさ ${SIZE}・${FPS}fps・H.264 baseline・ts・音 ${SILENT ? '無音の AAC トラックあり（48kHz mono 16k）' : 'なし'}`,
+  `# w625 マスコットの切れ（雲で作成・形 ${SHAPE}）`, '',
+  `- 形 ${SHAPE}・大きさ ${SIZE}・${FPS}fps・H.264 baseline・ts・音 ${SILENT ? '無音の AAC トラックあり（48kHz mono 16k）' : 'なし'}`,
   `- 字体：${font ? font + '（日本語の字あり）' : '見つからず（色と動く帯だけ・字なし）'}`,
   `- 絵：${STATES.map(s => s.id + '=' + (s.gif ? 'GIF ' + s.gif : '色の切れ')).join('／')}`,
   `- 切れの数：状態ごとに ${SEGS} 本（輪）・全部で ${STATES.length * SEGS} 本・合計 ${total} バイト`, '',
   '| 切れ | 長さ(秒) | バイト | ffprobe |', '|---|---|---|---|', ...log, ''
 ].join('\n');
-fs.writeFileSync(path.join(ROOT, 'reports', 'w625-seg.md'), md);
+fs.mkdirSync(path.dirname(MD), { recursive: true });
+fs.writeFileSync(MD, md);
 console.log(md);
