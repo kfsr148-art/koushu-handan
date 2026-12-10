@@ -162,8 +162,8 @@ async function main() {
     for (let k = 0; k < 40 && !tSwitch; k++) { const p = await g('/mascot/live.m3u8'); const last = (segLines(p.t).pop() || ''); if (new RegExp('^' + want + '-').test(last)) { tSwitch = Date.now(); first = p; } else await wait(250); }
     rec('判定が出たら次の切れから替わる（判定＝' + verdict + ' → ' + want + '）', !!want && !!tSwitch, tSwitch ? '返事から ' + (tSwitch - (tPost + r1.ms)) + 'ms 後の目録に ' + want + ' の切れ・POST の頭からは ' + (tSwitch - tPost) + 'ms' : '替わらない');
     if (tSwitch) fact('押してから目録が替わるまで（返事の後・POST の頭から）', (tSwitch - (tPost + r1.ms)) + 'ms・' + (tSwitch - tPost) + 'ms（判定そのものの時間を含む）');
-    const swSeg = first ? segLines(first.txt).filter(l => new RegExp('^' + want + '-').test(l)) : [];
-    rec('替わる前の切れは元の matsu のまま（途中で書き替えない）', first && segLines(first.txt)[0].startsWith('matsu-'), '');
+    const swSeg = first ? segLines(first.t).filter(l => new RegExp('^' + want + '-').test(l)) : [];
+    rec('替わる前の切れは元の matsu のまま（途中で書き替えない）', first && segLines(first.t)[0].startsWith('matsu-'), '');
     // 読めない画面：マスコットだけでも訳の声
     tPost = Date.now(); const r2 = await post(blankPng(900, 420));
     rec('マスコットだけでも、読めない画面には訳の声（無音でない・1 秒を越える音）が返る', r2.s === 200 && r2.type === 'audio/mp4' && r2.b.length > 3 * r1.b.length && m4aSec(r2.b) > 1.0, '状態 ' + r2.s + '・' + r2.type + '・' + r2.b.length + 'B・' + m4aSec(r2.b).toFixed(2) + '秒');
