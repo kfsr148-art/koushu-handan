@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '305';
+  var VER = '306';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -397,8 +397,41 @@
     return L.after > 0 ? ('直しの輪：残り' + L.after + '件') : ('直しの輪：' + L.rounds + '周で' + L.before + '件→0件');
   }
 
+  /* ---- 枠 606：白枠（本人が黒い窓に打つ一行）の「済んだ」の控え ----
+     pend＝{ <key>: { at: 刻(ms), st: 'sent'|'gone'|'ng' } }（端末の中だけ）。
+       sent＝送った・VAIO で落ちるのを待つ（隠す）。HOP_WAIT_MS（10分）たっても写しにまだ在れば ng。
+       gone＝送った後の写しから消えた（VAIO で落ちた）。古い写しが遅れて届いても HOP_WAIT_MS の間は隠したまま。過ぎたら控えごと消す。
+       ng＝送れなかった／10分で落ちなかった。元に戻して「送れていない」を添える。写しから消えたら控えごと消す。
+     ready＝写し（state.json）を一度でも読んだか。読む前は「写しに無い」で控えを消さない。 */
+  var HOP_WAIT_MS = 600000;
+  function hopKeyOf(x) { if (x && typeof x.key === 'string' && x.key) { return x.key; } return (x && typeof x.line === 'string') ? ('#' + x.line) : ''; }   /* key の無い古い写しは「#一行」を控えの名にする（送らずに「送れていない」） */
+  function hopSettle(list, pend, now, ready) {
+    var L = Array.isArray(list) ? list : [], P = (pend && typeof pend === 'object') ? pend : {}, out = {}, rows = [], has = {}, changed = false, k;
+    for (var i = 0; i < L.length; i++) { k = hopKeyOf(L[i]); if (k) { has[k] = 1; } }
+    for (k in P) {
+      if (!Object.prototype.hasOwnProperty.call(P, k)) { continue; }
+      var p = P[k], at = (p && typeof p.at === 'number') ? p.at : 0, st = p && p.st;
+      if (st !== 'sent' && st !== 'gone' && st !== 'ng') { changed = true; continue; }
+      if (st === 'sent') {
+        if (ready && !has[k]) { out[k] = { at: now, st: 'gone' }; changed = true; }
+        else if (has[k] && now - at >= HOP_WAIT_MS) { out[k] = { at: now, st: 'ng' }; changed = true; }
+        else { out[k] = p; }
+      } else if (st === 'gone') {
+        if (now - at >= HOP_WAIT_MS) { changed = true; } else { out[k] = p; }
+      } else {
+        if (ready && !has[k]) { changed = true; } else { out[k] = p; }
+      }
+    }
+    for (var j = 0; j < L.length; j++) {
+      var kk = hopKeyOf(L[j]), q = kk ? out[kk] : null;
+      if (q && (q.st === 'sent' || q.st === 'gone')) { continue; }
+      rows.push({ i: j, key: kk, fail: !!(q && q.st === 'ng') });
+    }
+    return { rows: rows, pend: out, changed: changed };
+  }
+
   return {
-    VER: VER, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT, ASK: ASK_TEXT, ASK_LATE: ASK_LATE_TEXT, IDLE_TITLE: IDLE_TITLE },
+    VER: VER, HOP_WAIT_MS: HOP_WAIT_MS, hopKeyOf: hopKeyOf, hopSettle: hopSettle, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT, ASK: ASK_TEXT, ASK_LATE: ASK_LATE_TEXT, IDLE_TITLE: IDLE_TITLE },
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,

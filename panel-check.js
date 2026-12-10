@@ -2635,15 +2635,15 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
   /* 枠 565：本人が黒い窓に打つ一行（panelView.humanOp）は、ヨシの釦の段（#halfRow）のすぐ上に yb-rec と同じ白の太枠で一件ずつ出す。0件なら箱を作らない（前と一字も違わない）。出ている間は赤い行（red の k:'humanop'）を外す。押すと一行を写す */
   {
     const LF4 = String.fromCharCode(10), hL = cutFn(html, 'hopList'), hH = cutFn(html, 'hopHtml'), hP = cutFn(html, 'paintHumanOp'), oR4 = cutFn(html, 'omoteRows'), oF4 = cutFn(html, 'omoteRowsOf'), cR4 = cutFn(html, 'crewRows');
-    const styleLine = (html.match(/  var HOP_BTN_STYLE = '[^'\n]*';/) || [''])[0];
+    const styleLine = (html.match(/  var HOP_BTN_STYLE = '[^'\n]*';/) || [''])[0], hAskLine = (html.match(/  var HOP_ASK_STYLE = [^\n]*/) || [''])[0];
     let res = null;
     try {
-      res = new Function('PC', 'var window = { PanelCore: PC }, lastStateObj = {}, lastStatePulledAt = null, lastHumanOp = [], hopCopied = -1, kids = [];' + LF4
-        + "function core() { return window.PanelCore; } function jobTitleText() { return ''; } function fallback() { } var navigator = {};" + LF4
+      res = new Function('PC', 'var window = { PanelCore: PC }, lastStateObj = {}, lastStatePulledAt = null, lastHumanOp = [], hopAsk = \'\', hopReady = true, hopPend = {}, kids = [];' + LF4
+        + "function core() { return window.PanelCore; } function jobTitleText() { return ''; } function fallback() { } var navigator = {}; function hopNow() { return 0; } function hopPendWrite() { } function ybTopic() { return ''; }" + LF4
         + "function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }" + LF4
         + "var row = { id: 'halfRow' }, par = { insertBefore: function (b, r) { kids.splice(kids.indexOf(r), 0, b); b.parentNode = par; }, removeChild: function (b) { kids.splice(kids.indexOf(b), 1); b.parentNode = null; } }; row.parentNode = par; kids.push(row);" + LF4
         + "function $(id) { return id === 'halfRow' ? row : null; } var document = { getElementById: function (id) { for (var i = 0; i < kids.length; i++) { if (kids[i].id === id) { return kids[i]; } } return null; }, createElement: function () { return { id: '', innerHTML: '', setAttribute: function (k, v) { this[k] = v; } }; } };" + LF4
-        + styleLine + LF4 + hL + LF4 + hH + LF4 + hP + LF4 + cR4 + LF4 + oR4 + LF4 + oF4 + LF4
+        + styleLine + LF4 + hAskLine + LF4 + hL + LF4 + hH + LF4 + hP + LF4 + cR4 + LF4 + oR4 + LF4 + oF4 + LF4
         + "return function (d) { lastHumanOp = hopList(d); paintHumanOp(); lastStateObj = d; var b = document.getElementById('hopBox'); return { order: kids.map(function (k) { return k.id; }).join(','), html: b ? b.innerHTML : '', red: omoteRowsOf(false, { now: 0 }).filter(function (x) { return x.c === 'bad'; }).map(function (x) { return x.t; }).join('|') }; };")(PCORE);
     } catch (e) { note('白枠の一行を回せない：' + e.message); }
     const RED = (n) => [].concat(n ? [{ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：a' }] : [], [{ k: 'x', t: '赤い行' }]);
@@ -2660,21 +2660,72 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     }
     const rec = /#ybPop \.yb-row button\.yb-rec\{border:4px solid #fff; box-shadow:0 0 0 2px rgba\(255,255,255,\.3\); font-weight:700;\}/.test(html) && /#ybPop \.yb-row button\{[^}]*font-size:14px;/.test(html);
     const same = rec && styleLine.indexOf('border:4px solid #fff;box-shadow:0 0 0 2px rgba(255,255,255,.3);') >= 0 && styleLine.indexOf('font-size:13px;font-weight:700;') >= 0 && styleLine.indexOf('color:inherit;') >= 0 && styleLine.indexOf('min-height:44px;') >= 0;
-    const wired = cutFn(html, 'paintYoshiBtn').indexOf('try { paintHumanOp(); } catch (e) { }') >= 0 && html.indexOf('lastHumanOp = hopList(d);') >= 0 && hP.indexOf('navigator.clipboard.writeText(text)') >= 0 && hP.indexOf('fallback(text)') >= 0
+    const wired = cutFn(html, 'paintYoshiBtn').indexOf('try { paintHumanOp(); } catch (e) { }') >= 0 && html.indexOf('lastHumanOp = hopList(d);') >= 0 && hP.indexOf('navigator.clipboard') < 0 && hP.indexOf('hopDone(k)') >= 0
       && !/id="hopBox"/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''));
-    if (good && same && wired) { ok('本人が黒い窓に打つ一行（humanOp）：0件→箱を作らない・赤い行はそのまま／1件・2件→ヨシの釦の段の上に yb-rec と同じ白の太枠で上から一件ずつ・赤い行の🙋は外す・押せば写す（clipboard・fallback）'); }
+    if (good && same && wired) { ok('本人が黒い窓に打つ一行（humanOp）：0件→箱を作らない・赤い行はそのまま／1件・2件→ヨシの釦の段の上に yb-rec と同じ白の太枠で上から一件ずつ・赤い行の🙋は外す・押しても写さない（枠 606）'); }
     else { ng('本人が黒い窓に打つ一行の白枠が違う（出方 ' + good + '・白枠の見た目 ' + same + '・配り ' + wired + '）：' + det); }
     /* 枠 589：白枠の字は iPhone の幅（390px）で折り返して全文が出る：字は 13px 以下・行の高さは中身なり。一行固定（nowrap）・…で切る（ellipsis・line-clamp）・高さ固定・隠す（overflow:hidden）・字の切り詰め（slice 等）をしない。長い一行（200字）も切らずに出る */
     {
       const fs589 = /font-size:([0-9]+)px;/.exec(styleLine), px589 = fs589 ? Number(fs589[1]) : 99;
       const wrap589 = styleLine.indexOf('white-space:normal;') >= 0 && styleLine.indexOf('overflow-wrap:anywhere;') >= 0 && styleLine.indexOf('height:auto;') >= 0
         && !/nowrap|ellipsis|line-clamp|max-height|overflow:hidden|[^-]height:[0-9]/.test(styleLine);
-      const cut589 = !/\.slice\(|\.substr|\.substring\(|…/.test(hH) && /esc\(x\.line\)/.test(hH) && hP.indexOf('String(x.line)') >= 0 && !/\.slice\(|\.substr/.test(hL);
+      const cut589 = !/\.slice\(|\.substr|\.substring\(|…/.test(hH) && /esc\(x\.line\)/.test(hH) && !/\.slice\(|\.substr/.test(hP) && !/\.slice\(|\.substr/.test(hL);   /* 枠 606：押しても写さないので String(x.line) は無い。描く所で切らない事だけ見る */
       let long589 = false; const L589 = 'あ'.repeat(120) + '1 その共有のリンクを止める 2 二つ目を空にする 3 出し直して窓へ' + 'い'.repeat(46);
       if (res) { const rL = res({ panelView: { red: RED(1), humanOp: [{ frame: '589', line: L589 }] } }); long589 = rL.html.indexOf('🙋 オヌシが黒い窓に打つ一行：' + L589 + '</button>') >= 0; }
       if (px589 <= 13 && wrap589 && cut589 && long589) { ok('白枠の字は iPhone の幅で折り返して全文：字 ' + px589 + 'px（13px 以下）・行の高さは中身なり・nowrap／ellipsis／line-clamp／高さ固定／隠すなし・字の切り詰めなし・長い一行（' + L589.length + '字）も全文（枠 589）'); }
       else { ng('白枠の字が iPhone の幅で切れる書き方（字 ' + px589 + 'px・折り返し ' + wrap589 + '・切り詰めなし ' + cut589 + '・長い一行 ' + long589 + '）（枠 589）'); }
     }
+  }
+  /* 枠 606：白枠を押すと写さず、その行のすぐ下に「済んだ」「まだ」（confirm は使わない）。済んだ＝行をすぐ隠し、郵便受けへ『hop-done <key>』を一度だけ。
+     落ち方：電波が無い（送りが落ちる）・ntfy が断る・宛先が無い・郵便受けが詰まる／VAIO が寝ている（10分たっても写しに在る）→ 元に戻して「送れていない」。
+     二度押しは一度だけ送る。押した後に古い写しが届いても隠したまま。写しを読む前（読み直し直後）は控えを消さない。key の無い古い写しは送らずに「送れていない」 */
+  {
+    const LF6 = String.fromCharCode(10), hL6 = cutFn(html, 'hopList'), hH6 = cutFn(html, 'hopHtml'), hP6 = cutFn(html, 'paintHumanOp'), hD6 = cutFn(html, 'hopDone');
+    const sL6 = (html.match(/  var HOP_BTN_STYLE = '[^'\n]*';/) || [''])[0], aL6 = (html.match(/  var HOP_ASK_STYLE = [^\n]*/) || [''])[0];
+    let mk = null;
+    try {
+      mk = new Function('PC', 'var window = { PanelCore: PC }, lastHumanOp = [], hopAsk = \'\', hopReady = true, hopPend = {}, NOW = 1000000, TOPIC = \'t\', MODE = \'ok\', SENT = [], kids = [];' + LF6
+        + "function core() { return window.PanelCore; } function hopNow() { return NOW; } function hopPendWrite() { } function ybTopic() { return TOPIC; } function setTimeout() { }" + LF6
+        + "function fetch(u, o) { SENT.push(o && o.body); return { then: function (a, b) { if (MODE === 'reject') { b(new Error('net')); } else { a({ ok: MODE !== 'refuse' }); } } }; }" + LF6
+        + "function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }" + LF6
+        + "var row = { id: 'halfRow' }, par = { insertBefore: function (b, r) { kids.splice(kids.indexOf(r), 0, b); b.parentNode = par; }, removeChild: function (b) { kids.splice(kids.indexOf(b), 1); b.parentNode = null; } }; row.parentNode = par; kids.push(row);" + LF6
+        + "function $(id) { return id === 'halfRow' ? row : null; } var document = { getElementById: function (id) { for (var i = 0; i < kids.length; i++) { if (kids[i].id === id) { return kids[i]; } } return null; }, createElement: function () { return { id: '', innerHTML: '', setAttribute: function (k, v) { this[k] = v; } }; } };" + LF6
+        + sL6 + LF6 + aL6 + LF6 + hL6 + LF6 + hH6 + LF6 + hD6 + LF6 + hP6 + LF6
+        + "function hopNow() { return NOW; } function hopPendWrite() { }" + LF6   /* cutFn の hopHtml は次の閉じまでを拾うので本の hopNow（Date.now）も入る。後に置いた作り値で上書き */
+        + "function box() { return document.getElementById('hopBox'); }" + LF6
+        + "function click(i, act) { var b = box(); if (!b || !b.onclick) { return false; } b.onclick({ target: { closest: function () { return { getAttribute: function (a) { return a === 'data-hop' ? String(i) : (act || null); } }; } } }); return true; }" + LF6
+        + "return { state: function (ho, ready) { lastHumanOp = hopList({ panelView: { humanOp: ho } }); if (ready !== false) { hopReady = true; } paintHumanOp(); }, cold: function () { hopReady = false; lastHumanOp = []; paintHumanOp(); }, click: click, html: function () { var b = box(); return b ? b.innerHTML : ''; }, set: function (k, v) { if (k === 'NOW') { NOW = v; } if (k === 'TOPIC') { TOPIC = v; } if (k === 'MODE') { MODE = v; } }, sent: function () { return SENT.slice(); }, pend: function () { return JSON.parse(JSON.stringify(hopPend)); }, done: function (k) { hopDone(k); } };");
+    } catch (e) { note('枠 606 の白枠を回せない：' + e.message); }
+    const H6 = [{ key: 'n:606', frame: '枠606', line: '一行目' }, { key: 'h:2026-12-10 09:00:00', frame: '枠', line: '二行目' }];
+    const rows6 = (h) => (h.match(/class="hop-rec"/g) || []).length, ask6 = (h) => (h.match(/class="hop-ask"/g) || []).length, ng6 = (h) => (h.match(/送れていない/g) || []).length;
+    const res6 = [], put6 = (name, okv, det) => { res6.push([name, !!okv, det || '']); };
+    if (mk) {
+      let t = mk(PCORE); t.state(H6);
+      put6('出す・押す前は二行・済んだ／まだ無し', rows6(t.html()) === 2 && ask6(t.html()) === 0);
+      t.click(0); const hA = t.html();
+      put6('押すと一行目のすぐ下に済んだ・まだ', ask6(hA) === 1 && hA.indexOf('data-hopact="done"') > hA.indexOf('一行目') && hA.indexOf('data-hopact="done"') < hA.indexOf('二行目') && hA.indexOf('>済んだ<') >= 0 && hA.indexOf('>まだ<') >= 0 && t.sent().length === 0);
+      t.click(0, 'mada'); put6('まだ＝元に戻す（送らない）', ask6(t.html()) === 0 && rows6(t.html()) === 2 && t.sent().length === 0);
+      t.click(0); t.click(0, 'done'); put6('済んだ＝すぐ消える・hop-done <key> を一度', rows6(t.html()) === 1 && t.html().indexOf('一行目') < 0 && JSON.stringify(t.sent()) === JSON.stringify(['hop-done n:606']));
+      t.done('n:606'); put6('二度押し＝送らない', t.sent().length === 1);
+      t.set('NOW', 1000000 + 9 * 60000); t.state(H6); put6('9分・写しにまだ在る＝隠したまま', rows6(t.html()) === 1);
+      t.set('NOW', 1000000 + 10 * 60000); t.state(H6); put6('10分・写しにまだ在る（郵便受けが詰まる／VAIO が寝ている）＝戻して送れていない', rows6(t.html()) === 2 && ng6(t.html()) === 1 && t.html().indexOf('一行目') >= 0);
+      t.click(0); t.click(0, 'done'); put6('送れていないからもう一度済んだ＝送り直す', t.sent().length === 2 && rows6(t.html()) === 1);
+      t.state(H6.slice(1)); put6('VAIO で落ちた写し＝控えは gone', (t.pend()['n:606'] || {}).st === 'gone');
+      t.state(H6); put6('押した後に古い写しが届く＝隠したまま', rows6(t.html()) === 1 && ng6(t.html()) === 0);
+      t.cold(); t.state(H6, false); put6('読み直し直後（写しを読む前）は控えを消さない', !!t.pend()['n:606']);
+      let u = mk(PCORE); u.set('MODE', 'reject'); u.state(H6); u.click(0); u.click(0, 'done'); put6('電波が無い（送りが落ちる）＝戻して送れていない', rows6(u.html()) === 2 && ng6(u.html()) === 1 && u.sent().length === 1);
+      let v = mk(PCORE); v.set('MODE', 'refuse'); v.state(H6); v.click(1); v.click(1, 'done'); put6('ntfy が断る＝戻して送れていない', rows6(v.html()) === 2 && ng6(v.html()) === 1);
+      let w = mk(PCORE); w.set('TOPIC', ''); w.state(H6); w.click(0); w.click(0, 'done'); put6('宛先が無い＝送らずに送れていない', w.sent().length === 0 && ng6(w.html()) === 1);
+      let z = mk(PCORE); z.state([{ frame: '枠', line: '古い形' }]); z.click(0); z.click(0, 'done'); put6('key の無い古い写し＝送らずに送れていない', z.sent().length === 0 && ng6(z.html()) === 1);
+      w.state([]); put6('写しから消えた行の控えは消える', Object.keys(w.pend()).length === 0 && w.html() === '');
+    }
+    const look6 = aL6.indexOf("HOP_SUB_STYLE = 'flex:1 1 40%;min-height:44px;border-radius:8px;border:1px solid var(--dim);background:transparent;color:inherit;font-size:14px;'") >= 0 && aL6.indexOf('gap:8px;') >= 0 && aL6.indexOf("HOP_GO_STYLE = 'background:#1e6fd9;border-color:#1e6fd9;color:#fff;font-weight:700;'") >= 0
+      && sL6.indexOf('font-size:13px;font-weight:700;line-height:1.45;') >= 0 && sL6.indexOf('border:4px solid #fff;') >= 0;
+    const noCopy6 = !/confirm\(|clipboard|fallback\(/.test(hP6 + hD6 + hH6) && hD6.indexOf("'hop-done ' + k") >= 0 && hD6.indexOf("'https://ntfy.sh/' + encodeURIComponent(topic)") >= 0
+      && typeof PCORE.hopSettle === 'function' && PCORE.HOP_WAIT_MS === 600000 && html.indexOf('lastHumanOp = hopList(d); hopReady = true;') >= 0;
+    const bad6 = res6.filter(x => !x[1]).map(x => x[0]);
+    if (mk && res6.length === 16 && !bad6.length && look6 && noCopy6) { ok('白枠の「済んだ」「まだ」（枠 606）：' + res6.length + '通り（押す→すぐ下に二つ・まだで戻る・済んだで消え hop-done を一度・二度押し・10分・電波・断り・宛先なし・古い写し・読み直し・key なし）・釦は ybPop に揃う・写さない'); }
+    else { ng('白枠の「済んだ」「まだ」が違う（枠 606）：通らない ' + JSON.stringify(bad6) + '・数 ' + res6.length + '・見た目 ' + look6 + '・写さない／送り ' + noCopy6); }
   }
   /* v210：panel-core.js の指定（?_v=）と中の VER も同じ数（違うと古い取り置きを掴むか、部品と本の版がずれる） */
   { const vSrc = pick(html, '<script src="panel-core.js?_v=', '"'); if (vSrc && vSrc === vScript && PCORE.VER === vScript) { ok('panel-core.js の指定（?_v=' + vSrc + '）と中の VER（' + PCORE.VER + '）も同じ版'); } else { ng('panel-core.js の版がずれた（?_v=' + vSrc + '・VER ' + PCORE.VER + '・PANEL_VER ' + vScript + '）'); } }
