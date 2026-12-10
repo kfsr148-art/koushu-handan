@@ -1,5 +1,6 @@
 // phone-gate.js -- iPhone のショートカットから画面一枚を受けて、局の始まりの助言を（文か声で）返す受け口（公開版）
-//   使い方：node phone-gate.js              … 受け口と cloudflared の使い捨ての抜け道を起こし、今の番地を「自分の」秘密の gist に置く
+//   使い方：node phone-gate.js              … 受け口と cloudflared の使い捨ての抜け道を起こし、今の番地を ntfy.sh の「自分だけの長い乱数の題」に置く（前から gist を使っている人は gist にも書く）
+//           node phone-gate.js --auto-setup … iPhone の設定がまだ（data/setup-done.txt が無い）なら控えの頁を自分で出し、黒い窓に QR を出す
 //           node phone-gate.js --setup      … 上に加え、家の中の網だけに設定の控えの頁を30分出す（番地を拾う先と合言葉）
 //           node phone-gate.js --no-tunnel  … 抜け道を起こさない（このパソコンの中だけの試し）
 //           node phone-gate.js --ports=18729,18731,18732  … 口の番号（本体の写し・受け口・控えの頁）を替える
@@ -9,6 +10,7 @@
 //   Node 22 以上（WebSocket と fetch を使う）。判定は Edge か Chrome をヘッドレスで動かして行う。
 const fs = require('fs'), path = require('path'), cp = require('child_process'), http = require('http'), crypto = require('crypto'), os = require('os');
 const m4a = require('./lib/m4a.js'), pieces = require('./lib/pieces.js');
+const ntfyLib = require('./lib/addr-ntfy.js'), qrText = require('./lib/qr-text.js'), keepAwake = require('./lib/keepawake.js'), autostart = require('./lib/autostart.js');
 const HERE = __dirname, DATA = path.join(HERE, 'data');
 fs.mkdirSync(DATA, { recursive: true });
 const has = n => process.argv.includes(n);
@@ -21,8 +23,8 @@ const SITE = String(env.PHONE_GATE_SITE || CFG.site || 'https://kfsr148-art.gith
 const PORTS = (argv('--ports') || env.PHONE_GATE_PORTS || '').split(',').map(Number);
 const P_PAGE = PORTS[0] || (CFG.ports && CFG.ports.page) || 18729, P_API = PORTS[1] || (CFG.ports && CFG.ports.api) || 18731, P_SETUP = PORTS[2] || (CFG.ports && CFG.ports.setup) || 18732;
 const TOKEN = env.PHONE_GATE_GITHUB_TOKEN || env.GITHUB_TOKEN || CFG.githubToken || '';
-const GIST_FILE = 'mahjong-gate-addr.txt', MAX = 12 * 1024 * 1024;
-const LOG = path.join(DATA, 'gate.log'), KEYF = path.join(DATA, 'key.txt'), GISTF = path.join(DATA, 'gist.json'), CACHE = path.join(DATA, 'site-cache');
+const GIST_FILE = 'mahjong-gate-addr.txt', MAX = 12 * 1024 * 1024, NTFY_BASE = String(env.PHONE_GATE_NTFY_BASE || ntfyLib.BASE).replace(/\/+$/, ''), GH_BASE = String(env.PHONE_GATE_API_BASE || 'https://api.github.com/').replace(/\/?$/, '/');
+const LOG = path.join(DATA, 'gate.log'), KEYF = path.join(DATA, 'key.txt'), GISTF = path.join(DATA, 'gist.json'), CACHE = path.join(DATA, 'site-cache'), TOPICF = path.join(DATA, 'ntfy-topic.txt'), DONEF = path.join(DATA, 'setup-done.txt');
 const log = m => { const line = new Date().toLocaleString('sv-SE') + ' ' + m; console.log(line); try { fs.appendFileSync(LOG, line + '\n'); } catch (e) { } };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 // ---- 合言葉：設定か環境変数に無ければ、一度だけ作って data/key.txt に置く（紛らわしい字を除く20字） ----
@@ -32,6 +34,12 @@ if (!KEY) {
   KEY = fs.readFileSync(KEYF, 'utf8').trim();
 }
 if (KEY.length < 16) { log('合言葉が短すぎるので起きない（16字以上にしてください）'); process.exit(1); }
+// ---- 番地を置く先：ntfy.sh の題（推せない長さの乱数・初回に作って data/ に控える。人に見せない） ----
+let TOPIC = ''; try { TOPIC = fs.readFileSync(TOPICF, 'utf8').trim(); } catch (e) { }
+if (!ntfyLib.topicOk(TOPIC)) { TOPIC = ntfyLib.makeTopic(); fs.writeFileSync(TOPICF, TOPIC); }
+const GIST_ON = () => !!(CFG.gistId || fs.existsSync(GISTF));   // 前から gist の人（設定か data/gist.json がある）だけ gist にも書く。新しい人は ntfy だけ
+const PUB = new ntfyLib.Publisher({ topic: TOPIC, base: NTFY_BASE, log: m => log(m) });
+const SETTING = ntfyLib.makeSetting(TOPIC, KEY);   // 設定の字（題と合言葉を一つにした物）
 const H = s => crypto.createHash('sha256').update(String(s)).digest();
 const keyOk = k => crypto.timingSafeEqual(H(k || ''), H(KEY));
 // ---- 届いた画面を手元に取っておく（既定は取っておかない） ----
@@ -298,6 +306,7 @@ const api = http.createServer((q, res) => {
     const type = b[0] === 0x89 && b[1] === 0x50 ? 'image/png' : b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : '';
     if (!type) { log('画像でない頼み（' + b.length + 'B・' + from + '）'); return fail(415, b.length ? '画像が届いていません。本文を要求はファイルにして、変換されたイメージを選んでください。' : '中身が空で届きました。本文を要求はファイルにして、変換されたイメージを選んでください。'); }
     saveShot(b, type);
+    try { if (!fs.existsSync(DONEF)) { fs.writeFileSync(DONEF, new Date().toISOString()); log('iPhone からの最初の頼みが届いた（設定済みにした）'); } } catch (e) { }
     if (busy) return fail(429, '前の判定の最中です。');
     busy = true;
     try { log('受けた（' + from + '）'); const r = await Promise.race([advise(b, type, wantVoice, wantVoice ? voiceChoice(q.headers) : null), wait(25000).then(() => ({ ok: false, text: '時間がかかりすぎました。' }))]); if (wantVoice) { combo = r.combo || ''; if (r.voice) sound(r.voice); else fail(500, r.text || '声が作れませんでした。'); } else say(200, r.text || '助言の文が作れませんでした。局の始まりの画面でもう一度叩いてください。'); }
@@ -311,7 +320,7 @@ api.requestTimeout = 60000;
 //   gist の番号は data/gist.json に控える。config の gistId を書けば、その gist を使う（別のパソコンへ移した時など）。
 async function ghApi(method, url, body) {
   if (TOKEN) {
-    const r = await fetch('https://api.github.com/' + url, { method, headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'mahjong-phone-gate', 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
+    const r = await fetch(GH_BASE + url, { method, headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'mahjong-phone-gate', 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
     if (!r.ok) throw new Error('GitHub が ' + r.status + ' を返した');
     return r.json();
   }
@@ -342,38 +351,48 @@ async function checkTunnel() {   // 3分おき。外からの道が3回続けて
   if (bad >= 3) { bad = 0; addr = ''; try { tunnel.kill(); } catch (e) { } }
 }
 function openTunnel() {
+  if (env.PHONE_GATE_FAKE_TUNNEL) { const fk = new (require('events'))(); tunnel = { stdout: fk, stderr: new (require('events'))(), on() { }, kill() { } }; setTimeout(() => fk.emit('data', env.PHONE_GATE_FAKE_TUNNEL), 500); }   // 試し用：本物の抜け道を起こさず、決めた番地が開いた事にする
+  else {
   tunnel = cp.spawn(findCloudflared(), ['tunnel', '--no-autoupdate', '--url', 'http://127.0.0.1:' + P_API], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
   tunnel.on('error', e => log('cloudflared を起こせない（' + e.message + '）。README の「cloudflared」を見てください'));
+  }
   let got = false;
-  const see = d => { const m = String(d).match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/); if (m && !got) { got = true; const put = async () => { if (closing) return; try { await putAddress(m[0]); log('抜け道が開いた。今の番地を自分の秘密の gist に置いた'); } catch (e) { log('番地を gist に置けない（60秒後にやり直す）：' + String(e.message).split('\n')[0].slice(0, 120)); setTimeout(put, 60000); } }; put(); addr = m[0]; bad = 0; } };
+  const see = d => { const m = String(d).match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/); if (m && !got) { got = true; log('抜け道が開いた'); PUB.set(m[0]); PUB.tick(); if (GIST_ON()) { const put = async () => { if (closing) return; try { await putAddress(m[0]); log('今の番地を自分の秘密の gist にも置いた'); } catch (e) { log('番地を gist に置けない（60秒後にやり直す）：' + String(e.message).split('\n')[0].slice(0, 120)); setTimeout(put, 60000); } }; put(); } addr = m[0]; bad = 0; } };
   tunnel.stdout.on('data', see); tunnel.stderr.on('data', see);
-  tunnel.on('exit', c => { if (closing) return; log('抜け道が閉じた（' + c + '）。20秒後に開き直す'); setTimeout(openTunnel, 20000); });
+  if (tunnel.on) tunnel.on('exit', c => { if (closing) return; log('抜け道が閉じた（' + c + '）。20秒後に開き直す'); setTimeout(openTunnel, 20000); });
 }
 // ---- 設定の控えの頁（家の中の網だけ・30分で閉じる） ----
-const PRIVATE = a => /^(::ffff:)?(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(a || '');
+const LOOP = !!env.PHONE_GATE_SETUP_LOOPBACK;   // 試し用：控えの頁を 127.0.0.1 に出す
+const PRIVATE = a => /^(::ffff:)?(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)/.test(a || '') || (LOOP && /^(::ffff:)?127\./.test(a || ''));
 let setupOpen = false;
 function openSetup() {
   if (setupOpen) return log('控えの頁はもう開いている');
-  const lan = Object.values(os.networkInterfaces()).flat().filter(a => a && a.family === 'IPv4' && !a.internal && PRIVATE(a.address)).map(a => a.address)[0];
+  const lan = Object.values(os.networkInterfaces()).flat().filter(a => a && a.family === 'IPv4' && !a.internal && PRIVATE(a.address)).map(a => a.address)[0] || (LOOP ? '127.0.0.1' : '');
   if (!lan) return log('家の中の網の番号が無いので、控えの頁は出さない');
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const srv = http.createServer((q, res) => {
     if (!PRIVATE(q.socket.remoteAddress) || q.headers['cf-connecting-ip']) { res.writeHead(403); return res.end(); }
     let g = {}; try { g = JSON.parse(fs.readFileSync(GISTF, 'utf8')); } catch (e) { }
-    const row = (label, v) => '<h3>' + esc(label) + '</h3><p style="word-break:break-all;font:16px monospace">' + esc(v) + '</p><button style="font-size:18px;padding:12px;min-height:44px" onclick="navigator.clipboard?navigator.clipboard.writeText(' + esc(JSON.stringify(v)) + '):0;var t=document.createElement(\'textarea\');t.value=' + esc(JSON.stringify(v)) + ';document.body.appendChild(t);t.select();document.execCommand(\'copy\');t.remove();this.textContent=\'写した\'">写す</button>';
+    const copy = v => '<button style="font-size:18px;padding:12px;min-height:44px" onclick="navigator.clipboard?navigator.clipboard.writeText(' + esc(JSON.stringify(v)) + '):0;var t=document.createElement(\'textarea\');t.value=' + esc(JSON.stringify(v)) + ';document.body.appendChild(t);t.select();document.execCommand(\'copy\');t.remove();this.textContent=\'写した\'">写す</button>';
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-    res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ショートカットの控え</title><body style="font-family:sans-serif;padding:12px">' + row('一：番地を拾う先（gist の raw）', g.raw || '（まだ無い。抜け道が開くまで少し待って開き直す）') + row('二：合言葉（ヘッダ X-Key の値）', KEY) + '<p>この二つは人に見せないでください。</p>');
+    res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ショートカットの控え</title><body style="font-family:sans-serif;padding:12px">'
+      + '<h3>設定の字（これ一つだけ）</h3><p id="setting" style="word-break:break-all;font:16px monospace">' + esc(SETTING) + '</p>' + copy(SETTING)
+      + '<p>ショートカットの一つ目に「テキスト」を置いてこの字を貼る。<br>・題＝「:」で分けた前の方（「テキストを分割」の1つ目）<br>・合言葉＝先頭の「題:」を取り除いた残り（X-Key に入れる）<br>・番地を拾う先＝ https://ntfy.sh/（題）/raw?poll=1&amp;since=latest</p>'
+      + (GIST_ON() ? '<h3>前からの gist の道（今まで通りも動く）</h3><p style="word-break:break-all;font:14px monospace">' + esc((() => { try { return JSON.parse(fs.readFileSync(GISTF, 'utf8')).raw || ''; } catch (e) { return '（まだ無い）'; } })()) + '</p>' : '')
+      + '<p>この字は人に見せないでください。</p>');
   });
   setupOpen = true; srv.on('error', e => { setupOpen = false; log('控えの頁を開けない：' + e.message); });
-  srv.listen(P_SETUP, lan, () => log('設定の控えの頁（家の中だけ・30分）：http://' + lan + ':' + P_SETUP + '/'));
+  srv.listen(P_SETUP, lan, () => { const url = 'http://' + lan + ':' + P_SETUP + '/'; log('設定の控えの頁（家の中だけ・30分）：' + url); try { console.log('\niPhone のカメラでこの QR を読むと控えの頁が開きます（家の Wi-Fi の中だけ）：\n\n' + qrText.render(url) + '\n\n' + url + '\n'); log('黒い窓に QR を出した'); } catch (e) { log('QR を出せなかった：' + e.message); } });
   setTimeout(() => { srv.close(); setupOpen = false; log('設定の控えの頁を閉じた（受け口はそのまま動く）'); }, 30 * 60000);
 }
 async function bye() {
   if (closing) return; closing = true;
   try { tunnel && tunnel.kill(); } catch (e) { }
+  keepAwake.stop();
   await closeBrowser();   // 判定の窓を子まで閉じる（親だけ止めると子が残る）
   try { edge && edge.kill(); } catch (e) { }
-  if (!has('--no-tunnel') && !has('--local') && fs.existsSync(GISTF)) { try { await Promise.race([putAddress('off'), wait(15000)]); } catch (e) { } }
+  if (!has('--no-tunnel') && !has('--local')) { try { await Promise.race([PUB.off(), wait(15000)]); } catch (e) { } }
+  if (!has('--no-tunnel') && !has('--local') && GIST_ON() && fs.existsSync(GISTF)) { try { await Promise.race([putAddress('off'), wait(15000)]); } catch (e) { } }
   process.exit(0);
 }
 process.on('SIGINT', bye); process.on('SIGTERM', bye); process.on('SIGHUP', bye);
@@ -384,9 +403,11 @@ const STOPF = path.join(DATA, 'stop.txt'), SETUPF = path.join(DATA, 'setup-on.tx
   await openJudge();
   await new Promise((r, j) => { api.once('error', j); api.listen(P_API, '127.0.0.1', r); });
   log('受け口を開けた（このパソコンの中 ' + P_API + '）');
-  if (!has('--no-tunnel') && !has('--local')) { openTunnel(); setInterval(checkTunnel, 180000); }
+  keepAwake.start(log);
+  try { await autostart.once(HERE, DATA, log); } catch (e) { log('自動の始まりの問いで誤り：' + e.message); }
+  if (!has('--no-tunnel') && !has('--local')) { openTunnel(); setInterval(checkTunnel, 180000); setInterval(() => PUB.tick(), 15000); }
   setInterval(() => { if (fs.existsSync(SETUPF)) { fs.rmSync(SETUPF, { force: true }); openSetup(); } }, 2000);
-  if (has('--setup')) openSetup();
+  if (has('--setup') || (has('--auto-setup') && !fs.existsSync(DONEF))) openSetup();
   edge.on('exit', () => { if (!closing) { log('判定の窓が閉じたので終わる'); bye(); } });
   setInterval(() => { if (fs.existsSync(STOPF)) { fs.rmSync(STOPF, { force: true }); log('止める札があったので終わる'); bye(); } }, 2000);
 })().catch(async e => { log('誤り ' + (e && e.message || e)); closing = true; await closeBrowser(); try { edge && edge.kill(); } catch (x) { } process.exit(1); });

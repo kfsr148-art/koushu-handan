@@ -1,0 +1,42 @@
+// w620-screen.js -- 試し用の作り画面（雀魂の手牌と同じ並びで、組の牌の見本から PNG を組む）。scratchpad/jobs/w591-e2e.js の同じ手を写した。
+'use strict';
+const fs = require('fs'), path = require('path'), zlib = require('zlib');
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return b => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }; })();
+function png(w, h, rgb) {
+  const raw = Buffer.alloc((w * 3 + 1) * h);
+  for (let y = 0; y < h; y++) { raw[y * (w * 3 + 1)] = 0; rgb.copy(raw, y * (w * 3 + 1) + 1, y * w * 3, (y + 1) * w * 3); }
+  const chunk = (t, d) => { const len = Buffer.alloc(4); len.writeUInt32BE(d.length); const td = Buffer.concat([Buffer.from(t, 'latin1'), d]); const c = Buffer.alloc(4); c.writeUInt32BE(CRC(td)); return Buffer.concat([len, td, c]); };
+  const ih = Buffer.alloc(13); ih.writeUInt32BE(w, 0); ih.writeUInt32BE(h, 4); ih[8] = 8; ih[9] = 2;
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ih), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
+function drawTpl(buf, W, tpl, x0, y0, tw, th) {   // 24x32 の RGB（見本）を双一次で tw x th に広げて置く
+  const sw = 24, sh = 32;
+  for (let y = 0; y < th; y++) for (let x = 0; x < tw; x++) {
+    const fx = Math.max(0, Math.min(sw - 1, (x + 0.5) * sw / tw - 0.5)), fy = Math.max(0, Math.min(sh - 1, (y + 0.5) * sh / th - 0.5));
+    const ix = Math.floor(fx), iy = Math.floor(fy), ax = fx - ix, ay = fy - iy, jx = Math.min(sw - 1, ix + 1), jy = Math.min(sh - 1, iy + 1);
+    const o = ((y0 + y) * W + (x0 + x)) * 3;
+    for (let c = 0; c < 3; c++) { const p = (a, b) => tpl[(b * sw + a) * 3 + c]; buf[o + c] = Math.round(p(ix, iy) * (1 - ax) * (1 - ay) + p(jx, iy) * ax * (1 - ay) + p(ix, jy) * (1 - ax) * ay + p(jx, jy) * ax * ay); }
+  }
+}
+function makeScreen(kitDir) {
+  const set = path.join(kitDir, 'sets', 'jantama');
+  const kumi = JSON.parse(fs.readFileSync(path.join(set, 'kumi.json'), 'utf8'));
+  const tpl = JSON.parse(fs.readFileSync(path.join(set, kumi.tiles), 'utf8'));
+  let dtpl = {}; try { dtpl = JSON.parse(fs.readFileSync(path.join(set, kumi.dora_tiles), 'utf8')); } catch (e) { }
+  const W = (kumi.frame && kumi.frame.width) || 1760, A = (kumi.frame && kumi.frame.aspect) || 2.167, H = Math.round(W / A);
+  const buf = Buffer.alloc(W * H * 3);
+  for (let i = 0; i < W * H; i++) { buf[i * 3] = 28; buf[i * 3 + 1] = 66; buf[i * 3 + 2] = 48; }   // 卓の緑
+  // 13枚目は白い割合の関門（check.last）を通るよう、見本の中で最も白い P（白）を置く
+  const hand = ['m2', 'm3', 'm4', 'p3', 'p4', 'p6', 's5', 's6', 's7', 'E', 'E', 'N', 'P'].filter(k => tpl[k]);
+  const ck = kumi.check || {}, wh = ck.white || kumi.hand, la = ck.last;
+  const xa = wh.x1 * W, xb = la ? la.x2 * W : wh.x2 * W, pitch = (xb - xa) / 13;
+  const ya = Math.round(wh.y1 * H), yb = Math.round(wh.y2 * H);
+  hand.forEach((k, i) => { const x0 = Math.round(xa + i * pitch) + 1, x1 = Math.round(xa + (i + 1) * pitch) - 1; drawTpl(buf, W, tpl[k], x0, ya, x1 - x0, yb - ya); });
+  const dk = dtpl.p4 ? 'p4' : Object.keys(dtpl)[0] || 'p4', dsrc = dtpl[dk] || tpl[dk];
+  const d = kumi.dora, dx0 = Math.round(d.x1 * W) + 4, dx1 = Math.round(d.x2 * W) - 4, dy0 = Math.round(d.y1 * H) + 4, dy1 = Math.round(d.y2 * H) - 4;
+  drawTpl(buf, W, dsrc, dx0, dy0, dx1 - dx0, dy1 - dy0);
+  const b = png(W, H, buf);
+  return { png: b, hand, dora: dk, size: W + 'x' + H, bytes: b.length };
+}
+
+module.exports = { makeScreen };

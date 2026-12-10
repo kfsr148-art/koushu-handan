@@ -3,7 +3,7 @@
   "githubToken": "",
   "_githubToken": "番地を置く秘密の gist を書くための、自分の GitHub のトークン（権限は gist だけ）。空なら gh CLI（gh auth login 済み）を使う。環境変数 GITHUB_TOKEN でも渡せる。",
   "gistId": "",
-  "_gistId": "空なら初回に新しい秘密の gist を作り、番号を data/gist.json に控える。別のパソコンへ移す時だけ、前の gist の番号を書く。",
+  "_gistId": "（前から gist を使っている人だけ。新しい人は ntfy.sh を使うので書かない）空なら初回に新しい秘密の gist を作り、番号を data/gist.json に控える。別のパソコンへ移す時だけ、前の gist の番号を書く。",
   "key": "",
   "_key": "合言葉（16字以上）。空なら初回に20字を作って data/key.txt に置く。環境変数 PHONE_GATE_KEY でも渡せる。",
   "site": "https://kfsr148-art.github.io/koushu-handan",
