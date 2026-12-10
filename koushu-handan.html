@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1586">
+<html lang="ja" data-ver="1587">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1329,6 +1329,10 @@
     font-size: clamp(12px, 3vh, 15px); padding: 1.2vh 14px; cursor: pointer; text-align: left;
   }
   .title-btn:active { background: rgba(212,180,110,0.22); }
+  /* 枠 605：本体を読み終わるまで、タイトルの釦は薄く「読み込み中…」（titleGo が覚えて、読み終わったら動かす） */
+  #titleScreen.t-loading .title-btn { opacity: 0.45; }
+  #titleScreen .t-wait { display: none; color: var(--bone); opacity: 0.7; font-size: clamp(12px, 3vh, 15px); margin-bottom: 0.6vh; }
+  #titleScreen.t-loading .t-wait { display: block; }
   /* 画面内エラー窓。console の見えない実機（iPhone の画面写しだけで回している）で、
      例外をそのまま写真に写すための赤帯。どの覆いよりも上に出す
      （最上位はミニゲームの .tori-overlay ＝ 100002）。押すと閉じる。
@@ -1435,14 +1439,34 @@
   if(bar) bar.addEventListener('click', function(){ bar.style.display = 'none'; n = 0; });
 })();
 </script>
-  <div id="titleScreen">
+<script>
+/* 枠 605：タイトルの釦の受け口。本体（12.9MB）を読み終わる前に釦を押すと、後で定義される関数（closeTitleScreen 等）がまだ無くて落ちた（TypeError）。
+   釦は titleGo を呼ぶ。関数がまだ無ければ押した事を覚え、読み終わったら一度だけ動かす。読み終わるまで釦は薄く「読み込み中…」。 */
+(function(){
+  var GO = { tool: ['closeTitleScreen', 'ssMarkTool'], watch: ['closeTitleScreen', 'watchOpen'], adv: ['closeTitleScreen', 'advStart'], tori: ['closeTitleScreen', 'toriOpen'], cat: ['closeTitleScreen', 'catRoomOpen'], info: ['openInfoList'] };
+  var pending = null, done = false, tries = 0;
+  function ok(k){ var f = GO[k]; for(var i = 0; i < f.length; i++){ if(typeof window[f[i]] !== 'function') return false; } return true; }
+  function run(k){ GO[k].forEach(function(n){ window[n](); }); }
+  window.titleGo = function(k){ if(!GO[k]) return; if(done && ok(k)) return run(k); pending = k; };
+  function fin(){
+    if(done) return;
+    for(var k in GO){ if(!ok(k)){ tries++; setTimeout(fin, tries < 300 ? 200 : 1000); return; } }
+    done = true;
+    var ts = document.getElementById('titleScreen'); if(ts) ts.classList.remove('t-loading');
+    if(pending){ var p = pending; pending = null; run(p); }
+  }
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(fin, 0); });
+})();
+</script>
+  <div id="titleScreen" class="t-loading">
     <h1>🀄️タイトル画面</h1>
-    <button type="button" class="title-btn" onclick="window.closeTitleScreen(); window.ssMarkTool();">🀄️配牌攻守判定</button>
-    <button type="button" class="title-btn" onclick="window.closeTitleScreen(); window.watchOpen();">⚓ 船長の見張り台</button>
-    <button type="button" class="title-btn" onclick="window.closeTitleScreen(); window.advStart();">🚢 ミシシッピー現場猫事件</button>
-    <button type="button" class="title-btn" onclick="window.closeTitleScreen(); window.toriOpen();">🐦 一索の鳥</button>
-    <button type="button" class="title-btn" onclick="window.closeTitleScreen(); window.catRoomOpen();">⚙️ 設定</button>
-    <button type="button" class="title-btn" onclick="window.openInfoList();">📖 説明欄</button>
+    <div class="t-wait">読み込み中…</div>
+    <button type="button" class="title-btn" onclick="window.titleGo('tool');">🀄️配牌攻守判定</button>
+    <button type="button" class="title-btn" onclick="window.titleGo('watch');">⚓ 船長の見張り台</button>
+    <button type="button" class="title-btn" onclick="window.titleGo('adv');">🚢 ミシシッピー現場猫事件</button>
+    <button type="button" class="title-btn" onclick="window.titleGo('tori');">🐦 一索の鳥</button>
+    <button type="button" class="title-btn" onclick="window.titleGo('cat');">⚙️ 設定</button>
+    <button type="button" class="title-btn" onclick="window.titleGo('info');">📖 説明欄</button>
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <radialGradient id="gb" cx="38%" cy="34%" r="72%"><stop offset="0%" stop-color="#3f7ec4"/><stop offset="75%" stop-color="#1f5fa8"/><stop offset="100%" stop-color="#143f70"/></radialGradient>
@@ -1453,7 +1477,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1586</div>
+  <div id="verTag">v1587</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
