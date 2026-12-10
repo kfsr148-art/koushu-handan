@@ -333,8 +333,9 @@ async function ghApi(method, url, body) {
   return JSON.parse(cp.execFileSync('gh', ['api', '-X', method, url, '--input', '-'], { input: JSON.stringify(body), encoding: 'utf8', timeout: 60000, windowsHide: true }));
 }
 async function putAddress(text) {
-  const files = { [GIST_FILE]: { content: text } };
   let g = null; try { g = JSON.parse(fs.readFileSync(GISTF, 'utf8')); } catch (e) { }
+  const gname = (g && typeof g.raw === 'string' && /\/raw\/([^/?#]+)$/.exec(g.raw) || [])[1] || GIST_FILE;   // 枠 629：前からの gist は控えの raw の名（addr.txt 等）へ書く（ショートカットが読む名を替えない）
+  const files = { [gname]: { content: text } };
   if (!g && CFG.gistId) { const r = await ghApi('GET', 'gists/' + CFG.gistId); g = { id: r.id, raw: 'https://gist.githubusercontent.com/' + r.owner.login + '/' + r.id + '/raw/' + GIST_FILE }; fs.writeFileSync(GISTF, JSON.stringify(g)); }
   if (!g) {
     const r = await ghApi('POST', 'gists', { public: false, description: 'mahjong phone gate address', files });
