@@ -1,0 +1,64 @@
+# 枠 620・621 の一段目の確かめ（雲の Windows・手で起こす）。
+#   Node も cloudflared も無い所から配る一式（phone-gate-kit）を start-gate.cmd で通し、ntfy.sh 経由で番地を拾って画面を POST し、声が返るまで確かめる。
+#   ＊起こし方：gh workflow run w620-win.yml     （見込み 8〜15分・上限 25分）
+#   ＊setup-node は使わない。runner に入っている node は台本（tools/w620-win-test.js）を回すだけで、受け口には渡さない
+#     （台本が PATH から node と cloudflared を外した環境で start-gate.cmd を起こす＝「Node 22 以上が無い」扱いになり、公式の node.exe を一式の中へ落とす）。
+#   ＊本物の GitHub の gist は叩かない（偽の口）。ntfy.sh は走りごとの乱数の題で本物。題・合言葉・番地は記録に残さない。
+#   ＊結果は main に書かない。job.yml と同じく専用の枝 cloud-out の reports/ へ積む（読む側：git fetch origin cloud-out → git show origin/cloud-out:reports/<名>）。
+
+name: w620 windows 試し
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w620-win
+  cancel-in-progress: false
+
+jobs:
+  w620:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 一式を通す（Node も cloudflared も無い所から）
+        run: |
+          mkdir -p reports
+          node tools/w620-win-test.js
+        timeout-minutes: 20
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > "$RUNNER_TEMP/chg.txt"
+          if [ ! -s "$RUNNER_TEMP/chg.txt" ]; then echo '置く物が無い'; exit 0; fi
+          tar cf "$RUNNER_TEMP/chg.tar" -T "$RUNNER_TEMP/chg.txt"
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf "$RUNNER_TEMP/chg.tar"
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w620 windows 試しの結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            timeout 5 ping -n 6 127.0.0.1 >/dev/null || true
+          done
+          echo '置けなかった'
+          exit 1
