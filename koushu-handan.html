@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1588">
+<html lang="ja" data-ver="1589">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1477,7 +1477,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1588</div>
+  <div id="verTag">v1589</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -1581,6 +1581,17 @@
       ・全員0にすると、猫の気まぐれで決まる。<br>
       ・1人だけに任せると、その審判の目だけで攻めと守りを半々に分ける。<br>
       「全員5に戻す」を押せば、元に戻る。<br>
+      ひと押しで重みを入れる釦もある（二人以上の組は、該当者が5・ほかは0）。<br>
+      ・ヨシ！組＝現場猫だけ10。<br>
+      ・石橋組＝執事と兎だけ。<br>
+      ・イケイケ組＝先生と現場猫だけ。<br>
+      ・AIに丸投げ組＝紳士（AI）だけ10。<br>
+      ・動物園組＝現場猫と兎だけ。<br>
+      ・お茶会組＝お嬢様・マダム・執事だけ。<br>
+      ・人間だけ組＝人柄の7人だけ。<br>
+      ・ランダム＝12の目それぞれを0〜10でくじ引き（全員0は出ない）。<br>
+      ・最強＝執事10・軍師5・ずんだ10・お嬢様1・マダム5・一姫0・先生0・現場猫2・枝豆0・紳士9・兎7・大元10。607 の試しで全員5より強かった組。<br>
+      ・強い＝最強からずんだだけ1にした組。607 の試しで全員5より強かった組（2位）。<br>
       <details><summary>1人だけに任せた時の細かい所</summary>先生のように、攻めと守りを半々に分ける線を引けない審判もいる。その審判1人だけに任せた時は、ほかの時と同じく手の挙げ方のまま決まる。</details>
       </div><br>
       <div id="helpSec5"><b>5 おまけ：猫牌・枝豆・AI、3つの目安って何？</b><br>
@@ -11936,9 +11947,13 @@ function advDecodeWav(ab) {
     list.style.cssText = 'display:flex; flex-direction:column; gap:8px;';
     const u = judgeWeightsLoad();
     const btnCss = 'width:44px; height:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:16px; flex:0 0 auto;';
+    let curGroup = '';
+    const groupLn = document.createElement('div');
+    groupLn.style.cssText = 'margin-top:8px; color:#c9b98a; min-height:1.5em;';
     const status = document.createElement('div');
     status.style.cssText = 'margin-top:8px; color:#c9b98a; min-height:1.5em;';
     const showStatus = function(){
+      groupLn.textContent = curGroup ? ('いま：' + curGroup) : '';
       const on = JUDGE_W_KEYS.filter(function(k){ return u[k] > 0; });
       if(on.length === 0) status.textContent = '今：審判不在・猫の気まぐれ';
       else if(on.length === 1) status.textContent = JUDGE_SOLO_LINE[on[0]] ? ('今：' + JUDGE_W_NAMES[on[0]] + 'だけ') : ('今：' + JUDGE_W_NAMES[on[0]] + 'だけ（半々の線を引けない審判なので、票の形のまま）');
@@ -11959,7 +11974,7 @@ function advDecodeWav(ab) {
       vals[k] = val;
       const plus = document.createElement('button');
       plus.type = 'button'; plus.textContent = '＋'; plus.style.cssText = btnCss;
-      const set = function(n){ u[k] = Math.max(0, Math.min(10, n)); val.textContent = String(u[k]); judgeWeightsSave(u); showStatus(); };
+      const set = function(n){ u[k] = Math.max(0, Math.min(10, n)); val.textContent = String(u[k]); curGroup = ''; judgeWeightsSave(u); showStatus(); };
       minus.onclick = function(){ set(u[k] - 1); };
       plus.onclick = function(){ set(u[k] + 1); };
       row.appendChild(nm); row.appendChild(minus); row.appendChild(val); row.appendChild(plus);
@@ -11969,9 +11984,40 @@ function advDecodeWav(ab) {
     reset.type = 'button';
     reset.textContent = '全員5に戻す';
     reset.style.cssText = 'margin-top:10px; width:100%; min-height:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px;';
-    reset.onclick = function(){ JUDGE_W_KEYS.forEach(function(k){ u[k] = 5; vals[k].textContent = '5'; }); judgeWeightsSave(u); showStatus(); };
+    reset.onclick = function(){ curGroup = ''; JUDGE_W_KEYS.forEach(function(k){ u[k] = 5; vals[k].textContent = '5'; }); judgeWeightsSave(u); showStatus(); };
     showStatus();
-    sheet.appendChild(head); sheet.appendChild(hint); sheet.appendChild(list); sheet.appendChild(reset); sheet.appendChild(status);
+    /* v（枠 608）：一押しの組。重みの入れ方は目盛りの set と同じ（u へ入れて judgeWeightsSave）。 */
+    const JW_NINGEN = ['butler', 'strategist', 'blunt', 'lady', 'french', 'ichihime', 'sensei'];
+    const JW_GROUPS = [
+      ['ヨシ！組', { cat: 10 }],
+      ['石橋組', { butler: 5, usagi: 5 }],
+      ['イケイケ組', { sensei: 5, cat: 5 }],
+      ['AIに丸投げ組', { ai: 10 }],
+      ['動物園組', { cat: 5, usagi: 5 }],
+      ['お茶会組', { lady: 5, french: 5, butler: 5 }],
+      ['人間だけ組', (function(){ const o = {}; JW_NINGEN.forEach(function(k){ o[k] = 5; }); return o; })()],
+      ['ランダム', null],
+      ['最強', { butler: 10, strategist: 5, blunt: 10, lady: 1, french: 5, ichihime: 0, sensei: 0, cat: 2, eda: 0, ai: 9, usagi: 7, oomoto: 10 }],
+      ['強い', { butler: 10, strategist: 5, blunt: 1, lady: 1, french: 5, ichihime: 0, sensei: 0, cat: 2, eda: 0, ai: 9, usagi: 7, oomoto: 10 }]
+    ];
+    const groupBox = document.createElement('div');
+    groupBox.id = 'judgeWeightGroups';
+    groupBox.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;';
+    JW_GROUPS.forEach(function(g){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = g[0];
+      b.style.cssText = 'flex:1 1 40%; min-width:0; min-height:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px;';
+      b.onclick = function(){
+        const w = {};
+        if(g[1]){ JUDGE_W_KEYS.forEach(function(k){ w[k] = g[1][k] || 0; }); }
+        else { do { JUDGE_W_KEYS.forEach(function(k){ w[k] = Math.floor(Math.random() * 11); }); } while(JUDGE_W_KEYS.every(function(k){ return w[k] === 0; })); }
+        JUDGE_W_KEYS.forEach(function(k){ u[k] = w[k]; vals[k].textContent = String(u[k]); });
+        curGroup = g[0]; judgeWeightsSave(u); showStatus();
+      };
+      groupBox.appendChild(b);
+    });
+    sheet.appendChild(head); sheet.appendChild(hint); sheet.appendChild(list); sheet.appendChild(reset); sheet.appendChild(groupBox); sheet.appendChild(groupLn); sheet.appendChild(status);
     ov.appendChild(sheet);
     document.body.appendChild(ov);
     return ov;
