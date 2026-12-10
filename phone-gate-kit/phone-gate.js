@@ -38,7 +38,7 @@ if (KEY.length < 16) { log('合言葉が短すぎるので起きない（16字�
 let TOPIC = ''; try { TOPIC = fs.readFileSync(TOPICF, 'utf8').trim(); } catch (e) { }
 if (!ntfyLib.topicOk(TOPIC)) { TOPIC = ntfyLib.makeTopic(); fs.writeFileSync(TOPICF, TOPIC); }
 const GIST_ON = () => !!(CFG.gistId || fs.existsSync(GISTF));   // 前から gist の人（設定か data/gist.json がある）だけ gist にも書く。新しい人は ntfy だけ
-const PUB = new ntfyLib.Publisher({ topic: TOPIC, base: NTFY_BASE, log: m => log(m) });
+const PUB = new ntfyLib.Publisher({ topic: TOPIC, base: NTFY_BASE, log: m => log(m), verify: async () => (await fetch(ntfyLib.pickUrl(TOPIC, NTFY_BASE), { signal: AbortSignal.timeout(10000) })).text() });
 const SETTING = ntfyLib.makeSetting(TOPIC, KEY);   // 設定の字（題と合言葉を一つにした物）
 const H = s => crypto.createHash('sha256').update(String(s)).digest();
 const keyOk = k => crypto.timingSafeEqual(H(k || ''), H(KEY));
@@ -391,7 +391,7 @@ async function bye() {
   keepAwake.stop();
   await closeBrowser();   // 判定の窓を子まで閉じる（親だけ止めると子が残る）
   try { edge && edge.kill(); } catch (e) { }
-  if (!has('--no-tunnel') && !has('--local')) { try { await Promise.race([PUB.off(), wait(15000)]); } catch (e) { } }
+  if (!has('--no-tunnel') && !has('--local')) { try { await Promise.race([PUB.off(), wait(45000)]); } catch (e) { } }
   if (!has('--no-tunnel') && !has('--local') && GIST_ON() && fs.existsSync(GISTF)) { try { await Promise.race([putAddress('off'), wait(15000)]); } catch (e) { } }
   process.exit(0);
 }

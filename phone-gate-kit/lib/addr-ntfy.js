@@ -14,9 +14,10 @@ async function post(topic, text, base) {
   if (!r.ok) throw new Error('ntfy が ' + r.status + ' を返した');
 }
 class Publisher {
-  constructor(o) { this.topic = o.topic; this.send = o.send || ((t, x) => post(t, x, o.base)); this.now = o.now || Date.now; this.log = o.log || (() => { }); this.retryMs = o.retryMs || 60000; this.hourMs = o.hourMs || 3600000; this.addr = ''; this.dirty = false; this.sentAt = 0; this.nextTry = 0; this.busy = false; this.closed = false; }
+  constructor(o) { this.topic = o.topic; this.send = o.send || ((t, x) => post(t, x, o.base)); this.now = o.now || Date.now; this.log = o.log || (() => { }); this.retryMs = o.retryMs || 60000; this.hourMs = o.hourMs || 3600000; this.addr = ''; this.dirty = false; this.sentAt = 0; this.nextTry = 0; this.busy = false; this.closed = false; this.cur = null; this.verify = o.verify || null; this.offTries = o.offTries || 3; this.offGapMs = o.offGapMs == null ? 2000 : o.offGapMs; }
   set(addr) { this.addr = addr; this.dirty = !!addr; this.nextTry = 0; }
-  async tick() {   // 15秒おきに呼ぶ。送る時だけ送る
+  tick() { const p = this._tick(); this.cur = p; return p; }   // 15秒おきに呼ぶ。送る時だけ送る
+  async _tick() {
     if (this.closed || this.busy || !this.addr) return false;
     const t = this.now();
     if (t < this.nextTry) return false;
@@ -27,6 +28,18 @@ class Publisher {
     catch (e) { this.nextTry = this.now() + this.retryMs; this.log('ntfy に届かない（60秒後にやり直す）：' + String(e.message).split('\n')[0].slice(0, 100)); return false; }
     finally { this.busy = false; }
   }
-  async off() { this.closed = true; this.addr = ''; try { await this.send(this.topic, 'off'); this.log('ntfy の番地を off にした'); } catch (e) { this.log('ntfy へ off を送れなかった'); } }
+  // 止める時：走っている送りが済むのを待ってから "off" を送り、拾い直して "off" になっているのを確かめる（ならなければ3回までやり直す）。送れなかった事は記録に残す。
+  async off() {
+    this.closed = true; this.addr = '';
+    try { if (this.cur) await this.cur; } catch (e) { }
+    for (let i = 1; i <= this.offTries; i++) {
+      try {
+        await this.send(this.topic, 'off');
+        if (this.verify) { const v = String(await this.verify()).trim(); if (v !== 'off') { this.log('ntfy へ off を送ったが、拾い直すと off でなかった（' + i + '回目）'); if (i < this.offTries) await new Promise(r => setTimeout(r, this.offGapMs)); continue; } }
+        this.log('ntfy の番地を off にした' + (this.verify ? '（拾い直して確かめた）' : '')); return true;
+      } catch (e) { this.log('ntfy へ off を送れなかった（' + i + '回目）：' + String(e.message).split('\n')[0].slice(0, 80)); if (i < this.offTries) await new Promise(r => setTimeout(r, this.offGapMs)); }
+    }
+    this.log('ntfy の番地を off にできなかった（番地は最後に置いた物のまま残る）'); return false;
+  }
 }
 module.exports = { BASE, makeTopic, topicOk, pickUrl, makeSetting, parseSetting, Publisher, post };
