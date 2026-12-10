@@ -213,5 +213,6 @@
 - 三、一つの段が10分を超えたら道具の後の hook（`turn-mark.js`）が一度だけ知らせる（[雲]・[決] の段は数えない）。その場で割り直し `job-sync.js split "N本：…"`（前の割りは「割り直し HH:MM」で残る）。割れない時は `split --nosplit "訳"`。
 - 四、**割り方は司令塔が決める。**窓はまず司令塔（`.claude/agents/shireitou.md`・model: fable・読むだけ）を呼び、返しの「割り:」で `frame-in --shirei "fable｜<割り>"`（走り中は `job-sync.js shirei "…"`）。司令塔の割り振りを勝手に変えず、無理な時は出し直させる。
 - 四の2、働き手は `hataraki-1〜3`（model: opus に固定・書き替えは名指しのファイルか自分の worktree・git は窓）。出す時 `job-sync.js hataraki <名> start "何を" --est 分`、返ったら `hataraki <名> done [--n 数]`（落ちたら `fail`）。済み・落ちは `~/.claude/shirei-ledger.tsv` に見込みと実測が残る。早く空いた者には司令塔が残りを回し直す。終わりに司令塔へ済みの条件と働き手の報告を渡し、出来を突き合わせさせてから札を出す。
+- 四の2の2、（枠 628）文書・台本・README の中身を書く時は、bash の echo やヒアドキュメントで書かず、ファイルを書く道具を使う。bash で書くしかない時は区切りを `<<'EOF'`（引用符で囲む）にする（囲まないと中の `$` やバッククォートが展開されて走る）。働き手を起こす時の頼み書きにも同じ一行を入れる。
 - 四の3、定義が読まれていない時（`Agent type 'shireitou' not found`）は general-purpose を `model: fable` で呼び最初に shireitou.md を読ませる（働き手も general-purpose を `model: opus`）。Fable が使えない・Fable の週の枠が 90% を超えた時は司令塔だけ opus で呼び、札にそう書く。
 - 四の4、札の頭に司令塔の割り方と訳・働き手のモデル名・使った分（`node ~/.claude/use-snap.js` の前後）。パネルの今の仕事の箱に「司令塔（モデル）：割り方」と働き手の行。経緯：docs/sahou-keii.md#作法53
