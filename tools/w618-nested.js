@@ -16,7 +16,7 @@ const elapsed = () => Math.round((Date.now() - T0) / 1000);
 async function main() {
   const lines = []; const say = s => { lines.push(s); console.log(s); };
   const inDir = path.resolve(arg('--in', path.join(ROOT, 'reports'))), outDir = path.resolve(arg('--out', path.join(ROOT, 'reports')));
-  const NCL = Number(arg('--climbs', 2000)), CLIMB_S = Number(arg('--climb-s', 330));
+  const NCL = Number(arg('--climbs', 20000)), CLIMB_S = Number(arg('--climb-s', 330));
   const NW = Math.max(1, Math.min(Number(arg('--workers', 0)) || os.cpus().length, 4));
   const from = Number(arg('--from', 0)), to = Number(arg('--to', 0));
   const ff = path.join(inDir, 'w618-folds.json');
