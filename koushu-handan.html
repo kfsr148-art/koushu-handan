@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1592">
+<html lang="ja" data-ver="1593">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1478,7 +1478,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1592</div>
+  <div id="verTag">v1593</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -1510,7 +1510,7 @@
       雀魂などで打っている最中に、iPhone の丸い釦を一回押す。<br>
       今の配牌を見て、ずんだもんの声で攻めか守りかを教えてくれる。<br>
       画面はあなたのパソコンにだけ届く。よそへは出ない。<br>
-      用意の手順は、⚙️ 設定の「麻雀の助言（iPhone の丸い釦）」にまとめてある。<br>
+      用意の手順は、⚙️ 設定の「麻雀の助言の設定の仕方」にまとめてある。<br>
       雀魂のほかのゲームで使う時は、同じ説明書の「他のゲームで使う」へ。<br><br>
       <b>3 この答え、信用できるの？</b><br>
       両面が3つあって、ドラは無し。行くか控えるか、迷う手だよね。<br>
@@ -8145,7 +8145,7 @@ function advDecodeWav(ab) {
   window.INFO_DETAIL = {
     engine: { title: '◆ このツール、何がすごいの？', body: null },   // 既存の engineHelpOverlay をそのまま開く
     koushu: { title: '◆ 配牌攻守判定', body:
-      "<b>これは何？</b><br>配牌を見て、攻めるか守るかを一言で教えてくれる。<br>向聴と受け入れは、手の分け方を全部試して数えている。<br><br>配牌をもらった直後、「この手、行っていいの？」と迷う数秒のために作った。<br>難しい数えはぜんぶこっちで済ませて、答えだけ渡す。<br><br>打ちながら聞きたい時は、iPhone の丸い釦でも聞ける。<br>手順は⚙️ 設定の「麻雀の助言（iPhone の丸い釦）」に。" },
+      "<b>これは何？</b><br>配牌を見て、攻めるか守るかを一言で教えてくれる。<br>向聴と受け入れは、手の分け方を全部試して数えている。<br><br>配牌をもらった直後、「この手、行っていいの？」と迷う数秒のために作った。<br>難しい数えはぜんぶこっちで済ませて、答えだけ渡す。<br><br>打ちながら聞きたい時は、iPhone の丸い釦でも聞ける。<br>手順は⚙️ 設定の「麻雀の助言の設定の仕方」に。" },
     watch: { title: '◆ 船長の見張り台', body:
       "<b>これは何？</b><br>配牌を見て、攻めか守りかを当てるクイズの部屋。<br>船長猫の出す配牌に「攻め」か「守り」かを答え、その場で答え合わせできる。<br><br>負けも、行動力の減りもない。<br>答え合わせは、攻守の答えと同じ仕組みが出すので、練習の正解そのものが信用できる。" },
     adv: { title: '◆ ミシシッピー現場猫事件', body:
@@ -11796,7 +11796,7 @@ function advDecodeWav(ab) {
     weightBtn.onclick = function(){ judgeWeightOpen(); };
     const phoneBtn = document.createElement('button');   // v1577（枠 581）：麻雀の助言（iPhone の丸い釦）の説明書
     phoneBtn.type = 'button';
-    phoneBtn.textContent = '麻雀の助言（iPhone の丸い釦）';
+    phoneBtn.textContent = '麻雀の助言の設定の仕方';
     phoneBtn.onclick = function(){ phoneAdviceOpen(); };
     const kotobaBtn = document.createElement('button');
     kotobaBtn.type = 'button';
@@ -11903,7 +11903,7 @@ function advDecodeWav(ab) {
       const head = document.createElement('div');
       head.style.cssText = 'display:flex; align-items:center; gap:10px; margin-bottom:8px;';
       const ttl = document.createElement('span');
-      ttl.textContent = '◆ 麻雀の助言（iPhone の丸い釦）';
+      ttl.textContent = '◆ 麻雀の助言の設定の仕方';
       ttl.style.cssText = 'font-size:12px; font-weight:bold;';
       const close = document.createElement('button');
       close.type = 'button';
@@ -15600,12 +15600,25 @@ window.ssCanvasTap = function(e){
 #phoneAdviceBlock .step .tx{flex:1 1 auto; min-width:0;}
 #phoneAdviceBlock .gap{color:#e0a060;}
 #phoneAdviceBlock .note{color:#b8b090;}
+#phoneAdviceBlock .intro{margin:4px 0 8px; line-height:1.6;}
 </style>
 
-<h3>◆ 麻雀の助言（iPhone の丸い釦）</h3>
+<h3>◆ 麻雀の助言の設定の仕方</h3>
+<div class="intro">
+・麻雀の画面に、うっすら透けた丸いボタンが浮かびます。<br>
+・配牌が来たら、打ち始める前にそれを一回押すだけ。<br>
+・ボタン一つで、ずんだもん等の声が「この手は攻めか守りか・どう打つか」を言います。パソコンが画面を受けてから声を作り終えるまで約2秒（作者のパソコンで今日76回押した真ん中の値）。これに iPhone から画面を送る時間が足されます。<br>
+・雀魂はそのまま使えます。他の麻雀ゲームも、組を作れば使えます（下の「他のゲームで使う（組を作る）」）。<br>
+・ゲームの画面を切り替えたり、牌を打ち込んだりしなくてよい。<br>
+・無料です。画面の写真は自分のパソコンにだけ届きます。
+</div>
 <div>要る物は、iPhone の丸い釦と自分のパソコンだけ。無料で、用意の手順は⚙️ 設定にある。</div>
 <div>iPhone の画面に出した丸い釦（AssistiveTouch）を一回押すと、その時の画面をあなた自身のパソコンへ送り、配牌を読んで判定し、ずんだもんの声で助言を返します。画面の写真はあなたのパソコンにだけ届きます。</div>
-<div class="note">用意する物：iPhone（ショートカットのアプリが入っているもの）・Windows のパソコン（打っている間はつけたままにします）。</div>
+<div class="note">用意する物：iPhone（ショートカットのアプリが入っているもの）・Windows か Mac のパソコン（打っている間はつけたままにします）。</div>
+<div class="note"><b>使える iPhone</b>：iOS 14.5 以上（ショートカットの「スクリーンショットを撮る」が iOS 14.5 から）。iOS 14・15 は iPhone 6s／SE（第1世代）以降に入るので、iPhone 6s／SE（第1世代）以降。最新の iOS にしておくのを勧めます。<br>
+<b>使えるパソコン</b>：Windows は 64ビットの Windows 10 か 11（Node.js 22 は Windows 10 以上・受け口が使う cloudflared は 64ビット版だけ）。Edge か Chrome が入っている事。Mac は macOS 11 以上（Node.js 22 の下限）。Apple シリコン（M1 以降）を勧めます（cloudflared は 2027年から Intel の Mac 向けの新しい版を出さないと告げています）。<br>
+確かめたのは、作者の iPhone 一台と Windows のパソコン（メモリ 4GB）だけです。<br>
+Mac の手順は、この説明書にはまだありません（下の手順は Windows のものです）。</div>
 
 <h3>一　iPhone 側の手順</h3>
 
