@@ -64,13 +64,18 @@ function silentM4a(frames) {
 const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>マスコット</title>'
   + '<style>body{font:16px sans-serif;margin:12px;background:#0d1b16;color:#eee}video{width:120px;height:136px;background:#000;display:block;margin:0 0 8px}'
   + 'button{font-size:16px;min-height:44px;min-width:44px;margin:0 8px 8px 0;padding:0 12px;border-radius:8px;border:2px solid #556;background:#223;color:#eee}button[aria-pressed=true]{border-color:#6c6;background:#264}small{display:block;opacity:.7}</style>'
-  + '<body><video id="v" playsinline muted autoplay></video><button id="pip">小窓にする</button>'
+  + '<body><p id="how" style="margin:0 0 8px;font-size:14px;line-height:1.5">「小窓にする」で小窓が出ない時は、動画の操作の小窓の印を押す。<br>それでも出ない時は、動画を全画面にしてから小窓の印を押す。</p>'
+  + '<video id="v" playsinline controls muted autoplay></video><button id="pip">小窓にする</button>'
   + '<div id="m"></div><small id="s"></small>'
   + '<script>var L={both:"声＋マスコット",mascot:"マスコットだけ",voice:"声だけ"},v=document.getElementById("v"),cur="";'
   + 'function draw(){var h="";for(var k in L)h+=\'<button data-m="\'+k+\'" aria-pressed="\'+(k===cur)+\'">\'+L[k]+"</button>";document.getElementById("m").innerHTML=h;'
   + 'Array.prototype.forEach.call(document.querySelectorAll("[data-m]"),function(b){b.onclick=function(){fetch("/mascot/mode",{method:"POST",headers:{"X-Mascot":"1"},body:b.getAttribute("data-m")}).then(function(r){return r.text()}).then(function(t){cur=t;draw();play()})}});}'
   + 'function play(){if(cur==="voice"){v.removeAttribute("src");v.load();document.getElementById("s").textContent="声だけの設定（目録は流れません）";return}document.getElementById("s").textContent="";v.src="/mascot/live.m3u8?t="+Date.now();v.play().catch(function(){})}'
-  + 'document.getElementById("pip").onclick=function(){if(v.requestPictureInPicture)v.requestPictureInPicture().catch(function(){});else if(v.webkitSetPresentationMode)v.webkitSetPresentationMode("picture-in-picture")};'
+  + 'function inPip(){return !!document.pictureInPictureElement||v.webkitPresentationMode==="picture-in-picture"}'
+  + 'function rep(w){fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:String(w).slice(0,120)}).catch(function(){})}'
+  + 'document.getElementById("pip").onclick=function(){var said=false;function bad(w){if(said)return;said=true;rep(w)}'
+  + 'try{if(v.requestPictureInPicture)v.requestPictureInPicture().catch(function(e){bad("例外 "+(e&&e.name||e))});else if(v.webkitSetPresentationMode)v.webkitSetPresentationMode("picture-in-picture");else bad("小窓の口が無い")}catch(e){bad("例外 "+(e&&e.name||e))}'
+  + 'setTimeout(function(){if(!inPip())bad("何も起きない")},2500)};'
   + 'fetch("/mascot/mode").then(function(r){return r.text()}).then(function(t){cur=t;draw();play()});</script></body></html>';
 
 // ---- 道（/mascot 以下）。扱ったら true ----
@@ -92,6 +97,13 @@ function makeRoute(o) {
         q.on('end', () => { const t = Buffer.concat(ps).toString('utf8').trim(); if (n > 64 || MODES.indexOf(t) < 0) return send(res, 400, 'text/plain; charset=utf-8', mode); mode = t; try { fs.writeFileSync(modeFile, mode); } catch (e) { } log('知らせ方を替えた：' + MODE_LABEL[mode]); send(res, 200, 'text/plain; charset=utf-8', mode); });
         return true;
       }
+    }
+    if (sub === 'log' && q.method === 'POST') {   // 枠 630：頁の「小窓にする」が効かなかった時の一言を受け口の記録へ（X-Mascot の頭が要る・200 字まで）
+      if (q.headers['x-mascot'] !== '1') { q.resume(); send(res, 403, 'text/plain; charset=utf-8', 'no'); return true; }
+      const ps = []; let n = 0;
+      q.on('data', d => { n += d.length; if (n <= 200) ps.push(d); });
+      q.on('end', () => { const t = Buffer.concat(ps).toString('utf8').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120); log('小窓の釦が効かなかった：' + (t || '（訳なし）') + '・' + String(q.headers['user-agent'] || '').slice(0, 80)); send(res, 200, 'text/plain; charset=utf-8', 'ok'); });
+      return true;
     }
     q.resume();
     if (q.method !== 'GET' && q.method !== 'HEAD') { send(res, 405, 'text/plain; charset=utf-8', 'no'); return true; }

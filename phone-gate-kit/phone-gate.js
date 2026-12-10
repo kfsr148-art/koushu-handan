@@ -357,6 +357,22 @@ async function checkTunnel() {   // 3分おき。外からの道が3回続けて
   bad++; log('抜け道が外から通じない（' + bad + '回目）');
   if (bad >= 3) { bad = 0; addr = ''; try { tunnel.kill(); } catch (e) { } }
 }
+// ---- 枠 630：番地が替わるたび、使う人自身の知らせ（data/notify-topic.txt の ntfy の題）へ /mascot の URL を送る。題は記録に出さない・無ければ何もしない ----
+const NOTIFYF = path.join(DATA, 'notify-topic.txt');
+let notifiedAddr = '';
+async function notifyMascot(a) {
+  let t = ''; try { t = fs.readFileSync(NOTIFYF, 'utf8').replace(/^﻿/, '').trim(); } catch (e) { return; }
+  if (!t || a === notifiedAddr) return;
+  const url = a + '/mascot';
+  for (let i = 0; i < 3 && !closing; i++) {
+    try {
+      const r = await fetch(NTFY_BASE + '/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: t, title: 'マスコットの頁（番地が替わった）', message: url, click: url, tags: ['cat'] }), signal: AbortSignal.timeout(15000) });
+      if (r.ok) { notifiedAddr = a; log('マスコットの頁の URL を知らせへ送った'); return; }
+    } catch (e) { }
+    await wait(5000);
+  }
+  log('マスコットの頁の URL を知らせへ送れなかった');
+}
 function openTunnel() {
   if (env.PHONE_GATE_FAKE_TUNNEL) { const fk = new (require('events'))(); tunnel = { stdout: fk, stderr: new (require('events'))(), on() { }, kill() { } }; setTimeout(() => fk.emit('data', env.PHONE_GATE_FAKE_TUNNEL), 500); }   // 試し用：本物の抜け道を起こさず、決めた番地が開いた事にする
   else {
@@ -364,7 +380,7 @@ function openTunnel() {
   tunnel.on('error', e => log('cloudflared を起こせない（' + e.message + '）。README の「cloudflared」を見てください'));
   }
   let got = false;
-  const see = d => { const m = String(d).match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/); if (m && !got) { got = true; log('抜け道が開いた'); PUB.set(m[0]); PUB.tick(); if (GIST_ON()) { const put = async () => { if (closing) return; try { await putAddress(m[0]); log('今の番地を自分の秘密の gist にも置いた'); } catch (e) { log('番地を gist に置けない（60秒後にやり直す）：' + String(e.message).split('\n')[0].slice(0, 120)); setTimeout(put, 60000); } }; put(); } addr = m[0]; bad = 0; } };
+  const see = d => { const m = String(d).match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/); if (m && !got) { got = true; log('抜け道が開いた'); PUB.set(m[0]); PUB.tick(); notifyMascot(m[0]); if (GIST_ON()) { const put = async () => { if (closing) return; try { await putAddress(m[0]); log('今の番地を自分の秘密の gist にも置いた'); } catch (e) { log('番地を gist に置けない（60秒後にやり直す）：' + String(e.message).split('\n')[0].slice(0, 120)); setTimeout(put, 60000); } }; put(); } addr = m[0]; bad = 0; } };
   tunnel.stdout.on('data', see); tunnel.stderr.on('data', see);
   if (tunnel.on) tunnel.on('exit', c => { if (closing) return; log('抜け道が閉じた（' + c + '）。20秒後に開き直す'); setTimeout(openTunnel, 20000); });
 }

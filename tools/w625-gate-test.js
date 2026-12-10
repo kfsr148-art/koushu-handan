@@ -8,7 +8,7 @@
    ＊本物の ntfy・gist は叩かない（偽の送り手）。合言葉は走りごとの乱数で、記録には書かない。
    ＊出る物：reports/w625-gate-<刻>.md（途中でも書く）。 */
 'use strict';
-const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), http = require('http'), zlib = require('zlib');
+const crypto = require('crypto'), fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), http = require('http'), zlib = require('zlib');
 const ROOT = path.resolve(__dirname, '..');
 const KITSRC = path.join(ROOT, 'phone-gate-kit');
 const M = require(path.join(KITSRC, 'lib', 'mascot.js'));
@@ -118,13 +118,14 @@ async function main() {
   for (const st of M.STATES) for (let i = 0; i < M.NSEG; i++) { const b = Buffer.alloc(188 * 4, 0xff); b[0] = 0x47; b.write(st + '-' + i, 8, 'latin1'); fakeTs[st + '-' + i + '.ts'] = b; fs.writeFileSync(path.join(MD, st + '-' + i + '.ts'), b); }
   const key = Array.from({ length: 24 }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 31)]).join('');
   SECRETS.add(key); console.log('::add-mask::' + key);
-  let lastBody = '';
-  const fn = http.createServer((q, r) => { const ps = []; q.on('data', d => ps.push(d)); q.on('end', () => { if (q.method === 'POST') lastBody = Buffer.concat(ps).toString('utf8'); r.writeHead(200, { 'Content-Type': 'text/plain' }); r.end(q.method === 'GET' ? lastBody : 'ok'); }); });
+  let lastBody = ''; const posts = [];
+  const fn = http.createServer((q, r) => { const ps = []; q.on('data', d => ps.push(d)); q.on('end', () => { if (q.method === 'POST') { lastBody = Buffer.concat(ps).toString('utf8'); posts.push(lastBody); } r.writeHead(200, { 'Content-Type': 'text/plain' }); r.end(q.method === 'GET' ? lastBody : 'ok'); }); });
   await new Promise(r => fn.listen(0, '127.0.0.1', r));
   const PA = 18749, PB = 18751, PC = 18752, base = 'http://127.0.0.1:' + PB;
   const env = Object.assign({}, process.env, { PHONE_GATE_KEY: key, PHONE_GATE_FAKE_TUNNEL: 'https://fake-w625.trycloudflare.com', PHONE_GATE_NTFY_BASE: 'http://127.0.0.1:' + fn.address().port, PHONE_GATE_AUTOSTART: 'n', PHONE_GATE_NOPAUSE: '1' });
   for (const k of Object.keys(env)) if (/^(GITHUB_TOKEN|GH_TOKEN|PHONE_GATE_GITHUB_TOKEN)$/i.test(k)) delete env[k];
   const fd = fs.openSync(path.join(os.tmpdir(), 'koushu-w625-out-' + process.pid + '.txt'), 'w');
+  const NTOPIC = 'w630-' + crypto.randomBytes(12).toString('hex'); fs.mkdirSync(path.join(KIT, 'data'), { recursive: true }); fs.writeFileSync(path.join(KIT, 'data', 'notify-topic.txt'), NTOPIC); SECRETS.add(NTOPIC);   // 枠 630：使う人の知らせの題（偽の ntfy へ）
   const gate = cp.spawn(process.execPath, [path.join(KIT, 'phone-gate.js'), '--ports=' + PA + ',' + PB + ',' + PC], { cwd: KIT, env, stdio: ['ignore', fd, fd], windowsHide: true });
   const logF = path.join(KIT, 'data', 'gate.log');
   const stop = async () => { try { fs.writeFileSync(path.join(KIT, 'data', 'stop.txt'), 'stop'); } catch (e) { } const ok = await until(() => gate.exitCode !== null, 60000, 500); if (!ok) cp.spawnSync(process.platform === 'win32' ? 'taskkill' : 'kill', process.platform === 'win32' ? ['/PID', String(gate.pid), '/T', '/F'] : ['-9', String(gate.pid)]); return !!ok; };
@@ -134,7 +135,16 @@ async function main() {
     if (!up) return;
     const g = async (p, o) => { const r = await fetch(base + p, Object.assign({ signal: AbortSignal.timeout(30000) }, o || {})); const b = Buffer.from(await r.arrayBuffer()); return { s: r.status, b, t: b.toString('utf8'), r }; };
     const setMode = m => g('/mascot/mode', { method: 'POST', headers: { 'X-Mascot': '1' }, body: m });
+    // ---- 枠 630：番地が開いたら、使う人の知らせへ /mascot の URL が一度送られる ----
+    const sent = await until(() => /マスコットの頁の URL を知らせへ送った/.test(rd(logF)), 20000, 500);
+    const nj = posts.map(x => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(x => x && x.topic === NTOPIC);
+    rec('630：番地が開くと、使う人の知らせへ /mascot の URL が送られる（JSON・click も同じ・一度だけ）', !!sent && nj.length === 1 && nj[0].click === 'https://fake-w625.trycloudflare.com/mascot' && nj[0].message === nj[0].click, '送った数 ' + nj.length);
+    rec('630：受け口の記録に知らせの題が書かれていない', !rd(logF).includes(NTOPIC), '');
     const pg = await g('/mascot');
+    rec('630：頁の video に標準の操作（controls・playsinline）があり、上に二行の手順がある', /<video[^>]*playsinline[^>]*controls/.test(pg.t) && /小窓の印/.test(pg.t) && /全画面/.test(pg.t), '');
+    rec('630：小窓の釦の失敗の口は X-Mascot の頭が無いと断る', (await g('/mascot/log', { method: 'POST', body: 'x' })).s === 403, '');
+    const lg = await g('/mascot/log', { method: 'POST', headers: { 'X-Mascot': '1' }, body: '例外 NotSupportedError' });
+    rec('630：小窓の釦が効かなかった時の一言が受け口の記録に残る', lg.s === 200 && await until(() => /小窓の釦が効かなかった：例外 NotSupportedError/.test(rd(logF)), 5000, 200), '');
     rec('/mascot が開く（video・三択・小窓の釦。合言葉は入っていない）', pg.s === 200 && /<video/.test(pg.t) && /小窓にする/.test(pg.t) && !pg.t.includes(key), pg.b.length + 'B');
     const m0 = await g('/mascot/mode');
     rec('三択の既定は「声だけ」で、その時は目録も切れも流さない（404）', m0.t === 'voice' && (await g('/mascot/live.m3u8')).s === 404 && (await g('/mascot/seme-0.ts')).s === 404, '既定＝' + m0.t);
