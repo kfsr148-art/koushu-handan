@@ -42,9 +42,9 @@ jobs:
           set -eu
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git ls-files -m -o --exclude-standard -- reports/ > "$RUNNER_TEMP/chg.txt"
-          if [ ! -s "$RUNNER_TEMP/chg.txt" ]; then echo '置く物が無い'; exit 0; fi
-          tar cf "$RUNNER_TEMP/chg.tar" -T "$RUNNER_TEMP/chg.txt"
+          git ls-files -m -o --exclude-standard -- reports/ > .w620-chg.txt
+          if [ ! -s .w620-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w620-chg.tar -T .w620-chg.txt
           for i in 1 2 3; do
             if git fetch -q origin cloud-out 2>/dev/null; then
               git checkout -q -f -B cloud-out FETCH_HEAD
@@ -52,7 +52,7 @@ jobs:
               git checkout -q -f --orphan cloud-out
               git rm -rf -q --ignore-unmatch . || true
             fi
-            tar xf "$RUNNER_TEMP/chg.tar"
+            tar xf .w620-chg.tar
             git add reports/
             if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
             git commit -q -m 'w620 windows 試しの結果を reports/ へ（専用の枝 cloud-out）'
