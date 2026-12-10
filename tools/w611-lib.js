@@ -188,7 +188,7 @@ function workerRun() {
         if (!moved) { done = true; break; }
       }
       climbs++; if (done) { finished++; }
-      if (best >= W.d100) { up.set(u.join(','), best); trim(up); } else { down.set(u.join(','), best); trim(down); }
+      if (best >= W.d100) { up.set(u.join(','), best); trim(up); } else if (Math.round(best / W.d100 * 100) <= 99) { down.set(u.join(','), best); trim(down); }   /* 枠 615：強い1〜3 は 99点以下だけを持つ（線の下でも 100 に丸まる物で上位が埋まり、強いが 0 組になった） */
     }
     const top = m => [...m.entries()].sort((p, q) => q[1] - p[1]).slice(0, 400).map(([k, b]) => [b, k]);
     parentPort.postMessage({ climbs, finished, up: top(up), down: top(down) });
