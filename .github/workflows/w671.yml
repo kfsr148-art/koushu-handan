@@ -1,0 +1,91 @@
+# 枠 671：standalone の「マスコット」の押しが x-safari-https…/mascot?from=app（新しい窓でない・shortcuts: でない）、standalone でない時は今のまま新しい窓で https の番地/mascot、
+#   ⚙️「マスコットの使い方」にショートカットの作り方が無いこと（Playwright の webkit）と、
+#   小窓の頁の「戻る」の矢印（#back）が from=app で小窓に入った時だけ出ること（本物の Safari）を雲の macOS で当てる（手で起こす）。
+#   ＊起こし方：gh workflow run w671.yml。見込み 6分・上限 15分。
+#   ＊番地・鍵は使わない（偽の gist・偽の番地・偽の受け口は tools/w671-test.js が雲の中に立てる）。
+#   ＊結果は main に書かない。専用の枝 cloud-out の reports/ へ積む。
+
+name: w671 standalone の押しは x-safari…?from=app・小窓の頁の戻る矢印
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w671
+  cancel-in-progress: false
+
+jobs:
+  w671:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/w671-test.js
+            koushu-handan.html
+            ver.txt
+            phone-gate-kit/lib/mascot.js
+            phone-gate-kit/lib/m4a.js
+            phone-gate-kit/mascot/
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Playwright を入れる
+        run: |
+          npm install playwright@1.48.2 --no-save
+          npx playwright install webkit chromium
+
+      - name: safaridriver を立てる
+        run: |
+          sudo safaridriver --enable
+          nohup safaridriver -p 4444 > safaridriver.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4444/status > /dev/null; then echo '立った'; exit 0; fi
+            sleep 1
+          done
+          echo '立たない'; cat safaridriver.log || true; exit 1
+
+      - name: (S) 字面・(A) 押しの先・(T) 取説・(B) 戻る矢印を見る
+        run: |
+          mkdir -p reports
+          SAFARIDRIVER_PORT=4444 node tools/w671-test.js
+        timeout-minutes: 7
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .w671-chg.txt
+          if [ ! -s .w671-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w671-chg.tar -T .w671-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .w671-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w671 standalone の押しは x-safari…?from=app・小窓の頁の戻る矢印の結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            sleep 5
+          done
+          echo '置けなかった'
+          exit 1
