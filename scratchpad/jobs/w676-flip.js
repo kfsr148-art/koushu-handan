@@ -63,7 +63,7 @@ for (let i = 0; i < 3; i++) { const f = path.join(SEG, `seme-${i}.ts`); check(fs
 // 並べた画：上の段＝元の 0・15・29 コマ／中の段＝反転の 0・15・29 コマ／下の段＝守りの 0 コマ・seme-0〜2.ts の 0.5 秒目
 const P = n => path.join(OUT, n + '.png');
 function grab(src, sel, name) { sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-vf', `select=eq(n\\,${sel}),scale=-2:272:flags=lanczos,pad=iw+8:280:4:4:color=0x888888`, '-vsync', '0', '-frames:v', '1', P(name)]); }
-function grabTs(src, name) { sh('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '0.5', '-i', src, '-frames:v', '1', '-vf', 'scale=-2:272,pad=iw+8:280:4:4:color=0x888888', P(name)]); }
+function grabTs(src, name) { sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-vf', 'select=eq(n\\,15),scale=-2:272,pad=iw+8:280:4:4:color=0x888888', '-vsync', '0', '-frames:v', '1', P(name)]); if (!fs.existsSync(P(name))) throw new Error(name + ' を取れなかった'); }
 grab(SRC, 0, 'o0'); grab(SRC, 15, 'o15'); grab(SRC, 29, 'o29');
 grab(FLIP, 0, 'f0'); grab(FLIP, 15, 'f15'); grab(FLIP, 29, 'f29');
 grab(MAM, 0, 'm0'); for (let i = 0; i < 3; i++) grabTs(path.join(SEG, `seme-${i}.ts`), 't' + i);
