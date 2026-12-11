@@ -128,7 +128,7 @@ const strip = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\
 function threeSteps(raw) {
   // 形1：①②③ の順に Safari で開く／6秒／配牌攻守判定
   const t = strip(raw);
-  const i1 = t.indexOf('①'), i2 = t.indexOf('②', i1 + 1), i3 = t.indexOf('③', i2 + 1);
+  const i0 = Math.max(0, t.indexOf(SC_NAME)), i1 = t.indexOf('①', i0), i2 = t.indexOf('②', i1 + 1), i3 = t.indexOf('③', i2 + 1);
   if (i1 >= 0 && i2 > i1 && i3 > i2) {
     const s1 = t.slice(i1, i2), s2 = t.slice(i2, i3), s3 = t.slice(i3, i3 + 200);
     if (RX_SAFARI.test(s1) && RX_6.test(s2) && RX_APP.test(s3)) return '①②③：' + cut(t.slice(i1, i3 + 120), 260);
