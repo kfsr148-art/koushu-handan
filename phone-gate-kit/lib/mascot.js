@@ -67,7 +67,7 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + '<body><p id="how" style="margin:0 0 8px;font-size:14px;line-height:1.5">「小窓にする」で小窓が出ない時は、動画の操作の小窓の印を押す。<br>それでも出ない時は、動画を全画面にしてから小窓の印を押す。</p>'
   + '<video id="v" playsinline controls muted autoplay></video><button id="pip">小窓にする</button>'
   + '<div id="m"></div><small id="s"></small>'
-  + '<script>var L={both:"声＋マスコット",mascot:"マスコットだけ",voice:"声だけ"},v=document.getElementById("v"),cur="";'
+  + '<script>var L={both:"声＋マスコット",mascot:"マスコットだけ",voice:"声だけ"},v=document.getElementById("v"),cur="";try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}'   // 枠 636：小窓の動画が他のアプリ（ショートカットの声）の音を止めないように（Safari が対応していれば）
   + 'function draw(){var h="";for(var k in L)h+=\'<button data-m="\'+k+\'" aria-pressed="\'+(k===cur)+\'">\'+L[k]+"</button>";document.getElementById("m").innerHTML=h;'
   + 'Array.prototype.forEach.call(document.querySelectorAll("[data-m]"),function(b){b.onclick=function(){fetch("/mascot/mode",{method:"POST",headers:{"X-Mascot":"1"},body:b.getAttribute("data-m")}).then(function(r){return r.text()}).then(function(t){cur=t;draw();play()})}});}'
   + 'function play(){if(cur==="voice"){v.removeAttribute("src");v.load();document.getElementById("s").textContent="声だけの設定（目録は流れません）";return}document.getElementById("s").textContent="";v.src="/mascot/live.m3u8?t="+Date.now();v.play().catch(function(){})}'

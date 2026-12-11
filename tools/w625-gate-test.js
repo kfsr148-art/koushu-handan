@@ -109,6 +109,11 @@ function zipCheck() {
     rec('634：配る zip に mascot/ の切れ ' + want.length + ' 本と lib/mascot.js がある', want.length === 9 && miss.length === 0 && has('phone-gate-kit/lib/mascot.js'), '全 ' + names.length + ' 名・足りない ' + (miss.join(' ') || 'なし'));
     const bad = names.filter(x => /phone-gate-kit\/mascot\/[ms]\//.test(x) || /(^|\/)mascot-size\.txt$/.test(x) || /(^|\/)data(\/|$)/.test(x));
     rec('634：配る zip に mascot/m/・mascot/s/・mascot-size.txt・data/ が無い', bad.length === 0, bad.slice(0, 5).join(' '));
+    // 枠 636：小窓の動画が声を止めないように、切れは映像だけ（PMT の流れが H.264＝0x1b だけ）・頁は muted・playsinline・audioSession を ambient
+    const tsTypes = b => { let pmt = -1; for (let o = 0; o + 188 <= b.length; o += 188) { if (b[o] !== 0x47) return null; const pid = ((b[o + 1] & 0x1f) << 8) | b[o + 2]; if (!(b[o + 1] & 0x40)) continue; let p = o + 4; if (b[o + 3] & 0x20) p += 1 + b[p]; p += 1 + b[p]; if (pid === 0 && b[p] === 0) pmt = ((b[p + 10] & 0x1f) << 8) | b[p + 11]; else if (pid === pmt && b[p] === 2) { const end = p + 3 + (((b[p + 1] & 0x0f) << 8) | b[p + 2]) - 4, out = []; let q = p + 12 + (((b[p + 10] & 0x0f) << 8) | b[p + 11]); while (q < end) { out.push(b[q]); q += 5 + (((b[q + 3] & 0x0f) << 8) | b[q + 4]); } return out; } } return null; };
+    const withAudio = want.map(x => x.replace('phone-gate-kit/', '')).filter(x => { const t = tsTypes(fs.readFileSync(path.join(ROOT, 'phone-gate-kit', x))); return !t || t.some(s => s !== 0x1b); });
+    rec('636：切れ 9 本に音の筋が無い（映像 H.264 だけ）', withAudio.length === 0, withAudio.join(' ') || '9 本とも 0x1b だけ');
+    rec('636：頁の video に muted・playsinline、頁が audioSession を ambient にする', /<video[^>]*\bmuted\b[^>]*>/.test(M.PAGE) && /<video[^>]*\bplaysinline\b[^>]*>/.test(M.PAGE) && /audioSession\.type="ambient"/.test(M.PAGE), '');
   } catch (e) { rec('634：配る zip の確かめが落ちた', false, String(e && e.message || e)); }
   finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
