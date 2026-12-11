@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1599">
+<html lang="ja" data-ver="1600">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1478,7 +1478,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1599</div>
+  <div id="verTag">v1600</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -11947,6 +11947,18 @@ function advDecodeWav(ab) {
     weightBtn.style.minHeight = '44px'; phoneBtn.style.minHeight = '44px';   // v1577（枠 581）：説明書の釦を足して偶数に戻ったので、審判の重みと並べる（横いっぱいにすると狭い画面で一段はみ出す）
     // v1598（枠 640）：「設定の字を替える」を閉じるの隣へ（列の下に一段足すと 568x320 で下が 23px はみ出した）
     modeChange.style.marginTop = '0'; modeChange.style.width = '100%'; modeChange.style.boxSizing = 'border-box'; modeChange.style.whiteSpace = 'normal';
+    /* v1600（枠 640）：声・マスコットで釦が8段になり、背の低い横長（900x300）で下が 8px はみ出した。
+       高さが 340px 未満で幅が 700px 以上の時だけ3列にして6段に詰める（釦の大きさは削らない）。それ以外は今の2列。 */
+    function catGridFit(){
+      const wide3 = window.innerHeight < 340 && window.innerWidth >= 700;
+      buttonRow.style.gridTemplateColumns = wide3 ? 'minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)';
+      buttonRow.style.maxWidth = wide3 ? '480px' : '340px';
+      rightCol.style.maxWidth = wide3 ? '480px' : '340px';
+      rightCol.style.flexBasis = wide3 ? '480px' : '340px';
+      close.style.gridColumn = wide3 ? 'span 3' : 'auto';
+    }
+    catGridFit();
+    window.addEventListener('resize', catGridFit);
     rightCol.appendChild(buttonRow);
     rightCol.appendChild(modePaste);    // 設定の字が無い時、押すと出る貼る欄
     row.appendChild(artWrap); row.appendChild(rightCol);
