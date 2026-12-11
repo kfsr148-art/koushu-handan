@@ -9,11 +9,11 @@ function png(w, h, rgb) {
   const ih = Buffer.alloc(13); ih.writeUInt32BE(w, 0); ih.writeUInt32BE(h, 4); ih[8] = 8; ih[9] = 2;
   return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ih), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
-function drawTpl(buf, W, tpl, x0, y0, tw, th) {   // 24x32 の RGB（見本）を双一次で tw x th に広げて置く
-  const sw = 24, sh = 32;
+function drawTpl(buf, W, tpl, x0, y0, tw, th, inner) {   // 24x32 の RGB（見本）を双一次で tw x th に広げて置く。inner＝見本の縁の一画素（暗い縁）を落として中だけを広げる
+  const sw = 24, sh = 32, a0 = inner ? 1 : 0, b0 = inner ? 1 : 0, aw = inner ? sw - 2 : sw, bh = inner ? sh - 1 : sh;
   for (let y = 0; y < th; y++) for (let x = 0; x < tw; x++) {
-    const fx = Math.max(0, Math.min(sw - 1, (x + 0.5) * sw / tw - 0.5)), fy = Math.max(0, Math.min(sh - 1, (y + 0.5) * sh / th - 0.5));
-    const ix = Math.floor(fx), iy = Math.floor(fy), ax = fx - ix, ay = fy - iy, jx = Math.min(sw - 1, ix + 1), jy = Math.min(sh - 1, iy + 1);
+    const fx = a0 + Math.max(0, Math.min(aw - 1, (x + 0.5) * aw / tw - 0.5)), fy = b0 + Math.max(0, Math.min(bh - 1, (y + 0.5) * bh / th - 0.5));
+    const ix = Math.floor(fx), iy = Math.floor(fy), ax = fx - ix, ay = fy - iy, jx = Math.min(a0 + aw - 1, ix + 1), jy = Math.min(b0 + bh - 1, iy + 1);
     const o = ((y0 + y) * W + (x0 + x)) * 3;
     for (let c = 0; c < 3; c++) { const p = (a, b) => tpl[(b * sw + a) * 3 + c]; buf[o + c] = Math.round(p(ix, iy) * (1 - ax) * (1 - ay) + p(jx, iy) * ax * (1 - ay) + p(ix, jy) * (1 - ax) * ay + p(jx, jy) * ax * ay); }
   }
@@ -40,7 +40,11 @@ function makeScreen(kitDir, opts) {
   const ck = kumi.check || {}, wh = ck.white || kumi.hand, la = ck.last;
   const xa = wh.x1 * W, xb = la ? la.x2 * W : wh.x2 * W, pitch = (xb - xa) / 13;
   const ya = Math.round(wh.y1 * H), yb = Math.round(wh.y2 * H);
-  hand.forEach((k, i) => { const x0 = Math.round(xa + i * pitch) + 1, x1 = Math.round(xa + (i + 1) * pitch) - 1; drawTpl(buf, W, tpl[k], x0, ya, x1 - x0, yb - ya); });
+  // 枠 655（651 の未了の元）：前は牌の間に卓の緑 2 画素を空け、見本の暗い縁（字牌の左の列は明るさ 90 前後）も広げて置いていたので、
+  // 本体の手牌の列さがし（ssAutoBand：明るい塊の隙間は縮めた絵で gap+1 画素まで埋める）が列を一本に繋げられず、
+  // 台形の補正が無いまま既定の枠（SS_DEFAULT_CALIB＝画面全体の割合）を手牌の帯の絵に当てて切り、読みが崩れていた（雲の記録：置いた m2 m3 m4 p3 p4 p6 s5 s6 s7 E E N P →
+  // 読み m2 s3 P m4 s2 p1 p4 s9 s5r s5 s6 s6 s7・ドラなし）。牌を隙間なく並べ、見本の縁の一画素を落として置く（本物の雀魂は牌の白い面が続いている）。
+  hand.forEach((k, i) => { const x0 = Math.round(xa + i * pitch), x1 = Math.round(xa + (i + 1) * pitch); drawTpl(buf, W, tpl[k], x0, ya, x1 - x0, yb - ya, !opts.edge); });
   const dk = dtpl.p4 ? 'p4' : Object.keys(dtpl)[0] || 'p4', dsrc = dtpl[dk] || tpl[dk];
   const d = kumi.dora, dx0 = Math.round(d.x1 * W) + 4, dx1 = Math.round(d.x2 * W) - 4, dy0 = Math.round(d.y1 * H) + 4, dy1 = Math.round(d.y2 * H) - 4;
   drawTpl(buf, W, dsrc, dx0, dy0, dx1 - dx0, dy1 - dy0);
