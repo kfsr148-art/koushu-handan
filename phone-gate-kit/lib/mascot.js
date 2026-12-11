@@ -65,15 +65,21 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + '<style>html,body{min-height:100%}body{font:16px sans-serif;margin:12px;min-height:calc(100vh - 24px);cursor:pointer;background:#0d1b16;color:#eee}video{width:120px;height:136px;background:#000;display:block;margin:0 0 8px}'
   + 'button{font-size:16px;min-height:44px;min-width:44px;margin:0 8px 8px 0;padding:0 12px;border-radius:8px;border:2px solid #556;background:#223;color:#eee}button[aria-pressed=true]{border-color:#6c6;background:#264}small{display:block;opacity:.7}</style>'
   + '<body><p id="how" style="margin:0 0 8px;font-size:14px;line-height:1.5">頁のどこを触っても小窓になります。<br>小窓が出ない時は、動画の操作の小窓の印を押す。<br>それでも出ない時は、動画を全画面にしてから小窓の印を押す。</p>'
-  + '<video id="v" playsinline controls muted autoplay></video><button id="pip">小窓にする</button>'
+  + '<video id="v" playsinline controls muted autoplay preload="auto"></video><button id="pip">小窓にする</button>'
   + '<p id="m" style="margin:0 0 4px;font-size:18px">今の知らせ方：<b id="cur"><!--MODE--></b></p><small id="s"></small>'
   + '<p style="margin:8px 0;font-size:14px;line-height:1.5">変えるのは本体の ⚙️ 設定（麻雀の助言）から</p>'
   + '<script>var L={both:"声＋マスコット",mascot:"マスコットだけ",voice:"声だけ",none:"声もマスコットも無し（文だけ）"},v=document.getElementById("v"),cur="";'
   + 'function draw(){document.getElementById("cur").textContent=L[cur]||cur}'
-  + 'function play(){if(cur==="voice"||cur==="none"){v.removeAttribute("src");v.load();document.getElementById("s").textContent=cur==="none"?"文だけの設定（目録は流れません）":"声だけの設定（目録は流れません）";return}document.getElementById("s").textContent="";v.src="/mascot/live.m3u8?t="+Date.now();v.play().catch(function(){})}'
+  + 'function play(){if(cur==="voice"||cur==="none"){v.removeAttribute("src");v.load();document.getElementById("s").textContent=cur==="none"?"文だけの設定（目録は流れません）":"声だけの設定（目録は流れません）";return}document.getElementById("s").textContent="";v.src="/mascot/live.m3u8?t="+Date.now();kick();watch()}'
+  + 'function kick(){if(!v.getAttribute("src"))return;if(v.paused||v.readyState<2){try{var p=v.play();if(p&&p.catch)p.catch(function(e){lastPlayErr=(e&&e.name)||String(e)})}catch(e){lastPlayErr=(e&&e.name)||String(e)}}}'
+  + 'var lastPlayErr="",watched=false;function state(){return "rs="+v.readyState+"・ns="+v.networkState+"・err="+(v.error?v.error.code:0)+"・"+(v.paused?"止":"動")+(lastPlayErr?"・再生の断り "+lastPlayErr:"")}'
+  + 'function watch(){if(watched)return;watched=true;setTimeout(function(){if(v.getAttribute("src")&&v.readyState<2){document.getElementById("s").textContent="絵がまだ届いていません。頁を一度触ってください。";fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:"絵:8秒たっても絵が読めない "+state()}).catch(function(){})}},8000)}'
+  + 'v.addEventListener("error",function(){fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:"絵:video の誤り "+state()}).catch(function(){})});'
+  + 'v.addEventListener("loadedmetadata",function(){var e=document.getElementById("s");if(e.textContent.indexOf("読み込")>=0||e.textContent.indexOf("届いて")>=0)e.textContent="絵が届きました。もう一度触ると小窓になります。"});'
+  + ''
   + 'function inPip(){return !!document.pictureInPictureElement||v.webkitPresentationMode==="picture-in-picture"}'
   + 'function rep(w){fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:String(w).slice(0,120)}).catch(function(){})}'
-  + 'var lastAsk=0;function goPip(){if(inPip()||Date.now()-lastAsk<1500)return;lastAsk=Date.now();var said=false;function bad(w){if(said)return;said=true;rep(w)}'
+  + 'var lastAsk=0;function goPip(){kick();if(inPip()||Date.now()-lastAsk<1500)return;lastAsk=Date.now();if(v.readyState<1){document.getElementById("s").textContent="絵を読み込んでいます。読み込めたらもう一度触ってください。";return}var said=false;function bad(w){if(said)return;said=true;rep(w+"・"+state())}'
   + 'try{if(v.requestPictureInPicture)v.requestPictureInPicture().catch(function(e){bad("例外 "+(e&&e.name||e))});else if(v.webkitSetPresentationMode)v.webkitSetPresentationMode("picture-in-picture");else bad("小窓の口が無い")}catch(e){bad("例外 "+(e&&e.name||e))}'
   + 'setTimeout(function(){if(!inPip())bad("何も起きない")},2500)}'
   + 'document.addEventListener("touchend",goPip);document.addEventListener("click",goPip);'
@@ -121,7 +127,7 @@ function makeRoute(o) {
       if (q.headers['x-mascot'] !== '1') { q.resume(); send(res, 403, 'text/plain; charset=utf-8', 'no'); return true; }
       const ps = []; let n = 0;
       q.on('data', d => { n += d.length; if (n <= 200) ps.push(d); });
-      q.on('end', () => { const t = Buffer.concat(ps).toString('utf8').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120); log('小窓の釦が効かなかった：' + (t || '（訳なし）') + '・' + String(q.headers['user-agent'] || '').slice(0, 80)); send(res, 200, 'text/plain; charset=utf-8', 'ok'); });
+      q.on('end', () => { const t = Buffer.concat(ps).toString('utf8').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120); log((/^絵:/.test(t) ? '頁の絵：' + t.slice(2) : '小窓の釦が効かなかった：' + (t || '（訳なし）')) + '・' + String(q.headers['user-agent'] || '').slice(0, 80)); send(res, 200, 'text/plain; charset=utf-8', 'ok'); });
       return true;
     }
     q.resume();
