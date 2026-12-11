@@ -3,6 +3,7 @@
 //   当て：① 切れ 5 本の形（1 秒・30 コマ・240x272・H.264 baseline・AAC）② 目録（phone-gate-kit/lib/mascot.js の Live）で、同じ答えが二度続いても毎回 閉→開→答えの絵・
 //   二つの口から同じ判定が 3 秒以内に重ねて来ても一度だけ・目録が指す切れが全部ある ③ 画素：閉の頭は前の絵・閉の終わりは金属に白い字・開の頭は金属・開の終わりは答えの絵（seme-0.ts の頭と近い）
 //   ④ 並べた画 reports/w678/compare.png（閉・開の切れから 0・8・16・29 コマ目）
+// （同じ走りで反転を作り直した時も、ここで作り直す）
 'use strict';
 const cp = require('child_process'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');

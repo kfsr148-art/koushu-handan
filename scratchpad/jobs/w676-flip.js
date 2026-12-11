@@ -19,11 +19,11 @@ fs.writeFileSync(MAM, sh('git', ['show', '0c42567b8:scratchpad/w625-src/hantei_m
 
 // 女の子の箱（手元で 30 コマ全部を測った：女の子は x 96〜286・y 41〜331。字は x 26〜77。
 // x 79〜95 と 287〜297 は全コマで白。右下の角の枠は y 331 から x 290 より右に出るので、箱は x 80〜287・y 39〜331）
-const BX = 80, BY = 39, BW = 208, BH = 293;
+const BX = 80, BY = 38, BW = 208, BH = 294;   // 箱の頭は偶数の行（奇数だと crop が一つ上の行へ丸めて、女の子が 1 画素上へずれた）
 const LOG = [];
 LOG.push(`- 箱：x ${BX}〜${BX + BW - 1}・y ${BY}〜${BY + BH - 1}（この中だけ左右反転。外の字・枠・見出しは触らない）`);
 sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', SRC, '-filter_complex',
-  `[0:v]split[a][b];[b]crop=${BW}:${BH}:${BX}:${BY},hflip[f];[a][f]overlay=${BX}:${BY}[o];[o]split[s0][s1];[s0]palettegen=stats_mode=single:max_colors=256[p];[s1][p]paletteuse=new=1:dither=none`,
+  `[0:v]format=rgb24,split[a][b];[b]crop=${BW}:${BH}:${BX}:${BY},hflip[f];[a][f]overlay=${BX}:${BY}[o];[o]split[s0][s1];[s0]palettegen=stats_mode=single:max_colors=256[p];[s1][p]paletteuse=new=1:dither=none`,
   '-loop', '0', FLIP]);
 
 function probe(f) { return JSON.parse(sh('ffprobe', ['-v', 'error', '-count_frames', '-show_entries', 'stream=width,height,nb_read_frames:format=duration', '-of', 'json', f]).toString()); }
