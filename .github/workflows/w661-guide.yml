@@ -1,0 +1,74 @@
+# 枠 661：⚙️ 設定の「マスコットの使い方」を chromium 800x381 と WebKit の iPhone 13（横・縦）で開いて閉じ、はみ出しを数えて写しを撮る（雲の macOS・手で起こす）。
+#   ＊起こし方：gh workflow run w661-guide.yml。見込み 5分・上限 15分。
+#   ＊本体は読むだけ（tools/w661-guide-test.js が 127.0.0.1 の小さな http で出し、外への取得は断る）。
+#   ＊結果（reports/w661-guide-<刻>.md と reports/w661-guide-<型>.png）は main に書かない。専用の枝 cloud-out の reports/ へ積む。
+
+name: w661 マスコットの使い方（800x381・iPhone）
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w661-guide
+  cancel-in-progress: false
+
+jobs:
+  w661:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/w661-guide-test.js
+            koushu-handan.html
+            ver.txt
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm install playwright@1.48.2 --no-save
+      - run: npx playwright install webkit chromium
+
+      - name: ⚙️ からマスコットの使い方を開いて閉じる（三つの型）
+        run: |
+          mkdir -p reports
+          node tools/w661-guide-test.js
+        timeout-minutes: 8
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .w661-chg.txt
+          if [ ! -s .w661-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w661-chg.tar -T .w661-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .w661-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w661 マスコットの使い方（800x381・iPhone）の結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            sleep 5
+          done
+          echo '置けなかった'
+          exit 1
