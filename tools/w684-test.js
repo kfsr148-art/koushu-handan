@@ -101,7 +101,8 @@ async function main() {
   put(a.gate.length === 3 ? 'PASS' : 'FAIL', '横：盤面の下の左の釦が三つ見える（' + a.gate.map(g => g.t).join('｜') + '）');
   const oneRow = arr => arr.length > 0 && arr.every(g => near(g.y, arr[0].y, 1));
   put(oneRow(a.gate) ? 'PASS' : 'FAIL', '横：声・マスコット・数の声が一列（上端 ' + a.gate.map(g => Math.round(g.y)).join('／') + '）');
-  put(oneRow(a.act) && a.act.length === o.act.length ? 'PASS' : 'FAIL', '横：右の釦 ' + a.act.length + ' 個が一列（上端 ' + a.act.map(g => Math.round(g.y)).join('／') + '・v1469 は ' + o.act.length + ' 個）');
+  const oAct = o.act.filter(g => g.t !== '読取');   // 枠 684：読取は戻さない
+  put(oneRow(a.act) && a.act.length === oAct.length ? 'PASS' : 'FAIL', '横：右の釦 ' + a.act.length + ' 個が一列（上端 ' + a.act.map(g => Math.round(g.y)).join('／') + '・v1469 は読取を除いて ' + oAct.length + ' 個）');
   if (a.gate.length && a.act.length) {
     const gTop = Math.min(...a.gate.map(g => g.y)), gBot = Math.max(...a.gate.map(g => g.b)), aTop = Math.min(...a.act.map(g => g.y)), aBot = Math.max(...a.act.map(g => g.b));
     put(gTop < aBot && aTop < gBot ? 'PASS' : 'FAIL', '横：左の三つと右の五つが同じ段（左 ' + Math.round(gTop) + '〜' + Math.round(gBot) + '・右 ' + Math.round(aTop) + '〜' + Math.round(aBot) + '）');
