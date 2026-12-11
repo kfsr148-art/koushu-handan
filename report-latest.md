@@ -1,11 +1,11 @@
-﻿# 再起動-2（r1212-0354・後の測り）
+﻿# 再起動-2（r1212-0404・後の測り）
 
-**終わり** — 2026-12-12 03:54（VAIO）。定時の再起動（毎日 03:00・2026-12-07 に 15:00 の分を止めた）で再起動し、起き上がった。
+**終わり** — 2026-12-12 04:04（VAIO）。定時の再起動（毎日 03:00・2026-12-07 に 15:00 の分を止めた）で再起動し、起き上がった。
 
 | | 前 | 後 | 差 |
 |---|---|---|---|
-| 空き物理メモリ | 4766MB | **3963MB** | -803MB |
-| claude | 379MB | **166MB** | -213MB |
+| 空き物理メモリ | 4766MB | **4024MB** | -742MB |
+| claude | 379MB | **75MB** | -304MB |
 
 起き上がった刻 … 12/12/2026 03:03:14
 claude が起きた刻 … 2026-12-12 03:34:12（1本）
@@ -18,11 +18,12 @@ claude が起きた刻 … 2026-12-12 03:34:12（1本）
 ## 控えの一覧（reports/・新しい順に20件）
 
 ＊report-latest.md は毎回上書きするので、**印ごとの控えを `reports/` に残してある**。
-　ここに出るのは新しい20件。全部で **1496件**ある。
+　ここに出るのは新しい20件。全部で **1497件**ある。
 　raw で読める（下の名を押すとその控えへ飛ぶ）。
 
 | 控え | 書いた刻 | 題 |
 |---|---|---|
+| [`r1212-0404-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1212-0404-2.md) | 12-12 04:04 | 再起動-2（r1212-0404・後の測り） |
 | [`r1212-0354-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1212-0354-2.md) | 12-12 03:54 | 再起動-2（r1212-0354・後の測り） |
 | [`r1212-0352-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1212-0352-2.md) | 12-12 03:52 | 再起動-2（r1212-0352・後の測り） |
 | [`r1212-0341-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1212-0341-2.md) | 12-12 03:41 | 再起動-2（r1212-0341・後の測り） |
@@ -42,6 +43,5 @@ claude が起きた刻 … 2026-12-12 03:34:12（1本）
 | [`r1209-0345-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1209-0345-2.md) | 12-09 03:45 | 再起動-2（r1209-0345・後の測り） |
 | [`r1209-0333-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1209-0333-2.md) | 12-09 03:33 | 再起動-2（r1209-0333・後の測り） |
 | [`r1208-0330-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1208-0330-2.md) | 12-08 03:30 | 再起動-2（r1208-0330・後の測り） |
-| [`w542-times.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w542-times.md) | 12-07 23:44 | 枠 542：今夜の枠 534〜545 の時間（2026-12-07・読むだけ・23:42 時点） |
 
 <!-- 控えの一覧 ここまで -->
