@@ -65,7 +65,7 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + '<style>html,body{min-height:100%}body{font:16px sans-serif;margin:12px;min-height:calc(100vh - 24px);cursor:pointer;background:#0d1b16;color:#eee}video{width:120px;height:136px;background:#000;display:block;margin:0 0 8px}'
   + 'button{font-size:16px;min-height:44px;min-width:44px;margin:0 8px 8px 0;padding:0 12px;border-radius:8px;border:2px solid #556;background:#223;color:#eee}button[aria-pressed=true]{border-color:#6c6;background:#264}small{display:block;opacity:.7}</style>'
   + '<body><p id="how" style="margin:0 0 8px;font-size:14px;line-height:1.5">頁のどこを触っても小窓になります。<br>小窓が出ない時は、動画の操作の小窓の印を押す。<br>それでも出ない時は、動画を全画面にしてから小窓の印を押す。</p>'
-  + '<video id="v" playsinline controls muted autoplay preload="auto"></video><button id="pip">小窓にする</button>'
+  + '<video id="v" playsinline controls muted autoplay preload="auto"></video><button id="pip">押して画面の上に浮かせる</button>'
   + '<p id="m" style="margin:0 0 4px;font-size:18px">今の知らせ方：<b id="cur"><!--MODE--></b></p><small id="s"></small>'
   + '<p style="margin:8px 0;font-size:14px;line-height:1.5">変えるのは本体の ⚙️ 設定（麻雀の助言）から</p>'
   + '<script>var L={both:"声＋マスコット",mascot:"マスコットだけ",voice:"声だけ",none:"声もマスコットも無し（文だけ）"},v=document.getElementById("v"),cur="";'

@@ -82,7 +82,7 @@ async function units() {
   const sg = await fetch(base + '/mascot/seme-0.ts?n=1');
   rec('単体の道：切れが返り、無い切れ・並びの違う名は 404', sg.status === 200 && sg.headers.get('content-type') === 'video/mp2t' && (await fetch(base + '/mascot/seme-1.ts')).status === 404 && (await fetch(base + '/mascot/..%2Fx.ts')).status === 404 && (await fetch(base + '/mascot/seme-9.ts')).status === 404, '');
   const pg = await g('/mascot');
-  rec('単体の道：頁に三択と「小窓にする」があり、合言葉の欄も判定の中身も無い', pg.s === 200 && /小窓にする/.test(pg.t) && /声＋マスコット/.test(pg.t) && /マスコットだけ/.test(pg.t) && /声だけ/.test(pg.t) && !/X-Key|key=|合言葉/i.test(pg.t) && !/data-m/.test(pg.t) && /本体の ⚙️ 設定（麻雀の助言）から/.test(pg.t), pg.t.length + 'B');
+  rec('単体の道：頁に三択と「小窓にする」があり、合言葉の欄も判定の中身も無い', pg.s === 200 && /押して画面の上に浮かせる/.test(pg.t) && /声＋マスコット/.test(pg.t) && /マスコットだけ/.test(pg.t) && /声だけ/.test(pg.t) && !/X-Key|key=|合言葉/i.test(pg.t) && !/data-m/.test(pg.t) && /本体の ⚙️ 設定（麻雀の助言）から/.test(pg.t), pg.t.length + 'B');
   // ---- 枠 638：本体の設定から受ける知らせ方（署名・古い t・自分の返し）の単体。受け口は立てない（偽の ntfy は手元の一つの http） ----
   const NT = require(path.join(KITSRC, 'lib', 'addr-ntfy.js'));
   const hk = 'k'.repeat(24), sig0 = (m, tt) => crypto.createHmac('sha256', Buffer.from(hk, 'utf8')).update(Buffer.from(m + '|' + String(tt), 'utf8')).digest('hex');
@@ -254,7 +254,7 @@ async function main() {
     rec('630：小窓の釦の失敗の口は X-Mascot の頭が無いと断る', (await g('/mascot/log', { method: 'POST', body: 'x' })).s === 403, '');
     const lg = await g('/mascot/log', { method: 'POST', headers: { 'X-Mascot': '1' }, body: '例外 NotSupportedError' });
     rec('630：小窓の釦が効かなかった時の一言が受け口の記録に残る', lg.s === 200 && await until(() => /小窓の釦が効かなかった：例外 NotSupportedError/.test(rd(logF)), 5000, 200), '');
-    rec('/mascot が開く（video・三択・小窓の釦。合言葉は入っていない）', pg.s === 200 && /<video/.test(pg.t) && /小窓にする/.test(pg.t) && !pg.t.includes(key), pg.b.length + 'B');
+    rec('/mascot が開く（video・三択・小窓の釦。合言葉は入っていない）', pg.s === 200 && /<video/.test(pg.t) && /押して画面の上に浮かせる/.test(pg.t) && !pg.t.includes(key), pg.b.length + 'B');
     const m0 = await g('/mascot/mode');
     rec('三択の既定は「声だけ」で、その時は目録も切れも流さない（404）', m0.t === 'voice' && (await g('/mascot/live.m3u8')).s === 404 && (await g('/mascot/seme-0.ts')).s === 404, '既定＝' + m0.t);
     // ---- 見に来る人が一人いる間の CPU とメモリ（始め→60秒後） ----
