@@ -83,6 +83,34 @@ async function units() {
   const pg = await g('/mascot');
   rec('単体の道：頁に三択と「小窓にする」があり、合言葉の欄も判定の中身も無い', pg.s === 200 && /小窓にする/.test(pg.t) && /声＋マスコット/.test(pg.t) && /マスコットだけ/.test(pg.t) && /声だけ/.test(pg.t) && !/X-Key|key=|合言葉/i.test(pg.t), pg.t.length + 'B');
   srv.close(); fs.rmSync(tmp, { recursive: true, force: true });
+  zipCheck();
+}
+
+// ---- 枠 634：配る zip（pack-phone-gate-kit.js が組む物）の中の名の一覧（中央ディレクトリ・node の標準だけ） ----
+function zipNames(buf) {
+  let e = -1; for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) if (buf.readUInt32LE(i) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('zip の終端が見つからない');
+  const n = buf.readUInt16LE(e + 10); let p = buf.readUInt32LE(e + 16); const out = [];
+  for (let k = 0; k < n; k++) {
+    if (buf.readUInt32LE(p) !== 0x02014b50) throw new Error('中央ディレクトリが壊れている');
+    const nl = buf.readUInt16LE(p + 28), xl = buf.readUInt16LE(p + 30), cl = buf.readUInt16LE(p + 32);
+    out.push(buf.toString('utf8', p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+  }
+  return out;
+}
+function zipCheck() {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'koushu-w634-zip-')), zf = path.join(tmp, 'kit.zip');
+  try {
+    const r = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools', 'pack-phone-gate-kit.js'), zf], { encoding: 'utf8', timeout: 120000, windowsHide: true });
+    if (r.status !== 0 || !fs.existsSync(zf)) { rec('634：配る zip を組めた', false, '終了 ' + r.status + '・' + String(r.stderr).trim().slice(0, 150)); return; }
+    const names = zipNames(fs.readFileSync(zf)).map(x => x.replace(/\\/g, '/')), has = x => names.includes(x);
+    const want = []; for (const st of M.STATES) for (let i = 0; i < M.NSEG; i++) want.push('phone-gate-kit/mascot/' + st + '-' + i + '.ts');
+    const miss = want.filter(x => !has(x));
+    rec('634：配る zip に mascot/ の切れ ' + want.length + ' 本と lib/mascot.js がある', want.length === 9 && miss.length === 0 && has('phone-gate-kit/lib/mascot.js'), '全 ' + names.length + ' 名・足りない ' + (miss.join(' ') || 'なし'));
+    const bad = names.filter(x => /phone-gate-kit\/mascot\/[ms]\//.test(x) || /(^|\/)mascot-size\.txt$/.test(x) || /(^|\/)data(\/|$)/.test(x));
+    rec('634：配る zip に mascot/m/・mascot/s/・mascot-size.txt・data/ が無い', bad.length === 0, bad.slice(0, 5).join(' '));
+  } catch (e) { rec('634：配る zip の確かめが落ちた', false, String(e && e.message || e)); }
+  finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
 // ---- 試し用の画像（読める牌の無い画面） ----
@@ -158,6 +186,13 @@ async function main() {
     rec('目録が MEDIA-SEQUENCE を進めながら 1秒ごとに切れを足す（6.5 秒で 5 以上進む・戻らない）', seen.length >= 4 && mono && seqs[seqs.length - 1] - seqs[0] >= 5, '見た ' + seen.length + ' 回・' + seqs[0] + '→' + seqs[seqs.length - 1]);
     rec('目録の約束：目標 1・窓 ' + M.WINDOW + ' 切れ・切れの前に DISCONTINUITY・DISCONTINUITY-SEQUENCE が MEDIA-SEQUENCE と同じに進む', seen.every(x => /#EXT-X-TARGETDURATION:1\n/.test(x.txt) && x.lines.length === M.WINDOW && x.dseq === x.seq && (x.txt.match(/#EXT-X-DISCONTINUITY\n/g) || []).length === M.WINDOW), '');
     rec('目録の最新の切れが取れ、中身は置いた切れと同じ（' + segOk + ' 回）', segOk >= 4 && segBad === 0, 'ok ' + segOk + '・ng ' + segBad);
+    // ---- 枠 634：切れの名は m/・s/ の無い名・取ると video/mp2t・/mascot/size は無い ----
+    const lastSeen = seen.length ? seen[seen.length - 1].lines : [];
+    const nm634 = lastSeen.length ? lastSeen[lastSeen.length - 1].split('?')[0] : '';
+    const sg634 = nm634 ? await g('/mascot/' + nm634) : { s: 0, r: { headers: { get: () => '' } } };
+    rec('634：目録が指す切れの名は m/・s/ の無い名（seme-N.ts 等）で、取ると 200・video/mp2t', lastSeen.length > 0 && lastSeen.every(l => /^(seme|mamori|matsu)-\d\.ts\?n=\d+$/.test(l.trim()) && !/(^|\/)[ms]\//.test(l)) && sg634.s === 200 && sg634.r.headers.get('content-type') === 'video/mp2t', nm634 + '・状態 ' + sg634.s);
+    const sz634 = await g('/mascot/size'), szp634 = await g('/mascot/size', { method: 'POST', headers: { 'X-Mascot': '1' }, body: 'm' });
+    rec('634：/mascot/size は無い（取る・送るとも 200 にならない）', sz634.s !== 200 && szp634.s !== 200 && !fs.existsSync(path.join(KIT, 'data', 'mascot-size.txt')), 'GET ' + sz634.s + '・POST ' + szp634.s);
     // ---- 作り画面を POST（マスコットだけ） ----
     const { makeScreen } = require('./w620-screen.js'); const scr = makeScreen(KITSRC);
     await setMode('mascot');

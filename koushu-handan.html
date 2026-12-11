@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1595">
+<html lang="ja" data-ver="1596">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1478,7 +1478,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1595</div>
+  <div id="verTag">v1596</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -15796,6 +15796,67 @@ window.ssCanvasTap = function(e){
 <text x="66" y="96" fill="#4fae6a" font-size="8">v</text>
 </svg>
 <div class="tx"><b>8</b>　一覧の下のほうの「ショートカット」の欄から「麻雀の助言」を選びます（右にチェック）。これで丸い釦を一回押すだけで助言が始まります。</div>
+</div>
+
+<h3>◆ 判定後のマスコット（小窓）</h3>
+<div class="intro">
+・判定が出たあと、iPhone の画面の隅に小さな窓（小窓）を浮かべて、攻めの時は攻めの絵、守りの時は守りの絵を見せられます（まだ判定が無い間は待つ絵）。<br>
+・声を鳴らさずに、絵だけで攻めか守りかを知りたい人向けです。使わない人は何もしなくてよい（初めは「声だけ」で、今までと同じに動きます）。
+</div>
+
+<h4>マスコットの頁の開き方</h4>
+<div class="step">
+<svg width="90" height="100" viewBox="0 0 90 100" aria-hidden="true">
+<rect x="3" y="3" width="84" height="94" rx="12" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="10" y="22" fill="#e8e2d0" font-size="7">マスコットの頁</text>
+<text x="10" y="34" fill="#8a8470" font-size="6">（番地が替わった）</text>
+<rect x="12" y="46" width="66" height="16" rx="4" fill="#2c3644"/>
+<text x="18" y="57" fill="#e8e2d0" font-size="6">…/mascot</text>
+<ellipse cx="45" cy="54" rx="38" ry="11" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+</svg>
+<div class="tx">受け口の番地が替わるたび、あなた自身の知らせ（受け口の一式の data フォルダに <b>notify-topic.txt</b> を置いてある時だけ）へ、「マスコットの頁」という題で頁の URL（番地のあとに <b>/mascot</b>）が届きます。知らせを押すとその頁が開きます。<br>
+<span class="note">知らせを使っていない時は、この URL は届きません。</span></div>
+</div>
+
+<h4>知らせ方の三択（声だけ・マスコットだけ・声＋マスコット）</h4>
+<div class="step">
+<svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+<rect x="6" y="6" width="108" height="78" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<rect x="12" y="14" width="30" height="22" rx="3" fill="#2c3644"/>
+<text x="14" y="28" fill="#e8e2d0" font-size="6">声だけ</text>
+<rect x="46" y="14" width="30" height="22" rx="3" fill="#264" stroke="#6c6" stroke-width="1.5"/>
+<text x="47" y="28" fill="#e8e2d0" font-size="5">マスコット</text>
+<rect x="80" y="14" width="30" height="22" rx="3" fill="#2c3644"/>
+<text x="81" y="28" fill="#e8e2d0" font-size="5">声＋マスコット</text>
+</svg>
+<div class="tx">頁の下の方に、釦が三つ並びます：<b>声だけ</b>／<b>マスコットだけ</b>／<b>声＋マスコット</b>。押した釦が選ばれ（縁が緑）、その後の判定から効きます。選びはパソコンが覚えています。<br>
+この三択が、入り切りの代わりです（切りたい時は「声だけ」）。配る一式の初めの選びは「声だけ」です。<br>
+<span class="note">「マスコットだけ」の時は、ショートカットには声の代わりに短い無音が返ります。</span></div>
+</div>
+
+<h4>小窓の入れ方</h4>
+<div class="step">
+<svg width="90" height="150" viewBox="0 0 90 150" aria-hidden="true">
+<rect x="3" y="3" width="84" height="144" rx="12" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<rect x="10" y="12" width="40" height="46" fill="#000" stroke="#8a8470"/>
+<rect x="10" y="66" width="70" height="26" rx="6" fill="#2c3644" stroke="#d9c98a" stroke-width="1.5"/>
+<text x="18" y="83" fill="#e8e2d0" font-size="8">小窓にする</text>
+<ellipse cx="45" cy="79" rx="36" ry="13" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+</svg>
+<div class="tx">次のどれかで、マスコットの絵を小窓にして、麻雀の画面の上に浮かべます。<br>
+<b>ア</b>　頁の「小窓にする」釦を押す。<br>
+<b>イ</b>　ア で出ない時：動画の操作に出る小窓の印を押す。それでも出なければ、動画を全画面にしてから小窓の印を押す（全画面の動画を上へなぞっても小窓になります）。<br>
+<b>ウ</b>　毎回自分で入れたくない時：iPhone の設定→一般→「ピクチャ・イン・ピクチャ」にある「自動的に開始」をオンにします。<br>
+<span class="note">小窓にする釦が効かなかった時は、その一言がパソコンの記録に残ります。</span></div>
+</div>
+
+<h4>小窓を開き直す時</h4>
+<div class="step">
+<svg width="120" height="60" viewBox="0 0 120 60" aria-hidden="true">
+<rect x="6" y="10" width="108" height="40" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
+<text x="14" y="34" fill="#d9c98a" font-size="7">番地が替わったら頁を開き直す</text>
+</svg>
+<div class="tx">パソコンを開き直して番地が替わった時や、小窓を閉じてしまった時は、新しく届いた知らせの URL（番地のあとに /mascot）から頁を開き直し、もう一度小窓にします。</div>
 </div>
 
 <h3>三　つまずきやすい所</h3>
