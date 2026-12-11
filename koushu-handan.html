@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1600">
+<html lang="ja" data-ver="1601">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1478,7 +1478,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1600</div>
+  <div id="verTag">v1601</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -11801,91 +11801,27 @@ function advDecodeWav(ab) {
     voiceBtn.style.cssText = 'padding:6px 12px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
     mascotBtn.style.cssText = voiceBtn.style.cssText;
     modeLabelsShow(modeLastGet());
-    /* 設定の字が無い時だけ出す貼る欄（釦の列のすぐ下）。しまったら modeNtfyKey に置き、続けて押した分を送る。 */
-    const modePaste = document.createElement('div');
-    modePaste.style.cssText = 'display:none; margin-top:8px; max-width:340px; width:100%; box-sizing:border-box; padding:8px; border:1px solid #8a7f5c; border-radius:8px; background:#0c0f12; color:#e8e2d0; font-size:11px; line-height:1.5;';
-    const modePasteRow = document.createElement('div');
-    modePasteRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;';
-    const modeInp = document.createElement('input');
-    modeInp.type = 'password';
-    modeInp.autocomplete = 'off';
-    modeInp.placeholder = '設定の字（題:合言葉）を貼る';
-    modeInp.style.cssText = 'flex:1 1 140px; min-width:0; min-height:44px; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:12px;';
-    const modeSave = document.createElement('button');
-    modeSave.type = 'button';
-    modeSave.textContent = 'しまう';
-    modeSave.style.cssText = 'padding:6px 12px; min-height:44px; min-width:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
-    const modeClear = document.createElement('button');
-    modeClear.type = 'button';
-    modeClear.textContent = '消す';
-    modeClear.style.cssText = modeSave.style.cssText;
+    /* 枠 642：押したその手の中で、クリップボードへ印「麻雀助言の知らせ方:<値>」を書く。ショートカットがそれを読み、
+       見出し X-Notify-Mode で受け口へ渡す（設定の字・貼る欄・ntfy で送る道は無し）。字が出るのはコピーに失敗した時だけ。 */
+    function modeMark(m){ return '麻雀助言の知らせ方:' + m; }
     const modeMsg = document.createElement('div');
-    modeMsg.style.cssText = 'margin-top:6px; min-height:16px;';
-    modePasteRow.appendChild(modeInp); modePasteRow.appendChild(modeSave); modePasteRow.appendChild(modeClear);
-    modePaste.appendChild(modePasteRow); modePaste.appendChild(modeMsg);
-    const modeChange = document.createElement('button');   // 設定の字を替える・消す道（貼る欄を開く）
-    modeChange.type = 'button';
-    modeChange.textContent = '設定の字を替える';
-    modeChange.style.cssText = 'margin-top:8px; padding:6px 12px; min-height:44px; min-width:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#8a7f5c; font-size:11px; white-space:nowrap;';
-    modeChange.onclick = function(){ modePaste.style.display = (modePaste.style.display === 'none') ? 'block' : 'none'; };
-    let modePending = null, modeBusy = false;
-    async function modePush(next){
-      const k = modeKeyLoad();
-      if(!k){
-        modePending = next;
-        modePaste.style.display = 'block';
-        modeMsg.textContent = '設定の字を貼って「しまう」を押すと、押した分を送ります。';
-        return;
-      }
-      const before = modeLastGet();
-      modeLabelsShow(next);   // 押した直後に字を出し直す
-      modeBusy = true;
-      try {
-        const ok = await modeSend(k, next);
-        if(!ok){ modeLabelsShow(before); modeMsg.textContent = '送れませんでした。もう一度押してください。'; modePaste.style.display = 'block'; }
-        else { try { localStorage.setItem('modeLast', next); } catch(e){} modeLabelsShow(next); modeMsg.textContent = ''; }
-      } catch(e){
-        modeLabelsShow(before); modeMsg.textContent = '送れませんでした（通信か合言葉を確かめてください）。'; modePaste.style.display = 'block';
-      }
-      modeBusy = false;
-    }
+    modeMsg.style.cssText = 'display:none; max-width:340px; font-size:11px; line-height:1.5; color:#e8c87a;';
     function modeToggle(which){
-      if(modeBusy) return;
-      const s = modeToSwitches(modeLastGet());
+      const before = modeLastGet();
+      const s = modeToSwitches(before);
       s[which] = !s[which];
-      modePush(modeFromSwitches(s.voice, s.mascot));
+      const next = modeFromSwitches(s.voice, s.mascot);
+      let p = null;
+      try { p = navigator.clipboard.writeText(modeMark(next)); } catch(e){ p = null; }   // 押したその手の中で書く（手の外では書かせない端末がある）
+      function failed(){ try { localStorage.setItem('modeLast', before); } catch(e){} modeLabelsShow(before); modeMsg.textContent = 'コピーできませんでした。もう一度押してください。'; modeMsg.style.display = 'block'; }
+      if(!p || typeof p.then !== 'function'){ failed(); return; }
+      try { localStorage.setItem('modeLast', next); } catch(e){}
+      modeLabelsShow(next);
+      modeMsg.style.display = 'none';
+      p.then(function(){}, failed);
     }
     voiceBtn.onclick = function(){ modeToggle('voice'); };
     mascotBtn.onclick = function(){ modeToggle('mascot'); };
-    modeSave.onclick = function(){
-      const k = modeKeyParse(modeInp.value);
-      if(!k){ modeMsg.textContent = '形が違います。「題:合言葉」（題は半角の英数字と - _ で32〜64字）で貼ってください。'; return; }
-      try { localStorage.setItem('modeNtfyKey', modeInp.value.trim()); } catch(e){ modeMsg.textContent = 'この端末では覚えられませんでした。'; return; }
-      modeInp.value = '';
-      modeMsg.textContent = 'しまいました。';
-      modePaste.style.display = 'none';
-      const p = modePending; modePending = null;
-      if(p){ modePush(p); } else { modeSwRefresh(); }
-    };
-    modeClear.onclick = function(){
-      try { localStorage.removeItem('modeNtfyKey'); } catch(e){}
-      modeInp.value = '';
-      modePending = null;
-      modeMsg.textContent = '設定の字を消しました。';
-    };
-    /* 設定を開いた時：設定の字があれば受け口の今の値を読み、取れたら modeLast と字を合わせる（取れない時は黙ってそのまま）。 */
-    modeSwRefresh = async function(){
-      const k = modeKeyLoad();
-      if(!k) return;
-      try {
-        const v = await modeRead(k);
-        if(v === 'both' || v === 'voice' || v === 'mascot' || v === 'none'){
-          try { localStorage.setItem('modeLast', v); } catch(e){}
-          modeLabelsShow(v);
-        }
-      } catch(e){}
-    };
-    modeSwRefresh();
     const misdiagBtn = document.createElement('button');
     misdiagBtn.type = 'button';
     misdiagBtn.textContent = '誤診記録';
@@ -11931,7 +11867,7 @@ function advDecodeWav(ab) {
       }catch(e){}
     };
     buttonRow.appendChild(switchBtn); buttonRow.appendChild(edamameBtn); buttonRow.appendChild(shinshiBtn); buttonRow.appendChild(usagiBtn);
-    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(voiceBtn); buttonRow.appendChild(mascotBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(modeChange); buttonRow.appendChild(close);
+    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(voiceBtn); buttonRow.appendChild(mascotBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
     // ── ボタンの整列：2列のグリッド。長いラベルの4つは横いっぱい、短い4つは2列に揃える ──
     // 列は minmax(0,1fr)。ただの 1fr だと、格子の項目が中身の min-content まで列を押し広げるので、
     // 狭い画面（568x320）で二列ぶんが器を超え、右端のボタンが枠の外へはみ出していた。
@@ -11945,8 +11881,6 @@ function advDecodeWav(ab) {
     [ledgerBtn, misdiagBtn].forEach(function(b){ b.style.borderColor = '#5c7f8a'; });
     jibakuBtn.style.borderColor = '#8a5c62';
     weightBtn.style.minHeight = '44px'; phoneBtn.style.minHeight = '44px';   // v1577（枠 581）：説明書の釦を足して偶数に戻ったので、審判の重みと並べる（横いっぱいにすると狭い画面で一段はみ出す）
-    // v1598（枠 640）：「設定の字を替える」を閉じるの隣へ（列の下に一段足すと 568x320 で下が 23px はみ出した）
-    modeChange.style.marginTop = '0'; modeChange.style.width = '100%'; modeChange.style.boxSizing = 'border-box'; modeChange.style.whiteSpace = 'normal';
     /* v1600（枠 640）：声・マスコットで釦が8段になり、背の低い横長（900x300）で下が 8px はみ出した。
        高さが 340px 未満で幅が 700px 以上の時だけ3列にして6段に詰める（釦の大きさは削らない）。それ以外は今の2列。 */
     function catGridFit(){
@@ -11955,22 +11889,20 @@ function advDecodeWav(ab) {
       buttonRow.style.maxWidth = wide3 ? '480px' : '340px';
       rightCol.style.maxWidth = wide3 ? '480px' : '340px';
       rightCol.style.flexBasis = wide3 ? '480px' : '340px';
-      close.style.gridColumn = wide3 ? 'span 3' : 'auto';
+      close.style.gridColumn = wide3 ? 'auto' : 'span 2';   // 枠 642：釦は15。2列では閉じるが横いっぱい、3列では最後の段の三つ目
     }
     catGridFit();
     window.addEventListener('resize', catGridFit);
     rightCol.appendChild(buttonRow);
-    rightCol.appendChild(modePaste);    // 設定の字が無い時、押すと出る貼る欄
+    rightCol.appendChild(modeMsg);    // 枠 642：コピーに失敗した時だけ出る一行
     row.appendChild(artWrap); row.appendChild(rightCol);
     ov.appendChild(row);
     document.body.appendChild(ov);
     return ov;
   }
-  var modeSwRefresh = function(){};   // 枠 640：catRoomBuild が中身を入れる（設定を開いた時に声・マスコットの釦の字を受け口に合わせる）
   function catRoomOpen(){
     if(!catRoomEl){ catRoomEl = catRoomBuild(); }
     catRoomEl.style.display = 'flex';
-    modeSwRefresh();   // 枠 640
     var v = window._roomVideo, st = window._roomStill;   // 開いた時は静止画で待つ
     if(v){ try{ v.pause(); v.currentTime = 0; }catch(e){} v.style.display = 'none'; }
     if(st){ st.style.display = 'block'; }
@@ -12014,43 +11946,6 @@ function advDecodeWav(ab) {
   }
   window.glossaryOpen = glossaryOpen;
   /* v1577（枠 581）：設定の「麻雀の助言（iPhone の丸い釦）」。中身は本体の末尾の <template id="phoneAdviceTpl"> を写して出すだけ（言葉の一覧と同じ作り）。 */
-  /* 枠 638：知らせ方の三択（声だけ／マスコットだけ／声＋マスコット）。受け口へは ntfy を通して届ける。
-     設定の字「<題>:<合言葉>」は一度だけ貼り、localStorage の modeNtfyKey にだけ置く（画面には題の頭と末尾だけ・公開の所に置かない・消す釦つき）。
-     送る先 https://ntfy.sh/<題>-mode ／ 本文 {"mode","t","sig"} ／ sig＝HMAC-SHA256（鍵＝合言葉の UTF-8、字＝mode + "|" + String(t)）の小文字16進。 */
-  function modeKeyParse(s){
-    const m = /^([A-Za-z0-9_-]{32,64}):([\s\S]+)$/.exec(String(s || '').trim());
-    return m ? { topic: m[1], secret: m[2] } : null;
-  }
-  function modeKeyLoad(){
-    try { return modeKeyParse(localStorage.getItem('modeNtfyKey')); } catch(e){ return null; }
-  }
-  async function modeSign(secret, mode, t){
-    const enc = new TextEncoder();
-    const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-    const buf = await crypto.subtle.sign('HMAC', key, enc.encode(mode + '|' + String(t)));
-    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, '0'); }).join('');
-  }
-  async function modeSend(k, mode){
-    const t = Date.now();
-    const sig = await modeSign(k.secret, mode, t);
-    const r = await fetch('https://ntfy.sh/' + k.topic + '-mode', { method: 'POST', body: JSON.stringify({ mode: mode, t: t, sig: sig }) });
-    return r.ok;
-  }
-  async function modeRead(k){
-    const r = await fetch('https://ntfy.sh/' + k.topic + '-mode/json?poll=1&since=12h', { cache: 'no-store' });
-    if(!r.ok) return null;
-    const lines = (await r.text()).split('\n');
-    let cur = null;
-    for(let i = 0; i < lines.length; i++){
-      if(!lines[i].trim()) continue;
-      try {
-        const ev = JSON.parse(lines[i]);
-        const msg = JSON.parse(ev.message);
-        if(msg && msg.state) cur = msg.state;
-      } catch(e){}
-    }
-    return cur;
-  }
   let phoneAdviceEl = null;
   function phoneAdviceOpen(){
     if(!phoneAdviceEl){
@@ -15985,10 +15880,22 @@ window.ssCanvasTap = function(e){
 <rect x="62" y="14" width="48" height="22" rx="3" fill="#2c3644" stroke="#8a7f5c"/>
 <text x="64" y="28" fill="#e8e2d0" font-size="6">マスコット：OFF</text>
 </svg>
-<div class="tx">⚙️ 設定の「BGM」「効果音」のとなりに、<b>声：ON／OFF</b> と <b>マスコット：ON／OFF</b> の二つの釦があります。押すたびに入り切りが替わり、受け口へ ntfy を通して届きます。初めは「声：ON」「マスコット：OFF」（今までと同じに声だけ）です。初めに一度だけ、ショートカットに入れたのと同じ「設定の字」（題:合言葉）を、釦を押した時に出る欄へ貼って「しまう」を押してください（この端末にだけ覚え、画面には出しません。字を替えたい時・消したい時は、釦の下の「設定の字を替える」から）。<br>
+<div class="tx">⚙️ 設定の「BGM」「効果音」のとなりに、<b>声：ON／OFF</b> と <b>マスコット：ON／OFF</b> の二つの釦があります。押すたびに入り切りが替わり、その時に「麻雀助言の知らせ方:…」という一行がクリップボードにコピーされます。次に丸い釦（ショートカット）を押すと、ショートカットがそれを読んでパソコンの受け口へ渡し、知らせ方が替わります（貼る手間はありません）。初めは「声：ON」「マスコット：OFF」（今までと同じに声だけ）です。<br>
+ショートカットは一度だけ作り直しが要ります（下の「ショートカットの作り直し（知らせ方を渡す）」）。初めてクリップボードを読む時に許しを聞かれたら「常に許可」を選んでください。<br>
 <b>声：OFF＋マスコット：OFF</b> にすると、声も小窓も出ません（ショートカットには助言の文だけが返ります）。<br>
 <span class="note">「声：OFF」でマスコットだけを ON にした時は、ショートカットには声の代わりに短い無音が返ります。</span></div>
 </div>
+
+<h4>ショートカットの作り直し（知らせ方を渡す）</h4>
+<div>自分のショートカットにも、配る用のショートカットにも、同じ形で一度だけ足します（iPhone の「ショートカット」アプリで、あなたの手で行います）。</div>
+<ol>
+<li>ショートカット「麻雀の助言」を開き、「URL の内容を取得」より前に「クリップボードを取得」を足します。</li>
+<li>その後に「もし」を足し、条件を「クリップボード」が「次で始まる」<b>麻雀助言の知らせ方:</b> にします。</li>
+<li>「もし」の中で「テキストを置き換える」を足し、クリップボードの中の <b>麻雀助言の知らせ方:</b> を空に置き換えます（残るのは both／voice／mascot／none のどれか）。</li>
+<li>「URL の内容を取得」のヘッダに <b>X-Notify-Mode</b> を足し、値に今の置き換えた結果を入れます。「もし」に当たらない時（印でない時）はヘッダを付けずに送ります（「もし」の中と「その他」に「URL の内容を取得」を一つずつ置く形にします）。</li>
+<li>初めて動かした時に「クリップボードの読み取りを許可しますか」と聞かれたら、<b>常に許可</b>を選びます。</li>
+</ol>
+<div class="note">ヘッダが無い時、受け口は前の知らせ方のまま動きます。印はパソコンの受け口が覚えるので、一度送れば次からは付けなくても同じ知らせ方です。</div>
 
 <h4>小窓の入れ方</h4>
 <div class="step">

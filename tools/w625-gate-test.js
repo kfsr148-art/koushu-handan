@@ -86,29 +86,19 @@ async function units() {
   const NT = require(path.join(KITSRC, 'lib', 'addr-ntfy.js'));
   const hk = 'k'.repeat(24), sig0 = (m, tt) => crypto.createHmac('sha256', Buffer.from(hk, 'utf8')).update(Buffer.from(m + '|' + String(tt), 'utf8')).digest('hex');
   rec('638 単体：署名の式（HMAC-SHA256・鍵＝合言葉・字＝mode|t）と一致し、小文字16進・違う物は不一致', NT.signMode(hk, 'mascot', 1234) === sig0('mascot', 1234) && /^[0-9a-f]{64}$/.test(NT.signMode(hk, 'mascot', 1234)) && NT.sigOk(hk, 'mascot', 1234, sig0('mascot', 1234)) && !NT.sigOk(hk, 'voice', 1234, sig0('mascot', 1234)) && !NT.sigOk(hk, 'mascot', 1235, sig0('mascot', 1234)) && !NT.sigOk('z'.repeat(24), 'mascot', 1234, sig0('mascot', 1234)) && !NT.sigOk(hk, 'mascot', 1234, sig0('mascot', 1234).toUpperCase()) && !NT.sigOk(hk, 'mascot', 1234, 'ab') && !NT.sigOk(hk, 'mascot', 1234, undefined), '');
-  // 枠 638：本体（koushu-handan.html）の送りの関数そのもの（modeKeyParse・modeSign）を写して node で回し、受け口の確かめ（sigOk）が通る事。設定の字の読みも受け口と同じ鍵になる事
+  // 枠 642：本体の modeFromSwitches・modeMark を写し、四通りの印が「麻雀助言の知らせ方:both」…「:none」になる。本体は印をクリップボードへ書くだけ（modeSend・modeKeyParse・modeBoxBuild・貼る欄は無い）
   try {
     const app = fs.readFileSync(path.join(ROOT, 'koushu-handan.html'), 'utf8');
-    const grab = name => { const i = app.indexOf('function ' + name + '('); if (i < 0) return ''; const s = app.lastIndexOf('\n', i) + 1; let d = 0, j = app.indexOf('{', i); for (; j < app.length; j++) { if (app[j] === '{') d++; else if (app[j] === '}' && --d === 0) break; } return app.slice(s, j + 1); };
-    const src = grab('modeKeyParse') + '\n' + grab('modeSign') + '\nreturn { modeKeyParse, modeSign };';
-    const AF = new Function('crypto', 'TextEncoder', src)(globalThis.crypto || require('crypto').webcrypto, TextEncoder);
-    const setting = NT.makeSetting('T'.repeat(40), hk), ka = AF.modeKeyParse(setting), kg = NT.parseSetting(setting);
-    const tA = 1765400000000, sA = await AF.modeSign(ka.secret, 'both', tA);
-    rec('638 単体：本体の送りの関数で作った署名を受け口が通す（設定の字の読みも同じ鍵）', !!ka && !!kg && ka.topic === kg.topic && ka.secret === kg.key && NT.sigOk(kg.key, 'both', tA, sA) && !NT.sigOk(kg.key, 'mascot', tA, sA), (grab('modeSign') ? '本体の関数を写した' : '本体に modeSign が無い'));
-  } catch (e) { rec('638 単体：本体の送りの関数で作った署名を受け口が通す（設定の字の読みも同じ鍵）', false, String(e && e.message || e).slice(0, 150)); }
-  // 枠 640・641：本体の「声」「マスコット」二つの入切の写し方（modeFromSwitches）そのものを写し、四通りが受け口の値（MODE_VALUES）になり、本体の署名を受け口が通す。説明書の頁の頭の三択（modeBoxBuild）は無い
-  try {
-    const app = fs.readFileSync(path.join(ROOT, 'koushu-handan.html'), 'utf8');
-    const line = (app.match(/function modeFromSwitches\(v, m\)\{[^\n]*\}/) || [''])[0];
-    const fromSw = line ? new Function(line + '\nreturn modeFromSwitches;')() : null;
-    const grab = name => { const i = app.indexOf('function ' + name + '('); if (i < 0) return ''; let d = 0, j = app.indexOf('{', i); for (; j < app.length; j++) { if (app[j] === '{') d++; else if (app[j] === '}' && --d === 0) break; } return app.slice(app.lastIndexOf('\n', i) + 1, j + 1); };
-    const AF = new Function('crypto', 'TextEncoder', grab('modeSign') + '\nreturn { modeSign };')(globalThis.crypto || require('crypto').webcrypto, TextEncoder);
+    const lineOf = nm => (app.match(new RegExp('function ' + nm + '\\([^)]*\\)\\s*\\{[^\\n]*\\}')) || [''])[0];
+    const lf = lineOf('modeFromSwitches'), lm = lineOf('modeMark');
+    const fn = (lf && lm) ? new Function(lf + '\n' + lm + '\nreturn { modeFromSwitches, modeMark };')() : null;
     const combos = [[true, true, 'both'], [true, false, 'voice'], [false, true, 'mascot'], [false, false, 'none']], got = [];
-    let allOk = !!fromSw;
-    for (const [v, m, want] of combos) { const md = fromSw ? fromSw(v, m) : ''; const tt = 1765400000000 + got.length; const sg = await AF.modeSign(hk, md, tt); const ok = md === want && NT.MODE_VALUES.includes(md) && NT.sigOk(hk, md, tt, sg); got.push((v ? '声ON' : '声OFF') + '+' + (m ? 'マON' : 'マOFF') + '=' + md + (ok ? '' : '×')); allOk = allOk && ok; }
-    rec('640・641 単体：本体の二つの入切の四通りが both／voice／mascot／none になり、本体の署名を受け口が通す', allOk, got.join(' '));
-    rec('640 単体：「麻雀の助言の設定の仕方」の頁の頭の三択（modeBoxBuild）が本体に無く、声・マスコットの釦が効果音の隣にある', !/modeBoxBuild/.test(app) && /buttonRow\.appendChild\(seBtn\); buttonRow\.appendChild\(voiceBtn\); buttonRow\.appendChild\(mascotBtn\);/.test(app), '');
-  } catch (e) { rec('640・641 単体：本体の二つの入切の四通り', false, String(e && e.message || e).slice(0, 150)); }
+    let allOk = !!fn;
+    for (const [v, m, want] of combos) { const mk = fn ? fn.modeMark(fn.modeFromSwitches(v, m)) : ''; const ok = mk === '麻雀助言の知らせ方:' + want && NT.MODE_VALUES.includes(want); got.push((v ? '声ON' : '声OFF') + '+' + (m ? 'マON' : 'マOFF') + '=' + mk + (ok ? '' : '×')); allOk = allOk && ok; }
+    rec('642 単体：本体の二つの入切の四通りの印が「麻雀助言の知らせ方:both／voice／mascot／none」になる', allOk, got.join(' '));
+    rec('642 単体：本体に modeSend・modeKeyParse・modeBoxBuild・貼る欄の modeNtfyKey が無く、navigator.clipboard.writeText と modeMark を使う', !/modeSend|modeKeyParse|modeBoxBuild|modeNtfyKey/.test(app) && /navigator\.clipboard\.writeText/.test(app) && /modeMark\(/.test(app), '');
+    rec('642 単体：声・マスコットの釦が効果音の隣にある', /buttonRow\.appendChild\(seBtn\); buttonRow\.appendChild\(voiceBtn\); buttonRow\.appendChild\(mascotBtn\);/.test(app), '');
+  } catch (e) { rec('642 単体：本体の二つの入切の印', false, String(e && e.message || e).slice(0, 150)); }
   const rp = []; const fnt = http.createServer((q, r) => { const ps = []; q.on('data', d => ps.push(d)); q.on('end', () => { rp.push(q.url + ' ' + Buffer.concat(ps).toString('utf8')); r.writeHead(200); r.end('ok'); }); });
   await new Promise(r => fnt.listen(0, '127.0.0.1', r));
   let cm = 'voice'; const mlog = [], tf = path.join(tmp, 'mode-t.txt');
@@ -332,6 +322,23 @@ async function main() {
     rec('638：/mascot の頁に三択の釦（data-m）が無く、今の値の字と「変えるのは本体の設定から」がある', pg638.s === 200 && !/data-m/.test(pg638.t) && /<b id="cur">声＋マスコット<\/b>/.test(pg638.t) && /変えるのは本体の ⚙️ 設定（麻雀の助言）から/.test(pg638.t), '');
     const lg638 = rd(logF);
     rec('638：記録に「知らせ方を替えた（本体の設定から）」が残り、題・合言葉・送りの中身は出ない', /知らせ方を替えた（本体の設定から）：マスコットだけ/.test(lg638) && !lg638.includes(GTOPIC) && !lg638.includes(key), '');
+    // ---- 枠 642：ショートカットの見出し X-Notify-Mode（合言葉つきの POST）で both→voice→mascot→none ----
+    const postM = async (mode, k2) => { const h = { 'X-Key': k2 === undefined ? key : k2, 'Content-Type': 'image/png' }; if (mode !== null) h['X-Notify-Mode'] = mode; const r = await fetch(base + '/', { method: 'POST', headers: h, body: scr.png, signal: AbortSignal.timeout(70000) }); const b = Buffer.from(await r.arrayBuffer()); return { s: r.status, type: r.headers.get('content-type'), b }; };
+    await setMode('both');
+    const via642 = []; let via642Ok = true;
+    for (const m of ['both', 'voice', 'mascot', 'none']) { const rr = await postM(m); const gm = await curMode(); via642.push(m + ':' + rr.s + '/' + gm); if (gm !== m || rr.s !== 200) via642Ok = false; if (m === 'none' && !/^text\/plain/.test(rr.type || '')) via642Ok = false; }
+    rec('642：合言葉つきの POST に X-Notify-Mode を both→voice→mascot→none と付けると、そのたびに GET /mascot/mode が同じ値になり、none の頼みの返しは 200・text/plain', via642Ok, via642.join(' '));
+    const r642a = await postM(null);
+    rec('642：見出し無しの POST では値が替わらない（none のまま・文で返る）', (await curMode()) === 'none' && r642a.s === 200 && /^text\/plain/.test(r642a.type || ''), await curMode());
+    await postM('loud');
+    rec('642：外の値（loud）では替わらない', (await curMode()) === 'none', await curMode());
+    await postM('both', 'z'.repeat(key.length));
+    rec('642：合言葉の違う頼みでは替わらない', (await curMode()) === 'none', await curMode());
+    await postM('both', '');
+    rec('642：合言葉の無い頼みでも替わらない', (await curMode()) === 'none', await curMode());
+    await postM('  MASCOT ');
+    rec('642：前後の空白は除き小文字にして見る（" MASCOT " → mascot）', (await curMode()) === 'mascot', await curMode());
+    await setMode('both');
     // 60 秒たつまで見に来る人を続けて、CPU とメモリを取る
     const left = 60000 - (Date.now() - tStart); if (left > 0) await wait(left);
     const st1 = procStat(gate.pid), dt = (Date.now() - tStart) / 1000;

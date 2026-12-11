@@ -297,6 +297,11 @@ const api = http.createServer((q, res) => {
   if (mascotRoute(q, res, p)) return;   // 枠 625：/mascot 以下（頁・知らせ方・生の目録・切れ）。合言葉は要らないが、判定の中身は出さない
   if (p === '/' && q.method === 'POST') p = '/advice';   // iPhone のショートカットは番地だけへ POST しても通す
   const xv = String(q.headers['x-voice'] || '').trim().toLowerCase();
+  // 枠 642：ショートカットが付ける X-Notify-Mode（both／voice／mascot／none）。合言葉が通った頼みだけ、noneMode・wantVoice を決めるより前に替える（無い・外の値は前のまま）
+  if (p === '/advice' || p === '/advice-voice') {
+    const xm = String(q.headers['x-notify-mode'] || '').trim().toLowerCase();
+    if (['both', 'voice', 'mascot', 'none'].includes(xm) && q.method === 'POST' && keyOk(String(q.headers['x-key'] || '').trim()) && mascotRoute.mode() !== xm) mascotRoute.setMode(xm, '（ショートカットから）');
+  }
   const noneMode = mascotRoute.mode() === 'none';   // 枠 641：声もマスコットも無し（文だけ）。声は作らず、文を 200 で返す（断りも文）。目録は替えない
   const wantVoice = !noneMode && (p === '/advice-voice' || (p === '/advice' && xv !== '0' && xv !== 'no' && xv !== 'text')); // 枠 593：X-Voice が無ければ声で返す（文は X-Voice: 0 の時だけ。配るショートカットは音を鳴らすので、文だと短い音で終わる）
   if (p === '/advice-voice') p = '/advice';
