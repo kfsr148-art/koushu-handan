@@ -209,7 +209,9 @@ async function main() {
   fs.cpSync(KITSRC, KIT, { recursive: true, filter: s => { const b = path.basename(s); return !(b === 'data' || b === 'node' || b === 'node-dist' || b === 'cloudflared.exe' || b === 'config.json' || b === 'mascot'); } });
   const MD = path.join(KIT, 'mascot'); fs.mkdirSync(MD);
   const fakeTs = {};
-  for (const st of M.STATES) for (let i = 0; i < M.NSEG; i++) { const b = Buffer.alloc(188 * 4, 0xff); b[0] = 0x47; b.write(st + '-' + i, 8, 'latin1'); fakeTs[st + '-' + i + '.ts'] = b; fs.writeFileSync(path.join(MD, st + '-' + i + '.ts'), b); }
+  const fakeNames = []; for (const st of M.STATES) for (let i = 0; i < M.NSEG; i++) fakeNames.push(st + '-' + i);
+  ['shut-from-seme', 'shut-from-mamori', 'shut-from-junbi', 'open-seme', 'open-mamori', 'rest-from-seme', 'rest-from-mamori', 'junbi'].forEach(n => fakeNames.push(n));   // 枠 678・679：シャッターと準備中の切れも置く
+  for (const nm of fakeNames) { const b = Buffer.alloc(188 * 4, 0xff); b[0] = 0x47; b.write(nm, 8, 'latin1'); fakeTs[nm + '.ts'] = b; fs.writeFileSync(path.join(MD, nm + '.ts'), b); }
   const key = Array.from({ length: 24 }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 31)]).join('');
   SECRETS.add(key); console.log('::add-mask::' + key);
   let lastBody = ''; const posts = [];
@@ -250,7 +252,7 @@ async function main() {
     rec('658：貼る字が「配牌攻守判定のマスコットに貼る字」の題で一度だけ届き、本文が data/app-setting.txt と同じで、押す先の URL が無い', !!sentApp && na.length === 1 && na[0].message === appTxt && !na[0].click && /^麻雀助言の受け口:/.test(appTxt), '送った数 ' + na.length);
     rec('658：記録に貼る字そのものが書かれていない', !!appTxt && !rd(logF).includes(appTxt), '');
     const pg = await g('/mascot');
-    rec('630：頁の video に標準の操作（controls・playsinline）があり、上に二行の手順がある', /<video[^>]*playsinline[^>]*controls/.test(pg.t) && /小窓の印/.test(pg.t) && /全画面/.test(pg.t), '');
+    rec('630・673：頁の video に標準の操作（controls・playsinline）があり、上に一行の手順（頁のどこを触っても小窓になります）がある', /<video[^>]*playsinline[^>]*controls/.test(pg.t) && /頁のどこを触っても小窓になります/.test(pg.t), '');
     rec('630：小窓の釦の失敗の口は X-Mascot の頭が無いと断る', (await g('/mascot/log', { method: 'POST', body: 'x' })).s === 403, '');
     const lg = await g('/mascot/log', { method: 'POST', headers: { 'X-Mascot': '1' }, body: '例外 NotSupportedError' });
     rec('630：小窓の釦が効かなかった時の一言が受け口の記録に残る', lg.s === 200 && await until(() => /小窓の釦が効かなかった：例外 NotSupportedError/.test(rd(logF)), 5000, 200), '');
