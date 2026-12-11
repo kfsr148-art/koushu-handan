@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1617">
+<html lang="ja" data-ver="1618">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -880,7 +880,8 @@
          右列が auto のままだと必要幅を譲らず、狭い端末で左列が52pxまで潰されて
          場のボタンが右列へはみ出す（「南場」が「トップ」に重なる事故）。
          左列を100px確保すると、右列はそのぶん狭まり .actions が次の段へ折り返す。 */
-      grid-template-columns: minmax(100px,1fr) minmax(0,max-content);
+      /* 枠 684：左の列は中身（声・マスコット・数の声の一列）の幅を下回らない。狭い画面では右の釦の方が折り返す（568px で左の三つが「トップ」に重なった） */
+      grid-template-columns: minmax(max-content,1fr) minmax(0,max-content);
       grid-template-rows: 1fr auto auto;
       grid-template-areas:
         "picker picker"
@@ -1487,7 +1488,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1617</div>
+  <div id="verTag">v1618</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
