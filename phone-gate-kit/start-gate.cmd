@@ -43,10 +43,18 @@ if not exist "%~dp0data" mkdir "%~dp0data"
 del "%~dp0data\off.txt" 2>nul
 :loop
 "%NODE_EXE%" "%~dp0phone-gate.js" --auto-setup %*
+if errorlevel 3 goto handed
 if exist "%~dp0data\off.txt" goto end
 echo The gate stopped. Restarting in 20 seconds (close this window to stop) ...
 timeout /t 20 /nobreak >nul
 goto loop
+:handed
+rem Exit code 3 = a gate is already running on this PC. It was asked to open its setup page; the QR is shown above. Nothing was restarted.
+echo A gate is already running on this PC. Its setup page (home Wi-Fi only, 30 minutes) and the QR are shown above. The running gate was not stopped.
+if /i "%~1"=="--autostart" exit /b 0
+if defined PHONE_GATE_NOPAUSE exit /b 0
+pause
+exit /b 0
 :end
 echo The gate is stopped.
 if /i "%~1"=="--autostart" exit /b 0

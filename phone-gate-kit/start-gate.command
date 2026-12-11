@@ -37,7 +37,9 @@ if [ ! -x ./cloudflared ] && ! command -v cloudflared >/dev/null 2>&1; then
 fi
 mkdir -p data; rm -f data/off.txt
 while true; do
-  "$NODE_BIN" ./phone-gate.js --auto-setup "$@"
+  "$NODE_BIN" ./phone-gate.js --auto-setup "$@"; rc=$?
+  # 3 = a gate is already running on this Mac. It was asked to open its setup page; the QR is shown above. Nothing was restarted.
+  if [ "$rc" = 3 ]; then echo "A gate is already running on this Mac. Its setup page (home Wi-Fi only, 30 minutes) and the QR are shown above. The running gate was not stopped."; exit 0; fi
   [ -f data/off.txt ] && break
   echo "The gate stopped. Restarting in 20 seconds (close this window to stop) ..."
   "$NODE_BIN" -e "setTimeout(function(){}, 20000)"

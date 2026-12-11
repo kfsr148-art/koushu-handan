@@ -438,18 +438,18 @@ function openSetup() {
   const srv = http.createServer((q, res) => {
     if (!PRIVATE(q.socket.remoteAddress) || q.headers['cf-connecting-ip']) { res.writeHead(403); return res.end(); }
     let g = {}; try { g = JSON.parse(fs.readFileSync(GISTF, 'utf8')); } catch (e) { }
-    const copy = v => '<button style="font-size:18px;padding:12px;min-height:44px" onclick="navigator.clipboard?navigator.clipboard.writeText(' + esc(JSON.stringify(v)) + '):0;var t=document.createElement(\'textarea\');t.value=' + esc(JSON.stringify(v)) + ';document.body.appendChild(t);t.select();document.execCommand(\'copy\');t.remove();this.textContent=\'写した\'">写す</button>';
+    const copyBtn = require('./lib/copy-btn.js'), copy = (v, n) => copyBtn.html(v, n);   // 枠 659：写せた時だけ「写した」・http では入力欄を選んで execCommand
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ショートカットの控え</title><body style="font-family:sans-serif;padding:12px">'
-      + '<h3>設定の字（これ一つだけ）</h3><p id="setting" style="word-break:break-all;font:16px monospace">' + esc(SETTING) + '</p>' + copy(SETTING)
+      + '<h3>設定の字（これ一つだけ）</h3><p id="setting" style="word-break:break-all;font:16px monospace">' + esc(SETTING) + '</p>' + copy(SETTING, 'setting')
       + '<p>ショートカットの一つ目に「テキスト」を置いてこの字を貼る。<br>・題＝「:」で分けた前の方（「テキストを分割」の1つ目）<br>・合言葉＝先頭の「題:」を取り除いた残り（X-Key に入れる）<br>・番地を拾う先＝ https://ntfy.sh/（題）/raw?poll=1&amp;since=latest</p>'
-      + (() => { const a = appSetting(); return '<h3>本体へ一度だけ貼る字</h3><p id="app-setting" style="word-break:break-all;font:16px monospace">' + esc(a) + '</p>' + copy(a) + '<p>本体の「マスコット」を押すと開く欄にこの字を貼る（判定のたびに絵が替わる）。</p>'; })()
+      + (() => { const a = appSetting(); return '<h3>本体へ一度だけ貼る字</h3><p id="app-setting" style="word-break:break-all;font:16px monospace">' + esc(a) + '</p>' + copy(a, 'app-setting') + '<p>本体の「マスコット」を押すと開く欄にこの字を貼る（判定のたびに絵が替わる）。</p>'; })()
       + (GIST_ON() ? '<h3>前からの gist の道（今まで通りも動く）</h3><p style="word-break:break-all;font:14px monospace">' + esc((() => { try { return JSON.parse(fs.readFileSync(GISTF, 'utf8')).raw || ''; } catch (e) { return '（まだ無い）'; } })()) + '</p>' : '')
-      + '<p>この字は人に見せないでください。</p>');
+      + '<p>この字は人に見せないでください。</p>' + copyBtn.script());
   });
   setupOpen = true; srv.on('error', e => { setupOpen = false; log('控えの頁を開けない：' + e.message); });
-  srv.listen(P_SETUP, lan, () => { const url = 'http://' + lan + ':' + P_SETUP + '/'; log('設定の控えの頁（家の中だけ・30分）：' + url); try { console.log('\niPhone のカメラでこの QR を読むと控えの頁が開きます（家の Wi-Fi の中だけ）：\n\n' + qrText.render(url) + '\n\n' + url + '\n'); log('黒い窓に QR を出した'); } catch (e) { log('QR を出せなかった：' + e.message); } });
-  setTimeout(() => { srv.close(); setupOpen = false; log('設定の控えの頁を閉じた（受け口はそのまま動く）'); }, 30 * 60000);
+  srv.listen(P_SETUP, lan, () => { const url = 'http://' + lan + ':' + P_SETUP + '/'; log('設定の控えの頁（家の中だけ・30分）：' + url); try { fs.writeFileSync(path.join(DATA, 'setup-url.txt'), url); } catch (e) { } try { console.log('\niPhone のカメラでこの QR を読むと控えの頁が開きます（家の Wi-Fi の中だけ）：\n\n' + qrText.render(url) + '\n\n' + url + '\n'); log('黒い窓に QR を出した'); } catch (e) { log('QR を出せなかった：' + e.message); } });
+  setTimeout(() => { srv.close(); setupOpen = false; try { fs.rmSync(path.join(DATA, 'setup-url.txt'), { force: true }); } catch (e) { } log('設定の控えの頁を閉じた（受け口はそのまま動く）'); }, 30 * 60000);
 }
 async function bye() {
   if (closing) return; closing = true;
@@ -464,7 +464,23 @@ async function bye() {
 }
 process.on('SIGINT', bye); process.on('SIGTERM', bye); process.on('SIGHUP', bye);
 const STOPF = path.join(DATA, 'stop.txt'), SETUPF = path.join(DATA, 'setup-on.txt');
+// ---- 枠 660：受け口がもう動いている（このパソコンの口 P_API が答える）時は二つ目を立てない。--setup なら動いている受け口へ控えの頁を頼み（setup-on.txt）、
+//   その URL（setup-url.txt）の QR をこの窓に出して終了コード 3 で終わる（start-gate.cmd／.command は 3 で起こし直さない）。動いている受け口は止めない ----
+function gateRunning() { return new Promise(r => { const q = http.get({ host: '127.0.0.1', port: P_API, path: '/', timeout: 2000 }, x => { x.resume(); r(true); }); q.on('timeout', () => { q.destroy(); r(false); }); q.on('error', () => r(false)); }); }
+async function handSetup() {
+  const UF = path.join(DATA, 'setup-url.txt');
+  if (has('--setup')) {
+    const before = (() => { try { return fs.statSync(UF).mtimeMs; } catch (e) { return 0; } })();
+    fs.writeFileSync(SETUPF, String(Date.now()));
+    let url = '';
+    for (let i = 0; i < 20 && !url; i++) { await wait(500); try { const st = fs.statSync(UF); if (st.mtimeMs > before || (!fs.existsSync(SETUPF) && st.mtimeMs)) url = fs.readFileSync(UF, 'utf8').trim(); } catch (e) { } }
+    if (url) { console.log('\n受け口はもう動いています（止めていません）。動いている受け口が控えの頁を開きました。' + NL + 'iPhone のカメラでこの QR を読むと控えの頁が開きます（家の Wi-Fi の中だけ・30分）：\n\n' + qrText.render(url) + '\n\n' + url + '\n'); log('受け口はもう動いていたので、控えの頁を頼んで QR を窓に出した'); }
+    else { console.log('\n受け口はもう動いています（止めていません）。控えの頁の URL を受け取れませんでした。家の Wi-Fi に繋がっているか確かめて、もう一度開いてください。\n'); log('受け口はもう動いていた。控えの頁の URL を受け取れなかった'); }
+  } else { console.log('\n受け口はもう動いています。二つ目は立てません。\n'); log('受け口はもう動いていたので、二つ目は立てずに終わる'); }
+  process.exit(3);
+}
 (async () => {
+  if (await gateRunning()) return handSetup();
   fs.rmSync(STOPF, { force: true });
   await new Promise((r, j) => { page.once('error', j); page.listen(P_PAGE, '127.0.0.1', r); });
   await openJudge();

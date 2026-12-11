@@ -1,0 +1,73 @@
+# 枠 659：控えの頁（家の網・http）の「写す」を WebKit（iPhone の型）で確かめる（雲の macOS・手で起こす）。
+#   ＊起こし方：gh workflow run w659-webkit.yml。見込み 5分・上限 15分。
+#   ＊字は走りごとの偽の値（乱数・本物と同じ形）。字・番地は記録に残さない（tools/w659-copy-test.js）。
+#   ＊結果は main に書かない。専用の枝 cloud-out の reports/ へ積む。
+
+name: w659 控えの頁の写す（WebKit）
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w659-webkit
+  cancel-in-progress: false
+
+jobs:
+  w659:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/w659-copy-test.js
+            phone-gate-kit/lib/copy-btn.js
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm install playwright@1.48.2 --no-save
+      - run: npx playwright install webkit
+
+      - name: http の控えの頁を iPhone の型で開いて写すを押す
+        run: |
+          mkdir -p reports
+          node tools/w659-copy-test.js
+        timeout-minutes: 8
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .w659-chg.txt
+          if [ ! -s .w659-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w659-chg.tar -T .w659-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .w659-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w659 控えの頁の写す（WebKit）の結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            sleep 5
+          done
+          echo '置けなかった'
+          exit 1
