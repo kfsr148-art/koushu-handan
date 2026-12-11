@@ -24,8 +24,9 @@ try { sh('ffmpeg', ['-version']); } catch (e) { cp.execSync('sudo apt-get update
 // 子の絵を取ってくる
 const SEME = path.join(OUT, '.seme.gif'), MAM = path.join(OUT, '.mamori.gif');
 try {
-  sh('git', ['fetch', '-q', '--depth', '1', 'origin', 'cloud-out'], { cwd: ROOT });
-  fs.writeFileSync(SEME, sh('git', ['show', 'FETCH_HEAD:reports/w676/hantei_seme_flip.gif'], { cwd: ROOT }));
+  const here = path.join(ROOT, 'reports', 'w676', 'hantei_seme_flip.gif');   // 同じ走りで w676-flip.js が先に作った物があればそれ（cloud-out へ載るのは走りの終わり）
+  if (fs.existsSync(here)) fs.copyFileSync(here, SEME);
+  else { sh('git', ['fetch', '-q', '--depth', '1', 'origin', 'cloud-out'], { cwd: ROOT }); fs.writeFileSync(SEME, sh('git', ['show', 'FETCH_HEAD:reports/w676/hantei_seme_flip.gif'], { cwd: ROOT })); }
   check(true, '攻めの子は 677 の後の物（cloud-out の reports/w676/hantei_seme_flip.gif・' + fs.statSync(SEME).size + ' バイト）');
 } catch (e) { check(false, '677 の後の攻めの GIF が cloud-out に無い：' + String(e.message).split('\n')[0]); finish(); }
 try { sh('git', ['cat-file', '-e', '0c42567b8339810b40bdc881d042493b208d814b^{commit}'], { cwd: ROOT }); } catch (e) { sh('git', ['fetch', '-q', '--depth', '1', 'origin', '0c42567b8339810b40bdc881d042493b208d814b'], { cwd: ROOT }); }

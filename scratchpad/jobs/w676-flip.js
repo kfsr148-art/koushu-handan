@@ -23,7 +23,7 @@ const BX = 80, BY = 39, BW = 208, BH = 293;
 const LOG = [];
 LOG.push(`- 箱：x ${BX}〜${BX + BW - 1}・y ${BY}〜${BY + BH - 1}（この中だけ左右反転。外の字・枠・見出しは触らない）`);
 sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', SRC, '-filter_complex',
-  `[0:v]split[a][b];[b]crop=${BW}:${BH}:${BX}:${BY},hflip[f];[a][f]overlay=${BX}:${BY}[o];[o]split[s0][s1];[s0]palettegen=stats_mode=full:max_colors=256[p];[s1][p]paletteuse=dither=none`,
+  `[0:v]split[a][b];[b]crop=${BW}:${BH}:${BX}:${BY},hflip[f];[a][f]overlay=${BX}:${BY}[o];[o]split[s0][s1];[s0]palettegen=stats_mode=single:max_colors=256[p];[s1][p]paletteuse=new=1:dither=none`,
   '-loop', '0', FLIP]);
 
 function probe(f) { return JSON.parse(sh('ffprobe', ['-v', 'error', '-count_frames', '-show_entries', 'stream=width,height,nb_read_frames:format=duration', '-of', 'json', f]).toString()); }
