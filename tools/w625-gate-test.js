@@ -81,7 +81,41 @@ async function units() {
   const sg = await fetch(base + '/mascot/seme-0.ts?n=1');
   rec('単体の道：切れが返り、無い切れ・並びの違う名は 404', sg.status === 200 && sg.headers.get('content-type') === 'video/mp2t' && (await fetch(base + '/mascot/seme-1.ts')).status === 404 && (await fetch(base + '/mascot/..%2Fx.ts')).status === 404 && (await fetch(base + '/mascot/seme-9.ts')).status === 404, '');
   const pg = await g('/mascot');
-  rec('単体の道：頁に三択と「小窓にする」があり、合言葉の欄も判定の中身も無い', pg.s === 200 && /小窓にする/.test(pg.t) && /声＋マスコット/.test(pg.t) && /マスコットだけ/.test(pg.t) && /声だけ/.test(pg.t) && !/X-Key|key=|合言葉/i.test(pg.t), pg.t.length + 'B');
+  rec('単体の道：頁に三択と「小窓にする」があり、合言葉の欄も判定の中身も無い', pg.s === 200 && /小窓にする/.test(pg.t) && /声＋マスコット/.test(pg.t) && /マスコットだけ/.test(pg.t) && /声だけ/.test(pg.t) && !/X-Key|key=|合言葉/i.test(pg.t) && !/data-m/.test(pg.t) && /本体の ⚙️ 設定（麻雀の助言）から/.test(pg.t), pg.t.length + 'B');
+  // ---- 枠 638：本体の設定から受ける知らせ方（署名・古い t・自分の返し）の単体。受け口は立てない（偽の ntfy は手元の一つの http） ----
+  const NT = require(path.join(KITSRC, 'lib', 'addr-ntfy.js'));
+  const hk = 'k'.repeat(24), sig0 = (m, tt) => crypto.createHmac('sha256', Buffer.from(hk, 'utf8')).update(Buffer.from(m + '|' + String(tt), 'utf8')).digest('hex');
+  rec('638 単体：署名の式（HMAC-SHA256・鍵＝合言葉・字＝mode|t）と一致し、小文字16進・違う物は不一致', NT.signMode(hk, 'mascot', 1234) === sig0('mascot', 1234) && /^[0-9a-f]{64}$/.test(NT.signMode(hk, 'mascot', 1234)) && NT.sigOk(hk, 'mascot', 1234, sig0('mascot', 1234)) && !NT.sigOk(hk, 'voice', 1234, sig0('mascot', 1234)) && !NT.sigOk(hk, 'mascot', 1235, sig0('mascot', 1234)) && !NT.sigOk('z'.repeat(24), 'mascot', 1234, sig0('mascot', 1234)) && !NT.sigOk(hk, 'mascot', 1234, sig0('mascot', 1234).toUpperCase()) && !NT.sigOk(hk, 'mascot', 1234, 'ab') && !NT.sigOk(hk, 'mascot', 1234, undefined), '');
+  // 枠 638：本体（koushu-handan.html）の送りの関数そのもの（modeKeyParse・modeSign）を写して node で回し、受け口の確かめ（sigOk）が通る事。設定の字の読みも受け口と同じ鍵になる事
+  try {
+    const app = fs.readFileSync(path.join(ROOT, 'koushu-handan.html'), 'utf8');
+    const grab = name => { const i = app.indexOf('function ' + name + '('); if (i < 0) return ''; const s = app.lastIndexOf('\n', i) + 1; let d = 0, j = app.indexOf('{', i); for (; j < app.length; j++) { if (app[j] === '{') d++; else if (app[j] === '}' && --d === 0) break; } return app.slice(s, j + 1); };
+    const src = grab('modeKeyParse') + '\n' + grab('modeSign') + '\nreturn { modeKeyParse, modeSign };';
+    const AF = new Function('crypto', 'TextEncoder', src)(globalThis.crypto || require('crypto').webcrypto, TextEncoder);
+    const setting = NT.makeSetting('T'.repeat(40), hk), ka = AF.modeKeyParse(setting), kg = NT.parseSetting(setting);
+    const tA = 1765400000000, sA = await AF.modeSign(ka.secret, 'both', tA);
+    rec('638 単体：本体の送りの関数で作った署名を受け口が通す（設定の字の読みも同じ鍵）', !!ka && !!kg && ka.topic === kg.topic && ka.secret === kg.key && NT.sigOk(kg.key, 'both', tA, sA) && !NT.sigOk(kg.key, 'mascot', tA, sA), (grab('modeSign') ? '本体の関数を写した' : '本体に modeSign が無い'));
+  } catch (e) { rec('638 単体：本体の送りの関数で作った署名を受け口が通す（設定の字の読みも同じ鍵）', false, String(e && e.message || e).slice(0, 150)); }
+  const rp = []; const fnt = http.createServer((q, r) => { const ps = []; q.on('data', d => ps.push(d)); q.on('end', () => { rp.push(q.url + ' ' + Buffer.concat(ps).toString('utf8')); r.writeHead(200); r.end('ok'); }); });
+  await new Promise(r => fnt.listen(0, '127.0.0.1', r));
+  let cm = 'voice'; const mlog = [], tf = path.join(tmp, 'mode-t.txt');
+  const W = new NT.ModeWatcher({ topic: 'T'.repeat(40), key: hk, base: 'http://127.0.0.1:' + fnt.address().port, getMode: () => cm, setMode: m => { cm = m; }, tFile: tf, log: m => mlog.push(m) });
+  const feed = (m, tt, sg) => W.handle(JSON.stringify({ mode: m, t: tt, sig: sg === undefined ? sig0(m, tt) : sg }));
+  await feed('mascot', 100); const a1 = cm;
+  await feed('voice', 100); const a2 = cm;   // 同じ t は当てない
+  await feed('voice', 50); const a3 = cm;    // 古い t
+  await feed('voice', 101, sig0('both', 101)); const a4 = cm;   // 署名違い
+  await feed('zzz', 102); const a5 = cm;     // 三つの外
+  await W.handle(JSON.stringify({ state: 'both', t: 999 })); const a6 = cm;   // 自分の返し
+  await feed('both', 103); const a7 = cm;
+  rec('638 単体：正しい署名で当たり、同じ t・古い t・署名違い・三つの外・自分の返しは当てない', a1 === 'mascot' && a2 === 'mascot' && a3 === 'mascot' && a4 === 'mascot' && a5 === 'mascot' && a6 === 'mascot' && a7 === 'both', [a1, a2, a3, a4, a5, a6, a7].join(' '));
+  const W2 = new NT.ModeWatcher({ topic: 'T'.repeat(40), key: hk, base: 'http://127.0.0.1:' + fnt.address().port, getMode: () => cm, setMode: m => { cm = m; }, tFile: tf, log: m => mlog.push(m) });
+  await W2.handle(JSON.stringify({ mode: 'voice', t: 103, sig: sig0('voice', 103) })); const b1 = cm;
+  rec('638 単体：前に当てた t を控えるので、起こし直しても古い送りを当て直さない', rd(tf) === '103' && W2.lastT === 103 && b1 === 'both', 'lastT ' + W2.lastT);
+  const replies = rp.filter(x => /-mode /.test(x)).map(x => JSON.parse(x.slice(x.indexOf(' ') + 1)));
+  rec('638 単体：当てるたびに {state,t}（sig なし）が <題>-mode へ置かれる', replies.length === 2 && replies[0].state === 'mascot' && replies[0].t === 100 && replies[1].state === 'both' && replies[1].t === 103 && replies.every(x => !('sig' in x)) && rp.every(x => x.startsWith('/' + 'T'.repeat(40) + '-mode ')), JSON.stringify(replies));
+  rec('638 単体：記録に中身・合言葉・題が出ない', !mlog.join('\n').includes(hk) && !mlog.join('\n').includes('T'.repeat(40)) && mlog.some(x => /当てなかった/.test(x)), mlog.length + ' 行');
+  fnt.close();
   srv.close(); fs.rmSync(tmp, { recursive: true, force: true });
   zipCheck();
 }
@@ -147,13 +181,22 @@ async function main() {
   const key = Array.from({ length: 24 }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 31)]).join('');
   SECRETS.add(key); console.log('::add-mask::' + key);
   let lastBody = ''; const posts = [];
-  const fn = http.createServer((q, r) => { const ps = []; q.on('data', d => ps.push(d)); q.on('end', () => { if (q.method === 'POST') { lastBody = Buffer.concat(ps).toString('utf8'); posts.push(lastBody); } r.writeHead(200, { 'Content-Type': 'text/plain' }); r.end(q.method === 'GET' ? lastBody : 'ok'); }); });
+  const GTOPIC = 'w638' + crypto.randomBytes(18).toString('hex'), MTOPIC = GTOPIC + '-mode'; SECRETS.add(GTOPIC);   // 枠 638：受け口の題（data/ntfy-topic.txt に先に置く）と、本体の設定から受ける題 <題>-mode
+  const modeMsgs = []; let modeSeq = 0;   // 偽の ntfy の <題>-mode：{id,event,message}
+  const modeParse = m => { try { return JSON.parse(m.message); } catch (e) { return {}; } };
+  const fn = http.createServer((q, r) => { const ps = []; q.on('data', d => ps.push(d)); q.on('end', () => {
+    if (q.url.split('?')[0].replace(/\/json$/, '') === '/' + MTOPIC) {
+      if (q.method === 'POST') { modeMsgs.push({ id: 'id' + (++modeSeq), event: 'message', message: Buffer.concat(ps).toString('utf8') }); r.writeHead(200, { 'Content-Type': 'application/json' }); return r.end('{}'); }
+      const since = new URL(q.url, 'http://x').searchParams.get('since') || '', k = modeMsgs.findIndex(m => m.id === since), out = k >= 0 ? modeMsgs.slice(k + 1) : modeMsgs;
+      r.writeHead(200, { 'Content-Type': 'application/x-ndjson' }); return r.end(out.map(m => JSON.stringify(m)).join('\n') + (out.length ? '\n' : ''));
+    }
+    if (q.method === 'POST') { lastBody = Buffer.concat(ps).toString('utf8'); posts.push(lastBody); } r.writeHead(200, { 'Content-Type': 'text/plain' }); r.end(q.method === 'GET' ? lastBody : 'ok'); }); });
   await new Promise(r => fn.listen(0, '127.0.0.1', r));
   const PA = 18749, PB = 18751, PC = 18752, base = 'http://127.0.0.1:' + PB;
-  const env = Object.assign({}, process.env, { PHONE_GATE_KEY: key, PHONE_GATE_FAKE_TUNNEL: 'https://fake-w625.trycloudflare.com', PHONE_GATE_NTFY_BASE: 'http://127.0.0.1:' + fn.address().port, PHONE_GATE_AUTOSTART: 'n', PHONE_GATE_NOPAUSE: '1' });
+  const env = Object.assign({}, process.env, { PHONE_GATE_KEY: key, PHONE_GATE_FAKE_TUNNEL: 'https://fake-w625.trycloudflare.com', PHONE_GATE_NTFY_BASE: 'http://127.0.0.1:' + fn.address().port, PHONE_GATE_AUTOSTART: 'n', PHONE_GATE_NOPAUSE: '1', PHONE_GATE_MODE_POLL_MS: '1000' });
   for (const k of Object.keys(env)) if (/^(GITHUB_TOKEN|GH_TOKEN|PHONE_GATE_GITHUB_TOKEN)$/i.test(k)) delete env[k];
   const fd = fs.openSync(path.join(os.tmpdir(), 'koushu-w625-out-' + process.pid + '.txt'), 'w');
-  const NTOPIC = 'w630-' + crypto.randomBytes(12).toString('hex'); fs.mkdirSync(path.join(KIT, 'data'), { recursive: true }); fs.writeFileSync(path.join(KIT, 'data', 'notify-topic.txt'), NTOPIC); SECRETS.add(NTOPIC);   // 枠 630：使う人の知らせの題（偽の ntfy へ）
+  const NTOPIC = 'w630-' + crypto.randomBytes(12).toString('hex'); fs.mkdirSync(path.join(KIT, 'data'), { recursive: true }); fs.writeFileSync(path.join(KIT, 'data', 'notify-topic.txt'), NTOPIC); SECRETS.add(NTOPIC); fs.writeFileSync(path.join(KIT, 'data', 'ntfy-topic.txt'), GTOPIC);   // 枠 630：使う人の知らせの題（偽の ntfy へ）
   const gate = cp.spawn(process.execPath, [path.join(KIT, 'phone-gate.js'), '--ports=' + PA + ',' + PB + ',' + PC], { cwd: KIT, env, stdio: ['ignore', fd, fd], windowsHide: true });
   const logF = path.join(KIT, 'data', 'gate.log');
   const stop = async () => { try { fs.writeFileSync(path.join(KIT, 'data', 'stop.txt'), 'stop'); } catch (e) { } const ok = await until(() => gate.exitCode !== null, 60000, 500); if (!ok) cp.spawnSync(process.platform === 'win32' ? 'taskkill' : 'kill', process.platform === 'win32' ? ['/PID', String(gate.pid), '/T', '/F'] : ['-9', String(gate.pid)]); return !!ok; };
@@ -223,6 +266,37 @@ async function main() {
     await setMode('voice');
     rec('「声だけ」に戻すと目録が 404（止まる）', (await g('/mascot/live.m3u8')).s === 404, '');
     await setMode('both');
+    // ---- 枠 638：本体の設定（偽の ntfy の <題>-mode）から知らせ方を替える ----
+    const sign = (m, tt, k2) => crypto.createHmac('sha256', Buffer.from(k2 || key, 'utf8')).update(Buffer.from(m + '|' + String(tt), 'utf8')).digest('hex');
+    const putMode = (m, tt, sg) => modeMsgs.push({ id: 'id' + (++modeSeq), event: 'message', message: JSON.stringify({ mode: m, t: tt, sig: sg === undefined ? sign(m, tt) : sg }) });
+    const replyList = () => modeMsgs.map(modeParse).filter(x => 'state' in x && !('sig' in x));
+    const curMode = async () => (await g('/mascot/mode')).t;
+    const init638 = replyList()[0];
+    rec('638：起きた時に今の値が <題>-mode へ返しとして置かれる（本体が開いた時に読める）', !!init638 && init638.state === 'voice', JSON.stringify(init638 || null));
+    let tt = Date.now();
+    const viaNtfy = async (m) => { tt += 1000; const t1 = tt; putMode(m, t1); const ok = await until(async () => (await curMode()) === m, 15000, 300); const rp1 = ok && await until(() => replyList().some(x => x.state === m && x.t === t1), 10000, 300); return { ok: !!ok, rp: !!rp1, t: t1 }; };
+    const v1 = await viaNtfy('mascot');
+    rec('638：<題>-mode に正しい署名で mascot を置くと受け口が替わり、返し {state,t} が置かれる', v1.ok && v1.rp && rd(path.join(KIT, 'data', 'mascot-mode.txt')) === 'mascot' && rd(path.join(KIT, 'data', 'mascot-mode-t.txt')) === String(v1.t), '替わった ' + v1.ok + '・返し ' + v1.rp);
+    const rm = await post(scr.png);
+    rec('638：mascot は丸い釦の POST が無音（短い m4a）', rm.s === 200 && rm.b.length < 1024 && m4aSec(rm.b) < 1.0, rm.s + '・' + rm.b.length + 'B');
+    const v2 = await viaNtfy('voice');
+    rec('638：voice に替わり、返しが置かれ、目録は 404', v2.ok && v2.rp && (await g('/mascot/live.m3u8')).s === 404, '替わった ' + v2.ok + '・返し ' + v2.rp);
+    const v3 = await viaNtfy('both');
+    const pl3 = await g('/mascot/live.m3u8'), sg3 = await g('/mascot/seme-0.ts'), r4 = await post(scr.png);
+    rec('638：both に替わり、返しが置かれ、声（無音でない）と目録が 200', v3.ok && v3.rp && pl3.s === 200 && sg3.s === 200 && r4.s === 200 && r4.b.length > 5000, '替わった ' + v3.ok + '・返し ' + v3.rp + '・目録 ' + pl3.s + '・声 ' + r4.b.length + 'B');
+    const nRep = replyList().length;
+    putMode('mascot', tt + 5000000, sign('mascot', tt + 5000000, 'x'.repeat(24)));   // 署名違い（t は大きい）
+    putMode('mascot', tt - 500000);                                                  // 古い t（署名は正しい）
+    putMode('voice', tt + 1, 'a'.repeat(64));                                        // 署名違い
+    await wait(4000);
+    rec('638：署名の違う送り・前より古い t の送りは当てず、返しも増えない', (await curMode()) === 'both' && replyList().length === nRep && /本体の設定からの送りを当てなかった/.test(rd(logF)), '今 ' + await curMode());
+    const v4 = await viaNtfy('mascot');   // 署名違いの大きな t が前に当てた t を進めていなければ、これは当たる
+    rec('638：合わない送りは「前に当てた t」を進めない（その後の正しい送りは当たる）', v4.ok, '');
+    await viaNtfy('both');
+    const pg638 = await g('/mascot');
+    rec('638：/mascot の頁に三択の釦（data-m）が無く、今の値の字と「変えるのは本体の設定から」がある', pg638.s === 200 && !/data-m/.test(pg638.t) && /<b id="cur">声＋マスコット<\/b>/.test(pg638.t) && /変えるのは本体の ⚙️ 設定（麻雀の助言）から/.test(pg638.t), '');
+    const lg638 = rd(logF);
+    rec('638：記録に「知らせ方を替えた（本体の設定から）」が残り、題・合言葉・送りの中身は出ない', /知らせ方を替えた（本体の設定から）：マスコットだけ/.test(lg638) && !lg638.includes(GTOPIC) && !lg638.includes(key), '');
     // 60 秒たつまで見に来る人を続けて、CPU とメモリを取る
     const left = 60000 - (Date.now() - tStart); if (left > 0) await wait(left);
     const st1 = procStat(gate.pid), dt = (Date.now() - tStart) / 1000;

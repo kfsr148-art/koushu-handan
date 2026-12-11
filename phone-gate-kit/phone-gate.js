@@ -286,6 +286,8 @@ async function advise(buf, type, wantVoice, choice, silent) {
 const mascotLive = new mascot.Live();
 const mascotRoute = mascot.makeRoute({ live: mascotLive, dir: MASCOT_DIR, modeFile: MODEF, log: m => log(m) });
 const SILENT_M4A = mascot.silentM4a();
+// 枠 638：知らせ方の三択を本体の設定から受ける（ntfy の題 <TOPIC>-mode。20秒おき・落ちても受け口は止めない）
+const modeWatch = new ntfyLib.ModeWatcher({ topic: TOPIC, key: KEY, base: NTFY_BASE, getMode: () => mascotRoute.mode(), setMode: m => mascotRoute.setMode(m, '（本体の設定から）'), tFile: path.join(DATA, 'mascot-mode-t.txt'), log: m => log(m), pollMs: Number(env.PHONE_GATE_MODE_POLL_MS) || 20000 });
 const api = http.createServer((q, res) => {
   const say = (code, text) => { if (res.writableEnded) return; res.writeHead(code, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Gate': '1' }); res.end(text); };
   const from = q.headers['cf-connecting-ip'] ? '外' : 'このパソコンの中';
@@ -411,6 +413,7 @@ function openSetup() {
 async function bye() {
   if (closing) return; closing = true;
   try { tunnel && tunnel.kill(); } catch (e) { }
+  try { modeWatch.stop(); } catch (e) { }
   keepAwake.stop();
   await closeBrowser();   // 判定の窓を子まで閉じる（親だけ止めると子が残る）
   try { edge && edge.kill(); } catch (e) { }
@@ -428,7 +431,7 @@ const STOPF = path.join(DATA, 'stop.txt'), SETUPF = path.join(DATA, 'setup-on.tx
   log('受け口を開けた（このパソコンの中 ' + P_API + '）');
   keepAwake.start(log);
   try { await autostart.once(HERE, DATA, log); } catch (e) { log('自動の始まりの問いで誤り：' + e.message); }
-  if (!has('--no-tunnel') && !has('--local')) { openTunnel(); setInterval(checkTunnel, 180000); setInterval(() => PUB.tick(), 15000); }
+  if (!has('--no-tunnel') && !has('--local')) { openTunnel(); setInterval(checkTunnel, 180000); setInterval(() => PUB.tick(), 15000); modeWatch.start(); }
   setInterval(() => { if (fs.existsSync(SETUPF)) { fs.rmSync(SETUPF, { force: true }); openSetup(); } }, 2000);
   if (has('--setup') || (has('--auto-setup') && !fs.existsSync(DONEF))) openSetup();
   edge.on('exit', () => { if (!closing) { log('判定の窓が閉じたので終わる'); bye(); } });

@@ -42,4 +42,64 @@ class Publisher {
     this.log('ntfy の番地を off にできなかった（番地は最後に置いた物のまま残る）'); return false;
   }
 }
-module.exports = { BASE, makeTopic, topicOk, pickUrl, makeSetting, parseSetting, Publisher, post };
+
+// ---- 枠 638：知らせ方の三択を本体の設定から受ける（題＝<設定の題>-mode）。本体は ntfy へ送り、受け口が見に行く。 ----
+//   送り：{"mode":"voice|mascot|both","t":<ms>,"sig":"<小文字16進>"}。sig＝HMAC-SHA256（鍵＝合言葉の UTF-8、字＝mode + "|" + String(t)）。
+//   返し：{"state":"<今の mode>","t":<当てた送りの t>}（sig なし。受け口は自分の返し＝ state のある物を読まない）。
+const MODE_VALUES = ['voice', 'mascot', 'both'];
+const modeTopic = topic => topic + '-mode';
+const signMode = (key, mode, t) => crypto.createHmac('sha256', Buffer.from(String(key), 'utf8')).update(Buffer.from(mode + '|' + String(t), 'utf8')).digest('hex');
+function sigOk(key, mode, t, sig) {
+  if (typeof sig !== 'string' || !/^[0-9a-f]+$/.test(sig)) return false;
+  const want = Buffer.from(signMode(key, mode, t), 'utf8'), got = Buffer.from(sig, 'utf8');
+  return got.length === want.length && crypto.timingSafeEqual(got, want);
+}
+class ModeWatcher {
+  // o: topic（設定の題）・key（合言葉）・base・getMode()・setMode(m)・tFile・log・fetchFn（試し用）・pollMs
+  constructor(o) {
+    this.topic = modeTopic(o.topic); this.key = o.key; this.base = o.base || BASE; this.getMode = o.getMode; this.setMode = o.setMode;
+    this.tFile = o.tFile || null; this.log = o.log || (() => { }); this.pollMs = o.pollMs || 20000; this.since = '12h'; this.lastT = 0; this.busy = false; this.closed = false; this.timer = null;
+    if (this.tFile) { try { const n = Number(require('fs').readFileSync(this.tFile, 'utf8').trim()); if (Number.isFinite(n) && n > 0) this.lastT = n; } catch (e) { } }
+  }
+  async reply(mode, t) {
+    const r = await fetch(this.base + '/' + this.topic, { method: 'POST', body: JSON.stringify({ state: mode, t }), headers: { 'User-Agent': 'mahjong-phone-gate' }, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error('ntfy が ' + r.status + ' を返した');
+  }
+  async poll() {
+    if (this.closed || this.busy) return false;
+    this.busy = true;
+    try {
+      const r = await fetch(this.base + '/' + this.topic + '/json?poll=1&since=' + encodeURIComponent(this.since), { headers: { 'User-Agent': 'mahjong-phone-gate' }, signal: AbortSignal.timeout(15000) });
+      if (!r.ok) throw new Error('ntfy が ' + r.status + ' を返した');
+      const lines = (await r.text()).split('\n').map(x => x.trim()).filter(Boolean);
+      for (const ln of lines) {
+        let ev; try { ev = JSON.parse(ln); } catch (e) { continue; }
+        if (ev && ev.id) this.since = ev.id;
+        if (!ev || ev.event !== 'message') continue;
+        await this.handle(ev.message);
+      }
+      return true;
+    } catch (e) { this.log('本体の設定の知らせ方を見に行けなかった：' + String(e.message).split('\n')[0].slice(0, 80)); return false; }
+    finally { this.busy = false; }
+  }
+  async handle(body) {
+    let j; try { j = JSON.parse(String(body)); } catch (e) { this.log('本体の設定からの送りが読めなかった（JSON でない）'); return; }
+    if (!j || typeof j !== 'object' || Array.isArray(j)) { this.log('本体の設定からの送りが読めなかった（形が違う）'); return; }
+    if (Object.prototype.hasOwnProperty.call(j, 'state') && !Object.prototype.hasOwnProperty.call(j, 'sig')) return;   // 受け口自身の返し
+    const t = j.t;
+    const okT = typeof t === 'number' && Number.isFinite(t);
+    const okMode = MODE_VALUES.indexOf(j.mode) >= 0;
+    if (!okMode || !okT || !sigOk(this.key, j.mode, t, j.sig)) { this.log('本体の設定からの送りを当てなかった（署名か形が合わない）'); return; }
+    if (!(t > this.lastT)) { this.log('本体の設定からの送りを当てなかった（古い）'); return; }
+    this.lastT = t;
+    if (this.tFile) { try { require('fs').writeFileSync(this.tFile, String(t)); } catch (e) { } }
+    this.setMode(j.mode);
+    try { await this.reply(j.mode, t); } catch (e) { this.log('知らせ方の返しを置けなかった：' + String(e.message).split('\n')[0].slice(0, 80)); }
+  }
+  async start() {
+    try { await this.reply(this.getMode(), this.lastT); } catch (e) { this.log('知らせ方の今の値を置けなかった：' + String(e.message).split('\n')[0].slice(0, 80)); }
+    this.timer = setInterval(() => { this.poll(); }, this.pollMs); this.poll();
+  }
+  stop() { this.closed = true; if (this.timer) clearInterval(this.timer); }
+}
+module.exports = { BASE, makeTopic, topicOk, pickUrl, makeSetting, parseSetting, Publisher, post, MODE_VALUES, modeTopic, signMode, sigOk, ModeWatcher };

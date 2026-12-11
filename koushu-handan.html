@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1596">
+<html lang="ja" data-ver="1597">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1478,7 +1478,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1596</div>
+  <div id="verTag">v1597</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -11893,6 +11893,135 @@ function advDecodeWav(ab) {
   }
   window.glossaryOpen = glossaryOpen;
   /* v1577（枠 581）：設定の「麻雀の助言（iPhone の丸い釦）」。中身は本体の末尾の <template id="phoneAdviceTpl"> を写して出すだけ（言葉の一覧と同じ作り）。 */
+  /* 枠 638：知らせ方の三択（声だけ／マスコットだけ／声＋マスコット）。受け口へは ntfy を通して届ける。
+     設定の字「<題>:<合言葉>」は一度だけ貼り、localStorage の modeNtfyKey にだけ置く（画面には題の頭と末尾だけ・公開の所に置かない・消す釦つき）。
+     送る先 https://ntfy.sh/<題>-mode ／ 本文 {"mode","t","sig"} ／ sig＝HMAC-SHA256（鍵＝合言葉の UTF-8、字＝mode + "|" + String(t)）の小文字16進。 */
+  function modeKeyParse(s){
+    const m = /^([A-Za-z0-9_-]{32,64}):([\s\S]+)$/.exec(String(s || '').trim());
+    return m ? { topic: m[1], secret: m[2] } : null;
+  }
+  function modeKeyLoad(){
+    try { return modeKeyParse(localStorage.getItem('modeNtfyKey')); } catch(e){ return null; }
+  }
+  async function modeSign(secret, mode, t){
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const buf = await crypto.subtle.sign('HMAC', key, enc.encode(mode + '|' + String(t)));
+    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, '0'); }).join('');
+  }
+  async function modeSend(k, mode){
+    const t = Date.now();
+    const sig = await modeSign(k.secret, mode, t);
+    const r = await fetch('https://ntfy.sh/' + k.topic + '-mode', { method: 'POST', body: JSON.stringify({ mode: mode, t: t, sig: sig }) });
+    return r.ok;
+  }
+  async function modeRead(k){
+    const r = await fetch('https://ntfy.sh/' + k.topic + '-mode/json?poll=1&since=12h', { cache: 'no-store' });
+    if(!r.ok) return null;
+    const lines = (await r.text()).split('\n');
+    let cur = null;
+    for(let i = 0; i < lines.length; i++){
+      if(!lines[i].trim()) continue;
+      try {
+        const ev = JSON.parse(lines[i]);
+        const msg = JSON.parse(ev.message);
+        if(msg && msg.state) cur = msg.state;
+      } catch(e){}
+    }
+    return cur;
+  }
+  function modeBoxBuild(){
+    const NAMES = { voice: '声だけ', mascot: 'マスコットだけ', both: '声＋マスコット' };
+    const box = document.createElement('div');
+    box.id = 'modeSetupBox';
+    box.style.cssText = 'margin:0 0 14px; padding:10px; border:1px solid #8a7f5c; border-radius:8px; background:#0c0f12; color:#e8e2d0; font-size:11px; line-height:1.55;';
+    const h = document.createElement('div');
+    h.textContent = '◆ 知らせ方（声・マスコット）';
+    h.style.cssText = 'font-size:12px; font-weight:bold; margin-bottom:6px;';
+    box.appendChild(h);
+    const cur = document.createElement('div');
+    cur.style.cssText = 'margin-bottom:8px;';
+    const hint = document.createElement('div');
+    hint.style.cssText = 'margin-top:8px; color:#8a7f5c;';
+    const keyRow = document.createElement('div');
+    keyRow.style.cssText = 'margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;';
+    const msg = document.createElement('div');
+    msg.style.cssText = 'margin-top:6px; min-height:16px;';
+    const btnRow = document.createElement('div');
+    btnRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px;';
+    const styleBtn = function(b){
+      b.type = 'button';
+      b.style.cssText = 'padding:6px 12px; min-height:44px; min-width:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
+    };
+    const btns = {};
+    ['voice', 'mascot', 'both'].forEach(function(mode){
+      const b = document.createElement('button');
+      b.textContent = NAMES[mode];
+      styleBtn(b);
+      b.onclick = async function(){
+        const k = modeKeyLoad();
+        if(!k){ msg.textContent = '先に下の欄へ設定の字を貼って、「しまう」を押してください。'; return; }
+        msg.textContent = '送っています…';
+        try {
+          const ok = await modeSend(k, mode);
+          if(!ok){ msg.textContent = '送れませんでした。もう一度押してください。'; return; }
+          msg.textContent = '送りました。数秒あとで受け口の今の値を読み直します。';
+          setTimeout(refresh, 4000);
+        } catch(e){ msg.textContent = '送れませんでした（通信か合言葉を確かめてください）。'; }
+      };
+      btns[mode] = b;
+      btnRow.appendChild(b);
+    });
+    let lastMode = null;
+    async function refresh(){
+      const k = modeKeyLoad();
+      if(!k){ cur.textContent = '今の値：受け口の字が未設定です。'; hint.style.display = 'none'; return; }
+      cur.textContent = '今の値：読んでいます…';
+      let v = null;
+      try { v = await modeRead(k); } catch(e){ cur.textContent = '今の値：読めませんでした（通信を確かめてください）。'; return; }
+      lastMode = v;
+      if(!v){ cur.textContent = '今の値：まだ受け口から返事がない'; }
+      else { cur.textContent = '今の値：' + (NAMES[v] || v); }
+      Object.keys(btns).forEach(function(m){ btns[m].style.borderColor = (m === v) ? '#6c6' : '#8a7f5c'; });
+      hint.style.display = (v === 'mascot' || v === 'both') ? 'block' : 'none';
+    }
+    hint.textContent = 'マスコットの小窓：受け口の番地が替わるたびに、本人の知らせへ /mascot の頁の URL が届きます。それを押して開き、「小窓にする」を押してください。';
+    const info = document.createElement('div');
+    info.style.cssText = 'font-size:11px; color:#8a7f5c;';
+    const inp = document.createElement('input');
+    inp.type = 'password';
+    inp.autocomplete = 'off';
+    inp.placeholder = '設定の字（題:合言葉）を一度だけ貼る';
+    inp.style.cssText = 'flex:1 1 180px; min-height:44px; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:12px;';
+    const save = document.createElement('button');
+    save.textContent = 'しまう';
+    styleBtn(save);
+    const clear = document.createElement('button');
+    clear.textContent = '消す';
+    styleBtn(clear);
+    function infoShow(){
+      const k = modeKeyLoad();
+      info.textContent = k ? ('しまってある題：' + k.topic.slice(0, 4) + '…' + k.topic.slice(-4) + '（合言葉は画面に出しません）') : 'まだ何もしまっていません。';
+    }
+    save.onclick = function(){
+      const k = modeKeyParse(inp.value);
+      if(!k){ msg.textContent = '形が違います。「題:合言葉」（題は半角の英数字と - _ で32〜64字）で貼ってください。'; return; }
+      try { localStorage.setItem('modeNtfyKey', inp.value.trim()); } catch(e){ msg.textContent = 'この端末では覚えられませんでした。'; return; }
+      inp.value = '';
+      msg.textContent = 'しまいました。';
+      infoShow(); refresh();
+    };
+    clear.onclick = function(){
+      try { localStorage.removeItem('modeNtfyKey'); } catch(e){}
+      inp.value = '';
+      msg.textContent = '消しました。';
+      infoShow(); refresh();
+    };
+    keyRow.appendChild(inp); keyRow.appendChild(save); keyRow.appendChild(clear);
+    box.appendChild(cur); box.appendChild(btnRow); box.appendChild(hint); box.appendChild(keyRow); box.appendChild(info); box.appendChild(msg);
+    infoShow(); refresh();
+    return box;
+  }
   let phoneAdviceEl = null;
   function phoneAdviceOpen(){
     if(!phoneAdviceEl){
@@ -11914,6 +12043,7 @@ function advDecodeWav(ab) {
       head.appendChild(ttl); head.appendChild(close);
       const body = document.createElement('div');
       const tpl = document.getElementById('phoneAdviceTpl');
+      body.appendChild(modeBoxBuild());   // 枠 638：知らせ方の三択（説明書の上）
       if(tpl){ body.appendChild(tpl.content.cloneNode(true)); }
       sheet.appendChild(head); sheet.appendChild(body);
       ov.appendChild(sheet);
@@ -15829,8 +15959,8 @@ window.ssCanvasTap = function(e){
 <rect x="80" y="14" width="30" height="22" rx="3" fill="#2c3644"/>
 <text x="81" y="28" fill="#e8e2d0" font-size="5">声＋マスコット</text>
 </svg>
-<div class="tx">頁の下の方に、釦が三つ並びます：<b>声だけ</b>／<b>マスコットだけ</b>／<b>声＋マスコット</b>。押した釦が選ばれ（縁が緑）、その後の判定から効きます。選びはパソコンが覚えています。<br>
-この三択が、入り切りの代わりです（切りたい時は「声だけ」）。配る一式の初めの選びは「声だけ」です。<br>
+<div class="tx">釦はこの頁の一番上（この説明書の上）にあります：<b>声だけ</b>／<b>マスコットだけ</b>／<b>声＋マスコット</b>。押すと、受け口へ ntfy を通して届き、押した釦の縁が緑になります（数秒あけて受け口の今の値を読み直して出します）。初めに一度だけ、ショートカットに入れたのと同じ「設定の字」（題:合言葉）を頁の上の欄へ貼って「しまう」を押してください（この端末にだけ覚え、画面には全部は出しません。「消す」で消せます）。<br>
+この三択が、入り切りの代わりです（切りたい時は「声だけ」）。配る一式の初めの選びは「声だけ」です（本体は値を持たず、受け口の既定が声だけです）。<br>
 <span class="note">「マスコットだけ」の時は、ショートカットには声の代わりに短い無音が返ります。</span></div>
 </div>
 

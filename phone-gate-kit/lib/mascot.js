@@ -66,17 +66,17 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + 'button{font-size:16px;min-height:44px;min-width:44px;margin:0 8px 8px 0;padding:0 12px;border-radius:8px;border:2px solid #556;background:#223;color:#eee}button[aria-pressed=true]{border-color:#6c6;background:#264}small{display:block;opacity:.7}</style>'
   + '<body><p id="how" style="margin:0 0 8px;font-size:14px;line-height:1.5">「小窓にする」で小窓が出ない時は、動画の操作の小窓の印を押す。<br>それでも出ない時は、動画を全画面にしてから小窓の印を押す。</p>'
   + '<video id="v" playsinline controls muted autoplay></video><button id="pip">小窓にする</button>'
-  + '<div id="m"></div><small id="s"></small>'
+  + '<p id="m" style="margin:0 0 4px;font-size:18px">今の知らせ方：<b id="cur"><!--MODE--></b></p><small id="s"></small>'
+  + '<p style="margin:8px 0;font-size:14px;line-height:1.5">変えるのは本体の ⚙️ 設定（麻雀の助言）から</p>'
   + '<script>var L={both:"声＋マスコット",mascot:"マスコットだけ",voice:"声だけ"},v=document.getElementById("v"),cur="";'
-  + 'function draw(){var h="";for(var k in L)h+=\'<button data-m="\'+k+\'" aria-pressed="\'+(k===cur)+\'">\'+L[k]+"</button>";document.getElementById("m").innerHTML=h;'
-  + 'Array.prototype.forEach.call(document.querySelectorAll("[data-m]"),function(b){b.onclick=function(){fetch("/mascot/mode",{method:"POST",headers:{"X-Mascot":"1"},body:b.getAttribute("data-m")}).then(function(r){return r.text()}).then(function(t){cur=t;draw();play()})}});}'
+  + 'function draw(){document.getElementById("cur").textContent=L[cur]||cur}'
   + 'function play(){if(cur==="voice"){v.removeAttribute("src");v.load();document.getElementById("s").textContent="声だけの設定（目録は流れません）";return}document.getElementById("s").textContent="";v.src="/mascot/live.m3u8?t="+Date.now();v.play().catch(function(){})}'
   + 'function inPip(){return !!document.pictureInPictureElement||v.webkitPresentationMode==="picture-in-picture"}'
   + 'function rep(w){fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:String(w).slice(0,120)}).catch(function(){})}'
   + 'document.getElementById("pip").onclick=function(){var said=false;function bad(w){if(said)return;said=true;rep(w)}'
   + 'try{if(v.requestPictureInPicture)v.requestPictureInPicture().catch(function(e){bad("例外 "+(e&&e.name||e))});else if(v.webkitSetPresentationMode)v.webkitSetPresentationMode("picture-in-picture");else bad("小窓の口が無い")}catch(e){bad("例外 "+(e&&e.name||e))}'
   + 'setTimeout(function(){if(!inPip())bad("何も起きない")},2500)};'
-  + 'fetch("/mascot/mode").then(function(r){return r.text()}).then(function(t){cur=t;draw();play()});</script></body></html>';
+  + 'function sync(){fetch("/mascot/mode").then(function(r){return r.text()}).then(function(t){if(t!==cur){cur=t;draw();play()}}).catch(function(){})}sync();setInterval(sync,10000);</script></body></html>';
 
 // ---- 道（/mascot 以下）。扱ったら true ----
 function makeRoute(o) {
@@ -84,17 +84,18 @@ function makeRoute(o) {
   let mode = DEFAULT_MODE;
   try { const m = fs.readFileSync(modeFile, 'utf8').trim(); if (MODES.indexOf(m) >= 0) mode = m; } catch (e) { }
   const send = (res, code, type, b, extra) => { if (res.writableEnded) return; res.writeHead(code, Object.assign({ 'Content-Type': type, 'Content-Length': Buffer.byteLength(b), 'Cache-Control': 'no-store', 'X-Gate': '1' }, extra || {})); res.end(b); };
+  const setMode = (t, why) => { mode = t; try { fs.writeFileSync(modeFile, mode); } catch (e) { } log('知らせ方を替えた' + (why || '') + '：' + MODE_LABEL[mode]); };
   const route = function (q, res, p) {
     if (p !== '/mascot' && p.indexOf('/mascot/') !== 0) return false;
     const sub = p.slice('/mascot'.length).replace(/^\//, '');
-    if (sub === '' && (q.method === 'GET' || q.method === 'HEAD')) { q.resume(); send(res, 200, 'text/html; charset=utf-8', q.method === 'HEAD' ? '' : PAGE); return true; }
+    if (sub === '' && (q.method === 'GET' || q.method === 'HEAD')) { q.resume(); send(res, 200, 'text/html; charset=utf-8', q.method === 'HEAD' ? '' : PAGE.replace('<!--MODE-->', () => MODE_LABEL[mode])); return true; }
     if (sub === 'mode') {
       if (q.method === 'GET') { q.resume(); send(res, 200, 'text/plain; charset=utf-8', mode); return true; }
       if (q.method === 'POST') {
         if (q.headers['x-mascot'] !== '1') { q.resume(); send(res, 403, 'text/plain; charset=utf-8', 'no'); return true; }
         const ps = []; let n = 0;
         q.on('data', d => { n += d.length; if (n <= 64) ps.push(d); });
-        q.on('end', () => { const t = Buffer.concat(ps).toString('utf8').trim(); if (n > 64 || MODES.indexOf(t) < 0) return send(res, 400, 'text/plain; charset=utf-8', mode); mode = t; try { fs.writeFileSync(modeFile, mode); } catch (e) { } log('知らせ方を替えた：' + MODE_LABEL[mode]); send(res, 200, 'text/plain; charset=utf-8', mode); });
+        q.on('end', () => { const t = Buffer.concat(ps).toString('utf8').trim(); if (n > 64 || MODES.indexOf(t) < 0) return send(res, 400, 'text/plain; charset=utf-8', mode); setMode(t); send(res, 200, 'text/plain; charset=utf-8', mode); });
         return true;
       }
     }
@@ -120,6 +121,7 @@ function makeRoute(o) {
     send(res, 404, 'text/plain; charset=utf-8', 'no'); return true;
   };
   route.mode = () => mode;
+  route.setMode = setMode;   // 枠 638：本体の設定から（ntfy 経由）替わる時も同じ道（記録は「知らせ方を替えた（本体の設定から）」）
   return route;
 }
 
