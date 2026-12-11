@@ -363,8 +363,9 @@ async function partB() {
   const ses = await wdc('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari' } } });
   sid = ses.sessionId;
   put('INFO', '(B) UA：' + shortUA(await exec('return navigator.userAgent')));
-  try { await oneB('(B1・from=app)', base, '?from=app', true); } catch (e) { put('FAIL', '(B1) 落ちた：' + String(e && e.message || e).slice(0, 300)); }
+  // 枠 672：w671 では本物の小窓に入った後に次の頁へ移ると WebDriver が返らなかった（B2 が上限で切れた）。小窓に入らない側（B2）を先に回す。
   try { await oneB('(B2・from=app なし)', base, '', false); } catch (e) { put('FAIL', '(B2) 落ちた：' + String(e && e.message || e).slice(0, 300)); }
+  try { await oneB('(B1・from=app)', base, '?from=app', true); } catch (e) { put('FAIL', '(B1) 落ちた：' + String(e && e.message || e).slice(0, 300)); }
   put('INFO', '(B) 受け口の記録 全部：' + (gateLog.map(x => shortUA(x.m)).join('／') || '無し'));
 }
 
