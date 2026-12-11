@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1605">
+<html lang="ja" data-ver="1606">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1482,7 +1482,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1605</div>
+  <div id="verTag">v1606</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -11805,6 +11805,10 @@ function advDecodeWav(ab) {
     phoneBtn.type = 'button';
     phoneBtn.textContent = '麻雀の助言の設定の仕方';
     phoneBtn.onclick = function(){ phoneAdviceOpen(); };
+    const mascotUseBtn = document.createElement('button');   // 枠 661：マスコットの使い方（取説）
+    mascotUseBtn.type = 'button';
+    mascotUseBtn.textContent = 'マスコットの使い方';
+    mascotUseBtn.onclick = function(){ mascotUseOpen(); };
     const kotobaBtn = document.createElement('button');
     kotobaBtn.type = 'button';
     kotobaBtn.textContent = '言葉の一覧';
@@ -11832,7 +11836,7 @@ function advDecodeWav(ab) {
       }catch(e){}
     };
     buttonRow.appendChild(switchBtn); buttonRow.appendChild(edamameBtn); buttonRow.appendChild(shinshiBtn); buttonRow.appendChild(usagiBtn);
-    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
+    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(mascotUseBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
     // ── ボタンの整列：2列のグリッド。長いラベルの4つは横いっぱい、短い4つは2列に揃える ──
     // 列は minmax(0,1fr)。ただの 1fr だと、格子の項目が中身の min-content まで列を押し広げるので、
     // 狭い画面（568x320）で二列ぶんが器を超え、右端のボタンが枠の外へはみ出していた。
@@ -11941,6 +11945,40 @@ function advDecodeWav(ab) {
     phoneAdviceEl.style.display = 'flex';
   }
   window.phoneAdviceOpen = phoneAdviceOpen;
+  /* 枠 661：設定の「マスコットの使い方」。中身は本体の末尾の <template id="mascotUseTpl"> を写して出すだけ（麻雀の助言の設定の仕方と同じ作り）。「貼り直す」は盤面の下の「マスコット」と同じ欄（window.gateRepaste・枠 662）。 */
+  let mascotUseEl = null;
+  function mascotUseOpen(){
+    if(!mascotUseEl){
+      const ov = document.createElement('div');
+      ov.id = 'mascotUseOverlay';
+      ov.style.cssText = 'display:none; position:fixed; inset:0; z-index:100000; background:#0c0f12; color:#e8e2d0; flex-direction:column; align-items:center; padding:14px; box-sizing:border-box; overflow-y:auto;';
+      const sheet = document.createElement('div');
+      sheet.style.cssText = 'width:100%; max-width:620px; text-align:left; font-size:11px; line-height:1.55;';
+      const head = document.createElement('div');
+      head.style.cssText = 'display:flex; align-items:center; gap:10px; margin-bottom:8px;';
+      const ttl = document.createElement('span');
+      ttl.textContent = '◆ マスコットの使い方';
+      ttl.style.cssText = 'font-size:12px; font-weight:bold;';
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = '閉じる ✕';
+      close.style.cssText = 'margin-left:auto; padding:6px 12px; min-height:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
+      close.onclick = function(){ ov.style.display = 'none'; catRoomOpen(); };
+      head.appendChild(ttl); head.appendChild(close);
+      const body = document.createElement('div');
+      const tpl = document.getElementById('mascotUseTpl');
+      if(tpl){ body.appendChild(tpl.content.cloneNode(true)); }
+      const rp = body.querySelector('.mu-repaste');
+      if(rp){ rp.onclick = function(){ if(window.gateRepaste) window.gateRepaste(); }; }
+      sheet.appendChild(head); sheet.appendChild(body);
+      ov.appendChild(sheet);
+      document.body.appendChild(ov);
+      mascotUseEl = ov;
+    }
+    if(catRoomEl){ catRoomEl.style.display = 'none'; }
+    mascotUseEl.style.display = 'flex';
+  }
+  window.mascotUseOpen = mascotUseOpen;
   /* v1575（枠 577）：設定の「審判の重み」。11人＋大元を 0〜10 で（既定は全員5＝今の判定と同じ）。保存は localStorage の judgeWeights。
      0＝その審判を外す／全員0＝猫の気まぐれ／一人だけ1以上＝その審判の半々の線だけで決める（線を引けない審判は票の形のまま）。決め方は judgeDecide。 */
   /* v（枠 611）：審判の重みの採点（0〜100点）。物差し＝「攻めと言った手の平均点棒 − 守りと言った手の平均点棒」。差0＝0点・表の d100（ランダムの重み5万組に1組の強さの差）＝100点・間はまっすぐ・0〜100で止める。
@@ -13957,6 +13995,7 @@ window.ssCanvasTap = function(e){
   mb.addEventListener('pointerdown', function(){ longFired = false; longClear(); longTimer = setTimeout(function(){ longTimer = null; longFired = true; if(askPaste('')) say('字を貼り直しました。「マスコット」を押してください。'); }, 700); });
   mb.addEventListener('pointerup', longClear); mb.addEventListener('pointercancel', longClear); mb.addEventListener('pointerleave', longClear);
   mb.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  window.gateRepaste = function(){ if(askPaste('')) say('字を貼り直しました。「マスコット」を押してください。'); };   // 枠 661：⚙️「マスコットの使い方」の「貼り直す」
   mb.onclick = function(){
     if(longFired){ longFired = false; return; }   // 長押しの後の押しは開かない
     var o = setting(), fresh = false;
@@ -15697,6 +15736,19 @@ window.ssCanvasTap = function(e){
   <div id="ssDoraGrid" style="display:flex; flex-direction:column; gap:4px; align-items:center;"></div>
   <button type="button" id="ssDoraNone" class="btn btn-clear" style="min-height:44px;" onclick="window.ssDoraPicked(null)">ドラなしで判定</button>
 </div>
+<template id="mascotUseTpl">
+<div class="intro">判定が出たあと、iPhone の画面の隅の小窓に、攻めの時は攻めの絵、守りの時は守りの絵を出します。使う順に書きます（詳しくは「麻雀の助言の設定の仕方」の「◆ 判定後のマスコット（小窓）」）。</div>
+<ol>
+<li><b>最初に一度だけ、字を貼る</b>　字はパソコンの受け口が「配牌攻守判定のマスコットに貼る字」という知らせで iPhone に送っています。知らせを押すと字が写ります。知らせが無い時は、受け口のパソコンで start-gate-setup を開き、黒い窓に出た QR を iPhone のカメラで読んで、控えの頁の「本体へ一度だけ貼る字」の「写す」を押します。写した字は、盤面の下の「マスコット」を押すと出る欄に貼ります（合言葉は入っていない、絵を替えるだけの字です）。</li>
+<li><b>盤面の下の「声：ON／OFF」</b>　押すたびに入り切りが替わります。ON は声とマスコット、OFF はマスコットだけです。</li>
+<li><b>盤面の下の「マスコット」</b>　押すと Safari で小窓の頁が開きます。頁のどこを触っても小窓になります。</li>
+<li><b>絵が替わる</b>　本体の「判定」の釦でも、丸い釦（ショートカット）でも、小窓の絵が攻め／守りに替わります。</li>
+<li><b>閉じる</b>　小窓の ✕ で閉じます。閉じた後、もう一度頁を触れば小窓に戻ります。</li>
+<li><b>受け口を起こし直した後</b>　番地が替わるので、「マスコット」を押し直して頁を開き直します。</li>
+</ol>
+<div><b>間違えた字を貼った時</b>　「マスコット」を押して頁が開けない時は、何がだめだったかの一行と、貼り直しの欄が出ます。「マスコット」の長押しでも、下の「貼り直す」でも同じ欄が出ます。字を取り直して（知らせ「配牌攻守判定のマスコットに貼る字」、または受け口の控えの頁の「本体へ一度だけ貼る字」の「写す」）貼り直すと、正しい受け口の小窓の頁が開き、次の判定から小窓の絵が攻め／守りに替わります。</div>
+<div style="margin-top:8px;"><button type="button" class="mu-repaste" style="padding:6px 12px; min-height:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;">貼り直す</button></div>
+</template>
 <template id="phoneAdviceTpl">
 <div id="phoneAdviceBlock" style="max-width:620px; background:#0c0f12; color:#e8e2d0; font-size:11px; line-height:1.55; text-align:left;">
 <style>
@@ -15934,7 +15986,7 @@ window.ssCanvasTap = function(e){
 <rect x="62" y="14" width="48" height="22" rx="3" fill="#2c3644" stroke="#8a7f5c"/>
 <text x="66" y="28" fill="#e8e2d0" font-size="7">マスコット</text>
 </svg>
-<div class="tx">盤面の下に <b>声：ON／OFF</b> と <b>マスコット</b> の二つの釦があります。<br><b>声：ON／OFF</b>　押すたびに入り切りが替わり、その時に「麻雀助言の知らせ方:…」という一行がクリップボードにコピーされます。次に丸い釦（ショートカット）を押すと、ショートカットがそれを読んでパソコンの受け口へ渡し、知らせ方が替わります（貼る手間はありません）。ON は声とマスコット、OFF はマスコットだけです（絵はいつも替わります）。<br><b>マスコット</b>　押すと Safari で小窓の頁が開きます。最初の一度だけ、字を貼る欄が出ます。字はパソコンの受け口が「配牌攻守判定のマスコットに貼る字」という知らせで iPhone に送っています（小窓の頁の URL と同じ知らせ）。知らせを押すと字が写るので、そのまま貼ってください（合言葉は入っていない、絵を替えるだけの字です。知らせが見当たらない時は、受け口の控えの頁の「本体へ一度だけ貼る字」でも同じです）。貼った後は、本体の「判定」の釦でも丸い釦でも小窓の絵が攻め／守りに替わります。受け口を別のパソコンへ移した時や合言葉を作り直した時は、貼り直してください。<br>ショートカットは一度だけ作り直しが要ります（下の「ショートカットの作り直し（知らせ方を渡す）」）。初めてクリップボードを読む時に許しを聞かれたら「常に許可」を選んでください。<br><span class="note">「声：OFF」の時は、ショートカットには声の代わりに短い無音が返ります。小窓は ✕ で閉じます。</span></div>
+<div class="tx">盤面の下に <b>声：ON／OFF</b> と <b>マスコット</b> の二つの釦があります。<br><b>声：ON／OFF</b>　押すたびに入り切りが替わり、その時に「麻雀助言の知らせ方:…」という一行がクリップボードにコピーされます。次に丸い釦（ショートカット）を押すと、ショートカットがそれを読んでパソコンの受け口へ渡し、知らせ方が替わります（貼る手間はありません）。ON は声とマスコット、OFF はマスコットだけです（絵はいつも替わります）。<br><b>マスコット</b>　押すと Safari で小窓の頁が開きます。最初の一度だけ、字を貼る欄が出ます。字はパソコンの受け口が「配牌攻守判定のマスコットに貼る字」という知らせで iPhone に送っています（小窓の頁の URL と同じ知らせ）。知らせを押すと字が写るので、そのまま貼ってください（合言葉は入っていない、絵を替えるだけの字です。知らせが見当たらない時は、受け口の控えの頁の「本体へ一度だけ貼る字」でも同じです）。貼った後は、本体の「判定」の釦でも丸い釦でも小窓の絵が攻め／守りに替わります。受け口を別のパソコンへ移した時や合言葉を作り直した時は、貼り直してください。<br><b>間違えた字を貼った時</b>　「マスコット」を押して頁が開けない時は、何がだめだったかの一行と、貼り直しの欄が出ます。「マスコット」の長押しでも、⚙️ 設定の「マスコットの使い方」の「貼り直す」でも同じ欄が出ます。字を取り直して（知らせ「配牌攻守判定のマスコットに貼る字」、または受け口の控えの頁の「本体へ一度だけ貼る字」の「写す」）貼り直すと、正しい受け口の小窓の頁が開き、次の判定から小窓の絵が攻め／守りに替わります。<br>ショートカットは一度だけ作り直しが要ります（下の「ショートカットの作り直し（知らせ方を渡す）」）。初めてクリップボードを読む時に許しを聞かれたら「常に許可」を選んでください。<br><span class="note">「声：OFF」の時は、ショートカットには声の代わりに短い無音が返ります。小窓は ✕ で閉じます。</span></div>
 </div>
 
 <h4>ショートカットの作り直し（知らせ方を渡す）</h4>
@@ -15970,7 +16022,7 @@ window.ssCanvasTap = function(e){
 <rect x="6" y="10" width="108" height="40" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
 <text x="14" y="34" fill="#d9c98a" font-size="7">番地が替わったら頁を開き直す</text>
 </svg>
-<div class="tx">パソコンを開き直して番地が替わった時や、小窓を閉じてしまった時は、新しく届いた知らせの URL（番地のあとに /mascot）から頁を開き直し、もう一度小窓にします。</div>
+<div class="tx">パソコンを開き直して番地が替わった時や、小窓を閉じてしまった時は、本体の「マスコット」の釦を押し直して頁を開き直し、もう一度頁を触って小窓にします（「マスコット」は今の番地を自分で探します）。</div>
 </div>
 
 <h3>三　つまずきやすい所</h3>
