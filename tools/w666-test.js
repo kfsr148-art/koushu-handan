@@ -172,7 +172,7 @@ const exec = (script, args) => wdc('POST', '/session/' + sid + '/execute/sync', 
 const SAMPLE = 'var v=document.querySelector("video");var s=document.getElementById("s");return {rs:v?v.readyState:-1,w:v?v.videoWidth:0,src:v?!!v.getAttribute("src"):false,pip:!!document.pictureInPictureElement||(v&&v.webkitPresentationMode==="picture-in-picture"),s:s?s.textContent:""}';
 async function clickBody() {
   const el = await wdc('POST', '/session/' + sid + '/element', { using: 'css selector', value: 'body' });
-  const id = el && (el['element-6066-11e4-a52e-4f735466cecc'] || el.ELEMENT);
+  const id = el && (el['element-6066-11e4-a07c-4abb7d0e3a1a'] || el.ELEMENT || Object.values(el)[0]);
   await wdc('POST', '/session/' + sid + '/element/' + id + '/click', {});
 }
 const logSince = t => gateLog.filter(x => x.t >= t).map(x => x.m);
