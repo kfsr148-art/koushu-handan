@@ -18,12 +18,12 @@ function drawTpl(buf, W, tpl, x0, y0, tw, th) {   // 24x32 の RGB（見本）�
     for (let c = 0; c < 3; c++) { const p = (a, b) => tpl[(b * sw + a) * 3 + c]; buf[o + c] = Math.round(p(ix, iy) * (1 - ax) * (1 - ay) + p(jx, iy) * ax * (1 - ay) + p(ix, jy) * (1 - ax) * ay + p(jx, jy) * ax * ay); }
   }
 }
-// 手の見本。attack＝今までの手（既定）。defend＝字牌4種・端牌が多く、まとまりが一つも無い 8 向聴ほどの屑手
+// 手の見本。attack＝今までの手（既定）。defend＝受け口の記録で守りと判じられた手（下の注釈）
 // （国士の種数は 7 種で 10 種に届かず・九種九牌でもない。向聴 3 以上は幅の関門を置かないので、攻めへ格上げされない）。
 // 本当に defend になるかは雲の試し（受け口の記録の「判定：」）で確かめる。
 const HANDS = {
   attack: ['m2', 'm3', 'm4', 'p3', 'p4', 'p6', 's5', 's6', 's7', 'E', 'E', 'N', 'P'],
-  defend: ['m1', 'm4', 'm8', 'p2', 'p5', 'p9', 's3', 's7', 's9', 'E', 'S', 'W', 'P']
+  defend: ['m1', 'm2', 'm6', 'm9', 's1', 's3', 's4', 's6', 's7', 's8', 'E', 'W', 'P']   // 枠 651：受け口の記録（11-29）で判定：defend だった手。初めの案 m1 m4 m8 p2 p5 p9 s3 s7 s9 E S W P は雲で attack になった
 };
 function makeScreen(kitDir, opts) {
   opts = opts || {};
