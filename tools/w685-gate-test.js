@@ -84,8 +84,13 @@ async function main() {
     const rv = await post('1'); const vs = m4aSec(rv.b);
     const lg = rd(logF).slice(L0);
     rec('声：断りの声 notgame が返った（記録「断りの声 notgame を返した」）', rv.s === 200 && /audio\/mp4/.test(rv.type) && /断りの声 notgame/.test(lg), '状態 ' + rv.s + '・' + rv.type + '・' + rv.b.length + 'B・' + vs.toFixed(3) + '秒・記録：' + lg.replace(/\s+/g, ' ').slice(0, 160));
-    rec('声：長さが新しい声と合う（±0.25秒）', Math.abs(vs - newSec) <= 0.25, '返った ' + vs.toFixed(3) + '秒・新しい声 ' + newSec.toFixed(3) + '秒');
-    rec('声：前の声（じゃんたま）の長さとは違う', oldSec > 0 && Math.abs(vs - oldSec) > 0.25, '返った ' + vs.toFixed(3) + '秒・前の声 ' + oldSec.toFixed(3) + '秒');
+    // 受け口は断りの声を作り直して返すので、元のファイルより長くなる。合言葉違いの断り（key・変えていない声）で足される長さを測って差し引く
+    const keyF = fs.readFileSync(path.join(ROOT, 'voice', 'gate', 'gate-err-key.m4a')), keySec = m4aSec(keyF);
+    const rk = await fetch(base + '/', { method: 'POST', headers: { 'X-Key': 'zz-wrong', 'X-Voice': '1', 'Content-Type': 'image/png' }, body: scr.png, signal: AbortSignal.timeout(60000) });
+    const kb = Buffer.from(await rk.arrayBuffer()), kSec = m4aSec(kb), pad = kSec - keySec;
+    say('合言葉違いの断り：状態 ' + rk.status + '・' + (rk.headers.get('content-type') || '') + '・返った ' + kSec.toFixed(3) + '秒・元 ' + keySec.toFixed(3) + '秒・足される長さ ' + pad.toFixed(3) + '秒');
+    rec('声：足される長さを差し引くと新しい声の長さと合う（±0.1秒）', kSec > 0 && Math.abs((vs - pad) - newSec) <= 0.1, '返った ' + vs.toFixed(3) + '秒 − 足される ' + pad.toFixed(3) + '秒 ＝ ' + (vs - pad).toFixed(3) + '秒・新しい声 ' + newSec.toFixed(3) + '秒');
+    rec('声：前の声（じゃんたま）の長さとは違う（差し引いて 0.25秒より離れる）', oldSec > 0 && kSec > 0 && Math.abs((vs - pad) - oldSec) > 0.25, '差し引いて ' + (vs - pad).toFixed(3) + '秒・前の声 ' + oldSec.toFixed(3) + '秒');
   } catch (e) { rec('途中で落ちた', false, String(e && e.stack || e).slice(0, 300)); }
   finally {
     try { fs.writeFileSync(path.join(KIT, 'data', 'stop.txt'), 'stop'); } catch (e) { }
