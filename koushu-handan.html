@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1607">
+<html lang="ja" data-ver="1608">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1482,7 +1482,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1607</div>
+  <div id="verTag">v1608</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -13959,7 +13959,8 @@ window.ssCanvasTap = function(e){
   function fromNtfy(o){ return fetch('https://ntfy.sh/' + encodeURIComponent(o.n) + '/raw?poll=1&since=24h', { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){ var L = String(t).trim().split(/\n/).map(function(x){ return x.trim(); }).filter(addrOk); return L.length ? L[L.length - 1] : null; }, function(){ return null; }); }
   /* 枠 656：ホーム画面の本体（standalone）からよその頁を開くと本体の中の小さなブラウザで開くので、頭の https: を x-safari-https: に替えて Safari で開く。
      Safari・パソコン・Android（standalone でない）はそのまま。 */
-  function gateOpenUrl(u, sa){ return sa ? String(u).replace(/^https:/, 'x-safari-https:') : String(u); }
+  /* 枠 666：standalone も x-safari をやめ、番地/mascot へ location で普通に移る（本体の中の小さなブラウザで開く）。Safari・パソコンは今のまま。 */
+  function gateOpenUrl(u, sa){ return String(u); }
   function standalone(){ try { if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; } catch(e){} return !!(window.navigator && window.navigator.standalone); }
   /* 枠 662：貼る字の欄。why＝何がだめだったか一行（無ければ最初の一度）。読めない字は覚えない（前の字のまま）。 */
   function askPaste(why){

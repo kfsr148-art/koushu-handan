@@ -79,9 +79,12 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + ''
   + 'function inPip(){return !!document.pictureInPictureElement||v.webkitPresentationMode==="picture-in-picture"}'
   + 'function rep(w){fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:String(w).slice(0,120)}).catch(function(){})}'
-  + 'var lastAsk=0;function goPip(){kick();if(inPip()||Date.now()-lastAsk<1500)return;lastAsk=Date.now();if(v.readyState<1){document.getElementById("s").textContent="絵を読み込んでいます。読み込めたらもう一度触ってください。";return}var said=false;function bad(w){if(said)return;said=true;rep(w+"・"+state())}'
+  + 'var lastAsk=0;function goPip(){kick();if(inPip()||Date.now()-lastAsk<1500)return;lastAsk=Date.now();if(v.readyState<1){document.getElementById("s").textContent="絵を読み込んでいます。読み込めたらもう一度触ってください。";return}var said=false;function bad(w){if(said)return;said=true;rep(w+"・"+state()+"・display-mode="+dm())}'
   + 'try{if(v.requestPictureInPicture)v.requestPictureInPicture().catch(function(e){bad("例外 "+(e&&e.name||e))});else if(v.webkitSetPresentationMode)v.webkitSetPresentationMode("picture-in-picture");else bad("小窓の口が無い")}catch(e){bad("例外 "+(e&&e.name||e))}'
   + 'setTimeout(function(){if(!inPip())bad("何も起きない")},2500)}'
+  + 'function dm(){try{if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)return "standalone"}catch(e){}return navigator.standalone?"standalone":"browser"}'
+  + 'var pipSaid=0;function okPip(){if(Date.now()-pipSaid<3000)return;pipSaid=Date.now();fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:"絵:小窓が出た・display-mode="+dm()}).catch(function(){})}'
+  + 'v.addEventListener("enterpictureinpicture",okPip);v.addEventListener("webkitpresentationmodechanged",function(){if(v.webkitPresentationMode==="picture-in-picture")okPip()});'
   + 'document.addEventListener("touchend",goPip);document.addEventListener("click",goPip);'
   + 'function sync(){fetch("/mascot/mode").then(function(r){return r.text()}).then(function(t){if(t!==cur){cur=t;draw();play()}}).catch(function(){})}sync();setInterval(sync,10000);</script></body></html>';
 
