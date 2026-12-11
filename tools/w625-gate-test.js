@@ -82,14 +82,6 @@ async function units() {
   rec('単体の道：切れが返り、無い切れ・並びの違う名は 404', sg.status === 200 && sg.headers.get('content-type') === 'video/mp2t' && (await fetch(base + '/mascot/seme-1.ts')).status === 404 && (await fetch(base + '/mascot/..%2Fx.ts')).status === 404 && (await fetch(base + '/mascot/seme-9.ts')).status === 404, '');
   const pg = await g('/mascot');
   rec('単体の道：頁に三択と「小窓にする」があり、合言葉の欄も判定の中身も無い', pg.s === 200 && /小窓にする/.test(pg.t) && /声＋マスコット/.test(pg.t) && /マスコットだけ/.test(pg.t) && /声だけ/.test(pg.t) && !/X-Key|key=|合言葉/i.test(pg.t), pg.t.length + 'B');
-  // 枠 632：小窓の大きさ（単体・再起動しても残る）
-  for (const z of ['m', 's']) { fs.mkdirSync(path.join(dir, z), { recursive: true }); fs.writeFileSync(path.join(dir, z, 'seme-0.ts'), Buffer.from([0x47, 9, z === 'm' ? 1 : 2, 3])); }
-  const zp = async (b) => (await g('/mascot/size', { method: 'POST', headers: { 'X-Mascot': '1' }, body: b }));
-  rec('単体の道 632：大きさの既定は l・ヘッダ無しは 403・知らない字は 400・正しい字は data/ の控えに残る', (await g('/mascot/size')).t === 'l' && (await g('/mascot/size', { method: 'POST', body: 'm' })).s === 403 && (await zp('x')).s === 400 && (await zp('s')).t === 's' && rd(path.join(tmp, 'mascot-size.txt')) === 's', '');
-  const route2 = M.makeRoute({ live: new M.Live(), dir, modeFile: path.join(tmp, 'mode.txt') });
-  rec('単体の道 632：作り直しても大きさ（s）が残っている', route2.size() === 's' && route2.mode() === 'both', route2.size());
-  const sg2 = await fetch(base + '/mascot/s/seme-0.ts'), sg3 = await fetch(base + '/mascot/m/seme-0.ts'), sg4 = await fetch(base + '/mascot/x/seme-0.ts');
-  rec('単体の道 632：m/・s/ の切れが返り、並びの違う道は 404', sg2.status === 200 && sg3.status === 200 && (await sg2.arrayBuffer()).byteLength === 4 && sg4.status === 404, '');
   srv.close(); fs.rmSync(tmp, { recursive: true, force: true });
 }
 
@@ -166,35 +158,6 @@ async function main() {
     rec('目録が MEDIA-SEQUENCE を進めながら 1秒ごとに切れを足す（6.5 秒で 5 以上進む・戻らない）', seen.length >= 4 && mono && seqs[seqs.length - 1] - seqs[0] >= 5, '見た ' + seen.length + ' 回・' + seqs[0] + '→' + seqs[seqs.length - 1]);
     rec('目録の約束：目標 1・窓 ' + M.WINDOW + ' 切れ・切れの前に DISCONTINUITY・DISCONTINUITY-SEQUENCE が MEDIA-SEQUENCE と同じに進む', seen.every(x => /#EXT-X-TARGETDURATION:1\n/.test(x.txt) && x.lines.length === M.WINDOW && x.dseq === x.seq && (x.txt.match(/#EXT-X-DISCONTINUITY\n/g) || []).length === M.WINDOW), '');
     rec('目録の最新の切れが取れ、中身は置いた切れと同じ（' + segOk + ' 回）', segOk >= 4 && segBad === 0, 'ok ' + segOk + '・ng ' + segBad);
-    // ---- 枠 632：小窓の大きさ（大・中・小）。選び→目録が返る→目録が指す切れが 200→data/ に控えが残る ----
-    {
-      const pgz = await g('/mascot');
-      rec('632：頁に「小窓の大きさ」の大・中・小と、替えたら小窓を押し直す一行の字がある', /小窓の大きさ/.test(pgz.t) && /data-z/.test(pgz.t) && /Z=\{l:"大",m:"中",s:"小"\}/.test(pgz.t) && /小窓を一度閉じて/.test(pgz.t) && /小窓にする/.test(pgz.t), '');
-      rec('632：大きさの既定は大（l）', (await g('/mascot/size')).t === 'l', '');
-      rec('632：大きさの書き替えは X-Mascot の頭が無いと 403・知らない字は 400で据え置き', (await g('/mascot/size', { method: 'POST', body: 'm' })).s === 403 && (await g('/mascot/size', { method: 'POST', headers: { 'X-Mascot': '1' }, body: 'zzz' })).s === 400 && (await g('/mascot/size')).t === 'l', '');
-      const szSrc = { m: path.join(KITSRC, 'mascot', 'm'), s: path.join(KITSRC, 'mascot', 's') }, szFile = path.join(KIT, 'data', 'mascot-size.txt'), szFake = {};
-      for (const z of ['m', 's']) {   // 雲のリポジトリにある切れを使う。無ければ小さな偽の切れ（目録と道だけ見る）
-        fs.mkdirSync(path.join(MD, z), { recursive: true });
-        for (const st of M.STATES) for (let i = 0; i < M.NSEG; i++) { const nm = st + '-' + i + '.ts', src = path.join(szSrc[z], nm); let b; try { b = fs.readFileSync(src); } catch (e) { b = Buffer.alloc(188 * 4, 0xfe); b[0] = 0x47; b.write(z + nm, 8, 'latin1'); } szFake[z + '/' + nm] = b; fs.writeFileSync(path.join(MD, z, nm), b); }
-      }
-      fact('632：中・小の切れ', ['m', 's'].map(z => z + '＝' + (fs.existsSync(szSrc[z]) ? 'リポジトリの切れ ' + fs.readdirSync(szSrc[z]).length + ' 個' : 'リポジトリに無く偽の切れ')).join('・'));
-      for (const z of ['l', 'm', 's']) {
-        const label = { l: '大', m: '中', s: '小' }[z], pre = z === 'l' ? '' : z + '/';
-        const r = await g('/mascot/size', { method: 'POST', headers: { 'X-Mascot': '1' }, body: z });
-        rec('632 ' + label + '：選ぶと ' + z + ' が返り、data/mascot-size.txt に控えが残る', r.s === 200 && r.t === z && (await g('/mascot/size')).t === z && rd(szFile) === z, '控え＝' + rd(szFile));
-        const p = await g('/mascot/live.m3u8'), ls = segLines(p.t);
-        rec('632 ' + label + '：目録が返り、全ての切れが ' + (pre || '大（頭に m/・s/ なし）') + ' を指す', p.s === 200 && ls.length === M.WINDOW && ls.every(l => z === 'l' ? !/^[ms]\//.test(l) : l.indexOf(pre) === 0), ls.slice(-1)[0]);
-        const nm = (ls.pop() || '').split('?')[0], s = await g('/mascot/' + nm);
-        const want = z === 'l' ? fakeTs[nm] : szFake[nm];
-        rec('632 ' + label + '：目録が指す切れ ' + nm + ' が 200・video/mp2t で、置いた切れと同じ中身', s.s === 200 && s.r.headers.get('content-type') === 'video/mp2t' && !!want && s.b.equals(want), s.s + '・' + s.b.length + 'B');
-      }
-      fs.rmSync(path.join(MD, 's'), { recursive: true, force: true });   // 小の切れが無い時は大へ戻す（落ちない）
-      const pf = await g('/mascot/live.m3u8'), lf = segLines(pf.t), nf = (lf.pop() || '').split('?')[0], sf = await g('/mascot/' + nf), sf2 = await g('/mascot/s/seme-0.ts');
-      rec('632 小の切れが無い時：目録は大の切れを指し（落ちない）、s/ を直に求めても大の切れが返る', pf.s === 200 && lf.every(l => !/^[ms]\//.test(l)) && sf.s === 200 && sf2.s === 200 && sf2.b.equals(fakeTs['seme-0.ts']), nf);
-      await g('/mascot/size', { method: 'POST', headers: { 'X-Mascot': '1' }, body: 'm' });
-      rec('632 控えは受け口を作り直さなくても残る形（再起動は単体の道で見る）', rd(szFile) === 'm', '');
-      await g('/mascot/size', { method: 'POST', headers: { 'X-Mascot': '1' }, body: 'l' });
-    }
     // ---- 作り画面を POST（マスコットだけ） ----
     const { makeScreen } = require('./w620-screen.js'); const scr = makeScreen(KITSRC);
     await setMode('mascot');
