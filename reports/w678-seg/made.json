@@ -28,17 +28,17 @@
   },
   {
    "name": "rest-from-seme.ts",
-   "size": 31960,
+   "size": 34592,
    "info": "{\"dur\":\"1.021333\",\"s\":[{\"codec_name\":\"h264\",\"profile\":\"Constrained Baseline\",\"width\":240,\"height\":272,\"nb_read_frames\":\"30\"},{\"codec_name\":\"aac\",\"profile\":\"LC\",\"nb_read_frames\":\"48\"}]}"
   },
   {
    "name": "rest-from-mamori.ts",
-   "size": 28388,
+   "size": 31020,
    "info": "{\"dur\":\"1.021333\",\"s\":[{\"codec_name\":\"h264\",\"profile\":\"Constrained Baseline\",\"width\":240,\"height\":272,\"nb_read_frames\":\"30\"},{\"codec_name\":\"aac\",\"profile\":\"LC\",\"nb_read_frames\":\"48\"}]}"
   },
   {
    "name": "junbi.ts",
-   "size": 15228,
+   "size": 18424,
    "info": "{\"dur\":\"1.021333\",\"s\":[{\"codec_name\":\"h264\",\"profile\":\"Constrained Baseline\",\"width\":240,\"height\":272,\"nb_read_frames\":\"30\"},{\"codec_name\":\"aac\",\"profile\":\"LC\",\"nb_read_frames\":\"48\"}]}"
   }
  ]
