@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1614">
+<html lang="ja" data-ver="1615">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1482,7 +1482,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1614</div>
+  <div id="verTag">v1615</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -1844,7 +1844,7 @@
     </div>
 
     <div class="value-col">
-    <div class="gate-row" id="gateRow"><button type="button" class="btn btn-group gate-btn" id="gateVoiceBtn">声：ON</button><button type="button" class="btn btn-group gate-btn" id="gateMascotBtn">マスコット</button></div>
+    <div class="gate-row" id="gateRow"><button type="button" class="btn btn-group gate-btn" id="gateVoiceBtn">声：ON</button><button type="button" class="btn btn-group gate-btn" id="gateMascotBtn">マスコット</button><button type="button" class="btn btn-group gate-btn" id="gateCountBtn">数の声：ON</button></div>
     <div class="gate-msg" id="gateMsg" style="display:none;"></div>
     <div class="dora-readout" id="doraReadout" style="display:none;"></div>
     </div>
@@ -11787,17 +11787,6 @@ function advDecodeWav(ab) {
       localStorage.setItem('seSwitch', now ? '0' : '1');
       seBtn.textContent = seSwitchLabel();
     };
-    /* 枠 681：牌を押した時の枚数の読み上げ（addTile の speakCount）だけを入切する。初期値 ON。猫牌のヨシ・判定の声・BGM・効果音は別。押した時に声は鳴らさない。 */
-    const countBtn = document.createElement('button');
-    countBtn.type = 'button';
-    function countSwitchLabel(){ return (localStorage.getItem('countSwitch') === '0') ? '数の声：OFF' : '数の声：ON'; }
-    countBtn.textContent = countSwitchLabel();
-    countBtn.style.cssText = 'padding:6px 12px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
-    countBtn.onclick = function(){
-      const now = localStorage.getItem('countSwitch') !== '0';
-      localStorage.setItem('countSwitch', now ? '0' : '1');
-      countBtn.textContent = countSwitchLabel();
-    };
     const misdiagBtn = document.createElement('button');
     misdiagBtn.type = 'button';
     misdiagBtn.textContent = '誤診記録';
@@ -11847,7 +11836,7 @@ function advDecodeWav(ab) {
       }catch(e){}
     };
     buttonRow.appendChild(switchBtn); buttonRow.appendChild(edamameBtn); buttonRow.appendChild(shinshiBtn); buttonRow.appendChild(usagiBtn);
-    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(countBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(mascotUseBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
+    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(mascotUseBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
     // ── ボタンの整列：2列のグリッド。長いラベルの4つは横いっぱい、短い4つは2列に揃える ──
     // 列は minmax(0,1fr)。ただの 1fr だと、格子の項目が中身の min-content まで列を押し広げるので、
     // 狭い画面（568x320）で二列ぶんが器を超え、右端のボタンが枠の外へはみ出していた。
@@ -13939,6 +13928,15 @@ window.ssCanvasTap = function(e){
    声：押したその手の中で印「麻雀助言の知らせ方:<値>」をクリップボードへ書く（枠 642 と同じ印）。ON＝both・OFF＝mascot。
    マスコット：受け口の今の番地の /mascot を開く。番地は設定の字（受け口の控えの頁の「本体へ一度だけ貼る字」）が指す置き場から読む。
    判定の後：設定の字の鍵（絵だけ替える鍵。合言葉ではない）で 番地/mascot/pic へ攻守を送る。 */
+/* 枠 682：盤面の下の「数の声：ON／OFF」（681 で⚙️に置いたのをここへ）。牌を押した時の枚数の読み上げ（addTile の speakCount）だけを入切する。localStorage countSwitch・初めは ON。押した時に声は鳴らさない。 */
+(function(){
+  var cb = document.getElementById('gateCountBtn');
+  if(!cb) return;
+  function on(){ var v = null; try { v = localStorage.getItem('countSwitch'); } catch(e){} return v !== '0'; }
+  function show(){ cb.textContent = on() ? '数の声：ON' : '数の声：OFF'; }
+  show();
+  cb.onclick = function(){ var next = on() ? '0' : '1'; try { localStorage.setItem('countSwitch', next); } catch(e){} show(); };
+})();
 (function(){
   var vb = document.getElementById('gateVoiceBtn'), mb = document.getElementById('gateMascotBtn'), msg = document.getElementById('gateMsg');
   if(!vb || !mb) return;
