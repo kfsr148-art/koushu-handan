@@ -55,9 +55,9 @@ async function units() {
   rec('単体：3 秒たつと MEDIA-SEQUENCE が 3 進み、DISCONTINUITY-SEQUENCE も同じだけ進む', +hdr(b, '#EXT-X-MEDIA-SEQUENCE') === seq0 + 3 && +hdr(b, '#EXT-X-DISCONTINUITY-SEQUENCE') === seq0 + 3, hdr(b, '#EXT-X-MEDIA-SEQUENCE') + '／' + hdr(b, '#EXT-X-DISCONTINUITY-SEQUENCE'));
   L.setState('seme', t); t += 1000;
   const c = segLines(L.playlist(t)).map(x => x.split('.ts')[0].replace(/-\d$/, ''));
-  rec('単体：判定の後の切れから seme（その前は matsu のまま）', c[c.length - 1] === 'seme' && c[0] === 'matsu' && c.indexOf('seme') > 0, c.join(' '));
+  rec('単体：判定の後の切れはシャッター（判定中）から（その前は準備中のまま・679）', c[c.length - 1] === 'shut-from-junbi' && c[0] === 'junbi', c.join(' '));
   t += 600000; const d = segLines(L.playlist(t)).map(x => x.split('.ts')[0].replace(/-\d$/, ''));
-  rec('単体：見る人が途絶えた後は窓を今の状態で満たし直す（番号は続く）', d.every(x => x === 'seme') && +hdr(L.playlist(t), '#EXT-X-MEDIA-SEQUENCE') > seq0 + 3, d.join(' '));
+  rec('単体：見る人が途絶えた後は窓を今の状態で満たし直す（答えの流れが済んだ後なので準備中・番号は続く）', d.every(x => x === 'junbi') && +hdr(L.playlist(t), '#EXT-X-MEDIA-SEQUENCE') > seq0 + 3, d.join(' '));
   rec('単体：判定→状態（attack→seme・defend→mamori・他→matsu）', M.verdictToState('attack') === 'seme' && M.verdictToState('defend') === 'mamori' && M.verdictToState(null) === 'matsu' && M.verdictToState('x') === 'matsu', '');
   const sil = M.silentM4a(), sd = m4aSec(sil);
   rec('単体：無音の m4a が組める（ftyp・0.5 秒・1KB 未満）', sil.slice(4, 8).toString() === 'ftyp' && sd > 0.4 && sd < 1.0 && sil.length < 1024, sil.length + 'B・' + sd.toFixed(3) + '秒');
@@ -271,7 +271,7 @@ async function main() {
     const lastSeen = seen.length ? seen[seen.length - 1].lines : [];
     const nm634 = lastSeen.length ? lastSeen[lastSeen.length - 1].split('?')[0] : '';
     const sg634 = nm634 ? await g('/mascot/' + nm634) : { s: 0, r: { headers: { get: () => '' } } };
-    rec('634：目録が指す切れの名は m/・s/ の無い名（seme-N.ts 等）で、取ると 200・video/mp2t', lastSeen.length > 0 && lastSeen.every(l => /^(seme|mamori|matsu)-\d\.ts\?n=\d+$/.test(l.trim()) && !/(^|\/)[ms]\//.test(l)) && sg634.s === 200 && sg634.r.headers.get('content-type') === 'video/mp2t', nm634 + '・状態 ' + sg634.s);
+    rec('634：目録が指す切れの名は m/・s/ の無い名（seme-N.ts 等）で、取ると 200・video/mp2t', lastSeen.length > 0 && lastSeen.every(l => /^((seme|mamori|matsu)-\d|shut-from-(seme|mamori|junbi)|open-(seme|mamori)|rest-from-(seme|mamori)|junbi)\.ts\?n=\d+$/.test(l.trim()) && !/(^|\/)[ms]\//.test(l)) && sg634.s === 200 && sg634.r.headers.get('content-type') === 'video/mp2t', nm634 + '・状態 ' + sg634.s);
     const sz634 = await g('/mascot/size'), szp634 = await g('/mascot/size', { method: 'POST', headers: { 'X-Mascot': '1' }, body: 'm' });
     rec('634：/mascot/size は無い（取る・送るとも 200 にならない）', sz634.s !== 200 && szp634.s !== 200 && !fs.existsSync(path.join(KIT, 'data', 'mascot-size.txt')), 'GET ' + sz634.s + '・POST ' + szp634.s);
     // ---- 作り画面を POST（マスコットだけ） ----
@@ -289,12 +289,12 @@ async function main() {
     rec('判定が出たら次の切れから替わる（判定＝' + verdict + ' → ' + want + '）', !!want && !!tSwitch, tSwitch ? '返事から ' + (tSwitch - (tPost + r1.ms)) + 'ms 後の目録に ' + want + ' の切れ・POST の頭からは ' + (tSwitch - tPost) + 'ms' : '替わらない');
     if (tSwitch) fact('押してから目録が替わるまで（返事の後・POST の頭から）', (tSwitch - (tPost + r1.ms)) + 'ms・' + (tSwitch - tPost) + 'ms（判定そのものの時間を含む）');
     const swSeg = first ? segLines(first.t).filter(l => new RegExp('^' + want + '-').test(l)) : [];
-    rec('替わる前の切れは元の matsu のまま（途中で書き替えない）', first && segLines(first.t)[0].startsWith('matsu-'), '');
+    rec('替わる前の切れは元の準備中のまま（途中で書き替えない・679）', first && /^(junbi|shut-from-|open-)/.test(segLines(first.t)[0]), first ? segLines(first.t).map(x => x.split('?')[0]).join(' ') : '');
     // 読めない画面：マスコットだけでも訳の声
     tPost = Date.now(); const r2 = await post(blankPng(900, 420));
     rec('マスコットだけでも、読めない画面には訳の声（無音でない・1 秒を越える音）が返る', r2.s === 200 && r2.type === 'audio/mp4' && r2.b.length > 3 * r1.b.length && m4aSec(r2.b) > 1.0, '状態 ' + r2.s + '・' + r2.type + '・' + r2.b.length + 'B・' + m4aSec(r2.b).toFixed(2) + '秒');
-    const back = await until(async () => { const p = await g('/mascot/live.m3u8'); return /^matsu-/.test(segLines(p.t).pop() || ''); }, 6000, 300);
-    rec('読めなかった時は次の切れから matsu に戻る', !!back, '');
+    const back = await until(async () => { const p = await g('/mascot/live.m3u8'); return /^(junbi|rest-from-)/.test(segLines(p.t).pop() || ''); }, 6000, 300);
+    rec('読めなかった時は次の切れから準備中へ（679：待つ絵は使わない）', !!back, '');
     // 「声＋マスコット」：声が返り、状態が替わる
     await setMode('both'); const r3 = await post(scr.png);
     rec('声＋マスコット：声（無音でない m4a）が返り、状態が替わる', r3.s === 200 && r3.type === 'audio/mp4' && r3.b.length > 5000 && m4aSec(r3.b) > 2, '状態 ' + r3.s + '・' + r3.b.length + 'B・' + m4aSec(r3.b).toFixed(1) + '秒・' + r3.ms + 'ms');

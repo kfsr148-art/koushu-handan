@@ -16,32 +16,69 @@ const MODES = ['both', 'mascot', 'voice', 'none'];
 const MODE_LABEL = { both: '声＋マスコット', mascot: 'マスコットだけ', voice: '声だけ', none: '声もマスコットも無し（文だけ）' };
 const DEFAULT_MODE = 'voice'; // 今の動きを崩さない（声だけ）。「声だけ」の時は目録を流さず 404
 
+const SHUTTER_SKIP_MS = 3000; // 枠 678：同じ答えが 3 秒以内にもう一度来たら（/advice と /mascot/pic の両方から同じ判定が届いた時）シャッターを重ねない
+const ANSWER_LOOPS = 3;       // 枠 679：答えの子の動く絵（3 切れ＝3 秒）を何回流してからシャッターを閉めて「準備中」で止めるか（3 回＝9 秒）
+
 const verdictToState = v => v === 'attack' ? 'seme' : v === 'defend' ? 'mamori' : 'matsu';
-const SEG_RE = /^(seme|mamori|matsu)-[0-2]\.ts$/;
+// 枠 678・679：シャッターの切れ（1 秒ずつ・雲で作る tools/w678-shutter-seg.js）。
+//   閉（判定中）＝shut-from-<前の絵>.ts（seme・mamori は前の子の上に左右から閉まる／junbi は閉じたまま字が「判定中」）
+//   開＝open-<答え>.ts（左右に開いて答えの子）／準備中へ閉める＝rest-from-<答え>.ts／閉じたまま止まる＝junbi.ts（「準備中」）
+//   matsu-N.ts は 679 で使わなくなった（目録には載らない。道は今まで通り通す）
+const SEG_RE = /^((seme|mamori|matsu)-[0-2]|shut-from-(seme|mamori|junbi)|open-(seme|mamori)|rest-from-(seme|mamori)|junbi)\.ts$/;
 
 // ---- 生の目録 ----
+//   枠 679 の流れ：開いた直後（まだ判定が無い）＝閉じた「準備中」（junbi）。判定が来るたび（同じ答えが続いても毎回）
+//   閉（判定中）→開→答えの子 3 秒×3 回→準備中へ閉める→次の判定まで準備中のまま。
 class Live {
   constructor(o) {
     o = o || {};
-    this.now = o.now || Date.now; this.window = o.window || WINDOW; this.nseg = o.nseg || NSEG; this.holdMs = o.holdMs === undefined ? HOLD_MS : o.holdMs;
-    this.state = 'matsu'; this.since = this.now();
+    this.now = o.now || Date.now; this.window = o.window || WINDOW; this.nseg = o.nseg || NSEG; this.loops = o.loops || ANSWER_LOOPS;
+    this.state = 'junbi'; this.since = this.now();
     this.segs = []; this.seq = 0; this.last = 0;
+    this.queue = []; this.ai = 0;                 // 判定の後に挟む切れ（閉・開・準備中へ）と、答えの子を何切れ流したか
+    this.shutAt = -1e15; this.lastAns = '';       // 最後にシャッターを挟んだ刻と答え（二つの口から同じ判定が来た時に重ねない）
   }
-  _push() { this.segs.push({ seq: this.seq, name: this.state + '-' + (this.seq % this.nseg) + '.ts' }); this.seq++; if (this.segs.length > this.window) this.segs.shift(); }
+  _push() {
+    let name;
+    if (this.queue.length) name = this.queue.shift();
+    else if (this.state === 'junbi') name = 'junbi.ts';
+    else {
+      name = this.state + '-' + (this.ai % this.nseg) + '.ts'; this.ai++;
+      if (this.ai >= this.nseg * this.loops) { this.queue = ['rest-from-' + this.state + '.ts']; this.state = 'junbi'; }
+    }
+    this.segs.push({ seq: this.seq, name }); this.seq++; if (this.segs.length > this.window) this.segs.shift();
+  }
+  // 今いちばん後ろに載っている切れの終わりの絵：seme・mamori＝その子が見えている／junbi＝シャッターが閉じている
+  _screen() {
+    const g = this.segs[this.segs.length - 1]; if (!g) return 'junbi';
+    const m = /^(?:open-)?(seme|mamori)(?:-[0-2])?\.ts$/.exec(g.name);
+    return m ? m[1] : 'junbi';
+  }
   advance(now) {
     now = now === undefined ? this.now() : now;
-    if (this.holdMs > 0 && this.state !== 'matsu' && now - this.since >= this.holdMs) { this.state = 'matsu'; this.since = now; }
     if (!this.segs.length || now - this.last > this.window * SEG_SEC * 1000) {   // 初めて・見る人が途絶えた後：窓を今の状態で満たし直す（番号は続ける）
+      this.queue = [];   // 見る人のいない間のシャッターは捨てる（窓の頭に載っても見えない）
+      // 答えの流れ（閉・開・3 秒×3）がもう済んでいる刻なら準備中から
+      if (this.state !== 'junbi' && now - this.since >= (2 + this.nseg * this.loops) * SEG_SEC * 1000) this.state = 'junbi';
       for (let i = 0; i < this.window; i++) this._push();
       this.last = now; return;
     }
     while (now - this.last >= SEG_SEC * 1000) { this._push(); this.last += SEG_SEC * 1000; }
   }
   setState(s, now) {
-    if (STATES.indexOf(s) < 0) return;
+    if (s === 'matsu') s = 'junbi';   // 判定の無い知らせ（attack・defend 以外）は準備中へ
+    if (['seme', 'mamori', 'junbi'].indexOf(s) < 0) return;
     now = now === undefined ? this.now() : now;
     if (this.segs.length) this.advance(now);   // 変わる前までの分は元の状態で足してから替える
-    if (s !== this.state) { this.state = s; this.since = now; }
+    if (s === 'junbi') {
+      if (this.state !== 'junbi') { this.queue = this._screen() === 'junbi' ? [] : ['rest-from-' + this._screen() + '.ts']; this.state = 'junbi'; this.since = now; }
+      return;
+    }
+    // 枠 678：攻め・守りの判定は、同じ答えが続いても毎回「閉（判定中）→開（答えの子）」の 2 切れを挟む。
+    //   ただし同じ答えが SHUTTER_SKIP_MS 以内に重ねて来た時（同じ判定が二つの口から届いた時）は挟み直さない
+    if (s === this.lastAns && now - this.shutAt < SHUTTER_SKIP_MS) return;
+    this.queue = ['shut-from-' + this._screen() + '.ts', 'open-' + s + '.ts'];
+    this.state = s; this.since = now; this.ai = 0; this.shutAt = now; this.lastAns = s;
   }
   playlist(now) {
     this.advance(now);
@@ -152,4 +189,4 @@ function makeRoute(o) {
   return route;
 }
 
-module.exports = { Live, makeRoute, silentM4a, verdictToState, PAGE, SEG_RE, SEG_SEC, WINDOW, NSEG, HOLD_MS, START_OFFSET, SILENT_FRAMES, STATES, MODES, DEFAULT_MODE, MODE_LABEL };
+module.exports = { Live, makeRoute, silentM4a, verdictToState, PAGE, SEG_RE, SHUTTER_SKIP_MS, ANSWER_LOOPS, SEG_SEC, WINDOW, NSEG, HOLD_MS, START_OFFSET, SILENT_FRAMES, STATES, MODES, DEFAULT_MODE, MODE_LABEL };
