@@ -7,7 +7,7 @@ const cp = require('child_process'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'reports', 'w676');
 fs.mkdirSync(OUT, { recursive: true });
-function sh(cmd, args, opts) { const r = cp.spawnSync(cmd, args, Object.assign({ maxBuffer: 1 << 28, timeout: 180000, killSignal: 'SIGKILL' }, opts || {})); if (r.status) throw new Error(cmd + ' ' + args.join(' ') + '\n' + (r.stderr || '').toString().slice(0, 2000)); return r.stdout; }
+function sh(cmd, args, opts) { const r = cp.spawnSync(cmd, args, Object.assign({ maxBuffer: 1 << 28, timeout: 180000, killSignal: 'SIGKILL' }, opts || {})); if (r.error || r.status) throw new Error((r.error ? String(r.error) + ' ' : '') + cmd + ' ' + args.join(' ') + '\n' + (r.stderr || '').toString().slice(0, 2000)); return r.stdout; }
 try { sh('ffmpeg', ['-version']); } catch (e) { cp.execSync('sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg', { stdio: 'inherit' }); }
 
 // 元の GIF は枠 625 の commit にある（今の木には無い）
