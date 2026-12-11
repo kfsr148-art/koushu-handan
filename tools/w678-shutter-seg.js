@@ -36,6 +36,17 @@ sh('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', metal, '-frames:v
   sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', PLAIN, '-vf', `drawtext=fontfile='${font}':textfile='${tf}':fontcolor=white:fontsize=64:borderw=4:bordercolor=0x202020:x=(w-text_w)/2:y=(h-text_h)/2`, '-frames:v', '1', png]);
   fs.unlinkSync(tf);
 });
+// 枠 683：準備中の一枚だけ、準備中の字の下へ貼り紙のように小さく二行（字は止まったまま）。判定中の一枚と子の絵は触らない
+{
+  const NOTE = ['端へ寄せておけます', '配牌のとき引き出してね'];
+  const PY = 186, PH = 54, LS = 17;
+  const tfs = NOTE.map((t, i) => { const f = tmp('note' + i + '.txt'); fs.writeFileSync(f, t); return f; });
+  const tmpPng = tmp('closed-junbi-note.png');
+  const vf = `drawbox=x=16:y=${PY}:w=${W - 32}:h=${PH}:color=0xF4EBD0:t=fill,drawbox=x=16:y=${PY}:w=${W - 32}:h=${PH}:color=0x9A8F70:t=1,`
+    + tfs.map((f, i) => `drawtext=fontfile='${font}':textfile='${f}':fontcolor=0x2A2A2A:fontsize=${LS}:x=(w-text_w)/2:y=${PY + 6 + i * (LS + 6)}`).join(',');
+  sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', JUNBI, '-vf', vf, '-frames:v', '1', tmpPng]);
+  fs.copyFileSync(tmpPng, JUNBI); fs.unlinkSync(tmpPng); tfs.forEach(f => fs.unlinkSync(f));
+}
 
 // 地：子の GIF の start 秒目から 1 秒（seme-N.ts と同じ縮め方）／子の無い地（閉じたまま）は灰
 const bgIn = (st) => st ? ['-stream_loop', '-1', '-i', st === 'seme' ? SEME : MAMORI] : ['-f', 'lavfi', '-i', `color=c=0x757575:s=${W}x${H}:r=${FPS}:d=1`];

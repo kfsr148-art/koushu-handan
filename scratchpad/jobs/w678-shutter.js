@@ -88,6 +88,13 @@ try {
   check(stats(r0, 100, 20, 40, 232).metal < 0.5 && stats(r29, 10, 10, 220, 252).metal > 0.5 && stats(r29, 20, 100, 200, 72).white > 0.04, `準備中へ閉める（rest-from-seme）：頭は子・終わりは金属に白い字`);
   check(stats(j0, 10, 10, 220, 252).metal > 0.5 && diff(j0, j29) < 2 && stats(j0, 20, 100, 200, 72).white > 0.04, `準備中（junbi）：閉じたまま動かず白い字（頭と終わりの差 ${diff(j0, j29).toFixed(2)}）`);
   check(diff(j0, c29) > 1, `「準備中」と「判定中」は別の字（閉じた一枚どうしの差 ${diff(j0, c29).toFixed(2)}）`);
+  // 枠 683：準備中の貼り紙（字の下・二行）
+  const cream = (buf, x0, y0, w, h) => { let n = 0, c = 0, dark = 0; for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) { const k = (y * 240 + x) * 3, r = buf[k], g = buf[k + 1], b = buf[k + 2]; n++; if (r > 215 && g > 205 && b > 180 && r - b > 12) c++; if (r < 90 && g < 90 && b < 90) dark++; } return { c: c / n, dark: dark / n }; };
+  const pap = cream(j0, 22, 190, 196, 46), gap = cream(j0, 22, 172, 196, 12), hantei = cream(c29, 22, 190, 196, 46);
+  check(pap.c > 0.5 && pap.dark > 0.03, `683：準備中の下に貼り紙（紙の色 ${(pap.c * 100).toFixed(0)}%・字の黒 ${(pap.dark * 100).toFixed(1)}%）`);
+  check(gap.c < 0.05 && stats(j0, 20, 100, 200, 72).white > 0.04, `683：貼り紙は準備中の字と重ならない（字と紙の間の紙の色 ${(gap.c * 100).toFixed(1)}%・準備中の白い字はそのまま）`);
+  check(hantei.c < 0.05, `683：判定中の一枚には貼り紙が無い（紙の色 ${(hantei.c * 100).toFixed(1)}%）`);
+  check(diff(r29, j0) < 3, `683：準備中へ閉め切った所（rest-from-seme の終わり）も同じ貼り紙の一枚（差 ${diff(r29, j0).toFixed(2)}）`);
   check(diff(h0, c29) < 3, `閉じた所から判定中（shut-from-junbi）は、閉め切った判定中と同じ一枚（差 ${diff(h0, c29).toFixed(2)}）`);
 } catch (e) { check(false, '画素の当てに失敗：' + String(e.message).split('\n')[0]); }
 // ④ 並べた画
