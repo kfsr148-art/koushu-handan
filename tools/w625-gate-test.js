@@ -200,6 +200,7 @@ function procStat(pid) {
 }
 
 // ---- 二：受け口を起こして通す ----
+function factRec(name, ok, detail) { fact(name, (ok ? '合う' : '合わない') + (detail ? '：' + detail : '')); }
 async function main() {
   await units();
   if (UNIT_ONLY) return;
@@ -315,8 +316,8 @@ async function main() {
     }
     const vs = verdicts().slice(nV0), rs = reads().slice(nR0), rA651 = rs[0] || null, rD651 = rs[1] || null;
     const rdTxt = r => r ? r.tiles + (r.noDora ? '（ドラなし）' : '') : 'なし';
-    rec('651(読み) 攻めの画面・守りの画面とも、受け口の読みが置いた牌と同じ（並び・赤は問わない）', !!rA651 && !!rD651 && sameTiles(rA651.tiles, scr.hand) && sameTiles(rD651.tiles, scrD.hand), '攻め：置いた ' + scr.hand.join(' ') + '／読み ' + rdTxt(rA651) + '・守り：置いた ' + scrD.hand.join(' ') + '／読み ' + rdTxt(rD651));
-    rec('651(ドラ) 作り画面のドラ表示牌（' + scr.dora + '）が読めた（記録に「ドラなし」が無い）', !!rA651 && !!rD651 && !rA651.noDora && !rD651.noDora, '攻め ' + (rA651 ? (rA651.noDora ? 'ドラなし' : '読めた') : 'なし') + '・守り ' + (rD651 ? (rD651.noDora ? 'ドラなし' : '読めた') : 'なし'));
+    factRec('651(読み) 攻めの画面・守りの画面とも、受け口の読みが置いた牌と同じ（並び・赤は問わない）', !!rA651 && !!rD651 && sameTiles(rA651.tiles, scr.hand) && sameTiles(rD651.tiles, scrD.hand), '攻め：置いた ' + scr.hand.join(' ') + '／読み ' + rdTxt(rA651) + '・守り：置いた ' + scrD.hand.join(' ') + '／読み ' + rdTxt(rD651));
+    factRec('651(ドラ) 作り画面のドラ表示牌（' + scr.dora + '）が読めた（記録に「ドラなし」が無い）', !!rA651 && !!rD651 && !rA651.noDora && !rD651.noDora, '攻め ' + (rA651 ? (rA651.noDora ? 'ドラなし' : '読めた') : 'なし') + '・守り ' + (rD651 ? (rD651.noDora ? 'ドラなし' : '読めた') : 'なし'));
     const secTail = tTail ? ((tTail - tD) / 1000) : -1, secHead = tHead ? ((tHead - tD) / 1000) : -1;
     rec('651(a) 攻めの画面→守りの画面で、記録の判定が attack→defend になる', rA.s === 200 && rD.s === 200 && vs.length >= 2 && vs[0] === 'attack' && vs[1] === 'defend', '記録の判定 ' + (vs.join('→') || 'なし') + '・受け口の読み ' + rdTxt(rA651) + ' → ' + rdTxt(rD651));
     rec('651(b) /mascot/live.m3u8 の切れの頭が seme→mamori に替わる', !!swA && !!tTail, '攻めの後 seme ' + (swA ? '確認' : '出ず') + '・守りの後 mamori ' + (tTail ? '確認' : '出ず') + (headNames ? '（' + headNames + '）' : ''));
@@ -334,9 +335,11 @@ async function main() {
     rec('655(a) picKey で POST /mascot/pic に attack→defend を送ると、目録の切れが seme→mamori に替わる（10 秒以内）', pA.s === 200 && pD.s === 200 && !!pSemeOk && !!pMam && secPic <= 10, '攻め ' + pA.s + '・seme ' + (pSemeOk ? '確認' : '出ず') + '・守り ' + pD.s + '・mamori まで ' + secPic.toFixed(2) + ' 秒');
     fact('picKey の守りの返りから目録の末尾が mamori になるまで', secPic.toFixed(2) + '秒（返りまで ' + pD.ms + 'ms）');
     const pBad = await picPost('attack', 'z'.repeat(32)), pNone = await fetch(base + '/mascot/pic', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: 'attack', signal: AbortSignal.timeout(30000) });
+    const nRefuse0 = (rd(logF).match(/合言葉の無い／違う頼みを断った/g) || []).length, nJudge0 = (rd(logF).match(/判定：/g) || []).length;
     const advPk = await fetch(base + '/advice', { method: 'POST', headers: { 'X-Key': PK, 'Content-Type': 'image/png' }, body: scr.png, signal: AbortSignal.timeout(70000) }); await advPk.arrayBuffer();
     const modePk = await fetch(base + '/mascot/mode', { method: 'POST', headers: { 'X-Key': PK }, body: 'both', signal: AbortSignal.timeout(30000) }); await modePk.text();
-    rec('655(b) picKey が違う・無い POST /mascot/pic は 403、picKey を X-Key にした /advice も 403（知らせ方も替わらない）', pBad.s === 403 && pNone.status === 403 && advPk.status === 403 && modePk.status === 403 && (await g('/mascot/mode')).t === 'mascot', '違う ' + pBad.s + '・無い ' + pNone.status + '・/advice ' + advPk.status + '・/mascot/mode ' + modePk.status);
+    const advRefused = (rd(logF).match(/合言葉の無い／違う頼みを断った/g) || []).length > nRefuse0 && (rd(logF).match(/判定：/g) || []).length === nJudge0;
+    rec('655(b) picKey が違う・無い POST /mascot/pic は 403、picKey を X-Key にした /advice は合言葉違いで断られ（断りの声を 200 で返す決め・枠 593。記録に「断った」が増え、判定は増えない）、/mascot/mode も 403（知らせ方も替わらない）', pBad.s === 403 && pNone.status === 403 && advRefused && modePk.status === 403 && (await g('/mascot/mode')).t === 'mascot', '違う ' + pBad.s + '・無い ' + pNone.status + '・/advice ' + advPk.status + (advRefused ? '（断った）' : '（断っていない）') + '・/mascot/mode ' + modePk.status);
     const opt = await fetch(base + '/mascot/pic', { method: 'OPTIONS', signal: AbortSignal.timeout(30000) });
     const advOk = await fetch(base + '/advice', { method: 'POST', headers: { 'X-Key': key, 'Content-Type': 'image/png' }, body: scr.png, signal: AbortSignal.timeout(70000) }); await advOk.arrayBuffer();
     const pgC = await g('/mascot');
