@@ -48,6 +48,8 @@ function makeScreen(kitDir, opts) {
   const dk = dtpl.p4 ? 'p4' : Object.keys(dtpl)[0] || 'p4', dsrc = dtpl[dk] || tpl[dk];
   const d = kumi.dora, dx0 = Math.round(d.x1 * W) + 4, dx1 = Math.round(d.x2 * W) - 4, dy0 = Math.round(d.y1 * H) + 4, dy1 = Math.round(d.y2 * H) - 4;
   drawTpl(buf, W, dsrc, dx0, dy0, dx1 - dx0, dy1 - dy0);
+  // 枠 685：opts.brightAbove＝手牌の上の卓（受け口が明るさを測る 0.184〜0.713 × 0.790〜0.835）を白く塗り、「雀魂の局の画面でない」と見なされる画面にする
+  if (opts.brightAbove) { for (let y = Math.floor(0.790 * H); y < Math.ceil(0.835 * H); y++) for (let x = Math.floor(0.184 * W); x < Math.ceil(0.713 * W); x++) { const i = (y * W + x) * 3; buf[i] = buf[i + 1] = buf[i + 2] = 235; } }
   const b = png(W, H, buf);
   return { png: b, hand, dora: dk, size: W + 'x' + H, bytes: b.length };
 }

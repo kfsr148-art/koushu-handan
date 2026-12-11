@@ -1,0 +1,81 @@
+# 枠 685：丸い釦（受け口）で判定した時に届く字と声から「雀魂」を外した事の確かめ（雲の Windows・手で起こす・見込み 5〜10分）。
+#   受け口を偽の抜け道・偽の ntfy で起こし、本体と声はこのリポジトリの写しから取らせて、雀魂でない作り画面を POST する（tools/w685-gate-test.js）。
+#   合言葉と題は走りごとの乱数で、記録に残さない。結果は main に書かない。専用の枝 cloud-out の reports/ へ積む。
+
+name: w685 受け口の断りに雀魂が無いかの試し
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w685-gate
+  cancel-in-progress: false
+
+env:
+  OLD_SHA: e3314b1291e62787bc738cf49e05e614ad17570f
+
+jobs:
+  w685:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            phone-gate-kit/
+            tools/w685-gate-test.js
+            tools/w620-screen.js
+            koushu-handan.html
+            ver.txt
+            voice/gate/
+            voice-plan/parts.txt
+            reports/voice-kana.tsv
+          sparse-checkout-cone-mode: false
+
+      - name: 前の声（じゃんたまの入った版）の commit を取る
+        run: git fetch -q --depth 1 origin "$OLD_SHA"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 受け口を起こして雀魂でない画面の断りを当てる
+        run: |
+          mkdir -p reports
+          node tools/w685-gate-test.js
+        timeout-minutes: 12
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .w685-chg.txt
+          if [ ! -s .w685-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w685-chg.tar -T .w685-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .w685-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w685 受け口の断りに雀魂が無いかの試しの結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            timeout 5 ping -n 6 127.0.0.1 >/dev/null || true
+          done
+          echo '置けなかった'
+          exit 1
