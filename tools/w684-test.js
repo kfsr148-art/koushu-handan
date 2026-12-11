@@ -123,10 +123,10 @@ async function main() {
   put(t.hint === to.hint && t.hint ? 'PASS' : 'FAIL', '縦：横にする案内が出る（今 ' + t.hint + '・v1469 ' + to.hint + '）');
   put(t.gate.every(g => !g.clip && g.r <= t.vw) && t.act.every(g => !g.clip && g.r <= t.vw) ? 'PASS' : 'FAIL', '縦：見えている釦があれば幅に収まり字が切れていない（三つ ' + t.gate.length + '・右 ' + t.act.length + ' 個見える）');
   put(!t.over ? 'PASS' : 'FAIL', '縦：横溢れが無い');
-  // 狭い横画面（568x320・check.js ⑦の速い版と同じ）：三つが一列で、右の釦と重ならない
+  // 狭い横画面（568x320・check.js ⑦の速い版と同じ）：三つは折り返してよい。右の釦と重ならない
   const n = M['今狭'], hit = (p, q) => p.x < q.r && q.x < p.r && p.y < q.b && q.y < p.b;
   const ov = []; n.gate.forEach(g => n.act.forEach(c => { if (hit(g, c)) ov.push(g.t + '×' + c.t); }));
-  put(n.gate.length === 3 && oneRow(n.gate) && ov.length === 0 && !n.over ? 'PASS' : 'FAIL', '狭（568x320）：三つが一列・右の釦と重ならない・横溢れ無し（重なり ' + (ov.join('・') || 'なし') + '・右の釦の上端 ' + n.act.map(g => Math.round(g.y)).join('／') + '）');
+  put(n.gate.length === 3 && ov.length === 0 && !n.over && n.gate.every(g => !g.clip) ? 'PASS' : 'FAIL', '狭（568x320）：三つが見え（狭い画面では折り返してよい・一列か＝' + oneRow(n.gate) + '）右の釦と重ならない・字が切れない・横溢れ無し（重なり ' + (ov.join('・') || 'なし') + '・右の釦の上端 ' + n.act.map(g => Math.round(g.y)).join('／') + '）');
   clearTimeout(timer); done = true; flush(); server.close(); process.exit(fails ? 1 : 0);
 }
 main().catch(e => { put('FAIL', '落ちた：' + String(e && e.stack || e).slice(0, 300)); done = true; flush(); process.exit(1); });
