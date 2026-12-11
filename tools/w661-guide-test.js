@@ -114,6 +114,13 @@ async function runOne(pw, kind, base) {
   const N = kind.name;
   try {
     await pg.goto(base + '/koushu-handan.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    if (kind.portrait) {   // 本体は横向き専用：縦では「横にして」の覆いが出る事だけ見る（⚙️ には辿れない）
+      await pg.waitForTimeout(1500);
+      const rh = await pg.evaluate(() => { const e = document.querySelector('.rotate-hint'); return !!e && getComputedStyle(e).display !== 'none'; });
+      put(rh, N + '：縦では「画面を横にして」の覆いが出る（本体は横向き専用）', rh ? '出た' : '出ない');
+      await ctx.close().catch(() => {});
+      return;
+    }
     const gear = pg.locator('button.title-btn', { hasText: '⚙️ 設定' }).first();
     await gear.waitFor({ state: 'visible', timeout: 30000 });
     await gear.click({ timeout: 30000 });
@@ -166,7 +173,7 @@ async function main() {
   const plan = [
     { name: 'chromium-800x381', engine: 'chromium', ctxOpt: { viewport: { width: 800, height: 381 } } },
     { name: 'iphone13-landscape', engine: 'webkit', ctxOpt: Object.assign({}, devL || {}) },
-    { name: 'iphone13-portrait', engine: 'webkit', ctxOpt: Object.assign({}, dev || {}) },
+    { name: 'iphone13-portrait', engine: 'webkit', portrait: true, ctxOpt: Object.assign({}, dev || {}) },
   ].filter(k => !only || k.name === only);
   if (!plan.length) put(false, '回す型', '--only ' + only + ' に当たる型が無い');
   const browsers = {};
