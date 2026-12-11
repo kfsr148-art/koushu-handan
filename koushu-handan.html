@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1604">
+<html lang="ja" data-ver="1605">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1482,7 +1482,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1604</div>
+  <div id="verTag">v1605</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -13923,23 +13923,47 @@ window.ssCanvasTap = function(e){
      Safari・パソコン・Android（standalone でない）はそのまま。 */
   function gateOpenUrl(u, sa){ return sa ? String(u).replace(/^https:/, 'x-safari-https:') : String(u); }
   function standalone(){ try { if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; } catch(e){} return !!(window.navigator && window.navigator.standalone); }
-  mb.onclick = function(){
+  /* 枠 662：貼る字の欄。why＝何がだめだったか一行（無ければ最初の一度）。読めない字は覚えない（前の字のまま）。 */
+  function askPaste(why){
+    var t = window.prompt((why ? why + '\n' : '') + '貼る字を貼ってください（知らせ「配牌攻守判定のマスコットに貼る字」の字、またはパソコンの受け口の控えの頁の「本体へ一度だけ貼る字」）。', '');
+    if(t == null) return null;
+    var keep = null; try { keep = localStorage.getItem('gateSetting'); } catch(e){}
+    try { localStorage.setItem('gateSetting', String(t).trim()); } catch(e){}
     var o = setting();
-    if(!o){
-      var t = window.prompt('知らせ「配牌攻守判定のマスコットに貼る字」の字を貼ってください（パソコンの受け口が iPhone に送っています）。', '');
-      if(t == null) return;
-      try { localStorage.setItem('gateSetting', String(t).trim()); } catch(e){}
-      o = setting();
-      if(!o){ try { localStorage.removeItem('gateSetting'); } catch(e){} say('貼った字が読めませんでした。知らせの字をそのまま貼ってください。'); return; }
-    }
+    if(!o){ try { if(keep) localStorage.setItem('gateSetting', keep); else localStorage.removeItem('gateSetting'); } catch(e){} say('貼った字が読めませんでした。字をそのまま貼ってください（「マスコット」の長押しでも貼り直せます）。'); return null; }
+    return o;
+  }
+  /* 番地を読み、絵の口に鍵だけ見せる（攻守でない「check」を送る。鍵がだめなら 403・良ければ 400 で絵は替わらない）。 */
+  function reach(o){
+    return addr(o).then(function(a){
+      if(!a) return { why: '受け口の番地が取れませんでした。' };
+      return fetch(a + '/mascot/pic', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: 'check|' + o.k, cache: 'no-store' })
+        .then(function(r){ return r.status === 403 ? { why: '受け口が字の鍵を断りました（別の受け口の字かもしれません）。' } : { a: a }; }, function(){ return { why: '受け口に繋がりませんでした。' }; });
+    }, function(){ return { why: '受け口の番地が取れませんでした。' }; });
+  }
+  function go(o, sa, w, again){
+    say('小窓の頁を探しています…');
+    reach(o).then(function(x){
+      if(x.a){ say(''); var u = gateOpenUrl(x.a + '/mascot', sa); if(w) { try { w.location.href = u; } catch(e){ location.href = u; } } else location.href = u; return; }
+      var o2 = again ? null : askPaste(x.why);   // 覚えた字を信じずに貼り直しの欄（一度だけ）
+      if(o2){ go(o2, sa, w, true); return; }
+      if(w) try { w.close(); } catch(e){}
+      if(again || !msg.textContent || msg.textContent.indexOf('貼った字が読めません') < 0) say(x.why + ' パソコンの受け口が動いているか確かめてください（「マスコット」の長押しで字を貼り直せます）。');
+    });
+  }
+  var longFired = false, longTimer = null;
+  mb.style.webkitTouchCallout = 'none'; mb.style.webkitUserSelect = 'none'; mb.style.userSelect = 'none';
+  function longClear(){ if(longTimer){ clearTimeout(longTimer); longTimer = null; } }
+  mb.addEventListener('pointerdown', function(){ longFired = false; longClear(); longTimer = setTimeout(function(){ longTimer = null; longFired = true; if(askPaste('')) say('字を貼り直しました。「マスコット」を押してください。'); }, 700); });
+  mb.addEventListener('pointerup', longClear); mb.addEventListener('pointercancel', longClear); mb.addEventListener('pointerleave', longClear);
+  mb.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  mb.onclick = function(){
+    if(longFired){ longFired = false; return; }   // 長押しの後の押しは開かない
+    var o = setting(), fresh = false;
+    if(!o){ o = askPaste(''); if(!o) return; fresh = true; }
     var sa = standalone(), w = null;
     if(!sa){ try { w = window.open('about:blank', '_blank'); } catch(e){ w = null; } }   // 押したその手の中で開く（後から開くと止める端末がある）。standalone は x-safari で開くので先に開かない
-    say('小窓の頁を探しています…');
-    addr(o).then(function(a){
-      if(!a){ if(w) try { w.close(); } catch(e){} say('受け口の番地が見つかりませんでした。パソコンの受け口が動いているか確かめてください。'); return; }
-      say(''); var u = gateOpenUrl(a + '/mascot', sa);
-      if(w) { try { w.location.href = u; } catch(e){ location.href = u; } } else location.href = u;
-    });
+    go(o, sa, w, fresh);
   };
   window.gatePicSend = function(v){
     if(v !== 'attack' && v !== 'defend') return;
