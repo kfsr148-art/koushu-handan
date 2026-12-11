@@ -96,6 +96,19 @@ async function units() {
     const tA = 1765400000000, sA = await AF.modeSign(ka.secret, 'both', tA);
     rec('638 単体：本体の送りの関数で作った署名を受け口が通す（設定の字の読みも同じ鍵）', !!ka && !!kg && ka.topic === kg.topic && ka.secret === kg.key && NT.sigOk(kg.key, 'both', tA, sA) && !NT.sigOk(kg.key, 'mascot', tA, sA), (grab('modeSign') ? '本体の関数を写した' : '本体に modeSign が無い'));
   } catch (e) { rec('638 単体：本体の送りの関数で作った署名を受け口が通す（設定の字の読みも同じ鍵）', false, String(e && e.message || e).slice(0, 150)); }
+  // 枠 640・641：本体の「声」「マスコット」二つの入切の写し方（modeFromSwitches）そのものを写し、四通りが受け口の値（MODE_VALUES）になり、本体の署名を受け口が通す。説明書の頁の頭の三択（modeBoxBuild）は無い
+  try {
+    const app = fs.readFileSync(path.join(ROOT, 'koushu-handan.html'), 'utf8');
+    const line = (app.match(/function modeFromSwitches\(v, m\)\{[^\n]*\}/) || [''])[0];
+    const fromSw = line ? new Function(line + '\nreturn modeFromSwitches;')() : null;
+    const grab = name => { const i = app.indexOf('function ' + name + '('); if (i < 0) return ''; let d = 0, j = app.indexOf('{', i); for (; j < app.length; j++) { if (app[j] === '{') d++; else if (app[j] === '}' && --d === 0) break; } return app.slice(app.lastIndexOf('\n', i) + 1, j + 1); };
+    const AF = new Function('crypto', 'TextEncoder', grab('modeSign') + '\nreturn { modeSign };')(globalThis.crypto || require('crypto').webcrypto, TextEncoder);
+    const combos = [[true, true, 'both'], [true, false, 'voice'], [false, true, 'mascot'], [false, false, 'none']], got = [];
+    let allOk = !!fromSw;
+    for (const [v, m, want] of combos) { const md = fromSw ? fromSw(v, m) : ''; const tt = 1765400000000 + got.length; const sg = await AF.modeSign(hk, md, tt); const ok = md === want && NT.MODE_VALUES.includes(md) && NT.sigOk(hk, md, tt, sg); got.push((v ? '声ON' : '声OFF') + '+' + (m ? 'マON' : 'マOFF') + '=' + md + (ok ? '' : '×')); allOk = allOk && ok; }
+    rec('640・641 単体：本体の二つの入切の四通りが both／voice／mascot／none になり、本体の署名を受け口が通す', allOk, got.join(' '));
+    rec('640 単体：「麻雀の助言の設定の仕方」の頁の頭の三択（modeBoxBuild）が本体に無く、声・マスコットの釦が効果音の隣にある', !/modeBoxBuild/.test(app) && /buttonRow\.appendChild\(seBtn\); buttonRow\.appendChild\(voiceBtn\); buttonRow\.appendChild\(mascotBtn\);/.test(app), '');
+  } catch (e) { rec('640・641 単体：本体の二つの入切の四通り', false, String(e && e.message || e).slice(0, 150)); }
   const rp = []; const fnt = http.createServer((q, r) => { const ps = []; q.on('data', d => ps.push(d)); q.on('end', () => { rp.push(q.url + ' ' + Buffer.concat(ps).toString('utf8')); r.writeHead(200); r.end('ok'); }); });
   await new Promise(r => fnt.listen(0, '127.0.0.1', r));
   let cm = 'voice'; const mlog = [], tf = path.join(tmp, 'mode-t.txt');
@@ -115,6 +128,12 @@ async function units() {
   const replies = rp.filter(x => /-mode /.test(x)).map(x => JSON.parse(x.slice(x.indexOf(' ') + 1)));
   rec('638 単体：当てるたびに {state,t}（sig なし）が <題>-mode へ置かれる', replies.length === 2 && replies[0].state === 'mascot' && replies[0].t === 100 && replies[1].state === 'both' && replies[1].t === 103 && replies.every(x => !('sig' in x)) && rp.every(x => x.startsWith('/' + 'T'.repeat(40) + '-mode ')), JSON.stringify(replies));
   rec('638 単体：記録に中身・合言葉・題が出ない', !mlog.join('\n').includes(hk) && !mlog.join('\n').includes('T'.repeat(40)) && mlog.some(x => /当てなかった/.test(x)), mlog.length + ' 行');
+  rec('641 単体：MODES と MODE_VALUES に none がある（字は「声もマスコットも無し（文だけ）」・既定は voice）', M.MODES.includes('none') && NT.MODE_VALUES.includes('none') && M.MODE_LABEL.none === '声もマスコットも無し（文だけ）' && M.DEFAULT_MODE === 'voice' && M.MODES.length === 4 && NT.MODE_VALUES.length === 4, M.MODES.join(',') + '／' + NT.MODE_VALUES.join(','));
+  { const t2 = fs.mkdtempSync(path.join(os.tmpdir(), 'koushu-w641-')); const r2 = M.makeRoute({ live: new M.Live(), dir: t2, modeFile: path.join(t2, 'm.txt') });
+    const s2 = http.createServer((q, res) => { if (!r2(q, res, q.url.split('?')[0])) { res.writeHead(418); res.end(); } }); await new Promise(r => s2.listen(0, '127.0.0.1', r)); const b2 = 'http://127.0.0.1:' + s2.address().port;
+    const pn = await fetch(b2 + '/mascot/mode', { method: 'POST', headers: { 'X-Mascot': '1' }, body: 'none' });
+    rec('641 単体の道：none を受けて控え、目録は 404・頁の今の値に字が出る', (await pn.text()) === 'none' && rd(path.join(t2, 'm.txt')) === 'none' && (await fetch(b2 + '/mascot/live.m3u8')).status === 404 && /声もマスコットも無し（文だけ）/.test(await (await fetch(b2 + '/mascot')).text()), '');
+    s2.close(); fs.rmSync(t2, { recursive: true, force: true }); }
   fnt.close();
   srv.close(); fs.rmSync(tmp, { recursive: true, force: true });
   zipCheck();
@@ -292,6 +311,22 @@ async function main() {
     rec('638：署名の違う送り・前より古い t の送りは当てず、返しも増えない', (await curMode()) === 'both' && replyList().length === nRep && /本体の設定からの送りを当てなかった/.test(rd(logF)), '今 ' + await curMode());
     const v4 = await viaNtfy('mascot');   // 署名違いの大きな t が前に当てた t を進めていなければ、これは当たる
     rec('638：合わない送りは「前に当てた t」を進めない（その後の正しい送りは当たる）', v4.ok, '');
+    await viaNtfy('both');
+    // ---- 枠 641：四通り（both→voice→mascot→none）を <題>-mode から順に切り替える。none は文だけ（声もマスコットも無し） ----
+    const lastSt = async () => { const p = await g('/mascot/live.m3u8'); return ((segLines(p.t).pop() || '').split('-')[0]); };
+    const four = []; let fourOk = true;
+    for (const m of ['both', 'voice', 'mascot', 'none']) { const v = await viaNtfy(m); const gm = await curMode(); four.push(m + ':' + v.ok + '/' + v.rp + '/' + gm); if (!(v.ok && v.rp && gm === m && rd(path.join(KIT, 'data', 'mascot-mode.txt')) === m)) fourOk = false; }
+    rec('641：四通り（both→voice→mascot→none）を <題>-mode から切り替えると、受け口の GET /mascot/mode が同じになり、返しが置かれる', fourOk, four.join(' '));
+    // none の確かめのために、目録の今の状態を控える（both にして読む）
+    await setMode('both'); const stBefore = await lastSt(); await setMode('none');
+    const rn = await post(scr.png);
+    const txtN = rn.b.toString('utf8').trim();
+    rec('641：none で丸い釦の POST が 200・文（text/plain・声でない型・中身が空でない）', rn.s === 200 && /^text\/plain/.test(rn.type || '') && txtN.length > 0 && rn.b.slice(4, 8).toString() !== 'ftyp', rn.s + '・' + rn.type + '・' + txtN.slice(0, 30));
+    rec('641：none では目録は 404（声だけと同じ）', (await g('/mascot/live.m3u8')).s === 404 && (await g('/mascot/seme-0.ts')).s === 404, '');
+    const rn2 = await post(blankPng(900, 420)); const txtN2 = rn2.b.toString('utf8').trim();
+    rec('641：none では断り（読めない画面）も声でなく文で返る', rn2.s === 200 && /^text\/plain/.test(rn2.type || '') && txtN2.length > 0, rn2.s + '・' + rn2.type + '・' + txtN2.slice(0, 30));
+    await setMode('both'); const stAfter = await lastSt();
+    rec('641：none の判定はマスコットの目録を替えない（前 ' + stBefore + '・後 ' + stAfter + '）', !!stBefore && stBefore === stAfter, stBefore + '→' + stAfter);
     await viaNtfy('both');
     const pg638 = await g('/mascot');
     rec('638：/mascot の頁に三択の釦（data-m）が無く、今の値の字と「変えるのは本体の設定から」がある', pg638.s === 200 && !/data-m/.test(pg638.t) && /<b id="cur">声＋マスコット<\/b>/.test(pg638.t) && /変えるのは本体の ⚙️ 設定（麻雀の助言）から/.test(pg638.t), '');

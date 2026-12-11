@@ -246,7 +246,7 @@ async function setVoice(choice) {
   const c = choice || { tone: 'butler', dial: '', taunt: 'normal' };
   await ev('(function(){ localStorage.setItem("koushu_rand_tone", "' + (c.tone === 'random' ? 1 : 0) + '"); localStorage.setItem("koushu_rand_dial", "' + (c.dial === 'random' ? 1 : 0) + '"); window.__setVoice(' + JSON.stringify(c.tone === 'random' ? 'butler' : c.tone) + ', ' + JSON.stringify(c.dial === 'random' ? '' : c.dial) + ', ' + JSON.stringify(c.taunt) + '); return 1 })()');
 }
-async function advise(buf, type, wantVoice, choice, silent) {
+async function advise(buf, type, wantVoice, choice, silent, noState) {
   const t0 = Date.now();
   const url = 'data:' + type + ';base64,' + buf.toString('base64');
   let c = JSON.parse(await ev('window.__crop(' + JSON.stringify(url) + ',1,' + JSON.stringify(SET.K) + ')'));
@@ -265,7 +265,7 @@ async function advise(buf, type, wantVoice, choice, silent) {
   }
   let adv = ''; for (let k = 0; judged && k < 20 && !adv; k++) { await wait(150); adv = await ev('window.__ADV||""'); }
   const info = JSON.parse(await ev('JSON.stringify({v:window._lastA?window._lastA.verdict:null,tiles:(window.ssRecog||[]).map(function(r){return r.key}).join(" ")})') || '{}');
-  if (judged && info.v) mascotLive.setState(mascot.verdictToState(info.v));   // 判定が出たら次の切れから替わる
+  if (judged && info.v && !noState) mascotLive.setState(mascot.verdictToState(info.v));   // 判定が出たら次の切れから替わる
   let voice = null, voiceMs = 0, combo = '';
   if (wantVoice && judged && !silent) {
     try { combo = comboName(JSON.parse(await ev('window.__getVoice()'))); } catch (e) { }
@@ -297,7 +297,8 @@ const api = http.createServer((q, res) => {
   if (mascotRoute(q, res, p)) return;   // 枠 625：/mascot 以下（頁・知らせ方・生の目録・切れ）。合言葉は要らないが、判定の中身は出さない
   if (p === '/' && q.method === 'POST') p = '/advice';   // iPhone のショートカットは番地だけへ POST しても通す
   const xv = String(q.headers['x-voice'] || '').trim().toLowerCase();
-  const wantVoice = p === '/advice-voice' || (p === '/advice' && xv !== '0' && xv !== 'no' && xv !== 'text');   // 枠 593：X-Voice が無ければ声で返す（文は X-Voice: 0 の時だけ。配るショートカットは音を鳴らすので、文だと短い音で終わる）
+  const noneMode = mascotRoute.mode() === 'none';   // 枠 641：声もマスコットも無し（文だけ）。声は作らず、文を 200 で返す（断りも文）。目録は替えない
+  const wantVoice = !noneMode && (p === '/advice-voice' || (p === '/advice' && xv !== '0' && xv !== 'no' && xv !== 'text')); // 枠 593：X-Voice が無ければ声で返す（文は X-Voice: 0 の時だけ。配るショートカットは音を鳴らすので、文だと短い音で終わる）
   if (p === '/advice-voice') p = '/advice';
   let combo = '';
   const sound = b => { if (res.writableEnded) return; if (combo) res.setHeader('X-Voice-Combo', encodeURIComponent(combo)); const wav = b.slice(0, 4).toString() === 'RIFF'; res.writeHead(200, { 'Content-Type': wav ? 'audio/wav' : 'audio/mp4', 'Content-Disposition': 'inline; filename="advice.' + (wav ? 'wav' : 'm4a') + '"', 'Content-Length': b.length, 'Cache-Control': 'no-store', 'X-Gate': '1' }); res.end(b); };
@@ -317,7 +318,7 @@ const api = http.createServer((q, res) => {
     try { if (!fs.existsSync(DONEF)) { fs.writeFileSync(DONEF, new Date().toISOString()); log('iPhone からの最初の頼みが届いた（設定済みにした）'); } } catch (e) { }
     if (busy) return fail(429, '前の判定の最中です。');
     busy = true;
-    try { log('受けた（' + from + '）'); const r = await Promise.race([advise(b, type, wantVoice, wantVoice ? voiceChoice(q.headers) : null, wantVoice && mascotRoute.mode() === 'mascot'), wait(25000).then(() => ({ ok: false, text: '時間がかかりすぎました。' }))]); if (wantVoice) { combo = r.combo || ''; if (!r.ok) mascotLive.setState('matsu'); if (r.voice) sound(r.voice); else if (r.ok && r.silent) { log('マスコットだけ：無音の m4a を返した'); sound(SILENT_M4A); } else fail(500, r.text || '声が作れませんでした。'); } else say(200, r.text || '助言の文が作れませんでした。局の始まりの画面でもう一度叩いてください。'); }
+    try { log('受けた（' + from + '）'); const r = await Promise.race([advise(b, type, wantVoice, wantVoice ? voiceChoice(q.headers) : null, wantVoice && mascotRoute.mode() === 'mascot', noneMode), wait(25000).then(() => ({ ok: false, text: '時間がかかりすぎました。' }))]); if (wantVoice) { combo = r.combo || ''; if (!r.ok) mascotLive.setState('matsu'); if (r.voice) sound(r.voice); else if (r.ok && r.silent) { log('マスコットだけ：無音の m4a を返した'); sound(SILENT_M4A); } else fail(500, r.text || '声が作れませんでした。'); } else say(200, r.text || '助言の文が作れませんでした。局の始まりの画面でもう一度叩いてください。'); }
     catch (e) { log('判定で誤り ' + (e && e.message)); fail(500, 'パソコンで誤りが出ました。'); }
     busy = false;
   });

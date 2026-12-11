@@ -46,7 +46,7 @@ class Publisher {
 // ---- 枠 638：知らせ方の三択を本体の設定から受ける（題＝<設定の題>-mode）。本体は ntfy へ送り、受け口が見に行く。 ----
 //   送り：{"mode":"voice|mascot|both","t":<ms>,"sig":"<小文字16進>"}。sig＝HMAC-SHA256（鍵＝合言葉の UTF-8、字＝mode + "|" + String(t)）。
 //   返し：{"state":"<今の mode>","t":<当てた送りの t>}（sig なし。受け口は自分の返し＝ state のある物を読まない）。
-const MODE_VALUES = ['voice', 'mascot', 'both'];
+const MODE_VALUES = ['voice', 'mascot', 'both', 'none'];
 const modeTopic = topic => topic + '-mode';
 const signMode = (key, mode, t) => crypto.createHmac('sha256', Buffer.from(String(key), 'utf8')).update(Buffer.from(mode + '|' + String(t), 'utf8')).digest('hex');
 function sigOk(key, mode, t, sig) {

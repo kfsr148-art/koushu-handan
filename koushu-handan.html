@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1597">
+<html lang="ja" data-ver="1598">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1478,7 +1478,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1597</div>
+  <div id="verTag">v1598</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -11781,6 +11781,111 @@ function advDecodeWav(ab) {
       localStorage.setItem('seSwitch', now ? '0' : '1');
       seBtn.textContent = seSwitchLabel();
     };
+    /* 枠 640：知らせ方は「声」「マスコット」二つの入切。BGM・効果音と同じ作り。写し方は modeFromSwitches / modeToSwitches。 */
+    function modeFromSwitches(v, m){ return (v && m) ? 'both' : (v ? 'voice' : (m ? 'mascot' : 'none')); }
+    function modeToSwitches(mode){ return { voice: (mode === 'both' || mode === 'voice'), mascot: (mode === 'both' || mode === 'mascot') }; }
+    function modeLastGet(){
+      let s = null;
+      try { s = localStorage.getItem('modeLast'); } catch(e){}
+      return (s === 'both' || s === 'voice' || s === 'mascot' || s === 'none') ? s : 'voice';
+    }
+    const voiceBtn = document.createElement('button');
+    voiceBtn.type = 'button';
+    const mascotBtn = document.createElement('button');
+    mascotBtn.type = 'button';
+    function modeLabelsShow(mode){
+      const s = modeToSwitches(mode);
+      voiceBtn.textContent = s.voice ? '声：ON' : '声：OFF';
+      mascotBtn.textContent = s.mascot ? 'マスコット：ON' : 'マスコット：OFF';
+    }
+    voiceBtn.style.cssText = 'padding:6px 12px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
+    mascotBtn.style.cssText = voiceBtn.style.cssText;
+    modeLabelsShow(modeLastGet());
+    /* 設定の字が無い時だけ出す貼る欄（釦の列のすぐ下）。しまったら modeNtfyKey に置き、続けて押した分を送る。 */
+    const modePaste = document.createElement('div');
+    modePaste.style.cssText = 'display:none; margin-top:8px; max-width:340px; width:100%; box-sizing:border-box; padding:8px; border:1px solid #8a7f5c; border-radius:8px; background:#0c0f12; color:#e8e2d0; font-size:11px; line-height:1.5;';
+    const modePasteRow = document.createElement('div');
+    modePasteRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;';
+    const modeInp = document.createElement('input');
+    modeInp.type = 'password';
+    modeInp.autocomplete = 'off';
+    modeInp.placeholder = '設定の字（題:合言葉）を貼る';
+    modeInp.style.cssText = 'flex:1 1 140px; min-width:0; min-height:44px; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:12px;';
+    const modeSave = document.createElement('button');
+    modeSave.type = 'button';
+    modeSave.textContent = 'しまう';
+    modeSave.style.cssText = 'padding:6px 12px; min-height:44px; min-width:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
+    const modeClear = document.createElement('button');
+    modeClear.type = 'button';
+    modeClear.textContent = '消す';
+    modeClear.style.cssText = modeSave.style.cssText;
+    const modeMsg = document.createElement('div');
+    modeMsg.style.cssText = 'margin-top:6px; min-height:16px;';
+    modePasteRow.appendChild(modeInp); modePasteRow.appendChild(modeSave); modePasteRow.appendChild(modeClear);
+    modePaste.appendChild(modePasteRow); modePaste.appendChild(modeMsg);
+    const modeChange = document.createElement('button');   // 設定の字を替える・消す道（貼る欄を開く）
+    modeChange.type = 'button';
+    modeChange.textContent = '設定の字を替える';
+    modeChange.style.cssText = 'margin-top:8px; padding:6px 12px; min-height:44px; min-width:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#8a7f5c; font-size:11px; white-space:nowrap;';
+    modeChange.onclick = function(){ modePaste.style.display = (modePaste.style.display === 'none') ? 'block' : 'none'; };
+    let modePending = null, modeBusy = false;
+    async function modePush(next){
+      const k = modeKeyLoad();
+      if(!k){
+        modePending = next;
+        modePaste.style.display = 'block';
+        modeMsg.textContent = '設定の字を貼って「しまう」を押すと、押した分を送ります。';
+        return;
+      }
+      const before = modeLastGet();
+      modeLabelsShow(next);   // 押した直後に字を出し直す
+      modeBusy = true;
+      try {
+        const ok = await modeSend(k, next);
+        if(!ok){ modeLabelsShow(before); modeMsg.textContent = '送れませんでした。もう一度押してください。'; modePaste.style.display = 'block'; }
+        else { try { localStorage.setItem('modeLast', next); } catch(e){} modeLabelsShow(next); modeMsg.textContent = ''; }
+      } catch(e){
+        modeLabelsShow(before); modeMsg.textContent = '送れませんでした（通信か合言葉を確かめてください）。'; modePaste.style.display = 'block';
+      }
+      modeBusy = false;
+    }
+    function modeToggle(which){
+      if(modeBusy) return;
+      const s = modeToSwitches(modeLastGet());
+      s[which] = !s[which];
+      modePush(modeFromSwitches(s.voice, s.mascot));
+    }
+    voiceBtn.onclick = function(){ modeToggle('voice'); };
+    mascotBtn.onclick = function(){ modeToggle('mascot'); };
+    modeSave.onclick = function(){
+      const k = modeKeyParse(modeInp.value);
+      if(!k){ modeMsg.textContent = '形が違います。「題:合言葉」（題は半角の英数字と - _ で32〜64字）で貼ってください。'; return; }
+      try { localStorage.setItem('modeNtfyKey', modeInp.value.trim()); } catch(e){ modeMsg.textContent = 'この端末では覚えられませんでした。'; return; }
+      modeInp.value = '';
+      modeMsg.textContent = 'しまいました。';
+      modePaste.style.display = 'none';
+      const p = modePending; modePending = null;
+      if(p){ modePush(p); } else { modeSwRefresh(); }
+    };
+    modeClear.onclick = function(){
+      try { localStorage.removeItem('modeNtfyKey'); } catch(e){}
+      modeInp.value = '';
+      modePending = null;
+      modeMsg.textContent = '設定の字を消しました。';
+    };
+    /* 設定を開いた時：設定の字があれば受け口の今の値を読み、取れたら modeLast と字を合わせる（取れない時は黙ってそのまま）。 */
+    modeSwRefresh = async function(){
+      const k = modeKeyLoad();
+      if(!k) return;
+      try {
+        const v = await modeRead(k);
+        if(v === 'both' || v === 'voice' || v === 'mascot' || v === 'none'){
+          try { localStorage.setItem('modeLast', v); } catch(e){}
+          modeLabelsShow(v);
+        }
+      } catch(e){}
+    };
+    modeSwRefresh();
     const misdiagBtn = document.createElement('button');
     misdiagBtn.type = 'button';
     misdiagBtn.textContent = '誤診記録';
@@ -11826,7 +11931,7 @@ function advDecodeWav(ab) {
       }catch(e){}
     };
     buttonRow.appendChild(switchBtn); buttonRow.appendChild(edamameBtn); buttonRow.appendChild(shinshiBtn); buttonRow.appendChild(usagiBtn);
-    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
+    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(voiceBtn); buttonRow.appendChild(mascotBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
     // ── ボタンの整列：2列のグリッド。長いラベルの4つは横いっぱい、短い4つは2列に揃える ──
     // 列は minmax(0,1fr)。ただの 1fr だと、格子の項目が中身の min-content まで列を押し広げるので、
     // 狭い画面（568x320）で二列ぶんが器を超え、右端のボタンが枠の外へはみ出していた。
@@ -11842,14 +11947,18 @@ function advDecodeWav(ab) {
     weightBtn.style.minHeight = '44px'; phoneBtn.style.minHeight = '44px';   // v1577（枠 581）：説明書の釦を足して偶数に戻ったので、審判の重みと並べる（横いっぱいにすると狭い画面で一段はみ出す）
     close.style.gridColumn = 'span 2';
     rightCol.appendChild(buttonRow);
+    rightCol.appendChild(modeChange);   // 枠 640：設定の字を替える・消す道
+    rightCol.appendChild(modePaste);    // 設定の字が無い時、押すと出る貼る欄
     row.appendChild(artWrap); row.appendChild(rightCol);
     ov.appendChild(row);
     document.body.appendChild(ov);
     return ov;
   }
+  var modeSwRefresh = function(){};   // 枠 640：catRoomBuild が中身を入れる（設定を開いた時に声・マスコットの釦の字を受け口に合わせる）
   function catRoomOpen(){
     if(!catRoomEl){ catRoomEl = catRoomBuild(); }
     catRoomEl.style.display = 'flex';
+    modeSwRefresh();   // 枠 640
     var v = window._roomVideo, st = window._roomStill;   // 開いた時は静止画で待つ
     if(v){ try{ v.pause(); v.currentTime = 0; }catch(e){} v.style.display = 'none'; }
     if(st){ st.style.display = 'block'; }
@@ -11930,98 +12039,6 @@ function advDecodeWav(ab) {
     }
     return cur;
   }
-  function modeBoxBuild(){
-    const NAMES = { voice: '声だけ', mascot: 'マスコットだけ', both: '声＋マスコット' };
-    const box = document.createElement('div');
-    box.id = 'modeSetupBox';
-    box.style.cssText = 'margin:0 0 14px; padding:10px; border:1px solid #8a7f5c; border-radius:8px; background:#0c0f12; color:#e8e2d0; font-size:11px; line-height:1.55;';
-    const h = document.createElement('div');
-    h.textContent = '◆ 知らせ方（声・マスコット）';
-    h.style.cssText = 'font-size:12px; font-weight:bold; margin-bottom:6px;';
-    box.appendChild(h);
-    const cur = document.createElement('div');
-    cur.style.cssText = 'margin-bottom:8px;';
-    const hint = document.createElement('div');
-    hint.style.cssText = 'margin-top:8px; color:#8a7f5c;';
-    const keyRow = document.createElement('div');
-    keyRow.style.cssText = 'margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;';
-    const msg = document.createElement('div');
-    msg.style.cssText = 'margin-top:6px; min-height:16px;';
-    const btnRow = document.createElement('div');
-    btnRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px;';
-    const styleBtn = function(b){
-      b.type = 'button';
-      b.style.cssText = 'padding:6px 12px; min-height:44px; min-width:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
-    };
-    const btns = {};
-    ['voice', 'mascot', 'both'].forEach(function(mode){
-      const b = document.createElement('button');
-      b.textContent = NAMES[mode];
-      styleBtn(b);
-      b.onclick = async function(){
-        const k = modeKeyLoad();
-        if(!k){ msg.textContent = '先に下の欄へ設定の字を貼って、「しまう」を押してください。'; return; }
-        msg.textContent = '送っています…';
-        try {
-          const ok = await modeSend(k, mode);
-          if(!ok){ msg.textContent = '送れませんでした。もう一度押してください。'; return; }
-          msg.textContent = '送りました。数秒あとで受け口の今の値を読み直します。';
-          setTimeout(refresh, 4000);
-        } catch(e){ msg.textContent = '送れませんでした（通信か合言葉を確かめてください）。'; }
-      };
-      btns[mode] = b;
-      btnRow.appendChild(b);
-    });
-    let lastMode = null;
-    async function refresh(){
-      const k = modeKeyLoad();
-      if(!k){ cur.textContent = '今の値：受け口の字が未設定です。'; hint.style.display = 'none'; return; }
-      cur.textContent = '今の値：読んでいます…';
-      let v = null;
-      try { v = await modeRead(k); } catch(e){ cur.textContent = '今の値：読めませんでした（通信を確かめてください）。'; return; }
-      lastMode = v;
-      if(!v){ cur.textContent = '今の値：まだ受け口から返事がない'; }
-      else { cur.textContent = '今の値：' + (NAMES[v] || v); }
-      Object.keys(btns).forEach(function(m){ btns[m].style.borderColor = (m === v) ? '#6c6' : '#8a7f5c'; });
-      hint.style.display = (v === 'mascot' || v === 'both') ? 'block' : 'none';
-    }
-    hint.textContent = 'マスコットの小窓：受け口の番地が替わるたびに、本人の知らせへ /mascot の頁の URL が届きます。それを押して開き、「小窓にする」を押してください。';
-    const info = document.createElement('div');
-    info.style.cssText = 'font-size:11px; color:#8a7f5c;';
-    const inp = document.createElement('input');
-    inp.type = 'password';
-    inp.autocomplete = 'off';
-    inp.placeholder = '設定の字（題:合言葉）を一度だけ貼る';
-    inp.style.cssText = 'flex:1 1 180px; min-height:44px; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:12px;';
-    const save = document.createElement('button');
-    save.textContent = 'しまう';
-    styleBtn(save);
-    const clear = document.createElement('button');
-    clear.textContent = '消す';
-    styleBtn(clear);
-    function infoShow(){
-      const k = modeKeyLoad();
-      info.textContent = k ? ('しまってある題：' + k.topic.slice(0, 4) + '…' + k.topic.slice(-4) + '（合言葉は画面に出しません）') : 'まだ何もしまっていません。';
-    }
-    save.onclick = function(){
-      const k = modeKeyParse(inp.value);
-      if(!k){ msg.textContent = '形が違います。「題:合言葉」（題は半角の英数字と - _ で32〜64字）で貼ってください。'; return; }
-      try { localStorage.setItem('modeNtfyKey', inp.value.trim()); } catch(e){ msg.textContent = 'この端末では覚えられませんでした。'; return; }
-      inp.value = '';
-      msg.textContent = 'しまいました。';
-      infoShow(); refresh();
-    };
-    clear.onclick = function(){
-      try { localStorage.removeItem('modeNtfyKey'); } catch(e){}
-      inp.value = '';
-      msg.textContent = '消しました。';
-      infoShow(); refresh();
-    };
-    keyRow.appendChild(inp); keyRow.appendChild(save); keyRow.appendChild(clear);
-    box.appendChild(cur); box.appendChild(btnRow); box.appendChild(hint); box.appendChild(keyRow); box.appendChild(info); box.appendChild(msg);
-    infoShow(); refresh();
-    return box;
-  }
   let phoneAdviceEl = null;
   function phoneAdviceOpen(){
     if(!phoneAdviceEl){
@@ -12043,7 +12060,6 @@ function advDecodeWav(ab) {
       head.appendChild(ttl); head.appendChild(close);
       const body = document.createElement('div');
       const tpl = document.getElementById('phoneAdviceTpl');
-      body.appendChild(modeBoxBuild());   // 枠 638：知らせ方の三択（説明書の上）
       if(tpl){ body.appendChild(tpl.content.cloneNode(true)); }
       sheet.appendChild(head); sheet.appendChild(body);
       ov.appendChild(sheet);
@@ -15948,20 +15964,18 @@ window.ssCanvasTap = function(e){
 <span class="note">知らせを使っていない時は、この URL は届きません。</span></div>
 </div>
 
-<h4>知らせ方の三択（声だけ・マスコットだけ・声＋マスコット）</h4>
+<h4>知らせ方（声とマスコットの入切）</h4>
 <div class="step">
 <svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
 <rect x="6" y="6" width="108" height="78" rx="4" fill="#0c0f12" stroke="#8a7f5c" stroke-width="2"/>
-<rect x="12" y="14" width="30" height="22" rx="3" fill="#2c3644"/>
-<text x="14" y="28" fill="#e8e2d0" font-size="6">声だけ</text>
-<rect x="46" y="14" width="30" height="22" rx="3" fill="#264" stroke="#6c6" stroke-width="1.5"/>
-<text x="47" y="28" fill="#e8e2d0" font-size="5">マスコット</text>
-<rect x="80" y="14" width="30" height="22" rx="3" fill="#2c3644"/>
-<text x="81" y="28" fill="#e8e2d0" font-size="5">声＋マスコット</text>
+<rect x="12" y="14" width="46" height="22" rx="3" fill="#2c3644" stroke="#8a7f5c"/>
+<text x="16" y="28" fill="#e8e2d0" font-size="7">声：ON</text>
+<rect x="62" y="14" width="48" height="22" rx="3" fill="#2c3644" stroke="#8a7f5c"/>
+<text x="64" y="28" fill="#e8e2d0" font-size="6">マスコット：OFF</text>
 </svg>
-<div class="tx">釦はこの頁の一番上（この説明書の上）にあります：<b>声だけ</b>／<b>マスコットだけ</b>／<b>声＋マスコット</b>。押すと、受け口へ ntfy を通して届き、押した釦の縁が緑になります（数秒あけて受け口の今の値を読み直して出します）。初めに一度だけ、ショートカットに入れたのと同じ「設定の字」（題:合言葉）を頁の上の欄へ貼って「しまう」を押してください（この端末にだけ覚え、画面には全部は出しません。「消す」で消せます）。<br>
-この三択が、入り切りの代わりです（切りたい時は「声だけ」）。配る一式の初めの選びは「声だけ」です（本体は値を持たず、受け口の既定が声だけです）。<br>
-<span class="note">「マスコットだけ」の時は、ショートカットには声の代わりに短い無音が返ります。</span></div>
+<div class="tx">⚙️ 設定の「BGM」「効果音」のとなりに、<b>声：ON／OFF</b> と <b>マスコット：ON／OFF</b> の二つの釦があります。押すたびに入り切りが替わり、受け口へ ntfy を通して届きます。初めは「声：ON」「マスコット：OFF」（今までと同じに声だけ）です。初めに一度だけ、ショートカットに入れたのと同じ「設定の字」（題:合言葉）を、釦を押した時に出る欄へ貼って「しまう」を押してください（この端末にだけ覚え、画面には出しません。字を替えたい時・消したい時は、釦の下の「設定の字を替える」から）。<br>
+<b>声：OFF＋マスコット：OFF</b> にすると、声も小窓も出ません（ショートカットには助言の文だけが返ります）。<br>
+<span class="note">「声：OFF」でマスコットだけを ON にした時は、ショートカットには声の代わりに短い無音が返ります。</span></div>
 </div>
 
 <h4>小窓の入れ方</h4>

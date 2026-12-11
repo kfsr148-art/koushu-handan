@@ -12,8 +12,8 @@ const NSEG = 3;               // 状態ごとの切れの数（0..2）を順に�
 const HOLD_MS = 0;            // 判定の後、同じ状態を出し続ける長さ。0＝次の判定まで（0 より大きければ、その長さの後に matsu へ戻る）
 const START_OFFSET = -2;      // 目録の末尾から何秒手前から再生を始めさせるか（EXT-X-START。Safari の既定は 3 切れ手前）
 const STATES = ['seme', 'mamori', 'matsu'];
-const MODES = ['both', 'mascot', 'voice'];
-const MODE_LABEL = { both: '声＋マスコット', mascot: 'マスコットだけ', voice: '声だけ' };
+const MODES = ['both', 'mascot', 'voice', 'none'];
+const MODE_LABEL = { both: '声＋マスコット', mascot: 'マスコットだけ', voice: '声だけ', none: '声もマスコットも無し（文だけ）' };
 const DEFAULT_MODE = 'voice'; // 今の動きを崩さない（声だけ）。「声だけ」の時は目録を流さず 404
 
 const verdictToState = v => v === 'attack' ? 'seme' : v === 'defend' ? 'mamori' : 'matsu';
@@ -68,9 +68,9 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + '<video id="v" playsinline controls muted autoplay></video><button id="pip">小窓にする</button>'
   + '<p id="m" style="margin:0 0 4px;font-size:18px">今の知らせ方：<b id="cur"><!--MODE--></b></p><small id="s"></small>'
   + '<p style="margin:8px 0;font-size:14px;line-height:1.5">変えるのは本体の ⚙️ 設定（麻雀の助言）から</p>'
-  + '<script>var L={both:"声＋マスコット",mascot:"マスコットだけ",voice:"声だけ"},v=document.getElementById("v"),cur="";'
+  + '<script>var L={both:"声＋マスコット",mascot:"マスコットだけ",voice:"声だけ",none:"声もマスコットも無し（文だけ）"},v=document.getElementById("v"),cur="";'
   + 'function draw(){document.getElementById("cur").textContent=L[cur]||cur}'
-  + 'function play(){if(cur==="voice"){v.removeAttribute("src");v.load();document.getElementById("s").textContent="声だけの設定（目録は流れません）";return}document.getElementById("s").textContent="";v.src="/mascot/live.m3u8?t="+Date.now();v.play().catch(function(){})}'
+  + 'function play(){if(cur==="voice"||cur==="none"){v.removeAttribute("src");v.load();document.getElementById("s").textContent=cur==="none"?"文だけの設定（目録は流れません）":"声だけの設定（目録は流れません）";return}document.getElementById("s").textContent="";v.src="/mascot/live.m3u8?t="+Date.now();v.play().catch(function(){})}'
   + 'function inPip(){return !!document.pictureInPictureElement||v.webkitPresentationMode==="picture-in-picture"}'
   + 'function rep(w){fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:String(w).slice(0,120)}).catch(function(){})}'
   + 'document.getElementById("pip").onclick=function(){var said=false;function bad(w){if(said)return;said=true;rep(w)}'
@@ -109,10 +109,10 @@ function makeRoute(o) {
     q.resume();
     if (q.method !== 'GET' && q.method !== 'HEAD') { send(res, 405, 'text/plain; charset=utf-8', 'no'); return true; }
     if (sub === 'live.m3u8') {
-      if (mode === 'voice') { send(res, 404, 'text/plain; charset=utf-8', '声だけの設定です'); return true; }
+      if (mode === 'voice' || mode === 'none') { send(res, 404, 'text/plain; charset=utf-8', mode === 'none' ? '文だけの設定です' : '声だけの設定です'); return true; }
       send(res, 200, 'application/vnd.apple.mpegurl', live.playlist()); return true;
     }
-    if (SEG_RE.test(sub) && mode !== 'voice') {
+    if (SEG_RE.test(sub) && mode !== 'voice' && mode !== 'none') {
       let b = null; try { b = fs.readFileSync(path.join(dir, sub)); } catch (e) { }
       if (!b) { send(res, 404, 'text/plain; charset=utf-8', 'no'); return true; }
       if (res.writableEnded) return true;
