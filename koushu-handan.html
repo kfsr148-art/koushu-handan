@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1603">
+<html lang="ja" data-ver="1604">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1482,7 +1482,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1603</div>
+  <div id="verTag">v1604</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -13926,11 +13926,11 @@ window.ssCanvasTap = function(e){
   mb.onclick = function(){
     var o = setting();
     if(!o){
-      var t = window.prompt('受け口の控えの頁の「本体へ一度だけ貼る字」を貼ってください。', '');
+      var t = window.prompt('知らせ「配牌攻守判定のマスコットに貼る字」の字を貼ってください（パソコンの受け口が iPhone に送っています）。', '');
       if(t == null) return;
       try { localStorage.setItem('gateSetting', String(t).trim()); } catch(e){}
       o = setting();
-      if(!o){ try { localStorage.removeItem('gateSetting'); } catch(e){} say('貼った字が読めませんでした。控えの頁の字をそのまま貼ってください。'); return; }
+      if(!o){ try { localStorage.removeItem('gateSetting'); } catch(e){} say('貼った字が読めませんでした。知らせの字をそのまま貼ってください。'); return; }
     }
     var sa = standalone(), w = null;
     if(!sa){ try { w = window.open('about:blank', '_blank'); } catch(e){ w = null; } }   // 押したその手の中で開く（後から開くと止める端末がある）。standalone は x-safari で開くので先に開かない
@@ -15910,7 +15910,7 @@ window.ssCanvasTap = function(e){
 <rect x="62" y="14" width="48" height="22" rx="3" fill="#2c3644" stroke="#8a7f5c"/>
 <text x="66" y="28" fill="#e8e2d0" font-size="7">マスコット</text>
 </svg>
-<div class="tx">盤面の下に <b>声：ON／OFF</b> と <b>マスコット</b> の二つの釦があります。<br><b>声：ON／OFF</b>　押すたびに入り切りが替わり、その時に「麻雀助言の知らせ方:…」という一行がクリップボードにコピーされます。次に丸い釦（ショートカット）を押すと、ショートカットがそれを読んでパソコンの受け口へ渡し、知らせ方が替わります（貼る手間はありません）。ON は声とマスコット、OFF はマスコットだけです（絵はいつも替わります）。<br><b>マスコット</b>　押すと Safari で小窓の頁が開きます。最初の一度だけ、パソコンの受け口の控えの頁にある「本体へ一度だけ貼る字」を貼る欄が出ます（合言葉は入っていない、絵を替えるだけの字です）。貼った後は、本体の「判定」の釦でも丸い釦でも小窓の絵が攻め／守りに替わります。受け口を別のパソコンへ移した時や合言葉を作り直した時は、貼り直してください。<br>ショートカットは一度だけ作り直しが要ります（下の「ショートカットの作り直し（知らせ方を渡す）」）。初めてクリップボードを読む時に許しを聞かれたら「常に許可」を選んでください。<br><span class="note">「声：OFF」の時は、ショートカットには声の代わりに短い無音が返ります。小窓は ✕ で閉じます。</span></div>
+<div class="tx">盤面の下に <b>声：ON／OFF</b> と <b>マスコット</b> の二つの釦があります。<br><b>声：ON／OFF</b>　押すたびに入り切りが替わり、その時に「麻雀助言の知らせ方:…」という一行がクリップボードにコピーされます。次に丸い釦（ショートカット）を押すと、ショートカットがそれを読んでパソコンの受け口へ渡し、知らせ方が替わります（貼る手間はありません）。ON は声とマスコット、OFF はマスコットだけです（絵はいつも替わります）。<br><b>マスコット</b>　押すと Safari で小窓の頁が開きます。最初の一度だけ、字を貼る欄が出ます。字はパソコンの受け口が「配牌攻守判定のマスコットに貼る字」という知らせで iPhone に送っています（小窓の頁の URL と同じ知らせ）。知らせを押すと字が写るので、そのまま貼ってください（合言葉は入っていない、絵を替えるだけの字です。知らせが見当たらない時は、受け口の控えの頁の「本体へ一度だけ貼る字」でも同じです）。貼った後は、本体の「判定」の釦でも丸い釦でも小窓の絵が攻め／守りに替わります。受け口を別のパソコンへ移した時や合言葉を作り直した時は、貼り直してください。<br>ショートカットは一度だけ作り直しが要ります（下の「ショートカットの作り直し（知らせ方を渡す）」）。初めてクリップボードを読む時に許しを聞かれたら「常に許可」を選んでください。<br><span class="note">「声：OFF」の時は、ショートカットには声の代わりに短い無音が返ります。小窓は ✕ で閉じます。</span></div>
 </div>
 
 <h4>ショートカットの作り直し（知らせ方を渡す）</h4>

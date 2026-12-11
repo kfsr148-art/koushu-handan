@@ -240,9 +240,15 @@ async function main() {
     const setMode = m => g('/mascot/mode', { method: 'POST', headers: { 'X-Mascot': '1' }, body: m });
     // ---- 枠 630：番地が開いたら、使う人の知らせへ /mascot の URL が一度送られる ----
     const sent = await until(() => /マスコットの頁の URL を知らせへ送った/.test(rd(logF)), 20000, 500);
-    const nj = posts.map(x => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(x => x && x.topic === NTOPIC);
+    const nj = posts.map(x => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(x => x && x.topic === NTOPIC && x.title === 'マスコットの頁（番地が替わった）');
     rec('630：番地が開くと、使う人の知らせへ /mascot の URL が送られる（JSON・click も同じ・一度だけ）', !!sent && nj.length === 1 && nj[0].click === 'https://fake-w625.trycloudflare.com/mascot' && nj[0].message === nj[0].click, '送った数 ' + nj.length);
     rec('630：受け口の記録に知らせの題が書かれていない', !rd(logF).includes(NTOPIC), '');
+    // ---- 枠 658：本体へ一度だけ貼る字を、同じ知らせへ一通（押す先の URL 無し・同じ字は二度送らない） ----
+    const sentApp = await until(() => /本体へ貼る字を知らせへ送った/.test(rd(logF)), 20000, 500);
+    const na = posts.map(x => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(x => x && x.topic === NTOPIC && x.title === '配牌攻守判定のマスコットに貼る字');
+    const appTxt = rd(path.join(KIT, 'data', 'app-setting.txt')).trim();
+    rec('658：貼る字が「配牌攻守判定のマスコットに貼る字」の題で一度だけ届き、本文が data/app-setting.txt と同じで、押す先の URL が無い', !!sentApp && na.length === 1 && na[0].message === appTxt && !na[0].click && /^麻雀助言の受け口:/.test(appTxt), '送った数 ' + na.length);
+    rec('658：記録に貼る字そのものが書かれていない', !!appTxt && !rd(logF).includes(appTxt), '');
     const pg = await g('/mascot');
     rec('630：頁の video に標準の操作（controls・playsinline）があり、上に二行の手順がある', /<video[^>]*playsinline[^>]*controls/.test(pg.t) && /小窓の印/.test(pg.t) && /全画面/.test(pg.t), '');
     rec('630：小窓の釦の失敗の口は X-Mascot の頭が無いと断る', (await g('/mascot/log', { method: 'POST', body: 'x' })).s === 403, '');

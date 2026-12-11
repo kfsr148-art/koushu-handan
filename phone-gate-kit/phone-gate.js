@@ -355,11 +355,11 @@ async function putAddress(text) {
   let g = null; try { g = JSON.parse(fs.readFileSync(GISTF, 'utf8')); } catch (e) { }
   const gname = (g && typeof g.raw === 'string' && /\/raw\/([^/?#]+)$/.exec(g.raw) || [])[1] || GIST_FILE;   // 枠 629：前からの gist は控えの raw の名（addr.txt 等）へ書く（ショートカットが読む名を替えない）
   const files = { [gname]: { content: text } };
-  if (!g && CFG.gistId) { const r = await ghApi('GET', 'gists/' + CFG.gistId); g = { id: r.id, raw: 'https://gist.githubusercontent.com/' + r.owner.login + '/' + r.id + '/raw/' + GIST_FILE }; fs.writeFileSync(GISTF, JSON.stringify(g)); writeAppSetting(); }
+  if (!g && CFG.gistId) { const r = await ghApi('GET', 'gists/' + CFG.gistId); g = { id: r.id, raw: 'https://gist.githubusercontent.com/' + r.owner.login + '/' + r.id + '/raw/' + GIST_FILE }; fs.writeFileSync(GISTF, JSON.stringify(g)); writeAppSetting(); notifyAppSetting(); }
   if (!g) {
     const r = await ghApi('POST', 'gists', { public: false, description: 'mahjong phone gate address', files });
     g = { id: r.id, raw: 'https://gist.githubusercontent.com/' + r.owner.login + '/' + r.id + '/raw/' + GIST_FILE };
-    fs.writeFileSync(GISTF, JSON.stringify(g)); writeAppSetting();   // 枠 655：gist ができたら本体へ貼る字にも g を足す
+    fs.writeFileSync(GISTF, JSON.stringify(g)); writeAppSetting(); notifyAppSetting();   // 枠 655：gist ができたら本体へ貼る字にも g を足す
     log('番地を置く秘密の gist を新しく作った（拾う先は控えの頁か data/gist.json の raw）');
   } else await ghApi('PATCH', 'gists/' + g.id, { files });
   return g;
@@ -392,6 +392,29 @@ async function notifyMascot(a) {
   }
   log('マスコットの頁の URL を知らせへ送れなかった');
 }
+// ---- 枠 658：本体へ一度だけ貼る字を、使う人自身の知らせ（notify-topic.txt の題）へ一通送る。押す先の URL は付けない（ntfy の iOS は押すと本文が写る）。
+//   字が替わった時（作り直し・入れ直し）にも送り、同じ字は二度送らない（送った字の sha256 を data/app-setting-sent.txt に控える。字そのものは記録に書かない） ----
+const APPSENTF = path.join(DATA, 'app-setting-sent.txt');
+let appSending = false;
+async function notifyAppSetting() {
+  if (appSending) return;
+  let t = ''; try { t = fs.readFileSync(NOTIFYF, 'utf8').replace(/^\uFEFF/, '').trim(); } catch (e) { return; }
+  if (!t) return;
+  const a = appSetting(), h = crypto.createHash('sha256').update(a).digest('hex');
+  let sent = ''; try { sent = fs.readFileSync(APPSENTF, 'utf8').trim(); } catch (e) { }
+  if (sent === h) return;
+  appSending = true;
+  try {
+    for (let i = 0; i < 3 && !closing; i++) {
+      try {
+        const r = await fetch(NTFY_BASE + '/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: t, title: '配牌攻守判定のマスコットに貼る字', message: a }), signal: AbortSignal.timeout(15000) });
+        if (r.ok) { try { fs.writeFileSync(APPSENTF, h); } catch (e) { } log('本体へ貼る字を知らせへ送った（' + r.status + '）'); return; }
+      } catch (e) { }
+      await wait(5000);
+    }
+    log('本体へ貼る字を知らせへ送れなかった');
+  } finally { appSending = false; }
+}
 function openTunnel() {
   if (env.PHONE_GATE_FAKE_TUNNEL) { const fk = new (require('events'))(); tunnel = { stdout: fk, stderr: new (require('events'))(), on() { }, kill() { } }; setTimeout(() => fk.emit('data', env.PHONE_GATE_FAKE_TUNNEL), 500); }   // 試し用：本物の抜け道を起こさず、決めた番地が開いた事にする
   else {
@@ -399,7 +422,7 @@ function openTunnel() {
   tunnel.on('error', e => log('cloudflared を起こせない（' + e.message + '）。README の「cloudflared」を見てください'));
   }
   let got = false;
-  const see = d => { const m = String(d).match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/); if (m && !got) { got = true; log('抜け道が開いた'); PUB.set(m[0]); PUB.tick(); notifyMascot(m[0]); if (GIST_ON()) { const put = async () => { if (closing) return; try { await putAddress(m[0]); log('今の番地を自分の秘密の gist にも置いた'); } catch (e) { log('番地を gist に置けない（60秒後にやり直す）：' + String(e.message).split('\n')[0].slice(0, 120)); setTimeout(put, 60000); } }; put(); } addr = m[0]; bad = 0; } };
+  const see = d => { const m = String(d).match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/); if (m && !got) { got = true; log('抜け道が開いた'); PUB.set(m[0]); PUB.tick(); notifyMascot(m[0]); notifyAppSetting(); if (GIST_ON()) { const put = async () => { if (closing) return; try { await putAddress(m[0]); log('今の番地を自分の秘密の gist にも置いた'); } catch (e) { log('番地を gist に置けない（60秒後にやり直す）：' + String(e.message).split('\n')[0].slice(0, 120)); setTimeout(put, 60000); } }; put(); } addr = m[0]; bad = 0; } };
   tunnel.stdout.on('data', see); tunnel.stderr.on('data', see);
   if (tunnel.on) tunnel.on('exit', c => { if (closing) return; log('抜け道が閉じた（' + c + '）。20秒後に開き直す'); setTimeout(openTunnel, 20000); });
 }
