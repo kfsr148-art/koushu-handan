@@ -1,0 +1,89 @@
+# 枠 681：⚙️ の「数の声：ON／OFF」（localStorage countSwitch）。OFF の時は牌を押した時の枚数の声を鳴らさず、猫牌のヨシは鳴らすかを雲で当てる（手で起こす）。
+#   ＊起こし方：gh workflow run w681.yml。見込み 4分・上限 15分。
+#   ＊結果は main に書かない。専用の枝 cloud-out の reports/ へ積む。
+
+name: w681 数の声：OFF の時は枚数の声を鳴らさない
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w681
+  cancel-in-progress: false
+
+jobs:
+  w681:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/w681-test.js
+            koushu-handan.html
+            ver.txt
+            voice/wav/1.wav.wav
+            voice/wav/2.wav.wav
+            voice/wav/3.wav.wav
+            voice/wav/4.wav.wav
+            voice/wav/5.wav.wav
+            voice/wav/6.wav.wav
+            voice/wav/7.wav.wav
+            voice/wav/8.wav.wav
+            voice/wav/9.wav.wav
+            voice/wav/10.wav.wav
+            voice/wav/11.wav.wav
+            voice/wav/12.wav.wav
+            voice/wav/13.wav.wav
+            voice/wav/yoshi.wav.wav
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Playwright を入れる
+        run: |
+          npm install playwright@1.48.2 --no-save
+          npx playwright install --with-deps chromium
+
+      - name: (S) 字面と (P) 三つの組で牌を押す・⚙️ の釦
+        run: |
+          mkdir -p reports
+          node tools/w681-test.js
+        timeout-minutes: 6
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .w681-chg.txt
+          if [ ! -s .w681-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w681-chg.tar -T .w681-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .w681-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w681 数の声：OFF の時は枚数の声を鳴らさないの結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            sleep 5
+          done
+          echo '置けなかった'
+          exit 1
