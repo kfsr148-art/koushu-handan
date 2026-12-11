@@ -1,15 +1,15 @@
-﻿# 再起動-2（r1211-0356・後の測り）
+﻿# 再起動-2（r1212-0352・後の測り）
 
-**終わり** — 2026-12-11 03:56（VAIO）。定時の再起動（毎日 03:00・2026-12-07 に 15:00 の分を止めた）で再起動し、起き上がった。
+**終わり** — 2026-12-12 03:52（VAIO）。定時の再起動（毎日 03:00・2026-12-07 に 15:00 の分を止めた）で再起動し、起き上がった。
 
 | | 前 | 後 | 差 |
 |---|---|---|---|
-| 空き物理メモリ | 4056MB | **3970MB** | -86MB |
-| claude | 338MB | **183MB** | -155MB |
+| 空き物理メモリ | 4766MB | **3839MB** | -927MB |
+| claude | 379MB | **177MB** | -202MB |
 
-起き上がった刻 … 12/11/2026 03:02:58
-claude が起きた刻 … 2026-12-11 03:30:00（1本）
-前の測りの刻 … 2026-12-11 03:00:22
+起き上がった刻 … 12/12/2026 03:03:14
+claude が起きた刻 … 2026-12-12 03:34:12（1本）
+前の測りの刻 … 2026-12-12 03:00:12
 
 ---
 
@@ -18,11 +18,14 @@ claude が起きた刻 … 2026-12-11 03:30:00（1本）
 ## 控えの一覧（reports/・新しい順に20件）
 
 ＊report-latest.md は毎回上書きするので、**印ごとの控えを `reports/` に残してある**。
-　ここに出るのは新しい20件。全部で **1492件**ある。
+　ここに出るのは新しい20件。全部で **1495件**ある。
 　raw で読める（下の名を押すとその控えへ飛ぶ）。
 
 | 控え | 書いた刻 | 題 |
 |---|---|---|
+| [`r1212-0352-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1212-0352-2.md) | 12-12 03:52 | 再起動-2（r1212-0352・後の測り） |
+| [`r1212-0341-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1212-0341-2.md) | 12-12 03:41 | 再起動-2（r1212-0341・後の測り） |
+| [`w670-20261211-112116.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w670-20261211-112116.md) | 12-11 20:21 | w670 standalone の「マスコット」はショートカット「マスコットを浮かせる」へ・取説の三つの段（20261211-112116 UTC） |
 | [`r1211-0356-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1211-0356-2.md) | 12-11 03:56 | 再起動-2（r1211-0356・後の測り） |
 | [`r1211-0346-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1211-0346-2.md) | 12-11 03:46 | 再起動-2（r1211-0346・後の測り） |
 | [`r1211-0336-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1211-0336-2.md) | 12-11 03:36 | 再起動-2（r1211-0336・後の測り） |
@@ -40,8 +43,5 @@ claude が起きた刻 … 2026-12-11 03:30:00（1本）
 | [`r1208-0330-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1208-0330-2.md) | 12-08 03:30 | 再起動-2（r1208-0330・後の測り） |
 | [`w542-times.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w542-times.md) | 12-07 23:44 | 枠 542：今夜の枠 534〜545 の時間（2026-12-07・読むだけ・23:42 時点） |
 | [`w537-time-breakdown.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w537-time-breakdown.md) | 12-07 22:43 | 枠 537 の一：枠 523 と 534 の時間の内訳（2026-12-07・読むだけ） |
-| [`w534-verify.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w534-verify.md) | 12-07 22:37 | 枠 534 の一：パネル v297 の手伝いの行と赤い行の確かめ（下請け） |
-| [`w533-sieve-list.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w533-sieve-list.md) | 12-07 22:10 | 枠 533：棚 43・35・25・26・36 の済みの条件と、今の本体（v1573）の照らし合わせ |
-| [`w533-s42-review.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w533-s42-review.md) | 12-07 19:43 | 枠 533：棚42 の揃わない局を麻雀で読む（本体の切る牌 対 majiang-ai） |
 
 <!-- 控えの一覧 ここまで -->
