@@ -9,7 +9,7 @@
 //   抜け道に出るのは合言葉つきの POST だけ。受けた画像は残さない（config の keepShots が true の時だけ data/shots に残す）。
 //   Node 22 以上（WebSocket と fetch を使う）。判定は Edge か Chrome をヘッドレスで動かして行う。
 const fs = require('fs'), path = require('path'), cp = require('child_process'), http = require('http'), crypto = require('crypto'), os = require('os');
-const m4a = require('./lib/m4a.js'), pieces = require('./lib/pieces.js');
+const m4a = require('./lib/m4a.js'), pieces = require('./lib/pieces.js'), mascot = require('./lib/mascot.js');
 const ntfyLib = require('./lib/addr-ntfy.js'), qrText = require('./lib/qr-text.js'), keepAwake = require('./lib/keepawake.js'), autostart = require('./lib/autostart.js');
 const HERE = __dirname, DATA = path.join(HERE, 'data');
 fs.mkdirSync(DATA, { recursive: true });
@@ -25,6 +25,7 @@ const P_PAGE = PORTS[0] || (CFG.ports && CFG.ports.page) || 18729, P_API = PORTS
 const TOKEN = env.PHONE_GATE_GITHUB_TOKEN || env.GITHUB_TOKEN || CFG.githubToken || '';
 const GIST_FILE = 'mahjong-gate-addr.txt', MAX = 12 * 1024 * 1024, NTFY_BASE = String(env.PHONE_GATE_NTFY_BASE || ntfyLib.BASE).replace(/\/+$/, ''), GH_BASE = String(env.PHONE_GATE_API_BASE || 'https://api.github.com/').replace(/\/?$/, '/');
 const LOG = path.join(DATA, 'gate.log'), KEYF = path.join(DATA, 'key.txt'), GISTF = path.join(DATA, 'gist.json'), CACHE = path.join(DATA, 'site-cache'), TOPICF = path.join(DATA, 'ntfy-topic.txt'), DONEF = path.join(DATA, 'setup-done.txt');
+const MASCOT_DIR = path.join(HERE, 'mascot'), MODEF = path.join(DATA, 'mascot-mode.txt');   // 枠 625〜627：判定の後のマスコット（切れは一式の mascot/ に置く）
 const log = m => { const line = new Date().toLocaleString('sv-SE') + ' ' + m; console.log(line); try { fs.appendFileSync(LOG, line + '\n'); } catch (e) { } };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 // ---- 合言葉：設定か環境変数に無ければ、一度だけ作って data/key.txt に置く（紛らわしい字を除く20字） ----
@@ -245,7 +246,7 @@ async function setVoice(choice) {
   const c = choice || { tone: 'butler', dial: '', taunt: 'normal' };
   await ev('(function(){ localStorage.setItem("koushu_rand_tone", "' + (c.tone === 'random' ? 1 : 0) + '"); localStorage.setItem("koushu_rand_dial", "' + (c.dial === 'random' ? 1 : 0) + '"); window.__setVoice(' + JSON.stringify(c.tone === 'random' ? 'butler' : c.tone) + ', ' + JSON.stringify(c.dial === 'random' ? '' : c.dial) + ', ' + JSON.stringify(c.taunt) + '); return 1 })()');
 }
-async function advise(buf, type, wantVoice, choice) {
+async function advise(buf, type, wantVoice, choice, silent) {
   const t0 = Date.now();
   const url = 'data:' + type + ';base64,' + buf.toString('base64');
   let c = JSON.parse(await ev('window.__crop(' + JSON.stringify(url) + ',1,' + JSON.stringify(SET.K) + ')'));
@@ -253,7 +254,7 @@ async function advise(buf, type, wantVoice, choice) {
   if (!c.hand) { const bx = await ev('window.__box(' + JSON.stringify(url) + ')'); if (bx) { for (const t of [1, -1]) { const d = JSON.parse(await ev('window.__crop(' + JSON.stringify(url) + ',' + t + ',' + JSON.stringify(SET.K) + ',' + bx + ')')); if (d.hand) { c = d; log('写真の帯を落として読んだ（' + bx + '）'); break; } } } }   // 枠 593：写真アプリで開いた画面（上下・左右の帯）は、帯を落とした四角で読み直す。前の読みは変えない
   if (!c.hand) { log('手牌の列が見えない（' + c.size + '・白 ' + c.white + '・13枚目 ' + c.pale + '）'); return { ok: false, text: '手牌が見つかりません。局の始まりの画面でもう一度叩いてください。' }; }
   if (c.above >= 0.4) { log('雀魂の画面でない（手牌の上の明るさ ' + c.above + '・' + c.size + '）'); return { ok: false, text: '雀魂の画面ではないようです。雀魂の局の画面で押してください。' }; }   // 枠 597
-  await setVoice(wantVoice ? choice : null);
+  await setVoice(wantVoice && !silent ? choice : null);   // 枠 625：マスコットだけの時は声を作らない
   await ev('window.__ADVBLOB=null; window.__ADVFAIL=null; window.__ADVLACK=[]; window.__ADV=null; window._lastA=null; window._ssLastDora=null; var p=document.getElementById("ssDoraPick"); if(p) p.style.display="none"; window.ssTakeHandoff(' + JSON.stringify(c.strip) + ',' + JSON.stringify(c.dora) + '); 1');
   let judged = false, noDora = false;
   for (let k = 0; k < 48 && !judged; k++) {
@@ -264,8 +265,9 @@ async function advise(buf, type, wantVoice, choice) {
   }
   let adv = ''; for (let k = 0; judged && k < 20 && !adv; k++) { await wait(150); adv = await ev('window.__ADV||""'); }
   const info = JSON.parse(await ev('JSON.stringify({v:window._lastA?window._lastA.verdict:null,tiles:(window.ssRecog||[]).map(function(r){return r.key}).join(" ")})') || '{}');
+  if (judged && info.v) mascotLive.setState(mascot.verdictToState(info.v));   // 判定が出たら次の切れから替わる
   let voice = null, voiceMs = 0, combo = '';
-  if (wantVoice && judged) {
+  if (wantVoice && judged && !silent) {
     try { combo = comboName(JSON.parse(await ev('window.__getVoice()'))); } catch (e) { }
     log('声の組：' + combo + (choice.bad.length ? '（読めない指定 ' + choice.bad.join(' ') + '）' : ''));
     const v0 = Date.now(); let st = '';
@@ -278,15 +280,19 @@ async function advise(buf, type, wantVoice, choice) {
   log('画像 ' + c.size + '・' + buf.length + 'B／読み：' + info.tiles + '／判定：' + info.v + (noDora ? '／ドラなし' : '') + '／' + (Date.now() - t0) + 'ms' + (voice ? '／声 ' + voice.length + 'B・' + voiceMs + 'ms' : ''));
   if (!judged || !info.v) return { ok: false, text: '手牌が読めませんでした。' };
   const head = info.v === 'attack' ? '攻め。' : info.v === 'defend' ? '守り。' : '';
-  return { ok: true, text: adv || head, voice, combo };
+  return { ok: true, text: adv || head, voice, combo, silent: !!silent };
 }
 // ---- 受け口（抜け道に出るのはここだけ） ----
+const mascotLive = new mascot.Live();
+const mascotRoute = mascot.makeRoute({ live: mascotLive, dir: MASCOT_DIR, modeFile: MODEF, log: m => log(m) });
+const SILENT_M4A = mascot.silentM4a();
 const api = http.createServer((q, res) => {
   const say = (code, text) => { if (res.writableEnded) return; res.writeHead(code, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Gate': '1' }); res.end(text); };
   const from = q.headers['cf-connecting-ip'] ? '外' : 'このパソコンの中';
   let p = q.url.split('?')[0]; try { p = decodeURIComponent(p); } catch (e) { }
   p = '/' + p.split('').filter(c => c.charCodeAt(0) > 32).join('').split('/').filter(Boolean).join('/');   // 番地の後ろの空白・改行・余分な / は通す
   if (q.url === '/ping') { q.resume(); return say(200, 'ok'); }
+  if (mascotRoute(q, res, p)) return;   // 枠 625：/mascot 以下（頁・知らせ方・生の目録・切れ）。合言葉は要らないが、判定の中身は出さない
   if (p === '/' && q.method === 'POST') p = '/advice';   // iPhone のショートカットは番地だけへ POST しても通す
   const xv = String(q.headers['x-voice'] || '').trim().toLowerCase();
   const wantVoice = p === '/advice-voice' || (p === '/advice' && xv !== '0' && xv !== 'no' && xv !== 'text');   // 枠 593：X-Voice が無ければ声で返す（文は X-Voice: 0 の時だけ。配るショートカットは音を鳴らすので、文だと短い音で終わる）
@@ -309,7 +315,7 @@ const api = http.createServer((q, res) => {
     try { if (!fs.existsSync(DONEF)) { fs.writeFileSync(DONEF, new Date().toISOString()); log('iPhone からの最初の頼みが届いた（設定済みにした）'); } } catch (e) { }
     if (busy) return fail(429, '前の判定の最中です。');
     busy = true;
-    try { log('受けた（' + from + '）'); const r = await Promise.race([advise(b, type, wantVoice, wantVoice ? voiceChoice(q.headers) : null), wait(25000).then(() => ({ ok: false, text: '時間がかかりすぎました。' }))]); if (wantVoice) { combo = r.combo || ''; if (r.voice) sound(r.voice); else fail(500, r.text || '声が作れませんでした。'); } else say(200, r.text || '助言の文が作れませんでした。局の始まりの画面でもう一度叩いてください。'); }
+    try { log('受けた（' + from + '）'); const r = await Promise.race([advise(b, type, wantVoice, wantVoice ? voiceChoice(q.headers) : null, wantVoice && mascotRoute.mode() === 'mascot'), wait(25000).then(() => ({ ok: false, text: '時間がかかりすぎました。' }))]); if (wantVoice) { combo = r.combo || ''; if (!r.ok) mascotLive.setState('matsu'); if (r.voice) sound(r.voice); else if (r.ok && r.silent) { log('マスコットだけ：無音の m4a を返した'); sound(SILENT_M4A); } else fail(500, r.text || '声が作れませんでした。'); } else say(200, r.text || '助言の文が作れませんでした。局の始まりの画面でもう一度叩いてください。'); }
     catch (e) { log('判定で誤り ' + (e && e.message)); fail(500, 'パソコンで誤りが出ました。'); }
     busy = false;
   });
@@ -327,8 +333,9 @@ async function ghApi(method, url, body) {
   return JSON.parse(cp.execFileSync('gh', ['api', '-X', method, url, '--input', '-'], { input: JSON.stringify(body), encoding: 'utf8', timeout: 60000, windowsHide: true }));
 }
 async function putAddress(text) {
-  const files = { [GIST_FILE]: { content: text } };
   let g = null; try { g = JSON.parse(fs.readFileSync(GISTF, 'utf8')); } catch (e) { }
+  const gname = (g && typeof g.raw === 'string' && /\/raw\/([^/?#]+)$/.exec(g.raw) || [])[1] || GIST_FILE;   // 枠 629：前からの gist は控えの raw の名（addr.txt 等）へ書く（ショートカットが読む名を替えない）
+  const files = { [gname]: { content: text } };
   if (!g && CFG.gistId) { const r = await ghApi('GET', 'gists/' + CFG.gistId); g = { id: r.id, raw: 'https://gist.githubusercontent.com/' + r.owner.login + '/' + r.id + '/raw/' + GIST_FILE }; fs.writeFileSync(GISTF, JSON.stringify(g)); }
   if (!g) {
     const r = await ghApi('POST', 'gists', { public: false, description: 'mahjong phone gate address', files });
@@ -350,6 +357,22 @@ async function checkTunnel() {   // 3分おき。外からの道が3回続けて
   bad++; log('抜け道が外から通じない（' + bad + '回目）');
   if (bad >= 3) { bad = 0; addr = ''; try { tunnel.kill(); } catch (e) { } }
 }
+// ---- 枠 630：番地が替わるたび、使う人自身の知らせ（data/notify-topic.txt の ntfy の題）へ /mascot の URL を送る。題は記録に出さない・無ければ何もしない ----
+const NOTIFYF = path.join(DATA, 'notify-topic.txt');
+let notifiedAddr = '';
+async function notifyMascot(a) {
+  let t = ''; try { t = fs.readFileSync(NOTIFYF, 'utf8').replace(/^﻿/, '').trim(); } catch (e) { return; }
+  if (!t || a === notifiedAddr) return;
+  const url = a + '/mascot';
+  for (let i = 0; i < 3 && !closing; i++) {
+    try {
+      const r = await fetch(NTFY_BASE + '/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: t, title: 'マスコットの頁（番地が替わった）', message: url, click: url, tags: ['cat'] }), signal: AbortSignal.timeout(15000) });
+      if (r.ok) { notifiedAddr = a; log('マスコットの頁の URL を知らせへ送った'); return; }
+    } catch (e) { }
+    await wait(5000);
+  }
+  log('マスコットの頁の URL を知らせへ送れなかった');
+}
 function openTunnel() {
   if (env.PHONE_GATE_FAKE_TUNNEL) { const fk = new (require('events'))(); tunnel = { stdout: fk, stderr: new (require('events'))(), on() { }, kill() { } }; setTimeout(() => fk.emit('data', env.PHONE_GATE_FAKE_TUNNEL), 500); }   // 試し用：本物の抜け道を起こさず、決めた番地が開いた事にする
   else {
@@ -357,7 +380,7 @@ function openTunnel() {
   tunnel.on('error', e => log('cloudflared を起こせない（' + e.message + '）。README の「cloudflared」を見てください'));
   }
   let got = false;
-  const see = d => { const m = String(d).match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/); if (m && !got) { got = true; log('抜け道が開いた'); PUB.set(m[0]); PUB.tick(); if (GIST_ON()) { const put = async () => { if (closing) return; try { await putAddress(m[0]); log('今の番地を自分の秘密の gist にも置いた'); } catch (e) { log('番地を gist に置けない（60秒後にやり直す）：' + String(e.message).split('\n')[0].slice(0, 120)); setTimeout(put, 60000); } }; put(); } addr = m[0]; bad = 0; } };
+  const see = d => { const m = String(d).match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/); if (m && !got) { got = true; log('抜け道が開いた'); PUB.set(m[0]); PUB.tick(); notifyMascot(m[0]); if (GIST_ON()) { const put = async () => { if (closing) return; try { await putAddress(m[0]); log('今の番地を自分の秘密の gist にも置いた'); } catch (e) { log('番地を gist に置けない（60秒後にやり直す）：' + String(e.message).split('\n')[0].slice(0, 120)); setTimeout(put, 60000); } }; put(); } addr = m[0]; bad = 0; } };
   tunnel.stdout.on('data', see); tunnel.stderr.on('data', see);
   if (tunnel.on) tunnel.on('exit', c => { if (closing) return; log('抜け道が閉じた（' + c + '）。20秒後に開き直す'); setTimeout(openTunnel, 20000); });
 }
