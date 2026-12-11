@@ -474,7 +474,7 @@ async function handSetup() {
     fs.writeFileSync(SETUPF, String(Date.now()));
     let url = '';
     for (let i = 0; i < 20 && !url; i++) { await wait(500); try { const st = fs.statSync(UF); if (st.mtimeMs > before || (!fs.existsSync(SETUPF) && st.mtimeMs)) url = fs.readFileSync(UF, 'utf8').trim(); } catch (e) { } }
-    if (url) { console.log('\n受け口はもう動いています（止めていません）。動いている受け口が控えの頁を開きました。' + NL + 'iPhone のカメラでこの QR を読むと控えの頁が開きます（家の Wi-Fi の中だけ・30分）：\n\n' + qrText.render(url) + '\n\n' + url + '\n'); log('受け口はもう動いていたので、控えの頁を頼んで QR を窓に出した'); }
+    if (url) { console.log('\n受け口はもう動いています（止めていません）。動いている受け口が控えの頁を開きました。\niPhone のカメラでこの QR を読むと控えの頁が開きます（家の Wi-Fi の中だけ・30分）：\n\n' + qrText.render(url) + '\n\n' + url + '\n'); log('受け口はもう動いていたので、控えの頁を頼んで QR を窓に出した'); }
     else { console.log('\n受け口はもう動いています（止めていません）。控えの頁の URL を受け取れませんでした。家の Wi-Fi に繋がっているか確かめて、もう一度開いてください。\n'); log('受け口はもう動いていた。控えの頁の URL を受け取れなかった'); }
   } else { console.log('\n受け口はもう動いています。二つ目は立てません。\n'); log('受け口はもう動いていたので、二つ目は立てずに終わる'); }
   process.exit(3);
