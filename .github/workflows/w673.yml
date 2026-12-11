@@ -1,0 +1,75 @@
+# 枠 673：受け口の /mascot の頁の上の案内は一行目だけ（消した二行が無い・一行目・釦・video の絵・#back）を WebKit の iPhone 13（縦・横）で当てる（雲の macOS・手で起こす）。
+#   ＊起こし方：gh workflow run w673.yml。見込み 5分・上限 15分。
+#   ＊本体は読むだけ（tools/w673-test.js が mascot.js の Live と makeRoute で偽の受け口を雲の中に立てる）。
+#   ＊結果（reports/w673-<刻>.md と reports/w673-<型>.png）は main に書かない。専用の枝 cloud-out の reports/ へ積む。
+
+name: w673 マスコットの頁の上の案内は一行目だけ
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w673
+  cancel-in-progress: false
+
+jobs:
+  w673:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/w673-test.js
+            phone-gate-kit/lib/mascot.js
+            phone-gate-kit/lib/m4a.js
+            phone-gate-kit/mascot/
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm install playwright@1.48.2 --no-save
+      - run: npx playwright install webkit
+
+      - name: 偽の受け口の /mascot を WebKit で開いて上の案内を見る
+        run: |
+          mkdir -p reports
+          node tools/w673-test.js
+        timeout-minutes: 8
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .w673-chg.txt
+          if [ ! -s .w673-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w673-chg.tar -T .w673-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .w673-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w673 マスコットの頁の上の案内の結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            sleep 5
+          done
+          echo '置けなかった'
+          exit 1
