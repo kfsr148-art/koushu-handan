@@ -264,7 +264,7 @@ async function advise(buf, type, wantVoice, choice, silent, noState) {
   if (!c.hand) { const d = JSON.parse(await ev('window.__crop(' + JSON.stringify(url) + ',-1,' + JSON.stringify(SET.K) + ')')); if (d.hand) c = d; }
   if (!c.hand) { const bx = await ev('window.__box(' + JSON.stringify(url) + ')'); if (bx) { for (const t of [1, -1]) { const d = JSON.parse(await ev('window.__crop(' + JSON.stringify(url) + ',' + t + ',' + JSON.stringify(SET.K) + ',' + bx + ')')); if (d.hand) { c = d; log('写真の帯を落として読んだ（' + bx + '）'); break; } } } }   // 枠 593：写真アプリで開いた画面（上下・左右の帯）は、帯を落とした四角で読み直す。前の読みは変えない
   if (!c.hand) { log('手牌の列が見えない（' + c.size + '・白 ' + c.white + '・13枚目 ' + c.pale + '）'); return { ok: false, text: '手牌が見つかりません。局の始まりの画面でもう一度叩いてください。' }; }
-  if (c.above >= 0.4) { log('雀魂の画面でない（手牌の上の明るさ ' + c.above + '・' + c.size + '）'); return { ok: false, text: '雀魂の画面ではないようです。雀魂の局の画面で押してください。' }; }   // 枠 597
+  if (c.above >= 0.4) { log('麻雀の局の画面でない（手牌の上の明るさ ' + c.above + '・' + c.size + '）'); return { ok: false, text: '麻雀の局の画面ではないようです。局の画面で押してください。' }; }   // 枠 597
   await setVoice(wantVoice && !silent ? choice : null);   // 枠 625：マスコットだけの時は声を作らない
   await ev('window.__ADVBLOB=null; window.__ADVFAIL=null; window.__ADVLACK=[]; window.__ADV=null; window._lastA=null; window._ssLastDora=null; var p=document.getElementById("ssDoraPick"); if(p) p.style.display="none"; window.ssTakeHandoff(' + JSON.stringify(c.strip) + ',' + JSON.stringify(c.dora) + '); 1');
   let judged = false, noDora = false;
@@ -318,7 +318,7 @@ const api = http.createServer((q, res) => {
   if (p === '/advice-voice') p = '/advice';
   let combo = '';
   const sound = b => { if (res.writableEnded) return; if (combo) res.setHeader('X-Voice-Combo', encodeURIComponent(combo)); const wav = b.slice(0, 4).toString() === 'RIFF'; res.writeHead(200, { 'Content-Type': wav ? 'audio/wav' : 'audio/mp4', 'Content-Disposition': 'inline; filename="advice.' + (wav ? 'wav' : 'm4a') + '"', 'Content-Length': b.length, 'Cache-Control': 'no-store', 'X-Gate': '1' }); res.end(b); };
-  const fail = (code, text) => { const kind = /合言葉/.test(text) ? 'key' : /雀魂の画面/.test(text) ? 'notgame' : /手牌|牌が/.test(text) ? 'hand' : ''; const snd = (kind && errVoice[kind]) || errSound; if (wantVoice && snd) { log('声の道の失敗（' + (kind && errVoice[kind] ? '断りの声 ' + kind : 'ブッ三回') + 'を返した）：' + text); return sound(snd); } say(code, text); };
+  const fail = (code, text) => { const kind = /合言葉/.test(text) ? 'key' : /局の画面ではない/.test(text) ? 'notgame' : /手牌|牌が/.test(text) ? 'hand' : ''; const snd = (kind && errVoice[kind]) || errSound; if (wantVoice && snd) { log('声の道の失敗（' + (kind && errVoice[kind] ? '断りの声 ' + kind : 'ブッ三回') + 'を返した）：' + text); return sound(snd); } say(code, text); };
   if (p !== '/advice') { q.resume(); log('道の違う頼み（' + q.method + '・' + from + '）'); return say(404, 'パソコンには届きましたが、番地の後ろが違います。番地だけか、番地のすぐ後に /advice と打ってください。'); }
   if (q.method !== 'POST') { q.resume(); log('送り方の違う頼み（' + q.method + '・' + from + '）'); return say(405, 'パソコンには届きましたが、送り方が違います。URL の内容を取得の方法を POST にしてください。'); }
   if (!keyOk(String(q.headers['x-key'] || '').trim())) { q.resume(); log('合言葉の無い／違う頼みを断った（' + from + '）'); return fail(403, q.headers['x-key'] ? '合言葉が違います。控えの頁の合言葉を貼り直してください。' : '合言葉がありません。ヘッダに、キー X-Key、値に合言葉を足してください。'); }
