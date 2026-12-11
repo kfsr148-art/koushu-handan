@@ -18,7 +18,16 @@ function drawTpl(buf, W, tpl, x0, y0, tw, th) {   // 24x32 の RGB（見本）�
     for (let c = 0; c < 3; c++) { const p = (a, b) => tpl[(b * sw + a) * 3 + c]; buf[o + c] = Math.round(p(ix, iy) * (1 - ax) * (1 - ay) + p(jx, iy) * ax * (1 - ay) + p(ix, jy) * (1 - ax) * ay + p(jx, jy) * ax * ay); }
   }
 }
-function makeScreen(kitDir) {
+// 手の見本。attack＝今までの手（既定）。defend＝字牌4種・端牌が多く、まとまりが一つも無い 8 向聴ほどの屑手
+// （国士の種数は 7 種で 10 種に届かず・九種九牌でもない。向聴 3 以上は幅の関門を置かないので、攻めへ格上げされない）。
+// 本当に defend になるかは雲の試し（受け口の記録の「判定：」）で確かめる。
+const HANDS = {
+  attack: ['m2', 'm3', 'm4', 'p3', 'p4', 'p6', 's5', 's6', 's7', 'E', 'E', 'N', 'P'],
+  defend: ['m1', 'm4', 'm8', 'p2', 'p5', 'p9', 's3', 's7', 's9', 'E', 'S', 'W', 'P']
+};
+function makeScreen(kitDir, opts) {
+  opts = opts || {};
+  const want = Array.isArray(opts.hand) ? opts.hand : (HANDS[opts.kind || 'attack'] || HANDS.attack);
   const set = path.join(kitDir, 'sets', 'jantama');
   const kumi = JSON.parse(fs.readFileSync(path.join(set, 'kumi.json'), 'utf8'));
   const tpl = JSON.parse(fs.readFileSync(path.join(set, kumi.tiles), 'utf8'));
@@ -27,7 +36,7 @@ function makeScreen(kitDir) {
   const buf = Buffer.alloc(W * H * 3);
   for (let i = 0; i < W * H; i++) { buf[i * 3] = 28; buf[i * 3 + 1] = 66; buf[i * 3 + 2] = 48; }   // 卓の緑
   // 13枚目は白い割合の関門（check.last）を通るよう、見本の中で最も白い P（白）を置く
-  const hand = ['m2', 'm3', 'm4', 'p3', 'p4', 'p6', 's5', 's6', 's7', 'E', 'E', 'N', 'P'].filter(k => tpl[k]);
+  const hand = want.filter(k => tpl[k]);
   const ck = kumi.check || {}, wh = ck.white || kumi.hand, la = ck.last;
   const xa = wh.x1 * W, xb = la ? la.x2 * W : wh.x2 * W, pitch = (xb - xa) / 13;
   const ya = Math.round(wh.y1 * H), yb = Math.round(wh.y2 * H);
@@ -39,4 +48,4 @@ function makeScreen(kitDir) {
   return { png: b, hand, dora: dk, size: W + 'x' + H, bytes: b.length };
 }
 
-module.exports = { makeScreen };
+module.exports = { makeScreen, HANDS };

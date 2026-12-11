@@ -271,6 +271,28 @@ async function main() {
     rec('声＋マスコット：声（無音でない m4a）が返り、状態が替わる', r3.s === 200 && r3.type === 'audio/mp4' && r3.b.length > 5000 && m4aSec(r3.b) > 2, '状態 ' + r3.s + '・' + r3.b.length + 'B・' + m4aSec(r3.b).toFixed(1) + '秒・' + r3.ms + 'ms');
     const sw3 = await until(async () => { const p = await g('/mascot/live.m3u8'); return new RegExp('^' + want + '-').test(segLines(p.t).pop() || ''); }, 6000, 300);
     rec('声＋マスコットで判定の後、目録が ' + want + ' に替わる', !!sw3, '');
+    // ---- 枠 651：知らせ方 mascot で「攻めの画面→守りの画面」を続けて POST し、記録の判定と目録の切れの頭が替わるまでを測る ----
+    await setMode('mascot');
+    const verdicts = () => { const o = []; const re = /判定：(attack|defend)/g; let mm; const L = rd(logF); while ((mm = re.exec(L))) o.push(mm[1]); return o; };
+    const scrD = makeScreen(KITSRC, { kind: 'defend' });
+    const nV0 = verdicts().length;
+    const rA = await post(scr.png);
+    const swA = await until(async () => { const p = await g('/mascot/live.m3u8'); return /^seme-/.test(segLines(p.t).pop() || ''); }, 10000, 250);
+    const rD = await post(scrD.png);
+    const tD = Date.now();   // 守りの POST の返りの刻
+    let tHead = 0, tTail = 0, headNames = '';
+    for (let k = 0; k < 60 && !(tHead && tTail); k++) {
+      const p = await g('/mascot/live.m3u8'); const ls = segLines(p.t).map(x => x.split('?')[0]);
+      if (!tHead && /^mamori-/.test(ls[0] || '')) tHead = Date.now();   // 目録の先頭（窓の頭）の切れ
+      if (!tTail && /^mamori-/.test(ls[ls.length - 1] || '')) { tTail = Date.now(); headNames = ls.join(','); }   // 目録の末尾の切れ
+      if (!(tHead && tTail)) await wait(250);
+    }
+    const vs = verdicts().slice(nV0);
+    const secTail = tTail ? ((tTail - tD) / 1000) : -1, secHead = tHead ? ((tHead - tD) / 1000) : -1;
+    rec('651(a) 攻めの画面→守りの画面で、記録の判定が attack→defend になる', rA.s === 200 && rD.s === 200 && vs.length >= 2 && vs[0] === 'attack' && vs[1] === 'defend', '記録の判定 ' + (vs.join('→') || 'なし') + '・読み ' + scr.hand.join(' ') + ' → ' + scrD.hand.join(' '));
+    rec('651(b) /mascot/live.m3u8 の切れの頭が seme→mamori に替わる', !!swA && !!tTail, '攻めの後 seme ' + (swA ? '確認' : '出ず') + '・守りの後 mamori ' + (tTail ? '確認' : '出ず') + (headNames ? '（' + headNames + '）' : ''));
+    rec('651(c) 守りの POST の返りから切れの名が mamori になるまで 10 秒以内', tTail > 0 && secTail <= 10, '目録の末尾の切れが mamori になるまで ' + secTail.toFixed(2) + ' 秒・目録の先頭の切れが mamori になるまで ' + (tHead ? secHead.toFixed(2) + ' 秒' : '出ず') + '・守りの返りまで ' + rD.ms + 'ms');
+    fact('守りの返りから目録が mamori になるまで（末尾・先頭）', secTail.toFixed(2) + '秒・' + (tHead ? secHead.toFixed(2) + '秒' : '出ず'));
     // 声だけに戻す
     await setMode('voice');
     rec('「声だけ」に戻すと目録が 404（止まる）', (await g('/mascot/live.m3u8')).s === 404, '');
