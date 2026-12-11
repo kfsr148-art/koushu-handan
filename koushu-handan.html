@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1601">
+<html lang="ja" data-ver="1602">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -496,6 +496,10 @@
 
   /* ---- buttons ---- */
   .actions { display: flex; gap: 10px; margin-bottom: 22px; }
+  /* 枠 655：盤面の下の空きの「声：ON／OFF」「マスコット」。箱は44px（作法10）・間は8px */
+  .gate-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate-btn { min-height: 44px; min-width: 44px; }
+  .gate-msg { max-width: 340px; font-size: 11px; line-height: 1.5; color: #e8c87a; margin-top: 4px; }
   .btn {
     flex: 1; padding: 14px; border-radius: 11px; border: none;
     font-family: var(--serif); font-weight: 700; font-size: 15px;
@@ -1478,7 +1482,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1601</div>
+  <div id="verTag">v1602</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -1840,6 +1844,8 @@
     </div>
 
     <div class="value-col">
+    <div class="gate-row" id="gateRow"><button type="button" class="btn btn-group gate-btn" id="gateVoiceBtn">声：ON</button><button type="button" class="btn btn-group gate-btn" id="gateMascotBtn">マスコット</button></div>
+    <div class="gate-msg" id="gateMsg" style="display:none;"></div>
     <div class="dora-readout" id="doraReadout" style="display:none;"></div>
     </div>
 
@@ -11781,47 +11787,6 @@ function advDecodeWav(ab) {
       localStorage.setItem('seSwitch', now ? '0' : '1');
       seBtn.textContent = seSwitchLabel();
     };
-    /* 枠 640：知らせ方は「声」「マスコット」二つの入切。BGM・効果音と同じ作り。写し方は modeFromSwitches / modeToSwitches。 */
-    function modeFromSwitches(v, m){ return (v && m) ? 'both' : (v ? 'voice' : (m ? 'mascot' : 'none')); }
-    function modeToSwitches(mode){ return { voice: (mode === 'both' || mode === 'voice'), mascot: (mode === 'both' || mode === 'mascot') }; }
-    function modeLastGet(){
-      let s = null;
-      try { s = localStorage.getItem('modeLast'); } catch(e){}
-      return (s === 'both' || s === 'voice' || s === 'mascot' || s === 'none') ? s : 'voice';
-    }
-    const voiceBtn = document.createElement('button');
-    voiceBtn.type = 'button';
-    const mascotBtn = document.createElement('button');
-    mascotBtn.type = 'button';
-    function modeLabelsShow(mode){
-      const s = modeToSwitches(mode);
-      voiceBtn.textContent = s.voice ? '声：ON' : '声：OFF';
-      mascotBtn.textContent = s.mascot ? 'マスコット：ON' : 'マスコット：OFF';
-    }
-    voiceBtn.style.cssText = 'padding:6px 12px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;';
-    mascotBtn.style.cssText = voiceBtn.style.cssText;
-    modeLabelsShow(modeLastGet());
-    /* 枠 642：押したその手の中で、クリップボードへ印「麻雀助言の知らせ方:<値>」を書く。ショートカットがそれを読み、
-       見出し X-Notify-Mode で受け口へ渡す（設定の字・貼る欄・ntfy で送る道は無し）。字が出るのはコピーに失敗した時だけ。 */
-    function modeMark(m){ return '麻雀助言の知らせ方:' + m; }
-    const modeMsg = document.createElement('div');
-    modeMsg.style.cssText = 'display:none; max-width:340px; font-size:11px; line-height:1.5; color:#e8c87a;';
-    function modeToggle(which){
-      const before = modeLastGet();
-      const s = modeToSwitches(before);
-      s[which] = !s[which];
-      const next = modeFromSwitches(s.voice, s.mascot);
-      let p = null;
-      try { p = navigator.clipboard.writeText(modeMark(next)); } catch(e){ p = null; }   // 押したその手の中で書く（手の外では書かせない端末がある）
-      function failed(){ try { localStorage.setItem('modeLast', before); } catch(e){} modeLabelsShow(before); modeMsg.textContent = 'コピーできませんでした。もう一度押してください。'; modeMsg.style.display = 'block'; }
-      if(!p || typeof p.then !== 'function'){ failed(); return; }
-      try { localStorage.setItem('modeLast', next); } catch(e){}
-      modeLabelsShow(next);
-      modeMsg.style.display = 'none';
-      p.then(function(){}, failed);
-    }
-    voiceBtn.onclick = function(){ modeToggle('voice'); };
-    mascotBtn.onclick = function(){ modeToggle('mascot'); };
     const misdiagBtn = document.createElement('button');
     misdiagBtn.type = 'button';
     misdiagBtn.textContent = '誤診記録';
@@ -11867,7 +11832,7 @@ function advDecodeWav(ab) {
       }catch(e){}
     };
     buttonRow.appendChild(switchBtn); buttonRow.appendChild(edamameBtn); buttonRow.appendChild(shinshiBtn); buttonRow.appendChild(usagiBtn);
-    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(voiceBtn); buttonRow.appendChild(mascotBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
+    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
     // ── ボタンの整列：2列のグリッド。長いラベルの4つは横いっぱい、短い4つは2列に揃える ──
     // 列は minmax(0,1fr)。ただの 1fr だと、格子の項目が中身の min-content まで列を押し広げるので、
     // 狭い画面（568x320）で二列ぶんが器を超え、右端のボタンが枠の外へはみ出していた。
@@ -11894,7 +11859,6 @@ function advDecodeWav(ab) {
     catGridFit();
     window.addEventListener('resize', catGridFit);
     rightCol.appendChild(buttonRow);
-    rightCol.appendChild(modeMsg);    // 枠 642：コピーに失敗した時だけ出る一行
     row.appendChild(artWrap); row.appendChild(rightCol);
     ov.appendChild(row);
     document.body.appendChild(ov);
@@ -12350,6 +12314,7 @@ function advDecodeWav(ab) {
     if(_adv && _adv.audio){ playAdvice(_adv, attack); } else { playVerdictOrScene(attack, (attack && !_jHide) ? sceneVoiceName(a, hand) : ''); }   // 判定を声で告げる（攻めの三場面は長い声。v1480）（盤面から目を上げずに結果を受け取れる）
     lastAttack = attack;
     window._lastA = a;   // 人柄を切り替えたときに材料の一行を引き直すため
+    try { if(typeof window.gatePicSend === 'function') window.gatePicSend(a.verdict); } catch(e){}   // 枠 655：受け口の小窓の絵を替える（設定の字が無ければ何もしない）
     /* 四つの目が「黙る帯」でも枚数を言えるように、数えた値だけ控える（2026-09-14・釦の押せ-2）。
        物差しの言い分そのものは作らない——黙る帯で攻守を断じないための控えなので、
        出すのは数だけ。判定には一切触れない。 */
@@ -13916,6 +13881,66 @@ window.ssCanvasTap = function(e){
       })
       .catch(function(){ /* オフライン等：今の版のまま使う */ });
   }catch(e){ /* 失敗しても通常動作を妨げない */ }
+})();
+</script>
+<script>
+/* 枠 655：盤面の下の「声：ON／OFF」と「マスコット」。
+   声：押したその手の中で印「麻雀助言の知らせ方:<値>」をクリップボードへ書く（枠 642 と同じ印）。ON＝both・OFF＝mascot。
+   マスコット：受け口の今の番地の /mascot を開く。番地は設定の字（受け口の控えの頁の「本体へ一度だけ貼る字」）が指す置き場から読む。
+   判定の後：設定の字の鍵（絵だけ替える鍵。合言葉ではない）で 番地/mascot/pic へ攻守を送る。 */
+(function(){
+  var vb = document.getElementById('gateVoiceBtn'), mb = document.getElementById('gateMascotBtn'), msg = document.getElementById('gateMsg');
+  if(!vb || !mb) return;
+  function modeMark(m){ return '麻雀助言の知らせ方:' + m; }
+  function modeLastGet(){ var s = null; try { s = localStorage.getItem('modeLast'); } catch(e){} return (s === 'both' || s === 'voice' || s === 'mascot' || s === 'none') ? s : 'both'; }
+  function voiceOn(m){ return m === 'both' || m === 'voice'; }
+  function show(m){ vb.textContent = voiceOn(m) ? '声：ON' : '声：OFF'; }
+  function say(t){ msg.textContent = t; msg.style.display = t ? 'block' : 'none'; }
+  show(modeLastGet());
+  vb.onclick = function(){
+    var before = modeLastGet(), next = voiceOn(before) ? 'mascot' : 'both', p = null;
+    try { p = navigator.clipboard.writeText(modeMark(next)); } catch(e){ p = null; }   // 押したその手の中で書く
+    function failed(){ try { localStorage.setItem('modeLast', before); } catch(e){} show(before); say('コピーできませんでした。もう一度押してください。'); }
+    if(!p || typeof p.then !== 'function'){ failed(); return; }
+    try { localStorage.setItem('modeLast', next); } catch(e){}
+    show(next); say('');
+    p.then(function(){}, failed);
+  };
+  var HEAD = '麻雀助言の受け口:';
+  function setting(){
+    var t = null; try { t = localStorage.getItem('gateSetting'); } catch(e){}
+    if(!t || t.indexOf(HEAD) !== 0) return null;
+    try { var b = t.slice(HEAD.length).trim().replace(/-/g, '+').replace(/_/g, '/'); while(b.length % 4) b += '=';
+      var o = JSON.parse(decodeURIComponent(escape(atob(b)))); return (o && o.k && (o.g || o.n)) ? o : null; } catch(e){ return null; }
+  }
+  function addrOk(a){ return /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(a); }
+  function addr(o){
+    if(o.g) return fetch(o.g + (o.g.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){ t = String(t).trim(); return addrOk(t) ? t : (o.n ? fromNtfy(o) : null); }, function(){ return o.n ? fromNtfy(o) : null; });
+    return fromNtfy(o);
+  }
+  function fromNtfy(o){ return fetch('https://ntfy.sh/' + encodeURIComponent(o.n) + '/raw?poll=1&since=24h', { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){ var L = String(t).trim().split(/\n/).map(function(x){ return x.trim(); }).filter(addrOk); return L.length ? L[L.length - 1] : null; }, function(){ return null; }); }
+  mb.onclick = function(){
+    var o = setting();
+    if(!o){
+      var t = window.prompt('受け口の控えの頁の「本体へ一度だけ貼る字」を貼ってください。', '');
+      if(t == null) return;
+      try { localStorage.setItem('gateSetting', String(t).trim()); } catch(e){}
+      o = setting();
+      if(!o){ try { localStorage.removeItem('gateSetting'); } catch(e){} say('貼った字が読めませんでした。控えの頁の字をそのまま貼ってください。'); return; }
+    }
+    var w = null; try { w = window.open('about:blank', '_blank'); } catch(e){ w = null; }   // 押したその手の中で開く（後から開くと止める端末がある）
+    say('小窓の頁を探しています…');
+    addr(o).then(function(a){
+      if(!a){ if(w) try { w.close(); } catch(e){} say('受け口の番地が見つかりませんでした。パソコンの受け口が動いているか確かめてください。'); return; }
+      say(''); var u = a + '/mascot';
+      if(w) { try { w.location.href = u; } catch(e){ location.href = u; } } else location.href = u;
+    });
+  };
+  window.gatePicSend = function(v){
+    if(v !== 'attack' && v !== 'defend') return;
+    var o = setting(); if(!o) return;
+    addr(o).then(function(a){ if(!a) return; return fetch(a + '/mascot/pic', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: v + '|' + o.k, cache: 'no-store' }); }).catch(function(){});
+  };
 })();
 </script>
 <div id="ssOverlay" style="display:none; position:fixed; inset:0; background:rgba(8,10,18,0.94); z-index:80; flex-direction:column; align-items:center; justify-content:center; justify-content:safe center; gap:8px; overflow-y:auto; -webkit-overflow-scrolling:touch;">
@@ -15878,12 +15903,9 @@ window.ssCanvasTap = function(e){
 <rect x="12" y="14" width="46" height="22" rx="3" fill="#2c3644" stroke="#8a7f5c"/>
 <text x="16" y="28" fill="#e8e2d0" font-size="7">声：ON</text>
 <rect x="62" y="14" width="48" height="22" rx="3" fill="#2c3644" stroke="#8a7f5c"/>
-<text x="64" y="28" fill="#e8e2d0" font-size="6">マスコット：OFF</text>
+<text x="66" y="28" fill="#e8e2d0" font-size="7">マスコット</text>
 </svg>
-<div class="tx">⚙️ 設定の「BGM」「効果音」のとなりに、<b>声：ON／OFF</b> と <b>マスコット：ON／OFF</b> の二つの釦があります。押すたびに入り切りが替わり、その時に「麻雀助言の知らせ方:…」という一行がクリップボードにコピーされます。次に丸い釦（ショートカット）を押すと、ショートカットがそれを読んでパソコンの受け口へ渡し、知らせ方が替わります（貼る手間はありません）。初めは「声：ON」「マスコット：OFF」（今までと同じに声だけ）です。<br>
-ショートカットは一度だけ作り直しが要ります（下の「ショートカットの作り直し（知らせ方を渡す）」）。初めてクリップボードを読む時に許しを聞かれたら「常に許可」を選んでください。<br>
-<b>声：OFF＋マスコット：OFF</b> にすると、声も小窓も出ません（ショートカットには助言の文だけが返ります）。<br>
-<span class="note">「声：OFF」でマスコットだけを ON にした時は、ショートカットには声の代わりに短い無音が返ります。</span></div>
+<div class="tx">盤面の下に <b>声：ON／OFF</b> と <b>マスコット</b> の二つの釦があります。<br><b>声：ON／OFF</b>　押すたびに入り切りが替わり、その時に「麻雀助言の知らせ方:…」という一行がクリップボードにコピーされます。次に丸い釦（ショートカット）を押すと、ショートカットがそれを読んでパソコンの受け口へ渡し、知らせ方が替わります（貼る手間はありません）。ON は声とマスコット、OFF はマスコットだけです（絵はいつも替わります）。<br><b>マスコット</b>　押すと Safari で小窓の頁が開きます。最初の一度だけ、パソコンの受け口の控えの頁にある「本体へ一度だけ貼る字」を貼る欄が出ます（合言葉は入っていない、絵を替えるだけの字です）。貼った後は、本体の「判定」の釦でも丸い釦でも小窓の絵が攻め／守りに替わります。受け口を別のパソコンへ移した時や合言葉を作り直した時は、貼り直してください。<br>ショートカットは一度だけ作り直しが要ります（下の「ショートカットの作り直し（知らせ方を渡す）」）。初めてクリップボードを読む時に許しを聞かれたら「常に許可」を選んでください。<br><span class="note">「声：OFF」の時は、ショートカットには声の代わりに短い無音が返ります。小窓は ✕ で閉じます。</span></div>
 </div>
 
 <h4>ショートカットの作り直し（知らせ方を渡す）</h4>
@@ -15907,7 +15929,7 @@ window.ssCanvasTap = function(e){
 <ellipse cx="45" cy="79" rx="36" ry="13" fill="none" stroke="#ff5a4a" stroke-width="2"/>
 </svg>
 <div class="tx">次のどれかで、マスコットの絵を小窓にして、麻雀の画面の上に浮かべます。<br>
-<b>ア</b>　頁の「小窓にする」釦を押す。<br>
+<b>ア</b>　頁のどこかを触る（「小窓にする」釦でも同じ）。<br>
 <b>イ</b>　ア で出ない時：動画の操作に出る小窓の印を押す。それでも出なければ、動画を全画面にしてから小窓の印を押す（全画面の動画を上へなぞっても小窓になります）。<br>
 <b>ウ</b>　毎回自分で入れたくない時：iPhone の設定→一般→「ピクチャ・イン・ピクチャ」にある「自動的に開始」をオンにします。<br>
 <span class="note">小窓にする釦が効かなかった時は、その一言がパソコンの記録に残ります。</span></div>

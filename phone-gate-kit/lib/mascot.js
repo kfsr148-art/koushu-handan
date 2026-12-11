@@ -2,7 +2,7 @@
 //   パソコンは動画を作らない。一式の中の mascot/ に置いた 1 秒の切れ（seme-0..2.ts・mamori-0..2.ts・matsu-0..2.ts）を、今の状態の順に目録へ足して返すだけ。
 //   目録は、見に来られた時に時計から数えて足す（見ている人が無ければ何も動かない・時計の仕掛けは持たない）。
 'use strict';
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const m4a = require('./m4a.js');
 
 // ---- 決めの数（札に書く物） ----
@@ -62,9 +62,9 @@ function silentM4a(frames) {
 
 // ---- 頁（合言葉も判定の中身も入れない。三択と小窓の釦と video だけ） ----
 const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>マスコット</title>'
-  + '<style>body{font:16px sans-serif;margin:12px;background:#0d1b16;color:#eee}video{width:120px;height:136px;background:#000;display:block;margin:0 0 8px}'
+  + '<style>html,body{min-height:100%}body{font:16px sans-serif;margin:12px;min-height:calc(100vh - 24px);cursor:pointer;background:#0d1b16;color:#eee}video{width:120px;height:136px;background:#000;display:block;margin:0 0 8px}'
   + 'button{font-size:16px;min-height:44px;min-width:44px;margin:0 8px 8px 0;padding:0 12px;border-radius:8px;border:2px solid #556;background:#223;color:#eee}button[aria-pressed=true]{border-color:#6c6;background:#264}small{display:block;opacity:.7}</style>'
-  + '<body><p id="how" style="margin:0 0 8px;font-size:14px;line-height:1.5">「小窓にする」で小窓が出ない時は、動画の操作の小窓の印を押す。<br>それでも出ない時は、動画を全画面にしてから小窓の印を押す。</p>'
+  + '<body><p id="how" style="margin:0 0 8px;font-size:14px;line-height:1.5">頁のどこを触っても小窓になります。<br>小窓が出ない時は、動画の操作の小窓の印を押す。<br>それでも出ない時は、動画を全画面にしてから小窓の印を押す。</p>'
   + '<video id="v" playsinline controls muted autoplay></video><button id="pip">小窓にする</button>'
   + '<p id="m" style="margin:0 0 4px;font-size:18px">今の知らせ方：<b id="cur"><!--MODE--></b></p><small id="s"></small>'
   + '<p style="margin:8px 0;font-size:14px;line-height:1.5">変えるのは本体の ⚙️ 設定（麻雀の助言）から</p>'
@@ -73,14 +73,17 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + 'function play(){if(cur==="voice"||cur==="none"){v.removeAttribute("src");v.load();document.getElementById("s").textContent=cur==="none"?"文だけの設定（目録は流れません）":"声だけの設定（目録は流れません）";return}document.getElementById("s").textContent="";v.src="/mascot/live.m3u8?t="+Date.now();v.play().catch(function(){})}'
   + 'function inPip(){return !!document.pictureInPictureElement||v.webkitPresentationMode==="picture-in-picture"}'
   + 'function rep(w){fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:String(w).slice(0,120)}).catch(function(){})}'
-  + 'document.getElementById("pip").onclick=function(){var said=false;function bad(w){if(said)return;said=true;rep(w)}'
+  + 'var lastAsk=0;function goPip(){if(inPip()||Date.now()-lastAsk<1500)return;lastAsk=Date.now();var said=false;function bad(w){if(said)return;said=true;rep(w)}'
   + 'try{if(v.requestPictureInPicture)v.requestPictureInPicture().catch(function(e){bad("例外 "+(e&&e.name||e))});else if(v.webkitSetPresentationMode)v.webkitSetPresentationMode("picture-in-picture");else bad("小窓の口が無い")}catch(e){bad("例外 "+(e&&e.name||e))}'
-  + 'setTimeout(function(){if(!inPip())bad("何も起きない")},2500)};'
+  + 'setTimeout(function(){if(!inPip())bad("何も起きない")},2500)}'
+  + 'document.addEventListener("touchend",goPip);document.addEventListener("click",goPip);'
   + 'function sync(){fetch("/mascot/mode").then(function(r){return r.text()}).then(function(t){if(t!==cur){cur=t;draw();play()}}).catch(function(){})}sync();setInterval(sync,10000);</script></body></html>';
 
 // ---- 道（/mascot 以下）。扱ったら true ----
 function makeRoute(o) {
   const live = o.live, dir = o.dir, modeFile = o.modeFile, log = o.log || (() => { });
+  const PH = s => crypto.createHash('sha256').update(String(s)).digest();
+  const picKeyOk = k => !!o.picKey && crypto.timingSafeEqual(PH(k || ''), PH(o.picKey));   // 枠 655：picKey が渡されていなければ /mascot/pic は全部 403
   let mode = DEFAULT_MODE;
   try { const m = fs.readFileSync(modeFile, 'utf8').trim(); if (MODES.indexOf(m) >= 0) mode = m; } catch (e) { }
   const send = (res, code, type, b, extra) => { if (res.writableEnded) return; res.writeHead(code, Object.assign({ 'Content-Type': type, 'Content-Length': Buffer.byteLength(b), 'Cache-Control': 'no-store', 'X-Gate': '1' }, extra || {})); res.end(b); };
@@ -98,6 +101,21 @@ function makeRoute(o) {
         q.on('end', () => { const t = Buffer.concat(ps).toString('utf8').trim(); if (n > 64 || MODES.indexOf(t) < 0) return send(res, 400, 'text/plain; charset=utf-8', mode); setMode(t); send(res, 200, 'text/plain; charset=utf-8', mode); });
         return true;
       }
+    }
+    if (sub === 'pic' && (q.method === 'POST' || q.method === 'OPTIONS')) {   // 枠 655：本体の判定の後に絵だけ替える口（picKey・CORS の頭書きはこの口だけ）
+      const CORS = { 'Access-Control-Allow-Origin': '*' };
+      if (q.method === 'OPTIONS') { q.resume(); if (!res.writableEnded) { res.writeHead(204, Object.assign({ 'Cache-Control': 'no-store', 'X-Gate': '1', 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type' }, CORS)); res.end(); } return true; }
+      const ps = []; let n = 0;
+      q.on('data', d => { n += d.length; if (n <= 200) ps.push(d); });
+      q.on('end', () => {
+        const t = Buffer.concat(ps).toString('utf8').trim(), i = t.indexOf('|'), v = i < 0 ? t : t.slice(0, i).trim(), k = i < 0 ? '' : t.slice(i + 1).trim();
+        if (n > 200 || !picKeyOk(k)) return send(res, 403, 'text/plain; charset=utf-8', 'no', CORS);
+        if (v !== 'attack' && v !== 'defend') return send(res, 400, 'text/plain; charset=utf-8', 'bad', CORS);
+        live.setState(verdictToState(v));   // 知らせ方が voice／none で目録が止まっていても状態だけは替える
+        log('絵を替えた（本体から）：' + (v === 'attack' ? '攻め' : '守り'));
+        send(res, 200, 'text/plain; charset=utf-8', 'ok', CORS);
+      });
+      return true;
     }
     if (sub === 'log' && q.method === 'POST') {   // 枠 630：頁の「小窓にする」が効かなかった時の一言を受け口の記録へ（X-Mascot の頭が要る・200 字まで）
       if (q.headers['x-mascot'] !== '1') { q.resume(); send(res, 403, 'text/plain; charset=utf-8', 'no'); return true; }

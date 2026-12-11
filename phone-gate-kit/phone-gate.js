@@ -41,6 +41,17 @@ if (!ntfyLib.topicOk(TOPIC)) { TOPIC = ntfyLib.makeTopic(); fs.writeFileSync(TOP
 const GIST_ON = () => !!(CFG.gistId || fs.existsSync(GISTF));   // 前から gist の人（設定か data/gist.json がある）だけ gist にも書く。新しい人は ntfy だけ
 const PUB = new ntfyLib.Publisher({ topic: TOPIC, base: NTFY_BASE, log: m => log(m), verify: async () => (await fetch(ntfyLib.pickUrl(TOPIC, NTFY_BASE), { signal: AbortSignal.timeout(10000) })).text() });
 const SETTING = ntfyLib.makeSetting(TOPIC, KEY);   // 設定の字（題と合言葉を一つにした物）
+// 枠 655：絵だけ替える鍵（picKey）。合言葉から起動のたびに作る（ファイルには書かない）。/advice・知らせ方の切り替えには通らない
+const PIC_KEY = crypto.createHmac('sha256', KEY).update('mascot-pic').digest('hex').slice(0, 32);
+const APPF = path.join(DATA, 'app-setting.txt');
+function appSetting() {   // 本体へ一度だけ貼る字：「麻雀助言の受け口:」＋ base64url(JSON {g?, n?, k})。合言葉そのものは入れない
+  const o = {}; try { const g = JSON.parse(fs.readFileSync(GISTF, 'utf8')); if (g && typeof g.raw === 'string' && g.raw) o.g = g.raw; } catch (e) { }
+  if (TOPIC) o.n = TOPIC;
+  o.k = PIC_KEY;
+  return '麻雀助言の受け口:' + Buffer.from(JSON.stringify(o), 'utf8').toString('base64url');
+}
+function writeAppSetting() { try { fs.writeFileSync(APPF, appSetting()); } catch (e) { log('本体へ貼る字を data/ に書けない：' + e.message); } }
+writeAppSetting();
 const H = s => crypto.createHash('sha256').update(String(s)).digest();
 const keyOk = k => crypto.timingSafeEqual(H(k || ''), H(KEY));
 // ---- 届いた画面を手元に取っておく（既定は取っておかない） ----
@@ -284,7 +295,7 @@ async function advise(buf, type, wantVoice, choice, silent, noState) {
 }
 // ---- 受け口（抜け道に出るのはここだけ） ----
 const mascotLive = new mascot.Live();
-const mascotRoute = mascot.makeRoute({ live: mascotLive, dir: MASCOT_DIR, modeFile: MODEF, log: m => log(m) });
+const mascotRoute = mascot.makeRoute({ live: mascotLive, dir: MASCOT_DIR, modeFile: MODEF, picKey: PIC_KEY, log: m => log(m) });
 const SILENT_M4A = mascot.silentM4a();
 // 枠 638：知らせ方の三択を本体の設定から受ける（ntfy の題 <TOPIC>-mode。20秒おき・落ちても受け口は止めない）
 const modeWatch = new ntfyLib.ModeWatcher({ topic: TOPIC, key: KEY, base: NTFY_BASE, getMode: () => mascotRoute.mode(), setMode: m => mascotRoute.setMode(m, '（本体の設定から）'), tFile: path.join(DATA, 'mascot-mode-t.txt'), log: m => log(m), pollMs: Number(env.PHONE_GATE_MODE_POLL_MS) || 20000 });
@@ -344,11 +355,11 @@ async function putAddress(text) {
   let g = null; try { g = JSON.parse(fs.readFileSync(GISTF, 'utf8')); } catch (e) { }
   const gname = (g && typeof g.raw === 'string' && /\/raw\/([^/?#]+)$/.exec(g.raw) || [])[1] || GIST_FILE;   // 枠 629：前からの gist は控えの raw の名（addr.txt 等）へ書く（ショートカットが読む名を替えない）
   const files = { [gname]: { content: text } };
-  if (!g && CFG.gistId) { const r = await ghApi('GET', 'gists/' + CFG.gistId); g = { id: r.id, raw: 'https://gist.githubusercontent.com/' + r.owner.login + '/' + r.id + '/raw/' + GIST_FILE }; fs.writeFileSync(GISTF, JSON.stringify(g)); }
+  if (!g && CFG.gistId) { const r = await ghApi('GET', 'gists/' + CFG.gistId); g = { id: r.id, raw: 'https://gist.githubusercontent.com/' + r.owner.login + '/' + r.id + '/raw/' + GIST_FILE }; fs.writeFileSync(GISTF, JSON.stringify(g)); writeAppSetting(); }
   if (!g) {
     const r = await ghApi('POST', 'gists', { public: false, description: 'mahjong phone gate address', files });
     g = { id: r.id, raw: 'https://gist.githubusercontent.com/' + r.owner.login + '/' + r.id + '/raw/' + GIST_FILE };
-    fs.writeFileSync(GISTF, JSON.stringify(g));
+    fs.writeFileSync(GISTF, JSON.stringify(g)); writeAppSetting();   // 枠 655：gist ができたら本体へ貼る字にも g を足す
     log('番地を置く秘密の gist を新しく作った（拾う先は控えの頁か data/gist.json の raw）');
   } else await ghApi('PATCH', 'gists/' + g.id, { files });
   return g;
@@ -409,6 +420,7 @@ function openSetup() {
     res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ショートカットの控え</title><body style="font-family:sans-serif;padding:12px">'
       + '<h3>設定の字（これ一つだけ）</h3><p id="setting" style="word-break:break-all;font:16px monospace">' + esc(SETTING) + '</p>' + copy(SETTING)
       + '<p>ショートカットの一つ目に「テキスト」を置いてこの字を貼る。<br>・題＝「:」で分けた前の方（「テキストを分割」の1つ目）<br>・合言葉＝先頭の「題:」を取り除いた残り（X-Key に入れる）<br>・番地を拾う先＝ https://ntfy.sh/（題）/raw?poll=1&amp;since=latest</p>'
+      + (() => { const a = appSetting(); return '<h3>本体へ一度だけ貼る字</h3><p id="app-setting" style="word-break:break-all;font:16px monospace">' + esc(a) + '</p>' + copy(a) + '<p>本体の「マスコット」を押すと開く欄にこの字を貼る（判定のたびに絵が替わる）。</p>'; })()
       + (GIST_ON() ? '<h3>前からの gist の道（今まで通りも動く）</h3><p style="word-break:break-all;font:14px monospace">' + esc((() => { try { return JSON.parse(fs.readFileSync(GISTF, 'utf8')).raw || ''; } catch (e) { return '（まだ無い）'; } })()) + '</p>' : '')
       + '<p>この字は人に見せないでください。</p>');
   });
