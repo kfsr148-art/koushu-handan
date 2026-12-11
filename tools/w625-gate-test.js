@@ -107,7 +107,7 @@ async function units() {
     const lg = (app.match(/function gateOpenUrl\(u, sa\)\{[^\n]*\}/) || [''])[0];
     let g656 = null; try { g656 = lg ? new Function(lg + '\nreturn gateOpenUrl;')() : null; } catch (e) { g656 = null; }
     const u656 = 'https://abc-def.trycloudflare.com/mascot', s1 = g656 ? g656(u656, true) : '', s0 = g656 ? g656(u656, false) : '';
-    rec('670 単体：standalone はショートカット「マスコットを浮かせる」に番地/mascot を渡す・standalone でない時は https のまま', !!g656 && s1 === 'shortcuts://run-shortcut?name=' + encodeURIComponent('マスコットを浮かせる') + '&input=text&text=' + encodeURIComponent(u656) && s0 === u656 && !/x-safari/.test(s1), (lg ? '' : '字面が無い・') + s1 + '／' + s0);
+    rec('671 単体：standalone は x-safari-https: で番地/mascot?from=app（656 の形に戻す）・standalone でない時は https のまま', !!g656 && s1 === u656.replace(/^https:/, 'x-safari-https:') + '?from=app' && s0 === u656, (lg ? '' : '字面が無い・') + s1 + '／' + s0);
     rec('656 単体：本体に matchMedia(\'(display-mode: standalone)\') と navigator.standalone の両方がある', /matchMedia\(\s*['"]\(display-mode: standalone\)['"]\s*\)/.test(app) && /navigator\.standalone/.test(app), '');
   } catch (e) { rec('642 単体：本体の二つの入切の印', false, String(e && e.message || e).slice(0, 150)); }
   const rp = []; const fnt = http.createServer((q, r) => { const ps = []; q.on('data', d => ps.push(d)); q.on('end', () => { rp.push(q.url + ' ' + Buffer.concat(ps).toString('utf8')); r.writeHead(200); r.end('ok'); }); });

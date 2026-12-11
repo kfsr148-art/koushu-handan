@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1611">
+<html lang="ja" data-ver="1612">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1482,7 +1482,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1611</div>
+  <div id="verTag">v1612</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -13960,8 +13960,8 @@ window.ssCanvasTap = function(e){
   /* 枠 656：ホーム画面の本体（standalone）からよその頁を開くと本体の中の小さなブラウザで開くので、頭の https: を x-safari-https: に替えて Safari で開く。
      Safari・パソコン・Android（standalone でない）はそのまま。 */
   /* 枠 666：standalone も x-safari をやめ、番地/mascot へ location で普通に移る（本体の中の小さなブラウザで開く）。Safari・パソコンは今のまま。 */
-  /* 枠 670：standalone は本体の中で開くのをやめ、ショートカット「マスコットを浮かせる」へ 番地/mascot を渡して開く（ショートカットが Safari で開いて本体へ戻る）。Safari・パソコンは今のまま。 */
-  function gateOpenUrl(u, sa){ if(sa) return 'shortcuts://run-shortcut?name=' + encodeURIComponent('マスコットを浮かせる') + '&input=text&text=' + encodeURIComponent(String(u)); return String(u); }
+  /* 枠 671：670 のショートカットはやめ、standalone は 656 の形に戻す（x-safari-https: で Safari に開く）。頁が本体から来たと分かるよう ?from=app を付ける。Safari・パソコンは今のまま。 */
+  function gateOpenUrl(u, sa){ if(!sa) return String(u); u = String(u); return (u + (u.indexOf('?') >= 0 ? '&' : '?') + 'from=app').replace(/^https:/, 'x-safari-https:'); }
   function standalone(){ try { if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; } catch(e){} return !!(window.navigator && window.navigator.standalone); }
   /* 枠 662：貼る字の欄。why＝何がだめだったか一行（無ければ最初の一度）。読めない字は覚えない（前の字のまま）。 */
   function askPaste(why){
@@ -15748,7 +15748,6 @@ window.ssCanvasTap = function(e){
 <li><b>閉じる</b>　小窓の ✕ で閉じます。閉じた後、もう一度頁を触れば小窓に戻ります。</li>
 <li><b>受け口を起こし直した後</b>　番地が替わるので、「マスコット」を押し直して頁を開き直します。</li>
 </ol>
-<div><b>ホーム画面の本体から使う時（ショートカットを一度だけ作る）</b>　ホーム画面の本体の「マスコット」は、ショートカット「マスコットを浮かせる」を呼びます。ショートカットのアプリで新しいショートカットを作り、名前を「マスコットを浮かせる」にして、次の三つを順に足します。<br>①　ショートカットの入力の URL を Safari で開く<br>②　6秒待つ<br>③　アプリを開く：配牌攻守判定（ホーム画面のアプリ）</div>
 <div><b>間違えた字を貼った時</b>　「マスコット」を押して頁が開けない時は、何がだめだったかの一行と、貼り直しの欄が出ます。「マスコット」の長押しでも、下の「貼り直す」でも同じ欄が出ます。字を取り直して（知らせ「配牌攻守判定のマスコットに貼る字」、または受け口の控えの頁の「本体へ一度だけ貼る字」の「写す」）貼り直すと、正しい受け口の小窓の頁が開き、次の判定から小窓の絵が攻め／守りに替わります。</div>
 <div style="margin-top:8px;"><button type="button" class="mu-repaste" style="padding:6px 12px; min-height:44px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; white-space:nowrap;">貼り直す</button></div>
 </template>

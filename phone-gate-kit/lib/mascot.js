@@ -63,8 +63,8 @@ function silentM4a(frames) {
 // ---- 頁（合言葉も判定の中身も入れない。三択と小窓の釦と video だけ） ----
 const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>マスコット</title>'
   + '<style>html,body{min-height:100%}body{font:16px sans-serif;margin:12px;min-height:calc(100vh - 24px);cursor:pointer;background:#0d1b16;color:#eee}video{width:120px;height:136px;background:#000;display:block;margin:0 0 8px}'
-  + 'button{font-size:16px;min-height:44px;min-width:44px;margin:0 8px 8px 0;padding:0 12px;border-radius:8px;border:2px solid #556;background:#223;color:#eee}button[aria-pressed=true]{border-color:#6c6;background:#264}small{display:block;opacity:.7}</style>'
-  + '<body><p id="how" style="margin:0 0 8px;font-size:14px;line-height:1.5">頁のどこを触っても小窓になります。<br>小窓が出ない時は、動画の操作の小窓の印を押す。<br>それでも出ない時は、動画を全画面にしてから小窓の印を押す。</p>'
+  + 'button{font-size:16px;min-height:44px;min-width:44px;margin:0 8px 8px 0;padding:0 12px;border-radius:8px;border:2px solid #556;background:#223;color:#eee}button[aria-pressed=true]{border-color:#6c6;background:#264}small{display:block;opacity:.7}#back{display:none;position:fixed;left:0;top:0;right:0;z-index:9;padding:8px 12px 16px;background:rgba(13,27,22,.94);pointer-events:none}#back b{display:block;font-size:96px;line-height:1;color:#ffd54a}#back span{display:block;font-size:30px;font-weight:700;line-height:1.3;color:#fff}</style>'
+  + '<body><div id="back" aria-live="polite"><b>&#8598;</b><span>ここを押すと配牌攻守判定に戻る</span></div><p id="how" style="margin:0 0 8px;font-size:14px;line-height:1.5">頁のどこを触っても小窓になります。<br>小窓が出ない時は、動画の操作の小窓の印を押す。<br>それでも出ない時は、動画を全画面にしてから小窓の印を押す。</p>'
   + '<video id="v" playsinline controls muted autoplay preload="auto"></video><button id="pip">押して画面の上に浮かせる</button>'
   + '<p id="m" style="margin:0 0 4px;font-size:18px">今の知らせ方：<b id="cur"><!--MODE--></b></p><small id="s"></small>'
   + '<p style="margin:8px 0;font-size:14px;line-height:1.5">変えるのは本体の ⚙️ 設定（麻雀の助言）から</p>'
@@ -83,7 +83,7 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + 'try{if(v.requestPictureInPicture)v.requestPictureInPicture().catch(function(e){bad("例外 "+(e&&e.name||e))});else if(v.webkitSetPresentationMode)v.webkitSetPresentationMode("picture-in-picture");else bad("小窓の口が無い")}catch(e){bad("例外 "+(e&&e.name||e))}'
   + 'setTimeout(function(){if(!inPip())bad("何も起きない")},2500)}'
   + 'function dm(){try{if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)return "standalone"}catch(e){}return navigator.standalone?"standalone":"browser"}'
-  + 'var pipSaid=0;function okPip(){if(Date.now()-pipSaid<3000)return;pipSaid=Date.now();fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:"絵:小窓が出た・display-mode="+dm()}).catch(function(){})}'
+  + 'var fromApp=/[?&]from=app(&|$)/.test(location.search);function showBack(){if(fromApp)document.getElementById("back").style.display="block"}var pipSaid=0;function okPip(){showBack();if(Date.now()-pipSaid<3000)return;pipSaid=Date.now();fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:"絵:小窓が出た・display-mode="+dm()}).catch(function(){})}'
   + 'v.addEventListener("enterpictureinpicture",okPip);v.addEventListener("webkitpresentationmodechanged",function(){if(v.webkitPresentationMode==="picture-in-picture")okPip()});'
   + 'document.addEventListener("touchend",goPip);document.addEventListener("click",goPip);'
   + 'function sync(){fetch("/mascot/mode").then(function(r){return r.text()}).then(function(t){if(t!==cur){cur=t;draw();play()}}).catch(function(){})}sync();setInterval(sync,10000);</script></body></html>';
