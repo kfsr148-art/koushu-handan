@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1612">
+<html lang="ja" data-ver="1613">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1482,7 +1482,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1612</div>
+  <div id="verTag">v1613</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -12349,7 +12349,9 @@ function advDecodeWav(ab) {
     // v1575（枠 577）：猫の気まぐれと、人柄でない審判の一人だけの時は人柄の助言を出さない（声は判定の汎用の声だけ）
     const _jHide = (a.judgeMode === 'cat') || (a.judgeMode === 'solo' && !TONE_WORDS[a.judgeWho]);
     const _adv = _jHide ? null : adviceFor(a, hand, attack);   // 全判定の助言（v1484）。三場面が当たる手は今まで通り
-    if(_adv && _adv.audio){ playAdvice(_adv, attack); } else { playVerdictOrScene(attack, (attack && !_jHide) ? sceneVoiceName(a, hand) : ''); }   // 判定を声で告げる（攻めの三場面は長い声。v1480）（盤面から目を上げずに結果を受け取れる）
+    /* 枠 675：盤面の下の「声：ON／OFF」（localStorage modeLast）が OFF（mascot・none）の時は判定の声を鳴らさない。絵の口（gatePicSend）は下でそのまま送る。ON（both・voice・未設定）は今まで通り。 */
+    const _voiceOff = (function(){ var m = null; try { m = localStorage.getItem('modeLast'); } catch(e){} return m === 'mascot' || m === 'none'; })();
+    if(!_voiceOff){ if(_adv && _adv.audio){ playAdvice(_adv, attack); } else { playVerdictOrScene(attack, (attack && !_jHide) ? sceneVoiceName(a, hand) : ''); } }   // 判定を声で告げる（攻めの三場面は長い声。v1480）（盤面から目を上げずに結果を受け取れる）
     lastAttack = attack;
     window._lastA = a;   // 人柄を切り替えたときに材料の一行を引き直すため
     try { if(typeof window.gatePicSend === 'function') window.gatePicSend(a.verdict); } catch(e){}   // 枠 655：受け口の小窓の絵を替える（設定の字が無ければ何もしない）
