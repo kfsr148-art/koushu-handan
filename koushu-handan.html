@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1602">
+<html lang="ja" data-ver="1603">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1482,7 +1482,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1602</div>
+  <div id="verTag">v1603</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -13919,6 +13919,10 @@ window.ssCanvasTap = function(e){
     return fromNtfy(o);
   }
   function fromNtfy(o){ return fetch('https://ntfy.sh/' + encodeURIComponent(o.n) + '/raw?poll=1&since=24h', { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){ var L = String(t).trim().split(/\n/).map(function(x){ return x.trim(); }).filter(addrOk); return L.length ? L[L.length - 1] : null; }, function(){ return null; }); }
+  /* 枠 656：ホーム画面の本体（standalone）からよその頁を開くと本体の中の小さなブラウザで開くので、頭の https: を x-safari-https: に替えて Safari で開く。
+     Safari・パソコン・Android（standalone でない）はそのまま。 */
+  function gateOpenUrl(u, sa){ return sa ? String(u).replace(/^https:/, 'x-safari-https:') : String(u); }
+  function standalone(){ try { if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; } catch(e){} return !!(window.navigator && window.navigator.standalone); }
   mb.onclick = function(){
     var o = setting();
     if(!o){
@@ -13928,11 +13932,12 @@ window.ssCanvasTap = function(e){
       o = setting();
       if(!o){ try { localStorage.removeItem('gateSetting'); } catch(e){} say('貼った字が読めませんでした。控えの頁の字をそのまま貼ってください。'); return; }
     }
-    var w = null; try { w = window.open('about:blank', '_blank'); } catch(e){ w = null; }   // 押したその手の中で開く（後から開くと止める端末がある）
+    var sa = standalone(), w = null;
+    if(!sa){ try { w = window.open('about:blank', '_blank'); } catch(e){ w = null; } }   // 押したその手の中で開く（後から開くと止める端末がある）。standalone は x-safari で開くので先に開かない
     say('小窓の頁を探しています…');
     addr(o).then(function(a){
       if(!a){ if(w) try { w.close(); } catch(e){} say('受け口の番地が見つかりませんでした。パソコンの受け口が動いているか確かめてください。'); return; }
-      say(''); var u = a + '/mascot';
+      say(''); var u = gateOpenUrl(a + '/mascot', sa);
       if(w) { try { w.location.href = u; } catch(e){ location.href = u; } } else location.href = u;
     });
   };
