@@ -1,0 +1,75 @@
+# 枠 687：本体の声を iOS の ambient の音として鳴らす（navigator.audioSession.type）の確かめ。手で起こす。見込み 3〜5分。
+#   偽の audioSession を置いた chromium で、起動後と判定の声の前に ambient を当てる事・無い時と throw の時も崩れない事を当てる（tools/w687-test.js）。
+#   結果は main に書かない。専用の枝 cloud-out の reports/ へ積む。
+
+name: w687 本体の声を ambient の音に
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w687
+  cancel-in-progress: false
+
+jobs:
+  w687:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/w687-test.js
+            koushu-handan.html
+            ver.txt
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Playwright を入れる
+        run: |
+          npm install playwright@1.48.2 --no-save
+          npx playwright install --with-deps chromium
+
+      - name: 偽の audioSession で当てる
+        run: |
+          mkdir -p reports
+          node tools/w687-test.js
+        timeout-minutes: 6
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .w687-chg.txt
+          if [ ! -s .w687-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w687-chg.tar -T .w687-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .w687-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w687 本体の声を ambient の音にの結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            sleep 5
+          done
+          echo '置けなかった'
+          exit 1

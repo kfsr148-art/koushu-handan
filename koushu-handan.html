@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1619">
+<html lang="ja" data-ver="1620">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1367,6 +1367,9 @@
   }
 </style>
 <script>
+/* 枠 687：本体の声を iOS の「ambient」（ほかの再生を止めない・マナーモードでは鳴らない）の音として鳴らす。在る時だけ当て、無い・断られる時は黙って無視。中断の後に戻る版があるので、声を鳴らす直前にも当て直す（window._koushuAmbient） */
+window._koushuAmbient = function(){ try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch(e){} };
+window._koushuAmbient();
 /* v1539（枠 三百四十八）：拾われなかったエラー（error・unhandledrejection・読み込み失敗）を、センコ用の別の話題へ sendBeacon で送る。見た目と動きは変えない。
    送るのは 版・画面の名・エラーの文と場所（ファイル名と行）だけ。打った牌・URL の問い・個人の物は送らない。同じエラーは1時間に1通まで。本人の通知の話題は鳴らさない（別の話題）。
    宛先は公開のページに載る（別の話題で、本人の通知とは無関係。荒らされても読む側が数で見分ける）。 */
@@ -1489,7 +1492,7 @@
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1619</div>
+  <div id="verTag">v1620</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -2105,6 +2108,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* 撮って自動で判定した時（v1469）：本体は受付ページ（reader.html）の上の枠で開いており、この枠では画面に一度も触れていない。
      受付ページは「写真を選ぶ」を押した時に音を鳴らせる状態を取ってあるので、自動の間（window._ssAutoVoice）の声は受付ページに鳴らしてもらう。 */
   function playVoice(name, osText, osRate){
+    try { window._koushuAmbient && window._koushuAmbient(); } catch(e){}   // 枠 687
     if (window._ssAutoVoice) {
       try {
         const P = window.parent;
@@ -4632,6 +4636,7 @@ function advDecodeWav(ab) {
   /* 声の再生が断られた時は、記録に残す（エラー送りの道・枠 四百十七）。止め直し（AbortError）は数えない */
   function _voiceRefused(where, e){ const n = (e && e.name) || String(e || ''); if(n === 'AbortError') return; try { window.dispatchEvent(new CustomEvent('kh-voice-miss', { detail: 'play-refused ' + where + ' ' + n })); } catch(x){} }
   function playAdvice(adv, attack){
+    try { window._koushuAmbient && window._koushuAmbient(); } catch(e){}   // 枠 687
     _stopSceneAudio(); _stopAllAudio();
     try { if('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch(e){}
     _advStop();
@@ -4694,6 +4699,7 @@ function advDecodeWav(ab) {
   };
   window.addEventListener('pagehide', function(){ window.ssStopVoices(); });
   function playVerdictOrScene(attack, name){
+    try { window._koushuAmbient && window._koushuAmbient(); } catch(e){}   // 枠 687
     if(_frameHidden()){ window.ssStopVoices(); return; }   // 受付ページが出ている間は鳴らさない（v1483）
     const seq = ++_sceneSeq;
     _stopSceneAudio();
