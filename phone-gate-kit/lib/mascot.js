@@ -123,6 +123,19 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + 'var fromApp=/[?&]from=app(&|$)/.test(location.search);function showBack(){if(fromApp)document.getElementById("back").style.display="block"}var pipSaid=0;function okPip(){showBack();if(Date.now()-pipSaid<3000)return;pipSaid=Date.now();fetch("/mascot/log",{method:"POST",headers:{"X-Mascot":"1"},body:"絵:小窓が出た・display-mode="+dm()}).catch(function(){})}'
   + 'v.addEventListener("enterpictureinpicture",okPip);v.addEventListener("webkitpresentationmodechanged",function(){if(v.webkitPresentationMode==="picture-in-picture")okPip()});'
   + 'document.addEventListener("touchend",goPip);document.addEventListener("click",goPip);'
+  // 枠 691（丙）：浮いた小窓の動画が、本人が閉じていないのに止まった時（pause の合図・currentTime が 4 秒以上進まない）は頁が自分で動かし直す。
+  //   ショートカットが返った音を鳴らすと iOS が小窓の動画を止め、止まったまま戻らない（枠 689 の見立て）。動かすのは小窓が出ている間だけ（閉じた時は動かさない）。
+  //   断られた時（NotAllowedError 等）は 2・4・8…最大 60 秒空けて試し直す。1 分に 5 回を超えて止まる時は 30 秒空ける。記録は /mascot/log へ（10 秒に一行まで・まとめた数を添える）。音は無し（muted）のまま
+  + 'var rvErr=0,rvNext=0,rvTimes=[],rvLogAt=0,rvHeld=0,rvLastT=-1,rvLastTAt=0;'
+  + 'function rvLog(w,force){var n=Date.now();if(!force&&n-rvLogAt<10000){rvHeld++;return}rvLogAt=n;rep("絵:"+w+(rvHeld?"（ほかに "+rvHeld+" 回）":"")+"・"+state());rvHeld=0}'
+  + 'function rvFail(e){rvErr++;var w=Math.min(60000,2000*Math.pow(2,rvErr-1));rvNext=Date.now()+w;rvLog("動かし直しが断られた（"+((e&&e.name)||e)+"・"+rvErr+" 回目・次は "+Math.round(w/1000)+" 秒後）",true)}'
+  + 'function revive(why,reload){if(!inPip()||!v.getAttribute("src")||cur==="voice"||cur==="none")return;var n=Date.now();if(n<rvNext)return;'
+  + 'rvTimes=rvTimes.filter(function(t){return n-t<60000});if(rvTimes.length>=5){rvNext=n+30000;rvTimes=[];rvLog("続けて止まるので 30 秒空ける",true);return}'
+  + 'if(reload){v.src="/mascot/live.m3u8?t="+n}var p;try{v.muted=true;p=v.play()}catch(e){rvFail(e);return}'
+  + 'var ok=function(){rvErr=0;rvNext=0;rvTimes.push(Date.now());rvLog("止まりから動かし直した（"+why+"）")};if(p&&p.then)p.then(ok,rvFail);else ok()}'
+  + 'v.addEventListener("pause",function(){setTimeout(function(){if(v.paused)revive("pause の合図")},800)});'
+  + 'setInterval(function(){if(!inPip()||!v.getAttribute("src")){rvLastT=-1;return}var n=Date.now(),t=v.currentTime;if(v.paused){revive("止まったまま");return}'
+  + 'if(t!==rvLastT){rvLastT=t;rvLastTAt=n;return}if(n-rvLastTAt>=4000){var s=Math.round((n-rvLastTAt)/1000);rvLastTAt=n;revive("絵が "+s+" 秒進まない",true)}},2000);'
   + 'function sync(){fetch("/mascot/mode").then(function(r){return r.text()}).then(function(t){if(t!==cur){cur=t;draw();play()}}).catch(function(){})}sync();setInterval(sync,10000);</script></body></html>';
 
 // ---- 道（/mascot 以下）。扱ったら true ----
