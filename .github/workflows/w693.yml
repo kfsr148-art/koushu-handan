@@ -1,0 +1,75 @@
+# 枠 693：「マスコット」と「判定する」を押すたびに今の知らせ方の印を貼り付けへ写し直すかの確かめ。手で起こす。見込み 3〜5分。
+#   偽の貼り付け・偽の window.open・偽の番地で、本物の押しで当てる（tools/w693-test.js）。外へは出さない。
+#   結果は main に書かない。専用の枝 cloud-out の reports/ へ積む。
+
+name: w693 マスコットと判定で知らせ方の印を写し直す
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w693
+  cancel-in-progress: false
+
+jobs:
+  w693:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/w693-test.js
+            koushu-handan.html
+            ver.txt
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Playwright を入れる
+        run: |
+          npm install playwright@1.48.2 --no-save
+          npx playwright install --with-deps chromium
+
+      - name: 偽の貼り付けで当てる
+        run: |
+          mkdir -p reports
+          node tools/w693-test.js
+        timeout-minutes: 6
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .w693-chg.txt
+          if [ ! -s .w693-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w693-chg.tar -T .w693-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .w693-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w693 マスコットと判定で知らせ方の印を写し直すの結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            sleep 5
+          done
+          echo '置けなかった'
+          exit 1
