@@ -71,6 +71,8 @@ const READ = () => {
     cutTileText: cut ? (cut.textContent.trim() || '(絵の牌)') : '',   // 索子・筒子は絵（SVG）で字が無いので、有無だけ見る
     cutAlt: cut ? (cut.getAttribute('aria-label') || cut.getAttribute('title') || '') : '',
     hasBtn: !!btn, btnActive: !!(btn && btn.classList.contains('active')), btnText: btn ? btn.textContent.trim() : '',
+    otherActive: Array.from(document.querySelectorAll('.tone-row .tone-btn[data-tone]')).filter(b => b.dataset.tone !== 'simple' && b.classList.contains('active')).map(b => b.dataset.tone).join(','),
+    angleText: (function(){ const e = document.querySelector('.tone-angle:not(.scene-line)'); return e && getComputedStyle(e).display !== 'none' ? e.innerText.trim() : ''; })(),
     rightOfSensei: !!(btn && sensei && sensei.nextElementSibling === btn),
     btnStyle: st(btn), senseiStyle: st(sensei),
     senseiVis: sensei ? (function(){ const b = sensei.getBoundingClientRect(), c = getComputedStyle(sensei), row = sensei.parentElement, rc = row ? getComputedStyle(row) : null; return 'x' + Math.round(b.left) + ' y' + Math.round(b.top) + ' ' + Math.round(b.width) + 'x' + Math.round(b.height) + ' disp ' + c.display + ' vis ' + c.visibility + ' row ' + (rc ? rc.display + '/' + rc.visibility : '-') + ' innerH ' + innerHeight; })() : '無し',
@@ -144,6 +146,7 @@ async function main() {
     ok(S.errs.length === 0, tag + '：(G) 頁の誤りが無い（点け）' + (S.errs.length ? '（' + S.errs.slice(0, 2).join(' ／ ') + '）' : ''));
     ok(SR.kind === NR.kind && SR.handHTML === NR.handHTML && SR.retreatText === NR.retreatText, tag + '：(E) 点けても攻守・配牌・撤退予約線は同じ');
     ok(SR.btnActive, tag + '：(B) 点けた時は釦が点いている');
+    ok(SR.otherActive === '' && SR.angleText === '', tag + '：(B) 点けた時は他の人格の釦は消え、人格の見立て行も出ない（点いた人格「' + SR.otherActive + '」・見立て行「' + SR.angleText.slice(0, 30) + '」）');
     const ex = expectSimple(SR);
     let cutOk = true, body = SR.sceneText;
     if (SR.cutTileText) { const m = /^(.*?)(.+)から切る。$/.exec(body.slice(ex.text.length)); cutOk = body.indexOf(ex.text) === 0 && !!m && body.endsWith('から切る。'); }
