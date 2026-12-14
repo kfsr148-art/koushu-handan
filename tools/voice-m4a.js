@@ -45,11 +45,15 @@ function levelFilter(dur, m, ceil, gain) {   // → { af: 濾しの字（整え�
   if (!m || !isFinite(m.i) || m.i < -60) { return { af: null, why: '測れない' }; }
   if (Math.abs(m.i - LN_I) <= KEEP_LU && isFinite(m.tp) && m.tp <= TP_MAX) { return { af: null, why: 'もう揃っている' }; }
   if (dur >= LONG_SEC && [m.tp, m.lra, m.thresh, m.offset].every(isFinite)) {
-    const c = isFinite(ceil) ? ceil : LN_TP, g = isFinite(gain) ? gain : 0; if (c < LN_TP || g) { return { af: 'volume=' + (Math.round((LN_I - m.i + g) * 100) / 100) + 'dB,alimiter=limit=' + (Math.round(Math.pow(10, c / 20) * 1000) / 1000) + ':attack=1:release=50:level=false', why: 'volume' }; }
+    const c = isFinite(ceil) ? ceil : LN_TP, g = isFinite(gain) ? gain : 0; if (c < LN_TP || g) { return { af: 'volume=' + (Math.round((LN_I - m.i + g) * 100) / 100) + 'dB,' + tpLimit(Math.pow(10, c / 20)), why: 'volume' }; }
     return { af: 'loudnorm=I=' + LN_I + ':TP=' + LN_TP + ':LRA=' + LN_LRA + ':measured_I=' + m.i + ':measured_TP=' + m.tp + ':measured_LRA=' + m.lra + ':measured_thresh=' + m.thresh + ':offset=' + m.offset + ':linear=true', why: 'loudnorm' };
   }
-  return { af: 'volume=' + (Math.round((LN_I - m.i) * 100) / 100) + 'dB,alimiter=limit=' + LIM + ':attack=1:release=50:level=false', why: 'volume' };
+  const c2 = isFinite(ceil) ? ceil : LN_TP, g2 = isFinite(gain) ? gain : 0;
+  return { af: 'volume=' + (Math.round((LN_I - m.i + g2) * 100) / 100) + 'dB,' + tpLimit(c2 < LN_TP ? Math.pow(10, c2 / 20) : LIM), why: 'volume' };
 }
+/* 枠 707 の四：三度目の雲（ebur で測って五度まで焼き直す）でも、山の越えが 350 本（最大 +4.6）残った。alimiter は標本の山しか抑えないので、
+   強く押し上げた短い声で AAC が数 dB 越える。リミッタの前後で 4 倍に上げ下げして、真の山（true peak）で抑える。 */
+function tpLimit(lin) { return 'aresample=' + (RATE * 4) + ',alimiter=limit=' + (Math.round(lin * 1000) / 1000) + ':attack=1:release=50:level=false,aresample=' + RATE; }
 function encodeArgs(af, outPath) { return ['-y', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0'].concat(af ? ['-af', af] : []).concat(['-c:a', 'aac', '-profile:a', 'aac_low', '-b:a', BITRATE, '-ar', String(RATE), '-ac', '1', '-movflags', '+faststart', outPath]); }
 /* 枠 707 の二：雲の一回目で、AAC に焼いた後の山が -1 dBTP を越えた声が 4,472 本中 4,211 本あった（-1.5 の余り 0.5 dB では足りない）。
    焼いた物を解いて山を測り、-1 を越えていたら、越えた分＋0.3 dB だけ狙いの山を下げ（volume＋alimiter で大きさは -16 のまま）焼き直す。三度まで。 */
@@ -58,14 +62,14 @@ function encodeArgs(af, outPath) { return ['-y', '-loglevel', 'error', '-f', 'wa
 function parseEbur(err) { const t = String(err || ''), a = t.lastIndexOf('Summary:'), u = a >= 0 ? t.slice(a) : t; const i = /I:[ ]+(-?[0-9.]+|-inf)[ ]+LUFS/.exec(u), p = /Peak:[ ]+(-?[0-9.]+|-inf)[ ]+dBFS/.exec(u); return { i: i ? Number(i[1]) : NaN, tp: p ? Number(p[1]) : NaN }; }
 async function encodeLevelled(pcm, outPath, dur, m, ff) {
   let c = LN_TP, g = 0, L = levelFilter(dur, m, c, g);
-  for (let k = 0; k < 5; k++) {
+  for (let k = 0; k < 6; k++) {
     await (ff || ffAsync)(encodeArgs(L.af, outPath), wavFromPcm(pcm));
     if (!L.af) { break; }
     let r = { i: NaN, tp: NaN }; try { r = parseEbur((await (ff || ffAsync)(['-hide_banner', '-nostats', '-i', outPath, '-af', 'ebur128=peak=true', '-f', 'null', '-'])).stderr); } catch (e) { break; }
     const hiP = isFinite(r.tp) && r.tp > TP_MAX - 0.2, loI = isFinite(r.i) && r.i > -60 && r.i < LN_I - 0.5;
     if (!hiP && !loI) { break; }
     if (hiP) { c = Math.min(c, LN_TP) - (r.tp - (TP_MAX - 0.2)) - 0.3; }
-    if (loI) { g += (LN_I - r.i); }
+    if (loI && !hiP) { g += (LN_I - r.i); }   // 枠 707 の四：山が越えている回は大きさを足さない（足すと山がまた越える）
     L = levelFilter(dur, m, c, g);
   }
   return L;

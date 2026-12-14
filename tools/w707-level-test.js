@@ -39,13 +39,13 @@ const meas = calls => calls.find(c => c.af && /print_format=json/.test(c.af));
     ok(e.wavSamples === 5 * RATE, '5 秒：焼くのは元の長さ'); }
   // 2 ちょうど 3 秒 → loudnorm／2.99 秒 → volume
   { const { ff, calls } = fake(-27, -9); await V.toM4a(pcmOf(3), path.join(TMP, 'b.m4a'), ff); ok(/^loudnorm=/.test(enc(calls).af), '3.00 秒：loudnorm の道'); }
-  { const { ff, calls } = fake(-27, -9); await V.toM4a(pcmOf(2.99), path.join(TMP, 'c.m4a'), ff); ok(/^volume=11dB,alimiter=limit=0.841:/.test(enc(calls).af), '2.99 秒：volume＋alimiter の道 ' + enc(calls).af); }
+  { const { ff, calls } = fake(-27, -9); await V.toM4a(pcmOf(2.99), path.join(TMP, 'c.m4a'), ff); ok(/^volume=11dB,aresample=96000,alimiter=limit=0.841:.*aresample=24000$/.test(enc(calls).af), '2.99 秒：volume＋alimiter の道 ' + enc(calls).af); }
   // 3 短い声（1 秒・0.2 秒）→ 繰り返して 6 秒以上で測り、volume＋alimiter。焼くのは元の長さ
   for (const sec of [1, 0.2]) {
     const { ff, calls } = fake(-27.6, -8.6); await V.toM4a(pcmOf(sec), path.join(TMP, 'd.m4a'), ff);
     const m = meas(calls), e = enc(calls);
     ok(m.wavSamples >= V.LOOP_SEC * RATE && m.wavSamples % Math.round(sec * RATE) === 0, sec + ' 秒：測りは繰り返して 6 秒以上（' + m.wavSamples + '）');
-    ok(e.af === 'volume=11.6dB,alimiter=limit=0.841:attack=1:release=50:level=false', sec + ' 秒：volume＋alimiter ' + e.af);
+    ok(e.af === 'volume=11.6dB,aresample=96000,alimiter=limit=0.841:attack=1:release=50:level=false,aresample=24000', sec + ' 秒：volume＋alimiter ' + e.af);
     ok(e.wavSamples === Math.round(sec * RATE), sec + ' 秒：焼くのは元の長さ');
   }
   // 4 もう揃っている（-16.4・山 -2）→ 濾しを掛けない
