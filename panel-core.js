@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '308';
+  var VER = '309';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -156,6 +156,16 @@
      ＊「何をしているか・なぜか」は o.nya（窓が控えの「ねこ:」の行に平たい言葉で書き、panelView.nya で届く）。無ければ場面ごとの決まった一文。作業中・雲の検査・待ちの場面だけで使う。
      ＊終わる刻はある欄からだけ出す：o.endSec（今の仕事の見込みの終わり・秒）か o.etaMin（あと分）か雲の一行の「見込み HH:MM」（kumo）。どれも無ければ刻は書かない。
      ＊返すのは {t, c}。元の字は headText で取れる（検査・様子を写す・brief.txt はそちらを読む）。 */
+  /* 枠 732（v309）：ヨシの印 yMMDD-HHmm（立てた刻）→ epoch 秒。年は無いので今の年で組み、今より先になれば前の年。読めなければ 0 */
+  function markSec(m, now) {
+    var x = /^y([0-9]{2})([0-9]{2})-([0-9]{2})([0-9]{2})/.exec(String(m || '')), nw = Number(now) || 0;
+    if (!x || !(nw > 0)) { return 0; }
+    var d0 = new Date(nw * 1000), mo = Number(x[1]), dd = Number(x[2]), hh = Number(x[3]), mi = Number(x[4]);
+    if (mo < 1 || mo > 12 || dd < 1 || dd > 31 || hh > 23 || mi > 59) { return 0; }
+    var t = new Date(d0.getFullYear(), mo - 1, dd, hh, mi, 0).getTime() / 1000;
+    if (t > nw + 60) { t = new Date(d0.getFullYear() - 1, mo - 1, dd, hh, mi, 0).getTime() / 1000; }
+    return t;
+  }
   function headAct(o) {
     o = o || {};
     var lab = headText(o), n = function (v) { return Number(v) || 0; }, now = n(o.now);
@@ -166,10 +176,12 @@
     var say = function (dflt) { return nya || dflt; };
     var wait = function (dflt, end) { return say(dflt) + '。' + (end > 0 ? hm(end) + 'ごろ終わる見込みです。' : '') + '今は何もしなくて大丈夫です'; };
     var stepsLeft = n(o.stepTotal) > n(o.stepDone);
+    var hopLine = noFrame(o.hopLine).replace(/[ 　]+/g, ' ');
+    if (hopLine && lab !== LOST_TEXT && lab !== YOSHI_TEXT) { return { t: 'オヌシが黒い窓に打つ一行があります。' + (n(o.hopAt) > 0 ? hm(n(o.hopAt)) + 'から待っています。' : '') + '「' + (hopLine.length > 40 ? hopLine.slice(0, 40) + '…' : hopLine) + '」を打ってください', c: 'r' }; }   /* 枠 732（v309）：本人が次にする事＝黒い窓に一行を打つ（panelView.humanOp の先頭）・その刻＝見つけた刻 */
     if (lab === REST_TEXT) { return { t: 'いまは休憩中です。残っている仕事は無いので、次の枠を送れます', c: 'g' }; }
     if (lab === CLOSED_TEXT) { return { t: 'Claude Code の窓が閉じています。次の枠を送る前に、窓を開き直してください', c: 'r' }; }   /* v307（棚 #34） */
     if (lab === LOST_TEXT) { return { t: 'VAIOの記録が届いていません。VAIOの電源と網を確認してください', c: 'r' }; }
-    if (lab === YOSHI_TEXT) { return { t: 'ヨシの返事を' + Math.max(1, n(o.yoshiN)) + '件待っています。問いを読んで、Codeタブでヨシを返してください', c: 'r' }; }
+    if (lab === YOSHI_TEXT) { return { t: 'ヨシの返事を' + Math.max(1, n(o.yoshiN)) + '件待っています。' + (n(o.yoshiSince) > 0 ? hm(n(o.yoshiSince)) + 'から待ちです。' : '') + '問いを読んで、Codeタブでヨシを返してください', c: 'r' }; }   /* 枠 732（v309）：本人が次にする事＝ヨシを返す・その刻＝待ちを立てた刻（印 yMMDD-HHmm の古い方） */
     if (lab === ASK_TEXT) { return { t: '問いを出しています。問いの札が届いたら、下にヨシ待ちの釦が出ます', c: 'y' }; }   /* v287（枠 四百三十九） */
     if (lab === ASK_LATE_TEXT) { return { t: '問いの札が届いていません。Codeタブで問いを確かめてください', c: 'r' }; }
     if (lab === CHECKING_TEXT) { return { t: 'VAIOの記録が少し途切れています。戻るかどうか見ておいてください', c: 'y' }; }
@@ -454,7 +466,7 @@
     VER: VER, HOP_WAIT_MS: HOP_WAIT_MS, hopKeyOf: hopKeyOf, hopSettle: hopSettle, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT, ASK: ASK_TEXT, ASK_LATE: ASK_LATE_TEXT, IDLE_TITLE: IDLE_TITLE, CLOSED: CLOSED_TEXT },
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
-    cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
+    cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
     stepsOf: stepsOf, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };

@@ -693,6 +693,40 @@ function staticParts() {
         if (!bad.length && wired) { ok('頭の字＝本人が今する事（場面ごとの字と色・赤＝ヨシ待ち・接続不良／緑＝休憩中・待つだけ／黄＝見ておく）：' + LABELS.size + ' 種の元の字すべてに行き先があり、数はパネルにある物だけ・panel.html は色と元の字を持つ'); }
         else { ng('頭の字（本人が今する事）が違う ' + bad.length + ' 件' + (wired ? '' : '（panel.html の塗り手・色が足りない）') + '：' + bad.slice(0, 3).join(' ／ ')); }
       }
+      /* v309（枠 732）：頭の現場猫の一言＝本人が次にする事とその刻。黒い窓に打つ一行（humanOp）・ヨシ待ちを立てた刻（印 yMMDD-HHmm の古い方）・何もしなくてよい時は刻つきで言い切る */
+      {
+        const PCn = require(path.join(path.dirname(SRC), 'panel-core.js')), hv = fs.readFileSync(SRC, 'utf8'), pvs = fs.readFileSync(path.join(path.dirname(SRC), 'panel-view.js'), 'utf8');
+        const NW = Math.floor(new Date(2026, 11, 15, 12, 0, 0).getTime() / 1000), bad = [];
+        const hmN = (sec) => { const d = new Date(sec * 1000); return d.getHours() + '時' + ('0' + d.getMinutes()).slice(-2) + '分'; };
+        const t1 = (nm, o, re, c) => { const r = PCn.headAct(Object.assign({ now: NW, rows: [], left: 0 }, o)); if (!re.test(r.t) || r.c !== c) { bad.push(nm + '：「' + r.t + '」' + r.c); } return r; };
+        /* 印 → 刻（年は今の年・今より先なら前の年・読めなければ 0） */
+        const mk = PCn.markSec('y1215-0930', NW), mkPast = PCn.markSec('y1231-2359', NW);
+        if (mk !== Math.floor(new Date(2026, 11, 15, 9, 30, 0).getTime() / 1000)) { bad.push('markSec が違う：' + mk); }
+        if (mkPast !== Math.floor(new Date(2025, 11, 31, 23, 59, 0).getTime() / 1000)) { bad.push('markSec（先の日付は前の年）が違う：' + mkPast); }
+        if (PCn.markSec('abc', NW) !== 0 || PCn.markSec('y1315-0930', NW) !== 0 || PCn.markSec('y1215-0930', 0) !== 0) { bad.push('markSec の読めない物が 0 でない'); }
+        /* ヨシ待ち：立てた刻を言う（無ければ前のまま） */
+        t1('ヨシ待ち（刻あり）', { stat: '作業中', yoshiN: 2, yoshiSince: mk }, new RegExp('^ヨシの返事を2件待っています。' + hmN(mk) + 'から待ちです。問いを読んで、Codeタブでヨシを返してください$'), 'r');
+        t1('ヨシ待ち（刻なし）', { stat: '作業中', yoshiN: 1 }, /^ヨシの返事を1件待っています。問いを読んで/, 'r');
+        /* 黒い窓に打つ一行：赤・刻つき・枠の番号は出さない・40字で切る・ヨシ待ち・接続不良が先 */
+        const hop = t1('黒い窓の一行（刻あり）', { stat: '作業中', hopLine: '/model opus', hopAt: mk }, new RegExp('^オヌシが黒い窓に打つ一行があります。' + hmN(mk) + 'から待っています。「/model opus」を打ってください$'), 'r');
+        t1('黒い窓の一行（刻なし）', { stat: '待ち', resting: true, hopLine: '/model opus' }, /^オヌシが黒い窓に打つ一行があります。「\/model opus」を打ってください$/, 'r');
+        t1('黒い窓の一行（枠の番号を外す）', { stat: '作業中', hopLine: '枠 732：/model opus' }, /「\/model opus」/, 'r');
+        t1('黒い窓の一行（長いのは40字で切る）', { stat: '作業中', hopLine: 'あ'.repeat(60) }, /「あ{40}…」/, 'r');
+        t1('ヨシ待ちが先', { stat: '作業中', yoshiN: 1, hopLine: '/x' }, /^ヨシの返事を1件/, 'r');
+        t1('接続不良が先', { stat: '作業中', lost: true, hopLine: '/x' }, /^VAIOの記録が届いていません/, 'r');
+        if (hop && /にゃ|、、、。/.test(hop.t)) { bad.push('にゃ・元の字が混じった'); }
+        /* 何もしなくてよい時：緑・刻があればその刻・無ければ刻を作らない */
+        t1('何もしなくてよい（刻あり）', { stat: '作業中', etaMin: 30 }, new RegExp('ごろ終わる見込みです。今は何もしなくて大丈夫です$'), 'g');
+        const none = PCn.headAct({ stat: '作業中', now: NW, rows: [] }).t;
+        if (/[0-9]時[0-9]/.test(none) || !/今は何もしなくて大丈夫です$/.test(none)) { bad.push('何もしなくてよい（刻なし）が違う：' + none); }
+        /* 配り：panel.html は黒い窓の一行・ヨシ待ちの刻を headObj へ・panel-view は humanOp に atSec を載せる */
+        const wired = hv.indexOf('hopLine: (typeof lastHumanOp') >= 0 && hv.indexOf('hopAt: (typeof lastHumanOp') >= 0 && hv.indexOf('yoshiSince: (function ()') >= 0 && hv.indexOf('core().markSec(m, ns)') >= 0 && pvs.indexOf('atSec: Number(x.atSec) || 0') >= 0;
+        /* 版の五つ */
+        const vH = (/var PANEL_VER = '([0-9]+)'/.exec(hv) || [])[1], vT = (/id="verTag">panel v([0-9]+)/.exec(hv) || [])[1], vS = (/panel-core\.js\?_v=([0-9]+)/.exec(hv) || [])[1], vC = (PCn.VER || ''), vF = fs.readFileSync(path.join(path.dirname(SRC), 'panel-ver.txt'), 'utf8').trim();
+        if (!(vH === vT && vT === vS && vS === vC && vC === vF)) { bad.push('版の五つが揃わない：' + [vH, vT, vS, vC, vF].join('/')); }
+        if (!bad.length && wired) { ok('頭の現場猫の一言＝本人が次にする事とその刻（枠 732）：ヨシ待ちは立てた刻から・黒い窓の一行は刻つきで赤・枠の番号なし・40字で切る・優先は接続不良＞ヨシ＞黒い窓・何もしなくてよい時は緑で刻があれば言う・無ければ作らない・markSec は先の日付を前の年に／配りと版の五つが揃う'); }
+        else { ng('頭の現場猫の一言（次にする事とその刻）が違う ' + bad.length + ' 件' + (wired ? '' : '（配りの字面が足りない）') + '：' + bad.slice(0, 3).join(' ／ ')); }
+      }
       /* v254（枠 二百七十八）：ヨシの釦の『通った』は約2秒・『送れなかった』は約4秒で元の『ヨシ待ち N件』へ戻る（押して2秒後→元の字） */
       {
         const lblSrc = cutFn(html, 'ybLabel');
