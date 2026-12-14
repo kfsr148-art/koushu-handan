@@ -1,0 +1,78 @@
+# 枠 698（棚62）：判定場面の配牌の上に切り順「1」を乗せた版の確かめ。手で起こす。見込み 5〜8分。
+#   同じ種で新しい版と前の版（v1621・commit b0c2a55）に同じ手を配り、攻め・守りの写しと「他は変わらない」を当てる（tools/w698-test.js）。外へは出さない。
+#   結果は main に書かない。専用の枝 cloud-out の reports/ へ積む。
+
+name: w698 判定場面の配牌の上の切り順
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w698
+  cancel-in-progress: false
+
+jobs:
+  w698:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/w698-test.js
+            koushu-handan.html
+            ver.txt
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Playwright を入れる
+        run: |
+          npm install playwright@1.48.2 --no-save
+          npx playwright install --with-deps chromium
+
+      - name: 新旧で同じ手を配って比べる
+        run: |
+          mkdir -p reports
+          git fetch -q --depth 1 origin b0c2a550c4620ec3b8f9802c61cb198201d5e96c
+          git show FETCH_HEAD:koushu-handan.html > old.html
+          head -c 200 old.html | grep -o 'data-ver="[0-9]*"'
+          node tools/w698-test.js
+        timeout-minutes: 11
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .w698-chg.txt
+          if [ ! -s .w698-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w698-chg.tar -T .w698-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .w698-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w698 判定場面の配牌の上の切り順の結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            sleep 5
+          done
+          echo '置けなかった'
+          exit 1

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1621">
+<html lang="ja" data-ver="1622">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -390,6 +390,9 @@
     background: transparent; }
   .eye-btn.active { background: rgba(243,236,224,0.92); border-color: transparent; }
   .eye-btn:active { transform: translateY(1px); }
+  /* 枠 698（棚62）：判定場面の配牌の上の切り順。牌の外の上に置き、牌の絵を隠さない。色は下の judged-note に揃える */
+  .judged-hand .tile .cut-ord { position: absolute; left: 0; right: 0; top: -19px; text-align: center;
+    font-size: 14px; line-height: 1; font-weight: 700; color: #c9b98a; pointer-events: none; }
   body.tool-usagi .judged-hand .tile.cut-mark {
     outline: 2px solid #e0b25a;
     outline-offset: 1px;
@@ -1492,7 +1495,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1621</div>
+  <div id="verTag">v1622</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -12429,7 +12432,8 @@ function advDecodeWav(ab) {
         : (t.suit === 'sou') ? souSVG(t.num, t.red)
         : (kanjiNum(t.num) + '<span class="suf">萬</span>');
       const dc = (t.suit === 'honor') ? (' data-code="' + t.code + '"') : '';
-      return '<div class="' + cls + '" style="zoom:0.72;"' + dc + '>' + inner + '</div>';
+      const ord = (_CUTV && _CUTV.idx === _hi - 1) ? '<span class="cut-ord" aria-label="切る順 1">1</span>' : '';   // 枠 698（棚62）：切り順。元は切り候補の第一打（_CUTV）だけ。2・3 の元は本体に無い
+      return '<div class="' + cls + '" style="zoom:0.72;"' + dc + '>' + inner + ord + '</div>';
     }).join('');
     const judgedNoteText = (function(){
       const bits = [];
@@ -12618,7 +12622,7 @@ function advDecodeWav(ab) {
               </div>
             </div>`).join('')}
         </div>
-        <div class="judged-hand" style="display:flex; flex-direction:row; gap:2px; justify-content:center; align-items:flex-end; flex-wrap:nowrap; margin-top:8px;">
+        <div class="judged-hand" style="display:flex; flex-direction:row; gap:2px; justify-content:center; align-items:flex-end; flex-wrap:nowrap; margin-top:${(_CUTV && _CUTV.idx >= 0) ? 18 : 8}px;">
           ${judgedHandHTML}
         </div>
         <div class="judged-note" style="font-size:10px !important; color:#c9b98a; letter-spacing:.04em; margin-top:6px; display:flex; align-items:center; justify-content:center; gap:2px; flex-wrap:nowrap; white-space:nowrap;">
