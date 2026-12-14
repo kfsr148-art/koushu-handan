@@ -1,5 +1,5 @@
 koushu-handan 全台詞
-版 v1629 / 本体から機械的に書き出したもの（レビュー用・本体は未変更）
+版 v1630 / 本体から機械的に書き出したもの（レビュー用・本体は未変更）
 各行は  行番号 ｜ 話者 ｜ 鍵の道筋 ｜ 本文
 行番号は台詞そのものが書かれている行。{n} は実行時に名前が入る。
 ==============================================================================
@@ -510,7 +510,7 @@ koushu-handan 全台詞
    5890 ｜ 軍師　　　 ｜ 宮崎(miyazaki) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ ふむ……縦では兵が動かせんとよ。横に構えるが上策っちゃ
    5890 ｜ 軍師　　　 ｜ 宮崎(miyazaki) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣してこそ、我が策は活きるっちゃ
    5891 ｜ 軍師　　　 ｜ 宮崎(miyazaki) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ 頼むっちゃ、横に構えてくれ。縦のままでは一手も打てんとよ
-   5891 ｜ 軍師　　　 ｜ 宮崎(miyazaki) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働く陣ぞ、なにとぞ
+   5891 ｜ 軍師　　　 ｜ 宮崎(miyazaki) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働く陣っちゃ、なにとぞ
    5892 ｜ 軍師　　　 ｜ 宮崎(miyazaki) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ また縦か……幾度言えば伝わるとよ。横に構えよ
    5892 ｜ 軍師　　　 ｜ 宮崎(miyazaki) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働くと、繰り返し申しておるっちゃ
    5893 ｜ 軍師　　　 ｜ 宮崎(miyazaki) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ 画面を横に。そこから、勝ち筋の見える戦が始まるっちゃ
@@ -667,7 +667,7 @@ koushu-handan 全台詞
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / デレデレ(dere) / ed ｜ 退きますっちゃ……。あなたに振り込みの涙なんて、似合いませんもの。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ まあ、役満ですっちゃ……！ あなたとこの手を迎えられるなんて、わたくし、夢のようですっちゃ。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ 役満の芽ですっちゃ……。あなたの晴れ姿を思うだけで、胸がいっぱいになりますっちゃ。丁寧に育てましょう。
-   5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……。あなたと見るこの景色、一生忘れませんわ。
+   5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……。あなたと見るこの景色、一生忘れませんっちゃ。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ この手、必ず実らせますっちゃ……！ あなたの隣で、わたくし、精一杯応援しておりますっちゃ。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……。あなたにこそ相応しい役満ですっちゃ。逃しませんわよ。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / デレデレ(dere) / dr ｜ まあ、国士無双の配牌ですっちゃ……！ あなたと歩むこの道、わたくし、胸が震えますっちゃ。
@@ -696,13 +696,13 @@ koushu-handan 全台詞
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / ed ｜ やれやれ、押したがるのは素人の証ですっちゃ。ここは退く。二度は申しませんの。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / ed ｜ 退くのが正解ですっちゃ。……当てられて悔しい、というお顔ですっちゃ。ふふっ。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / ph ｜ あら、役満ですっちゃ。……ふん、騒がないの。レディは大手でも取り乱しませんのよ。
-   5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然ですわ、わたくしが見ているのですもの。逃したら承知しませんわよ。
+   5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然ですっちゃ、わたくしが見ているのですもの。逃したら承知しませんわよ。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / ph ｜ ふふっ、役満ですっちゃ。あなたには過ぎた手かもしれませんけれど、仕上げて御覧なさいっちゃ。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / ph ｜ やれやれ、役満程度で震えていらっしゃるの？ 落ち着いて、一枚ずつですっちゃ。
-   5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたわ。……お礼なら結構よ。見えて当然ですもの。
+   5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたっちゃ。……お礼なら結構よ。見えて当然ですもの。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / dr ｜ あら、国士無双の配牌ですっちゃ。……ふん、浮かれないの。ここからが本番ですのよ。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士の道ですっちゃ。あなたに成せるかしら？ ……ふふっ、拝見させていただきますっちゃ。
-   5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらんかったっちゃ？ わたくしがおらんと、どうなることやら。
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士無双ですっちゃ。么九を一種ずつ。それくらい、言われずともお出来になるでしょう？
    5909 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / v / taunt / dr ｜ ふん、夢のような配牌ぢゃす。……取りこぼしたら、笑って差し上げます。
    5911 ｜ お嬢様　　　 ｜ 宮崎(miyazaki) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横にしてくださいましっちゃ。縦のままじゃ、わたくし何もできませんの
@@ -767,7 +767,7 @@ koushu-handan 全台詞
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / デレデレ(dere) / ed ｜ 退きますわよ、ノンっちゃ……。あなたに振り込みの涙なんて、似合いませんもの。セ・ラ・ヴィ、次がありますっちゃ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ まあ、役満ですわ、ウィっちゃ……！ あなたとこの手を迎えられるなんて、セ・マニフィーク、夢のようですっちゃ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ 役満の芽っちゃ……。あなたの晴れ姿を想うだけで、胸が苦しいっちゃ。
-   5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……トレビアン。あなたと見るこの景色、一生忘れませんわ。
+   5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……トレビアン。あなたと見るこの景色、一生忘れんっちゃ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ この手、必ず実らせるっちゃ……！ あなたの隣で、わたし、いい女でいたいのっちゃ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……セ・マニフィーク。あなたにこそ相応しい役満ですっちゃ。逃しませんわよ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / デレデレ(dere) / dr ｜ オーララ、国士無双の配牌っちゃ……！ あなたと歩むこの道、夢みたいっちゃ。
@@ -796,13 +796,13 @@ koushu-handan 全台詞
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / ed ｜ 押したがるのは素人の証っちゃ。ここは退くとよ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / ed ｜ 退くのが正解ですっちゃ。……当てられて悔しい、というお顔ですっちゃ。セ・ラ・ヴィ、ふふっ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / ph ｜ あら、役満ですっちゃ。……ふん、騒がないの。大手ほどエレガントに、ですっちゃ。
-   5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / ph ｜ 役満の芽ですって。当然よ、わたしが見ているのですもの。
+   5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / ph ｜ 役満の芽ですって。当然っちゃ、わたしが見ちょるのですもの。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / ph ｜ ふふ、役満っちゃ。あなたには過ぎた手かもしれないっちゃ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / ph ｜ オーララ、役満程度で震えていらっしゃるの？ 落ち着いて、一枚ずつですっちゃ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / ph ｜ 役満、確かに見えましたわっちゃ。……メルシーなら結構よ。見えて当然ですもの。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士無双の配牌っちゃ。……浮かれないの。ここからが本番っちゃ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / dr ｜ 国士の道っちゃ。あなたに成せるかしら？ ……ふふ、楽しみねっちゃ。
-   5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいちょらんかったと？ わたくしがおらんと、どうなることやらっちゃ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / dr ｜ 国士無双っちゃ。么九を一種ずつ。それくらい、言われなくても分かるっちゃ。
    5920 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / dr ｜ ふん、夢のような配牌ですことっちゃ。……取りこぼしたら、セ・ラ・ヴィと笑って差し上げますわね。
    5922 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしてくださるっちゃ? シル・ヴ・プレ
@@ -837,14 +837,14 @@ koushu-handan 全台詞
    5928 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / dr ｜ この配牌、わたくしが完成させますっちゃ、ウィ。国士無双、必ず。
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるっちゃがにゃ、速攻にゃ！
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めどきにゃ、いくっちゃがにゃ！
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるにゃ！ 勝てるにゃ、いっけー！
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるっちゃがにゃ！ 勝てるにゃ、いっけー！
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めないでどうするにゃ、突撃じゃわにゃ！
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんにありつくにゃ！
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いとくにゃ
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引きにゃ
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせず引くにゃ、あぶないにゃ
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 攻めないにゃ、しっぽ巻いて引くにゃ
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いて次を狙うにゃ、かしこいにゃ
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんにありつくっちゃがにゃ！
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いちょくにゃ
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引くっちゃにゃ
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせず引くにゃ、あぶないっちゃがにゃ
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 攻めんにゃ、しっぽ巻いて引くっちゃがにゃ
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いて次を狙うっちゃにゃ、かしこいにゃ
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ 攻めるにゃ！ ご主人と一緒なら、一姫無敵じゃわにゃ。しっぽふりふり、いくにゃ！
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ こ、この手は攻めじゃわにゃ……。ご主人のためなら、一姫頑張れるっちゃがにゃ。ヨシ！
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ 攻めどきにゃ！ ご主人が勝ったら、いっぱいなでてほしいっちゃがにゃ……えへへ。
@@ -865,16 +865,16 @@ koushu-handan 全台詞
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ 引くって決めたっちゃがにゃ。ご主人を守れるなら、一姫それで満足じゃわにゃ……ゴロゴロ。
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ あぶないっちゃがにゃ……。ごはん食べて、ご主人と次のチャンスを待つっちゃがにゃ。
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ しっぽ巻いて引くっちゃがにゃ。でも、ご主人のとなりなら悔しくないにゃ！
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいにゃ、だいすきにゃ！ 一姫全力で応援するにゃ！
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいっちゃがにゃ、だいすきにゃ！ 一姫全力で応援するにゃ！
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ こんな手、夢みたいじゃわにゃ……。ご主人と見られて幸せじゃわにゃ。ゴロゴロ……。
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さないにゃ！ ご主人のために、一姫集中するにゃ！
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらないにゃ！ 役満にゃ、ご主人いくにゃー！
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さんっちゃがにゃ！ ご主人のために、一姫集中するにゃ！
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらんっちゃがにゃ！ 役満にゃ、ご主人いくにゃー！
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ アガったら、いっぱいなでてほしいっちゃがにゃ……。役満、決めるにゃ、ヨシ！
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくにゃ！
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくっちゃがにゃ！
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 么九を一枚ずつ、ご主人と一緒に集めるっちゃがにゃ。それだけで楽しいっちゃがにゃ……ゴロゴロ。
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるにゃ！ ご主人の夢は、一姫の夢にゃ！
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるっちゃがにゃ！ ご主人の夢は、一姫の夢にゃ！
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ ドキドキするっちゃがにゃ……。でもご主人となら、国士だって怖くないにゃ！
-   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手にゃ！ アガったらごほうび、いっぱいなでてにゃ？
+   5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手っちゃがにゃ！ アガったらごほうび、いっぱいなでてにゃ？
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ ふん、攻めじゃわにゃ。……べつにご主人のためじゃないにゃ、一姫が勝ちたいだけじゃわにゃ。
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ 攻めるっちゃがにゃ。当然の判断にゃ、いちいち聞かないでほしいっちゃがにゃ。
    5931 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ この程度、攻めに決まってるっちゃがにゃ。ご主人、遅いにゃ？
@@ -908,12 +908,12 @@ koushu-handan 全台詞
    5933 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面、横にするっちゃにゃ。縦だと見えんにゃ！
    5933 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ 横向き専用っちゃにゃ
    5934 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ たてだと、なんにも見えんにゃ……。よこにしてほしいっちゃにゃ
-   5934 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるにゃ
+   5934 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まっちょるにゃ
    5935 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ おねがいにゃー！ よこにするっちゃ！ たてだと一姫、こまるにゃ
-   5935 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむにゃ……よこむき、にゃ
+   5935 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむっちゃ……よこむき、にゃ
    5936 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ また たてかにゃ……。よこにするって、いってるっちゃにゃ。ごはんまえに、よこに
-   5936 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーにゃ。なんかいもいうにゃ
-   5937 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいくにゃ……ヨシ！
+   5936 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーにゃ。なんかいもいうちょるにゃ
+   5937 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいくっちゃがにゃ！
    5937 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、指差し確認、ヨシっちゃにゃ
    5939 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / ae ｜ うーん、際どいっちゃがにゃ……。でも、一姫は攻めるにゃ！テンパイ即リー、ご主人いくにゃー！
    5939 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / ae ｜ 際どいけんど、攻めるにゃ！ 放銃よりアガりが勝つっちゃがにゃ、いっけーにゃ！
@@ -1278,7 +1278,7 @@ koushu-handan 全台詞
    5975 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ ふむ……縦では兵が動かせんばい。横に構えるが上策たい
    5975 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣してこそ、我が策は活きるばい
    5976 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ 頼むばい、横に構えてくれんね。縦のままでは一手も打てんと
-   5976 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働く陣ぞ、なにとぞ
+   5976 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働く陣ばい、なにとぞ
    5977 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ また縦ね……幾度言えば伝わると。横に構えんね
    5977 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働くと、繰り返し申しておるばい
    5978 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ 画面を横に。そこから、勝ち筋の見える戦が始まるばい
@@ -1435,7 +1435,7 @@ koushu-handan 全台詞
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / デレデレ(dere) / ed ｜ 退きますばい……。あなたに振り込みの涙なんて、似合いませんもの。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ まあ、役満ですばい……！ あなたとこの手を迎えられるなんて、わたくし、夢のようですばい。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ 役満の芽ですばい……。あなたの晴れ姿を思うだけで、胸がいっぱいになりますのばい。丁寧に育てましょう。
-   5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……。あなたと見るこの景色、一生忘れませんわ。
+   5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……。あなたと見るこの景色、一生忘れませんばい。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ この手、必ず実らせますばい……！ あなたの隣で、わたくし、精一杯応援しておりますのばい。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……。あなたにこそ相応しい役満ですばい。逃しませんわよ。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / デレデレ(dere) / dr ｜ まあ、国士無双の配牌ですばい……！ あなたと歩むこの道、わたくし、胸が震えますのばい。
@@ -1464,13 +1464,13 @@ koushu-handan 全台詞
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / ed ｜ やれやれ、押したがるのは素人の証ですばい。ここは退く。二度は申しませんの。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / ed ｜ 退くのが正解ですばい。……当てられて悔しい、というお顔ですばい。ふふっ。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / ph ｜ あら、役満ですばい。……ふん、騒がないの。レディは大手でも取り乱しませんのよ。
-   5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然ですわ、わたくしが見ているのですもの。逃したら承知しませんわよ。
+   5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然ですばい、わたくしが見ているのですもの。逃したら承知しませんわよ。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / ph ｜ ふふっ、役満ですばい。あなたには過ぎた手かもしれませんけれど、仕上げて御覧なっせ。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / ph ｜ やれやれ、役満程度で震えていらっしゃるの？ 落ち着いて、一枚ずつですばい。
-   5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたわ。……お礼なら結構よ。見えて当然ですもの。
+   5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたばい。……お礼なら結構よ。見えて当然ですもの。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / dr ｜ あら、国士無双の配牌ですばい。……ふん、浮かれないの。ここからが本番ですのよ。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士の道ですばい。あなたに成せるかしら？ ……ふふっ、拝見させていただきますばい。
-   5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらんかったとね？ わたくしがおらんやったら、どげんなることやら。
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士無双ですばい。么九を一種ずつ。それくらい、言われずともお出来になるでしょう？
    5994 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / dr ｜ ふん、夢のごたる配牌ですこと。……取りこぼしんしゃったら、笑うて差し上げます。
    5996 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横にしてくださいましばい。縦のままやったっちゃ、わたくし何もできませんの
@@ -1535,7 +1535,7 @@ koushu-handan 全台詞
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / デレデレ(dere) / ed ｜ 退きますわよ、ノンばい……。あなたに振り込みの涙なんて、似合いませんもの。セ・ラ・ヴィ、次がありますばい。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ まあ、役満ですわ、ウィばい……！ あなたとこの手を迎えられるなんて、セ・マニフィーク、夢のようですばい。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ 役満の芽ばい……。あなたの晴れ姿を想うだけで、胸が苦しいばい。
-   6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……トレビアン。あなたと見るこの景色、一生忘れませんわ。
+   6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……トレビアン。あなたと見るこの景色、一生忘れんばい。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ この手、必ず実らせるばい……！ あなたの隣で、わたし、いい女でいたいのばい。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……セ・マニフィーク。あなたにこそ相応しい役満ですばい。逃しませんわよ。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / デレデレ(dere) / dr ｜ オーララ、国士無双の配牌ばい……！ あなたと歩むこの道、夢みたいばい。
@@ -1564,13 +1564,13 @@ koushu-handan 全台詞
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / ed ｜ 押したがるのは素人の証ばい。ここは退くと。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / ed ｜ 退くのが正解ですばい。……当てられて悔しい、というお顔ですばい。セ・ラ・ヴィ、ふふっ。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / ph ｜ あら、役満ですばい。……ふん、騒がないの。大手ほどエレガントに、ですばい。
-   6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / ph ｜ 役満の芽ですって。当然よ、わたしが見ているのですもの。
+   6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / ph ｜ 役満の芽ですって。当然ばい、わたしが見よるっちゃけん。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / ph ｜ ふふ、役満ばい。あなたには過ぎた手かもしれんばい。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / ph ｜ オーララ、役満程度で震えていらっしゃるの？ 落ち着いて、一枚ずつですばい。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / ph ｜ 役満、確かに見えました。……メルシーならよかよ。見えて当然ですもの。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士無双の配牌ばい。……浮かれんと。ここからが本番ばい。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / dr ｜ 国士の道ばい。あなたに成せるかしら？ ……ふふ、楽しみねばい。
-   6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいとらんかったとね？ わたくしがおらんやったら、どげんなることやら。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / dr ｜ 国士無双ばい。么九を一種ずつ。それくらい、言われんでも分かるばい。
    6005 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / dr ｜ ふん、夢のごたる配牌ですこと。……取りこぼしんしゃったら、セ・ラ・ヴィと笑うて差し上げますわね。
    6007 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしてくださいましばい? シル・ヴ・プレ
@@ -1605,14 +1605,14 @@ koushu-handan 全台詞
    6013 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / dr ｜ この配牌、わたくしが完成させますばい、ウィ。国士無双、必ず。
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるとよにゃ、速攻にゃ！
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めどきにゃ、いくとよにゃ！
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるにゃ！ 勝てるにゃ、いっけー！
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるとよにゃ！ 勝てるけん、いっけー！
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めないでどうするにゃ、突撃やっちゃんにゃ！
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんにありつくにゃ！
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いとくにゃ
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引きにゃ
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせず引くにゃ、あぶないにゃ
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 攻めないにゃ、しっぽ巻いて引くにゃ
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いて次を狙うにゃ、かしこいにゃ
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんにありつくとよにゃ！
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いとくけんにゃ
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引くとよにゃ
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせず引くにゃ、あぶなかとよにゃ
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 攻めんとよにゃ、しっぽ巻いて引くにゃ
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いて次を狙うとよにゃ、かしこかにゃ
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ 攻めるにゃ！ ご主人と一緒なら、一姫無敵やっちゃんにゃ。しっぽふりふり、いくにゃ！
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ こ、この手は攻めやっちゃんにゃ……。ご主人のためなら、一姫頑張れるとよにゃ。ヨシ！
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ 攻めどきにゃ！ ご主人が勝ったら、いっぱいなでてほしいとよにゃ……えへへ。
@@ -1633,16 +1633,16 @@ koushu-handan 全台詞
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ 引くって決めたとよにゃ。ご主人を守れるなら、一姫それで満足やっちゃんにゃ……ゴロゴロ。
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ あぶないとよにゃ……。ごはん食べて、ご主人と次のチャンスを待つとよにゃ。
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ しっぽ巻いて引くとよにゃ。でも、ご主人のとなりなら悔しくないにゃ！
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいにゃ、だいすきにゃ！ 一姫全力で応援するにゃ！
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごかとよにゃ、だいすきにゃ！ 一姫全力で応援するけんにゃ！
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ こんな手、夢みたいやっちゃんにゃ……。ご主人と見られて幸せやっちゃんにゃ。ゴロゴロ……。
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さないにゃ！ ご主人のために、一姫集中するにゃ！
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらないにゃ！ 役満にゃ、ご主人いくにゃー！
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さんとよにゃ！ ご主人のために、一姫集中するけんにゃ！
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらんとよにゃ！ 役満にゃ、ご主人いくばいにゃー！
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ アガったら、いっぱいなでてほしいとよにゃ……。役満、決めるにゃ、ヨシ！
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくにゃ！
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくするとよにゃ！
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 么九を一枚ずつ、ご主人と一緒に集めるとよにゃ。それだけで楽しいとよにゃ……ゴロゴロ。
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるにゃ！ ご主人の夢は、一姫の夢にゃ！
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるとよにゃ！ ご主人の夢は、一姫の夢ばいにゃ！
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ ドキドキするとよにゃ……。でもご主人となら、国士だって怖くないにゃ！
-   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手にゃ！ アガったらごほうび、いっぱいなでてにゃ？
+   6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手ばいにゃ！ アガったらごほうび、いっぱいなでてくれんね？
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ ふん、攻めやっちゃんにゃ。……べつにご主人のためじゃないにゃ、一姫が勝ちたいだけやっちゃんにゃ。
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ 攻めるとよにゃ。当然の判断にゃ、いちいち聞かないでほしいとよにゃ。
    6016 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ この程度、攻めに決まってるとよにゃ。ご主人、遅いにゃ？
@@ -1676,12 +1676,12 @@ koushu-handan 全台詞
    6018 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面、横にせんねにゃ。縦だと見えんにゃ！
    6018 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ 横向き専用ばいにゃ
    6019 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ たてだと、なんにも見えんにゃ……。よこにしてほしいばいにゃ
-   6019 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるにゃ
+   6019 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まっとるけんにゃ
    6020 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ おねがいにゃー！ よこにせんね！ たてだと一姫、こまるにゃ
-   6020 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむにゃ……よこむき、にゃ
+   6020 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむばい……よこむき、にゃ
    6021 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ また たてかにゃ……。よこにするって、いってるばいにゃ。ごはんまえに、よこに
-   6021 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーにゃ。なんかいもいうにゃ
-   6022 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいくにゃ……ヨシ！
+   6021 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーにゃ。なんべんも言いよるばいにゃ
+   6022 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいくけんにゃ！
    6022 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、指差し確認、ヨシばいにゃ
    6024 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / ae ｜ うーん、際どかとよにゃ……。でも、一姫は攻めるにゃ！テンパイ即リー、ご主人いくにゃー！
    6024 ｜ 一姫　　　 ｜ 博多(hakata) / byTone / 一姫(ichihime) / ae ｜ 際どかばってん、攻めるとよにゃ！ 放銃よりアガりが勝つけんにゃ、いっけーにゃ！
@@ -2203,7 +2203,7 @@ koushu-handan 全台詞
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / デレデレ(dere) / ed ｜ 退きますわ……。あなたに振り込みの涙なんて、似合いませんもの。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ まあ、役満ですわ……！ あなたとこの手を迎えられるなんて、わたくし、夢のようですのやわ。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ 役満の芽ですわ……。あなたの晴れ姿を思うだけで、胸がいっぱいになりますのやわ。丁寧に育てましょう。
-   6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……。あなたと見るこの景色、一生忘れませんわ。
+   6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満やなんて……。あなたと見るこの景色、一生忘れませんのやわ。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ この手、必ず実らせますわ……！ あなたの隣で、わたくし、精一杯応援しておりますのやわ。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……。あなたにこそ相応しい役満ですわ。逃しませんわよ。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / デレデレ(dere) / dr ｜ まあ、国士無双の配牌ですわ……！ あなたと歩むこの道、わたくし、胸が震えますのやわ。
@@ -2232,13 +2232,13 @@ koushu-handan 全台詞
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / ed ｜ やれやれ、押したがるのは素人の証ですわ。ここは退く。二度は申しませんの。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / ed ｜ 退くのが正解ですわ。……当てられて悔しい、というお顔ですや。ふふっ。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / ph ｜ あら、役満ですわ。……ふん、騒がないの。レディは大手でも取り乱しませんのよ。
-   6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然ですわ、わたくしが見ているのですもの。逃したら承知しませんわよ。
+   6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然ですわ、わたくしが見てるんやもの。逃したら承知しまへんわよ。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / ph ｜ ふふっ、役満ですわ。あなたには過ぎた手かもしれませんけれど、仕上げて御覧なさいなや。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / ph ｜ やれやれ、役満程度で震えていらっしゃるの？ 落ち着いて、一枚ずつですわ。
-   6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたわ。……お礼なら結構よ。見えて当然ですもの。
+   6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたのやわ。……お礼なら結構よ。見えて当然ですもん。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / dr ｜ あら、国士無双の配牌ですわ。……ふん、浮かれないの。ここからが本番ですのよ。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士の道ですわ。あなたに成せるかしら？ ……ふふっ、拝見させていただきますわ。
-   6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらへんかったの？ わたくしがおらんかったら、どないなることやら。
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士無双ですわ。么九を一種ずつ。それくらい、言われずともお出来になるでしょう？
    6079 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / v / taunt / dr ｜ ふん、夢のような配牌でごわす。……取りこぼしやはったら、笑うて差し上げます。
    6081 ｜ お嬢様　　　 ｜ 大阪(osaka) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横にしてくださいましな。縦のままでは、わたくし何もできませんの
@@ -2303,7 +2303,7 @@ koushu-handan 全台詞
    6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / デレデレ(dere) / ed ｜ 退きますわよ、ノンや……。あなたに振り込みの涙なんて、似合いませんもの。セ・ラ・ヴィ、次がありますわ。
    6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ まあ、役満ですわや……！ あなたとこの手を迎えられるなんて、セ・マニフィーク、夢のようですのやわ。
    6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ 役満の芽やわ……。あなたの晴れ姿を想うだけで、胸が苦しいのや。
-   6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……トレビアン。あなたと見るこの景色、一生忘れませんわ。
+   6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満やなんて……トレビアン。あなたと見るこの景色、一生忘れへんわ。
    6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ この手、必ず実らせるわ……！ あなたの隣で、わたし、いい女でいたいのやわ。
    6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……セ・マニフィーク。あなたにこそ相応しい役満ですわ。逃しませんわよ。
    6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / デレデレ(dere) / dr ｜ オーララ、国士無双の配牌や……！ あなたと歩むこの道、夢みたいやなあ。
@@ -2338,7 +2338,7 @@ koushu-handan 全台詞
    6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / taunt / ph ｜ 役満、確かに見えましたわや。……メルシーなら結構よ。見えて当然ですもの。
    6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士無双の配牌や。……浮かれなや。ここからが本番。
    6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / taunt / dr ｜ 国士の道。あなたに成せるかしら？ ……ふふ、楽しみやなあ。
-   6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいてへんかったん？ わたくしがおらんかったら、どないなることやら。
    6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / taunt / dr ｜ 国士無双。么九を一種ずつ。それくらい、言われんでも分かるやろ。
    6090 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / v / taunt / dr ｜ ふん、夢のような配牌ですことや。……取りこぼしたら、セ・ラ・ヴィと笑って差し上げますわね。
    6092 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしてくださいましな? シル・ヴ・プレ
@@ -2373,14 +2373,14 @@ koushu-handan 全台詞
    6098 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / dr ｜ この配牌、わたくしが完成させますわ、ウィ。国士無双、必ず。
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるでにゃ、速攻にゃ！
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めどきにゃ、いくでにゃ！
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるにゃ！ 勝てるにゃ、いっけー！
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるでにゃ！ 勝てるで、いっけー！
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めへんでどうするにゃ、突撃やでにゃ！
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんにありつくにゃ！
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いとくにゃ
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引きにゃ
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせず引くにゃ、あぶないにゃ
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 攻めへんにゃ、しっぽ巻いて引くにゃ
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いて次を狙うにゃ、かしこいにゃ
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんにありつくでにゃ！
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いとくわにゃ
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引きやにゃ
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせんと引くにゃ、あぶないでにゃ
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 攻めへんにゃ、しっぽ巻いて引くでにゃ
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いて次を狙うでにゃ、かしこいにゃ
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ 攻めるにゃ！ ご主人と一緒なら、一姫無敵やにゃ。しっぽふりふり、いくにゃ！
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ こ、この手は攻めやにゃ……。ご主人のためなら、一姫頑張れるわにゃ。ヨシ！
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ 攻めどきにゃ！ ご主人が勝ったら、いっぱいなでてほしいわにゃ……えへへ。
@@ -2401,16 +2401,16 @@ koushu-handan 全台詞
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ 引くって決めたわにゃ。ご主人を守れるなら、一姫それで満足やにゃ……ゴロゴロ。
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ あぶないわにゃ……。ごはん食べて、ご主人と次のチャンスを待つわにゃ。
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ しっぽ巻いて引くわにゃ。でも、ご主人のとなりなら悔しくないにゃ！
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいにゃ、だいすきにゃ！ 一姫全力で応援するにゃ！
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人めっちゃすごいにゃ、だいすきやにゃ！ 一姫全力で応援するでにゃ！
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ こんな手、夢みたいやにゃ……。ご主人と見られて幸せやにゃ。ゴロゴロ……。
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さないにゃ！ ご主人のために、一姫集中するにゃ！
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらないにゃ！ 役満にゃ、ご主人いくにゃー！
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さへんにゃ！ ご主人のために、一姫集中するでにゃ！
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらへんにゃ！ 役満やにゃ、ご主人いくでにゃー！
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ アガったら、いっぱいなでてほしいわにゃ……。役満、決めるにゃ、ヨシ！
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくにゃ！
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくやにゃ！
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 么九を一枚ずつ、ご主人と一緒に集めるわにゃ。それだけで楽しいわにゃ……ゴロゴロ。
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるにゃ！ ご主人の夢は、一姫の夢にゃ！
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるでにゃ！ ご主人の夢は、一姫の夢やにゃ！
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ ドキドキするわにゃ……。でもご主人となら、国士だって怖くないにゃ！
-   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手にゃ！ アガったらごほうび、いっぱいなでてにゃ？
+   6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手やにゃ！ アガったらごほうび、いっぱいなでてや？
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ ふん、攻めやにゃ。……べつにご主人のためじゃないにゃ、一姫が勝ちたいだけやにゃ。
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ 攻めるわにゃ。当然の判断にゃ、いちいち聞かないでほしいわにゃ。
    6101 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ この程度、攻めに決まってるわにゃ。ご主人、遅いにゃ？
@@ -2444,12 +2444,12 @@ koushu-handan 全台詞
    6103 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面、横にしてやにゃ。縦だと見えへんにゃ！
    6103 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ 横向き専用やにゃ
    6104 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ たてだと、なんにも見えへんにゃ……。よこにしてほしいにゃ
-   6104 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるにゃ
+   6104 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるでにゃ
    6105 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ おねがいにゃー！ よこにしてや！ たてだと一姫、こまるにゃ
-   6105 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむにゃ……よこむき、にゃ
+   6105 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむわ……よこむき、にゃ
    6106 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ また たてかにゃ……。よこにするって、ゆうてるやにゃ。ごはんまえに、よこに
    6106 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーにゃ。なんべんもゆうにゃ
-   6107 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいくにゃ……ヨシ！
+   6107 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいくでにゃ！
    6107 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、指差し確認、ヨシやにゃ
    6109 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / ae ｜ うーん、際どいでにゃ……。でも、一姫は攻めるにゃ！テンパイ即リー、ご主人いくでにゃー！
    6109 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / ae ｜ 際どいけど、攻めるでにゃ！ 放銃よりアガりが勝つねんにゃ、いっけーにゃ！
@@ -2971,7 +2971,7 @@ koushu-handan 全台詞
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / デレデレ(dere) / ed ｜ 退きますえ……。あなたに振り込みの涙なんて、似合いませんもの。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ まあ、役満どすえ……！ あなたとこの手を迎えられるなんて、わたくし、夢のようですえ。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ 役満の芽どすえ……。あなたの晴れ姿を思うだけで、胸がいっぱいになりますのえ。丁寧に育てましょう。
-   6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……。あなたと見るこの景色、一生忘れませんわ。
+   6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満やなんて……。あなたと見るこの景色、一生忘れしまへんえ。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ この手、必ず実らせますえ……！ あなたの隣で、わたくし、精一杯応援しておりますのえ。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……。あなたにこそ相応しい役満どすえ。逃しませんわよ。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / デレデレ(dere) / dr ｜ まあ、国士無双の配牌どすえ……！ あなたと歩むこの道、わたくし、胸が震えますのえ。
@@ -3000,13 +3000,13 @@ koushu-handan 全台詞
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / ed ｜ やれやれ、押したがるのは素人の証どすえ。ここは退く。二度は申しませんの。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / ed ｜ 退くのが正解どすえ。……当てられて悔しい、というお顔ですえ。ふふっ。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / ph ｜ あら、役満どすえ。……ふん、騒がないの。レディは大手でも取り乱しませんのよ。
-   6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然ですわ、わたくしが見ているのですもの。逃したら承知しませんわよ。
+   6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然どすえ、わたくしが見ているのどすもの。逃したら承知しまへんえ。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / ph ｜ ふふっ、役満どすえ。あなたには過ぎた手かもしれませんけれど、仕上げて御覧なさいやす。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / ph ｜ やれやれ、役満程度で震えていらっしゃるの？ 落ち着いて、一枚ずつどすえ。
-   6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたわ。……お礼なら結構よ。見えて当然ですもの。
+   6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたえ。……お礼なら結構どす。見えて当然どすもの。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / dr ｜ あら、国士無双の配牌どすえ。……ふん、浮かれないの。ここからが本番ですのよ。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士の道どすえ。あなたに成せるかしら？ ……ふふっ、拝見させていただきますえ。
-   6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づかはらへんかったんどすか？ わたくしがおらなんだら、どうなることやら。
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士無双ですえ。么九を一種ずつ。それくらい、言われずともお出来になるでしょう？
    6164 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / dr ｜ ふん、夢のような配牌どすなぁ。……取りこぼさはったら、笑って差し上げますえ。
    6166 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横にしておくれやすませ。縦のままやと、わたくし何もできませんの
@@ -3071,7 +3071,7 @@ koushu-handan 全台詞
    6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / デレデレ(dere) / ed ｜ 退きますわよ、ノンえ……。あなたに振り込みの涙なんて、似合いませんもの。セ・ラ・ヴィ、次がありますえ。
    6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ まあ、役満ですわ、ウィえ……！ あなたとこの手を迎えられるなんて、セ・マニフィーク、夢のようですえ。
    6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ 役満の芽どすえ……。あなたの晴れ姿を想うだけで、胸が苦しいえ。
-   6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……トレビアン。あなたと見るこの景色、一生忘れませんわ。
+   6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満やなんて……トレビアン。あなたと見るこの景色、一生忘れへんえ。
    6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ この手、必ず実らせるえ……！ あなたの隣で、わたし、いい女でいたいのえ。
    6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……セ・マニフィーク。あなたにこそ相応しい役満どすえ。逃しませんわよ。
    6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / デレデレ(dere) / dr ｜ オーララ、国士無双の配牌どすえ……！ あなたと歩むこの道、夢みたいえ。
@@ -3106,7 +3106,7 @@ koushu-handan 全台詞
    6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / taunt / ph ｜ 役満、確かに見えましたわえ。……メルシーなら結構よ。見えて当然ですもの。
    6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士無双の配牌どすえ。……浮かれんといて。ここからが本番どすえ。
    6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / taunt / dr ｜ 国士の道どすえ。あなたに成せるかしら？ ……ふふ、楽しみどすえ。
-   6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいてはらへんかったん？ わたくしがおらなんだら、どないなることやろなあ。
    6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / taunt / dr ｜ 国士無双どすえ。么九を一種ずつ。それくらい、言われんでも分かるわね。
    6175 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / taunt / dr ｜ ふん、夢のような配牌ですことえ。……取りこぼしたら、セ・ラ・ヴィと笑って差し上げますわね。
    6177 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしておくれやす? シル・ヴ・プレ
@@ -3141,14 +3141,14 @@ koushu-handan 全台詞
    6183 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / dr ｜ この配牌、わたくしが完成させますえ、ウィ。国士無双、必ず。
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めよしにゃ、速攻にゃ！
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めどきにゃ、いくえにゃ！
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるにゃ！ 勝てるにゃ、いっけー！
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるえにゃ！ 勝てるえ、いっけー！
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めへんでどうするにゃ、突撃やえにゃ！
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんにありつくにゃ！
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いとくにゃ
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引きにゃ
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせず引くにゃ、あぶないにゃ
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 攻めへんにゃ、しっぽ巻いて引くにゃ
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いて次を狙うにゃ、かしこいにゃ
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんにありつくえにゃ！
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いとくえにゃ
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引きどすにゃ
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせんと引くにゃ、あぶないえにゃ
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 攻めしまへんにゃ、しっぽ巻いて引くえにゃ
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いて次を狙うえにゃ、かしこいにゃ
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ 攻めるにゃ！ ご主人と一緒なら、一姫無敵どすにゃ。しっぽふりふり、いくにゃ！
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ こ、この手は攻めどすにゃ……。ご主人のためなら、一姫頑張れるえにゃ。ヨシ！
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ 攻めどきにゃ！ ご主人が勝ったら、いっぱいなでてほしいえにゃ……えへへ。
@@ -3169,16 +3169,16 @@ koushu-handan 全台詞
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ 引くって決めたえにゃ。ご主人を守れるなら、一姫それで満足どすにゃ……ゴロゴロ。
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ あぶないえにゃ……。ごはん食べて、ご主人と次のチャンスを待つえにゃ。
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ しっぽ巻いて引くえにゃ。でも、ご主人のとなりなら悔しくないにゃ！
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいにゃ、だいすきにゃ！ 一姫全力で応援するにゃ！
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいどすにゃ、だいすきえにゃ！ 一姫全力で応援するえにゃ！
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ こんな手、夢みたいどすにゃ……。ご主人と見られて幸せどすにゃ。ゴロゴロ……。
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さないにゃ！ ご主人のために、一姫集中するにゃ！
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらないにゃ！ 役満にゃ、ご主人いくにゃー！
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さしまへんにゃ！ ご主人のために、一姫集中するえにゃ！
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらへんえにゃ！ 役満どすにゃ、ご主人いきよしにゃー！
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ アガったら、いっぱいなでてほしいえにゃ……。役満、決めるにゃ、ヨシ！
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくにゃ！
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくどすにゃ！
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 么九を一枚ずつ、ご主人と一緒に集めるえにゃ。それだけで楽しいえにゃ……ゴロゴロ。
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるにゃ！ ご主人の夢は、一姫の夢にゃ！
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるえにゃ！ ご主人の夢は、一姫の夢どすにゃ！
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ ドキドキするえにゃ……。でもご主人となら、国士だって怖くないにゃ！
-   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手にゃ！ アガったらごほうび、いっぱいなでてにゃ？
+   6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手どすにゃ！ アガったらごほうび、いっぱいなでておくれやす？
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ ふん、攻めどすにゃ。……べつにご主人のためじゃないにゃ、一姫が勝ちたいだけどすにゃ。
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ 攻めるえにゃ。当然の判断にゃ、いちいち聞かないでほしいえにゃ。
    6186 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ この程度、攻めに決まってるえにゃ。ご主人、遅いにゃ？
@@ -3212,22 +3212,22 @@ koushu-handan 全台詞
    6188 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面、横にしよしにゃ。縦だと見えまへんにゃ！
    6188 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ 横向き専用どすにゃ
    6189 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ たてだと、なんにも見えまへんにゃ……。よこにしてほしいにゃ
-   6189 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるにゃ
+   6189 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるえにゃ
    6190 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ おねがいにゃー！ よこにしよし！ たてだと一姫、こまるにゃ
-   6190 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむにゃ……よこむき、にゃ
+   6190 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのみますえ……よこむき、にゃ
    6191 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ また たてかにゃ……。よこにするって、いうてるにゃ。ごはんまえに、よこに
    6191 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーにゃ。なんべんもいうにゃ
-   6192 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいくにゃ……ヨシ！
+   6192 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしはったら、速攻でいくえにゃ！
    6192 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、指差し確認、ヨシどすにゃ
    6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ae ｜ うーん、際どいなぁ……。でも、一姫は攻めるにゃ！テンパイ即リー、ご主人いきよしにゃー！
    6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ae ｜ 際どいけど、攻めるえにゃ！ 放銃よりアガりが勝つよって、いっけーにゃ！
    6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ae ｜ ここが勝負にゃ！ おねがい、攻めさせてにゃ！ 引きたくないにゃー！
-   6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ae ｜ 迷わへんにゃ！ 攻めるって決めたにゃ。一姫についてくるにゃ、ヨシ！
+   6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ae ｜ 迷わしまへんにゃ！ 攻めるって決めたえにゃ。一姫についてきよしにゃ！
    6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ae ｜ ふふん、際どいのは腕が鳴るにゃ。こういうの、速攻で決めるにゃ！
    6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ed ｜ かなんなぁ……。ここは引いとくにゃ。無理しはらへんほうがええにゃ。ごはん食べて次を待つにゃ。
    6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ed ｜ 際どいけど、引くにゃ。無理して押すと損するにゃ、しっぽ巻くにゃ。
    6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ed ｜ ここは我慢にゃ……。おねがい、引かせてにゃ。ケガしたくないにゃー。
-   6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ed ｜ 迷わへんにゃ！ 引くって決めたにゃ。かしこく次を狙うにゃ、ヨシ！
+   6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ed ｜ 迷わしまへんにゃ！ 引くって決めたえにゃ。かしこう次を狙うえにゃ！
    6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ed ｜ ふふん、危ないときは引くにゃ。ごはん食べて、次を待つのが賢いにゃ。
    6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ph ｜ にゃ──！？ えらい手が見えてるえにゃ、役満にゃ！ご主人すごいにゃ、こんな配牌めったにあらへんにゃ！絶対あがるにゃ！
    6194 ｜ 一姫　　　 ｜ 京都(kyoto) / byTone / 一姫(ichihime) / ph ｜ 役満にゃー！ ご主人すごいにゃ、こんな手めったにあらへんにゃ！ ぜったいあがるにゃ、ヨシ！
@@ -3739,7 +3739,7 @@ koushu-handan 全台詞
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / デレデレ(dere) / ed ｜ 退きますびょん……。あなたに振り込みの涙なんて、似合いませんもの。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ まあ、役満ですびょん……！ あなたとこの手を迎えられるなんて、わたくし、夢のようですびょん。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ 役満の芽ですびょん……。あなたの晴れ姿を思うだけで、胸がいっぱいになりますびょん。丁寧に育てましょう。
-   6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……。あなたと見るこの景色、一生忘れませんわ。
+   6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……。あなたと見るこの景色、一生忘れませんびょん。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ この手、必ず実らせますびょん……！ あなたの隣で、わたくし、精一杯応援しておりますびょん。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……。あなたにこそ相応しい役満ですびょん。逃しませんわよ。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / デレデレ(dere) / dr ｜ まあ、国士無双の配牌ですびょん……！ あなたと歩むこの道、わたくし、胸が震えますびょん。
@@ -3768,13 +3768,13 @@ koushu-handan 全台詞
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / ed ｜ やれやれ、押したがるのは素人の証ですびょん。ここは退く。二度は申しませんの。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / ed ｜ 退くのが正解ですびょん。……当てられて悔しい、というお顔ですびょん。ふふっ。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / ph ｜ あら、役満ですびょん。……ふん、騒がないの。レディは大手でも取り乱しませんのよ。
-   6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然ですわ、わたくしが見ているのですもの。逃したら承知しませんわよ。
+   6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然ですびょん、わたくしが見ているのですもの。逃したら承知しませんわよ。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / ph ｜ ふふっ、役満ですびょん。あなたには過ぎた手かもしれませんけれど、仕上げて御覧なさいびょん。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / ph ｜ やれやれ、役満程度で震えていらっしゃるの？ 落ち着いて、一枚ずつですびょん。
-   6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたわ。……お礼なら結構よ。見えて当然ですもの。
+   6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたびょん。……お礼なら結構よ。見えて当然ですもの。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / dr ｜ あら、国士無双の配牌ですびょん。……ふん、浮かれないの。ここからが本番ですのよ。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士の道ですびょん。あなたに成せるかしら？ ……ふふっ、拝見させていただきますびょん。
-   6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらねがったの？ わたくしがいねば、どうなることやらびょん。
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士無双ですびょん。么九を一種ずつ。それくらい、言われずともお出来になるでしょう？
    6249 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / v / taunt / dr ｜ ふん、夢のような配牌でごす。……取りこぼしたら、笑って差し上げるでごす。
    6251 ｜ お嬢様　　　 ｜ 青森(aomori) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横にしてくださいましびょん。縦のままだと、わたくし何もできませんの
@@ -3839,7 +3839,7 @@ koushu-handan 全台詞
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / デレデレ(dere) / ed ｜ 退きますわよ、ノンびょん……。あなたに振り込みの涙なんて、似合いませんもの。セ・ラ・ヴィ、次がありますびょん。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ まあ、役満ですわ、ウィびょん……！ あなたとこの手を迎えられるなんて、セ・マニフィーク、夢のようですびょん。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ 役満の芽だびょん……。あなたの晴れ姿を想うだけで、胸が苦しいびょん。
-   6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……トレビアン。あなたと見るこの景色、一生忘れませんわ。
+   6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……トレビアン。あなたと見るこの景色、一生忘れねびょん。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ この手、必ず実らせるびょん……！ あなたの隣で、わたし、いい女でいたいのびょん。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……セ・マニフィーク。あなたにこそ相応しい役満ですびょん。逃しませんわよ。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / デレデレ(dere) / dr ｜ オーララ、国士無双の配牌びょん……！ あなたと歩むこの道、夢みたいびょん。
@@ -3868,13 +3868,13 @@ koushu-handan 全台詞
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / ed ｜ 押したがるのは素人の証びょん。ここは退くびょん。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / ed ｜ 退くのが正解ですびょん。……当てられて悔しい、というお顔ですびょん。セ・ラ・ヴィ、ふふっ。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / ph ｜ あら、役満ですびょん。……ふん、騒がないの。大手ほどエレガントに、ですびょん。
-   6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / ph ｜ 役満の芽ですって。当然よ、わたしが見ているのですもの。
+   6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / ph ｜ 役満の芽ですって。当然だびょん、わたしが見てるんだもの。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / ph ｜ ふふ、役満だびょん。あなたには過ぎた手かもしれないびょん。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / ph ｜ オーララ、役満程度で震えていらっしゃるの？ 落ち着いて、一枚ずつですびょん。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / ph ｜ 役満、確かに見えたねさ。……メルシーなら結構よ。見えて当然ですもの。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士無双の配牌びょん。……浮かれないの。ここからが本番だびょん。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / dr ｜ 国士の道だびょん。あなたに成せるかしら？ ……ふふ、楽しみねびょん。
-   6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいでねがったの？ わたくしがいねば、どうなることやらびょん。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / dr ｜ 国士無双だびょん。么九を一種ずつ。それくらい、言われなくても分かるびょん。
    6260 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / dr ｜ ふん、夢のような配牌でごす。……取りこぼしたら、セ・ラ・ヴィと笑って差し上げるねさ。
    6262 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしてけへんか? シル・ヴ・プレ
@@ -3909,12 +3909,12 @@ koushu-handan 全台詞
    6268 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / dr ｜ この配牌、わたくしが完成させますびょん、ウィ。国士無双、必ず。
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるべにゃ、速攻だにゃ！
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めどきにゃ、いぐにゃ！
-   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるにゃ！ 勝てるにゃ、いっけー！
+   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるべにゃ！ 勝てるにゃ、いっけー！
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めねでどうするにゃ、突撃だにゃ！
-   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんにありつくにゃ！
+   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんさありつくべにゃ！
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いどぐにゃ
-   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引きにゃ
-   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせず引くにゃ、あぶないにゃ
+   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引ぐべにゃ
+   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせず引ぐにゃ、あぶねにゃ
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 攻めねにゃ、しっぽ巻いて引くにゃ
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いで次を狙うにゃ、かしこいにゃ
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ 攻めるにゃ！ ご主人と一緒なら、一姫無敵だにゃ。しっぽふりふり、いくにゃ！
@@ -3937,16 +3937,16 @@ koushu-handan 全台詞
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ 引くって決めたにゃ。ご主人を守れるなら、一姫それで満足だにゃ……ゴロゴロ。
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ あぶないにゃ……。まま食べて、ご主人と次のチャンスを待つべにゃ。
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ しっぽ巻いて引ぐにゃ。したばって、ご主人のとなりなら悔しくないにゃ！
-   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいにゃ、だいすきにゃ！ 一姫全力で応援するにゃ！
+   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいびょんにゃ、だいすきだにゃ！ 一姫全力で応援するべにゃ！
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ こんな手、夢みたいだにゃ……。ご主人と見られて幸せだにゃ。ゴロゴロ……。
-   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さないにゃ！ ご主人のために、一姫集中するにゃ！
-   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらないにゃ！ 役満にゃ、ご主人いくにゃー！
+   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さねにゃ！ ご主人のために、一姫集中するべにゃ！
+   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらねにゃ！ 役満だにゃ、ご主人いぐにゃー！
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ アガったら、いっぱいなでてけろにゃ……。役満、決めるべにゃ、ヨシ！
-   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくにゃ！
+   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくだにゃ！
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 么九を一枚ずつ、ご主人と一緒に集めるべにゃ。それだけでたげ楽しいにゃ……ゴロゴロ。
-   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるにゃ！ ご主人の夢は、一姫の夢にゃ！
+   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるべにゃ！ ご主人の夢は、一姫の夢だにゃ！
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ ドキドキしてらにゃ……。したばってご主人となら、国士だって怖くないにゃ！
-   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手にゃ！ アガったらごほうび、いっぱいなでてにゃ？
+   6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手だにゃ！ アガったらごほうび、いっぱいなでてけろにゃ？
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ ふん、攻めだにゃ。……べつにご主人のためじゃないにゃ、一姫が勝ちたいだけだにゃ。
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ 攻めるべにゃ。当然の判断だにゃ、いちいち聞くのはまいねにゃ。
    6271 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ この程度、攻めに決まってらにゃ。ご主人、遅いにゃ？
@@ -3980,12 +3980,12 @@ koushu-handan 全台詞
    6273 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面、横にしてけにゃ。縦だと見えねにゃ！
    6273 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ 横向き専用だびょんにゃ
    6274 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ たてだと、なんにも見えねにゃ……。よこにしてほしいにゃ
-   6274 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるにゃ
+   6274 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるびょんにゃ
    6275 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ おねがいにゃー！ よこにしてけ！ たてだと一姫、こまるにゃ
-   6275 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむにゃ……よこむき、にゃ
-   6276 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ また たてかにゃ……。よこにするって、いってるにゃ。ごはんまえに、よこに
+   6275 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむびょん……よこむき、にゃ
+   6276 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ また たてかにゃ……。よこにするって、へってらにゃ。ごはんまえに、よこに
    6276 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーにゃ。なんぼもいうにゃ
-   6277 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいくにゃ……ヨシ！
+   6277 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいぐべにゃ！
    6277 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、指差し確認、ヨシだびょんにゃ
    6279 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ae ｜ うーん、際どいなぁ……。でも、一姫は攻めるにゃ！テンパイ即リー、ご主人いぐにゃー！
    6279 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ae ｜ 際どいばって、攻めるべにゃ！ 放銃よりアガりが勝つびょんにゃ、いっけーにゃ！
@@ -4507,7 +4507,7 @@ koushu-handan 全台詞
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / デレデレ(dere) / ed ｜ 退きますさー……。あなたに振り込みの涙なんて、似合いませんもの。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ まあ、役満ですさー……！ あなたとこの手を迎えられるなんて、わたくし、夢のようですさー。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ 役満の芽ですさー……。あなたの晴れ姿を思うだけで、胸がいっぱいになりますさー。丁寧に育てましょう。
-   6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……。あなたと見るこの景色、一生忘れませんわ。
+   6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……。あなたと見るこの景色、一生忘れませんさー。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ この手、必ず実らせますさー……！ あなたの隣で、わたくし、精一杯応援しておりますさー。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……。あなたにこそ相応しい役満ですさー。逃しませんわよ。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / デレデレ(dere) / dr ｜ まあ、国士無双の配牌ですさー……！ あなたと歩むこの道、わたくし、胸が震えますさー。
@@ -4536,13 +4536,13 @@ koushu-handan 全台詞
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / ed ｜ やれやれ、押したがるのは素人の証ですさー。ここは退く。二度は申しませんの。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / ed ｜ 退くのが正解ですさー。……当てられて悔しい、というお顔ですさー。ふふっ。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / ph ｜ あら、役満ですさー。……ふん、騒がないの。レディは大手でも取り乱しませんのよ。
-   6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然ですわ、わたくしが見ているのですもの。逃したら承知しませんわよ。
+   6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満の芽ですって。当然ですさー、わたくしが見ているのですもの。逃したら承知しませんわよ。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / ph ｜ ふふっ、役満ですさー。あなたには過ぎた手かもしれませんけれど、仕上げて御覧なさいなさー。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / ph ｜ やれやれ、役満程度で震えていらっしゃるの？ 落ち着いて、一枚ずつですさー。
-   6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたわ。……お礼なら結構よ。見えて当然ですもの。
+   6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたさー。……お礼なら結構よ。見えて当然ですもの。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / dr ｜ あら、国士無双の配牌ですさー。……ふん、浮かれないの。ここからが本番ですのよ。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士の道ですさー。あなたに成せるかしら？ ……ふふっ、拝見させていただきますさー。
-   6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければ、どうなることやらさー。
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士無双ですさー。么九を一種ずつ。それくらい、言われずともお出来になるでしょう？
    6334 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / v / taunt / dr ｜ ふん、夢のような配牌やいびーんやー。……取りこぼしたら、笑って差し上げますわね。
    6336 ｜ お嬢様　　　 ｜ 沖縄(okinawa) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面をよーこーにしてくださいましさー。たてのままでは、わたくし何もできませんの
@@ -4607,7 +4607,7 @@ koushu-handan 全台詞
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / デレデレ(dere) / ed ｜ 退きますわよ、ノンさー……。あなたに振り込みの涙なんて、似合いませんもの。セ・ラ・ヴィ、次がありますさー。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ まあ、役満ですわ、ウィさー……！ あなたとこの手を迎えられるなんて、セ・マニフィーク、夢のようですさー。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ 役満の芽さー……。あなたの晴れ姿を想うだけで、胸が苦しいさー。
-   6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……トレビアン。あなたと見るこの景色、一生忘れませんわ。
+   6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ ふふっ、役満だなんて……トレビアン。あなたと見るこの景色、一生忘れないさー。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ この手、必ず実らせるさー……！ あなたの隣で、わたし、いい女でいたいのさー。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / デレデレ(dere) / ph ｜ なんて美しい手かしら……セ・マニフィーク。あなたにこそ相応しい役満ですさー。逃しませんわよ。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / デレデレ(dere) / dr ｜ オーララ、国士無双の配牌さー……！ あなたと歩むこの道、夢みたいさー。
@@ -4636,13 +4636,13 @@ koushu-handan 全台詞
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / ed ｜ 押したがるのは素人の証さー。ここは退くさー。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / ed ｜ 退くのが正解ですさー。……当てられて悔しい、というお顔ですさー。セ・ラ・ヴィ、ふふっ。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / ph ｜ あら、役満ですさー。……ふん、騒がないの。大手ほどエレガントに、ですさー。
-   6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / ph ｜ 役満の芽ですって。当然よ、わたしが見ているのですもの。
+   6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / ph ｜ 役満の芽ですって。当然さー、わたしが見ているのですもの。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / ph ｜ ふふ、役満さー。あなたには過ぎた手かもしれないさー。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / ph ｜ オーララ、役満程度で震えていらっしゃるの？ 落ち着いて、一枚ずつですさー。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / ph ｜ 役満やいびーん。確かに見えましたわ。……メルシーなら結構よ。見えて当然ですもの。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士無双の配牌さー。……浮かれないの。ここからが本番さー。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / dr ｜ 国士の道さー。あなたに成せるかしら？ ……ふふ、楽しみねさー。
-   6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいてなかったさー？ わたくしがいなければ、どうなることやらさー。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / dr ｜ 国士無双さー。么九を一種ずつ。それくらい、言われなくても分かるさー。
    6345 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / v / taunt / dr ｜ ふん、夢のような配牌やいびーんやー。……取りこぼしたら、セ・ラ・ヴィと笑って差し上げますわね。
    6347 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、たてはいけませんわ。画面をよーこーにしてくぃみそーれー? シル・ヴ・プレ
@@ -4677,14 +4677,14 @@ koushu-handan 全台詞
    6353 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / dr ｜ この配牌、わたくしが完成させますさー、ウィ。国士無双、必ず。
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるにゃ、速攻やんにゃ！
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めどきにゃ、いくにゃ！
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるにゃ！ 勝てるにゃ、いっけー！
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるやんにゃ！ 勝てるさー、いっけー！
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めないでどうするにゃ、突撃にゃ！
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんにありつくにゃ！
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いとくにゃ
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引きにゃ
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせず引くにゃ、あぶないにゃ
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 攻めないにゃ、しっぽ巻いて引くにゃ
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いて次を狙うにゃ、かしこいにゃ
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、いゆにありつくやんにゃ！
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いとくやんにゃ
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは引きやんにゃ
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせず引くにゃ、あぶないやんにゃ
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 攻めないにゃ、しっぽ巻いて引くやんにゃ
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 引いて次を狙うやんにゃ、かしこいにゃ
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ 攻めるにゃ！ ご主人と一緒なら、一姫無敵やんにゃ。しっぽふりふり、いくにゃ！
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ こ、この手は攻めやんにゃ……。ご主人のためなら、一姫頑張れるにゃ。ヨシ！
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / 攻め(a) ｜ 攻めどきやんにゃ！ ご主人が勝ったら、いっぱいなでてほしいにゃ……えへへ。
@@ -4705,16 +4705,16 @@ koushu-handan 全台詞
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ 引くって決めたにゃ。ご主人を守れるなら、一姫それで満足やんにゃ……ゴロゴロ。
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ あぶないにゃ……。いゆ食べて、ご主人と次のチャンスを待つにゃ。
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ まやーはしっぽ巻いて引くにゃ。でも、ご主人のとなりなら悔しくないにゃ！
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいにゃ、だいすきにゃ！ 一姫全力で応援するにゃ！
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人でーじすごいにゃ、だいすきやんにゃ！ 一姫全力で応援するにゃ！
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ はっさ、こんな手、夢みたいにゃ……。ご主人と見られて幸せにゃ。ゴロゴロ……。
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さないにゃ！ ご主人のために、一姫集中するにゃ！
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらないにゃ！ 役満にゃ、ご主人いくにゃー！
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さないにゃ！ ご主人のために、一姫集中するやんにゃ！
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらないにゃ！ 役満にゃ、ご主人、だー、いくにゃー！
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ アガったら、いっぱいなでてほしいにゃ……。役満やんにゃ、決めるにゃ、ヨシ！
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくにゃ！
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくやんにゃ！
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 么九を一枚ずつ、ご主人とまじゅん集めるにゃ。それだけで楽しいにゃ……ゴロゴロ。
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるにゃ！ ご主人の夢は、一姫の夢にゃ！
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるにゃ！ ご主人の夢は、一姫の夢やんにゃ！
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ あぎじゃびょい、ドキドキするにゃ……。でもご主人となら、国士だって怖くないにゃ！
-   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手にゃ！ アガったらごほうび、いっぱいなでてにゃ？
+   6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手やんにゃ！ アガったらごほうび、いっぱいなでてにゃ？
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ ふん、攻めやんにゃ。……べつにご主人のためじゃないにゃ、一姫が勝ちたいだけにゃ。
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ 攻めるにゃ。当然の判断やんにゃ、いちいち聞かないでほしいにゃ。
    6356 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ この程度、攻めやんにゃ。決まってるにゃ。ご主人、遅いにゃ？
@@ -5310,7 +5310,7 @@ koushu-handan 全台詞
    6419 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / v / taunt / ph ｜ 役満、確かに見えましたわ。……お礼なら結構よ。見えて当然でございまするもの。
    6419 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / v / taunt / dr ｜ あら、国士無双の配牌でございまするわ。……ふん、浮かれないの。ここからが本番でございまするのよ。
    6419 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士の道でございまするわ。あなたに成せるかしら？ ……ふふっ、拝見させていただきまするわ。
-   6419 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   6419 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもおられなんだの？ わたくしがおらねば、どうなることやら。
    6419 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士無双でございまするわよ。么九を一種ずつ。それくらい、言われずともお出来になるでしょう？
    6419 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / v / taunt / dr ｜ ふん、夢のような配牌でございますること。……取りこぼしたら、笑って差し上げまするわね。
    6421 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横に構えてくださいませる。縦のままでは、わたくし何もできませぬ
@@ -5410,7 +5410,7 @@ koushu-handan 全台詞
    6430 ｜ マダム　　　 ｜ 武士(bushi) / byTone / マダム(french) / v / taunt / ph ｜ 役満、確かに見えましたわ。……メルシーなら結構よ。見えて当然でございまするもの。
    6430 ｜ マダム　　　 ｜ 武士(bushi) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士無双の配牌ぞ。……浮かれるでない。ここからが本番ぞ。
    6430 ｜ マダム　　　 ｜ 武士(bushi) / byTone / マダム(french) / v / taunt / dr ｜ 国士の道ぞ。あなたに成せるかしら？ ……ふふ、楽しみよな。
-   6430 ｜ マダム　　　 ｜ 武士(bushi) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいてもいらっしゃらなかったの？ わたくしがいなければどうなることやら。
+   6430 ｜ マダム　　　 ｜ 武士(bushi) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいておられなんだか？ わたくしがおらねば、いかがなることやら。
    6430 ｜ マダム　　　 ｜ 武士(bushi) / byTone / マダム(french) / v / taunt / dr ｜ 国士無双ぞ。么九を一種ずつ。それくらい、言われずとも分かるであろう。
    6430 ｜ マダム　　　 ｜ 武士(bushi) / byTone / マダム(french) / v / taunt / dr ｜ ふん、夢のような配牌でございますること。……取りこぼしたら、セ・ラ・ヴィと笑って差し上げまするわね。
    6432 ｜ マダム　　　 ｜ 武士(bushi) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はなりませぬ。画面を横に構えてくださる? シル・ヴ・プレ
@@ -5445,9 +5445,9 @@ koushu-handan 全台詞
    6438 ｜ マダム　　　 ｜ 武士(bushi) / byTone / マダム(french) / dr ｜ この配牌、わたくしが完成させまする。国士無双、必ず。
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるにゃ、一番槍にゃ！
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めどきにゃ、いざ参るにゃ！
-   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるにゃ！ 勝てるにゃ、いっけー！
+   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めるにゃ！ 勝てるにゃ、いざ参れー！
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めずしてどうするにゃ、突撃にゃ！
-   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて速攻、ごはんにありつくにゃ！
+   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / 攻め(a) ｜ 攻めて一番槍、兵糧にありつくにゃ！
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / 守り(d) ｜ 退いとくにゃ
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / 守り(d) ｜ ここは退くにゃ
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / 守り(d) ｜ むりせず退くにゃ、あぶないにゃ
@@ -5473,16 +5473,16 @@ koushu-handan 全台詞
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ 引くって決めたにゃ。ご主人を守れるなら、一姫それで本望にゃ……ゴロゴロ。
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ あぶないにゃ……。腹が減っては戦ができぬにゃ、ご主人とごはん食べて次を待つにゃ。
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ しっぽ巻いて引くにゃ。でも、ご主人のとなりなら無念はないにゃ！
-   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいにゃ、だいすきにゃ！ 一姫全力で応援するにゃ！
+   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人あっぱれにゃ、だいすきにゃ！ 一姫全力で加勢するにゃ！
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ こんな手、夢みたいにゃ……。ご主人と見られて冥利に尽きるにゃ。ゴロゴロ……。
-   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さないにゃ！ ご主人のために、一姫集中するにゃ！
-   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらないにゃ！ 役満にゃ、ご主人いくにゃー！
+   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さぬにゃ！ ご主人のために、一姫一意専心にゃ！
+   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらぬにゃ！ 役満にゃ、ご主人いざ参るにゃー！
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ アガったら、いっぱいなでてほしいにゃ……。役満、仕留めるにゃ、ヨシ！
-   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人とめざす夢の一本道、一姫わくわくにゃ！
+   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双にゃ！ ご主人と目指す夢の一本道、一姫武者震いにゃ！
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 么九を一枚ずつ、ご主人と一緒に集めるにゃ。それだけで果報者にゃ……ゴロゴロ。
-   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、ぜったい完成させるにゃ！ ご主人の夢は、一姫の夢にゃ！
+   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 国士無双、必ずや完成させるにゃ！ ご主人の夢は、一姫の夢にござるにゃ！
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ ドキドキするにゃ……。でもご主人となら、国士だって百人力にゃ！
-   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手にゃ！ アガったらごほうび、いっぱいなでてにゃ？
+   6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / デレデレ(dere) / dr ｜ 夢のドラネコ手にゃ！ アガったら褒美に、いっぱいなでてにゃ？
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ ふん、攻めにゃ。……べつにご主人のためじゃないにゃ、一姫が功名を立てたいだけにゃ。
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ 攻めるにゃ。当然の判断にゃ、問答無用にゃ。
    6441 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / v / taunt / 攻め(a) ｜ この程度、朝飯前にゃ。攻めに決まってるにゃ。ご主人、遅いにゃ？
@@ -5518,10 +5518,10 @@ koushu-handan 全台詞
    6444 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ たてだと、なにも見えぬにゃ……。よこにしてほしいにゃ
    6444 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まっておるにゃ
    6445 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ おねがいにゃー！ よこに構えよ！ たてだと一姫、こまるにゃ
-   6445 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむにゃ……よこむき、にゃ
+   6445 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ 頼み申す……よこむき、にゃ
    6446 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ また たてかにゃ……。よこにするって、いっておるにゃ。ごはんまえに、よこに
    6446 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーにゃ。幾度もいうにゃ
-   6447 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいくにゃ……ヨシ！
+   6447 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、一番槍でいくにゃ！
    6447 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、指差し確認、ヨシにござるにゃ
    6449 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / ae ｜ うーん、際どしなぁ……。でも、一姫は攻めるにゃ！テンパイ即リー、ご主人進むにゃー！
    6449 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / ae ｜ 際どきなれど、攻めるにゃ！ 放銃よりアガりが勝つにゃ、いっけーにゃ！
