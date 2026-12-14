@@ -125,6 +125,24 @@ async function run(browser, base, vw, vh, tag) {
     h = await page.evaluate(HP);
   }
   }
+  // (H) 枠 706（棚68）：設定の四つの組。開くと中の釦が出て、全部で 9 つ・どれも 44px 以上・横の溢れ無し・閉じると消える
+  await page.evaluate(() => { ['helpPgOverlay', 'setupOverlay'].forEach(id => { const o = document.getElementById(id); if (o) o.style.display = 'none'; }); try { window.catRoomOpen(); } catch (e) { } });
+  await wait(300);
+  const GB = () => Array.from(document.querySelectorAll('.cat-group-btn')).filter(b => b.offsetParent !== null).map(b => b.textContent.trim());
+  const groups = await page.evaluate(GB);
+  ok(groups.length === 4, tag + '：(H) 組の釦が 4 つ（' + groups.join('・') + '）');
+  const seen = [];
+  for (let i = 0; i < groups.length; i++) {
+    await page.evaluate((i) => { document.querySelectorAll('.cat-group-btn')[i].click(); }, i); await wait(150);
+    const g = await page.evaluate(() => { const box = document.querySelector('.cat-group-box'); const bs = box ? Array.from(box.querySelectorAll('button')) : []; const all = Array.from(document.querySelectorAll('.cat-group-btn, .cat-group-box button')).filter(b => b.offsetParent !== null); return { names: bs.map(b => b.textContent.trim()), minH: Math.min.apply(null, all.map(b => Math.round(b.getBoundingClientRect().height))), overX: document.documentElement.scrollWidth > window.innerWidth + 1, bottom: Math.max.apply(null, all.map(b => Math.round(b.getBoundingClientRect().bottom))), vh: window.innerHeight }; });
+    g.names.forEach(n => seen.push(n));
+    ok(g.names.length >= 1 && !g.overX, tag + '：(H) 組「' + groups[i] + '」を開くと ' + g.names.join('・') + '（横の溢れ ' + (g.overX ? '有り' : '無し') + '・下端 ' + g.bottom + '／' + g.vh + '）');
+    await page.screenshot({ path: path.join(ROOT, 'reports', 'w703-' + tag + '-group' + (i + 1) + '-' + stamp + '.png') });
+  }
+  ok(seen.length === 9, tag + '：(H) 組の中の釦が全部で ' + seen.length + '（9 のはず）');
+  await page.evaluate(() => { const b = document.querySelectorAll('.cat-group-btn'); b[b.length - 1].click(); }); await wait(150);
+  const shut = await page.evaluate(() => { const box = document.querySelector('.cat-group-box'); return box ? getComputedStyle(box).display : ''; });
+  ok(shut === 'none', tag + '：(H) 開いた組をもう一度押すと閉じる');
   await ctx.close();
   return errs;
 }

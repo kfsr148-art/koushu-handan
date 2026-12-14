@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1636">
+<html lang="ja" data-ver="1637">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1495,7 +1495,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1636</div>
+  <div id="verTag">v1637</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -11914,8 +11914,21 @@ function advDecodeWav(ab) {
         });
       }catch(e){}
     };
-    buttonRow.appendChild(switchBtn); buttonRow.appendChild(edamameBtn); buttonRow.appendChild(shinshiBtn); buttonRow.appendChild(usagiBtn);
-    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(mascotUseBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(setupBtn); buttonRow.appendChild(close);
+    /* 枠 706（棚68）：設定は入り切りと画面を開く釦だけを、四つの組（表示・音・判定・記録）にまとめる。組の釦を押すと中の釦がすぐ下に出て、もう一度押すと閉じる（同時に開くのは一つ・開き閉じは覚えない）。
+       釦の値（localStorage）と動きは前のまま。説明の釦（麻雀の助言の設定の仕方・マスコットの使い方）は説明欄の「このツール」の四枚目とセットアップの「詳しく」へ、言葉の一覧は説明欄の「たまに出る言葉」へ移した。組の外：ずんだもんと現場猫・セットアップ・閉じる。 */
+    const catGroups = [['表示', [switchBtn, edamameBtn, shinshiBtn, usagiBtn]], ['音', [bgmBtn, seBtn]], ['判定', [weightBtn, ledgerBtn]], ['記録', [misdiagBtn]]];
+    const catGroupBox = document.createElement('div'); catGroupBox.className = 'cat-group-box';
+    catGroupBox.style.cssText = 'display:none; grid-column:1 / -1; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; padding:6px; border:1px dashed #8a7f5c; border-radius:10px;';
+    let catGroupOpen = -1; const catGroupBtns = [];
+    function catGroupDraw(){
+      catGroupBtns.forEach(function(b, i){ b.textContent = catGroups[i][0] + (i === catGroupOpen ? ' ▴' : ' ▾'); b.style.background = (i === catGroupOpen) ? '#3a4a3a' : '#2c3644'; });
+      catGroupBox.innerHTML = '';
+      if(catGroupOpen < 0){ catGroupBox.style.display = 'none'; return; }
+      catGroups[catGroupOpen][1].forEach(function(b){ catGroupBox.appendChild(b); });
+      catGroupBox.style.display = 'grid';
+    }
+    catGroups.forEach(function(g, i){ const b = document.createElement('button'); b.type = 'button'; b.className = 'cat-group-btn'; b.onclick = function(){ catGroupOpen = (catGroupOpen === i) ? -1 : i; catGroupDraw(); }; catGroupBtns.push(b); buttonRow.appendChild(b); });
+    buttonRow.appendChild(catGroupBox); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(setupBtn); buttonRow.appendChild(close);
     // ── ボタンの整列：2列のグリッド。長いラベルの4つは横いっぱい、短い4つは2列に揃える ──
     // 列は minmax(0,1fr)。ただの 1fr だと、格子の項目が中身の min-content まで列を押し広げるので、
     // 狭い画面（568x320）で二列ぶんが器を超え、右端のボタンが枠の外へはみ出していた。
@@ -11928,6 +11941,8 @@ function advDecodeWav(ab) {
     // 三群の見分け：枠色で分ける。スイッチ=金茶(既定 #8a7f5c)／記録=青灰／再生=赤茶
     [ledgerBtn, misdiagBtn].forEach(function(b){ b.style.borderColor = '#5c7f8a'; });
     jibakuBtn.style.borderColor = '#8a5c62';
+    catGroupBtns.forEach(function(b){ b.style.cssText = 'padding:7px 8px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:12px; line-height:1.25; text-align:center; width:100%; box-sizing:border-box; min-height:44px;'; });
+    catGroupDraw();
     jibakuBtn.style.minHeight = '44px'; setupBtn.style.minHeight = '44px';   // 枠 703：セットアップは押す的 44px（作法10）。同じ段のずんだもんと現場猫も揃える
     weightBtn.style.minHeight = '44px'; phoneBtn.style.minHeight = '44px';   // v1577（枠 581）：説明書の釦を足して偶数に戻ったので、審判の重みと並べる（横いっぱいにすると狭い画面で一段はみ出す）
     /* v1600（枠 640）：声・マスコットで釦が8段になり、背の低い横長（900x300）で下が 8px はみ出した。
@@ -11938,7 +11953,8 @@ function advDecodeWav(ab) {
       buttonRow.style.maxWidth = wide3 ? '480px' : '340px';
       rightCol.style.maxWidth = wide3 ? '480px' : '340px';
       rightCol.style.flexBasis = wide3 ? '480px' : '340px';
-      close.style.gridColumn = wide3 ? 'auto' : 'span 2';   // 枠 642：釦は15。2列では閉じるが横いっぱい、3列では最後の段の三つ目
+      close.style.gridColumn = wide3 ? 'auto' : 'span 2';
+      catGroupBox.style.gridTemplateColumns = wide3 ? 'minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)';   // 枠 642：釦は15。2列では閉じるが横いっぱい、3列では最後の段の三つ目
     }
     catGridFit();
     window.addEventListener('resize', catGridFit);
@@ -12105,7 +12121,7 @@ function advDecodeWav(ab) {
     } else {
       body.appendChild(setupPics(st.fix)); line.textContent = '× ' + st.fixLine; line.style.color = '#e0a060'; body.appendChild(line);
       row.appendChild(setupBtnEl('○ 直った', function(){ setupIdx++; setupBad = false; setupSave(); setupDraw(); }, true));
-      row.appendChild(setupBtnEl('詳しく', function(){ setupEl.style.display = 'none'; phoneAdviceOpen(); }));
+      row.appendChild(setupBtnEl('詳しく', function(){ setupEl.style.display = 'none'; if(setupIdx === 5) mascotUseOpen(); else phoneAdviceOpen(); }));   // 枠 706（棚68）：マスコットの段はマスコットの使い方へ
     }
     if(setupIdx > 0) row.appendChild(setupBtnEl('◀ 前へ', function(){ setupIdx--; setupBad = false; setupSave(); setupDraw(); }));
     body.appendChild(row);
@@ -12157,7 +12173,7 @@ function advDecodeWav(ab) {
       { pic: function(){ return [helpPgRow([helpPgEmoji('🐅'), helpPgEmoji('🐑'), helpPgEmoji('🐭')]), setupPics([12])]; }, line: '丸い釦を一回押すと、攻めか守りかが声で返る。' },
       { pic: function(){ return [helpPgRow([helpPgTiles(['m1', 'm2', 'm3', 'p5', 'p6', 's7', 'E', 'E']), helpPgArrow(), helpPgFake('判定する')])]; }, line: '牌を並べて「判定する」を押す。' },
       { pic: function(){ return [helpPgRow([helpPgTiles(['m1', 'm8'], '18m'), helpPgTiles(['E', 'S', 'W', 'N', 'P', 'F', 'C'], '1z〜7z'), helpPgTiles(['p5'], '0p', true)])]; }, line: '18m は一萬と八萬。字牌は z、赤五は 0。' },
-      { pic: function(){ return [setupPics([12, 13]), helpPgRow([helpPgFake('⚙️ セットアップ', function(){ helpPgEl.style.display = 'none'; setupOpen(); })])]; }, line: '用意は⚙️ 設定の「セットアップ」から。' },
+      { pic: function(){ return [setupPics([12, 13]), helpPgRow([helpPgFake('⚙️ セットアップ', function(){ helpPgEl.style.display = 'none'; setupOpen(); }), setupBtnEl('📘 設定の仕方', function(){ helpPgEl.style.display = 'none'; phoneAdviceOpen(); }), setupBtnEl('📘 マスコット', function(){ helpPgEl.style.display = 'none'; mascotUseOpen(); })])]; }, line: '用意は⚙️ 設定の「セットアップ」から。' },
       { pic: function(){ const t = ['m2', 'm3', 'm4', 'p6', 'p7', 's3', 's4', 's5', 'E']; return [helpPgTiles(t, '攻'), helpPgTiles(t, '攻')]; }, line: '同じ配牌なら、何度でも同じ答え。' },
       { pic: function(){ const f = (typeof ADV_FACE_IMG !== 'undefined') ? ADV_FACE_IMG : {}; return [helpPgRow(['butler', 'strategist', 'blunt', 'lady', 'french', 'ichihime', 'sensei'].map(function(k){ return helpPgImg(f[k], 40); })), helpPgRow([helpPgMark(helpPgTiles(['m5']), '2px solid #d9b45a', 1)])]; }, line: '人柄を押すと、見る牌が金の枠で光る。' },
       { pic: function(){ return [helpPgRow([helpPgImg(typeof CAT_TILE_GENBA !== 'undefined' ? CAT_TILE_GENBA : '', 40), helpPgEmoji('🫛'), helpPgEmoji('🎩'), helpPgImg(typeof USAGI_IMG !== 'undefined' ? USAGI_IMG : '', 40)]), helpPgRow([helpPgMark(helpPgTiles(['p1']), '2px solid rgb(120,170,220)', 1), helpPgMark(helpPgTiles(['s4']), '2px solid var(--jade)', 1), helpPgMark(helpPgTiles(['C']), '2px solid #c0392b', 1)])]; }, line: '猫は青・枝豆は緑・紳士は赤で牌が光る。兎は光らない。' },
