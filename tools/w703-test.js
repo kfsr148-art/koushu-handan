@@ -1,0 +1,122 @@
+// w703-test.js -- 枠 703（棚69）：⚙️ 設定の「セットアップ」の釦と、一段ずつ進む画面（v1627）の確かめ。
+//   当てる事：
+//     (A) ⚙️ 設定の格子に「セットアップ」の釦があり、「▶️ ずんだもんと現場猫」のすぐ後（空いていた升）にある。押す的は 44px 以上
+//     (B) 押すとセットアップの画面が開き、どの段も絵が一枚以上・字は一行（折り返して二行にならない）
+//     (C) ○ で次の段・× で直し方の絵と一行が出て、○（直った）まで次の段の字が出ない・◀ 前へ で戻る
+//     (D) 最後まで ○ で進むと「全部できた」が出る
+//     (E) 横 844x390・縦 390x844 の両方で、画面の外へはみ出さない（横の溢れが無い）
+//     (F) 頁の誤りが無い
+//   写し：reports/w703-<向き>-<段>-<刻>.png（各段の画面。× の画面も一枚）
+//   使い方（雲の ubuntu）：node tools/w703-test.js
+//   結果：reports/w703-<UTC刻>.md。FAIL があれば終了コード 1。上限 9 分。
+'use strict';
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const LIMIT_MS = 9 * 60 * 1000;
+const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
+const REPORT = path.join(ROOT, 'reports', 'w703-' + stamp + '.md');
+const lines = [];
+let fails = 0, done = false;
+function flush() {
+  const head = ['# w703 セットアップの釦と画面（' + stamp + ' UTC）', '', '結果：' + (done ? (fails ? 'FAIL ' + fails + ' 件' : 'PASS') : '途中'), '', '```'];
+  try { fs.mkdirSync(path.dirname(REPORT), { recursive: true }); fs.writeFileSync(REPORT, head.concat(lines, ['```', '']).join('\n')); } catch (e) { }
+}
+function put(kind, msg) { if (kind === 'FAIL') fails++; const l = kind + ' ' + msg; lines.push(l); console.log(l); flush(); }
+const ok = (c, m) => put(c ? 'PASS' : 'FAIL', m);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.m4a': 'audio/mp4', '.mp4': 'video/mp4', '.webp': 'image/webp' };
+const server = http.createServer((q, res) => {
+  q.resume();
+  let p = q.url.split('?')[0]; try { p = decodeURIComponent(p); } catch (e) { }
+  if (p === '/') p = '/koushu-handan.html';
+  const f = path.normalize(path.join(ROOT, p));
+  if (f.indexOf(ROOT) !== 0 || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('no'); }
+  const b = fs.readFileSync(f);
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Content-Length': b.length, 'Cache-Control': 'no-store' });
+  res.end(b);
+});
+const INIT = () => { HTMLMediaElement.prototype.play = function () { return Promise.resolve(); }; try { localStorage.removeItem('koushu_setup_step'); } catch (e) { } };
+
+const READ = () => {
+  const ov = document.getElementById('setupOverlay');
+  if (!ov || getComputedStyle(ov).display === 'none') return null;
+  const body = ov.querySelector('.su-body');
+  const svgs = body ? body.querySelectorAll('svg').length : 0;
+  const lineEl = body ? Array.from(body.children).find(c => c.tagName === 'DIV' && !c.querySelector('svg') && !c.querySelector('button')) : null;
+  let lineRows = 0;
+  if (lineEl) { const r = document.createRange(); r.selectNodeContents(lineEl); const tops = new Set(Array.from(r.getClientRects()).map(x => Math.round(x.top))); lineRows = tops.size; }
+  const btns = Array.from(ov.querySelectorAll('button')).map(b => { const r = b.getBoundingClientRect(); return { t: b.textContent.trim(), h: Math.round(r.height), w: Math.round(r.width) }; });
+  return { svgs, line: lineEl ? lineEl.textContent.trim() : '', lineRows, dots: (ov.querySelector('.su-dots') || {}).textContent || '', btns, overX: document.documentElement.scrollWidth > innerWidth + 1 || ov.scrollWidth > ov.clientWidth + 1 };
+};
+
+async function run(browser, base, vw, vh, tag) {
+  const errs = [];
+  const ctx = await browser.newContext({ viewport: { width: vw, height: vh } });
+  await ctx.addInitScript(INIT);
+  await ctx.route('**/*', rt => /^http:\/\/127\.0\.0\.1[:/]/.test(rt.request().url()) ? rt.continue() : rt.abort());
+  const page = await ctx.newPage();
+  page.on('pageerror', e => errs.push(String(e && e.message || e).slice(0, 160)));
+  page.on('dialog', d => d.dismiss().catch(() => { }));
+  await page.goto(base + '/koushu-handan.html', { waitUntil: 'load', timeout: 60000 });
+  try { await page.waitForSelector('#titleScreen:not(.t-loading)', { timeout: 20000 }); } catch (e) { }
+  await wait(600);
+  // (A) 設定の格子
+  await page.evaluate(() => { try { window.catRoomOpen(); } catch (e) { } });
+  await wait(500);
+  const A = await page.evaluate(() => {
+    const bs = Array.from(document.querySelectorAll('button')).filter(b => b.offsetParent !== null);
+    const su = bs.find(b => b.textContent.trim() === 'セットアップ'); const jb = bs.find(b => /ずんだもんと現場猫/.test(b.textContent));
+    if (!su) return null; const r = su.getBoundingClientRect();
+    return { prevIsJibaku: su.previousElementSibling === jb, h: Math.round(r.height), w: Math.round(r.width), bottom: Math.round(r.bottom), vh: innerHeight };
+  });
+  ok(!!A && A.prevIsJibaku && A.h >= 44, tag + '：(A) 設定の格子の「ずんだもんと現場猫」の後に「セットアップ」（' + (A ? A.w + 'x' + A.h + '・下端 ' + A.bottom + '／' + A.vh : '無い') + '）');
+  try { await page.locator('#catRoomOverlay, body').first().screenshot({ path: path.join(ROOT, 'reports', 'w703-' + tag + '-settings-' + stamp + '.png') }); } catch (e) { }
+  await page.evaluate(() => { const b = Array.from(document.querySelectorAll('button')).find(x => x.offsetParent !== null && x.textContent.trim() === 'セットアップ'); if (b) b.click(); });
+  await wait(400);
+  let r = await page.evaluate(READ);
+  ok(!!r, tag + '：(B) セットアップの画面が開く');
+  if (!r) { await ctx.close(); return errs; }
+  const total = 7; let lastLine = '';
+  for (let i = 0; i < total; i++) {
+    r = await page.evaluate(READ);
+    ok(r.svgs >= 1 && r.line && r.lineRows === 1, tag + '：(B) 段 ' + (i + 1) + '：絵 ' + r.svgs + '・字「' + r.line + '」（' + r.lineRows + ' 行）・' + r.dots);
+    ok(!r.overX, tag + '：(E) 段 ' + (i + 1) + '：横の溢れが無い');
+    ok(r.btns.every(b => b.h >= 44), tag + '：段 ' + (i + 1) + '：釦は全部 44px 以上（' + r.btns.map(b => b.t + ' ' + b.h).join('・') + '）');
+    await page.screenshot({ path: path.join(ROOT, 'reports', 'w703-' + tag + '-' + (i + 1) + '-' + stamp + '.png') });
+    // (C) × → 直し方 → ○（直った）
+    if (i === 0 || i === 3) {
+      await page.locator('#setupOverlay button', { hasText: '× できない' }).click(); await wait(200);
+      const x = await page.evaluate(READ);
+      ok(x.svgs >= 1 && /^× /.test(x.line) && x.lineRows === 1 && x.btns.some(b => b.t === '○ 直った') && !x.btns.some(b => b.t === '○ できた'), tag + '：(C) 段 ' + (i + 1) + ' の ×：直し方の絵 ' + x.svgs + '・字「' + x.line + '」・「○ 直った」まで先へ進まない');
+      await page.screenshot({ path: path.join(ROOT, 'reports', 'w703-' + tag + '-' + (i + 1) + 'x-' + stamp + '.png') });
+      await page.locator('#setupOverlay button', { hasText: '○ 直った' }).click(); await wait(200);
+      const y = await page.evaluate(READ);
+      ok(y.line !== r.line && y.line !== x.line, tag + '：(C) 段 ' + (i + 1) + '：直った後は次の段（「' + y.line + '」）');
+      if (i === 3) { await page.locator('#setupOverlay button', { hasText: '◀ 前へ' }).click(); await wait(200); const z = await page.evaluate(READ); ok(z.line === r.line, tag + '：(C) ◀ 前へ で段 4 に戻る'); await page.locator('#setupOverlay button', { hasText: '○ できた' }).click(); await wait(200); }
+    } else {
+      await page.locator('#setupOverlay button', { hasText: '○ できた' }).click(); await wait(200);
+    }
+    lastLine = r.line;
+  }
+  r = await page.evaluate(READ);
+  ok(r && /全部できた/.test(r.line) && r.svgs >= 1, tag + '：(D) 最後まで ○ で「' + (r && r.line) + '」');
+  await page.screenshot({ path: path.join(ROOT, 'reports', 'w703-' + tag + '-end-' + stamp + '.png') });
+  await ctx.close();
+  return errs;
+}
+
+async function main() {
+  const timer = setTimeout(() => { put('FAIL', '上限 9 分で切った'); done = true; flush(); process.exit(1); }, LIMIT_MS);
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const { chromium } = require('playwright');
+  const browser = await chromium.launch();
+  for (const [w, h, tag] of [[844, 390, 'yoko'], [390, 844, 'tate'], [568, 320, 'yoko-s']]) {
+    const errs = await run(browser, base, w, h, tag);
+    ok(errs.length === 0, tag + '：(F) 頁の誤りが無い' + (errs.length ? '（' + errs.slice(0, 2).join(' ／ ') + '）' : ''));
+  }
+  await browser.close();
+  clearTimeout(timer); done = true; flush(); server.close(); process.exit(fails ? 1 : 0);
+}
+main().catch(e => { put('FAIL', '落ちた：' + String(e && e.stack || e).slice(0, 300)); done = true; flush(); process.exit(1); });

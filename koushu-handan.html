@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1626">
+<html lang="ja" data-ver="1627">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1495,7 +1495,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1626</div>
+  <div id="verTag">v1627</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -11845,6 +11845,10 @@ function advDecodeWav(ab) {
     mascotUseBtn.type = 'button';
     mascotUseBtn.textContent = 'マスコットの使い方';
     mascotUseBtn.onclick = function(){ mascotUseOpen(); };
+    const setupBtn = document.createElement('button');   // 枠 703（棚69）：セットアップ。格子の空き升（ずんだもんと現場猫の右）に置く
+    setupBtn.type = 'button';
+    setupBtn.textContent = 'セットアップ';
+    setupBtn.onclick = function(){ setupOpen(); };
     const kotobaBtn = document.createElement('button');
     kotobaBtn.type = 'button';
     kotobaBtn.textContent = '言葉の一覧';
@@ -11872,12 +11876,12 @@ function advDecodeWav(ab) {
       }catch(e){}
     };
     buttonRow.appendChild(switchBtn); buttonRow.appendChild(edamameBtn); buttonRow.appendChild(shinshiBtn); buttonRow.appendChild(usagiBtn);
-    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(mascotUseBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);
+    buttonRow.appendChild(bgmBtn); buttonRow.appendChild(seBtn); buttonRow.appendChild(ledgerBtn); buttonRow.appendChild(weightBtn); buttonRow.appendChild(phoneBtn); buttonRow.appendChild(mascotUseBtn); buttonRow.appendChild(misdiagBtn); buttonRow.appendChild(kotobaBtn); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(setupBtn); buttonRow.appendChild(close);
     // ── ボタンの整列：2列のグリッド。長いラベルの4つは横いっぱい、短い4つは2列に揃える ──
     // 列は minmax(0,1fr)。ただの 1fr だと、格子の項目が中身の min-content まで列を押し広げるので、
     // 狭い画面（568x320）で二列ぶんが器を超え、右端のボタンが枠の外へはみ出していた。
     buttonRow.style.cssText = 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%; max-width:340px; box-sizing:border-box;';
-    [switchBtn, edamameBtn, shinshiBtn, usagiBtn, ledgerBtn, weightBtn, phoneBtn, mascotUseBtn, misdiagBtn, kotobaBtn, jibakuBtn, close].forEach(function(b){
+    [switchBtn, edamameBtn, shinshiBtn, usagiBtn, ledgerBtn, weightBtn, phoneBtn, mascotUseBtn, misdiagBtn, kotobaBtn, jibakuBtn, setupBtn, close].forEach(function(b){
       // 字は折り返させる。nowrap のままだと、いちばん長い札（▶ ずんだもんと現場猫）の min-content が
       // 列より広くなり、狭い画面で枠からはみ出す。折り返せば列の幅に収まり、字も削らずに済む。
       b.style.cssText = 'padding:7px 8px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; line-height:1.25; text-align:center; width:100%; box-sizing:border-box;';
@@ -11885,6 +11889,7 @@ function advDecodeWav(ab) {
     // 三群の見分け：枠色で分ける。スイッチ=金茶(既定 #8a7f5c)／記録=青灰／再生=赤茶
     [ledgerBtn, misdiagBtn].forEach(function(b){ b.style.borderColor = '#5c7f8a'; });
     jibakuBtn.style.borderColor = '#8a5c62';
+    jibakuBtn.style.minHeight = '44px'; setupBtn.style.minHeight = '44px';   // 枠 703：セットアップは押す的 44px（作法10）。同じ段のずんだもんと現場猫も揃える
     weightBtn.style.minHeight = '44px'; phoneBtn.style.minHeight = '44px';   // v1577（枠 581）：説明書の釦を足して偶数に戻ったので、審判の重みと並べる（横いっぱいにすると狭い画面で一段はみ出す）
     /* v1600（枠 640）：声・マスコットで釦が8段になり、背の低い横長（900x300）で下が 8px はみ出した。
        高さが 340px 未満で幅が 700px 以上の時だけ3列にして6段に詰める（釦の大きさは削らない）。それ以外は今の2列。 */
@@ -12015,6 +12020,80 @@ function advDecodeWav(ab) {
     mascotUseEl.style.display = 'flex';
   }
   window.mascotUseOpen = mascotUseOpen;
+  /* 枠 703（棚69）：セットアップ。初めての人が押す順に一段ずつ、絵と一行の字で出す。○で次の段、×ならその場で直し方の絵と一行、直る（○）まで先へ進まない。
+     絵は「麻雀の助言の設定の仕方」（<template id="phoneAdviceTpl">）の手順の絵をその場で写して使い回す（同じ絵を二か所に持たない）。数は手順の並びの番号（0 から）。
+     細かい手順は「詳しく」で説明書へ飛ぶ（同じ事を二か所に書かない）。どこまで進んだかはこの端末の localStorage koushu_setup_step にだけ置く。
+     今の版は○×を本人が押す。頁から確かめられる段の自動の確かめ（/ping・番地・小窓の頁・声の印）は次の版で足す。 */
+  const SETUP_STEPS = [
+    { pic:[0, 1], line:'受け口の一式を展開して、始めのファイルを開く。', fix:[1, 2], fixLine:'黒い窓が出ない時は、始めのファイルをもう一度ダブルクリック。' },
+    { pic:[3], line:'黒い窓を閉じずに、パソコンをつけたままにする。', fix:[17], fixLine:'返事が無い時は、始めのファイルを開き直す。' },
+    { pic:[12], line:'番地の知らせが iPhone に来たかを見る。', fix:[15], fixLine:'来ない時は、受け口を開き直して知らせを待つ。' },
+    { pic:[4, 9, 11], line:'ショートカットを入れて、丸い釦に割り当てる。', fix:[6, 7, 8, 10], fixLine:'丸い釦が無い時は、AssistiveTouch をオンにする。' },
+    { pic:[13], line:'盤面の下の「声：ON／OFF」で声の入り切りを選ぶ。', fix:[13], fixLine:'声が出ない時は、ON にして iPhone の消音を外す。' },
+    { pic:[14], line:'「マスコット」の頁を触って小窓にし、端へ寄せる。', fix:[15], fixLine:'小窓が出ない時は、「マスコット」を押し直す。' },
+    { pic:[16], line:'雀魂の局の始まりに、丸い釦を一度押す。', fix:[16, 17], fixLine:'問いが出たら「常に許可」。声が来ない時は受け口を開き直す。' }
+  ];
+  let setupEl = null, setupIdx = 0, setupBad = false;
+  function setupPics(list){
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:6px 0;';
+    const tpl = document.getElementById('phoneAdviceTpl'); const steps = tpl ? tpl.content.querySelectorAll('.step') : [];
+    list.forEach(function(k){ const st = steps[k]; const sv = st && st.querySelector('svg'); if(!sv) return; const c = sv.cloneNode(true); c.setAttribute('width', '168'); c.setAttribute('height', '126'); c.style.cssText = 'background:#151a20; border-radius:8px; flex:0 0 auto;'; wrap.appendChild(c); });
+    return wrap;
+  }
+  function setupBtnEl(label, fn, strong){
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = fn;
+    b.style.cssText = 'min-width:88px; min-height:44px; padding:6px 14px; border-radius:10px; border:1px solid ' + (strong ? '#d9c98a' : '#8a7f5c') + '; background:' + (strong ? '#3a4a3a' : '#2c3644') + '; color:#e8e2d0; font-size:13px; white-space:nowrap;';
+    return b;
+  }
+  function setupDraw(){
+    const body = setupEl.querySelector('.su-body'); body.innerHTML = '';
+    const dots = setupEl.querySelector('.su-dots');
+    dots.textContent = SETUP_STEPS.map(function(_, i){ return i < setupIdx ? '○' : (i === setupIdx ? '●' : '・'); }).join(' ') + '　' + Math.min(setupIdx + 1, SETUP_STEPS.length) + '／' + SETUP_STEPS.length;
+    const line = document.createElement('div'); line.style.cssText = 'font-size:13px; text-align:center; margin:6px 0;';
+    const row = document.createElement('div'); row.style.cssText = 'display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px;';
+    if(setupIdx >= SETUP_STEPS.length){
+      line.textContent = '○ 全部できた。これで使えます。';
+      body.appendChild(setupPics([16])); body.appendChild(line);
+      row.appendChild(setupBtnEl('はじめから', function(){ setupIdx = 0; setupBad = false; setupSave(); setupDraw(); }));
+      body.appendChild(row); return;
+    }
+    const st = SETUP_STEPS[setupIdx];
+    if(!setupBad){
+      body.appendChild(setupPics(st.pic)); line.textContent = st.line; body.appendChild(line);
+      row.appendChild(setupBtnEl('○ できた', function(){ setupIdx++; setupBad = false; setupSave(); setupDraw(); }, true));
+      row.appendChild(setupBtnEl('× できない', function(){ setupBad = true; setupDraw(); }));
+    } else {
+      body.appendChild(setupPics(st.fix)); line.textContent = '× ' + st.fixLine; line.style.color = '#e0a060'; body.appendChild(line);
+      row.appendChild(setupBtnEl('○ 直った', function(){ setupIdx++; setupBad = false; setupSave(); setupDraw(); }, true));
+      row.appendChild(setupBtnEl('詳しく', function(){ setupEl.style.display = 'none'; phoneAdviceOpen(); }));
+    }
+    if(setupIdx > 0) row.appendChild(setupBtnEl('◀ 前へ', function(){ setupIdx--; setupBad = false; setupSave(); setupDraw(); }));
+    body.appendChild(row);
+  }
+  function setupSave(){ try { localStorage.setItem('koushu_setup_step', String(setupIdx)); } catch(e){} }
+  function setupOpen(){
+    if(!setupEl){
+      const ov = document.createElement('div');
+      ov.id = 'setupOverlay';
+      ov.style.cssText = 'display:none; position:fixed; inset:0; z-index:100000; background:#0c0f12; color:#e8e2d0; flex-direction:column; align-items:center; padding:10px; box-sizing:border-box; overflow-y:auto;';
+      const sheet = document.createElement('div'); sheet.style.cssText = 'width:100%; max-width:620px;';
+      const head = document.createElement('div'); head.style.cssText = 'display:flex; align-items:center; gap:10px;';
+      const ttl = document.createElement('span'); ttl.textContent = '◆ セットアップ'; ttl.style.cssText = 'font-size:12px; font-weight:bold;';
+      const dots = document.createElement('span'); dots.className = 'su-dots'; dots.style.cssText = 'font-size:12px; color:#d9c98a; letter-spacing:.1em;';
+      const close = setupBtnEl('閉じる ✕', function(){ ov.style.display = 'none'; catRoomOpen(); }); close.style.marginLeft = 'auto'; close.style.fontSize = '11px';
+      head.appendChild(ttl); head.appendChild(dots); head.appendChild(close);
+      const body = document.createElement('div'); body.className = 'su-body';
+      sheet.appendChild(head); sheet.appendChild(body); ov.appendChild(sheet);
+      document.body.appendChild(ov);
+      setupEl = ov;
+      try { const v = parseInt(localStorage.getItem('koushu_setup_step') || '0', 10); setupIdx = (v >= 0 && v <= SETUP_STEPS.length) ? v : 0; } catch(e){ setupIdx = 0; }
+    }
+    setupBad = false; setupDraw();
+    if(catRoomEl){ catRoomEl.style.display = 'none'; }
+    setupEl.style.display = 'flex';
+  }
+  window.setupOpen = setupOpen;
   /* v1575（枠 577）：設定の「審判の重み」。11人＋大元を 0〜10 で（既定は全員5＝今の判定と同じ）。保存は localStorage の judgeWeights。
      0＝その審判を外す／全員0＝猫の気まぐれ／一人だけ1以上＝その審判の半々の線だけで決める（線を引けない審判は票の形のまま）。決め方は judgeDecide。 */
   /* v（枠 611）：審判の重みの採点（0〜100点）。物差し＝「攻めと言った手の平均点棒 − 守りと言った手の平均点棒」。差0＝0点・表の d100（ランダムの重み5万組に1組の強さの差）＝100点・間はまっすぐ・0〜100で止める。
