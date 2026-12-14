@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1633">
+<html lang="ja" data-ver="1634">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1495,7 +1495,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1633</div>
+  <div id="verTag">v1634</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -12146,6 +12146,7 @@ function advDecodeWav(ab) {
   function helpPgFake(label, fn){ const b = setupBtnEl(label, fn || function(){}, true); b.style.outline = '2px solid #d9c98a'; b.style.outlineOffset = '3px'; return b; }
   function helpPgImg(src, px){ if(!src) return null; const i = document.createElement('img'); i.src = src; i.alt = ''; i.style.cssText = 'width:' + px + 'px; height:' + px + 'px; object-fit:contain; border-radius:6px;'; return i; }
   function helpPgMark(box, ol, op){ const t = box.querySelector('.dora-face'); if(t){ t.style.outline = ol; t.style.outlineOffset = '2px'; t.style.opacity = String(op); } return box; }
+  function helpPgCard(w, m){ const c = document.createElement('div'); c.className = 'hp-card'; c.style.cssText = 'min-width:64px; max-width:180px; padding:8px 10px; border:1px solid #8a7f5c; border-radius:10px; background:#1b2430; text-align:center;'; const a = document.createElement('div'); a.textContent = w; a.style.cssText = 'font-size:14px; font-weight:bold; color:#d9c98a;'; c.appendChild(a); if(m){ const b = document.createElement('div'); b.textContent = m; b.style.cssText = 'font-size:12px; margin-top:4px; line-height:1.4;'; c.appendChild(b); } return c; }
   function helpPgArrow(){ const a = document.createElement('span'); a.textContent = '➡'; a.style.cssText = 'font-size:30px; color:#d9c98a;'; return a; }
   const HELP_PAGES = {
     engine: [
@@ -12157,12 +12158,16 @@ function advDecodeWav(ab) {
       { pic: function(){ const f = (typeof ADV_FACE_IMG !== 'undefined') ? ADV_FACE_IMG : {}; return [helpPgRow(['butler', 'strategist', 'blunt', 'lady', 'french', 'ichihime', 'sensei'].map(function(k){ return helpPgImg(f[k], 40); })), helpPgRow([helpPgMark(helpPgTiles(['m5']), '2px solid #d9b45a', 1)])]; }, line: '人柄を押すと、見る牌が金の枠で光る。' },
       { pic: function(){ return [helpPgRow([helpPgImg(typeof CAT_TILE_GENBA !== 'undefined' ? CAT_TILE_GENBA : '', 40), helpPgEmoji('🫛'), helpPgEmoji('🎩'), helpPgImg(typeof USAGI_IMG !== 'undefined' ? USAGI_IMG : '', 40)]), helpPgRow([helpPgMark(helpPgTiles(['p1']), '2px solid rgb(120,170,220)', 1), helpPgMark(helpPgTiles(['s4']), '2px solid var(--jade)', 1), helpPgMark(helpPgTiles(['C']), '2px solid #c0392b', 1)])]; }, line: '猫は青・枝豆は緑・紳士は赤で牌が光る。兎は光らない。' },
       { pic: function(){ return [helpPgRow([helpPgMark(helpPgTiles(['m3'], '面子候補'), '2px solid #d9b45a', 1), helpPgMark(helpPgTiles(['p7'], '有効牌'), '2px dashed #d9b45a', 1), helpPgMark(helpPgTiles(['s9'], '浮き牌'), 'none', 0.4)])]; }, line: '実線の金は面子候補、点線は有効牌、薄いのは浮き牌。' },
-      { pic: function(){ return [helpPgRow([helpPgFake('📖 続きを読む', function(){ helpPgEl.style.display = 'none'; const ov0 = document.getElementById('infoListOverlay'); if(ov0) ov0.classList.add('_fromInfoList'); const ov1 = document.getElementById('engineHelpOverlay'); if(ov1) ov1.classList.add('show'); })])]; }, line: '見張り台と言葉は、続きの読み物に。' }
+      { pic: function(){ return [helpPgRow([helpPgImg(typeof ADV_CAPTAIN_IMG !== 'undefined' ? ADV_CAPTAIN_IMG : '', 64), helpPgFake('攻'), helpPgFake('守')])]; }, line: '船長の出す配牌に「攻」か「守」で答える。' },
+      { pic: function(){ return [helpPgRow(['攻守', '猫牌', '枝豆', 'AI', '国士'].map(function(t){ return helpPgCard(t, ''); }))]; }, line: '練習は5つ。上の切り替えで行き来する。' },
+      { many: function(){ const src = document.getElementById('glossaryBlock'); if(!src) return []; const items = Array.from(src.querySelectorAll('b')).slice(1).map(function(b){ const m = (b.nextSibling && b.nextSibling.textContent || '').replace(/^[：:\s]+/, '').trim(); return { w: b.textContent.trim(), m: m }; }); const out = []; for(let i = 0; i < items.length; i += 3){ const g = items.slice(i, i + 3); out.push({ pic: function(){ return [helpPgRow(g.map(function(x){ return helpPgCard(x.w, x.m); }))]; }, line: 'たまに出る言葉（' + (i / 3 + 1) + '／' + Math.ceil(items.length / 3) + '）' }); } return out; } },
+      { pic: function(){ return [helpPgRow([helpPgFake('📖 続きを読む', function(){ helpPgEl.style.display = 'none'; const ov0 = document.getElementById('infoListOverlay'); if(ov0) ov0.classList.add('_fromInfoList'); const ov1 = document.getElementById('engineHelpOverlay'); if(ov1) ov1.classList.add('show'); })])]; }, line: '見抜く手順と答えの確かさは、続きの読み物に。' }
     ]
   };
   let helpPgEl = null, helpPgKey = '', helpPgIdx = 0;
+  function helpPgPages(key){ const out = []; (HELP_PAGES[key] || []).forEach(function(p){ if(p.many){ p.many().forEach(function(q){ out.push(q); }); } else out.push(p); }); return out; }
   function helpPgDraw(){
-    const pages = HELP_PAGES[helpPgKey] || []; const pg = pages[helpPgIdx]; if(!pg) return;
+    const pages = helpPgPages(helpPgKey); const pg = pages[helpPgIdx]; if(!pg) return;
     const body = helpPgEl.querySelector('.hp-body'); body.innerHTML = '';
     helpPgEl.querySelector('.hp-dots').textContent = pages.map(function(_, i){ return i === helpPgIdx ? '●' : '・'; }).join(' ') + '　' + (helpPgIdx + 1) + '／' + pages.length;
     pg.pic().forEach(function(n){ if(n) body.appendChild(n); });

@@ -108,7 +108,7 @@ async function run(browser, base, vw, vh, tag) {
     if (!ov || getComputedStyle(ov).display === 'none') return null;
     const body = ov.querySelector('.hp-body'); const line = body.querySelector('.hp-line');
     const lh = line ? parseFloat(getComputedStyle(line).lineHeight) || 20 : 20;
-    return { pics: body.querySelectorAll('svg, .dora-face').length + (/[🐅🐑🐭]/u.test(body.textContent) ? 1 : 0), line: line ? line.textContent : '', cut: line ? line.scrollWidth > line.clientWidth + 1 : true, rows: line ? Math.round(line.getBoundingClientRect().height / lh) : 0, overX: document.documentElement.scrollWidth > window.innerWidth + 1, btns: Array.from(ov.querySelectorAll('button')).filter(b => b.offsetParent !== null).map(b => ({ t: b.textContent.trim(), h: Math.round(b.getBoundingClientRect().height) })), dots: (ov.querySelector('.hp-dots') || {}).textContent || '' };
+    return { pics: body.querySelectorAll('svg, .dora-face, img, .hp-card').length + (/[🐅🐑🐭]/u.test(body.textContent) ? 1 : 0), line: line ? line.textContent : '', cut: line ? line.scrollWidth > line.clientWidth + 1 : true, rows: line ? Math.round(line.getBoundingClientRect().height / lh) : 0, overX: document.documentElement.scrollWidth > window.innerWidth + 1, btns: Array.from(ov.querySelectorAll('button')).filter(b => b.offsetParent !== null).map(b => ({ t: b.textContent.trim(), h: Math.round(b.getBoundingClientRect().height) })), dots: (ov.querySelector('.hp-dots') || {}).textContent || '' };
   };
   await page.evaluate(() => { const o = document.getElementById('setupOverlay'); if (o) o.style.display = 'none'; try { window.openInfoList && window.openInfoList(); } catch (e) { } try { window.openInfoDetail('engine'); } catch (e) { } });
   await wait(300);
