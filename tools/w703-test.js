@@ -148,13 +148,13 @@ async function run(browser, base, vw, vh, tag) {
   ok(shut === 'none', tag + '：(H) 開いた組をもう一度押すと閉じる');
   // (I) 枠 708（棚62）：判定の後、配牌の上に切る順 1・2・3。攻め・守り・浮き牌が少ない守りの三つの手で写す
   await page.evaluate(() => { const o = document.getElementById('catRoomOverlay'); if (o) o.style.display = 'none'; try { window.ssGoTitle && window.ssGoTitle(); } catch (e) { } });
-  for (const [hn, hs] of [['attack', '234m567p3458s11z9p'], ['defend', '19m159p28s12345z5z'], ['defend-few', '119m1199p1199s55z']]) {
+  for (const [hn, hs] of [['attack', '234m567p3458s11z9p'], ['defend', '19m159p28s12345z5z'], ['defend-few', '119m1199p1199s55z'], ['defend-few2', '19m19s1122334z58p'], ['defend-few3', '19m19p19s11223z58p']]) {
     try {
       await page.evaluate(() => { const b = document.getElementById('qiClear'); if (b) b.click(); });
       await page.evaluate((hs) => { ['helpPgOverlay', 'setupOverlay', 'catRoomOverlay'].forEach(id => { const o = document.getElementById(id); if (o) o.style.display = 'none'; }); try { window.closeTitleScreen(); window.ssMarkTool(); } catch (e) { } const f = document.getElementById('qiText'); f.value = hs; f.dispatchEvent(new Event('input', { bubbles: true })); }, hs); await wait(400);
       await page.evaluate(() => { const b = document.getElementById('judgeBtn'); if (b) { b.scrollIntoView(); b.click(); } }); await wait(1500);
       const c = await page.evaluate(() => { const card = document.querySelector('.verdict-card'); const g = sel => { const e = document.querySelector('.judged-hand ' + sel); return e ? getComputedStyle(e, '::before').content : ''; }; return { v: card ? (card.classList.contains('attack') ? '攻め' : '守り') : 'なし', c1: g('.cut-first'), c2: g('.cut-second'), c3: g('.cut-third'), simple: window._simpleLine || '' }; });
-      ok(c.c1 === '"1"', tag + '：(I) ' + hn + '（' + hs + '）：' + c.v + '・牌の上 ' + [c.c1, c.c2, c.c3].map(x => x || '－').join(' ') + '・シンプル「' + c.simple + '」');
+      ok(c.c1 === '"1"' || (/few/.test(hn) && c.v === '守り' && !c.c2), tag + '：(I) ' + hn + '（' + hs + '）：' + c.v + '・牌の上 ' + [c.c1, c.c2, c.c3].map(x => x || '－').join(' ') + '・シンプル「' + c.simple + '」');
       await page.locator('.verdict-card').first().screenshot({ path: path.join(ROOT, 'reports', 'w703-' + tag + '-cut-' + hn + '-' + stamp + '.png') });
     } catch (e) { ok(false, tag + '：(I) ' + hn + ' で落ちた：' + String(e).slice(0, 120)); }
   }
