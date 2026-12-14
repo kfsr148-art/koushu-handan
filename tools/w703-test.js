@@ -61,18 +61,21 @@ async function run(browser, base, vw, vh, tag) {
   await page.goto(base + '/koushu-handan.html', { waitUntil: 'load', timeout: 60000 });
   try { await page.waitForSelector('#titleScreen:not(.t-loading)', { timeout: 20000 }); } catch (e) { }
   await wait(600);
-  // (A) 設定の格子
-  await page.evaluate(() => { try { window.catRoomOpen(); } catch (e) { } });
-  await wait(500);
+  // (A) 枠 709：セットアップはタイトル画面の説明欄の隣。⚙️ 設定の格子には無い
   const A = await page.evaluate(() => {
-    const bs = Array.from(document.querySelectorAll('button')).filter(b => b.offsetParent !== null);
-    const su = bs.find(b => b.textContent.trim() === 'セットアップ'); const jb = bs.find(b => /ずんだもんと現場猫/.test(b.textContent));
-    if (!su) return null; const r = su.getBoundingClientRect();
-    return { prevIsJibaku: su.previousElementSibling === jb, h: Math.round(r.height), w: Math.round(r.width), bottom: Math.round(r.bottom), vh: innerHeight };
+    const bs = Array.from(document.querySelectorAll('#titleScreen button')).filter(b => b.offsetParent !== null);
+    const su = bs.find(b => /セットアップ/.test(b.textContent)); const inf = bs.find(b => /説明欄/.test(b.textContent));
+    if (!su || !inf) return null; const r = su.getBoundingClientRect(), q = inf.getBoundingClientRect();
+    return { side: Math.abs(r.top - q.top) < 2 && r.left > q.left, h: Math.round(r.height), w: Math.round(r.width), bottom: Math.round(r.bottom), vh: innerHeight, overX: document.documentElement.scrollWidth > innerWidth + 1 };
   });
-  ok(!!A && A.prevIsJibaku && A.h >= 44, tag + '：(A) 設定の格子の「ずんだもんと現場猫」の後に「セットアップ」（' + (A ? A.w + 'x' + A.h + '・下端 ' + A.bottom + '／' + A.vh : '無い') + '）');
-  try { await page.locator('#catRoomOverlay, body').first().screenshot({ path: path.join(ROOT, 'reports', 'w703-' + tag + '-settings-' + stamp + '.png') }); } catch (e) { }
-  await page.evaluate(() => { const b = Array.from(document.querySelectorAll('button')).find(x => x.offsetParent !== null && x.textContent.trim() === 'セットアップ'); if (b) b.click(); });
+  ok(!!A && A.side && A.bottom <= A.vh && !A.overX, tag + '：(A) タイトル画面の「説明欄」の隣に「セットアップ」（' + (A ? A.w + 'x' + A.h + '・下端 ' + A.bottom + '／' + A.vh : '無い') + '）');
+  await page.screenshot({ path: path.join(ROOT, 'reports', 'w703-' + tag + '-title-' + stamp + '.png') });
+  await page.evaluate(() => { try { window.catRoomOpen(); } catch (e) { } }); await wait(400);
+  const inSet = await page.evaluate(() => Array.from(document.querySelectorAll('#catRoomOverlay button, body > div button')).filter(b => b.offsetParent !== null && /セットアップ/.test(b.textContent) && !b.closest('#titleScreen')).length);
+  ok(inSet === 0, tag + '：(A) ⚙️ 設定の格子に「セットアップ」が無い（' + inSet + '）');
+  try { await page.screenshot({ path: path.join(ROOT, 'reports', 'w703-' + tag + '-settings-' + stamp + '.png') }); } catch (e) { }
+  await page.evaluate(() => { const o = document.getElementById('catRoomOverlay'); if (o) o.style.display = 'none'; Array.from(document.querySelectorAll('div')).forEach(d => { if (d.style && d.style.zIndex === '' ) return; }); });
+  await page.evaluate(() => { const b = Array.from(document.querySelectorAll('#titleScreen button')).find(x => /セットアップ/.test(x.textContent)); if (b) b.click(); });
   await wait(400);
   let r = await page.evaluate(READ);
   ok(!!r, tag + '：(B) セットアップの画面が開く');
