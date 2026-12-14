@@ -17,8 +17,21 @@
      （v1523 の重みを測った時と同じ当て方。w729-refit.js も同じ当て方で当て直す）。
    ＊乱数：山は種（--seed と山の番号）で決まる。打ち手の中に乱数は無い（majiang-ai は乱数を使わない）ので、同じ手の番号は何度回しても同じ結果。
 
+   ＊打ち方 v2（枠 732 の段 5・--play v2）：正解の作り方を、判定の言う「攻め」「守り」そのものに寄せた。v1 は上のまま残す（--play v1 が既定）。
+       押し v2 … その席だけ「押し切り」：majiang-ai のまま打つが、他家の立直・副露に降りない（select_dapai の危険度を見ない・
+                  立直者がいても鳴きの敷居を立直無しの時と同じにする・槓も同じ）。九種九牌も流さない。和了・立直は majiang-ai のまま。
+                  残り三席は majiang-ai のまま。席ごとに押しを一局ずつ打つ（v1 の「四席とも majiang-ai の一局」を使い回さない＝相手の打ち方をオリの局と揃える）。
+       オリ v2 … その席だけ「安全牌を残す完全オリ」：和了・鳴き・槓・立直・九種九牌はしない（v1 と同じ）。切る牌の決め：
+         1) 脅威の他家＝立直した他家と、副露が二つ以上の他家。脅威が居れば、脅威ごとの危険度（suan_weixian を v1 と同じ割合に直した数）の最大が最小の牌を切る。
+         2) 脅威が居ない間で自分の捨て牌が 11 枚未満なら、「後で安全牌として使えない牌」から切る：他家三人ぶんの危険度の最大（v1 の weixianAny）が最大の牌を切る
+            （＝危ない牌を先に捨て、字牌・端・現物など後で使える安全牌を手に残す）。
+         3) 脅威が居ないが自分の捨て牌が 11 枚以上なら、だまの聴牌が増える頃として、他家三人ぶんの危険度の最大が最小の牌を切る。
+         4) 同じ危険度なら、手の中の同じ牌の枚数が少ない方を先に切る（対子・刻子の安全牌は後で続けて切れるので残す）。それも同じなら get_dapai の順で先の牌。
+       一山＝押し 4局＋オリ 4局（v1 は押し 1局＋オリ 4局）。重さは v1 のおよそ 1.6 倍。
+
    使い方
      node tools/w729-push-fold.js --count 5                    … 手元の小さい試し（5手＝山2つ・押し2局＋オリ5局）
+     node tools/w729-push-fold.js --count 5 --play v2          … 打ち方 v2 の試し（5手＝押し5局＋オリ5局）
      node tools/w729-push-fold.js --start 0 --count 500         … 手 0〜499 を回す
      node tools/w729-push-fold.js --start 0 --count 500 --out out/part-0.tsv --max-sec 3000
        --seed N     山の種の元（既定 729）
@@ -47,10 +60,12 @@ const START = Math.max(0, Number(opt('--start', 0)) || 0);
 const COUNT = Math.max(1, Number(opt('--count', 5)) || 5);
 const SEED = Number(opt('--seed', 729)) || 729;
 const MAX_SEC = Number(opt('--max-sec', 0)) || 0;
-const OUT = path.resolve(opt('--out', path.join(ROOT, 'reports', 'w729-pf-' + START + '-' + COUNT + '.tsv')));
+const PLAY = String(opt('--play', 'v1')) === 'v2' ? 'v2' : 'v1';
+const OUT = path.resolve(opt('--out', path.join(ROOT, 'reports', 'w729-pf-' + (PLAY === 'v2' ? 'v2-' : '') + START + '-' + COUNT + '.tsv')));
 
 const HEAD = ['手', '局', '席', '親', '配牌', 'verdict', 'borderline', 'goodShapes', 'shapeNeeded', 'baseShanten',
-  '押し点', 'オリ点', '差', '押し結果', 'オリ結果', '押し立直', '押し巡目', 'オリ巡目', 'オリ聴牌', '種', '秒'];
+  '押し点', 'オリ点', '差', '押し結果', 'オリ結果', '押し立直', '押し巡目', 'オリ巡目', 'オリ聴牌', '種', '秒', '打ち方'];
+const FOLD_LATE = 11;   /* オリ v2：脅威が居なくても、自分の捨て牌がこの枚数に届いたら危険度の低い牌から切る */
 
 /* ---------- 種つきの乱数（mulberry32） ---------- */
 function rng(seed) {
@@ -88,10 +103,37 @@ class FixedGame extends Majiang.Game {
   jieju() { if (!this._endDefen) { this._endDefen = this._model.defen.slice(); } return super.jieju(); }
 }
 
-/* 打ち手。foldSeat（門風＝起家0なので席と同じ）の席だけ完全オリ。-1 なら全員 majiang-ai のまま。 */
+/* 打ち手。foldSeat（門風＝起家0なので席と同じ）の席だけ完全オリ。-1 なら全員 majiang-ai のまま。
+   pushSeat の席だけ押し切り（v2）。foldStyle は 'v1'（一番安全な牌）か 'v2'（安全牌を残す）。 */
 class Player extends AI {
-  constructor(foldSeat) { super(); this._foldSeat = foldSeat; this._fold = false; }
-  qipai(qipai) { super.qipai(qipai); this._fold = (this._menfeng === this._foldSeat); }
+  constructor(foldSeat, pushSeat, foldStyle) {
+    super(); this._foldSeat = foldSeat; this._pushSeat = (pushSeat === undefined ? -1 : pushSeat); this._foldStyle = foldStyle || 'v1';
+    this._fold = false; this._push = false;
+  }
+  qipai(qipai) { super.qipai(qipai); this._fold = (this._menfeng === this._foldSeat); this._push = (this._menfeng === this._pushSeat); }
+  /* ---------- 押し切り（v2） ---------- */
+  /* 自分の盤の写しの中だけで、他家の立直を一時的に無いことにして fn を回す（盤は打ち手ごとの写し・同期で戻す）。 */
+  withoutLizhi(fn) {
+    const ss = this._model.shoupai, keep = ss.map(s => s._lizhi);
+    ss.forEach((s, l) => { if (l !== this._menfeng) { s._lizhi = false; } });
+    try { return fn(); } finally { ss.forEach((s, l) => { s._lizhi = keep[l]; }); }
+  }
+  select_dapai(info) {
+    if (!this._push) { return super.select_dapai(info); }
+    const sp = this._suanpai;
+    sp.suan_weixian_all = () => null;               /* 危険度を見ない＝降りない */
+    try { return super.select_dapai(info); } finally { delete sp.suan_weixian_all; }
+  }
+  select_fulou(dapai, info) {
+    if (!this._push) { return super.select_fulou(dapai, info); }
+    return this.withoutLizhi(() => super.select_fulou(dapai, info));
+  }
+  select_gang(info) {
+    if (!this._push) { return super.select_gang(info); }
+    return this.withoutLizhi(() => super.select_gang(info));
+  }
+  select_pingju() { return this._push ? false : super.select_pingju(); }
+  /* ---------- 完全オリ ---------- */
   action_zimo(zimo, gangzimo) {
     if (!this._fold) { return super.action_zimo(zimo, gangzimo); }
     if (zimo.l !== this._menfeng) { return this._callback(); }
@@ -112,10 +154,10 @@ class Player extends AI {
     this._callback();                              /* 槍槓もしない */
   }
   /* 立直が無い間の危険度：suan_weixian_all と同じ数え方を、立直の有無を問わず他家三人に当てた最大。 */
-  weixianAny(bingpai) {
+  weixianAny(bingpai, only) {
     const sp = this._suanpai, me = this._menfeng, all = {};
     for (let l = 0; l < 4; l++) {
-      if (l === me) { continue; }
+      if (l === me || (only && !only.includes(l))) { continue; }
       const w = {}; let sum = 0;
       for (const s of ['m', 'p', 's', 'z']) {
         for (let n = 1; n < sp._paishu[s].length; n++) { w[s + n] = sp.suan_weixian(s + n, l, bingpai[s][n]); sum += w[s + n]; }
@@ -128,6 +170,7 @@ class Player extends AI {
     return p => all[p[0] + (+p[1] || 5)];
   }
   foldDapai() {
+    if (this._foldStyle === 'v2') { return this.foldDapaiV2(); }
     const bp = this.shoupai._bingpai;
     const wx = this._suanpai.suan_weixian_all(bp) || this.weixianAny(bp);
     let best = null, min = Infinity;
@@ -137,12 +180,32 @@ class Player extends AI {
     }
     return best || this.get_dapai(this.shoupai)[0];
   }
+  /* オリ v2：安全牌を残す（決めは頭の注 1〜4）。 */
+  foldDapaiV2() {
+    const sh = this.shoupai, bp = sh._bingpai, me = this._menfeng, sp = this._suanpai;
+    const threats = [0, 1, 2, 3].filter(l => l !== me && (sp._lizhi[l] || (this._model.shoupai[l]._fulou || []).length >= 2));
+    const myDiscards = (this.he && this.he._pai) ? this.he._pai.length : 0;
+    let wx, keepSafe;
+    if (threats.length) { wx = this.weixianAny(bp, threats); keepSafe = false; }
+    else { wx = this.weixianAny(bp); keepSafe = myDiscards < FOLD_LATE; }
+    const copies = p => { const n = +p[1] || 5; return (bp[p[0]] && bp[p[0]][n]) || 0; };
+    const cand = this.get_dapai(sh);
+    let best = null, bv = null, bc = null;
+    for (const p of cand) {
+      const v = wx(p) || 0, c = copies(p);
+      const better = best === null ? true
+        : (keepSafe ? v > bv + 1e-9 : v < bv - 1e-9) ? true
+          : (Math.abs(v - bv) <= 1e-9 && c < bc);
+      if (better) { best = p; bv = v; bc = c; }
+    }
+    return best || cand[0];
+  }
 }
 
 /* 一局打って、局の記録・控えた持ち点を返す。 */
-function play(w, foldSeat) {
+function play(w, foldSeat, pushSeat) {
   let paipu = null;
-  const players = [0, 1, 2, 3].map(() => new Player(foldSeat));
+  const players = [0, 1, 2, 3].map(() => new Player(foldSeat, pushSeat, PLAY));
   const game = new FixedGame(players, p => { paipu = p; }, w);
   game.speed = 0;
   game.stop = null;
@@ -174,21 +237,26 @@ function main() {
 
   const end = START + COUNT;
   const t0 = Date.now(); let lastLog = t0, rows = 0, games = 0, fails = 0, cut = false;
-  console.error('w729 押しとオリの打ち比べ：手 ' + START + '〜' + (end - 1) + '（' + COUNT + '手）・種 ' + SEED + '・書き出し ' + OUT + (done.size ? '・続きから（済み ' + done.size + '手）' : ''));
+  console.error('w729 押しとオリの打ち比べ：打ち方 ' + PLAY + '・手 ' + START + '〜' + (end - 1) + '（' + COUNT + '手）・種 ' + SEED + '・書き出し ' + OUT + (done.size ? '・続きから（済み ' + done.size + '手）' : ''));
   for (let w = Math.floor(START / 4); w * 4 < end; w++) {
     if (MAX_SEC && (Date.now() - t0) / 1000 > MAX_SEC) { cut = true; break; }
     const seats = [0, 1, 2, 3].filter(l => { const i = w * 4 + l; return i >= START && i < end && !done.has(i); });
     if (!seats.length) { continue; }
-    let push;
-    const tp = Date.now();
-    try { push = play(w, -1); games++; } catch (e) { fails++; console.error('押しの局が落ちた 山 ' + w + '：' + e.message); continue; }
-    const pushSec = (Date.now() - tp) / 1000;
-    const qipai = push.kyoku[0].qipai;
+    let push = null, pushSec = 0;
+    if (PLAY === 'v1') {
+      const tp = Date.now();
+      try { push = play(w, -1, -1); games++; } catch (e) { fails++; console.error('押しの局が落ちた 山 ' + w + '：' + e.message); continue; }
+      pushSec = (Date.now() - tp) / 1000 / seats.length;
+    }
     for (const l of seats) {
       const i = w * 4 + l;
       const tf = Date.now();
+      if (PLAY === 'v2') {
+        try { push = play(w, -1, l); games++; } catch (e) { fails++; console.error('押しの局が落ちた 山 ' + w + ' 席 ' + l + '：' + e.message); continue; }
+      }
+      const qipai = push.kyoku[0].qipai;
       let fold;
-      try { fold = play(w, l); games++; } catch (e) { fails++; console.error('オリの局が落ちた 山 ' + w + ' 席 ' + l + '：' + e.message); continue; }
+      try { fold = play(w, l, -1); games++; } catch (e) { fails++; console.error('オリの局が落ちた 山 ' + w + ' 席 ' + l + '：' + e.message); continue; }
       const hand = toProbeHand(qipai.shoupai[l]);
       let a = {};
       try { a = analyze(parseHand(hand), 'E', 'E', 0) || {}; } catch (e) { a = {}; }
@@ -197,7 +265,7 @@ function main() {
       const cells = [i, w, l, (l === 0 ? 1 : 0), hand, b(a.verdict), b(a.borderline), b(a.goodShapes), b(a.shapeNeeded), b(a.baseShanten),
         pp, fp, pp - fp, outcomeOf(push.end, l), outcomeOf(fold.end, l), riichiOf(push.kyoku, l),
         junme(push.kyoku, l), junme(fold.kyoku, l), tenpaiAtPingju(fold.end, l), wallSeed(w),
-        (pushSec / seats.length + (Date.now() - tf) / 1000).toFixed(2)];
+        (pushSec + (Date.now() - tf) / 1000).toFixed(2), PLAY];
       fs.appendFileSync(OUT, cells.join('\t') + '\n');
       rows++;
     }

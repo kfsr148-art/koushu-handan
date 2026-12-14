@@ -4,6 +4,8 @@
 #   main へ書くのは reports/w729-* だけ（本体・声・他のファイルには触らない）。段 4（本体への差し替え）は窓がやる。
 #   試し：count=200 shards=4（一本 50手）／本番：count=10000 shards=20（一本 500手）。
 #   一手の重さ：一山で押し 1局＋オリ 4局（一山＝4手）。手元の試しで一局 4.4秒（VAIO）。
+#   （枠 732 の段 5）入力 play で打ち方を選ぶ（既定 v2）。v2 は一山で押し 4局＋オリ 4局（v1 のおよそ 1.6 倍）。
+#   v2 の結果の名は tag の頭に v2- が付く（reports/w729-refit-v2-n…-s…-r<run_id>.md）。v1 は前と同じ名の形。一回ごとに新しいファイルだけを書く。
 
 name: w729 押しとオリの打ち比べ
 
@@ -26,6 +28,14 @@ on:
         description: '山の種の元（既定 729）'
         required: false
         default: '729'
+      play:
+        description: '打ち方（v2＝押し切り／安全牌を残すオリ・枠 732。v1＝枠 729 の前の打ち方）'
+        required: false
+        default: 'v2'
+        type: choice
+        options:
+          - v2
+          - v1
 
 permissions:
   contents: write
@@ -90,7 +100,7 @@ jobs:
         run: |
           mkdir -p out
           node tools/w729-push-fold.js --start ${{ matrix.part.start }} --count ${{ matrix.part.count }} \
-            --seed ${{ inputs.seed }} --max-sec 9600 --out out/w729-pf-${{ matrix.part.start }}-${{ matrix.part.count }}.tsv
+            --seed ${{ inputs.seed }} --play ${{ inputs.play }} --max-sec 9600 --out out/w729-pf-${{ matrix.part.start }}-${{ matrix.part.count }}.tsv
         timeout-minutes: 170
 
       - uses: actions/upload-artifact@v4
@@ -134,7 +144,8 @@ jobs:
         run: |
           set -eu
           ls -la parts || true
-          tag="n${{ inputs.count }}-s${{ inputs.start }}-r${{ github.run_id }}"
+          if [ "${{ inputs.play }}" = "v1" ]; then pre=""; else pre="${{ inputs.play }}-"; fi
+          tag="${pre}n${{ inputs.count }}-s${{ inputs.start }}-r${{ github.run_id }}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           mkdir -p reports
           node tools/w729-refit.js --merge parts --out "reports/w729-pf-$tag.tsv" \
