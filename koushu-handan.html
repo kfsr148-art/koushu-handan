@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1639">
+<html lang="ja" data-ver="1640">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1502,7 +1502,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1639</div>
+  <div id="verTag">v1640</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -4442,7 +4442,7 @@ function advDecodeWav(ab) {
      ＊残す部品の行：九種九牌の adva-yk-2・ドラ4枚の advd-dr-1・暗槓の一文。守りのリーチの二行（advd-riichi／r2）は書いた文の道では出さない。 */
   const ADV_W477_ON = true;
   const ADV_W477_VOICE = true;
-  const ADV_W706_VOICE = false;   // 枠 706：測った数の一文の声（まだ無い）。作ったら true にする
+  const ADV_W706_VOICE = true;   /* 枠 706：声の一度（1,771 本・-16 LUFS）が公開に入ったので、測った数の一文も声で読む */   // 枠 706：測った数の一文の声（まだ無い）。作ったら true にする
   Object.keys(ADV_W706_NUM).forEach(function(d){ const tb = ADV_W477[d]; if(!tb) return; Object.keys(ADV_W706_NUM[d]).forEach(function(t){ if(!tb[t]) return; Object.keys(ADV_W706_NUM[d][t]).forEach(function(sc){ (ADV_W706_NUM[d][t][sc] || []).forEach(function(x, i){ if(x) tb[t]['num-' + sc + '-' + i] = [x]; }); }); }); });
   const ADV_W_KANJI = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
   const ADV_W_SUIT = { m: 'man', p: 'pin', s: 'sou' };
