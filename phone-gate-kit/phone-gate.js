@@ -322,6 +322,8 @@ const api = http.createServer((q, res) => {
   if (p !== '/advice') { q.resume(); log('道の違う頼み（' + q.method + '・' + from + '）'); return say(404, 'パソコンには届きましたが、番地の後ろが違います。番地だけか、番地のすぐ後に /advice と打ってください。'); }
   if (q.method !== 'POST') { q.resume(); log('送り方の違う頼み（' + q.method + '・' + from + '）'); return say(405, 'パソコンには届きましたが、送り方が違います。URL の内容を取得の方法を POST にしてください。'); }
   if (!keyOk(String(q.headers['x-key'] || '').trim())) { q.resume(); log('合言葉の無い／違う頼みを断った（' + from + '）'); return fail(403, q.headers['x-key'] ? '合言葉が違います。控えの頁の合言葉を貼り直してください。' : '合言葉がありません。ヘッダに、キー X-Key、値に合言葉を足してください。'); }
+  // 枠 703：合言葉が通った直後、判定を待たずに小窓の絵を「判定中」へ先に閉める（音なし）。小窓のある知らせ方（声＋マスコット・マスコットだけ）の時だけ。判定が来なければ絵の側が 20 秒で準備中へ戻す
+  { const md = mascotRoute.mode(); if (md === 'both' || md === 'mascot') mascotLive.begin(); }
   const parts = []; let n = 0, over = false;
   q.on('data', d => { n += d.length; if (n > MAX) { over = true; say(413, '画像が大きすぎます。'); q.destroy(); } else parts.push(d); });
   q.on('end', async () => {
