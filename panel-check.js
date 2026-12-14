@@ -720,7 +720,13 @@ function staticParts() {
       const hw = (ura, det) => PV.panelView({ stat: '待ち', detail: det, ura: ura }, [], [], NOW).head;
       const w1 = hw(URAS[1], '残りの段 2・次「作り値の段」'), w2 = hw(URAS[2], '残りの段 1・次「x」'), w3 = hw(URAS[2], '窓が閉じている'), w4 = hw(null, '残りの段 2・次「作り値の段」'), w5 = hw({ sub: { running: 0, items: [], recent: [{ id: 'z' }] }, cloud: { running: [], recent: [{ id: 2 }] } }, '残りの段 2');
       if (w1 === '裏方作業中、、、。' && w2 === '裏方作業中、、、。' && w3 === '裏方作業中、、、。' && w4 === '休憩中、、、。' && w5 === '休憩中、、、。') { ok('待ちの頭の字（v207・枠 六十六）：下請けか雲が動いていれば「' + w1 + '」・何も動いていなければ「' + w4 + '」（括弧・次「…」は付けない・済んだ物だけでは裏方作業中にしない）'); } else { ng('待ちの頭の字が違う：' + [w1, w2, w3, w4, w5].join('｜')); }
-      const pvc = PV.panelView({ senkoReadAt: '2026-11-20 21:12:17' }, [{ time: Date.parse('2026-11-20T21:00:00+09:00') / 1000, title: 'a', message: 'b' }, { time: Date.parse('2026-11-20T22:00:00+09:00') / 1000, title: 'c', message: 'd' }, { time: Date.parse('2026-11-20T22:01:00+09:00') / 1000, title: 'e', message: '写せます（2件）' }], [], NOW);
+      /* v307（棚 #34）：窓が閉じている（detail）時、頭は「待機中」でなく「窓が閉じている」。仕事が残る作り値（順番待ち）でも同じ・裏方が動く時は裏方が先・窓が閉じていない待ちは今まで通り */
+      {
+        const CL = '窓が閉じている（Claude Code が動いていない）', hc = (st, det, extra) => PV.panelView(Object.assign({ stat: st, detail: det }, extra || {}), [], [], NOW).head;
+        const c1 = hc('待ち', CL), c2 = hc('待ち', CL, { stepTotal: 3, stepDone: 1 }), c3 = hc('待ち', CL, { ura: URAS[2] }), c4 = hc('待ち', '残りの段 2・次「x」', { stepTotal: 3, stepDone: 1 });
+        if (c1 === '窓が閉じています' && c2 === '窓が閉じています' && c3 === '裏方作業中、、、。' && c4 === '待機中、、、。') { ok('頭の字（v307・棚 #34）：窓が閉じている時は「' + c1 + '」（待機中と出さない）・裏方が動く時は裏方が先・閉じていない待ちは「' + c4 + '」のまま'); } else { ng('窓が閉じている時の頭の字が違う：' + JSON.stringify([c1, c2, c3, c4])); }
+      }
+      const pvc = PV.panelView({ senkoReadAt: '2026-11-20 21:12:17' },[{ time: Date.parse('2026-11-20T21:00:00+09:00') / 1000, title: 'a', message: 'b' }, { time: Date.parse('2026-11-20T22:00:00+09:00') / 1000, title: 'c', message: 'd' }, { time: Date.parse('2026-11-20T22:01:00+09:00') / 1000, title: 'e', message: '写せます（2件）' }], [], NOW);
       if (pvc.left === 1 && pvc.label === 'まとめて写す（残1／1件）') { ok('残り：刻までの札は数えず、刻より新しい札だけ・「写せます（N件）」は数えない'); } else { ng('残りの数え方が違う：' + JSON.stringify(pvc)); }
       if (/senkoReadAt/.test(pvc.basis)) { ok('中身に「センコの読みだけで数えた」の一言が入る'); } else { ng('basis が無い'); }
     }
