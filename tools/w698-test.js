@@ -66,18 +66,19 @@ async function judgeOnce(browser, base, file, seed, shot) {
     const card = document.querySelector('.verdict-card');
     const hand = document.querySelector('.judged-hand');
     if (!card || !hand) return null;
-    const ords = Array.from(hand.querySelectorAll('.cut-ord'));
+    // v1624：「1」は牌の ::before で出す（牌の字に混ぜない）。位置は ::before の計算された top・字の大きさと牌の zoom から出す
+    const ords = Array.from(hand.querySelectorAll('.tile')).filter(t => { const c = getComputedStyle(t, '::before').content; return c && c !== 'none' && c !== 'normal' && /\d/.test(c); });
     const cutTiles = Array.from(hand.querySelectorAll('.tile.cut-mark'));
-    const geo = ords.map(o => {
-      const t = o.parentElement, ob = o.getBoundingClientRect(), tb = t.getBoundingClientRect();
+    const geo = ords.map(t => {
+      const cs = getComputedStyle(t, '::before'), tb = t.getBoundingClientRect(), z = parseFloat(t.style.zoom) || 1;
+      const top = tb.top + parseFloat(cs.top) * z, h = parseFloat(cs.fontSize) * z;
       const prev = hand.previousElementSibling, pb = prev ? prev.getBoundingClientRect() : null;
-      return { text: o.textContent, inCut: t.classList.contains('cut-mark'), ordBottom: ob.bottom, tileTop: tb.top, ordTop: ob.top, prevBottom: pb ? pb.bottom : null, ordLeft: ob.left, ordRight: ob.right, tileLeft: tb.left, tileRight: tb.right, w: ob.width, h: ob.height, color: getComputedStyle(o).color };
+      return { text: cs.content.replace(/["']/g, ''), inCut: t.classList.contains('cut-mark'), ordBottom: top + h, tileTop: tb.top, ordTop: top, prevBottom: pb ? pb.bottom : null, tileLeft: tb.left, tileRight: tb.right, w: tb.width, h, color: cs.color, tileText: t.textContent };
     });
-    const clone = hand.cloneNode(true);
-    clone.querySelectorAll('.cut-ord').forEach(o => o.remove());
+    const strip = el => { el.querySelectorAll('.cut-first').forEach(o => o.classList.remove('cut-first')); return el; };
+    const clone = strip(hand.cloneNode(true));
     const note = document.querySelector('.judged-note');
-    const cardClone = card.cloneNode(true);
-    cardClone.querySelectorAll('.cut-ord').forEach(o => o.remove());
+    const cardClone = strip(card.cloneNode(true));
     return {
       kind: card.classList.contains('attack') ? 'attack' : (card.classList.contains('defend') ? 'defend' : '?'),
       cardText: cardClone.innerText.replace(/\s+/g, ' ').trim(),
@@ -118,7 +119,7 @@ async function main() {
     const tag = '種 ' + seed + '（' + (k === 'attack' ? '攻め' : k === 'defend' ? '守り' : k) + '）';
     ok(NEW.errs.length === 0 && OLD.errs.length === 0, tag + '：頁の誤りが無い' + (NEW.errs.length ? '（' + NEW.errs.slice(0, 2).join(' ／ ') + '）' : ''));
     // (A)
-    ok(NEW.r.nOrd === NEW.r.nCut && NEW.r.nOrd <= 1 && NEW.r.geo.every(g => g.inCut && g.text === '1'), tag + '：(A) 切り候補の牌の上にだけ「1」（数字 ' + NEW.r.nOrd + '・切り候補 ' + NEW.r.nCut + '）');
+    ok(NEW.r.nOrd === NEW.r.nCut && NEW.r.nOrd <= 1 && NEW.r.geo.every(g => g.inCut && g.text === '1' && !/1$/.test(g.tileText)), tag + '：(A) 切り候補の牌の上にだけ「1」（数字 ' + NEW.r.nOrd + '・切り候補 ' + NEW.r.nCut + '）');
     if (NEW.r.nOrd === 1) found[k]++; else if (k === 'attack') found.attackNoCut++; else found.defendNoCut++;
     // (B)
     NEW.r.geo.forEach(g => {
@@ -126,7 +127,7 @@ async function main() {
       ok(g.prevBottom === null || g.ordTop >= g.prevBottom - 0.5, tag + '：(B) 上の欄と重ならない（数字の上 ' + g.ordTop.toFixed(1) + '・上の欄の下 ' + (g.prevBottom === null ? '無し' : g.prevBottom.toFixed(1)) + '）');
       put('INFO', tag + '：数字の大きさ ' + g.w.toFixed(1) + 'x' + g.h.toFixed(1) + '・色 ' + g.color + '・牌の幅 ' + (g.tileRight - g.tileLeft).toFixed(1) + '・上のあき ' + NEW.r.marginTop);
     });
-    if (NEW.r.nOrd === 0) ok(NEW.r.marginTop === '8px', tag + '：数字の無い時は上のあきが前と同じ 8px（' + NEW.r.marginTop + '）');
+    if (true) ok(NEW.r.marginTop === '8px', tag + '：数字の無い時は上のあきが前と同じ 8px（' + NEW.r.marginTop + '）');
     // (C)
     if (!OLD.r) { put('FAIL', tag + '：前の版で判定の札が出ない'); continue; }
     compared++;
