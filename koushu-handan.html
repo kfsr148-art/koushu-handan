@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1624">
+<html lang="ja" data-ver="1625">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1495,7 +1495,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1624</div>
+  <div id="verTag">v1625</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -4131,9 +4131,12 @@ function advDecodeWav(ab) {
   }
   /* 判定のあとに人格・方言の釦を押した時：字だけ書き直す（見方は変えない・声は鳴らし直さない） */
   function advRefresh(){
+    const _sl = document.querySelector('.scene-line');
+    if(_sl && advSimpleOn()){ _sl.textContent = window._simpleLine || ''; _sl.style.display = window._simpleLine ? '' : 'none'; return; }   // 枠 700：シンプルは字だけ
+    if(_sl && !window._simpleHasAdv){ _sl.style.display = 'none'; return; }
     const c = window._advCtx; if(!c) return;
     const el = document.querySelector('.scene-line'); if(!el) return;
-    el.innerHTML = sayHTML(c.vkey, advCompose(c, advTone()).text);
+    el.style.display = ''; el.innerHTML = sayHTML(c.vkey, advCompose(c, advTone()).text);
   }
 
   /* 判定ごとの助言（三場面が当たれば sceneAdvice のまま）。失敗しても判定は止めない。
@@ -7945,15 +7948,17 @@ function advDecodeWav(ab) {
     saySet(currentTone, toneAngleLine(window._lastA));
   }
   function markToneButtons(){
-    document.querySelectorAll('.tone-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tone')===currentTone));
+    document.querySelectorAll('.tone-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tone')==='simple' ? advSimpleOn() : b.getAttribute('data-tone')===currentTone));
     document.querySelectorAll('.dialect-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-dialect')===currentDialect));
   }
   function advRandToneOn(){ try { return localStorage.getItem('koushu_rand_tone') === '1'; } catch(e){ return false; } }
   function advRandDialOn(){ try { return localStorage.getItem('koushu_rand_dial') === '1'; } catch(e){ return false; } }
+  function advSimpleOn(){ try { return localStorage.getItem('koushu_simple') === '1'; } catch(e){ return false; } }   // 枠 700（棚61）：シンプル（字だけ・人格の一番右）
   window.toggleRandTone = function(ev){
     if(ev){ ev.stopPropagation(); }
     const on = !advRandToneOn();
     try { localStorage.setItem('koushu_rand_tone', on ? '1' : '0'); } catch(e){}
+    if(on && advSimpleOn()){ try { localStorage.setItem('koushu_simple', '0'); } catch(e){} markToneButtons(); try { advRefresh(); } catch(e){} }   // 枠 700
     if(ev && ev.target && ev.target.classList) ev.target.classList.toggle('active', on);
   };
   window.toggleRandDial = function(ev){
@@ -7967,6 +7972,7 @@ function advDecodeWav(ab) {
     mascotTalking = false;   // 人柄を選べば虎は口を閉じ、担当牌の金枠が戻る
     toolMark = '';           // 道具の点灯も解除する（点くのは常に一つだけ）
     try { localStorage.setItem('koushu_rand_tone', '0'); } catch(e){}   // 手動選択でランダム解除
+    try { localStorage.setItem('koushu_simple', '0'); } catch(e){}   // 枠 700：人柄を押せばシンプルは外れる
     if(currentTone === t){                                      // 同じ人柄を再度押せば解除＝素へ戻る
       currentTone = '';
       try { localStorage.removeItem('koushu_tone'); } catch(e){}
@@ -7988,6 +7994,20 @@ function advDecodeWav(ab) {
   }
   window.setTone = setTone;
   window.setDialect = setDialect;
+  /* 枠 700（棚61）：シンプル。押せば人柄を素に戻して二行の字だけを助言の場所に出す。もう一度押せば外れる。方言の釦は字を変えない（標準語のまま）。ランダムには入れない */
+  window.setSimple = function(ev){
+    if(ev){ ev.stopPropagation(); }
+    const on = !advSimpleOn();
+    try { localStorage.setItem('koushu_simple', on ? '1' : '0'); } catch(e){}
+    if(on){
+      try { localStorage.setItem('koushu_rand_tone', '0'); } catch(e){}
+      mascotTalking = false; toolMark = '';
+      currentTone = ''; try { localStorage.removeItem('koushu_tone'); } catch(e){}
+      applyVerdictWord(); applyRotateTone();
+    }
+    markToneButtons();
+    try { advRefresh(); } catch(e){}
+  };
   // 判定カード上部の投票欄：アイコンを押すと、その判定者の言い分が助言欄（.tone-angle）に出る。
   // 人柄のある七人は人柄そのものを切り替えるので、下の人柄ボタンの選択も一緒に動く。
   // 猫・枝豆・AIは人柄を持たないので、tenLeans が添えた一行をそのまま助言欄へ置く。
@@ -12368,7 +12388,7 @@ function advDecodeWav(ab) {
     const _adv = _jHide ? null : adviceFor(a, hand, attack);   // 全判定の助言（v1484）。三場面が当たる手は今まで通り
     /* 枠 675：盤面の下の「声：ON／OFF」（localStorage modeLast）が OFF（mascot・none）の時は判定の声を鳴らさない。絵の口（gatePicSend）は下でそのまま送る。ON（both・voice・未設定）は今まで通り。 */
     const _voiceOff = (function(){ var m = null; try { m = localStorage.getItem('modeLast'); } catch(e){} return m === 'mascot' || m === 'none'; })();
-    if(!_voiceOff){ if(_adv && _adv.audio){ playAdvice(_adv, attack); } else { playVerdictOrScene(attack, (attack && !_jHide) ? sceneVoiceName(a, hand) : ''); } }   // 判定を声で告げる（攻めの三場面は長い声。v1480）（盤面から目を上げずに結果を受け取れる）
+    if(!_voiceOff){ if(_adv && _adv.audio && !advSimpleOn()){ playAdvice(_adv, attack); } else { playVerdictOrScene(attack, (attack && !_jHide && !advSimpleOn()) ? sceneVoiceName(a, hand) : ''); } }   // 判定を声で告げる（攻めの三場面は長い声。v1480）（盤面から目を上げずに結果を受け取れる）
     lastAttack = attack;
     window._lastA = a;   // 人柄を切り替えたときに材料の一行を引き直すため
     try { if(typeof window.gatePicSend === 'function') window.gatePicSend(a.verdict); } catch(e){}   // 枠 655：受け口の小窓の絵を替える（設定の字が無ければ何もしない）
@@ -12406,6 +12426,18 @@ function advDecodeWav(ab) {
       return { idx: -1, code: '', none: true };
     })();
     window._lastCut = _CUTV;
+    /* 枠 700（棚61）：シンプルの字。数は撤退予約線（retreatLine）と切り順「1」（_CUTV・枠 698）からだけ取る。元の無い文は出さない。方言に関わらず標準語 */
+    window._simpleHasAdv = !!_adv;
+    window._simpleLine = (function(){
+      if(_jHide) return '';
+      const s = [attack ? '攻め。' : '守り。'];
+      const m = attack ? /^撤退予約線：([0-9]+)巡目までに一向聴/.exec(retreatLine || '') : null;
+      if(m) s.push(m[1] + '巡目まで押す。');
+      if(!attack && /^撤退予約線：6巡目までに字牌と端と対子を合わせて7枚/.test(retreatLine || '')) s.push('6巡目までに字牌と端と対子を合わせて7枚。');
+      const t = (_CUTV && _CUTV.idx >= 0) ? judgedTiles[_CUTV.idx] : null;
+      if(t && t.suit !== 'cat') s.push(toneTileName(t) + 'から切る。');
+      return s.join('');
+    })();
     let _hi = 0;
     const judgedHandHTML = judgedTiles.map(function(t){
       // 実物の猫牌も猫牌の一枚。現場猫を点けたときは、この牌も一緒に光る。
@@ -12578,7 +12610,7 @@ function advDecodeWav(ab) {
         })()}
         <!-- 台詞は行の外。列に入れると幅が狭まって余計に折れ、カードが縦に太る -->
         ${retreatLine ? `<div class="retreat-line" style="font-size:10px !important; color:#c9b98a; margin-top:6px; letter-spacing:.04em;">${retreatLine}</div>` : ''}
-        ${_sceneAdv ? `<div class="tone-angle scene-line" style="font-size:10px !important; color:rgba(243,236,224,0.92); margin-top:4px; letter-spacing:.04em;">${sayHTML(_sceneAdv.key, _sceneAdv.text)}</div>` : ''}
+        ${(_sceneAdv || window._simpleLine) ? `<div class="tone-angle scene-line" style="font-size:10px !important; color:rgba(243,236,224,0.92); margin-top:4px; letter-spacing:.04em;${(advSimpleOn() ? !window._simpleLine : !_sceneAdv) ? ' display:none;' : ''}">${advSimpleOn() ? window._simpleLine : (_sceneAdv ? sayHTML(_sceneAdv.key, _sceneAdv.text) : '')}</div>` : ''}
         ${(a.judgeMode === 'solo' && a.judgeWho !== 'oomoto' && !TONE_WORDS[a.judgeWho]) ? (function(){ /* 一人だけ（道具の審判）：今ある一言を、判定と同じ向きの時だけ出す（v1575） */ const x = tenLeans(a, effectiveCatN).find(function(q){ return q.key === a.judgeWho; }); return (x && x.say && x.lean === (attack ? 'a' : 'd')) ? `<div class="tone-angle" style="font-size:10px !important; color:rgba(243,236,224,0.92); margin-top:4px; letter-spacing:.04em;">${sayHTML(a.judgeWho, x.say)}</div>` : ''; })() : ''}
         <div class="tone-angle" style="font-size:10px !important; color:rgba(243,236,224,0.7); margin-top:4px; letter-spacing:.04em;${(toneAngleLine(a) && !_jHide) ? '' : ' display:none;'}">${sayHTML(currentTone, toneAngleLine(a))}</div>
         <div class="tone-row">
@@ -12589,6 +12621,7 @@ function advDecodeWav(ab) {
           <button type="button" class="tone-btn${currentTone==='french'?' active':''}" data-tone="french" onclick="window.setTone('french')">マダム</button>
           <button type="button" class="tone-btn${currentTone==='ichihime'?' active':''}" data-tone="ichihime" onclick="window.setTone('ichihime')">一姫</button>
           <button type="button" class="tone-btn${currentTone==='sensei'?' active':''}" data-tone="sensei" onclick="window.setTone('sensei')">先生</button>
+          <button type="button" class="tone-btn${advSimpleOn()?' active':''}" data-tone="simple" onclick="window.setSimple(event)">シンプル</button>
           <button type="button" class="tone-btn${advRandToneOn()?' active':''}" onclick="window.toggleRandTone(event)">ランダム</button>
             <!-- 四つの目（2026-09-07・選択釦-1）。人柄ではないので data-tone を持たない。
                  外箱＝当たり判定44px、中身＝四角の絵（作法10の入れ子）。
