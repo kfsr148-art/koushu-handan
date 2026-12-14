@@ -41,18 +41,32 @@ function loopPcm(pcm) { const need = Math.ceil(LOOP_SEC * RATE); if (!pcm.length
 function measureArgs() { return ['-hide_banner', '-nostats', '-f', 'wav', '-i', 'pipe:0', '-af', 'loudnorm=I=' + LN_I + ':TP=' + LN_TP + ':LRA=' + LN_LRA + ':print_format=json', '-f', 'null', '-']; }
 function parseLoudnorm(err) { const a = err.lastIndexOf('{'), b = err.lastIndexOf('}'); if (a < 0 || b < a) { return null; } let j; try { j = JSON.parse(err.slice(a, b + 1)); } catch (e) { return null; } const n = k => Number(j[k]); return { i: n('input_i'), tp: n('input_tp'), lra: n('input_lra'), thresh: n('input_thresh'), offset: n('target_offset') }; }
 async function measurePcm(pcm, ff) { const dur = pcm.length / RATE; const r = await (ff || ffAsync)(measureArgs(), wavFromPcm(dur < LONG_SEC ? loopPcm(pcm) : pcm)); return { dur, m: parseLoudnorm(r.stderr) }; }
-function levelFilter(dur, m) {   // → { af: 濾しの字（整えない時は null）, why }
+function levelFilter(dur, m, ceil) {   // → { af: 濾しの字（整えない時は null）, why }。枠 707 の二：ceil＝山の狙い（既定 LN_TP）。焼いた後に山が -1 を越えたら下げて焼き直す
   if (!m || !isFinite(m.i) || m.i < -60) { return { af: null, why: '測れない' }; }
   if (Math.abs(m.i - LN_I) <= KEEP_LU && isFinite(m.tp) && m.tp <= TP_MAX) { return { af: null, why: 'もう揃っている' }; }
   if (dur >= LONG_SEC && [m.tp, m.lra, m.thresh, m.offset].every(isFinite)) {
+    const c = isFinite(ceil) ? ceil : LN_TP; if (c < LN_TP) { return { af: 'volume=' + (Math.round((LN_I - m.i) * 100) / 100) + 'dB,alimiter=limit=' + (Math.round(Math.pow(10, c / 20) * 1000) / 1000) + ':attack=1:release=50:level=false', why: 'volume' }; }
     return { af: 'loudnorm=I=' + LN_I + ':TP=' + LN_TP + ':LRA=' + LN_LRA + ':measured_I=' + m.i + ':measured_TP=' + m.tp + ':measured_LRA=' + m.lra + ':measured_thresh=' + m.thresh + ':offset=' + m.offset + ':linear=true', why: 'loudnorm' };
   }
   return { af: 'volume=' + (Math.round((LN_I - m.i) * 100) / 100) + 'dB,alimiter=limit=' + LIM + ':attack=1:release=50:level=false', why: 'volume' };
 }
 function encodeArgs(af, outPath) { return ['-y', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0'].concat(af ? ['-af', af] : []).concat(['-c:a', 'aac', '-profile:a', 'aac_low', '-b:a', BITRATE, '-ar', String(RATE), '-ac', '1', '-movflags', '+faststart', outPath]); }
+/* 枠 707 の二：雲の一回目で、AAC に焼いた後の山が -1 dBTP を越えた声が 4,472 本中 4,211 本あった（-1.5 の余り 0.5 dB では足りない）。
+   焼いた物を解いて山を測り、-1 を越えていたら、越えた分＋0.3 dB だけ狙いの山を下げ（volume＋alimiter で大きさは -16 のまま）焼き直す。三度まで。 */
+async function encodeLevelled(pcm, outPath, dur, m, ff) {
+  let c = LN_TP, L = levelFilter(dur, m, c);
+  for (let k = 0; k < 3; k++) {
+    await (ff || ffAsync)(encodeArgs(L.af, outPath), wavFromPcm(pcm));
+    if (!L.af) { break; }
+    let tp = NaN; try { const b = (await (ff || ffAsync)(decodeArgs(outPath))).stdout, q = new Int16Array(b.length >> 1); for (let i = 0; i < q.length; i++) { q[i] = b.readInt16LE(i * 2); } const r = await measurePcm(q, ff); tp = r.m ? r.m.tp : NaN; } catch (e) { tp = NaN; }
+    if (!isFinite(tp) || tp <= TP_MAX) { break; }
+    c = c - (tp - TP_MAX) - 0.3; L = levelFilter(dur, m, c);
+  }
+  return L;
+}
 async function toM4a(pcm, outPath, ff) {   // Int16Array（24kHz）→ 整えて m4a（AAC-LC・mono・24kHz）
   const { dur, m } = await measurePcm(pcm, ff);
-  await (ff || ffAsync)(encodeArgs(levelFilter(dur, m).af, outPath), wavFromPcm(pcm));
+  await encodeLevelled(pcm, outPath, dur, m, ff);
   return fs.statSync(outPath).size;
 }
 function decodeArgs(p) { return ['-hide_banner', '-loglevel', 'error', '-i', p, '-f', 's16le', '-ac', '1', '-ar', String(RATE), 'pipe:1']; }
@@ -63,8 +77,8 @@ async function levelOne(rel, ff) {   // 枠 707：今ある声（根からの道
   const { dur, m } = await measurePcm(pcm, ff), L = levelFilter(dur, m);
   if (!L.af) { return { wrote: false, why: L.why }; }
   const out = path.join(OUT, rel); fs.mkdirSync(path.dirname(out), { recursive: true });
-  await (ff || ffAsync)(encodeArgs(L.af, out), wavFromPcm(pcm));
-  return { wrote: true, why: L.why, size: fs.statSync(out).size };
+  const L2 = await encodeLevelled(pcm, out, dur, m, ff);
+  return { wrote: true, why: L2.why, size: fs.statSync(out).size };
 }
 function levelList() {   // 枠 707：tools/w707-loud.js の listVoices と同じ範囲（voice-used.txt の名＋ voice/ の下の advy・advx 以外）。voice/ の下の物だけ → [名, 根からの道]
   const seen = new Map(), VRl = require(path.join(ROOT, 'pack-site.js')).voiceRel;

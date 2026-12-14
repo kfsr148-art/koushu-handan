@@ -143,7 +143,7 @@ jobs:
           # 枠 707：level の時は、書き戻した後の声を w707-loud.js で測り直して（8 本に一本）reports/w707-loud-after.md・.tsv に書き、同じ押しに載せる
           if [ "${{ github.event.inputs.kind }}" = "level" ]; then
             W707_MAX_SEC=900 timeout 1000 node tools/w707-loud.js --every 8 --out w707-loud-after || echo "整えた後の測りが走り切れなかった（声は押す）"
-            for f in reports/w707-loud-after.md reports/w707-loud-after.tsv; do if [ -f "$f" ]; then git add -f -- "$f"; fi; done
+            for f in reports/w707-loud-after.md reports/w707-loud-after.tsv; do if [ -f "$f" ]; then git add -f --sparse -- "$f"; fi; done
           fi
           # 枠 三百五十八：押す前の見張り。足す物は直下の *.m4a だけ。ほかの物が混じっていたら押さず、ntfy で知らせて止まる（枝の作りかけが main へ運ばれて配信が止まった 11-25 の再発を防ぐ）
           OTHER=$(git diff --cached --name-only | grep -v -E '^voice/.+[.]m4a$|^reports/voice-kana[.]tsv$|^reports/w707-loud-after[.](md|tsv)$' || true)   # 枠 586：足す物は voice/ の下の *.m4a だけ（枠 707：level の測りの二つも）
