@@ -2615,6 +2615,28 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     if (good && wired && rowsOk) { ok('司令塔と働き手（shireiOf・hatarakiOf）：空→行なし・「fable｜割る：2本」→司令塔（fable）・縦棒なし→司令塔だけ・min が無ければ始まりから10分・走→走り中・済・落ち・三つまで・パネルは割りの一行の下に同じ .progbox .m の字で出す'); }
     else { ng('司令塔と働き手の行が違う' + (wired ? '' : '（panel.html の配りが足りない）') + '：' + JSON.stringify([a1, a2, a3, a4, h3, rows])); }
   }
+  /* 枠 728（一枠1台帳）：枠ごとの担当と待ちの訳（panel-core.js の framesOf・state.json の frames）。無い→行なし・済は出さない・「枠 N（担当）：状態・訳・段 済/全部」・
+     why＞許可待ち（[決]）＞雲待ち（[雲]）・五つまで＋「ほか N枠」・パネルは手伝いの行の下に司令塔と同じ .m（split）の字で・panel-view.js も同じ PC.framesOf を omote.panel.frames に */
+  {
+    const FO = PCORE.framesOf, LF5 = String.fromCharCode(10);
+    const F1 = [{ in: '2026-12-15 06:13:54', name: '枠 728：一枠1台帳', owner: '窓', state: '取りかかり', open: 2, kime: 0, kumo: 0, total: 5 },
+      { in: '2026-12-15 06:20:00', name: '枠 729：パネル', owner: 'hataraki-2', state: '並び', why: 'panel.html を枠 728 が触っている', open: 3, kime: 1, kumo: 0, total: 3 },
+      { in: '2026-12-15 06:30:00', name: '枠 730：声', owner: '', state: '取りかかり', open: 0, kime: 1, kumo: 2, total: 4 },
+      { in: '2026-12-15 06:40:00', name: '枠 731：済んだ', owner: '窓', state: '済', open: 0, kime: 0, kumo: 0, total: 2 },
+      { in: '2026-12-15 06:50:00', name: '', owner: 'hataraki-1', state: '取りかかり', open: 0, kime: 0, kumo: 1, total: 0 }];
+    const r1 = FO({ frames: F1 }), r0 = FO({}), rN = FO({ frames: null }), rA = FO(F1);
+    const many = FO({ frames: Array.from({ length: 7 }, (_, i) => ({ in: 'x' + i, name: '枠 ' + (800 + i), owner: '窓', state: '取りかかり', open: 1, kime: 0, kumo: 0, total: 1 })) });
+    const good = r0.length === 0 && rN.length === 0 && rA.length === 4 && r1.length === 4
+      && r1[0] === '枠 728（窓）：取りかかり・段 3/5' && r1[1] === '枠 729（hataraki-2）：並び・panel.html を枠 728 が触っている・段 0/3'
+      && r1[2] === '枠 730：取りかかり・許可待ち 1・段 1/4' && r1[3] === '枠 2026-12-15 06:50:00（hataraki-1）：取りかかり・雲待ち 1'
+      && many.length === 6 && many[5] === 'ほか 2枠' && r1.every(x => x.indexOf(LF5) < 0);
+    const oR5 = cutFn(html, 'omoteRows'), wired = oR5.indexOf("{ key: 'frames', cls: 'split', gauge: false, from: function (d) { return core().framesOf(d || {}); } }") >= 0
+      && oR5.indexOf("{ key: 'help',") >= 0 && oR5.indexOf("{ key: 'help',") < oR5.indexOf("{ key: 'frames',") && oR5.indexOf("{ key: 'frames',") < oR5.indexOf("{ key: 'red',");
+    let pvOk = false;
+    try { const PV5 = require(path.join(path.dirname(SRC), 'panel-view.js')), PVsrc = fs.readFileSync(path.join(path.dirname(SRC), 'panel-view.js'), 'utf8'); pvOk = !!PV5 && PVsrc.indexOf('frames: PC.framesOf(d)') >= 0; } catch (e) { pvOk = false; }
+    if (good && wired && pvOk) { ok('枠ごとの担当と待ちの訳（framesOf）：frames が無い→行なし・済は出さない・「枠 N（担当）：状態・訳・段 済/全部」・why＞許可待ち＞雲待ち・五つまで＋ほか N枠・パネルは手伝いの下に .m（split）の字・panel-view.js も同じ PC.framesOf'); }
+    else { ng('枠ごとの行が違う（中身 ' + good + '・パネルの配り ' + wired + '・panel-view ' + pvOk + '）：' + JSON.stringify([r1, many])); }
+  }
   /* 枠 566：表の仕事の箱の行は一つの一覧（omoteRows）から描く。並び・class・出る段（ゲージの下／後ろ）を一覧で見張り、試しに一覧へ一行足すと、描く関数（paintStateLine・applySteps・pullState・omoteRowsOf）に触らずに箱へ出ること */
   {
     const LF3 = String.fromCharCode(10), oR = cutFn(html, 'omoteRows'), oF = cutFn(html, 'omoteRowsOf'), cR = cutFn(html, 'crewRows') + LF3 + cutFn(html, 'hopList'), pS = cutFn(html, 'paintStateLine'), pU = cutFn(html, 'pullState'), aS = cutFn(html, 'applySteps');
@@ -2625,7 +2647,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     try {
       A = mk(oR); const R = A.rows(), keys = R.map(r => r.key).join(','), cls = R.map(r => r.cls + (r.gauge ? '+' : '-')).join(',');
       const g = A.of(D, true, C).map(x => x.c + ':' + x.t).join('|'), x = A.of(D, false, C).map(x => x.c + ':' + x.t).join('|');
-      rowsOk = keys === 'frameUse,split,crew,mikomiWait,help,red,watchStop' && cls === 'fuse+,split+,split+,-,help-,bad-,bad-' && R.every(r => typeof r.from === 'function') && new Set(R.map(r => r.key)).size === R.length
+      rowsOk = keys === 'frameUse,split,crew,mikomiWait,help,frames,red,watchStop' && cls === 'fuse+,split+,split+,-,help-,split-,bad-,bad-' && R.every(r => typeof r.from === 'function') && new Set(R.map(r => r.key)).size === R.length
         && g === 'fuse:この枠で使った分 2%|split:割り 2本：a／b|split:司令塔（fable）：割る：2本|split:hataraki-1（opus）：読み・3分・走り中'
         && x === ':見込み 記入待ち（着手から90秒以内）|help:└ 手伝い：枠 566：手伝い（10分）|bad:赤い行|bad:見張りが止まった：状態の書き出しが15分止まっている'
         && A.of({ at: NOWS }, true, { now: NOWS }).length === 0 && A.of({ at: NOWS }, false, { now: NOWS }).length === 0;

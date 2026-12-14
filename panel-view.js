@@ -401,7 +401,7 @@ function omoteView(d, now) {
   const st = Number(eo.startSec) > 0 ? Number(eo.startSec) : d.startedAt;
   const box = PC.boxSpec(E, d.ura, 'omote');
   const so = PC.stepsOf(d);   // v212（枠 七十七）：段は生の段（d.steps.rows）から毎回数える。無い古い state は stepTotal/stepDone/sNow
-  return Object.assign({ lines: [PC.endLine(E, 'omote')].concat(PC.omoteLines({ stat: d.stat, subj: d.subj, steps: d.steps, sNow: d.sNow, stepDone: d.stepDone, stepTotal: d.stepTotal, startedAt: st, mikomi: d.mikomi })) }, eo, { panel: { gauge: PC.omoteGauge(so.now, so.done, so.total), steps: { from: so.from, done: so.done, total: so.total, now: so.now }, end: PC.endShort(E, 'omote'), box: box, eta: box ? etaOf(box, lateOf(d, now), now) : null } });
+  return Object.assign({ lines: [PC.endLine(E, 'omote')].concat(PC.omoteLines({ stat: d.stat, subj: d.subj, steps: d.steps, sNow: d.sNow, stepDone: d.stepDone, stepTotal: d.stepTotal, startedAt: st, mikomi: d.mikomi })) }, eo, { panel: { gauge: PC.omoteGauge(so.now, so.done, so.total), steps: { from: so.from, done: so.done, total: so.total, now: so.now }, end: PC.endShort(E, 'omote'), box: box, eta: box ? etaOf(box, lateOf(d, now), now) : null, frames: PC.framesOf(d) } });   // 枠 728：枠ごとの担当と待ちの訳（パネルの omoteRows の frames と同じ PC.framesOf）
 }
 function uraView(d, now) {
   now = now || Math.floor(Date.now() / 1000);

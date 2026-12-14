@@ -26,9 +26,26 @@ function nowAtOf(m, first) {
   if (first.k === '雲' && (kst === 'waiting' || kst === 'ack')) { const ra = Number(kw.runat) || 0; return ra > 0 ? ra : (Number(kw.since) || 0); }
   return (m.nowStep && m.nowStep.t === ((m.job || '') + '|' + first.t)) ? (Number(m.nowStep.at) || 0) : 0;
 }
+// 枠 728（KIME 決め 5）：全部の枠の残り（job-sync.js count --all の一行 JSON）。呼びがこけた・読めない時は「残りあり」（open=1）に倒す（働き手の門は安全側）。
+//   置き場は JS_ROOT（無ければ C:/Users/user/.claude）。返り：{ open, kime, kumo, rest（三つの和）, frames, err }
+function countAll() {
+  const root = process.env.JS_ROOT || 'C:/Users/user/.claude';
+  const bad = (why) => ({ open: 1, kime: 0, kumo: 0, rest: 1, frames: [], err: why });
+  try {
+    const raw = require('child_process').execFileSync(process.execPath, [root + '/job-sync.js', 'count', '--all'], { encoding: 'utf8', timeout: 15000, killSignal: 'SIGKILL', windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+    const line = String(raw || '').split(/\r?\n/).map(x => x.trim()).filter(x => /^\{.*\}$/.test(x)).pop();
+    if (!line) { return bad('count --all の返りに JSON が無い'); }
+    const j = JSON.parse(line), n = (x) => (typeof x === 'number' && isFinite(x) && x >= 0) ? Math.floor(x) : NaN;
+    const o = n(j.open), k = n(j.kime), c = n(j.kumo);
+    if (isNaN(o) || isNaN(k) || isNaN(c)) { return bad('count --all の数が読めない'); }
+    return { open: o, kime: k, kumo: c, rest: o + k + c, frames: Array.isArray(j.frames) ? j.frames : [], err: '' };
+  } catch (e) { return bad('count --all がこけた：' + String(e && e.message || e).slice(0, 80)); }
+}
 function decide(m) {
   const now = m.now, b = m.busy || {}, kw = m.kumo || {}, steps = m.steps || [];
   const pend = steps.filter(r => r.k !== 'x'); const first = pend[0] || null;
+  // 枠 728：残りの段は全部の枠で数える（m.all＝countAll の返り）。今の窓の枠の段（写し job-steps.txt）は今のまま。m.all が無い材料（作り値の総当たり）は写しだけ
+  const all = (m.all && typeof m.all === 'object') ? m.all : null, restAll = all ? Math.max(pend.length, Number(all.rest) || 0) : pend.length;
   // 裏の仕事の数（2026-11-20 本人の枠）：SubagentStart/Stop の足し引きはやめ、Stop の入力の background_tasks（busy.bg）を正にする。数え方は help-count.js 一つ。
   //   窓が手待ちで一覧が空なら 0。手番が開いている間は数えない（作業中は合図の足跡で決まる）。teammate は数えない。
   const hc = helpCount(b, now), unk = hc.unk, nHelp = hc.agent, nKumo = hc.remote, nCmd = hc.cmd;
@@ -37,7 +54,7 @@ function decide(m) {
   // 題（2026-11-19 13:00 本人の枠）：段の台帳に残りがある間は台帳の「仕事:」の行。無ければ窓の合図の題（受けた枠の頭の一行）
   const cd = m.cards || { owedAt: 0, owedEta: 0 };   // 控えにあるがまだ公開に見えていない札の印（panel が「札をまとめ中、、、」を出す）
   const out = { cardOwedAt: Number(cd.owedAt) || 0, cardOwedEta: Number(cd.owedEta) || 0, stat: '', detail: '', subj: (m.job && (pend.length || (Number(m.jobAt) || 0) >= (Number(b.startedAt) || 0) || ['Stop', 'idle_prompt', 'Interrupted', 'EndTurn'].indexOf(String(b.ev || '')) >= 0)) ? String(m.job) : String(b.subj || ''),   // 2026-11-20 枠 十一：段が全部済んだ後も、この手番の間に書いた段の台帳の仕事名を件名にする（手番が裏の知らせで始まると busy.subj は直前の人の指示の一行目＝枠 九のままだった）
-   eta: 0, resumeAt: 0, help: back > 0 ? backTx : (unk > 0 ? ('手伝い 不明 ' + unk + '本') : ''), steps: pend.length, stepDone: steps.length - pend.length, stepTotal: steps.length, next: first ? first.t : '',
+   eta: 0, resumeAt: 0, help: back > 0 ? backTx : (unk > 0 ? ('手伝い 不明 ' + unk + '本') : ''), steps: restAll, stepsMine: pend.length, frames: all ? all.frames : [], stepDone: steps.length - pend.length, stepTotal: steps.length, next: first ? first.t : '',
     // 2026-11-19 12:40 本人の枠：パネルの「すんだ：」「いま：（何分たった）」「これから：」の材料（段の台帳の字そのまま）
     sDone: (steps.filter(r => r.k === 'x').slice(-1)[0] || {}).t || '', sNow: first ? first.t : '', sNowAt: nowAtOf(m, first), sNext: pend[1] ? pend[1].t : '' };
   const kst = String(kw.state || ''), clock = /^clock:([0-9]+)$/.exec(String(kw.workflow || ''));
@@ -65,6 +82,7 @@ function decide(m) {
   if (turnOpen) { out.stat = '待ち'; out.detail = '動きなし（最後の動き ' + hm(Number(b.evAt) || now) + '）'; return out; }
   if (unk > 0) { out.stat = '待ち'; out.detail = '手伝い 不明 ' + unk + '本（30分どの合図も無い）'; return out; }
   if (pend.length > 0) { out.stat = '待ち'; out.detail = '残りの段 ' + pend.length + '・次「' + cut(first.t, 30) + '」'; return out; }
+  if (restAll > 0) { out.stat = '待ち'; out.detail = (all && all.err) ? '残りの段 不明（全部の枠を数えられない）' : '別の枠に残りの段 ' + restAll; return out; }   // 枠 728：写しが空でも別の枠に残りがあれば待機中にしない
   // 六、待機中：上が全部無く、残りの段が0
   out.stat = '待機中'; out.detail = ''; return out;
 }
@@ -101,9 +119,9 @@ function gather(alive) {
   } catch (e) { }
   if (owedAt > 0) { owedEta = (kwHold && (kwv.state === 'waiting' || kwv.state === 'ack') && Number(kwv.eta) > 0) ? Number(kwv.eta) : owedAt + 150; }
   const cards = { owedAt: owedAt, owedEta: owedEta };
-  return { now: now, alive: alive, busy: busy, kumo: readKv(ROOT + '/kumo-wait.txt'), steps: steps, nowStep: ns, job: job, jobAt: jobAt, cards: cards };
+  return { now: now, alive: alive, busy: busy, kumo: readKv(ROOT + '/kumo-wait.txt'), steps: steps, nowStep: ns, job: job, jobAt: jobAt, cards: cards, all: countAll() };
 }
-module.exports = { decide, gather, readSteps };
+module.exports = { decide, gather, readSteps, countAll };
 if (require.main === module) {
   const i = process.argv.indexOf('--alive'); const alive = i > 0 ? Number(process.argv[i + 1]) : 1;
   process.stdout.write(JSON.stringify(decide(gather(alive))));
