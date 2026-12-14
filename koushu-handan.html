@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1637">
+<html lang="ja" data-ver="1638">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -391,6 +391,10 @@
   .eye-btn.active { background: rgba(243,236,224,0.92); border-color: transparent; }
   .eye-btn:active { transform: translateY(1px); }
   /* 枠 698（棚62）：判定場面の配牌の上の切り順。牌の外の上に置き、牌の絵を隠さない。色は下の judged-note に揃える */
+  .judged-hand .tile.cut-second::before, .judged-hand .tile.cut-third::before { position: absolute; left: 0; right: 0; top: -19px; text-align: center;
+    font-size: 14px; line-height: 1; font-weight: 700; color: #c9b98a; pointer-events: none; }
+  .judged-hand .tile.cut-second::before { content: "2"; }
+  .judged-hand .tile.cut-third::before { content: "3"; }
   .judged-hand .tile.cut-first::before { content: "1"; position: absolute; left: 0; right: 0; top: -19px; text-align: center;
     font-size: 14px; line-height: 1; font-weight: 700; color: #c9b98a; pointer-events: none; }
   body.tool-usagi .judged-hand .tile.cut-mark {
@@ -1495,7 +1499,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1637</div>
+  <div id="verTag">v1638</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -7795,7 +7799,7 @@ function advDecodeWav(ab) {
   //   三段 打点見込み（doraValue の種）が減らない
   //   四段 受け入れの種類数が多い
   //   ＊同点が最後まで残ったら、手牌の並びで先に来る牌を採る（毎回同じ答えにするため）。
-  function pickCutTile(a, tiles){
+  function pickCutTile(a, tiles, skip){   // skip＝枠 708：もう選んだ牌の並びの番号（候補から外すだけ。選び方は同じ）
     if(!a || a.tooMany) return null;
     if(!tiles || tiles.length !== 13) return null;   // 13枚のときだけ言う
     const codes = tiles.map(t => (t.suit==='honor') ? t.code : (t.suit[0] + t.num));
@@ -7841,6 +7845,7 @@ function advDecodeWav(ab) {
     }
     let best = null;
     for(let i=0;i<codes.length;i++){
+      if(skip && skip.has(i)) continue;
       const left = codes.slice(0,i).concat(codes.slice(i+1));   // 12枚
       const fill = HONOR.filter(h => left.indexOf(h) < 0)[0] || 'C';
       const st = shanten(left.concat([fill]));            // 13枚相当（手に無い字牌で埋める）
@@ -12651,6 +12656,23 @@ function advDecodeWav(ab) {
       return { idx: -1, code: '', none: true };
     })();
     window._lastCut = _CUTV;
+    /* 枠 708（棚62）：切る順の「2」「3」。攻め（と13枚でない手）は、選んだ牌を手に無い字牌に置き替えた手へ pickCutTile をもう一度かける（置き替えた所は候補から外す・選び方は同じ）。
+       守りは、「1」と同じ浮き牌の並び（_F.floatIdx を手の並び順に）の 2・3 番目。足りなければある分だけ。 */
+    const _CUT23 = (function(){
+      const out = []; if(!_CUTV || _CUTV.idx < 0) return out;
+      if(_CUTV.def){ for(let i = _CUTV.idx + 1; i < judgedTiles.length && out.length < 2; i++){ if(_F.floatIdx.has(i)) out.push(i); } return out; }
+      const t2 = judgedTiles.slice(), skip = new Set(), HON = ['E','S','W','N','P','F','C'];
+      let prev = _CUTV.idx;
+      for(let k = 0; k < 2; k++){
+        const have = t2.map(function(t){ return t.suit === 'honor' ? t.code : ''; });
+        const fill = HON.filter(function(h){ return have.indexOf(h) < 0; })[0]; if(!fill) break;
+        t2[prev] = { suit: 'honor', code: fill }; skip.add(prev);
+        const r = pickCutTile(a, t2, skip); if(!r || r.idx < 0) break;
+        out.push(r.idx); prev = r.idx;
+      }
+      return out;
+    })();
+    window._lastCut23 = _CUT23;
     /* 枠 700（棚61）：シンプルの字。数は撤退予約線（retreatLine）と切り順「1」（_CUTV・枠 698）からだけ取る。元の無い文は出さない。方言に関わらず標準語 */
     window._simpleHasAdv = !!_adv;
     window._simpleLine = (function(){
@@ -12660,7 +12682,7 @@ function advDecodeWav(ab) {
       if(m) s.push(m[1] + '巡目まで押す。');
       if(!attack && /^撤退予約線：6巡目までに字牌と端と対子を合わせて7枚/.test(retreatLine || '')) s.push('6巡目までに字牌と端と対子を合わせて7枚。');
       const t = (_CUTV && _CUTV.idx >= 0) ? judgedTiles[_CUTV.idx] : null;
-      if(t && t.suit !== 'cat') s.push(toneTileName(t) + 'から切る。');
+      if(t && t.suit !== 'cat'){ const nm = [t].concat(_CUT23.map(function(i){ return judgedTiles[i]; })).filter(function(x){ return x && x.suit !== 'cat'; }).map(toneTileName); s.push(nm.length > 1 ? nm.join('、') + 'の順に切る。' : nm[0] + 'から切る。'); }   // 枠 708：牌の名は 3 つまで
       return s.join('');
     })();
     let _hi = 0;
@@ -12682,7 +12704,7 @@ function advDecodeWav(ab) {
         + (_F.catIdx.has(_hi)   ? ' cat-mark'   : '')   // 現場猫＝猫牌（孤立した数牌）
         + (_F.edaIdx.has(_hi)   ? ' eda-mark'   : '')   // 枝豆＝二枚以上ある種類の牌
         + (_F.omIdx.has(_hi)    ? ' om-mark'    : '')   // 紳士＝一枚きりの字牌
-          + ((_CUTV && _CUTV.idx === _hi) ? ' cut-mark' : '') + ((_CUTV && _CUTV.idx === _hi) ? ' cut-first' : '');  // 切り候補＝第一打（人柄ではない）。cut-first＝枠 698（棚62）の切り順「1」（字は ::before で出し、牌の字には混ぜない）
+          + ((_CUTV && _CUTV.idx === _hi) ? ' cut-mark' : '') + ((_CUTV && _CUTV.idx === _hi) ? ' cut-first' : '') + (_CUT23[0] === _hi ? ' cut-second' : '') + (_CUT23[1] === _hi ? ' cut-third' : '');   // 枠 708：2・3  // 切り候補＝第一打（人柄ではない）。cut-first＝枠 698（棚62）の切り順「1」（字は ::before で出し、牌の字には混ぜない）
       _hi++;
       const inner = (t.suit === 'honor') ? t.label
         : (t.suit === 'pin') ? pinSVG(t.num, t.red)
