@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1631">
+<html lang="ja" data-ver="1632">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1495,7 +1495,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1631</div>
+  <div id="verTag">v1632</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -8264,6 +8264,7 @@ function advDecodeWav(ab) {
       '<b>その他</b><br>画面を離れると休止になり、触れると続きから始まる。勝った回はクリアタイムが難易度ごとに残り、自己ベストとして結果に出る。' },
   };
   window.openInfoDetail = function(key){
+    if(key === 'engine' && typeof window.helpPgOpen === 'function'){ window.helpPgOpen('engine'); return; }   // 枠 706（棚67）：一画面ずつ送る形
     if(key === 'engine'){
       // 既存の詳細読み物をそのまま使う。閉じたら説明欄一覧へ戻す目印を付ける
       const ov0 = document.getElementById('infoListOverlay');
@@ -12129,6 +12130,63 @@ function advDecodeWav(ab) {
     setupEl.style.display = 'flex';
   }
   window.setupOpen = setupOpen;
+  /* 枠 706（棚67）：説明欄を一画面ずつ送る形にする（絵が主・字は一行）。作りはセットアップ（setupDraw）を写す。
+     絵は本体の中の物を写す（phoneAdviceTpl の手順の絵は setupPics・牌は tileChipBig）。中身（言っている事）は今の説明欄のまま変えない。
+     一節ずつ押して公開する。今の版は「このツール、何がすごいの？」の頭の四節。続きは今の読み物（engineHelpOverlay）へ送る。 */
+  function helpPgRow(nodes){ const w = document.createElement('div'); w.style.cssText = 'display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; margin:8px 0;'; nodes.forEach(function(n){ if(n) w.appendChild(n); }); return w; }
+  function helpPgEmoji(t){ const e = document.createElement('span'); e.textContent = t; e.style.cssText = 'font-size:46px; line-height:1;'; return e; }
+  function helpPgTiles(codes, cap, red){
+    const box = document.createElement('div'); box.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:4px;';
+    const row = document.createElement('div'); row.style.cssText = 'display:flex; gap:3px;';
+    codes.forEach(function(c){ const h = document.createElement('span'); h.innerHTML = tileChipBig(c); const t = h.firstChild; if(!t) return; t.style.cssText = 'width:30px; height:40px; font-size:20px; padding:0;' + (red ? ' color:#c0392b;' : ''); row.appendChild(t); });
+    box.appendChild(row);
+    if(cap){ const c = document.createElement('span'); c.textContent = cap; c.style.cssText = 'font-size:14px; font-weight:bold; color:#d9c98a;'; box.appendChild(c); }
+    return box;
+  }
+  function helpPgFake(label, fn){ const b = setupBtnEl(label, fn || function(){}, true); b.style.outline = '2px solid #d9c98a'; b.style.outlineOffset = '3px'; return b; }
+  function helpPgArrow(){ const a = document.createElement('span'); a.textContent = '➡'; a.style.cssText = 'font-size:30px; color:#d9c98a;'; return a; }
+  const HELP_PAGES = {
+    engine: [
+      { pic: function(){ return [helpPgRow([helpPgEmoji('🐅'), helpPgEmoji('🐑'), helpPgEmoji('🐭')]), setupPics([12])]; }, line: '丸い釦を一回押すと、攻めか守りかが声で返る。' },
+      { pic: function(){ return [helpPgRow([helpPgTiles(['m1', 'm2', 'm3', 'p5', 'p6', 's7', 'E', 'E']), helpPgArrow(), helpPgFake('判定する')])]; }, line: '牌を並べて「判定する」を押す。' },
+      { pic: function(){ return [helpPgRow([helpPgTiles(['m1', 'm8'], '18m'), helpPgTiles(['E', 'S', 'W', 'N', 'P', 'F', 'C'], '1z〜7z'), helpPgTiles(['p5'], '0p', true)])]; }, line: '18m は一萬と八萬。字牌は z、赤五は 0。' },
+      { pic: function(){ return [setupPics([12, 13]), helpPgRow([helpPgFake('⚙️ セットアップ', function(){ helpPgEl.style.display = 'none'; setupOpen(); })])]; }, line: '用意は⚙️ 設定の「セットアップ」から。' },
+      { pic: function(){ return [helpPgRow([helpPgFake('📖 続きを読む', function(){ helpPgEl.style.display = 'none'; const ov0 = document.getElementById('infoListOverlay'); if(ov0) ov0.classList.add('_fromInfoList'); const ov1 = document.getElementById('engineHelpOverlay'); if(ov1) ov1.classList.add('show'); })])]; }, line: '答えの確かさ・審判・見張り台は、続きの読み物に。' }
+    ]
+  };
+  let helpPgEl = null, helpPgKey = '', helpPgIdx = 0;
+  function helpPgDraw(){
+    const pages = HELP_PAGES[helpPgKey] || []; const pg = pages[helpPgIdx]; if(!pg) return;
+    const body = helpPgEl.querySelector('.hp-body'); body.innerHTML = '';
+    helpPgEl.querySelector('.hp-dots').textContent = pages.map(function(_, i){ return i === helpPgIdx ? '●' : '・'; }).join(' ') + '　' + (helpPgIdx + 1) + '／' + pages.length;
+    pg.pic().forEach(function(n){ if(n) body.appendChild(n); });
+    const line = document.createElement('div'); line.className = 'hp-line'; line.textContent = pg.line; line.style.cssText = 'font-size:14px; text-align:center; margin:8px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;'; body.appendChild(line);
+    const row = document.createElement('div'); row.style.cssText = 'display:flex; gap:12px; justify-content:center; margin-top:8px;';
+    if(helpPgIdx > 0) row.appendChild(setupBtnEl('◀ 前へ', function(){ helpPgIdx--; helpPgDraw(); }));
+    if(helpPgIdx < pages.length - 1) row.appendChild(setupBtnEl('次へ ▶', function(){ helpPgIdx++; helpPgDraw(); }, true));
+    body.appendChild(row);
+  }
+  function helpPgOpen(key){
+    if(!helpPgEl){
+      const ov = document.createElement('div'); ov.id = 'helpPgOverlay';
+      ov.style.cssText = 'display:none; position:fixed; inset:0; z-index:100000; background:#0c0f12; color:#e8e2d0; flex-direction:column; align-items:center; padding:10px; box-sizing:border-box; overflow-y:auto;';
+      const sheet = document.createElement('div'); sheet.style.cssText = 'width:100%; max-width:620px;';
+      const head = document.createElement('div'); head.style.cssText = 'display:flex; align-items:center; gap:10px;';
+      const ttl = document.createElement('span'); ttl.className = 'hp-ttl'; ttl.style.cssText = 'font-size:12px; font-weight:bold;';
+      const dots = document.createElement('span'); dots.className = 'hp-dots'; dots.style.cssText = 'font-size:12px; color:#d9c98a; letter-spacing:.1em;';
+      const close = setupBtnEl('閉じる ✕', function(){ ov.style.display = 'none'; const ov0 = document.getElementById('infoListOverlay'); if(ov0) ov0.classList.add('show'); }); close.style.marginLeft = 'auto'; close.style.fontSize = '11px';
+      head.appendChild(ttl); head.appendChild(dots); head.appendChild(close);
+      const body = document.createElement('div'); body.className = 'hp-body';
+      sheet.appendChild(head); sheet.appendChild(body); ov.appendChild(sheet); document.body.appendChild(ov);
+      helpPgEl = ov;
+    }
+    helpPgKey = key; helpPgIdx = 0;
+    const d = window.INFO_DETAIL && window.INFO_DETAIL[key]; helpPgEl.querySelector('.hp-ttl').textContent = d ? d.title : '◆ 説明';
+    helpPgDraw();
+    const ov0 = document.getElementById('infoListOverlay'); if(ov0) ov0.classList.remove('show');
+    helpPgEl.style.display = 'flex';
+  }
+  window.helpPgOpen = helpPgOpen;
   /* v1575（枠 577）：設定の「審判の重み」。11人＋大元を 0〜10 で（既定は全員5＝今の判定と同じ）。保存は localStorage の judgeWeights。
      0＝その審判を外す／全員0＝猫の気まぐれ／一人だけ1以上＝その審判の半々の線だけで決める（線を引けない審判は票の形のまま）。決め方は judgeDecide。 */
   /* v（枠 611）：審判の重みの採点（0〜100点）。物差し＝「攻めと言った手の平均点棒 − 守りと言った手の平均点棒」。差0＝0点・表の d100（ランダムの重み5万組に1組の強さの差）＝100点・間はまっすぐ・0〜100で止める。
