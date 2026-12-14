@@ -1,0 +1,45 @@
+# 枠 719 の 4：VAIO が丸ごと止まった時に雲から一度だけ鳴らす（戻ったらもう一度）。日本時間 03:00〜03:15 は鳴らさない。
+#   ＊脈は koushu-state の senko/beats.json の snap-ring（公開・読むだけ）。書くのは actions/cache の前の状態だけ（commit しない）。
+#   ＊ntfy の宛先は secret NTFY_TOPIC だけ（ファイルにもログにも書かない）。
+#   ＊試し：workflow_dispatch の test に stale か back を入れると【試し】の知らせを一度送る（状態は変えない）。
+name: 止まりの鈴
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'   # 15 分おき（混む 00・30 分を避ける）
+  workflow_dispatch:
+    inputs:
+      test:
+        description: '試し（空・stale・back）'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: stall-ring
+  cancel-in-progress: false
+jobs:
+  ring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools
+      - name: 前の状態を戻す
+        uses: actions/cache/restore@v4
+        with:
+          path: stall-state.json
+          key: stall-ring-${{ github.run_id }}
+          restore-keys: stall-ring-
+      - name: 脈を見て鳴らす
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          STALL_TEST: ${{ github.event.inputs.test }}
+          STALL_STATE: stall-state.json
+        run: node tools/stall-ring.js
+      - name: 状態を残す
+        uses: actions/cache/save@v4
+        with:
+          path: stall-state.json
+          key: stall-ring-${{ github.run_id }}
