@@ -4,7 +4,7 @@
 //     (B) 押すとセットアップの画面が開き、どの段も絵が一枚以上・字は一行（折り返して二行にならない）
 //     (C) ○ で次の段・× で直し方の絵と一行が出て、○（直った）まで次の段の字が出ない・◀ 前へ で戻る
 //     (D) 最後まで ○ で進むと「全部できた」が出る
-//     (E) 横 844x390・縦 390x844 の両方で、画面の外へはみ出さない（横の溢れが無い）
+//     (E) 横 844x390・667x375・568x320 で（縦は本体が横向きを頼む帳を出すので当てない）、画面の外へはみ出さない（横の溢れが無い）
 //     (F) 頁の誤りが無い
 //   写し：reports/w703-<向き>-<段>-<刻>.png（各段の画面。× の画面も一枚）
 //   使い方（雲の ubuntu）：node tools/w703-test.js
@@ -112,7 +112,7 @@ async function main() {
   const base = 'http://127.0.0.1:' + server.address().port;
   const { chromium } = require('playwright');
   const browser = await chromium.launch();
-  for (const [w, h, tag] of [[844, 390, 'yoko'], [390, 844, 'tate'], [568, 320, 'yoko-s']]) {
+  for (const [w, h, tag] of [[844, 390, 'yoko'], [667, 375, 'yoko-m'], [568, 320, 'yoko-s']]) {
     const errs = await run(browser, base, w, h, tag);
     ok(errs.length === 0, tag + '：(F) 頁の誤りが無い' + (errs.length ? '（' + errs.slice(0, 2).join(' ／ ') + '）' : ''));
   }
