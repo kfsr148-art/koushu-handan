@@ -151,7 +151,7 @@ async function run(browser, base, vw, vh, tag) {
   for (const [hn, hs] of [['attack', '234m567p3458s11z9p'], ['defend', '19m159p28s12345z5z'], ['defend-few', '119m1199p1199s55z']]) {
     try {
       await page.evaluate(() => { const b = document.getElementById('qiClear'); if (b) b.click(); });
-      await page.fill('#qiText', hs); await wait(200);
+      await page.evaluate((hs) => { ['helpPgOverlay', 'setupOverlay', 'catRoomOverlay'].forEach(id => { const o = document.getElementById(id); if (o) o.style.display = 'none'; }); try { window.closeTitleScreen(); window.ssMarkTool(); } catch (e) { } const f = document.getElementById('qiText'); f.value = hs; f.dispatchEvent(new Event('input', { bubbles: true })); }, hs); await wait(400);
       await page.evaluate(() => { const b = document.getElementById('judgeBtn'); if (b) { b.scrollIntoView(); b.click(); } }); await wait(1500);
       const c = await page.evaluate(() => { const card = document.querySelector('.verdict-card'); const g = sel => { const e = document.querySelector('.judged-hand ' + sel); return e ? getComputedStyle(e, '::before').content : ''; }; return { v: card ? (card.classList.contains('attack') ? '攻め' : '守り') : 'なし', c1: g('.cut-first'), c2: g('.cut-second'), c3: g('.cut-third'), simple: window._simpleLine || '' }; });
       ok(c.c1 === '"1"', tag + '：(I) ' + hn + '（' + hs + '）：' + c.v + '・牌の上 ' + [c.c1, c.c2, c.c3].map(x => x || '－').join(' ') + '・シンプル「' + c.simple + '」');
