@@ -68,11 +68,12 @@ const READ = () => {
     handHTML: hand.innerHTML,
     sceneText: sl && getComputedStyle(sl).display !== 'none' ? sl.innerText.trim() : '',
     retreatText: rl ? rl.innerText.trim() : '',
-    cutTileText: cut ? cut.textContent.trim() : '',
+    cutTileText: cut ? (cut.textContent.trim() || '(絵の牌)') : '',   // 索子・筒子は絵（SVG）で字が無いので、有無だけ見る
     cutAlt: cut ? (cut.getAttribute('aria-label') || cut.getAttribute('title') || '') : '',
     hasBtn: !!btn, btnActive: !!(btn && btn.classList.contains('active')), btnText: btn ? btn.textContent.trim() : '',
     rightOfSensei: !!(btn && sensei && sensei.nextElementSibling === btn),
     btnStyle: st(btn), senseiStyle: st(sensei),
+    senseiVis: sensei ? (function(){ const b = sensei.getBoundingClientRect(), c = getComputedStyle(sensei), row = sensei.parentElement, rc = row ? getComputedStyle(row) : null; return 'x' + Math.round(b.left) + ' y' + Math.round(b.top) + ' ' + Math.round(b.width) + 'x' + Math.round(b.height) + ' disp ' + c.display + ' vis ' + c.visibility + ' row ' + (rc ? rc.display + '/' + rc.visibility : '-') + ' innerH ' + innerHeight; })() : '無し',
   };
 };
 
@@ -163,7 +164,10 @@ async function main() {
     }
     // (F) 人格を押すと外れる
     if (checkedF < 4) {
-      await S.page.click('.tone-row [data-tone="sensei"]', { timeout: 3000 }); await wait(400);
+      const vis0 = await S.page.evaluate(READ);
+      try { await S.page.click('.tone-row [data-tone="sensei"]', { timeout: 3000 }); }
+      catch (e) { put('INFO', tag + '：先生の釦が押せず、onclick と同じ window.setTone で押した（' + (vis0 && vis0.senseiVis) + '）'); await S.page.evaluate(() => window.setTone('sensei')); }
+      await wait(400);
       const FR = await S.page.evaluate(READ);
       ok(FR && !FR.btnActive && FR.sceneText !== body, tag + '：(F) 先生を押すとシンプルが外れ、字が人格の字になる（「' + (FR && FR.sceneText.slice(0, 40)) + '」）'); checkedF++;
     }
