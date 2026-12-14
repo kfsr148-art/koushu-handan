@@ -5,6 +5,8 @@
        dial    … voice-plan/dial.txt（方言の声。名は advy-<印>.wav.wav）→ VOICEVOX ずんだもんで作り、整えて AAC へ
        parts   … voice-plan/parts.txt（人格の部品の声）→ 同上
        convert … リポジトリ直下の今の声（adv*.wav.wav・IMA ADPCM）を復号して AAC へ（VOICEVOX は使わない）。advy は台本 voice-plan/dial.txt にある物だけ
+       level   … 枠 707：今ある声（voice/ の下の .m4a・名簿は tools/w707-loud.js と同じ範囲）を作り直さず、大きさだけ -16 LUFS・-1 dBTP に整えて同じ道で書き戻す（$OUT_DIR/<根からの道>）。もう -16±1 LUFS・-1 dBTP 以下の物は書かない
+   ＊枠 707：作る声は全部 toM4a で -16 LUFS・-1 dBTP に整える（levelFilter。3 秒以上は loudnorm の二度通し、3 秒未満は volume＋alimiter）
    ＊出力 … $OUT_DIR（既定 reports/voice-m4a-out-s<番号>）/<名から .wav.wav を除いた物>.m4a
    ＊もう直下か reports/voice-m4a-out に在る物は作らない（続きから）。
    ＊整え方は scratchpad/jobs/voice-advice-dial.js と同じ（前後の無音を余白 0.03 秒まで詰め、声の二乗平均を 1700 に揃え、端 8ms をなめらかに）。 */
@@ -17,13 +19,62 @@ const OUT = process.env.OUT_DIR || path.join(ROOT, 'reports', 'voice-m4a-out-s' 
 const MAX_SEC = Number(process.env.MAX_SEC || 1380), BITRATE = process.env.BITRATE || '24k'   /* 2026-11-25（枠 二百九十六）：48k → 24k（公開の荷を軽く保つ・本人の決め） */;
 const BASE = 'http://127.0.0.1:50021', SPEAKER = Number(process.env.VV_SPEAKER || 3);
 const RATE = 24000, THR = 500, TARGET_RMS = 1700, PAD = 0.03, FADE = 0.008;
-fs.mkdirSync(OUT, { recursive: true });
+if (require.main === module) { fs.mkdirSync(OUT, { recursive: true }); }   // 枠 707：試し（tools/w707-level-test.js）が読み込むだけの時は作らない
 const sh = (c, o) => cp.execSync(c, Object.assign({ stdio: 'inherit' }, o || {}));
 function wavFromPcm(s) { const b = Buffer.alloc(44 + s.length * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + s.length * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(RATE, 24); b.writeUInt32LE(RATE * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(s.length * 2, 40); for (let i = 0; i < s.length; i++) { b.writeInt16LE(s[i], 44 + i * 2); } return b; }
-function toM4a(pcm, outPath) {   // Int16Array（24kHz）→ m4a（AAC-LC・mono・24kHz）
-  cp.execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0', '-c:a', 'aac', '-profile:a', 'aac_low', '-b:a', BITRATE, '-ar', String(RATE), '-ac', '1', '-movflags', '+faststart', outPath], { input: wavFromPcm(pcm) });
+/* 枠 707：大きさの整え（-16 LUFS・-1 dBTP）。新しく作る声（toM4a）も、今ある声の整え（KIND=level）もここを通す。
+   ＊測り：loudnorm の一度目（print_format=json）。3 秒に満たない声は PCM を繰り返して 6 秒以上にしてから測る
+     （積分は 400ms の区切りで数えるので、短い声は値が揺れ、0.4 秒未満は -70 に張り付く。繰り返しても声そのものの大きさは変わらない）。
+   ＊かけ方：3 秒以上＝loudnorm の二度目（測った値を渡す・linear=true。山が収まらない時は loudnorm が自分で dynamic に落ちる）。
+             3 秒未満＝volume（-16 との差）＋ alimiter（0.841＝-1.5 dBFS）。
+     狙いの山は -1.5（loudnorm の TP も -1.5）。AAC に焼くと山が少し上がるので、-1 dBTP を越えない余りを 0.5 dB 取る。
+   ＊整えない：測れない（-inf・nan・-60 より小）声と、もう -16±1 LUFS で山が -1 dBTP 以下の声（二度通しても崩れない）。 */
+const LN_I = -16, LN_TP = -1.5, TP_MAX = -1, LN_LRA = 11, LONG_SEC = 3, LOOP_SEC = 6, LIM = 0.841, KEEP_LU = 1;
+const ffAsync = (args, input) => new Promise((res, rej) => {   // ffmpeg を一本回す（{stdout: Buffer, stderr: 字}）
+  const c = cp.spawn('ffmpeg', args, { stdio: ['pipe', 'pipe', 'pipe'] }), out = [], err = [];
+  const tm = setTimeout(() => { try { c.kill('SIGKILL'); } catch (e) { /* */ } }, 60000);
+  c.stdout.on('data', d => out.push(d)); c.stderr.on('data', d => err.push(d)); c.on('error', e => { clearTimeout(tm); rej(e); });
+  c.on('close', code => { clearTimeout(tm); const r = { stdout: Buffer.concat(out), stderr: Buffer.concat(err).toString() }; if (code === 0) { res(r); } else { rej(new Error('ffmpeg ' + code + ' ' + r.stderr.slice(-200))); } });
+  c.stdin.on('error', () => { /* 先に閉じられても構わない */ }); c.stdin.end(input || undefined);
+});
+function loopPcm(pcm) { const need = Math.ceil(LOOP_SEC * RATE); if (!pcm.length || pcm.length >= need) { return pcm; } const o = new Int16Array(Math.ceil(need / pcm.length) * pcm.length); for (let i = 0; i < o.length; i += pcm.length) { o.set(pcm, i); } return o; }
+function measureArgs() { return ['-hide_banner', '-nostats', '-f', 'wav', '-i', 'pipe:0', '-af', 'loudnorm=I=' + LN_I + ':TP=' + LN_TP + ':LRA=' + LN_LRA + ':print_format=json', '-f', 'null', '-']; }
+function parseLoudnorm(err) { const a = err.lastIndexOf('{'), b = err.lastIndexOf('}'); if (a < 0 || b < a) { return null; } let j; try { j = JSON.parse(err.slice(a, b + 1)); } catch (e) { return null; } const n = k => Number(j[k]); return { i: n('input_i'), tp: n('input_tp'), lra: n('input_lra'), thresh: n('input_thresh'), offset: n('target_offset') }; }
+async function measurePcm(pcm, ff) { const dur = pcm.length / RATE; const r = await (ff || ffAsync)(measureArgs(), wavFromPcm(dur < LONG_SEC ? loopPcm(pcm) : pcm)); return { dur, m: parseLoudnorm(r.stderr) }; }
+function levelFilter(dur, m) {   // → { af: 濾しの字（整えない時は null）, why }
+  if (!m || !isFinite(m.i) || m.i < -60) { return { af: null, why: '測れない' }; }
+  if (Math.abs(m.i - LN_I) <= KEEP_LU && isFinite(m.tp) && m.tp <= TP_MAX) { return { af: null, why: 'もう揃っている' }; }
+  if (dur >= LONG_SEC && [m.tp, m.lra, m.thresh, m.offset].every(isFinite)) {
+    return { af: 'loudnorm=I=' + LN_I + ':TP=' + LN_TP + ':LRA=' + LN_LRA + ':measured_I=' + m.i + ':measured_TP=' + m.tp + ':measured_LRA=' + m.lra + ':measured_thresh=' + m.thresh + ':offset=' + m.offset + ':linear=true', why: 'loudnorm' };
+  }
+  return { af: 'volume=' + (Math.round((LN_I - m.i) * 100) / 100) + 'dB,alimiter=limit=' + LIM + ':attack=1:release=50:level=false', why: 'volume' };
+}
+function encodeArgs(af, outPath) { return ['-y', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0'].concat(af ? ['-af', af] : []).concat(['-c:a', 'aac', '-profile:a', 'aac_low', '-b:a', BITRATE, '-ar', String(RATE), '-ac', '1', '-movflags', '+faststart', outPath]); }
+async function toM4a(pcm, outPath, ff) {   // Int16Array（24kHz）→ 整えて m4a（AAC-LC・mono・24kHz）
+  const { dur, m } = await measurePcm(pcm, ff);
+  await (ff || ffAsync)(encodeArgs(levelFilter(dur, m).af, outPath), wavFromPcm(pcm));
   return fs.statSync(outPath).size;
 }
+function decodeArgs(p) { return ['-hide_banner', '-loglevel', 'error', '-i', p, '-f', 's16le', '-ac', '1', '-ar', String(RATE), 'pipe:1']; }
+async function levelOne(rel, ff) {   // 枠 707：今ある声（根からの道 rel）を整えて OUT/<rel> へ。整えない時は書かない
+  const b = (await (ff || ffAsync)(decodeArgs(path.join(ROOT, rel)))).stdout;
+  const pcm = new Int16Array(b.length >> 1); for (let i = 0; i < pcm.length; i++) { pcm[i] = b.readInt16LE(i * 2); }
+  if (!pcm.length) { return { wrote: false, why: '測れない' }; }
+  const { dur, m } = await measurePcm(pcm, ff), L = levelFilter(dur, m);
+  if (!L.af) { return { wrote: false, why: L.why }; }
+  const out = path.join(OUT, rel); fs.mkdirSync(path.dirname(out), { recursive: true });
+  await (ff || ffAsync)(encodeArgs(L.af, out), wavFromPcm(pcm));
+  return { wrote: true, why: L.why, size: fs.statSync(out).size };
+}
+function levelList() {   // 枠 707：tools/w707-loud.js の listVoices と同じ範囲（voice-used.txt の名＋ voice/ の下の advy・advx 以外）。voice/ の下の物だけ → [名, 根からの道]
+  const seen = new Map(), VRl = require(path.join(ROOT, 'pack-site.js')).voiceRel;
+  const walk = (d, f) => { let es = []; try { es = fs.readdirSync(d, { withFileTypes: true }); } catch (e) { return; } for (const x of es) { const p = path.join(d, x.name); if (x.isDirectory()) { walk(p, f); } else { f(x.name, p); } } };
+  const relOf = p => path.relative(ROOT, p).split(path.sep).join('/');
+  try { for (const l of fs.readFileSync(path.join(ROOT, 'voice-used.txt'), 'utf8').split(/\r?\n/)) { const n = l.trim(); if (!n || n[0] === '#' || !/\.m4a$/.test(n)) { continue; } const p = [path.join(ROOT, VRl(n) || n), path.join(ROOT, n)].find(c => fs.existsSync(c)); if (p) { seen.set(n, relOf(p)); } } } catch (e) { /* 台帳が無ければ voice/ の下だけ */ }
+  walk(path.join(ROOT, 'voice'), (n, p) => { if (/\.m4a$/.test(n) && !/^(advy|advx)-/.test(n) && !seen.has(n)) { seen.set(n, relOf(p)); } });
+  return [...seen.entries()].filter(x => /^voice\//.test(x[1]));
+}
+module.exports = { loopPcm, measureArgs, parseLoudnorm, measurePcm, levelFilter, encodeArgs, decodeArgs, toM4a, levelOne, RATE, LONG_SEC, LOOP_SEC };
 function fix(s) {
   let a = -1, e = -1;
   for (let i = 0; i < s.length; i++) if (Math.abs(s[i]) > THR) { if (a < 0) a = i; e = i; }
@@ -74,7 +125,7 @@ async function synth(text) {
   _lastKana = q.kana || '';
   return Buffer.from(await r.arrayBuffer());
 }
-(async () => {
+if (require.main === module) (async () => {
   let todo = [];   // [名, 字（作る時だけ）]
   if (KIND === 'dial') { todo = lines('voice-plan/dial.txt'); }
   else if (KIND === 'parts') { todo = lines('voice-plan/parts.txt'); }
@@ -86,17 +137,18 @@ async function synth(text) {
     const plan = new Set(lines('voice-plan/dial.txt').map(x => x[0]));
     const names = new Set(fs.readdirSync(ROOT)); const walkV = d => { try { fs.readdirSync(d, { withFileTypes: true }).forEach(e => { if (e.isDirectory()) walkV(path.join(d, e.name)); else names.add(e.name); }); } catch (e) { /* voice/ が無ければ直下だけ */ } }; walkV(path.join(ROOT, 'voice'));   // 枠 586：voice/ の下も名で拾う
     todo = [...names].filter(f => /^(adv|color-).*\.wav\.wav$/.test(f) && (!/^advy-/.test(f) || plan.has(f))).sort().map(f => [f, null]);
-  } else { throw new Error('KIND?'); }
+  } else if (KIND === 'level') { todo = levelList(); }   // 枠 707：[名, 根からの道]
+  else { throw new Error('KIND?'); }
   if (KIND === 'dial' && REDO.size) { const have = new Map(todo.map((x, i) => [x[0], i])); REDO.forEach((t, n) => { if (have.has(n)) { todo[have.get(n)] = [n, t]; } else { todo.push([n, t]); } }); console.log('作り直し（voice-plan/redo.txt） ' + REDO.size + '本'); }
   todo = todo.filter(x => x[0]).sort((a, b) => a[0] < b[0] ? -1 : 1);
   /* 枠 507：voice-archived.txt（枝 voice-archive へ移した呼ばれない声）の名は作り直さない */
   const arcP = path.join(ROOT, 'voice-archived.txt'); const arc = new Set(fs.existsSync(arcP) ? fs.readFileSync(arcP, 'utf8').split(/\r?\n/).map(s => s.trim().replace(/[.]m4a$/, '')).filter(Boolean) : []);
   todo = todo.filter(x => !arc.has(stem(x[0])));
-  const mine = todo.filter((x, i) => i % SHARDS === SHARD && (KIND === 'kana' || !exists(x[0])));
+  const mine = todo.filter((x, i) => i % SHARDS === SHARD && (KIND === 'kana' || KIND === 'level' || !exists(x[0])));
   console.log(KIND + ' 名簿 ' + todo.length + '本／この分担 ' + SHARD + '/' + SHARDS + ' のこり ' + mine.length + '本');
   PROG.mine = mine.length; if (!mine.length) { PROG.e = 1; } await progress(true);
   if (!mine.length) { console.log('この分担は全部できている'); return; }
-  const synthMode = KIND !== 'convert';
+  const synthMode = KIND !== 'convert' && KIND !== 'level';
   if (synthMode) {
     sh('docker pull voicevox/voicevox_engine:cpu-latest'); sh('docker rm -f vv 2>/dev/null || true');
     sh('docker run -d --name vv -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest');
@@ -109,13 +161,28 @@ async function synth(text) {
     for (const [name, text] of mine) { try { fs.appendFileSync(kf, [name, text, await kanaOf(text)].join(String.fromCharCode(9)) + String.fromCharCode(10)); ok++; } catch (e) { fail++; } PROG.ok = ok; PROG.f = fail; await progress(false); }
     PROG.e = 1; await progress(true); console.log('カナ ' + ok + '本／失敗 ' + fail); try { sh('docker rm -f vv || true'); } catch (e) { /* */ } return;
   }
+  if (KIND === 'level') {   /* 枠 707：今ある声を整えて書き戻す。CPU の数だけ並べる（LEVEL_JOBS で変えられる）。区切り MAX_SEC で切れても、もう一度起こせば揃った物は「もう揃っている」で飛ばす */
+    const JOBS = Math.max(1, Number(process.env.LEVEL_JOBS || require('os').cpus().length)); let k = 0, kept = 0, cut = false; const why = {};
+    const worker = async () => {
+      while (k < mine.length) {
+        if ((Date.now() - t0) / 1000 > MAX_SEC) { cut = true; return; }
+        const [name, rel] = mine[k++];
+        try { const r = await levelOne(rel); why[r.why] = (why[r.why] || 0) + 1; if (r.wrote) { ok++; bytes += r.size; } else { kept++; } } catch (e) { fail++; console.log('失敗 ' + name + ' ' + String(e.message).slice(0, 80)); }
+        PROG.ok = ok + kept; PROG.f = fail; await progress(false);
+      }
+    };
+    await Promise.all(Array.from({ length: JOBS }, worker));
+    PROG.e = 1; await progress(true);
+    console.log('\n整えて書いた ' + ok + '本・' + (bytes / 1048576).toFixed(1) + 'MB／書かない ' + kept + '本／失敗 ' + fail + '／内訳 ' + JSON.stringify(why) + (cut ? '／時間の区切り（' + MAX_SEC + '秒）で切った・もう一度起こせば続き' : ''));
+    return;
+  }
   for (const [name, text] of mine) {
     if ((Date.now() - t0) / 1000 > MAX_SEC) { console.log('時間の区切り（' + MAX_SEC + '秒）で切る'); break; }
     try {
       let pcm;
       if (synthMode) { if (!text) { continue; } pcm = fix(ADPCM.decode(await synth(text)).s); /* 枠 555：作った声は全部、audio_query のカナを OUT/kana-made-s<分担>.tsv（名<TAB>読みの字<TAB>カナ）に残す（読みの関門 tools/voice-yomi-gate.js が読む） */ try { fs.appendFileSync(path.join(OUT, 'kana-made-s' + SHARD + '.tsv'), [name, String(text).replace(/[\t\r\n]/g, ' '), _lastKana].join(String.fromCharCode(9)) + String.fromCharCode(10)); } catch (e) { /* 残せなくても声づくりは止めない */ } if (REDO.has(name)) { let old = ''; try { old = await kanaOf(REDO_OLD.has(name) ? REDO_OLD.get(name) : text.replace(/のこ/g, '残')); } catch (e) { old = '?'; } fs.appendFileSync(path.join(OUT, 'kana-s' + SHARD + '.tsv'), [name, old, _lastKana].join(String.fromCharCode(9)) + String.fromCharCode(10)); } }
       else { pcm = ADPCM.decode(fs.readFileSync(voiceAt(name))).s; }   // 枠 586：voicePath の道、無ければ直下
-      bytes += toM4a(pcm, path.join(OUT, stem(name) + '.m4a')); ok++;
+      bytes += await toM4a(pcm, path.join(OUT, stem(name) + '.m4a')); ok++;   // 枠 707：toM4a の中で -16 LUFS・-1 dBTP に整える
     } catch (e) { fail++; console.log('失敗 ' + name + ' ' + String(e.message).slice(0, 80)); }
     if (ok % 100 === 0 && ok) { console.log(ok + '本済み（' + Math.round((Date.now() - t0) / 1000) + '秒）'); }
     PROG.ok = ok; PROG.f = fail; await progress(false);
