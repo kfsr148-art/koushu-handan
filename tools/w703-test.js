@@ -110,18 +110,20 @@ async function run(browser, base, vw, vh, tag) {
     const lh = line ? parseFloat(getComputedStyle(line).lineHeight) || 20 : 20;
     return { pics: body.querySelectorAll('svg, .dora-face, img, .hp-card').length + (/[🐅🐑🐭🫛🎩📖]/u.test(body.textContent) ? 1 : 0), line: line ? line.textContent : '', cut: line ? line.scrollWidth > line.clientWidth + 1 : true, rows: line ? Math.round(line.getBoundingClientRect().height / lh) : 0, overX: document.documentElement.scrollWidth > window.innerWidth + 1, btns: Array.from(ov.querySelectorAll('button')).filter(b => b.offsetParent !== null).map(b => ({ t: b.textContent.trim(), h: Math.round(b.getBoundingClientRect().height) })), dots: (ov.querySelector('.hp-dots') || {}).textContent || '' };
   };
-  await page.evaluate(() => { const o = document.getElementById('setupOverlay'); if (o) o.style.display = 'none'; try { window.openInfoList && window.openInfoList(); } catch (e) { } try { window.openInfoDetail('engine'); } catch (e) { } });
+  for (const key of ['engine', 'koushu', 'watch', 'adv', 'tori']) {
+  await page.evaluate((k) => { const o = document.getElementById('setupOverlay'); if (o) o.style.display = 'none'; const p = document.getElementById('helpPgOverlay'); if (p) p.style.display = 'none'; try { window.openInfoList && window.openInfoList(); } catch (e) { } try { window.openInfoDetail(k); } catch (e) { } }, key);
   await wait(300);
   let h = await page.evaluate(HP);
-  ok(!!h, tag + '：(G) 説明欄「このツール」が一画面ずつの形で開く');
-  for (let i = 0; h && i < 8; i++) {
-    ok(h.pics >= 1 && h.line && h.rows === 1 && !h.cut, tag + '：(G) 画面 ' + (i + 1) + '：絵 ' + h.pics + '・字「' + h.line + '」（' + h.rows + ' 行' + (h.cut ? '・切れ' : '') + '）・' + h.dots);
-    ok(!h.overX, tag + '：(G) 画面 ' + (i + 1) + '：横の溢れが無い');
-    ok(h.btns.every(b => b.h >= 44), tag + '：(G) 画面 ' + (i + 1) + '：釦は全部 44px 以上（' + h.btns.map(b => b.t + ' ' + b.h).join('・') + '）');
-    await page.screenshot({ path: path.join(ROOT, 'reports', 'w703-' + tag + '-help' + (i + 1) + '-' + stamp + '.png') });
+  ok(!!h, tag + '：(G) 説明欄「' + key + '」が一画面ずつの形で開く');
+  for (let i = 0; h && i < 12; i++) {
+    ok(h.pics >= 1 && h.line && h.rows === 1 && !h.cut, tag + '：(G) ' + key + ' 画面 ' + (i + 1) + '：絵 ' + h.pics + '・字「' + h.line + '」（' + h.rows + ' 行' + (h.cut ? '・切れ' : '') + '）・' + h.dots);
+    ok(!h.overX, tag + '：(G) ' + key + ' 画面 ' + (i + 1) + '：横の溢れが無い');
+    ok(h.btns.every(b => b.h >= 44), tag + '：(G) ' + key + ' 画面 ' + (i + 1) + '：釦は全部 44px 以上（' + h.btns.map(b => b.t + ' ' + b.h).join('・') + '）');
+    await page.screenshot({ path: path.join(ROOT, 'reports', 'w703-' + tag + '-help-' + key + (i + 1) + '-' + stamp + '.png') });
     if (!h.btns.some(b => b.t === '次へ ▶')) break;
     await page.locator('#helpPgOverlay button', { hasText: '次へ ▶' }).click(); await wait(200);
     h = await page.evaluate(HP);
+  }
   }
   await ctx.close();
   return errs;

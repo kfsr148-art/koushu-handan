@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1635">
+<html lang="ja" data-ver="1636">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1495,7 +1495,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1635</div>
+  <div id="verTag">v1636</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -8264,7 +8264,10 @@ function advDecodeWav(ab) {
       '<b>その他</b><br>画面を離れると休止になり、触れると続きから始まる。勝った回はクリアタイムが難易度ごとに残り、自己ベストとして結果に出る。' },
   };
   window.openInfoDetail = function(key){
-    if(key === 'engine' && typeof window.helpPgOpen === 'function'){ window.helpPgOpen('engine'); return; }   // 枠 706（棚67）：一画面ずつ送る形
+    if(typeof window.helpPgOpen === 'function' && window.helpPgHas && window.helpPgHas(key)){ window.helpPgOpen(key); return; }   // 枠 706（棚67）：一画面ずつ送る形（続きの読み物は helpPgOld）
+    window.helpPgOld(key);
+  };
+  window.helpPgOld = function(key){
     if(key === 'engine'){
       // 既存の詳細読み物をそのまま使う。閉じたら説明欄一覧へ戻す目印を付ける
       const ov0 = document.getElementById('infoListOverlay');
@@ -12148,6 +12151,7 @@ function advDecodeWav(ab) {
   function helpPgMark(box, ol, op){ const t = box.querySelector('.dora-face'); if(t){ t.style.outline = ol; t.style.outlineOffset = '2px'; t.style.opacity = String(op); } return box; }
   function helpPgCard(w, m){ const c = document.createElement('div'); c.className = 'hp-card'; c.style.cssText = 'min-width:64px; max-width:180px; padding:8px 10px; border:1px solid #8a7f5c; border-radius:10px; background:#1b2430; text-align:center;'; const a = document.createElement('div'); a.textContent = w; a.style.cssText = 'font-size:14px; font-weight:bold; color:#d9c98a;'; c.appendChild(a); if(m){ const b = document.createElement('div'); b.textContent = m; b.style.cssText = 'font-size:12px; margin-top:4px; line-height:1.4;'; c.appendChild(b); } return c; }
   function helpPgArrow(){ const a = document.createElement('span'); a.textContent = '➡'; a.style.cssText = 'font-size:30px; color:#d9c98a;'; return a; }
+  function helpPgMore(key){ return { pic: function(){ return [helpPgRow([helpPgEmoji('📖')]), helpPgRow([helpPgFake('📖 続きを読む', function(){ helpPgEl.style.display = 'none'; helpPgOld(key); })])]; }, line: '細かい決まりは、続きの読み物に。' }; }
   const HELP_PAGES = {
     engine: [
       { pic: function(){ return [helpPgRow([helpPgEmoji('🐅'), helpPgEmoji('🐑'), helpPgEmoji('🐭')]), setupPics([12])]; }, line: '丸い釦を一回押すと、攻めか守りかが声で返る。' },
@@ -12162,6 +12166,27 @@ function advDecodeWav(ab) {
       { pic: function(){ return [helpPgRow(['攻守', '猫牌', '枝豆', 'AI', '国士'].map(function(t){ return helpPgCard(t, ''); }))]; }, line: '練習は5つ。上の切り替えで行き来する。' },
       { many: function(){ const src = document.getElementById('glossaryBlock'); if(!src) return []; const items = Array.from(src.querySelectorAll('b')).slice(1).map(function(b){ const m = (b.nextSibling && b.nextSibling.textContent || '').replace(/^[：:\s]+/, '').trim(); return { w: b.textContent.trim(), m: m }; }); const out = []; for(let i = 0; i < items.length; i += 3){ const g = items.slice(i, i + 3); out.push({ pic: function(){ return [helpPgRow(g.map(function(x){ return helpPgCard(x.w, x.m); }))]; }, line: 'たまに出る言葉（' + (i / 3 + 1) + '／' + Math.ceil(items.length / 3) + '）' }); } return out; } },
       { pic: function(){ return [helpPgRow([helpPgEmoji('📖')]), helpPgRow([helpPgFake('📖 続きを読む', function(){ helpPgEl.style.display = 'none'; const ov0 = document.getElementById('infoListOverlay'); if(ov0) ov0.classList.add('_fromInfoList'); const ov1 = document.getElementById('engineHelpOverlay'); if(ov1) ov1.classList.add('show'); })])]; }, line: '見抜く手順と答えの確かさは、続きの読み物に。' }
+    ],
+    koushu: [
+      { pic: function(){ return [helpPgRow([helpPgEmoji('🐅'), helpPgEmoji('🐑'), helpPgEmoji('🐭')]), helpPgTiles(['m2', 'm3', 'm4', 'p6', 'p7', 's3', 's4', 's5', 'E'])]; }, line: '配牌を見て、攻めか守りかを一言で言う。' },
+      helpPgMore('koushu')
+    ],
+    watch: [
+      { pic: function(){ return [helpPgRow([helpPgImg(typeof ADV_CAPTAIN_IMG !== 'undefined' ? ADV_CAPTAIN_IMG : '', 64), helpPgFake('攻'), helpPgFake('守')])]; }, line: '攻守を当てるクイズ。負けも行動力の減りもない。' },
+      helpPgMore('watch')
+    ],
+    adv: [
+      { pic: function(){ return [helpPgImg(typeof ADV_SHIP_IMG !== 'undefined' ? ADV_SHIP_IMG : '', 150)]; }, line: 'ミシシッピー号の謎解き。証言の食い違いを追う。' },
+      { pic: function(){ return [helpPgRow([helpPgCard('しらべる', ''), helpPgArrow(), helpPgCard('きく', ''), helpPgArrow(), helpPgCard('ロン！', '')])]; }, line: '船室を回って証拠牌を13枚集め、犯人にロン。' },
+      { pic: function(){ return [helpPgRow([helpPgCard('初歩', ''), helpPgCard('中級', ''), helpPgCard('上級', '嘘が混じる')])]; }, line: '上級ほど証言に嘘が混じる。疑って読む。' },
+      { pic: function(){ return [helpPgRow([helpPgCard('6〜10分', '行動力を一手ずつ')])]; }, line: '遊ぶ時間の目安は、6分から10分ほど。' },
+      helpPgMore('adv')
+    ],
+    tori: [
+      { pic: function(){ return [helpPgRow([helpPgCard('押し続ける', '指の側へ走る'), helpPgCard('頭の上を押す', '跳ぶ')])]; }, line: '押し続けると走る。頭の上を押すと跳ぶ。' },
+      { pic: function(){ return [helpPgRow([helpPgCard('❤️❤️❤️', 'ライフは3')])]; }, line: 'ライフは3。鳥に当たるたびに1つ減る。' },
+      { pic: function(){ return [helpPgRow([helpPgCard('初級', '同時2羽・ノルマ3羽'), helpPgCard('中級', '同時3羽・ノルマ5羽'), helpPgCard('上級', '同時4羽・ノルマ7羽')])]; }, line: '30秒でノルマぶん捕まえれば勝ち。' },
+      helpPgMore('tori')
     ]
   };
   let helpPgEl = null, helpPgKey = '', helpPgIdx = 0;
@@ -12198,6 +12223,7 @@ function advDecodeWav(ab) {
     helpPgEl.style.display = 'flex';
   }
   window.helpPgOpen = helpPgOpen;
+  window.helpPgHas = function(key){ return !!HELP_PAGES[key]; };
   /* v1575（枠 577）：設定の「審判の重み」。11人＋大元を 0〜10 で（既定は全員5＝今の判定と同じ）。保存は localStorage の judgeWeights。
      0＝その審判を外す／全員0＝猫の気まぐれ／一人だけ1以上＝その審判の半々の線だけで決める（線を引けない審判は票の形のまま）。決め方は judgeDecide。 */
   /* v（枠 611）：審判の重みの採点（0〜100点）。物差し＝「攻めと言った手の平均点棒 − 守りと言った手の平均点棒」。差0＝0点・表の d100（ランダムの重み5万組に1組の強さの差）＝100点・間はまっすぐ・0〜100で止める。
