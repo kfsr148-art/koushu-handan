@@ -296,6 +296,8 @@ async function advise(buf, type, wantVoice, choice, silent, noState) {
 // ---- 受け口（抜け道に出るのはここだけ） ----
 const mascotLive = new mascot.Live();
 const mascotRoute = mascot.makeRoute({ live: mascotLive, dir: MASCOT_DIR, modeFile: MODEF, picKey: PIC_KEY, log: m => log(m) });
+// 枠 709：受付の合図を知らせ方ごとに（小窓のある時は絵を「判定中」へ・声だけ／文だけは自分の知らせの題へ短い一通。返す物は変えない）
+const ackSignal = require('./lib/ack-signal.js').makeAck({ live: mascotLive, topicFile: path.join(DATA, 'notify-topic.txt'), base: NTFY_BASE, log: m => log(m) });
 const SILENT_M4A = mascot.silentM4a();
 // 枠 638：知らせ方の三択を本体の設定から受ける（ntfy の題 <TOPIC>-mode。20秒おき・落ちても受け口は止めない）
 const modeWatch = new ntfyLib.ModeWatcher({ topic: TOPIC, key: KEY, base: NTFY_BASE, getMode: () => mascotRoute.mode(), setMode: m => mascotRoute.setMode(m, '（本体の設定から）'), tFile: path.join(DATA, 'mascot-mode-t.txt'), log: m => log(m), pollMs: Number(env.PHONE_GATE_MODE_POLL_MS) || 20000 });
@@ -323,7 +325,8 @@ const api = http.createServer((q, res) => {
   if (q.method !== 'POST') { q.resume(); log('送り方の違う頼み（' + q.method + '・' + from + '）'); return say(405, 'パソコンには届きましたが、送り方が違います。URL の内容を取得の方法を POST にしてください。'); }
   if (!keyOk(String(q.headers['x-key'] || '').trim())) { q.resume(); log('合言葉の無い／違う頼みを断った（' + from + '）'); return fail(403, q.headers['x-key'] ? '合言葉が違います。控えの頁の合言葉を貼り直してください。' : '合言葉がありません。ヘッダに、キー X-Key、値に合言葉を足してください。'); }
   // 枠 703：合言葉が通った直後、判定を待たずに小窓の絵を「判定中」へ先に閉める（音なし）。小窓のある知らせ方（声＋マスコット・マスコットだけ）の時だけ。判定が来なければ絵の側が 20 秒で準備中へ戻す
-  { const md = mascotRoute.mode(); if (md === 'both' || md === 'mascot') mascotLive.begin(); }
+  //   枠 709：声だけ・文だけの時も、使う人自身の知らせ（notify-topic.txt の題）へ短い一通を待たずに投げる（ショートカットが受け取る物は変えない）
+  ackSignal(mascotRoute.mode());
   const parts = []; let n = 0, over = false;
   q.on('data', d => { n += d.length; if (n > MAX) { over = true; say(413, '画像が大きすぎます。'); q.destroy(); } else parts.push(d); });
   q.on('end', async () => {
