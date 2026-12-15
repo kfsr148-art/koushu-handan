@@ -54,9 +54,14 @@ jobs:
       kind: ${{ steps.pick.outputs.kind }}   # 回の種類（honta／panel／report）。見張りが仕事の名「種類:…」から読んで、見込みと止まっとるかもの敷居を決める（2026-11-20）
       body: ${{ steps.pick.outputs.body }}   # 本体の検査（速い版・フル版）を回すか。差がパネルとウィジェットの物だけなら 0（2026-11-20）
     steps:
+      # 枠 755：この段が要るのは変わった名の一覧と scope-pick.js だけ。全部（声を含む）を取ると checkout だけで 104秒かかっていた（12-15 05:35 の走り）。
+      #   中身を取らない写し（blob:none）で、置くのは scope-pick.js だけにする。git diff --name-only は木だけで足りる。
       - uses: actions/checkout@v4
         with:
           fetch-depth: 20
+          filter: blob:none
+          sparse-checkout: scope-pick.js
+          sparse-checkout-cone-mode: false
       - name: 検査が要る回かを見る
         id: pick
         run: |
@@ -148,7 +153,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      # 枠 755：パネルとウィジェットの検査は声を読まない。声（voice/・*.m4a・*.wav）を除いて取る（全部取ると checkout だけで 83秒・12-15 05:35 の走り）。
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/voice/
+            !*.m4a
+            !*.wav
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
