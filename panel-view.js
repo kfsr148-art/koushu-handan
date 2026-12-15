@@ -362,8 +362,10 @@ function redThree(d, now) {
     });
     const U = d.ura || {}, run = (U.sub && Array.isArray(U.sub.items)) ? U.sub.items.length : 0;
     if (!run) {
+      // 枠 749：段が全部済んで job-steps/done/ に移った枠（仕事名と段の頭の番号）は拾える件に数えない（台帳の行が閉じ損ねて「受領」のまま残った物・例 枠 735）
+      const doneN = {}; try { fs.readdirSync(path.join(home, 'job-steps', 'done')).forEach(function (f) { const t = fs.readFileSync(path.join(home, 'job-steps', 'done', f), 'utf8'); let m; const re = /^(?:仕事:[^0-9]*|\[x\] )([0-9]{3,4})/mg; while ((m = re.exec(t))) { doneN[m[1]] = 1; } }); } catch (e) { }
       const pick = fs.readFileSync(path.join(home, 'orders-open.tsv'), 'utf8').split(nl).map(function (l) { return l.split(tab); })
-        .filter(function (c) { const at = Date.parse(String(c[0]).replace(' ', 'T') + '+09:00') / 1000; return c.length >= 4 && at > now - 3 * 86400 && !/^(済|時間切|該当せず|未了：手を付けた)/.test(String(c[c.length - 1])) && /調べ|読むだけ|洗い出し|照らし|突き合わせ/.test(String(c[2] || '')); });
+        .filter(function (c) { const at = Date.parse(String(c[0]).replace(' ', 'T') + '+09:00') / 1000; return c.length >= 4 && at > now - 3 * 86400 && !/^(済|時間切|該当せず|未了：手を付けた)/.test(String(c[c.length - 1])) && !(((/枠[ ]*([0-9]{3,4})/.exec(String(c[2] || '')) || [])[1]) in doneN) && /調べ|読むだけ|洗い出し|照らし|突き合わせ/.test(String(c[2] || '')); });
       if (pick.length) { o.push({ k: 'idle', t: '手伝い0本なのに拾える件が' + pick.length + '件：' + String(pick[0][2] || '').replace(/^（[^）]*）/, '').slice(0, 24) }); }
     }
     // 2026-12-07 橋の枠 535：同じ手伝いが二度落ちた時は出し直さず赤（helper-watch.js が helpers-ledger.json の byKey[*].red に書く・24時間）
@@ -375,6 +377,13 @@ function redThree(d, now) {
   if (!tb) try { const BN = JSON.parse(fs.readFileSync(path.join(home, 'bell-noframe.json'), 'utf8')), ba = Number(BN && BN.at); if (ba > 0 && now - ba >= 0 && now - ba < 21600) { o.push({ k: 'bellnoframe', t: '鈴だけで枠なし（' + (String(BN.hm || '') || '刻不明') + ' の鈴・橋に新しい枠が無い）' }); } } catch (e) { }
   return o;
 }
+// 枠 749（v311）：一番新しい札（24 時間以内）の本文の「実機:」の行。済んだ枠の見る所を、読む札でなく仕事が無い時の箱の一行にする
+function jikkiOf(rows, now) {
+  const a = (Array.isArray(rows) ? rows : []).filter(c => c && Number(c.time) > 0 && now - Number(c.time) < 86400).sort((x, y) => Number(y.time) - Number(x.time));
+  if (!a.length) { return ''; }
+  const m = /(?:^|\n)実機[:：][ ]*([^\n]+)/.exec(String(a[0].message || ''));
+  return m ? m[1].trim() : '';
+}
 function panelView(d, notices, ntfySent, now) {
   d = d || {}; now = now || Math.floor(Date.now() / 1000);
   const rows = Array.isArray(notices) ? notices : [];
@@ -383,7 +392,7 @@ function panelView(d, notices, ntfySent, now) {
   // 枠 748（v310）：読む札だけの数（look）と、仕事が全部無い時の行（idle）。idle の間は頭の字に終わりの札の数を数えない
   const look = PC.lookCount(todoL), hops0 = humanOpView(now), red0 = redThree(d, now);
   const sp0 = PC.stepsOf(d), idle = PC.idleOf({ stat: d.stat, lost: false, checking: false, detail: (typeof d.detail === 'string') ? d.detail : '', ura: d.ura || null, yoshiN: yoshiOpenList().length, waitN: (d.foot && Number(d.foot.wait) > 0) ? Number(d.foot.wait) : 0, stepTotal: sp0.total, stepDone: sp0.done,
-    owedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, owedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, rows: rows, kumo: ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : ((typeof d.temoto === 'string') ? d.temoto : ''), now: now, look: look, redN: red0.length, frames: d.frames, humanOp: hops0.map(x => x.line) });
+    owedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, owedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, rows: rows, kumo: ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : ((typeof d.temoto === 'string') ? d.temoto : ''), now: now, look: look, redN: red0.filter(x => x.k !== 'bellnoframe').length, frames: d.frames, jikki: jikkiOf(rows, now), humanOp: hops0.map(x => x.line) });
   // ---- 頭の字（パネルの headText と同じ PC.headText）----
   const head = PC.headText({ stat: d.stat, cloud: (typeof d.cloud === 'string') ? d.cloud : '', detail: (typeof d.detail === 'string') ? d.detail.replace(/（なし）/g, '') : '', ura: d.ura || null, lost: false,
     owedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, owedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, rows: rows, kumo: ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : ((typeof d.temoto === 'string') ? d.temoto : ''), left: idle ? 0 : left, yoshiN: yoshiOpenList().length, statAt: (typeof d.statAt === 'number') ? d.statAt : 0, now: now, stepTotal: PC.stepsOf(d).total, stepDone: PC.stepsOf(d).done, waitN: (d.foot && Number(d.foot.wait) > 0) ? Number(d.foot.wait) : 0 });   // v250（枠 二百七十一）：ヨシ待ちが一件でもあれば作業中より先にヨシ待ち（パネルの headText と同じ）

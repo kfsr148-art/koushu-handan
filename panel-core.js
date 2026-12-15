@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '310';
+  var VER = '311';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -306,6 +306,8 @@
     var L = [];
     fr.forEach(function (x) { if (x.human && s(x.state) !== '済') { L.push({ k: 'hop', t: 'オヌシの一手：' + s(x.human) }); } });
     (Array.isArray(o.humanOp) ? o.humanOp : []).forEach(function (h) { var t = s(h && typeof h === 'object' ? h.line : h); if (t) { L.push({ k: 'hop', t: 'オヌシの一手：黒い窓に「' + t + '」' }); } });
+    /* 枠 749（v311）：済んだ枠の札の「実機:」（見る所）は読む札に数えず、箱の中の一行にする（o.jikki＝一番新しい札の実機の字） */
+    var jk = s(o.jikki); if (jk) { L.push({ k: 'hop', t: 'オヌシの一手（手が空いた時）：実機で見る・' + (jk.length > 60 ? jk.slice(0, 60) + '…' : jk) }); }
     if (!L.length) { L.push({ k: 'none', t: 'やる事なし' }); }
     framesOf(fr).forEach(function (t) { if (/^[0-9]{2}-[0-9]{2}(?: [0-9:]{4,5})? に：/.test(t)) { L.push({ k: 'toki', t: t }); } });
     var last = null; fr.forEach(function (x) { if (x.lastDone && (!last || String(x.at || '') > String(last.at || ''))) { last = x; } });

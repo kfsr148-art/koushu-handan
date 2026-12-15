@@ -2690,6 +2690,10 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       const PVs = (() => { try { return fs.readFileSync(path.join(path.dirname(SRC), 'panel-view.js'), 'utf8'); } catch (e) { return ''; } })();
       const wired748 = html.indexOf('id="idleBox"') >= 0 && html.indexOf('function paintIdle()') >= 0 && html.indexOf("b.classList.toggle('idle-clean', on)") >= 0
         && /body\.idle-clean:not\(\.idle-open\) #progBox/.test(html) && !/body\.idle-clean:not\(\.idle-open\) #(beatLine|pipeWarn|usageMsg)/.test(html) && PVs.indexOf('look: look, idle: idle,') >= 0 && PVs.indexOf('left: idle ? 0 : left,') >= 0;
+      /* 枠 749（v311）：実機の字は箱の一行（手が空いた時）・panel-view は一番新しい札の実機を渡し、鈴だけで枠なしは箱を止めない */
+      const w10 = IO({ stat: '待ち', frames: [last], jikki: '箱が一つだけ出る' });
+      const t749 = JSON.stringify(w10) === JSON.stringify([{ k: 'hop', t: 'オヌシの一手（手が空いた時）：実機で見る・箱が一つだけ出る' }, { k: 'last', t: '最後に済んだ：枠 745（12-15 12:56）' }]) && PVs.indexOf('jikki: jikkiOf(rows, now)') >= 0 && PVs.indexOf("redN: red0.filter(x => x.k !== 'bellnoframe').length") >= 0 && PVs.indexOf('in doneN)') >= 0;
+      if (t749) { ok('枠 749：実機の字は箱の「オヌシの一手（手が空いた時）」一行・鈴だけで枠なしは箱を止めない・done/ に済んだ枠は拾える件に数えない'); } else { ng('枠 749 の箱の一行か赤の外しが違う：' + JSON.stringify(w10)); }
       if (t748 && wired748) { ok('枠 748：仕事が無い時は一つの箱（オヌシの一手か「やる事なし」・刻待ち・最後に済んだ枠）・仕事中・止まり・赤・読む札・接続不良は出さない・終わりの札は数えない・止まりや赤の行は畳まない'); }
       else { ng('枠 748 の仕事が無い時の箱が違う（中身 ' + t748 + '・配り ' + wired748 + '）：' + JSON.stringify([w1, w2, w3, w4, w5, w6, w7, w8, w9, lc])); }
     }
