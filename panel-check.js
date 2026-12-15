@@ -955,15 +955,15 @@ function staticParts() {
       const g3 = fg(U3);
       if (g3.run.join('|') === '下請け：台帳の整理（01:12〜）' && g3.wait.join('|') === '雲：札と状態の配信（01:19〜・待ち）' && g3.done.join('|') === '下請け：パネル直し（01:01〜01:20・終）|雲：自動検査と配信（01:12〜01:20・落ちた・落ちた段：速い版）') { ok('裏方の一本ずつ：動作中＝進行中・待ち＝予定・終／落ちた＝完了（落ちた段の名も）'); } else { ng('裏方の分け方が違う：' + JSON.stringify(g3)); }
       /* paintStateLine を偽の器で回す（state.json の panelView を通した値で） */
-      const SRCN = ['core', 'paintStateLine', 'gaugeHtml', 'endShort', 'uraCount', 'boxSpec', 'headEta', 'etaRow', 'uraGroups', 'waitEtaRow', 'pad2s', 'mkEndSec', 'modelText', 'crewRows', 'hopList', 'omoteRows', 'omoteRowsOf'], src = SRCN.map(n => cutFn(H, n));   /* 枠 565：赤い行の一覧は hopList で humanop を外す */   /* 枠 566：表の仕事の箱の行は一覧（omoteRows）から */   /* v210：包み（一行）も切り出す・panel-core.js は window.PanelCore で渡す */
+      const SRCN = ['core', 'paintStateLine', 'gaugeHtml', 'endShort', 'uraCount', 'boxSpec', 'headEta', 'etaRow', 'uraGroups', 'waitEtaRow', 'pad2s', 'mkEndSec', 'modelText', 'crewRows', 'hopList', 'omoteRows', 'omoteRowsOf', 'jobTitleText'], src = SRCN.map(n => cutFn(H, n));   /* 枠 565：赤い行の一覧は hopList で humanop を外す */   /* 枠 566：表の仕事の箱の行は一覧（omoteRows）から */   /* v210：包み（一行）も切り出す・panel-core.js は window.PanelCore で渡す */
       if (src.some(x => !x)) { ng('切り出せない関数がある（' + SRCN.filter((n, i) => !src[i]).join('・') + '）'); }
       else {
-        const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel', 'lastStateObj', 'lastStatePulledAt'];   /* 枠 566：lastFrameUse・lastSplit・lastCrew は state の控え（lastStateObj）に一つにした */
+        const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel', 'lastStateObj', 'lastStatePulledAt', 'OMOTE_TWO'];   /* 枠 566：lastFrameUse・lastSplit・lastCrew は state の控え（lastStateObj）に一つにした */
         const fp = new Function('S', 'var window = S.win, ' + VARS.map(v => v + ' = S.' + v).join(', ') + ';' + LF + 'function $(id) { return S.el[id] || null; }' + LF + "function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }" + LF + "function stateLineText() { return ''; }" + LF + "function headText() { return ''; }" + LF + "function paintHeadAct(hw) { hw.textContent = headText(); }" + LF + src.join(LF) + LF + 'paintStateLine();');
         const paint = (d, ura, open, ov) => {
           const el = { progBox: { innerHTML: '', className: '' }, btnSteps: { className: '', textContent: '', setAttribute: function () { } }, stLine: { hidden: true, innerHTML: '' }, headWait: { textContent: '' } };
           const pv = d ? PV.panelView(Object.assign({ eta: d, ura: ura }, st({})), [], [], nS) : null;
-          fp(Object.assign({ win: WIN, el: el, lastEta: pv ? { omote: pv.omote, ura: pv.ura, all: pv.all } : null, lastUra: ura, lastSNow: '段3', lastStepTotal: 3, lastStepDone: 2, lastStat: '作業中', lastStartedAt: nS - 300, lastMikomiMin: 30, lastMikomiRaw: '30分', lastSDone: '段2', lastSNowAt: nS - 60, lastSNext: '', stepsOpen: !!open, lastKumo: '', lastDetail: '' }, ov || {}));
+          fp(Object.assign({ win: WIN, el: el, OMOTE_TWO: false, lastEta: pv ? { omote: pv.omote, ura: pv.ura, all: pv.all } : null, lastUra: ura, lastSNow: '段3', lastStepTotal: 3, lastStepDone: 2, lastStat: '作業中', lastStartedAt: nS - 300, lastMikomiMin: 30, lastMikomiRaw: '30分', lastSDone: '段2', lastSNowAt: nS - 60, lastSNext: '', stepsOpen: !!open, lastKumo: '', lastDetail: '' }, ov || {}));
           return el;
         };
         const ids = (h) => (h.match(/<div class="pg-sec" id="([a-zA-Z]+)">/g) || []).map(x => x.replace(/.*id="([a-zA-Z]+)".*/, '$1')).join(',');
@@ -1011,6 +1011,19 @@ function staticParts() {
         }
         const e0 = paint(null, U3, false), h0 = e0.progBox.innerHTML;
         if (ids(h0) === 'omoteSec,uraSec' && h0.indexOf('pg-k') < 0) { ok('区切りの無い古い state（panelView が無い）は v204 の二つの箱のまま'); } else { ng('古い state の時の箱が違う：' + ids(h0)); }
+        /* 枠 759（v314）：表の仕事の箱は二行（いま：枠 N 題・段 x/y／手伝い n本 走り中）だけ（赤い行もくわしくへ）。くわしくを開いた時だけ今までの箱（表の仕事・裏方）が二行の下に出る。くわしくの釦は二行があれば出る */
+        {
+          const two = (h) => { const a = h.indexOf('<div class="pg-two" id="nowBox">'); if (a < 0) { return null; } const b = h.indexOf('<div class="pg-sec"', a); return (b < 0 ? h.slice(a) : h.slice(a, b)).split('<span class="pg-now">').slice(1).map(x => x.split('</span>')[0]); };
+          const eC = paint(E4, U3, false, { OMOTE_TWO: true, lastStepDone: 1, lastStepTotal: 5, lastStateObj: { steps: { hataraki: [{ n: 'hataraki-1', m: 'sonnet', w: '調べ', min: 3, st: '走' }] } } }), hC = eC.progBox.innerHTML;
+          const eO = paint(E4, U3, true, { OMOTE_TWO: true, lastStepDone: 1, lastStepTotal: 5 }), hO = eO.progBox.innerHTML;
+          const tC = two(hC) || [], tO = two(hO) || [];
+          const PT = PCORE.omoteTwo({ title: '【急ぎ】枠 759：表の仕事の箱の中の行が多すぎて、何をやっているか分からない。二行にする', done: 1, total: 5, run: 2 }), P0 = PCORE.omoteTwo({ title: '待機中' });
+          const g759 = tC.length === 2 && /^いま：.*・段 1\/5$/.test(tC[0]) && /^手伝い [1-9][0-9]*本 走り中$/.test(tC[1]) && ids(hC) === '' && eC.btnSteps.className === 'cpall steps-t'
+            && ids(hO) === 'omoteSec,uraSec' && tO.length >= 1 && hO.indexOf('<div class="pg-two"') < hO.indexOf('id="omoteSec"')
+            && JSON.stringify(PT) === JSON.stringify(['いま：枠 759 表の仕事の箱の中の行・段 1/5', '手伝い 2本 走り中']) && JSON.stringify(P0) === JSON.stringify(['いま：待機中']);
+          if (g759) { ok('枠 759：表の仕事の箱は二行（' + tC.join('／') + '）だけ・赤い行もくわしくへ・くわしくを開いた時だけ今までの箱が二行の下に出る・題は【】を外し10字まで'); }
+          else { ng('枠 759 の二行の箱が違う：' + JSON.stringify({ tC, tO, idsC: ids(hC), idsO: ids(hO), btn: eC.btnSteps.className, PT, P0 })); }
+        }
         const fpBad = paint(set(c4, 2400, -600, 2400), U3, false).progBox.innerHTML;
         if (/<b class="pg-k">表の仕事<\/b><span class="pg-eta bad">見込みを過ぎた 10分<\/span>/.test(fpBad)) { ok('表の仕事の終わりを過ぎたら、その箱の頭は赤「見込みを過ぎた 10分」（作法39 ①）'); } else { ng('過ぎた時の赤が出ない'); }
       }

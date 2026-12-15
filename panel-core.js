@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '313';
+  var VER = '314';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -292,6 +292,21 @@
     return H.concat(L, T);
   }
   /* 枠 748（v310）：札が「読まなくてよい札」（✅ 終わりました・返事不要）か。題の字で見る（panel.html の isDoneNotice と同じ決め＋返事不要・頭の ✅） */
+  /* 枠 759（v314・2026-12-15 本人の言葉「返事パネルのこれ、文字がごちゃごちゃ出過ぎてて何やってるかわかんねえ」）：表の仕事の箱の二行。
+     o＝{ title（今の仕事の名）, done, total（段）, run（走っている手伝いの本数） }。返す物：字の配列（一行目「いま：枠 N 題・段 x/y」／二行目「手伝い n本 走り中」は n>0 の時だけ）。
+     題は【…】を外し、最初の「。、（(」の手前で切って10字まで（「…」で切れる長さにしない） */
+  function omoteTwo(o) {
+    o = o || {};
+    var t = String(o.title == null ? '' : o.title).replace(/[ 　\t\r\n]+/g, ' ').trim();
+    var fm = /枠[ 　]*([0-9]+)/.exec(t), body = t;
+    var ci = t.indexOf('：'); if (fm && ci >= 0) { body = t.slice(ci + 1); }
+    body = body.replace(/【[^】]*】/g, '').trim(); body = body.split(/[。、（(]/)[0].trim(); if (body.length > 10) { body = body.slice(0, 10); }
+    var dn = Math.max(0, Math.floor(Number(o.done) || 0)), tot = Math.max(0, Math.floor(Number(o.total) || 0)), run = Math.max(0, Math.floor(Number(o.run) || 0));
+    var head = fm ? ('枠 ' + fm[1] + (body ? ' ' + body : '')) : (body || '待機中');
+    var out = ['いま：' + head + (tot > 0 ? '・段 ' + Math.min(dn, tot) + '/' + tot : '')];
+    if (run > 0) { out.push('手伝い ' + run + '本 走り中'); }
+    return out;
+  }
   function isDoneCard(d) { var t = String((d && d.title) || '').trim(); return /終わりました|返事不要/.test(t) || /^✅/.test(t); }
   /* 枠 748：まとめて写すの残りのうち、オヌシが読む札（見てください・決めて・止まり）の数。todoList の一本から、読まなくてよい札を外して数える */
   function lookCount(list) { return (Array.isArray(list) ? list : []).filter(function (x) { var d = x && (x.card || x.ntfy); return d && !isDoneCard(d); }).length; }
@@ -505,7 +520,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, idleOf: idleOf, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, omoteTwo: omoteTwo, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, idleOf: idleOf, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });

@@ -70,7 +70,7 @@
        ＊赤（手順の一覧 未記入・見込み未記入・見込み不明）は今までどおり表の仕事の箱に（作法39 ①）。今の仕事の見込みを過ぎたら表の仕事の終わりの一行を赤に。
        ＊区切りの無い古い state（seg が無い）の時だけ、v204 の二つの箱（下の else）で出す。 */
     var BX = { all: boxSpec(E4, (typeof lastUra !== 'undefined') ? lastUra : null, 'all'), omote: boxSpec(E4, (typeof lastUra !== 'undefined') ? lastUra : null, 'omote'), ura: boxSpec(E4, (typeof lastUra !== 'undefined') ? lastUra : null, 'ura') };
-    var html5 = '';
+    var html5 = '', two5 = '';   /* v314（枠 759）：two5＝表の仕事の箱の二行（いま・手伝い） */
     if (BX.omote || BX.ura) {
       var nS = Math.floor(Date.now() / 1000), oLate = false, oWait = null;
       /* v206（本人の枠 六十二）：赤い「見込み未記入」「見込み不明」は箱に出さない（窓が見込みを書いていない事は state.json の panelView.noEstimate と札にだけ残す）。手順の一覧 未記入・記入待ちは今までどおり。 */
@@ -91,11 +91,19 @@
       };
       html5 = /* v219（本人の枠 百三十三）：「全部」の箱は外した（表の仕事が一番上・裏方は動いている時だけ） */ secH('omoteSec', BX.omote || { k: '表の仕事', total: 0 }, oLate, oExtra) + secH('uraSec', BX.ura || { k: '裏方', total: 0 }, false, []) + secH('shadowSec', lastShadowBox || { k: '影の仕事', total: 0 }, false, []);   /* v224（枠 百五十六）：三つ目の箱「影の仕事」（影が走っている間だけ・ゲージつき・金額なし） */
       if (!html5 && wRow) { html5 = '<div class="pg-sec" id="waitSec">' + rowH(wRow) + '</div>'; }   /* 区切りが何も無い待ち（雲待ちだけ等）は待ちの見込みを一行 */
-      if (pbEl) { pbEl.innerHTML = html5; pbEl.className = html5 ? 'progbox' : 'progbox hide'; }
+      /* v314（枠 759・本人「文字がごちゃごちゃ出過ぎてて何やってるかわかんねえ」）：箱の中は「いま：枠 N 題・段 x/y」と「手伝い n本 走り中」の二行（panel-core.js の omoteTwo）だけ。赤い行も
+         割り・司令塔と働き手・使った分・枠ごとの行（オヌシの一手・刻待ち・急ぎの一行）・裏方と影の箱は「くわしく」を開いた時だけ二行の下に出す */
+      if (html5 && (typeof OMOTE_TWO === 'undefined' || OMOTE_TWO)) {
+        var tU = (typeof lastUra !== 'undefined' && lastUra && lastUra.sub && Array.isArray(lastUra.sub.items)) ? lastUra.sub.items.length : 0, tC = 0;
+        try { tC = core().hatarakiOf(lastStateObj || {}, new Date()).filter(function (h) { return h.state === '走り中'; }).length; } catch (e) { tC = 0; }
+        two5 = '<div class="pg-two" id="nowBox">' + core().omoteTwo({ title: jobTitleText(), done: lastStepDone, total: lastStepTotal, run: Math.max(tU, tC) }).map(function (t) { return rowH({ c: 'now', t: t }); }).join('') + '</div>';
+      }
+      var body5 = two5 ? (two5 + (stepsOpen ? html5 : '')) : html5;
+      if (pbEl) { pbEl.innerHTML = body5; pbEl.className = body5 ? 'progbox' : 'progbox hide'; }
     }
     else if (pbEl) { pbEl.innerHTML = (box.length ? '<div class="pg-sec" id="omoteSec">' + box.map(rowH).join('') + '</div>' : '') + (ura.length ? '<div class="pg-sec" id="uraSec">' + ura.map(rowH).join('') + '</div>' : ''); pbEl.className = (box.length || ura.length) ? 'progbox' : 'progbox hide'; }   /* v204：表の仕事と裏方の二つ（区切りの無い古い state の時だけ） */
     var stB = $('btnSteps');   /* v202：三行は釦を押した時だけ開く。三行が無い回は釦ごと出さない（v205：字は「くわしく」／開いたら「とじる」） */
-    if (stB) { stB.className = rows.length ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
+    if (stB) { stB.className = (rows.length || two5) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
     el.hidden = !(stepsOpen && rows.length);
     el.innerHTML = rows.map(function (r) { if (r && r.c === 'gauge') { return gaugeHtml(r); } var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(isO ? r.t : r) + '</p></li>'; }).join('');
   }
@@ -332,6 +340,7 @@
   function modelText() { try { return window.PanelCore ? core().modelLabel((typeof lastModel !== 'undefined') ? lastModel : null) : '不明'; } catch (e) { return '不明'; } }   /* v287：panelView.model（元は statusline-last.json）。無ければ「不明」 */
   function jobTitleText() { try { return window.PanelCore ? core().jobTitle({ eta: (typeof lastEta !== 'undefined') ? lastEta : null, stat: lastStat, subj: (typeof lastSubj !== 'undefined') ? lastSubj : '' }) : ''; } catch (e) { return ''; } }   /* v287：上の見出しの今の仕事の名（無ければ「待機中」） */   /* v250（枠 二百七十一）：ヨシ待ちの数（一覧の件数・無ければ状態がヨシ待ちなら1） */
   var lastQuiet = false;
+  var OMOTE_TWO = true;   /* v314（枠 759）：表の仕事の箱は二行。false にすると v313 までの箱（検査の写しが使う） */
   /* v313（枠 756）：仕事が全部無いか（panelView.quiet・真偽だけ。言葉の行は作らない）。接続不良・確認中は畳まない。畳むのは押せない飾りの行だけ（上の CSS） */
   function paintQuiet() {
     var b = document.body; if (!b) { return; }
