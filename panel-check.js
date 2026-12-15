@@ -1011,18 +1011,17 @@ function staticParts() {
         }
         const e0 = paint(null, U3, false), h0 = e0.progBox.innerHTML;
         if (ids(h0) === 'omoteSec,uraSec' && h0.indexOf('pg-k') < 0) { ok('区切りの無い古い state（panelView が無い）は v204 の二つの箱のまま'); } else { ng('古い state の時の箱が違う：' + ids(h0)); }
-        /* 枠 759（v314）：表の仕事の箱は二行（いま：枠 N 題・段 x/y／手伝い n本 走り中）だけ（赤い行もくわしくへ）。くわしくを開いた時だけ今までの箱（表の仕事・裏方）が二行の下に出る。くわしくの釦は二行があれば出る */
+        /* 枠 763・764（v315・本人「ゲージはさ、消すなよ」）：表の仕事の箱の表は今までの頭（表の仕事・あと N分・モデル）とゲージ（n/m）と今の段の短い字一行だけ。くわしくを開くと今までの箱（頭とゲージを含む）だけを出し二重にしない */
         {
-          const two = (h) => { const a = h.indexOf('<div class="pg-two" id="nowBox">'); if (a < 0) { return null; } const b = h.indexOf('<div class="pg-sec"', a); return (b < 0 ? h.slice(a) : h.slice(a, b)).split('<span class="pg-now">').slice(1).map(x => x.split('</span>')[0]); };
-          const eC = paint(E4, U3, false, { OMOTE_TWO: true, lastStepDone: 1, lastStepTotal: 5, lastStateObj: { steps: { hataraki: [{ n: 'hataraki-1', m: 'sonnet', w: '調べ', min: 3, st: '走' }] } } }), hC = eC.progBox.innerHTML;
-          const eO = paint(E4, U3, true, { OMOTE_TWO: true, lastStepDone: 1, lastStepTotal: 5 }), hO = eO.progBox.innerHTML;
-          const tC = two(hC) || [], tO = two(hO) || [];
-          const PT = PCORE.omoteTwo({ title: '【急ぎ】枠 759：表の仕事の箱の中の行が多すぎて、何をやっているか分からない。二行にする', done: 1, total: 5, run: 2 }), P0 = PCORE.omoteTwo({ title: '待機中' });
-          const g759 = tC.length === 2 && /^いま：.*・段 1\/5$/.test(tC[0]) && /^手伝い [1-9][0-9]*本 走り中$/.test(tC[1]) && ids(hC) === '' && eC.btnSteps.className === 'cpall steps-t'
-            && ids(hO) === 'omoteSec,uraSec' && tO.length >= 1 && hO.indexOf('<div class="pg-two"') < hO.indexOf('id="omoteSec"')
-            && JSON.stringify(PT) === JSON.stringify(['いま：枠 759 表の仕事の箱の中の行・段 1/5', '手伝い 2本 走り中']) && JSON.stringify(P0) === JSON.stringify(['いま：待機中']);
-          if (g759) { ok('枠 759：表の仕事の箱は二行（' + tC.join('／') + '）だけ・赤い行もくわしくへ・くわしくを開いた時だけ今までの箱が二行の下に出る・題は【】を外し10字まで'); }
-          else { ng('枠 759 の二行の箱が違う：' + JSON.stringify({ tC, tO, idsC: ids(hC), idsO: ids(hO), btn: eC.btnSteps.className, PT, P0 })); }
+          const rowsT = [{ k: 'x', t: '調べる（元の行）' }, { k: ' ', t: '箱の表をゲージと今の段に・字は一行' }, { k: ' ', t: '試し' }, { k: '-', t: 'やらない段' }, { k: ' ', t: '札' }];
+          const eC = paint(E4, U3, false, { OMOTE_TWO: true, lastStateObj: { steps: { rows: rowsT, hataraki: [{ n: 'hataraki-1', m: 'sonnet', w: '調べ', min: 3, st: '走' }] } } }), hC = eC.progBox.innerHTML;
+          const eO = paint(E4, U3, true, { OMOTE_TWO: true, lastStateObj: { steps: { rows: rowsT } } }), hO = eO.progBox.innerHTML;
+          const PB = PCORE.omoteBar({ title: '【急ぎ】枠 763：返事パネルの「表の仕事」の箱（/imozuru で考えて決める）', rows: [{ k: 'x', t: 'a' }, { k: '-', t: 'b' }, { k: '決', t: '本体：許し' }, { k: ' ', t: 'c' }], run: 2 }), P0 = PCORE.omoteBar({ title: '待機中' });
+          const g763 = hC.indexOf('id="nowBox"') >= 0 && hC.indexOf('<b class="pg-k">表の仕事</b>') >= 0 && hC.indexOf('stg-bar') > 0 && hC.indexOf('今：箱の表をゲージと今の段に') > 0 && ids(hC) === '' && eC.btnSteps.className === 'cpall steps-t'
+            && ids(hO) === 'omoteSec,uraSec' && hO.indexOf('id="nowBox"') < 0 && hO.indexOf('stg-bar') > 0
+            && PB.segs.join(',') === 'done,kime,todo' && PB.label === '許可待ち・本体：許し' && PB.run === 2 && P0.head === '待機中' && P0.segs.length === 0;
+          if (g763) { ok('枠 763・764：表の仕事の箱の表は頭（表の仕事・あと N分・モデル）とゲージと「今：…」の一行だけ・くわしくを開くと今までの箱だけ（二重にしない）'); }
+          else { ng('枠 763・764 の箱が違う：' + JSON.stringify({ idsC: ids(hC), idsO: ids(hO), btn: eC.btnSteps.className, PB, P0, hC: hC.slice(0, 600) })); }
         }
         const fpBad = paint(set(c4, 2400, -600, 2400), U3, false).progBox.innerHTML;
         if (/<b class="pg-k">表の仕事<\/b><span class="pg-eta bad">見込みを過ぎた 10分<\/span>/.test(fpBad)) { ok('表の仕事の終わりを過ぎたら、その箱の頭は赤「見込みを過ぎた 10分」（作法39 ①）'); } else { ng('過ぎた時の赤が出ない'); }

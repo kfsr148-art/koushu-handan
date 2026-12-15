@@ -96,9 +96,15 @@
       if (html5 && (typeof OMOTE_TWO === 'undefined' || OMOTE_TWO)) {
         var tU = (typeof lastUra !== 'undefined' && lastUra && lastUra.sub && Array.isArray(lastUra.sub.items)) ? lastUra.sub.items.length : 0, tC = 0;
         try { tC = core().hatarakiOf(lastStateObj || {}, new Date()).filter(function (h) { return h.state === '走り中'; }).length; } catch (e) { tC = 0; }
-        two5 = '<div class="pg-two" id="nowBox">' + core().omoteTwo({ title: jobTitleText(), done: lastStepDone, total: lastStepTotal, run: Math.max(tU, tC) }).map(function (t) { return rowH({ c: 'now', t: t }); }).join('') + '</div>';
+        var oB = BX.omote;   /* 枠 763・764（本人「ゲージはさ、消すなよ」）：箱の表は今までの頭（表の仕事・あと N分・モデル）とゲージ（n/m）をそのまま残し、その下に今の段の短い字を一行だけ。ほかの行はくわしくの中 */
+        if (oB && oB.total > 0 && oB.total - oB.done > 0) {
+          var heB = headEta(oB, nS, oLate), bB = core().omoteBar({ title: jobTitleText(), rows: (lastStateObj && lastStateObj.steps && Array.isArray(lastStateObj.steps.rows)) ? lastStateObj.steps.rows : [], run: Math.max(tU, tC) });
+          var fB = [{ c: 'head', k: oB.k, t: heB.t, ec: heB.c, m: modelText() }, { c: 'gauge', done: oB.done, run: oB.run, total: oB.total, lab: oB.lab || null }];
+          if (bB.label || bB.run > 0) { fB.push({ c: 'now', t: (bB.label ? '今：' + bB.label : '') + (bB.run > 0 ? (bB.label ? '・' : '') + '手伝い ' + bB.run + '本' : '') }); }
+          two5 = '<div class="pg-two" id="nowBox">' + fB.map(rowH).join('') + '</div>';
+        }
       }
-      var body5 = two5 ? (two5 + (stepsOpen ? html5 : '')) : html5;
+      var body5 = two5 ? (stepsOpen ? html5 : two5) : html5;   /* 枠 764：くわしくを開いた時は今までの箱（頭とゲージを含む）だけを出し、表の三行と二重にしない */
       if (pbEl) { pbEl.innerHTML = body5; pbEl.className = body5 ? 'progbox' : 'progbox hide'; }
     }
     else if (pbEl) { pbEl.innerHTML = (box.length ? '<div class="pg-sec" id="omoteSec">' + box.map(rowH).join('') + '</div>' : '') + (ura.length ? '<div class="pg-sec" id="uraSec">' + ura.map(rowH).join('') + '</div>' : ''); pbEl.className = (box.length || ura.length) ? 'progbox' : 'progbox hide'; }   /* v204：表の仕事と裏方の二つ（区切りの無い古い state の時だけ） */
