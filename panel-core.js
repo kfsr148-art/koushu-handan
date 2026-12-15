@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '309';
+  var VER = '310';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -268,15 +268,49 @@
     if (!Array.isArray(a)) { return []; }
     var s = function (x) { return String(x == null ? '' : x).replace(/[ 　\t\r\n]+/g, ' ').trim(); };
     var n = function (x) { var k = Number(x); return (isFinite(k) && k > 0) ? Math.floor(k) : 0; };
-    var L = a.filter(function (o) { return o && typeof o === 'object' && s(o.state) !== '済'; }).map(function (o) {
-      var nm = s(o.name), fm = /枠[ 　]*([0-9]+)/.exec(nm);
-      nm = fm ? ('枠 ' + fm[1]) : (nm ? (nm.length > 20 ? nm.slice(0, 20) + '…' : nm) : ('枠 ' + s(o['in'])));
-      var ow = s(o.owner), op = n(o.open), ki = n(o.kime), ku = n(o.kumo), tot = n(o.total), rest = op + ki + ku;
-      var why = s(o.why) || (ki > 0 ? '許可待ち ' + ki : '') || (ku > 0 ? '雲待ち ' + ku : '');
-      var dn = Math.max(0, tot - rest), stp = tot > 0 ? ('段 ' + dn + '/' + tot) : '';
-      return nm + (ow ? '（' + ow + '）' : '') + '：' + [s(o.state), why, stp].filter(Boolean).join('・');
+    /* 枠 746・747（v310）：済んだ枠（残りの段も刻待ちも無い）は出さない。残りが本人の手の段だけの枠（o.human）は「オヌシの一手：…」、
+       刻を待つ段（o.toki・[刻]）は「MM-DD HH:MM に：枠 N・段の字」の一行ずつ（残りの数には入れない）。並びは オヌシの一手 → 動いている枠 → 刻待ち */
+    var lab = function (o) { var nm = s(o.name), fm = /枠[ 　]*([0-9]+)/.exec(nm); return fm ? ('枠 ' + fm[1]) : (nm ? (nm.length > 20 ? nm.slice(0, 20) + '…' : nm) : ('枠 ' + s(o['in']))); };
+    var live = a.filter(function (o) { return o && typeof o === 'object' && s(o.state) !== '済'; });
+    var H = [], L = [], T = [];
+    live.forEach(function (o) {
+      var op = n(o.open), ki = n(o.kime), ku = n(o.kumo), tot = n(o.total), rest = op + ki + ku;
+      if (o.human) { H.push('オヌシの一手：' + s(o.human)); }
+      else if (rest > 0) {
+        var ow = s(o.owner), why = s(o.why) || (ki > 0 ? '許可待ち ' + ki : '') || (ku > 0 ? '雲待ち ' + ku : '');
+        var dn = Math.max(0, tot - rest), stp = tot > 0 ? ('段 ' + dn + '/' + tot) : '';
+        L.push(lab(o) + (ow ? '（' + ow + '）' : '') + '：' + [s(o.state), why, stp].filter(Boolean).join('・'));
+      }
+      (Array.isArray(o.toki) ? o.toki : []).forEach(function (t) {
+        var at = s(t && t.at), m = /^[0-9]{4}-([0-9]{2}-[0-9]{2})(?: ([0-9]{1,2}:[0-9]{2}))?/.exec(at), tx = s(t && t.t);
+        T.push((m ? m[1] + (m[2] ? ' ' + m[2] : '') : at) + ' に：' + lab(o) + (tx ? '・' + (tx.length > 30 ? tx.slice(0, 30) + '…' : tx) : ''));
+      });
     });
     if (L.length > 5) { var more = L.length - 5; L = L.slice(0, 5); L.push('ほか ' + more + '枠'); }
+    return H.concat(L, T);
+  }
+  /* 枠 748（v310）：札が「読まなくてよい札」（✅ 終わりました・返事不要）か。題の字で見る（panel.html の isDoneNotice と同じ決め＋返事不要・頭の ✅） */
+  function isDoneCard(d) { var t = String((d && d.title) || '').trim(); return /終わりました|返事不要/.test(t) || /^✅/.test(t); }
+  /* 枠 748：まとめて写すの残りのうち、オヌシが読む札（見てください・決めて・止まり）の数。todoList の一本から、読まなくてよい札を外して数える */
+  function lookCount(list) { return (Array.isArray(list) ? list : []).filter(function (x) { var d = x && (x.card || x.ntfy); return d && !isDoneCard(d); }).length; }
+  /* 枠 748（2026-12-15 本人の言葉「返事パネルが終わったらどうすればスッキリするか」）：仕事が全部無い時の行。仕事がある・止まり・赤・読む札がある時は null。
+     o＝{ stat, lost, checking, detail, ura, yoshiN, waitN, stepTotal, stepDone, owedAt, owedEta, rows, kumo, now, look, redN, frames, humanOp（字の配列） }
+     返す物：[{ k: 'hop'|'none'|'toki'|'last', t }]。並びは オヌシの一手（無ければ「やる事なし」）→ 刻待ち → 最後に済んだ枠 */
+  function idleOf(o) {
+    o = o || {}; var stat = String(o.stat || '');
+    if (!(stat === '待ち' || stat === '') || o.lost || o.checking || /^窓が閉じている/.test(String(o.detail || ''))) { return null; }
+    if (workLeft(o) || cardsPending(o) || kumoEtaSec(o.kumo, o.now) > 0 || (Number(o.look) || 0) > 0 || (Number(o.redN) || 0) > 0) { return null; }
+    var s = function (x) { return String(x == null ? '' : x).replace(/[ 　\t\r\n]+/g, ' ').trim(); };
+    var fr = Array.isArray(o.frames) ? o.frames.filter(function (x) { return x && typeof x === 'object'; }) : [];
+    if (fr.some(function (x) { return s(x.state) !== '済' && !x.human && ((Number(x.open) || 0) + (Number(x.kime) || 0) + (Number(x.kumo) || 0)) > 0; })) { return null; }   /* 動いている枠が残る */
+    var L = [];
+    fr.forEach(function (x) { if (x.human && s(x.state) !== '済') { L.push({ k: 'hop', t: 'オヌシの一手：' + s(x.human) }); } });
+    (Array.isArray(o.humanOp) ? o.humanOp : []).forEach(function (h) { var t = s(h && typeof h === 'object' ? h.line : h); if (t) { L.push({ k: 'hop', t: 'オヌシの一手：黒い窓に「' + t + '」' }); } });
+    if (!L.length) { L.push({ k: 'none', t: 'やる事なし' }); }
+    framesOf(fr).forEach(function (t) { if (/^[0-9]{2}-[0-9]{2}(?: [0-9:]{4,5})? に：/.test(t)) { L.push({ k: 'toki', t: t }); } });
+    var last = null; fr.forEach(function (x) { if (x.lastDone && (!last || String(x.at || '') > String(last.at || ''))) { last = x; } });
+    if (last) { var nm = s(last.name), fm = /枠[ 　]*([0-9]+(?:[・][0-9]+)*)/.exec(nm), at = s(last.at), am = /^[0-9]{4}-([0-9]{2}-[0-9]{2}) ([0-9]{2}:[0-9]{2})/.exec(at);
+      L.push({ k: 'last', t: '最後に済んだ：' + (fm ? '枠 ' + fm[1] : (nm.length > 20 ? nm.slice(0, 20) + '…' : nm)) + (am ? '（' + am[1] + ' ' + am[2] + '）' : '') }); }
     return L;
   }
   /* 公開の版の一行（v212・本人の枠 七十七）：state.json の pubVer（見張りが compare-dest.js の控えから運ぶ・公開の panel-ver.txt の実物）。
@@ -467,7 +501,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, idleOf: idleOf, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });

@@ -836,7 +836,7 @@ function staticParts() {
     if (ln(pv.omote) === wantO && ln(pv.ura) === wantU && /^表の仕事の全部終わる見込み：state\.json に載っていない$/.test(pv.omote.lines[0]) && /^裏方の全部終わる見込み：/.test(pv.ura.lines[0])) { ok('panelView の omote・ura は {lines…}：頭に全部終わる見込みの一行・続きは panel.html と同じ字'); } else { ng('panelView の omote・ura が違う：' + JSON.stringify({ omote: pv.omote, ura: pv.ura })); }
     /* v204（本人の枠 五十一）：字の箱（#workBox）は外し、表の仕事と裏方は見出しの下の箱（#progBox）にゲージで出す */
     const iP = H.indexOf('id="progBox"'), iU = H.indexOf('id="usageTag"'), iB = H.indexOf('id="btnSteps"'), iS = H.indexOf('<ul id="stLine" hidden>');
-    if (iU > 0 && iP > iU && iB > iP && iS > iB && H.slice(iU, iP).split('<div').length === 2 && H.indexOf('id="workBox"') < 0 && H.indexOf('paintWorkBox()') < 0) { ok('並び（v220）：使用量の三本（見出しのすぐ下）→ ゲージの箱 → くわしく → 三行（ふだんは hidden）・字の箱（#workBox）は無い'); } else { ng('ゲージの箱・釦・三行の並びか hidden が違う／字の箱が残っている（' + [iP, iB, iS, H.indexOf('id="workBox"')].join('・') + '）'); }
+    if (iU > 0 && iP > iU && iB > iP && iS > iB && H.slice(iU, iP).replace('<div class="idlebox" id="idleBox"', '').split('<div').length === 2 && H.indexOf('id="workBox"') < 0 && H.indexOf('paintWorkBox()') < 0) { ok('並び（v220）：使用量の三本（見出しのすぐ下）→ ゲージの箱 → くわしく → 三行（ふだんは hidden）・字の箱（#workBox）は無い'); } else { ng('ゲージの箱・釦・三行の並びか hidden が違う／字の箱が残っている（' + [iP, iB, iS, H.indexOf('id="workBox"')].join('・') + '）'); }
     /* v204：ゲージ（gaugeHtml を切り出して回す）。表＝段の済み緑・今の段一つ青・横に今の番号/全体／裏方＝済み緑・動いている本数ぶん青・横に済み/全体 */
     {
       const fg = new Function('esc', 'window', cutFn(H, 'core') + String.fromCharCode(10) + cut(H, 'gaugeHtml', '  ') + String.fromCharCode(10) + 'return gaugeHtml;')(t => String(t), WIN);
@@ -1161,11 +1161,11 @@ function staticParts() {
     const PN = ['core', 'cardArg', 'cardsPending', 'cardEtaSec', 'cardLate', 'cardPendText', 'kumoEtaSec', 'uraBusyText', 'yoshiWaitN', 'headObj', 'headText', 'mergedTodo', 'senkoEpoch'], psrc = PN.map(n => cutFn(H, n));
     if (psrc.some(x => !x)) { ng('パネルの包みが切り出せない（' + PN.filter((n, i) => !psrc[i]).join('・') + '）'); }
     else {
-      const VV = ['lastStat', 'lastCloud', 'lastDetail', 'lastUra', 'lastLost', 'lastChecking', 'lastResting', 'lastCardOwedAt', 'lastCardOwedEta', 'allRows', 'lastKumo', 'ntfySent', 'copied', 'ntfyCopied', 'Date'];
+      const VV = ['lastStat', 'lastCloud', 'lastDetail', 'lastUra', 'lastLost', 'lastChecking', 'lastResting', 'lastCardOwedAt', 'lastCardOwedEta', 'allRows', 'lastKumo', 'ntfySent', 'copied', 'ntfyCopied', 'Date', 'lastIdle'];   /* v310（枠 748）：lastIdle＝panelView.idle（パネルは state.json から読む） */
       const pf = new Function('S', 'var window = S.win, keyOf = S.keyOf, ntfyKeyOf = S.keyOf, copyLeft = 0, lastYoshiOpen = [], lastStepTotal = 0, lastStepDone = 0, lastFoot = {}, ' + VV.map(v => v + ' = S.' + v).join(', ') + ';' + LF + psrc.join(LF) + LF + 'var lastSenkoReadAt = senkoEpoch(S.senkoReadAt);' + LF + 'copyLeft = mergedTodo().length;' + LF + 'return { left: copyLeft, head: headText(), label: core().todoLabel(copyLeft) };');
       const NOW = 1795290000, Dfix = class extends global.Date { constructor(...a) { if (a.length) { super(...a); } else { super(NOW * 1000); } } static now() { return NOW * 1000; } };
       const keyOf = (d) => String(d.time || 0) + '|' + String(d.title || '');
-      const panelOf = (d, cards, ntfys, cp) => { const c = {}; (cp || []).forEach(k => { c[k] = 1; }); return pf({ win: WIN, keyOf: keyOf, Date: Dfix, senkoReadAt: d.senkoReadAt, lastStat: String(d.stat || ''), lastCloud: (typeof d.cloud === 'string') ? d.cloud : '', lastDetail: (typeof d.detail === 'string') ? d.detail.replace(/（なし）/g, '') : '', lastUra: (d.ura && typeof d.ura === 'object') ? d.ura : null, lastLost: false, lastChecking: false, lastResting: false, lastCardOwedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, lastCardOwedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, allRows: cards, lastKumo: (typeof d.kumo === 'string') ? d.kumo : '', ntfySent: ntfys, copied: c, ntfyCopied: {} }); };
+      const panelOf = (d, cards, ntfys, cp, idl) => { const c = {}; (cp || []).forEach(k => { c[k] = 1; }); return pf({ win: WIN, keyOf: keyOf, Date: Dfix, senkoReadAt: d.senkoReadAt, lastStat: String(d.stat || ''), lastCloud: (typeof d.cloud === 'string') ? d.cloud : '', lastDetail: (typeof d.detail === 'string') ? d.detail.replace(/（なし）/g, '') : '', lastUra: (d.ura && typeof d.ura === 'object') ? d.ura : null, lastLost: false, lastChecking: false, lastResting: false, lastCardOwedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, lastCardOwedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, allRows: cards, lastKumo: (typeof d.kumo === 'string') ? d.kumo : '', ntfySent: ntfys, copied: c, ntfyCopied: {}, lastIdle: idl || null }); };
       const C1 = { title: '⏭ 定時の再起動は見送った（点検・返事不要）', time: 1795284621, message: '再起動の10分後の通し点検', eid: '', pushedAt: 0 }, C2 = { title: '🪟 自動の続きが止まった（起こした）', time: 1795281728, message: '使用量の枠は…', eid: '', pushedAt: 0 };
       const C3 = { title: '✅ 終わりました（返事不要）', time: 1795284370, message: 'x', eid: 'e1795284367', pushedAt: 0 }, CN = { title: '✅ 終わりました（返事不要）', time: 1795289000, message: '写せます（2件）' }, C4 = { title: '🔎 調べました', time: 1795288800, message: '印より後の札' };
       const N1 = { time: 1795284680, title: C1.title, eid: '' }, N2 = { time: 1795281738, title: C2.title, eid: '' }, N3 = { time: 1795284800, title: '😽 終わったにゃ、写して', eid: 'e1795284367' }, N4 = { time: 1795288900, title: '☁️ 雲の走りが落ちた（x）', eid: '' }, N5 = { time: C1.time + 1200, title: C1.title, eid: '' };
@@ -1178,7 +1178,7 @@ function staticParts() {
       let n = 0, badN = 0, seenL = {}, seenH = {};
       CARDS.forEach(cards => NTFYS.forEach(ntfys => READS.forEach(rd => STATS.forEach(st => URAS.forEach(ura => [0, NOW - 60, NOW - 400].forEach(ow => [0, 1].forEach(k => {
         const d = { stat: st, detail: '残りの段 2・次「作り値」（なし）', ura: ura, cardOwedAt: ow, cardOwedEta: ow ? ow + 150 : 0, kumo: k ? '雲：検査 見込み 23:59' : '', cloud: st === '' ? '検査中：v1 の走り' : '', senkoReadAt: rd };
-        const p = panelOf(d, cards, ntfys), v = PV.panelView(d, cards, ntfys, NOW); n++; seenL[v.left] = 1; seenH[v.head] = 1;
+        const v = PV.panelView(d, cards, ntfys, NOW), p = panelOf(d, cards, ntfys, null, v.idle); n++; seenL[v.left] = 1; seenH[v.head] = 1;
         if (p.left !== v.left || p.head !== v.head || p.label !== v.label) { badN++; if (badN <= 3) { note('差：' + JSON.stringify({ st, rd, cards: cards.length, ntfys: ntfys.length, ow, k }) + '／パネル ' + JSON.stringify(p) + '／panelView ' + JSON.stringify({ left: v.left, head: v.head, label: v.label })); } }
       })))))));
       if (badN === 0 && Object.keys(seenL).length >= 3 && Object.keys(seenH).length >= 6) { ok('同じ作り値 ' + n + '組すべてで、パネルと panelView の残り・頭の字・釦の字が同じ（残りは ' + Object.keys(seenL).sort().join('・') + ' 件の組・頭の字は ' + Object.keys(seenH).length + '種）'); } else { ng('パネルと panelView がずれた組 ' + badN + '／' + n + '（残りの種類 ' + Object.keys(seenL).join('・') + '・頭の字 ' + Object.keys(seenH).length + '種）'); }
@@ -1219,7 +1219,7 @@ function staticParts() {
     const iP = H.indexOf('<div class="usage" id="usageTag"'), iHr = H.indexOf('<div class="halfrow btn4row" id="halfRow">');
     const above = (iP > 0 && iHr > iP) ? ids(H.slice(iP, iHr).replace(/<!--[\s\S]*?-->/g, '')) : [];
     const pt = cutFn(H, 'paintTodoList');
-    const t9 = above.join(',') === 'usageTag,usageMsg,progBox,pipeWarn,kumoLine,btnCopyAll,list,board' && H.indexOf('#btnCopyAll, #list{display:none !important;}') >= 0 && H.indexOf('#board{display:none !important;}') >= 0 && H.indexOf('<ul id="todoList" class="todoList"></ul>') > iS && pt.indexOf("var a = mergedTodo().filter(function (m) { return m.kind === 'card'; });") >= 0 && pt.indexOf("'📣'") < 0;
+    const t9 = above.join(',') === 'usageTag,usageMsg,idleBox,progBox,pipeWarn,kumoLine,btnCopyAll,list,board' && H.indexOf('#btnCopyAll, #list{display:none !important;}') >= 0 && H.indexOf('#board{display:none !important;}') >= 0 && H.indexOf('<ul id="todoList" class="todoList"></ul>') > iS && pt.indexOf("var a = mergedTodo().filter(function (m) { return m.kind === 'card'; });") >= 0 && pt.indexOf("'📣'") < 0;
     /* v216（本人の枠 九十二・百十二）：目次（#todoList）と雲の一行（#kumoLine）は画面に出さない（器と中身は残す＝数・写す中身は変わらない） */
     if (H.indexOf('#todoList{display:none !important;}') >= 0 && H.indexOf('#kumoLine{display:none !important;}') >= 0 && H.indexOf('<p class="kumo-line hide" id="kumoLine"></p>') >= 0) { ok('目次（#todoList）と雲の一行（#kumoLine）は display:none で画面に出さない（器は残す・まとめて写すの中身と N件はそのまま）'); } else { ng('目次か雲の一行が画面に出得る（#todoList・#kumoLine の display:none が無い）'); }
     if (t9) { ok('ボタンの上に知らせの行を足さない：見出しの下の箱からボタンの段までの器は ' + above.length + ' 個（決まった物だけ）・板（あなた待ち）とお知らせの一覧は画面に出さない・目次は八つの下で押し通知（📣）の行を塗らない'); } else { ng('ボタンの上に行が足され得る（間の器 ' + above.join(',') + '・目次の塗り ' + (pt.indexOf("m.kind === 'card'") >= 0) + '）'); }
@@ -2668,6 +2668,32 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       && oR5.indexOf("{ key: 'help',") >= 0 && oR5.indexOf("{ key: 'help',") < oR5.indexOf("{ key: 'frames',") && oR5.indexOf("{ key: 'frames',") < oR5.indexOf("{ key: 'red',");
     let pvOk = false;
     try { const PV5 = require(path.join(path.dirname(SRC), 'panel-view.js')), PVsrc = fs.readFileSync(path.join(path.dirname(SRC), 'panel-view.js'), 'utf8'); pvOk = !!PV5 && PVsrc.indexOf('frames: PC.framesOf(d)') >= 0; } catch (e) { pvOk = false; }
+    /* 枠 746・747（v310）：残り0の枠は出さない・本人の手だけの枠は「オヌシの一手：…」を先頭に・刻待ち（toki）は「MM-DD HH:MM に：枠 N・字」を末尾に */
+    const r746 = FO({ frames: [
+      { in: 'a', name: '未分け', open: 1, kime: 0, kumo: 0, total: 22, human: '本人の VAIO で開く' },
+      { in: 'b', name: '枠 721：直し', owner: '窓', state: '取りかかり', open: 0, kime: 0, kumo: 0, total: 2, toki: [{ at: '2026-12-16 03:30', t: '遅れを分けて直す' }] },
+      { in: 'c', name: '枠 740：済んだが済と書かれていない', owner: '窓', state: '取りかかり', open: 0, kime: 0, kumo: 0, total: 4 },
+      { in: 'd', name: '枠 748：今', owner: '窓', state: '並び', open: 2, kime: 0, kumo: 0, total: 5 }] });
+    const g746 = JSON.stringify(r746) === JSON.stringify(['オヌシの一手：本人の VAIO で開く', '枠 748（窓）：並び・段 3/5', '12-16 03:30 に：枠 721・遅れを分けて直す']);
+    /* 枠 748（v310）：仕事が全部無い時の行（idleOf）。四つの作り値：仕事中→null／仕事が無い→やる事なし＋最後に済んだ／刻待ちだけ→やる事なし＋刻の一行＋最後／止まり→null。赤・読む札があれば null・終わりの札は数えない */
+    {
+      const IO = PCORE.idleOf, LC = PCORE.lookCount, last = { name: '枠 745：済んだ', state: '済', lastDone: true, at: '2026-12-15 12:56' };
+      const tk = { in: 'b', name: '枠 721：直し', owner: '窓', state: '取りかかり', open: 0, kime: 0, kumo: 0, total: 2, toki: [{ at: '2026-12-16 03:30', t: '遅れを分けて直す' }] };
+      const w1 = IO({ stat: '作業中', frames: [last] }), w2 = IO({ stat: '待ち', frames: [last] }), w3 = IO({ stat: '待ち', frames: [tk, last] }), w4 = IO({ stat: '止まり（雲）', frames: [last] });
+      const w5 = IO({ stat: '待ち', frames: [last], redN: 1 }), w6 = IO({ stat: '待ち', frames: [last], look: 1 }), w7 = IO({ stat: '待ち', frames: [{ name: '枠 9', state: '並び', open: 1, total: 1 }, last] }), w8 = IO({ stat: '待ち', lost: true, frames: [last] });
+      const w9 = IO({ stat: '待ち', frames: [{ name: '未分け', open: 1, total: 3, human: '本人の VAIO で開く' }, last] });
+      const lc = LC([{ card: { title: '✅ 終わりました' } }, { card: { title: '🙋 ヨシしてください' } }, { ntfy: { title: '返事不要：済んだ' } }]);
+      const t748 = w1 === null && w4 === null && w5 === null && w6 === null && w7 === null && w8 === null && lc === 1
+        && JSON.stringify(w2) === JSON.stringify([{ k: 'none', t: 'やる事なし' }, { k: 'last', t: '最後に済んだ：枠 745（12-15 12:56）' }])
+        && JSON.stringify(w3) === JSON.stringify([{ k: 'none', t: 'やる事なし' }, { k: 'toki', t: '12-16 03:30 に：枠 721・遅れを分けて直す' }, { k: 'last', t: '最後に済んだ：枠 745（12-15 12:56）' }])
+        && JSON.stringify(w9) === JSON.stringify([{ k: 'hop', t: 'オヌシの一手：本人の VAIO で開く' }, { k: 'last', t: '最後に済んだ：枠 745（12-15 12:56）' }]);
+      const PVs = (() => { try { return fs.readFileSync(path.join(path.dirname(SRC), 'panel-view.js'), 'utf8'); } catch (e) { return ''; } })();
+      const wired748 = html.indexOf('id="idleBox"') >= 0 && html.indexOf('function paintIdle()') >= 0 && html.indexOf("b.classList.toggle('idle-clean', on)") >= 0
+        && /body\.idle-clean:not\(\.idle-open\) #progBox/.test(html) && !/body\.idle-clean:not\(\.idle-open\) #(beatLine|pipeWarn|usageMsg)/.test(html) && PVs.indexOf('look: look, idle: idle,') >= 0 && PVs.indexOf('left: idle ? 0 : left,') >= 0;
+      if (t748 && wired748) { ok('枠 748：仕事が無い時は一つの箱（オヌシの一手か「やる事なし」・刻待ち・最後に済んだ枠）・仕事中・止まり・赤・読む札・接続不良は出さない・終わりの札は数えない・止まりや赤の行は畳まない'); }
+      else { ng('枠 748 の仕事が無い時の箱が違う（中身 ' + t748 + '・配り ' + wired748 + '）：' + JSON.stringify([w1, w2, w3, w4, w5, w6, w7, w8, w9, lc])); }
+    }
+    if (g746) { ok('枠 746：済んだ枠（残り0）を出さない・オヌシの一手を先頭・刻待ちは刻の一行'); } else { ng('枠 746 の枠ごとの行が違う：' + JSON.stringify(r746)); }
     if (good && wired && pvOk) { ok('枠ごとの担当と待ちの訳（framesOf）：frames が無い→行なし・済は出さない・「枠 N（担当）：状態・訳・段 済/全部」・why＞許可待ち＞雲待ち・五つまで＋ほか N枠・パネルは手伝いの下に .m（split）の字・panel-view.js も同じ PC.framesOf'); }
     else { ng('枠ごとの行が違う（中身 ' + good + '・パネルの配り ' + wired + '・panel-view ' + pvOk + '）：' + JSON.stringify([r1, many])); }
   }
