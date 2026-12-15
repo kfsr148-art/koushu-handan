@@ -2698,6 +2698,12 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       else { ng('枠 748 の仕事が無い時の箱が違う（中身 ' + t748 + '・配り ' + wired748 + '）：' + JSON.stringify([w1, w2, w3, w4, w5, w6, w7, w8, w9, lc])); }
     }
     if (g746) { ok('枠 746：済んだ枠（残り0）を出さない・オヌシの一手を先頭・刻待ちは刻の一行'); } else { ng('枠 746 の枠ごとの行が違う：' + JSON.stringify(r746)); }
+    /* 枠 754（v312）：急ぎで割り込んだ枠（o.urgent）は、枠の行のすぐ下に「枠 N：急ぎで割り込んだ HH:MM（預けた：…・どこまで：…）」を一行。urgent の無い枠には出ない */
+    const r754 = FO({ frames: [
+      { in: '2026-12-15 10:04:00', name: '【急ぎ】枠 912：急ぎの枠', owner: '', state: '作業中', open: 1, kime: 0, kumo: 0, total: 1, urgent: '急ぎで割り込んだ 10:05（預けた：枠 911：長い枠・どこまで：二）' },
+      { in: '2026-12-15 10:00:00', name: '枠 911：長い枠', owner: '', state: '順番待ち', open: 3, kime: 0, kumo: 0, total: 4 }] });
+    const w754 = ['枠 912：作業中・段 0/1', '枠 912：急ぎで割り込んだ 10:05（預けた：枠 911：長い枠・どこまで：二）', '枠 911：順番待ち・段 1/4'];
+    if (JSON.stringify(r754) === JSON.stringify(w754)) { ok('枠 754：急ぎで割り込んだ枠は、枠の行の下に預けた仕事とどこまでを一行（urgent の無い枠には出ない）'); } else { ng('枠 754 の急ぎの一行が違う：' + JSON.stringify(r754)); }
     if (good && wired && pvOk) { ok('枠ごとの担当と待ちの訳（framesOf）：frames が無い→行なし・済は出さない・「枠 N（担当）：状態・訳・段 済/全部」・why＞許可待ち＞雲待ち・五つまで＋ほか N枠・パネルは手伝いの下に .m（split）の字・panel-view.js も同じ PC.framesOf'); }
     else { ng('枠ごとの行が違う（中身 ' + good + '・パネルの配り ' + wired + '・panel-view ' + pvOk + '）：' + JSON.stringify([r1, many])); }
   }

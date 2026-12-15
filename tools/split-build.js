@@ -70,6 +70,10 @@ if (ev === 'split') {
     let at = -1;
     for (let k = from; k < N; k++) { if (lines[k] === head[0] && lines[k + 1] === head[1] && lines[k + 2] === head[2]) { at = k; break; } }
     if (at < 0) { for (let k = from; k < N; k++) { if (lines[k] === head[0]) { at = k; break; } } }   // 頭の2・3行目を直した回は、1行目だけで前から探す
+    if (at < 0) {   // 頭の行そのものを直した回（版の部品の頭は版の行）は、一つ前の部品の尾の3行を錨にして、その次の行から始める
+      const pt = lf(fs.readFileSync(path.join(dir, m.parts[i - 1].file), 'utf8')).replace(/\n$/, '').split('\n').slice(-3);
+      for (let k = Math.max(from, 0); k + pt.length <= N; k++) { if (pt.every((x, j) => lines[k + j] === x)) { at = k + pt.length; break; } }
+    }
     if (at < 0) { die(4, '錨が見つからない：' + m.parts[i].file + ' の頭の3行が一枚の中に無い（部品の頭を直した時は、部品の方を直して build する）'); }
     starts.push(at + 1); from = at + 1;
   }

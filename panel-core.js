@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '311';
+  var VER = '312';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -280,6 +280,8 @@
         var ow = s(o.owner), why = s(o.why) || (ki > 0 ? '許可待ち ' + ki : '') || (ku > 0 ? '雲待ち ' + ku : '');
         var dn = Math.max(0, tot - rest), stp = tot > 0 ? ('段 ' + dn + '/' + tot) : '';
         L.push(lab(o) + (ow ? '（' + ow + '）' : '') + '：' + [s(o.state), why, stp].filter(Boolean).join('・'));
+        /* 枠 754（v312）：急ぎで割り込んだ枠は、預けた仕事とどこまでを一行（job-sync の台帳の「急ぎ:」→ count --all の o.urgent） */
+        if (s(o.urgent)) { var ug = s(o.urgent); L.push(lab(o) + '：' + (ug.length > 60 ? ug.slice(0, 60) + '…' : ug)); }
       }
       (Array.isArray(o.toki) ? o.toki : []).forEach(function (t) {
         var at = s(t && t.at), m = /^[0-9]{4}-([0-9]{2}-[0-9]{2})(?: ([0-9]{1,2}:[0-9]{2}))?/.exec(at), tx = s(t && t.t);
