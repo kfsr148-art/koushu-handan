@@ -37,7 +37,7 @@
         lastCardAt = (typeof d.cardAt === 'number') ? d.cardAt : 0;
         lastSenkoReadAt = senkoEpoch(d.senkoReadAt);   /* v200 */
         lastPanelLeft = (d.panelView && typeof d.panelView.left === 'number' && d.panelView.left >= 0) ? Math.floor(d.panelView.left) : -1;   /* v258 */
-        lastIdle = (d.panelView && Array.isArray(d.panelView.idle)) ? d.panelView.idle : null;   /* v310（枠 748） */
+        lastQuiet = !!(d.panelView && d.panelView.quiet === true);   /* v313（枠 756）：v310 の panelView.idle（言葉の行）をやめ、仕事が無いかの真偽だけ */
         lastCardOwedAt = (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0;   /* v188 */
         lastCardOwedEta = (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0;   /* v189：雲の検査を待つ間は検査の見込みの刻 */
         /* 生存の途切れと見込みを、ここで一度だけ控える（v124・止まりの見分け-1）。
@@ -47,7 +47,7 @@
         var mkm = String(d.mikomi || '').match(/(\d+)/);
         lastMikomiMin = mkm ? parseInt(mkm[1], 10) : 0;
         lastMikomiRaw = String(d.mikomi || '').trim(); applySteps(d);   /* v180・v212：段の数・今の段は stepsOf（生の段から毎回数える） */
-        try { paintIdle(); } catch (e) { }   /* v310（枠 748）：生存の途切れ（lastLost・lastChecking）を見た後で */
+        try { paintQuiet(); } catch (e) { }   /* v313（枠 756）・v310（枠 748）：生存の途切れ（lastLost・lastChecking）を見た後で */
 
         paintBar();
 

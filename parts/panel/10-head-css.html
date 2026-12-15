@@ -440,15 +440,11 @@
   /* v186：見込みとゲージの箱。.hide のときは箱ごと出さない */
   .progbox{margin:8px 14px 0; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(128,128,128,.08); box-sizing:border-box;}
   .progbox.hide{display:none;}
-  /* v310（枠 748・2026-12-15 本人の言葉「返事パネルが終わったらどうすればスッキリするか」）：仕事が全部無い時は、箱を一つ（オヌシの一手か「やる事なし」・刻待ち・最後に済んだ枠）だけ出し、
-     ほかの箱と釦を畳む（body.idle-clean）。止まりや赤（#beatLine・#pipeWarn・#usageMsg）は畳まない。箱を押せば畳んだ物が開く（idle-open）。字は表の仕事の箱の .m と同じ */
-  .idlebox{margin:8px 14px 0; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(128,128,128,.08); box-sizing:border-box; cursor:pointer;}
-  .idlebox .m{margin:0; font-size:14px; line-height:1.5; color:var(--dim);}
-  .idlebox .m.hop{color:var(--fg, #ddd);}
-  body.idle-clean:not(.idle-open) #headWait, body.idle-clean:not(.idle-open) .weekjob, body.idle-clean:not(.idle-open) #usageBand, body.idle-clean:not(.idle-open) #usageTag,
-  body.idle-clean:not(.idle-open) #progBox, body.idle-clean:not(.idle-open) #hopBox, body.idle-clean:not(.idle-open) #halfRow, body.idle-clean:not(.idle-open) .shotsrow,
-  body.idle-clean:not(.idle-open) #shelfBox, body.idle-clean:not(.idle-open) #todoList, body.idle-clean:not(.idle-open) #stLine, body.idle-clean:not(.idle-open) #doneFold,
-  body.idle-clean:not(.idle-open) .facts, body.idle-clean:not(.idle-open) #verTag, body.idle-clean:not(.idle-open) #evTag, body.idle-clean:not(.idle-open) #footTag{display:none !important;}
+  /* v313（枠 756・2026-12-15 本人の言葉「返事パネルすっきりしすぎて何もできないじゃん。今出てる言葉いらない」）：仕事が全部無い時（body.idle-clean）に畳むのは、押せない飾りの行だけ
+     （頭の今する事の字・終了予定・使用量の帯と三本・表の仕事の箱・版と最終確認の行・panel の版・下の小さい行）。釦の段（#halfRow・.shotsrow）・オヌシの一手の釦（#hopBox）・棚・まとめて写す・くわしく・終わりましたは畳まない。
+     v310 の言葉の箱（#idleBox）と、箱を押して畳んだ物を開く切り替えはやめた。止まりや赤（#beatLine・#pipeWarn・#usageMsg）は今どおり畳まない */
+  body.idle-clean #headWait, body.idle-clean .weekjob, body.idle-clean #usageBand, body.idle-clean #usageTag, body.idle-clean #progBox,
+  body.idle-clean .facts, body.idle-clean #verTag, body.idle-clean #evTag, body.idle-clean #footTag{display:none !important;}
   .progbox .pb{margin:2px 0;}
   .progbox .m{margin:0; font-size:14px; line-height:1.5; color:var(--dim);}
   .progbox .m.eta{font-size:16px; font-weight:700; color:var(--wait);}
