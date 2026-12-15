@@ -445,6 +445,7 @@
      v310 の言葉の箱（#idleBox）と、箱を押して畳んだ物を開く切り替えはやめた。止まりや赤（#beatLine・#pipeWarn・#usageMsg）は今どおり畳まない */
   body.idle-clean #headWait, body.idle-clean .weekjob, body.idle-clean #usageBand, body.idle-clean #usageTag, body.idle-clean #progBox,
   body.idle-clean .facts, body.idle-clean #verTag, body.idle-clean #evTag, body.idle-clean #footTag{display:none !important;}
+  html:not(.kw-open) #weekJob, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}   /* v316（枠 765・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：見出しの小さい四つ（枠と予定の％・セッション％・棚・終了予定）と下の診断の三行（取得の刻・最後の合図・台帳）は「くわしく」を開いた時だけ（reports/w765.md） */
   .progbox .pb{margin:2px 0;}
   .progbox .m{margin:0; font-size:14px; line-height:1.5; color:var(--dim);}
   .progbox .m.eta{font-size:16px; font-weight:700; color:var(--wait);}

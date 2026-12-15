@@ -104,12 +104,18 @@
           two5 = '<div class="pg-two" id="nowBox">' + fB.map(rowH).join('') + '</div>';
         }
       }
-      var body5 = two5 ? (stepsOpen ? html5 : two5) : html5;   /* 枠 764：くわしくを開いた時は今までの箱（頭とゲージを含む）だけを出し、表の三行と二重にしない */
+      if (!two5 && html5 && !stepsOpen && (typeof OMOTE_TWO === 'undefined' || OMOTE_TWO)) {   /* v316（枠 765）：ゲージが出ない時（段が残っていない）の顔は、本人がする事（オヌシの一手）と赤い知らせの一番目だけ。枠ごとの行・割り・働き手は「くわしく」の中 */
+        var fN = [], fBad = null;
+        oExtra.forEach(function (x) { if (/^オヌシの一手/.test(String(x.t))) { fN.push(x); } else if (x.c === 'bad' && !fBad) { fBad = x; } });
+        if (fBad) { fN.push(fBad); }
+        two5 = fN.length ? '<div class="pg-two" id="nowBox">' + fN.map(rowH).join('') + '</div>' : '<!--kw-none-->';
+      }
+      var body5 = two5 ? (stepsOpen ? html5 : (two5 === '<!--kw-none-->' ? '' : two5)) : html5;   /* 枠 764：くわしくを開いた時は今までの箱（頭とゲージを含む）だけを出し、表の三行と二重にしない */
       if (pbEl) { pbEl.innerHTML = body5; pbEl.className = body5 ? 'progbox' : 'progbox hide'; }
     }
     else if (pbEl) { pbEl.innerHTML = (box.length ? '<div class="pg-sec" id="omoteSec">' + box.map(rowH).join('') + '</div>' : '') + (ura.length ? '<div class="pg-sec" id="uraSec">' + ura.map(rowH).join('') + '</div>' : ''); pbEl.className = (box.length || ura.length) ? 'progbox' : 'progbox hide'; }   /* v204：表の仕事と裏方の二つ（区切りの無い古い state の時だけ） */
     var stB = $('btnSteps');   /* v202：三行は釦を押した時だけ開く。三行が無い回は釦ごと出さない（v205：字は「くわしく」／開いたら「とじる」） */
-    if (stB) { stB.className = (rows.length || two5) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
+    if (stB) { stB.className = (rows.length || two5) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; try { document.documentElement.classList.toggle('kw-open', !!stepsOpen); } catch (e) { } stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
     el.hidden = !(stepsOpen && rows.length);
     el.innerHTML = rows.map(function (r) { if (r && r.c === 'gauge') { return gaugeHtml(r); } var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(isO ? r.t : r) + '</p></li>'; }).join('');
   }

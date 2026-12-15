@@ -1023,6 +1023,18 @@ function staticParts() {
           if (g763) { ok('枠 763・764：表の仕事の箱の表は頭（表の仕事・あと N分・モデル）とゲージと「今：…」の一行だけ・くわしくを開くと今までの箱だけ（二重にしない）'); }
           else { ng('枠 763・764 の箱が違う：' + JSON.stringify({ idsC: ids(hC), idsO: ids(hO), btn: eC.btnSteps.className, PB, P0, hC: hC.slice(0, 600) })); }
         }
+        /* 枠 765（v316・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：ゲージの無い時（段が残っていない）の顔は、オヌシの一手と赤い知らせの一番目だけ。枠ごとの行と二つ目の赤はくわしくの中。見出しの小さい四つと下の診断三行は kw-open の時だけ */
+        {
+          const ED = JSON.parse(JSON.stringify(E4)); ED.omote.seg.done = ED.omote.seg.total; ED.omote.seg.run = 0;
+          const SO = { frames: [{ name: '枠 727', open: 2, total: 5, state: '並び' }, { name: '枠 734', human: 'VAIO で開く' }], panelView: { red: [{ k: 'a', t: '赤い知らせ一' }, { k: 'b', t: '赤い知らせ二' }] } };
+          const hN = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: SO }).progBox.innerHTML, hNo = paint(ED, U3, true, { OMOTE_TWO: true, lastStateObj: SO }).progBox.innerHTML;
+          const hE = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: {} }).progBox.innerHTML;
+          const g765 = hN.indexOf('id="nowBox"') >= 0 && hN.indexOf('オヌシの一手：VAIO で開く') > 0 && hN.indexOf('赤い知らせ一') > 0 && hN.indexOf('赤い知らせ二') < 0 && hN.indexOf('枠 727') < 0 && hN.indexOf('stg-bar') < 0
+            && hNo.indexOf('枠 727') > 0 && hNo.indexOf('赤い知らせ二') > 0 && hE.indexOf('枠 727') < 0
+            && html.indexOf('html:not(.kw-open) #weekJob, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}') >= 0 && html.indexOf("document.documentElement.classList.toggle('kw-open', !!stepsOpen)") >= 0;
+          if (g765) { ok('枠 765：ゲージの無い時の箱の顔はオヌシの一手と赤い知らせ一つだけ（枠ごとの行と二つ目の赤はくわしくの中）・見出しの小さい四つと下の診断三行はくわしくを開いた時だけ'); }
+          else { ng('枠 765 の片付けが違う：' + JSON.stringify({ hN: hN.slice(0, 600), hNo: hNo.slice(0, 300), hE: hE.slice(0, 300) })); }
+        }
         const fpBad = paint(set(c4, 2400, -600, 2400), U3, false).progBox.innerHTML;
         if (/<b class="pg-k">表の仕事<\/b><span class="pg-eta bad">見込みを過ぎた 10分<\/span>/.test(fpBad)) { ok('表の仕事の終わりを過ぎたら、その箱の頭は赤「見込みを過ぎた 10分」（作法39 ①）'); } else { ng('過ぎた時の赤が出ない'); }
       }
