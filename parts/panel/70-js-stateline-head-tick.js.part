@@ -97,20 +97,19 @@
         var tU = (typeof lastUra !== 'undefined' && lastUra && lastUra.sub && Array.isArray(lastUra.sub.items)) ? lastUra.sub.items.length : 0, tC = 0;
         try { tC = core().hatarakiOf(lastStateObj || {}, new Date()).filter(function (h) { return h.state === '走り中'; }).length; } catch (e) { tC = 0; }
         var oB = BX.omote;   /* 枠 763・764（本人「ゲージはさ、消すなよ」）：箱の表は今までの頭（表の仕事・あと N分・モデル）とゲージ（n/m）をそのまま残し、その下に今の段の短い字を一行だけ。ほかの行はくわしくの中 */
-        if (oB && oB.total > 0 && oB.total - oB.done > 0) {
+        var fN = [], fBad = null, hopOn = hopList(lastStateObj || {}).length > 0;   /* 枠 766（v317）：顔の知らせは一つ（オヌシの一手か赤の一番目）。オヌシの一手は上の白い太枠（#hopBox）が出ている時は箱に重ねない */
+        oExtra.forEach(function (x) { if (/^オヌシの一手/.test(String(x.t))) { if (!hopOn) { fN.push(x); } } else if (x.c === 'bad' && !fBad) { fBad = x; } });
+        if (fBad) { fN.push(fBad); }
+        if (oB && oB.total > 0) {   /* 枠 766（v317・本人「ゲージは消すな」）：段が全部済んでもゲージ（n/n）を消さない。今の段の一行は段が残っている時だけ */
           var heB = headEta(oB, nS, oLate), bB = core().omoteBar({ title: jobTitleText(), rows: (lastStateObj && lastStateObj.steps && Array.isArray(lastStateObj.steps.rows)) ? lastStateObj.steps.rows : [], run: Math.max(tU, tC) });
           var fB = [{ c: 'head', k: oB.k, t: heB.t, ec: heB.c, m: modelText() }, { c: 'gauge', done: oB.done, run: oB.run, total: oB.total, lab: oB.lab || null }];
-          if (bB.label || bB.run > 0) { fB.push({ c: 'now', t: (bB.label ? '今：' + bB.label : '') + (bB.run > 0 ? (bB.label ? '・' : '') + '手伝い ' + bB.run + '本' : '') }); }
+          if (oB.total - oB.done > 0 && (bB.label || bB.run > 0)) { fB.push({ c: 'now', t: (bB.label ? '今：' + bB.label : '') + (bB.run > 0 ? (bB.label ? '・' : '') + '手伝い ' + bB.run + '本' : '') }); }
+          fN.forEach(function (x) { fB.push(x); });
           two5 = '<div class="pg-two" id="nowBox">' + fB.map(rowH).join('') + '</div>';
         }
+        else if (html5 && !stepsOpen) { two5 = fN.length ? '<div class="pg-two" id="nowBox">' + fN.map(rowH).join('') + '</div>' : '<!--kw-none-->'; }   /* v316（枠 765）：表の段が無い時の顔はオヌシの一手と赤の一番目だけ（無ければ箱を出さない） */
       }
-      if (!two5 && html5 && !stepsOpen && (typeof OMOTE_TWO === 'undefined' || OMOTE_TWO)) {   /* v316（枠 765）：ゲージが出ない時（段が残っていない）の顔は、本人がする事（オヌシの一手）と赤い知らせの一番目だけ。枠ごとの行・割り・働き手は「くわしく」の中 */
-        var fN = [], fBad = null;
-        oExtra.forEach(function (x) { if (/^オヌシの一手/.test(String(x.t))) { fN.push(x); } else if (x.c === 'bad' && !fBad) { fBad = x; } });
-        if (fBad) { fN.push(fBad); }
-        two5 = fN.length ? '<div class="pg-two" id="nowBox">' + fN.map(rowH).join('') + '</div>' : '<!--kw-none-->';
-      }
-      var body5 = two5 ? (stepsOpen ? html5 : (two5 === '<!--kw-none-->' ? '' : two5)) : html5;   /* 枠 764：くわしくを開いた時は今までの箱（頭とゲージを含む）だけを出し、表の三行と二重にしない */
+      var body5 = two5 ? (stepsOpen ? (html5 || (two5 === '<!--kw-none-->' ? '' : two5)) : (two5 === '<!--kw-none-->' ? '' : two5)) : html5;   /* 枠 764：くわしくを開いた時は今までの箱（頭とゲージを含む）だけを出し、表の三行と二重にしない */
       if (pbEl) { pbEl.innerHTML = body5; pbEl.className = body5 ? 'progbox' : 'progbox hide'; }
     }
     else if (pbEl) { pbEl.innerHTML = (box.length ? '<div class="pg-sec" id="omoteSec">' + box.map(rowH).join('') + '</div>' : '') + (ura.length ? '<div class="pg-sec" id="uraSec">' + ura.map(rowH).join('') + '</div>' : ''); pbEl.className = (box.length || ura.length) ? 'progbox' : 'progbox hide'; }   /* v204：表の仕事と裏方の二つ（区切りの無い古い state の時だけ） */

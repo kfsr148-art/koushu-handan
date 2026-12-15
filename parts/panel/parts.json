@@ -1,7 +1,7 @@
 {
  "name": "panel",
  "target": "panel.html",
- "lines": 4089,
+ "lines": 4088,
  "parts": [
   {
    "file": "10-head-css.html",
@@ -42,25 +42,25 @@
   {
    "file": "70-js-stateline-head-tick.js.part",
    "start": 2118,
-   "end": 2797,
+   "end": 2796,
    "role": "状態の一行（paintStateLine）・札の数え・頭の行・猫（runCatTick）・showMain・tick・pull（巡回と取り込み）"
   },
   {
    "file": "80-js-facts-nowline.js.part",
-   "start": 2798,
-   "end": 3240,
+   "start": 2797,
+   "end": 3239,
    "role": "畳んだ札の件名・paintFacts／paintBar・stateWord・findFiles・sixLines・nowLine・copyAll・copyOne（足元の事実欄と写しの本文）"
   },
   {
    "file": "90-js-state-usage-yoshi.js.part",
-   "start": 3241,
-   "end": 3809,
+   "start": 3240,
+   "end": 3808,
    "role": "paintState・使用量（paintUsage・pullUsage）・済み箱・過去の札・人手待ち・ヨシ釦（yb*）・サイズ釦・古い札の一覧・pipe 警告・tickSince"
   },
   {
    "file": "95-js-pullstate-tail.js.part",
-   "start": 3810,
-   "end": 4089,
+   "start": 3809,
+   "end": 4088,
    "role": "pullState（状態の読み込み）・押しの受け（イベント配線）・loadCopied／showMain 起動・IIFE と html の閉じ"
   }
  ]
