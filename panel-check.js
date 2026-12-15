@@ -174,7 +174,7 @@ function probeSource(scene) {
     var pbx = document.getElementById('progBox');   /* v186：見込みとゲージは #progBox へ移った。両方を合わせて読む */
     o.stText = (txt(pbx) + ' ' + txt(st)).trim();
     /* v183：下の三行の詰まり。見えている行の上下の座標・包みの高さと並べ方・横溢れ */
-    (function () { var g = document.getElementById('footGroup'); o.footGroup = !!g; if (!g) { return; } var gs = getComputedStyle(g); o.footDisp = gs.display; o.footJust = gs.justifyContent; o.footH = g.getBoundingClientRect().height; o.footFixedH = (g.style.height || '') !== '';
+    (function () { if (S.kwOpen) { document.documentElement.classList.add('kw-open'); } var g = document.getElementById('footGroup'); o.footGroup = !!g; if (!g) { return; } var gs = getComputedStyle(g); o.footDisp = gs.display; o.footJust = gs.justifyContent; o.footH = g.getBoundingClientRect().height; o.footFixedH = (g.style.height || '') !== '';
       o.footLines = [].slice.call(g.children).filter(function (e) { return !e.hidden && e.getBoundingClientRect().height > 0; }).map(function (e) { var r = e.getBoundingClientRect(); return { id: e.id, top: r.top, bottom: r.bottom, h: r.height, w: r.width, mt: parseFloat(getComputedStyle(e).marginTop) || 0, mb: parseFloat(getComputedStyle(e).marginBottom) || 0 }; });
       o.docOverflow = document.documentElement.scrollWidth > window.innerWidth + 1; })();
     /* v184：下の並び（HTML の順そのもの）。見える物の文書順・上端・CSS の order・横溢れ */
@@ -1625,8 +1625,9 @@ try {
   {
     const nowE = Math.floor(Date.now() / 1000);
     const stt = Object.assign({}, ST['手待ち'], { ev: 'Stop', evAt: nowE - 30, foot: { wait: 3, unlinked: 2, revive: '今日 3回（固まり 1・重さ 1・0本 1）', reviveLast: '04:12' } });
+    { const rc = run(tmp, { state: stt, notices: MIX, usage: U_OK, settle: 1500 }, 390, 844); if (!rc) { ng('測れない（閉じた時の下の三行）'); } else if ((rc.footLines || []).length === 0) { ok('枠 765：くわしくを閉じている時は下の三行（取得の刻・最後の合図・台帳）を出さない'); } else { ng('枠 765：閉じているのに下の行が出ている（' + rc.footLines.map(x => x.id).join('・') + '）'); } }
     for (const [w, h] of [[390, 844], [375, 667], [320, 568]]) {
-      const r = run(tmp, { state: stt, notices: MIX, usage: U_OK, settle: 1500 }, w, h);
+      const r = run(tmp, { state: stt, notices: MIX, usage: U_OK, settle: 1500, kwOpen: true }, w, h);   /* 枠 765（v316）：下の三行はくわしくを開いた時（kw-open）だけ出る。開いた形で詰まりを測る */
       if (!r) { ng(w + 'x' + h + '：測れない（下の三行）'); continue; }
       const L = r.footLines || [];
       if (!r.footGroup) { ng(w + 'x' + h + '：下の三行の包み（#footGroup）が無い'); continue; }
