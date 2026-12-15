@@ -103,10 +103,36 @@ jobs:
     # ＊検査の段には打ち切りを掛けない。掛けると毎分の押しが走っているフル版を毎回打ち切る。
     timeout-minutes: 25   # 2026-11-18：30→25分（実測 10〜15分。固まった走りを早く落とす）
     steps:
+      # 枠 757：本体の検査（check.js ④・adv-check.js・w507-enumh.js）が声から読むのは「有るか・名」だけ（中身も大きさも読まない）。
+      #   声（voice/・*.m4a・*.wav）の中身を取らず（filter: blob:none＋sparse）、名だけ git ls-tree から空のファイルで置き直す（existsSync／readdirSync が通る）。
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/voice/
+            !*.m4a
+            !*.wav
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: 声の名だけ空のファイルで置く（枠 757）
+        run: |
+          T0=$(date +%s)
+          git ls-tree -r --name-only -z HEAD | node -e '
+            const fs = require("fs"), path = require("path");
+            const names = fs.readFileSync(0, "utf8").split("\0").filter(Boolean);
+            let n = 0;
+            for (const f of names) {
+              if (!(/^voice\//.test(f) || /^[^\/]+\.(m4a|wav\.wav)$/.test(f))) continue;
+              fs.mkdirSync(path.dirname(f), { recursive: true });
+              fs.closeSync(fs.openSync(f, "w"));
+              n++;
+            }
+            console.log("声の名だけの空ファイル " + n + " 本");
+          '
+          echo "かかった秒: $(( $(date +%s) - T0 ))"
 
       - name: ブラウザ（Chromium）を用意する
         run: |
@@ -147,11 +173,16 @@ jobs:
   #   ＊前は check の一つの段に、速い版・フル版・ウィジェット・パネルを順に並べていた。本体が重くなると 25分の打ち切りが最後の panel-check の途中で来て、
   #     検査が通っていても落ちた（11-25 12:02〜28・11-26 08:43〜09:10 の二度）。本体の検査（check）とは別の仕事に分け、並べて走らせる。
   check-ui:
-    name: check（種類:${{ needs.scope.outputs.kind }}）パネルとウィジェット
+    name: check（種類:${{ needs.scope.outputs.kind }}）パネルとウィジェット（${{ matrix.part }}）
     needs: scope
     if: needs.scope.outputs.heavy == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    # 枠 757：panel-check.js を二つに割って並べる（A＝ウィジェットの検査＋パネルの検査の大半／B＝⑤の二十六の二〜⑤の十と staticParts）。pass／deploy の needs.check-ui.result は全脚 success の時だけ success。
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [A, B]
     steps:
       # 枠 755：パネルとウィジェットの検査は声を読まない。声（voice/・*.m4a・*.wav）を除いて取る（全部取ると checkout だけで 83秒・12-15 05:35 の走り）。
       - uses: actions/checkout@v4
@@ -179,11 +210,14 @@ jobs:
           fi
 
       - name: ウィジェットの検査（widget-check.js）
+        if: matrix.part == 'A'
         timeout-minutes: 5
         run: node widget-check.js
 
       - name: 返事パネルの検査（panel-check.js）
-        timeout-minutes: 20   # 雲で 13〜16分
+        timeout-minutes: 20   # 雲で 13〜16分（二つに割って各脚は約 3〜4分の見込み・枠 757）
+        env:
+          PC_PART: ${{ matrix.part }}
         run: node panel-check.js
 
       # 落ちたときだけ知らせる。題は「🚨 自動検査が落ちました（commit短縮）」。
@@ -213,10 +247,35 @@ jobs:
       matrix:
         dial: [aomori, bushi, hakata, kyoto, miyazaki, okinawa, osaka, std, yoji]
     steps:
+      # 枠 757：声の漏れが声から読むのは「有るか」だけ（tools/voice-path.js voiceExists＝existsSync）。中身は取らず、名だけ空のファイルで置く（check ジョブと同じ）。
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/voice/
+            !*.m4a
+            !*.wav
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: 声の名だけ空のファイルで置く（枠 757）
+        run: |
+          T0=$(date +%s)
+          git ls-tree -r --name-only -z HEAD | node -e '
+            const fs = require("fs"), path = require("path");
+            const names = fs.readFileSync(0, "utf8").split("\0").filter(Boolean);
+            let n = 0;
+            for (const f of names) {
+              if (!(/^voice\//.test(f) || /^[^\/]+\.(m4a|wav\.wav)$/.test(f))) continue;
+              fs.mkdirSync(path.dirname(f), { recursive: true });
+              fs.closeSync(fs.openSync(f, "w"));
+              n++;
+            }
+            console.log("声の名だけの空ファイル " + n + " 本");
+          '
+          echo "かかった秒: $(( $(date +%s) - T0 ))"
       - name: 呼びうる名−声のある名＝0
         run: node tools/w549-reach.js ${{ matrix.dial }} all "$RUNNER_TEMP/reach.json" --check
       # 枠 555：声の読み違い。声のカナの台帳（reports/voice-kana.tsv・雲の voice-m4a が声を作るたびに差し替える）を読みの物差しに掛け、
@@ -251,6 +310,9 @@ jobs:
             CD=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$CUR" --jq '.committer.date' 2>/dev/null || echo "")
             ND=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq '.committer.date' 2>/dev/null || echo "")
             echo "check-pass $CUR（$CD）→ $GITHUB_SHA（$ND）"
+            # 枠 757：書く直前にもう一度印を読み、読んだ後に動いていたら進めない（二つの pass が重なって古い方が後から勝つのを防ぐ）
+            CUR2=$(gh api "repos/$GITHUB_REPOSITORY/git/refs/tags/check-pass" --jq '.object.sha' 2>/dev/null || echo NONE)
+            if [ "$CUR2" != "$CUR" ]; then echo "印が読んだ後に動いた（$CUR → $CUR2）：進めない"; exit 0; fi
             if [ -n "$ND" ] && { [ -z "$CD" ] || [ "$ND" \> "$CD" ]; }; then
               # 2026-11-19 本人の枠：先端で workflows が変わった後に古い回が印を動かすと GITHUB_TOKEN が 403 で断られる。落ちにせず抜ける（印は先端の回が進める）
               if gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/check-pass" -f sha="$GITHUB_SHA" -F force=true >/dev/null 2>"$RUNNER_TEMP/cp-err.txt"; then echo "check-pass を進めた"; else echo "印を進められなかった（$(head -c 160 "$RUNNER_TEMP/cp-err.txt" | tr '\n' ' ')）。印は先端の回が進める"; fi

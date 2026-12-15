@@ -38,6 +38,9 @@ const vm = require('vm');
 const { execFileSync } = require('child_process');
 
 const STATIC = process.argv.indexOf('--static') >= 0;   // 2026-11-20 枠K：ブラウザを使わない部分だけを秒で回す（押す前に手元で。全部＝ブラウザ込みは手元で13〜16分かかるので雲に任せる）
+const PART = process.env.PC_PART || '';   // 枠 757：雲で二つに割って並べる（A／B）。無ければ全部＝今までどおり
+if (PART && PART !== 'A' && PART !== 'B') { console.log('PC_PART は A か B（今 ' + PART + '）'); process.exit(1); }
+const inPart = p => !PART || PART === p;
 const ARG_SRC = process.argv.slice(2).filter(a => a.indexOf('--') !== 0)[0];
 const SRC = ARG_SRC ? path.resolve(ARG_SRC) : path.join(__dirname, 'panel.html');
 const MARK = 'PANELCHK-B64:';
@@ -1376,6 +1379,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'koushu-panelchk-'));
 try {
   note('視野の幅は DevTools の Emulation.setDeviceMetricsOverride（mobile:true）で与える（cdp-run.js）。較正は要らない');
 
+  if (inPart('A')) {
   /* ---- ② 六つの状態（v173・2026-11-19 本人の枠）：題の行（#headWait）の字と、黄色い帯が出ないこと ----
      ＊状態は見張りの決め所（state-decide.js）が六つから一つ選び、state.json の stat と detail に書く。パネルは字にするだけ。 */
   head('② 六つの状態（題の行）');
@@ -1715,6 +1719,8 @@ try {
     else if (/^棚 0件$/.test(String(rp.recBefore || '')) && rp.shelfOpen === true && rp.shelfClosed === true && /寝ているものはありません/.test(String(rp.shelfText || ''))) { ok('v225：二段目の釦は「棚 N件・約M%」（棚が無ければ「棚 0件」・雲の待ちは横に「・雲 N件・M%」と足すだけ）・押すと棚の一覧が開き、もう一度押すと閉じる（押す前「' + rp.recBefore + '」）'); }
     else { ng('棚の釦の字・開閉が違う（前「' + rp.recBefore + '」・後「' + rp.recAfter + '」・開 ' + rp.shelfOpen + '・閉 ' + rp.shelfClosed + '・中「' + String(rp.shelfText || '').slice(0, 40) + '」）'); }
   }
+  }
+  if (inPart('B')) {
   /* ---- ⑤の二十六の二 v211（本人の枠 七十八・七十九）：底の八つは、まとめて写すが0件・1件・10件以上の時も、押し通知が有る時も無い時も、場所が少しも動かない（390・375・320）
      v283（枠 四百）：見出しの帯は頭の字の要る分だけ伸びる。件数で頭の字が替わる時、八つは帯の高さが変わった分だけ上下してよい。守るのは、左・幅・高さが同じ／帯の高さを引いた上の位置が同じ（件数そのものでは動かない）／頭の字が同じなら上の位置も同じ。 ---- */
   head('⑤の二十六の二 底の八つは 0件・1件・10件以上・押し通知の有無で並びと大きさが同じ・動くのは見出しの帯の高さの分だけ（同じ頭の字なら同じ場所・iPhone の幅）');
@@ -1819,6 +1825,8 @@ try {
     if (es === 0 && !/koushu-st-/.test(html) && !/STATE_TOPIC|startStateSse/.test(html)) { ok('EventSource は無く、状態の聞き取りの話題名（koushu-st-）も頁に残っていない（v194で外した）'); } else { ng('EventSource か話題名が頁に残っている（EventSource ' + es + '箇所）'); }
   }
   staticParts();   // ⑤の十二・⑤の十三（ブラウザを使わない部分・--static でも回る）
+  }
+  if (inPart('A')) {
   /* ---- ⑤の十一 指さす（v191・2026-11-20 本人の枠） ---- */
   head('⑤の十一 指さす（釦の置き場・透明な幕・部品の名とid・写す字・下の釦を動かさない・取り消し・iPhone の幅）');
   {
@@ -2109,6 +2117,7 @@ try {
       if (r.coreVer !== pvv) { ng(nm + '：ブラウザが panel-core.js を読めていない／版が違う（読めた版「' + r.coreVer + '」・PANEL_VER ' + pvv + '）'); return; }
       if (String(r.btn || '') === v.label && String(r.hwText || '') === v.head) { ok(nm + '：パネル「' + r.btn + '」「' + r.hwText + '」＝ panelView（left ' + v.left + '・head「' + v.head + '」）・読めた部品は v' + r.coreVer); } else { ng(nm + '：パネル「' + r.btn + '」「' + r.hwText + '」／panelView「' + v.label + '」「' + v.head + '」'); }
     });
+  }
   }
 } finally {
   try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) { /* Windows では Edge の置き場がまだ掴まれていて消せない事がある。検査の結果には関わらない */ }
@@ -2834,7 +2843,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
 }
 
 }
-part17();   // ⑰（ブラウザを使わない部分・--static でも回る）
+if (inPart('A')) { part17(); }   // ⑰（ブラウザを使わない部分・--static でも回る）
 
 head('まとめ（返事パネルの検査）');
 note('真似た台では拾えないもの … 公開側の遅れや詰まり／iOS Safari 固有の描き方（折り返し・字送り・慣性）／');
