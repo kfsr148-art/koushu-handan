@@ -1522,7 +1522,8 @@
     var m = src.match(/(?:見込み|終了予定|再開)[ ]*([0-9]{1,2}):([0-9]{2})/);
     if (!m) { return /不明/.test(src) ? { t: '見込み不明', c: 'eta' } : { t: '見込み未記入', c: 'bad' }; }   /* v213（本人の枠 八十四）：雲の見込みが立たない（記録が無い）間は「見込み不明」を赤にしない */
     var d = new Date(); d.setHours(Number(m[1]), Number(m[2]), 0, 0);
-    var sec = Math.floor(d.getTime() / 1000); if (sec < nowS - 12 * 3600) { sec += 24 * 3600; }
+    var sec = Math.floor(d.getTime() / 1000); if (sec < nowS - 12 * 3600) { sec += 24 * 3600; }   /* v309：零時の直後（0:00〜0:15）は、15分前の刻 23:5x が今日の夜として先に出て超過の赤が消えた。12時間より先の刻は前の日の刻とみる */
+    if (sec > nowS + 12 * 3600) { sec -= 24 * 3600; }
     if (sec > nowS) { return { t: '終わる見込み ' + pad2s(sec) + '（あと' + Math.ceil((sec - nowS) / 60) + '分）', c: 'eta' }; }
     return { t: '見込みを過ぎた ' + Math.floor((nowS - sec) / 60) + '分', c: 'bad' };
   }

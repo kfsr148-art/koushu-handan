@@ -43,8 +43,7 @@ function countAll() {
 }
 function decide(m) {
   const now = m.now, b = m.busy || {}, kw = m.kumo || {}, steps = m.steps || [];
-  const pend = steps.filter(r => r.k !== 'x'); const first = pend.find(r => r.k === ' ') || pend[0] || null;   // 枠 734 段3：[決]・[雲] は列の頭に置かない（[ ] が残る間は最初の [ ] が「いま」。[ ] が無い時だけ待ちの段が頭）
-  const afterFirst = pend.filter(r => r !== first);
+  const pend = steps.filter(r => r.k !== 'x'); const first = pend[0] || null;
   // 枠 728：残りの段は全部の枠で数える（m.all＝countAll の返り）。今の窓の枠の段（写し job-steps.txt）は今のまま。m.all が無い材料（作り値の総当たり）は写しだけ
   const all = (m.all && typeof m.all === 'object') ? m.all : null, restAll = all ? Math.max(pend.length, Number(all.rest) || 0) : pend.length;
   // 裏の仕事の数（2026-11-20 本人の枠）：SubagentStart/Stop の足し引きはやめ、Stop の入力の background_tasks（busy.bg）を正にする。数え方は help-count.js 一つ。
@@ -57,7 +56,7 @@ function decide(m) {
   const out = { cardOwedAt: Number(cd.owedAt) || 0, cardOwedEta: Number(cd.owedEta) || 0, stat: '', detail: '', subj: (m.job && (pend.length || (Number(m.jobAt) || 0) >= (Number(b.startedAt) || 0) || ['Stop', 'idle_prompt', 'Interrupted', 'EndTurn'].indexOf(String(b.ev || '')) >= 0)) ? String(m.job) : String(b.subj || ''),   // 2026-11-20 枠 十一：段が全部済んだ後も、この手番の間に書いた段の台帳の仕事名を件名にする（手番が裏の知らせで始まると busy.subj は直前の人の指示の一行目＝枠 九のままだった）
    eta: 0, resumeAt: 0, help: back > 0 ? backTx : (unk > 0 ? ('手伝い 不明 ' + unk + '本') : ''), steps: restAll, stepsMine: pend.length, frames: all ? all.frames : [], stepDone: steps.length - pend.length, stepTotal: steps.length, next: first ? first.t : '',
     // 2026-11-19 12:40 本人の枠：パネルの「すんだ：」「いま：（何分たった）」「これから：」の材料（段の台帳の字そのまま）
-    sDone: (steps.filter(r => r.k === 'x').slice(-1)[0] || {}).t || '', sNow: first ? first.t : '', sNowAt: nowAtOf(m, first), sNext: afterFirst[0] ? afterFirst[0].t : '' };
+    sDone: (steps.filter(r => r.k === 'x').slice(-1)[0] || {}).t || '', sNow: first ? first.t : '', sNowAt: nowAtOf(m, first), sNext: pend[1] ? pend[1].t : '' };
   const kst = String(kw.state || ''), clock = /^clock:([0-9]+)$/.exec(String(kw.workflow || ''));
   // 一、ヨシ待ち：残りの段の先頭が [決]
   //   2026-11-22 枠 九十三（見直し役の狭めた案）：[決] でも、手番が開いて合図の足跡（evAt・toolAt の新しい方）が3分以内の間だけは「作業中（許可待ちの段が残っている）」。
