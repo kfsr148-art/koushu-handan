@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ja" data-ver="1641">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>配牌 攻守判定</title>
+<!-- 空のアイコンを宣言しておく。宣言が無いとブラウザが /favicon.ico を勝手に取りに行き、起動のたび404になる -->
+<link rel="icon" href="data:,">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f5c47">
+<!-- ホーム画面Webアプリは古いHTMLを強く握る。更新を確実に拾わせるため毎回取り直させる -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<style>
+  /* オフラインでも確実に動くよう、外部フォント読み込みは使わず端末標準フォントを用いる */
+  :root {
+    --serif: "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", "MS Mincho", serif;
+    --sans: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "YuGothic", "Yu Gothic", "Meiryo", sans-serif;
+    --felt:        #1f5c47;
+    --felt-dark:   #163f31;
+    --felt-light:  #2a7459;
+    --bone:        #f3ece0;
+    --bone-edge:   #d9cdb8;
+    --ink:         #1a1a18;
+    --ink-soft:    #5c5750;
+    --vermilion:   #c0392b;
+    --vermilion-d: #962b20;
+    --gold:        #c8a45c;
+    --jade:        #3a9d78;
+    --line:        rgba(243,236,224,0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background:
+      radial-gradient(ellipse at 50% 0%, var(--felt-light) 0%, var(--felt) 42%, var(--felt-dark) 100%);
+    color: var(--bone);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding: 28px 16px 64px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .wrap { width: 100%; max-width: 720px; }
+
+  .panel-foot {
+    text-align: center; margin-top: 18px; padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.42em; text-indent: 0.42em;
+    color: var(--gold); font-weight: 700; margin-bottom: 10px;
+  }
+  .panel-foot h1 {
+    font-family: var(--serif);
+    font-weight: 800; font-size: clamp(22px, 5vw, 30px);
+    letter-spacing: 0.08em; line-height: 1.1;
+  }
+  h1 .sep { color: var(--gold); margin: 0 0.22em; font-weight: 500; }
+  .lead {
+    margin-top: 12px; font-size: 12.5px; color: rgba(243,236,224,0.66);
+    line-height: 1.7; max-width: 460px; margin-left: auto; margin-right: auto;
+  }
+
+  /* ---- panel ---- */
+  .panel {
+    background: linear-gradient(180deg, rgba(0,0,0,0.16), rgba(0,0,0,0.28));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: inset 0 1px 0 rgba(243,236,224,0.06), 0 12px 30px rgba(0,0,0,0.28);
+  }
+
+  /* ---- hand display ---- */
+  .hand {
+    display: flex; flex-wrap: wrap; gap: 5px; min-height: 62px;
+    padding: 12px; border-radius: 10px;
+    background: rgba(0,0,0,0.22);
+    border: 1px dashed rgba(243,236,224,0.18);
+    margin-bottom: 8px; align-items: center;
+  }
+  .hand.empty::before {
+    content: '配牌表示枠';
+    font-size: 12.5px; color: rgba(243,236,224,0.4); margin: auto;
+  }
+  .tile {
+    position: relative;
+    width: 34px; height: 47px; border-radius: 5px;
+    background: linear-gradient(180deg, #fdf9f1 0%, #f4ecdc 60%, #e7ddc8 100%);
+    border: 1px solid var(--bone-edge);
+    box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.6), 0 2px 0 #c2b496, 0 3px 1px #a89a7d, 0 4px 6px rgba(0,0,0,0.28);
+    color: var(--ink);
+    font-family: var(--serif); font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; user-select: none;
+    transition: transform 0.08s ease;
+    font-size: 19px; line-height: 1;
+  }
+  .tile:active { transform: translateY(1px); }
+  /* 押し損じ対策：見た目は変えず、当たり判定だけを牌の周囲へ広げる。
+     横持ちで牌の幅を痩せさせずに、指のずれを拾えるようにする。
+     選択パレット（.pick）にのみ効かせ、配牌表示枠の牌には及ぼさない。 */
+  .tile.pick::before {
+    content: "";
+    position: absolute;
+    top: -5px; right: -4px; bottom: -5px; left: -4px;
+    z-index: 1;
+  }
+  .tile.man  { color: var(--ink); flex-direction: column; line-height: 1.05; }
+  .tile.man .suf { color: var(--vermilion); font-size: 0.85em; margin: 0; align-self: center; }
+  /* 判定した手の一覧：牌を半分に縮めると萬子の数字が枠から溢れるため、字だけ落とす */
+  .md-log-tiles .tile.man { font-size: 13px; line-height: 1; }
+  .md-log-tiles .tile.man .suf { font-size: 0.7em; }
+  .tile.man.red { color: var(--vermilion); }
+  .tile.pin  { color: #1f5fa8; }
+  .pin-svg{ display:block; width:88%; height:88%; }
+  .dr-tile .pin-svg{ width:94%; height:78%; }
+  .dora-face .pin-svg{ width:94%; height:86%; }
+  .sou-svg{ display:block; width:90%; height:92%; }
+  .dr-tile .sou-svg{ width:84%; height:90%; }
+  .dora-face .sou-svg{ width:100%; height:100%; }
+  .tile.sou  { color: #1f7a3d; }
+  .tile.honor{ color: var(--ink); }
+  .tile.honor[data-code="F"], .dora-face.honor[data-code="F"], .dora-readout .dr-tile.honor[data-code="F"]{ color:#1f7a3d; }
+  .tile.honor[data-code="C"], .dora-face.honor[data-code="C"], .dora-readout .dr-tile.honor[data-code="C"]{ color: var(--vermilion); }
+  /* 白は文字を出さず、無地の面にする（実物に合わせる）。内部の呼び名は「白」のまま */
+  .tile.honor[data-code="P"], .dora-face.honor[data-code="P"], .dora-readout .dr-tile.honor[data-code="P"]{
+    color: transparent;
+  }
+  .tile .suf { font-size: 10px; margin-left: 1px; align-self: flex-end; margin-bottom: 6px; }
+  .tile.red { background: linear-gradient(180deg,#ffe9e4,#ffd2c8); }
+  .tile.red::after {
+    content:''; position:absolute; inset:0; border:1.5px solid var(--vermilion);
+    border-radius:5px; opacity:0.5;
+  }
+  .tile.low {
+    box-shadow: 0 0 0 3px #e8b54a, 0 0 10px rgba(232,181,74,0.6);
+  }
+  .tile.low::after {
+    content:'?'; position:absolute; top:-9px; left:-7px;
+    width:18px; height:18px; line-height:18px; text-align:center;
+    background:#e8b54a; color:#1a1410; font-size:13px; font-weight:700;
+    border-radius:50%; z-index:3;
+  }
+  .hand .tile { cursor: pointer; }
+  .hand .tile:hover::before {
+    content:'×'; position:absolute; top:-6px; right:-6px;
+    width:15px; height:15px; background:var(--vermilion); color:#fff;
+    border-radius:50%; font-size:11px; font-family:sans-serif;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .counter { font-size: 12px; color: rgba(243,236,224,0.65); text-align: right; }
+  .counter b { color: var(--bone); font-size: 13px; }
+  .counter.full b { color: var(--gold); }
+  .cat-btn { display: none; }   /* 横持ち専用。縦では出さない */
+
+  /* ---- tile picker ---- */
+  .picker { margin-top: 4px; }
+  .suit-row { margin-bottom: 12px; }
+  .suit-name {
+    font-size: 10px; letter-spacing: 0.2em; color: rgba(243,236,224,0.5);
+    margin-bottom: 6px; font-weight: 500;
+  }
+  .suit-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .suit-tiles.two-row { display: block; }
+  .tile-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .tile-row + .tile-row { margin-top: 8px; }
+  .pick {
+    width: 100%; height: 56px; font-size: 22px;
+    box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.6), 0 3px 0 #c2b496, 0 4px 1px #a89a7d, 0 6px 9px rgba(0,0,0,0.30);
+  }
+  .pick .suf { font-size: 10px; margin-bottom: 7px; }
+
+  /* ---- dora indicator (盤面の空きに置く表示牌指定ボタン) ---- */
+  .dora-toggle {
+    grid-column: span 1;
+    position: relative; z-index: 2;
+    border-radius: 8px;
+    border: 1px dashed var(--gold);
+    background: rgba(200,164,92,0.10);
+    color: var(--gold);
+    font-family: inherit; font-weight: 700;
+    font-size: clamp(10px, 2.4vw, 13px); line-height: 1.25;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 0 6px;
+    transition: all 0.12s ease;
+  }
+  .dora-toggle:active { transform: translateY(1px); }
+  .dora-toggle.armed {
+    background: rgba(0,0,0,0.42); color: var(--gold);
+    border: 1.5px solid var(--gold); border-style: solid;
+    box-shadow: 0 0 10px rgba(200,164,92,0.45), inset 0 0 0 1px rgba(200,164,92,0.18);
+  }
+  /* 選択完了後：暗背景＋金の実線枠。乗せた白い牌を浮かせる土台。 */
+  .dora-toggle.set {
+    background: rgba(0,0,0,0.42); color: var(--gold);
+    border: 1.5px solid var(--gold); border-style: solid;
+    box-shadow: 0 0 10px rgba(200,164,92,0.45), inset 0 0 0 1px rgba(200,164,92,0.18);
+  }
+  /* 選択完了後の牌。白い下地で暗い盤面から浮かせる。ボタン外の別枠に置く。 */
+  .dora-face-slot {
+    grid-column: span 1;
+    display: flex; align-items: center; justify-content: flex-start;
+    padding-left: 8px;
+  }
+  .dora-face {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 30px; height: 40px; padding: 0 6px;
+    background: linear-gradient(180deg, var(--bone) 0%, #e7ddca 100%);
+    border: 1px solid var(--bone-edge); border-radius: 5px;
+    color: var(--ink); font-family: var(--serif); font-weight: 700; font-size: 22px;
+    box-shadow: 0 2px 0 #b3a589, 0 3px 6px rgba(0,0,0,0.4);
+  }
+  .dora-face.pin   { color:#1f5fa8; }
+  .dora-face.sou   { color:#1f7a3d; }
+  .dora-face.honor { color: var(--ink); }
+  .dora-face .suf  { font-size: 11px; margin-left: 1px; align-self: flex-end; margin-bottom: 5px; }
+  /* ラベルと枚数は横持ち専用。縦持ちは下の読み取り行に委ね、口は牌だけに保つ。 */
+  .dora-face-lab, .dora-face-cnt { display: none; }
+  /* 誤診記録：ドラを同じ行に収めるための小さな牌 */
+  /* 判定カード上部の攻守ゾーン。攻めなら左（赤）、守りなら右（青）にアイコンが乗る */
+  /* 投票欄と台詞行の寸法は、ここ一箇所で決める。
+     指で押す的は44px以上。見た目は40pxで、足りない4pxは当たり判定だけ外へ広げる。 */
+  :root {
+    --vz-icon: 40px;   /* 投票欄アイコンの見た目 */
+    --vz-hit: 44px;    /* 当たり判定の一辺 */
+    --vz-gap: 8px;     /* アイコン同士の間隔 */
+    --say-icon: 24px;  /* 台詞行の行頭アイコンの箱 */
+    --vz-show: 5.5;    /* 箱に見せるアイコンの数。端数で端が半分見切れ、送れると分かる */
+    --vz-show-narrow: 2.5;
+    --vz-min: calc(var(--vz-hit) + 10px);   /* 票ゼロの側に残すアイコン1枠ぶん。当たり判定44px＋左右の余白8px＋枠2px（box-sizing:border-box のため） */
+  }
+  /* 攻の箱・中央・守の箱を一行に。以前は中央へ重ねていたが、アイコンを40pxにすると
+     虎・攻守の字・台詞に被る。横に並べれば中央より低い箱は縦を増やさない。 */
+  .verdict-zones {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    pointer-events: none;
+  }
+  .vz-mid { flex: 1 1 auto; min-width: 0; }
+  .verdict-zones .vz {
+    flex: 0 0 auto; border-radius: 8px; padding: 0 4px;
+    min-height: calc(var(--vz-hit) + 4px);
+    display: flex; align-items: center; flex-wrap: nowrap; gap: var(--vz-gap);
+    overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+  }
+  /* 攻守二箱の幅は、票数の比で配る。以前は両方とも同じ固定幅（半々）だったので、
+     全員が片側に寄った回は、空の箱が半分を占めたまま反対側だけが横スクロールになっていた。
+     二箱の合計 --vz-pair は以前の固定幅×2のまま据え置くので、余りをもらう中央の列（.vz-mid）は動かない。
+     比は判定のたびに --vz-a として器に乗る。clamp の下限・上限で、票ゼロの側にも1枠ぶんは残す。 */
+  .verdict-zones { --vz-pair: calc((var(--vz-hit) * var(--vz-show) + var(--vz-gap) * (var(--vz-show) - 0.5)) * 2); }
+  .verdict-zones .vz-atk { width: var(--vz-a, calc(var(--vz-pair) / 2)); }
+  .verdict-zones .vz-def { width: calc(var(--vz-pair) - var(--vz-a, calc(var(--vz-pair) / 2))); }
+  /* この 745 は**据え置きで確定**（2026-09-01 の裁定）。連続化しない。
+     ＊実測すると 1px で見た目は跳ぶ——745 までは 投票枠2.5・攻の箱 198×150px（3段）・
+       中央の列 447px・二択 bottom=375、746 からは 投票枠5.5・攻の箱 493.5×48px（1段）・
+       中央の列 136px・二択 bottom=347.3。**溢れも送り（スクロール）も両側0で、二択はどちらも視野の内**。
+       跳ぶのは見た目だけで実害が無い。
+     ＊連続化（--vz-pair を幅に連動させる形）は、667x375＝iPhone 8 の横で
+       **中央の列を約200px 削る**設計変更になる。虎と台詞の置き場が半分近くになるので採らない。
+     ＊配牌枠はこの 745 を見ていない（v1434 で実寸に合わせる形へ移した）。ここを動かしても手牌に影響はない。 */
+  @media (max-width: 745px) { :root { --vz-show: var(--vz-show-narrow); } }
+  /* 判定後は箱の中で折り返し、横の送りをやめる（v1431）。
+     v1430 まで、狭い視野では札が箱からはみ出して横に送る形だった（--vz-show の端数で
+     「送れる」と見せる作り）。当たり判定44pxと間隔8pxは動かせないので、
+     568px の視野に8枚を一列で並べることは幾何として不可能——折り返しに変える。
+     ＊実測（写しに probe・5通り×4視野の20回）：切れる通りは v1430 の 4/5 から 0/5 へ。
+       末尾の二択は 568x320・844x390・745x380・1024x600 のどれでも視野の内に残る。
+       箱の高さは一段48pxから、詰まった箱だけ98〜150pxへ伸びる。
+     ＊**667x375 は v1431 では測っていなかった**（v1432 で測った）。そこだけ二択が
+       bottom=396.3 > 375 と 21.3px はみ出していた——幅844px未満なので余白削り（1221〜1229行）が
+       効かず、高さ350px以上なので当時の安全網（349px以下）にも入らない帯だったため。
+       v1432 で安全網の帯を 380px まで広げて塞いだ（1177行）。同視野の実測は bottom=375.0（溢れなし）。
+     ＊下の @media (min-width:844px) の一組は、これに加えて幅を等分にし直す規則。
+       あちらは幅の配り方も変えるので、この行とは役目が違う。 */
+  body.judged .verdict-zones .vz { flex-wrap: wrap; overflow: visible; }
+  .verdict-zones .vz-atk { justify-content: flex-start; }
+  .verdict-zones .vz-def { justify-content: flex-end; }
+  /* 外箱が当たり判定（44px）、中身が見た目（40px）。
+     箱の外へ疑似要素で広げる手は使えない——欄が overflow:auto で送れる作りのため、
+     はみ出した判定ごと切り取られてしまう。箱そのものを44pxにするのが確実。 */
+  .verdict-zones .vz-chip { width: var(--vz-hit); height: var(--vz-hit); flex: none; padding: 0;
+    background: none; border: none;
+    display: inline-flex; align-items: center; justify-content: center; }
+  .verdict-zones .vz-ic { width: var(--vz-icon); height: var(--vz-icon); border-radius: 8px;
+    background: rgba(0,0,0,0.30); color: #e8e2d0; font-size: 22px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; }
+  /* 投票欄そのものは pointer-events:none で下の牌へタップを素通りさせているので、
+     押させたいアイコンにだけ当たり判定を戻す。アイコンは20px角と小さいため、
+     見た目は変えずに ::after で判定だけ外へ5px広げる（.tile.pick::before と同じ流儀）。 */
+  .verdict-zones .vz-chip { pointer-events: auto; cursor: pointer; position: relative; z-index: 6; }
+  .verdict-zones .vz-chip:active { transform: translateY(1px); }
+  /* いま喋っている話者だけ点灯。人柄チップの選択中と同じ白（金枠は使わない）。 */
+  .verdict-zones .vz-chip.on .vz-ic { background: rgba(243,236,224,0.92); border-color: transparent;
+    box-shadow: 0 0 0 1px rgba(243,236,224,0.92); }
+  /* 場面の助言（v1482・y1114-2200）を出す審判の顔だけ、金の縁で光らせる。見た目の箱（.vz-ic）にだけ足し、当たり判定（44px）は触らない。
+     ＊いま喋っている話者の白い点灯（.on）とは別の合図なので、両方が重なっても読める。 */
+  .verdict-zones .vz-chip.scene .vz-ic { box-shadow: 0 0 0 2px #e6c36a, 0 0 9px 2px rgba(230,195,106,0.75); }
+  /* 顔は丸く縁取る。overflow:hidden は付けない（object-fit:contain で収まるため要らない）。 */
+  .verdict-zones .vz-face { border-radius: 50%;
+    border: 1px solid rgba(138,127,92,0.6); background: rgba(0,0,0,0.35); }
+  /* 現場猫と兎だけは四角い枠（2026-09-14・現場猫の角-1／兎の角-1）。
+     角を丸めるのをやめるだけで、枠の大きさ（見た目40px・当たり判定44px）は触らない。
+     ＊絵は等比のまま。現場猫 CAT_TILE_GENBA は 480x480 で 40px へちょうど 1/12、
+       兎 USAGI_IMG は 178x400 で同じ比のまま縮む。下の .vz-face img が持つ
+       image-rendering:pixelated が効くので、角を落としてもにじまない。
+     ＊object-fit:none（字義どおりの等倍）は採らない——40pxの枠に中央の40x40画素だけが
+       出て、猫も兎も顔が写らなくなる。
+     ＊人柄の釦の列（.eye-btn）と見立て行の頭（.say-icon）は別の指定なので、今のまま。 */
+  .verdict-zones .vz-chip[data-who="cat"] .vz-face,
+  .verdict-zones .vz-chip[data-who="usagi"] .vz-face { border-radius: 0; }
+  /* 台詞行：行頭に話者の箱を置き、本文はその後ろ。箱の寸法は絵文字でも画像でも同じ。
+     ⚠などの記号は本文の側に置く（行頭は話者の印だけが座る）。 */
+  .tone-angle, .cat-switch-note, .edamame-note, .shinshi-note {
+    display: flex; align-items: center; justify-content: center; gap: 6px; }
+  /* 現場猫の行頭は、投票欄と同じく猫牌の絵を img で箱に収める（.say-icon img が効く）。
+     背景で切り出す形はやめた——下の .say-icon が background 一括指定で寸法と位置を
+     初期値へ戻すため、24pxの枠に原寸の左上隅（空白）だけが出ていた。 */
+  .say-icon { flex: none; width: var(--say-icon); height: var(--say-icon); border-radius: 5px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.30); border: 1px solid rgba(138,127,92,0.6);
+    font-size: calc(var(--say-icon) * 0.62); line-height: 1; }
+  .say-icon img { width: 100%; height: 100%; object-fit: contain; display: block; image-rendering: pixelated; }
+  .say-text { min-width: 0; }
+  /* 獣（虎・羊・鼠ほか）は【4】で押せるようにする。見た目を小さくしても的は44pxを保つ。
+     箱を44pxにすると中央ブロックが縦に太ってカードが画面から溢れるので、
+     的だけを疑似要素で外へ広げる（この位置は overflow の箱に入っていないので切られない）。 */
+  /* 投票欄の器は pointer-events:none なので、獣にも判定を戻さないと指で押せない
+     （コードから click() は通るが、実機では反応しない）。 */
+  .verdict-mascot { position: relative; cursor: pointer; pointer-events: auto; }
+  .verdict-mascot:active { transform: translateY(1px); }
+  .verdict-mascot::after { content: ""; position: absolute; left: 50%; top: 50%;
+    width: var(--vz-hit); height: var(--vz-hit); transform: translate(-50%, -50%); }
+  /* 全身が入るように収める（切り抜かない） */
+  .verdict-zones .vz-face img { width: 100%; height: 100%; object-fit: contain; display: block;
+    image-rendering: pixelated; }
+  .verdict-zones .vz-atk { border: 1px solid rgba(255,123,98,0.75); background: rgba(255,123,98,0.10); }
+  .verdict-zones .vz-def { border: 1px solid rgba(120,170,220,0.75); background: rgba(120,170,220,0.10); }
+  /* ずんだもん＝待ちがかぶっている牌／お嬢様＝盾のうち切る予定に入っている牌 */
+  body.tone-blunt .judged-hand .tile.dup-mark,
+  body.tone-lady .judged-hand .tile.safe-mark,
+  body.tone-strategist .judged-hand .tile.naki-mark,
+  body.tone-french .judged-hand .tile.float-mark,
+  body.tone-ichihime .judged-hand .tile.edge-mark,
+  body.tone-sensei .judged-hand .tile.head-mark {
+    box-shadow: 0 0 0 2px var(--gold), inset 0 1px 1.5px rgba(255,255,255,0.6), 0 2px 0 #c2b496;
+  }
+  /* 掛け持ちを点検する執事を選んでいるときだけ、二役以上を兼ねる牌を金枠で囲う */
+  body.tone-butler .judged-hand .tile.multi-mark {
+    box-shadow: 0 0 0 2px var(--gold), inset 0 1px 1.5px rgba(255,255,255,0.6), 0 2px 0 #c2b496;
+  }
+  /* スイッチ三者は人柄の担当ではないので金枠を使わない。見張り台の答え合わせと
+     同じ色・同じ光らせ方（outline＋ぼかし）で出す。outline は場所を取らないので、
+     当たり判定も欄の高さも動かない。 */
+  body.tool-cat .judged-hand .tile.cat-mark {
+    outline: 2px solid rgba(120,170,220,0.9); box-shadow: 0 0 9px rgba(120,170,220,0.5);
+  }
+  body.tool-eda .judged-hand .tile.eda-mark {
+    outline: 2px solid var(--jade); box-shadow: 0 0 9px rgba(58,157,120,0.55);
+  }
+  /* 切り候補（切り候補-1）。人柄の金枠とは別物なので、道具側と同じ outline ＋ ぼかしで、
+     色は琥珀（#e0b25a）。人柄や道具の切り替えに関わらず、判定のあいだ出しっぱなし。 */
+  /* 四つの目の釦（選択釦-1）。外箱＝当たり判定44px、中身＝四角の絵（作法10の入れ子）。
+     四つとも同じ大きさ・同じ形。人柄チップとは別物なので data-tone を持たない。 */
+  /* 2026-09-14・人柄の釦の縮め-1。四つの釦を、下の方言の釦と同じ箱にする。
+     ＊これまで 44x44・余白0・枠なしだったため、flex の列が背の高い方へ引き伸ばし、
+       同じ列の人柄の釦まで 38x44 になっていた（方言は 38x24）。縮めるのはこの一つでよい。
+     ＊字の大きさ・上下左右の余白・角の丸み・枠線の太さは .tone-btn / .dialect-btn と同じ値。
+       判定画面での縮み（10px・3px 8px・11px）は下の body.judged の一行に相乗りする。
+     ＊中の絵は方言の字の高さに合わせる（判定画面の 10px の行が 14px）。
+     ＊選ばれている時は、方言と同じ**付き方**——背景を塗って枠を消す。色は人柄と同じ白のまま
+       （2026-09-14 の裁定。三つの列を色で見分けられるようにするため、金には寄せない）。
+     ＊当たり判定は枠のまま。高さ 24px で作法10 の44pxを割るが、同じ列の人柄の釦も
+       下の方言の釦も既に 24px で割っており、この列だけが44pxを保っていた（裁定済み）。 */
+  .eye-btn { font-family: inherit; font-size: 12px; padding: 5px 12px;
+    border-radius: 14px; border: 1px solid rgba(243,236,224,0.25);
+    background: rgba(243,236,224,0.06); color: rgba(243,236,224,0.7);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex: none; transition: all 0.12s ease; }
+  .eye-btn .eye-ic { width: 17px; height: 17px; display: inline-flex; align-items: center;
+    justify-content: center; border-radius: 3px; overflow: hidden; border: 0;
+    background: transparent; }
+  .eye-btn .eye-ic .say-icon { width: 100%; height: 100%; border-radius: 0; border: 0;
+    background: transparent; }
+  .eye-btn.active { background: rgba(243,236,224,0.92); border-color: transparent; }
+  .eye-btn:active { transform: translateY(1px); }
+  /* 枠 698（棚62）：判定場面の配牌の上の切り順。牌の外の上に置き、牌の絵を隠さない。色は下の judged-note に揃える */
+  .judged-hand .tile.cut-second::before, .judged-hand .tile.cut-third::before { position: absolute; left: 0; right: 0; top: -19px; text-align: center;
+    font-size: 14px; line-height: 1; font-weight: 700; color: #c9b98a; pointer-events: none; }
+  .judged-hand .tile.cut-second::before { content: "2"; }
+  .judged-hand .tile.cut-third::before { content: "3"; }
+  .judged-hand .tile.cut-first::before { content: "1"; position: absolute; left: 0; right: 0; top: -19px; text-align: center;
+    font-size: 14px; line-height: 1; font-weight: 700; color: #c9b98a; pointer-events: none; }
+  body.tool-usagi .judged-hand .tile.cut-mark {
+    outline: 2px solid #e0b25a;
+    outline-offset: 1px;
+    box-shadow: 0 0 6px rgba(224,178,90,0.55);
+  }
+  body.tool-ai .judged-hand .tile.om-mark {
+    outline: 2px solid #c0392b; box-shadow: 0 0 9px rgba(192,57,43,0.55);
+  }
+  .md-dora-chip { display:inline-flex; vertical-align:-2px; margin:0 1px; }
+  .md-dora-chip > * { display:inline-flex; align-items:center; justify-content:center;
+    width:14px !important; height:19px !important; min-width:14px !important;
+    font-size:10px !important; padding:0 !important; line-height:1 !important;
+    background:#f3ece0 !important; border:1px solid rgba(60,50,35,0.35) !important;
+    border-radius:3px !important; box-shadow:0 1px 0 rgba(0,0,0,0.25) !important; }
+  /* 明るい面に薄い字だと消えるので、手牌と同じ濃さを指定する */
+  .md-dora-chip > * { color: var(--ink) !important; }
+  .md-dora-chip .man { color: #1a1a1a !important; }
+  .md-dora-chip .honor[data-code="F"] { color:#1f7a3d !important; }
+  .md-dora-chip .honor[data-code="C"] { color: var(--vermilion) !important; }
+  .md-dora-chip .honor[data-code="P"] { color: transparent !important; }
+  .md-dora-chip .suf { font-size:6px !important; margin:0 0 0 1px !important; color: var(--vermilion) !important; }
+  .md-dora-chip svg { width:82% !important; height:76% !important; }
+  .dora-readout { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dora-readout .dr-tile {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 24px; height: 32px; padding: 0 5px;
+    background: linear-gradient(180deg, var(--bone) 0%, #e7ddca 100%);
+    border: 1px solid var(--bone-edge); border-radius: 5px;
+    color: var(--ink); font-family: var(--serif); font-weight: 700; font-size: 15px;
+    box-shadow: 0 2px 0 #b3a589;
+  }
+  .dora-readout .dr-tile.pin   { color:#1f5fa8; }
+  .dora-readout .dr-tile.sou   { color:#1f7a3d; }
+  .dora-readout .dr-tile.honor { color: var(--ink); }
+  .dora-readout .dr-tile .suf  { font-size: 9px; margin-left: 1px; align-self: flex-end; margin-bottom: 4px; }
+  .dora-readout .dr-arrow { color: var(--gold); font-weight: 700; }
+  .dora-readout .dr-count { color: var(--gold); font-weight: 700; font-size: 13px; }
+  .dora-readout .dr-hint  { color: rgba(243,236,224,0.55); font-size: 12.5px; }
+  .dora-readout .dr-clear {
+    margin-left: 2px; font-size: 11px; padding: 3px 10px; border-radius: 14px;
+    border: 1px solid rgba(243,236,224,0.3); background: transparent;
+    color: rgba(243,236,224,0.75); cursor: pointer; font-family: inherit;
+  }
+
+  /* ドラ表示牌を押す場面（v1472）：牌の箱は44px以上（外箱＝当たり判定・中身＝牌の絵。作法10） */
+  .ss-dp-row { display: flex; gap: 8px; justify-content: center; }
+  .ss-dp-btn { width: 46px; height: 46px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .ss-dp-btn .dora-face { pointer-events: none; }
+  .ss-dp-btn:active .dora-face { transform: translateY(1px); }
+
+  /* ---- inline picker (手牌のすぐ下に置く統合盤面) ---- */
+  .picker-inline {
+    margin-top: 14px; padding: 14px; border-radius: 11px;
+    background: rgba(0,0,0,0.16);
+    border: 1px solid rgba(243,236,224,0.1);
+  }
+  .picker-head {
+    font-size: 12.5px; color: var(--gold); font-weight: 700;
+    margin-top: 12px; letter-spacing: 0.04em;
+  }
+
+  /* ---- dora ---- */
+  .chip {
+    font-size: 12px; padding: 5px 12px; border-radius: 20px;
+    border: 1px solid rgba(243,236,224,0.28); background: transparent;
+    color: var(--bone); cursor: pointer; font-family: inherit;
+    transition: all 0.12s ease;
+  }
+  .chip.on { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 700; }
+
+
+  .quick-input {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
+  }
+  .qi-label {
+    display:block; font-size: 12.5px; color: var(--gold); font-weight:700;
+    margin-bottom: 8px;
+  }
+  .qi-row { display: flex; gap: 7px; }
+  .qi-field {
+    flex: 1; min-width: 0; padding: 11px 12px; border-radius: 9px;
+    border: 1px solid rgba(243,236,224,0.28); background: rgba(0,0,0,0.22);
+    color: var(--bone); font-family: inherit; font-size: 17px;
+    letter-spacing: 0.06em; outline: none;
+  }
+  .qi-field::placeholder { color: rgba(243,236,224,0.38); letter-spacing: 0; font-size: 14px; }
+  .qi-field:focus { border-color: var(--gold); }
+  .qi-btn {
+    flex: 0 0 auto; width: 44px; border-radius: 9px;
+    background: rgba(0,0,0,0.25); color: rgba(243,236,224,0.72);
+    font-family: inherit; font-weight: 700; font-size: 17px; cursor: pointer;
+    border: 1px solid rgba(243,236,224,0.22);
+  }
+  .qi-btn:active { background: rgba(0,0,0,0.4); transform: translateY(1px); }
+  .qi-status {
+    margin-top: 9px; font-size: 13px; min-height: 19px; line-height: 1.5;
+    color: rgba(243,236,224,0.5); transition: color 0.15s ease;
+  }
+  .qi-status.ok   { color: var(--jade); font-weight: 700; }
+  .qi-status.warn { color: var(--gold); }
+  .qi-status.err  { color: #e98a7c; }
+  .qi-hint { margin-top: 9px; font-size: 11px; color: rgba(243,236,224,0.5); line-height:1.6; }
+  .qi-hint b { color: var(--gold); font-weight: 700; }
+
+  /* ---- buttons ---- */
+  .actions { display: flex; gap: 10px; margin-bottom: 22px; }
+  /* 枠 655：盤面の下の空きの「声：ON／OFF」「マスコット」。箱は44px（作法10）・間は8px */
+  .gate-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gate-btn { min-height: 44px; min-width: 44px; }
+  .gate-msg { max-width: 340px; font-size: 11px; line-height: 1.5; color: #e8c87a; margin-top: 4px; }
+  .btn {
+    flex: 1; padding: 14px; border-radius: 11px; border: none;
+    font-family: var(--serif); font-weight: 700; font-size: 15px;
+    letter-spacing: 0.08em; cursor: pointer; transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+  .btn-go {
+    background: linear-gradient(180deg, var(--vermilion), var(--vermilion-d));
+    color: var(--bone); box-shadow: 0 4px 0 #7a2218, 0 6px 14px rgba(0,0,0,0.3);
+  }
+  .btn-go:active { transform: translateY(3px); box-shadow: 0 1px 0 #7a2218; }
+  .btn-go:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: 0 4px 0 #7a2218; }
+  .btn-clear {
+    flex: 0 0 auto; padding-left: 16px; padding-right: 16px;
+    background: rgba(0,0,0,0.2); color: rgba(243,236,224,0.8);
+    border: 1px solid var(--line);
+  }
+  /* 中三・両隣のまとめ入力トグル。押すと金色に灯る。中三=押した牌を中心に前後＋自身の3枚。両隣=前後の2枚。どちらも解除まで持続。 */
+  .btn-group {
+    flex: 0 0 auto; padding-left: 13px; padding-right: 13px;
+    background: rgba(200,164,92,0.10); color: var(--gold);
+    border: 1px dashed var(--gold);
+  }
+  .btn-group.armed {
+    background: var(--gold); color: #1a1410;
+    border-style: solid; box-shadow: 0 0 12px rgba(200,164,92,0.6);
+  }
+
+  /* ---- verdict ---- */
+  /* 判定の演出。カードの上に敷くだけの層で、指も通さないし場所も取らない。
+     カードの中身（攻守ゾーン・見立て行・金枠）には一切触れない。 */
+  .verdict { display: none; position: relative; }
+  .cardshow { position: absolute; inset: 0; z-index: 6; pointer-events: none;
+    overflow: hidden; border-radius: inherit; }
+  .cardshow .cs-kishi, .cardshow .cs-bird { position: absolute; will-change: transform; }
+  .cardshow .cs-kishi img { display: block; width: 100%; height: 100%; }
+  .cardshow .cs-bird svg { display: block; width: 100%; height: 100%; }
+  .verdict.show { display: block; animation: rise 0.4s cubic-bezier(.2,.7,.3,1); }
+  /* 多牌の警告は牌に被せない。タップを裏の牌へ素通りさせ、細い一行で示す */
+  .verdict.pass { pointer-events: none; }
+  .verdict-mini {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 12px;
+    background: rgba(31,92,71,0.92); border: 1px solid rgba(58,157,120,0.55);
+  }
+  .verdict-mini .m { font-size: 22px; line-height: 1; }
+  .verdict-mini .t { font-size: 13px; letter-spacing: 0.08em; color: rgba(243,236,224,0.92); }
+  /* 判定の瞬間に結果カードが下から上へ動いて「画面がずれる」ように見えるのを防ぐ。
+     上下移動(translateY)をやめ、フェードイン(opacityのみ)にする。柔らかさは残し、位置は動かさない。 */
+  @keyframes rise { from { opacity:0; } to { opacity:1; } }
+  /* 16号室：左の暗がりから刃が水平に飛来し、中央で止まる（ミシシッピー原典の投げナイフ） */
+  @keyframes knifeFly {
+    0%   { left:-24%; opacity:0; }
+    10%  { opacity:1; }
+    100% { left:78%; opacity:1; }
+  }
+  /* 探偵画面の絵の枠は flex:1 の「余り」なので、下の操作面（台詞・コマンド・扉・難易度）が
+     場面ごとに伸び縮みすると、絵の大きさまで一緒に変わってしまう。操作面を高さの決まった器に
+     入れて外形を固定し、絵は頁が変わっても一定にする。器に収まらない端末では器の中だけが縦に送られる。
+     96px は台詞が上限(4.4em=52.8px)まで伸びた部屋の場面（52.8＋コマンド41＝93.8）、
+     128px は扉が二段に折り返す狭い画面の廊下（25.8＋扉98＝123.8）に合わせた値。 */
+  #advDeck { flex: none; height: 96px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-width: 760px) { #advDeck { height: 128px; } }
+
+  .verdict-card {
+    border-radius: 16px; padding: 26px 22px; text-align: center;
+    border: 1px solid; position: relative; overflow: hidden;
+  }
+  /* 判定後、カード右上に小さな猫牌。押すと猫牌の説明がカード内に開く */
+  .cat-help-btn {
+    position: absolute; top: 8px; right: 10px; z-index: 5;
+    width: 26px; height: 26px; border-radius: 6px;
+    border: 1px solid var(--bone-edge);
+    background: linear-gradient(180deg,#fdf9f1,#e7ddc8);
+    font-size: 15px; line-height: 1; padding: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  }
+  .cat-help-pop {
+    position: absolute; top: 10px; left: 8px; right: 44px; z-index: 4;
+    background: #16352a; border: 1px solid var(--gold);
+    border-radius: 8px; padding: 6px 10px;
+    color: var(--bone); font-size: 10.5px; line-height: 1.45;
+    text-align: left; box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    display: none;
+  }
+  .cat-help-pop.show { display: block; }
+  .cat-help-pop b { color: var(--gold); }
+  .engine-help-overlay {
+    display: none; position: fixed; inset: 0; z-index: 300;
+    background: rgba(6,20,15,0.92);
+    -webkit-overflow-scrolling: touch;
+  }
+  .engine-help-overlay.show { display: block; }
+  .engine-help-sheet {
+    position: absolute; inset: 0; overflow-y: auto;
+    box-sizing: border-box;
+    color: var(--bone); font-size: 12px; line-height: 1.6; text-align: left;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  }
+  .engine-help-sheet b { color: var(--gold); }
+  .engine-help-head {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap;   /* 溢れた分は次の段へ落とす。端のボタンが画面外に押し出される事故の根治 */
+    background: #16352a; border-bottom: 1px solid var(--gold);
+    padding: 10px 14px;
+    color: var(--gold); font-weight: bold; font-size: 13px;
+  }
+  .engine-help-body { padding: 12px 16px 30px; }
+  .engine-help-close {
+    flex: none;
+    border: 1px solid var(--gold); border-radius: 8px;
+    background: rgba(212,175,55,0.12); color: var(--gold);
+    font-size: 13px; padding: 6px 12px; cursor: pointer;
+  }
+  /* ---- ミニゲーム「一索の鳥」の見た目 ---- */
+  .tori-overlay { display: none; position: fixed; inset: 0; z-index: 100002; background: #0d1b16;
+    overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none;
+    /* 長押しで iOS が出す吹き出し（コピー・調べる）を止める。押しっぱなしで走らせるため。 */
+    -webkit-touch-callout: none; }
+  .tori-overlay.show { display: block; }
+  .tori-bird { position: absolute; will-change: transform; pointer-events: none; }
+  /* 床の影。楕円ひとつだけ。画像は持たない。剣士より下に敷く。 */
+  /* 撒いた星と、連続切りの金の粒。どちらも既にある飛ぶ星の絵を使い回す（画像は増やさない）。 */
+  .tori-star, .tori-spark { position: absolute; display: none; pointer-events: none; }
+  .tori-shadow { position: absolute; display: none; pointer-events: none;
+    border-radius: 50%; background: rgba(0,0,0,.38); filter: blur(2px); }
+  /* 枝豆の鞭。当たり判定は持たない（鳥は上を通り抜ける）。点で描かれた絵なので拡大は補間しない。 */
+  .tori-eda { position: absolute; display: none; pointer-events: none; image-rendering: pixelated; }
+  .tori-bird svg { display: block; width: 100%; height: 100%; }
+  /* HUD は札（.tori-panel、z:4）より上に置く。下にすると全面の札に覆われて、✕ に指が届かない。
+     箱そのものは pointer-events:none なので、✕ 以外は下へ透ける。 */
+  .tori-hud { position: absolute; top: 6px; left: 10px; right: 10px; z-index: 5;
+    display: flex; align-items: center; gap: 12px; pointer-events: none;
+    color: var(--bone); font-size: 13px; letter-spacing: .06em; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  /* 残り時間は桁が入れ替わっても幅が動かないよう、等幅の数字で出す。
+     字の大きさは HUD のまま（高さを増やさない）。 */
+  .tori-hud #toriTime { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; letter-spacing: .08em; }
+  .tori-hud .tori-close { margin-left: auto; pointer-events: auto; }
+  /* ライフの粒。飛ぶ星の絵を縮めて三つ並べる（新しい絵は持たない）。
+     失ったぶんは消さずに暗く残す——残り数と上限が同時に読める。 */
+  .tori-life { display: inline-flex; align-items: center; gap: 4px; }
+  .tori-life img { width: 12px; height: 12px; display: block; image-rendering: pixelated; }
+  .tori-life img.off { filter: brightness(0.35) saturate(0.4); }
+  /* 収まるときは中央、溢れたら上端から流れる（safe center）。
+     素の center だけだと、中身が箱より高いときに上下へ均等にはみ出し、上端が読めなくなる。 */
+  .tori-panel { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; justify-content: safe center;
+    overflow-y: auto; gap: 14px; background: rgba(6,16,12,.86);
+    color: var(--bone); text-align: center; padding: 16px; }
+  .tori-panel h2 { font-family: var(--serif); font-size: 20px; letter-spacing: .12em; margin: 0; color: var(--gold); }
+  .tori-panel .tori-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  /* 結果画面のクリアタイムと自己ベスト。難易度ごとに別々に残る一行。 */
+  .tori-panel .tori-best { font-size: 12px; letter-spacing: .04em; color: #c9bf9a; }
+  .tori-btn { padding: 10px 16px; border-radius: 8px; border: 1px solid #8a7f5c;
+    background: #2c3644; color: #e8e2d0; font-family: inherit; font-size: 14px; cursor: pointer; }
+  .tori-btn:active { transform: translateY(1px); }
+  /* 勝敗の絵。切り取らない——札の残り高さいっぱいまで縮めて、絵の全体を入れる。
+     object-fit:contain なので比は崩れず、はみ出したぶんが切られることもない。
+     絵の上に文字やボタンは重ねない（吹き出しが絵の中にあるため）。 */
+  .tori-art { flex: 1 1 auto; min-height: 0; min-width: 0; max-width: 100%;
+    object-fit: contain; object-position: center; border-radius: 10px; }
+
+  /* ⚓ 船長の見張り台：船長猫牌から開く攻守クイズ */
+  .watch-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100001;   /* ADV土台(99999)より上。下に潜って見えない事故の根治 */
+    background: #0a1712;   /* 完全不透明。下の判定カードが透ける文字重なりを根絶 */
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  }
+  .watch-overlay.show { display: flex; flex-direction: column; }
+  .watch-hand {
+    display: flex; gap: 3px; justify-content: center; align-items: center;
+    padding: 10px 8px 4px; flex-wrap: wrap;
+  }
+  .watch-hand .tile { width: 46px; height: 60px; flex: none; cursor: default; }
+  /* 面子候補・有効牌は枠にしない（13枚のうち大半が囲まれ、区別として働かないため）。
+     数は文中の「面子候補N・有効牌N・浮き牌N」で示す。浮き牌だけ薄く沈める */
+  .watch-hand .tile.wt-float { opacity: 0.42; }
+  .watch-msg {
+    flex: 1; min-height: 0; overflow-y: auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    /* 送れる箱でも、素の center だと溢れた上端は送っても届かない。safe center で上端から流す。 */
+    justify-content: safe center;
+    color: var(--bone); font-size: 13px; line-height: 1.6; text-align: center;
+    padding: 6px 16px; white-space: pre-line;
+  }
+  .watch-msg b { color: var(--gold); }
+  .watch-guide-btn {
+    flex: none; border: 1px solid var(--gold); border-radius: 8px;
+    background: rgba(212,175,55,0.12); color: var(--gold);
+    font-size: 12px; padding: 6px 12px; cursor: pointer; margin-right: 8px;
+  }
+  .watch-guide-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100002;
+    background: #0a1712; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  }
+  .watch-guide-overlay.show { display: block; }
+  .watch-guide-sheet {
+    position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box;
+    color: var(--bone); font-size: 13px; line-height: 1.7; text-align: left;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  }
+  .watch-guide-sheet b { color: var(--gold); }
+  .watch-guide-body { padding: 12px 16px 30px; }
+  /* 回答ボタンは縦並びの最後。flex:none で最後まで縮ませず、画面外へ押し出されるのを防ぐ */
+  .watch-btns { display: flex; gap: 16px; justify-content: center; padding: 6px 10px 14px; flex: none; }
+  #watchCatDial { display: none; position: absolute; right: 24px; bottom: 14px;
+    flex-direction: column; align-items: flex-end; gap: 3px; }
+  .watch-cat-disp { min-width: 104px; height: 18px; line-height: 18px; text-align: center; color: #fdf9f1;
+    font-size: 14px; letter-spacing: 0.10em; border-bottom: 1px solid var(--line); }
+  .watch-cat-body { display: flex; align-items: center; justify-content: flex-end; }
+  .watch-cat-pad { display: flex; flex-direction: column; gap: 2px; }
+  .watch-cat-row { display: flex; gap: 2px; justify-content: center; }
+  .watch-cat-key { width: 34px; height: 22px; border-radius: 5px; border: 1px solid var(--bone-edge);
+    background: linear-gradient(180deg,#fdf9f1,#e7ddc8); font-size: 13px; line-height: 1; cursor: pointer; }
+  #watchCatOk, #watchCatClr { font-size: 18px; padding: 8px 30px; }
+  #watchCatDial { gap: 4px; }
+  #watchCatDial .watch-btn { font-size: 15px; padding: 5px 10px; border-radius: 7px; }
+  #watchCatDial .watch-btn.atk { padding: 5px 12px; }
+  .watch-btn {
+    border-radius: 10px; font-size: 24px; font-weight: bold;
+    padding: 8px 42px; cursor: pointer; color: #fdf9f1;
+  }
+  .watch-btn.atk { border: 1px solid rgba(192,57,43,0.8); background: linear-gradient(165deg, rgba(192,57,43,0.55), rgba(150,43,32,0.35)); }
+  .watch-btn.def { border: 1px solid rgba(58,157,120,0.8); background: linear-gradient(165deg, rgba(58,157,120,0.5), rgba(31,92,71,0.3)); }
+  .watch-btn.next { border: 1px solid var(--gold); background: rgba(212,175,55,0.12); color: var(--gold); font-size: 16px; padding: 10px 30px; }
+  /* 国士の見立て（枠 百十八）の三択。v1517（枠 百三十七）：釦の字を「流せない（8種以下）」「流す（9種）」「国士を狙う（10種以上）」にしたので、三つを等分（flex:1 1 0）・字は小さく・折り返し可（高さは44px以上） */
+  .watch-btn.yao { flex: 1 1 0; min-width: 0; font-size: 12px; line-height: 1.3; padding: 8px 4px; min-height: 44px; }
+  .watch-tones { display: flex; flex-direction: column; gap: 4px; padding: 0 10px 2px; }
+  .watch-tone-row { display: flex; gap: 5px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .watch-tones .tone-btn, .watch-tones .dialect-btn { font-size: 10px; padding: 3px 9px; border-radius: 11px; }
+  .verdict-card.attack {
+    background: linear-gradient(165deg, rgba(192,57,43,0.22), rgba(150,43,32,0.12));
+    border-color: rgba(192,57,43,0.5);
+  }
+  .verdict-card.defend {
+    background: linear-gradient(165deg, rgba(58,157,120,0.2), rgba(31,92,71,0.1));
+    border-color: rgba(58,157,120,0.5);
+  }
+  .verdict-mascot {
+    font-size: clamp(56px, 18vw, 92px); line-height: 1; margin-bottom: 4px;
+  }
+  .jw610-pts { position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 1; font-size: 8px; line-height: 8px; color: rgba(243,236,224,0.6); pointer-events: none; white-space: nowrap; }
+  @keyframes pop {
+    0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+    60% { transform: scale(1.15) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .verdict-kanji {
+    font-family: var(--serif); font-weight: 800;
+    font-size: clamp(54px, 16vw, 84px); line-height: 1; letter-spacing: 0.1em;
+  }
+  .attack .verdict-kanji { color: #ff7b62; text-shadow: 0 0 30px rgba(192,57,43,0.5); }
+  .defend .verdict-kanji { color: #5fd3a6; text-shadow: 0 0 30px rgba(58,157,120,0.45); }
+  .verdict-word { font-size: 13px; letter-spacing: 0.04em; text-indent: 0; margin-top: 10px; color: rgba(243,236,224,0.85); }
+  .verdict-word.long { letter-spacing: 0.04em; text-indent: 0; margin-left: auto; margin-right: auto; }
+  /* iOSの文字自動拡大を全体で止める。これが効いていないと、小さく指定した行だけが
+     端末側で勝手に大きくされ、判定の一言より添えものが大きく見える。
+     値は none ではなく 100%。none は自動拡大だけでなく、利用者が端末側で選んだ文字の
+     大きさまで殺してしまう。100% なら「勝手に膨らませない」は保ったまま、その設定は生きる。 */
+  html, body, .verdict-card, .verdict-word,
+  .retreat-line, .cat-switch-note, .edamame-note, .shinshi-note {
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  }
+  /* 判定カードの添えもの（撤退予約線・三つのスイッチ）は、判定の一言より一回り小さく。
+     画面の幅・向き・判定の前後で大きさを変えない。指定はこの一組だけ。 */
+  .retreat-line, .cat-switch-note, .edamame-note, .shinshi-note { font-size: 10px; }
+  .tone-row { display: flex; gap: 6px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+  .tone-btn {
+    font-family: inherit; font-size: 12px; padding: 5px 12px;
+    border-radius: 14px; border: 1px solid rgba(243,236,224,0.25);
+    background: rgba(243,236,224,0.06); color: rgba(243,236,224,0.7);
+    cursor: pointer; transition: all 0.12s ease;
+  }
+  .tone-btn.active { background: rgba(243,236,224,0.92); color: #1f3a2e; border-color: transparent; font-weight: 700; }
+  /* 見張り台の上段だけ、指で押せる高さに広げる（文字寸法・色・角丸は据え置き） */
+  #watchModeRow .tone-btn { padding: 9px 9px; }
+  /* いま選んでいる練習（攻守・猫牌・枝豆・AI）を点灯させる */
+  #watchModeRow .tone-btn.on {
+    background: rgba(243,236,224,0.92); color: #1f3a2e;
+    border-color: transparent; font-weight: 700;
+  }
+  /* 横向きで一段に収めるため、横方向だけ詰める。見張り台のヘッダーに限定 */
+  .watch-overlay .engine-help-head { padding: 10px 10px; gap: 8px; }
+  .tone-btn:active { transform: translateY(1px); }
+  .dialect-row { display: flex; gap: 6px; justify-content: center; align-items: center; margin-top: 7px; flex-wrap: wrap; }
+  .dialect-btn {
+    font-family: inherit; font-size: 12px; padding: 5px 12px;
+    border-radius: 14px; border: 1px solid rgba(232,192,96,0.3);
+    background: rgba(232,192,96,0.06); color: rgba(232,192,96,0.78);
+    cursor: pointer; transition: all 0.12s ease;
+  }
+  .dialect-btn.active { background: rgba(232,192,96,0.85); color: #1f3a2e; border-color: transparent; font-weight: 700; }
+  .dialect-btn:active { transform: translateY(1px); }
+
+  .reasons {
+    margin-top: 20px; text-align: left;
+    background: rgba(0,0,0,0.18); border-radius: 12px; padding: 16px 16px 6px;
+  }
+  .reason {
+    display: flex; align-items: flex-start; gap: 11px;
+    padding: 9px 0 13px; border-bottom: 1px solid var(--line);
+  }
+  .reason:last-child { border-bottom: none; }
+  .r-mark {
+    flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; margin-top: 1px;
+  }
+  .r-mark.yes { background: rgba(58,157,120,0.25); color: #5fd3a6; }
+  .r-mark.no  { background: rgba(192,57,43,0.22); color: #ff8b74; }
+  .r-body { flex: 1; }
+  .r-title { font-size: 13.5px; font-weight: 700; color: var(--bone); }
+  .r-detail { font-size: 12px; color: rgba(243,236,224,0.62); margin-top: 3px; line-height: 1.6; }
+
+  .verdict-foot {
+    margin-top: 16px; font-size: 11.5px; line-height: 1.7;
+    color: rgba(243,236,224,0.5); font-family: var(--serif);
+  }
+
+  .next-hand-row { display: none; }   /* 次局の二択も横持ち専用。縦持ち・PCでは盤面が見えているので不要。 */
+
+  /* 横向き専用ツール：縦にしたら本体を隠し、横向きを促す案内だけ出す */
+  .rotate-hint { display: none; }
+  @media (orientation: portrait) {
+    .wrap { display: none !important; }
+    .voice-credit { display: none !important; }
+    #advRoot { display: none !important; }   /* 探偵画面も縦では畳み、催促案内に委ねる */
+    .watch-overlay { display: none !important; }   /* 見張り台も同じ流儀。横に戻せば開いたまま復帰 */
+    .watch-guide-overlay { display: none !important; }
+    #titleScreen { display: none !important; }   /* タイトル画面も縦では畳み、催促案内に委ねる */
+    #catRoomOverlay { display: none !important; }   /* 設定画面も同じ流儀。横に戻せば開いたまま復帰 */
+    /* 一索の鳥も畳む。新しい覆いは作らず、下の .rotate-hint にそのまま委ねる。
+       勝敗の絵が出ている間（.tori-result）だけは畳まない——催促を重ねず、絵を優先する。 */
+    .tori-overlay:not(.tori-result) { display: none !important; }
+    .rotate-hint {
+      display: flex; flex-direction: column; gap: 14px;
+      position: fixed; inset: 0; z-index: 9999;
+      align-items: center; justify-content: center; justify-content: safe center;
+      overflow-y: auto; text-align: center; padding: 40px;
+      background: #14241c; color: rgba(243,236,224,0.9);
+      font-family: var(--serif); font-size: 20px; line-height: 1.7; letter-spacing: 0.08em;
+    }
+    .rotate-hint .rh-sub { font-size: 14px; opacity: 0.6; letter-spacing: 0.12em; }
+  }
+
+  /* =================================================================
+     横向き（landscape）専用レイアウト ── iPhoneを横にした全画面で使う
+     方針：縦のことは考えず、横一枚に全要素をスクロールなしで収める。
+     ・左右二段組はやめ、「上＝盤面・下＝操作」の横割りにする。
+     ・盤面は横幅をフルに使い、各スートを横一列(10列)に畳む。
+       tile-row を display:contents で透過させ、牌を直接10列グリッドへ。
+       並びは 1 2 3 4 5 赤5 6 7 8 9。字牌は7枚で左から。横幅フルなので牌が大きい。
+     ・下段は grid-template-areas で 配牌枠・枚数・ドラ・判定・入力 を横に並べる。
+     ・題名と盤面見出しは横では省き、高さを稼ぐ。
+     高さの低い横向きだけに効かせ、縦やPC/iPadには影響しない。
+     ================================================================= */
+  @media (orientation: landscape) {
+    /* 上下スライドを設計で断つ：画面の高さに固定し、はみ出す中身は切る。
+       スクロールの逃げ道そのものを塞ぐので、見積もりが多少ずれても画面外へ流れない。 */
+    html { height: 100%; }
+    html, body { height: 100%; overflow: hidden; }   /* 盤面は一画面に収まる。固定して上下スライドの逃げ道を塞ぐ。 */
+    body {
+      min-height: 0;
+      padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+      align-items: stretch;
+    }
+    .wrap { max-width: 100%; height: 100%; }
+
+    /* パネルを画面の高さに固定。各行は中身なりの高さを取り、上から順に積む。
+       盤面に勘の固定上限を引くと中身と合わず字牌段があふれて配牌枠と重なるため、autoで中身なりにする。
+       overflow:hidden で万一の溢れも切り、上下スクロールを原理的に断つ。 */
+    .panel {
+      display: grid;
+      /* 左列に最低幅を与え、右列は縮める余地のある minmax にする。
+         右列が auto のままだと必要幅を譲らず、狭い端末で左列が52pxまで潰されて
+         場のボタンが右列へはみ出す（「南場」が「トップ」に重なる事故）。
+         左列を100px確保すると、右列はそのぶん狭まり .actions が次の段へ折り返す。 */
+      grid-template-columns: minmax(100px,1fr) minmax(0,max-content);
+      grid-template-rows: 1fr auto auto;
+      grid-template-areas:
+        "picker picker"
+        "hand   hand"
+        "dora   act";
+      column-gap: 12px;
+      row-gap: 4px;
+      align-items: stretch;
+      align-content: stretch;
+      height: 100%;
+      padding: 4px 12px 6px;
+      margin-bottom: 0;
+      border-radius: 0; border: none;
+    }
+
+    /* 盤面：割り当てられた行の高さを4つのスート行で等分。牌は画面でなく親に従って収まる。 */
+    .picker-inline {
+      grid-area: picker;
+      margin-top: 0;
+      padding: 4px 12px;
+      display: flex; flex-direction: column;
+      min-height: 0; height: 100%;
+    }
+    #pickerBody { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+    .suit-row { display: grid; grid-template-columns: auto 1fr; margin-bottom: 2px; flex: 1 1 0; min-height: 0; }
+    .suit-row:last-child { margin-bottom: 0; }
+    .suit-tiles.two-row {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 5px;
+      justify-items: center;
+      flex: 1 1 0; min-height: 0;
+      grid-auto-rows: 1fr; align-items: stretch;
+    }
+    .suit-tiles.two-row .tile-row { display: contents; }
+    .suit-name { writing-mode: horizontal-tb; font-size: 10px; line-height: 1.25; letter-spacing: 0; margin: 0 5px 0 1px; color: rgba(243,236,224,0.85); align-self: center; white-space: nowrap; }
+    /* 牌は実寸を保つ。潰すと読めず押せないので、四段＋下段が一画面に収まる読める下限へ。 */
+    .pick {
+      height: 90%; width: auto; min-height: 0;
+      aspect-ratio: 36 / 32;
+      max-height: 54px; max-width: min(61px, 100%);
+      justify-self: center; align-self: center;
+      font-size: clamp(15px, 5.4vh, 24px);
+      box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.6), 0 3px 0 #c2b496, 0 4px 1px #a89a7d, 0 6px 9px rgba(0,0,0,0.30);
+    }
+    .pick .suf { font-size: 0.5em; margin-bottom: 0.28em; }
+    /* 字牌段も上三段と同一寸法に揃える。 */
+    .suit-row:last-child .pick { height: 90%; width: auto; min-height: 0; aspect-ratio: 36 / 32; max-height: 54px; max-width: min(61px, 100%); align-self: center; font-size: clamp(15px, 5.4vh, 24px); }
+    /* ドラ指定ボタンは白發中の右(4列目)に置き、字牌欄の中央へ。牌枠はその右5列目。 */
+    /* ドラ指定ボタンは4列目の升目に置き、サイズは盤面の牌(.pick)と同じに揃える。
+       牌と同じ aspect-ratio・max寸法・height にして、上の牌・横の字牌と大きさを合わせる。 */
+    .dora-toggle {
+      grid-column: 8 / span 1;
+      height: 90%; width: auto; min-height: 0;
+      aspect-ratio: 36 / 32; max-height: 54px; max-width: min(61px, 100%);
+      justify-self: center; align-self: center;
+      margin-top: 4px;
+      box-sizing: border-box; font-size: 11px; line-height: 1.1; padding: 2px 4px;
+    }
+    .picker-head { display: none; }   /* 盤面の説明文は横では省略 */
+
+    /* 下段：左から 配牌枠＋枚数 / ドラ / 入力 / 判定ボタン */
+    /* 牌と隙間は、幅の固定値ではなく**枠の実寸**に合わせて詰める（v1434・案A）。
+       ＊枠の幅は「視野の幅 − 26px」、中身の幅はそこから左右の余白 49+23px を引いた
+         `100vw - 98px`。`%` は使わない——`%` は使う場所ごとに基準が変わり（高さなら
+         親の高さ、字なら親の字の大きさ）、同じ式が縦や字で別の値に解けてしまう。
+       ＊まず隙間が 12→3px へ詰まり、それでも足りなければ牌が 36→30px へ縮む。
+         上限・下限は v1433 までの二段（36px/12px と 30px/3px）と同じ値で、
+         「牌を縮めるより先に隙間を削る」という元の作りをそのまま連続にしたもの。
+       ＊137 = 余白98 ＋ 隙間の下限 3px×13 ／ 602 = 余白98 ＋ 牌の上限 36px×14。
+       ＊v1433 まではこれを「幅745px以下だけ小型化」で切っていたため、
+         **746〜757px の12px幅の帯で 14枚が枠を最大12px はみ出していた**
+         （収まるのに要る中身は 732px＝余白72＋牌504＋隙間156、視野に直すと 758px。
+         実測：746=12px・750=8px・754=4px・757=1px はみ出し。⑦は4pxまで見逃すので
+         754〜757 は落ちずに切れていた）。実寸に合わせれば、幅がいくつでも枠に収まる。 */
+    .hand {
+      grid-area: hand; margin: 0;
+      height: 52px; min-height: 52px; max-height: 52px; padding: 4px 23px 4px 49px;
+      flex-wrap: nowrap;                       /* 折り返さず一列に */
+      --tile-w: clamp(30px, calc((100vw - 137px) / 14), 36px);
+      gap: clamp(3px, calc((100vw - 602px) / 13), 12px);
+      overflow: hidden; justify-content: space-between; align-items: center;
+      box-sizing: border-box;
+    }
+    /* 配牌枠の高さは 32px に固定。空でも牌が入っても枠の高さが変わらないので、
+       牌を出し入れしても上の盤面が上下に動かない。牌はこの高さに収まる寸法にする。
+       ＊縦と字の大きさは牌の幅に連れる（36px のとき 42px・16px・9px で v1433 までと同じ。
+         30px のとき 35px・13.3px・7.5px で、旧・小型化の 36×36px・13px・8px とほぼ同じ）。 */
+    .hand .tile { width: var(--tile-w); height: calc(var(--tile-w) * 7 / 6);
+      font-size: calc(var(--tile-w) * 0.444); flex: 0 0 auto; flex-direction: column; }
+    .hand .tile .suf { font-size: calc(var(--tile-w) * 0.25); margin-bottom: 1px; }
+    .counter {
+      grid-area: hand;            /* 配牌枠の左の余白帯（最初の牌より左）に縦二段で置く。牌に被らない。 */
+      align-self: center; justify-self: start;
+      font-size: 10px;
+      margin: 0 0 0 4px; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center;
+      line-height: 1.05; text-align: center;
+    }
+    .counter b { font-size: 13px; }
+    .counter .cap { font-size: 9px; white-space: nowrap; }
+    .cat-btn {
+      grid-column: 10 / span 1;
+      height: 90%; width: auto; min-height: 0;
+      aspect-ratio: 36 / 32; max-height: 54px; max-width: min(61px, 100%);
+      justify-self: center; align-self: center;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 5px; border: 1px solid var(--bone-edge);
+      background: linear-gradient(180deg, #fdf9f1 0%, #f4ecdc 60%, #e7ddc8 100%);
+      box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.6), 0 3px 0 #c2b496, 0 4px 1px #a89a7d, 0 6px 9px rgba(0,0,0,0.30);
+      font-size: 26px; line-height: 1; padding: 0; cursor: pointer; box-sizing: border-box;
+      position: relative;   /* 探偵猫imgの絶対配置の土台 */
+    }
+    .cat-btn:active { transform: translateY(1px); }
+    .value-col {
+      grid-area: dora; margin: 0;
+      display: flex; flex-direction: column; gap: 6px;
+      align-items: center; justify-content: center; min-width: 0;
+      overflow: hidden;   /* 列が細ったとき、中身を隣の列へはみ出させない歯止め */
+    }
+    /* 横ではドラの読み取りを字牌右のボタンへ集約。下段の長い読み取り行は畳んで、判定ボタンを一画面に収める。
+       refreshDora がインラインで display を書くため !important で上書きする。 */
+    .value-col .dora-readout { display: none !important; }
+    /* 牌枠はボタンの右、9〜10列に。字牌段に収まるよう牌を小ぶりに。 */
+    /* ドラ表示牌の入れ物を、選択完了ボタン(8列目)と同じ作りにする：
+       9列目の升目1つ、justify-self:center で中央配置。
+       中の「ドラ×0」文字は position:absolute で牌の流れから外すので、
+       牌だけが升目の中央＝上の九萬・九筒・九索の真下に来る。
+       文字は牌の右へ絶対配置で添える（位置の微調整は次段階）。 */
+    .dora-face-slot { grid-column: 9 / span 1; justify-self: center; align-self: center; flex-direction: column; align-items: center; justify-content: center; padding: 0; gap: 0; height: 100%; overflow: visible; position: relative; transform: translateY(5px); }
+    .dora-face-lab { display: inline; font-size: 10px; color: var(--gold); font-weight: 700; margin-right: 3px; }
+    /* ドラ表示牌は小ぶりの固定寸法のまま。サイズは上の牌より小さく保ち、
+       位置(列・高さ)だけ揃える。牌種によらず同寸法で図柄は枠内中央に収める。 */
+    .dora-face {
+      flex: 0 0 auto; width: 21px; height: 26px; padding: 0;
+      font-size: 13px; box-shadow: 0 1px 0 #b3a589; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center;
+      align-self: center;
+    }
+    .dora-face .suf { font-size: 8px; margin-bottom: 2px; }
+    /* 萬子は数字と「萬」を縦に積む二段組（盤面の .tile.man と同じ作り）。 */
+    .dora-face.man { flex-direction: column; line-height: 1.05; font-size: 12px; }
+    .dora-face.man .suf { color: var(--vermilion); font-size: 0.85em; margin: 0; margin-bottom: 0; align-self: center; }
+    /* 図柄(SVG)は高さ基準で置き縦横比を保つ（歪ませない）。横は枠内で中央、
+       はみ出る左右は overflow:hidden で切る。これで牌種によらず同寸・図柄は歪まない。 */
+    .dora-face .sou-svg, .dora-face .pin-svg { width: auto; height: 100%; flex: 0 0 auto; }
+    /* 枚数の文字は表示牌の真下に小さく添える。右へずらすと東南西北の牌と重なるため下方向へ。 */
+    .dora-face-tail { margin-top: 1px; display: inline-flex; align-items: center; white-space: nowrap; }
+    /* 横持ちのみ：右端に手牌枚数を金色で添え、何枚かを一目で示す。 */
+    .dora-face-cnt { display: inline; font-size: 11px; color: var(--gold); font-weight: 700; white-space: nowrap; }
+    /* 下段のドラ読み取り欄の牌は、横では一段小さく詰める。
+       上のパレットの牌とは連動させず独立指定（後で上の牌だけ大きくしても、ここは影響を受けない）。 */
+    .value-col .dora-readout .dr-tile { min-width: 16px !important; height: 20px !important; font-size: 11px !important; padding: 0 3px !important; }
+    .value-col .dora-readout .dr-tile .suf { font-size: 7px !important; margin-bottom: 2px !important; }
+    .quick-input {
+      display: none;   /* 横持ちは盤面タップで牌を並べるのでキーボード入力欄は省く。空いた幅は配牌表示枠へ回す */
+    }
+    /* 幅が足りないときは操作ボタンを次の段へ落とす。折り返さないと act 列が幅を取り切り、
+       左の dora 列が0幅まで潰されて中身が右へはみ出す（「南場」が「トップ」に重なる事故）。 */
+    .actions { grid-area: act; margin: 0; flex-direction: row; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    /* 枠 684：盤面の下の左の三つ（声・マスコット・数の声）は v1469 の東場・南場（.w2-r）と同じ小ささ・高さで横一列。大きい釦のまま折り返すと下の段が二段になり、盤が押し縮められる */
+    /* 段の高さは v1469 の .wind-2step と同じ 42px を先に取る（右の トップ〜配牌 もこの高さに伸び、盤は v1469 と同じ大きさになる）。
+       釦は後の横向きの .btn（14px・4px 16px）に負けないよう .gate-row を付けて強める */
+    .gate-row { flex-wrap: nowrap; gap: 8px; align-items: center; min-height: 42px; }
+    .gate-row .gate-btn { font-size: 13px; padding: 8px 6px; border-radius: 8px; line-height: 1.2; min-height: 0; flex: 0 0 auto; }
+
+    /* 操作群のパーツを横向き用に詰める */
+    .btn { padding: 4px 16px; font-size: 14px; white-space: nowrap; }
+    .btn-go { flex: none; }
+    .btn-clear { flex: none; }
+    .qi-label { font-size: 9px; margin-bottom: 2px; line-height: 1.2; }
+    .qi-field { padding: 7px 10px; font-size: 15px; }
+    .qi-btn { width: 38px; font-size: 15px; }
+    .qi-status { display: none; }     /* 横では状態テキストも省き、下段を薄く保つ */
+    .qi-hint { display: none; }       /* 長い注記は横では省略 */
+    .panel-foot { display: none; }    /* 題名は横では省略 */
+
+    /* 結果カードはパネルの下にコンパクトに。理由を横三列で低く収める */
+    .verdict-card { padding: 12px 14px; }
+    .verdict-mascot { font-size: 38px; margin-bottom: 0; }
+    .verdict-kanji { font-size: 36px; }
+    .verdict-word,
+    .retreat-line, .cat-switch-note, .edamame-note, .shinshi-note { margin-top: 4px; }
+    .reasons {
+      margin-top: 8px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 14px;
+      padding: 10px 12px 2px;
+    }
+    .reason { border-bottom: none; padding: 4px 0 7px; }
+    .verdict-foot { margin-top: 8px; font-size: 10px; }
+
+    /* 多牌の警告（pass）は牌が下半分にあるので画面上端中央へ浮かせる。
+       z-indexで牌より前に出して文字を読ませ、pass(pointer-events:none)で
+       タップは裏の牌へ通す。これで「読める」と「牌を消せる」を両立する。 */
+    .verdict.pass {
+      position: fixed; top: 6px; left: 50%; transform: translateX(-50%);
+      z-index: 50; text-align: center; width: auto;
+      animation: none;   /* riseの終端transformが中央寄せを打ち消すのを防ぐ */
+    }
+
+    /* 判定後のみ：結果カードを画面高に収め、末尾のボタンまで1画面に入れる。
+       判定前の盤面には効かせない（body.judged 限定）。スクロールは出さず overflow:hidden で抑える。 */
+    /* 判定後：伸縮計算を全廃し、中身を上から積むだけにする。
+       伸びる要素が無ければ余白は原理的に出ない。横長端末なので末尾ボタンも自然に画面内。 */
+    body.judged {
+      align-items: center;
+      height: 100%; min-height: 0; overflow-y: auto;
+    }
+    body.judged .wrap {
+      display: block !important; height: auto !important;
+    }
+    body.judged .verdict, body.judged .verdict.show {
+      display: block !important; height: auto !important; min-height: 0 !important;
+    }
+    /* 結果カード：中身ぶんの高さに固定。外枠が画面下まで伸びるのを断つ。 */
+    body.judged .verdict-card {
+      padding: 8px 14px 10px;
+      display: block !important; height: auto !important; max-height: none !important;
+    }
+    /* 理由欄を唯一の伸縮スクロール域にする。あふれたらここだけ縦に送る。
+       内側の上下padは薄くし、横四列の各項目が見切れず読める高さを保つ。 */
+    body.judged .reasons {
+      grid-template-columns: repeat(4, 1fr); gap: 0 10px;
+      height: auto; align-content: start; padding: 6px 12px;
+    }
+    body.judged .reason { padding: 2px 0; }
+    /* 横持ち判定後は理由の見出しを一回り小さく・行間を締める。
+       「良形Nブロック（…）／弱い塔子M」のように二行に折れても背が暴れず、
+       隣の項目と高さの差が小さくなり、ボタンへの食い込みを防ぐ。
+       情報は一つも削らず、字を詰めて収める。 */
+    body.judged .r-title { font-size: 10.5px; line-height: 1.3; }
+    body.judged .r-mark { width: 16px; height: 16px; font-size: 10px; }
+    body.judged .reason { gap: 6px; }
+    /* 末尾の二択ボタンは縮ませない＝常に画面内へ残す。 */
+    body.judged .next-hand-row { flex: 0 0 auto; }
+    /* 上段（マスコット・攻守の字・一言・ボタン群・席文言）は実寸を保たせる。
+       伸縮の主役は理由欄だけにし、上段が潰れて不格好になるのを防ぐ。 */
+    body.judged .verdict-mascot,
+    body.judged .verdict-kanji,
+    body.judged .verdict-word,
+    body.judged .tone-row,
+    body.judged .dialect-row { flex: 0 0 auto; }
+    /* 判定後は上段をさらに切り詰め、理由欄に高さを回す。
+       方言ボタンの段が増えたぶん上段が重くなり、理由欄が見切れるのを防ぐ。
+       マスコットと字を一回り小さく、各段の余白を最小限にする。 */
+    /* 判定後は絵だけ一回り小さくして縦を稼ぐ。的（44px）は .verdict-mascot の箱で保つので縮まない。 */
+    body.judged .verdict-mascot { font-size: 22px; margin-bottom: 0; line-height: 1; }
+    body.judged .verdict-kanji { font-size: 26px; line-height: 1; }
+    body.judged .verdict-word,
+    body.judged .retreat-line, body.judged .cat-switch-note,
+    body.judged .edamame-note, body.judged .shinshi-note { margin-top: 0; line-height: 1.25; }
+    /* 四行そろって出ても上が切れないよう、行の縦の占有を詰める */
+    body.judged .retreat-line, body.judged .cat-switch-note,
+    body.judged .edamame-note, body.judged .shinshi-note { flex: 0 0 auto; }
+    body.judged .tone-row { margin-top: 5px; gap: 4px; }
+    body.judged .dialect-row { margin-top: 3px; gap: 4px; }
+    body.judged .tone-btn, body.judged .dialect-btn,
+    body.judged .eye-btn { font-size: 10px; padding: 3px 8px; border-radius: 11px; }
+    body.judged .eye-btn .eye-ic { width: 14px; height: 14px; }   /* 方言の10pxの行の高さに合わせる */
+    body.judged .r-detail { display: block; font-size: 9px; line-height: 1.4; margin-top: 1px; color: rgba(243,236,224,0.58); }
+    body.judged .verdict-foot { display: none; }
+
+    /* 判定後（body.judged）は盤面パネルを畳み、結果カードを最前面へ繰り上げる。
+       配牌は並べ終わっているので、上半分を占める牌の盤面は役目を終えている。
+       「次の配牌へ」ボタンで judged を外せば盤面が戻る。横持ちだけの挙動。 */
+    body.judged .panel { display: none; }
+    /* ボタンは結果カードの末尾にすなおに置く。固定で宙に浮かせると他要素を覆い位置も狂うため。
+       結果カードを画面高に収めることで、末尾のボタンも自然に画面内へ入る。 */
+    /* 次局の二択：横持ちで判定後、配牌攻守判定・読取（v1471 までは連チャン・親流れ）を横並び半々に置く。 */
+    body.judged .next-hand-row { display: flex; gap: 8px; margin-top: 6px; }
+    body.judged .next-hand-row .nh-btn {
+      flex: 1; padding: 10px 14px; border: none; border-radius: 12px;
+      background: rgba(243,236,224,0.16); color: rgba(243,236,224,0.95);
+      font-family: var(--serif); font-size: 13px; letter-spacing: 0.12em;
+      cursor: pointer;
+    }
+    body.judged .next-hand-row .nh-btn:active { background: rgba(243,236,224,0.26); }
+  }
+  /* 横持ちのうち幅の狭い端末（iPhone SE の横=568px など）。
+     配牌枠は14枚、見張り台は13枚を、それぞれ折り返さず一列に収める。
+     牌を縮めるより先に隙間と余白を削り、足りないぶんだけ牌を詰める。
+     見張り台は牌が二段に折れると回答ボタンが画面外へ落ちるので、一段に収めることが肝。 */
+  @media (orientation: landscape) and (max-width: 745px) {
+    /* ＊配牌枠（.hand）の小型化は v1434 で丸ごと外した。牌・隙間・右余白のどれも
+       幅で切る必要がなくなったため（牌と隙間は 903行あたりの clamp が実寸に合わせて詰める。
+       右余白は 23px のままで、いちばん狭い 568px でも収まることを実測した）。
+       ここに残るのは見張り台まわりだけ。 */
+    .watch-hand { padding: 4px 6px 2px; gap: 2px; }
+    .watch-hand .tile { width: 32px; height: 42px; }
+    .watch-tones { gap: 2px; padding: 0 6px 2px; }
+    .watch-msg { padding: 2px 12px; }
+    /* 枠 684：狭い横画面（745px 以下）では左の列に三つが一列に入らないので折り返す（568px で「トップ」に重なり ⑦ で配信が止まった）。844px 級は一列のまま */
+    .gate-row { flex-wrap: wrap; }
+  }
+  /* 小さい横画面では、判定後の根拠は見出しと○×だけに畳む。解説まで出すと縦が足りず、
+     末尾の二択（配牌攻守判定／読取）が画面外へ落ちる。どの項目が○でどれが×かは残るので骨格は読める。
+     背の低さ（320px級）だけでなく幅の狭さ（667px級）でも折り返しが増えて縦が伸びるため、
+     「背が低い または 幅が狭い」の二条件で畳む。844x390・932x430 では解説まで出す。 */
+  @media (orientation: landscape) and (max-height: 380px),
+         (orientation: landscape) and (max-width: 745px) {
+    body.judged .r-detail { display: none; }
+    /* 解説を畳んでも、守りの手のように見出しが二行に折れる回は数px足りない。
+       根拠欄の余白と見出しの行間も詰めて、末尾の二択が画面内に残る余地を作る。 */
+    body.judged .reasons { margin-top: 2px; padding: 0 12px; }
+    body.judged .reason { padding: 1px 0; }
+    /* 見出しは一行に切り詰める。二行に折れると項目ごとに背が変わり、いちばん高い列に引きずられて
+       末尾の二択が画面外へ出る。溢れた分は「…」で示す（○×と項目の頭は必ず読める）。 */
+    body.judged .r-title { line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* 見出しを列の幅で止めるには、包んでいる側が縮める形でなければならない。
+       flex の既定（min-width:auto）のままだと縮まず、隣の列へ字がはみ出す。 */
+    body.judged .r-body { min-width: 0; }
+    /* 列そのものも縮める形にする。根拠欄は四列のグリッドだが、格子の項目は既定（min-width:auto）だと
+       中身の min-content まで列が広がる。見出しは上で nowrap にしてあるので min-content が見出し全長になり、
+       四列ぶんが器を超えて、はみ出した四列目がカードの overflow:hidden で「…」も付かずに切り落とされていた。 */
+    body.judged .reason { min-width: 0; }
+    /* 助言欄も一行に切り詰める。狭い画面では、これが無いと末尾の二択が画面外へ出る。
+       広い画面（844x390 など）では全文のまま出す。 */
+    body.judged .say-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* 縦を9px詰めて、末尾の二択（配牌攻守判定／読取）を画面の中に残す。
+       カードは縦中央寄せなので、中身を9px削ると下端は半分の4.5px上がる。568x320 では
+       二択が2.3px下へ出ており、同時に投票欄の上端が4.3px切れていた。両方これで収まる。
+       削るのは余白だけ。字の大きさも、当たり判定44pxも、間隔8pxも、根拠欄も減らさない。
+       手牌と註の余白は要素側に直接書いてあるので、!important でないと上書きできない。 */
+    body.judged .judged-hand { margin-top: 4px !important; }
+    body.judged .judged-note { margin-top: 3px !important; }
+    body.judged .next-hand-row { margin-top: 4px; }
+  }
+  /* 381〜383px の3px帯（v1427）。上の切り詰めと**同じ中身**を、この帯にも掛ける。
+     ＊上の切り詰めは max-height:380px で切れる。381px で外れた瞬間にカード高が
+       370.6→406（+35.4px）へ跳ね、視野は 1px しか増えないので二択が押し出されていた。
+       v1416〜v1426 は折り返しの条件そのものでこの帯を避けていたが、条件が読めなくなるので、
+       段差の側を消す形へ改めた。
+     ＊**min-width:844px を必ず付ける。** これが無いと、折り返しが効かない狭い幅の
+       381〜383px でも一段表示の見た目が変わる。付ければ一段のときは今と一切変わらない。
+     ＊中身は上の塊と一字一句そろえてある。片方を直したら、必ずもう片方も直すこと。 */
+  /* 安全網（v1427／v1432 で帯を 349px から 380px へ広げた）。二択が視野の下へはみ出す高さでは、
+     二択を画面の下へ貼り付けて**常に押せる**状態を保つ。掛けるのは 380px 以下の横向き。
+     ＊v1431 で判定後の折り返し（274行）を幅の条件なしで入れたため、投票欄が一段（44+8px）増える。
+       伸びを余白から返す規則（1221〜1229行）は幅844px以上、この安全網は高さ349px以下にしかなく、
+       **幅746〜843px × 高さ350〜380px の帯**がどちらの網からも漏れていた。667x375（実測 bottom=396.3 > 375）が
+       そこに当たる。帯を 380px まで広げて塞ぐ（v1432・実測は下の一覧）。
+     ＊380px は上の切り詰め（max-height:380px）と同じ境目。作法16 の三つ巴（切り詰め380／
+       折り返し350／381〜383の一組）に、この安全網の 380 も並ぶ。どれかを変えるときは四つとも見ること。
+     ＊送れる形（カードの中をスクロール）ではなく貼り付けを採った。目的は「押せること」で、
+       送れるようにしても二択が見えている保証にはならないため（作法16 の合格条件も
+       「二択の bottom が視野の高さ以内」）。
+     ＊貼り付けを効かせるには、包んでいるカードの overflow:hidden を解く必要がある。
+       hidden はそれ自体が送り枠になり、貼り付けの相手が画面ではなくカードになってしまう。
+     ＊地の色を敷く。敷かないと、下を通る中身が字に重なって読めない。 */
+  @media (orientation: landscape) and (max-height: 380px) {
+    body.judged .verdict-card { overflow: visible; }
+    body.judged .next-hand-row {
+      position: sticky; bottom: 0; z-index: 4;
+      background: linear-gradient(to bottom, rgba(13,27,22,0) 0, rgba(13,27,22,0.92) 6px);
+      padding-bottom: 4px;
+    }
+  }
+  @media (orientation: landscape) and (min-width: 844px) and (min-height: 381px) and (max-height: 383px) {
+    body.judged .r-detail { display: none; }
+    body.judged .reasons { margin-top: 2px; padding: 0 12px; }
+    body.judged .reason { padding: 1px 0; }
+    body.judged .r-title { line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    body.judged .r-body { min-width: 0; }
+    body.judged .reason { min-width: 0; }
+    body.judged .say-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    body.judged .judged-hand { margin-top: 4px !important; }
+    body.judged .judged-note { margin-top: 3px !important; }
+    body.judged .next-hand-row { margin-top: 4px; }
+  }
+  /* 投票欄が十一人になったので、広い視野では二段に折り返す。
+     252px の固定枠（--vz-pair）をやめ、攻め箱・守り箱とも中身に応じて伸ばす。
+     守り箱の flex-end（末尾から詰める向き）と、並び順は変えない。
+     844px 未満で折り返さないのは、二段ぶんの縦（568x320 で +22.8px）が余白から
+     捻出できないため。実測では狭い視野の余白から取れるのは合計 +9.5px しかなく、
+     折り返した時点で末尾の二択が画面外へ出る（check.js ⑦ の合格条件を割る）。
+     高さの条件は 350px の一本（v1427）。349px 以下は素直に縦が足りないので折り返さない。
+     ＊v1416〜v1426 は 381〜383px を**外した二本立て**だった。max-height:380px の切り詰め
+       （解説行を畳む・根拠欄の余白・助言欄を「…」で切る）が 381px で外れ、カード高が
+       370.6→406（+35.4px）へ跳ねて二択が押し出されるためで、条件そのもので穴を避けていた。
+       v1427 で、その 3px 帯にも切り詰めが掛かる規則を足した（下の 381〜383 の一組）ので、
+       穴を条件で避ける必要が無くなった。読みやすい一本へ戻す。 */
+  /* ＊この 350 と、下の 381〜383 の一組、そして上の切り詰め
+       @media (orientation: landscape) and (max-height: 380px) は三つで連動している。
+       どれか一つを変えるときは、必ず三つとも見ること。 */
+  @media (orientation: landscape) and (min-width: 844px) and (min-height: 350px) {
+    body.judged .verdict-zones .vz { flex-wrap: wrap; overflow: visible; }
+    body.judged .verdict-zones .vz-atk,
+    body.judged .verdict-zones .vz-def { width: auto; flex: 1 1 0; min-width: 0; }
+    body.judged .verdict-zones .vz-mid { flex: 0 0 auto; }
+    /* 二段になったぶんの縦（844x390 で +20.5px 要る）を余白から出す。実測 +23.0px。
+       削るのは余白だけ——字の大きさも、当たり判定44pxも、間隔8pxも、
+       見立て行と根拠欄の中身も減らさない。
+       手牌・註・見立て行の余白は要素側に直接書いてあるので !important が要る。 */
+    body.judged .verdict-card { padding-top: 4px; }
+    body.judged .tone-angle { margin-top: 2px !important; }
+    body.judged .tone-row { margin-top: 3px; }
+    body.judged .dialect-row { margin-top: 2px; }
+    body.judged .reasons { margin-top: 1px; padding-top: 0; padding-bottom: 0; }
+    body.judged .reason { padding-top: 0; padding-bottom: 0; }
+    body.judged .judged-hand { margin-top: 2px !important; }
+    body.judged .judged-note { margin-top: 2px !important; }
+    body.judged .next-hand-row { margin-top: 2px; }
+  }
+  /* ---- 四枚の札の縮め-1（2026-09-15・v1445）----
+     四枚の札（打点・埋まり・伸びしろ・見える手／守る弾）は、題と数字の一行だけを横に並べる。
+     本文は出さず、**題を押した時だけ**上の見立て行へそのまま出す（文は縮めない）。
+     ＊上の三つの帯（L1159 は出す・L1198 と L1256 は消す）より後ろに置いて、どの視野でも消えるようにする。
+       @media は特定度を上げないので、後ろに書いたこの一行が勝つ。
+     ＊出るのは一度に一つ。仕掛けは四つの釦と同じ toolMark 一本に乗せてある（rN の鍵）。 */
+  body.judged .r-detail { display: none; }
+  body.judged .r-title { cursor: pointer; }
+  body.judged .r-title.on { color: var(--gold); }
+  /* 丙（2026-09-15 の裁定）… 題が点いている間だけ、四枚の帯そのものを畳む。
+     ＊見立て行が二行になると +16px（24px→40px）増える。800x381（内寸776x289）では
+       末尾の二択の bottom が 285px・視野 289px で余りが 4.0px しかなく、そのままだと 12px はみ出す。
+     ＊畳むと .reasons の 19px が空くので、差し引き −3px。はみ出しは 12px から 0px になり、
+       余りは 4.0px → 7.0px へ増える（844x390 も 7.2px → 10.2px）。 */
+  body.reason-open .reasons { display: none; }
+  /* 見立て行は二行まで伸ばす。人柄と四つの釦の文は今までどおり一行（この帯は rN の時だけ効く）。 */
+  body.reason-open .say-text { white-space: normal; overflow: hidden; text-overflow: clip;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  /* 版番号は常に見えるようにする。z-index 99 のままだと、設定・見張り台・探偵編・ミニゲームの
+     どの覆い（300〜100002）の裏にも隠れて、いま触っている版が画面から分からなかった。
+     画面内エラー窓（100050）だけは上に残す。 */
+  #verTag { position: fixed; top: 2px; left: 5px; font-size: 9px; letter-spacing:0.05em; color: rgba(243,236,224,0.32); z-index: 100040; pointer-events: none; font-family: var(--sans); }
+  /* ミニゲームの間だけ伏せる。HUD が top:6px left:10px で、版番号と重なるため。 */
+  body.playing-tori #verTag { display: none; }
+  /* v1549（枠 三百九十五）・v1550（枠 四百二）：指さし。返事パネルの「指さす」の印が届いた間だけ。幕と帯はその間だけ画面に足す（ふだんは画面に無い）。
+     幕は透明で画面いっぱい（下の部品は押しを受けない）。案内の字は押しを下へ通し、押しを受けるのは「やめる」だけ。どの覆いよりも上。 */
+  #pointVeil { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 100060; background: transparent; box-shadow: inset 0 0 0 3px var(--gold); touch-action: none; cursor: crosshair; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+  #pointBar { position: fixed; right: calc(6px + env(safe-area-inset-right, 0px)); bottom: calc(6px + env(safe-area-inset-bottom, 0px)); z-index: 100061; max-width: calc(100% - 12px); box-sizing: border-box; display: flex; gap: 8px; align-items: center; padding: 4px 4px 4px 10px; border-radius: 10px; background: rgba(0,0,0,0.88); color: #fff; font-size: 13px; font-weight: 700; font-family: var(--sans); pointer-events: none; }
+  #pointBar button { flex: 0 0 auto; min-width: 56px; height: 44px; border: 1px solid var(--gold); border-radius: 8px; background: #14271f; color: var(--bone); font-size: 13px; cursor: pointer; pointer-events: auto; }
+  #pointText { display: block; width: 100%; height: 96px; box-sizing: border-box; font-size: 16px; background: #fff; color: #111; border: 0; border-radius: 8px; padding: 6px; -webkit-user-select: text; user-select: text; }
+  #pointBar.manual { left: 6px; flex-wrap: wrap; justify-content: flex-end; pointer-events: auto; }
+  #pointBar [hidden] { display: none; }
+  .voice-credit { position: fixed; top: 2px; left: 44px; font-size: 9px; letter-spacing: 0.04em; color: rgba(243,236,224,0.40); z-index: 99; pointer-events: none; font-family: var(--sans); display: none; }
+  #tauntBtn{width:88px;box-sizing:border-box;flex:0 0 auto;text-align:center;}
+  @media (orientation: landscape){
+    #tauntBtn,.btn-clear,.btn-shuffle{width:68px;padding-left:6px;padding-right:6px;box-sizing:border-box;flex:0 0 auto;text-align:center;letter-spacing:0;font-size:13px;}
+  }
+  /* タイトル画面：起動時に最初に被さる全画面。選ぶまで裏の画面には触れられない */
+  #titleScreen {
+    position: fixed; inset: 0; z-index: 99999;
+    background: radial-gradient(ellipse at 50% 0%, var(--felt-light) 0%, var(--felt) 42%, var(--felt-dark) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    /* 背の低い横画面では品書きが視野を超える。safe center で上端から流す。 */
+    justify-content: safe center;
+    padding: 2vh 20px; text-align: center; overflow-y: auto;
+  }
+  #titleScreen h1 {
+    font-family: var(--serif); color: var(--gold); font-size: clamp(14px, 4vh, 20px); letter-spacing: 0.06em;
+    margin-bottom: 1.6vh; text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .title-btn {
+    display: block; width: 100%; max-width: 360px; margin-top: 1vh;
+    border: 1px solid var(--gold); border-radius: 8px;
+    background: rgba(212,180,110,0.10); color: var(--bone);
+    font-size: clamp(12px, 3vh, 15px); padding: 1.2vh 14px; cursor: pointer; text-align: left;
+  }
+  .title-btn:active { background: rgba(212,180,110,0.22); }
+  /* 枠 605：本体を読み終わるまで、タイトルの釦は薄く「読み込み中…」（titleGo が覚えて、読み終わったら動かす） */
+  #titleScreen.t-loading .title-btn { opacity: 0.45; }
+  #titleScreen .t-wait { display: none; color: var(--bone); opacity: 0.7; font-size: clamp(12px, 3vh, 15px); margin-bottom: 0.6vh; }
+  #titleScreen.t-loading .t-wait { display: block; }
+  /* 画面内エラー窓。console の見えない実機（iPhone の画面写しだけで回している）で、
+     例外をそのまま写真に写すための赤帯。どの覆いよりも上に出す
+     （最上位はミニゲームの .tori-overlay ＝ 100002）。押すと閉じる。
+     ふだんは display:none で、check.js の ⑦ は見えない要素を数えないので掛からない。
+     ★ここは @media の外に置くこと。中に入れると縦向きのときしか効かない。 */
+  #errBar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 100050;
+    background: rgba(190,40,32,0.96); color: #fff; font-size: 12px; line-height: 1.5;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    font-family: monospace; word-break: break-all; max-height: 40vh; overflow: auto; }
+  #portraitWarn { display: none; }
+  @media (orientation: portrait) {
+    #portraitWarn { display: flex; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(10,14,18,0.96); color: #f3ece0;
+      flex-direction: column; align-items: center; justify-content: center;
+      justify-content: safe center; overflow-y: auto;
+      gap: 14px; text-align: center; font-family: var(--sans);
+      padding: 24px; }
+    #portraitWarn .pw-icon { font-size: 44px; }
+    #portraitWarn .pw-text { font-size: 17px; letter-spacing: 0.06em; line-height: 1.7; }
+  }
+</style>

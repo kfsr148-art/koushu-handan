@@ -48,6 +48,11 @@ process.exit(bad ? 1 : 0);
 '
 status=$?
 
+# 枠 750：役ごとの部品（parts/）を繋いだ物と、公開する一枚（koushu-handan.html・panel.html）が一字も違わないか
+if [ -d parts ] && [ -f tools/split-build.js ]; then
+  node tools/split-build.js check || status=1
+fi
+
 if [ $status -ne 0 ]; then
   echo "" >&2
   echo "pre-push: 構文が壊れているので push を止めた。直してから push すること。" >&2

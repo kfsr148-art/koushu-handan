@@ -370,6 +370,10 @@ jobs:
       #   ＊今までは「.」（リポジトリ全部）を配っていたので、作りかけの声（reports/voice-*-out）や古い声ごと 930MB に膨らみ、
       #     Pages の上限（1GB）に迫った。pack-site.js が、本体と台帳（voice-used.txt）が今使う声と、本体・パネル等の要る物だけを _site/ に組む。
       #   ＊台帳の声が直下に無ければ pack-site.js が落ち、配信は止まる（欠けたまま公開しない）。
+      # 枠 750：役ごとの部品（parts/）を繋いだ物と、公開する一枚が一字も違わないかを見る。違えば配らない（部品だけ直して組み忘れた回を出さない）
+      - name: 部品と一枚が一字も違わないかを見る（tools/split-build.js check）
+        if: steps.guard.outputs.skip != '1' && steps.tip.outputs.stale != '1'
+        run: node tools/split-build.js check
       - name: 公開の荷を組む（pack-site.js）
         if: steps.guard.outputs.skip != '1' && steps.tip.outputs.stale != '1'
         run: node pack-site.js

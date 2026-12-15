@@ -1,0 +1,217 @@
+<script id="khErr">
+/* v269（枠 三百四十八）：拾われなかったエラー（error・unhandledrejection・読み込み失敗）を、センコ用の別の話題へ sendBeacon で送る。見た目と動きは変えない。
+   送るのは 版・画面の名・エラーの文と場所（ファイル名と行）だけ。打った牌・URL の問い・個人の物は送らない。同じエラーは1時間に1通まで。本人の通知の話題は鳴らさない（別の話題）。
+   宛先は公開のページに載る（別の話題で、本人の通知とは無関係。荒らされても読む側が数で見分ける）。 */
+(function(){
+  var T = 'khe-f4d5fa5e415224f075', KIND = 'panel', seen = {}, LS = 'kh_err_sent';
+  function ver(){ try { var e = document.querySelector('[data-ver]'); if(e){ return e.getAttribute('data-ver'); } return document.documentElement.getAttribute('data-ver') || ((document.getElementById('verTag') && /[0-9]+/.exec(document.getElementById('verTag').textContent) || [])[0] || '?'); } catch(x){ return '?'; } }
+  function screenName(){ try { var ids = []; var ch = document.body ? document.body.children : []; for(var i = 0; i < ch.length && ids.length < 2; i++){ var c = ch[i]; if(c.id && c.id !== 'errBar' && c.id !== 'verTag' && c.offsetParent !== null && c.offsetHeight > 40){ ids.push(c.id); } } return ids.join('+') || '-'; } catch(x){ return '-'; } }
+  function clean(s){ return String(s == null ? '' : s).replace(/https?:[^\s)]*/g, '<url>').replace(/[\r\n]+/g, ' ').slice(0, 160); }
+  function base(f){ try { return String(f || '').split('?')[0].split('#')[0].split('/').pop().slice(0, 40); } catch(x){ return ''; } }
+  function send(msg, where, more){
+    if(location.protocol !== 'https:'){ return; }   /* 試しの機械（file:// で開く検査・手元の確かめ）からは送らない。公開のページ（https）の実機だけ */
+    try {
+      var key = clean(msg) + '|' + where, now = Date.now(), last = 0;
+      if(seen[key] && now - seen[key] < 3600000){ return; }
+      try { var m = JSON.parse(localStorage.getItem(LS) || '{}'); last = m[key] || 0; if(last && now - last < 3600000){ seen[key] = last; return; } m[key] = now; var ks = Object.keys(m); if(ks.length > 40){ delete m[ks[0]]; } localStorage.setItem(LS, JSON.stringify(m)); } catch(x){}
+      seen[key] = now;
+      var body = 'ver=' + ver() + ' kind=' + KIND + ' screen=' + screenName() + '\nmsg=' + clean(msg) + '\nat=' + where;
+      var go = function(extra){ try { if(navigator.sendBeacon){ navigator.sendBeacon('https://ntfy.sh/' + T, body + (extra ? '\nwhy=' + extra : '')); } } catch(x){} };
+      if(more){ more(go); } else { go(''); }
+    } catch(x){}
+  }
+  /* v296（枠 523）：絵の読み込み失敗の訳を残す。onerror では訳が取れないので、絞り（同じ文は1時間に1通）を通った時だけ、同じ道を
+     cache:'no-store' で一度だけ取り直し、返った番号（取れなければ net）・取り直しで読めたか・onLine・service worker に握られているか・
+     このページの版と公開の panel-ver.txt の版・loading="lazy" の有無を why= の行に足す。8秒で返らなければ分かった所までで送る。 */
+  function imgWhy(el){
+    return function(go){
+      var o = { http: '?', refetch: 'ng', pub: '?' }, done = false, src = el.src || el.href || '';
+      var fin = function(){ if(done){ return; } done = true;
+        go('http=' + o.http + ' refetch=' + o.refetch + ' online=' + (navigator.onLine ? 1 : 0)
+          + ' sw=' + ((navigator.serviceWorker && navigator.serviceWorker.controller) ? 1 : 0)
+          + ' pagever=' + ver() + ' pubver=' + o.pub + ' lazy=' + ((el.getAttribute && el.getAttribute('loading') === 'lazy') ? 1 : 0)); };
+      setTimeout(fin, 8000);
+      try {
+        var a = fetch(src, { cache: 'no-store' }).then(function(r){ o.http = r.status; o.refetch = r.ok ? 'ok' : 'ng'; }, function(){ o.http = 'net'; });
+        var b = fetch('panel-ver.txt?_chk=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(x){ o.pub = String(x || '').replace(/[^0-9]/g, '') || '?'; }, function(){ o.pub = 'net'; });
+        Promise.all([a, b]).then(fin, fin);
+      } catch(x){ fin(); }
+    };
+  }
+  window.addEventListener('error', function(e){
+    try {
+      if(e && e.target && e.target !== window && (e.target.src || e.target.href)){ var t0 = e.target; send('読み込み失敗：' + (t0.tagName || '') + ' ' + base(t0.src || t0.href), 'resource', (t0.tagName === 'IMG') ? imgWhy(t0) : null); return; }
+      send(e && e.message || 'error', base(e && e.filename) + ':' + (e && e.lineno || 0) + ':' + (e && e.colno || 0));
+    } catch(x){}
+  }, true);
+  window.addEventListener('unhandledrejection', function(e){
+    try { var r = e && e.reason; send('rejection：' + (r && r.message || r || ''), 'promise'); } catch(x){}
+  });
+  /* 指さしの印の道（枠 四百二）：パネルが印を送り、ゲームは起きた時と表に出た時だけ読む。ホーム画面のアプリはほかと置き場を分け合わないので、localStorage では届かない。
+     宛先は上と同じ（公開のページに載る話題で誰でも書ける）。通すのは『point-mark か point-end と、13桁の刻』の形だけ。読んだ側も刻の数字しか使わない。 */
+  window.addEventListener('kh-point-net', function(e){
+    try {
+      var d = e && e.detail;
+      if(!d || location.protocol !== 'https:'){ return; }
+      if(d.read){
+        d.reply = fetch('https://ntfy.sh/' + T + '/json?poll=1&since=6m', { cache: 'no-store' }).then(function(r){ if(!r.ok){ throw new Error('read'); } return r.text(); });
+      } else if(/^point-(mark|end) [0-9]{13}$/.test(d.send || '') && navigator.sendBeacon){
+        navigator.sendBeacon('https://ntfy.sh/' + T, d.send);
+      }
+    } catch(x){}
+  });
+
+})();
+</script>
+</head>
+<body>
+
+<!-- 話題名の設定画面は v17 で撤去した。一覧も状態も版も、話題名を使わずに読む。
+     残しておくと罠になる——起動の判定が話題名の保存を必須にしていたので、
+     新しい端末では設定画面から先へ進めなくなっていた。 -->
+
+<div id="main" class="hide">
+  <header data-pname="見出しの帯">
+    <h1><span id="hTitle"></span><span id="headWait"></span><img id="runcat" src="cat-sleep-w.png" alt="" width="80" height="80"><span class="weekjob" id="weekJob"><b class="wj-est" id="wjEst"></b><span class="wj-now" id="wjNow"></span><span class="wj-cap" id="wjCap"></span><span class="wj-end" id="wjEnd"></span><span class="wj-loop" id="wjLoop"></span></span></h1>
+    <div class="usage-band" id="usageBand" hidden></div>
+    <div class="beat-line" id="beatLine" hidden></div>
+    <button type="button" class="beat-ack" id="beatAck" hidden>試しの知らせが鳴ったら押す</button>
+    <div class="state idle" id="state">
+      <span class="w" id="stWord">…</span>
+      <span class="c">
+        <span class="s" id="stSubj">読み込み中</span>
+        <span class="k hide" id="stMik"></span>
+        <!-- 最後に指示を受けた刻（v79）。作業中のときだけ出し、ほかは行ごと畳む。
+             読む元は state.json の orderAt（inbox-feed.ps1 → last-order.txt が書く）。 -->
+        <span class="k hide" id="stOrder"></span>
+        <!-- 郵便受けの読み残し（v74）。0件のときは行ごと畳む。 -->
+        <span class="mail hide" id="stMail"></span>
+      </span>
+      <!-- ＊右端の「N分前」（.a / #stAgo）は **v73 で消した**。器ごと外している。
+           経過は二段目の「開始HH:MM・終了予定…・経過N分」が持っている。 -->
+    </div>
+    <!-- いまの線（v144・いまの線-1）。いまの窓の remote-control の宛先。押せばその会話が開く。
+         読む元は state.json の rcUrl（inbox-watch.ps1 が sessions/<pid>.json の bridgeSessionId から組む）。
+         取れていなければ行ごと畳む。 -->
+    <!-- ＊「受け取った指示 HH:MM「…」」の一行（v61）は **v70 で画面から消した**。
+         器ごと外している。値を書く側（inbox-feed.ps1 → last-order.txt → state.json）は
+         そのまま動いており、まとめて写しの中には今までどおり入る。
+         ＊「機械が見た様子：…」の一行（v32）も **v70 で消した**。こちらは器も飾りも処理も外した。 -->
+    <!-- ＊版と最終確認の一行（.facts）は **v71 で画面のいちばん下へ移した**（版の字のすぐ上）。
+         中身も並びも変えていない。跡に空きは残していない。 -->
+    <!-- ＊「公開v」の遅れの断り（v35）は **v48 で消した**。行ごと外し、代わりの文言は置かない。
+         事情は変わっていない——読み元は stable の枝で、raw の取り置きが長く、
+         2026-08-26 の実測では押し出しから追いつくまで最大3時間かかる。
+         数字が古く見えても壊れてはいない。断り書きだけを畳んだ。 -->
+    <!-- 送る側の道具（ヨシの釦・入力欄・送る釦・言づて欄）は v11 で撤去した。
+         Claude アプリの Code タブから直に指せるようになったので、パネルから送る必要がない。
+         このパネルは「見る」ためだけの道具になった。 -->
+  </header>
+  <!-- v186（2026-11-20 本人の枠）：「終わる見込み HH:MM（あとN分）」と手順のゲージの二行を一つの箱にまとめ、見出しのすぐ下に置く。作業も待ちも無い時は箱ごと出さない（hide）。赤い未記入・過ぎた表示もこの箱の中。 -->
+  <!-- v204（本人の枠 五十一）：箱の中は二つ——上「表の仕事」（段の台帳の済み/全体のゲージ＋全部終わる見込み）、下「裏方」（下請けと雲：直近に終わった分＝緑・動いている分＝青のゲージ＋全部終わる見込み）。元の数と訳は state.json の panelView にだけ残す。 -->
+  <!-- v220（本人の枠 百四十三）：使用量（セッション・週・Fable）を、見出しのすぐ下＝一番上へ移した。並びは 見出し→使用量の三つ→表の仕事・裏方の箱→釦（v184・v207 で決めた位置はこれで改めた）。見た目と中身は同じ。 -->
+  <!-- 使用量。stop のたびに取る（30分の間合い・一日40回まで）。取れていなければ何も出さない。
+       ＊v207（本人の枠 六十九）：置き場をボタンの下から、ゲージの箱（全部・表の仕事・裏方）のすぐ下へ移した（「くわしく」より上）。見た目と中身は今のまま。箱が隠れている時（枠 六十）も同じ場所に出る。 -->
+  <div class="usage" id="usageTag" hidden></div>
+  <p class="usage-msg" id="usageMsg" hidden></p>
+  <div class="progbox hide" id="progBox" data-pname="表の仕事と裏方のゲージの箱"></div>
+  <div class="idlebox" id="idleBox" hidden data-pname="仕事が無い時の行"></div>
+  <!-- ＊区切り線の下の帯（`.bar`）は **v48 で外した**。中身は「HH:MM 更新」の一つだけで、
+       それを版の行の右端へ移したので、空の帯だけが残る形になっていた。
+       ＊「話題名を入れ直す」は v17 で撤去済み。話題名を使う先はもう無い。 -->
+  <!-- まとめて写す（v46・並びは v48 でいちばん上へ）。
+       お知らせ・あなた待ち・直近に終わった仕事・今日の報告を一つの控えへ。
+       ＊「お知らせ」の釦とは別物。あちらは**未処理の札を渡す**もので、写した札は一覧から消える。
+         こちらは**読み出すだけ**で、札の写した印には触らない。
+       ＊いちばん上に置くのは、いちばん多く押す釦だから。 -->
+  <!-- 状態の一行（v97 でここへ出した）。**固定の置き場**。
+       ＊v90〜v96 は板（#board）の中に混ぜていたので、板が出ない回には消えていた。
+         お知らせの一覧を畳んだ v97 では、この行が**常に見えている**ことが要る。
+       ＊中身は stateLineText()。作業中／次の指示待ち／ヨシを返してください の三通り。 -->
+  <!-- 連携の訴え（v118・先の穴-2 ④）。ntfy が落ちると知らせ自体が届かないので、
+       落ちたことは**画面から**知るしかない。読む元は pipe-warn.json（pipe-check.ps1 が置く）。
+       訴えが無い回は行ごと出さない。 -->
+  <p class="pipe hide" id="pipeWarn"></p>
+  <!-- v222（本人の枠 百四十六）：赤い警告の行（state.json の warn・#wakeWarn）は画面に出さない（止まりには Claude Code を見て気づく）。器ごと外した。state.json の warn と見張りの押し送り・記録は今のまま。 -->
+  <p class="kumo-line hide" id="kumoLine"></p>
+  <!-- v202（2026-11-21 本人の枠 四十七・四十八）：完了・進行中・予定の三行はふだん出さず、釦（#btnSteps）を押した時だけ三つとも開く。
+       ＊v204（本人の枠 五十一）：跡に出していた「表の仕事」「裏方」の字の箱（#workBox）は外した。二つは見出しのすぐ下の箱（#progBox）にゲージで出す。 -->
+  <!-- v207（本人の枠 六十三）：釦（#btnSteps）と三行（#stLine）は、下の「遠隔」「終わりました」の段（#halfRow）へ移した。 -->
+  <!-- v211（本人の枠 七十八）：まとめて写す（#btnCopyBoard）は、底の四つ並びの上の段（#halfRow）の四つ目へ移した（ここには置かない・二つ作らない）。
+       写せる札の目次（#todoList）は、底の八つの下へ移した（札が増えても八つの場所が動かない）。 -->
+  <!-- ＊「通知の本文を写す」の釦は **v114 で畳んだ**（写しの一本化-1）。
+       まとめて写すが札と通知の両方を数え、刻の順で一枚に並べて写すようになったので、
+       押す所を二つ持つ要が無くなった。**器は残さない**——押せない釦は用が無い。
+       ＊通知を一行にする形（ntfyCardOf）と印の持ち方（ntfyCopied）はそのまま使っている。 -->
+  <!-- 未処理の札を渡す釦。字は v48 で「全部写す」から「お知らせ」へ変えた。
+       件数の出し方も押したときの動きも、v38 のまま変えていない。 -->
+  <button class="cpall" id="btnCopyAll" type="button">お知らせ</button>
+  <!-- ＊写し取り一覧への口は、**v49 でいちばん下へ移した**（写した札の箱の下・版の字の上）。
+       釦の中身も押したときの動きも変えていない。置き場所だけを変えた。 -->
+  <!-- お知らせの一覧（v97 で**画面から消した**。器と中身は残してある）。
+       ＊消したのは見せ方だけ。数える中身（shown / allRows）も、まとめて写すの組み立ても、
+         控えの記録も、今までどおり動く。CSS の display:none で隠しているだけ。 -->
+  <ul id="list"></ul>
+  <!-- 板の二段（あなた待ち・直近に終わった仕事）。v97 で **#list から切り離した**。
+       ＊v96 まではお知らせの札と同じ器を使い、札が0件の回だけ跡地へ出していた。
+         お知らせを畳んだので、板は**いつでも出る**自分の器を持つ。 -->
+  <ul id="board"></ul>
+  <!-- 写した札の控え（v32）。既定は畳んである。押すと開く。
+       v24 で一覧から落とした札の行き先で、**ここでだけ**「届いた」の印を出す。
+       一覧そのものの見え方は v24 のまま——写した札は上の一覧には戻さない。 -->
+  <!-- 「終わりました（返事不要）」の箱（v47）。**画面から消さない**。
+       ＊表紙は件数の一行。押すと中身が出て、中の札も押せば**本文が全文**開く。
+         **どこでも中身を切らない。**
+       ＊写した札の控え（下）とは別物。あちらは「片付けた札の行き先」で、
+         こちらは「終わりましたの報告を、写した写さないに関わらず全部残す場所」。 -->
+  <!-- v187（2026-11-20 本人の枠）：「🔗 遠隔」を見出しの中から下ろし、「✅ 終わりました N件」と半分ずつの二つ並びにした。一覧（#doneList）は並びの下。0件なら終わりましたの箱は出ず、遠隔だけが幅いっぱいに。 -->
+  <!-- v211（本人の枠 七十八）：底のボタンは四つ×二段の八つ。上の段＝遠隔・終わりました・くわしく・まとめて写す（この #halfRow）、そのすぐ下の段＝写し取り一覧・直近・様子を写す・指さす（.shotsrow）。
+       両方とも .btn4row の一つの決め（同じ幅・同じ高さ・同じ字の大きさ）。隠す物も場所を取るので、数や出し入れが変わっても八つの場所は動かない。
+       まとめて写すは隠さない（0件＝「まとめて写す」の字だけ・普段の色／1件以上＝下に小さく「N件」・青）。開く物（目次・三行・終わりましたの一覧）は八つの下に開く。 -->
+  <div class="halfrow btn4row" id="halfRow">
+    <a class="cpall rc hide" id="rcLink" href="#" target="_blank" rel="noopener"><span class="rc-top">🔗 遠隔</span><span class="rc-sub"></span></a>
+    <div class="done-box" id="doneBox"><button type="button" class="cpall" id="doneHead">👈 ヨシ待ち</button></div>
+    <button class="cpall steps-t hide" id="btnSteps" type="button" aria-expanded="false">くわしく</button>
+    <button class="cpall" id="btnCopyBoard" type="button" disabled aria-label="まとめて写す"><span class="cb-top">まとめて写す</span><span class="cb-sub"></span></button>
+  </div>
+  <!-- 写し取り一覧への口（v30 で足した・並びは v49 でいちばん下へ）。
+       本体の全画面を撮った PNG を並べたシート。組み直すのは node shot-all.js。
+       ここは開くだけで、パネル側は何も持たない。 -->
+  <!-- 様子を写す小さな釦（v178・前は v64 の「URLを写す」）。写し取り一覧の隣に横並びで置く。
+       ＊番地ではなく、パネルが今持つ様子を字で写す（statusText）。 -->
+  <div class="shotsrow btn4row">
+    <button type="button" class="cpall" id="btnShots" aria-expanded="false">公開 —MB／1GB</button>
+    <button type="button" class="cpall" id="btnRecent" aria-expanded="false">棚 0件</button>
+    <button type="button" class="cpall url" id="btnCopyUrl">様子を写す</button>
+    <button type="button" class="cpall" id="btnPoint">👆 指さす</button>
+  </div>
+  <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。
+       ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->
+  <div id="shelfBox" class="shelfbox" hidden></div>
+  <ul id="todoList" class="todoList"></ul>
+  <!-- v207（本人の枠 六十三）：「くわしく」は遠隔・終わりましたと同じ段の三つ目（一段まるごとは使わない）。押すと開く三行（完了・進行中・予定）は並びのすぐ下。 -->
+  <ul id="stLine" hidden></ul>
+  <details id="doneFold" hidden><summary id="doneSum">✅ 終わりました</summary><ul id="doneList"></ul></details>
+  <div id="loopFold" hidden></div>
+  <!-- 過去の札（v118・先の穴-2 ②）。上限で押し出された札の行き先。
+       読む元は notices-archive.json（notify-record.ps1 が押し出す前に移す）。
+       ＊開いたときに初めて取りに行く（起動のたびに取ると重い）。 -->
+  <div class="done-box hide" id="arcBox" hidden style="display:none">
+    <button type="button" class="cpall" id="arcHead">🗄 過去の札 ▼</button>
+    <ul id="arcList"></ul>
+  </div>
+  <!-- v184：HTML の順は 画面の写し取り一覧／様子を写す → 使用量の三本 → 本体の版の行（.facts）→ panel の版の行（#verTag）→ 下の三行（#footGroup）。見た目だけの order ではなく、並びそのものをここで決める。 -->
+  <!-- ＊v207（本人の枠 六十九）：使用量の三本（#usageTag・#usageMsg）は、見出しの下の箱（#progBox）のすぐ下へ移した。 -->
+  <!-- 常時出す三つ。どれも既にリポジトリへ書いてある値の見せ方だけで、経路は増やしていない。
+       版の並び＝ver.txt（本体）と stable の枝の ver.txt（公開）。
+       最終確認＝state.json の at。生存の時刻そのもの。
+       ＊置き場所は **v71 で画面のいちばん下（版の字のすぐ上）へ移した**。中身と並びはそのまま。 -->
+  <div class="facts">
+    <span id="fVer">版 —</span>
+    <span id="fSeen">最終確認 —</span>
+    <!-- 「HH:MM 更新」は v48 でこの行へ移した（もとは区切り線の下の帯）。
+         版・最終確認と同じ一行の**右端**に並べる。字も、更新のたびに書き換わる
+         動きも、移す前と同じ（paintBar が書く）。 -->
+    <span id="stat" class="upd">読み込み中…</span>
+  </div>
+  <!-- 版の印。直すたびに数字を上げる。古い写しを見ていないかの目印。 -->

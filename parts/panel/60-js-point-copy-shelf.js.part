@@ -1,0 +1,518 @@
+  function copyUrl(btn) {
+    var back = '様子を写す';
+    var text = statusText();   /* 押した瞬間に同期で組む。この後に読みに行かない */
+    var base = text; text = text + String.fromCharCode(10) + 'VAIOの状態：' + VAIO_SNAP_URL;   /* v265：写す字の最後に vaio-snap.md の番地を一行 */
+    vaioSignal(base);   /* v265：同時に ntfy で VAIO へ合図（待たない） */
+    var reset = function (ms) {
+      setTimeout(function () { btn.textContent = back; btn.className = 'cpall url'; }, ms);
+    };
+    var ok = function () { btn.textContent = '写した'; btn.className = 'cpall url ok'; reset(2000); };
+    var ng = function () { fallback(text); btn.textContent = '写せません'; reset(3000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text).then(ok, ng); } catch (e) { ng(); }
+    } else { ng(); }
+  }
+
+  /* v191（2026-11-20 本人の枠）：指さす。釦を押すと「おかしい所を押して」が出て、次に押した所の ①部品の名と id ②その時出ていた字 ③「様子を写す」と同じ字 を、
+     頭に「ここがおかしい：」を付けて一度に写して戻る。
+     ＊指さしの間は透明な幕（#pointVeil）で押しを受け、elementFromPoint で下の部品を取る。下の釦は動かさない（幕が押しを受ける）。幕は body の直下なので読み直しで消えない。
+     ＊幕の上からもスクロールはできる（touch-action: pan-x pan-y・長押しは使わない）。
+     ＊写す字は指さしを始めた時に先に組み、押しの手（click）の中で直に写す（押してから読みに行くと iPhone でコピーが弾かれる）。
+     ＊釦をもう一度押せばやめる。 */
+  var pointing = false, pointText = '';
+  /* v281（枠 三百九十五）・v282（枠 四百二）：指さしを始めると印（押した刻）を送り、ゲーム（koushu-handan.html・v1550〜）の画面も指させる（ホーム画面のアプリは置き場を分け合わないので送りで渡す）。
+     パネルで写すかやめれば『終わり』を送る。ゲームの側で写すかやめた後にパネルへ戻ったら、パネルの指さしも解く（写した字をパネルの字で上書きしないため）。指さすの写し方は今まで通り。 */
+  var pointMark = 0;
+  function pointNet(d) { try { window.dispatchEvent(new CustomEvent('kh-point-net', { detail: d })); } catch (xn) { } return d; }
+  function pointSetMark() { pointMark = Date.now(); pointNet({ send: 'point-mark ' + pointMark }); }
+  function pointDropMark() { if (!pointMark) { return; } pointNet({ send: 'point-end ' + pointMark }); pointMark = 0; }
+  function pointGameDone() {
+    if (!pointing || !pointMark) { return; }
+    var m = pointMark, d = pointNet({ read: true, reply: null });
+    if (!d.reply) { return; }
+    d.reply.then(function (body) { if (pointing && pointMark === m && String(body).indexOf('"message":"point-end ' + m + '"') >= 0) { pointMark = 0; pointEnd(''); } }, function () { });
+  }
+  function pointClean(t, n) { t = String(t || '').replace(/[\r\n\t ]+/g, ' ').trim(); return t.length > n ? t.slice(0, n) + '…' : t; }
+  /* 部品の名：画面の見出しの字。釦・札の題・使用量の名・各ブロックの名。無い所は平たい名（タグ名＋class） */
+  function pointName(el) {
+    var e = el, n = '';
+    var b = e.closest ? e.closest('button, a') : null;
+    if (b && b.id !== 'btnPoint') { n = pointClean(b.textContent, 30); if (n) { return n; } }
+    var u = e.closest ? e.closest('.usage .u') : null;
+    if (u) { var un = u.querySelector('.u-name'); return (un ? pointClean(un.textContent, 20) : '使用量') + '（使用量）'; }
+    var li = e.closest ? e.closest('li') : null;
+    if (li) { var tx = li.querySelector('.tx'); if (tx) { return pointClean(tx.textContent, 30); } }
+    var map = [['#progBox', '表の仕事と裏方のゲージの箱'], ['#footGroup', '下の三行（取得の刻・最後の合図・台帳）'], ['#state', '状態の帯'], ['.facts', '版・最終確認の行'], ['#verTag', 'panelの版'], ['#halfRow', '遠隔と終わりましたの並び'], ['.shotsrow', '写し取り一覧・直近・様子を写す・指さすの並び'], ['#stLine', '完了・進行中・予定の行'], ['#btnSteps', 'くわしく（完了・進行中・予定を開く）釦'],['#usageTag', '使用量の三本'], ['h1', '見出し（返事パネル）']];
+    for (var i = 0; i < map.length; i++) { if (e.closest && e.closest(map[i][0])) { return map[i][1]; } }
+    /* v197：帯ごとに名（data-pname）を持たせ、上の一覧に無い所は、いちばん近い名を読む（見出しの帯の余白を押すと「header」と出ていた） */
+    var pn = e.closest ? e.closest('[data-pname]') : null; if (pn) { return pn.getAttribute('data-pname'); }
+    return (e.tagName || '?').toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '');
+  }
+  function pointEnd(msg) {
+    pointing = false; pointText = '';
+    pointDropMark();
+    var v = $('pointVeil'), bn = $('pointBanner'), bt = $('btnPoint');
+    if (v) { v.hidden = true; } if (bn) { bn.hidden = true; }
+    document.body.className = document.body.className.replace(/(^| )pointing( |$)/g, ' ').replace(/ +/g, ' ').trim();
+    if (bt) { bt.textContent = msg || '👆 指さす'; bt.className = 'cpall' + (msg ? ' ok' : ''); if (msg) { setTimeout(function () { if (!pointing) { bt.textContent = '👆 指さす'; bt.className = 'cpall'; } }, 2000); } }
+  }
+  function pointStart() {
+    pointText = statusText();   /* 先に組む（押しの手の中では組み直さない） */
+    pointing = true;
+    pointSetMark();
+    var v = $('pointVeil'), bn = $('pointBanner'), bt = $('btnPoint');
+    if (v) { v.hidden = false; } if (bn) { bn.hidden = false; }
+    if (document.body.className.indexOf('pointing') < 0) { document.body.className = (document.body.className + ' pointing').trim(); }
+    if (bt) { bt.textContent = '指さし中（もう一度押すとやめる）'; bt.className = 'cpall'; }
+  }
+  function pointToggle() { if (pointing) { pointEnd(''); } else { pointStart(); } }
+  function pointTap(e) {
+    var v = $('pointVeil'); if (!v || !pointing) { return; }
+    var x = (typeof e.clientX === 'number') ? e.clientX : 0, y = (typeof e.clientY === 'number') ? e.clientY : 0;
+    v.style.pointerEvents = 'none';
+    var el = document.elementFromPoint(x, y);
+    v.style.pointerEvents = '';
+    if (!el) { return; }
+    var id = el.id || ''; if (!id && el.closest) { var ip = el.closest('[id]'); id = ip ? ip.id : ''; }
+    var shown = pointClean(el.innerText || el.textContent, 200);
+    if (!shown && el.closest) { var bl = el.closest('li, button, a, p, div'); shown = bl ? pointClean(bl.innerText || bl.textContent, 200) : ''; }
+    var NL = String.fromCharCode(10);
+    var text = 'ここがおかしい：' + NL + '部品：' + pointName(el) + '（id ' + (id || 'なし') + '／' + (el.tagName || '?').toLowerCase() + '）' + NL + '出ていた字：' + (shown || '（字なし）') + NL + NL + pointText;
+    /* v229（棚 #10 段③）：指さした部品の名（画面の見出しの名・40字まで）を、ヨシの釦と同じ ntfy の話題へ『point 名』で送る（話題は電話の localStorage だけ・書かない。写す動きは変えない） */
+    try { var ptopic = localStorage.getItem(YB_KEY) || ''; if (ptopic) { fetch('https://ntfy.sh/' + encodeURIComponent(ptopic), { method: 'POST', body: 'point ' + pointClean(pointName(el), 40) }).catch(function () { }); } } catch (xp) { }
+    var ok = function () { pointEnd('写した'); };
+    var ng = function () { fallback(text); pointEnd('写せません'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {   /* 押しの手の中で直に写す */
+      try { navigator.clipboard.writeText(text).then(ok, ng); } catch (x2) { ng(); }
+    } else { ng(); }
+  }
+
+  function copyWait(btn) { copyInto(btn, waitText(), '写す'); }
+  /* 直近に終わった仕事の写す釦（v56）。中身は recentText() の全文で、どこも切らない。 */
+  function copyRecent(btn) { copyInto(btn, recentText(), (btn.id === 'btnRecent') ? recentLabel() : '写す'); }   /* v187：箱ごと押して写す */
+
+  /* お知らせ（まだ写していない札）を全文で（v48）。
+     ＊件名も本文も括弧の中身も**切らない**。写し取るのは読み返すためで、
+       そこで切れていては用をなさない。
+     ＊数え方は釦（setCopyAllLabel）と同じ `shown`。別の数え方を持ち込まない。
+     ＊写した印には触らない。こちらは読み出しで、受け渡しではない。 */
+  function noticesText() {
+    var NL = String.fromCharCode(10);
+    var todo = (shown || []).filter(function (d) { return !isDone(d); });
+    todo.sort(function (a, b) { return (a.time || 0) - (b.time || 0); });   /* 古い順 */
+    var head = 'お知らせ（' + todo.length + '件）';
+    if (!todo.length) { return head + NL + 'いまは有りません。'; }
+    return head + NL + todo.map(function (d) {
+      return '［' + (d.title || '(題なし)') + '］' + hhmm(d.time) + NL + String(d.message || '');
+    }).join(NL + NL);
+  }
+
+  /* 順は お知らせ → あなた待ち → 直近に終わった仕事 → 今日の報告 → 現況の一行（v48）。 */
+  /* まとめて写すの釦に出す件数（v52・v74 で数え方を一箇所へ寄せた）。
+     ＊数えるのは**実際に写しに入る札**だけ。数えるのは buildBundle() ただ一つで、
+       押す前の字も、押した後の「N件 写した」も、同じ一回の走査の結果を使う。
+     ＊今日の報告と現況の一行は数えない。あちらは読み返すための添えで、片付く物ではない。
+     ＊あなた待ちと直近に終わった仕事は**数える**（v56）。まとめて写すで一緒に渡り、
+       押したあとは 0件 になるので、片付く物として数の中に入れる。 */
+  function boardCount() { return buildBundle().count; }
+  function boardLabel() { return 'まとめて写す（' + boardCount() + '件）'; }
+  /* 作業中の札（v78）。写しに入る札のうち、題から読める状態が「作業中」のもの。
+     ＊見るのは buildBundle() と同じ todo（＝片付いていない札）なので、
+       釦の数と同じ走査を見ていることになる。
+     ＊stateWord() は五つのどれかを必ず返す。題から読み取れない札も「作業中」に落ちる。 */
+  function workingCards() {
+    var todo = (shown || []).filter(function (d) { return !isDone(d); });
+    return todo.filter(function (d) { return stateWord(d && d.title) === '作業中'; });
+  }
+  /* 作業中が一件でもあれば、まとめて写すは押させない（v78）。
+     ＊字を「作業中 — 終わるまで待つ」に変え、disabled にする（見た目は上の CSS）。
+     ＊0件に戻れば、そのまま元の「まとめて写す（N件）」へ戻る。
+     ＊個別の「写す」釦は触らない。要る札は一枚ずつ取れる。 */
+  /* （v140）抜け殻だった lastReadyCount() は消した——v117 で呼び手が無くなっていた
+     （まとめて写すの分母 M は N と同じ数に統一した。写せますの札は数にも目次にも使わない）。 */
+
+  /* 写せる札の目次を塗る（v115・パネルの見え方-1）。
+     ＊並びは釦の数と**同じ一回の走査**（mergedTodo）から取る。数と中身がずれない。
+     ＊題は札の一行目（headOf）、通知は題そのもの。刻は時と分だけ。 */
+  function paintTodoList() {
+    var el = $('todoList');
+    if (!el) { return; }
+    var a = mergedTodo().filter(function (m) { return m.kind === 'card'; });   /* v211（本人の枠 七十九）：押し通知（📣）の行は出さない。数（まとめて写すの N件）と写す中身は今のまま */
+    if (!a.length) { el.innerHTML = ''; el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = a.map(function (m) {
+      var name = plain(headOf(m.card)) || '（件名なし）';
+      var mark = (m.pushed ? '😽' : '') + kindMark(m.card.title);   /* v177：同じ印の押し通知を送った札は頭に 😽 */
+      var t = hhmm(m.card.time);
+      return '<li><span class="tt">' + esc(name) + '</span>'
+           + '<span class="tm">' + esc(mark + ' ' + t) + '</span></li>';
+    }).join('');
+  }
+
+  /* 種類の一字（v115）。写せる札の目次で使う。 */
+  function kindMark(title) {
+    var t = String(title || '');
+    if (t.indexOf('🙋') >= 0) { return '🙋'; }
+    if (t.indexOf('🔎') >= 0) { return '🔎'; }
+    if (t.indexOf('🪟') >= 0) { return '🪟'; }
+    if (t.indexOf('🕒') >= 0) { return '🕒'; }
+    if (t.indexOf('🕘') >= 0) { return '🕘'; }
+    return '✅';
+  }
+
+  function setCopyBoardLabel() {
+    var b = $('btnCopyBoard');
+    paintTodoList();   /* 目次は釦の字と同じ回に塗る（v115） */
+    if (!b) { return; }
+    /* ＊v92：この関数は作業中かどうかを見なくなった。釦の出し入れは
+         「写せる札が在るか」だけで決まる。状態は板の跡地の一行が受け持つ。
+         （v82 で入れた `var busy = (lastStat === '作業中')` は、見る相手が無くなったので外した。） */
+    /* ---- 釦は「写せる札が在るとき」だけ（v84 で順序を決め、v92 で予定表示を外した）----
+       ＊写せる札が1件でも在るあいだは、**作業中でも**「まとめて写す（N件）」を出して押させる。
+         済んだ札は作業の状態と関わりが無い。写せるものを、作業中だからと止めない。
+       ＊N は未写しの札の数（buildBundle().count）。押せば必ずこの数が写る。
+         写せますの知らせの N と**同じ物**を指す。
+       ＊**未写しが0件なら、状態を問わず畳む（v92）。**
+         v84〜v91 は作業中のとき「作業中、HH時MM分終了予定」を押せない釦として出していたが、
+         v90 で板の跡地にも同じ字の行を置いたので、**同じ字が二段に並んでいた**。
+         押せない釦は用が無いので釦の側を外し、**字だけの一行**（黄色）を残す。 */
+    var n = (lastPanelLeft >= 0) ? lastPanelLeft : buildBundle().count;   /* v114：札と通知の合計（mergedTodo が数える）／v258（枠 二百九十八）：state.json の panelView.left があればそれだけを出す（パネルで別に数えない） */
+    if (document.body && document.body.classList.contains('idle-clean')) { n = 0; }   /* v310（枠 748）：仕事が無い時は終わりの札の数を出さない（読む札があれば idle にならない） */
+    copyLeft = n;   /* 頭の猫が見る残り（v145） */
+    /* M ＝ **直近の「写せます（N件）」の知らせと同じ数**（v96）。
+       ＊v95 は控えの札の全数（allRows.length）だった。あれは「溜まっている総量」で、
+         **いま片付いたひとまとまりの大きさ**ではない。知らせが「写せます（2件）」と
+         言っているのに釦が「全20件」と出ると、どちらを見ればよいのか分からない。
+       ＊いまは知らせと同じ数を出す。**知らせが出るたびに M がその値へ置き直り、
+         N は写すごとに減る。**全部写せば N は 0。
+       ＊出どころは控えそのもの（allRows）。**知らせの本文に書いてある数**を読むので、
+         知らせ側（watch-notify.ps1）と必ず同じ値になる。数え直しはしない。 */
+    /* ---- M も N と同じものを数える（v117・矛盾の三つ-1 ③）----
+       ＊v116 まで M は `lastReadyCount()`＝**直近の「写せます（N件）」の札に書いてある数**だった。
+         あれは**知らせを出した時点の写し**で、こちらが写しても減らない。
+         そのため「残1／3件・目次1行・写せます（3件）」のように、**分母だけが取り残される**。
+         2026-09-04 の実測がこれ（10:13:01 の札が 3件、そのあと2件を写して残1）。
+       ＊数の不一致-1 の裁定は「**三つとも、写した印の無い中身のある札の数で統一**」。
+         分母もその数にする——つまり **M ＝ N**。残っている数と、数え上げの母数が同じものを指す。
+       ＊崩れていた箇所はここ一つ。v116 で通知の在庫を外したとき、
+         **`lastReadyCount()` を残したまま**にしたのが取りこぼしだった。 */
+    var m = n;
+    /* ＊知らせが一度も出ていない（控えに「写せます」の札が無い）ときは M が 0 になる。
+         そのときは N をそのまま使う（「残N／N件」）。0 と出すより意味が通る。
+       ＊知らせのあとに札が増えると N が M を超えることがある。そのときも N に揃える。
+         **M が N より小さい字は出さない**（残のほうが多い、という読めない形になるため）。 */
+    if (m < n) { m = n; }
+    /* v211（本人の枠 七十八）：釦は隠さず、いつも底の上の段の四つ目に出す。上に「まとめて写す」、下に小さく「N件」（0件の時は下の行を空のまま高さだけ取る）。
+       ＊1件以上＝青・押せる／0件＝普段の字と色・押せない（CSS の #btnCopyBoard:disabled）。数や色が変わっても釦の幅と高さは変わらない（.btn4row の決め）。
+       ＊字の元は panel-core.js の todoLabel（VAIO の panelView.label と同じ）。釦の aria-label に入れる。m は n と同じ（v117） */
+    var lab = core().todoLabel(n);
+    b.innerHTML = '<span class="cb-top">まとめて写す</span><span class="cb-sub">' + (n > 0 ? esc(n + '件') : '') + '</span>';
+    b.setAttribute('aria-label', lab);
+    b.disabled = !(n > 0);
+    b.hidden = false;
+    /* 個別の「写す」は**常に押せる**（v84）。
+       ＊v81〜v83 は作業中のあいだ全部 disabled にしていた。済んだ札まで写せなくなるので外した。
+       ＊body.busy の class も付けない。掛ける先（CSS）を v84 で外した。
+       ＊URLを写す（#btnCopyUrl）と写し取り一覧（#btnShots）は .cpall なので、もともと当たらない。 */
+    document.body.classList.remove('busy');
+    var cps = document.querySelectorAll('button.cp');
+    for (var i = 0; i < cps.length; i++) { cps[i].disabled = false; }
+  }
+
+  /* ---- まとめて写しの中身（v65 で頭紙へ・v69 で本文を戻し・v72 で受領の行を落とした）----
+     ＊並びは上から URL の一行 → 現況の一行 → 札。
+       札は「ヨシしてください」を全部（全文）、そのあと残りを新しい順に全文で入れ、
+       全体が四千字に達したら、そこから先は一行だけにして「ほかN件」で締める。
+     ＊受け取った指示の一行は **v72 で落とした**。画面から消した行（v70）は写しにも入れない。
+     ＊長い本文を貼ると受け取る側が添付へ変えてしまうので、四千字はその上限として置いた値。 */
+  var NOTICES_PAGE = 'https://kfsr148-art.github.io/koushu-state/notices.json';
+  /* ---- 写しの頭に置く道は、**一意の名**にする（v143・写しの道-1）----
+     ＊`notices.json` は**毎回同じ道**なので、受け取る側の読み口は**前に読んだ中身を返す**
+       ことがある（配信網が道ごとに取り置くため）。写しを渡しても古い並びが開く。
+     ＊`latest-name.txt` が指す `notices-<刻>.json` は**一度も取られていない道**なので、
+       必ずその時の中身が来る。
+     ＊読めない回・道の形が違う回は**今までどおり `notices.json`**。 */
+  var copySrcUrl = NOTICES_PAGE;
+  /* 本文を全文で入れる上限（v69）。ここに達したら、そこから先の札は一行だけにする。
+     ＊四千字は「貼り付けが本文のまま届く上限」としてまず置いた値。
+       実地で壊れるようなら下げる。下げるときはこの一行だけを直す。 */
+  var BUNDLE_FULL_MAX = 4000;
+
+  /* 一件一行。時刻・種別・件名・台帳の印を、この順に繋ぐ。空の項目は落とす。 */
+  function briefOf(when, kind, name, no) {
+    var a = [];
+    if (when) { a.push(when); }
+    if (kind) { a.push(kind); }
+    if (name) { a.push(name); }
+    if (no) { a.push('印 ' + no); }
+    return a.join(' ／ ');
+  }
+
+  /* 札の並び。新しい順（上の一覧がそもそも新しい順に組んである）。
+     ＊一枚につき、一行の形（brief）と全文の形（full）の両方を作っておく。
+       どちらを使うかは buildBundle() が上限を見て決める。
+     ＊絞りはここでは掛けない（v74）。渡された札をそのまま形にするだけにして、
+       「写す札を選ぶ」走査を buildBundle() の一箇所に集める。 */
+  /* 写しから落とす行の絞り（v106・写しの絞り-1）。
+     ＊落とすのは**貼る写しだけ**。reports 側の記録も、パネルの画面も、今までどおり全部残る。
+     ＊「ファイル:」は、読む側が判断に使わない行なので落とす。
+       **ただし壊れの調べ・原因の特定が本題の回は残す**——どのファイルを見たかが答えの一部になるため。
+       見分けは題と本文の字（調べました／原因／不具合／壊れ／落ちた／直し…）。
+     ＊「実機:」は残す（触って確かめるのは読む側）。「実測:」と本文は今までどおり全部。 */
+  var FILE_KEEP = /調べました|調べた|原因|不具合|壊れ|こわれ|落ちた|落ちて|失敗|誤り|直し|直す|異常|穴|取りこぼし|詰まり/;
+  function trimForCopy(title, body) {
+    var NL = String.fromCharCode(10);
+    var keepFile = FILE_KEEP.test(String(title || '')) || FILE_KEEP.test(String(body || ''));
+    if (keepFile) { return body; }
+    var lines = String(body || '').split(NL);
+    var out = [], drop = false;
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (/^ファイル[:：]/.test(l)) { drop = true; continue; }      /* 行の頭から落とす */
+      /* 続きの行（字下げ）も落とす。次の見出しが来たら戻す。 */
+      if (drop) {
+        if (/^(件名|待ち|外待ち|完了|実測|実機|未検収|種類|そのまま|印|版)[:：]/.test(l) || l === '') { drop = false; }
+        else { continue; }
+      }
+      out.push(l);
+    }
+    return out.join(NL);
+  }
+
+  /* ＊**本文の切れは、ここではなかった**（2026-09-03・写しの切れ-1）。
+       札の本文が一行目しか写らないという件を追ったところ、`full` は前から
+       `line + 改行 + body` で**本文を丸ごと**繋いでいた。作り値（本文5行）で確かめても
+       5行とも写しへ入る。落としていたのは**見張りの控えの読み手**（watch-notify.ps1）で、
+       行ごとに見出しを当て、見出しに当たらない続きの行をどの枝でも拾わず捨てていた。
+       ＊`ファイル:` の行だけが写しから消えるのは、写しの絞り（v106・trimForCopy）の仕事。
+         こちらは意図どおりで、切れではない。
+       ＊この裏は panel-check の ⑫ が取り続ける。 */
+  /* 通知（ntfy-sent.json の一本）を、札と同じ形の「一行＋本文」にする（v114・写しの一本化-1）。
+     ＊頭に**「通知」**と入れて、札と見分けられるようにする。刻と題は札と同じ並びに揃える。
+     ＊本文は割る前の一枚がそのまま入っている（通知の分け方-1 以降、長い報告は札の側に立つ）。 */
+  function ntfyCardOf(e) {
+    var NL = String.fromCharCode(10);
+    var line = briefOf(hhmm(e.time), '通知', String(e.title || '（題なし）'), '');
+    return { brief: line, full: line + NL + String(e.body || ''), ask: false };
+  }
+
+  /* 札と通知を、刻の順（新しい順）で一本に並べる（v114）。
+     ＊まとめて写すはこの並びだけを見る。数（残N）も、写す字も、印を付ける相手も、ここから取る。
+     ＊未写しだけを返す。印の持ち方は別々（札は copied、通知は ntfyCopied）なので、
+       それぞれの見方で外す。 */
+  /* 「写せます（N件）」の札は、数にも目次にも入れない（v116・数の不一致-1 の裁定）。
+     ＊あれは**数の知らせ**であって仕事ではない。入れると、釦の残・目次の行数・知らせの N の
+       三つが揃わなくなる（2026-09-04 の実測：釦「残2／3件」・目次2行・知らせ「写せます（3件）」）。
+     ＊三つとも**写した印の無い、中身のある札の数**で揃える。見張りの側も同じ決めで
+       自分の一枚を足すのをやめた。
+     ＊写す中身からも外れる（このふるいを通った物だけが写しに入る）。 */
+  function isCountCard(d) { return core().isCountCard(d); }
+
+  /* v209（本人の枠 七十一）：押し通知が、どれかの札と同じ出来事かを見る。印（eid）が有れば印で、無ければ同じ題で札の刻の60秒前〜15分後（見張りは札が公開側に出てから送る・最大10分預ける）。
+     ＊札は写した物も含めて見る（allRows）。写した札・センコの印より前の札の押し通知が、印の後に送られて別の行として残らないように（03:10:21 の札の押し通知は 03:11:20 に送られ、印 03:10:22 より新しいので残っていた）。
+     ＊v210：中身は panel-core.js（VAIO の panelView と同じ物・⑤の二十四が同じ作り値で両方を回す）。 */
+  function ntfyOfCard(e, cards) { return core().ntfyOfCard(e, cards); }
+
+  function mergedTodo() { return core().todoList({ rows: allRows || [], ntfySent: ntfySent || [], readAt: lastSenkoReadAt, cardCopied: function (d) { return !!copied[keyOf(d)]; }, ntfyCopied: function (e) { return !!ntfyCopied[ntfyKeyOf(e)]; } }); }
+
+  function bundleCards(todo) {
+    var NL = String.fromCharCode(10);
+    return (todo || []).map(function (d) {
+      var body = trimForCopy(d.title, String(d.message || ''));
+      var head = body.split(NL)[0];
+      var line = briefOf(hhmm(d.time), kindWord(d.title), plain(head) || '（件名なし）', '');
+      return { brief: line, full: line + NL + body, ask: (kind(d.title) === 'ask') };
+    });
+  }
+
+  /* 板の二段（あなた待ち・直近に終わった仕事）。こちらは本文を持たないので、常に一行。 */
+  function bundleBoard() {
+    var out = [];
+    if (board && !boardTaken) {
+      ((board.waiting) || []).forEach(function (it) {
+        /* 立てた時刻は「yyyy-MM-dd HH:mm」で来る。出すのは時と分だけ。 */
+        var m = String(it.at || '').match(/(\d{2}:\d{2})/);
+        out.push(briefOf(m ? m[1] : '', 'あなた待ち', String(it.name || ''), it.no || ''));
+      });
+      /* ＊「直近に終わった仕事」の三行は **v106 で写しから落とした**（写しの絞り-1）。
+           既に検収の済んだ分の繰り返しで、貼った先での判断には使わないため。
+           **画面には今までどおり出る**（畳んだ箱の中）。落としたのは貼る写しだけ。 */
+    }
+    return out;
+  }
+
+  /* 写しの中身・落とす札・釦に出す数を、**同じ一回の走査**から作る（v74）。
+     ＊v73 まではこれが四箇所に散っていた——boardCount()（押す前の字）／bundleCards()（写す札）／
+       bundleBoard()（板の二枠）／copyBundle() の todo（落とす札と「N件 写した」の数）。
+       同じ絞りを四度書いていたので、どれか一つが揃わないだけで数がずれた。
+       実際 v73 では「N件 写した」だけが板の二枠を数えず、枠が1件以上ある回は必ずその数だけ少なく出た。
+     ＊数え方はこう決める——**実際に out へ入れた札だけを数える**。
+       札を一つ入れるたびに数を一つ増やす。入れ損ねた札は数に入らない。
+     ＊返すのは三つ。text（写す字）／todo（落とす札の並び）／count（釦に出す数）。 */
+  function buildBundle() {
+    var NL = String.fromCharCode(10);
+    /* ＊「受け取った指示 …」の一行は **v72 で写しからも落とした**。
+         v70 で画面から消したので、写しにだけ残っているのは筋が通らない。
+         画面から消した行は写しにも入れない、で揃える。
+       ＊足していたのは push の一行だけなので、抜いても空行は残らない。 */
+    var out = [copySrcUrl, nowLine(true)];
+    /* 作業中の札があるときは、文の頭に一行だけ立てる（v78）。
+       ＊「未了 N件：（題）、（題）」の形。題は読点で並べる。
+       ＊0件のときは行ごと出さない（空の見出しを残さない）。
+       ＊釦は作業中のあいだ押せない（setCopyBoardLabel）ので、この行が出るのは
+         個別の写しや、字を組んだ後に状態が変わった回の備え。写しだけを見て
+         「まだ途中がある」と分かるようにしておく。 */
+    /* 作業中の分は、頭の一行だけで示す（v84）。
+       ＊いま動いている仕事には、まだ中身（報告）が無い。名前だけを一行で立てる。
+       ＊出す名は札の題（lastSubj）＝**受けた枠の印**。控えを書き直す前は印そのもの、
+         書き直したあとは件名になる（inbox-watch の側が決める）。
+       ＊v78〜v83 は「未了 N件：（題）、（題）」の形だった。題は種別しか語らないので
+         「🕒 延びています、🕘 定時の報せ」のように並び、何の件か分からなかった。
+       ＊v79：一行目は必ず notices.json の URL。この行はその**次**へ入れる。
+       ＊この行は数（N）に入れない。札ではないため。 */
+    if (lastStat === '作業中') {
+      out.splice(1, 0, '作業中 1件：' + (lastSubj || '（件名なし）'));
+    }
+    var count = 0;   /* 実際に out へ入れた札の数。釦に出るのはこの数 */
+    /* 走査はここ一度きり。ここで選んだ札が、そのまま写しの中身になり、落とす札になる。 */
+    /* ---- 写すのは未写しの分だけ（v89）----
+       ＊v87/v88 は「写した印の付いた札」も混ぜて一本にしていた（読み返し）。
+         押すたびに同じ札が何度も入り、写しが太るだけだった。**v89 で読み返しをやめた。**
+       ＊写した札を後から見たいときは、**「終わりました」の箱の個別の「写す」**で足りる。
+         あちらは v84 から作業中でも押せる。
+       ＊数（釦の N）＝ 未写しの札の数。押せば必ずこの数が写り、この数だけ落ちる。
+         **写せますの知らせの N も同じ物**（watch-notify.ps1 が「前に知らせてから増えた分」を数える）。 */
+    /* ---- 札と通知を一本にまとめる（v114・写しの一本化-1）----
+       ＊「通知を写す」の釦は畳んだ。**押す所を二つに分けない**のが眼目。
+       ＊並びは刻の新しい順。札も通知も同じ物差しで並ぶ。 */
+    var merged = mergedTodo();
+    var todo = merged.filter(function (m) { return m.kind === 'card'; }).map(function (m) { return m.card; });
+    var ntodo = merged.filter(function (m) { return m.kind === 'ntfy'; }).map(function (m) { return m.ntfy; });
+    /* ＊読み返しの断り書きは v89 で外した。写すのは未写しの分だけなので、断る要が無い。 */
+    /* 刻の順のまま、札は bundleCards、通知は ntfyCardOf で同じ形にする。 */
+    var cards = merged.map(function (m) {
+      return m.kind === 'card' ? bundleCards([m.card])[0] : ntfyCardOf(m.ntfy);
+    });
+    /* 「🙋 ヨシしてください」の札は、何枚あっても全部を全文で入れる（v66）。
+       ＊ヨシを返す判断はここでしかできない。何を待っているかが写しに無いと、
+         写しだけを見て返事ができない。上限の勘定より先に置く。 */
+    cards.forEach(function (c) { if (c.ask) { out.push(c.full); count++; } });
+    /* 残りは新しい順に全文で入れ、全体が上限に達したら、そこから先は一行だけにする（v69）。
+       ＊落とすのではなく**短くする**。写しに名前は残るので、要る札は箱や一覧の
+         写す釦で個別に全文を取れる。短くした札も写しには入っているので、数には入れる。 */
+    var brief = 0;
+    cards.forEach(function (c) {
+      if (c.ask) { return; }
+      if (out.join(NL).length < BUNDLE_FULL_MAX) { out.push(c.full); }
+      else { out.push(c.brief); brief++; }
+      count++;
+    });
+    /* 板の二段（あなた待ち・直近に終わった仕事）は、写しには入れるが**数には入れない**（v84）。
+       ＊v74〜v83 は板の行も count に足していた。そのため釦の「N件」は
+         「お知らせの札＋板の行」の合計になり、**N と札の枚数が食い違って見えた**
+         （2026-08-30 実測：札20枚に対して count は 23）。
+       ＊N は「押せば写る札の数」に揃える。板の行は札ではなく添えの一行なので、
+         中身には入れたまま、数からは外す。 */
+    bundleBoard().forEach(function (t) { out.push(t); });
+    if (brief) { out.push('ほか' + brief + '件（写す釦で個別に写せます）'); }
+    /* ＊v89：reread / unread / back は返さない。写すのは未写しだけなので、count が全部を語る。 */
+    return { text: out.join(NL), todo: todo, ntodo: ntodo, count: count };
+  }
+
+  function copyBundle(btn) {
+    /* 写しに入る札（v54）。この並びが、そのまま「落とす札」「印を付ける札」になる。
+       ＊組むのは一度だけ（v74）。写す字も、落とす札も、釦に出す数も、この一回から取る。
+       ＊落とす動きは v65 でも変えていない。変えたのは写す中身と数え方だけ。 */
+    var bundle = buildBundle();
+    var todo = bundle.todo;
+    try { vaioSignal(statusText()); } catch (xv) { }   /* 枠 三百三十七（v266）：まとめて写すを押した時も、ntfy で VAIO の写しを新しくする（待たない・写す字は変わらない） */
+    var text = bundle.text;
+
+    /* 写せたときだけ、一枚ずつ写したときと同じ始末をする（v54）。
+       ＊印を付ける → 一覧から落とす → 下の箱を組み直す → 二つの釦の字を組み直す。
+         振り分けは箱の側が持つので、終わりましたは終わりましたの箱、
+         調べました・その他は写した札の箱へ入る。
+       ＊次の取得を待たない。待つと、押したのに残って見える。 */
+    var done = function () {
+      var nowSec = Math.floor(Date.now() / 1000);
+      todo.forEach(function (d) { copied[keyOf(d)] = nowSec; });
+      saveCopied();
+      /* 通知の側にも印を付ける（v114）。持ち方は別だが、押す所は一つ。 */
+      (bundle.ntodo || []).forEach(function (e) { ntfyCopied[ntfyKeyOf(e)] = 1; });
+      try { localStorage.setItem(NTFY_COPIED_KEY, JSON.stringify(ntfyCopied)); } catch (e) {}
+      shown = shown.filter(function (x) { return todo.indexOf(x) < 0; });
+      /* 板の二段も写した扱いにする（v56）。行き先の箱が無いので、表紙を0件にして中身を消す。
+         ＊板の中身が変わればこの印は解ける（pullBoard で見ている）。 */
+      boardTaken = true;
+      paintDoneBox(allRows);
+      setCopyAllLabel();
+      paintBoard();        /* 札が0件になるので、跡地へ板の二段を出す */
+      /* 出す数は「実際に写しへ入った札の数」（v74）。todo.length は板の二枠を数えないので使わない。 */
+      btn.textContent = bundle.count + '件 写した';
+      btn.className = 'cpall ok';
+      setTimeout(function () { setCopyBoardLabel(); btn.className = 'cpall'; }, 2000);
+    };
+    /* 写せなかったときは印を付けない。落としもしない（copyOne と同じ構え）。
+       ＊成功に見せると、写せていない札が片付いたように見える。 */
+    var ng = function () {
+      fallback(text);
+      btn.textContent = '写せません';
+      setTimeout(function () { setCopyBoardLabel(); btn.className = 'cpall'; }, 3000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text).then(done, ng); } catch (e) { ng(); }
+    } else { ng(); }
+  }
+
+  /* 押し送った本文を写す（v111・通知のコピー-1）。**「まとめて写す」と同じ形**にした。
+     ＊一度のタップで写る … 本文は**先に取っておく**。押してから取りに行くと、
+       取得を待つあいだに iOS Safari の「触られた」印が切れ、一度目のタップで写せない。
+       **押したときにするのは写すことだけ**。
+     ＊印と残N／M件 … 写した本文には印を付け（`localStorage`）、釦は「残N／M件」を出す。
+       N は未写しの本数、M は控えにある本数。押すごとに N が減る。
+     ＊畳み … 未写しが0本になったら釦ごと畳む（「まとめて写す」と同じ）。
+     ＊分割は結合して一枚 … 控えには**割る前の一枚**が入っている。未写しが複数あれば、
+       古い順に continuous へ繋いで**一度に一枚**で写す。 */
+  var NTFY_SENT_URL = 'https://kfsr148-art.github.io/koushu-state/ntfy-sent.json';
+  var NTFY_COPIED_KEY = 'ntfyCopied.v1';
+  var ntfySent = [];          /* 先に取っておいた一覧（古い順） */
+  var ntfyCopied = {};        /* 写した印。鍵は 刻|題 */
+  var ntfyBusy = false;      /* 「N件 写した」を見せている間。字を上書きさせない目印（v111） */
+  try { ntfyCopied = JSON.parse(localStorage.getItem(NTFY_COPIED_KEY) || '{}') || {}; } catch (e) { ntfyCopied = {}; }
+  function ntfyKeyOf(d) { return String(d.time || 0) + '|' + String(d.title || ''); }
+  /* ＊`ntfyLeft` / `ntfyBundle` / `setCopyNtfyLabel` / `copyNtfyLatest` は **v114 で畳んだ**
+       （写しの一本化-1）。押す所を一つにしたので、通知だけを数える手も写す手も要らない。
+       ＊残してあるのは `ntfyKeyOf`（印の鍵）と `ntfyCopied`（印）と `pullNtfyLatest`（取得）。
+         この三つは、まとめて写すの側（mergedTodo）がそのまま使う。 */
+
+  function pullNtfyLatest() {
+    return fetch(NTFY_SENT_URL + '?_t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      /* 通知が増えたら**まとめて写すの字**を組み直す（v114）。
+         ＊釦を一つにしたので、数え直す先もそちら一つ。 */
+      .then(function (a) { if (Array.isArray(a)) { ntfySent = a; setCopyBoardLabel(); } })
+      .catch(function () { /* 取れない回は前の控えを残す。空で塗り潰さない */ });
+  }
+
+  var lastRecentN = 0;
+  function recentLabel() { return '直近に終わった仕事（' + lastRecentN + '件）'; }
+  /* v225（枠 百六十二）：釦 #btnRecent は「棚 N件・約M%」に替えた（直近に終わった仕事の三件は「くわしく」の中へ）。押すと棚の一覧（#shelfBox）が開く。 */
+  function shelfLabel() { var n = (lastShelf && lastShelf.n) | 0, p = lastShelf ? (Number(lastShelf.pct) || 0) : 0; return (n > 0 ? ('棚 ' + n + '件・約' + (Math.round(p * 10) / 10) + '%') : '棚 0件'); }   /* v236（枠 二百三十一）：棚は今まで通り（koushu-ops の棚の件数と見積もり%）。雲の待ちは釦の字の横（cloudLabel）に足すだけ。 */
+  function cloudLabel() { var c = lastShelf && lastShelf.cloud; return (c && (c.n | 0) > 0) ? ('雲 ' + ((c.n | 0)) + '件・' + (Math.round((Number(c.pct) || 0) * 10) / 10) + '%') : ''; }   /* v234（枠 二百十五）：1セッション≒棚 N% は釦の字から外し、左上の返事パネルの『今まで N%』の行の下（#wjCap）へ */
+  function cloudBox() {   /* v236：雲に並んでいる枠（棚とは別の欄）。件数・見込み%は釦の横と同じ数 */
+    var c = lastShelf && lastShelf.cloud; if (!c) { return ''; }
+    var its = Array.isArray(c.items) ? c.items : [];
+    return '<div class="sh-h">' + esc(cloudLabel()) + '（雲に並んでいる枠）</div>' + (its.length ? its.map(function (x) { return '<p class="sh-i"><span class="sh-t">' + esc(String(x.title || '')) + '</span><span class="sh-m">週 約' + (Number(x.pct) || 0) + '%' + (x.type ? '・' + esc(String(x.type)) : '') + '</span></p>'; }).join('') : '<p class="sh-i">雲に並んでいる枠はありません。</p>');
+  }
+  /* v291（枠 四百五十二）：棚の各件の見積もりは、組（モデル・エフォート・窓か雲か下請けか）と大きさから、その組の実測（四百四十六の台帳）で出した週％と Fable％。元は「実測N件」か「目安」。見積もりの無い件は「未見積もり」で合計に入れない */
+  function shelfKumiText(x) { if (x.pct === null || x.pct === undefined) { return esc('未見積もり（合計に入っていない）・組 ' + String(x.kumi || '未記入')); } return esc('見積もり 週 約' + (Math.round(Number(x.pct) * 10) / 10).toFixed(1) + '%・Fable 約' + (Math.round(Number(x.fpct || 0) * 10) / 10).toFixed(1) + '%（組 ' + String(x.kumi || '') + (x.mins ? '・' + (x.mins | 0) + '分' : '') + '・元 ' + String(x.basis || '') + '）'); }
+  function paintShelf() {
+    var b = $('btnRecent'), box = $('shelfBox'); if (b) { b.textContent = shelfLabel() + (cloudLabel() ? '・' + cloudLabel() : ''); b.setAttribute('aria-expanded', shelfOpen ? 'true' : 'false'); }
+    if (!box) { return; }
+    var items = (lastShelf && Array.isArray(lastShelf.items)) ? lastShelf.items : [];
+    box.hidden = !(shelfOpen);
+    if (!shelfOpen) { return; }
+    box.innerHTML = '<div class="sh-h">' + esc(shelfLabel()) + '（採用・寝ている枠）' + ((lastShelf && typeof lastShelf.fpct === 'number') ? esc('・Fable 約' + (Math.round(lastShelf.fpct * 10) / 10).toFixed(1) + '%') : '') + ((lastShelf && (lastShelf.unest | 0) > 0) ? esc('・未見積もり ' + (lastShelf.unest | 0) + '件（合計に入っていない）') : '') + '</div>' + ((lastShelf && lastShelf.sweep) ? '<p class="sh-i"><span class="sh-m">' + esc(String(lastShelf.sweep)) + '</span></p>' : '') + (items.length ? items.map(function (x) { return '<p class="sh-i"><span class="sh-t">' + esc(String(x.title || '')) + '</span><span class="sh-m">' + (x.kumi !== undefined ? shelfKumiText(x) : '見積もり 約' + (Math.round((Number(x.pct) || 0) * 10) / 10).toFixed(1) + '%' + (x.basis === '実測' ? '（実測・似た仕事 ' + (x.nSim | 0) + ' 件の中央値）' : (x.basis === '手書き' ? '（手書き・推定）' : '')) + (x.type ? '・' + esc(String(x.type)) : '')) + '</span></p>'; }).join('') : '<p class="sh-i">採用した枠で寝ているものはありません。</p>') + ((lastShelf && (lastShelf.ideas | 0) > 0) ? '<div class="sh-h">案 ' + (lastShelf.ideas | 0) + '件（寝かせてある・回さない）</div>' : '') + cloudBox();   /* v248（枠 二百五十四）：棚は『採用』の件数と%、『案』は件数だけ別の欄 */
+  }
+  function paintBoard() { $('board').innerHTML = boardHtml(); var rb = $('btnRecent'); if (rb && rb.className.indexOf('ok') < 0 && rb.textContent.indexOf('写') !== 0 && rb.textContent.indexOf('写せ') !== 0) { rb.textContent = shelfLabel() + (cloudLabel() ? '・' + cloudLabel() : ''); } }
+

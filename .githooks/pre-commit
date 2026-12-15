@@ -1,0 +1,26 @@
+#!/bin/sh
+# 枠 750：役ごとの部品（parts/<名>/）と、公開する一枚（koushu-handan.html・panel.html）を commit の前に揃える。
+#   ・一枚だけ直して入れた回 → 部品へ写し戻して（absorb）一緒に入れる
+#   ・部品だけ直して入れた回 → 一枚を組んで（build）一緒に入れる
+#   ・両方入れた回           → 一字も違わないかだけ見る（違えば commit を止める）
+cd "$(dirname "$0")/.." || exit 1
+[ -d parts ] && [ -f tools/split-build.js ] || exit 0
+command -v node >/dev/null 2>&1 || exit 0
+staged=$(git diff --cached --name-only)
+for d in parts/*/; do
+  n=$(basename "$d")
+  [ -f "parts/$n/parts.json" ] || continue
+  tgt=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).target)' "parts/$n/parts.json")
+  w=0; p=0
+  echo "$staged" | grep -qx "$tgt" && w=1
+  echo "$staged" | grep -q "^parts/$n/" && p=1
+  if [ $w = 1 ] && [ $p = 0 ]; then
+    node tools/split-build.js absorb "$n" || exit 1
+    git add "parts/$n"
+  elif [ $w = 0 ] && [ $p = 1 ]; then
+    node tools/split-build.js build "$n" || exit 1
+    git add "$tgt"
+  fi
+  node tools/split-build.js check "$n" || { echo "pre-commit: 部品と $tgt が揃っていないので commit を止めた" >&2; exit 1; }
+done
+exit 0

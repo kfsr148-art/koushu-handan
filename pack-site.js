@@ -14,7 +14,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = __dirname, OUT = process.env.PACK_OUT || path.join(ROOT, '_site');
 const MANAGED = /^(advy|advx)-.*\.(wav\.wav|m4a)$/;   // 台帳で絞る声（方言の声・人格の部品の声）。v1506 から声は m4a（AAC）。古い .wav.wav も台帳に無ければ載せない
-const SKIP_TOP = new Set(['.git', '.github', 'node_modules', 'scratchpad', '_site', 'reports', 'shots']);   // 枠 二百六十七（本人の答え y1124-2117）：記録（reports/）と画面写し（shots/）は公開に載せない（ツールに要らない物・約50MB）。直下の .tsv も外す（下の walk）
+const SKIP_TOP = new Set(['.git', '.github', 'node_modules', 'scratchpad', '_site', 'reports', 'shots', 'parts']);   /* 枠 750：parts/（役ごとの部品）は組み上がった一枚と同じ中身なので載せない */   // 枠 二百六十七（本人の答え y1124-2117）：記録（reports/）と画面写し（shots/）は公開に載せない（ツールに要らない物・約50MB）。直下の .tsv も外す（下の walk）
 const isManaged = f => MANAGED.test(f);
 /* 枠 586：声は voice/… のフォルダへ分けた。道は tools/voice-path.js の voicePath(名) だけで組む（まだ無い間だけ同じ決めの控えで動く） */
 const voicePath = (() => { try { return require(path.join(ROOT, 'tools', 'voice-path.js')).voicePath; } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') { throw e; } return n => /^advy-/.test(n) ? 'voice/advy/' + n.charAt(5) + '/' + n : (/^advx-.*[.]m4a$/.test(n) ? 'voice/advx/' + n.split('-')[1] + '/' + n : (/[.]m4a$/.test(n) ? 'voice/' + n.replace(/[.]m4a$/, '').split('-')[0] + '/' + n : (/[.]wav[.]wav$/.test(n) ? 'voice/wav/' + n : n))); } })();

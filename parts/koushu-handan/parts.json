@@ -1,0 +1,79 @@
+{
+ "name": "koushu-handan",
+ "target": "koushu-handan.html",
+ "lines": 16474,
+ "parts": [
+  {
+   "file": "10-head-css.html",
+   "start": 1,
+   "end": 1375,
+   "role": "head と CSS（<style> 全体）"
+  },
+  {
+   "file": "20-markup-boot-room.html",
+   "start": 1376,
+   "end": 1923,
+   "role": "早期script・body マークアップ・盤面markup・DOMContentLoaded 冒頭の初期化・部屋の動画/静止画の base64（1850,1908,1922,1923行は巨大行）"
+  },
+  {
+   "file": "30-tiles-hand-voice.js.part",
+   "start": 1924,
+   "end": 2157,
+   "role": "牌の絵柄SVG・牌モデル・手牌操作・読み上げ/声の再生"
+  },
+  {
+   "file": "40-advice-text.js.part",
+   "start": 2158,
+   "end": 4790,
+   "role": "助言の文と人物表（人格七人×方言・ADV_*表・ADV_W477・声の部品）。2236-2241行は巨大データ行"
+  },
+  {
+   "file": "50-input-dora.js.part",
+   "start": 4791,
+   "end": 5224,
+   "role": "数字入力・ランダム配牌・ドラ表示牌の割り出し"
+  },
+  {
+   "file": "60-core-analyze.js.part",
+   "start": 5225,
+   "end": 5863,
+   "role": "【保護区域】JUDGEMENT：shanten・analyze()・bestShapeOneSuit"
+  },
+  {
+   "file": "70-tone-judge-facts.js.part",
+   "start": 5864,
+   "end": 8305,
+   "role": "判定文の語り口・見立て閾値・審判の重み・虎の台詞・toneFacts・切り候補・見立て行/投票欄"
+  },
+  {
+   "file": "80-quiz-detective.js.part",
+   "start": 8306,
+   "end": 10617,
+   "role": "見張り台クイズ・AIスイッチ練習・国士の見立て・探偵編ADV（9052-9067行は巨大データ行）"
+  },
+  {
+   "file": "90-misdiag-ledger-settings.js.part",
+   "start": 10618,
+   "end": 13135,
+   "role": "誤診記録・猫牌率の実測帳・判定の重み設定・指さし（DOMContentLoadedの閉じ「});」まで）"
+  },
+  {
+   "file": "100-screenshot-reader.js.part",
+   "start": 13136,
+   "end": 14338,
+   "role": "スクショ読取(①〜⑨)・カメラ撮り直し・自動更新script・ss用オーバーレイのmarkup"
+  },
+  {
+   "file": "110-minigame-tori.js.part",
+   "start": 14339,
+   "end": 16047,
+   "role": "ミニゲーム「一索の鳥」script（14349-14365行は巨大データ行）"
+  },
+  {
+   "file": "120-body-tail.html",
+   "start": 16048,
+   "end": 16474,
+   "role": "body末尾：template（マスコット使い方・phoneAdvice）・追加style・</body></html>"
+  }
+ ]
+}

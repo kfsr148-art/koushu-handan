@@ -1,0 +1,639 @@
+  // ============================================================
+  //  JUDGEMENT  —  配牌の第一感を攻守二択で固定（点棒・役・巡目は度外視）
+  // ============================================================
+    // 13枚 → 標準形シャンテン数（七対子・国士は簡略のため通常手のみ）
+    function shanten(tiles, mode){
+      // tiles: array of codes like 'm1','p5','E'
+      const man=[],pin=[],sou=[],hon={};
+      tiles.forEach(c=>{
+        if('mps'.includes(c[0])){
+          const n=+c[1];
+          if(c[0]==='m')man.push(n); else if(c[0]==='p')pin.push(n); else sou.push(n);
+        } else hon[c]=(hon[c]||0)+1;
+      });
+      const cnt=arr=>{const o=[0,0,0,0,0,0,0,0,0,0]; arr.forEach(n=>o[n]++); return o;};
+      const m=cnt(man),p=cnt(pin),s=cnt(sou);
+
+      // 字牌の面子・塔子（対子）
+      let honMelds=0, honPartial=0;
+      Object.values(hon).forEach(c=>{
+        if(c>=3) honMelds++;
+        else if(c===2) honPartial++;
+      });
+
+      // 数牌1スートを (面子, 塔子) の全分解で評価し、
+      // 各 (melds, partials) 候補を集める
+      // hp＝この分解が雀頭になれる対子を一つでも塔子に数えているか（v1516・枠 百二十八）
+      function decompose(c,i,melds,partials,results,hp){
+        // 末端まで来たら記録
+        if(i>9){ results.push([melds,partials,hp]); return; }
+        if(c[i]===0){ decompose(c,i+1,melds,partials,results,hp); return; }
+        // 暗刻
+        if(c[i]>=3){ c[i]-=3; decompose(c,i,melds+1,partials,results,hp); c[i]+=3; }
+        // 順子
+        if(i<=7&&c[i]>0&&c[i+1]>0&&c[i+2]>0){ c[i]--;c[i+1]--;c[i+2]--; decompose(c,i,melds+1,partials,results,hp); c[i]++;c[i+1]++;c[i+2]++; }
+        // 対子
+        if(c[i]>=2){ c[i]-=2; decompose(c,i,melds,partials+1,results,true); c[i]+=2; }
+        // 両面・嵌張
+        if(i<=8&&c[i]>0&&c[i+1]>0){ c[i]--;c[i+1]--; decompose(c,i,melds,partials+1,results,hp); c[i]++;c[i+1]++; }
+        if(i<=7&&c[i]>0&&c[i+2]>0){ c[i]--;c[i+2]--; decompose(c,i,melds,partials+1,results,hp); c[i]++;c[i+2]++; }
+        // 浮き牌
+        c[i]--; decompose(c,i,melds,partials,results,hp); c[i]++;
+      }
+
+      // 3スートを合成。全組合せだと重いので、各スートの非劣解だけ残す
+      function frontier(c){
+        const all=[]; decompose(c.slice(),1,0,0,all,false);
+        // (melds, 雀頭になれる対子を数えたか) ごとにpartials最大を残す
+        const best={};
+        all.forEach(([me,pa,hp])=>{ const k=me+(hp?'h':'n'); if(best[k]===undefined||pa>best[k][1]) best[k]=[me,pa,hp]; });
+        return Object.keys(best).map(k=>best[k]);
+      }
+      const fm=frontier(m), fp=frontier(p), fs=frontier(s);
+
+      // 雀頭の有無：選んだ分解の中に雀頭になれる対子が在るか（v1516・枠 百二十八）。
+      // 手牌に対子が在っても、選んだ分解がその牌を面子・塔子に使っていれば雀頭は無い。
+      // 雀頭が在れば 面子＋塔子は最大4ブロック＋雀頭1（対子も塔子に数えるので上限5）、無ければ最大4ブロック。
+      let minSt=8;
+      for(const [m1,p1,h1] of fm) for(const [m2,p2,h2] of fp) for(const [m3,p3,h3] of fs){
+        let melds = m1+m2+m3+honMelds;
+        let partials = p1+p2+p3+honPartial;
+        const hasHead = h1 || h2 || h3 || honPartial > 0;
+        let block = melds + partials;
+        const cap = hasHead ? 5 : 4;
+        if(block > cap) partials -= (block - cap);
+        if(partials < 0) partials = 0;
+        // 標準シャンテン式
+        let st = 8 - 2*melds - partials;
+        // 完成形（4面子1雀頭）は -1（和了）
+        if(melds >= 4 && partials >= 1 && (melds+partials)>=5) st = -1;
+        if(st < minSt) minSt = st;
+      }
+      // 七対子・国士無双の向聴も測り、標準形と合わせた3役の最小を返す。
+      // 良形カウントを総当たりに直したのに合わせ、受け入れの土台もここで揃える。
+      const allCnt={};
+      tiles.forEach(c=> allCnt[c]=(allCnt[c]||0)+1);
+      // 七対子：6 -（対子の種類）＋ 不足する種類ぶんの補正
+      let kinds=0, pairs=0;
+      Object.values(allCnt).forEach(c=>{ kinds++; if(c>=2) pairs++; });
+      const chiitoiSt = 6 - pairs + Math.max(0, 7 - kinds);
+      // 国士無双：13 -（么九字牌の種類）-（対子が1つでもあれば1）
+      const yao=['m1','m9','p1','p9','s1','s9','E','S','W','N','P','F','C'];
+      let koKinds=0, koPair=0;
+      yao.forEach(t=>{ const c=allCnt[t]||0; if(c>=1) koKinds++; if(c>=2) koPair=1; });
+      const kokushiSt = 13 - koKinds - koPair;
+      // mode='std' のときは標準形のみの向聴を返す。
+      // 七対子に向かう手か（七対子向聴 ≤ 標準向聴か）を判定するために使う。
+      if(mode==='std') return minSt;
+      return Math.min(minSt, chiitoiSt, kokushiSt);
+    }
+
+  function analyze() {
+    // 猫牌は評価対象外。判定に進む前に取り除き、以降は本牌のみで計算する。
+    const rhand = hand.filter(t => t.suit !== 'cat');
+    const catCount = hand.length - rhand.length;   // 猫の枚数。後で擬似受け入れを注入する。
+    // 14枚以上（多牌）は配牌判定の対象外。受け入れ計算が成立しないため、
+    // 計算には一切進ませず、入れ直しを促す印だけ返して断つ。
+    if(rhand.length >= 14){
+      return { tooMany: true };
+    }
+    // counts
+    const cnt = {};                 // code -> number
+    let redCount = 0;
+    const suitNums = {man:[],pin:[],sou:[]};
+    const honorCount = {};
+    rhand.forEach(t=>{
+      cnt[t.code]=(cnt[t.code]||0)+1;
+      if(t.red) redCount++;
+      if(t.suit==='honor') honorCount[t.code]=(honorCount[t.code]||0)+1;
+      else suitNums[t.suit].push(t.num);
+    });
+    Object.values(suitNums).forEach(a=>a.sort((x,y)=>x-y));
+
+    // --- 良形カウント：全分解で最良の良形数を採る（貪欲法の取りこぼしを無くす）---
+    let goodShapes = 0;   // 良形（順子・暗刻・対子・両面）
+    let weakShapes = 0;   // 弱形（嵌張・辺張）
+
+    // 1スート c[1..9] を全分解し、最良の (good, meld, weak) を返す。
+    //   meld=順子+暗刻（完成面子）／goodP=対子+両面（良形塔子）
+    //   good=meld+goodP（面子も良形に含める）／weak=嵌張+辺張
+    //   選択基準（辞書式最大）：good最大 → 面子最大 → 弱形最大（拾える塔子は拾う）
+    // shanten() の decompose と同じ総当たりの思想。三四五六や三三三四のような
+    // 複合形を、貪欲な一本道ではなく最良の分解で数える。
+    function bestShapeOneSuit(c){
+      let best = null;
+      const better = (a,b)=> a[0]!==b[0] ? a[0]>b[0] : (a[1]!==b[1] ? a[1]>b[1] : a[2]>b[2]);
+      const path = [];   // 良形（面子・対子・両面）に使った牌の番号。印を出すために控える。
+      function rec(i, meld, goodP, weak){
+        if(i>9){
+          const cand=[meld+goodP, meld, weak];
+          if(best===null || better(cand,best)) best=[cand[0],cand[1],cand[2],path.slice()];
+          return;
+        }
+        if(c[i]===0){ rec(i+1, meld, goodP, weak); return; }
+        if(c[i]>=3){ c[i]-=3; path.push(i,i,i); rec(i, meld+1, goodP, weak); path.length-=3; c[i]+=3; }   // 暗刻
+        if(i<=7 && c[i]>0 && c[i+1]>0 && c[i+2]>0){                                 // 順子
+          c[i]--;c[i+1]--;c[i+2]--; path.push(i,i+1,i+2);
+          rec(i, meld+1, goodP, weak);
+          path.length-=3; c[i]++;c[i+1]++;c[i+2]++;
+        }
+        if(c[i]>=2){ c[i]-=2; path.push(i,i); rec(i, meld, goodP+1, weak); path.length-=2; c[i]+=2; }     // 対子
+        if(i<=8 && c[i]>0 && c[i+1]>0){                                            // 隣接：両面 or 辺張
+          const penchan = (i===1)||(i+1===9);
+          c[i]--;c[i+1]--;
+          if(penchan){ rec(i, meld, goodP, weak+1); }
+          else { path.push(i,i+1); rec(i, meld, goodP+1, weak); path.length-=2; }
+          c[i]++;c[i+1]++;
+        }
+        if(i<=7 && c[i]>0 && c[i+2]>0){ c[i]--;c[i+2]--; rec(i, meld, goodP, weak+1); c[i]++;c[i+2]++; } // 嵌張
+        c[i]--; rec(i, meld, goodP, weak); c[i]++;                                 // 浮き牌
+      }
+      rec(1,0,0,0);
+      return { good: best[0], meld: best[1], weak: best[2], nums: best[3] };
+    }
+
+    // 字牌は順子がないので単純カウント（対子・暗刻ともに良形1）
+    const shapeTiles = [];   // 良形に使った牌（人柄の印で光らせる）
+    Object.keys(honorCount).forEach(code=>{
+      const c = honorCount[code];
+      if(c>=2){ goodShapes++; shapeTiles.push({ suit:'honor', code:code, n:Math.min(c,3) }); }
+    });
+    // 数牌は全分解で最良の良形数を採る
+    for(const key of ['man','pin','sou']){
+      const c=[0,0,0,0,0,0,0,0,0,0];
+      suitNums[key].forEach(n=>c[n]++);
+      const r = bestShapeOneSuit(c);
+      goodShapes += r.good;
+      weakShapes += r.weak;
+      (r.nums || []).forEach(n=>shapeTiles.push({ suit:key, num:n, n:1 }));
+    }
+
+    // ============================================================
+    //  埋まり方の質：和了形（4面子1雀頭）に向けて、
+    //  残りブロックが「好形（両面・対子）で埋まる見込み」か
+    //  「愚形（嵌張・辺張）どまり」かを数える。
+    //  ※ goodShapes/weakShapes（判定用の良形カウント）とは別計算。
+    //    こちらは雀頭を1つ確保したうえで面子を優先して分解する。
+    // ============================================================
+    // 1スートを分解し、面子数ごとに「ターツ総数最大→好形最大」の非劣解を返す。
+    // 愚形を罰さずに拾う（拾える塔子は拾う）のが要点。
+    function decomposeSuitMW(c){
+      const out=[];
+      function rec(i, melds, good, weak){
+        if(i>9){ out.push([melds, good, weak]); return; }
+        if(c[i]===0){ rec(i+1, melds, good, weak); return; }
+        if(c[i]>=3){ c[i]-=3; rec(i, melds+1, good, weak); c[i]+=3; }
+        if(i<=7 && c[i]>0 && c[i+1]>0 && c[i+2]>0){ c[i]--;c[i+1]--;c[i+2]--; rec(i, melds+1, good, weak); c[i]++;c[i+1]++;c[i+2]++; }
+        if(c[i]>=2){ c[i]-=2; rec(i, melds, good+1, weak); c[i]+=2; }            // 対子＝好形
+        if(i<=8 && c[i]>0 && c[i+1]>0){                                          // 隣接
+          const penchan=(i===1)||(i+1===9);
+          c[i]--;c[i+1]--;
+          if(penchan) rec(i, melds, good, weak+1); else rec(i, melds, good+1, weak);
+          c[i]++;c[i+1]++;
+        }
+        if(i<=7 && c[i]>0 && c[i+2]>0){ c[i]--;c[i+2]--; rec(i, melds, good, weak+1); c[i]++;c[i+2]++; } // 嵌張
+        c[i]--; rec(i, melds, good, weak); c[i]++;                               // 浮き牌
+      }
+      rec(1,0,0,0);
+      const byMeld={};
+      out.forEach(([me,g,w])=>{
+        const tat=g+w;
+        if(!byMeld[me]){ byMeld[me]=[g,w]; return; }
+        const curTat=byMeld[me][0]+byMeld[me][1];
+        if(tat>curTat || (tat===curTat && g>byMeld[me][0])) byMeld[me]=[g,w];
+      });
+      return Object.keys(byMeld).map(me=>({melds:+me, good:byMeld[me][0], weak:byMeld[me][1]}));
+    }
+    // 雀頭を1つ仮置きし、残りで面子・ターツを最大化。
+    // 戻り：{melds, good, weak, hasPair}（雀頭を除いた残り枠のターツ内訳）
+    function blockProfile(){
+      const pairCands=[];
+      for(const key of ['man','pin','sou']){
+        const cc=[0,0,0,0,0,0,0,0,0,0];
+        suitNums[key].forEach(n=>cc[n]++);
+        for(let n=1;n<=9;n++) if(cc[n]>=2) pairCands.push({type:key, n});
+      }
+      for(const h of Object.keys(honorCount)) if(honorCount[h]>=2) pairCands.push({type:'honor', h});
+      pairCands.push(null); // 雀頭なし（好形ターツ1つを雀頭に転用）
+      let best=null;
+      for(const pc of pairCands){
+        const sn={man:[...suitNums.man], pin:[...suitNums.pin], sou:[...suitNums.sou]};
+        const hc=Object.assign({}, honorCount);
+        let hasPair=false;
+        if(pc){
+          hasPair=true;
+          if(pc.type==='honor'){ hc[pc.h]-=2; }
+          else { let removed=0; sn[pc.type]=sn[pc.type].filter(x=>{ if(x===pc.n && removed<2){removed++; return false;} return true; }); }
+        }
+        const front=[];
+        for(const key of ['man','pin','sou']){
+          const cc=[0,0,0,0,0,0,0,0,0,0];
+          sn[key].forEach(n=>cc[n]++);
+          front.push(decomposeSuitMW(cc));
+        }
+        let honMeld=0, honGood=0;
+        Object.values(hc).forEach(c=>{ if(c>=3) honMeld++; else if(c===2) honGood++; });
+        for(const a of front[0]) for(const b of front[1]) for(const cS of front[2]){
+          const melds=a.melds+b.melds+cS.melds+honMeld;
+          let good=a.good+b.good+cS.good+honGood;
+          let weak=a.weak+b.weak+cS.weak;
+          // 面子4枠を超えるターツは捨て塔子。好形を温存し、愚形から削る。
+          let over=melds+good+weak-4;
+          if(over>0){ const cw=Math.min(weak,over); weak-=cw; over-=cw; const cg=Math.min(good,over); good-=cg; over-=cg; }
+          let effMelds=melds, effGood=good, effWeak=weak, effPair=hasPair;
+          if(!hasPair){
+            if(good>0){ effGood=good-1; effPair=true; }
+            else if(weak>0){ effWeak=weak-1; effPair=true; }
+          }
+          // 評価：雀頭確保 > 面子最大 > ターツ総数最大 > 好形最大
+          const score=[effPair?1:0, effMelds, effMelds+effGood+effWeak, effGood];
+          if(!best){ best={melds:effMelds,good:effGood,weak:effWeak,hasPair:effPair,score}; continue; }
+          const s=score,t=best.score;
+          if(s[0]>t[0]||(s[0]===t[0]&&s[1]>t[1])||(s[0]===t[0]&&s[1]===t[1]&&s[2]>t[2])||(s[0]===t[0]&&s[1]===t[1]&&s[2]===t[2]&&s[3]>t[3])){
+            best={melds:effMelds,good:effGood,weak:effWeak,hasPair:effPair,score};
+          }
+        }
+      }
+      return best || {melds:0, good:0, weak:0, hasPair:false};
+    }
+    const fillProf = blockProfile();
+    const fillRemain = Math.max(0, 4 - fillProf.melds);          // 雀頭別・面子4枠の残り
+    const fillGood = Math.min(fillProf.good, fillRemain);        // 好形で埋まる見込み
+    const fillWeak = Math.min(fillProf.weak, Math.max(0, fillRemain - fillGood)); // 愚形どまり
+
+    // ============================================================
+    //  受け入れの広さ（伸びしろ）を測る
+    //  各牌について「引いたら手が進むか」を数え、
+    //  有効牌の種類数で「広い手／狭い手」を判定する
+    // ============================================================
+    // 現在の手牌から到達できる最小シャンテン数を求め、
+    // 山に残る34種を1枚ずつ加えてシャンテンが減る牌を「有効牌」とする
+    function tilesArray(h){
+      const a=[];
+      h.forEach(t=>{
+        if(t.suit==='honor') a.push(t.code);
+        else a.push(t.suit[0]+t.num);
+      });
+      return a;
+    }
+
+    const baseTiles = tilesArray(rhand);
+    // 枚数が13でなくても判定できるよう拡張：
+    //   13枚 → そのまま
+    //   13枚未満 → 不足分を「形に絡まないダミー字牌」で補い、13枚相当で向聴を測る
+    //             （ダミーは孤立牌なので向聴を不当に下げない）
+    //   14枚以上 → 1枚ずつ捨てた中の最小向聴で評価（元の14枚ロジックと同趣旨）
+    let acceptTypes = 0, acceptTiles = 0, baseShanten = 99;
+
+    // 計算用に13枚相当へ正規化したタイル列を作る
+    function normalizeForShanten(tiles){
+      const t = tiles.slice();
+      if(t.length === 13) return t;
+      if(t.length < 13){
+        // 不足分を、場に4枚未満で最も孤立しやすい字牌で埋める
+        const honors = ['E','S','W','N','P','F','C'];
+        let hi = 0;
+        while(t.length < 13){
+          // 既存と重複しにくい字牌を順に足す（向聴に絡みにくくする）
+          const code = honors[hi % honors.length];
+          const cur = t.filter(c=>c===code).length;
+          if(cur < 1){ t.push(code); }    // 同じ字牌は1枚までに留め、対子化させない
+          hi++;
+          if(hi > 200) { t.push(honors[0]); } // 念のための無限ループ防止
+        }
+        return t;
+      }
+      return t; // 14枚以上はそのまま渡し、下で捨て牌を選ぶ
+    }
+
+    if((baseTiles.length + catCount) >= 10 && baseTiles.length <= 18){
+      const allTiles=[];
+      for(const su of ['m','p','s']) for(let n=1;n<=9;n++) allTiles.push(su+n);
+      ['E','S','W','N','P','F','C'].forEach(h=>allTiles.push(h));
+
+      if(baseTiles.length <= 13){
+        // 13枚以下：13枚相当に正規化して向聴と受け入れを測る
+        const tiles13 = normalizeForShanten(baseTiles);
+        baseShanten = shanten(tiles13);
+        allTiles.forEach(code=>{
+          const have = baseTiles.filter(c=>c===code).length;
+          if(have>=4) return;
+          const plus = tiles13.concat([code]);
+          if(baseShanten <= 0){
+            if(shanten(plus) === -1){ acceptTypes++; acceptTiles += (4 - have); }
+          } else {
+            let bestSt=99;
+            const uniq=[...new Set(plus)];
+            uniq.forEach(disc=>{
+              const idx=plus.indexOf(disc);
+              const left=plus.slice(0,idx).concat(plus.slice(idx+1));
+              const st=shanten(left);
+              if(st<bestSt) bestSt=st;
+            });
+            if(bestSt < baseShanten){ acceptTypes++; acceptTiles += (4 - have); }
+          }
+        });
+      } else {
+        // 14枚以上：1枚捨てた中の最小向聴を基準シャンテンとする
+        const uniqDisc=[...new Set(baseTiles)];
+        let bestBase=99, bestLeft=null;
+        uniqDisc.forEach(disc=>{
+          const idx=baseTiles.indexOf(disc);
+          const left=baseTiles.slice(0,idx).concat(baseTiles.slice(idx+1));
+          const st=shanten(left);
+          if(st<bestBase){ bestBase=st; bestLeft=left; }
+        });
+        baseShanten = bestBase;
+        // 受け入れは、その最良の捨て牌後の手（13枚相当）を基準に測る
+        const ref = bestLeft || baseTiles.slice(0,13);
+        allTiles.forEach(code=>{
+          const have = ref.filter(c=>c===code).length;
+          if(have>=4) return;
+          const plus = ref.concat([code]);
+          if(baseShanten <= 0){
+            if(shanten(plus) === -1){ acceptTypes++; acceptTiles += (4 - have); }
+          } else {
+            let bestSt=99;
+            const uniq=[...new Set(plus)];
+            uniq.forEach(disc=>{
+              const idx=plus.indexOf(disc);
+              const left=plus.slice(0,idx).concat(plus.slice(idx+1));
+              const st=shanten(left);
+              if(st<bestSt) bestSt=st;
+            });
+            if(bestSt < baseShanten){ acceptTypes++; acceptTiles += (4 - have); }
+          }
+        });
+      }
+      // 猫牌の擬似受け入れ：猫は判定で除外され字牌ダミーで埋まるが、実戦で孤立した数牌を
+      // 打てば字牌より受けが広い。その差（数牌孤立1枚=平均約22枚、字牌ダミー比+約13枚）を
+      // 猫1枚につき注入し、孤立牌を打った場合の受けへ寄せる。向聴は floater 扱いのまま動かさない。
+      if(catCount > 0){
+        // 孤立数牌の受け差は位置で決まる：端(1,2,8,9)平均+10枚、中(3-7)+16枚（隣の数=受けの差）。
+        // 配牌30万回の実測で、現れる孤立数牌は端60.6%・中39.4%。その割合で加重平均した
+        // +12.364枚/枚を注入する。端か中かを選ばせず、出現確率で按分した一律値。
+        acceptTiles += Math.round(catCount * 12.364);
+        acceptTypes += catCount * 4;
+        acceptTiles = Math.min(acceptTiles, 80);   // 暴走防止：受けが非常に広い域で頭打ち
+        acceptTypes = Math.min(acceptTypes, 34);
+      }
+    }
+    // 広さの分類：シャンテン数が深いほど受け入れは多くて当然なので、
+    // 段階ごとに「広い／狭い」の基準を変える
+    let widthLabel, widthGood;
+    if(baseShanten <= 0){
+      // テンパイ：待ち枚数で判定
+      if(acceptTiles >= 7)      { widthLabel='好形待ち';   widthGood=true; }
+      else if(acceptTiles >= 4) { widthLabel='ふつうの待ち'; widthGood=true; }
+      else                      { widthLabel='愚形待ち';   widthGood=false; }
+    } else if(baseShanten === 1){
+      if(acceptTiles >= 40)     { widthLabel='非常に広い'; widthGood=true; }
+      else if(acceptTiles >= 24){ widthLabel='広い';       widthGood=true; }
+      else if(acceptTiles >= 12){ widthLabel='ふつう';     widthGood=true; }
+      else                      { widthLabel='狭い';       widthGood=false; }
+    } else {
+      // 2向聴以深
+      if(acceptTiles >= 50)     { widthLabel='非常に広い'; widthGood=true; }
+      else if(acceptTiles >= 36){ widthLabel='広い';       widthGood=true; }
+      else if(acceptTiles >= 20){ widthLabel='ふつう';     widthGood=true; }
+      else                      { widthLabel='狭い';       widthGood=false; }
+    }
+
+    // ---打点の種：ドラ枚数 / 赤 / 役牌の刻子見込み（三元牌）---
+    // 役牌の対子＝刻子化見込みで打点に算入。三元牌（白發中）の対子それぞれ+1。
+    // 席（場風・自風）は v1471 で丸ごと外した。風牌の対子は役牌に数えない。
+    let yakuhaiValue = 0;
+    const yakuhaiNames = [];
+    Object.keys(honorCount).forEach(code=>{
+      if(honorCount[code] < 2) return;
+      if(YAKUHAI.has(code)){
+        yakuhaiValue += 1;
+        yakuhaiNames.push(honorData[code].label + 'の対子');
+      }
+    });
+    const yakuhaiPair = yakuhaiValue > 0;
+    // 孤立したドラは半分に数える。同じ牌が一枚きりで、数牌なら同色±2に相棒がいない状態。
+    // 使えないまま切ることになりやすく、組に入ったドラと同じ打点として扱うのは過大なため。
+    let doraEff = doraCount;
+    let doraIsolated = false;
+    if(doraCount === 1){
+      const dCode = doraIndicator ? indicatorToDora(doraIndicator) : null;
+      const dt = dCode ? hand.filter(t => t.code === dCode) : [];
+      if(dt.length === 1){
+        const d0 = dt[0];
+        const joined = (d0.suit === 'honor') ? false
+          : hand.some(o => o !== d0 && o.suit === d0.suit && Math.abs(o.num - d0.num) <= 2);
+        if(!joined){ doraEff = 0.5; doraIsolated = true; }
+      }
+    }
+    const doraValue = doraEff + redCount + yakuhaiValue;
+    const valueSources = [];
+    if(doraCount>0) valueSources.push('ドラ'+doraCount + (doraIsolated ? '（孤立）' : ''));
+    if(redCount>0)  valueSources.push('赤'+ (redCount>1? redCount : ''));
+    yakuhaiNames.forEach(n=> valueSources.push(n));
+    // 境目は執事の票（doraValue >= 1）と揃える（v1429）。孤立ドラ一枚の 0.5 は「打点あり」に数えない。
+    // 4000行の実測（打点の種が赤五一枚だけの手で代用）＝孤立は和了16.3%・点棒+62 で、
+    // 打点0（18.0%・−72）に近く、組に入る場合（20.9%・+622）とは離れている。
+    const hasValue = doraValue>=1;
+
+    // --- 判定ロジック（ドラ枚数で形の要求が変動）---
+    // 基本は良形4ブロックで攻め。打点が厚いほど、必要な良形数を下げる。
+    //   打点 0      → 良形4以上（打点なしでも、まっすぐ進む良形手は押し寄り。リーチの存在ゆえ真の打点0はない）
+    //   打点 1      → 良形4以上
+    //   打点 2      → 良形3以上（ドラ2あれば多少形が悪くても前に出る）
+    //   打点 3以上  → 良形2以上（打点が暴力。形が粗くても攻め寄り）
+    let shapeNeeded;
+    if(doraValue<=0)      shapeNeeded = 4;
+    else if(doraValue===1) shapeNeeded = 4;
+    else if(doraValue===2) shapeNeeded = 3;
+    else                   shapeNeeded = 2;
+
+    // ============================================================
+    //  攻めの手の「向かいやすい方向」を読む（配牌で言える範囲のみ）
+    //  予言ではなく、手なりで見えている選択肢を控えめに挙げる。
+    //  確度の高いものから拾い、最大3つまで。
+    // ============================================================
+    const directions = [];
+    const suitCount = {
+      man: suitNums.man.length,
+      pin: suitNums.pin.length,
+      sou: suitNums.sou.length
+    };
+    const honorTotal = Object.values(honorCount).reduce((s,c)=>s+c,0);
+    const suitName = { man:'萬子', pin:'筒子', sou:'索子' };
+    const maxSuit = ['man','pin','sou'].reduce((a,b)=> suitCount[b]>suitCount[a]?b:a, 'man');
+    const maxSuitN = suitCount[maxSuit];
+    const numTotal = suitCount.man + suitCount.pin + suitCount.sou;
+
+    // 対子・刻子の数（七対子・対々の気配を見るため数え直す。少量なので軽い）
+    let pairKinds = 0, tripletKinds = 0;
+    Object.values(cnt).forEach(c=>{ if(c>=3) tripletKinds++; else if(c===2) pairKinds++; });
+    const pairTotal = pairKinds + tripletKinds; // 対子相当の種類数
+
+    // 染め：清一色は数牌のみ、混一色は最多色＋字牌で測る。
+    //   字牌は混一の混じり物ではなく手の内。最多色＋字牌が厚く、他2色が薄ければ芽。
+    //   otherTwo＝最多色以外の数牌（＝混一・清一どちらでも純粋な邪魔牌）。
+    const otherTwo = numTotal - maxSuitN;
+    const honitsuN = maxSuitN + honorTotal;   // 混一の物差し：最多色＋字牌
+    if(maxSuitN >= 8 && otherTwo <= 2 && honorTotal <= 2){
+      // 数牌だけで一色がほぼ揃う：清一色の芽（字牌が少しなら混一寄り）
+      if(honorTotal >= 1) directions.push(`${suitName[maxSuit]}の混一色`);
+      else directions.push(`${suitName[maxSuit]}の清一色`);
+    } else if(honitsuN >= 8 && maxSuitN >= 6 && otherTwo <= 2 && honorTotal >= 1){
+      // 最多色＋字牌で厚い：混一色の芽（字牌を戦力に数える）
+      // ただし数牌の芯が6枚は要る。字牌頼みの薄い一色は混一と呼ばない。
+      directions.push(`${suitName[maxSuit]}の混一色`);
+    } else if(maxSuitN >= 6 && otherTwo <= 4){
+      directions.push(`${suitName[maxSuit]}への染め`);
+    }
+
+    // 七対子：対子が3種以上で、面子手が育っていない
+    if(pairKinds >= 3 && tripletKinds <= 1){
+      directions.push(`七対子（対子${pairTotal}）`);
+    }
+    // 対々：対子・刻子が3種以上あり、順子になりにくい（既に刻子がある）
+    if(tripletKinds >= 1 && pairTotal >= 3 && directions.indexOf('七対子')===-1){
+      directions.push('対々和');
+    }
+
+    // 役牌：三元牌・場風相当の対子（既存のyakuhaiPairを流用）
+    if(yakuhaiPair){
+      directions.push('役牌');
+    }
+
+    // タンヤオ：么九（1・9・字牌）が少なく、2〜8が中心
+    let terminalCount = honorTotal;
+    ['man','pin','sou'].forEach(k=> suitNums[k].forEach(n=>{ if(n===1||n===9) terminalCount++; }));
+    if(terminalCount <= 1 && numTotal >= 7 && directions.length < 3){
+      directions.push('タンヤオ');
+    }
+
+
+    // ============================================================
+    //  国士無双の芽（么九字牌の distinct 種類数で測る）
+    //  普通の手としては屑でも、么九が11種以上そろえば国士の一本道が見える（10種は迷い所・9種は九種九牌で流す）。
+    //  13種中いくつ集まっているかを数え、対子の有無も見る（向聴の目安）。
+    // ============================================================
+    const manHas = n => suitNums.man.includes(n);
+    const pinHas = n => suitNums.pin.includes(n);
+    const souHas = n => suitNums.sou.includes(n);
+    let kokushiKinds = 0;
+    [['man',1],['man',9],['pin',1],['pin',9],['sou',1],['sou',9]].forEach(([s,n])=>{
+      if((s==='man'&&manHas(n))||(s==='pin'&&pinHas(n))||(s==='sou'&&souHas(n))) kokushiKinds++;
+    });
+    kokushiKinds += Object.keys(honorCount).length;   // 字牌の distinct 種類（最大7）
+    // 么九字牌に対子があるか（あれば国士シャンテンが1つ進む）
+    let kokushiHasPair = false;
+    [['m',1],['m',9],['p',1],['p',9],['s',1],['s',9]].forEach(([s,n])=>{
+      if((cnt[s+n]||0) >= 2) kokushiHasPair = true;
+    });
+    Object.values(honorCount).forEach(c=>{ if(c>=2) kokushiHasPair = true; });
+    const kokushiSeen = kokushiKinds >= 10;   // v1505：10種以上＝国士が見える（10種は迷い所・11種以上は国士を狙う）
+    const kyushu = kokushiKinds === 9;   // 九種九牌＝流すのが基本（判定は守り）
+    const kokushiMayoi = kokushiKinds === 10;   // 10種＝迷い所（攻めのまま）
+    const kokushiShanten = 13 - kokushiKinds - (kokushiHasPair ? 1 : 0);
+
+    // 国士が見えるなら最優先で先頭に。么九が多い手はそもそも普通の方向が立たない。
+    if(kokushiSeen){
+      directions.unshift(`国士無双（13種中${kokushiKinds}）`);
+    }
+    const finalDirections = directions.slice(0,3);
+
+    // ============================================================
+    //  役満が「一歩手前」か（国士のほかは配牌での近さを牌構成で測る簡易判定）
+    //  厳密な役満向聴ではなく、構成の偏りで「ほぼ役満」の極端な配牌だけを拾う。
+    //  どの役満も配牌でここまで偏るのは稀なので、隠し玉として控えめに発火する。
+    // ============================================================
+    const hc = code => (honorCount[code] || 0);
+    const dragonCounts = [hc('P'), hc('F'), hc('C')];          // 白・發・中
+    const windCounts   = [hc('E'), hc('S'), hc('W'), hc('N')]; // 東南西北
+    const windTiles    = windCounts.reduce((a,b)=>a+b,0);
+    const dragonsPair  = dragonCounts.filter(c=>c>=2).length;  // 対子以上の三元牌の種類
+    const dragonsTrip  = dragonCounts.filter(c=>c>=3).length;  // 刻子の三元牌の種類
+    const windsPair    = windCounts.filter(c=>c>=2).length;    // 対子以上の風牌の種類
+    // 緑一色：索子の{2,3,4,6,8}と發のみ
+    const greenSet = new Set([2,3,4,6,8]);
+    let greenTiles = hc('F');
+    suitNums.sou.forEach(n=>{ if(greenSet.has(n)) greenTiles++; });
+    // 清老頭：各色の1・9のみ（字牌は含めない）
+    let chinroTiles = 0;
+    ['man','pin','sou'].forEach(k=> suitNums[k].forEach(n=>{ if(n===1||n===9) chinroTiles++; }));
+    // 四暗刻の気配：暗刻の数と雀頭の有無
+    let ankouCount = 0;
+    Object.values(cnt).forEach(c=>{ if(c>=3) ankouCount++; });
+    const hasAnyPair = Object.values(cnt).some(c=>c>=2);
+    // 九蓮の気配：一色の枚数
+    const maxSuitTiles = Math.max(suitNums.man.length, suitNums.pin.length, suitNums.sou.length);
+
+    let yakumanName = '';
+    if(kokushiShanten <= 1)                          yakumanName = '国士無双';
+    else if(honorTotal >= 12)                        yakumanName = '字一色';
+    else if(greenTiles >= 12)                        yakumanName = '緑一色';
+    else if(chinroTiles >= 12)                       yakumanName = '清老頭';
+    else if(dragonsTrip >= 2 && dragonsPair >= 3)    yakumanName = '大三元';
+    else if(windsPair >= 4 && windTiles >= 8)        yakumanName = '四喜和';
+    else if(ankouCount >= 3 && hasAnyPair)           yakumanName = '四暗刻';
+    else if(maxSuitTiles >= 12)                      yakumanName = '九蓮宝燈';
+    const yakumanReach = yakumanName !== '';
+
+
+    // 七対子に向かう手（七対子向聴 ≤ 標準向聴）では、良形を「揃った対子の数」で測る。
+    // 七対子は単騎待ちで塔子の良し悪しが関わらず、揃った対子の数こそが攻めの根拠になる。
+    // 面子手が近い手は従来の bestShapeOneSuit のまま（向かう役の物差しで測る）。
+    {
+      const normT = normalizeForShanten(tilesArray(rhand));
+      const c2={}; normT.forEach(c=> c2[c]=(c2[c]||0)+1);
+      let k2=0, p2=0; Object.values(c2).forEach(c=>{ k2++; if(c>=2) p2++; });
+      const chiitoiShanten = 6 - p2 + Math.max(0, 7 - k2);
+      const stdShanten = shanten(normT, 'std');
+      if(chiitoiShanten < stdShanten){
+        goodShapes = p2;   // 良形＝揃った対子の数
+        weakShapes = 0;    // 七対子に塔子の概念はない
+      }
+    }
+    // まとまりの総数は、七対子ルートの上書きが済んだ後で数える（v1429）。
+    // 上書き前に数えると、エンジンが採らなかった面子手の分解の数を「総数」と名乗ることになり、
+    // 判定（shapeOK）や虎の台詞が見る goodShapes と食い違う（4000行で493件・12.3%）。
+    const totalBlocks = goodShapes + weakShapes;
+    const shapeOK = goodShapes >= shapeNeeded;
+
+    // 受け入れの広さで微調整：
+    //   良形が1つ足りなくても、受け入れが非常に広ければ攻めに格上げ
+    //   良形が足りていても、受け入れが極端に狭ければ攻めを見送り（安手のみ）
+    //   席は v1471 で丸ごと外した。親子の差は付けず、いつも子の線で見る。
+    let verdict, edgeFlag = false;
+    if(shapeOK){
+      const narrowDefend = acceptTiles < 8 && doraValue <= 1;
+      verdict = narrowDefend ? 'defend' : 'attack';
+      if(narrowDefend) edgeFlag = true;                        // 攻の形だが受けが狭く守へ倒した紙一重
+    } else {
+      // 幅の関門は向聴の層ごとに置く（較正-1・2026-08-29 の4000行の実測で確定）。
+      //   向聴2 …… 25枚／向聴3 …… 60枚／向聴4以上 …… 幅では救わない（関門を置かない）。
+      //   向聴0と1は件数が18件しかないため線を引けず、向聴2の値を流用する。
+      //   ＊向聴3は 2026-09-14（較正-2）で関門を外した。10000局40000手の引き直しで、
+      //     赤あり1622件・赤なし878件のどちらも「関門なし」が取り違え最少だった。
+      //     当てると471手（1.18%）が攻→守へ動き、守りが正解だった手が299・攻めが正解だった手が172。
+      //     全体の的中は 67.28%→67.60%（+0.32ポイント）。
+      //   ＊親の差（親は4枚甘く・向聴3の親は60枚）は v1471 で席を外した時に除いた。いつも子の線。
+      const widthGate = baseShanten >= 3 ? Infinity : 25;
+      const wideAttack = acceptTiles >= widthGate && doraValue >= 1;
+      verdict = wideAttack ? 'attack' : 'defend';
+      if(wideAttack) edgeFlag = true;                          // 形は足りぬが受けの広さで攻へ格上げした紙一重
+    }
+    // 国士が見える手は、普通の形が屑でも「攻」へ。屑手にこそ国士の一本道がある。
+    if(kokushiSeen){ verdict = 'attack'; edgeFlag = false; }
+    else if(kyushu){ verdict = 'defend'; edgeFlag = false; }   // v1505：九種九牌は流すのが基本。判定は守り（役満の一歩手前は次の行で攻めに戻る）
+    // 役満が一歩手前の極端な配牌も、普通の形を度外視して「攻」へ。
+    if(yakumanReach){ verdict = 'attack'; edgeFlag = false; }
+
+    return { borderline: edgeFlag, goodShapes, weakShapes, totalBlocks, shapeOK, shapeNeeded, shapeTiles,
+             fillGood, fillWeak, fillRemain,
+             hasValue, valueSources, doraValue, doraCount, redCount, yakuhaiPair, verdict,
+             doraCode: doraIndicator ? indicatorToDora(doraIndicator) : null,   // 切り候補の三段目が読む（土台の直し-1）
+             baseShanten, acceptTypes, acceptTiles, widthLabel, widthGood,
+             directions: finalDirections,
+             kokushiSeen, kokushiKinds, kokushiShanten, kyushu, kokushiMayoi,
+             yakumanReach, yakumanName,
+             defHonors: honorTotal, defTerminals: (terminalCount - honorTotal) };
+  }
+

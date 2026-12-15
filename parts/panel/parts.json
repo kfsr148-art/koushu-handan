@@ -1,0 +1,67 @@
+{
+ "name": "panel",
+ "target": "panel.html",
+ "lines": 4077,
+ "parts": [
+  {
+   "file": "10-head-css.html",
+   "start": 1,
+   "end": 541,
+   "role": "head（meta）と style（CSS 全部）。見た目の直しはここだけ"
+  },
+  {
+   "file": "20-body.html",
+   "start": 542,
+   "end": 758,
+   "role": "khErr 診断スクリプトと body の骨組み（見出しの帯・各箱・8個の釦・棚箱・過去の札）。verTag の手前まで"
+  },
+  {
+   "file": "30-ver.html.part",
+   "start": 759,
+   "end": 803,
+   "role": "版の三箇所（verTag の字・panel-core.js?_v=・PANEL_VER と巨大な版の履歴コメント）と、その間の足元の印・core()・honVer。版上げはここだけを触る"
+  },
+  {
+   "file": "40-js-load-text.js.part",
+   "start": 804,
+   "end": 1432,
+   "role": "script 前半：版確認（checkPanelVer）・終了予定・写した印・見た印・拍・待ちの種類・状態行の字づくり・boardHtml・recentText・copyInto"
+  },
+  {
+   "file": "50-js-progress.js.part",
+   "start": 1433,
+   "end": 1603,
+   "role": "進み箱：omoteRows／uraLines／boxSpec／ゲージ／ETA 行／statusText／vaioSignal（secH 系）"
+  },
+  {
+   "file": "60-js-point-copy-shelf.js.part",
+   "start": 1604,
+   "end": 2121,
+   "role": "指さす（point*）・まとめて写す（copy*・boardLabel・bundleBoard・buildBundle・copyBundle）・棚と雲の箱（paintShelf・cloudBox）"
+  },
+  {
+   "file": "70-js-stateline-head-tick.js.part",
+   "start": 2122,
+   "end": 2785,
+   "role": "状態の一行（paintStateLine）・札の数え・頭の行・猫（runCatTick）・showMain・tick・pull（巡回と取り込み）"
+  },
+  {
+   "file": "80-js-facts-nowline.js.part",
+   "start": 2786,
+   "end": 3228,
+   "role": "畳んだ札の件名・paintFacts／paintBar・stateWord・findFiles・sixLines・nowLine・copyAll・copyOne（足元の事実欄と写しの本文）"
+  },
+  {
+   "file": "90-js-state-usage-yoshi.js.part",
+   "start": 3229,
+   "end": 3797,
+   "role": "paintState・使用量（paintUsage・pullUsage）・済み箱・過去の札・人手待ち・ヨシ釦（yb*）・サイズ釦・古い札の一覧・pipe 警告・tickSince"
+  },
+  {
+   "file": "95-js-pullstate-tail.js.part",
+   "start": 3798,
+   "end": 4077,
+   "role": "pullState（状態の読み込み）・押しの受け（イベント配線）・loadCopied／showMain 起動・IIFE と html の閉じ"
+  }
+ ]
+}

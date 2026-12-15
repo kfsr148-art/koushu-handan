@@ -1,0 +1,171 @@
+  /* v238：遠隔の最後の線（宛先・名・pid・見た刻）を端末に控える。読み書きできなくても欄は出る */
+  var rcLastMem = null;
+  function rcLastSave(o) { rcLastMem = o; try { localStorage.setItem('rcLast', JSON.stringify(o)); } catch (e) {} }
+  function rcLastLoad() { if (rcLastMem) { return rcLastMem; } try { var v = JSON.parse(localStorage.getItem('rcLast') || 'null'); if (v && typeof v === 'object') { rcLastMem = v; } } catch (e) {} return rcLastMem; }
+  var lastUra = null, stepsOpen = false;   /* v202：裏方（state.json の ura）・三行を開いているか */
+  var lastStateObj = {}, lastStatePulledAt = null;   /* 枠 566：表の仕事の箱の行の一覧（omoteRows）が読む state.json（applySteps が控える）と、それを読んだ時の時計（働き手の「N分」は読んだ時の時計で数える＝前と同じ） */
+  function crewRows(sh, hk) {
+    var r = [], md = function (m) { return m ? '（' + m + '）' : ''; };
+    if (sh && sh.text) { r.push('司令塔' + md(sh.model) + '：' + sh.text); }
+    (hk || []).slice(0, 3).forEach(function (w) { r.push((w.name || '働き手') + md(w.model) + '：' + [w.what, (w.min === null || w.min === undefined) ? '' : w.min + '分', w.state].filter(Boolean).join('・')); });
+    return r;
+  }
+  /* 枠 566：表の仕事の箱（omoteSec）に出す行の一覧。上から並べた順に出る。**行を足す時は、この一覧に一行足すだけ**（paintStateLine・pullState・applySteps・上の var には触らない）。
+     key＝名（見分けと検査用）・cls＝行の class（'fuse' は「この枠で使った分」の形・ほかは <p class="m 〈cls〉">）・
+     gauge＝true はゲージの下（段が残っている時だけ・行があっても箱は出さない）／false はゲージの後ろ（段が無くても行があれば箱を出す）。
+     from(d, c)＝d は state.json（applySteps が控えた lastStateObj）・c は描く時の材料 { now: 描く刻の秒, pulledAt: state を読んだ時の Date, wait: 見込みの記入待ちの行（あれば） }。
+     返すのは字か字の配列（空・null は出さない）。一つの行が落ちても、ほかの行は出る（omoteRowsOf）。 */
+  function omoteRows() {
+    var pv = function (d) { return (d && d.panelView && typeof d.panelView === 'object') ? d.panelView : {}; };
+    return [
+      { key: 'frameUse', cls: 'fuse', gauge: true, from: function (d) { var f = pv(d).frameUse; return (f && typeof f.line === 'string') ? f.line : ''; } },   /* v295（枠 515・棚 45）：「この枠で使った分 N%（始まりA%→今B%）」（panelView.frameUse.line・panel-view.js の frameUseUpdate が組む） */
+      { key: 'split', cls: 'split', gauge: true, from: function (d) { return core().splitOf(d || {}).text; } },   /* v299（枠 551 四）：「割り N本：…／割らない：…」（steps.split を panel-core.js の splitOf で） */
+      { key: 'crew', cls: 'split', gauge: true, from: function (d, c) { return crewRows(core().shireiOf(d || {}), core().hatarakiOf(d || {}, c.pulledAt || new Date())); } },   /* v300（枠 553 四）：割りの一行の下に「司令塔（model）：…」と働き手（三つまで） */
+      { key: 'mikomiWait', cls: '', gauge: false, from: function (d, c) { return c.wait ? c.wait.t : null; } },   /* v198：見込み 記入待ち（着手から90秒以内・見込みを過ぎていない時だけ） */
+      { key: 'help', cls: 'help', gauge: false, from: function (d, c) {   /* v297（枠 534）：今の枠の手伝い（下請け）を字下げで。名は元の枠の日本語の題（ura.js の jname）・走って何分 */
+        var cfm = /枠[ 　]*([0-9]+)/.exec(String(jobTitleText() || '')), cf = cfm ? cfm[1] : '', U = (d.ura && typeof d.ura === 'object') ? d.ura : null, o = [];
+        ((U && U.sub && Array.isArray(U.sub.items)) ? U.sub.items : []).forEach(function (y) { if (cf && String(y.frame || '') === cf) { var mn = (Number(y.startAt) > 0) ? ('（' + Math.max(0, Math.floor((c.now - Number(y.startAt)) / 60)) + '分）') : (y.start ? '（' + y.start + '〜）' : ''); o.push('└ 手伝い：' + String(y.jname || y.desc || '名なし') + mn); } });
+        return o; } },
+      { key: 'frames', cls: 'split', gauge: false, from: function (d) { return core().framesOf(d || {}); } },   /* 枠 728（一枠1台帳）：枠ごとの担当と待ちの訳を一枠一行（state.json の frames・panel-core.js の framesOf・司令塔と働き手の行と同じ .m の字）。frames が無ければ出さない */
+      { key: 'red', cls: 'bad', gauge: false, from: function (d) { var hop = hopList(d).length > 0; return (Array.isArray(pv(d).red) ? pv(d).red : []).filter(function (x) { return x && x.t && !(hop && x.k === 'humanop'); }).map(function (x) { return String(x.t); }); } },   /* v297（枠 534）：528 の赤三つ（panelView.red） */
+      { key: 'watchStop', cls: 'bad', gauge: false, from: function (d, c) { var at = (typeof d.at === 'number') ? d.at : 0; var al = (typeof d.aliveSec === 'number' && d.aliveSec > 0 && d.aliveSec <= 1800) ? d.aliveSec : 0; return (at > 0 && c.now - at - al > 360) ? '見張りが止まった：状態の書き出しが' + Math.floor((c.now - at) / 60) + '分止まっている' : null; } }   /* v297（枠 534）：state.json が6分古い時の見張りの止まり */
+    ];
+  }
+  function omoteRowsOf(gauge, c) {   /* 枠 566：一覧から、ゲージの下（gauge=true）かゲージの後ろ（false）の行を組む。返すのは rowH が描く { c, t } の並び */
+    var out = [], d = lastStateObj || {};
+    omoteRows().forEach(function (R) { if (!!R.gauge !== gauge) { return; } var v = null; try { v = R.from(d, c || {}); } catch (e) { v = null; } (Array.isArray(v) ? v : [v]).forEach(function (t) { if (t) { out.push({ c: R.cls, t: String(t) }); } }); });
+    return out;
+  }
+  var lastEta = null;   /* v203：表と裏方の全部終わる見込み（state.json の panelView.omote／ura） */
+  /* v202（枠 四十八）：表の仕事の行。材料は state.json の stat・subj・sNow・stepDone/stepTotal・startedAt・mikomi。
+     ＊刻は日本の時計で出す（端末の時計の帯に依らない）。「何分前」は出さない（state.json の panelView の指紋が変わらないように）。
+     ＊v210：中身は panel-core.js（VAIO の panelView と同じ物）。ここは包みだけ。 */
+  function omoteLines(o) { return core().omoteLines(o); }
+  /* v203（本人の枠 五十）：表と裏方の「全部終わる見込み」の一行。E＝{omote, ura}（state.json の panelView.omote／ura。リポジトリ直下の endat.js が組む）。今の枠だけの終わりは出さない。
+     ＊v210：中身は panel-core.js（VAIO の panelView と同じ物）。 */
+  function endLine(E, k) { return core().endLine(E, k); }
+  /* v204（本人の枠 五十一）：パネルの箱に出す字は「全部終わる見込み HH:MM」の一行だけ（元の数と訳＝src は state.json の panelView にだけ残す）。刻が無ければ空（行を出さない）。
+     ＊v210：中身は panel-core.js（VAIO の panelView と同じ物）。 */
+  function endShort(E, k) { return core().endShort(E, k); }
+  /* v204：裏方のゲージの数。done＝直近に終わった分（下請けと雲の recent）・run＝動いている分（下請けの items と雲の running）。v210：中身は panel-core.js。 */
+  function uraCount(U) { return core().uraCount(U); }
+  /* v205（本人の枠 五十四〜五十六）：ゲージの箱（全部／表の仕事／裏方）の中身。E＝{omote, ura, all}（state.json の panelView。区切り seg は endat.js の束）・U＝state.json の ura。
+     名・区切り（済み done・今 run・全体 total）・今動かしている物の一行（now）・終わりの刻（endSec）。区切りが無い（seg が無い）古い state は null。
+     ＊v210：中身は panel-core.js（VAIO の panelView と同じ物）。今の刻は使わない（あとN分はパネルの etaRow が数える）。 */
+  function boxSpec(E, U, k) { return core().boxSpec(E, U, k); }
+  /* v205：箱の終わりの一行。v180 の「終わる見込み HH:MM（あとN分）」と同じ数え方（端末の時計・pad2s・あとは切り上げ・過ぎたら赤の「見込みを過ぎた N分」）。
+     ＊endat.js が見込みを過ぎて延ばした刻（over）・今の仕事の見込みを過ぎた時（late）は赤。刻が無ければ null（行を出さない）。 */
+  /* v206（本人の枠 五十九の一）：三つの箱の頭（名の右）に「あと N分（HH:MM ごろ）」。N＝箱の終わりの刻（endat.js の endSec＝今の残り＋順番待ち＋動いている裏方）までの分（切り上げ）。
+     ＊残りが無い時は「あと 0分」（v206 の六十で、残りの無い箱は出さないので、ふだんは見えない）・残りがあるのに刻が無い時は「あと 未定」。延ばした刻（over）・今の仕事の見込みを過ぎた時（late）は赤。刻を過ぎたのに残りがある時は赤の「見込みを過ぎた N分」。 */
+  function headEta(b, nowS, late) { return core().headEta(b, nowS, late); }
+  function etaRow(b, nowS, late) { return core().etaRow(b, nowS, late); }
+  /* v205（本人の枠 五十二の一）：裏方の一本ずつは箱の上から外し、「くわしく」で開く三行へ分けて入れる。
+     動作中・走っている物＝進行中／終・成功・落ちた物＝完了（落ちた段の名も）／待っている物（雲の待ち・queued）＝予定。刻は state.json の値のまま。 */
+  function uraGroups(U) {
+    var g = { done: [], run: [], wait: [] }, a = function (x) { return Array.isArray(x) ? x : []; }, s = function (v) { return String(v == null ? '' : v); };
+    if (!U || typeof U !== 'object') { return g; }
+    var S = U.sub || {}, C = U.cloud || {};
+    a(S.items).forEach(function (x) { g.run.push('下請け：' + (s(x.desc) || '名なし') + '（' + s(x.start) + '〜）'); });
+    a(C.running).forEach(function (x) { var t = '雲：' + (s(x.name) || '名なし') + ((x.title && x.title !== x.name) ? '「' + s(x.title) + '」' : ''); if (/待|queued|waiting|pending/.test(s(x.state) + ' ' + s(x.status))) { g.wait.push(t + '（' + s(x.at) + '〜・' + (s(x.state) || '待ち') + '）'); } else { g.run.push(t + '（' + s(x.at) + '〜・' + (s(x.state) || '走行中') + '）'); } });
+    a(S.recent).forEach(function (x) { g.done.push('下請け：' + (s(x.desc) || '名なし') + '（' + s(x.start) + '〜' + s(x.end) + '・' + (s(x.state) || '済') + '）'); });
+    a(C.recent).forEach(function (x) { g.done.push('雲：' + (s(x.name) || '名なし') + '（' + s(x.at) + '〜' + s(x.upd) + '・' + (s(x.state) || '済') + (x.failStep ? '・落ちた段：' + s(x.failStep) : '') + '）'); });
+    return g;
+  }
+  /* v202（枠 四十六の三）：裏方の行。state.json の ura（sub＝下請け・cloud＝雲）。刻は state.json の値（日本の時計の HH:MM）をそのまま出す。 */
+  function uraLines(U) { return core().uraLines(U); }
+  /* v212（本人の枠 七十七）：段の数・今の段・済んだ段・次の段は、state.json の生の段（steps.rows）から panel-core.js の stepsOf で毎回数える（panelView の omote.panel.steps と同じ物）。
+     生の段の無い古い state.json は stepTotal・stepDone・sNow・sDone・sNext へ落ちる（stepsOf の中）。部品が読めない時も同じ欄へ落ちる */
+  function applySteps(d) {
+    var so = null; try { so = core().stepsOf(d || {}); } catch (e) { so = null; }
+    if (!so) { d = d || {}; so = { total: (typeof d.stepTotal === 'number') ? d.stepTotal : 0, done: (typeof d.stepDone === 'number') ? d.stepDone : 0, now: String(d.sNow || ''), last: String(d.sDone || ''), next: String(d.sNext || '') }; }
+    lastStepTotal = so.total; lastStepDone = so.done; lastSNow = so.now; lastSDone = so.last; lastSNext = so.next;
+    lastStateObj = d || {}; lastStatePulledAt = new Date();   /* 枠 566：表の仕事の箱の行（omoteRows）はこの控えから描く */
+  }
+  function omoteNow() { var E0 = (typeof lastEta !== 'undefined') ? lastEta : null, es = (E0 && E0.omote && Number(E0.omote.startSec) > 0) ? Number(E0.omote.startSec) : lastStartedAt; return { stat: lastStat, subj: lastSubj, sNow: lastSNow, stepDone: lastStepDone, stepTotal: lastStepTotal, startedAt: es, mikomi: lastMikomiRaw }; }   /* v203：始まりは endat.js が控えた「その仕事を初めて見た刻」（段が増えても付け直さない）。無ければ state.json の startedAt */
+  /* v182（2026-11-20 本人の枠）：待ち（検査中・待ち・手待ちの下の雲待ち）にも「終わる見込み HH:MM（あとN分）」を出す。
+     ＊刻は見張りが種類別の前5回の中央値で出した物（kumo の「見込み HH:MM」・detail の「終了予定／再開 HH:MM」）をそのまま読む。
+     ＊刻が読めなければ赤で「見込み未記入」（「不明」とあれば「見込み不明」）。過ぎていれば赤で「見込みを過ぎた N分」。 */
+  function gaugeHtml(r, inBox) {   /* v185：手順の数で区切った横長ゲージ。済み＝緑・今の手順＝青・残り＝灰。横に小さく「今の番号/全体」
+                                     v204：r.k＝頭の小さい名（表の仕事／裏方）・r.run＝青にする区切りの数（裏方は動いている本数・無ければ1）・r.lab＝横の小さい字（無ければ今の番号/全体） */
+    var n = Math.max(1, r.total | 0), d = Math.max(0, Math.min(n, r.done | 0)), run = (r.run == null) ? 1 : Math.max(0, r.run | 0), h = '';
+    for (var i = 0; i < n; i++) { h += '<i class="' + (i < d ? 'd' : (i < d + run ? 'c' : '')) + '"></i>'; }
+    var pD = (d / n * 100).toFixed(2), pC = (Math.min(n, d + run) / n * 100).toFixed(2);   /* v217（枠 百二十五）：目盛り一本が6px未満になる箱では、目盛りを隠し、この割合で一本の帯を塗る（切り替えは fitGauges が箱の幅を見て .band を付ける） */
+    var g = '<div class="stg" style="--d:' + pD + '%;--c:' + pC + '%">' + (r.k ? '<span class="stg-k">' + esc(r.k) + '</span>' : '') + '<span class="stg-bar">' + h + '</span><span class="stg-n">' + (r.lab != null ? esc(String(r.lab)) : core().stepLab(d, n)) + '</span></div>';
+    return inBox ? ('<div class="pb">' + g + '</div>') : ('<li class="steps">' + g + '</li>');
+  }
+  function waitEtaRow() {
+    var nowS = Math.floor(Date.now() / 1000);
+    if (lastStat === '作業中' || !(lastStat === '検査中' || lastStat === '待ち' || String(lastKumo || '') !== '')) { return null; }
+    var src = String(lastKumo || '') + ' ' + String(lastDetail || '');
+    var m = src.match(/(?:見込み|終了予定|再開)[ ]*([0-9]{1,2}):([0-9]{2})/);
+    if (!m) { return /不明/.test(src) ? { t: '見込み不明', c: 'eta' } : { t: '見込み未記入', c: 'bad' }; }   /* v213（本人の枠 八十四）：雲の見込みが立たない（記録が無い）間は「見込み不明」を赤にしない */
+    var d = new Date(); d.setHours(Number(m[1]), Number(m[2]), 0, 0);
+    var sec = Math.floor(d.getTime() / 1000); if (sec < nowS - 12 * 3600) { sec += 24 * 3600; }   /* v309：零時の直後（0:00〜0:15）は、15分前の刻 23:5x が今日の夜として先に出て超過の赤が消えた。12時間より先の刻は前の日の刻とみる */
+    if (sec > nowS + 12 * 3600) { sec -= 24 * 3600; }
+    if (sec > nowS) { return { t: '終わる見込み ' + pad2s(sec) + '（あと' + Math.ceil((sec - nowS) / 60) + '分）', c: 'eta' }; }
+    return { t: '見込みを過ぎた ' + Math.floor((nowS - sec) / 60) + '分', c: 'bad' };
+  }
+  function etaLineText() {   /* 様子を写す用：作業中は mikomi、待ちは waitEtaRow。どちらでもなければ「なし」 */
+    var nowS = Math.floor(Date.now() / 1000), r = null;
+    if (lastStat === '作業中') {
+      var e = mkEndSec();   /* v213：見込みを書いた刻＋見込み */
+      if (e > 0) { r = (e > nowS) ? ('終わる見込み ' + pad2s(e) + '（あと' + Math.ceil((e - nowS) / 60) + '分）') : ('見込みを過ぎた ' + Math.floor((nowS - e) / 60) + '分'); }
+      else if (lastStartedAt > 0 && nowS - lastStartedAt < 90 && !/[^ ]/.test(String(lastMikomiRaw || ''))) { r = '見込み 記入待ち（着手から90秒以内）'; }   /* v198 */
+      else { r = /不明/.test(lastMikomiRaw) ? '見込み不明' : '見込み未記入'; }
+    } else { var w = waitEtaRow(); if (w) { r = w.t; } }
+    return r || 'なし（作業も待ちも無い）';
+  }
+  /* v197（枠J）：様子を写すの「順番待ち：〈届いた刻〉〈件名〉」。数え手は orders-count.js（state.json の foot.waitList・数と同じ行）。 */
+  function waitListLines(F) {
+    var HD = (F && F.handedList) || [], hd = [], k; for (k = 0; k < HD.length; k++) { hd.push('手を付けた（' + HD[k].by + '）：' + HD[k].at + '　' + HD[k].head); }   /* v284（枠 四百一）：下請け・雲で手を付けた枠は順番待ちの外に別の行で出す */
+    var tail = hd.length ? String.fromCharCode(10) + hd.join(String.fromCharCode(10)) : '';
+    F = F || {};
+    if (typeof F.wait === 'number' && F.wait === 0) { return '順番待ち：なし' + tail; }
+    if (!F.waitList || !F.waitList.length) { return ((typeof F.wait === 'number') ? ('順番待ち：' + F.wait + '件（一覧は state に載っていない）') : '順番待ち：言い切れない（窓が作業中で、受け持つ枠が控えに無い）') + tail; }
+    var o = [], i; for (i = 0; i < F.waitList.length; i++) { o.push('順番待ち：' + F.waitList[i].at + '　' + F.waitList[i].head); }
+    if (F.waitMore) { o.push('順番待ち：ほか ' + F.waitMore + '件'); }
+    return o.join(String.fromCharCode(10)) + tail;
+  }
+  function statusText() {
+    var NL = String.fromCharCode(10);
+    var f = function (sec) {
+      if (!sec) { return '—'; }
+      var d = new Date(sec * 1000), p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+    };
+    var head = ''; try { head = headText() || ''; } catch (e) { head = ''; }
+    var LF = {}; try { LF = (typeof lastFoot !== 'undefined' && lastFoot) ? lastFoot : {}; } catch (e) { LF = {}; }   /* v193：検査の statusText 単体の組み立てでは lastFoot が無い（v192 の検査落ち）。無ければ空で組む */
+    var reds = [];
+    ['pipeWarn'].forEach(function (id) { var el = $(id); if (el && !/(^| )hide( |$)/.test(el.className) && String(el.textContent || '').trim()) { reds.push(String(el.textContent).trim()); } });
+    var newest = null;
+    (allRows || []).forEach(function (d) { if (d && (!newest || (d.time || 0) > (newest.time || 0))) { newest = d; } });
+    var OM = [], UR = [];   /* v202：表の仕事と裏方。組めない回もその旨を写す */
+    try { OM = omoteLines(omoteNow()); } catch (e) { OM = ['表の仕事：組めない'];  }
+    try { UR = uraLines((typeof lastUra !== 'undefined') ? lastUra : null); } catch (e) { UR = ['裏方：組めない']; }
+    return [nowLine(),   /* v202（枠 四十七の二）：頭の番地（notices-<刻>.json）は外した */
+      '状態：' + (head || '—') + (lastSubj ? '／' + lastSubj : '') + '（パネル v' + PANEL_VER + '）',
+      '最後の合図：' + (lastEvName || '—') + '（' + f(lastEvAt) + '）',
+      '遠隔：' + (lastRcName || '—') + (lastRcPid ? '・pid ' + lastRcPid : ''),
+      '見込み：' + (function () { try { return etaLineText(); } catch (e) { return '—'; } })(),
+      (function () { try { var E5 = (typeof lastEta !== 'undefined') ? lastEta : null, U5 = (typeof lastUra !== 'undefined') ? lastUra : null, o5 = []; ['all', 'omote', 'ura'].forEach(function (k) { var b = boxSpec(E5, U5, k); if (b) { o5.push(b.k + ' ' + b.done + '/' + b.total + (b.endAt ? '（' + b.endAt + '）' : '')); } }); return 'ゲージ：' + (o5.length ? o5.join('・') : '区切りが state.json に載っていない'); } catch (e) { return 'ゲージ：組めない'; } })(),   /* v205：三つの箱の済み/全体 */
+      (function () { try { return endLine((typeof lastEta !== 'undefined') ? lastEta : null, 'omote'); } catch (e) { return '表の仕事の全部終わる見込み：組めない'; } })(),   /* v203 */
+      OM.join(NL),
+      '裏方：' + NL + (function () { try { return endLine((typeof lastEta !== 'undefined') ? lastEta : null, 'ura'); } catch (e) { return '裏方の全部終わる見込み：組めない'; } })() + NL + UR.join(NL),
+      '赤い行：' + (reds.length ? reds.join('／') : 'なし'),
+      '札の結び：' + ((LF && typeof LF.unlinked === 'number') ? ('結べなかった札 ' + LF.unlinked + '件（今日）') : '数えられていない') + (LF && typeof LF.wait === 'number' ? '／順番待ち ' + LF.wait + '件' : '／順番待ちは言い切れない'),
+      waitListLines(LF),
+      '一番新しい札：' + (newest ? f(newest.time) + '「' + (newest.title || '(題なし)') + '」' : 'なし'),
+      '押した刻：' + f(Math.floor(Date.now() / 1000))].join(NL);
+  }
+  /* 枠 三百三十二〜三百三十五（v265）：「様子を写す」を押すと、今まで通り写し、写す字の最後に VAIO の状態の写し vaio-snap.md の番地を一行足す。同時に ntfy の話題（ヨシの釦と同じ・電話の localStorage だけ）へ『vaio-look』と、いま写した様子の字を送る（VAIO の聞き手が受けて、読むだけの写し＝窓の画面の最後の40行・段の台帳・雲の走り・落ちた走りの記録・見張りの記録・待ちの一覧・メモリ を vaio-snap.md に書いて公開する。何も直さず窓を起こさない。札・digest には載せない）。
+     ＊写す字は押した瞬間に同期で組み、送りは待たない（iOS Safari は押したその場でないと写せない）。ntfy の本文は4000バイトまでに切る。 */
+  var VAIO_SNAP_URL = 'https://kfsr148-art.github.io/koushu-state/vaio-snap.md';
+  function vaioSignal(panelText) {
+    var topic = ybTopic(); if (!topic) { return; }
+    var body = 'vaio-look' + String.fromCharCode(10) + String(panelText || '');
+    try {
+      if (typeof TextEncoder !== 'undefined') { var enc = new TextEncoder(); while (enc.encode(body).length > 3900 && body.length > 20) { body = body.slice(0, body.length - 60); } }
+      else if (body.length > 1300) { body = body.slice(0, 1300); }
+      fetch('https://ntfy.sh/' + encodeURIComponent(topic), { method: 'POST', body: body }).catch(function () { });
+    } catch (e) { }
+  }
