@@ -375,6 +375,10 @@ function redThree(d, now) {
     const ws = path.join(home, 'watch-status.log');
     if (fs.existsSync(ws)) { const age = now - Math.floor(fs.statSync(ws).mtimeMs / 1000); if (age > 360) { o.push({ k: 'watch', t: '見張りが止まった：watch-notify の足跡が' + Math.floor(age / 60) + '分動かない' }); } }
   } catch (e) { }
+  // 2026-12-17 枠 815・818：調べ直しても済まず本人の一言が要る止まり（tomari.jsonl の「本人へ上げる」・断られた命令は分け「権限」）を異変に。tomari.js done で消える・7日で出さない・inbox.txt が無くても出すので外に置く
+  try { const TL = fs.readFileSync(path.join(home, 'tomari.jsonl'), 'utf8').split('\n'), last = {}; TL.forEach(function (l) { if (!l) { return; } let r; try { r = JSON.parse(l); } catch (e) { return; } if (r && r.key) { last[r.key] = r; } });
+    Object.keys(last).map(function (k) { return last[k]; }).filter(function (r) { const at = Date.parse(String(r.at || '').replace(' ', 'T') + '+09:00') / 1000; const up = r.up !== undefined ? !!r.up : (r.kind === '本人の決め' || r.kind === '権限' || Number(r.sameKind) >= 3 || (r.kind === '不明' && Number(r.sameKind) >= 2)); return r.t === 'stop' && up && at > now - 7 * 86400; }).slice(-3)
+      .forEach(function (r) { o.push({ k: 'tomari', t: '🙋 本人の一言が要る止まり：' + String(r.key).slice(0, 30) + '（' + r.kind + '・' + String(r.step || '') + '）' + String(r.what || '').slice(0, 50) + (r.got ? '／訳：' + String(r.got).slice(0, 30) : '') }); }); } catch (e) { }
   // 2026-12-09 枠 556 五：鈴だけで枠なし（bridge-ledger.js --none が bell-noframe.json に {at, mark, hm} を書く・枠を受けた呼びで消す）。6時間で出さない。inbox.txt が無くても出すので外の try に置く。
   if (!tb) try { const BN = JSON.parse(fs.readFileSync(path.join(home, 'bell-noframe.json'), 'utf8')), ba = Number(BN && BN.at); if (ba > 0 && now - ba >= 0 && now - ba < 21600) { o.push({ k: 'bellnoframe', t: '鈴だけで枠なし（' + (String(BN.hm || '') || '刻不明') + ' の鈴・橋に新しい枠が無い）' }); } } catch (e) { }
   return o;
