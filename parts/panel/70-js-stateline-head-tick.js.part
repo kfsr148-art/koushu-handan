@@ -101,7 +101,7 @@
         var oB = BX.omote;   /* 枠 763・764（本人「ゲージはさ、消すなよ」）：箱の表は今までの頭（表の仕事・あと N分・モデル）とゲージ（n/m）をそのまま残し、その下に今の段の短い字を一行だけ。ほかの行はくわしくの中 */
         var fN = [], fBad = null, hopOn = hopList(lastStateObj || {}).length > 0;   /* 枠 766（v317）：顔の知らせは一つ（オヌシの一手か赤の一番目）。オヌシの一手は上の白い太枠（#hopBox）が出ている時は箱に重ねない */
         oExtra.forEach(function (x) { if (/^オヌシの一手/.test(String(x.t))) { if (!hopOn) { fN.push(x); } } else if (x.c === 'bad' && !fBad && !/^鈴だけで枠なし/.test(String(x.t))) { fBad = x; } });   /* 枠 774 の3（v320）：「鈴だけで枠なし」は本人の手が要らない赤なので顔に出さない（くわしくの中には今まで通り出る） */
-        if (fBad) { fN.push(fBad); }
+        /* 枠 790（v324）：赤の一番目は顔に積まない（「異変」の釦の中へ）。オヌシの一手（本人の手が要る）は今どおり顔に */
         /* 枠 771（v318・本人「仕事が終わるたびに毎回ひとりでに消える仕組みを」）：仕事が閉じた（段が全部済み、かつ今の仕事を始めた後に札が出た／今の仕事が無い）時は箱（ゲージ）を出さない。札の前の n/n は 766 のとおり残す */
         var oClosed = !!(oB && oB.total > 0 && oB.done >= oB.total && ((typeof lastCardAt === 'number' && lastCardAt > 0 && lastCardAt >= (lastStartedAt || 0)) || !(lastStartedAt > 0)));
         if (oB && oB.total > 0 && !oClosed) {   /* 枠 766（v317・本人「ゲージは消すな」）：段が全部済んでもゲージ（n/n）を消さない。今の段の一行は段が残っている時だけ */

@@ -56,6 +56,9 @@
         var evEl = $('evTag');
         if (evEl) { var evN = String(d.ev || ''); if (evN) { var evD = new Date((d.evAt || 0) * 1000); evEl.textContent = '最後の合図：' + evN + (d.evAt ? '（' + ('0' + evD.getHours()).slice(-2) + ':' + ('0' + evD.getMinutes()).slice(-2) + ':' + ('0' + evD.getSeconds()).slice(-2) + '・' + Math.max(0, Math.floor((Date.now() / 1000 - d.evAt) / 60)) + '分前）' : '');   /* v181：状態は最後の合図と刻をそのまま出す */ evEl.hidden = false; } else { evEl.textContent = '最後の合図：なし'; evEl.hidden = false; } }
         lastFoot = d.foot || {};   /* v192：様子を写すの「札の結び」が使う */ lastUra = (d.ura && typeof d.ura === 'object') ? d.ura : null;   /* v202：裏方 */ lastEta = (d.panelView && d.panelView.omote && typeof d.panelView.omote === 'object' && !Array.isArray(d.panelView.omote)) ? { omote: d.panelView.omote, ura: d.panelView.ura, all: d.panelView.all } : null;   /* v203：全部終わる見込み（v205：全部＝all と区切り seg も） */
+        var rmEl = $('remainTag');   /* 枠 791（v324）：一番下の「残り N件」＝くわしくの「順番待ち N件」と同じ foot.wait */
+        if (rmEl) { var rmW = (d.foot && typeof d.foot.wait === 'number') ? d.foot.wait : -1; rmEl.textContent = rmW >= 0 ? ('残り ' + rmW + '件') : ''; rmEl.hidden = rmW < 0; }
+        try { paintIhen(); } catch (e) { }   /* 枠 790 */
         var ftEl = $('footTag');   /* v181 */
         if (ftEl) { var ft = d.foot || {}, fp = []; if (typeof ft.wait === 'number') { fp.push('待ち ' + ft.wait + '件'); }   /* v192：届いてまだ着手していない枠の数。言い切れない時は見張りが wait を出さず、この行ごと出さない（古い未了は数えない） */ var hl = ft.handedList || [], hb = ['下請け', '雲'], hi, hj; for (hi = 0; hi < hb.length; hi++) { var hn = [], hc = 0; for (hj = hl.length - 1; hj >= 0; hj--) { if (hl[hj].by === hb[hi]) { hc++; if (hl[hj].no) { hn.push(hl[hj].no); } } } if (hc) { fp.push('手を付けた（' + hb[hi] + '） ' + (hn.length === hc ? '枠 ' + hn.join('・') : hc + '件')); } }   /* v284（枠 四百一）：手を付けた枠は順番待ちに数えず、ここに出す */ if (ft.revive) { fp.push('起こし直し ' + ft.revive + (ft.reviveLast ? '・最後 ' + ft.reviveLast : '')); } ftEl.textContent = fp.join(' ／ '); ftEl.hidden = !fp.length; }
         var rcEl = $('rcTag');
@@ -235,6 +238,38 @@
       yAsk();
     });
   })();
+  /* 枠 796（v324）：「YouTube 要点」の釦（訳すと兼ねない・いつも出す）。写したリンクが YouTube なら『yoyaku <www.youtube.com/watch?v=id>』をヨシの釦と同じ話題へ送る（787 と同じ道）。
+     写しが YouTube でない時は入れ欄で訊く。送った後は字を 4 秒だけ「送った」に */
+  (function () {
+    var tb = $('btnYt'); if (!tb) { return; }
+    var tNorm = function (s) { var m = /https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^ ]*&)?v=|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(String(s || '')); return m ? 'https://www.youtube.com/watch?v=' + m[1] : ''; };
+    var tSay = function (t) { tb.textContent = t; setTimeout(function () { tb.textContent = 'YouTube 要点'; }, 4000); };
+    var tSend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { tSay('宛先が無い'); return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: 'yoyaku ' + u }).then(function (r) { tSay(r && r.ok ? '送った' : '送れない'); }, function () { tSay('送れない'); }); } catch (e) { tSay('送れない'); } };
+    var tAsk = function () { var v = window.prompt('YouTube のリンクを貼ってください', ''); var u = tNorm(v); if (u) { tSend(u); } else if (v) { tSay('YouTube でない'); } };
+    tb.addEventListener('click', function () {
+      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { var u = tNorm(t); if (u) { tSend(u); } else { tAsk(); } }, tAsk); return; } } catch (e) { }
+      tAsk();
+    });
+  })();
+  /* 枠 790（v324）：「異変」の釦。顔から外した異常の知らせを一か所に：見出しの帯（#beatLine）・赤い帯（#pipeWarn）・表の仕事の赤い行（panelView.red・オヌシの一手は除く）・見張りの止まり。
+     数を釦に出し（1 件以上は赤）、押すと下に全部を一行ずつ開く。知らせは捨てない（くわしくの中の赤い行も今どおり） */
+  var ihenOpen = false;
+  function ihenItems() {
+    var o = [], d = lastStateObj || {}, c = { now: Math.floor(Date.now() / 1000), pulledAt: lastStatePulledAt || new Date() };
+    var bl = $('beatLine'); if (bl && !bl.hidden && String(bl.textContent || '').trim()) { o.push(String(bl.textContent).trim()); }
+    var pw = $('pipeWarn'); if (pw && !/(^| )hide( |$)/.test(pw.className) && String(pw.textContent || '').trim()) { o.push(String(pw.textContent).trim()); }
+    try { omoteRows().forEach(function (R) { if (R.key !== 'red' && R.key !== 'watchStop') { return; } var v = null; try { v = R.from(d, c); } catch (e) { v = null; } (Array.isArray(v) ? v : [v]).forEach(function (t) { if (t && o.indexOf(String(t)) < 0) { o.push(String(t)); } }); }); } catch (e) { }
+    return o;
+  }
+  function paintIhen() {
+    var b = $('btnIhen'), ul = $('ihenList'); if (!b || !ul) { return; }
+    var it = ihenItems();
+    b.textContent = '異変 ' + it.length + '件'; b.className = 'cpall' + (it.length ? ' on' : ''); b.setAttribute('aria-expanded', ihenOpen ? 'true' : 'false');
+    ul.hidden = !ihenOpen;
+    ul.innerHTML = ihenOpen ? (it.length ? it.map(function (t) { return '<li class="steps"><p class="m">' + esc(t) + '</p></li>'; }).join('') : '<li class="steps"><p class="m">異変はありません</p></li>') : '';
+  }
+  $('btnIhen').addEventListener('click', function () { ihenOpen = !ihenOpen; paintIhen(); });
+  setInterval(function () { try { paintIhen(); } catch (e) { } }, 5000);
   $('pointVeil').addEventListener('click', function (e) { pointTap(e); });   /* v191：幕が押しを受ける */
   window.addEventListener('pageshow', pointGameDone);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { pointGameDone(); } });

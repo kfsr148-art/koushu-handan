@@ -186,6 +186,15 @@
     <button type="button" class="cpall url" id="btnCopyUrl">様子を写す</button>
     <button type="button" class="cpall" id="btnPoint">👆 指さす</button>
   </div>
+  <!-- 枠 790・796（v324）：三段目。「異変」＝顔から外した異常の知らせ（見出しの帯・赤い行・見張りの止まり・詰まり番の行）を全部まとめて開く（数が 1 以上なら赤）。「YouTube 要点」＝訳すと兼ねない YouTube の釦（いつも出す）。
+       残りの二つの場所は空けておく（.btn4row の四つの幅を揃えるため・見えない）。 -->
+  <div class="ihenrow btn4row" id="ihenRow">
+    <button type="button" class="cpall" id="btnIhen" aria-expanded="false">異変 0件</button>
+    <button type="button" class="cpall" id="btnYt">YouTube 要点</button>
+    <span class="cpall hide" aria-hidden="true"></span>
+    <span class="cpall hide" aria-hidden="true"></span>
+  </div>
+  <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。
        ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->
   <div id="shelfBox" class="shelfbox" hidden></div>

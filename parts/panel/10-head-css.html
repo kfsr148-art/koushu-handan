@@ -447,7 +447,15 @@
      v310 の言葉の箱（#idleBox）と、箱を押して畳んだ物を開く切り替えはやめた。止まりや赤（#beatLine・#pipeWarn・#usageMsg）は今どおり畳まない */
   body.idle-clean #headWait, body.idle-clean .weekjob, body.idle-clean #usageBand, body.idle-clean #usageTag, body.idle-clean #progBox,
   body.idle-clean .facts, body.idle-clean #verTag, body.idle-clean #evTag, body.idle-clean #footTag{display:none !important;}
-  html:not(.kw-open) #weekJob, html:not(.kw-open) #usageBand, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}   /* v317（枠 766）：使用量の長文の帯（#usageBand）も奥へ（使用量は顔の三本 #usageTag の一つだけ・同じ事を二度出さない）。v316（枠 765・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：見出しの小さい四つ（枠と予定の％・セッション％・棚・終了予定）と下の診断の三行（取得の刻・最後の合図・台帳）は「くわしく」を開いた時だけ（reports/w765.md） */
+  html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd), html:not(.kw-open) #usageBand, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}   /* v317（枠 766）：使用量の長文の帯（#usageBand）も奥へ（使用量は顔の三本 #usageTag の一つだけ・同じ事を二度出さない）。v316（枠 765・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：見出しの小さい四つ（枠と予定の％・セッション％・棚・終了予定）と下の診断の三行（取得の刻・最後の合図・台帳）は「くわしく」を開いた時だけ（reports/w765.md） */
+  /* 枠 793（v324）：顔（くわしくを閉じた形）でも見出しの行の「終了予定 HH:MM」（#wjEnd・panelView.all＝表の仕事と雲の遅い方）だけは出す。仕事が無い時は刻が空で何も出ない（idle-clean も畳む） */
+  /* 枠 792（v324）：くわしくを開いた時の下の重なった三行（本体と stable の版・最終確認・更新の行／panel の版／待ちと起こし直し）は出さない。顔の版の行は今どおり */
+  html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}
+  /* 枠 790（v324）：異常の知らせは顔に出さず「異変」の釦の中へ（見出しの帯 #beatLine・赤い帯 #pipeWarn）。中身は #ihenList が写す。試しの知らせの釦（#beatAck）は本人の手が要るので顔に残す */
+  #beatLine, #pipeWarn{display:none !important;}
+  #btnIhen.on{color:var(--act); border-color:var(--act); font-weight:700;}
+  .ihenlist li{color:var(--act);}
+  #remainTag{text-align:center;}
   .progbox .pb{margin:2px 0;}
   .progbox .m{margin:0; font-size:14px; line-height:1.5; color:var(--dim);}
   .progbox .m.eta{font-size:16px; font-weight:700; color:var(--wait);}

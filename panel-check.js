@@ -1031,7 +1031,7 @@ function staticParts() {
           const hE = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: {} }).progBox.innerHTML, hH = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: Object.assign({}, SO, { panelView: Object.assign({}, SO.panelView, { humanOp: [{ line: '白い太枠の一手' }] }) }) }).progBox.innerHTML;   /* 枠 766：#hopBox が出ている時はオヌシの一手を箱に重ねない */
           const g765 = hN.indexOf('id="nowBox"') >= 0 && hN.indexOf('オヌシの一手') < 0 && hN.indexOf('赤い知らせ一') < 0 && hNo.indexOf('VAIO で開く') > 0 && hNo.indexOf('赤い知らせ一') > 0 && hN.indexOf('赤い知らせ二') < 0 && hN.indexOf('枠 727') < 0 && hN.indexOf('stg-bar') > 0 && /<span class="stg-n">([0-9]+)\/\1<\/span>/.test(hN) && hH.indexOf('オヌシの一手') < 0 && hH.indexOf('赤い知らせ一') < 0
             && hNo.indexOf('枠 727') > 0 && hNo.indexOf('赤い知らせ二') > 0 && hE.indexOf('枠 727') < 0
-            && html.indexOf('html:not(.kw-open) #weekJob, html:not(.kw-open) #usageBand, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}') >= 0 && html.indexOf("document.documentElement.classList.toggle('kw-open', !!stepsOpen)") >= 0;
+            && html.indexOf('html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd), html:not(.kw-open) #usageBand, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}') >= 0 && html.indexOf("document.documentElement.classList.toggle('kw-open', !!stepsOpen)") >= 0;
           if (g765) { ok('枠 765・766：段が全部済んでもゲージ（n/n）は消えず、その下に顔の知らせ（オヌシの一手か赤の一番目・#hopBox が出ている時はオヌシの一手を重ねない）。ほかはオヌシの一手と赤い知らせ一つだけ（枠ごとの行と二つ目の赤はくわしくの中）・見出しの小さい四つと下の診断三行はくわしくを開いた時だけ'); }
           else { ng('枠 765 の片付けが違う：' + JSON.stringify({ hN: hN.slice(0, 600), hNo: hNo.slice(0, 300), hE: hE.slice(0, 300) })); }
         }
@@ -1042,9 +1042,20 @@ function staticParts() {
           const hB1 = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: { panelView: { red: [BELL, { k: 'a', t: '赤い知らせ一' }] } }, lastCardAt: nS - 10 }).progBox.innerHTML;
           const hB2 = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: { panelView: { red: [BELL] } }, lastCardAt: nS - 10 }).progBox.innerHTML;
           const hB3 = paint(ED, U3, true, { OMOTE_TWO: true, lastStateObj: { panelView: { red: [BELL] } }, lastCardAt: nS - 10 }).progBox.innerHTML;
-          const g774 = hB1.indexOf('鈴だけで枠なし') < 0 && hB1.indexOf('赤い知らせ一') > 0 && hB2.indexOf('鈴だけで枠なし') < 0 && hB2.indexOf('id="nowBox"') < 0 && hB3.indexOf('鈴だけで枠なし') > 0;
+          const g774 = hB1.indexOf('鈴だけで枠なし') < 0 && hB1.indexOf('赤い知らせ一') < 0 && hB1.indexOf('id="nowBox"') < 0 && hB2.indexOf('鈴だけで枠なし') < 0 && hB2.indexOf('id="nowBox"') < 0 && hB3.indexOf('鈴だけで枠なし') > 0;
           if (g774) { ok('枠 774 の3：顔の知らせに「鈴だけで枠なし」の赤を出さない（次の赤があればそれ・無ければ顔なし）・くわしくの中には出る'); }
           else { ng('枠 774 の3 の顔の赤が違う：' + JSON.stringify({ hB1: hB1.slice(0, 400), hB2: hB2.slice(0, 300), hB3: hB3.slice(0, 300) })); }
+        }
+        /* 枠 790〜793・796（v324）：異変の釦（顔の異常の知らせをまとめる）・YouTube 要点の釦・一番下の残り N件・くわしくの重なった三行・顔の終了予定 */
+        {
+          const iR = html.indexOf('<div class="ihenrow btn4row" id="ihenRow">'), iS2 = html.indexOf('<div class="shotsrow btn4row">');
+          const ihenRow = iR > iS2 && iS2 > 0 && html.indexOf('id="btnIhen"') > iR && html.indexOf('id="btnYt"') > html.indexOf('id="btnIhen"') && html.indexOf('<ul id="ihenList"') > iR;
+          const ihenJs = html.indexOf('function ihenItems()') >= 0 && html.indexOf("R.key !== 'red' && R.key !== 'watchStop'") >= 0 && html.indexOf("$('beatLine'); if (bl && !bl.hidden") >= 0 && html.indexOf("b.textContent = '異変 ' + it.length + '件'") >= 0;
+          const faceCss = html.indexOf('#beatLine, #pipeWarn{display:none !important;}') >= 0 && html.indexOf('html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}') >= 0 && html.indexOf('html:not(.kw-open) #weekJob > span:not(#wjEnd)') >= 0;
+          const remain = html.indexOf('<p class="usage-when" id="remainTag" hidden></p>') > html.indexOf('id="footGroup"') && html.indexOf("rmEl.textContent = rmW >= 0 ? ('残り ' + rmW + '件') : ''") >= 0 && html.indexOf("(d.foot && typeof d.foot.wait === 'number') ? d.foot.wait : -1") >= 0;
+          const yt = html.indexOf("body: 'yoyaku ' + u") >= 0 && html.indexOf("tb.textContent = 'YouTube 要点'") >= 0;
+          if (ihenRow && ihenJs && faceCss && remain && yt) { ok('枠 790〜793・796：三段目に「異変 N件」と「YouTube 要点」（四つの幅は揃える）・異変は見出しの帯・赤い帯・赤い行・見張りの止まりを一覧に・顔から帯と赤を外す・一番下に「残り N件」（くわしくの順番待ちと同じ foot.wait）・くわしくを開いた時の三行（版と最終確認・panel の版・待ちと起こし直し）は出さない・顔にも終了予定'); }
+          else { ng('枠 790〜793・796 の字面が違う：' + JSON.stringify({ ihenRow, ihenJs, faceCss, remain, yt })); }
         }
         /* 枠 781（v321）：「訳す」釦は上の段（#halfRow）の二つ目の場所（ヨシ待ちの釦の後）で、ヨシ待ちが隠れている間だけ出る。送りは『yaku <x.com の投稿>』だけ */
         {
@@ -1309,7 +1320,7 @@ function staticParts() {
     const css = ['.btn4row{display:flex; flex-wrap:nowrap; gap:8px; margin:8px 14px 0; align-items:stretch;}', '.btn4row > .cpall, .btn4row > .done-box{flex:1 1 25%; min-width:0; width:auto; margin:0; box-sizing:border-box; min-height:72px; height:72px;}', '.btn4row > a.cpall.rc{display:flex; padding:6px 4px; line-height:1.25;}', '.btn4row > .cpall.hide, .btn4row > a.cpall.rc.hide, .btn4row > .cpall.steps-t.hide, .btn4row > .done-box.hide{display:flex; visibility:hidden;}', '@media (max-width: 359px) { .btn4row > .cpall, .btn4row > .done-box{min-height:88px; height:88px;} }'];
     const missC = css.filter(c => H.indexOf(c) < 0);
     const oldC = ['.halfrow > .cpall, .halfrow > .done-box{', '.shotsrow > .cpall{', '.shotsrow{flex-wrap:wrap;}'].filter(c => H.indexOf(c) >= 0);
-    if (!missC.length && !oldC.length && (H.match(/class="[^"]*btn4row[^"]*"/g) || []).length === 2) { ok('二つの段は同じ一つの決め（.btn4row：四つ等分 flex:1 1 25%・border-box・高さ72px以上（359px 以下は88px）・折り返さない・隠す物は visibility:hidden で場所を取る）・前の段ごとの指定（.halfrow／.shotsrow）は残っていない'); } else { ng('四つ並びの決めが揃っていない（無い ' + missC.length + '件：' + missC.map(c => c.slice(0, 30)).join('｜') + '／残る前の指定 ' + oldC.join('｜') + '）'); }
+    if (!missC.length && !oldC.length && (H.match(/class="[^"]*btn4row[^"]*"/g) || []).length === 3) { ok('三つの段（枠 790・796 で異変・YouTube 要点の段を足した）は同じ一つの決め（.btn4row：四つ等分 flex:1 1 25%・border-box・高さ72px以上（359px 以下は88px）・折り返さない・隠す物は visibility:hidden で場所を取る）・前の段ごとの指定（.halfrow／.shotsrow）は残っていない'); } else { ng('四つ並びの決めが揃っていない（無い ' + missC.length + '件：' + missC.map(c => c.slice(0, 30)).join('｜') + '／残る前の指定 ' + oldC.join('｜') + '）'); }
     /* 三、まとめて写す：id は一つだけ・隠さない（hidden を立てない）・上「まとめて写す」下「N件」（0件は空で高さを取る）・0件は押せない普段の色・1件以上は青 */
     const sc = cutFn(H, 'setCopyBoardLabel');
     const cbOk = (H.match(/id="btnCopyBoard"/g) || []).length === 1 && sc.indexOf('b.hidden = true') < 0 && sc.indexOf('b.hidden = false;') >= 0 && sc.indexOf("b.innerHTML = '<span class=\"cb-top\">まとめて写す</span><span class=\"cb-sub\">' + (n > 0 ? esc(n + '件') : '') + '</span>';") >= 0 && sc.indexOf('b.disabled = !(n > 0);') >= 0
@@ -2511,7 +2522,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
   }
   /* v231（枠 二百八・棚 #10）：ヨシの釦の鍵は話題名を打たずに渡す。パネルは入れ物（prompt）を出さず、開いた時の『#k=<鍵>』を localStorage に覚えて # を消し、鍵が無い時は釦の下に案内の一行を出す。鍵そのものはパネルに書かない */
   {
-    const okPrompt = html.split('window.prompt(').length === 3 && html.split("window.prompt('X の投稿か YouTube のリンクを貼ってください'").length === 2 && html.indexOf('ヨシを送る先の名前を、一度だけ入れてください') >= 0, okHash = html.indexOf('/^#k=([A-Za-z0-9_-]{8,80})$/') >= 0 && html.indexOf('history.replaceState(null') >= 0 && html.indexOf('localStorage.setItem(YB_KEY, hk[1])') >= 0, okHint = html.indexOf('id="ybHint"') < 0 && html.indexOf('知らせを一度押すと使えます') < 0, noKey = !/kh-yb-[0-9a-f]{8}/.test(html);
+    const okPrompt = html.split('window.prompt(').length === 4 && html.split("window.prompt('YouTube のリンクを貼ってください'").length === 2 && html.split("window.prompt('X の投稿か YouTube のリンクを貼ってください'").length === 2 && html.indexOf('ヨシを送る先の名前を、一度だけ入れてください') >= 0, okHash = html.indexOf('/^#k=([A-Za-z0-9_-]{8,80})$/') >= 0 && html.indexOf('history.replaceState(null') >= 0 && html.indexOf('localStorage.setItem(YB_KEY, hk[1])') >= 0, okHint = html.indexOf('id="ybHint"') < 0 && html.indexOf('知らせを一度押すと使えます') < 0, noKey = !/kh-yb-[0-9a-f]{8}/.test(html);
     if (okPrompt && okHash && okHint && noKey) { ok('ヨシの釦の鍵：開いた時の #k= を覚えて # を消す・鍵が無い時はヨシの釦を押した所で入れ口（prompt・一か所だけ）を出して覚える・「知らせを一度押す」の案内は無い・パネルに鍵は書かれていない（枠 二百四十一）'); }
     else { ng('ヨシの釦の鍵の渡し方の字面が違う（入れ口一か所 ' + okPrompt + '・#k= ' + okHash + '・案内 ' + okHint + '・鍵なし ' + noKey + '）'); }
   }
