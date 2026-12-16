@@ -59,10 +59,14 @@ jobs:
         shell: bash
         run: |
           set -eu
+          # 枠 779：faster-whisper の音の読み（PyAV）が雲の python と合わず落ちた。ffmpeg で 16kHz・一つの声の生の値にして渡す。長い動画は頭の 10 分だけ（走りの上限 20 分に収める）
+          ffmpeg -loglevel error -y -i a.m4a -t 600 -ac 1 -ar 16000 -f f32le a.raw
           python3 - <<'EOF'
+          import numpy as np
           from faster_whisper import WhisperModel
           m = WhisperModel("small", device="cpu", compute_type="int8")
-          segs, info = m.transcribe("a.m4a", vad_filter=True)
+          audio = np.frombuffer(open("a.raw", "rb").read(), dtype=np.float32)
+          segs, info = m.transcribe(audio, vad_filter=True)
           text = " ".join(s.text.strip() for s in segs).strip()
           open("src.txt", "w", encoding="utf-8").write(text)
           open("lang.txt", "w").write(f"{info.language} {info.language_probability:.2f} {info.duration:.0f}")
