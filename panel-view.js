@@ -396,7 +396,7 @@ function stepLogOf(d, now) {
     const fno = fm[1], tab = String.fromCharCode(9), nl = /\r?\n/;
     const jst = (s) => { const m = /^([0-9]{4})-([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2}):([0-9]{2})/.exec(s); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5], +m[6]) / 1000) : 0; };
     let since = 0;
-    fs.readFileSync(path.join(home, 'frame-flow.tsv'), 'utf8').split(nl).forEach(l => { const c = l.split(tab); if (c[2] === fno && /^(frame-in|step-done|resume)$/.test(c[1] || '')) { since = Math.max(since, jst(c[0])); } });
+    fs.readFileSync(path.join(home, 'frame-flow.tsv'), 'utf8').split(nl).forEach(l => { const c = l.split(tab); if (c[2] === fno && /^(frame-in|step-done|resume)$/.test(c[1] || '') && jst(c[0]) <= now) { since = Math.max(since, jst(c[0])); } });
     if (!since) { return null; }
     const yr = new Date((now + 9 * 3600) * 1000).getUTCFullYear(), hm = (t) => { const x = new Date((t + 9 * 3600) * 1000), p = n => String(n).padStart(2, '0'); return p(x.getUTCHours()) + ':' + p(x.getUTCMinutes()); };
     const ev = []; let runs = 0, ok = 0, ng = 0, lastProg = -1;
@@ -411,6 +411,21 @@ function stepLogOf(d, now) {
       w = /作った ([0-9]+)\/([0-9]+)本/.exec(b);
       if (w && /^見込み（声・本数）/.test(b)) { const row = { at, t: '🔊 声を作っている：' + w[1] + '／' + w[2] + ' 本', c: 'prog' }; if (lastProg >= 0) { ev[lastProg] = row; } else { ev.push(row); lastProg = ev.length - 1; } }
     });
+    // 783 の残り 1（12-16）：雲でない段（窓の手で長く続く段）の中の出来事も拾う。元は今ある記録だけ（新しい記録は作らない）：
+    //   働き手の始めと済み（~/.claude/job-sync.log の hataraki の行・今の枠の仕事だけ）と、このリポジトリで窓が作った commit（.git/logs/HEAD の「commit:」の行・題の頭だけ。名と宛先は出さない）
+    const tailRd = (f, n) => { try { const st = fs.statSync(f), fd = fs.openSync(f, 'r'), len = Math.min(st.size, n), b = Buffer.alloc(len); fs.readSync(fd, b, 0, len, st.size - len); fs.closeSync(fd); return b.toString('utf8'); } catch (e) { return ''; } };
+    tailRd(path.join(home, 'job-sync.log'), 300000).split(nl).forEach(l => {
+      const c = l.split(tab); if (c[1] !== 'hataraki' || !new RegExp('枠[ ]*' + fno + '(?![0-9])').test(c[3] || '')) { return; }
+      const at = jst(c[0]); if (at < since || at > now + 60) { return; }
+      const m = /^(hataraki-[0-9]+) +(start|done|fail)(?: +(.*))?$/.exec(c[2] || ''); if (!m) { return; }
+      ev.push({ at, t: '🧑 ' + m[1] + (m[2] === 'start' ? ' 始めた：' + String(m[3] || '').replace(/^枠 [0-9]+ /, '').slice(0, 30) : (m[2] === 'done' ? ' 済んだ' : ' 落ちた')), c: m[2] === 'fail' ? 'ng' : 'hand' });
+    });
+    tailRd(path.join(process.env.STEPLOG_REPO || __dirname, '.git', 'logs', 'HEAD'), 200000).split(nl).forEach(l => {
+      const m = / ([0-9]{9,11}) [+-][0-9]{4}\tcommit: (.*)$/.exec(l); if (!m) { return; }
+      const at = +m[1]; if (at < since || at > now + 60) { return; }
+      ev.push({ at, t: '📝 commit：' + m[2].slice(0, 36), c: 'hand' });
+    });
+    ev.sort((a, b) => a.at - b.at);
     const rows = ev.slice().reverse().slice(0, 6).map(x => ({ at: hm(x.at), t: x.t, c: x.c }));
     return { since: hm(since), runs, ok, ng, rows };
   } catch (e) { return null; }

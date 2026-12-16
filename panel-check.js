@@ -1080,7 +1080,7 @@ function staticParts() {
             const T = String.fromCharCode(9);
             fsL.writeFileSync(pL.join(dL, 'frame-flow.tsv'), ['刻', '2026-12-16 10:00:00' + T + 'frame-in' + T + '900', '2026-12-16 10:05:00' + T + 'step-done' + T + '900'].join('\n') + '\n');
             const LOG = ['12-16 10:06:00 waiting  枠 900 声を作る', '12-16 10:08:00 見込み（声・本数）：分担 10/10 が報告・作った 100/500本', '12-16 10:12:00 見込み（声・本数）：分担 10/10 が報告・作った 400/500本', '12-16 10:15:00 走りが終わった：failure → failed', '12-16 10:17:00 waiting  枠 900 声を作り直す'];
-            process.env.STEPLOG_HOME = dL;
+            process.env.STEPLOG_HOME = dL; process.env.STEPLOG_REPO = dL;   // 783 の残り 1：commit の行は作り値の皿の .git/logs/HEAD から（無ければ拾わない）
             delete require.cache[require.resolve(pL.join(path.dirname(SRC), 'panel-view.js'))];
             const PVL = require(pL.join(path.dirname(SRC), 'panel-view.js'));
             const st = { steps: { job: '枠 900：試し' } }, at = (h, m) => Math.floor(Date.UTC(2026, 11, 16, h - 9, m, 30) / 1000);
@@ -1089,8 +1089,14 @@ function staticParts() {
             const t1 = a1 ? a1.rows.map(x => x.at + ' ' + x.t).join('｜') : '', t2 = a2 ? a2.rows.map(x => x.at + ' ' + x.t).join('｜') : '';
             if (a1 && a2 && a1.rows.length === 2 && /100／500/.test(t1) && a2.rows.length === 4 && /^10:17 ☁ 雲で 2 回目/.test(t2) && /落ちた/.test(t2) && /400／500/.test(t2) && !/100／500/.test(t2) && a2.since === '10:05') { ok('枠 783：段の中の出来事は時刻をずらすと進む（10:09 は 2 行→10:18 は 4 行・声の本数は一行のまま 100→400）'); }
             else { ng('枠 783 の段の中の出来事が違う：' + t1 + ' ／ ' + t2); }
+            /* 783 の残り 1（12-16）：雲でない段の出来事（働き手の始めと済み・commit）も拾う。ほかの枠の働き手は拾わない */
+            fsL.writeFileSync(pL.join(dL, 'kumo-wait.log'), '');
+            fsL.writeFileSync(pL.join(dL, 'job-sync.log'), ['2026-12-16 10:07:00' + T + 'hataraki' + T + 'hataraki-1 start 枠 900 下調べ' + T + '仕事「枠 900：試し」', '2026-12-16 10:08:00' + T + 'hataraki' + T + 'hataraki-2 start 枠 901 よそ' + T + '仕事「枠 901：よそ」', '2026-12-16 10:11:00' + T + 'hataraki' + T + 'hataraki-1 done' + T + '仕事「枠 900：試し」'].join('\n') + '\n');
+            fsL.mkdirSync(pL.join(dL, '.git', 'logs'), { recursive: true }); fsL.writeFileSync(pL.join(dL, '.git', 'logs', 'HEAD'), 'a b n <m> ' + at(10, 13) + ' +0900' + T + 'commit: 枠 900 の直し\n');
+            const a3 = PVL.panelView(st, [], [], at(10, 14)).stepLog, t3 = a3 ? a3.rows.map(x => x.at + ' ' + x.t).join('｜') : '';
+            if (a3 && a3.rows.length === 3 && /^10:13 📝 commit：枠 900 の直し｜10:11 🧑 hataraki-1 済んだ｜10:07 🧑 hataraki-1 始めた：下調べ$/.test(t3)) { ok('783 の残り 1：雲でない段の出来事（働き手の始めと済み・commit）も新しい順に出る・ほかの枠の働き手は出ない'); } else { ng('783 の残り 1 の窓の手の出来事が違う：' + t3); }
           } catch (e) { ng('枠 783 の段の中の出来事が回らない：' + e.message); }
-          finally { if (keepL === undefined) { delete process.env.STEPLOG_HOME; } else { process.env.STEPLOG_HOME = keepL; } try { fsL.rmSync(dL, { recursive: true, force: true }); } catch (e) { } }
+          finally { delete process.env.STEPLOG_REPO; if (keepL === undefined) { delete process.env.STEPLOG_HOME; } else { process.env.STEPLOG_HOME = keepL; } try { fsL.rmSync(dL, { recursive: true, force: true }); } catch (e) { } }
         }
         /* 枠 782：終わりの見込みは段が済むたびに計り直し、割り込みで預けられていた間は時計を止める（endat.js の liveEnd）。作り値：60分・4段・2段済み（20分）・30分の割り込みの後に戻った → 11:22:30（前の出し方は 11:00） */
         {
