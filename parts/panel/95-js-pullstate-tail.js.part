@@ -225,10 +225,13 @@
     var yb = $('btnYaku'); if (!yb) { return; }
     var yNorm = function (s) { var m = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})\/status\/([0-9]{5,25})/.exec(String(s || '')); return m ? 'https://x.com/' + m[1] + '/status/' + m[2] : ''; };
     var ySay = function (t) { yb.textContent = t; setTimeout(function () { yb.textContent = '訳す'; }, 4000); };
-    var ySend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { ySay('宛先が無い'); return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: 'yaku ' + u }).then(function (r) { ySay(r && r.ok ? '送った' : '送れない'); }, function () { ySay('送れない'); }); } catch (e) { ySay('送れない'); } };
-    var yAsk = function () { var v = window.prompt('X の投稿のリンクを貼ってください', ''); var u = yNorm(v); if (u) { ySend(u); } else if (v) { ySay('X のリンクでない'); } };
+    /* 枠 787（v323）：YouTube のリンク（watch?v=・youtu.be/・shorts/）なら『yoyaku <www.youtube.com/watch?v=id>』を送る。VAIO が家の回線で字幕か音を取り、雲が要点 3〜4 行と声を知らせで返す */
+    var ytNorm = function (s) { var m = /https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^ ]*&)?v=|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(String(s || '')); return m ? 'https://www.youtube.com/watch?v=' + m[1] : ''; };
+    var yPick = function (s) { var x = yNorm(s); if (x) { return 'yaku ' + x; } var t = ytNorm(s); return t ? 'yoyaku ' + t : ''; };
+    var ySend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { ySay('宛先が無い'); return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: u }).then(function (r) { ySay(r && r.ok ? '送った' : '送れない'); }, function () { ySay('送れない'); }); } catch (e) { ySay('送れない'); } };
+    var yAsk = function () { var v = window.prompt('X の投稿か YouTube のリンクを貼ってください', ''); var u = yPick(v); if (u) { ySend(u); } else if (v) { ySay('X・YouTube でない'); } };
     yb.addEventListener('click', function () {
-      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { var u = yNorm(t); if (u) { ySend(u); } else { yAsk(); } }, yAsk); return; } } catch (e) { }
+      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { var u = yPick(t); if (u) { ySend(u); } else { yAsk(); } }, yAsk); return; } } catch (e) { }
       yAsk();
     });
   })();

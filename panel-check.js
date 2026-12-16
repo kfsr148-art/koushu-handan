@@ -1050,9 +1050,17 @@ function staticParts() {
         {
           const hr = html.slice(html.indexOf('id="halfRow"'), html.indexOf('</div>', html.indexOf('id="btnCopyBoard"')));
           const g781 = hr.indexOf('id="doneBox"') >= 0 && hr.indexOf('id="btnYaku"') > hr.indexOf('id="doneBox"') && hr.indexOf('id="btnYaku"') < hr.indexOf('id="btnSteps"') && /<button type="button" class="cpall hide" id="btnYaku">訳す<\/button>/.test(hr)
-            && html.indexOf("body: 'yaku ' + u") > 0 && html.indexOf("ykb.classList.toggle('hide', !dbx.classList.contains('hide'))") > 0 && html.indexOf("'https://x.com/' + m[1] + '/status/' + m[2]") > 0;
+            && html.indexOf("body: u })") > 0 && html.indexOf("return 'yaku ' + x;") > 0 && html.indexOf("ykb.classList.toggle('hide', !dbx.classList.contains('hide'))") > 0 && html.indexOf("'https://x.com/' + m[1] + '/status/' + m[2]") > 0;
           if (g781) { ok('枠 781：「訳す」は上の段のヨシ待ちの後（くわしくの前）・周りと同じ cpall・ヨシ待ちが隠れている間だけ出る・送りは yaku と x.com の形だけ'); }
           else { ng('枠 781 の訳す釦が違う：' + hr.slice(0, 500)); }
+          /* 枠 787（v323）：同じ釦に YouTube のリンク（watch?v=・youtu.be/・shorts/・m.）を貼ると『yoyaku https://www.youtube.com/watch?v=<id>』に揃えて送る。X は今まで通り yaku */
+          const yi = html.indexOf('var ytNorm = function (s)'), yj = html.indexOf('var ySend = function (u)');
+          let g787 = false, w787 = '';
+          try { const yNorm = function (s) { const m = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})\/status\/([0-9]{5,25})/.exec(String(s || '')); return m ? 'https://x.com/' + m[1] + '/status/' + m[2] : ''; }; const yPick = new Function('yNorm', html.slice(yi, yj) + 'return yPick;')(yNorm); const W = 'https://www.youtube.com/watch?v=abcDEF12_-x';
+            const cases = [['https://youtu.be/abcDEF12_-x?si=zz', 'yoyaku ' + W], ['https://m.youtube.com/watch?feature=sh&v=abcDEF12_-x', 'yoyaku ' + W], ['https://www.youtube.com/shorts/abcDEF12_-x', 'yoyaku ' + W], ['見て https://www.youtube.com/watch?v=abcDEF12_-x&t=30s', 'yoyaku ' + W], ['https://twitter.com/ab/status/123456789', 'yaku https://x.com/ab/status/123456789'], ['https://example.com/watch?v=abcDEF12_-x', '']];
+            g787 = yi > 0 && yj > yi && cases.every(c => { const r = yPick(c[0]); if (r !== c[1]) { w787 += c[0] + ' → ' + r + '；'; } return r === c[1]; }); } catch (e) { w787 = String(e.message); }
+          if (g787) { ok('枠 787：訳すの釦に YouTube のリンク（youtu.be・m.・shorts・後ろの &t=）を貼ると yoyaku と www.youtube.com/watch?v= の形に揃える・X は yaku・他の番地は送らない'); }
+          else { ng('枠 787 の YouTube の揃えが違う：' + w787); }
         }
         /* 枠 783（v322）：くわしくの段の中の出来事（panel-view.js の stepLogOf）。作り値の記録で、時刻をずらすと行が増え・声の本数の行は一行のまま字が進む */
         {
@@ -2503,7 +2511,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
   }
   /* v231（枠 二百八・棚 #10）：ヨシの釦の鍵は話題名を打たずに渡す。パネルは入れ物（prompt）を出さず、開いた時の『#k=<鍵>』を localStorage に覚えて # を消し、鍵が無い時は釦の下に案内の一行を出す。鍵そのものはパネルに書かない */
   {
-    const okPrompt = html.split('window.prompt(').length === 3 && html.split("window.prompt('X の投稿のリンクを貼ってください'").length === 2 && html.indexOf('ヨシを送る先の名前を、一度だけ入れてください') >= 0, okHash = html.indexOf('/^#k=([A-Za-z0-9_-]{8,80})$/') >= 0 && html.indexOf('history.replaceState(null') >= 0 && html.indexOf('localStorage.setItem(YB_KEY, hk[1])') >= 0, okHint = html.indexOf('id="ybHint"') < 0 && html.indexOf('知らせを一度押すと使えます') < 0, noKey = !/kh-yb-[0-9a-f]{8}/.test(html);
+    const okPrompt = html.split('window.prompt(').length === 3 && html.split("window.prompt('X の投稿か YouTube のリンクを貼ってください'").length === 2 && html.indexOf('ヨシを送る先の名前を、一度だけ入れてください') >= 0, okHash = html.indexOf('/^#k=([A-Za-z0-9_-]{8,80})$/') >= 0 && html.indexOf('history.replaceState(null') >= 0 && html.indexOf('localStorage.setItem(YB_KEY, hk[1])') >= 0, okHint = html.indexOf('id="ybHint"') < 0 && html.indexOf('知らせを一度押すと使えます') < 0, noKey = !/kh-yb-[0-9a-f]{8}/.test(html);
     if (okPrompt && okHash && okHint && noKey) { ok('ヨシの釦の鍵：開いた時の #k= を覚えて # を消す・鍵が無い時はヨシの釦を押した所で入れ口（prompt・一か所だけ）を出して覚える・「知らせを一度押す」の案内は無い・パネルに鍵は書かれていない（枠 二百四十一）'); }
     else { ng('ヨシの釦の鍵の渡し方の字面が違う（入れ口一か所 ' + okPrompt + '・#k= ' + okHash + '・案内 ' + okHint + '・鍵なし ' + noKey + '）'); }
   }

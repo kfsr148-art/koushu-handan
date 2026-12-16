@@ -1,0 +1,136 @@
+# 枠 787：YouTube の動画の要点を 3〜4 行にまとめ、読み上げた声（m4a）を添えて知らせ（ntfy）で返す。
+#   起こし方：返事パネルの「訳す」釦に YouTube のリンク → VAIO の yoshi-btn-recv.js が『yoyaku <URL>』を受け → ~/.claude/yt-fetch.js が家の回線で
+#     字幕（無ければ音）を取り、鍵を掛けて release yt-in に一時に置き、この走りを起こす（入力 key・url・t0）。
+#   ＊雲から YouTube は「ボットでないか確かめる」で断られるので、雲は YouTube に取りに行かない。
+#   ＊荷は取ったらすぐ消す（落ちても消す）。鍵は秘密 NTFY_TOPIC から作る（VAIO と同じ作り）。要点の字は走りのまとめに書かない（知らせだけ）。
+#   ＊koushu-handan の本体と声には触らない。main には何も書かない。
+name: YouTube の要点
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: '荷の名（<動画の id>-<刻>）'
+        required: true
+      url:
+        description: 'YouTube の URL（https://www.youtube.com/watch?v=<id>）'
+        required: true
+      t0:
+        description: 'VAIO が受けた刻（秒）'
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: yt-yoyaku-${{ github.run_id }}
+jobs:
+  yoyaku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KEY: ${{ github.event.inputs.key }}
+      VURL: ${{ github.event.inputs.url }}
+      VT0: ${{ github.event.inputs.t0 }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: 入力の形を確かめる
+        shell: bash
+        run: |
+          set -eu
+          printf '%s' "$KEY" | grep -Eq '^[A-Za-z0-9_-]{11}-[0-9a-z]{6,12}$' || { echo "荷の名の形が違う"; exit 1; }
+          printf '%s' "$VURL" | grep -Eq '^https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}$' || { echo "YouTube の URL ではない"; exit 1; }
+          printf '%s' "${VT0:-0}" | grep -Eq '^[0-9]{0,12}$' || { echo "刻の形が違う"; exit 1; }
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 荷を取ってすぐ消す
+        shell: bash
+        run: |
+          set -eu
+          gh release download yt-in -R "$GITHUB_REPOSITORY" -p "$KEY.bin" -D . || true
+          gh release delete-asset yt-in "$KEY.bin" -R "$GITHUB_REPOSITORY" -y || true
+          [ -s "$KEY.bin" ] || { echo "荷が無い"; exit 1; }
+      - name: 鍵を開ける
+        shell: bash
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set -eu
+          node -e "
+          const fs=require('fs'),c=require('crypto');const b=fs.readFileSync(process.env.KEY+'.bin');
+          const k=c.createHash('sha256').update('w787:'+process.env.NTFY_TOPIC.trim()).digest();
+          const d=c.createDecipheriv('aes-256-gcm',k,b.subarray(0,12));d.setAuthTag(b.subarray(12,28));
+          let j;try{j=JSON.parse(Buffer.concat([d.update(b.subarray(28)),d.final()]).toString('utf8'))}catch(e){console.log('鍵が合わない（VAIO の宛先と秘密 NTFY_TOPIC が違う）');process.exit(1)}
+          fs.writeFileSync('title.txt',String(j.title||''));fs.writeFileSync('meta.txt',(j.subLang||'音')+' '+(j.dur||0));
+          if(j.subs){fs.writeFileSync('src.txt',j.subs)}else if(j.audio){fs.writeFileSync('a.'+(j.audioExt||'m4a'),Buffer.from(j.audio,'base64'))}
+          console.log(j.subs?('字幕 '+j.subLang+' '+j.subs.length+'字'):('音 '+Math.round(j.audio.length*0.75/1024)+'KB'),'長さ',j.dur,'秒');"
+          rm -f "$KEY.bin"
+          echo "T1=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 字幕が無い時だけ書き起こす（faster-whisper small・頭の 10 分）
+        shell: bash
+        run: |
+          set -eu
+          if [ -s src.txt ]; then echo "字幕があるので書き起こさない"; echo "T2=$(date +%s)" >> "$GITHUB_ENV"; exit 0; fi
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          python3 -m pip install --quiet faster-whisper
+          ffmpeg -loglevel error -y -i a.* -t 600 -ac 1 -ar 16000 -f f32le a.raw
+          python3 - <<'EOF'
+          import numpy as np
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          audio = np.frombuffer(open("a.raw", "rb").read(), dtype=np.float32)
+          segs, info = m.transcribe(audio, vad_filter=True)
+          text = " ".join(s.text.strip() for s in segs).strip()
+          open("src.txt", "w", encoding="utf-8").write(text)
+          print(info.language, round(info.duration), "秒・", len(text), "字")
+          EOF
+          echo "T2=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 要点を 3〜4 行に（claude haiku）
+        shell: bash
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          set -eu
+          if [ ! -s src.txt ]; then echo "（声も字幕も無い・聞き取れない）" > sum.txt; echo '{}' > use.json; echo "T3=$(date +%s)" >> "$GITHUB_ENV"; exit 0; fi
+          npm install -g --silent @anthropic-ai/claude-code >/dev/null 2>&1
+          { echo "次は YouTube の動画「$(cat title.txt)」の字幕か書き起こし。要点を日本語で 3〜4 行にまとめて、その行だけを返して（一行は 60 字まで・頭に「・」・前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; head -c 60000 src.txt; } > prompt.txt
+          claude -p --model haiku --output-format json --max-turns 1 < prompt.txt > out.json
+          node -e "const j=require('./out.json');require('fs').writeFileSync('sum.txt',String(j.result||'').trim());require('fs').writeFileSync('use.json',JSON.stringify({cost:j.total_cost_usd,usage:j.usage,ms:j.duration_ms}))"
+          echo "使った量：$(cat use.json)"
+          echo "T3=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 要点を声に（VOICEVOX ずんだもん・m4a）
+        shell: bash
+        run: |
+          set -eu
+          docker run -d --name vv -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest >/dev/null
+          for i in $(seq 1 60); do curl -s -m 2 http://127.0.0.1:50021/version >/dev/null && break; sleep 2; done
+          node -e "
+          (async()=>{const fs=require('fs');const t=fs.readFileSync('sum.txt','utf8').replace(/^・/gm,'').replace(/\n+/g,'。').slice(0,600);
+          const q=await (await fetch('http://127.0.0.1:50021/audio_query?speaker=3&text='+encodeURIComponent(t),{method:'POST'})).json();
+          const r=await fetch('http://127.0.0.1:50021/synthesis?speaker=3',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)});
+          fs.writeFileSync('v.wav',Buffer.from(await r.arrayBuffer()));})().catch(e=>{console.log('声が作れない',e.message);process.exit(1)})"
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null; fi
+          ffmpeg -loglevel error -y -i v.wav -ac 1 -ar 24000 -c:a aac -b:a 48k yoyaku.m4a
+          ls -la yoyaku.m4a
+          echo "T4=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 知らせで返す（声を添えて）
+        shell: bash
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set -eu
+          T5=$(date +%s); V0="${VT0:-0}"; [ "$V0" -gt 0 ] || V0=$T0
+          { cat sum.txt; echo; echo "$(cat title.txt)"; echo "$VURL"; } > msg.txt
+          TL="YouTube の要点（$(cut -d' ' -f1 meta.txt)・$((T5 - V0))秒）"
+          Q="$(node -e "const fs=require('fs');process.stdout.write('title='+encodeURIComponent(process.argv[1])+'&message='+encodeURIComponent(fs.readFileSync('msg.txt','utf8').slice(0,3500))+'&tags=headphones')" "$TL")"
+          if [ -s yoyaku.m4a ]; then
+            curl -s -o /dev/null -w '添付つき %{http_code}\n' -T yoyaku.m4a -H "Filename: yoyaku.m4a" "https://ntfy.sh/$NTFY_TOPIC?$Q"
+          else
+            curl -s -o /dev/null -w '字だけ %{http_code}\n' -H "Title: $TL" --data-binary @msg.txt "https://ntfy.sh/$NTFY_TOPIC"
+          fi
+          {
+            echo "## YouTube の要点"; echo; echo "- 字幕か音・長さ（秒）：$(cat meta.txt)"
+            echo "- かかった秒：VAIO が受けてから雲が始まるまで $((T0 - V0))・荷 $((T1 - T0))・書き起こし $((T2 - T1))・要点 $((T3 - T2))・声 $((T4 - T3))・送るまで全部 $((T5 - V0))"
+            echo "- 要点の使用量：$(cat use.json)"
+            echo "- 声の大きさ：$(stat -c %s yoyaku.m4a 2>/dev/null || echo 0) バイト"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: 荷の消し残しを消す
+        if: always()
+        shell: bash
+        run: gh release delete-asset yt-in "$KEY.bin" -R "$GITHUB_REPOSITORY" -y 2>/dev/null || true
