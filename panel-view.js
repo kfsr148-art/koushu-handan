@@ -364,8 +364,10 @@ function redThree(d, now) {
     if (!run) {
       // 枠 749：段が全部済んで job-steps/done/ に移った枠（仕事名と段の頭の番号）は拾える件に数えない（台帳の行が閉じ損ねて「受領」のまま残った物・例 枠 735）
       const doneN = {}; try { fs.readdirSync(path.join(home, 'job-steps', 'done')).forEach(function (f) { const t = fs.readFileSync(path.join(home, 'job-steps', 'done', f), 'utf8'); let m; const re = /^(?:仕事:[^0-9]*|\[x\] )([0-9]{3,4})/mg; while ((m = re.exec(t))) { doneN[m[1]] = 1; } }); } catch (e) { }
+      // 枠 804（12-16）：窓が frame-in で取った枠（frame-flow.tsv の frame-in の行に受領の印がある・--merge も同じ）は窓の物で、手伝いが拾える件ではない（797 の「…元を調べて直す」を窓が作っている最中に拾える件に数えていた）
+      const taken = {}; try { fs.readFileSync(path.join(home, 'frame-flow.tsv'), 'utf8').split(nl).forEach(function (l) { const c = l.split(tab); if (c[1] === 'frame-in' && c[3]) { taken[String(c[3]).trim()] = 1; } }); } catch (e) { }
       const pick = fs.readFileSync(path.join(home, 'orders-open.tsv'), 'utf8').split(nl).map(function (l) { return l.split(tab); })
-        .filter(function (c) { const at = Date.parse(String(c[0]).replace(' ', 'T') + '+09:00') / 1000; return c.length >= 4 && at > now - 3 * 86400 && !/^(済|時間切|該当せず|未了：手を付けた)/.test(String(c[c.length - 1])) && !(((/枠[ ]*([0-9]{3,4})/.exec(String(c[2] || '')) || [])[1]) in doneN) && /調べ|読むだけ|洗い出し|照らし|突き合わせ/.test(String(c[2] || '')); });
+        .filter(function (c) { const at = Date.parse(String(c[0]).replace(' ', 'T') + '+09:00') / 1000; return c.length >= 4 && at > now - 3 * 86400 && !taken[String(c[0]).trim()] && !/^(済|時間切|該当せず|未了：手を付けた)/.test(String(c[c.length - 1])) && !(((/枠[ ]*([0-9]{3,4})/.exec(String(c[2] || '')) || [])[1]) in doneN) && /調べ|読むだけ|洗い出し|照らし|突き合わせ/.test(String(c[2] || '')); });
       if (pick.length) { o.push({ k: 'idle', t: '手伝い0本なのに拾える件が' + pick.length + '件：' + String(pick[0][2] || '').replace(/^（[^）]*）/, '').slice(0, 24) }); }
     }
     // 2026-12-07 橋の枠 535：同じ手伝いが二度落ちた時は出し直さず赤（helper-watch.js が helpers-ledger.json の byKey[*].red に書く・24時間）
