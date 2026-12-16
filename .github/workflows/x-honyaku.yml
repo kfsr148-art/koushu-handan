@@ -83,6 +83,7 @@ jobs:
           { echo "次の文は動画の音声の書き起こし（言語: $(cut -d' ' -f1 lang.txt)）。自然な日本語に訳して、訳文だけを返して。聞き取りの誤りらしい所はそのまま訳し、補わない。"; echo; cat src.txt; } > prompt.txt
           claude -p --model haiku --output-format json --max-turns 1 < prompt.txt > out.json
           node -e "const j=require('./out.json');require('fs').writeFileSync('ja.txt',String(j.result||'').trim());require('fs').writeFileSync('use.json',JSON.stringify({cost:j.total_cost_usd,usage:j.usage,ms:j.duration_ms}))"
+          echo "使った量：$(cat use.json)"
           echo "T4=$(date +%s)" >> "$GITHUB_ENV"
       - name: 知らせで返す
         shell: bash
