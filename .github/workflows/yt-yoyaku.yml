@@ -4,6 +4,7 @@
 #   ＊雲から YouTube は「ボットでないか確かめる」で断られるので、雲は YouTube に取りに行かない。
 #   ＊荷は取ったらすぐ消す（落ちても消す）。鍵は秘密 NTFY_TOPIC から作る（VAIO と同じ作り）。要点の字は走りのまとめに書かない（知らせだけ）。
 #   ＊koushu-handan の本体と声には触らない。main には何も書かない。
+#   枠 801（2026-12-16）：入力 mode が zenyaku の時は要点でなく、動画で喋っている言葉を全部日本語に訳した字を返す（返事パネルの「訳す」に YouTube のリンク）。声は作らない。訳の全文は知らせの添付（zenyaku.txt）、本文には頭の 3500 字。
 name: YouTube の要点
 on:
   workflow_dispatch:
@@ -17,6 +18,10 @@ on:
       t0:
         description: 'VAIO が受けた刻（秒）'
         required: false
+      mode:
+        description: 'yoyaku（要点と声）か zenyaku（日本語の全訳）'
+        required: false
+        default: 'yoyaku'
 permissions:
   contents: write
 concurrency:
@@ -29,6 +34,7 @@ jobs:
       KEY: ${{ github.event.inputs.key }}
       VURL: ${{ github.event.inputs.url }}
       VT0: ${{ github.event.inputs.t0 }}
+      MODE: ${{ github.event.inputs.mode || 'yoyaku' }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: 入力の形を確かめる
@@ -38,6 +44,7 @@ jobs:
           printf '%s' "$KEY" | grep -Eq '^[A-Za-z0-9_-]{11}-[0-9a-z]{6,12}$' || { echo "荷の名の形が違う"; exit 1; }
           printf '%s' "$VURL" | grep -Eq '^https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}$' || { echo "YouTube の URL ではない"; exit 1; }
           printf '%s' "${VT0:-0}" | grep -Eq '^[0-9]{0,12}$' || { echo "刻の形が違う"; exit 1; }
+          case "$MODE" in yoyaku|zenyaku) ;; *) echo "mode の形が違う"; exit 1;; esac
           echo "T0=$(date +%s)" >> "$GITHUB_ENV"
       - name: 荷を取ってすぐ消す
         shell: bash
@@ -69,7 +76,8 @@ jobs:
           if [ -s src.txt ]; then echo "字幕があるので書き起こさない"; echo "T2=$(date +%s)" >> "$GITHUB_ENV"; exit 0; fi
           sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
           python3 -m pip install --quiet faster-whisper
-          ffmpeg -loglevel error -y -i a.* -t 600 -ac 1 -ar 16000 -f f32le a.raw
+          LIM=600; [ "$MODE" = zenyaku ] && LIM=1800   # 枠 801：全訳は頭の 30 分まで
+          ffmpeg -loglevel error -y -i a.* -t "$LIM" -ac 1 -ar 16000 -f f32le a.raw
           python3 - <<'EOF'
           import numpy as np
           from faster_whisper import WhisperModel
@@ -89,12 +97,20 @@ jobs:
           set -eu
           if [ ! -s src.txt ]; then echo "（声も字幕も無い・聞き取れない）" > sum.txt; echo '{}' > use.json; echo "T3=$(date +%s)" >> "$GITHUB_ENV"; exit 0; fi
           npm install -g --silent @anthropic-ai/claude-code >/dev/null 2>&1
+          if [ "$MODE" = zenyaku ]; then
+            { echo "次は YouTube の動画「$(cat title.txt)」の字幕か書き起こし。喋っている言葉を、要約せずに頭から順に全部、自然な日本語に訳して、訳だけを返して（元が日本語なら、字幕の切れ目だけ繋いで整える。前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; head -c 120000 src.txt; } > prompt.txt
+            claude -p --model haiku --output-format json --max-turns 1 < prompt.txt > out.json
+            node -e "const j=require('./out.json');require('fs').writeFileSync('sum.txt',String(j.result||'').trim());require('fs').writeFileSync('use.json',JSON.stringify({cost:j.total_cost_usd,usage:j.usage,ms:j.duration_ms}))"
+            echo "使った量：$(cat use.json)"; echo "訳の字数：$(wc -m < sum.txt)"
+            echo "T3=$(date +%s)" >> "$GITHUB_ENV"; exit 0
+          fi
           { echo "次は YouTube の動画「$(cat title.txt)」の字幕か書き起こし。要点を日本語で 3〜4 行にまとめて、その行だけを返して（一行は 60 字まで・頭に「・」・前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; head -c 60000 src.txt; } > prompt.txt
           claude -p --model haiku --output-format json --max-turns 1 < prompt.txt > out.json
           node -e "const j=require('./out.json');require('fs').writeFileSync('sum.txt',String(j.result||'').trim());require('fs').writeFileSync('use.json',JSON.stringify({cost:j.total_cost_usd,usage:j.usage,ms:j.duration_ms}))"
           echo "使った量：$(cat use.json)"
           echo "T3=$(date +%s)" >> "$GITHUB_ENV"
       - name: 要点を声に（VOICEVOX ずんだもん・m4a）
+        if: env.MODE != 'zenyaku'
         shell: bash
         run: |
           set -eu
@@ -115,7 +131,17 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           set -eu
-          T5=$(date +%s); V0="${VT0:-0}"; [ "$V0" -gt 0 ] || V0=$T0
+          T5=$(date +%s); V0="${VT0:-0}"; [ "$V0" -gt 0 ] || V0=$T0; T4="${T4:-$T3}"
+          if [ "$MODE" = zenyaku ]; then   # 枠 801：全訳は字の添付で返す（本文は頭の 3500 字）
+            { echo "$(cat title.txt)"; echo "$VURL"; echo; cat sum.txt; } > zenyaku.txt
+            TL="YouTube の訳（$(cut -d' ' -f1 meta.txt)・$(wc -m < sum.txt)字・$((T5 - V0))秒）"
+            Q="$(node -e "const fs=require('fs');process.stdout.write('title='+encodeURIComponent(process.argv[1])+'&message='+encodeURIComponent(fs.readFileSync('zenyaku.txt','utf8').slice(0,3500))+'&tags=books')" "$TL")"
+            curl -s -o /dev/null -w '添付つき %{http_code}\n' -T zenyaku.txt -H "Filename: zenyaku.txt" "https://ntfy.sh/$NTFY_TOPIC?$Q"
+            { echo "## YouTube の訳"; echo; echo "- 字幕か音・長さ（秒）：$(cat meta.txt)"; echo "- 訳の字数：$(wc -m < sum.txt)"
+              echo "- かかった秒：VAIO が受けてから雲が始まるまで $((T0 - V0))・荷 $((T1 - T0))・書き起こし $((T2 - T1))・訳 $((T3 - T2))・送るまで全部 $((T5 - V0))"
+              echo "- 訳の使用量：$(cat use.json)"; } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           { cat sum.txt; echo; echo "$(cat title.txt)"; echo "$VURL"; } > msg.txt
           TL="YouTube の要点（$(cut -d' ' -f1 meta.txt)・$((T5 - V0))秒）"
           Q="$(node -e "const fs=require('fs');process.stdout.write('title='+encodeURIComponent(process.argv[1])+'&message='+encodeURIComponent(fs.readFileSync('msg.txt','utf8').slice(0,3500))+'&tags=headphones')" "$TL")"

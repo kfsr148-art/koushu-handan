@@ -230,11 +230,11 @@
     var ySay = function (t) { yb.textContent = t; setTimeout(function () { yb.textContent = '訳す'; }, 4000); };
     /* 枠 787（v323）：YouTube のリンク（watch?v=・youtu.be/・shorts/）なら『yoyaku <www.youtube.com/watch?v=id>』を送る。VAIO が家の回線で字幕か音を取り、雲が要点 3〜4 行と声を知らせで返す */
     var ytNorm = function (s) { var m = /https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^ ]*&)?v=|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(String(s || '')); return m ? 'https://www.youtube.com/watch?v=' + m[1] : ''; };
-    var yPick = function (s) { var x = yNorm(s); if (x) { return 'yaku ' + x; } var t = ytNorm(s); return t ? 'yoyaku ' + t : ''; };
+    var yPick = function (s) { var x = yNorm(s); if (x) { return 'yaku ' + x; } var t = ytNorm(s); return t ? 'yaku ' + t : ''; };   /* 枠 801（v326）：YouTube も『yaku』＝日本語の全訳（要点は「要点」の釦だけ） */
     var ySend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { ySay('宛先が無い'); return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: u }).then(function (r) { ySay(r && r.ok ? '送った' : '送れない'); }, function () { ySay('送れない'); }); } catch (e) { ySay('送れない'); } };
-    var yAsk = function () { var v = window.prompt('X の投稿か YouTube のリンクを貼ってください', ''); var u = yPick(v); if (u) { ySend(u); } else if (v) { ySay('X・YouTube でない'); } };
+    var yAsk = function () { ySay('写しが読めない'); };   /* 枠 800（v326）：入れ欄（prompt）は出さない。iPhone で入れ欄に触ると「ペースト」と「読み上げ」が並ぶため。写しを読む時の「ペースト」一つだけにし、貼ればすぐ送る */
     yb.addEventListener('click', function () {
-      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { var u = yPick(t); if (u) { ySend(u); } else { yAsk(); } }, yAsk); return; } } catch (e) { }
+      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { var u = yPick(t); if (u) { ySend(u); } else { ySay(String(t || '').trim() ? 'X・YouTube でない' : '写しが空'); } }, yAsk); return; } } catch (e) { }
       yAsk();
     });
   })();
@@ -243,11 +243,11 @@
   (function () {
     var tb = $('btnYt'); if (!tb) { return; }
     var tNorm = function (s) { var m = /https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^ ]*&)?v=|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(String(s || '')); return m ? 'https://www.youtube.com/watch?v=' + m[1] : ''; };
-    var tSay = function (t) { tb.textContent = t; setTimeout(function () { tb.textContent = 'YouTube 要点'; }, 4000); };
+    var tSay = function (t) { tb.textContent = t; setTimeout(function () { tb.textContent = '要点'; }, 4000); };   /* 枠 802（v326）：釦の字は「要点」 */
     var tSend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { tSay('宛先が無い'); return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: 'yoyaku ' + u }).then(function (r) { tSay(r && r.ok ? '送った' : '送れない'); }, function () { tSay('送れない'); }); } catch (e) { tSay('送れない'); } };
-    var tAsk = function () { var v = window.prompt('YouTube のリンクを貼ってください', ''); var u = tNorm(v); if (u) { tSend(u); } else if (v) { tSay('YouTube でない'); } };
+    var tAsk = function () { tSay('写しが読めない'); };   /* 枠 800（v326）：入れ欄は出さない（訳すと同じ） */
     tb.addEventListener('click', function () {
-      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { var u = tNorm(t); if (u) { tSend(u); } else { tAsk(); } }, tAsk); return; } } catch (e) { }
+      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { var u = tNorm(t); if (u) { tSend(u); } else { tSay(String(t || '').trim() ? 'YouTube でない' : '写しが空'); } }, tAsk); return; } } catch (e) { }
       tAsk();
     });
   })();

@@ -1053,7 +1053,7 @@ function staticParts() {
           const ihenJs = html.indexOf('function ihenItems()') >= 0 && html.indexOf("R.key !== 'red' && R.key !== 'watchStop'") >= 0 && html.indexOf("$('beatLine'); if (bl && !bl.hidden") >= 0 && html.indexOf("b.textContent = '異変 ' + it.length + '件'") >= 0;
           const faceCss = html.indexOf('#beatLine, #pipeWarn{display:none !important;}') >= 0 && html.indexOf('html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}') >= 0 && html.indexOf('html:not(.kw-open) #weekJob > span:not(#wjEnd)') >= 0;
           const remain = html.indexOf('<p class="usage-when" id="remainTag" hidden></p>') > html.indexOf('id="footGroup"') && html.indexOf("rmEl.textContent = rmW >= 0 ? ('残り ' + rmW + '件') : ''") >= 0 && html.indexOf("(d.foot && typeof d.foot.wait === 'number') ? d.foot.wait : -1") >= 0;
-          const yt = html.indexOf("body: 'yoyaku ' + u") >= 0 && html.indexOf("tb.textContent = 'YouTube 要点'") >= 0;
+          const yt = html.indexOf("body: 'yoyaku ' + u") >= 0 && html.indexOf("tb.textContent = '要点'") >= 0 && html.indexOf('<button type="button" class="cpall" id="btnYt">要点</button>') >= 0;
           if (ihenRow && ihenJs && faceCss && remain && yt) { ok('枠 790〜793・796：三段目に「異変 N件」と「YouTube 要点」（四つの幅は揃える）・異変は見出しの帯・赤い帯・赤い行・見張りの止まりを一覧に・顔から帯と赤を外す・一番下に「残り N件」（くわしくの順番待ちと同じ foot.wait）・くわしくを開いた時の三行（版と最終確認・panel の版・待ちと起こし直し）は出さない・顔にも終了予定'); }
           else { ng('枠 790〜793・796 の字面が違う：' + JSON.stringify({ ihenRow, ihenJs, faceCss, remain, yt })); }
         }
@@ -1074,9 +1074,9 @@ function staticParts() {
           const yi = html.indexOf('var ytNorm = function (s)'), yj = html.indexOf('var ySend = function (u)');
           let g787 = false, w787 = '';
           try { const yNorm = function (s) { const m = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})\/status\/([0-9]{5,25})/.exec(String(s || '')); return m ? 'https://x.com/' + m[1] + '/status/' + m[2] : ''; }; const yPick = new Function('yNorm', html.slice(yi, yj) + 'return yPick;')(yNorm); const W = 'https://www.youtube.com/watch?v=abcDEF12_-x';
-            const cases = [['https://youtu.be/abcDEF12_-x?si=zz', 'yoyaku ' + W], ['https://m.youtube.com/watch?feature=sh&v=abcDEF12_-x', 'yoyaku ' + W], ['https://www.youtube.com/shorts/abcDEF12_-x', 'yoyaku ' + W], ['見て https://www.youtube.com/watch?v=abcDEF12_-x&t=30s', 'yoyaku ' + W], ['https://twitter.com/ab/status/123456789', 'yaku https://x.com/ab/status/123456789'], ['https://example.com/watch?v=abcDEF12_-x', '']];
+            const cases = [['https://youtu.be/abcDEF12_-x?si=zz', 'yaku ' + W], ['https://m.youtube.com/watch?feature=sh&v=abcDEF12_-x', 'yaku ' + W], ['https://www.youtube.com/shorts/abcDEF12_-x', 'yaku ' + W], ['見て https://www.youtube.com/watch?v=abcDEF12_-x&t=30s', 'yaku ' + W], ['https://twitter.com/ab/status/123456789', 'yaku https://x.com/ab/status/123456789'], ['https://example.com/watch?v=abcDEF12_-x', '']];
             g787 = yi > 0 && yj > yi && cases.every(c => { const r = yPick(c[0]); if (r !== c[1]) { w787 += c[0] + ' → ' + r + '；'; } return r === c[1]; }); } catch (e) { w787 = String(e.message); }
-          if (g787) { ok('枠 787：訳すの釦に YouTube のリンク（youtu.be・m.・shorts・後ろの &t=）を貼ると yoyaku と www.youtube.com/watch?v= の形に揃える・X は yaku・他の番地は送らない'); }
+          if (g787) { ok('枠 787・801：訳すの釦に YouTube のリンク（youtu.be・m.・shorts・後ろの &t=）を貼ると yaku（全訳）と www.youtube.com/watch?v= の形に揃える・X も yaku・他の番地は送らない'); }
           else { ng('枠 787 の YouTube の揃えが違う：' + w787); }
         }
         /* 枠 783（v322）：くわしくの段の中の出来事（panel-view.js の stepLogOf）。作り値の記録で、時刻をずらすと行が増え・声の本数の行は一行のまま字が進む */
@@ -2534,7 +2534,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
   }
   /* v231（枠 二百八・棚 #10）：ヨシの釦の鍵は話題名を打たずに渡す。パネルは入れ物（prompt）を出さず、開いた時の『#k=<鍵>』を localStorage に覚えて # を消し、鍵が無い時は釦の下に案内の一行を出す。鍵そのものはパネルに書かない */
   {
-    const okPrompt = html.split('window.prompt(').length === 4 && html.split("window.prompt('YouTube のリンクを貼ってください'").length === 2 && html.split("window.prompt('X の投稿か YouTube のリンクを貼ってください'").length === 2 && html.indexOf('ヨシを送る先の名前を、一度だけ入れてください') >= 0, okHash = html.indexOf('/^#k=([A-Za-z0-9_-]{8,80})$/') >= 0 && html.indexOf('history.replaceState(null') >= 0 && html.indexOf('localStorage.setItem(YB_KEY, hk[1])') >= 0, okHint = html.indexOf('id="ybHint"') < 0 && html.indexOf('知らせを一度押すと使えます') < 0, noKey = !/kh-yb-[0-9a-f]{8}/.test(html);
+    const okPrompt = html.split('window.prompt(').length === 2 && html.indexOf("var yAsk = function () { ySay('写しが読めない'); };") >= 0 && html.indexOf("var tAsk = function () { tSay('写しが読めない'); };") >= 0 && html.indexOf('ヨシを送る先の名前を、一度だけ入れてください') >= 0, okHash = html.indexOf('/^#k=([A-Za-z0-9_-]{8,80})$/') >= 0 && html.indexOf('history.replaceState(null') >= 0 && html.indexOf('localStorage.setItem(YB_KEY, hk[1])') >= 0, okHint = html.indexOf('id="ybHint"') < 0 && html.indexOf('知らせを一度押すと使えます') < 0, noKey = !/kh-yb-[0-9a-f]{8}/.test(html);
     if (okPrompt && okHash && okHint && noKey) { ok('ヨシの釦の鍵：開いた時の #k= を覚えて # を消す・鍵が無い時はヨシの釦を押した所で入れ口（prompt・一か所だけ）を出して覚える・「知らせを一度押す」の案内は無い・パネルに鍵は書かれていない（枠 二百四十一）'); }
     else { ng('ヨシの釦の鍵の渡し方の字面が違う（入れ口一か所 ' + okPrompt + '・#k= ' + okHash + '・案内 ' + okHint + '・鍵なし ' + noKey + '）'); }
   }
