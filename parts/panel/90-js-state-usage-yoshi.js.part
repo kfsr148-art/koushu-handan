@@ -314,7 +314,7 @@
     if (ybSent && lastYoshiOpen.length > 0 && lastYoshiOpen.indexOf(ybSent) < 0) { ybSent = ''; var lbl0 = '👈 ヨシが通った'; ybKind = ''; }   /* 通った後に新しい待ちが来たら、字を新しい待ちへ戻す */
     h.textContent = ybLabel();
     h.className = 'cpall' + (lastYoshiOpen.length > 0 && !ybSent ? ' yb-on' : '');
-    var dbx = $('doneBox'); if (dbx && dbx.classList) { dbx.classList.toggle('hide', lastYoshiOpen.length === 0 && h.textContent === '👈 ヨシ待ち 0件'); }   /* v298（枠 541 三）：ヨシ待ちが0件の間は釦を出さない（場所は取っておく・送った／通ったの字の間は出す） */
+    var dbx = $('doneBox'); if (dbx && dbx.classList) { dbx.classList.toggle('hide', lastYoshiOpen.length === 0 && h.textContent === '👈 ヨシ待ち 0件'); var ykb = $('btnYaku'); if (ykb && ykb.classList) { ykb.classList.toggle('hide', !dbx.classList.contains('hide')); dbx.classList.toggle('yk', dbx.classList.contains('hide')); } }   /* 枠 781（v321）：訳すはヨシ待ちの釦が隠れている間だけ、その空きに出る */   /* v298（枠 541 三）：ヨシ待ちが0件の間は釦を出さない（場所は取っておく・送った／通ったの字の間は出す） */
     h.onclick = function () {
       var marks = lastYoshiOpen; if (!marks.length) { return; }
       var mark = marks[marks.length - 1], topic = '';

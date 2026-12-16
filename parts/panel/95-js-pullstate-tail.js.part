@@ -219,6 +219,19 @@
   /* v219（枠 百四十）：v217 の分かれ目（fitGauges・目盛り一本が6px未満なら帯）はやめた。どの箱も常に一本の帯（上の .stg-bar の CSS）。 */
   $('btnRecent').addEventListener('click', function () { shelfOpen = !shelfOpen; paintShelf(); });   /* v225：棚の一覧を開閉（v187 の直近の写しは「くわしく」へ移した） */
   $('btnPoint').addEventListener('click', function () { pointToggle(); });   /* v191 */
+  /* 枠 781（v321）：「訳す」釦。写したリンク（X の投稿）を読んで、ヨシの釦と同じ話題へ『yaku <x.com の投稿の番地>』を送る。VAIO の yoshi-btn-recv.js が雲の x-honyaku を起こし、訳は知らせで届く。
+     ＊写しが読めない・X の投稿でない時は入れ欄で訊く。twitter.com・mobile.・www. と後ろの ?… は x.com の形に揃える。送った後は字を 4 秒だけ「送った」に */
+  (function () {
+    var yb = $('btnYaku'); if (!yb) { return; }
+    var yNorm = function (s) { var m = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})\/status\/([0-9]{5,25})/.exec(String(s || '')); return m ? 'https://x.com/' + m[1] + '/status/' + m[2] : ''; };
+    var ySay = function (t) { yb.textContent = t; setTimeout(function () { yb.textContent = '訳す'; }, 4000); };
+    var ySend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { ySay('宛先が無い'); return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: 'yaku ' + u }).then(function (r) { ySay(r && r.ok ? '送った' : '送れない'); }, function () { ySay('送れない'); }); } catch (e) { ySay('送れない'); } };
+    var yAsk = function () { var v = window.prompt('X の投稿のリンクを貼ってください', ''); var u = yNorm(v); if (u) { ySend(u); } else if (v) { ySay('X のリンクでない'); } };
+    yb.addEventListener('click', function () {
+      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { var u = yNorm(t); if (u) { ySend(u); } else { yAsk(); } }, yAsk); return; } } catch (e) { }
+      yAsk();
+    });
+  })();
   $('pointVeil').addEventListener('click', function (e) { pointTap(e); });   /* v191：幕が押しを受ける */
   window.addEventListener('pageshow', pointGameDone);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { pointGameDone(); } });

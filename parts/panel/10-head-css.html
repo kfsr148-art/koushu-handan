@@ -249,6 +249,7 @@
   .btn4row > a.cpall.rc .rc-sub{font-size:9px; line-height:11px;}   /* v257（枠 二百八十八）：決め打ちの高さに収まるよう、遠隔の下の行を詰めた（11px/14px→9px/11px・三行でも収まる） */
   .btn4row > .cpall.steps-t{margin:0; font-size:13px;}
   .btn4row > .cpall.hide, .btn4row > a.cpall.rc.hide, .btn4row > .cpall.steps-t.hide, .btn4row > .done-box.hide{display:flex; visibility:hidden;}
+  .btn4row > #btnYaku.hide, .btn4row > .done-box.hide.yk{display:none;}   /* 枠 781（v321）：訳すは隠れている間は場所を取らない。訳すが出ている間は、隠れたヨシ待ちの箱が場所を譲る（四つの場所は動かない） */
   .shotsrow.btn4row{margin-bottom:12px;}
   @media (max-width: 359px) { .btn4row > .cpall, .btn4row > .done-box{min-height:88px; height:88px;} }
   /* まとめて写すの二行：上＝「まとめて写す」・下＝小さく「N件」。0件の時も下の行の高さと幅（二桁が入る3字分）を取っておく */

@@ -1046,6 +1046,14 @@ function staticParts() {
           if (g774) { ok('枠 774 の3：顔の知らせに「鈴だけで枠なし」の赤を出さない（次の赤があればそれ・無ければ顔なし）・くわしくの中には出る'); }
           else { ng('枠 774 の3 の顔の赤が違う：' + JSON.stringify({ hB1: hB1.slice(0, 400), hB2: hB2.slice(0, 300), hB3: hB3.slice(0, 300) })); }
         }
+        /* 枠 781（v321）：「訳す」釦は上の段（#halfRow）の二つ目の場所（ヨシ待ちの釦の後）で、ヨシ待ちが隠れている間だけ出る。送りは『yaku <x.com の投稿>』だけ */
+        {
+          const hr = html.slice(html.indexOf('id="halfRow"'), html.indexOf('</div>', html.indexOf('id="btnCopyBoard"')));
+          const g781 = hr.indexOf('id="doneBox"') >= 0 && hr.indexOf('id="btnYaku"') > hr.indexOf('id="doneBox"') && hr.indexOf('id="btnYaku"') < hr.indexOf('id="btnSteps"') && /<button type="button" class="cpall hide" id="btnYaku">訳す<\/button>/.test(hr)
+            && html.indexOf("body: 'yaku ' + u") > 0 && html.indexOf("ykb.classList.toggle('hide', !dbx.classList.contains('hide'))") > 0 && html.indexOf("'https://x.com/' + m[1] + '/status/' + m[2]") > 0;
+          if (g781) { ok('枠 781：「訳す」は上の段のヨシ待ちの後（くわしくの前）・周りと同じ cpall・ヨシ待ちが隠れている間だけ出る・送りは yaku と x.com の形だけ'); }
+          else { ng('枠 781 の訳す釦が違う：' + hr.slice(0, 500)); }
+        }
         /* 枠 771（v318・本人「仕事が終わるたびに毎回ひとりでに消える仕組みを」）：段が全部済み、今の仕事を始めた後に札が出たら（lastCardAt ≥ lastStartedAt）箱は出さない。札の前（n/n）と段が残る最中は今まで通りゲージを出す */
         {
           const ED = JSON.parse(JSON.stringify(E4)); ED.omote.seg.done = ED.omote.seg.total; ED.omote.seg.run = 0;
@@ -1251,7 +1259,7 @@ function staticParts() {
     /* 一、八つの並び：上の段＝遠隔・終わりました（箱）・くわしく・まとめて写す、下の段＝写し取り一覧・直近・様子を写す・指さす。二つの段は続けて並ぶ（間は注だけ） */
     const iHe = H.indexOf(LF + '  </div>', H.indexOf('<div class="halfrow btn4row" id="halfRow">')), iS = H.indexOf('<div class="shotsrow btn4row">');
     const gap = (iHe > 0 && iS > iHe) ? H.slice(iHe + 9, iS).replace(/<!--[\s\S]*?-->/g, '').trim() : 'x';
-    if (hi.join(',') === 'rcLink,doneBox,doneHead,btnSteps,btnCopyBoard' && si.join(',') === 'btnShots,btnRecent,btnCopyUrl,btnPoint' && gap === '') { ok('八つ：上の段 遠隔→終わりました→くわしく→まとめて写す ／ すぐ下の段 写し取り一覧→直近に終わった仕事→様子を写す→指さす（二つの段の間に何も無い）'); } else { ng('八つの並びが違う（上 ' + hi.join(',') + '／下 ' + si.join(',') + '／間 ' + JSON.stringify(gap.slice(0, 40)) + '）'); }
+    if (hi.join(',') === 'rcLink,doneBox,doneHead,btnYaku,btnSteps,btnCopyBoard' && si.join(',') === 'btnShots,btnRecent,btnCopyUrl,btnPoint' && gap === '') { ok('八つ：上の段 遠隔→終わりました→くわしく→まとめて写す ／ すぐ下の段 写し取り一覧→直近に終わった仕事→様子を写す→指さす（二つの段の間に何も無い）'); } else { ng('八つの並びが違う（上 ' + hi.join(',') + '／下 ' + si.join(',') + '／間 ' + JSON.stringify(gap.slice(0, 40)) + '）'); }
     /* 二、一つの決め：二つの段とも class に btn4row・中の四つは同じ指定（25%・border-box・min-height・13px）・折り返さない・隠す物は場所を取る */
     const css = ['.btn4row{display:flex; flex-wrap:nowrap; gap:8px; margin:8px 14px 0; align-items:stretch;}', '.btn4row > .cpall, .btn4row > .done-box{flex:1 1 25%; min-width:0; width:auto; margin:0; box-sizing:border-box; min-height:72px; height:72px;}', '.btn4row > a.cpall.rc{display:flex; padding:6px 4px; line-height:1.25;}', '.btn4row > .cpall.hide, .btn4row > a.cpall.rc.hide, .btn4row > .cpall.steps-t.hide, .btn4row > .done-box.hide{display:flex; visibility:hidden;}', '@media (max-width: 359px) { .btn4row > .cpall, .btn4row > .done-box{min-height:88px; height:88px;} }'];
     const missC = css.filter(c => H.indexOf(c) < 0);
@@ -2458,7 +2466,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
   }
   /* v231（枠 二百八・棚 #10）：ヨシの釦の鍵は話題名を打たずに渡す。パネルは入れ物（prompt）を出さず、開いた時の『#k=<鍵>』を localStorage に覚えて # を消し、鍵が無い時は釦の下に案内の一行を出す。鍵そのものはパネルに書かない */
   {
-    const okPrompt = html.split('window.prompt(').length === 2 && html.indexOf('ヨシを送る先の名前を、一度だけ入れてください') >= 0, okHash = html.indexOf('/^#k=([A-Za-z0-9_-]{8,80})$/') >= 0 && html.indexOf('history.replaceState(null') >= 0 && html.indexOf('localStorage.setItem(YB_KEY, hk[1])') >= 0, okHint = html.indexOf('id="ybHint"') < 0 && html.indexOf('知らせを一度押すと使えます') < 0, noKey = !/kh-yb-[0-9a-f]{8}/.test(html);
+    const okPrompt = html.split('window.prompt(').length === 3 && html.split("window.prompt('X の投稿のリンクを貼ってください'").length === 2 && html.indexOf('ヨシを送る先の名前を、一度だけ入れてください') >= 0, okHash = html.indexOf('/^#k=([A-Za-z0-9_-]{8,80})$/') >= 0 && html.indexOf('history.replaceState(null') >= 0 && html.indexOf('localStorage.setItem(YB_KEY, hk[1])') >= 0, okHint = html.indexOf('id="ybHint"') < 0 && html.indexOf('知らせを一度押すと使えます') < 0, noKey = !/kh-yb-[0-9a-f]{8}/.test(html);
     if (okPrompt && okHash && okHint && noKey) { ok('ヨシの釦の鍵：開いた時の #k= を覚えて # を消す・鍵が無い時はヨシの釦を押した所で入れ口（prompt・一か所だけ）を出して覚える・「知らせを一度押す」の案内は無い・パネルに鍵は書かれていない（枠 二百四十一）'); }
     else { ng('ヨシの釦の鍵の渡し方の字面が違う（入れ口一か所 ' + okPrompt + '・#k= ' + okHash + '・案内 ' + okHint + '・鍵なし ' + noKey + '）'); }
   }
