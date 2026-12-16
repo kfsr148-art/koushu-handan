@@ -409,9 +409,9 @@ const ADV_OMO = {
   },
   'miyazaki:lady': {
     dora: ["ドラをお切りになるのは、少し寂しゅうございますけれど、お供いたしますとよ。","ドラは網元の家宝のようで惜しいですが、あなたがお決めになったことですとね。","家宝の簪を手放す心地で、胸がきゅっといたしますとよ。さあ、お茶にしましょう。","ごきげんよう、ドラさま。お別れは少しつらいですけれど、わたくしはあなたを信じておりますの。","ドラとのお別れは、浜の夕暮れのようにしんみりいたしますとね。わたくしが側におりますわ。"],
-    far: ["上がりが遠いのは、いつものことでございますとよ。今日も静かに待ちますわ。","遠くても、船はいつか港に着きますとね。わたくし、お待ちしますの。","まだ潮が満ちませんのね。刺繍をしながら、のんびり参りましょうとよ。","遠い日が続きますと、わたくしも少し退屈ですとね。でもお付き合いしますの。","上がりはまだ遠うございますけれど、あなたの隣でお待ちしておりますとよ。"],
+    far: ["上がりが遠いのは、いつものことでござんす。今日も静かに待ちますわ。","遠くても、船はいつか港に着きますとね。わたくし、お待ちしますの。","まだ潮が満ちませんのね。刺繍をしながら、のんびり参りましょうとよ。","遠い日が続きますと、わたくしも少し退屈ですとね。でもお付き合いしますの。","上がりはまだ遠うございますけれど、あなたの隣でお待ちしておりますとよ。"],
     honor: ["古くから、東と發が並ぶと、お嫁入りがうまくいくと申しますとよ。まことかどうかは存じませんの。","字牌は縁起がよいと、網元の家では聞きますとね。ほんとうかどうかは分かりません。","東の風に發の紅が映えると、良縁に恵まれると申しますとよ。確かではございませんけれど。","字の並ぶ手は、お琴の調べのように整うと言いますとね。当たるかどうかは存じませんわ。","字牌の多い日は、浜が晴れると女中たちが申しますとよ。まことか、わたくしには分かりません。"],
-    guard: ["わたくし、損な役でも、守りはしっかり務めますとよ。","お嬢さんの役目は地味ですが、守りは嫌いではございませんとね。","裏の戸口をそっと見張るのも、網元の娘の務めでございますとよ。","守りは目立ちませんけれど、わたくしは気に入っておりますの。","人知れず守るのも、お嬢さんの嗜みですとね。ご安心くださいませ。"],
+    guard: ["わたくし、損な役でも、守りはしっかり務めますとよ。","お嬢さんの役目は地味ですが、守りは嫌いではございませんとね。","裏の戸口をそっと見張るのも、網元の娘の務めでござんす。","守りは目立ちませんけれど、わたくしは気に入っておりますの。","人知れず守るのも、お嬢さんの嗜みですとね。ご安心くださいませ。"],
     special: ["わたくし、お琴より網の繕いの方が上手なのですとよ。意外でございましょう。","七つの組と聞くと、貝合わせを思い出して、少しうれしいですとね。","実はわたくし、国士と聞くと、てっきり立派な殿方のことと思ったのでございますとね。","お嬢さまなのに、牌の山を崩すのが少し好きなのですとよ。内緒でございますわ。","わたくし、十三と聞くと、お魚の尾数を数えたくなりますとね。おかしいでしょうか。"],
     nick: ["、いわゆる浜の砂のような地味な牌","、縁側の隅に置かれた小物の牌","、お座敷の端に控える牌","、簪の影に隠れるような牌","、網元の蔵の隅に置かれた牌"]
   },
@@ -432,7 +432,7 @@ const ADV_OMO = {
     nick: ["、浜の迷い猫みたいな地味なやつ","、日向ぼっこが好きな猫の牌","、猫じゃらしにも見向きされん牌","、魚の骨みたいな目立たん牌","、丸くなって寝とる子猫の牌"]
   },
   'miyazaki:sensei': {
-    dora: ["ドラを切るのは、先生、少し寂しゅうございますとよ。でも、授業のつもりで見守りますとね。","ドラは宝物のようなものですとよ。惜しいですが、みなさんの決めたことを尊重しますよ。","ドラは遠足のおやつのように、手放しがたいものですね。先生が横で見守りますとよ。","宝を手放す姿を見るのも、先生の仕事です。さあ、次の問題を解きましょうとね。","ドラとのお別れは、卒業式のようにしんみりしますね。でも、先生は笑って送りますとよ。"],
+    dora: ["ドラを切るのは、先生、少し寂しゅうござんす。でも、授業のつもりで見守りますとね。","ドラは宝物のようなものですとよ。惜しいですが、みなさんの決めたことを尊重しますよ。","ドラは遠足のおやつのように、手放しがたいものですね。先生が横で見守りますとよ。","宝を手放す姿を見るのも、先生の仕事です。さあ、次の問題を解きましょうとね。","ドラとのお別れは、卒業式のようにしんみりしますね。でも、先生は笑って送りますとよ。"],
     far: ["手が遠いのは、いつものことですとよ。浜の学校では、辛抱も勉強のうちですとね。","まだ遠くても、焦らなくてよろしいですとよ。先生が、最後まで付き合いますとね。","宿題は一日では終わりませんね。手も同じで、ゆっくりで構いませんとよ。","遠い時ほど、基本に戻るのが大事です。先生が隣で見ていましょうとね。","まだ答えが出ない問題も、いつか解けますよ。焦らず参りましょうとよ。"],
     honor: ["古くから、東と發が出る日は晴れると言いますとよ。本当かどうかは、先生も分かりませんとね。","字牌が多い日は黒板が賑やかになると、昔の先生に聞きましたとよ。確かではありませんとね。","東の窓に發の字を書くと、成績が上がると言いますよ。さあ、本当かは分かりませんとね。","字牌は漢字の勉強になると、古くから言われますね。当たるかどうかは存じませんとよ。","字の多い手は読み書きが上達する、と聞いたことがありますとね。先生は確かめておりませんよ。"],
     guard: ["先生は損な役でも、守りはきっちり務めますよ。","守りは地味ですが、教室の見張りと同じで、先生は慣れておりますからね。","みなさんの後ろで見守るのも、先生の大事な仕事ですよ。","守りは目立ちませんが、忘れ物を預かるようなものですね。先生は得意ですよ。","黒板の端でそっと支えるのも、先生の務めでございます。"],
@@ -1149,6 +1149,86 @@ function advMix(items, tone, dial, polite, call) {
     const s = pick + tailCall + end, sp = split(x.it.text);
     sp.ss[x.j] = s; x.s = s; x.it.text = sp.ss.join('') + sp.rem; x.it.changed = true; x.it.alt = true;
   });
+}
+/* 枠 773：出来上がった一段の語尾の崩れを数える（篩 tools/advice-sift-extra.js・advdup.js の五つの型の写し。片方だけ直さない）。
+   人柄の語尾が方言の段に混じる／語尾の二文続き／頭だけ方言／語尾の三回／二重語尾。advCompose が今ある字の選び直しにだけ使う。 */
+const ADV_SELF_DBL = /(ますわ|ますの|ですわ|ですの|でございます|ございます)(びょん|さー|ばい|たい|っちゃ|とよ|だべ)|(びょん|っちゃ|ばい|たい|さー|とよ)(でございます|ですわ|ですの)/;
+const ADV_SELF_MARK = {
+  miyazaki: /っちゃ|とよ|ちゃが|じゃが|やっど|やが|ぢゃ|ござんす|やんせ|とね[。！]|じゃ[。！、]|[るいくんすた]が[。！]|[るい]ど[。！]|せぇ[。！]/, hakata: /ばい|たい[。、！]|けん|っちゃ|と[。！？]|やい[。！]|とよ|んね[。！]|とです|ごぢゃい|っせい/, osaka: /やで|ねん|へん|やん|や[。！、]|な[。！]|まっせ|なはれ|やわ|まひょ|だす|わす|わ[。！]/,
+  kyoto: /どす|どすえ|え[。！]|なぁ|やす|はる|やおへん|のや[。！]|おし[。！]|やわ|わぁ|おす|よし[。！]/, aomori: /びょん|だべ|はんで|だきゃ|んず|じゃ|ごす|ごし|ねさ|べ[。！さぇ]|ねは|へ[。！]|んだ[。！]|けろ|ごえし/, okinawa: /さー|ねー|やー|どー|やさ|やん[。！]|びーん|れー[。！]|とー[、。！]|でーびる/,
+  bushi: /ござる|でござ|なり|ぞ[。！]|じゃ|まする|され[。！よ]|おる[。！]|申す[。！]|[らせ]ぬ[。！]/, yoji: /よー|ねー|でしゅ|ましゅ|ばぶ|のー|じょ|しぇ|ちゅ|しゅ/
+};
+const ADV_SELF_CALL = /、(旦那さま|旦那さん|旦那はん|旦那様|おまえさん|おまえら|おまえ|みんな|みなさん|あなたさま|あなた|お客さん|おきゃくはん|おっちゃん|あんたたち|あんた|にいちゃん|おにいさん|おめだち|おめ|殿方|殿|おぬし|おさむらいさん|門弟ども|おともだち)$/;
+const ADV_SELF_REP = /(ばい|たい|けん|やん|やで|どす|やわ|だべ|っぺ|ぜよ|びょん|さー|ねー|っちゃ|とよ|やろ|だす|ござる)$/;
+function advSelfKey3(s) {
+  const cut = function (re) { return ADV_DE3.exec(s.replace(re, '').replace(ADV_SELF_CALL, '').replace(re, '')); };
+  const m = cut(/[。！？…、 〜]+$/) || cut(/[。！？…、 ー〜]+$/);
+  return m ? (/ござる/.test(m[1]) ? 'ござる' : m[1].replace(/^(で|ま)(?=す(わよ|わ|の)$)/, '').replace(/^や(?=けん$)/, '')) : '';
+}
+function advSelfMix(s, dial, tone) {
+  const b = s.replace(/[。！？…、 ー〜]+$/g, '').replace(ADV_SELF_CALL, '').replace(/[。！？…、 ー〜]+$/g, '');
+  const m = /(にゃ)(?:ばい|たい|けん|やけん|でござる(?:ぞ)?|じゃ|っちゃが?|とよ|とね|やで|やんか?|やわ|わぁ|どす|びょん|だべ|んだ|さー|ねー|やさ|なぁ|わな|ぞ)$/.exec(b) || /(のじゃ|であろう|なのだ|にゃ)$/.exec(b) || (dial === 'bushi' ? /(じゃ)$/.exec(b) : null)
+    || (dial !== 'osaka' ? ((dial === 'bushi' && (tone === 'lady' || tone === 'french')) ? /((?:で|ま)す(?:わよ|の))$/ : /((?:で|ま)す(?:わよ|わ|の))$/).exec(b) : null);
+  return m ? m[1] : '';
+}
+function advSelfBad(text, tone, dial, fine) {   // fine＝三回の数え過ぎ（同じ語尾の三つ目から）も小さく足す（直しの一歩ずつの比べ用）
+  const t = String(text || ''), ss = t.replace(/([。！？])/g, '$1\u0001').split('\u0001').map(function (x) { return x.trim(); }).filter(Boolean);
+  let n = ADV_SELF_DBL.test(t) ? 1 : 0;
+  const by = {};
+  ss.forEach(function (s, i) {
+    const k = advSelfKey3(s); if (k) { by[k] = (by[k] || 0) + 1; }
+    if (i > 0) { const a = ADV_SELF_REP.exec(ss[i - 1].replace(/[。！？…]+$/, '')), b = ADV_SELF_REP.exec(s.replace(/[。！？…]+$/, '')); if (a && b && a[0] === b[0]) { n++; } }
+  });
+  Object.keys(by).forEach(function (k) { if (by[k] >= 3) { n += fine ? 1 + (by[k] - 2) / 100 : 1; } });
+  const mk = ADV_SELF_MARK[dial];
+  if (mk && ss.length >= 3 && mk.test(ss[0]) && !ss.slice(1).some(function (x) { return mk.test(x); })) { n++; }
+  const pd = (ADV_PERSONA_DIAL[tone] || {})[dial];
+  if (dial && dial !== 'yoji' && mk && !(pd && pd.std)) { ss.forEach(function (s, i) { const k = advSelfMix(s, dial, tone); if (k && !(k === 'にゃ' && tone === 'ichihime' && i === ss.length - 1)) { n++; } }); }
+  return n;
+}
+/* 枠 773：選び直しでも崩れが残る時だけ、書いた文・部品の文の語尾を一つずつ替えて崩れを減らす（頭の行・面白みの一言・言葉の行は触らない）。
+   替え方は文ごとに決まった少しの形だけ（advSelfAlts）：一姫の「にゃ」を取って方言の語尾へ／ですわ・ですの・ですわよ の入れ替え／同じ方言の別の語尾（三通り）／武士の ござる→ぞ・なり／取っても崩れない語尾の体言止め。
+   崩れの数（advSelfBad）が減る替え方だけを採る。替えた部品は changed（声は字の印の声・無ければ元の声）。 */
+function advSelfAlts(piece, tone, dial) {
+  const m = /^([\s\S]*?)([。！？…]+)$/.exec(piece); if (!m) { return []; }
+  const body = m[1], end = m[2], out = [], polite = !!ADV_POLITE[tone];
+  const push = function (b) { if (b && b !== body && out.indexOf(b + end) < 0) { out.push(b + end); } };
+  const dv = function (p, pol) { for (let v = 0; v < 3; v++) { let s = advDialSentenceV(p, dial, pol, v); if (dial === 'bushi' && (tone === 'lady' || tone === 'french')) { s = advBushiFem(s + '。').slice(0, -1); } push(s); } };
+  if (tone === 'ichihime' && /にゃ[ー〜]*$/.test(body) && !/せにゃ[ー〜]*$/.test(body)) {
+    const p = body.replace(/にゃ[ー〜]*$/, '');
+    if (dial && ADV_DIAL_VAR[dial]) { dv(p, false); }
+    push(p + (/[だい]$/.test(p) ? 'よ' : 'の')); push(p);
+  }
+  const f = (tone === 'lady' || tone === 'french') ? /(で|ま)す(わよ|わ|の)$/.exec(body) : null;
+  if (f) { ['わ', 'の', 'わよ'].forEach(function (w) { if (w !== f[2]) { push(body.slice(0, -f[2].length) + w); } }); }
+  const k = (ADV_DE3.exec(body) || [])[1];
+  if (dial && k) {
+    if (ADV_DE_SAFE.test(k) && body.length > k.length + 1) { dv(body.slice(0, -k.length), polite); }
+    if (dial === 'bushi' && /ござる(ぞ)?$/.test(body)) { push(body.replace(/のでござる(ぞ)?$/, 'ぞ')); push(body.replace(/(で|に)ござる(ぞ)?$/, 'なり')); }
+  }
+  if (k && ADV_DE_SAFE.test(k) && body.length > k.length + 1) { push(body.slice(0, -k.length)); }
+  return out;
+}
+function advSelfFix(r, L, tone, dial) {
+  const items = r.items;
+  const ok = function (it) { if (it.conn || it.li === undefined || it.li === 0 || !L[it.li]) { return false; } const tk = L[it.li][it.ti]; return !!tk && !tk.head && (!!tk.w || !tk.lit); };
+  for (let n = 0; n < 16; n++) {
+    const text = items.map(function (x) { return x.text; }).join(''), bad = advSelfBad(text, tone, dial, true);
+    if (!bad) { break; }
+    const cand = [];
+    items.forEach(function (it, q) { if (!ok(it)) { return; } (it.text.match(/[^。！？]*[。！？]+/g) || []).forEach(function (s, j) { cand.push({ q: q, j: j, s: s }); }); });
+    let done = false;
+    for (let c = cand.length - 1; c >= 0 && !done; c--) {
+      const x = cand[c], it = items[x.q], ss = it.text.match(/[^。！？]*[。！？]+/g) || [], rem = it.text.slice(ss.join('').length), alts = advSelfAlts(x.s, tone, dial);
+      for (let a = 0; a < alts.length && !done; a++) {
+        const ss2 = ss.slice(); ss2[x.j] = alts[a];
+        const t2 = ss2.join('') + rem, all = items.map(function (y, q) { return q === x.q ? t2 : y.text; }).join('');
+        if (advSelfBad(all, tone, dial, true) < bad) { it.text = t2; it.changed = true; it.alt = true; done = true; }
+      }
+    }
+    if (!done) { break; }
+  }
+  r.text = items.map(function (x) { return x.text; }).join('');
 }
 function advTalk(lines, tone, dial, hasEnd) {   // hasEnd＝終わりの一言の行が付いているか（v1500）
   const pd = (ADV_PERSONA_DIAL[tone] || {})[dial || 'std'] || null;   // v1509 人格×方言の決め（器）
