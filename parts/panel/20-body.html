@@ -175,8 +175,6 @@
     <button class="cpall steps-t hide" id="btnSteps" type="button" aria-expanded="false">くわしく</button>
     <button class="cpall" id="btnCopyBoard" type="button" disabled aria-label="まとめ"><span class="cb-top">まとめ</span><span class="cb-sub"></span></button>
   </div>
-  <!-- 枠 841（v335）：「まとめ」を押した時の三行の箱（済んだ・止まった・手が要る）。押すと閉じる -->
-  <div id="matomeBox" class="matome-box" role="status" hidden></div>
   <!-- 写し取り一覧への口（v30 で足した・並びは v49 でいちばん下へ）。
        本体の全画面を撮った PNG を並べたシート。組み直すのは node shot-all.js。
        ここは開くだけで、パネル側は何も持たない。 -->
@@ -227,3 +225,5 @@
     <span id="stat" class="upd">読み込み中…</span>
   </div>
   <!-- 版の印。直すたびに数字を上げる。古い写しを見ていないかの目印。 -->
+  <!-- 枠 841（v335・v337 で場所を移した）：「まとめ」を押した時の三行の箱（済んだ・止まった・手が要る）。押すと閉じる。position:fixed なので置き場所は見え方に響かない（釦の段の間に置くと八つの並びの決めを崩す） -->
+  <div id="matomeBox" class="matome-box" role="status" hidden></div>

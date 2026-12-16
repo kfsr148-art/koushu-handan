@@ -1369,7 +1369,7 @@ function staticParts() {
     if (!missC.length && !oldC.length && (H.match(/class="[^"]*btn4row[^"]*"/g) || []).length === 3) { ok('三つの段（枠 790・796 で異変・YouTube 要点の段を足した）は同じ一つの決め（.btn4row：四つ等分 flex:1 1 25%・border-box・高さ72px以上（359px 以下は88px）・折り返さない・隠す物は visibility:hidden で場所を取る）・前の段ごとの指定（.halfrow／.shotsrow）は残っていない'); } else { ng('四つ並びの決めが揃っていない（無い ' + missC.length + '件：' + missC.map(c => c.slice(0, 30)).join('｜') + '／残る前の指定 ' + oldC.join('｜') + '）'); }
     /* 三、まとめて写す：id は一つだけ・隠さない（hidden を立てない）・上「まとめて写す」下「N件」（0件は空で高さを取る）・0件は押せない普段の色・1件以上は青 */
     const sc = cutFn(H, 'setCopyBoardLabel');
-    const cbOk = (H.match(/id="btnCopyBoard"/g) || []).length === 1 && sc.indexOf('b.hidden = true') < 0 && sc.indexOf('b.hidden = false;') >= 0 && sc.indexOf("b.innerHTML = '<span class=\"cb-top\">まとめて写す</span><span class=\"cb-sub\">' + (n > 0 ? esc(n + '件') : '') + '</span>';") >= 0 && sc.indexOf('b.disabled = !(n > 0);') >= 0
+    const cbOk = (H.match(/id="btnCopyBoard"/g) || []).length === 1 && sc.indexOf('b.hidden = true') < 0 && sc.indexOf('b.hidden = false;') >= 0 && sc.indexOf("b.innerHTML = '<span class=\"cb-top\">まとめ</span><span class=\"cb-sub\">' + (n > 0 ? esc(n + '件') : '') + '</span>';") >= 0 && sc.indexOf('b.disabled = !(n > 0);') >= 0
       && H.indexOf('#btnCopyBoard .cb-sub{display:block; font-size:11px; line-height:14px; min-height:14px; min-width:3em;}') >= 0 && /#btnCopyBoard:disabled\{background:var\(--card\); color:var\(--fg\);\s*border-color:var\(--line\); opacity:1;/.test(H) && H.indexOf('#btnCopyBoard{background:#1e6fd9;') >= 0;
     const l0 = PCORE.todoLabel(0), l1 = PCORE.todoLabel(1), l12 = PCORE.todoLabel(12);
     if (cbOk && l0 === 'まとめて写す' && /^まとめて写す（残1／1件）$/.test(l1) && /残12／12件/.test(l12)) { ok('まとめて写す：一つだけ・隠さない・上「まとめて写す」下「N件」（0件は下の行を空のまま14pxの高さと3字の幅を取る）・0件は押せない普段の色／1件以上は青・字（aria-label・panelView.label）は todoLabel（0件「' + l0 + '」・1件「' + l1 + '」）'); } else { ng('まとめて写すの出し方が違う（字面 ' + cbOk + '・0件「' + l0 + '」・1件「' + l1 + '」）'); }
@@ -1894,7 +1894,7 @@ try {
         if (!r || !r.b8) { why.push(nm + '：測れない'); continue; }
         if (r.b8.some(x => !x)) { why.push(nm + '：八つのどれかが無い'); continue; }
         const b = r.b8, top = b.slice(0, 4), bot = b.slice(4);
-        if (r.cbTop !== 'まとめて写す' || r.cbSub !== sub) { why.push(nm + '：まとめて写すの字が違う（「' + r.cbTop + '」「' + r.cbSub + '」・期待「' + sub + '」）'); }
+        if (r.cbTop !== 'まとめ' || r.cbSub !== sub) { why.push(nm + '：まとめて写すの字が違う（「' + r.cbTop + '」「' + r.cbSub + '」・期待「' + sub + '」）'); }
         if (b[3].disp === 'none' || b[3].vis === 'hidden' || b[3].w < 1) { why.push(nm + '：まとめて写すが隠れた'); }
         if (sub === '' && r.cbDisabled !== true) { why.push(nm + '：0件なのに押せる'); }
         if (sub !== '' && (r.cbDisabled !== false || !/^rgb\(30, 111, 217/.test(String(r.cbBg)))) { why.push(nm + '：1件以上なのに青くない／押せない（' + r.cbBg + '）'); }
