@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '331';
+  var VER = '332';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -270,7 +270,7 @@
     var n = function (x) { var k = Number(x); return (isFinite(k) && k > 0) ? Math.floor(k) : 0; };
     /* 枠 746・747（v310）：済んだ枠（残りの段も刻待ちも無い）は出さない。残りが本人の手の段だけの枠（o.human）は「オヌシの一手：…」、
        刻を待つ段（o.toki・[刻]）は「MM-DD HH:MM に：枠 N・段の字」の一行ずつ（残りの数には入れない）。並びは オヌシの一手 → 動いている枠 → 刻待ち */
-    var lab = function (o) { var nm = s(o.name), fm = /枠[ 　]*([0-9]+)/.exec(nm); return fm ? ('枠 ' + fm[1]) : (nm ? (nm.length > 20 ? nm.slice(0, 20) + '…' : nm) : ('枠 ' + s(o['in']))); };
+    var lab = function (o) { var nm = wakuNum(s(o.name)), fm = /枠[ 　]*([0-9]+)/.exec(nm); return fm ? ('枠 ' + fm[1]) : (nm ? (nm.length > 20 ? nm.slice(0, 20) + '…' : nm) : ('枠 ' + s(o['in']))); };
     var live = a.filter(function (o) { return o && typeof o === 'object' && s(o.state) !== '済'; });
     var H = [], L = [], T = [];
     live.forEach(function (o) {
