@@ -42,6 +42,9 @@ function walk(dir, rel, cb) {
   });
 }
 const DRY = process.argv.indexOf('--dry') >= 0;
+/* 枠 772：PACK_MODE=voice は voice/ の下だけ（声の倉 koushu-voice の荷）、PACK_MODE=novoice は voice/ の下を外した残り（本体の倉の荷）。無ければ今まで通り全部 */
+const PACK_MODE = process.env.PACK_MODE || '';
+const SIZE_URL = process.env.PACK_SIZE_URL || 'https://kfsr148-art.github.io/koushu-handan/site-size.json';
 function pack() {
   const man = readManifest();
   if (!man) { console.error('voice-used.txt が無い'); process.exit(1); }
@@ -49,6 +52,8 @@ function pack() {
   const parts = { advy: { n: 0, b: 0 }, advx: { n: 0, b: 0 }, html: { n: 0, b: 0 }, other: { n: 0, b: 0 } };   // 枠 二百七十三：公開の内訳（声・本体と画面・ほか）
   let skipTsv = 0, skipTsvBytes = 0; let n = 0, bytes = 0, skipReports = 0, skipManaged = 0, skipManagedBytes = 0, skipReportsBytes = 0; const have = new Set();
   walk(ROOT, '', (full, rel, name) => {
+    if (PACK_MODE === 'voice' && !/^voice\//.test(rel)) { return; }
+    if (PACK_MODE === 'novoice' && /^voice\//.test(rel)) { return; }
     const size = fs.statSync(full).size;
     if (/^reports\//.test(rel) && /\.(wav(\.wav)?|m4a)$/.test(name)) { skipReports++; skipReportsBytes += size; return; }
     if (rel === name && /\.tsv$/.test(name)) { skipTsv++; skipTsvBytes += size; return; }   // 直下の記録（.tsv）は公開に載せない
@@ -65,12 +70,12 @@ function pack() {
   console.log('載せなかった物（記録）：直下の .tsv ' + skipTsv + '本・' + Math.round(skipTsvBytes / 1048576) + 'MB／reports/・shots/ は丸ごと載せない');
   console.log('台帳の声 ' + man.size + '本のうち、荷に入った ' + have.size + '本／直下に無い ' + missing.length + '本');
   const mbOf = o => Math.round(o.b / 1048576 * 10) / 10;
-  const info = { at: Math.floor(Date.now() / 1000), mb: mb, n: n, limit: 1024, voices: { advy: { n: parts.advy.n, mb: mbOf(parts.advy) }, advx: { n: parts.advx.n, mb: mbOf(parts.advx) } }, html: { n: parts.html.n, mb: mbOf(parts.html) }, other: { n: parts.other.n, mb: mbOf(parts.other) }, prevMb: null, prevAt: null };
-  try { const prev = JSON.parse(String(require('child_process').execFileSync('curl', ['-s', '--max-time', '10', 'https://kfsr148-art.github.io/koushu-handan/site-size.json?x=' + Date.now()], { encoding: 'utf8', timeout: 15000 }))); if (prev && typeof prev.mb === 'number') { info.prevMb = prev.mb; info.prevAt = prev.at || null; } } catch (e) { /* 取れなければ増え分は出さない */ }
+  const info = { at: Math.floor(Date.now() / 1000), mode: PACK_MODE || 'all', mb: mb, n: n, limit: 1024, voices: { advy: { n: parts.advy.n, mb: mbOf(parts.advy) }, advx: { n: parts.advx.n, mb: mbOf(parts.advx) } }, html: { n: parts.html.n, mb: mbOf(parts.html) }, other: { n: parts.other.n, mb: mbOf(parts.other) }, prevMb: null, prevAt: null };
+  try { const prev = JSON.parse(String(require('child_process').execFileSync('curl', ['-s', '--max-time', '10', SIZE_URL + '?x=' + Date.now()], { encoding: 'utf8', timeout: 15000 }))); if (prev && typeof prev.mb === 'number') { info.prevMb = prev.mb; info.prevAt = prev.at || null; } } catch (e) { /* 取れなければ増え分は出さない */ }
   if (!DRY) { fs.writeFileSync(path.join(OUT, 'site-size.json'), JSON.stringify(info)); }
   console.log('内訳：方言の声 ' + parts.advy.n + '本 ' + mbOf(parts.advy) + 'MB・人格の声 ' + parts.advx.n + '本 ' + mbOf(parts.advx) + 'MB・本体と画面の html ' + mbOf(parts.html) + 'MB・ほか ' + parts.other.n + '本 ' + mbOf(parts.other) + 'MB' + (info.prevMb !== null ? '／前の配信 ' + info.prevMb + 'MB から ' + (mb - info.prevMb) + 'MB' : ''));
   if (!DRY) { fs.writeFileSync(path.join(ROOT, 'site-size.txt'), mb + '\n'); }
-  if (missing.length) { console.error('台帳の声が置き場（voicePath の道）に無い（荷から欠ける）：' + missing.slice(0, 5).join(', ')); process.exit(2); }
+  if (missing.length && PACK_MODE !== 'novoice') { console.error('台帳の声が置き場（voicePath の道）に無い（荷から欠ける）：' + missing.slice(0, 5).join(', ')); process.exit(2); }
 }
 module.exports = { isManaged, readManifest, voicePath, voiceRel };
 if (require.main === module) {
