@@ -23,4 +23,19 @@ for d in parts/*/; do
   fi
   node tools/split-build.js check "$n" || { echo "pre-commit: 部品と $tgt が揃っていないので commit を止めた" >&2; exit 1; }
 done
+# 枠 840（2026-12-17）：一緒に変わる組の片方だけ入った直しが 3日で 20 件（hotspot-alerts の oneSided）。
+#   版の番号は機械で決まる組なので止める：panel.html を入れて panel-ver.txt を入れない／koushu-handan.html を入れて ver.txt を入れない。
+#   入れた版の字が食い違う（panel-ver.txt・PANEL_VER・panel-core.js の VER／ver.txt・data-ver）時も止める。
+#   panel-check.js は直しによって要らない事があるので、止めずに一行だけ言う（作法43）。
+staged=$(git diff --cached --name-only)
+has() { echo "$staged" | grep -qx "$1"; }
+if has panel.html && ! has panel-ver.txt; then echo "pre-commit: panel.html を入れたのに panel-ver.txt が入っていない（版を上げないと配られない）。commit を止めた" >&2; exit 1; fi
+if has koushu-handan.html && ! has ver.txt; then echo "pre-commit: koushu-handan.html を入れたのに ver.txt が入っていない（作法4）。commit を止めた" >&2; exit 1; fi
+if has panel.html || has panel-ver.txt || has panel-core.js; then
+  node -e 'const cp=require("child_process"),g=f=>{try{return cp.execFileSync("git",["show",":"+f],{encoding:"utf8"})}catch(e){return ""}};const a=g("panel-ver.txt").trim(),b=(g("panel.html").match(/PANEL_VER\s*=\s*.([0-9]+)/)||[])[1],c=(g("panel-core.js").match(/\bVER\s*=\s*.?([0-9]+)/)||[])[1];if(a&&b&&a!==b||a&&c&&a!==c){console.error("pre-commit: パネルの版が食い違う（panel-ver.txt "+a+"・PANEL_VER "+b+"・panel-core.js "+c+"）。commit を止めた");process.exit(1)}' || exit 1
+fi
+if has koushu-handan.html || has ver.txt; then
+  node -e 'const cp=require("child_process"),g=f=>{try{return cp.execFileSync("git",["show",":"+f],{encoding:"utf8",maxBuffer:1<<28})}catch(e){return ""}};const a=g("ver.txt").trim(),b=(g("koushu-handan.html").match(/data-ver="([0-9]+)"/)||[])[1];if(a&&b&&a!==b){console.error("pre-commit: 本体の版が食い違う（ver.txt "+a+"・data-ver "+b+"）。commit を止めた");process.exit(1)}' || exit 1
+fi
+if { has panel.html || has panel-core.js || has panel-view.js; } && ! has panel-check.js; then echo "pre-commit: 知らせ：パネルを変えたが panel-check.js は変わっていない。新しい表示・釦・送りなら同じ commit で検査を足す（作法43）" >&2; fi
 exit 0
