@@ -1054,6 +1054,24 @@ function staticParts() {
           if (g781) { ok('枠 781：「訳す」は上の段のヨシ待ちの後（くわしくの前）・周りと同じ cpall・ヨシ待ちが隠れている間だけ出る・送りは yaku と x.com の形だけ'); }
           else { ng('枠 781 の訳す釦が違う：' + hr.slice(0, 500)); }
         }
+        /* 枠 782：終わりの見込みは段が済むたびに計り直し、割り込みで預けられていた間は時計を止める（endat.js の liveEnd）。作り値：60分・4段・2段済み（20分）・30分の割り込みの後に戻った → 11:22:30（前の出し方は 11:00） */
+        {
+          const fsE = require('fs'), osE = require('os'), pE = require('path'), dE = fsE.mkdtempSync(pE.join(osE.tmpdir(), 'koushu-endat-'));
+          const keepE = {}; ['ENDAT_NOW', 'ENDAT_FLOW', 'ENDAT_BASE', 'ENDAT_LIVE', 'ENDAT_STEPS', 'ENDAT_OLD'].forEach(k => { keepE[k] = process.env[k]; });
+          try {
+            const R = (l) => l.join('\t'), FL = [R(['刻', '出来事', '枠の番号', '枠の印', '取りかかり', '段', '回し', '仕事'])].concat([['2026-12-16 10:00:00', 'frame-in', '900'], ['2026-12-16 10:10:00', 'step-done', '900'], ['2026-12-16 10:20:00', 'step-done', '900'], ['2026-12-16 10:25:00', 'frame-in', '901'], ['2026-12-16 10:55:00', 'resume', '900']].map(x => R([x[0], x[1], x[2], 'x', '', '', '', '枠 ' + x[2] + '：試し'])));
+            fsE.writeFileSync(pE.join(dE, 'flow.tsv'), FL.join('\n') + '\n');
+            const SD = { steps: { job: '枠 900：試し', rows: [{ k: 'x', t: 'a' }, { k: 'x', t: 'b' }, { k: ' ', t: 'c' }, { k: ' ', t: 'd' }] }, mikomi: '見込み: 60分', mikomiAt: 1797382800, startedAt: 1797382800 };
+            Object.assign(process.env, { ENDAT_NOW: '1797386400', ENDAT_FLOW: pE.join(dE, 'flow.tsv'), ENDAT_STEPS: pE.join(dE, 'none'), ENDAT_LIVE: pE.join(dE, 'live.json') });
+            delete require.cache[require.resolve(pE.join(path.dirname(SRC), 'endat.js'))];
+            const EN = require(pE.join(path.dirname(SRC), 'endat.js'));
+            process.env.ENDAT_BASE = pE.join(dE, 'b1.json'); const nE = EN.compute(SD, 1797386400).omote.endSec;
+            process.env.ENDAT_OLD = '1'; process.env.ENDAT_BASE = pE.join(dE, 'b2.json'); const oE = EN.compute(SD, 1797386400).omote.endSec;
+            if (nE === 1797387750 && oE !== nE) { ok('枠 782：終わりの見込みは段ごとに計り直し・割り込みの間は時計を止める（作り値 11:22:30／前の出し方 11:00）'); }
+            else { ng('枠 782 の見込みが違う：新 ' + nE + '／前 ' + oE); }
+          } catch (e) { ng('枠 782 の見込みが回らない：' + e.message); }
+          finally { Object.keys(keepE).forEach(k => { if (keepE[k] === undefined) { delete process.env[k]; } else { process.env[k] = keepE[k]; } }); try { fsE.rmSync(dE, { recursive: true, force: true }); } catch (e) { } }
+        }
         /* 枠 771（v318・本人「仕事が終わるたびに毎回ひとりでに消える仕組みを」）：段が全部済み、今の仕事を始めた後に札が出たら（lastCardAt ≥ lastStartedAt）箱は出さない。札の前（n/n）と段が残る最中は今まで通りゲージを出す */
         {
           const ED = JSON.parse(JSON.stringify(E4)); ED.omote.seg.done = ED.omote.seg.total; ED.omote.seg.run = 0;

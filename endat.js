@@ -200,6 +200,43 @@ function cloudNow(now) {
   return { run, min: med(all), n: all.length, seen: !!c };
 }
 
+// ---- 枠 782（2026-12-16）：段が済むたびに計り直す終わり（E）。reports/w782.md の後から当てた比べで、今の出し方（中央 22分・p90 44分の外れ）より当たった（中央 10分・p90 37分）。
+//   ＊時計を止める：この枠の frame-in／resume から、別の枠の frame-in／resume までを「働いた分」とし、預けられていた間は数えない（割り込みは読めないので、出す刻は「この先割り込みが無ければ」の刻）。
+//   ＊一段＝（手の見込みの一段＋この枠の正味の一段）÷2。まだ一段も済んでいなければ手の見込みの一段。雲の段は雲の走りの中央×1.13（落ちる率）。
+//   ＊錨＝最後に済んだ段か戻った刻か見込みを書いた刻の遅い方（今の刻は使わない＝待っている間に刻がずるずる動かない）。
+//   ＊跳ねを抑える：前に出した刻から 5 分未満か 15% 未満の動きなら前の刻のまま（戻った後・段が済んだ後は出し直す）。控えは endat-live.json。
+function liveEnd(d, J, handTotalMin, cloudMin) {
+  try {
+    const fm = /枠[ ]*([0-9]+)/.exec(String(J.job || '')); if (!fm) { return 0; }
+    const fno = fm[1], rows = rd(P('ENDAT_FLOW', 'frame-flow.tsv')).split(/\r?\n/).slice(1).map(l => l.split('\t')).filter(c => c.length >= 3 && c[0]);
+    const ts = s => { const m = /^([0-9]{4})-([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2}):([0-9]{2})/.exec(s); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5], +m[6]) / 1000) : 0; };
+    const ev = rows.map(c => ({ at: ts(c[0]), kind: c[1], f: c[2] })).filter(e => e.at > 0);
+    const mine = ev.filter(e => e.f === fno); if (!mine.length) { return 0; }
+    const t0 = (mine.find(e => e.kind === 'frame-in') || mine[0]).at;
+    let anchor = 0, lastOwn = 0; mine.forEach(e => { if (e.kind === 'step-done' || e.kind === 'resume' || e.kind === 'frame-in') { anchor = Math.max(anchor, e.at); } if (e.kind === 'resume' || e.kind === 'step-done') { lastOwn = Math.max(lastOwn, e.at); } });
+    if (J.base && J.base.mkAt > anchor) { anchor = J.base.mkAt; }
+    let worked = 0, on = true, from = t0;   // 働いた分：自分の frame-in から錨まで、別の枠が frame-in／resume した間は止める
+    ev.filter(e => e.at > t0 && e.at <= anchor && (e.kind === 'frame-in' || e.kind === 'resume' || e.kind === 'card-out')).forEach(e => {
+      if (e.f === fno) { if (!on && (e.kind === 'resume')) { on = true; from = e.at; } }
+      else if (on && (e.kind === 'frame-in' || e.kind === 'resume')) { worked += e.at - from; on = false; }
+    });
+    if (on) { worked += anchor - from; }
+    const SR = (d.steps && Array.isArray(d.steps.rows)) ? d.steps.rows : [];
+    const done = J.all - J.left, cloudLeft = SR.filter(x => x && String(x.k) === '雲').length, handLeft = Math.max(0, J.left - cloudLeft);
+    const handStep = handTotalMin / Math.max(1, J.all), ownStep = done > 0 ? (worked / 60) / done : 0;
+    const step = done > 0 ? 0.5 * handStep + 0.5 * ownStep : handStep;
+    const restMin = handLeft * step + cloudLeft * (cloudMin > 0 ? cloudMin : 8) * 1.13;
+    let end = anchor + Math.round(restMin * 60);
+    const lp = P('ENDAT_LIVE', 'endat-live.json'), L = rj(lp, null);
+    if (L && L.f === fno && L.shown > 0 && L.anchor === anchor) {
+      const dif = Math.abs(end - L.shown), span = Math.max(60, L.shown - anchor);
+      if (dif < 300 || dif < 0.15 * span) { end = L.shown; }
+    }
+    if (!L || L.f !== fno || L.shown !== end || L.anchor !== anchor) { try { fs.writeFileSync(lp, JSON.stringify({ f: fno, shown: end, anchor, worked, step: Math.round(step * 10) / 10, at: Math.floor(Date.now() / 1000) })); } catch (e) { } }
+    return end;
+  } catch (e) { return 0; }
+}
+
 function compute(d, now) {
   d = d || {}; now = now || Number(process.env.ENDAT_NOW) || Math.floor(Date.now() / 1000);
   // 表
@@ -214,6 +251,7 @@ function compute(d, now) {
     const b = J.base; reb = !!b.rew;
     stepMin = b.mk / Math.max(1, b.mkLeft || J.left); extra = Math.max(0, J.all - b.mkSteps);
     curEnd = b.mkAt + Math.round((b.mk + extra * stepMin) * 60);
+    if (!process.env.ENDAT_OLD) { const le = liveEnd(d, J, b.mk * (b.mkSteps > 0 ? J.all / Math.max(1, b.mkLeft || b.mkSteps) : 1), 0); if (le > 0) { curEnd = le; } }   // 枠 782：段が済むたびに計り直す（E）。ENDAT_OLD=1 で前の出し方
   }
   const F = d.foot || {}, wl = Array.isArray(F.waitList) ? F.waitList : [];
   const sig = wl.filter(x => /^橋（合図/.test(String((x && x.head) || ''))).length;
