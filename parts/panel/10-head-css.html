@@ -455,7 +455,10 @@
   #beatLine, #pipeWarn{display:none !important;}
   #btnIhen.on{color:var(--act); border-color:var(--act); font-weight:700;}
   .ihenlist li{color:var(--act);}
-  #remainTag{text-align:center;}
+  /* 枠 797（v325）：残り N件は下の行の包み（.foot-group）の後ろなので、包みの下の余白（8px＋iPhone の下の安全域）が panel の版の行との間の空きになっていた。残り N件が出ている時は余白をこの行の下へ移す */
+  #wjEnd.wj-none{color:var(--act);}
+  #remainTag{text-align:center; margin-bottom:calc(8px + env(safe-area-inset-bottom));}
+  .foot-group:has(+ #remainTag:not([hidden])){margin-bottom:0;}
   .progbox .pb{margin:2px 0;}
   .progbox .m{margin:0; font-size:14px; line-height:1.5; color:var(--dim);}
   .progbox .m.eta{font-size:16px; font-weight:700; color:var(--wait);}

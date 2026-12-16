@@ -1057,6 +1057,12 @@ function staticParts() {
           if (ihenRow && ihenJs && faceCss && remain && yt) { ok('枠 790〜793・796：三段目に「異変 N件」と「YouTube 要点」（四つの幅は揃える）・異変は見出しの帯・赤い帯・赤い行・見張りの止まりを一覧に・顔から帯と赤を外す・一番下に「残り N件」（くわしくの順番待ちと同じ foot.wait）・くわしくを開いた時の三行（版と最終確認・panel の版・待ちと起こし直し）は出さない・顔にも終了予定'); }
           else { ng('枠 790〜793・796 の字面が違う：' + JSON.stringify({ ihenRow, ihenJs, faceCss, remain, yt })); }
         }
+        /* 枠 797（v325）：panel の版の行と残り N件の間に空きを作らない（包みの下の余白は残り N件の下へ）・作業中で刻が無い時は赤で「終了予定 未記入」 */
+        {
+          const g797 = html.indexOf('#remainTag{text-align:center; margin-bottom:calc(8px + env(safe-area-inset-bottom));}') >= 0 && html.indexOf('.foot-group:has(+ #remainTag:not([hidden])){margin-bottom:0;}') >= 0
+            && html.indexOf("wjE.textContent = eAt ? ('終了予定 ' + eAt) : (wjNo ? '終了予定 未記入' : '');") >= 0 && html.indexOf("var wjNo = !eAt && d.stat === '作業中';") >= 0 && html.indexOf('#wjEnd.wj-none{color:var(--act);}') >= 0;
+          if (g797) { ok('枠 797：残り N件の上に空きを作らない（下の余白は残り N件の下）・作業中で刻が無い時は赤で「終了予定 未記入」（黙って消さない）'); } else { ng('枠 797 の字面が違う'); }
+        }
         /* 枠 781（v321）：「訳す」釦は上の段（#halfRow）の二つ目の場所（ヨシ待ちの釦の後）で、ヨシ待ちが隠れている間だけ出る。送りは『yaku <x.com の投稿>』だけ */
         {
           const hr = html.slice(html.indexOf('id="halfRow"'), html.indexOf('</div>', html.indexOf('id="btnCopyBoard"')));
@@ -2387,7 +2393,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       if (okc) { ok('週の使用量を小数で：換算 k が立てば「今まで 0.3%」「見込み 約0.2%」・点が1つなら k なし・k が立たない間は整数のまま・終わると額の差が実測に残る'); }
       else { ng('週の使用量の小数が違う：' + JSON.stringify([kk, k0, c1.view, c2.view, c3.finish, c4.view])); }
     }
-    if (html.indexOf('id="weekJob"') >= 0 && html.indexOf('id="wjEst"') >= 0 && html.indexOf('panelView.weekJob') >= 0 && html.indexOf('.weekjob[hidden]{display:none;}') >= 0 && html.indexOf('id="wjEnd"') >= 0 && html.indexOf("eAt ? ('終了予定 ' + eAt) : ''") >= 0 && html.indexOf('.weekjob .wj-end:empty{display:none;}') >= 0 && html.indexOf('.wj-end:empty{display:none;}') >= 0) { ok('パネル：「返事パネル」の字の下に #weekJob（見込み・今まで）を state.json の panelView.weekJob から出す字面がある'); }
+    if (html.indexOf('id="weekJob"') >= 0 && html.indexOf('id="wjEst"') >= 0 && html.indexOf('panelView.weekJob') >= 0 && html.indexOf('.weekjob[hidden]{display:none;}') >= 0 && html.indexOf('id="wjEnd"') >= 0 && html.indexOf("eAt ? ('終了予定 ' + eAt) : (wjNo ? '終了予定 未記入' : '')") >= 0 && html.indexOf('.weekjob .wj-end:empty{display:none;}') >= 0 && html.indexOf('.wj-end:empty{display:none;}') >= 0) { ok('パネル：「返事パネル」の字の下に #weekJob（見込み・今まで）を state.json の panelView.weekJob から出す字面がある'); }
     else { ng('パネルの週の使用量の字面が無い'); }
   }
   /* v295（枠 515・棚 45）：今の枠の5時間枠の使用量（fuseStep・fuseCalc は純粋）。作り値：リセット前の最後の値が分かる時（80→95→リセット→10＝25%）／分からない時（80→リセット→10＝(100-80)+10＝約30%・見当の印）／
