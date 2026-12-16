@@ -1072,6 +1072,8 @@ function staticParts() {
           /* 枠 809（v330）：くわしくの中は「いま：」を大きく一番上・「つぎ：」は一つ・済んだ物と残りの予定は件数の畳み（中身は開けば出る） */
           const g809 = html.indexOf("li('kw-now', 'いま：' + bare(tx(r)), tx(r))") >= 0 && html.indexOf("fold('kw-done', '済んだ', D)") >= 0 && html.indexOf("fold('kw-wait', 'ほかの予定', W.slice(1))") >= 0 && html.indexOf('li.steps.kw-now p.m{font-size:15px; font-weight:700;') >= 0 && html.indexOf('li.steps.kw-fold summary{min-height:44px;') >= 0;
           if (g809) { ok('枠 809：くわしくは いま（大きく）・つぎ（一つ）・済んだ N件／ほかの予定 N件（畳み・押せば開く・44px）'); } else { ng('枠 809 の字面が違う'); }
+          const g811 = html.indexOf('.weekjob .wj-end{display:inline;}') >= 0 && html.indexOf('.weekjob #wjRemain{display:inline; color:#4aa3ff; font-size:11px; font-weight:700; white-space:nowrap;}') >= 0;
+          if (g811) { ok('枠 811：残り N件は終了予定と同じ行の後ろ・同じ青 11px 太字'); } else { ng('枠 811 の字面が違う'); }
           if (g807) { ok('枠 807・808：仕事の名は括弧の前（「' + jt + '」）・緑の文は出さない・「終了予定 HH:MM　残り N件」'); } else { ng('枠 807・808 の字面が違う：' + jt); }
         }
         /* 枠 781（v321）：「訳す」釦は上の段（#halfRow）の二つ目の場所（ヨシ待ちの釦の後）で、ヨシ待ちが隠れている間だけ出る。送りは『yaku <x.com の投稿>』だけ */

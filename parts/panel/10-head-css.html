@@ -463,7 +463,11 @@
   li.steps.kw-fold summary{min-height:44px; display:flex; align-items:center; font-size:12px; cursor:pointer; color:var(--sub, #8a9);}
   li.steps.kw-fold ul.kw-in{margin:0; padding-left:1em; list-style:none;}
   li.steps.kw-fold ul.kw-in p.m{font-size:11px;}
-  #wjRemain:not(:empty){margin-left:1em;}   /* 枠 808（v328）：「終了予定 HH:MM　残り N件」の形で一緒に出す（数はくわしくの順番待ちと同じ foot.wait） */
+  /* 枠 811（v331・本人「字の大きさが揃っていない・終了予定の後ろにと言った」）：元は .wj-end が display:block で残りが次の行へ落ち、残りは見出しの 18px を受けていた。終了予定と残りを同じ行に並べ、残りも終了予定と同じ青・11px・太字に。幅が足りない時だけ二つの間で折れる（字の途中では折らない） */
+  .weekjob .wj-end{display:inline;}
+  .weekjob #wjRemain{display:inline; color:#4aa3ff; font-size:11px; font-weight:700; white-space:nowrap;}
+  .weekjob #wjRemain:not(:empty)::before{content:"・";}
+  .weekjob .wj-end:empty + #wjRemain:not(:empty)::before{content:none;}   /* 枠 808（v328）：「終了予定 HH:MM　残り N件」の形で一緒に出す（数はくわしくの順番待ちと同じ foot.wait） */
   #remainTag{text-align:center; margin-bottom:calc(8px + env(safe-area-inset-bottom));}
   .foot-group:has(+ #remainTag:not([hidden])){margin-bottom:0;}
   .progbox .pb{margin:2px 0;}
