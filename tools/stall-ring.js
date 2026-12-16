@@ -2,7 +2,7 @@
 //   ＊脈：koushu-state の senko/beats.json の "snap-ring"（VAIO の撮りためが 5 分おきに刻を書く）。
 //   ＊今の刻 − snap-ring.at が 20 分以上なら「止まり」。前の回が止まりでなければ ntfy に一度。
 //     止まりの後に 20 分未満へ戻ったら「戻り」を一度。同じ状態では二度鳴らさない。
-//   ＊日本時間 03:00〜03:15 は毎日の再起動の間なので鳴らさない（状態も進めない＝明けて止まりなら鳴る）。
+//   ＊日本時間 05:30〜05:45（枠 812 で 03:00 から移した）は毎日の再起動の間なので鳴らさない（状態も進めない＝明けて止まりなら鳴る）。
 //   ＊前の状態は STALL_STATE のファイル（雲では actions/cache で回へ渡す）。ntfy の宛先は環境変数 NTFY_TOPIC だけ（書かない）。
 //   ＊作り値：STALL_NOW（epoch 秒）・STALL_BEATS（beats.json の代わりに読むファイル）・STALL_TEST（stale｜back：試しの知らせ）・
 //     STALL_NOSEND=1（ntfy を叩かず「送る」と出すだけ）。
@@ -48,10 +48,10 @@ async function send(title) {
   const at = beats && beats['snap-ring'] && Number(beats['snap-ring'].at);
   if (!at) { console.log('snap-ring の刻が無い。この回は何もしない'); fs.writeFileSync(stateFile, JSON.stringify(prev)); return; }
   const ageMin = Math.floor((now - at) / 60);
-  const quiet = t.h === 3 && t.m < 15;
+  const quiet = t.h === 5 && t.m >= 30 && t.m < 45;   // 枠 812（2026-12-17）：毎日の再起動を 05:30 に移した
   console.log('今 ' + t.s + '（日本時間）・最後の脈 ' + jstHM(at).s + '・' + ageMin + ' 分前・前の状態 ' + (prev.stalled ? '止まり' : 'ふつう') + (quiet ? '・再起動の帯' : ''));
   const next = { stalled: prev.stalled, since: prev.since };
-  if (quiet) { console.log('03:00〜03:15 は鳴らさない'); }
+  if (quiet) { console.log('05:30〜05:45 は鳴らさない'); }
   else if (ageMin >= LIMIT_MIN && !prev.stalled) {
     if (await send('VAIO が ' + ageMin + ' 分止まっています（最後の脈 ' + jstHM(at).s + '）')) { next.stalled = true; next.since = at; }
   } else if (ageMin < LIMIT_MIN && prev.stalled) {
