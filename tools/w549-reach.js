@@ -11,6 +11,30 @@ const X = require('./w507-enumh.js');
 const dArg = process.argv[2], dial = dArg === 'std' ? '' : dArg;
 const tones = (!process.argv[3] || process.argv[3] === 'all') ? X.ADV_TONE_KEYS : process.argv[3].split(',');
 const out = process.argv[4];
+/* 枠 784：--par … 人格ごとに子の process で同時に回す（芯の数だけ）。数えは乱数と覚えまで全部回す形になり、回す順で結果が変わらないので、分けても一続きと同じ名になる。
+   全部回す形は一つの方言で 9〜14分掛かり、雲の検査の段（15分）を越えたので、芯 4 つで割る。結果の形と --check の出し方は一続きと同じ。 */
+if (process.argv.includes('--par') && tones.length > 1) {
+  const cp = require('child_process'), os = require('os'), path = require('path'), t1 = Date.now();
+  const N = Math.max(1, Math.min(tones.length, os.cpus().length)), q = tones.slice(), res = []; let live = 0, bad = 0;
+  const fin = () => {
+    const prim2 = new Map(); let runs2 = 0, dfs2 = 0, errs2 = bad, names2 = 0; const miss2 = [];
+    res.forEach(j => { runs2 += j.runs; dfs2 += j.dfs || 0; errs2 += j.errs; j.miss.forEach(m => { if (!prim2.has(m.name)) { prim2.set(m.name, 1); miss2.push(m); } }); names2 += j.names; });
+    fs.writeFileSync(out, JSON.stringify({ dial: dArg, tones, runs: runs2, errs: errs2, keys: 0, names: names2, missN: miss2.length, miss: miss2, par: N }));
+    console.log(dArg, tones.join(','), 'runs', runs2, 'dfs', dfs2, 'errs', errs2, 'names(人格ごとの和)', names2, 'miss', miss2.length, 'par', N, 'sec', Math.round((Date.now() - t1) / 1000));
+    if (process.argv.includes('--check')) { miss2.slice(0, 20).forEach(m => console.log('  漏れ ' + m.name + ' ' + m.text.slice(0, 40))); if (miss2.length || errs2) { console.log('FAIL 本体が呼びうるのに声の無い名 ' + miss2.length + '・誤り ' + errs2); process.exitCode = 1; } else { console.log('PASS 本体が呼びうる名は全部に声がある'); } }
+  };
+  const go = () => {
+    if (!q.length) { if (!live) { fin(); } return; }
+    const t = q.shift(), o = path.join(os.tmpdir(), 'w549-par-' + process.pid + '-' + t + '.json'); live++;
+    cp.execFile(process.execPath, [__filename, dArg, t, o], { timeout: 1500 * 1000, maxBuffer: 1 << 24 }, (err) => {
+      live--;
+      try { if (err) { throw err; } const j = JSON.parse(fs.readFileSync(o, 'utf8')); j.dfs = 0; res.push(j); fs.unlinkSync(o); } catch (e) { bad++; console.log('子が落ちた：' + t + ' ' + String(e.message).slice(0, 100)); }
+      go();
+    });
+  };
+  for (let i = 0; i < N; i++) { go(); }
+  return;
+}
 const tbl = X.ADV_W477[dial || 'std'] || {};
 const KEYS = new Set(); for (const t in tbl) for (const k in tbl[t]) KEYS.add(k);
 const OMOS = []; for (const k in X.ADV_OMO) for (const s in X.ADV_OMO[k]) OMOS.push(s);
