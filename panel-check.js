@@ -1017,10 +1017,10 @@ function staticParts() {
           const eC = paint(E4, U3, false, { OMOTE_TWO: true, lastStateObj: { steps: { rows: rowsT, hataraki: [{ n: 'hataraki-1', m: 'sonnet', w: '調べ', min: 3, st: '走' }] } } }), hC = eC.progBox.innerHTML;
           const eO = paint(E4, U3, true, { OMOTE_TWO: true, lastStateObj: { steps: { rows: rowsT } } }), hO = eO.progBox.innerHTML;
           const PB = PCORE.omoteBar({ title: '【急ぎ】枠 763：返事パネルの「表の仕事」の箱（/imozuru で考えて決める）', rows: [{ k: 'x', t: 'a' }, { k: '-', t: 'b' }, { k: '決', t: '本体：許し' }, { k: ' ', t: 'c' }], run: 2 }), P0 = PCORE.omoteBar({ title: '待機中' });
-          const g763 = hC.indexOf('id="nowBox"') >= 0 && hC.indexOf('<b class="pg-k">表の仕事</b>') >= 0 && hC.indexOf('stg-bar') > 0 && hC.indexOf('今：箱の表をゲージと今の段に') > 0 && ids(hC) === '' && eC.btnSteps.className === 'cpall steps-t'
+          const g763 = hC.indexOf('id="nowBox"') >= 0 && hC.indexOf('<b class="pg-k">表の仕事</b>') >= 0 && hC.indexOf('stg-bar') > 0 && hC.indexOf('今：') < 0 && hC.indexOf('手伝い') < 0 && ids(hC) === '' && eC.btnSteps.className === 'cpall steps-t'
             && ids(hO) === 'omoteSec,uraSec' && hO.indexOf('id="nowBox"') < 0 && hO.indexOf('stg-bar') > 0
             && PB.segs.join(',') === 'done,kime,todo' && PB.label === '許可待ち・本体：許し' && PB.run === 2 && P0.head === '待機中' && P0.segs.length === 0;
-          if (g763) { ok('枠 763・764：表の仕事の箱の表は頭（表の仕事・あと N分・モデル）とゲージと「今：…」の一行だけ・くわしくを開くと今までの箱だけ（二重にしない）'); }
+          if (g763) { ok('枠 763・764・777・778：表の仕事の箱の表は頭（表の仕事・あと N分・モデル）とゲージだけ（「今：…」の一行はくわしくの中）・くわしくを開くと今までの箱だけ（二重にしない）'); }
           else { ng('枠 763・764 の箱が違う：' + JSON.stringify({ idsC: ids(hC), idsO: ids(hO), btn: eC.btnSteps.className, PB, P0, hC: hC.slice(0, 600) })); }
         }
         /* 枠 765（v316・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：ゲージの無い時（段が残っていない）の顔は、オヌシの一手と赤い知らせの一番目だけ。枠ごとの行と二つ目の赤はくわしくの中。見出しの小さい四つと下の診断三行は kw-open の時だけ */
@@ -1029,7 +1029,7 @@ function staticParts() {
           const SO = { frames: [{ name: '枠 727', open: 2, total: 5, state: '並び' }, { name: '枠 734', human: 'VAIO で開く' }], panelView: { red: [{ k: 'a', t: '赤い知らせ一' }, { k: 'b', t: '赤い知らせ二' }] } };
           const hN = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: SO }).progBox.innerHTML, hNo = paint(ED, U3, true, { OMOTE_TWO: true, lastStateObj: SO }).progBox.innerHTML;
           const hE = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: {} }).progBox.innerHTML, hH = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: Object.assign({}, SO, { panelView: Object.assign({}, SO.panelView, { humanOp: [{ line: '白い太枠の一手' }] }) }) }).progBox.innerHTML;   /* 枠 766：#hopBox が出ている時はオヌシの一手を箱に重ねない */
-          const g765 = hN.indexOf('id="nowBox"') >= 0 && hN.indexOf('オヌシの一手：VAIO で開く') > 0 && hN.indexOf('赤い知らせ一') > 0 && hN.indexOf('赤い知らせ二') < 0 && hN.indexOf('枠 727') < 0 && hN.indexOf('stg-bar') > 0 && /<span class="stg-n">([0-9]+)\/\1<\/span>/.test(hN) && hH.indexOf('オヌシの一手') < 0 && hH.indexOf('赤い知らせ一') > 0
+          const g765 = hN.indexOf('id="nowBox"') >= 0 && hN.indexOf('オヌシの一手') < 0 && hN.indexOf('赤い知らせ一') < 0 && hNo.indexOf('VAIO で開く') > 0 && hNo.indexOf('赤い知らせ一') > 0 && hN.indexOf('赤い知らせ二') < 0 && hN.indexOf('枠 727') < 0 && hN.indexOf('stg-bar') > 0 && /<span class="stg-n">([0-9]+)\/\1<\/span>/.test(hN) && hH.indexOf('オヌシの一手') < 0 && hH.indexOf('赤い知らせ一') < 0
             && hNo.indexOf('枠 727') > 0 && hNo.indexOf('赤い知らせ二') > 0 && hE.indexOf('枠 727') < 0
             && html.indexOf('html:not(.kw-open) #weekJob, html:not(.kw-open) #usageBand, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}') >= 0 && html.indexOf("document.documentElement.classList.toggle('kw-open', !!stepsOpen)") >= 0;
           if (g765) { ok('枠 765・766：段が全部済んでもゲージ（n/n）は消えず、その下に顔の知らせ（オヌシの一手か赤の一番目・#hopBox が出ている時はオヌシの一手を重ねない）。ほかはオヌシの一手と赤い知らせ一つだけ（枠ごとの行と二つ目の赤はくわしくの中）・見出しの小さい四つと下の診断三行はくわしくを開いた時だけ'); }
