@@ -4,13 +4,14 @@
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..');
-const DIALS = ['aomori', 'hakata', 'miyazaki', 'osaka'], PASSES = 6;
+const DIALS = ['aomori', 'hakata', 'miyazaki', 'osaka'], PASSES = 3;   // 一回り約 7 分。6 回り（41 分）は job.yml の 1500 秒で切られたので 3 回りにし、回りごとに書き出す
 const all = {}, per = {}, t0 = Date.now();
 for (let p = 0; p < PASSES; p++) for (const d of DIALS) {
   const o = path.join(os.tmpdir(), 'w773-' + d + '-' + p + '.json');
   execFileSync(process.execPath, ['tools/w549-reach.js', d, 'all', o], { cwd: ROOT, stdio: 'inherit', timeout: 600 * 1000 });
   const j = JSON.parse(fs.readFileSync(o, 'utf8'));
   j.miss.forEach(m => { if (/^advy-/.test(m.name)) { if (!(m.name in all)) { per[d] = (per[d] || 0) + 1; } all[m.name] = m.text; } });
+  fs.writeFileSync(path.join(ROOT, 'reports', 'w773-reach-multi.json'), JSON.stringify(all));   // 切られても、そこまでの分は残す
   console.log('回 ' + (p + 1) + ' ' + d + ' 漏れ ' + j.missN + '・重ねた数 ' + Object.keys(all).length);
 }
 fs.writeFileSync(path.join(ROOT, 'reports', 'w773-reach-multi.json'), JSON.stringify(all));
