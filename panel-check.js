@@ -947,7 +947,7 @@ function staticParts() {
       /* v280（枠 三百九十四）：件名は「枠」のすぐ後の漢数字だけ普通の数字（v287：出す所は表の仕事の箱でなく上の見出し＝jobTitle） */
       {
         const W = [['枠 三百七十七：見本の件数', '枠 377：見本の件数'], ['枠 三百九十三：帯を詰める', '枠 393：帯を詰める'], ['枠 百十五：直し', '枠 115：直し'], ['枠 二十：直し', '枠 20：直し'], ['枠 十：直し', '枠 10：直し'], ['枠 百：直し', '枠 100：直し'], ['枠三百九十：直し', '枠390：直し'], ['枠　三百五：直し', '枠　305：直し'], ['橋の枠 三九四', '橋の枠 394'], ['枠 三百七十七：三周目（374 の輪・百件）', '枠 377：三周目（374 の輪・百件）'], ['枠 三百七十六・三百八十七', '枠 376・三百八十七'], ['枠 二百一と枠 十五', '枠 201と枠 15'], ['三周目の直し・棚の枠一覧', '三周目の直し・棚の枠一覧']];
-        const bad = W.filter(w => PCORE.wakuNum(w[0]) !== w[1] || PCORE.jobTitle({ eta: { omote: { seg: { done: 0, total: 1 }, cur: { job: w[0] } } }, stat: '作業中' }) !== (w[1].length > 60 ? w[1].slice(0, 59) + '…' : w[1]));
+        const bad = W.filter(w => PCORE.wakuNum(w[0]) !== w[1] || PCORE.jobTitle({ eta: { omote: { seg: { done: 0, total: 1 }, cur: { job: w[0] } } }, stat: '作業中' }) !== (function (t) { const i = t.indexOf('（'); t = i >= 8 ? t.slice(0, i).trim() : t; return t.length > 60 ? t.slice(0, 59) + '…' : t; })(w[1]));   /* 枠 807（v328）：顔の名は最初の括弧の前 */
         if (!bad.length) { ok('今の仕事の名（上の見出し）：「枠」のすぐ後の漢数字だけ普通の数字（377・393・115・20・10・100）・三周目などほかの字はそのまま'); } else { ng('件名の枠の番号が違う：' + bad.map(w => w[0] + '→' + PCORE.wakuNum(w[0])).join('／')); }
       }
       const nS = Math.floor(Date.now() / 1000), r1 = fr({ endSec: nS + 1500 }, nS, false), r2 = fr({ endSec: nS + 600, over: true }, nS, false), r3 = fr({ endSec: nS - 960 }, nS, false), r4 = fr({ endSec: 0 }, nS, false);
@@ -1031,7 +1031,7 @@ function staticParts() {
           const hE = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: {} }).progBox.innerHTML, hH = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: Object.assign({}, SO, { panelView: Object.assign({}, SO.panelView, { humanOp: [{ line: '白い太枠の一手' }] }) }) }).progBox.innerHTML;   /* 枠 766：#hopBox が出ている時はオヌシの一手を箱に重ねない */
           const g765 = hN.indexOf('id="nowBox"') >= 0 && hN.indexOf('オヌシの一手') < 0 && hN.indexOf('赤い知らせ一') < 0 && hNo.indexOf('VAIO で開く') > 0 && hNo.indexOf('赤い知らせ一') > 0 && hN.indexOf('赤い知らせ二') < 0 && hN.indexOf('枠 727') < 0 && hN.indexOf('stg-bar') > 0 && /<span class="stg-n">([0-9]+)\/\1<\/span>/.test(hN) && hH.indexOf('オヌシの一手') < 0 && hH.indexOf('赤い知らせ一') < 0
             && hNo.indexOf('枠 727') > 0 && hNo.indexOf('赤い知らせ二') > 0 && hE.indexOf('枠 727') < 0
-            && html.indexOf('html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd), html:not(.kw-open) #usageBand, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}') >= 0 && html.indexOf("document.documentElement.classList.toggle('kw-open', !!stepsOpen)") >= 0;
+            && html.indexOf('html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain), html:not(.kw-open) #usageBand, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}') >= 0 && html.indexOf("document.documentElement.classList.toggle('kw-open', !!stepsOpen)") >= 0;
           if (g765) { ok('枠 765・766：段が全部済んでもゲージ（n/n）は消えず、その下に顔の知らせ（オヌシの一手か赤の一番目・#hopBox が出ている時はオヌシの一手を重ねない）。ほかはオヌシの一手と赤い知らせ一つだけ（枠ごとの行と二つ目の赤はくわしくの中）・見出しの小さい四つと下の診断三行はくわしくを開いた時だけ'); }
           else { ng('枠 765 の片付けが違う：' + JSON.stringify({ hN: hN.slice(0, 600), hNo: hNo.slice(0, 300), hE: hE.slice(0, 300) })); }
         }
@@ -1051,8 +1051,8 @@ function staticParts() {
           const iR = html.indexOf('<div class="ihenrow btn4row" id="ihenRow">'), iS2 = html.indexOf('<div class="shotsrow btn4row">');
           const ihenRow = iR > iS2 && iS2 > 0 && html.indexOf('id="btnIhen"') > iR && html.indexOf('id="btnYt"') > html.indexOf('id="btnIhen"') && html.indexOf('<ul id="ihenList"') > iR;
           const ihenJs = html.indexOf('function ihenItems()') >= 0 && html.indexOf("R.key !== 'red' && R.key !== 'watchStop'") >= 0 && html.indexOf("$('beatLine'); if (bl && !bl.hidden") >= 0 && html.indexOf("b.textContent = '異変 ' + it.length + '件'") >= 0;
-          const faceCss = html.indexOf('#beatLine, #pipeWarn{display:none !important;}') >= 0 && html.indexOf('html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}') >= 0 && html.indexOf('html:not(.kw-open) #weekJob > span:not(#wjEnd)') >= 0;
-          const remain = html.indexOf('<p class="usage-when" id="remainTag" hidden></p>') > html.indexOf('id="footGroup"') && html.indexOf("rmEl.textContent = rmW >= 0 ? ('残り ' + rmW + '件') : ''") >= 0 && html.indexOf("(d.foot && typeof d.foot.wait === 'number') ? d.foot.wait : -1") >= 0;
+          const faceCss = html.indexOf('#beatLine, #pipeWarn{display:none !important;}') >= 0 && html.indexOf('html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}') >= 0 && html.indexOf('html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain)') >= 0;
+          const remain = html.indexOf('<p class="usage-when" id="remainTag" hidden></p>') > html.indexOf('id="footGroup"') && html.indexOf("wrEl.textContent = rmW > 0 ? ('残り ' + rmW + '件') : '';") >= 0 && html.indexOf("(d.foot && typeof d.foot.wait === 'number') ? d.foot.wait : -1") >= 0;
           const yt = html.indexOf("body: 'yoyaku ' + u") >= 0 && html.indexOf("tb.textContent = '要点'") >= 0 && html.indexOf('<button type="button" class="cpall" id="btnYt">要点</button>') >= 0;
           if (ihenRow && ihenJs && faceCss && remain && yt) { ok('枠 790〜793・796：三段目に「異変 N件」と「YouTube 要点」（四つの幅は揃える）・異変は見出しの帯・赤い帯・赤い行・見張りの止まりを一覧に・顔から帯と赤を外す・一番下に「残り N件」（くわしくの順番待ちと同じ foot.wait）・くわしくを開いた時の三行（版と最終確認・panel の版・待ちと起こし直し）は出さない・顔にも終了予定'); }
           else { ng('枠 790〜793・796 の字面が違う：' + JSON.stringify({ ihenRow, ihenJs, faceCss, remain, yt })); }
@@ -1062,6 +1062,11 @@ function staticParts() {
           const g797 = html.indexOf('#remainTag{text-align:center; margin-bottom:calc(8px + env(safe-area-inset-bottom));}') >= 0 && html.indexOf('.foot-group:has(+ #remainTag:not([hidden])){margin-bottom:0;}') >= 0
             && html.indexOf("wjE.textContent = eAt ? ('終了予定 ' + eAt) : (wjNo ? '終了予定 未記入' : '');") >= 0 && html.indexOf("var wjNo = !eAt && d.stat === '作業中';") >= 0 && html.indexOf('#wjEnd.wj-none{color:var(--act);}') >= 0;
           if (g797) { ok('枠 797：残り N件の上に空きを作らない（下の余白は残り N件の下）・作業中で刻が無い時は赤で「終了予定 未記入」（黙って消さない）'); } else { ng('枠 797 の字面が違う'); }
+          /* 枠 807・808（v328）：顔の一番上の仕事の名は最初の括弧の前（切らずに読める）・緑の文は出さない・残り N件は終了予定の後ろ（一番下には出さない） */
+          const PCx = require('./panel-core.js'), jt = PCx.jobTitle({ eta: { omote: { cur: { job: '枠 798〜803：訳すと要点の釦を分ける（訳す＝X と YouTube の全訳・要点＝YouTube と X の動画の 3〜4 行と声・押したらペーストだけ）', left: 2 } } }, stat: '作業中' });
+          const g807 = jt === '枠 798〜803：訳すと要点の釦を分ける' && PCx.jobTitle({ eta: { omote: { cur: { job: '短い（括弧）', left: 1 } } }, stat: '作業中' }) === '短い（括弧）'
+            && html.indexOf('<span class="wj-end" id="wjEnd"></span><span class="wj-remain" id="wjRemain"></span>') >= 0 && html.indexOf("var aT = a.c === 'g' ? '' : a.t;") >= 0 && html.indexOf('if (rmEl) { rmEl.textContent = \'\'; rmEl.hidden = true; }') >= 0;
+          if (g807) { ok('枠 807・808：仕事の名は括弧の前（「' + jt + '」）・緑の文は出さない・「終了予定 HH:MM　残り N件」'); } else { ng('枠 807・808 の字面が違う：' + jt); }
         }
         /* 枠 781（v321）：「訳す」釦は上の段（#halfRow）の二つ目の場所（ヨシ待ちの釦の後）で、ヨシ待ちが隠れている間だけ出る。送りは『yaku <x.com の投稿>』だけ */
         {

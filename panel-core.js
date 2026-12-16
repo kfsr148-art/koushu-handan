@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '327';
+  var VER = '328';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -446,12 +446,14 @@
   }
   /* v287（枠 四百三十九）：頁の上の見出しに出す今の仕事の名。v286 まで表の仕事の箱の一行（boxSpec の now）で出していた物と同じ（endat.js の omote.cur.job・枠の番号は wakuNum・30字で「…」）。
      今の仕事が無い時（名が無い／段が残っておらず作業中でもない）は『待機中』。区切りの無い古い state は、作業中の時だけ件名（subj）。o＝{ eta（state.json の eta）, stat, subj } */
+  /* 枠 807（v328）：顔の一番上の仕事の名は、最初の括弧（「（」）の前の頭の名だけにする（括弧の中は言い換え・細目で、60 字で「…」に切れて読めなかった）。頭の名が短すぎる（8 字未満）時は元のまま */
+  function headName(t) { t = String(t == null ? '' : t); var i = t.indexOf('（'); return (i >= 8) ? t.slice(0, i).trim() : t; }
   function jobTitle(o) {
     o = o || {}; var s = function (v) { return String(v == null ? '' : v); }, E = (o.eta && typeof o.eta === 'object') ? o.eta : null, x = (E && E.omote && typeof E.omote === 'object') ? E.omote : null, stat = s(o.stat);
     var cut = function (t, n) { t = s(t).split(String.fromCharCode(10)).join(' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
     var name = '';
-    if (x) { var c = x.cur || {}; if (c.job && (Number(c.left) > 0 || c.left === undefined || stat === '作業中')) { name = cut(wakuNum(c.job), 60); } }
-    else if (stat === '作業中') { name = cut(wakuNum(o.subj), 60); }
+    if (x) { var c = x.cur || {}; if (c.job && (Number(c.left) > 0 || c.left === undefined || stat === '作業中')) { name = cut(headName(wakuNum(c.job)), 60); } }
+    else if (stat === '作業中') { name = cut(headName(wakuNum(o.subj)), 60); }
     return name || IDLE_TITLE;
   }
   /* v287（枠 四百三十九）：表の仕事の箱の頭に出す『モデル・エフォート』の短い字。m＝{ name（statusline-last.json の model.display_name）, effort（effort.level） }。

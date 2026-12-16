@@ -447,7 +447,7 @@
      v310 の言葉の箱（#idleBox）と、箱を押して畳んだ物を開く切り替えはやめた。止まりや赤（#beatLine・#pipeWarn・#usageMsg）は今どおり畳まない */
   body.idle-clean #headWait, body.idle-clean .weekjob, body.idle-clean #usageBand, body.idle-clean #usageTag, body.idle-clean #progBox,
   body.idle-clean .facts, body.idle-clean #verTag, body.idle-clean #evTag, body.idle-clean #footTag{display:none !important;}
-  html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd), html:not(.kw-open) #usageBand, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}   /* v317（枠 766）：使用量の長文の帯（#usageBand）も奥へ（使用量は顔の三本 #usageTag の一つだけ・同じ事を二度出さない）。v316（枠 765・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：見出しの小さい四つ（枠と予定の％・セッション％・棚・終了予定）と下の診断の三行（取得の刻・最後の合図・台帳）は「くわしく」を開いた時だけ（reports/w765.md） */
+  html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain), html:not(.kw-open) #usageBand, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}   /* v317（枠 766）：使用量の長文の帯（#usageBand）も奥へ（使用量は顔の三本 #usageTag の一つだけ・同じ事を二度出さない）。v316（枠 765・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：見出しの小さい四つ（枠と予定の％・セッション％・棚・終了予定）と下の診断の三行（取得の刻・最後の合図・台帳）は「くわしく」を開いた時だけ（reports/w765.md） */
   /* 枠 793（v324）：顔（くわしくを閉じた形）でも見出しの行の「終了予定 HH:MM」（#wjEnd・panelView.all＝表の仕事と雲の遅い方）だけは出す。仕事が無い時は刻が空で何も出ない（idle-clean も畳む） */
   /* 枠 792（v324）：くわしくを開いた時の下の重なった三行（本体と stable の版・最終確認・更新の行／panel の版／待ちと起こし直し）は出さない。顔の版の行は今どおり */
   html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}
@@ -457,6 +457,7 @@
   .ihenlist li{color:var(--act);}
   /* 枠 797（v325）：残り N件は下の行の包み（.foot-group）の後ろなので、包みの下の余白（8px＋iPhone の下の安全域）が panel の版の行との間の空きになっていた。残り N件が出ている時は余白をこの行の下へ移す */
   #wjEnd.wj-none{color:var(--act);}
+  #wjRemain:not(:empty){margin-left:1em;}   /* 枠 808（v328）：「終了予定 HH:MM　残り N件」の形で一緒に出す（数はくわしくの順番待ちと同じ foot.wait） */
   #remainTag{text-align:center; margin-bottom:calc(8px + env(safe-area-inset-bottom));}
   .foot-group:has(+ #remainTag:not([hidden])){margin-bottom:0;}
   .progbox .pb{margin:2px 0;}

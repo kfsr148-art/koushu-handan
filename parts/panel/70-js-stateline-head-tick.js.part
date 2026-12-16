@@ -343,7 +343,8 @@
   function paintHeadAct(hw) {
     var a = headActOf();
     var ht = $('hTitle'), jt = jobTitleText(); if (ht && ht.textContent !== jt) { ht.textContent = jt; }   /* v287（枠 四百三十九）：上の見出しに今の仕事の名 */
-    if (hw.textContent !== a.t) { hw.textContent = a.t; }
+    var aT = a.c === 'g' ? '' : a.t;   /* 枠 808（v328）：緑（今は何もしなくてよい）の文は終了予定を見れば分かるので出さない（#headWait:empty で畳む） */
+    if (hw.textContent !== aT) { hw.textContent = aT; }
     if (hw.getAttribute('data-c') !== a.c) { hw.setAttribute('data-c', a.c); }
     var lb = headText(); if (hw.getAttribute('data-label') !== lb) { hw.setAttribute('data-label', lb); }
   }
