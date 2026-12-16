@@ -44,7 +44,15 @@ jobs:
           U: ${{ steps.u.outputs.url }}
         run: |
           set -eu
-          python3 -m yt_dlp --no-playlist -f 'bestaudio/best' --max-filesize 80M -x --audio-format m4a -o 'a.%(ext)s' "$U"
+          if ! python3 -m yt_dlp --no-playlist -f 'bestaudio/best' --max-filesize 80M -x --audio-format m4a -o 'a.%(ext)s' "$U"; then
+            # 枠 779：yt-dlp が「動画が無い」と言う投稿がある（試しでは同じ投稿が取れた・揺れる）。fxtwitter の状態の API から mp4 を取って音を抜く
+            ID="${U##*/}"
+            V="$(curl -s -m 30 -A 'koushu-honyaku' "https://api.fxtwitter.com/status/$ID" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const m=JSON.parse(s).tweet.media;const v=(m.videos&&m.videos[0])||(m.all||[]).find(x=>x.type==='video'||x.type==='gif');process.stdout.write(v&&v.url||'')}catch(e){}})")"
+            if [ -z "$V" ]; then echo "この投稿から動画が取れない（yt-dlp・fxtwitter とも）"; exit 1; fi
+            curl -s -L -m 120 --max-filesize 83886080 -o v.mp4 "$V"
+            ffmpeg -loglevel error -y -i v.mp4 -vn -c:a aac -b:a 64k a.m4a
+            echo "fxtwitter の道で取った"
+          fi
           ls -la a.m4a
           echo "T2=$(date +%s)" >> "$GITHUB_ENV"
       - name: 書き起こす（faster-whisper small）
