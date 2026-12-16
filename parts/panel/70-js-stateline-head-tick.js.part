@@ -129,7 +129,7 @@
       var G = rows.filter(function (r) { return r && r.c === 'gauge'; }), N = [], W = [], D = [], O = [];
       rows.forEach(function (r) { if (r && r.c === 'gauge') { return; } var t = tx(r); if (/^▶/.test(t)) { N.push(r); } else if (/^⏳/.test(t)) { W.push(r); } else if (/^✅/.test(t)) { D.push(r); } else { O.push(r); } });
       return G.map(function (r) { return gaugeHtml(r); }).join('')
-        + N.map(function (r) { return li('kw-now', 'いま：' + bare(tx(r)), tx(r)); }).join('')
+        + N.map(function (r) { return li('kw-now', '▶ ' + bare(tx(r)), tx(r)); }).join('')
         + O.map(function (r) { var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(tx(r)) + '</p></li>'; }).join('')
         + (W.length ? li('kw-next', 'つぎ：' + bare(tx(W[0])), tx(W[0])) : '') + fold('kw-wait', 'ほかの予定', W.slice(1)) + fold('kw-done', '済んだ', D);
     })();
