@@ -1035,6 +1035,17 @@ function staticParts() {
           if (g765) { ok('枠 765・766：段が全部済んでもゲージ（n/n）は消えず、その下に顔の知らせ（オヌシの一手か赤の一番目・#hopBox が出ている時はオヌシの一手を重ねない）。ほかはオヌシの一手と赤い知らせ一つだけ（枠ごとの行と二つ目の赤はくわしくの中）・見出しの小さい四つと下の診断三行はくわしくを開いた時だけ'); }
           else { ng('枠 765 の片付けが違う：' + JSON.stringify({ hN: hN.slice(0, 600), hNo: hNo.slice(0, 300), hE: hE.slice(0, 300) })); }
         }
+        /* 枠 774 の3（v320）：顔の知らせ（赤の一番目）に「鈴だけで枠なし」を出さない（本人の手が要らない赤）。次の赤があればそれを、無ければ顔を出さない。くわしくの中には出る */
+        {
+          const ED = JSON.parse(JSON.stringify(E4)); ED.omote.seg.done = ED.omote.seg.total; ED.omote.seg.run = 0;
+          const BELL = { k: 'bellnoframe', t: '鈴だけで枠なし（03:46 の鈴・橋に新しい枠が無い）' };
+          const hB1 = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: { panelView: { red: [BELL, { k: 'a', t: '赤い知らせ一' }] } }, lastCardAt: nS - 10 }).progBox.innerHTML;
+          const hB2 = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: { panelView: { red: [BELL] } }, lastCardAt: nS - 10 }).progBox.innerHTML;
+          const hB3 = paint(ED, U3, true, { OMOTE_TWO: true, lastStateObj: { panelView: { red: [BELL] } }, lastCardAt: nS - 10 }).progBox.innerHTML;
+          const g774 = hB1.indexOf('鈴だけで枠なし') < 0 && hB1.indexOf('赤い知らせ一') > 0 && hB2.indexOf('鈴だけで枠なし') < 0 && hB2.indexOf('id="nowBox"') < 0 && hB3.indexOf('鈴だけで枠なし') > 0;
+          if (g774) { ok('枠 774 の3：顔の知らせに「鈴だけで枠なし」の赤を出さない（次の赤があればそれ・無ければ顔なし）・くわしくの中には出る'); }
+          else { ng('枠 774 の3 の顔の赤が違う：' + JSON.stringify({ hB1: hB1.slice(0, 400), hB2: hB2.slice(0, 300), hB3: hB3.slice(0, 300) })); }
+        }
         /* 枠 771（v318・本人「仕事が終わるたびに毎回ひとりでに消える仕組みを」）：段が全部済み、今の仕事を始めた後に札が出たら（lastCardAt ≥ lastStartedAt）箱は出さない。札の前（n/n）と段が残る最中は今まで通りゲージを出す */
         {
           const ED = JSON.parse(JSON.stringify(E4)); ED.omote.seg.done = ED.omote.seg.total; ED.omote.seg.run = 0;
