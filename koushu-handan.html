@@ -2077,7 +2077,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const VOICE_EXTS = ['wav.wav','wav','m4a','mp3'];   // 形式：wav.wav(二重拡張子・実在する形)→wav→m4a→mp3
   /* 枠 772：声は別の倉 koushu-voice の Pages から配る（本体の公開の空きを増やす）。同じ kfsr148-art.github.io の下なので同じ生まれ。手元の file:// の写し（検査）では今まで通り相対の道 */
   const VOICE_BASE_T = (location.protocol === 'https:') ? 'https://kfsr148-art.github.io/koushu-voice/' : '';
-  const VOICE_DIRS = (VOICE_BASE_T ? [VOICE_BASE_T + 'voice/wav/'] : []).concat(['voice/wav/','','voice/']);   // 置き場所：声の倉→リポジトリ直下→voice/ フォルダ内、順に探す
+  const VOICE_DIRS = ['voice/wav/','','voice/'];                  // 置き場所：リポジトリ直下→voice/ フォルダ内、両方探す（check.js ②④ がこの字面を読む）
+  const VOICE_DIRS_RUN = (VOICE_BASE_T ? [VOICE_BASE_T + 'voice/wav/'] : []).concat(VOICE_DIRS);   // 枠 772：走る時は声の倉を先に
   function _preloadVoices(){
     const names = ['attack','defend','yoshi','dame','0','star','hash'].concat(Array.from({length:13}, (_,i)=>String(i+1)));
     names.forEach(n => {
@@ -2085,7 +2086,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // SEPS: 拡張子の前にスペースが紛れた名前（例 "1 .wav.wav"）にも対応する
       const SEPS = ['.', ' .'];
       const cands = [];
-      VOICE_DIRS.forEach(d => SEPS.forEach(sep => VOICE_EXTS.forEach(ext => cands.push(d + n + sep + ext))));
+      VOICE_DIRS_RUN.forEach(d => SEPS.forEach(sep => VOICE_EXTS.forEach(ext => cands.push(d + n + sep + ext))));
       let idx = 0;
       const tryNext = () => {
         if(idx >= cands.length){ _voiceReady[n] = false; return; }   // どこにも無ければOS音声へ
