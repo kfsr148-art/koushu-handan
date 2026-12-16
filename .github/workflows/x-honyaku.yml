@@ -3,6 +3,7 @@
 #   流れ：yt-dlp で音だけ取る（鍵なし・公開の投稿だけ）→ faster-whisper（small・CPU）で書き起こす → claude -p（haiku）で日本語に訳す → ntfy へ送る。
 #   ＊X の鍵・合言葉は使わない（公開の投稿だけ）。koushu-handan の本体と声には触らない。main には何も書かない（結果は知らせと走りのまとめだけ）。
 #   ＊URL は X の投稿の形（https://x.com/<名>/status/<数>）だけ通し、shell へは env で渡す（字を命令として読ませない）。
+#   枠 803（2026-12-16）：入力 mode が yoyaku の時は訳の全文でなく、喋っている言葉の要点を日本語で 3〜4 行にし、読み上げた声（m4a）を添えて返す（返事パネルの「要点」に X のリンク）。既定は今までどおり訳（yaku）。
 name: X の動画を訳す
 on:
   workflow_dispatch:
@@ -10,6 +11,10 @@ on:
       url:
         description: 'X の投稿の URL（https://x.com/<名>/status/<数>）'
         required: true
+      mode:
+        description: 'yaku（日本語の訳）か yoyaku（3〜4 行の要点と声）'
+        required: false
+        default: 'yaku'
 permissions:
   contents: read
 concurrency:
@@ -20,6 +25,7 @@ jobs:
     timeout-minutes: 20
     env:
       POST_URL: ${{ github.event.inputs.url }}
+      MODE: ${{ github.event.inputs.mode || 'yaku' }}
     steps:
       - name: URL の形を確かめる
         id: u
@@ -28,6 +34,7 @@ jobs:
           set -eu
           u="$(printf '%s' "$POST_URL" | tr -d '\r\n ' | sed -E 's#^https://(mobile\.)?(twitter|x)\.com/#https://x.com/#; s#\?.*$##')"
           if ! printf '%s' "$u" | grep -Eq '^https://x\.com/[A-Za-z0-9_]{1,30}/status/[0-9]{5,25}$'; then echo "X の投稿の URL ではない"; exit 1; fi
+          case "$MODE" in yaku|yoyaku) ;; *) echo "mode の形が違う"; exit 1;; esac
           echo "url=$u" >> "$GITHUB_OUTPUT"
           echo "T0=$(date +%s)" >> "$GITHUB_ENV"
       - name: 道具を入れる（yt-dlp・ffmpeg・faster-whisper・claude）
@@ -80,11 +87,29 @@ jobs:
         run: |
           set -eu
           if [ ! -s src.txt ]; then echo "（声が無い・聞き取れない）" > ja.txt; echo '{}' > use.json; exit 0; fi
+          if [ "$MODE" = yoyaku ]; then   # 枠 803：要点を 3〜4 行（YouTube の要点と同じ言い付け）
+            { echo "次の文は X の動画の音声の書き起こし（言語: $(cut -d' ' -f1 lang.txt)）。要点を日本語で 3〜4 行にまとめて、その行だけを返して（一行は 60 字まで・頭に「・」・前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; cat src.txt; } > prompt.txt
+          else
           { echo "次の文は動画の音声の書き起こし（言語: $(cut -d' ' -f1 lang.txt)）。自然な日本語に訳して、訳文だけを返して。聞き取りの誤りらしい所はそのまま訳し、補わない。"; echo; cat src.txt; } > prompt.txt
+          fi
           claude -p --model haiku --output-format json --max-turns 1 < prompt.txt > out.json
           node -e "const j=require('./out.json');require('fs').writeFileSync('ja.txt',String(j.result||'').trim());require('fs').writeFileSync('use.json',JSON.stringify({cost:j.total_cost_usd,usage:j.usage,ms:j.duration_ms}))"
           echo "使った量：$(cat use.json)"
           echo "T4=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 要点を声に（VOICEVOX ずんだもん・m4a・要点の時だけ）
+        if: env.MODE == 'yoyaku'
+        shell: bash
+        run: |
+          set -eu
+          docker run -d --name vv -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest >/dev/null
+          for i in $(seq 1 60); do curl -s -m 2 http://127.0.0.1:50021/version >/dev/null && break; sleep 2; done
+          node -e "
+          (async()=>{const fs=require('fs');const t=fs.readFileSync('ja.txt','utf8').replace(/^・/gm,'').replace(/\n+/g,'。').slice(0,600);
+          const q=await (await fetch('http://127.0.0.1:50021/audio_query?speaker=3&text='+encodeURIComponent(t),{method:'POST'})).json();
+          const r=await fetch('http://127.0.0.1:50021/synthesis?speaker=3',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)});
+          fs.writeFileSync('v.wav',Buffer.from(await r.arrayBuffer()));})().catch(e=>{console.log('声が作れない',e.message);process.exit(1)})"
+          ffmpeg -loglevel error -y -i v.wav -ac 1 -ar 24000 -c:a aac -b:a 48k yoyaku.m4a
+          ls -la yoyaku.m4a
       - name: 知らせで返す
         shell: bash
         env:
@@ -95,7 +120,12 @@ jobs:
           T5=$(date +%s)
           L="$(cat lang.txt)"
           { echo "$(cat ja.txt)"; echo; echo "── 元（${L%% *}）"; head -c 1500 src.txt; echo; echo; echo "$U"; } > msg.txt
+          if [ "$MODE" = yoyaku ] && [ -s yoyaku.m4a ]; then   # 枠 803：要点は声を添えて（YouTube の要点と同じ送り方）
+            Q="$(node -e "const fs=require('fs');process.stdout.write('title='+encodeURIComponent(process.argv[1])+'&message='+encodeURIComponent(fs.readFileSync('ja.txt','utf8').slice(0,3000)+'\n\n'+process.argv[2])+'&tags=headphones')" "X の要点（${L%% *}・$((T5 - T0))秒）" "$U")"
+            curl -s -o /dev/null -w '添付つき %{http_code}\n' -T yoyaku.m4a -H "Filename: yoyaku.m4a" "https://ntfy.sh/$NTFY_TOPIC?$Q"
+          else
           curl -s -o /dev/null -w '%{http_code}\n' -H "Title: X の訳（${L%% *}・$((T5 - T0))秒）" -H "Tags: speech_balloon" --data-binary @msg.txt "https://ntfy.sh/$NTFY_TOPIC"
+          fi
           {
             echo "## X の訳"; echo; echo "- 言語・確かさ・長さ（秒）：$L"
             echo "- かかった秒：入れる $((T1 - T0))・音を取る $((T2 - T1))・書き起こし $((T3 - T2))・訳 $((${T4:-$T3} - T3))・全部 $((T5 - T0))"
