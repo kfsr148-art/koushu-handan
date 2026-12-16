@@ -1983,6 +1983,11 @@
       });
       return k;
     }
+    // 枠 775 の 6（棚 42 の篩・reports/w533-s42-review.md）：一枚きりの字牌どうしの切る順は 北・西 → 南・東 → 三元牌（席が分からない時、場風になりうる東・南と、いつでも役牌の三元牌を後へ）
+    const HORD = { N:0, W:0, S:1, E:1, P:2, F:2, C:2 };
+    // 同じ篩：染めの場面（場面の文が「ほかの色から切って、字牌を残して染めなさい」）では、向聴が同じなら色の外の数牌を先に切る（文と切る牌を揃える）
+    let someSuit = '';
+    if(typeof sceneVoiceName === 'function'){ const sm = /^scene-some-(man|pin|sou)-/.exec(sceneVoiceName(a, tiles) || ''); if(sm) someSuit = sm[1][0]; }
     let best = null;
     for(let i=0;i<codes.length;i++){
       if(skip && skip.has(i)) continue;
@@ -1992,7 +1997,8 @@
       const rank = lonelyRank(codes[i], codes);
       const keepsValue = valueTile(codes[i], tiles[i]) ? 1 : 0;  // 1＝打点の種。切ると減る
       const acc = acceptTypes(left);
-      const key = [st, rank, keepsValue, -acc, i];
+      const off = (someSuit && !(/^[mps][1-9]$/.test(codes[i]) && codes[i][0] !== someSuit)) ? 1 : 0;   // 1＝染めの場面で色の外の数牌でない
+      const key = [st, off, rank, keepsValue, -acc, (HORD[codes[i]] !== undefined ? HORD[codes[i]] : 0), i];
       if(!best || cmp(key, best.key) < 0){ best = { key: key, idx: i, code: codes[i], st: st, rank: rank, value: keepsValue, acc: acc }; }
     }
     return best;

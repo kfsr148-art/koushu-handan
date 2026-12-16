@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1643">
+<html lang="ja" data-ver="1644">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1502,7 +1502,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1643</div>
+  <div id="verTag">v1644</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -2205,8 +2205,10 @@ document.addEventListener('DOMContentLoaded', function () {
       const k = ['man','pin','sou'].reduce(function(x, y){ return c[y] > c[x] ? y : x; }, 'man');
       return (c[k] >= 6 && c[k] <= 13) ? ('scene-some-' + k + '-' + c[k]) : '';   // 11〜13枚は voice-join.js でつないだ声（v1481・y1114-2045）
     }
-    if(a.yakuhaiPair) return 'scene-yakuhai';
-    if(a.baseShanten >= 0 && a.baseShanten <= 2 && !a.hasValue && !a.doraValue) return 'scene-nashi';
+    // 枠 775 の 6（棚 42 の篩）：三元牌が暗刻だけの手は「対子・出たらすぐ鳴いて」にしない（#100-40）／風牌の対子がある手は「このままだと上がれない」と言い切らない（場風・自風なら役牌・#100-48）
+    const hc = function(k){ return tiles.filter(function(t){ return t.suit === 'honor' && t.code === k; }).length; };
+    if(a.yakuhaiPair && ['P','F','C'].some(function(k){ return hc(k) === 2; })) return 'scene-yakuhai';
+    if(a.baseShanten >= 0 && a.baseShanten <= 2 && !a.hasValue && !a.doraValue && !['E','S','W','N'].some(function(k){ return hc(k) >= 2; })) return 'scene-nashi';
     return '';
   }
   /* 場面の助言（v1482・y1114-2200）：声と同じ場面（sceneVoiceName）を、受け持ちの審判の口調で一行にする。
@@ -2219,7 +2221,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if(nm === 'scene-yakuhai'){
       const c = {};
       tiles.forEach(function(t){ if(t.suit === 'honor'){ c[t.code] = (c[t.code] || 0) + 1; } });
-      const code = ['P','F','C','E','S','W','N'].filter(function(k){ return c[k] >= 2; })[0];
+      const code = ['P','F','C','E','S','W','N'].filter(function(k){ return c[k] === 2; })[0];   // 枠 775 の 6：暗刻でなく対子の三元牌を名指す
       const lab = code ? ((honorData[code] || {}).label || code) : '役牌';
       return { key:'ichihime', text: lab + 'の対子（トイツ）があるにゃ。出たらすぐ鳴いて、役（ヤク）を決めるにゃ！', info:{ scene:'yakuhai', lab: lab, code: code || '' } };
     }
@@ -7957,6 +7959,11 @@ function advDecodeWav(ab) {
       });
       return k;
     }
+    // 枠 775 の 6（棚 42 の篩・reports/w533-s42-review.md）：一枚きりの字牌どうしの切る順は 北・西 → 南・東 → 三元牌（席が分からない時、場風になりうる東・南と、いつでも役牌の三元牌を後へ）
+    const HORD = { N:0, W:0, S:1, E:1, P:2, F:2, C:2 };
+    // 同じ篩：染めの場面（場面の文が「ほかの色から切って、字牌を残して染めなさい」）では、向聴が同じなら色の外の数牌を先に切る（文と切る牌を揃える）
+    let someSuit = '';
+    if(typeof sceneVoiceName === 'function'){ const sm = /^scene-some-(man|pin|sou)-/.exec(sceneVoiceName(a, tiles) || ''); if(sm) someSuit = sm[1][0]; }
     let best = null;
     for(let i=0;i<codes.length;i++){
       if(skip && skip.has(i)) continue;
@@ -7966,7 +7973,8 @@ function advDecodeWav(ab) {
       const rank = lonelyRank(codes[i], codes);
       const keepsValue = valueTile(codes[i], tiles[i]) ? 1 : 0;  // 1＝打点の種。切ると減る
       const acc = acceptTypes(left);
-      const key = [st, rank, keepsValue, -acc, i];
+      const off = (someSuit && !(/^[mps][1-9]$/.test(codes[i]) && codes[i][0] !== someSuit)) ? 1 : 0;   // 1＝染めの場面で色の外の数牌でない
+      const key = [st, off, rank, keepsValue, -acc, (HORD[codes[i]] !== undefined ? HORD[codes[i]] : 0), i];
       if(!best || cmp(key, best.key) < 0){ best = { key: key, idx: i, code: codes[i], st: st, rank: rank, value: keepsValue, acc: acc }; }
     }
     return best;

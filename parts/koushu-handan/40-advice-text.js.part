@@ -45,8 +45,10 @@
       const k = ['man','pin','sou'].reduce(function(x, y){ return c[y] > c[x] ? y : x; }, 'man');
       return (c[k] >= 6 && c[k] <= 13) ? ('scene-some-' + k + '-' + c[k]) : '';   // 11〜13枚は voice-join.js でつないだ声（v1481・y1114-2045）
     }
-    if(a.yakuhaiPair) return 'scene-yakuhai';
-    if(a.baseShanten >= 0 && a.baseShanten <= 2 && !a.hasValue && !a.doraValue) return 'scene-nashi';
+    // 枠 775 の 6（棚 42 の篩）：三元牌が暗刻だけの手は「対子・出たらすぐ鳴いて」にしない（#100-40）／風牌の対子がある手は「このままだと上がれない」と言い切らない（場風・自風なら役牌・#100-48）
+    const hc = function(k){ return tiles.filter(function(t){ return t.suit === 'honor' && t.code === k; }).length; };
+    if(a.yakuhaiPair && ['P','F','C'].some(function(k){ return hc(k) === 2; })) return 'scene-yakuhai';
+    if(a.baseShanten >= 0 && a.baseShanten <= 2 && !a.hasValue && !a.doraValue && !['E','S','W','N'].some(function(k){ return hc(k) >= 2; })) return 'scene-nashi';
     return '';
   }
   /* 場面の助言（v1482・y1114-2200）：声と同じ場面（sceneVoiceName）を、受け持ちの審判の口調で一行にする。
@@ -59,7 +61,7 @@
     if(nm === 'scene-yakuhai'){
       const c = {};
       tiles.forEach(function(t){ if(t.suit === 'honor'){ c[t.code] = (c[t.code] || 0) + 1; } });
-      const code = ['P','F','C','E','S','W','N'].filter(function(k){ return c[k] >= 2; })[0];
+      const code = ['P','F','C','E','S','W','N'].filter(function(k){ return c[k] === 2; })[0];   // 枠 775 の 6：暗刻でなく対子の三元牌を名指す
       const lab = code ? ((honorData[code] || {}).label || code) : '役牌';
       return { key:'ichihime', text: lab + 'の対子（トイツ）があるにゃ。出たらすぐ鳴いて、役（ヤク）を決めるにゃ！', info:{ scene:'yakuhai', lab: lab, code: code || '' } };
     }
