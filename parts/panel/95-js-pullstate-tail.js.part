@@ -246,17 +246,25 @@
     var tNorm = function (s) { var m = /https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^ ]*&)?v=|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(String(s || '')); return m ? 'https://www.youtube.com/watch?v=' + m[1] : ''; };
     var tSay = function (t) { tb.textContent = t; setTimeout(function () { tb.textContent = '要点'; }, 4000); };   /* 枠 802（v326）：釦の字は「要点」 */
     var tX = function (s) { var m = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})\/status\/([0-9]{5,25})/.exec(String(s || '')); return m ? 'https://x.com/' + m[1] + '/status/' + m[2] : ''; };   /* 枠 803（v326）：要点は X の動画も受ける（雲 x-honyaku を mode=yoyaku で） */
-    var tAny = function (s) { return tNorm(s) || tX(s); };
+    /* 枠 835（v333）：要点は訳すが通す形のほか、https の無い x.com/…・/i/web/status/…・fixupx／fxtwitter／vxtwitter の写しも X の投稿として受ける（番地は x.com/<名>/status/<番号> に揃える） */
+    var tX2 = function (s) { var m = /(?:^|[^A-Za-z0-9./])(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter|fixupx|fxtwitter|vxtwitter|fixvx)\.com\/(?:i\/web|([A-Za-z0-9_]{1,30}))\/status(?:es)?\/([0-9]{5,25})/.exec(' ' + String(s || '')); return m ? 'https://x.com/' + (m[1] || 'i') + '/status/' + m[2] : ''; };
+    var tAny = function (s) { return tNorm(s) || tX(s) || tX2(s); };
+    /* 枠 835（v333）：通らなかった写しの形を受け口の記録（yoshi-btn.log）へ残す。番地らしい字（英数と . / _ : -）だけ・頭 40 字・? から後は落とす。番地らしくない写しは送らない */
+    var tDiag = function (s) { var w = String(s || '').replace(/[?#][\s\S]*$/, '').replace(/^[\s\S]*?(https?:\/\/|[A-Za-z0-9-]+\.[A-Za-z]{2,}\/)/, '$1').replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9.\/_:-]/g, '').slice(0, 40); var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp || w.indexOf('/') < 0) { return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: 'ydiag ' + w }); } catch (e) { } };
     var tSend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { tSay('宛先が無い'); return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: 'yoyaku ' + u }).then(function (r) { tSay(r && r.ok ? '送った' : '送れない'); }, function () { tSay('送れない'); }); } catch (e) { tSay('送れない'); } };
     var tAsk = function () { tSay('写しが読めない'); };   /* 枠 800（v326）：入れ欄は出さない（訳すと同じ） */
+    /* 枠 833・834（v333）：「ペースト」の吹き出しが出ている間は、隣の「異変」の釦を 5 秒おきに塗り直さない（pasteHold）。訳すの並びには塗り直しが無く、要点の並びだけ吹き出しの下で釦が書き替わっていた。
+       15 秒たっても読めた・断られたのどちらも来ない時は「ペーストが届かない」に 4 秒だけ変える（黙って止まらない） */
     tb.addEventListener('click', function () {
-      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { var u = tAny(t); if (u) { tSend(u); } else { tSay(String(t || '').trim() ? 'X・YouTube でない' : '写しが空'); } }, tAsk); return; } } catch (e) { }
-      tAsk();
+      var done = false, fin = function () { done = true; pasteHold = 0; };
+      pasteHold = Date.now() + 15000; setTimeout(function () { if (!done) { fin(); tSay('ペーストが届かない'); } }, 15000);
+      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { if (done) { return; } fin(); var u = tAny(t); if (u) { tSend(u); } else { if (String(t || '').trim()) { tDiag(t); } tSay(String(t || '').trim() ? 'X・YouTube でない' : '写しが空'); } }, function () { if (done) { return; } fin(); tAsk(); }); return; } } catch (e) { }
+      fin(); tAsk();
     });
   })();
   /* 枠 790（v324）：「異変」の釦。顔から外した異常の知らせを一か所に：見出しの帯（#beatLine）・赤い帯（#pipeWarn）・表の仕事の赤い行（panelView.red・オヌシの一手は除く）・見張りの止まり。
      数を釦に出し（1 件以上は赤）、押すと下に全部を一行ずつ開く。知らせは捨てない（くわしくの中の赤い行も今どおり） */
-  var ihenOpen = false;
+  var ihenOpen = false, pasteHold = 0;   /* 枠 833（v333）：pasteHold＝要点の吹き出しを待つ間の締め切り（ミリ秒） */
   function ihenItems() {
     var o = [], d = lastStateObj || {}, c = { now: Math.floor(Date.now() / 1000), pulledAt: lastStatePulledAt || new Date() };
     var bl = $('beatLine'); if (bl && !bl.hidden && String(bl.textContent || '').trim()) { o.push(String(bl.textContent).trim()); }
@@ -266,8 +274,9 @@
   }
   function paintIhen() {
     var b = $('btnIhen'), ul = $('ihenList'); if (!b || !ul) { return; }
-    var it = ihenItems();
-    b.textContent = '異変 ' + it.length + '件'; b.className = 'cpall' + (it.length ? ' on' : ''); b.setAttribute('aria-expanded', ihenOpen ? 'true' : 'false');
+    if (pasteHold > Date.now()) { return; }   /* 枠 833（v333）：要点の「ペースト」の吹き出しが出ている間は塗らない */
+    var it = ihenItems(), bt = '異変 ' + it.length + '件', bc = 'cpall' + (it.length ? ' on' : '');
+    if (b.textContent !== bt) { b.textContent = bt; } if (b.className !== bc) { b.className = bc; }   /* 枠 833：同じ字・同じ形なら書き替えない */ b.setAttribute('aria-expanded', ihenOpen ? 'true' : 'false');
     ul.hidden = !ihenOpen;
     ul.innerHTML = ihenOpen ? (it.length ? it.map(function (t) { return '<li class="steps"><p class="m">' + esc(t) + '</p></li>'; }).join('') : '<li class="steps"><p class="m">異変はありません</p></li>') : '';
   }
