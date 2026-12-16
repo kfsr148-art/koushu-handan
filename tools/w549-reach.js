@@ -18,7 +18,8 @@ const texts = {}; X.__g.__recDV = (n, t) => { if (!(n in texts)) texts[n] = t; }
 const prim = new Map();   // 本命の名 → {fb, tone}
 const VE = require('./voice-path.js').voiceExists;   // 枠 586：声は voice/… へ分けた（古い直下も見る）
 const have = n => VE('.', n + '.m4a') || VE('.', n + '.wav.wav');   // 色の声（color-…）は .wav.wav で置いてある
-let runs = 0, errs = 0; const t0 = Date.now();
+let runs = 0, errs = 0, dfsRuns = 0; const t0 = Date.now();
+const RND = Object.create(Math), DFS_MAX = 8; X.__g.Math = RND;   // 枠 784：本体の乱数は RND.random（下で選びの並びを返す物に替える）
 for (const tone of tones) for (const tm of ['', 'dere', 'tsun']) for (let fl = 0; fl < 4; fl++) for (const at of [true, false]) {
   X.setTone(tone, dial, tm); X.setFlags(fl === 1, fl === 2, fl === 3); const m = tm === 'dere' ? 'd' : tm === 'tsun' ? 't' : 'n';
   const uniq = [...new Set(X.advHeadCands(at, tone, dial, m))];
@@ -29,7 +30,23 @@ for (const tone of tones) for (const tm of ['', 'dere', 'tsun']) for (let fl = 0
     const ctx = { attack: at, vkey: tone, lines, scene: '', omo: ov ? OMOS.slice(0, 3) : null, wordc: [], big, w: !!k, wv: k ? { [k]: wv } : {}, olines: lines, headPick: { [dial + ':' + tone + ':' + m]: hd } };
     for (const pk of (m !== 'n' ? [0, 1, 2] : [null])) {   // 枠 549：終わりの一言（デレ・ツン）は乱数で三つから選ぶので、三つとも回す
       X.__g.__pick = pk;
-      try { const r = X.advCompose(ctx, tone); r.audio.forEach(a => { if (a && a.name && !prim.has(a.name)) prim.set(a.name, { fb: a.fb || '', tone }); }); } catch (e) { errs++; }
+      /* 枠 784（2026-12-16）：乱数の選びと、本体が覚えている直前の選びを、くじで当てずに全部回す。
+         前は一つの場合を一度だけ回し、余談の並び（_advOmoMem）・言い換え（_advWMem）・言葉の選び（_advWordMem）の乱数と、直前の選びの覚え（回す順で変わる）に任せていた。
+         そのため回すたびに拾う稀な名が変わり、雲の検査（同じこの台本）が集めた後の声に無い名を毎回別に見つけて落ち続けた（枠 773・784）。
+         ＊回す前に覚えを空にする（直前の選びを除く決まりが効かない＝選べる物が一番多い形）。余談の回り（n を 4 で割った余り）は 0〜3 を全部。
+         ＊本体の Math.random を、選びの並び（0〜4）を返す物に替え、呼ばれた回数だけ枝を分けて全部の並びを回す（どの長さの候補にも 5 つの値で全部の番が当たる）。 */
+      for (const n0 of (ov ? [0, 1, 2, 3] : [0])) {
+        const stack = [[]];
+        while (stack.length) {
+          const seq = stack.pop(), MS = X.mems(); let pos = 0;
+          Object.keys(MS.last).forEach(q => { delete MS.last[q]; }); MS.omo.n = n0; MS.omo.last = {}; MS.word.recent = []; Object.keys(MS.w).forEach(q => { delete MS.w[q]; });
+          RND.random = () => { const v = pos < seq.length ? (seq[pos] + 0.5) / 5 : 0.1; pos++; return v; };
+          const c2 = Object.assign({}, ctx, { wv: k ? { [k]: wv } : {}, headPick: { [dial + ':' + tone + ':' + m]: hd } });
+          try { const r = X.advCompose(c2, tone); r.audio.forEach(a => { if (a && a.name && !prim.has(a.name)) prim.set(a.name, { fb: a.fb || '', tone }); }); } catch (e) { errs++; }
+          for (let i = seq.length; i < Math.min(pos, DFS_MAX); i++) { for (let b = 1; b < 5; b++) { stack.push(seq.concat(new Array(i - seq.length).fill(0), [b])); } }
+          dfsRuns++;
+        }
+      }
     }
     runs++;
   }
@@ -49,5 +66,5 @@ if (process.argv.includes('--fresh') && tones.length > 1) {
 const miss = [];
 for (const [n, v] of prim) if (!have(n)) miss.push({ name: n, fb: v.fb, fbHave: v.fb ? have(v.fb) : false, tone: v.tone, text: texts[n] || '' });
 fs.writeFileSync(out, JSON.stringify({ dial: dArg, tones, runs, errs, keys: KEYS.size, names: prim.size, missN: miss.length, miss }));
-console.log(dArg, tones.join(','), 'runs', runs, 'errs', errs, 'names', prim.size, 'miss', miss.length, 'sec', Math.round((Date.now() - t0) / 1000));
+console.log(dArg, tones.join(','), 'runs', runs, 'dfs', dfsRuns, 'errs', errs, 'names', prim.size, 'miss', miss.length, 'sec', Math.round((Date.now() - t0) / 1000));
 if (process.argv.includes('--check')) { miss.slice(0, 20).forEach(m => console.log('  漏れ ' + m.name + ' ' + m.text.slice(0, 40))); if (miss.length || errs) { console.log('FAIL 本体が呼びうるのに声の無い名 ' + miss.length + '・誤り ' + errs); process.exit(1); } console.log('PASS 本体が呼びうる名−声のある名＝0'); }
