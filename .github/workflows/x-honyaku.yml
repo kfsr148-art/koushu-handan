@@ -1,0 +1,91 @@
+# 枠 779：X の公開の動画の言葉を日本語に訳して、知らせ（ntfy）で返す。
+#   起こし方：iPhone の共有（ショートカット）から workflow_dispatch（入力 url＝X の投稿の URL）。窓からは gh workflow run x-honyaku.yml -f url=…
+#   流れ：yt-dlp で音だけ取る（鍵なし・公開の投稿だけ）→ faster-whisper（small・CPU）で書き起こす → claude -p（haiku）で日本語に訳す → ntfy へ送る。
+#   ＊X の鍵・合言葉は使わない（公開の投稿だけ）。koushu-handan の本体と声には触らない。main には何も書かない（結果は知らせと走りのまとめだけ）。
+#   ＊URL は X の投稿の形（https://x.com/<名>/status/<数>）だけ通し、shell へは env で渡す（字を命令として読ませない）。
+name: X の動画を訳す
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'X の投稿の URL（https://x.com/<名>/status/<数>）'
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: x-honyaku-${{ github.run_id }}
+jobs:
+  honyaku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      POST_URL: ${{ github.event.inputs.url }}
+    steps:
+      - name: URL の形を確かめる
+        id: u
+        shell: bash
+        run: |
+          set -eu
+          u="$(printf '%s' "$POST_URL" | tr -d '\r\n ' | sed -E 's#^https://(mobile\.)?(twitter|x)\.com/#https://x.com/#; s#\?.*$##')"
+          if ! printf '%s' "$u" | grep -Eq '^https://x\.com/[A-Za-z0-9_]{1,30}/status/[0-9]{5,25}$'; then echo "X の投稿の URL ではない"; exit 1; fi
+          echo "url=$u" >> "$GITHUB_OUTPUT"
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 道具を入れる（yt-dlp・ffmpeg・faster-whisper・claude）
+        shell: bash
+        run: |
+          set -eu
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          python3 -m pip install --quiet --upgrade yt-dlp faster-whisper
+          npm install -g --silent @anthropic-ai/claude-code >/dev/null 2>&1
+          echo "T1=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 音を取る
+        shell: bash
+        env:
+          U: ${{ steps.u.outputs.url }}
+        run: |
+          set -eu
+          python3 -m yt_dlp --no-playlist -f 'bestaudio/best' --max-filesize 80M -x --audio-format m4a -o 'a.%(ext)s' "$U"
+          ls -la a.m4a
+          echo "T2=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 書き起こす（faster-whisper small）
+        shell: bash
+        run: |
+          set -eu
+          python3 - <<'EOF'
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          segs, info = m.transcribe("a.m4a", vad_filter=True)
+          text = " ".join(s.text.strip() for s in segs).strip()
+          open("src.txt", "w", encoding="utf-8").write(text)
+          open("lang.txt", "w").write(f"{info.language} {info.language_probability:.2f} {info.duration:.0f}")
+          print(info.language, round(info.duration), "秒・", len(text), "字")
+          EOF
+          echo "T3=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 日本語に訳す（claude haiku）
+        shell: bash
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          set -eu
+          if [ ! -s src.txt ]; then echo "（声が無い・聞き取れない）" > ja.txt; echo '{}' > use.json; exit 0; fi
+          { echo "次の文は動画の音声の書き起こし（言語: $(cut -d' ' -f1 lang.txt)）。自然な日本語に訳して、訳文だけを返して。聞き取りの誤りらしい所はそのまま訳し、補わない。"; echo; cat src.txt; } > prompt.txt
+          claude -p --model haiku --output-format json --max-turns 1 < prompt.txt > out.json
+          node -e "const j=require('./out.json');require('fs').writeFileSync('ja.txt',String(j.result||'').trim());require('fs').writeFileSync('use.json',JSON.stringify({cost:j.total_cost_usd,usage:j.usage,ms:j.duration_ms}))"
+          echo "T4=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 知らせで返す
+        shell: bash
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          U: ${{ steps.u.outputs.url }}
+        run: |
+          set -eu
+          T5=$(date +%s)
+          L="$(cat lang.txt)"
+          { echo "$(cat ja.txt)"; echo; echo "── 元（${L%% *}）"; head -c 1500 src.txt; echo; echo; echo "$U"; } > msg.txt
+          curl -s -o /dev/null -w '%{http_code}\n' -H "Title: X の訳（${L%% *}・$((T5 - T0))秒）" -H "Tags: speech_balloon" --data-binary @msg.txt "https://ntfy.sh/$NTFY_TOPIC"
+          {
+            echo "## X の訳"; echo; echo "- 言語・確かさ・長さ（秒）：$L"
+            echo "- かかった秒：入れる $((T1 - T0))・音を取る $((T2 - T1))・書き起こし $((T3 - T2))・訳 $((${T4:-$T3} - T3))・全部 $((T5 - T0))"
+            echo "- 訳の使用量：$(cat use.json)"
+            echo; echo '```'; cat ja.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
