@@ -2086,7 +2086,10 @@ function advDecodeWav(ab) {
     /* 枠 586：声は一番上から voice/ の下へ移した（tools/voice-path.js と同じ決め）。新しい道を先に、無ければ一番上の古い道を見る。 */
     const p = advVoicePath(nm);
     const get = function(u, dec){ return fetch(u).then(function(r){ if(!r.ok) throw new Error(nm); return r.arrayBuffer(); }).then(dec); };
-    return get(p + '.m4a', advDecodeM4a)
+    /* 枠 772：声の倉（koushu-voice）を先に。手元の file:// では今まで通り相対の道から */
+    const vb = (location.protocol === 'https:') ? 'https://kfsr148-art.github.io/koushu-voice/' : '';
+    return (vb ? get(vb + p + '.m4a', advDecodeM4a).catch(function(){ return get(vb + (/^advy-/.test(nm) ? p : 'voice/wav/' + nm) + '.wav.wav', advDecodeWav); }) : Promise.reject(new Error(nm)))
+      .catch(function(){ return get(p + '.m4a', advDecodeM4a); })
       .catch(function(){ return get(nm + '.m4a', advDecodeM4a); })
       .catch(function(){ return get((/^advy-/.test(nm) ? p : 'voice/wav/' + nm) + '.wav.wav', advDecodeWav); })   /* 枠 603：.wav.wav は advy の外なら voice/wav/（tools/voice-path.js の決め4）。color-man 等が voice/color/ を見て欠けていた */
       .catch(function(){ return get(nm + '.wav.wav', advDecodeWav); });
@@ -2603,7 +2606,8 @@ function advDecodeWav(ab) {
       playVerdict(attack); return;
     }
     if(_sceneAudio[name]){ _doPlayAudio(_sceneAudio[name]); return; }
-    const cands = ['voice/wav/' + name + '.wav.wav', name + '.wav.wav', 'voice/' + name + '.wav.wav'];
+    const vbS = (location.protocol === 'https:') ? 'https://kfsr148-art.github.io/koushu-voice/' : '';   /* 枠 772：声の倉を先に */
+    const cands = (vbS ? [vbS + 'voice/wav/' + name + '.wav.wav'] : []).concat(['voice/wav/' + name + '.wav.wav', name + '.wav.wav', 'voice/' + name + '.wav.wav']);
     let i = 0;
     const tryNext = function(){
       if(i >= cands.length){ _sceneMiss[name] = true; if(seq === _sceneSeq) playVerdict(attack); return; }

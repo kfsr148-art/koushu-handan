@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1641">
+<html lang="ja" data-ver="1642">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1502,7 +1502,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1641</div>
+  <div id="verTag">v1642</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -2075,7 +2075,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const _voiceReady = {};       // name -> true(読込成功) / false(失敗)
   function _showVoiceCredit(){ const el = document.getElementById('voiceCredit'); if (el) el.style.display = 'block'; }
   const VOICE_EXTS = ['wav.wav','wav','m4a','mp3'];   // 形式：wav.wav(二重拡張子・実在する形)→wav→m4a→mp3
-  const VOICE_DIRS = ['voice/wav/','','voice/'];                  // 置き場所：リポジトリ直下→voice/ フォルダ内、両方探す
+  /* 枠 772：声は別の倉 koushu-voice の Pages から配る（本体の公開の空きを増やす）。同じ kfsr148-art.github.io の下なので同じ生まれ。手元の file:// の写し（検査）では今まで通り相対の道 */
+  const VOICE_BASE_T = (location.protocol === 'https:') ? 'https://kfsr148-art.github.io/koushu-voice/' : '';
+  const VOICE_DIRS = (VOICE_BASE_T ? [VOICE_BASE_T + 'voice/wav/'] : []).concat(['voice/wav/','','voice/']);   // 置き場所：声の倉→リポジトリ直下→voice/ フォルダ内、順に探す
   function _preloadVoices(){
     const names = ['attack','defend','yoshi','dame','0','star','hash'].concat(Array.from({length:13}, (_,i)=>String(i+1)));
     names.forEach(n => {
@@ -2133,7 +2135,7 @@ document.addEventListener('DOMContentLoaded', function () {
       let ab = a;
       if (!ab) {
         // preloadが拾えていない場合の保険：直下の二重拡張子（空白なし→空白あり）を順に起こす
-        const guess = ['voice/wav/' + name + '.wav.wav', name + '.wav.wav', name + ' .wav.wav', name + '.wav', name + ' .wav'];
+        const guess = [VOICE_BASE_T + 'voice/wav/' + name + '.wav.wav', name + '.wav.wav', name + ' .wav.wav', name + '.wav', name + ' .wav'];
         for (const g of guess){ try { ab = new Audio(g); ab.preload = 'auto'; _audio[name] = ab; break; } catch(e){} }
       }
       if (ab) {
@@ -4243,7 +4245,10 @@ function advDecodeWav(ab) {
     /* 枠 586：声は一番上から voice/ の下へ移した（tools/voice-path.js と同じ決め）。新しい道を先に、無ければ一番上の古い道を見る。 */
     const p = advVoicePath(nm);
     const get = function(u, dec){ return fetch(u).then(function(r){ if(!r.ok) throw new Error(nm); return r.arrayBuffer(); }).then(dec); };
-    return get(p + '.m4a', advDecodeM4a)
+    /* 枠 772：声の倉（koushu-voice）を先に。手元の file:// では今まで通り相対の道から */
+    const vb = (location.protocol === 'https:') ? 'https://kfsr148-art.github.io/koushu-voice/' : '';
+    return (vb ? get(vb + p + '.m4a', advDecodeM4a).catch(function(){ return get(vb + (/^advy-/.test(nm) ? p : 'voice/wav/' + nm) + '.wav.wav', advDecodeWav); }) : Promise.reject(new Error(nm)))
+      .catch(function(){ return get(p + '.m4a', advDecodeM4a); })
       .catch(function(){ return get(nm + '.m4a', advDecodeM4a); })
       .catch(function(){ return get((/^advy-/.test(nm) ? p : 'voice/wav/' + nm) + '.wav.wav', advDecodeWav); })   /* 枠 603：.wav.wav は advy の外なら voice/wav/（tools/voice-path.js の決め4）。color-man 等が voice/color/ を見て欠けていた */
       .catch(function(){ return get(nm + '.wav.wav', advDecodeWav); });
@@ -4760,7 +4765,8 @@ function advDecodeWav(ab) {
       playVerdict(attack); return;
     }
     if(_sceneAudio[name]){ _doPlayAudio(_sceneAudio[name]); return; }
-    const cands = ['voice/wav/' + name + '.wav.wav', name + '.wav.wav', 'voice/' + name + '.wav.wav'];
+    const vbS = (location.protocol === 'https:') ? 'https://kfsr148-art.github.io/koushu-voice/' : '';   /* 枠 772：声の倉を先に */
+    const cands = (vbS ? [vbS + 'voice/wav/' + name + '.wav.wav'] : []).concat(['voice/wav/' + name + '.wav.wav', name + '.wav.wav', 'voice/' + name + '.wav.wav']);
     let i = 0;
     const tryNext = function(){
       if(i >= cands.length){ _sceneMiss[name] = true; if(seq === _sceneSeq) playVerdict(attack); return; }

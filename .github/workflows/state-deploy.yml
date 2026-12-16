@@ -103,7 +103,9 @@ jobs:
         if: steps.guard.outputs.skip != '1'
       - name: 公開の荷を組む（pack-site.js）
         if: steps.guard.outputs.skip != '1'
-        run: node pack-site.js
+        run: node pack-site.js   # 枠 772：声（voice/）は別の倉 koushu-voice が配る。ここは声を外した荷
+        env:
+          PACK_MODE: novoice
       - uses: actions/upload-pages-artifact@v3
         if: steps.guard.outputs.skip != '1'
         with:

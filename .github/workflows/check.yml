@@ -452,7 +452,9 @@ jobs:
         run: node tools/split-build.js check
       - name: 公開の荷を組む（pack-site.js）
         if: steps.guard.outputs.skip != '1' && steps.tip.outputs.stale != '1'
-        run: node pack-site.js
+        run: node pack-site.js   # 枠 772：声（voice/）は別の倉 koushu-voice が配る。ここは声を外した荷
+        env:
+          PACK_MODE: novoice
       - name: 公開の大きさを数える（1GBに近づいたら訴える）
         if: steps.guard.outputs.skip != '1' && steps.tip.outputs.stale != '1'
         run: |

@@ -152,7 +152,9 @@
   const _voiceReady = {};       // name -> true(読込成功) / false(失敗)
   function _showVoiceCredit(){ const el = document.getElementById('voiceCredit'); if (el) el.style.display = 'block'; }
   const VOICE_EXTS = ['wav.wav','wav','m4a','mp3'];   // 形式：wav.wav(二重拡張子・実在する形)→wav→m4a→mp3
-  const VOICE_DIRS = ['voice/wav/','','voice/'];                  // 置き場所：リポジトリ直下→voice/ フォルダ内、両方探す
+  /* 枠 772：声は別の倉 koushu-voice の Pages から配る（本体の公開の空きを増やす）。同じ kfsr148-art.github.io の下なので同じ生まれ。手元の file:// の写し（検査）では今まで通り相対の道 */
+  const VOICE_BASE_T = (location.protocol === 'https:') ? 'https://kfsr148-art.github.io/koushu-voice/' : '';
+  const VOICE_DIRS = (VOICE_BASE_T ? [VOICE_BASE_T + 'voice/wav/'] : []).concat(['voice/wav/','','voice/']);   // 置き場所：声の倉→リポジトリ直下→voice/ フォルダ内、順に探す
   function _preloadVoices(){
     const names = ['attack','defend','yoshi','dame','0','star','hash'].concat(Array.from({length:13}, (_,i)=>String(i+1)));
     names.forEach(n => {
@@ -210,7 +212,7 @@
       let ab = a;
       if (!ab) {
         // preloadが拾えていない場合の保険：直下の二重拡張子（空白なし→空白あり）を順に起こす
-        const guess = ['voice/wav/' + name + '.wav.wav', name + '.wav.wav', name + ' .wav.wav', name + '.wav', name + ' .wav'];
+        const guess = [VOICE_BASE_T + 'voice/wav/' + name + '.wav.wav', name + '.wav.wav', name + ' .wav.wav', name + '.wav', name + ' .wav'];
         for (const g of guess){ try { ab = new Audio(g); ab.preload = 'auto'; _audio[name] = ab; break; } catch(e){} }
       }
       if (ab) {
