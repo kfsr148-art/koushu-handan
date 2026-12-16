@@ -997,7 +997,7 @@ function staticParts() {
         if (h62.indexOf('見込み未記入') < 0 && h62b.indexOf('見込み不明') < 0 && /あと [0-9]+分/.test(h62) && ne1 === true && ne2 === false && ne3 === false) { ok('見込みを書いていない作業中：箱に赤い「見込み未記入／不明」は出ず、state.json の panelView.noEstimate=true に残る（書いてあれば false）'); } else { ng('見込み未記入の扱いが違う：' + [h62.indexOf('見込み未記入'), h62b.indexOf('見込み不明'), ne1, ne2, ne3].join('｜')); }
         if (h4.indexOf('<span class="pg-now">下請け・台帳の整理、雲・札と状態の配信</span>') >= 0 && h4.indexOf('下請け：') < 0 && h4.indexOf('落ちた段') < 0) { ok('箱の上には今動かしている物の一行だけ（裏方の一本ずつの行は箱に出さない）'); } else { ng('箱の上に裏方の一本ずつが残っている／今動かしている物が無い'); }
         const sl = e4.stLine.innerHTML;
-        if (e4.stLine.hidden === true && e4.btnSteps.textContent === 'くわしく' && /▶ 進行中：下請け：台帳の整理（01:12〜）/.test(sl) && /⏳ 予定：雲：札と状態の配信/.test(sl) && /✅ 完了：雲：自動検査と配信（01:12〜01:20・落ちた・落ちた段：速い版）/.test(sl) && sl.indexOf('✅ 完了：段2') >= 0 && sl.indexOf('✅') < sl.indexOf('▶') && sl.indexOf('▶') < sl.indexOf('⏳')) { ok('釦は「くわしく」・ふだんは閉じる。中は完了→進行中→予定の順に、段と裏方の一本ずつが分かれて入る'); } else { ng('くわしくの中身が違う：' + e4.btnSteps.textContent + '・hidden=' + e4.stLine.hidden + '・' + sl.replace(/<[^>]+>/g, '|').slice(0, 300)); }
+        if (e4.stLine.hidden === true && e4.btnSteps.textContent === 'くわしく' && /▶ 進行中：下請け：台帳の整理（01:12〜）/.test(sl) && /⏳ 予定：雲：札と状態の配信/.test(sl) && /✅ 完了：雲：自動検査と配信（01:12〜01:20・落ちた・落ちた段：速い版）/.test(sl) && sl.indexOf('✅ 完了：段2') >= 0 && sl.indexOf('▶') < sl.indexOf('⏳') && sl.indexOf('⏳') < sl.indexOf('✅') && sl.indexOf('いま：下請け：台帳の整理') >= 0 && sl.indexOf('済んだ 3件') >= 0) { ok('釦は「くわしく」・ふだんは閉じる。中は完了→進行中→予定の順に、段と裏方の一本ずつが分かれて入る'); } else { ng('くわしくの中身が違う：' + e4.btnSteps.textContent + '・hidden=' + e4.stLine.hidden + '・' + sl.replace(/<[^>]+>/g, '|').slice(0, 300)); }
         const e4o = paint(E4, U3, true);
         if (e4o.btnSteps.textContent === 'とじる' && e4o.stLine.hidden === false) { ok('押すと開き、字は「とじる」'); } else { ng('開いた時が違う：' + e4o.btnSteps.textContent + '・hidden=' + e4o.stLine.hidden); }
         const E2 = set(c2, 3000, 3000, 1200), E3 = set(c3, 3000, 3000, 1200), h2 = paint(set(c1, 2400, 2400, 1200), U([{ id: 'a', desc: 'パネル直し', start: '01:01' }]), false).progBox.innerHTML, h2b = paint(E2, U([{ id: 'a', desc: 'パネル直し', start: '01:01' }]), false).progBox.innerHTML, h3 = paint(E3, U([{ id: 'a', desc: 'パネル直し', start: '01:01' }, { id: 'b', desc: '台帳の整理', start: '01:12' }]), false).progBox.innerHTML;
@@ -1069,6 +1069,9 @@ function staticParts() {
           /* 枠 810（v329）：顔の終了予定は順番待ちを足した全部の終わり（fullEndAt）・順番待ちは一件ずつ（種類ごとの直近の平均×合計の当たりの比） */
           const E810 = require('./endat.js'), g810 = html.indexOf("typeof d.panelView.all.fullEndAt === 'string' && d.panelView.all.fullEndAt) ? d.panelView.all.fullEndAt") >= 0 && fs.readFileSync(path.join(__dirname, 'endat.js'), 'utf8').indexOf('function queueEst(items)') >= 0 && typeof E810.compute === 'function';
           if (g810) { ok('枠 810：顔の終了予定は順番待ちを一件ずつ足した全部の終わり（無い時は今の仕事の終わり）'); } else { ng('枠 810 の字面が違う'); }
+          /* 枠 809（v330）：くわしくの中は「いま：」を大きく一番上・「つぎ：」は一つ・済んだ物と残りの予定は件数の畳み（中身は開けば出る） */
+          const g809 = html.indexOf("li('kw-now', 'いま：' + bare(tx(r)), tx(r))") >= 0 && html.indexOf("fold('kw-done', '済んだ', D)") >= 0 && html.indexOf("fold('kw-wait', 'ほかの予定', W.slice(1))") >= 0 && html.indexOf('li.steps.kw-now p.m{font-size:15px; font-weight:700;') >= 0 && html.indexOf('li.steps.kw-fold summary{min-height:44px;') >= 0;
+          if (g809) { ok('枠 809：くわしくは いま（大きく）・つぎ（一つ）・済んだ N件／ほかの予定 N件（畳み・押せば開く・44px）'); } else { ng('枠 809 の字面が違う'); }
           if (g807) { ok('枠 807・808：仕事の名は括弧の前（「' + jt + '」）・緑の文は出さない・「終了予定 HH:MM　残り N件」'); } else { ng('枠 807・808 の字面が違う：' + jt); }
         }
         /* 枠 781（v321）：「訳す」釦は上の段（#halfRow）の二つ目の場所（ヨシ待ちの釦の後）で、ヨシ待ちが隠れている間だけ出る。送りは『yaku <x.com の投稿>』だけ */

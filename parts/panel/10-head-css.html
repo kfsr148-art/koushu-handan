@@ -457,6 +457,12 @@
   .ihenlist li{color:var(--act);}
   /* 枠 797（v325）：残り N件は下の行の包み（.foot-group）の後ろなので、包みの下の余白（8px＋iPhone の下の安全域）が panel の版の行との間の空きになっていた。残り N件が出ている時は余白をこの行の下へ移す */
   #wjEnd.wj-none{color:var(--act);}
+  /* 枠 809（v330）：くわしくの中は、いま（大きく）・つぎ（一つ）・畳んだ件数（押せば開く） */
+  li.steps.kw-now p.m{font-size:15px; font-weight:700; color:var(--fg);}
+  li.steps.kw-next p.m{font-size:12px; color:var(--fg);}
+  li.steps.kw-fold summary{min-height:44px; display:flex; align-items:center; font-size:12px; cursor:pointer; color:var(--sub, #8a9);}
+  li.steps.kw-fold ul.kw-in{margin:0; padding-left:1em; list-style:none;}
+  li.steps.kw-fold ul.kw-in p.m{font-size:11px;}
   #wjRemain:not(:empty){margin-left:1em;}   /* 枠 808（v328）：「終了予定 HH:MM　残り N件」の形で一緒に出す（数はくわしくの順番待ちと同じ foot.wait） */
   #remainTag{text-align:center; margin-bottom:calc(8px + env(safe-area-inset-bottom));}
   .foot-group:has(+ #remainTag:not([hidden])){margin-bottom:0;}

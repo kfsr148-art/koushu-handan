@@ -119,7 +119,20 @@
     var stB = $('btnSteps');   /* v202：三行は釦を押した時だけ開く。三行が無い回は釦ごと出さない（v205：字は「くわしく」／開いたら「とじる」） */
     if (stB) { stB.className = (rows.length || two5) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; try { document.documentElement.classList.toggle('kw-open', !!stepsOpen); } catch (e) { } stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
     el.hidden = !(stepsOpen && rows.length);
-    el.innerHTML = rows.map(function (r) { if (r && r.c === 'gauge') { return gaugeHtml(r); } var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(isO ? r.t : r) + '</p></li>'; }).join('');
+    /* 枠 809（v330・本人「くわしくを押して見ても見づらくて何をやっているのかさっぱり分からない」）：今やっている物（▶）を一番上に大きく、括弧の中の細かい字は外して一行に。
+       予定（⏳）は次の一つだけ見せ、済んだ物（✅）と残りの予定は件数だけの畳み（押せば中身が開く・中身は捨てない） */
+    el.innerHTML = (function () {
+      var tx = function (r) { return String((typeof r === 'string') ? r : (r && r.t) || ''); };
+      var bare = function (t) { return t.replace(/^(▶ 進行中|⏳ 予定|✅ 完了|✅ 直近に終わった)：/, '').replace(/（[^（）]*）/g, '').replace(/[ 　]+/g, ' ').trim(); };
+      var li = function (cls, t, full) { return '<li class="steps ' + cls + '"><p class="m"' + (full && full !== t ? ' title="' + esc(full) + '"' : '') + '>' + esc(t) + '</p></li>'; };
+      var fold = function (cls, lab, list) { return list.length ? '<li class="steps kw-fold ' + cls + '"><details><summary>' + esc(lab + ' ' + list.length + '件') + '</summary><ul class="kw-in">' + list.map(function (r) { return '<li><p class="m">' + esc(tx(r)) + '</p></li>'; }).join('') + '</ul></details></li>' : ''; };
+      var G = rows.filter(function (r) { return r && r.c === 'gauge'; }), N = [], W = [], D = [], O = [];
+      rows.forEach(function (r) { if (r && r.c === 'gauge') { return; } var t = tx(r); if (/^▶/.test(t)) { N.push(r); } else if (/^⏳/.test(t)) { W.push(r); } else if (/^✅/.test(t)) { D.push(r); } else { O.push(r); } });
+      return G.map(function (r) { return gaugeHtml(r); }).join('')
+        + N.map(function (r) { return li('kw-now', 'いま：' + bare(tx(r)), tx(r)); }).join('')
+        + O.map(function (r) { var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(tx(r)) + '</p></li>'; }).join('')
+        + (W.length ? li('kw-next', 'つぎ：' + bare(tx(W[0])), tx(W[0])) : '') + fold('kw-wait', 'ほかの予定', W.slice(1)) + fold('kw-done', '済んだ', D);
+    })();
   }
 
   /* ＊v202〜v203 の paintWorkBox（表の仕事と裏方の字の箱）は v204 で外した（本人の枠 五十一：字だらけで分からない）。字は様子を写す（statusText）と state.json の panelView にだけ残す。 */
