@@ -206,7 +206,7 @@
        ＊1件以上＝青・押せる／0件＝普段の字と色・押せない（CSS の #btnCopyBoard:disabled）。数や色が変わっても釦の幅と高さは変わらない（.btn4row の決め）。
        ＊字の元は panel-core.js の todoLabel（VAIO の panelView.label と同じ）。釦の aria-label に入れる。m は n と同じ（v117） */
     var lab = core().todoLabel(n);
-    b.innerHTML = '<span class="cb-top">まとめて写す</span><span class="cb-sub">' + (n > 0 ? esc(n + '件') : '') + '</span>';
+    b.innerHTML = '<span class="cb-top">まとめ</span><span class="cb-sub">' + (n > 0 ? esc(n + '件') : '') + '</span>';
     b.setAttribute('aria-label', lab);
     b.disabled = !(n > 0);
     b.hidden = false;
@@ -419,6 +419,12 @@
     return { text: out.join(NL), todo: todo, ntodo: ntodo, count: count };
   }
 
+  /* 枠 841：三行の箱。押すか、もう一度「まとめ」を押すまで出しておく（読み終えたら箱を押して閉じる）。 */
+  function showMatome(lines) {
+    var bx = $('matomeBox'); if (!bx) { return; }
+    bx.innerHTML = (lines || []).map(function (t) { return '<div class="mt-l">' + esc(t) + '</div>'; }).join('') + '<div class="mt-x">押すと閉じる</div>';
+    bx.hidden = false;
+  }
   function copyBundle(btn) {
     /* 写しに入る札（v54）。この並びが、そのまま「落とす札」「印を付ける札」になる。
        ＊組むのは一度だけ（v74）。写す字も、落とす札も、釦に出す数も、この一回から取る。
@@ -427,6 +433,12 @@
     var todo = bundle.todo;
     try { vaioSignal(statusText()); } catch (xv) { }   /* 枠 三百三十七（v266）：まとめて写すを押した時も、ntfy で VAIO の写しを新しくする（待たない・写す字は変わらない） */
     var text = bundle.text;
+    /* 枠 841（v335）：釦は「まとめ」。押すと前に押した時から後の分を三行（済んだ・止まった・手が要る）にして箱に出し、写すのもその三行。
+       ＊札の全文は今までどおり一枚ずつの「写す」で取れる。印を付ける相手と数（todoList）は変えない＝センコの digest.md の数はそのまま。 */
+    var sum = core().summary3(mergedTodo());
+    var NLm = String.fromCharCode(10);   /* 頭の行（道・今の一行・作業中の一行）は buildBundle の組んだ物をそのまま使う（nowLine の呼びを増やさない・⑤の十二） */
+    text = text.split(NLm).slice(0, lastStat === '作業中' ? 3 : 2).concat(sum.lines).join(NLm);
+    showMatome(sum.lines);
 
     /* 写せたときだけ、一枚ずつ写したときと同じ始末をする（v54）。
        ＊印を付ける → 一覧から落とす → 下の箱を組み直す → 二つの釦の字を組み直す。

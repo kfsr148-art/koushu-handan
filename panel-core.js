@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '334';
+  var VER = '335';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -330,6 +330,34 @@
   }
   function isDoneCard(d) { var t = String((d && d.title) || '').trim(); return /終わりました|返事不要/.test(t) || /^✅/.test(t); }
   /* 枠 748：まとめて写すの残りのうち、オヌシが読む札（見てください・決めて・止まり）の数。todoList の一本から、読まなくてよい札を外して数える */
+  /* 枠 841（2026-12-17 本人「まとめて写すを『まとめ』に。押すと前に見た時から後の済んだ事・止まった事・本人の手が要る事だけが三行ほどで出る」）。
+     list＝todoList の一本（前に押した時の印とセンコの読み印より後だけ）。返す物：{ lines: [済んだ, 止まった, 手が要る], n }。
+     済んだ＝✅ の札（枠の番号を拾う）／止まった＝⚠・❌・🛑 や「止ま・落ち・詰ま・できません・居ません・進まない・越え」の題（🪟 だけでは数えない＝控えを畳んだ等の知らせがある）。済んだは札ごとに本文の最初の枠の番号を一つ・6つまで／手が要る＝👀・🙋・「ヨシ」「決めて」の題と、本文の「人手待ち」「本人の一行」。どれでもない物は「ほか N件」。 */
+  function summary3(list) {
+    var a = Array.isArray(list) ? list : [], done = [], doneN = 0, stop = [], hand = [], other = 0;
+    var short = function (t) { return String(t || '').replace(/[（(][^）)]*[）)]\s*$/, '').replace(/[\s　]+/g, ' ').trim().slice(0, 24); };
+    var addU = function (arr, s) { if (s && arr.indexOf(s) < 0) { arr.push(s); } };
+    a.forEach(function (x) {
+      var d = x && (x.card || x.ntfy); if (!d) { return; }
+      var t = String(d.title || ''), m = String(d.message || d.body || '');
+      var human = /人手待ち|本人の一行/.test(m);
+      if (/^\s*(👀|🙋)|ヨシして|決めて|見てください/.test(t)) { addU(hand, short(t)); return; }
+      if (/^\s*(⚠|❌|🛑)|止ま|落ち|詰ま|できません|居ません|進まない|越え|異変/.test(t)) { addU(stop, short(t)); return; }
+      if (isDoneCard(d)) {
+        doneN++;
+        var w = m.match(/枠\s*([0-9]+)/g) || [];
+        w.slice(0, 1).forEach(function (s) { addU(done, s.replace(/\s+/g, ' ').replace(/^枠(?=[0-9])/, '枠 ')); });
+        if (human) { addU(hand, '人手待ち（' + (w[0] ? w[0].replace(/\s+/g, ' ') : short(t)) + '）'); }
+        return;
+      }
+      other++;
+    });
+    var nums = done.map(function (s) { return s.replace(/^枠 /, ''); });
+    var L1 = '済んだ：' + (doneN ? (nums.length ? '枠 ' + nums.slice(0, 6).join('・') + (nums.length > 6 ? ' ほか' : '') + '（' + doneN + '件）' : doneN + '件') : 'なし') + (other ? '／ほかの知らせ ' + other + '件' : '');
+    var L2 = '止まった：' + (stop.length ? stop.join('／') : 'なし');
+    var L3 = '手が要る：' + (hand.length ? hand.join('／') : 'なし');
+    return { lines: [L1, L2, L3], n: a.length };
+  }
   function lookCount(list) { return (Array.isArray(list) ? list : []).filter(function (x) { var d = x && (x.card || x.ntfy); return d && !isDoneCard(d); }).length; }
   /* 枠 748（2026-12-15 本人の言葉「返事パネルが終わったらどうすればスッキリするか」）：仕事が全部無い時の行。仕事がある・止まり・赤・読む札がある時は null。
      o＝{ stat, lost, checking, detail, ura, yoshiN, waitN, stepTotal, stepDone, owedAt, owedEta, rows, kumo, now, look, redN, frames, humanOp（字の配列） }
@@ -543,7 +571,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, idleOf: idleOf, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });

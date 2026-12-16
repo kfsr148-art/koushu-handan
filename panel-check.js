@@ -433,6 +433,27 @@ head('① 構文');
 
 /* ブラウザを使わない部分（作り値と字面）。通常の回でも --static の回でも同じ物を回す。 */
 function staticParts() {
+  /* ---- ⑤の四十一 v335（枠 841）：「まとめ」の釦と三行（済んだ・止まった・手が要る）。印と数（todoList）は今までどおり＝digest.md の数は変わらない ---- */
+  head('⑤の四十一 まとめの釦は三行（済んだ・止まった・手が要る）');
+  {
+    try {
+      const PCm = require(path.join(path.dirname(SRC), 'panel-core.js'));
+      const L = [
+        { kind: 'card', card: { title: '✅ 終わりました（返事不要）', message: '枠 838：帳面\n未検収: 実機（人手待ち）' } },
+        { kind: 'card', card: { title: '✅ 終わりました（返事不要）', message: '枠 839：口調（枠 824 の続き）' } },
+        { kind: 'card', card: { title: '🪟 止まっとるかも：枠 587', message: '' } },
+        { kind: 'card', card: { title: '🪟 控えを畳みました（108MB）', message: '' } },
+        { kind: 'card', card: { title: '👀 見てください', message: '' } }
+      ];
+      const r = PCm.summary3(L), e = PCm.summary3([]);
+      const want = ['済んだ：枠 838・839（2件）／ほかの知らせ 1件', '止まった：🪟 止まっとるかも：枠 587', '手が要る：人手待ち（枠 838）／👀 見てください'];
+      const body = String(html), cb = cutFn(html, 'copyBundle');
+      const wired = body.indexOf('<span class="cb-top">まとめ</span>') >= 0 && body.indexOf('まとめて写す</span>') < 0 && body.indexOf('id="matomeBox"') >= 0 && cb.indexOf('core().summary3(mergedTodo())') >= 0 && cb.indexOf('showMatome(sum.lines)') >= 0 && cb.indexOf('copied[keyOf(d)] = nowSec') >= 0;
+      if (JSON.stringify(r.lines) === JSON.stringify(want) && r.n === 5 && e.lines.join('|') === '済んだ：なし|止まった：なし|手が要る：なし' && wired) { ok('summary3 が三行を組む（札の最初の枠の番号・🪟 だけでは止まりに数えない・人手待ちを拾う）／釦の字は「まとめ」・箱 matomeBox・写した印は今までどおり'); }
+      else { ng('まとめの三行が違う：' + JSON.stringify(r.lines) + ' 空=' + e.lines.join('|') + ' 繋ぎ=' + wired); }
+    } catch (x) { ng('まとめの三行を確かめられない：' + x.message); }
+  }
+
   /* ---- ⑤の四十 v294（枠 495）：声づくりが何回の走りに分かれる時、頭の終了予定に「・全部はH時MM分」（kumo の「全部の終わり HH:MM」・panel-core.js の kumoAllSec） ---- */
   head('⑤の四十 雲待ちの頭の終了予定に全部の終わり（声づくりが何回かに分かれる時だけ）');
   {

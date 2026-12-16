@@ -173,8 +173,10 @@
     <!-- 枠 781（v321）：「訳す」。ヨシ待ちが 0 件で上の釦が隠れている間だけ、その空きに出る（四つの場所は動かさない）。押すと写したリンク（X の投稿）を VAIO へ送り、VAIO が雲の x-honyaku を起こす。訳は知らせで届く -->
     <button type="button" class="cpall hide" id="btnYaku">訳す</button>
     <button class="cpall steps-t hide" id="btnSteps" type="button" aria-expanded="false">くわしく</button>
-    <button class="cpall" id="btnCopyBoard" type="button" disabled aria-label="まとめて写す"><span class="cb-top">まとめて写す</span><span class="cb-sub"></span></button>
+    <button class="cpall" id="btnCopyBoard" type="button" disabled aria-label="まとめ"><span class="cb-top">まとめ</span><span class="cb-sub"></span></button>
   </div>
+  <!-- 枠 841（v335）：「まとめ」を押した時の三行の箱（済んだ・止まった・手が要る）。押すと閉じる -->
+  <div id="matomeBox" class="matome-box" role="status" hidden></div>
   <!-- 写し取り一覧への口（v30 で足した・並びは v49 でいちばん下へ）。
        本体の全画面を撮った PNG を並べたシート。組み直すのは node shot-all.js。
        ここは開くだけで、パネル側は何も持たない。 -->

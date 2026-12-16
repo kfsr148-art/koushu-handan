@@ -218,6 +218,7 @@
 
   $('btnCopyAll').addEventListener('click', function () { copyAll(this); });
   $('btnCopyBoard').addEventListener('click', function () { copyBundle(this); });
+  (function () { var bx = $('matomeBox'); if (bx) { bx.addEventListener('click', function () { bx.hidden = true; }); } })();   /* 枠 841：三行の箱は押すと閉じる */
   $('btnCopyUrl').addEventListener('click', function () { copyUrl(this); });
   $('btnSteps').addEventListener('click', function () { stepsOpen = !stepsOpen; paintStateLine(); try { paintDoneFold(); } catch (e) { } });   /* v202 */
   /* v219（枠 百四十）：v217 の分かれ目（fitGauges・目盛り一本が6px未満なら帯）はやめた。どの箱も常に一本の帯（上の .stg-bar の CSS）。 */
