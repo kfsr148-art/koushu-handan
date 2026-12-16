@@ -1716,8 +1716,8 @@ try {
       if (!r) { ng(w + 'x' + h + '：測れない（下の三行）'); continue; }
       const L = r.footLines || [];
       if (!r.footGroup) { ng(w + 'x' + h + '：下の三行の包み（#footGroup）が無い'); continue; }
-      if (L.length !== 3) { ng(w + 'x' + h + '：見えている行が3本でない（' + L.map(x => x.id).join('・') + '）'); continue; }
-      const gaps = [L[1].top - L[0].bottom, L[2].top - L[1].bottom];
+      if (L.length !== 2 || L.some(x => x.id === 'footTag')) { ng(w + 'x' + h + '：見えている行が2本（取得の刻・最後の合図。枠 792 で待ちと起こし直しの行は出さない）でない（' + L.map(x => x.id).join('・') + '）'); continue; }
+      const gaps = [L[1].top - L[0].bottom];
       const sumH = L.reduce((a, x) => a + x.h, 0);
       if (gaps.some(g => g > 4 || g < -1)) { ng(w + 'x' + h + '：行の間が空いている／重なっている（' + gaps.map(g => g.toFixed(1)).join('・') + 'px）'); }
       else if (r.footDisp === 'flex' || r.footDisp === 'grid' || /space-/.test(String(r.footJust || '')) || r.footFixedH) { ng(w + 'x' + h + '：余りを配る作り・高さ決め打ち（' + r.footDisp + '／' + r.footJust + '／固定高=' + r.footFixedH + '）'); }
