@@ -2338,7 +2338,14 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
   { /* v304（枠 570・571）：k570 の働き（数えは替え・決まった言い方は替えない） */
     const i0 = html.indexOf('var k570 = (function () {'), i1 = i0 >= 0 ? html.indexOf('} catch (e) { return function (t) { return t; }; } })();', i0) : -1;
     let f = null; try { if (i1 > i0) { f = new Function(html.slice(i0, i1) + '} catch (e) { return function (t) { return t; }; } })(); return k570;')(); } } catch (e) { f = null; }
-    const pairs = [['残り三つ', '残り3つ'], ['二本', '2本'], ['565 二：受け取り', '565 2：受け取り'], ['一人で', '一人で'], ['一度に', '一度に'], ['一手', '一手']];
+    const pairs = [['残り三つ', '残り3つ'], ['二本', '2本'], ['565 二：受け取り', '565 2：受け取り'], ['一人で', '一人で'], ['一度に', '一度に'], ['一手', '一手'],
+      /* 枠 842：本人が指さした字（割りの説明の「一本」「一＝」「二＝」）と、決まった言い方は替えない */
+      ['順に一本：一＝急ぎの届き／二＝取り残し', '順に1本：1＝急ぎの届き／2＝取り残し'], ['一つずつ', '一つずつ'], ['一行', '一行']];
+    /* 枠 842：出口は一つ（画面に出た字を MutationObserver で k570 に通す）。写す字と声は通さない */
+    const k842 = html.indexOf('var t = k570(v); if (t !== v) { n.nodeValue = t; }') >= 0 && html.indexOf('.observe(document.body, { childList: true, subtree: true, characterData: true })') >= 0;
+    if (k842) { ok('枠 842：画面に出る字は出た所で一度 k570 を通す（どの箱でも）'); } else { ng('枠 842：画面の字を k570 に通す出口が無い'); }
+    /* 窓側の写し（~/.claude/kansuji.js）と同じ字か（job-sync・digest も同じ物で替える） */
+    try { const ks = require(require('path').join(require('os').homedir(), '.claude', 'kansuji.js')).toArabicSrc().replace(/\r/g, '').replace(/^ +/gm, ''); const i2 = html.indexOf('function toArabic(text) {'); const ps = html.slice(i2, html.indexOf('return { text: out, changed: changed, kept: kept };', i2)).replace(/\r/g, '').replace(/^ +/gm, ''); if (ks.indexOf(ps) === 0) { ok('k570 は ~/.claude/kansuji.js と同じ字'); } else { note('k570 と ~/.claude/kansuji.js がずれている（雲では kansuji.js が無いので見ない）'); } } catch (e) { note('kansuji.js が無い所では写しの突き合わせを飛ばす'); }
     const bad = f ? pairs.filter(p => f(p[0]) !== p[1]).map(p => p[0] + '→' + f(p[0])) : ['k570 が読めない'];
     if (bad.length === 0) { ok('漢数字の替え（数えは替え・決まった言い方は替えない）'); } else { ng('漢数字の替え … ' + bad.join('・')); }
   }

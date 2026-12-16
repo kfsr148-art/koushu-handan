@@ -223,8 +223,10 @@
           conv = true;   // 「565 の一（許し）」「は一（見張り）／二（…）」＝項目の番号
         } else if (tok.length === 1 && /(^|[\n\r、。：:（(「 　／・])$/.test(before) && /^[のはでがをにと][^の次]/.test(right) && !/^の(字|漢数字)/.test(right)) {
           conv = true;   // 「一は窓が」「二の試し」「四で同じ」＝項目を指す番号
+        } else if (tok.length === 1 && /^[＝=]/.test(right)) {
+          conv = true;   // 枠 842：「一＝急ぎの届き／二＝…」＝項目の頭
         } else if (counter) {
-          if (v >= 2 || tok.length > 1) { conv = true; } else { why = '1 の数え（一＋' + counter + '）'; }
+          conv = true;   // 枠 842（2026-12-17 本人「一本ではなく1本」）：1 の数えも替える。決まった言い方（一度・一行・一枚 等）は FIXED で先に塗ってある
         } else if (/[十百千]/.test(tok) && tok.length > 1) {
           conv = true;   // 三百四十三
         } else if (tok.length > 1) {

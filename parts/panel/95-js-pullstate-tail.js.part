@@ -337,6 +337,25 @@
        畳んだ件を開く道は残してある（題の行を押す）。 */
 
   loadCopied();
+  /* 枠 842（2026-12-17 本人「数字にする」・二度目）：画面に出る字はどの箱でも、出た所で一度 k570 を通して漢数字の数を算用数字にする（写す字は元のまま・声は触らない）。
+     ＊箱ごとに k570 を足すと、新しい箱や窓の書いた字（割り・段・札）で取りこぼす。出口を一つにする。
+     ＊替えた後の字はもう替わらないので、見張りが自分の書き替えで回り続けることは無い。 */
+  (function () {
+    var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1 };
+    var one = function (n) { var pe = n.parentNode; if (!pe || SKIP[pe.nodeName]) { return; } var v = n.nodeValue; if (!v || !/[一二三四五六七八九十百千〇]/.test(v)) { return; } var t = k570(v); if (t !== v) { n.nodeValue = t; } };
+    var fix = function (root) {
+      try {
+        if (root && root.nodeType === 3) { one(root); return; }
+        if (!root || root.nodeType !== 1) { return; }
+        var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+        while ((n = w.nextNode())) {
+          one(n);
+        }
+      } catch (e) { }
+    };
+    fix(document.body);
+    try { new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') { fix(m.target); } else { for (var i = 0; i < m.addedNodes.length; i++) { fix(m.addedNodes[i]); } } }); }).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) { }
+  })();
   showMain();
 })();
 </script>
