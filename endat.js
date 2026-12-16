@@ -200,6 +200,37 @@ function cloudNow(now) {
   return { run, min: med(all), n: all.length, seen: !!c };
 }
 
+// ---- 枠 810（2026-12-16・本人「中央値のような適当なやり方ではなく、残りを含めた終了予定を」）：順番待ちを一件ずつ見積もって足す。
+//   ＊一件＝その件の字から決めた種類（パネル・声・異変・調べ・ほか）の、直近に済んだ15件のうち同じ種類の働いた分の平均（2件未満は直近10件の平均）。
+//     働いた分＝frame-flow.tsv の frame-in／resume から別の仕事に移るまで（預けられていた間は数えない・liveEnd と同じ数え方）。
+//   ＊合計の比：済んだ仕事を10件ずつの並びにして「実際の合計÷この見積もりの合計」の中央値を掛ける（重い件が混ざって合計が下に外れるのを、記録だけで直す）。3並び未満は掛けない。
+//   ＊中央値でなく平均を使う訳：合計の当てには一件の期待値（平均）を足すのが正しい（中央値は重い件を落とし、合計が必ず下に外れる）。後から当てた比べは reports/w810.md。
+//   ＊札に残した「残り」の一項目（頭が「N・」の行）は、済んだ「調べの残り」の仕事と同じ種類（一件の大きさが枠とまるで違う）。
+//   ＊合図だけの行は数えない。今の刻は使わない（今の仕事の終わりに足すだけ）。
+const QKIND = [['残り', /^[0-9]+・|^調べの残り|の残り[（(]/], ['パネル', /パネル|panel|釦|顔|くわしく|表の仕事|ゲージ|画面/], ['声', /声|読み上げ|m4a|voice/], ['異変', /異変|詰まり|見張り|知らせ|鈴|受領/], ['調べ', /調べ|突き止め|元を|なぜ/]];
+function qKind(t) { for (const [k, re] of QKIND) { if (re.test(String(t || ''))) { return k; } } return 'ほか'; }
+function doneJobs() {
+  const ts = s2 => { const m = /^([0-9]{4})-([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2}):([0-9]{2})/.exec(s2); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5], +m[6]) / 1000) : 0; };
+  const ev = rd(P('ENDAT_FLOW', 'frame-flow.tsv')).split(/\r?\n/).slice(1).map(l => l.split('\t')).filter(c => c.length >= 3 && c[0]).map(c => ({ at: ts(c[0]), kind: c[1], f: c[2], job: c[7] || '' })).filter(e => e.at > 0).sort((a, b) => a.at - b.at);
+  const jobs = {}; let cur = null, from = 0;
+  const stop = t => { if (cur && jobs[cur]) { jobs[cur].w += t - from; } cur = null; };
+  ev.forEach(e => {
+    if (e.kind === 'frame-in' || e.kind === 'resume') { stop(e.at); cur = e.f; from = e.at; if (!jobs[e.f]) { jobs[e.f] = { w: 0, job: e.job, t0: e.at, end: 0 }; } if (e.job) { jobs[e.f].job = e.job; } }
+    else if (e.kind === 'card-out') { if (cur === e.f) { stop(e.at); } if (jobs[e.f]) { jobs[e.f].end = e.at; } }
+  });
+  return Object.keys(jobs).map(k => jobs[k]).filter(j => j.end > 0 && j.w > 60).map(j => ({ min: j.w / 60, job: j.job, t0: j.t0, end: j.end })).sort((a, b) => a.end - b.end);
+}
+function queueEst(items) {
+  const D = doneJobs(), avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+  const one = (prior, t) => { const rm = avg(prior.slice(-10).map(p => p.min)); const kk = prior.slice(-15).filter(p => qKind(p.job) === qKind(t)); return kk.length >= 2 ? avg(kk.map(p => p.min)) : rm; };
+  const ratios = []; for (let i = 4; i + 10 <= D.length; i++) { const pr = D.slice(0, i), w = D.slice(i, i + 10), p = w.reduce((x, j) => x + one(pr, j.job), 0); if (p > 0) { ratios.push(w.reduce((x, j) => x + j.min, 0) / p); } }
+  const k = ratios.length >= 3 ? med(ratios) : 1;
+  if (D.length < 3) { return { min: 0, n: items.length, k: 1, done: D.length, kinds: {} }; }
+  const kinds = {}; let sum = 0;
+  items.forEach(x => { const t = String((x && x.head) || ''), m = one(D, t) * k; sum += m; const q = qKind(t); kinds[q] = (kinds[q] || 0) + 1; });
+  return { min: sum, n: items.length, k: Math.round(k * 100) / 100, done: D.length, kinds };
+}
+
 // ---- 枠 782（2026-12-16）：段が済むたびに計り直す終わり（E）。reports/w782.md の後から当てた比べで、今の出し方（中央 22分・p90 44分の外れ）より当たった（中央 10分・p90 37分）。
 //   ＊時計を止める：この枠の frame-in／resume から、別の枠の frame-in／resume までを「働いた分」とし、預けられていた間は数えない（割り込みは読めないので、出す刻は「この先割り込みが無ければ」の刻）。
 //   ＊一段＝（手の見込みの一段＋この枠の正味の一段）÷2。まだ一段も済んでいなければ手の見込みの一段。雲の段は雲の走りの中央×1.13（落ちる率）。
@@ -284,7 +315,11 @@ function compute(d, now) {
     src: '下請け ' + S.run.length + '本（1本 ' + r1(sMin) + '分＝直近24時間' + (S.n ? ' ' + S.n + '本の中央値' : 'の実測なし・仮に15分') + '）・雲 ' + C.run.length + '本' + (cw.length ? '（流れごと：' + cw.join('、') + '）' : '') + (cUnk.length ? '・見込み不明の雲があるので終わりの刻は出さない' : '') + (uOver ? '・見込みを過ぎて動いているので今から5分刻みで延ばした' : '')
   };
   // 全部（v205・本人の枠 五十六）：表と裏方を合わせる。終わり＝遅い方・区切り＝両方の区切りの和
+  const QE = queueEst(wl.filter(x => !/^橋（合図/.test(String((x && x.head) || '')))), qBase = Math.max(omEnd, uEnd);   // 枠 810：順番待ちを足した全部の終わり（今の仕事の終わりが出ている時だけ）
+  const fEnd = (qBase > 0 && QE.min > 0) ? qBase + Math.round(QE.min * 60) : (qBase > 0 && !QE.n ? qBase : 0);
   const aEnd = Math.max(omEnd, uEnd), all = {
+    fullEndAt: fEnd ? hm(fEnd) : '', fullEndSec: fEnd, queue: { n: QE.n, min: r1(QE.min), k: QE.k, done: QE.done, kinds: QE.kinds },
+    fullSrc: QE.n ? ('順番待ち ' + QE.n + '件を一件ずつ足して 計' + Math.round(QE.min) + '分（種類ごとの直近の平均' + (QE.k !== 1 ? '×合計の当たりの比 ' + QE.k : '') + '・' + Object.keys(QE.kinds).map(k2 => k2 + QE.kinds[k2]).join('・') + '）') : '順番待ちなし',
     endAt: aEnd ? hm(aEnd) : '', endSec: aEnd, over: aEnd > 0 && ((aEnd === omEnd && omOver) || (aEnd === uEnd && uOver)), unknown: (!aEnd && cUnk.length) ? cUnk.length : 0,
     seg: { done: SEG.o.done + SEG.u.done, total: SEG.o.total + SEG.u.total, run: SEG.o.run + SEG.u.run },
     src: '表の仕事 ' + (omote.endAt || 'なし') + '・裏方 ' + (ura.endAt || (cUnk.length ? '見込み不明' : 'なし')) + ' の遅い方'

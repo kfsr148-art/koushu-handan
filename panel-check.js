@@ -1066,6 +1066,9 @@ function staticParts() {
           const PCx = require('./panel-core.js'), jt = PCx.jobTitle({ eta: { omote: { cur: { job: '枠 798〜803：訳すと要点の釦を分ける（訳す＝X と YouTube の全訳・要点＝YouTube と X の動画の 3〜4 行と声・押したらペーストだけ）', left: 2 } } }, stat: '作業中' });
           const g807 = jt === '枠 798〜803：訳すと要点の釦を分ける' && PCx.jobTitle({ eta: { omote: { cur: { job: '短い（括弧）', left: 1 } } }, stat: '作業中' }) === '短い（括弧）'
             && html.indexOf('<span class="wj-end" id="wjEnd"></span><span class="wj-remain" id="wjRemain"></span>') >= 0 && html.indexOf("var aT = a.c === 'g' ? '' : a.t;") >= 0 && html.indexOf('if (rmEl) { rmEl.textContent = \'\'; rmEl.hidden = true; }') >= 0;
+          /* 枠 810（v329）：顔の終了予定は順番待ちを足した全部の終わり（fullEndAt）・順番待ちは一件ずつ（種類ごとの直近の平均×合計の当たりの比） */
+          const E810 = require('./endat.js'), g810 = html.indexOf("typeof d.panelView.all.fullEndAt === 'string' && d.panelView.all.fullEndAt) ? d.panelView.all.fullEndAt") >= 0 && fs.readFileSync(path.join(__dirname, 'endat.js'), 'utf8').indexOf('function queueEst(items)') >= 0 && typeof E810.compute === 'function';
+          if (g810) { ok('枠 810：顔の終了予定は順番待ちを一件ずつ足した全部の終わり（無い時は今の仕事の終わり）'); } else { ng('枠 810 の字面が違う'); }
           if (g807) { ok('枠 807・808：仕事の名は括弧の前（「' + jt + '」）・緑の文は出さない・「終了予定 HH:MM　残り N件」'); } else { ng('枠 807・808 の字面が違う：' + jt); }
         }
         /* 枠 781（v321）：「訳す」釦は上の段（#halfRow）の二つ目の場所（ヨシ待ちの釦の後）で、ヨシ待ちが隠れている間だけ出る。送りは『yaku <x.com の投稿>』だけ */
