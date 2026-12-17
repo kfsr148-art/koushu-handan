@@ -33,6 +33,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          # 声（約 850MB）を落とさない。パネルの一枚と試しの台本だけ
+          sparse-checkout: |
+            panel.html
+            panel-core.js
+            tools/w848-webkit-send.js
+          sparse-checkout-cone-mode: false
 
       - uses: actions/setup-node@v4
         with:
