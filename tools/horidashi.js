@@ -24,7 +24,7 @@ const TROUBLES = [
   { key: '落ち', line: '落ちに効きそう', words: ['crash', 'fail', 'error', 'flaky', 'retry', 'bug fix', 'fixed', 'regression', 'test', 'verify', 'debug', '落ち', 'エラー', '失敗', 'デバッグ', '検証'] },
   { key: '異変', line: '異変の知らせに効きそう', words: ['notif', 'alert', 'monitor', 'hook', 'status line', 'statusline', 'observab', 'log', 'dashboard', '通知', '監視', 'フック', 'ログ'] },
   { key: '使用量', line: '使用量に効きそう', words: ['token', 'usage', 'cost', 'context', 'compact', 'budget', 'rate limit', 'トークン', '使用量', 'コンテキスト', '節約'] },
-  { key: '調べ', line: '調べ方に効きそう', words: ['research', 'search', 'skill', 'memory', 'prompt', 'agent', 'mcp', 'plugin', 'リサーチ', 'スキル', '調査', 'エージェント'] }
+  { key: '調べ', line: '調べ方に効きそう', words: ['research', 'deep dive', 'deepdive', 'primary source', 'citation', 'リサーチ', '調査', '一次情報', '出典'] }   /* 1 回目の記録で agent・skill などの広い言葉が 8 件とも「調べ方」に当たったので外した */
 ];
 const MUST = ['claude', 'agent', 'skill', 'mcp', 'llm', 'エージェント', 'スキル'];   // どれかが無い物は拾わない
 
@@ -146,8 +146,9 @@ async function main() {
     rec.sources[u.id] = r;
   }
   const byUrl = new Map(); cands.forEach(c => { if (!byUrl.has(c.url) || byUrl.get(c.url).score < c.score) { byUrl.set(c.url, c); } });
-  cands = Array.from(byUrl.values()).sort((a, b) => b.score - a.score).slice(0, 8);
-  cands.forEach(c => { rec.sources[c.src].hits++; });
+  cands = Array.from(byUrl.values()).sort((a, b) => b.score - a.score);
+  cands.forEach(c => { rec.sources[c.src].hits++; });   /* 当たりは上の 8 件に入ったかでなく、当たった数で数える（1 回目は上 8 件だけ数えて、ほかの掘り先が 0 に見えた） */
+  const per = {}; cands = cands.filter(c => { per[c.src] = (per[c.src] || 0) + 1; return per[c.src] <= 3; }).slice(0, 8);   /* 一つの掘り先から 3 件まで */
   rec.picks = cands;
   const name = stamp(now);
   const md = ['# 掘り出し ' + now.toISOString().slice(0, 16).replace('T', ' ') + '（UTC・' + rec.run + ' 回目）', '',
