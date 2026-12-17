@@ -1287,7 +1287,7 @@ function staticParts() {
         const rowsAt = [...H.matchAll(/<div class="[^"]*btn4row[^"]*"[^>]*>/g)].map(m => m.index);
         const close = (i) => { let d = 0, re = /<(\/?)div\b[^>]*>/g; re.lastIndex = i; let m; while ((m = re.exec(H))) { d += m[1] ? -1 : 1; if (d === 0) { return m.index + m[0].length; } } return -1; };
         let between = [], slots = [];
-        for (let k = 0; k < rowsAt.length; k++) { const e = close(rowsAt[k]); const inner = H.slice(rowsAt[k], e).replace(/<!--[\s\S]*?-->/g, ''); const kids = inner.slice(inner.indexOf('>') + 1).match(/^    <(a|div|button|span)\b/gm) || []; slots.push(kids.length); if (k + 1 < rowsAt.length) { const gap = H.slice(e, rowsAt[k + 1]).replace(/<!--[\s\S]*?-->/g, '').trim(); if (gap) { between.push(gap.slice(0, 40)); } } }
+        for (let k = 0; k < rowsAt.length; k++) { const e = close(rowsAt[k]); const inner = H.slice(rowsAt[k], e).replace(/<!--[\s\S]*?-->/g, ''); const kids = (inner.slice(inner.indexOf('>') + 1).match(/^    <(a|div|button|span)\b[^>]*>/gm) || []).filter(t => t.indexOf('id="btnYaku"') < 0);   /* 訳すはヨシ待ちの箱と一つの場所を分け合う（枠 781）ので数えない */ slots.push(kids.length); if (k + 1 < rowsAt.length) { const gap = H.slice(e, rowsAt[k + 1]).replace(/<!--[\s\S]*?-->/g, '').trim(); if (gap) { between.push(gap.slice(0, 40)); } } }
         const perRow = (H.match(/\.(halfrow|shotsrow|ihenrow|askrow)\.btn4row\{margin-bottom:(?!0;)/g) || []);
         if (rowsAt.length >= 4 && !between.length && slots.every(n => n === 4) && !perRow.length) { ok('枠 873・874：釦の段は ' + rowsAt.length + ' つ続けて並び（間に一覧を挟まない）・どの段も場所は四つ・段ごとの下の余りの名指しは無い'); }
         else { ng('枠 873・874：釦の段の決めが崩れた（間の物 ' + JSON.stringify(between) + '／場所の数 ' + slots.join(',') + '／名指し ' + perRow.join(',') + '）'); }
