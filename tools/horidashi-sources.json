@@ -1,0 +1,12 @@
+[
+ {"id": "cc-releases", "name": "Claude Code の版（公式）", "kind": "rss", "url": "https://github.com/anthropics/claude-code/releases.atom", "limit": 10},
+ {"id": "gh-topic", "name": "GitHub の topic:claude-code（更新が新しい順）", "kind": "github-search", "url": "https://api.github.com/search/repositories?q=topic:claude-code+pushed:>{since}+stars:>20&sort=stars&per_page=30", "limit": 30},
+ {"id": "gh-skills", "name": "GitHub の topic:claude-code-skills（新しく出来た物）", "kind": "github-search", "url": "https://api.github.com/search/repositories?q=topic:claude-code-skills+created:>{since}&sort=stars&per_page=30", "limit": 30},
+ {"id": "hn", "name": "Hacker News（Claude Code）", "kind": "hn", "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22Claude%20Code%22&tags=story&hitsPerPage=30", "limit": 30},
+ {"id": "zenn", "name": "Zenn の claudecode", "kind": "rss", "url": "https://zenn.dev/topics/claudecode/feed", "limit": 30},
+ {"id": "note", "name": "note の #claudecode", "kind": "rss", "url": "https://note.com/hashtag/claudecode/rss", "limit": 30},
+ {"id": "qiita", "name": "Qiita の claudecode", "kind": "rss", "url": "https://qiita.com/tags/claudecode/feed", "limit": 20, "reserve": true},
+ {"id": "hatena", "name": "はてなブックマーク（claude code）", "kind": "rss", "url": "https://b.hatena.ne.jp/q/claude%20code?mode=rss&sort=recent", "limit": 30, "reserve": true},
+ {"id": "npm", "name": "npm の claude-code-plugin", "kind": "npm", "url": "https://registry.npmjs.org/-/v1/search?text=keywords:claude-code-plugin&size=30", "limit": 30, "reserve": true},
+ {"id": "cc-commits", "name": "Claude Code のコミット（公式）", "kind": "rss", "url": "https://github.com/anthropics/claude-code/commits/main.atom", "limit": 20, "reserve": true}
+]

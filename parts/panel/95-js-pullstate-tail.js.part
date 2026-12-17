@@ -363,6 +363,8 @@
     };
     one('btnKaku', '確かめる', 'kakunin', '確かめる');
     one('btnKaesu', '返しを書く', 'kaeshi', '返しを書く');
+    (function () { var hb = $('btnHori'); if (!hb) { return; } var hs = function (t) { hb.textContent = t; setTimeout(function () { hb.textContent = '掘り出し'; }, 4000); };   /* 枠 882・883・884（v351）：『horidashi』を受け口の道で送る。VAIO が雲の horidashi.yml を起こす（5 分に一度まで） */
+      hb.addEventListener('click', function () { if (!gateCfg()) { gateAsk(); hs('鍵が無い（一番上の欄）'); return; } hs('送っている…'); var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } ntPub(tp, 'horidashi').then(function () { hs('掘り始めた（答えは知らせで）'); }, function () { hs('送れない'); }); }); })();
     var wb = $('btnWakari'), wi = $('wakariIn'); if (!wb || !wi) { return; }
     var wsay = function (t) { wb.textContent = t; setTimeout(function () { wb.textContent = '分かりやすく'; }, 4000); };
     wb.addEventListener('click', function () { if (!gateCfg()) { gateAsk(); wsay('鍵が無い（一番上の欄）'); return; } try { wi.value = ''; } catch (e) { } wi.click(); });

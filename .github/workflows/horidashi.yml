@@ -1,0 +1,46 @@
+# 枠 882・883・884（2026-12-17）：「掘り出し」。返事パネルの「掘り出し」釦を本人が押した時だけ走る（VAIO の yoshi-btn-recv.js が起こす）。
+#   決まった刻の走り（schedule）は置かない（本人「勝手に走る見回りは一つも残さない」）。
+#   台本だけで掘る（tools/horidashi.js・Claude を呼ばない＝使用量を食わない）。
+#   main に書くのは reports/horidashi/<刻>.json・.md の新しいファイルだけ。拾った物は知らせ（ntfy）で返す。
+name: 掘り出し
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: horidashi
+  cancel-in-progress: false
+jobs:
+  dig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 掘る
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/horidashi.js
+      - name: 記録を押す（新しいファイルだけ）
+        shell: bash
+        run: |
+          set -eu
+          git config user.name "horidashi"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/horidashi/
+          git commit -q -m "掘り出し：記録（$(date -u +%Y%m%d-%H%M)）" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: 知らせる
+        shell: bash
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set -eu
+          [ -n "${NTFY_TOPIC:-}" ] || { echo "知らせの宛先が無い"; exit 0; }
+          N="$RUNNER_TEMP/horidashi-note.txt"
+          [ -s "$N" ] || echo "掘り出しの記録が作れなかった" > "$N"
+          CNT=$(grep -c '^・' "$N" || true)
+          if grep -q '^無し' "$N"; then TL="⛏ 掘り出し：無し"; else TL="⛏ 掘り出し ${CNT}件"; fi
+          curl -s -o /dev/null -w '%{http_code}\n' -H "Title: $TL" -H "Click: https://github.com/${GITHUB_REPOSITORY}/tree/main/reports/horidashi" --data-binary @"$N" "https://ntfy.sh/$NTFY_TOPIC"

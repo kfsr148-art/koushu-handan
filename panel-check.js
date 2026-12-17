@@ -1280,7 +1280,7 @@ function staticParts() {
       if (H.indexOf('function yomuSend()') >= 0 && H.indexOf("copyBundle(this); try { yomuSend(); } catch (e) { }") >= 0 && H.indexOf("if (miwaOpen) { try { yomuSend(); } catch (e) { } }") >= 0 && H.indexOf("'yomu ' + Math.floor(Date.now() / 1000)") >= 0) { ok('枠 859：まとめ・見渡しで読んだ印を送る'); }
       else { ng('枠 859：読んだ印の送りの字面が無い'); }
       /* 枠 872（v349）：四段目も四つ目の場所を空けて、ほかの段と同じ四つ等分の幅（見えない・押せない） */
-      if (H.indexOf('<span class="cpall hide" id="askSp" aria-hidden="true"></span>') >= 0) { ok('枠 872：四段目の釦もほかの段と同じ幅（四つ目は空けておく）'); }
+      if (H.indexOf('<button type="button" class="cpall" id="btnHori">掘り出し</button>') >= 0 && H.indexOf('ntPub(tp, \'horidashi\')') >= 0) { ok('枠 872・884：四段目の四つ目は「掘り出し」（ほかの段と同じ四つ等分・押すと horidashi を受け口の道で送る）'); }
       else { ng('枠 872：四段目の空けておく場所が無い'); }
       /* 枠 873・874（v350）：釦を足してもずれない決め。(一) 釦の段の塊（最初の .btn4row から最後の .btn4row の閉じまで）に、釦の段のほかの物を挟まない（一覧は塊の後ろ） (二) どの段も場所は四つ（隠す物・空けておく場所も数える・input は数えない） (三) 段ごとの margin の名指しは置かない（余りは最後の段の決め一つ） */
       {
