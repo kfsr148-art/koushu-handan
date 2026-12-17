@@ -1255,11 +1255,17 @@ function staticParts() {
       const lw2 = (4 * 13 + 6 * 7) + 14 + (2 * 13 + 6 * 7);
       if (H.indexOf("$('stat').textContent = '更新 ' + hhmm(Math.floor(Date.now() / 1000));") >= 0 && H.indexOf("+ ' 更新'") < 0 && H.indexOf("s.textContent = '最終確認 ' + (atSec ? hhmm(atSec) : '—');") >= 0 && !/\.facts \.upd\{[^}]*margin-left:auto/.test(H) && /\.facts\{display:flex; flex-wrap:wrap; gap:4px 14px;/.test(H) && H.indexOf('@media (max-width: 359px) { .facts #fVer{flex:0 0 100%;} }') >= 0 && lw2 <= 292) { ok('版の行の終わりは「更新 HH:MM」（最終確認と同じく字が前）・v214（枠 九十一）：.facts .upd に margin-left:auto が無い＝右の端へ寄せず、最終確認のすぐ後ろに gap 14px で並ぶ・359px 以下では版の字を一段まるごとにし（v208）、最終確認と並ぶ下の段は約' + lw2 + 'px で 320px の行幅 292px に一行で収まる見積もり（実寸は ⑤の二十二・雲）'); } else { ng('「更新 HH:MM」の字面か行の指定が違う'); }
     }
+    /* 枠 845（v338）：釦の段の間はどこも .btn4row の上の 8px だけ（二段目の下の余り 12px を外し、最後の段 #ihenRow の下へ） */
+    {
+      if (H.indexOf('.shotsrow.btn4row{margin-bottom:0;}') >= 0 && H.indexOf('.ihenrow.btn4row{margin-bottom:12px;}') >= 0 && H.indexOf('.shotsrow.btn4row{margin-bottom:12px;}') < 0) { ok('枠 845：釦の三つの段の間はどれも 8px（二段目の下の余りは三段目の下へ）'); } else { ng('枠 845：段の間の余りが揃っていない'); }
+    }
     /* 六十九：使用量の三本（#usageTag・#usageMsg）はゲージの箱（#progBox）のすぐ下の兄弟（箱の中ではないので、箱が隠れても同じ場所に出る）・くわしくより上。見た目（.usage の CSS）は今のまま */
     {
       const a = H.indexOf('<div class="progbox hide" id="progBox" data-pname="表の仕事と裏方のゲージの箱"></div>'), u = H.indexOf('<div class="usage" id="usageTag" hidden></div>'), m = H.indexOf('<p class="usage-msg" id="usageMsg" hidden></p>'), k = H.indexOf('id="btnSteps"'), hd = H.indexOf('</header>'), sh = H.indexOf('<div class="shotsrow btn4row">');
-      const between = (hd >= 0 && u > hd) ? H.slice(hd + 9, u).split('<!--').map((x, i) => i ? x.slice(x.indexOf('-->') + 3) : x).join('').trim() : 'x';   /* v220：見出し（</header>）と使用量の間に何も無い */
-      if (hd >= 0 && u > hd && m > u && a > m && k > a && sh > a && between === '' && (H.match(/id="usageTag"/g) || []).length === 1 && H.indexOf('.usage{display:flex; gap:8px; justify-content:center; align-items:flex-end;') >= 0) { ok('使用量の三本は見出しのすぐ下＝一番上（間に何も無い・箱の外）→ ゲージの箱 → くわしく・ボタンの段・.usage の見た目は今のまま（v220）'); } else { ng('使用量の置き場が違う（' + [a, u, m, k, sh, JSON.stringify(between.slice(0, 40))].join('・') + '）'); }
+      /* 枠 846（v338）：使用量の三本は見出しの帯（sticky）の中・終了予定の行（#state）の下・</header> の直前（間に有るのは注だけ）。動かしても上に残る */
+      const st846 = H.indexOf('<div class="state idle" id="state">'), mEnd = m >= 0 ? m + '<p class="usage-msg" id="usageMsg" hidden></p>'.length : -1;
+      const between = (hd >= 0 && mEnd > 0 && mEnd <= hd) ? H.slice(mEnd, hd).split('<!--').map((x, i) => i ? x.slice(x.indexOf('-->') + 3) : x).join('').trim() : 'x';   /* v220：見出し（</header>）と使用量の間に何も無い */
+      if (hd >= 0 && st846 >= 0 && u > st846 && u < hd && m > u && a > hd && k > a && sh > a && between === '' && (H.match(/id="usageTag"/g) || []).length === 1 && H.indexOf('.usage{display:flex; gap:8px; justify-content:center; align-items:flex-end;') >= 0) { ok('使用量の三本は見出しの帯の中（終了予定の行の下・</header> の直前・枠 846）→ ゲージの箱 → くわしく・ボタンの段・.usage の見た目は今のまま'); } else { ng('使用量の置き場が違う（' + [a, u, m, k, sh, JSON.stringify(between.slice(0, 40))].join('・') + '）'); }
     }
     /* 六十七：箱の組み立てにゲージの下の「全部終わる見込み」の行が無い（時間は頭の headEta だけ） */
     const P = (function () { const a = H.indexOf('  function paintStateLine('); const b = H.indexOf(LF + '  }', a); return a >= 0 ? H.slice(a, b) : ''; })(), sh = P.slice(P.indexOf('var secH = function'), P.indexOf('html5 = secH('));
