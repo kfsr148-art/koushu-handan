@@ -38,10 +38,15 @@ function history() {
 }
 
 // 掘り方を決める（ここが「毎回直す」所）
+// 枠 888（2026-12-17・本人「掘り出しはまだ1回しか押していないのに、ずっと続けて来ている」）：窓が確かめのために起こした回は、掘り先を外す数え（二回続けて当たり 0）に入れない。
+//   一言で絞った回（word がある回）の当たりは、その一言の記録にだけ残し、外す数えにも先に掘る数えにも入れない（16:06 の一言「止まり」の回で、絞ったせいの当たり 0 で五つの掘り先が外れた）
+const NOCOUNT = new Set(['20261217-0603', '20261217-0615', '20261217-0657', '20261217-0659', '20261217-0706']);   // 今日の窓の確かめの走り（本人が押したのは 0555 の一回）
+function counts(h) { return !h.word && !h.nocount && !NOCOUNT.has(String(h.at || '').slice(0, 16).replace(/[-:]/g, '').replace('T', '-')); }
 function plan(sources, hist) {
   const st = {};
   sources.forEach(s => { st[s.id] = { runs: [], hitsAll: 0 }; });
-  hist.forEach(h => Object.keys(h.sources || {}).forEach(id => { if (st[id]) { st[id].runs.push(h.sources[id]); st[id].hitsAll += (h.sources[id].hits || 0); } }));
+  hist.forEach(h => Object.keys(h.sources || {}).forEach(id => { if (st[id]) { if (counts(h)) { st[id].runs.push(h.sources[id]); } if (!h.word) { st[id].hitsAll += (h.sources[id].hits || 0); } } }));
+  hist = hist.filter(counts);
   const naoshi = [], use = [];
   const last = hist.length ? hist[hist.length - 1] : null;
   sources.forEach(s => {
@@ -134,6 +139,7 @@ async function main() {
   const hist = history();
   const seen = new Set(); hist.forEach(h => (h.picks || []).forEach(p => seen.add(p.url)));
   const p = plan(sources, hist);
+  if (process.argv.includes('--plan')) { console.log(JSON.stringify({ use: p.use.map(u => u.id + '（上限 ' + u.limit + '）'), out: p.out.map(o => o.id), naoshi: p.naoshi }, null, 1)); return; }   /* 枠 888：掘らずに記録だけ読んで掘り方を見る（知らせも記録も出さない） */
   const weights = troubleWeights();
   const now = new Date(), rec = { at: now.toISOString(), run: hist.length + 1, plan: p.use.map(u => ({ id: u.id, limit: u.limit, trial: !!u.trial, boost: u.boost })).concat(p.out), naoshi: p.naoshi, word: WORD, weights: weights, sources: {}, picks: [] };
   const cutoff = Date.now() - DAYS * 86400000;
