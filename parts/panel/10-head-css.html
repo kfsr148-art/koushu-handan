@@ -346,7 +346,8 @@
   /* 使用量。版の印の隣（すぐ下）に置く。数字は読めるように、断り書きは小さく。 */
   /* 使用量：三つ横並びの塊。上に小さな名前、下に大きな数字。
      ＊数字は 30px を起点に、幅に収まらないときだけ縮める（下の fitUsage）。 */
-  .usage{display:flex; gap:8px; justify-content:center; align-items:flex-end;
+  /* 枠 860（v342）：列の上を揃える（align-items:flex-start）。下揃え（flex-end）だと「…にリセット」が二行に折れた列だけ題・数・ゲージが一行ぶん上へずれた（iPhone の写し・週と Fable） */
+  .usage{display:flex; gap:8px; justify-content:center; align-items:flex-start;
     margin:0 14px 4px;}
   .usage .u{flex:1 1 0; min-width:0; text-align:center;}
   .usage .u-name{display:block; font-size:11px; color:var(--dim); line-height:1.4;

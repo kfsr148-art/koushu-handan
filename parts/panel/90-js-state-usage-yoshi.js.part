@@ -286,7 +286,7 @@
     var topic = ybTopic(); if (!k || k.charAt(0) === '#' || !topic) { ng(); return; }
     hopPend[k] = { at: hopNow(), st: 'sent' }; hopPendWrite(); paintHumanOp();
     try { setTimeout(paintHumanOp, core().HOP_WAIT_MS + 1000); } catch (e) { }
-    try { fetch('https://ntfy.sh/' + encodeURIComponent(topic), { method: 'POST', body: 'hop-done ' + k }).then(function (r) { if (!r || !r.ok) { ng(); } }, ng); } catch (e) { ng(); }
+    try { ntPub(topic, 'hop-done ' + k).then(function () { setTimeout(function () { ntSeen(topic, 'hop-done ' + k, Math.floor(Date.now() / 1000) - 20).then(function (hit) { if (!hit) { ng(); } }, function () { }); }, 1500); }, ng); }   /* 枠 856（v342）：ntfy は Origin・Referer の付いた送りを 403 で断るので ntPub（GET の publish・no-cors・no-referrer） */  catch (e) { ng(); }
   }
   function paintHumanOp() {
     var row = $('halfRow'), box = document.getElementById('hopBox'), list = lastHumanOp || [];
@@ -361,7 +361,7 @@
   function ybPost(body, markForSent, kind) {
     var topic = ybTopic(); if (!topic) { return; }
     if (markForSent) { ybSent = markForSent; ybKind = kind || 'go'; }
-    try { fetch('https://ntfy.sh/' + encodeURIComponent(topic), { method: 'POST', body: body }).catch(function () { ybSent = ''; ybKind = ''; ybFailAt = Date.now(); paintYoshiBtn(); setTimeout(paintYoshiBtn, YB_FAIL_MS + 100); }); } catch (e) { ybSent = ''; ybFailAt = Date.now(); setTimeout(paintYoshiBtn, YB_FAIL_MS + 100); }   /* v254：しくじった字は約4秒で元の字へ */
+    try { ntPub(topic, body).catch(function () { ybSent = ''; ybKind = ''; ybFailAt = Date.now(); paintYoshiBtn(); setTimeout(paintYoshiBtn, YB_FAIL_MS + 100); }); } catch (e) { ybSent = ''; ybFailAt = Date.now(); setTimeout(paintYoshiBtn, YB_FAIL_MS + 100); }   /* v254：しくじった字は約4秒で元の字へ */
     paintYoshiBtn();
   }
   function ybInfo(mark) {

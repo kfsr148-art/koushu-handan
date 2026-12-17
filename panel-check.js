@@ -1277,7 +1277,7 @@ function staticParts() {
       /* 枠 846（v338）：使用量の三本は見出しの帯（sticky）の中・終了予定の行（#state）の下・</header> の直前（間に有るのは注だけ）。動かしても上に残る */
       const st846 = H.indexOf('<div class="state idle" id="state">'), mEnd = m >= 0 ? m + '<p class="usage-msg" id="usageMsg" hidden></p>'.length : -1;
       const between = (hd >= 0 && mEnd > 0 && mEnd <= hd) ? H.slice(mEnd, hd).split('<!--').map((x, i) => i ? x.slice(x.indexOf('-->') + 3) : x).join('').trim() : 'x';   /* v220：見出し（</header>）と使用量の間に何も無い */
-      if (hd >= 0 && st846 >= 0 && u > st846 && u < hd && m > u && a > hd && k > a && sh > a && between === '' && (H.match(/id="usageTag"/g) || []).length === 1 && H.indexOf('.usage{display:flex; gap:8px; justify-content:center; align-items:flex-end;') >= 0) { ok('使用量の三本は見出しの帯の中（終了予定の行の下・</header> の直前・枠 846）→ ゲージの箱 → くわしく・ボタンの段・.usage の見た目は今のまま'); } else { ng('使用量の置き場が違う（' + [a, u, m, k, sh, JSON.stringify(between.slice(0, 40))].join('・') + '）'); }
+      if (hd >= 0 && st846 >= 0 && u > st846 && u < hd && m > u && a > hd && k > a && sh > a && between === '' && (H.match(/id="usageTag"/g) || []).length === 1 && H.indexOf('.usage{display:flex; gap:8px; justify-content:center; align-items:flex-start;') >= 0) { ok('使用量の三本は見出しの帯の中（終了予定の行の下・</header> の直前・枠 846）→ ゲージの箱 → くわしく・ボタンの段・.usage の見た目は今のまま'); } else { ng('使用量の置き場が違う（' + [a, u, m, k, sh, JSON.stringify(between.slice(0, 40))].join('・') + '）'); }
     }
     /* 六十七：箱の組み立てにゲージの下の「全部終わる見込み」の行が無い（時間は頭の headEta だけ） */
     const P = (function () { const a = H.indexOf('  function paintStateLine('); const b = H.indexOf(LF + '  }', a); return a >= 0 ? H.slice(a, b) : ''; })(), sh = P.slice(P.indexOf('var secH = function'), P.indexOf('html5 = secH('));
@@ -2522,6 +2522,8 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
             const ev = {}, beacons = [], store = {};
             const sb = { Date: Date, JSON: JSON, String: String, Object: Object, Math: Math, location: { protocol: proto },
               navigator: { sendBeacon: function (u, b) { beacons.push([String(u), String(b)]); return true; } },
+              /* 枠 856（v342）：送りは sendBeacon でなく Origin・Referer の付かない GET の publish（ntfy が 403 で断るため）。同じ控えに [番地, 字] で積む */
+              encodeURIComponent: encodeURIComponent, fetch: function (u, o) { const m = /^(.*)\/publish\?message=(.*)$/.exec(String(u)); if (m && o && o.mode === 'no-cors' && o.referrerPolicy === 'no-referrer') { beacons.push([m[1], decodeURIComponent(m[2])]); } return Promise.resolve({}); },
               localStorage: { getItem: function (k) { return store[k] || null; }, setItem: function (k, v) { store[k] = v; } },
               document: { querySelector: function () { return null; }, documentElement: { getAttribute: function () { return null; } }, getElementById: function (id) { return id === 'verTag' ? { textContent: 'panel v271（11月26日）' } : null; }, body: { children: [{ id: 'main', offsetParent: {}, offsetHeight: 300 }] } },
               window: { addEventListener: function (t, f) { ev[t] = f; } } };

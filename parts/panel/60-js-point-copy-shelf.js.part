@@ -79,7 +79,7 @@
     var NL = String.fromCharCode(10);
     var text = 'ここがおかしい：' + NL + '部品：' + pointName(el) + '（id ' + (id || 'なし') + '／' + (el.tagName || '?').toLowerCase() + '）' + NL + '出ていた字：' + (shown || '（字なし）') + NL + NL + pointText;
     /* v229（棚 #10 段③）：指さした部品の名（画面の見出しの名・40字まで）を、ヨシの釦と同じ ntfy の話題へ『point 名』で送る（話題は電話の localStorage だけ・書かない。写す動きは変えない） */
-    try { var ptopic = localStorage.getItem(YB_KEY) || ''; if (ptopic) { fetch('https://ntfy.sh/' + encodeURIComponent(ptopic), { method: 'POST', body: 'point ' + pointClean(pointName(el), 40) }).catch(function () { }); } } catch (xp) { }
+    try { var ptopic = localStorage.getItem(YB_KEY) || ''; if (ptopic) { ntPub(ptopic, 'point ' + pointClean(pointName(el), 40)).catch(function () { }); } } catch (xp) { }
     var ok = function () { pointEnd('写した'); };
     var ng = function () { fallback(text); pointEnd('写せません'); };
     if (navigator.clipboard && navigator.clipboard.writeText) {   /* 押しの手の中で直に写す */
