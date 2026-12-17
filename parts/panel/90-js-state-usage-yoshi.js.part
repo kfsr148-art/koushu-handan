@@ -51,6 +51,13 @@
     };
     put(px);
     while (px > 16 && box.scrollWidth > box.clientWidth + 1) { px -= 1; put(px); }
+    /* 枠 885（v352）：下の「…にリセット」も三つとも一行に。10px から 9px まで三つ揃えて縮め、それでも溢れる幅（320 など）では三つとも短い形（↻ 12/21 20:00）にする。字の大きさは三つ同じ。 */
+    var rs = box.querySelectorAll('.u-reset'); if (!rs.length) { return; }
+    var over = function () { for (var i = 0; i < rs.length; i++) { if (rs[i].scrollWidth > rs[i].clientWidth + 1) { return true; } } return false; };
+    box.classList.remove('short');
+    var rp = 10; var putR = function (v) { for (var i = 0; i < rs.length; i++) { rs[i].style.fontSize = v + 'px'; } }; putR(rp);
+    while (rp > 9 && over()) { rp -= 0.5; putR(rp); }
+    if (over()) { box.classList.add('short'); putR(10); }
   }
 
   function paintUsage(u) {
@@ -97,7 +104,7 @@
            + '<span class="u-num ' + usageTone(p) + '">' + (dec ? p.toFixed(1) : p)
            + '<span class="u-pct">%</span></span>'
            + '<span class="u-bar"><i class="' + usageTone(p) + '" style="width:' + p + '%"></i></span>'
-           + '<span class="u-reset">' + esc(resetText(rs)) + '</span></span>';
+           + '<span class="u-reset"><span class="rl">' + esc(resetText(rs)) + '</span><span class="rs">' + (rs ? '↻ ' + esc(resetText(rs).replace(/にリセット$/, '')) : '') + '</span></span></span>';
     });
     var hmOf = function (sec) { return sec ? pad2s(sec) : '—'; };
     var srcNote = rlFresh ? ('状態表示 ' + hmOf(rlAt) + ' 取得')

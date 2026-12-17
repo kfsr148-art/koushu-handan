@@ -366,7 +366,8 @@
   .usage .u-bar i.hot{background:#ff5a4d;}
   .usage .u-bar i.warm{background:#ffa63d;}
   .usage .u-bar i.cool{background:#5ad07a;}
-  .usage .u-reset{display:block; font-size:11px; color:var(--dim); line-height:1.4; white-space:normal; overflow-wrap:anywhere;}   /* v187：nowrap だと 320px の幅で「11/21 10:00にリセット」が列からはみ出し、画面全体が10px横に広がった（本物の iPhone 幅で初めて検出） */
+  .usage .u-reset{display:block; font-size:10px; color:var(--dim); line-height:1.4; white-space:nowrap; overflow:hidden;}   /* 枠 885（v352）：一行に収める（二行目に「ト」だけ落ちて列の下が一行高くなっていた）。大きさは fitUsage が 10→9px で三つ揃えて決め、溢れる幅では短い形に替える。overflow:hidden なので画面が横に広がる事は無い（v187 の訳） */
+  .usage .u-reset .rs{display:none;} .usage.short .u-reset .rl{display:none;} .usage.short .u-reset .rs{display:inline;}   /* v187：nowrap だと 320px の幅で「11/21 10:00にリセット」が列からはみ出し、画面全体が10px横に広がった（本物の iPhone 幅で初めて検出） */
   .usage .hot{color:#ff5a4d;}
   .usage .warm{color:#ffa63d;}
   .usage .cool{color:#5ad07a;}

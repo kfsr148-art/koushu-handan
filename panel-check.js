@@ -1282,6 +1282,9 @@ function staticParts() {
       /* 枠 872（v349）：四段目も四つ目の場所を空けて、ほかの段と同じ四つ等分の幅（見えない・押せない） */
       if (H.indexOf('<button type="button" class="cpall" id="btnHori">掘り出し</button>') >= 0 && H.indexOf('ntPub(tp, \'horidashi\')') >= 0) { ok('枠 872・884：四段目の四つ目は「掘り出し」（ほかの段と同じ四つ等分・押すと horidashi を受け口の道で送る）'); }
       else { ng('枠 872：四段目の空けておく場所が無い'); }
+      /* 枠 885（v352）：使用量の下の「…にリセット」は一行（折り返さない・溢れる幅では三つとも短い形）。字の大きさは三つ同じ */
+      if (H.indexOf('.usage .u-reset{display:block; font-size:10px; color:var(--dim); line-height:1.4; white-space:nowrap; overflow:hidden;}') >= 0 && H.indexOf('.usage.short .u-reset .rs{display:inline;}') >= 0 && H.indexOf('if (over()) { box.classList.add(\'short\'); putR(10); }') >= 0) { ok('枠 885：使用量の下のリセットは三つとも一行（10→9px で揃えて縮め、溢れる幅は短い形）'); }
+      else { ng('枠 885：使用量の下のリセットを一行にする字面が無い'); }
       /* 枠 873・874（v350）：釦を足してもずれない決め。(一) 釦の段の塊（最初の .btn4row から最後の .btn4row の閉じまで）に、釦の段のほかの物を挟まない（一覧は塊の後ろ） (二) どの段も場所は四つ（隠す物・空けておく場所も数える・input は数えない） (三) 段ごとの margin の名指しは置かない（余りは最後の段の決め一つ） */
       {
         const rowsAt = [...H.matchAll(/<div class="[^"]*btn4row[^"]*"[^>]*>/g)].map(m => m.index);
