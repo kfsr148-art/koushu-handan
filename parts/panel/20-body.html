@@ -198,6 +198,14 @@
     <button type="button" class="cpall" id="btnMiwa" aria-expanded="false">見渡し</button>
   </div>
   <ul id="ihenList" class="todoList ihenlist" hidden></ul>
+  <!-- 枠 863・865（v347）：四段目。「確かめる」＝写した記事（字かリンク）が正確かを調べて返す／「返しを書く」＝写した人の文への返事の下書き／「分かりやすく」＝固い文の写真を撮って送ると、ふだんの言葉に直して返す。
+       答えはどれも知らせで届く。送りは VAIO の受け口へ直に（枠 870 の鍵の字）。VAIO の claude で答え、公開の雲には出さない。 -->
+  <div class="askrow btn4row" id="askRow">
+    <button type="button" class="cpall" id="btnKaku">確かめる</button>
+    <button type="button" class="cpall" id="btnKaesu">返しを書く</button>
+    <button type="button" class="cpall" id="btnWakari">分かりやすく</button>
+    <input type="file" id="wakariIn" accept="image/*" capture="environment" hidden>
+  </div>
   <ul id="miwaList" class="todoList ihenlist" hidden></ul>
   <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。
        ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->

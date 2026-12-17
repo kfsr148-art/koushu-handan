@@ -1273,6 +1273,9 @@ function staticParts() {
       /* 枠 870（v346）：送りは VAIO の受け口の /panel へ直に。鍵の字は localStorage の kh_gate だけ・番地は gist を api.github.com で読み直す・初めに一度だけの欄 */
       if (H.indexOf("var GATE_KEY = 'kh_gate'") >= 0 && H.indexOf("a + '/panel'") >= 0 && H.indexOf("https://api.github.com/gists/") >= 0 && H.indexOf("if (gateCfg()) { return gateSend(body, false); }") >= 0 && H.indexOf("try { gateAsk(); } catch (e) { }") >= 0 && H.indexOf('id="gateIn" type="password"') >= 0) { ok('枠 870：送りは受け口へ直に・鍵の字は端末の中だけ・初めに一度だけの欄'); }
       else { ng('枠 870：受け口へ直に送る字面が無い'); }
+      /* 枠 863・864・865（v347）：四段目（確かめる・返しを書く・分かりやすく）と要点のふつうの記事。送りは受け口の /ask（X-Kind） */
+      if (H.indexOf('id="askRow"') >= 0 && H.indexOf('id="btnKaku"') >= 0 && H.indexOf('id="btnKaesu"') >= 0 && H.indexOf('id="btnWakari"') >= 0 && H.indexOf('id="wakariIn" accept="image/*"') >= 0 && H.indexOf('function askSend(kind, body, say, what, again)') >= 0 && H.indexOf("a + '/ask'") >= 0 && H.indexOf("askSend('kiji', ga[0], tSay, '要点')") >= 0) { ok('枠 863・864・865：四段目の三つの釦と要点のふつうの記事（受け口の /ask）'); }
+      else { ng('枠 863・864・865：四段目の釦か /ask の字面が無い'); }
     }
     /* 枠 854：「手伝い0本なのに拾える件」は窓が作業中（足跡10分以内）なら出さず、一番古い件が10分待った時だけ出す（panel-view.js の redThree） */
     {
