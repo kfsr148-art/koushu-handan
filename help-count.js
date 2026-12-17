@@ -15,8 +15,10 @@ function helpCount(busy, now) {
   const bg = b.bg;
   if (!bg || !Array.isArray(bg.items)) { return out; }
   if ((Number(bg.at) || 0) < (Number(b.startedAt) || 0)) { return out; }
-  const it = bg.items.filter(x => !/teammate/i.test(String((x && x.type) || '')));
+  let it = bg.items.filter(x => !/teammate/i.test(String((x && x.type) || '')));
   if (now - (Number(bg.at) || 0) > STALE) { out.unk = it.length; return out; }
+  // 枠 891：一つの裏の仕事を初めて見てから（since）30分を越えた物は「不明」（走っているとは数えない）。12-17 に 11:52 で済んだのに終わらなかった裏の命令が 21:09 の後もパネルを作業中にした
+  const old = it.filter(x => Number(x.since) > 0 && now - Number(x.since) > STALE); if (old.length) { out.unk = old.length; out.stale = old.map(x => String(x.id || '')); it = it.filter(x => old.indexOf(x) < 0); }
   out.agent = it.filter(x => /agent/i.test(String(x.type || '')) && !/remote/i.test(String(x.type || ''))).length;
   out.remote = it.filter(x => /remote/i.test(String(x.type || ''))).length;
   out.cmd = it.filter(x => !/agent|remote/i.test(String(x.type || ''))).length;
