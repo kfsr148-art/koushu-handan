@@ -185,6 +185,15 @@ function sentView(d, cl, capPct, est) {
   return { n: nw + nc, nw: nw, nc: nc, pct: pct, src: src, sess: Math.round(pct / cap * 1000) / 10, basis: est ? { per: est.basis || '', cur: est.curBasis || '' } : null };   // 枠 四百四十六：どの組の実測から出たか（画面の字は変えない）   // 枠 二百四十七：0.1% まで
 }
 // 棚（koushu-ops の印「棚」の課題）はいつも元にして今まで通りに出し、雲の待ちは shelf.cloud として横に足す（棚が無くても雲があれば、空の棚に雲だけ載せる）。
+// 枠 886（v353）：掘り出しの置き場（~/.claude/okiba.json・okiba.js が掘り出しの記録から作る）。釦の件数（待ち＋当て中）と、優先度の順の上 15 件（訳つき）。無ければ null。
+function horiView() {
+  try {
+    const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude');
+    const o = JSON.parse(fs.readFileSync(path.join(home, 'okiba.json'), 'utf8').replace(/^\uFEFF/, ''));
+    const its = Array.isArray(o.items) ? o.items : [];
+    return { n: Number(o.n) || 0, all: its.length, at: String(o.at || ''), items: its.slice(0, 15).map(x => ({ t: String(x.title || '').slice(0, 90), u: String(x.url || ''), why: String(x.why || '').slice(0, 160), st: String(x.state || ''), p: Number(x.prio) || 0, r: String(x.result || '').slice(0, 160) })) };
+  } catch (e) { return null; }
+}
 function shelfView() {
   const sh = shelfOnly(), cl = cloudQueueView();
   if (!sh && !cl) { return null; }
@@ -456,7 +465,7 @@ function panelView(d, notices, ntfySent, now) {
     owedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, owedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, rows: rows, kumo: ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : ((typeof d.temoto === 'string') ? d.temoto : ''), left: idle ? 0 : left, yoshiN: yoshiOpenList().length, statAt: (typeof d.statAt === 'number') ? d.statAt : 0, now: now, stepTotal: PC.stepsOf(d).total, stepDone: PC.stepsOf(d).done, waitN: (d.foot && Number(d.foot.wait) > 0) ? Number(d.foot.wait) : 0 });   // v250（枠 二百七十一）：ヨシ待ちが一件でもあれば作業中より先にヨシ待ち（パネルの headText と同じ）
   const shelfV = shelfView();
   const hops = hops0;   // 枠 565：本人が黒い窓に打つ一行（白枠の一番上・今は red の一番上にも）
-  return { stepLog: stepLogOf(d, now), red: hops.map(x => ({ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：' + x.line })).concat(redThree(d, now).map(x => Object.assign({}, x, { t: KAN(x.t) }))), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
+  return { stepLog: stepLogOf(d, now), red: hops.map(x => ({ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：' + x.line })).concat(redThree(d, now).map(x => Object.assign({}, x, { t: KAN(x.t) }))), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
 }
 // v203（枠 五十）：omote／ura は {lines（様子を写すと同じ字。パネルの画面には出さない）, endAt（HH:MM・JST）, endSec, src（元の数の一言）, 元の数…}。E は d.eta（endat.js）。
 // v204（枠 五十一）：panel＝パネルの箱が今出している物だけ（gauge＝ゲージの横の小さい字・end＝「全部終わる見込み HH:MM」の一行。裏方は done／run も）。src・始まり・lines は state.json の中だけ。

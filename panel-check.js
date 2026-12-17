@@ -1282,6 +1282,9 @@ function staticParts() {
       /* 枠 872（v349）：四段目も四つ目の場所を空けて、ほかの段と同じ四つ等分の幅（見えない・押せない） */
       if (H.indexOf('<button type="button" class="cpall" id="btnHori">掘り出し</button>') >= 0 && H.indexOf('ntPub(tp, \'horidashi\')') >= 0) { ok('枠 872・884：四段目の四つ目は「掘り出し」（ほかの段と同じ四つ等分・押すと horidashi を受け口の道で送る）'); }
       else { ng('枠 872：四段目の空けておく場所が無い'); }
+      /* 枠 886（v353）：五段目「置き場 N件」「一番上を当てる」。件数と一覧は state.json の panelView.hori（panel-view.js の horiView・~/.claude/okiba.json）。当てるは『ateru』を受け口の道で */
+      if (H.indexOf('id="btnOkiba"') >= 0 && H.indexOf('id="btnAteru"') >= 0 && H.indexOf('<div id="okibaBox" class="shelfbox" hidden></div>') >= 0 && H.indexOf('ntPub(tp, \'ateru\')') >= 0 && H.indexOf('d.panelView.hori') >= 0 && fs.readFileSync(path.join(__dirname, 'panel-view.js'), 'utf8').indexOf('hori: horiView()') >= 0) { ok('枠 886：置き場の釦（件数）・一覧（優先度の順・訳）・一番上を当てる'); }
+      else { ng('枠 886：置き場の釦か一覧か当てるの字面が無い'); }
       /* 枠 885（v352）：使用量の下の「…にリセット」は一行（折り返さない・溢れる幅では三つとも短い形）。字の大きさは三つ同じ */
       if (H.indexOf('.usage .u-reset{display:block; font-size:10px; color:var(--dim); line-height:1.4; white-space:nowrap; overflow:hidden;}') >= 0 && H.indexOf('.usage.short .u-reset .rs{display:inline;}') >= 0 && H.indexOf('if (over()) { box.classList.add(\'short\'); putR(10); }') >= 0) { ok('枠 885：使用量の下のリセットは三つとも一行（10→9px で揃えて縮め、溢れる幅は短い形）'); }
       else { ng('枠 885：使用量の下のリセットを一行にする字面が無い'); }
@@ -1418,7 +1421,7 @@ function staticParts() {
     const css = ['.btn4row{display:flex; flex-wrap:nowrap; gap:8px; margin:8px 14px 0; align-items:stretch;}', '.btn4row > .cpall, .btn4row > .done-box{flex:1 1 25%; min-width:0; width:auto; margin:0; box-sizing:border-box; min-height:72px; height:72px;}', '.btn4row > a.cpall.rc{display:flex; padding:6px 4px; line-height:1.25;}', '.btn4row > .cpall.hide, .btn4row > a.cpall.rc.hide, .btn4row > .cpall.steps-t.hide, .btn4row > .done-box.hide{display:flex; visibility:hidden;}', '@media (max-width: 359px) { .btn4row > .cpall, .btn4row > .done-box{min-height:88px; height:88px;} }'];
     const missC = css.filter(c => H.indexOf(c) < 0);
     const oldC = ['.halfrow > .cpall, .halfrow > .done-box{', '.shotsrow > .cpall{', '.shotsrow{flex-wrap:wrap;}'].filter(c => H.indexOf(c) >= 0);
-    if (!missC.length && !oldC.length && (H.match(/class="[^"]*btn4row[^"]*"/g) || []).length === 4) { ok('四つの段（枠 790・796 で異変・YouTube 要点の段、枠 863・865 で確かめる・返しを書く・分かりやすくの段を足した）は同じ一つの決め（.btn4row：四つ等分 flex:1 1 25%・border-box・高さ72px以上（359px 以下は88px）・折り返さない・隠す物は visibility:hidden で場所を取る）・前の段ごとの指定（.halfrow／.shotsrow）は残っていない'); } else { ng('四つ並びの決めが揃っていない（無い ' + missC.length + '件：' + missC.map(c => c.slice(0, 30)).join('｜') + '／残る前の指定 ' + oldC.join('｜') + '）'); }
+    if (!missC.length && !oldC.length && (H.match(/class="[^"]*btn4row[^"]*"/g) || []).length === 5) { ok('五つの段（枠 886 で置き場の段を足した・枠 790・796 で異変・YouTube 要点の段、枠 863・865 で確かめる・返しを書く・分かりやすくの段を足した）は同じ一つの決め（.btn4row：四つ等分 flex:1 1 25%・border-box・高さ72px以上（359px 以下は88px）・折り返さない・隠す物は visibility:hidden で場所を取る）・前の段ごとの指定（.halfrow／.shotsrow）は残っていない'); } else { ng('四つ並びの決めが揃っていない（無い ' + missC.length + '件：' + missC.map(c => c.slice(0, 30)).join('｜') + '／残る前の指定 ' + oldC.join('｜') + '）'); }
     /* 三、まとめて写す：id は一つだけ・隠さない（hidden を立てない）・上「まとめて写す」下「N件」（0件は空で高さを取る）・0件は押せない普段の色・1件以上は青 */
     const sc = cutFn(H, 'setCopyBoardLabel');
     const cbOk = (H.match(/id="btnCopyBoard"/g) || []).length === 1 && sc.indexOf('b.hidden = true') < 0 && sc.indexOf('b.hidden = false;') >= 0 && sc.indexOf("b.innerHTML = '<span class=\"cb-top\">まとめ</span><span class=\"cb-sub\">' + (n > 0 ? esc(n + '件') : '') + '</span>';") >= 0 && sc.indexOf('b.disabled = !(n > 0);') >= 0

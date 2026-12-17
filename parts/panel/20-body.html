@@ -207,9 +207,18 @@
     <button type="button" class="cpall" id="btnHori">掘り出し</button>
     <input type="file" id="wakariIn" accept="image/*" capture="environment" hidden>
   </div>
+  <!-- 枠 886（v353）：五段目。「置き場 N件」＝掘り出しで見つかった物がひとりでに入る所（優先度の順・訳つきで下に開く。棚と同じ形）。「一番上を当てる」＝押した時だけ、窓が置き場の一番上を一つ調べて試す（効けば入れる・効かなければ外して訳を残す）。
+       残りの二つの場所は空けておく（ほかの段と同じ四つ等分の幅にするため・見えない・押せない）。 -->
+  <div class="horirow btn4row" id="horiRow">
+    <button type="button" class="cpall" id="btnOkiba" aria-expanded="false">置き場 0件</button>
+    <button type="button" class="cpall" id="btnAteru">一番上を当てる</button>
+    <span class="cpall hide" aria-hidden="true"></span>
+    <span class="cpall hide" aria-hidden="true"></span>
+  </div>
   <!-- 枠 874（v350）：異変の一覧も四段目の下に（前は三段目と四段目の間に割り込んでいた）。釦の段の塊の中には、釦の段のほかに何も置かない（check の決め・枠 873）。 -->
   <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <ul id="miwaList" class="todoList ihenlist" hidden></ul>
+  <div id="okibaBox" class="shelfbox" hidden></div>
   <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。
        ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->
   <div id="shelfBox" class="shelfbox" hidden></div>
