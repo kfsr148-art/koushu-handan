@@ -1279,6 +1279,9 @@ function staticParts() {
       /* 枠 859（v348）：まとめを写した時・見渡しを開いた時に yomu を送る（鍵の字がある時だけ・60 秒に一度） */
       if (H.indexOf('function yomuSend()') >= 0 && H.indexOf("copyBundle(this); try { yomuSend(); } catch (e) { }") >= 0 && H.indexOf("if (miwaOpen) { try { yomuSend(); } catch (e) { } }") >= 0 && H.indexOf("'yomu ' + Math.floor(Date.now() / 1000)") >= 0) { ok('枠 859：まとめ・見渡しで読んだ印を送る'); }
       else { ng('枠 859：読んだ印の送りの字面が無い'); }
+      /* 枠 872（v349）：四段目も四つ目の場所を空けて、ほかの段と同じ四つ等分の幅（見えない・押せない） */
+      if (H.indexOf('<span class="cpall hide" id="askSp" aria-hidden="true"></span>') >= 0) { ok('枠 872：四段目の釦もほかの段と同じ幅（四つ目は空けておく）'); }
+      else { ng('枠 872：四段目の空けておく場所が無い'); }
     }
     /* 枠 854：「手伝い0本なのに拾える件」は窓が作業中（足跡10分以内）なら出さず、一番古い件が10分待った時だけ出す（panel-view.js の redThree） */
     {
