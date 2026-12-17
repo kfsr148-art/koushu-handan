@@ -412,7 +412,9 @@
     var it = ihenStable(), bt = '異変 ' + it.length + '件', bc = 'cpall' + (it.length ? ' on' : '');
     if (b.textContent !== bt) { b.textContent = bt; } if (b.className !== bc) { b.className = bc; }   /* 枠 833：同じ字・同じ形なら書き替えない */ b.setAttribute('aria-expanded', ihenOpen ? 'true' : 'false');
     ul.hidden = !ihenOpen;
-    ul.innerHTML = ihenOpen ? (it.length ? it.map(function (t) { return '<li class="steps"><p class="m">' + esc(t) + '</p></li>'; }).join('') : '<li class="steps"><p class="m">異変はありません</p></li>') : '';
+    /* 枠 875（v355・本人「本人がする事が無い異変は、出す意味がない」）：本人の手が要らない物（番の起こし直しの済んだ記録・番や窓が自分で直せる間の物＝panelView.calm）は異変の数に入れず、一覧の下に「様子」として薄く出す */
+    var calm = []; try { calm = ((lastStateObj || {}).panelView || {}).calm || []; } catch (e) { calm = []; }
+    ul.innerHTML = ihenOpen ? ((it.length ? it.map(function (t) { return '<li class="steps"><p class="m">' + esc(t) + '</p></li>'; }).join('') : '<li class="steps"><p class="m">異変はありません</p></li>') + (calm.length ? '<li class="steps ihen-calm"><p class="m">様子（本人の手は要らない・番や窓が直す）</p></li>' + calm.slice(0, 5).map(function (x) { return '<li class="steps ihen-calm"><p class="m">' + esc(String(x && x.t || '')) + '</p></li>'; }).join('') : '')) : '';
   }
   $('btnIhen').addEventListener('click', function () { ihenOpen = !ihenOpen; paintIhen(); });
   /* 枠 858（v344）：見渡し。一 動いているか（状態と、その様子が何分前か）二 止まり（異変の一覧と同じ物差し・枠 862 と揃える）三 手が要る物（ヨシ待ち・黒い窓に打つ一行・送れなかった釦）。 */
