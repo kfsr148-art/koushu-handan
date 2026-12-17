@@ -77,8 +77,8 @@ async function press(page, id, clip, want) {
   // 落ちた訳を見る：WebKit が送りを落とした時の字（requestfailed）と、ntfy の応えの状態・CORS の見出し
   const net = [];
   page.on('requestfailed', (q) => { if (/ntfy\.sh\/[^?]*\/publish/.test(q.url())) { net.push('落ちた：' + String((q.failure() || {}).errorText || '').slice(0, 120)); } });
-  page.on('request', (q) => { if (/ntfy\.sh\/[^?]*\/publish/.test(q.url())) { const h = q.headers(); net.push('送り：' + q.method() + '・Origin=' + (h.origin || '無し') + '・Referer=' + (h.referer || '無し')); } });
-  page.on('response', (r) => { if (/ntfy\.sh\/[^?]*\/publish/.test(r.url())) { net.push('応え：' + r.status()); } });
+  page.on('request', (q) => { if (/ntfy\.sh\/[^?]*\/publish/.test(q.url())) { q.allHeaders().then((h) => { net.push('送り：' + q.method() + '・Origin=' + (h.origin || '無し') + '・Referer=' + (h.referer || '無し') + '・見出し=' + Object.keys(h).sort().map((k) => k === 'user-agent' ? k + ':' + String(h[k]).slice(0, 60) : (/^sec-|^accept|^origin|^referer/.test(k) ? k + ':' + h[k] : k)).join(',')); }).catch(() => net.push('送り：見出しが読めない')); } });
+  page.on('response', (r) => { if (/ntfy\.sh\/[^?]*\/publish/.test(r.url())) { const st = r.status(); r.text().then((b) => net.push('応え：' + st + '・' + String(b).replace(/\s+/g, ' ').slice(0, 120))).catch(() => net.push('応え：' + st)); } });
   // 同じ機械から node で直に送った時の応え（ブラウザを通さない）
   try { const r0 = await fetch('https://ntfy.sh/' + TOPIC, { method: 'POST', body: 'probe' }); const t0 = await r0.text(); out.push('node から直に送った応え：' + r0.status + '・ACAO=' + (r0.headers.get('access-control-allow-origin') || '無し') + (r0.ok ? '' : '・' + t0.slice(0, 120).replace(/\s+/g, ' '))); } catch (e) { out.push('node から直に送れない：' + String(e.message).slice(0, 80)); }
   await page.goto(base, { waitUntil: 'load' });
