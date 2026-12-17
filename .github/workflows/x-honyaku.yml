@@ -27,13 +27,17 @@ jobs:
       POST_URL: ${{ github.event.inputs.url }}
       MODE: ${{ github.event.inputs.mode || 'yaku' }}
     steps:
+      - uses: actions/checkout@v4   # 枠 890：tools/x-text.js（動画の無い投稿の文）を読む
+        with:
+          sparse-checkout: tools/x-text.js
+          sparse-checkout-cone-mode: false
       - name: URL の形を確かめる
         id: u
         shell: bash
         run: |
           set -eu
           u="$(printf '%s' "$POST_URL" | tr -d '\r\n ' | sed -E 's#^https://(mobile\.)?(twitter|x)\.com/#https://x.com/#; s#\?.*$##')"
-          if ! printf '%s' "$u" | grep -Eq '^https://x\.com/[A-Za-z0-9_]{1,30}/status/[0-9]{5,25}$'; then echo "X の投稿の URL ではない"; exit 1; fi
+          if ! printf '%s' "$u" | grep -Eq '^https://x\.com/[A-Za-z0-9_]{1,30}/status/[0-9]{5,25}$'; then echo "X の投稿の URL ではない" | tee why.txt; exit 1; fi
           case "$MODE" in yaku|yoyaku) ;; *) echo "mode の形が違う"; exit 1;; esac
           echo "url=$u" >> "$GITHUB_OUTPUT"
           echo "T0=$(date +%s)" >> "$GITHUB_ENV"
@@ -55,7 +59,12 @@ jobs:
             # 枠 779：yt-dlp が「動画が無い」と言う投稿がある（試しでは同じ投稿が取れた・揺れる）。fxtwitter の状態の API から mp4 を取って音を抜く
             ID="${U##*/}"
             V="$(curl -s -m 30 -A 'koushu-honyaku' "https://api.fxtwitter.com/status/$ID" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const m=JSON.parse(s).tweet.media;const v=(m.videos&&m.videos[0])||(m.all||[]).find(x=>x.type==='video'||x.type==='gif');process.stdout.write(v&&v.url||'')}catch(e){}})")"
-            if [ -z "$V" ]; then echo "この投稿から動画が取れない（yt-dlp・fxtwitter とも）"; exit 1; fi
+            if [ -z "$V" ]; then
+              # 枠 890：動画の無い投稿（見出しとリンクだけ等）は、投稿の文とリンク先のページの頭を src.txt にして続ける（書き起こしは飛ばす）
+              echo "動画が無い：投稿の文を使う"
+              if ! node tools/x-text.js "$U"; then echo "この投稿から動画も文も取れない（消えた・鍵つき・文が無い）" > why.txt; exit 1; fi
+              echo "NOVID=1" >> "$GITHUB_ENV"; echo "T2=$(date +%s)" >> "$GITHUB_ENV"; echo "T3=$(date +%s)" >> "$GITHUB_ENV"; exit 0
+            fi
             curl -s -L -m 120 --max-filesize 83886080 -o v.mp4 "$V"
             ffmpeg -loglevel error -y -i v.mp4 -vn -c:a aac -b:a 64k a.m4a
             echo "fxtwitter の道で取った"
@@ -63,6 +72,7 @@ jobs:
           ls -la a.m4a
           echo "T2=$(date +%s)" >> "$GITHUB_ENV"
       - name: 書き起こす（faster-whisper small）
+        if: env.NOVID != '1'
         shell: bash
         run: |
           set -eu
@@ -87,7 +97,10 @@ jobs:
         run: |
           set -eu
           if [ ! -s src.txt ]; then echo "（声が無い・聞き取れない）" > ja.txt; echo '{}' > use.json; exit 0; fi
-          if [ "$MODE" = yoyaku ]; then   # 枠 803：要点を 3〜4 行（YouTube の要点と同じ言い付け）
+          if [ "${NOVID:-}" = 1 ]; then   # 枠 890：動画の無い投稿は投稿の文（とリンク先のページの頭）から
+            if [ "$MODE" = yoyaku ]; then H="次は X の投稿の文と、投稿が指すリンク先のページの文（頭だけ）。中身の要点を日本語で 3〜4 行にまとめて、その行だけを返して（一行は 60 字まで・頭に「・」・前置きと締めは書かない）。ページの広告・関連記事・案内の字は要点に入れない。"; else H="次は X の投稿の文（と、投稿が指すリンク先のページの文の頭）。投稿の文を自然な日本語に訳して、訳文だけを返して。日本語の投稿なら、そのまま返して。"; fi
+            { echo "$H"; echo; cat src.txt; } > prompt.txt
+          elif [ "$MODE" = yoyaku ]; then   # 枠 803：要点を 3〜4 行（YouTube の要点と同じ言い付け）
             { echo "次の文は X の動画の音声の書き起こし（言語: $(cut -d' ' -f1 lang.txt)）。要点を日本語で 3〜4 行にまとめて、その行だけを返して（一行は 60 字まで・頭に「・」・前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; cat src.txt; } > prompt.txt
           else
           { echo "次の文は動画の音声の書き起こし（言語: $(cut -d' ' -f1 lang.txt)）。自然な日本語に訳して、訳文だけを返して。聞き取りの誤りらしい所はそのまま訳し、補わない。"; echo; cat src.txt; } > prompt.txt
@@ -132,3 +145,14 @@ jobs:
             echo "- 訳の使用量：$(cat use.json)"
             echo; echo '```'; cat ja.txt; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: 落ちたら知らせる（枠 890：黙らない）
+        if: failure()
+        shell: bash
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          W="$(cat why.txt 2>/dev/null || true)"; [ -n "$W" ] || W="途中の段で落ちた（訳は走りの記録に）"
+          K="訳"; [ "$MODE" = yoyaku ] && K="要点"
+          printf '%s\n\n%s\n%s\n' "$W" "$POST_URL" "$RUN" > fail.txt
+          curl -s -o /dev/null -w '落ちた知らせ %{http_code}\n' -H "Title: X の${K}が落ちた" -H "Tags: warning" --data-binary @fail.txt "https://ntfy.sh/$NTFY_TOPIC"
