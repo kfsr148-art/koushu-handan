@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 枠 887：起こした時の commit でなく、走る時の main を読む（続けて二回起こすと、二回目が一回目の記録を読めず「一言の記録」が抜けた）
       - uses: actions/setup-node@v4
         with:
           node-version: '20'

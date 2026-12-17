@@ -146,7 +146,7 @@ async function main() {
       r.fetched = items.length;
       const fresh = items.filter(it => !it.at || it.at >= cutoff).filter(it => !seen.has(it.url)).slice(0, WORD ? u.limit * 2 : u.limit).filter(wordHit);   /* 一言がある時は倍まで見て、一言に当たる物だけ残す */
       r.fresh = fresh.length;
-      fresh.forEach(it => { let m = match(it, weights); if (!m && WORD && !TROUBLES.some(x => x.key === WORD)) { m = { trouble: { key: '一言', line: '「' + WORD + '」に当たる' }, words: [WORD], score: 2 }; } if (m) { cands.push({ src: s.id, srcName: s.name, title: it.title.slice(0, 120), url: it.url, trouble: m.trouble.key, line: m.trouble.line + '（' + m.words.join('・') + '）', score: m.score }); } });
+      fresh.forEach(it => { let m = match(it, weights); const wt = WORD ? TROUBLES.find(x => x.key === WORD || x.key === WORD.replace(/^調べ方$/, '調べ')) : null; if (m && wt && m.trouble.key !== wt.key) { const hay = (it.title + ' ' + it.text).toLowerCase(); m = { trouble: wt, words: wt.words.filter(w => has(hay, w)).slice(0, 3), score: m.score }; }   /* 枠 887：一言が困り事の名の時は、その困り事として出す（試しの 1 回目で、止まりで拾った物が「落ち」と出た） */ if (!m && WORD && !TROUBLES.some(x => x.key === WORD)) { m = { trouble: { key: '一言', line: '「' + WORD + '」に当たる' }, words: [WORD], score: 2 }; } if (m) { cands.push({ src: s.id, srcName: s.name, title: it.title.slice(0, 120), url: it.url, trouble: m.trouble.key, line: m.trouble.line + '（' + m.words.join('・') + '）', score: m.score }); } });
     } catch (e) { r.ok = false; r.err = String(e.message || e).slice(0, 80); }
     rec.sources[u.id] = r;
   }
