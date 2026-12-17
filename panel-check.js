@@ -1267,6 +1267,9 @@ function staticParts() {
       /* 枠 858（v344）：見渡し。三つ（動いているか・止まり・手が要る物）・材料はパネルが持つ物だけ（新しい送りは無い） */
       if (H.indexOf('id="btnMiwa"') >= 0 && H.indexOf('<ul id="miwaList"') >= 0 && H.indexOf('function miwaLines()') >= 0 && H.indexOf("'一 動いているか：'") >= 0 && H.indexOf("'二 止まり：'") >= 0 && H.indexOf("'三 手が要る物：'") >= 0) { ok('枠 858：見渡しの釦（動いているか・止まり・手が要る物の三つを下に開く）'); }
       else { ng('枠 858：見渡しの釦の字面が無い'); }
+      /* 枠 862（v345）：異変の物差し。パネルが足す物は60秒続いた時だけ数える・送れなかった釦はすぐ・釦の数も見渡しも同じ物差し */
+      if (H.indexOf('function ihenStable()') >= 0 && H.indexOf('now - next[k] >= 60000') >= 0 && H.indexOf("var it = ihenStable(), bt = '異変 '") >= 0 && H.indexOf('st = ihenStable().slice()') >= 0) { ok('枠 862：異変は60秒続いた物だけ（送れなかった釦はすぐ）・釦と見渡しは同じ物差し'); }
+      else { ng('枠 862：異変の物差しの字面が無い'); }
     }
     /* 枠 854：「手伝い0本なのに拾える件」は窓が作業中（足跡10分以内）なら出さず、一番古い件が10分待った時だけ出す（panel-view.js の redThree） */
     {

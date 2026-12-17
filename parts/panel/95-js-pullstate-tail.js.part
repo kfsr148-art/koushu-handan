@@ -301,10 +301,20 @@
     try { sfList().forEach(function (x) { o.push('「' + x.what + '」が ' + sfHm(x.at) + ' に送れなかった（' + (x.st ? 'ntfy の応え ' + x.st + (x.st === 429 ? '・回線の上限' : '') : '送った字が知らせに届いていない') + '）。次に送れた時に VAIO へ知らせる'); }); } catch (e) { }   /* 枠 848 */
     return o;
   }
+  /* 枠 862（v345・2026-12-17 本人「すぐ消えて中身も写せない異変を上げてもしょうがない」）：異変の物差しを一つに。
+     パネルが見て足す物（脈・送りの線・赤い行・見張りの止まり）は、同じ物が 60 秒続いた時だけ数える（数字は変わっても同じ物と見る）。
+     一瞬だけ立って消える物は数えない。送れなかった釦（sfList）はパネル自身が控えた出来事なので、すぐ数える。VAIO の側の赤（843・854 の10分）はそのまま。 */
+  var ihSeen = {};
+  function ihenStable() {
+    var now = Date.now(), raw = ihenItems(), sf = []; try { sf = sfList().map(function (x) { return x.what; }); } catch (e) { }
+    var keep = [], next = {};
+    raw.forEach(function (t) { var own = sf.some(function (w) { return String(t).indexOf('「' + w + '」が ') === 0; }); if (own) { keep.push(t); return; } var k = String(t).replace(/[0-9]+/g, '#'); next[k] = ihSeen[k] || now; if (now - next[k] >= 60000) { keep.push(t); } });
+    ihSeen = next; return keep;
+  }
   function paintIhen() {
     var b = $('btnIhen'), ul = $('ihenList'); if (!b || !ul) { return; }
     if (pasteHold > Date.now()) { return; }   /* 枠 833（v333）：要点の「ペースト」の吹き出しが出ている間は塗らない */
-    var it = ihenItems(), bt = '異変 ' + it.length + '件', bc = 'cpall' + (it.length ? ' on' : '');
+    var it = ihenStable(), bt = '異変 ' + it.length + '件', bc = 'cpall' + (it.length ? ' on' : '');
     if (b.textContent !== bt) { b.textContent = bt; } if (b.className !== bc) { b.className = bc; }   /* 枠 833：同じ字・同じ形なら書き替えない */ b.setAttribute('aria-expanded', ihenOpen ? 'true' : 'false');
     ul.hidden = !ihenOpen;
     ul.innerHTML = ihenOpen ? (it.length ? it.map(function (t) { return '<li class="steps"><p class="m">' + esc(t) + '</p></li>'; }).join('') : '<li class="steps"><p class="m">異変はありません</p></li>') : '';
@@ -315,7 +325,7 @@
   function miwaLines() {
     var d = lastStateObj || {}, now = Math.floor(Date.now() / 1000), age = d.at ? Math.max(0, Math.round((now - Number(d.at)) / 60)) : -1;
     var run = (age < 0) ? '分からない（様子がまだ届いていない）' : (age > 5 ? '連絡なし（最後の様子は ' + age + '分前・' + String(d.stat || '') + '）' : String(d.stat || '不明') + (d.subj ? '：' + String(d.subj).slice(0, 40) : '') + (d.kumo ? '／' + String(d.kumo).slice(0, 30) : '') + '（' + age + '分前の様子）');
-    var st = []; try { st = ihenItems().slice(); } catch (e) { }
+    var st = []; try { st = ihenStable().slice(); } catch (e) { }
     var hd = [], yn = 0; try { yn = (lastYoshiOpen || []).length; } catch (e) { }
     if (yn) { hd.push('ヨシ待ち ' + yn + '件（上の「👈 ヨシ待ち」から）'); }
     try { hopList(d).forEach(function (x) { hd.push('黒い窓に打つ：' + String(x.line).slice(0, 40)); }); } catch (e) { }
