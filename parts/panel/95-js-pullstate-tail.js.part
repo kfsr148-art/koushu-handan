@@ -239,7 +239,50 @@
      ブラウザの POST は必ず Origin を付けるので、iPhone の Safari でもパネルの送りは全部届かない（読む方の json?poll は今も通る）。雲の WebKit の試し（w848）で 403 を見て、curl で見出しを一つずつ足して確かめた。
      ＊直し：送りは GET の …/publish?message=… を no-cors・referrerPolicy no-referrer で投げる（Origin も Referer も付かない）。応えは読めない（opaque）ので、
        1.5 秒後に同じ話題を poll で読み、送った字が届いていれば「送った」。届いていなければ 3 秒あけて一度送り直し、それでも無ければ「送れない 届かない」と異変 */
-  function ntPub(tp, body) { return fetch('https://ntfy.sh/' + encodeURIComponent(tp) + '/publish?message=' + encodeURIComponent(body), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }); }
+  /* 枠 870（v346・2026-12-17 本人「① にして。一番楽な形。合言葉はパネルを初めて開いた時に出る欄へ一度だけ。iPhone の中にだけ残り、誰かが開いても見えないように」）：
+     ntfy はよその頁からの送りを全部 403 で断る（847）。送りは VAIO の受け口（枠 428）の /panel へ直に出し、受け口が VAIO から同じ topic へ送り直す。
+     ＊鍵の字＝「gist の id」と「受け口の合言葉」を「.」で繋いだ一つ（受け口の控えの頁の三に出る）。localStorage の kh_gate にだけ置く。頁の元にも公開の所にも書かない。
+     ＊番地は抜け道を起こし直すたびに変わる：ふだんは最後に通った番地（kh_gate_addr）へ、落ちたら gist を api.github.com で読み直して一度だけ送り直す（reports/w870-research.md）。
+     ＊鍵の字が無い時だけ、今まで通り ntfy へ（今は断られる）。合言葉が違う（403）時は鍵の字を消して欄を出し直す。 */
+  var GATE_KEY = 'kh_gate', GATE_ADDR = 'kh_gate_addr';
+  function gateCfg() { var v = ''; try { v = localStorage.getItem(GATE_KEY) || ''; } catch (e) { v = ''; } var i = v.indexOf('.'); return i > 0 ? { id: v.slice(0, i), key: v.slice(i + 1) } : null; }
+  function gateAddr(force) {
+    var c = gateCfg(); if (!c) { return Promise.reject(new Error('鍵の字が無い')); }
+    var a = ''; try { a = localStorage.getItem(GATE_ADDR) || ''; } catch (e) { a = ''; }
+    if (a && !force) { return Promise.resolve(a); }
+    return fetch('https://api.github.com/gists/' + encodeURIComponent(c.id), { cache: 'no-store', credentials: 'omit' }).then(function (r) { if (!r.ok) { throw new Error('gist ' + r.status); } return r.json(); }).then(function (j) {
+      var t = String((j && j.files && j.files['addr.txt'] && j.files['addr.txt'].content) || '').trim();
+      if (!/^https:[/][/][a-z0-9-]+[.]trycloudflare[.]com$/.test(t)) { throw new Error('受け口が止まっている'); }
+      try { localStorage.setItem(GATE_ADDR, t); } catch (e) { } return t;
+    });
+  }
+  function gateSend(body, again) {
+    var c = gateCfg();
+    return gateAddr(again).then(function (a) {
+      return fetch(a + '/panel', { method: 'POST', headers: { 'X-Key': c.key, 'Content-Type': 'text/plain' }, body: body, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) {
+        if (r.status === 403) { try { localStorage.removeItem(GATE_KEY); } catch (e) { } gateAsk(); throw new Error('合言葉が違う'); }
+        if (!r.ok) { throw new Error('受け口 ' + r.status); } return r;
+      });
+    }).catch(function (e) { if (!again && !/合言葉|鍵の字/.test(String(e && e.message))) { return gateSend(body, true); } throw e; });
+  }
+  function gateAsk() {
+    if (gateCfg() || $('gateAsk')) { return; }
+    var m = $('main'); if (!m) { return; }
+    var bx = document.createElement('div'); bx.id = 'gateAsk'; bx.className = 'gateask';
+    bx.innerHTML = '<div class="gateask-t">訳す・要点などの送りの鍵（初めに一度だけ）</div><input id="gateIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="受け口の控えの頁の三の字を貼る"><button type="button" class="cpall" id="gateOk">入れる</button><div class="gateask-m" id="gateMsg"></div>';
+    m.insertBefore(bx, m.firstChild);
+    $('gateOk').addEventListener('click', function () {
+      var v = String($('gateIn').value || '').trim();
+      if (!/^[0-9a-f]{20,40}[.][A-Za-z0-9_-]{8,64}$/.test(v)) { $('gateMsg').textContent = '形が違う（控えの頁の三の字をそのまま貼る）'; return; }
+      try { localStorage.setItem(GATE_KEY, v); localStorage.removeItem(GATE_ADDR); } catch (e) { $('gateMsg').textContent = 'この端末に置けない'; return; }
+      $('gateIn').value = ''; $('gateMsg').textContent = '確かめている…';
+      gateAddr(true).then(function () { bx.remove(); }, function (e) { $('gateMsg').textContent = '置いた（番地はまだ読めない：' + (e && e.message) + '）'; setTimeout(function () { bx.remove(); }, 4000); });
+    });
+  }
+  function ntPub(tp, body) {
+    if (gateCfg()) { return gateSend(body, false); }
+    return fetch('https://ntfy.sh/' + encodeURIComponent(tp) + '/publish?message=' + encodeURIComponent(body), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+  }
   function ntSeen(tp, body, since) { return fetch('https://ntfy.sh/' + encodeURIComponent(tp) + '/json?poll=1&since=' + since, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) { return String(t || '').split(String.fromCharCode(10)).some(function (l) { try { var j = JSON.parse(l); return j && j.event === 'message' && j.message === body; } catch (e) { return false; } }); }); }
   function sfFlush(tp) { var a = sfList(); if (!a.length) { return; } sfSave([]); a.forEach(function (x) { try { ntPub(tp, 'sendfail ' + x.what + ' ' + x.st + ' ' + sfHm(x.at)).catch(function () { }); } catch (e) { } }); }
   function ntPost(tp, body, say, what) {
@@ -438,6 +481,7 @@
     }, true);
   })();
   showMain();
+  try { gateAsk(); } catch (e) { }   /* 枠 870：鍵の字が無い時だけ、送りの鍵の欄を一番上に出す */
 })();
 </script>
 </body>

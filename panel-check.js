@@ -1270,6 +1270,9 @@ function staticParts() {
       /* 枠 862（v345）：異変の物差し。パネルが足す物は60秒続いた時だけ数える・送れなかった釦はすぐ・釦の数も見渡しも同じ物差し */
       if (H.indexOf('function ihenStable()') >= 0 && H.indexOf('now - next[k] >= 60000') >= 0 && H.indexOf("var it = ihenStable(), bt = '異変 '") >= 0 && H.indexOf('st = ihenStable().slice()') >= 0) { ok('枠 862：異変は60秒続いた物だけ（送れなかった釦はすぐ）・釦と見渡しは同じ物差し'); }
       else { ng('枠 862：異変の物差しの字面が無い'); }
+      /* 枠 870（v346）：送りは VAIO の受け口の /panel へ直に。鍵の字は localStorage の kh_gate だけ・番地は gist を api.github.com で読み直す・初めに一度だけの欄 */
+      if (H.indexOf("var GATE_KEY = 'kh_gate'") >= 0 && H.indexOf("a + '/panel'") >= 0 && H.indexOf("https://api.github.com/gists/") >= 0 && H.indexOf("if (gateCfg()) { return gateSend(body, false); }") >= 0 && H.indexOf("try { gateAsk(); } catch (e) { }") >= 0 && H.indexOf('id="gateIn" type="password"') >= 0) { ok('枠 870：送りは受け口へ直に・鍵の字は端末の中だけ・初めに一度だけの欄'); }
+      else { ng('枠 870：受け口へ直に送る字面が無い'); }
     }
     /* 枠 854：「手伝い0本なのに拾える件」は窓が作業中（足跡10分以内）なら出さず、一番古い件が10分待った時だけ出す（panel-view.js の redThree） */
     {
