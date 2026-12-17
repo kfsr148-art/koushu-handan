@@ -5,6 +5,11 @@
 name: 掘り出し
 on:
   workflow_dispatch:
+    inputs:
+      word:
+        description: '一言（枠 887・空なら今まで通り）'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -22,6 +27,7 @@ jobs:
       - name: 掘る
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HD_WORD: ${{ github.event.inputs.word }}
         run: node tools/horidashi.js
       - name: 記録を押す（新しいファイルだけ）
         shell: bash
@@ -43,4 +49,5 @@ jobs:
           [ -s "$N" ] || echo "掘り出しの記録が作れなかった" > "$N"
           CNT=$(grep -c '^・' "$N" || true)
           if grep -q '^無し' "$N"; then TL="⛏ 掘り出し：無し"; else TL="⛏ 掘り出し ${CNT}件"; fi
+          W=$(head -1 "$N" | sed -n 's/^一言「\(.*\)」で掘った$/\1/p'); [ -n "$W" ] && TL="$TL（$W）"
           curl -s -o /dev/null -w '%{http_code}\n' -H "Title: $TL" -H "Click: https://github.com/${GITHUB_REPOSITORY}/tree/main/reports/horidashi" --data-binary @"$N" "https://ntfy.sh/$NTFY_TOPIC"

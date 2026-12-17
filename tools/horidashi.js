@@ -126,13 +126,16 @@ function troubleWeights() {
   return w;
 }
 
+// 枠 887（2026-12-17）：本人がパネルの欄に打った一言（HD_WORD）。空なら今まで通り。困り事の名（止まり・遅れ・落ち・異変・使用量・調べ）ならその言葉の組で、ほかはその字そのもので絞る（当たった物だけ拾う）。一言は記録に残し、前の一言ごとの拾えた数を毎回出す
+const WORD = String(process.env.HD_WORD || '').replace(/[\u0000-\u001f<>"'`$\\]/g, '').trim().slice(0, 20);
+function wordHit(it) { if (!WORD) { return true; } const t = TROUBLES.find(x => x.key === WORD || x.key === WORD.replace(/^調べ方$/, '調べ')); const ws = t ? t.words : [WORD]; const hay = (it.title + ' ' + it.text).toLowerCase(); return ws.some(w => has(hay, w)); }
 async function main() {
   const sources = readJson(SRC, []);
   const hist = history();
   const seen = new Set(); hist.forEach(h => (h.picks || []).forEach(p => seen.add(p.url)));
   const p = plan(sources, hist);
   const weights = troubleWeights();
-  const now = new Date(), rec = { at: now.toISOString(), run: hist.length + 1, plan: p.use.map(u => ({ id: u.id, limit: u.limit, trial: !!u.trial, boost: u.boost })).concat(p.out), naoshi: p.naoshi, weights: weights, sources: {}, picks: [] };
+  const now = new Date(), rec = { at: now.toISOString(), run: hist.length + 1, plan: p.use.map(u => ({ id: u.id, limit: u.limit, trial: !!u.trial, boost: u.boost })).concat(p.out), naoshi: p.naoshi, word: WORD, weights: weights, sources: {}, picks: [] };
   const cutoff = Date.now() - DAYS * 86400000;
   let cands = [];
   for (const u of p.use) {
@@ -141,9 +144,9 @@ async function main() {
     try {
       const items = (await fetchSource(s)).filter(it => it.title && it.url);
       r.fetched = items.length;
-      const fresh = items.filter(it => !it.at || it.at >= cutoff).filter(it => !seen.has(it.url)).slice(0, u.limit);
+      const fresh = items.filter(it => !it.at || it.at >= cutoff).filter(it => !seen.has(it.url)).slice(0, WORD ? u.limit * 2 : u.limit).filter(wordHit);   /* 一言がある時は倍まで見て、一言に当たる物だけ残す */
       r.fresh = fresh.length;
-      fresh.forEach(it => { const m = match(it, weights); if (m) { cands.push({ src: s.id, srcName: s.name, title: it.title.slice(0, 120), url: it.url, trouble: m.trouble.key, line: m.trouble.line + '（' + m.words.join('・') + '）', score: m.score }); } });
+      fresh.forEach(it => { let m = match(it, weights); if (!m && WORD && !TROUBLES.some(x => x.key === WORD)) { m = { trouble: { key: '一言', line: '「' + WORD + '」に当たる' }, words: [WORD], score: 2 }; } if (m) { cands.push({ src: s.id, srcName: s.name, title: it.title.slice(0, 120), url: it.url, trouble: m.trouble.key, line: m.trouble.line + '（' + m.words.join('・') + '）', score: m.score }); } });
     } catch (e) { r.ok = false; r.err = String(e.message || e).slice(0, 80); }
     rec.sources[u.id] = r;
   }
@@ -154,10 +157,12 @@ async function main() {
   rec.picks = cands;
   const name = stamp(now);
   const md = ['# 掘り出し ' + now.toISOString().slice(0, 16).replace('T', ' ') + '（UTC・' + rec.run + ' 回目）', '',
+    '一言：' + (WORD ? '「' + WORD + '」（この言葉に当たる物だけ拾った）' : '無し（今まで通りに掘った）'), '',
     '## 拾った物（' + cands.length + ' 件）', ''].concat(cands.length ? cands.map(c => '- ' + c.title + '（' + c.srcName + '）— ' + c.line + '\n  ' + c.url) : ['無し：掘った ' + p.use.length + ' か所の新しい物に、今の困り事の言葉に当たる物が無かった']).concat(['',
     '## 掘り方（この回）', ''], p.use.map(u => '- ' + sources.find(s => s.id === u.id).name + '：取れた ' + rec.sources[u.id].fetched + '・新しい ' + rec.sources[u.id].fresh + '・当たり ' + rec.sources[u.id].hits + (rec.sources[u.id].ok ? '' : '・落ち（' + rec.sources[u.id].err + '）') + (u.trial ? '（控えから試し）' : '')), ['',
+    '## 一言の記録（前の回まで・効いた言葉と空振りの言葉）', ''], (function () { const ws = hist.filter(h => h.word).map(h => '- 「' + h.word + '」：拾えた ' + (h.picks || []).length + ' 件' + ((h.picks || []).length ? '（効いた）' : '（空振り）')); return ws.length ? ws : ['- まだ無し']; })(), ['',
     '## 前の回からの直し', ''], p.naoshi.length ? p.naoshi.map(x => '- ' + x) : ['- 無し（' + (hist.length ? '外す・足す当ては無かった' : '一回目なので帳のまま') + '）'], ['']).join('\n');
-  const note = (cands.length ? cands.slice(0, 5).map(c => '・' + c.title.slice(0, 60) + ' — ' + c.line) : ['無し（今の困り事に当たる新しい物が無かった）']).concat(p.naoshi.length ? ['直し：' + p.naoshi.join('／')] : []).join('\n');
+  const note = (WORD ? ['一言「' + WORD + '」で掘った'] : []).concat(cands.length ? cands.slice(0, 5).map(c => '・' + c.title.slice(0, 60) + ' — ' + c.line) : [WORD ? '無し（「' + WORD + '」に当たる新しい物が無かった）' : '無し（今の困り事に当たる新しい物が無かった）']).concat(p.naoshi.length ? ['直し：' + p.naoshi.join('／')] : []).join('\n');
   if (!DRY) {
     fs.mkdirSync(OUT, { recursive: true });
     fs.writeFileSync(path.join(OUT, name + '.json'), JSON.stringify(rec, null, 1));

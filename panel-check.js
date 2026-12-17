@@ -1280,7 +1280,7 @@ function staticParts() {
       if (H.indexOf('function yomuSend()') >= 0 && H.indexOf("copyBundle(this); try { yomuSend(); } catch (e) { }") >= 0 && H.indexOf("if (miwaOpen) { try { yomuSend(); } catch (e) { } }") >= 0 && H.indexOf("'yomu ' + Math.floor(Date.now() / 1000)") >= 0) { ok('枠 859：まとめ・見渡しで読んだ印を送る'); }
       else { ng('枠 859：読んだ印の送りの字面が無い'); }
       /* 枠 872（v349）：四段目も四つ目の場所を空けて、ほかの段と同じ四つ等分の幅（見えない・押せない） */
-      if (H.indexOf('<button type="button" class="cpall" id="btnHori">掘り出し</button>') >= 0 && H.indexOf('ntPub(tp, \'horidashi\')') >= 0) { ok('枠 872・884：四段目の四つ目は「掘り出し」（ほかの段と同じ四つ等分・押すと horidashi を受け口の道で送る）'); }
+      if (H.indexOf('<button type="button" class="cpall" id="btnHori">掘り出し</button>') >= 0 && H.indexOf('ntPub(tp, \'horidashi\' + (w ? \' \' + w : \'\'))') >= 0 && H.indexOf('<div id="horiAsk" class="horiask" hidden>') >= 0) { ok('枠 872・884・887：四段目の四つ目は「掘り出し」（ほかの段と同じ四つ等分・押すと horidashi を受け口の道で送る）'); }
       else { ng('枠 872：四段目の空けておく場所が無い'); }
       /* 枠 886（v353）：五段目「置き場 N件」「一番上を当てる」。件数と一覧は state.json の panelView.hori（panel-view.js の horiView・~/.claude/okiba.json）。当てるは『ateru』を受け口の道で */
       if (H.indexOf('id="btnOkiba"') >= 0 && H.indexOf('id="btnAteru"') >= 0 && H.indexOf('<div id="okibaBox" class="shelfbox" hidden></div>') >= 0 && H.indexOf('ntPub(tp, \'ateru\')') >= 0 && H.indexOf('d.panelView.hori') >= 0 && fs.readFileSync(path.join(__dirname, 'panel-view.js'), 'utf8').indexOf('hori: horiView()') >= 0) { ok('枠 886：置き場の釦（件数）・一覧（優先度の順・訳）・一番上を当てる'); }
