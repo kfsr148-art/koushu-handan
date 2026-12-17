@@ -1074,7 +1074,7 @@ function staticParts() {
           const ihenJs = html.indexOf('function ihenItems()') >= 0 && html.indexOf("R.key !== 'red' && R.key !== 'watchStop'") >= 0 && html.indexOf("$('beatLine'); if (bl && !bl.hidden") >= 0 && html.indexOf("'異変 ' + it.length + '件'") >= 0 && html.indexOf('pasteHold > Date.now()') >= 0 && html.indexOf('var tX2 = ') >= 0 && html.indexOf('tDiag(t)') >= 0;   /* 枠 833・835（v333）：異変の釦は同じ字なら書き替えない・要点の吹き出しの間は塗らない・要点の X の見分けを広げ、見分けられない写しの形を受け口へ控える */
           const faceCss = html.indexOf('#beatLine, #pipeWarn{display:none !important;}') >= 0 && html.indexOf('html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}') >= 0 && html.indexOf('html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain)') >= 0;
           const remain = html.indexOf('<p class="usage-when" id="remainTag" hidden></p>') > html.indexOf('id="footGroup"') && html.indexOf("wrEl.textContent = rmW > 0 ? ('残り ' + rmW + '件') : '';") >= 0 && html.indexOf("(d.foot && typeof d.foot.wait === 'number') ? d.foot.wait : -1") >= 0 && html.indexOf("typeof d.foot.all === 'number') ? d.foot.all") >= 0;   /* 枠 837（v334）：残りは foot.all（済んでいない枠の全部）を先に見る */
-          const yt = html.indexOf("ntPost(tp, 'yoyaku ' + u, tSay);") >= 0 && html.indexOf("tb.textContent = '要点'") >= 0 && html.indexOf('<button type="button" class="cpall" id="btnYt">要点</button>') >= 0;
+          const yt = html.indexOf("ntPost(tp, 'yoyaku ' + u, tSay, '要点');") >= 0 && html.indexOf("tb.textContent = '要点'") >= 0 && html.indexOf('<button type="button" class="cpall" id="btnYt">要点</button>') >= 0;
           if (ihenRow && ihenJs && faceCss && remain && yt) { ok('枠 790〜793・796：三段目に「異変 N件」と「YouTube 要点」（四つの幅は揃える）・異変は見出しの帯・赤い帯・赤い行・見張りの止まりを一覧に・顔から帯と赤を外す・一番下に「残り N件」（くわしくの順番待ちと同じ foot.wait）・くわしくを開いた時の三行（版と最終確認・panel の版・待ちと起こし直し）は出さない・顔にも終了予定'); }
           else { ng('枠 790〜793・796 の字面が違う：' + JSON.stringify({ ihenRow, ihenJs, faceCss, remain, yt })); }
         }
@@ -1101,7 +1101,7 @@ function staticParts() {
         {
           const hr = html.slice(html.indexOf('id="halfRow"'), html.indexOf('</div>', html.indexOf('id="btnCopyBoard"')));
           const g781 = hr.indexOf('id="doneBox"') >= 0 && hr.indexOf('id="btnYaku"') > hr.indexOf('id="doneBox"') && hr.indexOf('id="btnYaku"') < hr.indexOf('id="btnSteps"') && /<button type="button" class="cpall hide" id="btnYaku">訳す<\/button>/.test(hr)
-            && html.indexOf("ntPost(tp, u, ySay);") > 0 && html.indexOf("fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: body })") > 0 && html.indexOf("if (tries < 2) { setTimeout(go, 3000); return; }") > 0 && html.indexOf("say('送れない ' + st + (st === 429 ? ' 回線の上限'") > 0 && html.indexOf("return 'yaku ' + x;") > 0 && html.indexOf("ykb.classList.toggle('hide', !dbx.classList.contains('hide'))") > 0 && html.indexOf("'https://x.com/' + m[1] + '/status/' + m[2]") > 0;
+            && html.indexOf("ntPost(tp, u, ySay, '訳す');") > 0 && html.indexOf("fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: body })") > 0 && html.indexOf("if (tries < 2) { setTimeout(go, 3000); return; }") > 0 && html.indexOf("say('送れない ' + st + (st === 429 ? ' 回線の上限'") > 0 && html.indexOf("return 'yaku ' + x;") > 0 && html.indexOf("ykb.classList.toggle('hide', !dbx.classList.contains('hide'))") > 0 && html.indexOf("'https://x.com/' + m[1] + '/status/' + m[2]") > 0;
           if (g781) { ok('枠 781：「訳す」は上の段のヨシ待ちの後（くわしくの前）・周りと同じ cpall・ヨシ待ちが隠れている間だけ出る・送りは yaku と x.com の形だけ'); }
           else { ng('枠 781 の訳す釦が違う：' + hr.slice(0, 500)); }
           /* 枠 787（v323）：同じ釦に YouTube のリンク（watch?v=・youtu.be/・shorts/・m.）を貼ると『yoyaku https://www.youtube.com/watch?v=<id>』に揃えて送る。X は今まで通り yaku */
@@ -1254,6 +1254,13 @@ function staticParts() {
     {
       const lw2 = (4 * 13 + 6 * 7) + 14 + (2 * 13 + 6 * 7);
       if (H.indexOf("$('stat').textContent = '更新 ' + hhmm(Math.floor(Date.now() / 1000));") >= 0 && H.indexOf("+ ' 更新'") < 0 && H.indexOf("s.textContent = '最終確認 ' + (atSec ? hhmm(atSec) : '—');") >= 0 && !/\.facts \.upd\{[^}]*margin-left:auto/.test(H) && /\.facts\{display:flex; flex-wrap:wrap; gap:4px 14px;/.test(H) && H.indexOf('@media (max-width: 359px) { .facts #fVer{flex:0 0 100%;} }') >= 0 && lw2 <= 292) { ok('版の行の終わりは「更新 HH:MM」（最終確認と同じく字が前）・v214（枠 九十一）：.facts .upd に margin-left:auto が無い＝右の端へ寄せず、最終確認のすぐ後ろに gap 14px で並ぶ・359px 以下では版の字を一段まるごとにし（v208）、最終確認と並ぶ下の段は約' + lw2 + 'px で 320px の行幅 292px に一行で収まる見積もり（実寸は ⑤の二十二・雲）'); } else { ng('「更新 HH:MM」の字面か行の指定が違う'); }
+    }
+    /* 枠 848（v340）：訳す・要点が送れなかった時は端末に控えて異変に出し、次に送れた時に sendfail で VAIO へ知らせる（ブラウザで押す試しは雲の w848-webkit-send.yml） */
+    {
+      const need = ['var SF_KEY = \'kh_send_fail\';', 'sfAdd(what, st);', 'sfAdd(what, 0);', 'say(\'送った\'); sfFlush(tp); return;', 'body: \'sendfail \' + x.what', 'sfList().forEach(function (x) { o.push('];
+      const miss = need.filter((t) => H.indexOf(t) < 0);
+      if (!miss.length) { ok('枠 848：送れなかった事を控えて異変に出し、次に送れた時に VAIO へ sendfail で知らせる'); } else { ng('枠 848：送れなかった時の控え・異変・知らせの字面が足りない：' + miss.join(' ／ ')); }
+      if (H.indexOf('id="btnCopyUrl">様子</button>') >= 0 && H.indexOf('var back = \'様子\';') >= 0) { ok('枠 849：釦の名は「様子」（押した後に戻る字も「様子」）'); } else { ng('枠 849：釦の名が「様子」でない'); }
     }
     /* 枠 845（v338）：釦の段の間はどこも .btn4row の上の 8px だけ（二段目の下の余り 12px を外し、最後の段 #ihenRow の下へ） */
     {
@@ -2014,8 +2021,8 @@ try {
       if (r.pBoardClicks1 !== 0) { why.push('幕の間に下の釦が動いた（まとめて写す ' + r.pBoardClicks1 + '回）'); }
       const clip = String(r.pClip || '');
       if (clip.indexOf('ここがおかしい：') !== 0) { why.push('写す字の頭が「ここがおかしい：」でない（' + clip.slice(0, 20) + '）'); }
-      if (!/部品：様子を写す（id btnCopyUrl／button）/.test(clip)) { why.push('部品の名と id が違う（' + clip.split('\n')[1] + '）'); }
-      if (!/出ていた字：様子を写す/.test(clip)) { why.push('その時出ていた字が無い'); }
+      if (!/部品：様子（id btnCopyUrl／button）/.test(clip)) { why.push('部品の名と id が違う（' + clip.split('\n')[1] + '）'); }
+      if (!/出ていた字：様子/.test(clip)) { why.push('その時出ていた字が無い'); }
       if (!/現況：/.test(clip) || !/状態：/.test(clip) || !/押した刻：/.test(clip)) { why.push('「様子を写す」と同じ字が入っていない'); }
       if (!/札の結び：結べなかった札 2件（今日）／順番待ち 3件/.test(clip)) { why.push('様子を写すに「札の結び：結べなかった札 N件」「順番待ち」が入っていない'); }
       if (r.pVeilHiddenAfter !== true || r.pBodyClsAfter.indexOf('pointing') >= 0 || r.pLabelAfter !== '写した') { why.push('写した後に戻っていない（幕 ' + r.pVeilHiddenAfter + '・釦「' + r.pLabelAfter + '」）'); }
@@ -2402,7 +2409,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     const cp = H.slice(H.indexOf('  function copyUrl(btn) {'), H.indexOf('  function copyWait(btn)'));
     if (miss.length) { ng('様子を写す … 字に無い：' + miss.join('・')); }
     else if (cp.indexOf('var text = statusText();') < 0 || cp.indexOf('writeText(text)') < 0) { ng('様子を写す … 写す手が押した直後に statusText() を組んで写していない'); }
-    else if (/raw\.githubusercontent|notices\.json/.test(cp) || H.indexOf('>URLを写す<') >= 0 || H.indexOf('>様子を写す<') < 0) { ng('様子を写す … 固定名の番地か前の釦の名が残っている'); }
+    else if (/raw\.githubusercontent|notices\.json/.test(cp) || H.indexOf('>URLを写す<') >= 0 || H.indexOf('>様子<') < 0) { ng('様子を写す … 固定名の番地か前の釦の名が残っている'); }
     else { ok('様子を写すは現況の行（番地なし）＋表の仕事＋裏方＋六つを同期で字にして写す（札0件でも写せる）'); }
   })();
   /* 版の三箇所（作法4）。ここも字面で切り出す。 */

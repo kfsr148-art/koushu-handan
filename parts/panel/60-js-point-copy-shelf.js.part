@@ -1,5 +1,5 @@
   function copyUrl(btn) {
-    var back = '様子を写す';
+    var back = '様子';   /* 枠 849（v340）：釦の名は「様子」（押した時の動きは「様子を写す」のまま） */
     var text = statusText();   /* 押した瞬間に同期で組む。この後に読みに行かない */
     var base = text; text = text + String.fromCharCode(10) + 'VAIOの状態：' + VAIO_SNAP_URL;   /* v265：写す字の最後に vaio-snap.md の番地を一行 */
     vaioSignal(base);   /* v265：同時に ntfy で VAIO へ合図（待たない） */

@@ -1,0 +1,119 @@
+// 枠 848（2026-12-17）：本人が iPhone で押す「訳す」「要点」を、雲の WebKit（Safari と同じ中身）で押して、知らせ（ntfy）に届くまで通す試し。
+//   ＊panel.html をこの機械の 127.0.0.1 で配り（写しの読み取りは安全な所でしか動かないため）、iPhone の画面の大きさで開く。
+//   ＊宛先（kh-yoshi-topic）は走りごとの使い捨ての話題（乱数）。本物の話題・本物の VAIO には送らない。字・番地は記録に残さない。
+//   ＊写しは「リンクを写した形」：iPhone の「ペースト」の吹き出しは雲では出せないので、navigator.clipboard.readText がそのリンクを返す形にする。
+//   ＊試す事：
+//     一、訳す に X の投稿のリンク → 使い捨ての話題に『yaku https://x.com/<名>/status/<番号>』が届く・釦の字が「送った」
+//     二、要点 に YouTube のリンク → 『yoyaku https://www.youtube.com/watch?v=<id>』が届く・釦の字が「送った」
+//     三、ntfy が 429 を返す時（作り値）→ 3 秒あけて一度送り直し、それでも駄目なら釦が「送れない 429 回線の上限」・異変の釦に 1 件
+//     四、その後に送れた時 → 『sendfail 訳す 429 HH:MM』が届き、異変の控えが消える
+//   ＊どれか一つでも違えば終了コード 1（雲の走りが落ちる）。
+'use strict';
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { webkit, devices } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..');
+const TOPIC = 'kh848-' + crypto.randomBytes(9).toString('hex');
+const X_URL = 'https://x.com/NASA/status/' + (1800000000000000000n + BigInt(crypto.randomInt(1, 1e9))).toString();
+const YT_ID = crypto.randomBytes(8).toString('base64').replace(/[^A-Za-z0-9]/g, 'a').slice(0, 11);
+const YT_URL = 'https://youtu.be/' + YT_ID;
+const out = [];
+let bad = 0;
+const ok = (m) => { out.push('✓ ' + m); };
+const ng = (m) => { out.push('✗ ' + m); bad++; };
+
+function serve() {
+  return new Promise((res) => {
+    const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.css': 'text/css' };
+    const srv = http.createServer((q, r) => {
+      const u = decodeURIComponent(String(q.url || '/').split('?')[0]);
+      const f = path.join(ROOT, u === '/' ? 'panel.html' : u);
+      if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
+      r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' });
+      fs.createReadStream(f).pipe(r);
+    });
+    srv.listen(0, '127.0.0.1', () => res(srv));
+  });
+}
+
+async function polled() {
+  const r = await fetch('https://ntfy.sh/' + TOPIC + '/json?poll=1&since=10m', { cache: 'no-store' });
+  const t = await r.text();
+  return t.split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (e) { return null; } }).filter((j) => j && j.event === 'message').map((j) => String(j.message || ''));
+}
+
+async function waitFor(fn, ms) {
+  const end = Date.now() + ms;
+  for (;;) { const v = await fn(); if (v) { return v; } if (Date.now() > end) { return null; } await new Promise((r) => setTimeout(r, 1000)); }
+}
+
+async function press(page, id, clip, want) {
+  await page.evaluate((c) => { window.__clip = c; }, clip);
+  const vis = await page.isVisible('#' + id);
+  if (vis) { await page.click('#' + id); } else { await page.evaluate((i) => document.getElementById(i).click(), id); }
+  const got = await waitFor(async () => { const t = await page.textContent('#' + id); return /送った|送れない|写し|宛先|でない|届かない/.test(t) ? t : null; }, 20000);
+  return { vis, got: got || '(字が変わらない)', want };
+}
+
+(async () => {
+  const srv = await serve();
+  const base = 'http://127.0.0.1:' + srv.address().port + '/panel.html';
+  const browser = await webkit.launch();
+  const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+  // リンクを写した形：readText は window.__clip を返す（iPhone で「ペースト」を押した後と同じ）
+  await ctx.addInitScript((topic) => {
+    try { localStorage.setItem('kh-yoshi-topic', topic); } catch (e) { }
+    window.__clip = '';
+    const cb = navigator.clipboard || {};
+    try { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: Object.assign(Object.create(Object.getPrototypeOf(cb) || {}), { readText: () => Promise.resolve(window.__clip), writeText: () => Promise.resolve() }) }); } catch (e) { }
+  }, TOPIC);
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on('pageerror', (e) => errs.push(String(e && e.message || e).slice(0, 120)));
+  await page.goto(base, { waitUntil: 'load' });
+  await page.waitForTimeout(3000);
+  const ver = await page.evaluate(() => (document.getElementById('verTag') || {}).textContent || '');
+  out.push('panel：' + String(ver).trim() + '・WebKit ' + browser.version());
+
+  // 一、訳す（X）
+  const a = await press(page, 'btnYaku', 'ほら ' + X_URL + '?s=20 見て', '送った');
+  if (a.got === '送った') { ok('一、訳す：釦の字「送った」' + (a.vis ? '' : '（釦はこの画面の状態では隠れていたので、字だけ押した）')); } else { ng('一、訳す：釦の字「' + a.got + '」'); }
+  // 二、要点（YouTube）
+  const b = await press(page, 'btnYt', YT_URL, '送った');
+  if (b.got === '送った') { ok('二、要点：釦の字「送った」'); } else { ng('二、要点：釦の字「' + b.got + '」'); }
+  const want1 = 'yaku ' + X_URL, want2 = 'yoyaku https://www.youtube.com/watch?v=' + YT_ID;
+  const got12 = await waitFor(async () => { const m = await polled(); return (m.indexOf(want1) >= 0 && m.indexOf(want2) >= 0) ? m : null; }, 30000);
+  if (got12) { ok('一・二：使い捨ての話題に yaku（X）と yoyaku（YouTube）が一通ずつ届いた'); } else { const m = await polled(); ng('一・二：知らせに届いていない（届いた本文の頭：' + m.map((x) => x.split(' ')[0]).join(',') + '）'); }
+
+  // 三、ntfy が 429 を返す時（作り値。この間は本物の ntfy へ送らない）
+  let posts = 0;
+  await page.route('https://ntfy.sh/**', (route) => { if (route.request().method() === 'POST') { posts++; route.fulfill({ status: 429, body: '{"code":42901}' }); } else { route.continue(); } });
+  await page.waitForTimeout(4500);   // 一・二の「送った」が元の字へ戻るのを待つ
+  const c = await press(page, 'btnYaku', X_URL, '送れない 429 回線の上限');
+  const c2 = await waitFor(async () => { const t = await page.textContent('#btnYaku'); return /送れない/.test(t) ? t : null; }, 12000);
+  if (c2 === '送れない 429 回線の上限' && posts === 2) { ok('三、429：3 秒あけて一度送り直し（POST 2 回）、釦の字「送れない 429 回線の上限」'); } else { ng('三、429：字「' + (c2 || c.got) + '」・POST ' + posts + ' 回'); }
+  const ih = await waitFor(async () => { const t = await page.textContent('#btnIhen'); return /異変 [1-9]/.test(t) ? t : null; }, 7000);
+  await page.evaluate(() => { const b = document.getElementById('btnIhen'); if (b && b.getAttribute('aria-expanded') !== 'true') { b.click(); } });
+  const lst = await page.evaluate(() => (document.getElementById('ihenList') || {}).textContent || '');
+  if (ih && /「訳す」が [0-9]{2}:[0-9]{2} に送れなかった（ntfy の応え 429・回線の上限）/.test(lst)) { ok('三、異変：釦に件数・一覧に「「訳す」が HH:MM に送れなかった（ntfy の応え 429・回線の上限）」'); } else { ng('三、異変：釦「' + (ih || '') + '」・一覧に送れなかった行が無い'); }
+
+  // 四、その後に送れた時：控えを VAIO へ知らせて消す
+  await page.unroute('https://ntfy.sh/**');
+  await page.waitForTimeout(4500);
+  const d = await press(page, 'btnYt', 'https://www.youtube.com/watch?v=' + YT_ID, '送った');
+  const sf = await waitFor(async () => { const m = await polled(); return m.find((x) => /^sendfail 訳す 429 [0-9]{2}:[0-9]{2}$/.test(x)) || null; }, 30000);
+  const left = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('kh_send_fail') || '[]').length; } catch (e) { return -1; } });
+  if (d.got === '送った' && sf && left === 0) { ok('四、次に送れた時：『sendfail 訳す 429 HH:MM』が届き、端末の控えは 0 件'); } else { ng('四、次に送れた時：字「' + d.got + '」・sendfail ' + (sf ? '届いた' : '届かない') + '・控え ' + left + ' 件'); }
+
+  if (errs.length) { out.push('（頁の例外 ' + errs.length + ' 件：' + errs.slice(0, 3).join(' ／ ') + '）'); }
+  await browser.close();
+  srv.close();
+  const head = bad ? 'FAIL ' + bad + '件' : 'PASS 全部';
+  const txt = '# 枠 848 訳す・要点を WebKit で押して知らせまで（' + new Date().toISOString() + '）\n\n' + head + '\n\n' + out.join('\n') + '\n';
+  process.stdout.write(txt);
+  try { fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'reports', 'w848-webkit-send.md'), txt); } catch (e) { }
+  process.exit(bad ? 1 : 0);
+})().catch((e) => { console.log('✗ 試しが止まった：' + String(e && e.stack || e).slice(0, 400)); process.exit(1); });
