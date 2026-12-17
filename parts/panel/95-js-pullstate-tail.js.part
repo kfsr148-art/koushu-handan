@@ -235,19 +235,20 @@
   function sfList() { try { var a = JSON.parse(localStorage.getItem(SF_KEY) || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && Date.now() - x.at < 43200000; }) : []; } catch (e) { return []; } }
   function sfSave(a) { try { localStorage.setItem(SF_KEY, JSON.stringify(a.slice(-5))); } catch (e) { } }
   function sfHm(ms) { var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-  function sfFlush(tp) { var a = sfList(); if (!a.length) { return; } sfSave([]); a.forEach(function (x) { try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: 'sendfail ' + x.what + ' ' + x.st + ' ' + sfHm(x.at) }).catch(function () { }); } catch (e) { } }); }
+  /* 枠 855・856（v341・2026-12-17）：元が分かった。ntfy.sh の入口（ntlb）は、Origin か Referer の見出しが付いた「送り」を全部 403（code 40399・blocked）で断るようになった。
+     ブラウザの POST は必ず Origin を付けるので、iPhone の Safari でもパネルの送りは全部届かない（読む方の json?poll は今も通る）。雲の WebKit の試し（w848）で 403 を見て、curl で見出しを一つずつ足して確かめた。
+     ＊直し：送りは GET の …/publish?message=… を no-cors・referrerPolicy no-referrer で投げる（Origin も Referer も付かない）。応えは読めない（opaque）ので、
+       1.5 秒後に同じ話題を poll で読み、送った字が届いていれば「送った」。届いていなければ 3 秒あけて一度送り直し、それでも無ければ「送れない 届かない」と異変 */
+  function ntPub(tp, body) { return fetch('https://ntfy.sh/' + encodeURIComponent(tp) + '/publish?message=' + encodeURIComponent(body), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }); }
+  function ntSeen(tp, body, since) { return fetch('https://ntfy.sh/' + encodeURIComponent(tp) + '/json?poll=1&since=' + since, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) { return String(t || '').split(String.fromCharCode(10)).some(function (l) { try { var j = JSON.parse(l); return j && j.event === 'message' && j.message === body; } catch (e) { return false; } }); }); }
+  function sfFlush(tp) { var a = sfList(); if (!a.length) { return; } sfSave([]); a.forEach(function (x) { try { ntPub(tp, 'sendfail ' + x.what + ' ' + x.st + ' ' + sfHm(x.at)).catch(function () { }); } catch (e) { } }); }
   function ntPost(tp, body, say, what) {
-    var tries = 0;
+    var tries = 0, t0 = Math.floor(Date.now() / 1000) - 5;
+    var miss = function () { if (tries < 2) { setTimeout(go, 3000); return; } say('送れない 届かない'); sfAdd(what, 0); };
+    var check = function () { setTimeout(function () { ntSeen(tp, body, t0).then(function (hit) { if (hit) { say('送った'); sfFlush(tp); } else { miss(); } }, function () { say('送った（確かめられない）'); }); }, 1500); };
     var go = function () {
       tries++;
-      try {
-        fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: body }).then(function (r) {
-          if (r && r.ok) { say('送った'); sfFlush(tp); return; }
-          var st = r ? r.status : 0;
-          if (tries < 2) { setTimeout(go, 3000); return; }
-          say('送れない ' + st + (st === 429 ? ' 回線の上限' : (st >= 500 ? ' ntfy の不調' : ''))); sfAdd(what, st);
-        }, function () { if (tries < 2) { setTimeout(go, 3000); return; } say('送れない 通信'); sfAdd(what, 0); });
-      } catch (e) { say('送れない 通信'); sfAdd(what, 0); }
+      try { ntPub(tp, body).then(check, miss); } catch (e) { say('送れない 通信'); sfAdd(what, 0); }
     };
     go();
   }
@@ -297,7 +298,7 @@
     var bl = $('beatLine'); if (bl && !bl.hidden && String(bl.textContent || '').trim()) { o.push(String(bl.textContent).trim()); }
     var pw = $('pipeWarn'); if (pw && !/(^| )hide( |$)/.test(pw.className) && String(pw.textContent || '').trim()) { o.push(String(pw.textContent).trim()); }
     try { omoteRows().forEach(function (R) { if (R.key !== 'red' && R.key !== 'watchStop') { return; } var v = null; try { v = R.from(d, c); } catch (e) { v = null; } (Array.isArray(v) ? v : [v]).forEach(function (t) { if (t && o.indexOf(String(t)) < 0) { o.push(String(t)); } }); }); } catch (e) { }
-    try { sfList().forEach(function (x) { o.push('「' + x.what + '」が ' + sfHm(x.at) + ' に送れなかった（' + (x.st ? 'ntfy の応え ' + x.st + (x.st === 429 ? '・回線の上限' : '') : '通信が届かない') + '）。次に送れた時に VAIO へ知らせる'); }); } catch (e) { }   /* 枠 848 */
+    try { sfList().forEach(function (x) { o.push('「' + x.what + '」が ' + sfHm(x.at) + ' に送れなかった（' + (x.st ? 'ntfy の応え ' + x.st + (x.st === 429 ? '・回線の上限' : '') : '送った字が知らせに届いていない') + '）。次に送れた時に VAIO へ知らせる'); }); } catch (e) { }   /* 枠 848 */
     return o;
   }
   function paintIhen() {

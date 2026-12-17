@@ -5,8 +5,9 @@
 //   ＊試す事：
 //     一、訳す に X の投稿のリンク → 使い捨ての話題に『yaku https://x.com/<名>/status/<番号>』が届く・釦の字が「送った」
 //     二、要点 に YouTube のリンク → 『yoyaku https://www.youtube.com/watch?v=<id>』が届く・釦の字が「送った」
-//     三、ntfy が 429 を返す時（作り値）→ 3 秒あけて一度送り直し、それでも駄目なら釦が「送れない 429 回線の上限」・異変の釦に 1 件
-//     四、その後に送れた時 → 『sendfail 訳す 429 HH:MM』が届き、異変の控えが消える
+//     三、送りが届かない時（作り値：publish を 403 で返す）→ 3 秒あけて一度送り直し、それでも届かなければ釦が「送れない 届かない」・異変の釦に 1 件
+//     四、その後に送れた時 → 『sendfail 訳す 0 HH:MM』が届き、異変の控えが消える
+//   ＊枠 855・856（v341）：ntfy.sh は Origin・Referer の付いた送りを 403 で断る。パネルは GET の publish を no-cors・no-referrer で投げ、poll で届いたかを確かめる
 //   ＊どれか一つでも違えば終了コード 1（雲の走りが落ちる）。
 'use strict';
 const http = require('http');
@@ -75,8 +76,9 @@ async function press(page, id, clip, want) {
   page.on('pageerror', (e) => errs.push(String(e && e.message || e).slice(0, 120)));
   // 落ちた訳を見る：WebKit が送りを落とした時の字（requestfailed）と、ntfy の応えの状態・CORS の見出し
   const net = [];
-  page.on('requestfailed', (q) => { if (/ntfy\.sh/.test(q.url()) && q.method() === 'POST') { net.push('落ちた：' + String((q.failure() || {}).errorText || '').slice(0, 120)); } });
-  page.on('response', (r) => { if (/ntfy\.sh/.test(r.url()) && r.request().method() === 'POST') { const h = r.headers(); net.push('応え：' + r.status() + '・ACAO=' + (h['access-control-allow-origin'] || '無し')); } });
+  page.on('requestfailed', (q) => { if (/ntfy\.sh\/[^?]*\/publish/.test(q.url())) { net.push('落ちた：' + String((q.failure() || {}).errorText || '').slice(0, 120)); } });
+  page.on('request', (q) => { if (/ntfy\.sh\/[^?]*\/publish/.test(q.url())) { const h = q.headers(); net.push('送り：' + q.method() + '・Origin=' + (h.origin || '無し') + '・Referer=' + (h.referer || '無し')); } });
+  page.on('response', (r) => { if (/ntfy\.sh\/[^?]*\/publish/.test(r.url())) { net.push('応え：' + r.status()); } });
   // 同じ機械から node で直に送った時の応え（ブラウザを通さない）
   try { const r0 = await fetch('https://ntfy.sh/' + TOPIC, { method: 'POST', body: 'probe' }); const t0 = await r0.text(); out.push('node から直に送った応え：' + r0.status + '・ACAO=' + (r0.headers.get('access-control-allow-origin') || '無し') + (r0.ok ? '' : '・' + t0.slice(0, 120).replace(/\s+/g, ' '))); } catch (e) { out.push('node から直に送れない：' + String(e.message).slice(0, 80)); }
   await page.goto(base, { waitUntil: 'load' });
@@ -94,25 +96,26 @@ async function press(page, id, clip, want) {
   const got12 = await waitFor(async () => { const m = await polled(); return (m.indexOf(want1) >= 0 && m.indexOf(want2) >= 0) ? m : null; }, 30000);
   if (got12) { ok('一・二：使い捨ての話題に yaku（X）と yoyaku（YouTube）が一通ずつ届いた'); } else { const m = await polled(); ng('一・二：知らせに届いていない（届いた本文の頭：' + m.map((x) => x.split(' ')[0]).join(',') + '）'); }
 
-  // 三、ntfy が 429 を返す時（作り値。この間は本物の ntfy へ送らない）
+  // 三、送りが届かない時（作り値。この間は本物の ntfy へ送らない：publish は 403 を返し、届いた事にならない）
   let posts = 0;
-  await page.route('https://ntfy.sh/**', (route) => { if (route.request().method() === 'POST') { posts++; route.fulfill({ status: 429, body: '{"code":42901}' }); } else { route.continue(); } });
+  await page.route(/https:\/\/ntfy\.sh\/[^?]*\/publish.*/, (route) => { posts++; route.fulfill({ status: 403, body: '{"code":40399}' }); });
   await page.waitForTimeout(4500);   // 一・二の「送った」が元の字へ戻るのを待つ
-  const c = await press(page, 'btnYaku', X_URL, '送れない 429 回線の上限');
-  const c2 = await waitFor(async () => { const t = await page.textContent('#btnYaku'); return /送れない/.test(t) ? t : null; }, 12000);
-  if (c2 === '送れない 429 回線の上限' && posts === 2) { ok('三、429：3 秒あけて一度送り直し（POST 2 回）、釦の字「送れない 429 回線の上限」'); } else { ng('三、429：字「' + (c2 || c.got) + '」・POST ' + posts + ' 回'); }
+  const X_URL2 = X_URL.replace(/[0-9]$/, (d) => String((Number(d) + 1) % 10));   // 一の送りと違う字（届いた事にならないように）
+  const c = await press(page, 'btnYaku', X_URL2, '送れない 届かない');
+  const c2 = await waitFor(async () => { const t = await page.textContent('#btnYaku'); return /送れない/.test(t) ? t : null; }, 15000);
+  if (c2 === '送れない 届かない' && posts === 2) { ok('三、届かない：3 秒あけて一度送り直し（送り 2 回）、釦の字「送れない 届かない」'); } else { ng('三、届かない：字「' + (c2 || c.got) + '」・送り ' + posts + ' 回'); }
   const ih = await waitFor(async () => { const t = await page.textContent('#btnIhen'); return /異変 [1-9]/.test(t) ? t : null; }, 7000);
   await page.evaluate(() => { const b = document.getElementById('btnIhen'); if (b && b.getAttribute('aria-expanded') !== 'true') { b.click(); } });
   const lst = await page.evaluate(() => (document.getElementById('ihenList') || {}).textContent || '');
-  if (ih && /「訳す」が [0-9]{2}:[0-9]{2} に送れなかった（ntfy の応え 429・回線の上限）/.test(lst)) { ok('三、異変：釦に件数・一覧に「「訳す」が HH:MM に送れなかった（ntfy の応え 429・回線の上限）」'); } else { ng('三、異変：釦「' + (ih || '') + '」・一覧に送れなかった行が無い'); }
+  if (ih && /「訳す」が [0-9]{2}:[0-9]{2} に送れなかった（送った字が知らせに届いていない）/.test(lst)) { ok('三、異変：釦に件数・一覧に「「訳す」が HH:MM に送れなかった（送った字が知らせに届いていない）」'); } else { ng('三、異変：釦「' + (ih || '') + '」・一覧に送れなかった行が無い'); }
 
   // 四、その後に送れた時：控えを VAIO へ知らせて消す
-  await page.unroute('https://ntfy.sh/**');
+  await page.unroute(/https:\/\/ntfy\.sh\/[^?]*\/publish.*/);
   await page.waitForTimeout(4500);
   const d = await press(page, 'btnYt', 'https://www.youtube.com/watch?v=' + YT_ID, '送った');
-  const sf = await waitFor(async () => { const m = await polled(); return m.find((x) => /^sendfail 訳す 429 [0-9]{2}:[0-9]{2}$/.test(x)) || null; }, 30000);
+  const sf = await waitFor(async () => { const m = await polled(); return m.find((x) => /^sendfail 訳す 0 [0-9]{2}:[0-9]{2}$/.test(x)) || null; }, 30000);
   const left = await page.evaluate(() => { try { return JSON.parse(localStorage.getItem('kh_send_fail') || '[]').length; } catch (e) { return -1; } });
-  if (d.got === '送った' && sf && left === 0) { ok('四、次に送れた時：『sendfail 訳す 429 HH:MM』が届き、端末の控えは 0 件'); } else { ng('四、次に送れた時：字「' + d.got + '」・sendfail ' + (sf ? '届いた' : '届かない') + '・控え ' + left + ' 件'); }
+  if (d.got === '送った' && sf && left === 0) { ok('四、次に送れた時：『sendfail 訳す 0 HH:MM』が届き、端末の控えは 0 件'); } else { ng('四、次に送れた時：字「' + d.got + '」・sendfail ' + (sf ? '届いた' : '届かない') + '・控え ' + left + ' 件'); }
 
   out.push('WebKit の送りの記録（' + net.length + ' 件）：' + net.slice(0, 8).join(' ／ '));
   if (errs.length) { out.push('（頁の例外 ' + errs.length + ' 件：' + errs.slice(0, 3).join(' ／ ') + '）'); }

@@ -1101,7 +1101,7 @@ function staticParts() {
         {
           const hr = html.slice(html.indexOf('id="halfRow"'), html.indexOf('</div>', html.indexOf('id="btnCopyBoard"')));
           const g781 = hr.indexOf('id="doneBox"') >= 0 && hr.indexOf('id="btnYaku"') > hr.indexOf('id="doneBox"') && hr.indexOf('id="btnYaku"') < hr.indexOf('id="btnSteps"') && /<button type="button" class="cpall hide" id="btnYaku">訳す<\/button>/.test(hr)
-            && html.indexOf("ntPost(tp, u, ySay, '訳す');") > 0 && html.indexOf("fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: body })") > 0 && html.indexOf("if (tries < 2) { setTimeout(go, 3000); return; }") > 0 && html.indexOf("say('送れない ' + st + (st === 429 ? ' 回線の上限'") > 0 && html.indexOf("return 'yaku ' + x;") > 0 && html.indexOf("ykb.classList.toggle('hide', !dbx.classList.contains('hide'))") > 0 && html.indexOf("'https://x.com/' + m[1] + '/status/' + m[2]") > 0;
+            && html.indexOf("ntPost(tp, u, ySay, '訳す');") > 0 && html.indexOf("'/publish?message=' + encodeURIComponent(body), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }") > 0 && html.indexOf("if (tries < 2) { setTimeout(go, 3000); return; } say('送れない 届かない'); sfAdd(what, 0);") > 0 && html.indexOf("ntSeen(tp, body, t0).then(function (hit) { if (hit) { say('送った'); sfFlush(tp); }") > 0 && html.indexOf("return 'yaku ' + x;") > 0 && html.indexOf("ykb.classList.toggle('hide', !dbx.classList.contains('hide'))") > 0 && html.indexOf("'https://x.com/' + m[1] + '/status/' + m[2]") > 0;
           if (g781) { ok('枠 781：「訳す」は上の段のヨシ待ちの後（くわしくの前）・周りと同じ cpall・ヨシ待ちが隠れている間だけ出る・送りは yaku と x.com の形だけ'); }
           else { ng('枠 781 の訳す釦が違う：' + hr.slice(0, 500)); }
           /* 枠 787（v323）：同じ釦に YouTube のリンク（watch?v=・youtu.be/・shorts/・m.）を貼ると『yoyaku https://www.youtube.com/watch?v=<id>』に揃えて送る。X は今まで通り yaku */
@@ -1257,7 +1257,7 @@ function staticParts() {
     }
     /* 枠 848（v340）：訳す・要点が送れなかった時は端末に控えて異変に出し、次に送れた時に sendfail で VAIO へ知らせる（ブラウザで押す試しは雲の w848-webkit-send.yml） */
     {
-      const need = ['var SF_KEY = \'kh_send_fail\';', 'sfAdd(what, st);', 'sfAdd(what, 0);', 'say(\'送った\'); sfFlush(tp); return;', 'body: \'sendfail \' + x.what', 'sfList().forEach(function (x) { o.push('];
+      const need = ['var SF_KEY = \'kh_send_fail\';', 'sfAdd(what, 0);', 'say(\'送った\'); sfFlush(tp);', 'ntPub(tp, \'sendfail \' + x.what', 'sfList().forEach(function (x) { o.push(', 'referrerPolicy: \'no-referrer\''];
       const miss = need.filter((t) => H.indexOf(t) < 0);
       if (!miss.length) { ok('枠 848：送れなかった事を控えて異変に出し、次に送れた時に VAIO へ sendfail で知らせる'); } else { ng('枠 848：送れなかった時の控え・異変・知らせの字面が足りない：' + miss.join(' ／ ')); }
       if (H.indexOf('id="btnCopyUrl">様子</button>') >= 0 && H.indexOf('var back = \'様子\';') >= 0) { ok('枠 849：釦の名は「様子」（押した後に戻る字も「様子」）'); } else { ng('枠 849：釦の名が「様子」でない'); }
