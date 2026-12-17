@@ -1833,7 +1833,7 @@ try {
       if (!r) { ng(w + 'x' + h + '：測れない（箱）'); continue; }
       if (!r.pbExists) { ng(w + 'x' + h + '：箱（#progBox）が無い'); continue; }
       if (!r.pbShown) { ng(w + 'x' + h + '：作業中なのに箱が出ない'); }
-      else if (r.pbPrev !== 'P') { ng(w + 'x' + h + '：箱が使用量（#usageMsg）の直後にない（直前＝' + r.pbPrev + '）'); }   /* v220（枠 百四十三）：見出し→使用量の三つ→箱。箱の直前は使用量の説明の行（#usageMsg の <p>） */
+      else if (r.pbPrev !== 'HEADER') { ng(w + 'x' + h + '：箱が見出しの帯（使用量の三つを中に持つ・枠 846）の直後にない（直前＝' + r.pbPrev + '）'); }   /* 枠 846（v338）：使用量の三つは見出しの帯の中へ移したので、箱の直前は見出しの帯（HEADER） */   /* v220（枠 百四十三）：見出し→使用量の三つ→箱。箱の直前は使用量の説明の行（#usageMsg の <p>） */
       else if (r.pbTop < r.pbHeadBottom - 1 || r.pbTop - r.pbHeadBottom > 120) { ng(w + 'x' + h + '：箱が見出しと使用量のすぐ下でない（見出しの下端 ' + r.pbHeadBottom + '・箱の上端 ' + r.pbTop + '）'); }
       else if (r.pbRows !== 2 || !r.pbEta || !r.pbGauge) { ng(w + 'x' + h + '：箱の中が「終わる見込み」と手順のゲージの二行でない（' + r.pbRows + '行・見込み' + r.pbEta + '・ゲージ' + r.pbGauge + '）'); }
       else if (r.pbBorder < 1) { ng(w + 'x' + h + '：一つの箱に見えない（枠が無い）'); }
