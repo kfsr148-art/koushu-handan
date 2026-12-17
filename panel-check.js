@@ -1276,6 +1276,9 @@ function staticParts() {
       /* 枠 863・864・865（v347）：四段目（確かめる・返しを書く・分かりやすく）と要点のふつうの記事。送りは受け口の /ask（X-Kind） */
       if (H.indexOf('id="askRow"') >= 0 && H.indexOf('id="btnKaku"') >= 0 && H.indexOf('id="btnKaesu"') >= 0 && H.indexOf('id="btnWakari"') >= 0 && H.indexOf('id="wakariIn" accept="image/*"') >= 0 && H.indexOf('function askSend(kind, body, say, what, again)') >= 0 && H.indexOf("a + '/ask'") >= 0 && H.indexOf("askSend('kiji', ga[0], tSay, '要点')") >= 0) { ok('枠 863・864・865：四段目の三つの釦と要点のふつうの記事（受け口の /ask）'); }
       else { ng('枠 863・864・865：四段目の釦か /ask の字面が無い'); }
+      /* 枠 859（v348）：まとめを写した時・見渡しを開いた時に yomu を送る（鍵の字がある時だけ・60 秒に一度） */
+      if (H.indexOf('function yomuSend()') >= 0 && H.indexOf("copyBundle(this); try { yomuSend(); } catch (e) { }") >= 0 && H.indexOf("if (miwaOpen) { try { yomuSend(); } catch (e) { } }") >= 0 && H.indexOf("'yomu ' + Math.floor(Date.now() / 1000)") >= 0) { ok('枠 859：まとめ・見渡しで読んだ印を送る'); }
+      else { ng('枠 859：読んだ印の送りの字面が無い'); }
     }
     /* 枠 854：「手伝い0本なのに拾える件」は窓が作業中（足跡10分以内）なら出さず、一番古い件が10分待った時だけ出す（panel-view.js の redThree） */
     {

@@ -217,7 +217,7 @@
        ヨシか指示かを分ける作りだったことも、そこに残っている。 */
 
   $('btnCopyAll').addEventListener('click', function () { copyAll(this); });
-  $('btnCopyBoard').addEventListener('click', function () { copyBundle(this); });
+  $('btnCopyBoard').addEventListener('click', function () { copyBundle(this); try { yomuSend(); } catch (e) { } });   /* 枠 859（v348）：まとめを写したら、その刻までの札を読んだ印にする */
   (function () { var bx = $('matomeBox'); if (bx) { bx.addEventListener('click', function () { bx.hidden = true; }); } })();   /* 枠 841：三行の箱は押すと閉じる */
   $('btnCopyUrl').addEventListener('click', function () { copyUrl(this); });
   $('btnSteps').addEventListener('click', function () { stepsOpen = !stepsOpen; paintStateLine(); try { paintDoneFold(); } catch (e) { } });   /* v202 */
@@ -291,6 +291,10 @@
       r.text().then(function (t) { say('送れない ' + r.status + ' ' + String(t || '').slice(0, 20)); }, function () { say('送れない ' + r.status); }); sfAdd(what, r.status);
     }, function () { if (!again) { askSend(kind, body, say, what, true); return; } say('送れない 受け口に届かない'); sfAdd(what, 0); });
   }
+  /* 枠 859（v348・2026-12-17 本人「本人がまとめを開いた時・見渡しを見た時に、ひとりでに読んだ印に」）：『yomu <秒>』を受け口の道（870）で送る。VAIO が senko-read-at.txt を新しい方へ進め、数（panelView.left）が減る。
+     鍵の字がある時だけ（ntfy へ直には断られる）・60 秒に一度まで。センコが読んだ時の印は今まで通りセンコの側（read.txt）。 */
+  var yomuAt = 0;
+  function yomuSend() { if (!gateCfg() || Date.now() - yomuAt < 60000) { return; } var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } yomuAt = Date.now(); ntPub(tp, 'yomu ' + Math.floor(Date.now() / 1000)).catch(function () { yomuAt = 0; }); }
   function ntPub(tp, body) {
     if (gateCfg()) { return gateSend(body, false); }
     return fetch('https://ntfy.sh/' + encodeURIComponent(tp) + '/publish?message=' + encodeURIComponent(body), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
@@ -407,7 +411,7 @@
     return ['一 動いているか：' + run, '二 止まり：' + (st.length ? st.length + '件 ／ ' + st.slice(0, 3).join(' ／ ') : '無し'), '三 手が要る物：' + (hd.length ? hd.join(' ／ ') : '無し')];
   }
   function paintMiwa() { var b = $('btnMiwa'), ul = $('miwaList'); if (!b || !ul) { return; } b.setAttribute('aria-expanded', miwaOpen ? 'true' : 'false'); ul.hidden = !miwaOpen; ul.innerHTML = miwaOpen ? miwaLines().map(function (t) { return '<li class="steps"><p class="m">' + esc(t) + '</p></li>'; }).join('') : ''; }
-  if ($('btnMiwa')) { $('btnMiwa').addEventListener('click', function () { miwaOpen = !miwaOpen; paintMiwa(); }); setInterval(function () { try { if (miwaOpen) { paintMiwa(); } } catch (e) { } }, 5000); }
+  if ($('btnMiwa')) { $('btnMiwa').addEventListener('click', function () { miwaOpen = !miwaOpen; paintMiwa(); if (miwaOpen) { try { yomuSend(); } catch (e) { } } });   /* 枠 859（v348）：見渡しを開いたら読んだ印 */ setInterval(function () { try { if (miwaOpen) { paintMiwa(); } } catch (e) { } }, 5000); }
   setInterval(function () { try { paintIhen(); } catch (e) { } }, 5000);
   $('pointVeil').addEventListener('click', function (e) { pointTap(e); });   /* v191：幕が押しを受ける */
   window.addEventListener('pageshow', pointGameDone);
