@@ -194,9 +194,11 @@
     <button type="button" class="cpall" id="btnYt">要点</button>
     <!-- 枠 853（v343）：「並べ直す」。押すと並べ直しの間になり、釦を二つ続けて押すとその二つの場所が入れ替わる（間の中は釦の働きは走らない）。もう一度押すと終わり、並びはこの端末に残る（kh_btn_order）。長押しや引きずりは使わない（iPhone の Safari で字の選びと重なるため・reports/w853-research.md）。 -->
     <button type="button" class="cpall" id="btnNarabe" aria-pressed="false">並べ直す</button>
-    <span class="cpall hide" id="slotSp" aria-hidden="true"></span>
+    <!-- 枠 858（v344）：「見渡し」。押すと三つ（動いているか・止まり・手が要る物）を下に開く。材料はパネルが持つ state.json と異変の一覧だけ（新しい送りは無い）。 -->
+    <button type="button" class="cpall" id="btnMiwa" aria-expanded="false">見渡し</button>
   </div>
   <ul id="ihenList" class="todoList ihenlist" hidden></ul>
+  <ul id="miwaList" class="todoList ihenlist" hidden></ul>
   <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。
        ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->
   <div id="shelfBox" class="shelfbox" hidden></div>

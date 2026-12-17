@@ -1262,8 +1262,11 @@ function staticParts() {
       if (!miss.length) { ok('枠 848：送れなかった事を控えて異変に出し、次に送れた時に VAIO へ sendfail で知らせる'); } else { ng('枠 848：送れなかった時の控え・異変・知らせの字面が足りない：' + miss.join(' ／ ')); }
       if (H.indexOf('id="btnCopyUrl">様子</button>') >= 0 && H.indexOf('var back = \'様子\';') >= 0) { ok('枠 849：釦の名は「様子」（押した後に戻る字も「様子」）'); } else { ng('枠 849：釦の名が「様子」でない'); }
       /* 枠 853（v343）：並べ直す釦。二つ続けて押すと入れ替え・間の中は釦の働きを止める（捕まえる側で止める）・並びは kh_btn_order・各段の数は変わらない（一つと一つの入れ替え） */
-      if (H.indexOf('id="btnNarabe"') >= 0 && H.indexOf("document.querySelector('.shotsrow.btn4row')") >= 0 && H.indexOf('id="slotSp"') >= 0 && H.indexOf("KEY = 'kh_btn_order'") >= 0 && H.indexOf("ev.preventDefault(); ev.stopPropagation();") >= 0 && H.indexOf("}, true);") >= 0 && H.indexOf('.narabe-on .btn4row > .cpall') >= 0) { ok('枠 853：並べ直す釦（二つ続けて押すと入れ替え・間の中は釦の働きを止める・並びはこの端末の kh_btn_order）'); }
+      if (H.indexOf('id="btnNarabe"') >= 0 && H.indexOf("document.querySelector('.shotsrow.btn4row')") >= 0 && H.indexOf("KEY = 'kh_btn_order'") >= 0 && H.indexOf("ev.preventDefault(); ev.stopPropagation();") >= 0 && H.indexOf("}, true);") >= 0 && H.indexOf('.narabe-on .btn4row > .cpall') >= 0) { ok('枠 853：並べ直す釦（二つ続けて押すと入れ替え・間の中は釦の働きを止める・並びはこの端末の kh_btn_order）'); }
       else { ng('枠 853：並べ直す釦の字面が無い'); }
+      /* 枠 858（v344）：見渡し。三つ（動いているか・止まり・手が要る物）・材料はパネルが持つ物だけ（新しい送りは無い） */
+      if (H.indexOf('id="btnMiwa"') >= 0 && H.indexOf('<ul id="miwaList"') >= 0 && H.indexOf('function miwaLines()') >= 0 && H.indexOf("'一 動いているか：'") >= 0 && H.indexOf("'二 止まり：'") >= 0 && H.indexOf("'三 手が要る物：'") >= 0) { ok('枠 858：見渡しの釦（動いているか・止まり・手が要る物の三つを下に開く）'); }
+      else { ng('枠 858：見渡しの釦の字面が無い'); }
     }
     /* 枠 854：「手伝い0本なのに拾える件」は窓が作業中（足跡10分以内）なら出さず、一番古い件が10分待った時だけ出す（panel-view.js の redThree） */
     {

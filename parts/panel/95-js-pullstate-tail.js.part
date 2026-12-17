@@ -310,6 +310,20 @@
     ul.innerHTML = ihenOpen ? (it.length ? it.map(function (t) { return '<li class="steps"><p class="m">' + esc(t) + '</p></li>'; }).join('') : '<li class="steps"><p class="m">異変はありません</p></li>') : '';
   }
   $('btnIhen').addEventListener('click', function () { ihenOpen = !ihenOpen; paintIhen(); });
+  /* 枠 858（v344）：見渡し。一 動いているか（状態と、その様子が何分前か）二 止まり（異変の一覧と同じ物差し・枠 862 と揃える）三 手が要る物（ヨシ待ち・黒い窓に打つ一行・送れなかった釦）。 */
+  var miwaOpen = false;
+  function miwaLines() {
+    var d = lastStateObj || {}, now = Math.floor(Date.now() / 1000), age = d.at ? Math.max(0, Math.round((now - Number(d.at)) / 60)) : -1;
+    var run = (age < 0) ? '分からない（様子がまだ届いていない）' : (age > 5 ? '連絡なし（最後の様子は ' + age + '分前・' + String(d.stat || '') + '）' : String(d.stat || '不明') + (d.subj ? '：' + String(d.subj).slice(0, 40) : '') + (d.kumo ? '／' + String(d.kumo).slice(0, 30) : '') + '（' + age + '分前の様子）');
+    var st = []; try { st = ihenItems().slice(); } catch (e) { }
+    var hd = [], yn = 0; try { yn = (lastYoshiOpen || []).length; } catch (e) { }
+    if (yn) { hd.push('ヨシ待ち ' + yn + '件（上の「👈 ヨシ待ち」から）'); }
+    try { hopList(d).forEach(function (x) { hd.push('黒い窓に打つ：' + String(x.line).slice(0, 40)); }); } catch (e) { }
+    try { if (sfList().length) { hd.push('送れなかった釦 ' + sfList().length + '件（送りの道の決めが要る）'); } } catch (e) { }
+    return ['一 動いているか：' + run, '二 止まり：' + (st.length ? st.length + '件 ／ ' + st.slice(0, 3).join(' ／ ') : '無し'), '三 手が要る物：' + (hd.length ? hd.join(' ／ ') : '無し')];
+  }
+  function paintMiwa() { var b = $('btnMiwa'), ul = $('miwaList'); if (!b || !ul) { return; } b.setAttribute('aria-expanded', miwaOpen ? 'true' : 'false'); ul.hidden = !miwaOpen; ul.innerHTML = miwaOpen ? miwaLines().map(function (t) { return '<li class="steps"><p class="m">' + esc(t) + '</p></li>'; }).join('') : ''; }
+  if ($('btnMiwa')) { $('btnMiwa').addEventListener('click', function () { miwaOpen = !miwaOpen; paintMiwa(); }); setInterval(function () { try { if (miwaOpen) { paintMiwa(); } } catch (e) { } }, 5000); }
   setInterval(function () { try { paintIhen(); } catch (e) { } }, 5000);
   $('pointVeil').addEventListener('click', function (e) { pointTap(e); });   /* v191：幕が押しを受ける */
   window.addEventListener('pageshow', pointGameDone);
@@ -406,7 +420,7 @@
     document.addEventListener('click', function (ev) {
       if (!on) { return; }
       var u = unit(ev.target);
-      if (!u || u === nb || u.id === 'slotSp') { return; }
+      if (!u || u === nb) { return; }
       ev.preventDefault(); ev.stopPropagation();
       if (!sel) { sel = u; u.classList.add('narabe-sel'); return; }
       if (sel === u) { sel.classList.remove('narabe-sel'); sel = null; return; }
