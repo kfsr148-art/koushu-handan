@@ -192,8 +192,9 @@
   <div class="ihenrow btn4row" id="ihenRow">
     <button type="button" class="cpall" id="btnIhen" aria-expanded="false">異変 0件</button>
     <button type="button" class="cpall" id="btnYt">要点</button>
-    <span class="cpall hide" aria-hidden="true"></span>
-    <span class="cpall hide" aria-hidden="true"></span>
+    <!-- 枠 853（v343）：「並べ直す」。押すと並べ直しの間になり、釦を二つ続けて押すとその二つの場所が入れ替わる（間の中は釦の働きは走らない）。もう一度押すと終わり、並びはこの端末に残る（kh_btn_order）。長押しや引きずりは使わない（iPhone の Safari で字の選びと重なるため・reports/w853-research.md）。 -->
+    <button type="button" class="cpall" id="btnNarabe" aria-pressed="false">並べ直す</button>
+    <span class="cpall hide" id="slotSp" aria-hidden="true"></span>
   </div>
   <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。

@@ -240,6 +240,10 @@
      ＊隠す物（遠隔が無い・終わりました0件・くわしくの中身が無い）は visibility:hidden で場所だけ取っておく。数や出し入れが変わっても、ほかの釦の場所は動かない。
      ＊高さは字が一番多い釦（直近に終わった仕事（N件）・遠隔の名と pid）が折り返しても収まる値。 */
   .btn4row{display:flex; flex-wrap:nowrap; gap:8px; margin:8px 14px 0; align-items:stretch;}
+  /* 枠 853（v343）：並べ直しの間。入れ替えられる釦は点線、一つ目に選んだ釦は緑の枠 */
+  .narabe-on .btn4row > .cpall, .narabe-on .btn4row > .done-box{outline:2px dashed rgba(128,128,128,.7); outline-offset:-2px;}
+  .btn4row > .narabe-sel, .narabe-on .btn4row > .narabe-sel{outline:3px solid #5ad07a; outline-offset:-3px;}
+  .narabe-on #btnNarabe{outline:3px solid #5ad07a; outline-offset:-3px;}
   .btn4row > .cpall, .btn4row > .done-box{flex:1 1 25%; min-width:0; width:auto; margin:0; box-sizing:border-box; min-height:72px; height:72px;}   /* v257（枠 二百八十八）：八つとも決め打ちの高さ（min-height だけだと遠隔の字が三行の時に上の段だけ伸びた。grid-auto-rows:1fr は一番高い段に揃うので使わない） */
   .btn4row > .cpall, .btn4row > .done-box > .cpall{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:13px; line-height:1.25; padding:6px 4px; overflow-wrap:anywhere; word-break:break-word; white-space:normal; text-decoration:none; box-sizing:border-box;}
   .btn4row > .done-box{display:flex; padding:0;}

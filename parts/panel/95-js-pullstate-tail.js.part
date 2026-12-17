@@ -384,6 +384,35 @@
     fix(document.body);
     try { new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') { fix(m.target); } else { for (var i = 0; i < m.addedNodes.length; i++) { fix(m.addedNodes[i]); } } }); }).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) { }
   })();
+  /* 枠 853（v343）：釦の並べ直し。二つ続けて押すと場所を入れ替える（行をまたいでも一つと一つなので、各段の数は変わらない）。並びは kh_btn_order にこの端末だけ残す。 */
+  (function () {
+    var KEY = 'kh_btn_order', ROWS = ['halfRow', 'shotsRow', 'ihenRow'], on = false, sel = null;
+    var rowEls = function () { return ROWS.map(function (id) { return id === 'shotsRow' ? document.querySelector('.shotsrow.btn4row') : document.getElementById(id); }); };
+    var ids = function (r) { return Array.prototype.map.call(r.children, function (c) { return c.id || ''; }); };
+    var save = function () { try { localStorage.setItem(KEY, JSON.stringify(rowEls().map(ids))); } catch (e) { } };
+    try {
+      var rs = rowEls(), got = JSON.parse(localStorage.getItem(KEY) || 'null');
+      var now = rs.map(ids), flat = function (a) { return a.reduce(function (x, y) { return x.concat(y); }, []).slice().sort().join(','); };
+      if (rs.every(Boolean) && Array.isArray(got) && got.length === rs.length && flat(got) === flat(now) && flat(now).indexOf(',,') < 0 && got.every(function (g, i) { return g.length === now[i].length; })) {
+        got.forEach(function (g, i) { g.forEach(function (id) { var el = document.getElementById(id); if (el) { rs[i].appendChild(el); } }); });
+      }
+    } catch (e) { }
+    var nb = document.getElementById('btnNarabe');
+    if (!nb) { return; }
+    var unit = function (t) { var rs = rowEls(); while (t && t !== document.body) { if (t.parentNode && rs.indexOf(t.parentNode) >= 0) { return t; } t = t.parentNode; } return null; };
+    var swap = function (a, b) { var pa = a.parentNode, mark = document.createElement('span'); pa.insertBefore(mark, a); b.parentNode.insertBefore(a, b); pa.insertBefore(b, mark); pa.removeChild(mark); };
+    var setOn = function (v) { on = v; if (sel) { sel.classList.remove('narabe-sel'); sel = null; } document.body.classList.toggle('narabe-on', on); nb.textContent = on ? '並べ終わる' : '並べ直す'; nb.setAttribute('aria-pressed', on ? 'true' : 'false'); if (!on) { save(); } };
+    nb.addEventListener('click', function () { setOn(!on); });
+    document.addEventListener('click', function (ev) {
+      if (!on) { return; }
+      var u = unit(ev.target);
+      if (!u || u === nb || u.id === 'slotSp') { return; }
+      ev.preventDefault(); ev.stopPropagation();
+      if (!sel) { sel = u; u.classList.add('narabe-sel'); return; }
+      if (sel === u) { sel.classList.remove('narabe-sel'); sel = null; return; }
+      swap(sel, u); sel.classList.remove('narabe-sel'); sel = null; save();
+    }, true);
+  })();
   showMain();
 })();
 </script>
