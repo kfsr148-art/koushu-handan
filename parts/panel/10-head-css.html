@@ -257,7 +257,8 @@
   .btn4row > #btnYaku.hide, .btn4row > .done-box.hide.yk{display:none;}   /* 枠 781（v321）：訳すは隠れている間は場所を取らない。訳すが出ている間は、隠れたヨシ待ちの箱が場所を譲る（四つの場所は動かない） */
   /* 枠 845（v338・2026-12-17 本人「段と段の隙間を一番上の隙間に合わせて」）：二段目の下にだけ 12px の余りが付いていて、二段目と三段目（異変・要点）の間が上の間より 12px 広かった。段の間はどこも .btn4row の上の 8px だけにし、下の余り 12px は最後の段（#ihenRow）の下へ移す */
   .shotsrow.btn4row{margin-bottom:0;}
-  .ihenrow.btn4row{margin-bottom:12px;}
+  /* 枠 873（v350・2026-12-17 本人「まただが、釦の隙間が違う」）：下の余り 12px を名指しの段（前は .ihenrow）でなく「最後の釦の段」に付ける。段を足しても余りはいつも一番下へ移り、段の間はどこも 8px のまま。開く一覧（異変・見渡し）は釦の段の塊の後ろに置く（枠 874）。 */
+  .btn4row:not(:has(~ .btn4row)){margin-bottom:12px;}
   @media (max-width: 359px) { .btn4row > .cpall, .btn4row > .done-box{min-height:88px; height:88px;} }
   /* まとめて写すの二行：上＝「まとめて写す」・下＝小さく「N件」。0件の時も下の行の高さと幅（二桁が入る3字分）を取っておく */
   #btnCopyBoard .cb-top{display:block;}

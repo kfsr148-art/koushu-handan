@@ -197,7 +197,6 @@
     <!-- 枠 858（v344）：「見渡し」。押すと三つ（動いているか・止まり・手が要る物）を下に開く。材料はパネルが持つ state.json と異変の一覧だけ（新しい送りは無い）。 -->
     <button type="button" class="cpall" id="btnMiwa" aria-expanded="false">見渡し</button>
   </div>
-  <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <!-- 枠 863・865（v347）：四段目。「確かめる」＝写した記事（字かリンク）が正確かを調べて返す／「返しを書く」＝写した人の文への返事の下書き／「分かりやすく」＝固い文の写真を撮って送ると、ふだんの言葉に直して返す。
        答えはどれも知らせで届く。送りは VAIO の受け口へ直に（枠 870 の鍵の字）。VAIO の claude で答え、公開の雲には出さない。 -->
   <div class="askrow btn4row" id="askRow">
@@ -208,6 +207,8 @@
     <span class="cpall hide" id="askSp" aria-hidden="true"></span>
     <input type="file" id="wakariIn" accept="image/*" capture="environment" hidden>
   </div>
+  <!-- 枠 874（v350）：異変の一覧も四段目の下に（前は三段目と四段目の間に割り込んでいた）。釦の段の塊の中には、釦の段のほかに何も置かない（check の決め・枠 873）。 -->
+  <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <ul id="miwaList" class="todoList ihenlist" hidden></ul>
   <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。
        ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->

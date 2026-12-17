@@ -1282,6 +1282,16 @@ function staticParts() {
       /* 枠 872（v349）：四段目も四つ目の場所を空けて、ほかの段と同じ四つ等分の幅（見えない・押せない） */
       if (H.indexOf('<span class="cpall hide" id="askSp" aria-hidden="true"></span>') >= 0) { ok('枠 872：四段目の釦もほかの段と同じ幅（四つ目は空けておく）'); }
       else { ng('枠 872：四段目の空けておく場所が無い'); }
+      /* 枠 873・874（v350）：釦を足してもずれない決め。(一) 釦の段の塊（最初の .btn4row から最後の .btn4row の閉じまで）に、釦の段のほかの物を挟まない（一覧は塊の後ろ） (二) どの段も場所は四つ（隠す物・空けておく場所も数える・input は数えない） (三) 段ごとの margin の名指しは置かない（余りは最後の段の決め一つ） */
+      {
+        const rowsAt = [...H.matchAll(/<div class="[^"]*btn4row[^"]*"[^>]*>/g)].map(m => m.index);
+        const close = (i) => { let d = 0, re = /<(\/?)div\b[^>]*>/g; re.lastIndex = i; let m; while ((m = re.exec(H))) { d += m[1] ? -1 : 1; if (d === 0) { return m.index + m[0].length; } } return -1; };
+        let between = [], slots = [];
+        for (let k = 0; k < rowsAt.length; k++) { const e = close(rowsAt[k]); const inner = H.slice(rowsAt[k], e).replace(/<!--[\s\S]*?-->/g, ''); const kids = inner.slice(inner.indexOf('>') + 1).match(/^    <(a|div|button|span)\b/gm) || []; slots.push(kids.length); if (k + 1 < rowsAt.length) { const gap = H.slice(e, rowsAt[k + 1]).replace(/<!--[\s\S]*?-->/g, '').trim(); if (gap) { between.push(gap.slice(0, 40)); } } }
+        const perRow = (H.match(/\.(halfrow|shotsrow|ihenrow|askrow)\.btn4row\{margin-bottom:(?!0;)/g) || []);
+        if (rowsAt.length >= 4 && !between.length && slots.every(n => n === 4) && !perRow.length) { ok('枠 873・874：釦の段は ' + rowsAt.length + ' つ続けて並び（間に一覧を挟まない）・どの段も場所は四つ・段ごとの下の余りの名指しは無い'); }
+        else { ng('枠 873・874：釦の段の決めが崩れた（間の物 ' + JSON.stringify(between) + '／場所の数 ' + slots.join(',') + '／名指し ' + perRow.join(',') + '）'); }
+      }
     }
     /* 枠 854：「手伝い0本なのに拾える件」は窓が作業中（足跡10分以内）なら出さず、一番古い件が10分待った時だけ出す（panel-view.js の redThree） */
     {
@@ -1290,7 +1300,7 @@ function staticParts() {
     }
     /* 枠 845（v338）：釦の段の間はどこも .btn4row の上の 8px だけ（二段目の下の余り 12px を外し、最後の段 #ihenRow の下へ） */
     {
-      if (H.indexOf('.shotsrow.btn4row{margin-bottom:0;}') >= 0 && H.indexOf('.ihenrow.btn4row{margin-bottom:12px;}') >= 0 && H.indexOf('.shotsrow.btn4row{margin-bottom:12px;}') < 0) { ok('枠 845：釦の三つの段の間はどれも 8px（二段目の下の余りは三段目の下へ）'); } else { ng('枠 845：段の間の余りが揃っていない'); }
+      if (H.indexOf('.shotsrow.btn4row{margin-bottom:0;}') >= 0 && H.indexOf('.btn4row:not(:has(~ .btn4row)){margin-bottom:12px;}') >= 0 && H.indexOf('.shotsrow.btn4row{margin-bottom:12px;}') < 0 && H.indexOf('.ihenrow.btn4row{margin-bottom:12px;}') < 0) { ok('枠 845・873：釦の段の間はどれも 8px（下の余りは名指しの段でなく最後の段へ）'); } else { ng('枠 845：段の間の余りが揃っていない'); }
     }
     /* 六十九：使用量の三本（#usageTag・#usageMsg）はゲージの箱（#progBox）のすぐ下の兄弟（箱の中ではないので、箱が隠れても同じ場所に出る）・くわしくより上。見た目（.usage の CSS）は今のまま */
     {
