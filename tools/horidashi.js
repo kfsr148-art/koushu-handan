@@ -105,13 +105,15 @@ async function fetchSource(s) {
   throw new Error('形が分からない：' + s.kind);
 }
 // 一件を困り事に当てる。当たった困り事（重いのから）を返す
+// 枠 886：英語の言葉は切れ目で見る（前は install の中の stall、change の中の hang に当たっていた・置き場の一番上を当てて分かった）。日本語はそのまま含むかで見る
+function has(hay, w) { w = w.toLowerCase(); if (/^[a-z]/.test(w)) { return new RegExp('(^|[^a-z])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(hay); } return hay.includes(w); }
 function match(it, weights) {
   const hay = (it.title + ' ' + it.text).toLowerCase();
-  if (!MUST.some(w => hay.includes(w))) { return null; }
-  const hits = TROUBLES.map(t => ({ t: t, n: t.words.filter(w => hay.includes(w.toLowerCase())).length })).filter(x => x.n > 0);
+  if (!MUST.some(w => has(hay, w))) { return null; }
+  const hits = TROUBLES.map(t => ({ t: t, n: t.words.filter(w => has(hay, w)).length })).filter(x => x.n > 0);
   if (!hits.length || hits.reduce((a, x) => a + x.n, 0) < 2) { return null; }   // 言葉一つだけの当たりは拾わない（ただ skill と書いてあるだけの物など）
   hits.sort((a, b) => (b.n * (weights[b.t.key] || 1)) - (a.n * (weights[a.t.key] || 1)));
-  return { trouble: hits[0].t, score: hits.reduce((a, x) => a + x.n * (weights[x.t.key] || 1), 0) + Math.min(3, Math.log10(1 + (it.stars || it.points || 0))), words: hits[0].t.words.filter(w => hay.includes(w.toLowerCase())).slice(0, 3) };
+  return { trouble: hits[0].t, score: hits.reduce((a, x) => a + x.n * (weights[x.t.key] || 1), 0) + Math.min(3, Math.log10(1 + (it.stars || it.points || 0))), words: hits[0].t.words.filter(w => has(hay, w)).slice(0, 3) };
 }
 // 今の困り事の重み：直近 3 日の reports/*.md（札の写し）に出た言葉の数
 function troubleWeights() {
