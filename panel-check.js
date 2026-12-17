@@ -1074,7 +1074,7 @@ function staticParts() {
           const ihenJs = html.indexOf('function ihenItems()') >= 0 && html.indexOf("R.key !== 'red' && R.key !== 'watchStop'") >= 0 && html.indexOf("$('beatLine'); if (bl && !bl.hidden") >= 0 && html.indexOf("'異変 ' + it.length + '件'") >= 0 && html.indexOf('pasteHold > Date.now()') >= 0 && html.indexOf('var tX2 = ') >= 0 && html.indexOf('tDiag(t)') >= 0;   /* 枠 833・835（v333）：異変の釦は同じ字なら書き替えない・要点の吹き出しの間は塗らない・要点の X の見分けを広げ、見分けられない写しの形を受け口へ控える */
           const faceCss = html.indexOf('#beatLine, #pipeWarn{display:none !important;}') >= 0 && html.indexOf('html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}') >= 0 && html.indexOf('html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain)') >= 0;
           const remain = html.indexOf('<p class="usage-when" id="remainTag" hidden></p>') > html.indexOf('id="footGroup"') && html.indexOf("wrEl.textContent = rmW > 0 ? ('残り ' + rmW + '件') : '';") >= 0 && html.indexOf("(d.foot && typeof d.foot.wait === 'number') ? d.foot.wait : -1") >= 0 && html.indexOf("typeof d.foot.all === 'number') ? d.foot.all") >= 0;   /* 枠 837（v334）：残りは foot.all（済んでいない枠の全部）を先に見る */
-          const yt = html.indexOf("body: 'yoyaku ' + u") >= 0 && html.indexOf("tb.textContent = '要点'") >= 0 && html.indexOf('<button type="button" class="cpall" id="btnYt">要点</button>') >= 0;
+          const yt = html.indexOf("ntPost(tp, 'yoyaku ' + u, tSay);") >= 0 && html.indexOf("tb.textContent = '要点'") >= 0 && html.indexOf('<button type="button" class="cpall" id="btnYt">要点</button>') >= 0;
           if (ihenRow && ihenJs && faceCss && remain && yt) { ok('枠 790〜793・796：三段目に「異変 N件」と「YouTube 要点」（四つの幅は揃える）・異変は見出しの帯・赤い帯・赤い行・見張りの止まりを一覧に・顔から帯と赤を外す・一番下に「残り N件」（くわしくの順番待ちと同じ foot.wait）・くわしくを開いた時の三行（版と最終確認・panel の版・待ちと起こし直し）は出さない・顔にも終了予定'); }
           else { ng('枠 790〜793・796 の字面が違う：' + JSON.stringify({ ihenRow, ihenJs, faceCss, remain, yt })); }
         }
@@ -1101,7 +1101,7 @@ function staticParts() {
         {
           const hr = html.slice(html.indexOf('id="halfRow"'), html.indexOf('</div>', html.indexOf('id="btnCopyBoard"')));
           const g781 = hr.indexOf('id="doneBox"') >= 0 && hr.indexOf('id="btnYaku"') > hr.indexOf('id="doneBox"') && hr.indexOf('id="btnYaku"') < hr.indexOf('id="btnSteps"') && /<button type="button" class="cpall hide" id="btnYaku">訳す<\/button>/.test(hr)
-            && html.indexOf("body: u })") > 0 && html.indexOf("return 'yaku ' + x;") > 0 && html.indexOf("ykb.classList.toggle('hide', !dbx.classList.contains('hide'))") > 0 && html.indexOf("'https://x.com/' + m[1] + '/status/' + m[2]") > 0;
+            && html.indexOf("ntPost(tp, u, ySay);") > 0 && html.indexOf("fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: body })") > 0 && html.indexOf("if (tries < 2) { setTimeout(go, 3000); return; }") > 0 && html.indexOf("say('送れない ' + st + (st === 429 ? ' 回線の上限'") > 0 && html.indexOf("return 'yaku ' + x;") > 0 && html.indexOf("ykb.classList.toggle('hide', !dbx.classList.contains('hide'))") > 0 && html.indexOf("'https://x.com/' + m[1] + '/status/' + m[2]") > 0;
           if (g781) { ok('枠 781：「訳す」は上の段のヨシ待ちの後（くわしくの前）・周りと同じ cpall・ヨシ待ちが隠れている間だけ出る・送りは yaku と x.com の形だけ'); }
           else { ng('枠 781 の訳す釦が違う：' + hr.slice(0, 500)); }
           /* 枠 787（v323）：同じ釦に YouTube のリンク（watch?v=・youtu.be/・shorts/・m.）を貼ると『yoyaku https://www.youtube.com/watch?v=<id>』に揃えて送る。X は今まで通り yaku */

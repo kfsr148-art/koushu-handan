@@ -226,6 +226,25 @@
   $('btnPoint').addEventListener('click', function () { pointToggle(); });   /* v191 */
   /* 枠 781（v321）：「訳す」釦。写したリンク（X の投稿）を読んで、ヨシの釦と同じ話題へ『yaku <x.com の投稿の番地>』を送る。VAIO の yoshi-btn-recv.js が雲の x-honyaku を起こし、訳は知らせで届く。
      ＊写しが読めない・X の投稿でない時は入れ欄で訊く。twitter.com・mobile.・www. と後ろの ?… は x.com の形に揃える。送った後は字を 4 秒だけ「送った」に */
+  /* 枠 847（v339・2026-12-17 本人「訳すと要点がペーストしても送れない。前はできていた」）：二つの釦の送りを一つにした。
+     ＊01:47 を最後に、iPhone からの送り（訳す・要点・ydiag・指さし）が受け口に一つも届いていない。写しの読みと形の見分けは通り、ntfy への POST だけが ok でない。
+       VAIO から同じ形の本文を使い捨ての話題へ送ると 200 が返るので、本文の形でも ntfy の受け付けでもない。iPhone の回線（携帯や iCloud プライベートリレーは多くの人と同じ番地を使う）で ntfy.sh の番地ごとの上限（一日 250 通・429）に当たっている見込みが一番強い。
+     ＊直し：①落ちたら 3 秒あけて一度だけ送り直す ②それでも落ちたら、訳を字に出す（「送れない 429 回線の上限」「送れない 通信」など）。次に押した時に元が画面で分かる。 */
+  function ntPost(tp, body, say) {
+    var tries = 0;
+    var go = function () {
+      tries++;
+      try {
+        fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: body }).then(function (r) {
+          if (r && r.ok) { say('送った'); return; }
+          var st = r ? r.status : 0;
+          if (tries < 2) { setTimeout(go, 3000); return; }
+          say('送れない ' + st + (st === 429 ? ' 回線の上限' : (st >= 500 ? ' ntfy の不調' : '')));
+        }, function () { if (tries < 2) { setTimeout(go, 3000); return; } say('送れない 通信'); });
+      } catch (e) { say('送れない 通信'); }
+    };
+    go();
+  }
   (function () {
     var yb = $('btnYaku'); if (!yb) { return; }
     var yNorm = function (s) { var m = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})\/status\/([0-9]{5,25})/.exec(String(s || '')); return m ? 'https://x.com/' + m[1] + '/status/' + m[2] : ''; };
@@ -233,7 +252,7 @@
     /* 枠 787（v323）：YouTube のリンク（watch?v=・youtu.be/・shorts/）なら『yoyaku <www.youtube.com/watch?v=id>』を送る。VAIO が家の回線で字幕か音を取り、雲が要点 3〜4 行と声を知らせで返す */
     var ytNorm = function (s) { var m = /https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^ ]*&)?v=|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(String(s || '')); return m ? 'https://www.youtube.com/watch?v=' + m[1] : ''; };
     var yPick = function (s) { var x = yNorm(s); if (x) { return 'yaku ' + x; } var t = ytNorm(s); return t ? 'yaku ' + t : ''; };   /* 枠 801（v326）：YouTube も『yaku』＝日本語の全訳（要点は「要点」の釦だけ） */
-    var ySend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { ySay('宛先が無い'); return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: u }).then(function (r) { ySay(r && r.ok ? '送った' : '送れない'); }, function () { ySay('送れない'); }); } catch (e) { ySay('送れない'); } };
+    var ySend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { ySay('宛先が無い'); return; } ntPost(tp, u, ySay); };
     var yAsk = function () { ySay('写しが読めない'); };   /* 枠 800（v326）：入れ欄（prompt）は出さない。iPhone で入れ欄に触ると「ペースト」と「読み上げ」が並ぶため。写しを読む時の「ペースト」一つだけにし、貼ればすぐ送る */
     yb.addEventListener('click', function () {
       try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { var u = yPick(t); if (u) { ySend(u); } else { ySay(String(t || '').trim() ? 'X・YouTube でない' : '写しが空'); } }, yAsk); return; } } catch (e) { }
@@ -252,7 +271,7 @@
     var tAny = function (s) { return tNorm(s) || tX(s) || tX2(s); };
     /* 枠 835（v333）：通らなかった写しの形を受け口の記録（yoshi-btn.log）へ残す。番地らしい字（英数と . / _ : -）だけ・頭 40 字・? から後は落とす。番地らしくない写しは送らない */
     var tDiag = function (s) { var w = String(s || '').replace(/[?#][\s\S]*$/, '').replace(/^[\s\S]*?(https?:\/\/|[A-Za-z0-9-]+\.[A-Za-z]{2,}\/)/, '$1').replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9.\/_:-]/g, '').slice(0, 40); var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp || w.indexOf('/') < 0) { return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: 'ydiag ' + w }); } catch (e) { } };
-    var tSend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { tSay('宛先が無い'); return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: 'yoyaku ' + u }).then(function (r) { tSay(r && r.ok ? '送った' : '送れない'); }, function () { tSay('送れない'); }); } catch (e) { tSay('送れない'); } };
+    var tSend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { tSay('宛先が無い'); return; } ntPost(tp, 'yoyaku ' + u, tSay); };
     var tAsk = function () { tSay('写しが読めない'); };   /* 枠 800（v326）：入れ欄は出さない（訳すと同じ） */
     /* 枠 833・834（v333）：「ペースト」の吹き出しが出ている間は、隣の「異変」の釦を 5 秒おきに塗り直さない（pasteHold）。訳すの並びには塗り直しが無く、要点の並びだけ吹き出しの下で釦が書き替わっていた。
        15 秒たっても読めた・断られたのどちらも来ない時は「ペーストが届かない」に 4 秒だけ変える（黙って止まらない） */
