@@ -2769,14 +2769,15 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     try {
       process.env.SHADOW_HOME = dirB;
       const dir = dirB, nowS = Math.floor(Date.now() / 1000), PV = require(pth.join(path.dirname(SRC), 'panel-view.js'));
-      const fb = (r) => (r || []).filter(x => x && x.k === 'bellnoframe');
-      const r0 = fb(PV.panelView({}, [], [], nowS).red);
+      const fb = (r) => (r || []).filter(x => x && x.k === 'bellnoframe');   /* 枠 875・889：番が鳴らす前の鈴だけで枠なしは様子（calm）。赤（red）には出ない */
+      const pvB = () => { const v = PV.panelView({}, [], [], nowS); return (fb(v.red).length ? [{ k: 'bellnoframe', t: '赤に出た' }] : []).concat(fb(v.calm)); };
+      const r0 = pvB();
       fsx.writeFileSync(pth.join(dir, 'bell-noframe.json'), JSON.stringify({ at: nowS - 60, mark: '2026-12-09 03:46:10', hm: '03:46' }));
-      const r1 = fb(PV.panelView({}, [], [], nowS).red);
+      const r1 = pvB();
       fsx.writeFileSync(pth.join(dir, 'bell-noframe.json'), JSON.stringify({ at: nowS - 21601, mark: '2026-12-08 21:46:10', hm: '21:46' }));
-      const r2 = fb(PV.panelView({}, [], [], nowS).red);
+      const r2 = pvB();
       const css = /#omoteSec \.m\.bad\{font-size:14px; font-weight:400; line-height:1\.5;\}/.test(html) && html.indexOf("{ key: 'red', cls: 'bad', gauge: false,") >= 0;   /* 枠 566：赤い行は一覧（omoteRows）の red */
-      if (r0.length === 0 && r1.length === 1 && r1[0].t === '鈴だけで枠なし（03:46 の鈴・橋に新しい枠が無い）' && r2.length === 0 && css) { ok('鈴だけで枠なし：印なしは出ない・1分前の印で赤「' + r1[0].t + '」・6時間を過ぎた印は出ない・パネルは表の仕事の箱の赤い行（14px・400・1.5）で出す（枠 556 五）'); }
+      if (r0.length === 0 && r1.length === 1 && r1[0].t === '鈴だけで枠なし（03:46 の鈴・橋に新しい枠が無い）' && r2.length === 0 && css) { ok('鈴だけで枠なし：印なしは出ない・1分前の印で様子（番が鳴らす前は赤にしない・枠 875）「' + r1[0].t + '」・6時間を過ぎた印は出ない・パネルは表の仕事の箱の赤い行（14px・400・1.5）で出す（枠 556 五）'); }
       else { ng('鈴だけで枠なしの赤が違う：印なし ' + JSON.stringify(r0) + '／1分前 ' + JSON.stringify(r1) + '／6時間超 ' + JSON.stringify(r2) + (css ? '' : '（パネルの赤い行の字面・字の形が無い）')); }
     } finally { if (keepB === undefined) { delete process.env.SHADOW_HOME; } else { process.env.SHADOW_HOME = keepB; } try { fsx.rmSync(dirB, { recursive: true, force: true }); } catch (e) { } }
     if (html.indexOf("secH('shadowSec'") >= 0 && html.indexOf('lastShadowBox') >= 0 && html.indexOf('id="shadowLine"') < 0) { ok('パネルは三つ目の箱 shadowSec を出す字面がある（影の一行 #shadowLine は無い）'); }
