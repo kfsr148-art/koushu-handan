@@ -1,0 +1,209 @@
+{
+ "at": "2026-12-17T06:15:01.855Z",
+ "run": 3,
+ "plan": [
+  {
+   "id": "gh-skills",
+   "limit": 39,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "cc-releases",
+   "limit": 17,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "gh-topic",
+   "limit": 35,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "hn",
+   "limit": 33,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "note",
+   "limit": 32,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "zenn",
+   "limit": 31,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "hatena",
+   "limit": 30,
+   "trial": false,
+   "boost": false
+  },
+  {
+   "id": "npm",
+   "limit": 30,
+   "trial": true,
+   "boost": false
+  },
+  {
+   "id": "qiita",
+   "out": true
+  }
+ ],
+ "naoshi": [
+  "外した：Qiita の claudecode（二回続けて当たり 0 か取れない）",
+  "試す：npm の claude-code-plugin（控えから一つ）",
+  "先に掘る：GitHub の topic:claude-code-skills（新しく出来た物）（前に当たり 9・上限 39）",
+  "先に掘る：Claude Code の版（公式）（前に当たり 7・上限 17）",
+  "先に掘る：GitHub の topic:claude-code（更新が新しい順）（前に当たり 5・上限 35）",
+  "先に掘る：Hacker News（Claude Code）（前に当たり 3・上限 33）",
+  "先に掘る：note の #claudecode（前に当たり 2・上限 32）",
+  "先に掘る：Zenn の claudecode（前に当たり 1・上限 31）"
+ ],
+ "weights": {
+  "止まり": 3,
+  "遅れ": 3,
+  "落ち": 3,
+  "異変": 3,
+  "使用量": 3,
+  "調べ": 3
+ },
+ "sources": {
+  "gh-skills": {
+   "name": "GitHub の topic:claude-code-skills（新しく出来た物）",
+   "ok": true,
+   "fetched": 30,
+   "fresh": 23,
+   "hits": 2
+  },
+  "cc-releases": {
+   "name": "Claude Code の版（公式）",
+   "ok": true,
+   "fetched": 10,
+   "fresh": 7,
+   "hits": 4
+  },
+  "gh-topic": {
+   "name": "GitHub の topic:claude-code（更新が新しい順）",
+   "ok": true,
+   "fetched": 30,
+   "fresh": 25,
+   "hits": 0
+  },
+  "hn": {
+   "name": "Hacker News（Claude Code）",
+   "ok": true,
+   "fetched": 30,
+   "fresh": 29,
+   "hits": 2
+  },
+  "note": {
+   "name": "note の #claudecode",
+   "ok": true,
+   "fetched": 25,
+   "fresh": 25,
+   "hits": 3
+  },
+  "zenn": {
+   "name": "Zenn の claudecode",
+   "ok": true,
+   "fetched": 20,
+   "fresh": 20,
+   "hits": 1
+  },
+  "hatena": {
+   "name": "はてなブックマーク（claude code）",
+   "ok": true,
+   "fetched": 40,
+   "fresh": 4,
+   "hits": 0
+  },
+  "npm": {
+   "name": "npm の claude-code-plugin",
+   "ok": false,
+   "fetched": 0,
+   "fresh": 0,
+   "hits": 0,
+   "err": "HTTP 503"
+  }
+ },
+ "picks": [
+  {
+   "src": "cc-releases",
+   "srcName": "Claude Code の版（公式）",
+   "title": "v2.1.347",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+   "trouble": "止まり",
+   "line": "止まりに効きそう（hang）",
+   "score": 9
+  },
+  {
+   "src": "cc-releases",
+   "srcName": "Claude Code の版（公式）",
+   "title": "v2.1.341",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+   "trouble": "止まり",
+   "line": "止まりに効きそう（hang）",
+   "score": 9
+  },
+  {
+   "src": "cc-releases",
+   "srcName": "Claude Code の版（公式）",
+   "title": "v2.1.340",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+   "trouble": "止まり",
+   "line": "止まりに効きそう（hang・stall）",
+   "score": 9
+  },
+  {
+   "src": "note",
+   "srcName": "note の #claudecode",
+   "title": "Claude資格で学ぶセッション再開系の問題から、生成AI活用の本質を考えてみる！",
+   "url": "https://note.com/skill_notes/n/nd0d9c52cc917",
+   "trouble": "止まり",
+   "line": "止まりに効きそう（再開）",
+   "score": 9
+  },
+  {
+   "src": "zenn",
+   "srcName": "Zenn の claudecode",
+   "title": "サブエージェント27体の調べものを検算したら、一般化はまとめの所に入っていた",
+   "url": "https://zenn.dev/maura/articles/82db1011a1871d",
+   "trouble": "遅れ",
+   "line": "遅れに効きそう（サブエージェント）",
+   "score": 9
+  },
+  {
+   "src": "gh-skills",
+   "srcName": "GitHub の topic:claude-code-skills（新しく出来た物）",
+   "title": "hardikrana111h-spec/trade-stories-dsl：Write trading rules as keyword clauses, then verify setups with Trade Stories DSL",
+   "url": "https://github.com/hardikrana111h-spec/trade-stories-dsl",
+   "trouble": "落ち",
+   "line": "落ちに効きそう（test・verify）",
+   "score": 8.049218022670182
+  },
+  {
+   "src": "gh-skills",
+   "srcName": "GitHub の topic:claude-code-skills（新しく出来た物）",
+   "title": "skillnest-dev/skill-doctor：Find out why your Claude Code skills don't load or don't trigger, and fix them. Scans install",
+   "url": "https://github.com/skillnest-dev/skill-doctor",
+   "trouble": "止まり",
+   "line": "止まりに効きそう（stall）",
+   "score": 7.079181246047625
+  },
+  {
+   "src": "hn",
+   "srcName": "Hacker News（Claude Code）",
+   "title": "Show HN: Track what all your AI agents did in one feed",
+   "url": "https://www.monologue.events/",
+   "trouble": "止まり",
+   "line": "止まりに効きそう（stall）",
+   "score": 6.6020599913279625
+  }
+ ]
+}
