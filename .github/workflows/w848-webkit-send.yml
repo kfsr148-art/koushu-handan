@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   w848:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # ubuntu-latest（26.04）には playwright 1.48.2 の WebKit が要る libicu74 などが無く、入れられない（初回の走り 49942190960）
     timeout-minutes: 10
     defaults:
       run:

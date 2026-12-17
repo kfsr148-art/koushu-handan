@@ -1262,6 +1262,11 @@ function staticParts() {
       if (!miss.length) { ok('枠 848：送れなかった事を控えて異変に出し、次に送れた時に VAIO へ sendfail で知らせる'); } else { ng('枠 848：送れなかった時の控え・異変・知らせの字面が足りない：' + miss.join(' ／ ')); }
       if (H.indexOf('id="btnCopyUrl">様子</button>') >= 0 && H.indexOf('var back = \'様子\';') >= 0) { ok('枠 849：釦の名は「様子」（押した後に戻る字も「様子」）'); } else { ng('枠 849：釦の名が「様子」でない'); }
     }
+    /* 枠 854：「手伝い0本なのに拾える件」は窓が作業中（足跡10分以内）なら出さず、一番古い件が10分待った時だけ出す（panel-view.js の redThree） */
+    {
+      const PV854 = (() => { try { return fs.readFileSync(path.join(path.dirname(SRC), 'panel-view.js'), 'utf8'); } catch (e) { return ''; } })();
+      if (PV854.indexOf('const busy854 = String(d.stat || \'\') === \'作業中\' && now - Number(d.evAt || 0) < 600;') >= 0 && PV854.indexOf('if (busy854 || now - old854 < 600) { pick.length = 0; }') >= 0) { ok('枠 854：拾える件の異変は窓が手を止めて10分待った時だけ'); } else { ng('枠 854：拾える件の異変の待ちの決めが panel-view.js に無い'); }
+    }
     /* 枠 845（v338）：釦の段の間はどこも .btn4row の上の 8px だけ（二段目の下の余り 12px を外し、最後の段 #ihenRow の下へ） */
     {
       if (H.indexOf('.shotsrow.btn4row{margin-bottom:0;}') >= 0 && H.indexOf('.ihenrow.btn4row{margin-bottom:12px;}') >= 0 && H.indexOf('.shotsrow.btn4row{margin-bottom:12px;}') < 0) { ok('枠 845：釦の三つの段の間はどれも 8px（二段目の下の余りは三段目の下へ）'); } else { ng('枠 845：段の間の余りが揃っていない'); }

@@ -368,6 +368,11 @@ function redThree(d, now) {
       const taken = {}; try { fs.readFileSync(path.join(home, 'frame-flow.tsv'), 'utf8').split(nl).forEach(function (l) { const c = l.split(tab); if (c[1] === 'frame-in' && c[3]) { taken[String(c[3]).trim()] = 1; } }); } catch (e) { }
       const pick = fs.readFileSync(path.join(home, 'orders-open.tsv'), 'utf8').split(nl).map(function (l) { return l.split(tab); })
         .filter(function (c) { const at = Date.parse(String(c[0]).replace(' ', 'T') + '+09:00') / 1000; return c.length >= 4 && at > now - 3 * 86400 && !taken[String(c[0]).trim()] && !/^(済|時間切|該当せず|未了：手を付けた)/.test(String(c[c.length - 1])) && !(((/枠[ ]*([0-9]{3,4})/.exec(String(c[2] || '')) || [])[1]) in doneN) && /調べ|読むだけ|洗い出し|照らし|突き合わせ/.test(String(c[2] || '')); });
+      // 枠 854（12-17・本人「本当に困っている時だけ出す」）：窓が作業中（足跡が10分以内）なら、受けた枠が今の仕事の後ろに並んでいるだけで困っていない（09:30 の空鳴り：849 を作っている間に 851 が並んでいた）。
+      //   出すのは、窓が手を止めていて（作業中でない・足跡が10分より古い）、拾える件の一番古い物が10分以上待っている時だけ。
+      const busy854 = String(d.stat || '') === '作業中' && now - Number(d.evAt || 0) < 600;
+      const old854 = pick.reduce(function (m, c) { const at = Date.parse(String(c[0]).replace(' ', 'T') + '+09:00') / 1000; return at > 0 && at < m ? at : m; }, now);
+      if (busy854 || now - old854 < 600) { pick.length = 0; }
       if (pick.length) { o.push({ k: 'idle', t: '手伝い0本なのに拾える件が' + pick.length + '件：' + String(pick[0][2] || '').replace(/^（[^）]*）/, '').slice(0, 24) }); }
     }
     // 2026-12-07 橋の枠 535：同じ手伝いが二度落ちた時は出し直さず赤（helper-watch.js が helpers-ledger.json の byKey[*].red に書く・24時間）
