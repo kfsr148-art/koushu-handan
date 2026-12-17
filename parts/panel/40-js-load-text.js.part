@@ -219,7 +219,7 @@
     bt.onclick = function () {
       var id = bt.getAttribute('data-id') || '', topic = ybTopic();
       if (!id || !topic) { bt.textContent = '宛先が未設定（ヨシの釦の設定が要る）'; return; }
-      try { ntPub(topic, 'beat-ack ' + id).catch(function () { }); } catch (e) { }   /* 枠 856（v342）：ntfy は Origin・Referer の付いた送りを 403 で断るので ntPub（GET の publish・no-cors・no-referrer） */ 
+      try { fetch('https://ntfy.sh/' + encodeURIComponent(topic), { method: 'POST', body: 'beat-ack ' + id }).catch(function () { }); } catch (e) { }
       bt.textContent = '押しました（ありがとう）'; setTimeout(function () { bt.hidden = true; bt.textContent = '試しの知らせが鳴ったら押す'; }, 3000);
     };
   })();

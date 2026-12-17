@@ -16,7 +16,7 @@
       try { var m = JSON.parse(localStorage.getItem(LS) || '{}'); last = m[key] || 0; if(last && now - last < 3600000){ seen[key] = last; return; } m[key] = now; var ks = Object.keys(m); if(ks.length > 40){ delete m[ks[0]]; } localStorage.setItem(LS, JSON.stringify(m)); } catch(x){}
       seen[key] = now;
       var body = 'ver=' + ver() + ' kind=' + KIND + ' screen=' + screenName() + '\nmsg=' + clean(msg) + '\nat=' + where;
-      var go = function(extra){ try { if(typeof fetch === 'function'){ fetch('https://ntfy.sh/' + T + '/publish?message=' + encodeURIComponent(body + (extra ? '\nwhy=' + extra : '')), { mode: 'no-cors', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(function(){});   /* 枠 856（v342）：sendBeacon は Origin を付け ntfy に 403 で断られる */ } } catch(x){} };
+      var go = function(extra){ try { if(navigator.sendBeacon){ navigator.sendBeacon('https://ntfy.sh/' + T, body + (extra ? '\nwhy=' + extra : '')); } } catch(x){} };
       if(more){ more(go); } else { go(''); }
     } catch(x){}
   }

@@ -166,6 +166,6 @@
     try {
       if (typeof TextEncoder !== 'undefined') { var enc = new TextEncoder(); while (enc.encode(body).length > 3900 && body.length > 20) { body = body.slice(0, body.length - 60); } }
       else if (body.length > 1300) { body = body.slice(0, 1300); }
-      ntPub(topic, body).catch(function () { });   /* 枠 856（v342）：ntfy は Origin・Referer の付いた送りを 403 で断るので ntPub（GET の publish・no-cors・no-referrer） */ 
+      fetch('https://ntfy.sh/' + encodeURIComponent(topic), { method: 'POST', body: body }).catch(function () { });
     } catch (e) { }
   }
