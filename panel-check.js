@@ -1285,6 +1285,23 @@ function staticParts() {
       /* 枠 875（v355）：異変は panelView.red（本人の手が要る物）だけ数え、panelView.calm は一覧の下に様子として薄く。panel-view.js が isRed で分ける */
       if (H.indexOf('((lastStateObj || {}).panelView || {}).calm') >= 0 && H.indexOf('.ihen-calm .m{') >= 0 && /function isRed\(x\)/.test(fs.readFileSync(path.join(__dirname, 'panel-view.js'), 'utf8')) && /calm: all\.filter\(x => !isRed\(x\)\)/.test(fs.readFileSync(path.join(__dirname, 'panel-view.js'), 'utf8'))) { ok('枠 875：異変は本人の手が要る物だけ・ほかは様子として薄く'); }
       else { ng('枠 875：異変と様子の分けが無い'); }
+      /* 枠 895（v356）：異変の一行ずつに「消す」。パネルの字から印の出し入れと ihenStable を切り出し、作り値の時計と端末の控えで動かす */
+      try {
+        const a = H.indexOf('  var IHEN_GONE_MISS'), b = H.indexOf('  function paintIhen()');
+        const vm = require('vm'), store = {}, box = { raw: [], t: 0 };
+        const ctx = { localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } }, Date: { now: () => box.t }, ihSeen: {}, ihenItems: () => box.raw.slice(), sfList: () => [] };
+        vm.createContext(ctx); vm.runInContext('var ihSeen = {};' + H.slice(a, b) + ';this.st = ihenStable; this.gone = ihenGone;', ctx);
+        const run = (t, raw) => { box.t = 1797500000000 + t; box.raw = raw; return ctx.st(); };   /* 時計は本物に近い値から（0 だと ihSeen の「|| now」が効かない） */
+        const r0 = run(0, ['watch-notify が 10分止まっていた', 'ほかの異変']), r1 = run(61000, ['watch-notify が 10分止まっていた', 'ほかの異変']);
+        ctx.gone('watch-notify が 10分止まっていた');
+        const r2 = run(66000, ['watch-notify が 11分止まっていた', 'ほかの異変']);      /* 5秒後・数字だけ変わった */
+        const r3 = run(126000, ['watch-notify が 12分止まっていた', 'ほかの異変']);     /* 次の書き出しの後 */
+        run(130000, ['ほかの異変']); run(251000, ['ほかの異変']);                          /* 2分続けて見えない＝直った */
+        run(260000, ['watch-notify が 3分止まっていた', 'ほかの異変']); const r4 = run(321000, ['watch-notify が 3分止まっていた', 'ほかの異変']);
+        const css = H.indexOf('.ihx{flex:0 0 auto; min-width:64px; min-height:44px;') >= 0 && H.indexOf('class="ihx" data-i="') >= 0 && H.indexOf("$('ihenList').addEventListener('click'") >= 0;
+        if (a > 0 && b > a && r0.length === 0 && r1.length === 2 && r2.length === 1 && r2[0] === 'ほかの異変' && r3.length === 1 && r4.length === 2 && css) { ok('枠 895：消した異変は5秒後・次の書き出しの後も出ず、2分見えなくなってからまた起きれば出る・消す釦は 64×44'); }
+        else { ng('枠 895：異変の消す ' + JSON.stringify([a > 0, b > a, r0.length, r1.length, r2, r3.length, r4.length, css])); }
+      } catch (e) { ng('枠 895：異変の消すの試しが走らない ' + e.message); }
       /* 枠 886（v353）：五段目「置き場 N件」「一番上を当てる」。件数と一覧は state.json の panelView.hori（panel-view.js の horiView・~/.claude/okiba.json）。当てるは『ateru』を受け口の道で */
       if (H.indexOf('id="btnOkiba"') >= 0 && H.indexOf('id="btnAteru"') >= 0 && H.indexOf('<div id="okibaBox" class="shelfbox" hidden></div>') >= 0 && H.indexOf('ntPub(tp, \'ateru\')') >= 0 && H.indexOf('d.panelView.hori') >= 0 && fs.readFileSync(path.join(__dirname, 'panel-view.js'), 'utf8').indexOf('hori: horiView()') >= 0) { ok('枠 886：置き場の釦（件数）・一覧（優先度の順・訳）・一番上を当てる'); }
       else { ng('枠 886：置き場の釦か一覧か当てるの字面が無い'); }

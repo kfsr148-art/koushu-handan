@@ -464,6 +464,12 @@
   #beatLine, #pipeWarn{display:none !important;}
   #btnIhen.on{color:var(--act); border-color:var(--act); font-weight:700;}
   .ihenlist li{color:var(--act);}
+  /* 枠 895（v356）：異変の一行ずつの「消す」。形は一行ごとの「写す」（.cp）と同じ（64×44・細い枠・14px）。.cp の名は作業中に押せなくなるので別の名 */
+  .ihenlist li.ihen-row{align-items:center; gap:8px;}
+  .ihenlist li.ihen-row p.m{flex:1 1 auto; min-width:0; overflow-wrap:anywhere;}
+  .ihx{flex:0 0 auto; min-width:64px; min-height:44px; font-size:14px; font-weight:400;
+    color:var(--dim); background:none; border:1px solid var(--line); border-radius:8px;}
+  .ihx:active{filter:brightness(1.5);}
   /* 枠 797（v325）：残り N件は下の行の包み（.foot-group）の後ろなので、包みの下の余白（8px＋iPhone の下の安全域）が panel の版の行との間の空きになっていた。残り N件が出ている時は余白をこの行の下へ移す */
   #wjEnd.wj-none{color:var(--act);}
   /* 枠 809（v330）：くわしくの中は、いま（大きく）・つぎ（一つ）・畳んだ件数（押せば開く） */

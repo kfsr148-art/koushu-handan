@@ -400,11 +400,25 @@
      パネルが見て足す物（脈・送りの線・赤い行・見張りの止まり）は、同じ物が 60 秒続いた時だけ数える（数字は変わっても同じ物と見る）。
      一瞬だけ立って消える物は数えない。送れなかった釦（sfList）はパネル自身が控えた出来事なので、すぐ数える。VAIO の側の赤（843・854 の10分）はそのまま。 */
   var ihSeen = {};
+  /* 枠 895（v356・2026-12-18 本人「返事パネルの異変を、自分で開いて削除できるようにして」）：異変の一行ずつに「消す」。
+     消した印は端末（localStorage 'ihenGone'）に { 鍵: { at: 消した刻, miss: 見えなくなった刻 } }。鍵は 862 と同じ（数字を # に替えた字）なので、
+     「止まって 10分→11分」のように数字だけ変わる同じ物は消したまま。VAIO の書き出し・5秒ごとの描き直しでも出ない。
+     元の一覧から 2分続けて見えなくなった印は外す（直った）。その後にまた起きれば新しい物として出る。 */
+  var IHEN_GONE_MISS = 120000;
+  function ihKey(t) { return String(t).replace(/[0-9]+/g, '#'); }
+  function ihGoneGet() { try { var g = JSON.parse(localStorage.getItem('ihenGone') || '{}'); return (g && typeof g === 'object') ? g : {}; } catch (e) { return {}; } }
+  function ihGoneSet(g) { try { localStorage.setItem('ihenGone', JSON.stringify(g)); } catch (e) { } }
+  function ihGoneSweep(raw, now) {
+    var g = ihGoneGet(), live = {}, ch = false; raw.forEach(function (t) { live[ihKey(t)] = 1; });
+    Object.keys(g).forEach(function (k) { var r = g[k] || {}; if (live[k]) { if (r.miss) { r.miss = 0; g[k] = r; ch = true; } return; } if (!r.miss) { r.miss = now; g[k] = r; ch = true; return; } if (now - r.miss >= IHEN_GONE_MISS) { delete g[k]; ch = true; } });
+    if (ch) { ihGoneSet(g); } return g;
+  }
+  function ihenGone(t) { var g = ihGoneGet(), k = ihKey(t); if (!g[k]) { g[k] = { at: Date.now(), miss: 0 }; ihGoneSet(g); } }
   function ihenStable() {
     var now = Date.now(), raw = ihenItems(), sf = []; try { sf = sfList().map(function (x) { return x.what; }); } catch (e) { }
-    var keep = [], next = {};
+    var keep = [], next = {}, gone = ihGoneSweep(raw, now);
     raw.forEach(function (t) { var own = sf.some(function (w) { return String(t).indexOf('「' + w + '」が ') === 0; }); if (own) { keep.push(t); return; } var k = String(t).replace(/[0-9]+/g, '#'); next[k] = ihSeen[k] || now; if (now - next[k] >= 60000) { keep.push(t); } });
-    ihSeen = next; return keep;
+    ihSeen = next; return keep.filter(function (t) { return !gone[ihKey(t)]; });
   }
   function paintIhen() {
     var b = $('btnIhen'), ul = $('ihenList'); if (!b || !ul) { return; }
@@ -414,9 +428,15 @@
     ul.hidden = !ihenOpen;
     /* 枠 875（v355・本人「本人がする事が無い異変は、出す意味がない」）：本人の手が要らない物（番の起こし直しの済んだ記録・番や窓が自分で直せる間の物＝panelView.calm）は異変の数に入れず、一覧の下に「様子」として薄く出す */
     var calm = []; try { calm = ((lastStateObj || {}).panelView || {}).calm || []; } catch (e) { calm = []; }
-    ul.innerHTML = ihenOpen ? ((it.length ? it.map(function (t) { return '<li class="steps"><p class="m">' + esc(t) + '</p></li>'; }).join('') : '<li class="steps"><p class="m">異変はありません</p></li>') + (calm.length ? '<li class="steps ihen-calm"><p class="m">様子（本人の手は要らない・番や窓が直す）</p></li>' + calm.slice(0, 5).map(function (x) { return '<li class="steps ihen-calm"><p class="m">' + esc(String(x && x.t || '')) + '</p></li>'; }).join('') : '')) : '';
+    ul.innerHTML = ihenOpen ? ((it.length ? it.map(function (t, i) { return '<li class="steps ihen-row"><p class="m">' + esc(t) + '</p><button type="button" class="ihx" data-i="' + i + '" aria-label="この異変を消す">消す</button></li>'; }).join('') : '<li class="steps"><p class="m">異変はありません</p></li>') + (calm.length ? '<li class="steps ihen-calm"><p class="m">様子（本人の手は要らない・番や窓が直す）</p></li>' + calm.slice(0, 5).map(function (x) { return '<li class="steps ihen-calm"><p class="m">' + esc(String(x && x.t || '')) + '</p></li>'; }).join('') : '')) : '';
   }
   $('btnIhen').addEventListener('click', function () { ihenOpen = !ihenOpen; paintIhen(); });
+  /* 枠 895（v356）：「消す」を押した行は、その場で一覧から消す（描き直しを待たない） */
+  $('ihenList').addEventListener('click', function (e) {
+    var b = e.target; if (!b || !b.classList || !b.classList.contains('ihx')) { return; }
+    var li = b.parentNode, p = li ? li.querySelector('p.m') : null; if (!p) { return; }
+    ihenGone(p.textContent || ''); paintIhen();
+  });
   /* 枠 858（v344）：見渡し。一 動いているか（状態と、その様子が何分前か）二 止まり（異変の一覧と同じ物差し・枠 862 と揃える）三 手が要る物（ヨシ待ち・黒い窓に打つ一行・送れなかった釦）。 */
   var miwaOpen = false;
   function miwaLines() {
