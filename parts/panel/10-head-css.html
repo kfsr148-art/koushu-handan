@@ -465,7 +465,7 @@
   #btnIhen.on{color:var(--act); border-color:var(--act); font-weight:700;}
   .ihenlist li{color:var(--act);}
   /* 枠 895（v356）：異変の一行ずつの「消す」。形は一行ごとの「写す」（.cp）と同じ（64×44・細い枠・14px）。.cp の名は作業中に押せなくなるので別の名 */
-  .ihenlist li.ihen-row{align-items:center; gap:8px;}
+  .ihenlist li.ihen-row{align-items:center; gap:8px; padding:4px 0;}   /* v357：上下の行の「消す」の間を 8px（作法10） */
   .ihenlist li.ihen-row p.m{flex:1 1 auto; min-width:0; overflow-wrap:anywhere;}
   .ihx{flex:0 0 auto; min-width:64px; min-height:44px; font-size:14px; font-weight:400;
     color:var(--dim); background:none; border:1px solid var(--line); border-radius:8px;}
