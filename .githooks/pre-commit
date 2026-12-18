@@ -4,6 +4,17 @@
 #   ・部品だけ直して入れた回 → 一枚を組んで（build）一緒に入れる
 #   ・両方入れた回           → 一字も違わないかだけ見る（違えば commit を止める）
 cd "$(dirname "$0")/.." || exit 1
+# 枠 893（2026-12-18）：声（voice/ の .m4a）は雲の bot が commit する。手元の作業場には 12-15 の reset --mixed の後、
+#   12-10 の古い声 35,662本が commit されないまま残っている（GitHub の 12-14 の音量合わせの版より古い）。
+#   手元の commit に声が一本でも入ったら止める（add -A・commit -a・退避の書き戻しで紛れ込むのを防ぐ）。
+#   本当に手元で声を入れる時だけ VOICE_COMMIT_OK=1 を付けて commit する。
+if [ "$VOICE_COMMIT_OK" != "1" ]; then
+  vn=$(git diff --cached --name-only -- 'voice/*.m4a' 'voice/**/*.m4a' | wc -l)
+  if [ "$vn" -gt 0 ]; then
+    echo "pre-commit: 声の m4a が ${vn} 本 commit に入っている。声は雲の bot が入れる物で、手元の作業場の声は古い版のことがある（枠 893）。commit を止めた。外すには git restore --staged voice（入れるなら VOICE_COMMIT_OK=1）" >&2
+    exit 1
+  fi
+fi
 [ -d parts ] && [ -f tools/split-build.js ] || exit 0
 command -v node >/dev/null 2>&1 || exit 0
 staged=$(git diff --cached --name-only)
