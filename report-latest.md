@@ -1,15 +1,31 @@
-﻿# 再起動-2（r1218-0634・後の測り）
+状態：終わり — 06:32
 
-**終わり** — 2026-12-18 06:34（VAIO）。定時の再起動（毎日 03:00・2026-12-07 に 15:00 の分を止めた）で再起動し、起き上がった。
+# パネルが「作業中」のまま残った件（詰まり番・枠 891 の知らせ・12-19 06:24）
 
-| | 前 | 後 | 差 |
-|---|---|---|---|
-| 空き物理メモリ | 3347MB | **3249MB** | -98MB |
-| claude | 386MB | **149MB** | -237MB |
+結論：裏の仕事の数え違いではなく、常駐の受信箱の見張りが状態の書き出しの途中で 633秒止まっていた。止まる元と見た所を直し、常駐を起こし直した。
 
-起き上がった刻 … 12/18/2026 05:35:19
-claude が起きた刻 … 2026-12-18 06:09:27（2本）
-前の測りの刻 … 2026-12-18 05:32:46
+## 何が起きたか
+- 窓が止まったのは 06:14:41。その時の裏の仕事は 0件（stop-input.log・busy.txt）。
+- 常駐は 06:14:12 に書き出しを始め、06:24:45 に終わった（inbox-watch.log「Publish-Status 633秒」）。その回は止まる前の「作業中」を持ったまま押し、次の回（06:25:23）で「待機中」に直った。
+- 止まっていた場所：使用量を読む所と panel-view.js（06:24:28）より前で、状態を決めた後。そこで上限なしに外を待つのは kumo-wait.ps1 の Get-WarnLine の中。
+
+## 元と見た所
+- Get-WorkKind が「仕事の種類」を決めるのに、作業場の全部へ git diff HEAD --name-only を上限なしで掛けていた。まだ commit していない古い声（枠 894 で残した 35,662本）があるので、機械が空いている時でも 14.8秒・35,674行かかる。
+- 633秒の回が確かにこの git で待っていたかは、その時の足跡が無いので直には確かめていない。場所と、掛かる物がほかに無い事からの見立て。12-18 の 821秒・641秒・424秒・311秒も同じ形かは見ていない。
+
+## 直した所（~/.claude/kumo-wait.ps1）
+1. 種類を決めるのに要る 8つのファイルの名だけを git に見させる。答えの決め方は前と同じ。
+2. 10秒で切る（切れたら「報告」の扱い）。錠は取らせない。
+
+## 試し
+- 14.8秒 → 0.3〜0.6秒。パネルを直した時間帯は「パネル」、commit の無い時間帯は「報告」と答えた。
+- 上限を 1ミリ秒にすると、切って先へ進んだ。構文の誤り 0。
+- 常駐は 06:31 に起こし直した。
+
+## 残り
+- 10分を超える書き出しがもう出ないかは、これから昼の間の記録で見る。出たら見立てが外れている。
+- 同じ所を辿る間に、koushu-handan の git に 06:10:56 からの置き去りの錠を見つけた。この錠で 06:16 の再起動の報告の commit が落ちている。錠は押しの台本が自分で外す決め（5分より古く、走る git が無い時）なので手では消していない。
+- 戻し方：kumo-wait.ps1.bak-20261219-statmis を元の名へ写し、常駐を起こし直す。
 
 ---
 
@@ -18,11 +34,15 @@ claude が起きた刻 … 2026-12-18 06:09:27（2本）
 ## 控えの一覧（reports/・新しい順に20件）
 
 ＊report-latest.md は毎回上書きするので、**印ごとの控えを `reports/` に残してある**。
-　ここに出るのは新しい20件。全部で **1597件**ある。
+　ここに出るのは新しい20件。全部で **1601件**ある。
 　raw で読める（下の名を押すとその控えへ飛ぶ）。
 
 | 控え | 書いた刻 | 題 |
 |---|---|---|
+| [`statmis-20261219.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/statmis-20261219.md) | 12-19 06:32 | 状態：終わり — 06:32 |
+| [`r1219-0616-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1219-0616-2.md) | 12-19 06:16 | 再起動-2（r1219-0616・後の測り） |
+| [`r1219-0610-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1219-0610-2.md) | 12-19 06:10 | 再起動-2（r1219-0610・後の測り） |
+| [`r1219-0600-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1219-0600-2.md) | 12-19 06:01 | 再起動-2（r1219-0600・後の測り） |
 | [`r1218-0634-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1218-0634-2.md) | 12-18 06:34 | 再起動-2（r1218-0634・後の測り） |
 | [`r1218-0632-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1218-0632-2.md) | 12-18 06:32 | 再起動-2（r1218-0632・後の測り） |
 | [`r1218-0625-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1218-0625-2.md) | 12-18 06:25 | 再起動-2（r1218-0625・後の測り） |
@@ -39,9 +59,5 @@ claude が起きた刻 … 2026-12-18 06:09:27（2本）
 | [`r1217-0626-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1217-0626-2.md) | 12-17 06:26 | 再起動-2（r1217-0626・後の測り） |
 | [`r1217-0616-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1217-0616-2.md) | 12-17 06:16 | 再起動-2（r1217-0616・後の測り） |
 | [`r1217-0604-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1217-0604-2.md) | 12-17 06:04 | 再起動-2（r1217-0604・後の測り） |
-| [`w820.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w820.md) | 12-17 01:33 | 枠 820：終了予定が前の枠の見込みのまま残る元（2026-12-17） |
-| [`w775-8.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w775-8.md) | 12-17 01:05 | 枠 775 の残り 8：取りかかり刻の前後の比べ（2026-12-17） |
-| [`w813.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w813.md) | 12-17 00:12 | 枠 813・814：できなかった物は止まった訳ごと芋づるに渡す（2026-12-17） |
-| [`w813-research.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w813-research.md) | 12-17 00:11 | w813 調べ：止まった訳を記録し、訳から直してから次を試す形（imozuru Gear 1） |
 
 <!-- 控えの一覧 ここまで -->
