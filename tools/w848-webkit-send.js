@@ -5,7 +5,7 @@
 //   ＊試す事：
 //     一、訳す に X の投稿のリンク → 使い捨ての話題に『yaku https://x.com/<名>/status/<番号>』が届く・釦の字が「送った」
 //     二、要点 に YouTube のリンク → 『yoyaku https://www.youtube.com/watch?v=<id>』が届く・釦の字が「送った」
-//     三、送りが届かない時（作り値：publish を 403 で返す）→ 3 秒あけて一度送り直し、それでも届かなければ釦が「送れない 届かない」・異変の釦に 1 件
+//     三、送りが届かない時（作り値：publish を 403 で返す）→ 3 秒あけて一度送り直し、それでも届かなければ釦が「送れない 受け口の先の知らせが断った」・異変の釦に 1 件
 //     四、その後に送れた時 → 『sendfail 訳す 0 HH:MM』が届き、異変の控えが消える
 //   ＊枠 855・856（v341）：ntfy.sh は Origin・Referer の付いた送りを 403 で断る。パネルは GET の publish を no-cors・no-referrer で投げ、poll で届いたかを確かめる
 //   ＊枠 879（2026-12-17・v346 から）：パネルは ntfy へ直に送らず、VAIO の受け口（/panel）へ送る（ntfy は github.io からの送りを断るため・枠 870）。
@@ -120,14 +120,14 @@ async function press(page, id, clip, want) {
   gateFail = true; const p0 = gatePosts;
   await page.waitForTimeout(4500);   // 一・二の「送った」が元の字へ戻るのを待つ
   const X_URL2 = X_URL.replace(/[0-9]$/, (d) => String((Number(d) + 1) % 10));   // 一の送りと違う字（届いた事にならないように）
-  const c = await press(page, 'btnYaku', X_URL2, '送れない 届かない');
+  const c = await press(page, 'btnYaku', X_URL2, '送れない 受け口の先の知らせが断った');
   const c2 = await waitFor(async () => { const t = await page.textContent('#btnYaku'); return /送れない/.test(t) ? t : null; }, 15000);
   const posts = gatePosts - p0;
-  if (c2 === '送れない 届かない' && posts >= 2) { ok('三、受け口が落ちている時：送り直して（受け口への送り ' + posts + ' 回）、釦の字「送れない 届かない」'); } else { ng('三、届かない：字「' + (c2 || c.got) + '」・受け口への送り ' + posts + ' 回'); }
+  if (c2 === '送れない 受け口の先の知らせが断った' && posts >= 2) { ok('三、受け口が落ちている時：送り直して（受け口への送り ' + posts + ' 回）、釦の字「送れない 受け口の先の知らせが断った」'); } else { ng('三、届かない：字「' + (c2 || c.got) + '」・受け口への送り ' + posts + ' 回'); }
   const ih = await waitFor(async () => { const t = await page.textContent('#btnIhen'); return /異変 [1-9]/.test(t) ? t : null; }, 7000);
   await page.evaluate(() => { const b = document.getElementById('btnIhen'); if (b && b.getAttribute('aria-expanded') !== 'true') { b.click(); } });
   const lst = await page.evaluate(() => (document.getElementById('ihenList') || {}).textContent || '');
-  if (ih && /「訳す」が [0-9]{2}:[0-9]{2} に送れなかった（送った字が知らせに届いていない）/.test(lst)) { ok('三、異変：釦に件数・一覧に「「訳す」が HH:MM に送れなかった（送った字が知らせに届いていない）」'); } else { ng('三、異変：釦「' + (ih || '') + '」・一覧に送れなかった行が無い'); }
+  if (ih && /「訳す」が [0-9]{2}:[0-9]{2} に送れなかった（受け口の先の知らせが断った）/.test(lst)) { ok('三、異変：釦に件数・一覧に「「訳す」が HH:MM に送れなかった（送った字が知らせに届いていない）」'); } else { ng('三、異変：釦「' + (ih || '') + '」・一覧に送れなかった行が無い'); }
 
   // 四、その後に送れた時：控えを VAIO へ知らせて消す
   gateFail = false;

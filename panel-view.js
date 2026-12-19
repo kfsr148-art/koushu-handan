@@ -398,6 +398,8 @@ function redThree(d, now) {
   try { const TL = fs.readFileSync(path.join(home, 'tomari.jsonl'), 'utf8').split('\n'), last = {}; TL.forEach(function (l) { if (!l) { return; } let r; try { r = JSON.parse(l); } catch (e) { return; } if (r && r.key) { last[r.key] = r; } });
     Object.keys(last).map(function (k) { return last[k]; }).filter(function (r) { const at = Date.parse(String(r.at || '').replace(' ', 'T') + '+09:00') / 1000; const up = r.up !== undefined ? !!r.up : (r.kind === '本人の決め' || r.kind === '権限' || Number(r.sameKind) >= 3 || (r.kind === '不明' && Number(r.sameKind) >= 2)); return r.t === 'stop' && up && at > now - 7 * 86400; }).slice(-3)
       .forEach(function (r) { o.push({ k: 'tomari', t: '🙋 本人の一言が要る止まり：' + String(r.key).slice(0, 30) + '（' + r.kind + '・' + String(r.step || '') + '）' + String(r.what || '').slice(0, 50) + (r.got ? '／訳：' + String(r.got).slice(0, 30) : '') }); }); } catch (e) { }
+  // 2026-12-19 枠 901：棚の素振りが材料を読めずに止まった時は、訳まで異変へ（shelf-run.js の stop:1・読めるようになれば次の回で消える・一時間で出さない）
+  try { const SR = JSON.parse(fs.readFileSync(path.join(home, 'shelf-run.json'), 'utf8')), sa = Date.parse(SR.at || '') / 1000; if (SR.stop && now - sa >= 0 && now - sa < 3600) { o.push({ k: 'shelf', hand: true, t: '棚の素振りが止まっている：' + String(SR.reason || '').slice(0, 90) }); } } catch (e) { }
   // 2026-12-09 枠 556 五：鈴だけで枠なし（bridge-ledger.js --none が bell-noframe.json に {at, mark, hm} を書く・枠を受けた呼びで消す）。6時間で出さない。inbox.txt が無くても出すので外の try に置く。
   if (!tb) try { const BN = JSON.parse(fs.readFileSync(path.join(home, 'bell-noframe.json'), 'utf8')), ba = Number(BN && BN.at); if (ba > 0 && now - ba >= 0 && now - ba < 21600) { o.push({ k: 'bellnoframe', t: '鈴だけで枠なし（' + (String(BN.hm || '') || '刻不明') + ' の鈴・橋に新しい枠が無い）' }); } } catch (e) { }
   return o;
