@@ -1,31 +1,30 @@
 ---
 name: koushu-handan-dev
-description: koushu-handan.html を編集する際の作法。宣言→ヨシ→実装→納品の進行、str.replace による一意確認、node --check での構文検証、セリフ追加時の既存 grep、納品前のシム除去を規定する。koushu-handan.html に手を入れるとき、バージョンを上げるとき、セリフや演出を足すときに読むこと。
+description: 配牌攻守判定の本体（koushu-handan.html と部品 parts/koushu-handan/）を直す時の作法。着手→実装→納品の進行、置換前の一意確認、部品と一枚の揃え、node --check での構文検証、セリフ追加時の既存 grep、版の三箇所の同時更新、納品前のシム除去を規定する。本体に手を入れるとき、版を上げるとき、セリフや演出を足すときに、手を付ける前に読む。Use when editing koushu-handan.html or parts/koushu-handan, bumping its version, or adding lines or effects to the game.
 ---
 
 # koushu-handan 開発の作法
 
 このスキルは `koushu-handan.html` を編集する際の作法を定める。
-以下を必ず守ること。
+以下を必ず守ること。`CLAUDE.md` の作法と食い違う時は `CLAUDE.md` が勝つ。
 
 ## 1. 対象ファイル
 
-`C:\Users\user\Desktop\mahjong\koushu-handan\koushu-handan.html`
+倉の直下の `koushu-handan.html`（配る一枚）と、役ごとの部品 `parts/koushu-handan/`（12本）。
 
-HTML・CSS・JavaScript・埋め込み資産が1ファイルに同梱された単一ファイル構成。
-約8,700行あり、外部ファイルへの分割はしない。
+部品を直したら `node tools/split-build.js build koushu-handan` で一枚に組む。
+一枚を直したら `node tools/split-build.js absorb koushu-handan` で部品へ写し戻す。
+両方が一字も違わないかは `node tools/split-build.js check` で見る（作法52 四）。
 
 ## 2. 進行手順
 
-**宣言 → ヨシ → 実装 → 納品** の順を厳守する。
+**着手 → 実装 → 納品** の順。**ヨシは待たない**（作法1・46・59・60）。
 
-1. **宣言** — 何をどう変更するかを先に説明する
-2. **ヨシ** — ユーザーから承認語「ヨシ」を受け取る
-3. **実装** — 承認後にはじめてコードを変更する
-4. **納品** — 変更結果を報告する
+1. **着手** — 段と見込みを台帳に書く（作法45）。宣言だけの札は出さない
+2. **実装** — 依頼された範囲だけを変える
+3. **納品** — 変更結果を札で報告する
 
-承認語「**ヨシ**」を得るまで、実装に着手してはならない。
-「いいね」「お願い」等は承認語ではない。ヨシが出るまで待つ。
+本人を待つのは、本人の手でしかできない物だけ。`stable` は版を名指しされた時だけ上げる。
 
 ## 3. 一応答一操作
 
@@ -77,7 +76,7 @@ HTML・CSS・JavaScript・埋め込み資産が1ファイルに同梱された�
 - 漢字を開くか閉じるか
 
 思いついた口調で書き始めない。既存に合わせる。
-既存と違う口調にしたい場合は、その旨を宣言の段階で伝えて承認を得る。
+既存と違う口調にはしない。
 
 ## 8. テスト用のシムは納品前に除去する
 
@@ -114,16 +113,10 @@ HTML本体を取得して `data-ver` を読むフォールバックに落ちる�
 grep する際は、巨大な base64 データに巻き込まれないよう2行目と verTag の行を
 直接見ること。
 
-## 10. 変更禁止
+## 10. 判定の土台（analyze・bestShapeOneSuit）
 
-以下は変更不可。触れてはならない。
-
-- `analyze()`
-- `bestShapeOneSuit`
-
-読んで参照するのは構わない。呼び出し方を変えるのも不可。
-これらに手を入れないと実現できない依頼を受けた場合は、実装せずに
-その旨を報告して指示を仰ぐ。
+`analyze()` と `bestShapeOneSuit` は、枠に書かれている時だけ手を入れる（作法5）。
+書かれていない時は触らない。触らないと出来ないと分かったら、触らない側を取り、札に一行書く。
 
 ## 11. 納品後の commit と push
 
@@ -139,5 +132,6 @@ commit メッセージは、**v番号と変更内容を一行で書く**。
 - [ ] セリフは既存の口調に合わせたか（作法7）
 - [ ] テスト用のシムを除去したか（作法8）
 - [ ] `data-ver` と `verTag` と `ver.txt` の3箇所が一致しているか（作法9）
-- [ ] `analyze()` / `bestShapeOneSuit` に触れていないか（作法10）
+- [ ] 枠に無いのに `analyze()` / `bestShapeOneSuit` に触れていないか（作法10）
+- [ ] 部品と一枚が揃っているか（`node tools/split-build.js check`）
 - [ ] commit と push を行ったか（作法11）
