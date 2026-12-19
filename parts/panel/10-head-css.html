@@ -53,7 +53,7 @@
   .weekjob .wj-end{display:block; color:#4aa3ff; font-size:11px; font-weight:700; white-space:nowrap;}   /* v253（枠 二百七十六）：『1セッション≒棚』の下に、青い字で『終了予定 HH:MM』を常に */
   .weekjob .wj-loop{display:block; color:var(--dim); font-size:10px; font-weight:700; white-space:normal;}   /* v278（枠 三百七十六）：直しの輪の結果の一行（panelView.loopLine・元は fix-loop.json）／v280（枠 三百九十三）：幅の上限 114px を外す（左の欄の幅で一行に出し、左の欄の高さを輪の字で増やさない） */
   .weekjob .wj-loop:empty{display:none;}
-  .weekjob .wj-loop{display:none;}   /* v293（枠 四百五十三）：見出しには出さない（くわしくの中の #loopFold へ移した） */
+  .weekjob .wj-loop{display:none;}   /* v293（枠 四百五十三）：見出しには出さない（くわしくの中の行も v361 で消した） */
   .weekjob .wj-cap{display:block; color:var(--dim); font-size:10px; white-space:nowrap;}   /* v234（枠 二百十五）：今までの行のすぐ下・同じ灰色の小さい字 */
   .weekjob .wj-est:empty, .weekjob .wj-now:empty, .weekjob .wj-end:empty{display:none;}
   /* v287（枠 四百三十九）：上の見出しの帯の一番上に、今の仕事の名（表の仕事の箱で出していた一行）。一行で、長い名は「…」で切る。左の欄の幅の中だけ（右の猫には掛からない）。仕事が無い時は「待機中」 */
@@ -186,10 +186,6 @@
   .kumo-line.hide{display:none;}
   /* v216（本人の枠 百十二）：雲の一行（#kumoLine）は画面に出さない。器と state.json の kumo・lastKumo を使う所（頭の帯・猫）はそのまま。 */
   #kumoLine{display:none !important;}
-  /* 「終わりました」の箱（v47）。畳んである見え方は控えと同じ。
-     ＊ただし**薄くしない**。片付けた札ではなく、読み返す先だから。 */
-  #doneList{display:none;}
-  #doneList.open{display:block;}
   .got{margin-left:6px; font-size:13px; font-weight:700; color:var(--done);}
   /* 「ここまで読んだ」で片付いた札の印（v34）。押して写した札（緑）とは色を分ける。 */
   .read{margin-left:6px; font-size:13px; font-weight:700; color:var(--wait);}
@@ -271,7 +267,6 @@
   #pointBanner{position:fixed; left:12px; right:12px; top:calc(8px + env(safe-area-inset-top)); z-index:10001; background:rgba(0,0,0,.88); color:#fff; padding:10px 12px; border-radius:10px; text-align:center; font-size:16px; font-weight:700; pointer-events:none; box-sizing:border-box;}
   body.pointing #btnPoint{position:relative; z-index:10002; outline:2px solid var(--act);}
   /* ＊v207〜v210 の三つ並び（.halfrow の flex:1 1 30%・出ている物だけで等分）は、v211 で上の .btn4row（四つ並び・隠す物も場所を取る）に置き換えた。 */
-  #doneList{margin:0;}
   /* あなた待ちの各件に添える一行（v58）。印・立てた時刻・待ちの種類・動く条件。
      ＊件名より一段小さく、色も落とす。読む順が件名 → 添えの一行になるように。 */
   .wmeta{font-size:12px; line-height:1.6; color:var(--dim);}
@@ -305,15 +300,6 @@
   #ybPop .yb-row button.yb-go{background:#1e6fd9; border-color:#1e6fd9; color:#fff; font-weight:700;}
   #ybPop .yb-row button.yb-rec{border:4px solid #fff; box-shadow:0 0 0 2px rgba(255,255,255,.3); font-weight:700;}   /* 枠 三百六・三百六十：推しの釦は白の太枠（yb-go の青い枠色に負けないよう後ろに置く） */
   #ybPop textarea{width:100%; box-sizing:border-box; margin:0 0 8px; font-size:14px; padding:8px; border-radius:8px; border:1px solid var(--dim); background:transparent; color:inherit;}
-  /* v232（枠 二百九）：終わりましたの一覧は、くわしくを開いた中だけに、見出し『終わりました N件』で畳んで置く（#doneFold）。画面の釦の段には出さない（一覧の上の専用の釦はやめた） */
-  #doneFold{margin:0 0 8px;}
-  /* v293（枠 四百五十三）：直しの輪は見出しの帯から外し（.wj-loop を出さない）、くわしくを開いた中の #loopFold に、まだ直っていない所の件数と型ごとの内訳・見本を出す */
-  #loopFold{margin:0 0 8px; padding:6px 8px; font-size:12px; line-height:1.5;}
-  #loopFold .lf-h{font-weight:700; font-size:13px;}
-  #loopFold .lf-t{margin:6px 0 0;}
-  #loopFold .lf-x{color:var(--dim); font-size:11px; overflow-wrap:anywhere;}
-  #doneFold > summary{cursor:pointer; min-height:44px; display:flex; align-items:center; padding:0 8px; font-size:13px;}
-  #doneFold #doneList{display:block;}
   /* 作業中の札があるあいだは押せなくする（v78）。青を落として、押せないと目で分かる形に。
      ＊上の #btnCopyBoard より弱いと青のままなので、同じ id に :disabled を足して勝たせる。
      ＊個別の「写す」釦（.cp）には掛けない。あちらは作業中でも押せる。 */
@@ -455,8 +441,8 @@
      （頭の今する事の字・終了予定・使用量の帯と三本・表の仕事の箱・版と最終確認の行・panel の版・下の小さい行）。釦の段（#halfRow・.shotsrow）・オヌシの一手の釦（#hopBox）・棚・まとめて写す・くわしく・終わりましたは畳まない。
      v310 の言葉の箱（#idleBox）と、箱を押して畳んだ物を開く切り替えはやめた。止まりや赤（#beatLine・#pipeWarn・#usageMsg）は今どおり畳まない */
   body.idle-clean #headWait, body.idle-clean .weekjob, body.idle-clean #usageBand, body.idle-clean #usageTag, body.idle-clean #progBox,
-  body.idle-clean .facts, body.idle-clean #verTag, body.idle-clean #evTag, body.idle-clean #footTag{display:none !important;}
-  html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain), html:not(.kw-open) #usageBand, html:not(.kw-open) #usageWhen, html:not(.kw-open) #evTag, html:not(.kw-open) #footTag{display:none !important;}   /* v317（枠 766）：使用量の長文の帯（#usageBand）も奥へ（使用量は顔の三本 #usageTag の一つだけ・同じ事を二度出さない）。v316（枠 765・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：見出しの小さい四つ（枠と予定の％・セッション％・棚・終了予定）と下の診断の三行（取得の刻・最後の合図・台帳）は「くわしく」を開いた時だけ（reports/w765.md） */
+  body.idle-clean .facts, body.idle-clean #verTag, body.idle-clean #footTag{display:none !important;}
+  html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain), html:not(.kw-open) #usageBand, html:not(.kw-open) #footTag{display:none !important;}   /* v317（枠 766）：使用量の長文の帯（#usageBand）も奥へ（使用量は顔の三本 #usageTag の一つだけ・同じ事を二度出さない）。v316（枠 765・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：見出しの小さい四つ（枠と予定の％・セッション％・棚・終了予定）と下の診断の三行（取得の刻・最後の合図・台帳）は「くわしく」を開いた時だけ（reports/w765.md） */
   /* 枠 793（v324）：顔（くわしくを閉じた形）でも見出しの行の「終了予定 HH:MM」（#wjEnd・panelView.all＝表の仕事と雲の遅い方）だけは出す。仕事が無い時は刻が空で何も出ない（idle-clean も畳む） */
   /* 枠 792（v324）：くわしくを開いた時の下の重なった三行（本体と stable の版・最終確認・更新の行／panel の版／待ちと起こし直し）は出さない。顔の版の行は今どおり */
   html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}
@@ -472,17 +458,12 @@
   .ihx:active{filter:brightness(1.5);}
   /* 枠 797（v325）：残り N件は下の行の包み（.foot-group）の後ろなので、包みの下の余白（8px＋iPhone の下の安全域）が panel の版の行との間の空きになっていた。残り N件が出ている時は余白をこの行の下へ移す */
   #wjEnd.wj-none{color:var(--act);}
-  /* 枠 809（v330）：くわしくの中は、いま（大きく）・つぎ（一つ）・畳んだ件数（押せば開く） */
-  li.steps.kw-now p.m{font-size:15px; font-weight:700; color:var(--fg);}
-  li.steps.kw-next p.m{font-size:12px; color:var(--fg);}
   /* 枠 912（v359）：枠の並び。今の枠だけ番号に丸 */
   li.steps.fr-row p.m{display:flex; gap:8px; align-items:baseline; font-size:14px; color:var(--fg); white-space:normal; overflow:visible; text-overflow:clip;}
-  li.steps.fr-row .fr-n{flex:0 0 22px; width:22px; height:22px; line-height:22px; text-align:center; font-weight:700;}
+  li.steps.fr-row .fr-n{flex:0 0 24px; width:24px; height:24px; line-height:22px; box-sizing:border-box; border:1px solid #4aa3ff; border-radius:50%; font-size:13px; text-align:center; font-weight:700;}   /* 枠 921：全部の行の番号を丸で囲む。今の枠だけ塗る */
   li.steps.fr-row.fr-now .fr-n{background:#4aa3ff; color:#0b1220; border-radius:50%;}
+  li.steps.fr-row .fr-s{display:block; font-size:12px; color:#4aa3ff;}   /* v362（枠 920）：今の枠で今やっている段。同じ行の中に添える */
   li.steps.fr-row .fr-t{flex:1 1 auto; min-width:0; overflow-wrap:anywhere;}
-  li.steps.kw-fold summary{min-height:44px; display:flex; align-items:center; font-size:12px; cursor:pointer; color:var(--sub, #8a9);}
-  li.steps.kw-fold ul.kw-in{margin:0; padding-left:1em; list-style:none;}
-  li.steps.kw-fold ul.kw-in p.m{font-size:11px;}
   /* 枠 811（v331・本人「字の大きさが揃っていない・終了予定の後ろにと言った」）：元は .wj-end が display:block で残りが次の行へ落ち、残りは見出しの 18px を受けていた。終了予定と残りを同じ行に並べ、残りも終了予定と同じ青・11px・太字に。幅が足りない時だけ二つの間で折れる（字の途中では折らない） */
   .weekjob .wj-end{display:inline;}
   .weekjob #wjRemain{display:inline; color:#4aa3ff; font-size:11px; font-weight:700; white-space:nowrap;}

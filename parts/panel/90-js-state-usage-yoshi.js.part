@@ -63,9 +63,9 @@
   function paintUsage(u) {
     /* ＊断り書き（usageNote）は v71 で外した。数字と取得時刻の行だけを持つ。 */
     var box = $('usageTag');
-    var msg = $('usageMsg'), whenEl = $('usageWhen');
-    if (!box || !msg || !whenEl) { return; }
-    if (!u) { box.hidden = true; msg.hidden = true; whenEl.hidden = true; return; }
+    var msg = $('usageMsg');   /* v362（枠 917・2026-12-19 本人「これも使ってないんで消しちゃって」）：取得の刻の行（#usageWhen）は消した。鍵切れ（HTTP 401・403）は鍵の見張りが知らせる */
+    if (!box || !msg) { return; }
+    if (!u) { box.hidden = true; msg.hidden = true; return; }
     /* 値の入っていない本文を 0% として描かない（v107・使用量の空振り-1）。
        ＊2026-09-02 03:06〜、HTTP 200 のまま全枠が 0 ／ resets_at が null の本文が返り続けた。
          ウィジェットもここも「0%」と出していたが、読めていないだけで 0% ではない。
@@ -106,24 +106,6 @@
            + '<span class="u-bar"><i class="' + usageTone(p) + '" style="width:' + p + '%"></i></span>'
            + '<span class="u-reset"><span class="rl">' + esc(resetText(rs)) + '</span><span class="rs">' + (rs ? '↻ ' + esc(resetText(rs).replace(/にリセット$/, '')) : '') + '</span></span></span>';
     });
-    var hmOf = function (sec) { return sec ? pad2s(sec) : '—'; };
-    var srcNote = rlFresh ? ('状態表示 ' + hmOf(rlAt) + ' 取得')
-                : (rlAt ? ('状態表示は古い（前の値 ' + hmOf(rlAt) + '）') : '状態表示の値なし');
-    var at = u.at ? Math.floor(new Date(u.at).getTime() / 1000) : 0;
-    var age = at ? (Date.now() / 1000 - at) : 0;
-    var when = srcNote + '／API ' + (at ? (hmOf(at) + ' 取得（' + agoText(age) + '）') : '取得時刻ふめい');
-    var cls = (age > 3600 || (!rlFresh && !at)) ? ' class="u-old"' : '';
-    /* 控えを出している回は、いまの取得の刻ではなく**その値がいつのものか**を出す。 */
-    if (emptyU && goodU) {
-      var gAt = goodU.at ? Math.floor(new Date(goodU.at).getTime() / 1000) : 0;
-      when = srcNote + '／API ' + (gAt ? (hmOf(gAt) + ' 時点の値・いまは取れていません') : '時点ふめい');
-      cls = ' class="u-old"';
-    }
-    var tail = '<span' + cls + '>' + when + '</span>';
-    /* 401／403 は鍵の入れ替えが要る合図。素通ししないで出す。 */
-    if (u.http && u.http !== 200) {
-      tail += '<span class="u-old">（HTTP ' + u.http + '）</span>';
-    }
     if (!html) {
       box.hidden = true;
       msg.textContent = emptyU ? '使用量は取れていません（控えもありません）' : '使用量は取れていません';
@@ -133,8 +115,6 @@
       box.hidden = false;
       msg.hidden = true;
     }
-    whenEl.innerHTML = tail;
-    whenEl.hidden = false;
     fitUsage();
   }
 
@@ -217,45 +197,8 @@
     if (s.indexOf('異常です') >= 0) { return '異常です'; }
     return s.replace(/^\S+\s*/, '') || '(題なし)';
   }
-  function paintDoneBox(all) {
-    var box = $('doneBox'), head = $('doneHead'), ul = $('doneList');
-    if (!box || !head || !ul) { return; }
-    var items = (all || []).filter(function (d) { return d && isDoneNotice(d.title); });
-    items.sort(function (a, b) { return (b.time || 0) - (a.time || 0); });   /* 新しい順 */
-    if (!items.length) { ul.innerHTML = ''; ul.className = ''; doneItems = []; paintDoneFold(); paintYoshiBtn(); return; }
-    box.className = 'done-box';   /* v228：箱は出しっぱなし（中の釦はヨシの釦） */
-    /* 箱の中の札にも写す釦を付ける（v67）。押したときにどの札かを引くため、並びを控える。 */
-    doneItems = items;
-    var html = '';
-    items.forEach(function (d, i) {
-      /* 一覧や控えの札と鍵がぶつからないよう、箱の名を前に付ける。 */
-      var k = 'done:' + keyOf(d);
-      html += '<li class="ack' + (isOpen(k) ? ' open' : '') + '" data-k="' + okey(k) + '">'
-            + '<p class="t"><span class="tx">' + esc(d.title || '(題なし)')
-            + '<span class="when">' + hhmm(d.time) + '</span></span>'
-            + '<button type="button" class="cp" data-i="' + i + '">写す</button></p>'
-            + '<p class="sj">' + esc(k570(headOf(d))) + '</p>'
-            + '<p class="m">' + esc(k570(d.message)) + '</p></li>';
-    });
-    ul.innerHTML = html;
-    /* v232：終わりましたの一覧は、くわしくを開いた中の畳み（#doneFold）へ。見出しの件数と出し入れは paintDoneFold */
-    paintDoneFold();
-    paintYoshiBtn();
-  }
-  var lastLoopDetail = null;   /* v293（枠 四百五十三）：panelView.loopDetail＝助言の文で、まだ直っていない所（雲の見本の篩） */
-  function paintLoopFold() {
-    var f = $('loopFold'); if (!f) { return; }
-    var L = lastLoopDetail, ok = !!(L && typeof L.n === 'number' && Array.isArray(L.types));
-    f.hidden = !(stepsOpen && ok); if (f.hidden) { return; }
-    var md = String(L.at || '').replace(/^[0-9]{4}-([0-9]{2})-([0-9]{2}).*$/, function (a, mo, dd) { return Number(mo) + '月' + Number(dd) + '日'; });
-    f.innerHTML = '<div class="lf-h">' + esc('助言の文で、まだ直っていない所：' + L.n + '件（' + L.of + '局を調べた・最後に調べた日 ' + (md || '不明') + (L.ver ? '・版' + L.ver : '') + '）') + '</div>' + L.types.map(function (t) { return '<p class="lf-t">' + esc('・' + t.plain + '：' + t.count + '件') + (t.ex ? '<br><span class="lf-x">' + esc('見本' + (t.who ? '（' + t.who + '）' : '') + '：' + t.ex) + '</span>' : '') + '</p>'; }).join('');
-  }
-  function paintDoneFold() {
-    try { paintLoopFold(); } catch (e) { }
-    var f = $('doneFold'), sm = $('doneSum'); if (!f || !sm) { return; }
-    var n = (doneItems || []).length;
-    sm.textContent = '✅ 終わりました ' + n + '件';
-    f.hidden = !(stepsOpen && n > 0);
+  function paintDoneBox() {
+    paintYoshiBtn();   /* v362（枠 916）：「✅ 終わりました N件」の一覧は消した。ここは釦の描き直しだけ */
   }
 
   /* ---- ヨシの釦（v228・枠 百九十七・棚 #10）----

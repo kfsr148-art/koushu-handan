@@ -378,16 +378,17 @@ function redThree(d, now) {
     const U = d.ura || {}, run = (U.sub && Array.isArray(U.sub.items)) ? U.sub.items.length : 0;
     if (!run) {
       // 枠 749：段が全部済んで job-steps/done/ に移った枠（仕事名と段の頭の番号）は拾える件に数えない（台帳の行が閉じ損ねて「受領」のまま残った物・例 枠 735）
-      const doneN = {}; try { fs.readdirSync(path.join(home, 'job-steps', 'done')).forEach(function (f) { const t = fs.readFileSync(path.join(home, 'job-steps', 'done', f), 'utf8'); let m; const re = /^(?:仕事:[^0-9]*|\[x\] )([0-9]{3,4})/mg; while ((m = re.exec(t))) { doneN[m[1]] = 1; } }); } catch (e) { }
+      const doneN = {}; const readDone = function () { try { fs.readdirSync(path.join(home, 'job-steps', 'done')).forEach(function (f) { const t = fs.readFileSync(path.join(home, 'job-steps', 'done', f), 'utf8'); let m; const re = /^(?:仕事:[^0-9]*|\[x\] )([0-9]{3,4})/mg; while ((m = re.exec(t))) { doneN[m[1]] = 1; } }); } catch (e) { } };   // 枠 918：済んだ台帳（350本）を読むのは、拾える件の見込みが残った時だけ（前は毎回全部読み、一回1秒・巡回と検査が遅い元）
       // 枠 804（12-16）：窓が frame-in で取った枠（frame-flow.tsv の frame-in の行に受領の印がある・--merge も同じ）は窓の物で、手伝いが拾える件ではない（797 の「…元を調べて直す」を窓が作っている最中に拾える件に数えていた）
       const taken = {}; try { fs.readFileSync(path.join(home, 'frame-flow.tsv'), 'utf8').split(nl).forEach(function (l) { const c = l.split(tab); if (c[1] === 'frame-in' && c[3]) { taken[String(c[3]).trim()] = 1; } }); } catch (e) { }
       const pick = fs.readFileSync(path.join(home, 'orders-open.tsv'), 'utf8').split(nl).map(function (l) { return l.split(tab); })
-        .filter(function (c) { const at = Date.parse(String(c[0]).replace(' ', 'T') + '+09:00') / 1000; return c.length >= 4 && at > now - 3 * 86400 && !taken[String(c[0]).trim()] && !/^(済|時間切|該当せず|未了：手を付けた)/.test(String(c[c.length - 1])) && !(((/枠[ ]*([0-9]{3,4})/.exec(String(c[2] || '')) || [])[1]) in doneN) && /調べ|読むだけ|洗い出し|照らし|突き合わせ/.test(String(c[2] || '')); });
+        .filter(function (c) { const at = Date.parse(String(c[0]).replace(' ', 'T') + '+09:00') / 1000; return c.length >= 4 && at > now - 3 * 86400 && !taken[String(c[0]).trim()] && !/^(済|時間切|該当せず|未了：手を付けた)/.test(String(c[c.length - 1])) && /調べ|読むだけ|洗い出し|照らし|突き合わせ/.test(String(c[2] || '')); });
       // 枠 854（12-17・本人「本当に困っている時だけ出す」）：窓が作業中（足跡が10分以内）なら、受けた枠が今の仕事の後ろに並んでいるだけで困っていない（09:30 の空鳴り：849 を作っている間に 851 が並んでいた）。
       //   出すのは、窓が手を止めていて（作業中でない・足跡が10分より古い）、拾える件の一番古い物が10分以上待っている時だけ。
       const busy854 = String(d.stat || '') === '作業中' && now - Number(d.evAt || 0) < 600;
       const old854 = pick.reduce(function (m, c) { const at = Date.parse(String(c[0]).replace(' ', 'T') + '+09:00') / 1000; return at > 0 && at < m ? at : m; }, now);
       if (busy854 || now - old854 < 600) { pick.length = 0; }
+      if (pick.length) { readDone(); const rest = pick.filter(function (c) { return !(((/枠[ ]*([0-9]{3,4})/.exec(String(c[2] || '')) || [])[1]) in doneN); }); if (!rest.length || now - Math.min.apply(null, rest.map(function (c) { return Date.parse(String(c[0]).replace(' ', 'T') + '+09:00') / 1000; })) < 600) { pick.length = 0; } else { pick.splice.apply(pick, [0, pick.length].concat(rest)); } }
       if (pick.length) { o.push({ k: 'idle', t: '手伝い0本なのに拾える件が' + pick.length + '件：' + String(pick[0][2] || '').replace(/^（[^）]*）/, '').slice(0, 24) }); }
     }
     // 2026-12-07 橋の枠 535：同じ手伝いが二度落ちた時は出し直さず赤（helper-watch.js が helpers-ledger.json の byKey[*].red に書く・24時間）
@@ -399,6 +400,8 @@ function redThree(d, now) {
   try { const TL = fs.readFileSync(path.join(home, 'tomari.jsonl'), 'utf8').split('\n'), last = {}; TL.forEach(function (l) { if (!l) { return; } let r; try { r = JSON.parse(l); } catch (e) { return; } if (r && r.key) { last[r.key] = r; } });
     Object.keys(last).map(function (k) { return last[k]; }).filter(function (r) { const at = Date.parse(String(r.at || '').replace(' ', 'T') + '+09:00') / 1000; const up = r.up !== undefined ? !!r.up : (r.kind === '本人の決め' || r.kind === '権限' || Number(r.sameKind) >= 3 || (r.kind === '不明' && Number(r.sameKind) >= 2)); return r.t === 'stop' && up && at > now - 7 * 86400; }).slice(-3)
       .forEach(function (r) { o.push({ k: 'tomari', t: '🙋 本人の一言が要る止まり：' + String(r.key).slice(0, 30) + '（' + r.kind + '・' + String(r.step || '') + '）' + String(r.what || '').slice(0, 50) + (r.got ? '／訳：' + String(r.got).slice(0, 30) : '') }); }); } catch (e) { }
+  // 2026-12-19 枠 918：落ちたままの走り（手元の検査も雲も）・拾えない走りの番号。同じ種類が後で成功するか、24時間で消える
+  try { const OC = require(path.join(home, 'ochita.js')); OC.rows(home, now).slice(-3).forEach(function (x) { o.push({ k: 'ochita', hand: true, t: OC.line(x).slice(0, 90) }); }); } catch (e) { }
   // 2026-12-19 枠 901：棚の素振りが材料を読めずに止まった時は、訳まで異変へ（shelf-run.js の stop:1・読めるようになれば次の回で消える・一時間で出さない）
   try { const SR = JSON.parse(fs.readFileSync(path.join(home, 'shelf-run.json'), 'utf8')), sa = Date.parse(SR.at || '') / 1000; if (SR.stop && now - sa >= 0 && now - sa < 3600) { o.push({ k: 'shelf', hand: true, t: '棚の素振りが止まっている：' + String(SR.reason || '').slice(0, 90) }); } } catch (e) { }
   // 2026-12-09 枠 556 五：鈴だけで枠なし（bridge-ledger.js --none が bell-noframe.json に {at, mark, hm} を書く・枠を受けた呼びで消す）。6時間で出さない。inbox.txt が無くても出すので外の try に置く。

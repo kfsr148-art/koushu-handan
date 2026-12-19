@@ -42,7 +42,7 @@
     if (u) { var un = u.querySelector('.u-name'); return (un ? pointClean(un.textContent, 20) : '使用量') + '（使用量）'; }
     var li = e.closest ? e.closest('li') : null;
     if (li) { var tx = li.querySelector('.tx'); if (tx) { return pointClean(tx.textContent, 30); } }
-    var map = [['#progBox', '表の仕事と裏方のゲージの箱'], ['#footGroup', '下の三行（取得の刻・最後の合図・台帳）'], ['#state', '状態の帯'], ['.facts', '版・最終確認の行'], ['#verTag', 'panelの版'], ['#halfRow', '遠隔と終わりましたの並び'], ['.shotsrow', '写し取り一覧・直近・様子を写す・指さすの並び'], ['#stLine', '完了・進行中・予定の行'], ['#btnSteps', 'くわしく（完了・進行中・予定を開く）釦'],['#usageTag', '使用量の三本'], ['h1', '見出し（返事パネル）']];
+    var map = [['#progBox', '表の仕事と裏方のゲージの箱'], ['#footGroup', '下の行（台帳）'], ['#state', '状態の帯'], ['.facts', '版・最終確認の行'], ['#verTag', 'panelの版'], ['#halfRow', '遠隔と終わりましたの並び'], ['.shotsrow', '写し取り一覧・直近・様子を写す・指さすの並び'], ['#stLine', '完了・進行中・予定の行'], ['#btnSteps', 'くわしく（完了・進行中・予定を開く）釦'],['#usageTag', '使用量の三本'], ['h1', '見出し（返事パネル）']];
     for (var i = 0; i < map.length; i++) { if (e.closest && e.closest(map[i][0])) { return map[i][1]; } }
     /* v197：帯ごとに名（data-pname）を持たせ、上の一覧に無い所は、いちばん近い名を読む（見出しの帯の余白を押すと「header」と出ていた） */
     var pn = e.closest ? e.closest('[data-pname]') : null; if (pn) { return pn.getAttribute('data-pname'); }

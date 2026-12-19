@@ -21,7 +21,7 @@ function render(nm, html, core, s) {
   const d = path.join(tmp, nm); fs.mkdirSync(d);
   fs.writeFileSync(path.join(d, 'panel.html'), html.replace(/<head[^>]*>/, m => m + head(s)).replace('</body>', () => tail + '</body>')); fs.writeFileSync(path.join(d, 'panel-core.js'), core);
   fs.writeFileSync(path.join(d, 'wrap.html'), '<!DOCTYPE html><body style="margin:0"><iframe src="panel.html" style="width:390px;height:' + VH + 'px;border:0"></iframe></body>');
-  const run = a => new Promise((ok, ng) => cp.execFile(EDGE, ['--headless=new', '--disable-gpu', '--no-first-run', '--user-data-dir=' + path.join(d, 'u' + a.length), '--window-size=500,' + VH, '--virtual-time-budget=5500'].concat(a), { timeout: 45000, killSignal: 'SIGKILL', encoding: 'utf8', maxBuffer: 5e7 }, (e, so) => e ? ng(e) : ok(so)));
+  const run = a => new Promise((ok, ng) => cp.execFile(EDGE, ['--headless=new', '--disable-gpu', '--no-first-run', '--user-data-dir=' + path.join(d, 'u' + a.length), '--window-size=500,' + VH, '--virtual-time-budget=5500'].concat(a), { timeout: 120000, killSignal: 'SIGKILL', encoding: 'utf8', maxBuffer: 5e7 }, (e, so) => e ? ng(e) : ok(so)));
   const url = f => 'file:///' + path.join(d, f).replace(/\\/g, '/');
   const sh = arg('--shot', ''); if (sh) { return run(['--hide-scrollbars', '--screenshot=' + path.resolve(sh + '-' + nm + '.png'), url('wrap.html')]); }
   return run(['--dump-dom', url('panel.html')]).then(dom => { fs.writeFileSync(path.join(d, 'dom.html'), dom); const m = /id="PD_BOX" data-j="([^"]*)"/.exec(dom); if (!m) { throw new Error(nm + '：描き終わっていない'); } const box = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')); return box; });
@@ -31,7 +31,7 @@ function render(nm, html, core, s) {
     if (arg('--shot', '')) { await render('old', show('panel.html'), show('panel-core.js'), st('--state-old')); await render('new', fs.readFileSync(newF, 'utf8'), fs.readFileSync(path.join(path.dirname(newF), 'panel-core.js'), 'utf8'), st('--state-new')); console.log('写し：' + arg('--shot', '') + '-old.png・-new.png'); return; }   /* 絵は重いので一枚ずつ */
     const [A, B] = await Promise.all([render('old', show('panel.html'), show('panel-core.js'), st('--state-old')), render('new', fs.readFileSync(newF, 'utf8'), fs.readFileSync(path.join(path.dirname(newF), 'panel-core.js'), 'utf8'), st('--state-new'))]);
     const py = "import sys,json;sys.stdout.reconfigure(encoding='utf-8');sys.path.insert(0,sys.argv[1]);import pagediff as p;r=lambda f:p.runs_of(open(f,encoding='utf-8').read())[0];print(json.dumps(p.diff_page(r(sys.argv[2]),r(sys.argv[3])),ensure_ascii=False))";
-    const D = JSON.parse(cp.execFileSync('python', ['-B', '-c', py, path.join(__dirname, 'visual-website-diff'), path.join(tmp, 'old', 'dom.html'), path.join(tmp, 'new', 'dom.html')], { encoding: 'utf8', timeout: 30000 }));
+    const D = JSON.parse(cp.execFileSync('python', ['-B', '-c', py, path.join(__dirname, 'visual-website-diff'), path.join(tmp, 'old', 'dom.html'), path.join(tmp, 'new', 'dom.html')], { encoding: 'utf8', timeout: 120000 }));
     const cut = s => String(s).replace(/\s+/g, ' ').trim().slice(0, 120);
     console.log('# 前（' + ref + '）と後（' + path.basename(newF) + '）の比べ\n変わった字：' + D.length + 'か所');
     D.forEach(e => { if (e.old !== null) { console.log('- 変：「' + cut(e.old) + '」→「' + cut(e.text) + '」'); } else if (e.isNew) { console.log('- 増：「' + cut(e.text) + '」'); } e.removed.forEach(r => console.log('- 減：「' + cut(r) + '」')); });
