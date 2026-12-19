@@ -42,6 +42,10 @@ jobs:
       MODE: ${{ github.event.inputs.mode || 'yoyaku' }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+      - uses: actions/checkout@v4   # 枠 937：tools/claude-kekka.js（落ちた訳を出す）を読む
+        with:
+          sparse-checkout: tools/claude-kekka.js
+          sparse-checkout-cone-mode: false
       - name: 入力の形を確かめる
         shell: bash
         run: |
@@ -104,14 +108,14 @@ jobs:
           npm install -g --silent @anthropic-ai/claude-code >/dev/null 2>&1
           if [ "$MODE" = zenyaku ]; then
             { echo "次は YouTube の動画「$(cat title.txt)」の字幕か書き起こし。喋っている言葉を、要約せずに頭から順に全部、自然な日本語に訳して、訳だけを返して（元が日本語なら、字幕の切れ目だけ繋いで整える。前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; head -c 120000 src.txt; } > prompt.txt
-            claude -p --model haiku --output-format json --max-turns 1 < prompt.txt > out.json
-            node -e "const j=require('./out.json');require('fs').writeFileSync('sum.txt',String(j.result||'').trim());require('fs').writeFileSync('use.json',JSON.stringify({cost:j.total_cost_usd,usage:j.usage,ms:j.duration_ms}))"
+            RC=0; claude -p --model haiku --tools "" --output-format json --max-turns 1 < prompt.txt > out.json || RC=$?   # 枠 937：道具を持たせない（リンクを見に行こうとして一往復の上限で落ちる）
+            node tools/claude-kekka.js "$RC" sum.txt   # 枠 937：落ちたら訳を記録と知らせに出す
             echo "使った量：$(cat use.json)"; echo "訳の字数：$(wc -m < sum.txt)"
             echo "T3=$(date +%s)" >> "$GITHUB_ENV"; exit 0
           fi
           { echo "次は YouTube の動画「$(cat title.txt)」の字幕か書き起こし。要点を日本語で 3〜4 行にまとめて、その行だけを返して（一行は 60 字まで・頭に「・」・前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; head -c 60000 src.txt; } > prompt.txt
-          claude -p --model haiku --output-format json --max-turns 1 < prompt.txt > out.json
-          node -e "const j=require('./out.json');require('fs').writeFileSync('sum.txt',String(j.result||'').trim());require('fs').writeFileSync('use.json',JSON.stringify({cost:j.total_cost_usd,usage:j.usage,ms:j.duration_ms}))"
+          RC=0; claude -p --model haiku --tools "" --output-format json --max-turns 1 < prompt.txt > out.json || RC=$?   # 枠 937：道具を持たせない（リンクを見に行こうとして一往復の上限で落ちる）
+          node tools/claude-kekka.js "$RC" sum.txt   # 枠 937：落ちたら訳を記録と知らせに出す
           echo "使った量：$(cat use.json)"
           echo "T3=$(date +%s)" >> "$GITHUB_ENV"
       - name: 要点を声に（VOICEVOX ずんだもん・m4a）
@@ -169,7 +173,8 @@ jobs:
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           K="要点"; [ "$MODE" = zenyaku ] && K="全訳"
-          printf '%s\n\n%s\n' "途中の段で落ちた（訳は走りの記録に）" "$RUN" > fail.txt
+          W="$(cat why.txt 2>/dev/null || true)"; [ -n "$W" ] || W="途中の段で落ちた（訳は走りの記録に）"
+          printf '%s\n\n%s\n' "$W" "$RUN" > fail.txt
           curl -s -o /dev/null -w '落ちた知らせ %{http_code}\n' -H "Title: YouTube の${K}が落ちた" -H "Tags: warning" --data-binary @fail.txt "https://ntfy.sh/$NTFY_TOPIC"
       - name: 荷の消し残しを消す
         if: always()

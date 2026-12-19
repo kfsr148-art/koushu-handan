@@ -34,7 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4   # 枠 890：tools/x-text.js（動画の無い投稿の文）を読む
         with:
-          sparse-checkout: tools/x-text.js
+          sparse-checkout: |
+            tools/x-text.js
+            tools/claude-kekka.js
           sparse-checkout-cone-mode: false
       - name: URL の形を確かめる
         id: u
@@ -103,15 +105,15 @@ jobs:
           set -eu
           if [ ! -s src.txt ]; then echo "（声が無い・聞き取れない）" > ja.txt; echo '{}' > use.json; exit 0; fi
           if [ "${NOVID:-}" = 1 ]; then   # 枠 890：動画の無い投稿は投稿の文（とリンク先のページの頭）から
-            if [ "$MODE" = yoyaku ]; then H="次は X の投稿の文と、投稿が指すリンク先のページの文（頭だけ）。中身の要点を日本語で 3〜4 行にまとめて、その行だけを返して（一行は 60 字まで・頭に「・」・前置きと締めは書かない）。ページの広告・関連記事・案内の字は要点に入れない。"; else H="次は X の投稿の文（と、投稿が指すリンク先のページの文の頭）。投稿の文を自然な日本語に訳して、訳文だけを返して。日本語の投稿なら、そのまま返して。"; fi
+            if [ "$MODE" = yoyaku ]; then H="次は X の投稿の文と、投稿が指すリンク先のページの文（頭だけ）。中身の要点を日本語で 3〜4 行にまとめて、その行だけを返して（一行は 60 字まで・頭に「・」・前置きと締めは書かない）。ページの広告・関連記事・案内の字は要点に入れない。"; else H="次は X の投稿の文（と、投稿が指すリンク先のページの文の頭）。投稿の文（【X の記事】があればその本文も）を自然な日本語に訳して、訳文だけを返して。日本語の投稿なら、そのまま返して。"; fi
             { echo "$H"; echo; cat src.txt; } > prompt.txt
           elif [ "$MODE" = yoyaku ]; then   # 枠 803：要点を 3〜4 行（YouTube の要点と同じ言い付け）
             { echo "次の文は X の動画の音声の書き起こし（言語: $(cut -d' ' -f1 lang.txt)）。要点を日本語で 3〜4 行にまとめて、その行だけを返して（一行は 60 字まで・頭に「・」・前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; cat src.txt; } > prompt.txt
           else
           { echo "次の文は動画の音声の書き起こし（言語: $(cut -d' ' -f1 lang.txt)）。自然な日本語に訳して、訳文だけを返して。聞き取りの誤りらしい所はそのまま訳し、補わない。"; echo; cat src.txt; } > prompt.txt
           fi
-          claude -p --model haiku --output-format json --max-turns 1 < prompt.txt > out.json
-          node -e "const j=require('./out.json');require('fs').writeFileSync('ja.txt',String(j.result||'').trim());require('fs').writeFileSync('use.json',JSON.stringify({cost:j.total_cost_usd,usage:j.usage,ms:j.duration_ms}))"
+          RC=0; claude -p --model haiku --tools "" --output-format json --max-turns 1 < prompt.txt > out.json || RC=$?   # 枠 937：道具を持たせない（リンクを見に行こうとして一往復の上限で落ちる）
+          node tools/claude-kekka.js "$RC" ja.txt   # 枠 937：落ちたら訳を記録と知らせに出す
           echo "使った量：$(cat use.json)"
           echo "T4=$(date +%s)" >> "$GITHUB_ENV"
       - name: 要点を声に（VOICEVOX ずんだもん・m4a・要点の時だけ）

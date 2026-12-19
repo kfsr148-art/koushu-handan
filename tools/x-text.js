@@ -31,19 +31,26 @@ async function get(url, ms, max) {
   if (!t) { console.log('投稿が無い（消えたか鍵つき）'); process.exit(1); }
   const text = String((t.raw_text && t.raw_text.text) || t.text || '').trim();
   const quote = t.quote ? String(t.quote.text || '').trim() : '';
-  if (!text && !quote) { console.log('投稿に文が無い'); process.exit(1); }
+  // 枠 937：X の「記事」だけの投稿は、文が t.co のリンク一つで、中身は article に入っている（リンク先は x.com の中なので下の道では読まない）
+  const art = t.article || (t.quote && t.quote.article) || null;
+  const artBody = art ? (((art.content || {}).blocks || []).map(b => String(b.text || '').trim()).filter(Boolean).join('\n') || String(art.preview_text || '').trim()).slice(0, 20000) : '';
+  const bare = (text + quote).replace(/https?:\/\/[^\s<>"']+/g, '').trim();
+  if (!text && !quote && !artBody) { console.log('投稿に文が無い'); process.exit(1); }
   const parts = ['【投稿】' + (t.author && t.author.name ? '（' + t.author.name + '）' : ''), text];
   if (quote) { parts.push('', '【引用している投稿】', quote); }
+  if (artBody) { parts.push('', '【X の記事】' + String(art.title || '').trim(), artBody); console.log('記事を読んだ：' + artBody.length + '字'); }
+  let linkBody = '';
   const links = (text + '\n' + quote).match(/https?:\/\/[^\s<>"']+/g) || [];
   const link = links.find(l => !/^https?:\/\/(www\.)?(x|twitter)\.com\//i.test(l));
   if (link) {
     try {
       const p = await get(link, 20000, 2e6);
       if (/^https?:\/\/(www\.)?(x|twitter)\.com\//i.test(p.url)) { console.log('リンクは X の中（読まない）'); }
-      else if (p.ok && /html/i.test(p.type)) { const h = htmlText(p.text); parts.push('', '【リンク先】' + p.url, h.title, h.desc, '', h.body); console.log('リンク先を読んだ：' + h.body.length + '字'); }
+      else if (p.ok && /html/i.test(p.type)) { const h = htmlText(p.text); linkBody = h.title + h.desc + h.body; parts.push('', '【リンク先】' + p.url, h.title, h.desc, '', h.body); console.log('リンク先を読んだ：' + h.body.length + '字'); }
       else { console.log('リンク先が読めない（' + (p.ok ? p.type.slice(0, 30) : '落ち') + '）'); }
     } catch (e) { console.log('リンク先が読めない（' + String(e.message).slice(0, 60) + '）'); }
   }
+  if (!bare && !artBody && !linkBody.trim()) { console.log('投稿の中身がリンクだけで、その先も読めない'); process.exit(1); }   // 枠 937：リンク一つだけを訳す段へ渡さない
   fs.writeFileSync('src.txt', parts.filter(x => x !== undefined).join('\n').trim() + '\n');
   fs.writeFileSync('lang.txt', (String(t.lang || '?').slice(0, 5) || '?') + ' 1.00 0');
   console.log('投稿の文を使う：' + text.length + '字' + (link ? '・リンク 1' : ''));
