@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '364';
+  var VER = '365';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -400,7 +400,7 @@
     var so = stepsOf(o), tot = so.total, dn = so.done, now = so.now;
     return ['表の仕事：' + (subj || 'なし') + (stat ? '（' + stat + '）' : ''),
       '枠：' + (fm ? fm[0] : '件名に枠の番号なし'),
-      '段：' + ((now && tot > 0) ? (Math.min(tot, dn + 1) + '/' + tot + '　' + now) : 'なし'),
+      '段：' + ((now && tot > 0) ? (Math.min(tot, dn) + '/' + tot + '　' + now) : 'なし'),
       '始まり：' + (st > 0 ? hm(st) : '不明')];
   }
   /* 表と裏方の「全部終わる見込み」の一行（v203）。E＝{omote, ura}（endat.js が組む） */
@@ -440,8 +440,8 @@
     if (!(c.run > 0 || end)) { return null; }
     return { done: c.done, run: c.run, total: c.done + c.run, lab: c.done + '/' + (c.done + c.run), end: end };
   }
-  /* 手順のゲージの横の小さい字「今の番号/全体」（v185） */
-  function stepLab(done, total) { var n = Math.max(1, total | 0), d = Math.max(0, Math.min(n, done | 0)); return Math.min(n, d + 1) + '/' + n; }
+  /* 手順のゲージの横の小さい字「済んだ数/全体」。緑の長さ・枠の行の「段 n/m」と同じ数（枠 929・v365。前は「今の番号/全体」で、済み 4 の時に 5/6 と出ていた） */
+  function stepLab(done, total) { var n = Math.max(1, total | 0), d = Math.max(0, Math.min(n, done | 0)); return d + '/' + n; }
   /* 表の仕事のゲージの字（今やる段があり、段の台帳がある時だけ・無ければ空） */
   function omoteGauge(sNow, done, total) { return (String(sNow || '').trim() && (Number(total) || 0) > 0) ? stepLab(Number(done) || 0, Number(total) || 0) : ''; }
   /* v280（枠 三百九十四）：件名の「枠」のすぐ後の漢数字だけを、百・十の位を足し上げて普通の数字にする（三百七十七→377・百十五→115・二十→20）。位の字が無い並び（三九四）は一字ずつ。件名の他の漢数字は触らない */

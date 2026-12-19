@@ -131,7 +131,9 @@ function bundle(d, J, wl, now) {
   Object.keys(b.o).forEach(k => { if (/^w:/.test(k)) { delete b.o[k]; } });
   let oLeft = Object.keys(live).filter(k => !live[k]).length;
   if (oLeft > 0 && b.oIdle > 0) { b.o = {}; b.oIdle = 0; }
-  Object.keys(b.o).forEach(k => { if (!(k in live)) { b.o[k] = 1; } });
+  // 枠 929（2026-12-20）：表のゲージは今の枠の段だけ。前は、替わる前の枠の段も足したまま・預けた枠の残りの段まで「済み」にしていた（段 0/6 の時に 6/12）。今の枠の段が無い時だけ、残っていた区切りを済みにして箱を閉じる
+  const onNow = Object.keys(live).length > 0;
+  Object.keys(b.o).forEach(k => { if (!(k in live)) { if (onNow) { delete b.o[k]; } else { b.o[k] = 1; } } });
   const jobOpen = (J.flags || []).some(f => !f);   // 新しく見えた済みの段は、その仕事に残りの段がある時だけ数える（済んだ仕事の段が次の束に紛れない）
   Object.keys(live).forEach(k => { if ((k in b.o) || !live[k] || jobOpen) { b.o[k] = live[k]; } });
   if (oLeft === 0) { if (!(b.oIdle > 0)) { b.oIdle = now; } else if (now - b.oIdle > 1800) { b.o = {}; } }
