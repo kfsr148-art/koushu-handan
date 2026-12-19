@@ -1188,10 +1188,15 @@ window.ssCanvasTap = function(e){
     if(!sa){ try { w = window.open('about:blank', '_blank'); } catch(e){ w = null; } }   // 押したその手の中で開く（後から開くと止める端末がある）。standalone は x-safari で開くので先に開かない
     go(o, sa, w, fresh);
   };
+  var picA = null;
+  setTimeout(function(){ var o = setting(); if(o) addr(o).then(function(a){ if(a && !picA) picA = a; }, function(){}); }, 2500);   // 枠 910：開いた時に一度だけ番地を取っておく（受け口の字を貼った人だけ）
   window.gatePicSend = function(v){
     if(v !== 'attack' && v !== 'defend') return;
     var o = setting(); if(!o) return;
-    addr(o).then(function(a){ if(!a) return; return fetch(a + '/mascot/pic', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: v + '|' + o.k, cache: 'no-store' }); }).catch(function(){});
+    /* 枠 910（棚85）：押してすぐ小窓を替えるため、前に通った番地へ先に送る（毎回の番地の取りに行きを待たない）。届かない・断られた時だけ番地を取り直して送る。 */
+    function send(a){ return fetch(a + '/mascot/pic', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: v + '|' + o.k, cache: 'no-store' }).then(function(r){ if(!r.ok) throw 0; picA = a; }); }
+    function again(){ return addr(o).then(function(a){ if(a) return send(a); }); }
+    (picA ? send(picA).catch(again) : again()).catch(function(){ picA = null; });
   };
 })();
 </script>
