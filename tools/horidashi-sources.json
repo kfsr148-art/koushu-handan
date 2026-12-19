@@ -1,12 +1,12 @@
 [
- {"id": "cc-releases", "name": "Claude Code の版（公式）", "kind": "rss", "url": "https://github.com/anthropics/claude-code/releases.atom", "limit": 10},
- {"id": "gh-topic", "name": "GitHub の topic:claude-code（更新が新しい順）", "kind": "github-search", "url": "https://api.github.com/search/repositories?q=topic:claude-code+pushed:>{since}+stars:>20&sort=stars&per_page=30", "limit": 30},
- {"id": "gh-skills", "name": "GitHub の topic:claude-code-skills（新しく出来た物）", "kind": "github-search", "url": "https://api.github.com/search/repositories?q=topic:claude-code-skills+created:>{since}&sort=stars&per_page=30", "limit": 30},
- {"id": "hn", "name": "Hacker News（Claude Code）", "kind": "hn", "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22Claude%20Code%22&tags=story&hitsPerPage=30", "limit": 30},
- {"id": "zenn", "name": "Zenn の claudecode", "kind": "rss", "url": "https://zenn.dev/topics/claudecode/feed", "limit": 30},
- {"id": "note", "name": "note の #claudecode", "kind": "rss", "url": "https://note.com/hashtag/claudecode/rss", "limit": 30},
- {"id": "qiita", "name": "Qiita の claudecode", "kind": "rss", "url": "https://qiita.com/tags/claudecode/feed", "limit": 20, "reserve": true},
- {"id": "hatena", "name": "はてなブックマーク（claude code）", "kind": "rss", "url": "https://b.hatena.ne.jp/q/claude%20code?mode=rss&sort=recent", "limit": 30, "reserve": true},
- {"id": "npm", "name": "npm の claude-code-plugin", "kind": "npm", "url": "https://registry.npmjs.org/-/v1/search?text=keywords:claude-code-plugin&size=30", "limit": 30, "reserve": true},
- {"id": "cc-commits", "name": "Claude Code のコミット（公式）", "kind": "rss", "url": "https://github.com/anthropics/claude-code/commits/main.atom", "limit": 20, "reserve": true}
+ {"id":"gh-token","name":"GitHub：claude と token（使う量）","kind":"github-search","url":"https://api.github.com/search/repositories?q=claude+token+in:name,description,topics+pushed:>{since}+stars:>20&sort=stars&per_page=30","limit":30,"axis":"使う量"},
+ {"id":"gh-token-new","name":"GitHub：新しく出来た token の道具（使う量）","kind":"github-search","url":"https://api.github.com/search/repositories?q=claude+tokens+in:description+created:>{since}&sort=stars&per_page=30","limit":30,"axis":"使う量"},
+ {"id":"gh-verify","name":"GitHub：claude と verification（確かめ）","kind":"github-search","url":"https://api.github.com/search/repositories?q=claude+verification+in:name,description,topics+pushed:>{since}+stars:>10&sort=stars&per_page=30","limit":30,"axis":"確かめ"},
+ {"id":"gh-verify-new","name":"GitHub：新しく出来た verify の道具（確かめ）","kind":"github-search","url":"https://api.github.com/search/repositories?q=claude+verify+in:description+created:>{since}&sort=stars&per_page=30","limit":30,"axis":"確かめ"},
+ {"id":"hn-token","name":"Hacker News（Claude のトークン）","kind":"hn","url":"https://hn.algolia.com/api/v1/search_by_date?query=claude%20tokens&tags=story&hitsPerPage=30","limit":30,"axis":"使う量"},
+ {"id":"hn-verify","name":"Hacker News（Claude の確かめ）","kind":"hn","url":"https://hn.algolia.com/api/v1/search_by_date?query=claude%20verify&tags=story&hitsPerPage=30","limit":30,"axis":"確かめ"},
+ {"id":"zenn","name":"Zenn の claudecode（二つの軸に当たる物だけ）","kind":"rss","url":"https://zenn.dev/topics/claudecode/feed","limit":30,"axis":"両方"},
+ {"id":"note","name":"note の #claudecode（二つの軸に当たる物だけ）","kind":"rss","url":"https://note.com/hashtag/claudecode/rss","limit":30,"axis":"両方"},
+ {"id":"qiita","name":"Qiita の claudecode（二つの軸に当たる物だけ）","kind":"rss","url":"https://qiita.com/tags/claudecode/feed","limit":20,"axis":"両方","reserve":true},
+ {"id":"npm-token","name":"npm：claude と token（使う量）","kind":"npm","url":"https://registry.npmjs.org/-/v1/search?text=claude%20token&size=30","limit":30,"axis":"使う量","reserve":true}
 ]

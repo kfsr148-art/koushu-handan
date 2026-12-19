@@ -2,7 +2,7 @@
 // 枠 882・883・884（2026-12-17）：「掘り出し」。返事パネルの釦を本人が押した時だけ、雲（horidashi.yml）で走る。
 //   台本だけで掘る（Claude を呼ばない＝使用量を食わない）。決まった刻の走りは無い。
 //   一、掘り先の帳 tools/horidashi-sources.json の「使う」掘り先から新しい物を取る。
-//   二、今の困り事（止まり・遅れ・落ち・異変・使用量）の言葉に当たる物だけ拾い、何に効くかを一行添える。
+//   二、二つの軸（使う量を減らす・「済んだ」を本当に確かめる・枠 911）に当たる物だけ拾い、何に効くかを一行添える。
 //   三、毎回の記録 reports/horidashi/<刻>.json に、掘り先ごとの「取れた数・当たった数・落ち」を残す。
 //   四、次の回の掘り方は前の回までの記録で直す：二回続けて当たり 0（か取れない）の掘り先は外す。控えの掘り先を毎回一つ試す。
 //       当たった掘り先は先に掘り、上限の数も一つ広げる。直した事は記録の「直し」に書く。
@@ -17,7 +17,20 @@ const FAKE = process.env.HD_FAKE ? JSON.parse(fs.readFileSync(process.env.HD_FAK
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const DAYS = 21;   // これより古い物は拾わない
 
-// 困り事の言葉（英語と日本語）。line は知らせに添える一行の頭。
+// 枠 911（2026-12-19・本人の頼み）：掘るのは二つの軸だけ。①使う量を減らす ②「済んだ」「確かめた」を本当に確かめる。どちらにも当たらない物は拾わない。
+//   strong＝それだけで軸の話と言える言葉（3 点）／weak＝よく出る言葉（1 点・軸の中で二つ以上そろって初めて当たり）
+const AXES = [
+  { key: '使う量', line: '使う量を減らすのに効きそう',
+    strong: ['fewer token', 'less token', 'reduce token', 'reduces token', 'save token', 'saves token', 'saving token', 'token saving', 'token usage', 'token consumption', 'token cost', 'token budget', 'token-efficient', 'token efficien', 'many token', 'context compress', 'compress tool', 'compresses', 'cut cost', 'reduce cost', 'usage limit', 'rate limit', 'prompt cach', 'トークン節約', 'トークン削減', 'トークンを減ら', 'トークン消費', '使用量', 'コスト削減', '節約', '使用制限'],
+    weak: ['token', 'usage', 'cost', 'context window', 'compact', 'compress', 'budget', 'cheap', 'トークン', 'コンテキスト', '圧縮', 'コスト'] },
+  { key: '確かめ', line: '「済んだ」を本当に確かめるのに効きそう',
+    strong: ['verify', 'verifies', 'verification', 'anti-skim', 'proof of', 'evidence-based', 'false success', 'claims done', 'actually read', 'actually work', 'actually done', 'before claiming', 'visual diff', 'website diff', 'visual regression', 'screenshot test', 'fact-check', 'hallucinat', '検証', '検算', '裏取り', '確かめ', '嘘の完了', '本当に終わ', 'ハルシネーション'],
+    weak: ['evidence', 'proof', 'regression', 'tested', 'acceptance', 'audit', 'screenshot', 'citation', 'diff', 'テスト', '証拠', '出典', '検査'] }
+];
+// 軸の言葉があっても、この窓（Windows・麻雀の本体と返事パネル）に当たらない物は置き場に入れない
+const NOTOURS = [['Mac 用', /\b(your mac|macos|mac app|menu ?bar|apple silicon)\b|mac専用|macアプリ/], ['取引', /\b(trade|trades|trading|trader|stock|crypto|forex|backtest|polymarket)\b|株式|仮想通貨|自動売買/], ['職探し', /\b(job search|job finder|job hunt|career|hiring|cv builder|cover letter)\b|就活|転職|職務経歴/], ['サイト作り', /\b(website factory|website builder|builds? (an?|your) ([a-z-]+,? ){0,4}website|landing page|seo|shopify|wordpress)\b|website-factory|ホームページ制作|ランディングページ/]];
+function notOurs(it) { const h = (it.title + ' ' + it.text).toLowerCase(); const x = NOTOURS.find(n => n[1].test(h)); return x ? x[0] : ''; }
+// 本人が一言を打った時だけ使う言葉の組（枠 887）。一言が無い時の掘り先・点には使わない
 const TROUBLES = [
   { key: '止まり', line: '止まりに効きそう', words: ['hang', 'stuck', 'freeze', 'frozen', 'deadlock', 'timeout', 'time out', 'resume', 'recover', 'watchdog', 'stall', '止ま', '固ま', '再開', '復帰'] },
   { key: '遅れ', line: '遅れに効きそう', words: ['faster', 'speed', 'slow', 'latency', 'parallel', 'concurren', 'subagent', 'sub-agent', 'background', 'worktree', 'cache', '並列', '高速', '速く', '遅い', 'サブエージェント'] },
@@ -112,23 +125,14 @@ async function fetchSource(s) {
 // 一件を困り事に当てる。当たった困り事（重いのから）を返す
 // 枠 886：英語の言葉は切れ目で見る（前は install の中の stall、change の中の hang に当たっていた・置き場の一番上を当てて分かった）。日本語はそのまま含むかで見る
 function has(hay, w) { w = w.toLowerCase(); if (/^[a-z]/.test(w)) { return new RegExp('(^|[^a-z])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(hay); } return hay.includes(w); }
-function match(it, weights) {
-  const hay = (it.title + ' ' + it.text).toLowerCase();
+function match(it) {
+  const hay = (it.title + ' ' + it.text).toLowerCase(), head = it.title.toLowerCase();
   if (!MUST.some(w => has(hay, w))) { return null; }
-  const hits = TROUBLES.map(t => ({ t: t, n: t.words.filter(w => has(hay, w)).length })).filter(x => x.n > 0);
-  if (!hits.length || hits.reduce((a, x) => a + x.n, 0) < 2) { return null; }   // 言葉一つだけの当たりは拾わない（ただ skill と書いてあるだけの物など）
-  hits.sort((a, b) => (b.n * (weights[b.t.key] || 1)) - (a.n * (weights[a.t.key] || 1)));
-  return { trouble: hits[0].t, score: hits.reduce((a, x) => a + x.n * (weights[x.t.key] || 1), 0) + Math.min(3, Math.log10(1 + (it.stars || it.points || 0))), words: hits[0].t.words.filter(w => has(hay, w)).slice(0, 3) };
-}
-// 今の困り事の重み：直近 3 日の reports/*.md（札の写し）に出た言葉の数
-function troubleWeights() {
-  const w = {}; TROUBLES.forEach(t => { w[t.key] = 1; });
-  const dir = path.join(ROOT, 'reports'), lim = Date.now() - 3 * 86400000;
-  let txt = '';
-  try { fs.readdirSync(dir).filter(f => /\.md$/.test(f)).forEach(f => { const p = path.join(dir, f); try { if (fs.statSync(p).mtimeMs > lim) { txt += fs.readFileSync(p, 'utf8').slice(0, 20000); } } catch (e) { } }); } catch (e) { }
-  const cnt = { '止まり': /止ま|固ま|stuck/g, '遅れ': /遅れ|遅い|待ち/g, '落ち': /落ち|失敗|FAIL/g, '異変': /異変|知らせ|鳴/g, '使用量': /使用量|週の|%/g, '調べ': /調べ|芋づる/g };
-  Object.keys(cnt).forEach(k => { const n = (txt.match(cnt[k]) || []).length; w[k] = 1 + Math.min(2, n / 50); });
-  return w;
+  const hits = AXES.map(t => { const st = t.strong.filter(w => has(hay, w)), wk = t.weak.filter(w => has(hay, w)); return { t: t, st: st, wk: wk, n: st.length * 3 + wk.length + (st.some(w => has(head, w)) ? 2 : 0) }; }).filter(x => x.st.length || x.wk.length >= 2);
+  if (!hits.length) { return null; }
+  hits.sort((x, y) => y.n - x.n);
+  const num = hits.some(x => x.t.key === '使う量') && /[0-9]+(\.[0-9]+)? ?[%％]/.test(hay) ? 2 : 0;   // 減る割合を数で書いている物は上へ
+  return { trouble: hits[0].t, score: hits.reduce((p, x) => p + x.n, 0) + num + Math.min(2, Math.log10(1 + (it.stars || it.points || 0)) / 2), words: hits[0].st.concat(hits[0].wk).slice(0, 3) };
 }
 
 // 枠 887（2026-12-17）：本人がパネルの欄に打った一言（HD_WORD）。空なら今まで通り。困り事の名（止まり・遅れ・落ち・異変・使用量・調べ）ならその言葉の組で、ほかはその字そのもので絞る（当たった物だけ拾う）。一言は記録に残し、前の一言ごとの拾えた数を毎回出す
@@ -140,8 +144,7 @@ async function main() {
   const seen = new Set(); hist.forEach(h => (h.picks || []).forEach(p => seen.add(p.url)));
   const p = plan(sources, hist);
   if (process.argv.includes('--plan')) { console.log(JSON.stringify({ use: p.use.map(u => u.id + '（上限 ' + u.limit + '）'), out: p.out.map(o => o.id), naoshi: p.naoshi }, null, 1)); return; }   /* 枠 888：掘らずに記録だけ読んで掘り方を見る（知らせも記録も出さない） */
-  const weights = troubleWeights();
-  const now = new Date(), rec = { at: now.toISOString(), run: hist.length + 1, plan: p.use.map(u => ({ id: u.id, limit: u.limit, trial: !!u.trial, boost: u.boost })).concat(p.out), naoshi: p.naoshi, word: WORD, weights: weights, sources: {}, picks: [] };
+  const now = new Date(), rec = { at: now.toISOString(), run: hist.length + 1, plan: p.use.map(u => ({ id: u.id, limit: u.limit, trial: !!u.trial, boost: u.boost })).concat(p.out), naoshi: p.naoshi, word: WORD, axes: AXES.map(x => x.key), dropped: [], sources: {}, picks: [] };
   const cutoff = Date.now() - DAYS * 86400000;
   let cands = [];
   for (const u of p.use) {
@@ -152,7 +155,7 @@ async function main() {
       r.fetched = items.length;
       const fresh = items.filter(it => !it.at || it.at >= cutoff).filter(it => !seen.has(it.url)).slice(0, WORD ? u.limit * 2 : u.limit).filter(wordHit);   /* 一言がある時は倍まで見て、一言に当たる物だけ残す */
       r.fresh = fresh.length;
-      fresh.forEach(it => { let m = match(it, weights); const wt = WORD ? TROUBLES.find(x => x.key === WORD || x.key === WORD.replace(/^調べ方$/, '調べ')) : null; if (m && wt && m.trouble.key !== wt.key) { const hay = (it.title + ' ' + it.text).toLowerCase(); m = { trouble: wt, words: wt.words.filter(w => has(hay, w)).slice(0, 3), score: m.score }; }   /* 枠 887：一言が困り事の名の時は、その困り事として出す（試しの 1 回目で、止まりで拾った物が「落ち」と出た） */ if (!m && WORD && !TROUBLES.some(x => x.key === WORD)) { m = { trouble: { key: '一言', line: '「' + WORD + '」に当たる' }, words: [WORD], score: 2 }; } if (m) { cands.push({ src: s.id, srcName: s.name, title: it.title.slice(0, 120), url: it.url, trouble: m.trouble.key, line: m.trouble.line + '（' + m.words.join('・') + '）', score: m.score }); } });
+      fresh.forEach(it => { const no = notOurs(it); if (no) { if (match(it)) { rec.dropped.push({ title: it.title.slice(0, 80), why: no }); } return; } let m = match(it); const wt = WORD ? TROUBLES.find(x => x.key === WORD || x.key === WORD.replace(/^調べ方$/, '調べ')) : null; if (m && wt && m.trouble.key !== wt.key) { const hay = (it.title + ' ' + it.text).toLowerCase(); m = { trouble: wt, words: wt.words.filter(w => has(hay, w)).slice(0, 3), score: m.score }; } else if (!m && wt) { const hay = (it.title + ' ' + it.text).toLowerCase(), ws = wt.words.filter(w => has(hay, w)); if (ws.length >= 2) { m = { trouble: wt, words: ws.slice(0, 3), score: ws.length }; } }   /* 枠 887：一言が困り事の名の時は、その困り事として出す（試しの 1 回目で、止まりで拾った物が「落ち」と出た） */ if (!m && WORD && !TROUBLES.some(x => x.key === WORD)) { m = { trouble: { key: '一言', line: '「' + WORD + '」に当たる' }, words: [WORD], score: 2 }; } if (m) { cands.push({ src: s.id, srcName: s.name, title: it.title.slice(0, 120), url: it.url, trouble: m.trouble.key, line: m.trouble.line + '（' + m.words.join('・') + '）', score: m.score }); } });
     } catch (e) { r.ok = false; r.err = String(e.message || e).slice(0, 80); }
     rec.sources[u.id] = r;
   }
@@ -164,11 +167,12 @@ async function main() {
   const name = stamp(now);
   const md = ['# 掘り出し ' + now.toISOString().slice(0, 16).replace('T', ' ') + '（UTC・' + rec.run + ' 回目）', '',
     '一言：' + (WORD ? '「' + WORD + '」（この言葉に当たる物だけ拾った）' : '無し（今まで通りに掘った）'), '',
-    '## 拾った物（' + cands.length + ' 件）', ''].concat(cands.length ? cands.map(c => '- ' + c.title + '（' + c.srcName + '）— ' + c.line + '\n  ' + c.url) : ['無し：掘った ' + p.use.length + ' か所の新しい物に、今の困り事の言葉に当たる物が無かった']).concat(['',
+    '## 拾った物（' + cands.length + ' 件）', ''].concat(cands.length ? cands.map(c => '- ' + c.title + '（' + c.srcName + '）— ' + c.line + '\n  ' + c.url) : ['無し：掘った ' + p.use.length + ' か所の新しい物に、二つの軸（使う量・確かめ）に当たる物が無かった']).concat(['',
+    '## 軸には当たったが入れなかった物', ''], rec.dropped.length ? rec.dropped.map(x => '- ' + x.title + '（' + x.why + '）') : ['- 無し'], ['',
     '## 掘り方（この回）', ''], p.use.map(u => '- ' + sources.find(s => s.id === u.id).name + '：取れた ' + rec.sources[u.id].fetched + '・新しい ' + rec.sources[u.id].fresh + '・当たり ' + rec.sources[u.id].hits + (rec.sources[u.id].ok ? '' : '・落ち（' + rec.sources[u.id].err + '）') + (u.trial ? '（控えから試し）' : '')), ['',
     '## 一言の記録（前の回まで・効いた言葉と空振りの言葉）', ''], (function () { const ws = hist.filter(h => h.word).map(h => '- 「' + h.word + '」：拾えた ' + (h.picks || []).length + ' 件' + ((h.picks || []).length ? '（効いた）' : '（空振り）')); return ws.length ? ws : ['- まだ無し']; })(), ['',
     '## 前の回からの直し', ''], p.naoshi.length ? p.naoshi.map(x => '- ' + x) : ['- 無し（' + (hist.length ? '外す・足す当ては無かった' : '一回目なので帳のまま') + '）'], ['']).join('\n');
-  const note = (WORD ? ['一言「' + WORD + '」で掘った'] : []).concat(cands.length ? cands.slice(0, 5).map(c => '・' + c.title.slice(0, 60) + ' — ' + c.line) : [WORD ? '無し（「' + WORD + '」に当たる新しい物が無かった）' : '無し（今の困り事に当たる新しい物が無かった）']).concat(p.naoshi.length ? ['直し：' + p.naoshi.join('／')] : []).join('\n');
+  const note = (WORD ? ['一言「' + WORD + '」で掘った'] : []).concat(cands.length ? cands.slice(0, 5).map(c => '・' + c.title.slice(0, 60) + ' — ' + c.line) : [WORD ? '無し（「' + WORD + '」に当たる新しい物が無かった）' : '無し（使う量・確かめに当たる新しい物が無かった）']).concat(p.naoshi.length ? ['直し：' + p.naoshi.join('／')] : []).join('\n');
   if (!DRY) {
     fs.mkdirSync(OUT, { recursive: true });
     fs.writeFileSync(path.join(OUT, name + '.json'), JSON.stringify(rec, null, 1));
