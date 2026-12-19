@@ -236,6 +236,19 @@ function queueEst(items) {
 //   ＊一段＝（手の見込みの一段＋この枠の正味の一段）÷2。まだ一段も済んでいなければ手の見込みの一段。雲の段は雲の走りの中央×1.13（落ちる率）。
 //   ＊錨＝最後に済んだ段か戻った刻か見込みを書いた刻の遅い方（今の刻は使わない＝待っている間に刻がずるずる動かない）。
 //   ＊跳ねを抑える：前に出した刻から 5 分未満か 15% 未満の動きなら前の刻のまま（戻った後・段が済んだ後は出し直す）。控えは endat-live.json。
+// 枠 927（2026-12-20）：受けた時に控えた「手」と「雲の待ち」の分（frame-est.json・~/.claude/frame-measure.js の mix）と、もう待った分・待っている最中か（kumo-wait.log／kumo-wait.txt の見込みの刻）。
+//   ＊作り値の試し（ENDAT_FLOW を差し替えた回）は、ENDAT_EST を渡した時だけ読む。控えが無ければ null＝前の数え方のまま。
+function estOf(fno, anchor, t0) {
+  try {
+    if (process.env.ENDAT_FLOW && !process.env.ENDAT_EST) { return null; }
+    const e = (rj(P('ENDAT_EST', 'frame-est.json'), {}) || {})[fno]; if (!e || !(e.hand > 0) || typeof e.kumo !== 'number' || e.pick === undefined) { return null; }
+    const y = new Date(anchor * 1000 + 324e5).getUTCFullYear(), ws = [], mine = l => { const q = l.match(/枠[ ]*[0-9]+/g); return !q || q.some(x => x.replace(/[^0-9]/g, '') === String(fno)); };   // ほかの枠の待ちは数えない
+    let a = 0;
+    rd(P('ENDAT_KLOG', 'kumo-wait.log')).split(/\r?\n/).forEach(l => { const m = /^([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2}):([0-9]{2}) (waiting|resumed|clear)/.exec(l); if (!m) { return; } let t = Math.floor(Date.UTC(y, +m[1] - 1, +m[2], +m[3] - 9, +m[4], +m[5]) / 1000); if (t < t0) { if (m[6] === 'waiting') { a = mine(l) ? t : 0; } else { a = 0; } return; } if (m[6] === 'waiting' && mine(l)) { if (!a) { a = t; } } else if (a) { ws.push({ a: Math.max(a, t0), b: t }); a = 0; } });
+    let eta = 0; if (a) { const m = /^eta=([0-9]+)/m.exec(rd(P('ENDAT_KUMO', 'kumo-wait.txt'))); eta = m ? Number(m[1]) : 0; }
+    return { hand: e.hand, kumo: e.kumo, ws: ws, open: a, eta: eta };
+  } catch (e) { return null; }
+}
 function liveEnd(d, J, handTotalMin, cloudMin) {
   try {
     const fm = /枠[ ]*([0-9]+)/.exec(String(J.job || '')); if (!fm) { return 0; }
@@ -246,18 +259,22 @@ function liveEnd(d, J, handTotalMin, cloudMin) {
     const t0 = (mine.find(e => e.kind === 'frame-in') || mine[0]).at;
     let anchor = 0, lastOwn = 0; mine.forEach(e => { if (e.kind === 'step-done' || e.kind === 'resume' || e.kind === 'frame-in') { anchor = Math.max(anchor, e.at); } if (e.kind === 'resume' || e.kind === 'step-done') { lastOwn = Math.max(lastOwn, e.at); } });
     if (J.base && J.base.mkAt > anchor) { anchor = J.base.mkAt; }
+    const X = estOf(fno, anchor, t0), seg = [];   // 枠 927
     let worked = 0, on = true, from = t0;   // 働いた分：自分の frame-in から錨まで、別の枠が frame-in／resume した間は止める
     ev.filter(e => e.at > t0 && e.at <= anchor && (e.kind === 'frame-in' || e.kind === 'resume' || e.kind === 'card-out')).forEach(e => {
       if (e.f === fno) { if (!on && (e.kind === 'resume')) { on = true; from = e.at; } }
-      else if (on && (e.kind === 'frame-in' || e.kind === 'resume')) { worked += e.at - from; on = false; }
+      else if (on && (e.kind === 'frame-in' || e.kind === 'resume')) { worked += e.at - from; seg.push([from, e.at]); on = false; }
     });
-    if (on) { worked += anchor - from; }
+    if (on) { worked += anchor - from; seg.push([from, anchor]); }
+    let gone = 0; if (X) { seg.forEach(g => X.ws.concat(X.open ? [{ a: X.open, b: anchor }] : []).forEach(v => { gone += Math.max(0, Math.min(v.b, g[1]) - Math.max(v.a, g[0])); })); worked -= gone; handTotalMin = X.hand; }   // 手の分から雲の待ちを抜く
     const SR = (d.steps && Array.isArray(d.steps.rows)) ? d.steps.rows : [];
     const done = J.all - J.left, cloudLeft = SR.filter(x => x && String(x.k) === '雲').length, handLeft = Math.max(0, J.left - cloudLeft);
     const handStep = handTotalMin / Math.max(1, J.all), ownStep = done > 0 ? (worked / 60) / done : 0;
     const step = done > 0 ? 0.5 * handStep + 0.5 * ownStep : handStep;
-    const restMin = handLeft * step + cloudLeft * (cloudMin > 0 ? cloudMin : 8) * 1.13;
+    const kRest = X ? ((J.left > 1 || cloudLeft) ? Math.max(0, X.kumo - gone / 60, cloudLeft ? 9 : 0) : 0) : cloudLeft * (cloudMin > 0 ? cloudMin : 8) * 1.13;   // 枠 927：残りの雲の待ち＝見込み−もう待った分（札の段だけなら0・雲の段が残れば少なくとも一回 9分）
+    const restMin = handLeft * step + kRest;
     let end = anchor + Math.round(restMin * 60);
+    if (X && X.open && X.eta > 0) { end = Math.max(end, X.eta + Math.round(Math.min(handLeft, 1) * step * 60)); }   // 待っている最中は、その待ちの見込みの刻より前には終わらない
     const lp = P('ENDAT_LIVE', 'endat-live.json'), L = rj(lp, null);
     if (L && L.f === fno && L.shown > 0 && L.anchor === anchor) {
       const dif = Math.abs(end - L.shown), span = Math.max(60, L.shown - anchor);
@@ -326,7 +343,7 @@ function compute(d, now) {
   };
   return { omote, ura, all };
 }
-module.exports = { compute, nums, med };
+module.exports = { compute, nums, med, liveEnd };
 if (require.main === module) {
   let d = {}; try { d = JSON.parse(rd(process.argv[2])); } catch (e) { }
   process.stdout.write(JSON.stringify(compute(d), null, 1) + NL);

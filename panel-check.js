@@ -1153,7 +1153,7 @@ function staticParts() {
         /* 枠 782：終わりの見込みは段が済むたびに計り直し、割り込みで預けられていた間は時計を止める（endat.js の liveEnd）。作り値：60分・4段・2段済み（20分）・30分の割り込みの後に戻った → 11:22:30（前の出し方は 11:00） */
         {
           const fsE = require('fs'), osE = require('os'), pE = require('path'), dE = fsE.mkdtempSync(pE.join(osE.tmpdir(), 'koushu-endat-'));
-          const keepE = {}; ['ENDAT_NOW', 'ENDAT_FLOW', 'ENDAT_BASE', 'ENDAT_LIVE', 'ENDAT_STEPS', 'ENDAT_OLD'].forEach(k => { keepE[k] = process.env[k]; });
+          const keepE = {}; ['ENDAT_NOW', 'ENDAT_FLOW', 'ENDAT_BASE', 'ENDAT_LIVE', 'ENDAT_STEPS', 'ENDAT_OLD', 'ENDAT_EST', 'ENDAT_KLOG', 'ENDAT_KUMO'].forEach(k => { keepE[k] = process.env[k]; });
           try {
             const R = (l) => l.join('\t'), FL = [R(['刻', '出来事', '枠の番号', '枠の印', '取りかかり', '段', '回し', '仕事'])].concat([['2026-12-16 10:00:00', 'frame-in', '900'], ['2026-12-16 10:10:00', 'step-done', '900'], ['2026-12-16 10:20:00', 'step-done', '900'], ['2026-12-16 10:25:00', 'frame-in', '901'], ['2026-12-16 10:55:00', 'resume', '900']].map(x => R([x[0], x[1], x[2], 'x', '', '', '', '枠 ' + x[2] + '：試し'])));
             fsE.writeFileSync(pE.join(dE, 'flow.tsv'), FL.join('\n') + '\n');
@@ -1165,6 +1165,14 @@ function staticParts() {
             process.env.ENDAT_OLD = '1'; process.env.ENDAT_BASE = pE.join(dE, 'b2.json'); const oE = EN.compute(SD, 1797386400).omote.endSec;
             if (nE === 1797387750 && oE !== nE) { ok('枠 782：終わりの見込みは段ごとに計り直し・割り込みの間は時計を止める（作り値 11:22:30／前の出し方 11:00）'); }
             else { ng('枠 782 の見込みが違う：新 ' + nE + '／前 ' + oE); }
+            /* 枠 927：受けた時に控えた手20分・雲10分。10:05〜10:10 に雲を待った（5分は手から抜く）→ 残り＝手 7.5分×2＋雲 5分＝11:15:00。待っている最中は、その待ちの見込み 11:40 より前に終わらない → 11:47:30 */
+            {
+              delete process.env.ENDAT_OLD; fsE.writeFileSync(pE.join(dE, 'est.json'), JSON.stringify({ 900: { pick: 1, hand: 20, kumo: 10 } })); fsE.writeFileSync(pE.join(dE, 'k1.log'), '12-16 10:05:00 waiting x\n12-16 10:10:00 resumed x\n'); fsE.writeFileSync(pE.join(dE, 'k2.log'), '12-16 10:05:00 waiting x\n12-16 10:10:00 resumed x\n12-16 10:54:00 waiting y\n'); fsE.writeFileSync(pE.join(dE, 'kw.txt'), 'state=waiting\neta=1797388800\n');
+              const go = (k, l) => { Object.assign(process.env, { ENDAT_EST: pE.join(dE, 'est.json'), ENDAT_KLOG: pE.join(dE, k), ENDAT_KUMO: pE.join(dE, 'kw.txt'), ENDAT_BASE: pE.join(dE, l + 'b.json'), ENDAT_LIVE: pE.join(dE, l + 'l.json') }); return EN.compute(SD, 1797386400).omote.endSec; };
+              const w1 = go('k1.log', 'w1'), w2 = go('k2.log', 'w2');
+              if (w1 === 1797387300 && w2 === 1797389250) { ok('枠 927：終了予定に雲の待ちの残りを足す・待っている最中はその待ちの見込みより前に終わらない（作り値 11:15:00／11:47:30）'); }
+              else { ng('枠 927 の終了予定が違う：' + w1 + '／' + w2); }
+            }
           } catch (e) { ng('枠 782 の見込みが回らない：' + e.message); }
           finally { Object.keys(keepE).forEach(k => { if (keepE[k] === undefined) { delete process.env[k]; } else { process.env[k] = keepE[k]; } }); try { fsE.rmSync(dE, { recursive: true, force: true }); } catch (e) { } }
         }
