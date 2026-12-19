@@ -299,6 +299,7 @@ function fuseLine(r, shared) {
 function frameUseUpdate(d, now) {
   const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude');
   const rdj = f => { try { return JSON.parse(fs.readFileSync(path.join(home, f), 'utf8').replace(/^\uFEFF/, '')); } catch (e) { return null; } };
+  let FM = null; try { FM = require(path.join(home, 'frame-measure.js')); FM.sample(home, rdj('usage.json')); } catch (e) { FM = null; }   /* 枠 925：%の移りは仕事が無い間も控える */
   let job = '', frames = [], pend = 0;
   try { const t = fs.readFileSync(path.join(home, 'job-steps.txt'), 'utf8').replace(/^\uFEFF/, ''); job = ((/^仕事:[ ]*(.*)$/m.exec(t) || [])[1] || '').trim(); frames = ((/^枠:[ ]*(.*)$/m.exec(t) || [])[1] || '').split(/[・,、]/).map(x => x.trim()).filter(x => /^20[0-9]{2}-/.test(x)); pend = (t.match(/^\[(?!x\])[^\]]*\]/gm) || []).length; } catch (e) { }
   const live = rdj('frame-use-live.json') || {};
@@ -310,6 +311,8 @@ function frameUseUpdate(d, now) {
   const handed = (d && d.foot && Array.isArray(d.foot.handedList)) ? d.foot.handedList.length : 0;
   const shared = !!(live.key === key && live.shared) || frames.length > 1 || handed > 0;
   try { fs.writeFileSync(path.join(home, 'frame-use-live.json'), JSON.stringify({ key: key, rec: rec, shared: shared, at: now || Math.floor(Date.now() / 1000) })); } catch (e) { }
+  /* 枠 925：手を付けていた間に増えた分だけを数える（預けて戻した枠を「戻りの前は100%まで使った」と数えない）。数え方は ~/.claude/frame-measure.js 一つ。無い所（雲の検査）は今までの数え方 */
+  try { const no9 = (/枠[ ]*([0-9]+)/.exec(job) || [])[1], u9 = FM && no9 ? FM.used(FM.spans(home, now || Math.floor(Date.now() / 1000)), no9, FM.cumul(FM.samples(home))) : null; if (u9 && typeof rec.startPct === 'number') { rec = Object.assign({}, rec, { resets: Math.max(u9.resets, Number(rec.resets) || 0), guess: false, carried: u9.pct - Math.max(0, rec.lastPct - (Math.max(u9.resets, Number(rec.resets) || 0) ? 0 : rec.startPct)) }); } } catch (e) { }
   const used = fuseUsed(rec);
   return used === null ? null : { key: key, line: fuseLine(rec, shared), used: Math.round(used), start: rec.startPct, now: rec.lastPct, resets: rec.resets || 0, guess: !!rec.guess, shared: shared };
 }
