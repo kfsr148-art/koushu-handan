@@ -10,7 +10,9 @@
 //   ＊v210（2026-11-22・本人の枠 七十四）：panel-core.js（パネルの数え方と字の組み立て。panel.html が <script src> で読む）もパネルの物。変われば panel-check を回してから配る。
 'use strict';
 const BODY = /^(koushu-handan\.html|check\.js|adv-check\.js|check-all\.js|ver\.txt|\.github\/workflows\/check\.yml)$/;
-const PANEL = /^(panel\.html|panel-core\.js|panel-ver\.txt|panel-check\.js|widget-check\.js|usage-widget(-loader)?\.js|state-decide\.js|state-decide-test\.js|orders-count\.js|orders-count-test\.js|help-count\.js|cdp-run\.js|scope-pick\.js|scope-pick-test\.js)$/;
+// 枠 926（2026-12-20）：panel-view.js（パネルの行を組む）・endat.js（終わりの見込み）・parts/panel/ もパネルの物。前は載っておらず、枠 925 の panel-view.js だけの押しが「報告」と見なされ、検査なしで配られた。
+//   ＊載せ忘れは scope-pick-test.js が panel-check.js・panel.html・panel-view.js の読む物から拾って落とす。
+const PANEL = /^(panel\.html|parts\/panel\/.+|panel-core\.js|panel-view\.js|endat\.js|panel-ver\.txt|panel-check\.js|widget-check\.js|usage-widget(-loader)?\.js|state-decide\.js|state-decide-test\.js|orders-count\.js|orders-count-test\.js|help-count\.js|cdp-run\.js|scope-pick\.js|scope-pick-test\.js)$/;
 function pick(text) {
   const files = String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   if (files.indexOf('ALL') >= 0) { return { heavy: 1, body: 1 }; }
