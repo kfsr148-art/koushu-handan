@@ -116,6 +116,10 @@
   <!-- 使用量。stop のたびに取る（30分の間合い・一日40回まで）。取れていなければ何も出さない。
        ＊v207（本人の枠 六十九）：置き場をボタンの下から、ゲージの箱（全部・表の仕事・裏方）のすぐ下へ移した（「くわしく」より上）。見た目と中身は今のまま。箱が隠れている時（枠 六十）も同じ場所に出る。 -->
   <div class="progbox hide" id="progBox" data-pname="表の仕事と裏方のゲージの箱"></div>
+  <!-- v360（枠 913・2026-12-19 本人「詳しくを押した時に、真ん中で情報が分かれる。続けて出してほしい」）：くわしくで開く欄（枠と段の一覧・終わりました・直しの輪）を、釦の並びの下からここ（記録の箱のすぐ下）へ移した。閉じている間は hidden なので顔は変わらない。 -->
+  <ul id="stLine" hidden></ul>
+  <details id="doneFold" hidden><summary id="doneSum">✅ 終わりました</summary><ul id="doneList"></ul></details>
+  <div id="loopFold" hidden></div>
   <!-- ＊区切り線の下の帯（`.bar`）は **v48 で外した**。中身は「HH:MM 更新」の一つだけで、
        それを版の行の右端へ移したので、空の帯だけが残る形になっていた。
        ＊「話題名を入れ直す」は v17 で撤去済み。話題名を使う先はもう無い。 -->
@@ -225,10 +229,7 @@
        ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->
   <div id="shelfBox" class="shelfbox" hidden></div>
   <ul id="todoList" class="todoList"></ul>
-  <!-- v207（本人の枠 六十三）：「くわしく」は遠隔・終わりましたと同じ段の三つ目（一段まるごとは使わない）。押すと開く三行（完了・進行中・予定）は並びのすぐ下。 -->
-  <ul id="stLine" hidden></ul>
-  <details id="doneFold" hidden><summary id="doneSum">✅ 終わりました</summary><ul id="doneList"></ul></details>
-  <div id="loopFold" hidden></div>
+  <!-- v207（本人の枠 六十三）：「くわしく」は遠隔・終わりましたと同じ段の三つ目（一段まるごとは使わない）。押すと開く欄は v360 で上の箱（#progBox）のすぐ下へ移した。 -->
   <!-- 過去の札（v118・先の穴-2 ②）。上限で押し出された札の行き先。
        読む元は notices-archive.json（notify-record.ps1 が押し出す前に移す）。
        ＊開いたときに初めて取りに行く（起動のたびに取ると重い）。 -->
