@@ -5,6 +5,7 @@
 #   ＊URL は X の投稿の形（https://x.com/<名>/status/<数>）だけ通し、shell へは env で渡す（字を命令として読ませない）。
 #   枠 803（2026-12-16）：入力 mode が yoyaku の時は訳の全文でなく、喋っている言葉の要点を日本語で 3〜4 行にし、読み上げた声（m4a）を添えて返す（返事パネルの「要点」に X のリンク）。既定は今までどおり訳（yaku）。
 name: X の動画を訳す
+run-name: "X の動画を訳す${{ github.event.inputs.tag && format('（受け {0}）', github.event.inputs.tag) }}"
 on:
   workflow_dispatch:
     inputs:
@@ -15,6 +16,10 @@ on:
         description: 'yaku（日本語の訳）か yoyaku（3〜4 行の要点と声）'
         required: false
         default: 'yaku'
+      tag:
+        description: 'VAIO が受けた印（走りの題に入れて、届いたかを VAIO が見る・枠 919）'
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -135,9 +140,9 @@ jobs:
           { echo "$(cat ja.txt)"; echo; echo "── 元（${L%% *}）"; head -c 1500 src.txt; echo; echo; echo "$U"; } > msg.txt
           if [ "$MODE" = yoyaku ] && [ -s yoyaku.m4a ]; then   # 枠 803：要点は声を添えて（YouTube の要点と同じ送り方）
             Q="$(node -e "const fs=require('fs');process.stdout.write('title='+encodeURIComponent(process.argv[1])+'&message='+encodeURIComponent(fs.readFileSync('ja.txt','utf8').slice(0,3000)+'\n\n'+process.argv[2])+'&tags=headphones')" "X の要点（${L%% *}・$((T5 - T0))秒）" "$U")"
-            curl -s -o /dev/null -w '添付つき %{http_code}\n' -T yoyaku.m4a -H "Filename: yoyaku.m4a" "https://ntfy.sh/$NTFY_TOPIC?$Q"
+            C="$(curl -s -o /dev/null -w '%{http_code}' -T yoyaku.m4a -H "Filename: yoyaku.m4a" "https://ntfy.sh/$NTFY_TOPIC?$Q" || true)"; echo "添付つき $C"; [ "$C" = 200 ]   # 枠 919：届いていないのに成功にしない
           else
-          curl -s -o /dev/null -w '%{http_code}\n' -H "Title: X の訳（${L%% *}・$((T5 - T0))秒）" -H "Tags: speech_balloon" --data-binary @msg.txt "https://ntfy.sh/$NTFY_TOPIC"
+          C="$(curl -s -o /dev/null -w '%{http_code}' -H "Title: X の訳（${L%% *}・$((T5 - T0))秒）" -H "Tags: speech_balloon" --data-binary @msg.txt "https://ntfy.sh/$NTFY_TOPIC" || true)"; echo "$C"; [ "$C" = 200 ]
           fi
           {
             echo "## X の訳"; echo; echo "- 言語・確かさ・長さ（秒）：$L"

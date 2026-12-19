@@ -6,6 +6,7 @@
 #   ＊koushu-handan の本体と声には触らない。main には何も書かない。
 #   枠 801（2026-12-16）：入力 mode が zenyaku の時は要点でなく、動画で喋っている言葉を全部日本語に訳した字を返す（返事パネルの「訳す」に YouTube のリンク）。声は作らない。訳の全文は知らせの添付（zenyaku.txt）、本文には頭の 3500 字。
 name: YouTube の要点
+run-name: "YouTube の要点${{ github.event.inputs.tag && format('（受け {0}）', github.event.inputs.tag) }}"
 on:
   workflow_dispatch:
     inputs:
@@ -22,6 +23,10 @@ on:
         description: 'yoyaku（要点と声）か zenyaku（日本語の全訳）'
         required: false
         default: 'yoyaku'
+      tag:
+        description: 'VAIO が受けた印（走りの題に入れて、届いたかを VAIO が見る・枠 919）'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -136,7 +141,7 @@ jobs:
             { echo "$(cat title.txt)"; echo "$VURL"; echo; cat sum.txt; } > zenyaku.txt
             TL="YouTube の訳（$(cut -d' ' -f1 meta.txt)・$(wc -m < sum.txt)字・$((T5 - V0))秒）"
             Q="$(node -e "const fs=require('fs');process.stdout.write('title='+encodeURIComponent(process.argv[1])+'&message='+encodeURIComponent(fs.readFileSync('zenyaku.txt','utf8').slice(0,3500))+'&tags=books')" "$TL")"
-            curl -s -o /dev/null -w '添付つき %{http_code}\n' -T zenyaku.txt -H "Filename: zenyaku.txt" "https://ntfy.sh/$NTFY_TOPIC?$Q"
+            C="$(curl -s -o /dev/null -w '%{http_code}' -T zenyaku.txt -H "Filename: zenyaku.txt" "https://ntfy.sh/$NTFY_TOPIC?$Q" || true)"; echo "添付つき $C"; [ "$C" = 200 ]   # 枠 919：届いていないのに成功にしない
             { echo "## YouTube の訳"; echo; echo "- 字幕か音・長さ（秒）：$(cat meta.txt)"; echo "- 訳の字数：$(wc -m < sum.txt)"
               echo "- かかった秒：VAIO が受けてから雲が始まるまで $((T0 - V0))・荷 $((T1 - T0))・書き起こし $((T2 - T1))・訳 $((T3 - T2))・送るまで全部 $((T5 - V0))"
               echo "- 訳の使用量：$(cat use.json)"; } >> "$GITHUB_STEP_SUMMARY"
@@ -146,9 +151,9 @@ jobs:
           TL="YouTube の要点（$(cut -d' ' -f1 meta.txt)・$((T5 - V0))秒）"
           Q="$(node -e "const fs=require('fs');process.stdout.write('title='+encodeURIComponent(process.argv[1])+'&message='+encodeURIComponent(fs.readFileSync('msg.txt','utf8').slice(0,3500))+'&tags=headphones')" "$TL")"
           if [ -s yoyaku.m4a ]; then
-            curl -s -o /dev/null -w '添付つき %{http_code}\n' -T yoyaku.m4a -H "Filename: yoyaku.m4a" "https://ntfy.sh/$NTFY_TOPIC?$Q"
+            C="$(curl -s -o /dev/null -w '%{http_code}' -T yoyaku.m4a -H "Filename: yoyaku.m4a" "https://ntfy.sh/$NTFY_TOPIC?$Q" || true)"; echo "添付つき $C"; [ "$C" = 200 ]
           else
-            curl -s -o /dev/null -w '字だけ %{http_code}\n' -H "Title: $TL" --data-binary @msg.txt "https://ntfy.sh/$NTFY_TOPIC"
+            C="$(curl -s -o /dev/null -w '%{http_code}' -H "Title: $TL" --data-binary @msg.txt "https://ntfy.sh/$NTFY_TOPIC" || true)"; echo "字だけ $C"; [ "$C" = 200 ]
           fi
           {
             echo "## YouTube の要点"; echo; echo "- 字幕か音・長さ（秒）：$(cat meta.txt)"
