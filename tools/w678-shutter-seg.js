@@ -31,7 +31,7 @@ const metal = `color=c=0x8d939b:s=${W}x${H}:d=1,format=rgb24,`
   + `drawbox=x=0:y=0:w=${W}:h=${H}:color=0x3c4148:t=3,`
   + `drawbox=x=${HALF - 2}:y=0:w=4:h=${H}:color=0x2e3238:t=fill`;
 sh('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', metal, '-frames:v', '1', PLAIN]);
-[[HANTEI, '判定中'], [JUNBI, '準備中']].forEach(([png, word]) => {
+[[HANTEI, '受付中'], [JUNBI, '準備中']]   /* 枠 910（棚85）：判定の頼みを受けた時の字を「判定中」から「受付中」へ */.forEach(([png, word]) => {
   const tf = tmp(path.basename(png) + '.txt'); fs.writeFileSync(tf, word);
   sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', PLAIN, '-vf', `drawtext=fontfile='${font}':textfile='${tf}':fontcolor=white:fontsize=64:borderw=4:bordercolor=0x202020:x=(w-text_w)/2:y=(h-text_h)/2`, '-frames:v', '1', png]);
   fs.unlinkSync(tf);

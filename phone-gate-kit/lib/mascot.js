@@ -20,6 +20,8 @@ const SHUTTER_SKIP_MS = 3000; // 枠 678：同じ答えが 3 秒以内にもう�
 const ANSWER_LOOPS = 3;       // 枠 679：答えの子の動く絵（3 切れ＝3 秒）を何回流してからシャッターを閉めて「準備中」で止めるか（3 回＝9 秒）
 const BEGIN_TIMEOUT_MS = 20000; // 枠 703：頼みが届いて先に「判定中」へ閉めた後、判定がこの長さ来なければ「準備中」へ戻す
 
+const WAIT_MS = 25000, WAIT_MAX = 8;   // 枠 910：/mascot/wait を待たせる長さと、同時に待てる頁の数（超えたら古い方から返す）
+
 const verdictToState = v => v === 'attack' ? 'seme' : v === 'defend' ? 'mamori' : 'matsu';
 // 枠 678・679：シャッターの切れ（1 秒ずつ・雲で作る tools/w678-shutter-seg.js）。
 //   閉（判定中）＝shut-from-<前の絵>.ts（seme・mamori は前の子の上に左右から閉まる／junbi は閉じたまま字が「判定中」）
@@ -35,6 +37,7 @@ class Live {
     o = o || {};
     this.now = o.now || Date.now; this.window = o.window || WINDOW; this.nseg = o.nseg || NSEG; this.loops = o.loops || ANSWER_LOOPS;
     this.beginTimeout = o.beginTimeout || BEGIN_TIMEOUT_MS;   // 枠 703
+    this.beginN = 1; this.waiters = [];   // 枠 910（棚85）：頼みが届いた回数と、それを待っている頁（/mascot/wait）
     this.state = 'junbi'; this.since = this.now();
     this.segs = []; this.seq = 0; this.last = 0;
     this.queue = []; this.ai = 0;                 // 判定の後に挟む切れ（閉・開・準備中へ）と、答えの子を何切れ流したか
@@ -81,6 +84,7 @@ class Live {
     if (now - this.shutAt < SHUTTER_SKIP_MS) return false;
     this.queue = ['shut-from-' + this._screen() + '.ts'];
     this.state = 'hantei'; this.since = now;
+    this.beginN++; this.waiters.splice(0).forEach(f => f());   // 枠 910：待っている頁へすぐ知らせる（頁は溜めを飛ばして「受付中」を出す）
     return true;
   }
   setState(s, now) {
@@ -161,6 +165,10 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + 'v.addEventListener("pause",function(){setTimeout(function(){if(v.paused)revive("pause の合図")},800)});'
   + 'setInterval(function(){if(!inPip()||!v.getAttribute("src")){rvLastT=-1;return}var n=Date.now(),t=v.currentTime;if(v.paused){revive("止まったまま");return}'
   + 'if(t!==rvLastT){rvLastT=t;rvLastTAt=n;return}if(n-rvLastTAt>=4000){var s=Math.round((n-rvLastTAt)/1000);rvLastTAt=n;revive("絵が "+s+" 秒進まない",true)}},2000);'
+  // 枠 910（棚85）：頼みが届いた合図を待ち、届いたら生の動画の溜め（2〜3 秒）を飛ばして一番新しい切れ（「受付中」）へ移る。動画は読み直さない（浮いた小窓を閉じさせない）。合図が取れない時は今まで通り遅れて替わるだけ
+  + 'var UKE="seek",ukeN=0,ukeAt=0;function ukeEnd(){try{return v.seekable.length?v.seekable.end(v.seekable.length-1):0}catch(e){return 0}}'
+  + 'function uke(){if(!v.getAttribute("src")||v.paused||UKE==="off")return;ukeAt=Date.now();if(UKE==="load"){v.src="/mascot/live.m3u8?t="+ukeAt;kick();return}var e0=ukeEnd(),k=0,h=setInterval(function(){var e=ukeEnd();if(e>e0+.5){clearInterval(h);if(e-.95>v.currentTime)v.currentTime=e-.95}else if(++k>30)clearInterval(h)},100)}'
+  + 'function ukeWait(){if(cur!=="both"&&cur!=="mascot"){setTimeout(ukeWait,3000);return}fetch("/mascot/wait?n="+ukeN,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var f=ukeN,n=+t||0;ukeN=n;if(f&&n&&n!==f)uke();setTimeout(ukeWait,50)}).catch(function(){setTimeout(ukeWait,5000)})}ukeWait();'
   + 'function sync(){fetch("/mascot/mode").then(function(r){return r.text()}).then(function(t){if(t!==cur){cur=t;draw();play()}}).catch(function(){})}sync();setInterval(sync,10000);</script></body></html>';
 
 // ---- 道（/mascot 以下）。扱ったら true ----
@@ -211,6 +219,14 @@ function makeRoute(o) {
     }
     q.resume();
     if (q.method !== 'GET' && q.method !== 'HEAD') { send(res, 405, 'text/plain; charset=utf-8', 'no'); return true; }
+    if (sub === 'wait') {   // 枠 910（棚85）：頁が「頼みが届いた」を待つ口。n が今の回数と違えばすぐ、同じなら届くまで（長くて 25 秒）待って今の回数を返す。判定の中身は出さない
+      const n = (/[?&]n=(\d+)/.exec(q.url) || [])[1];
+      let t = null; const fin = () => { clearTimeout(t); const i = live.waiters.indexOf(fin); if (i >= 0) live.waiters.splice(i, 1); send(res, 200, 'text/plain; charset=utf-8', String(live.beginN)); };
+      if (n !== String(live.beginN)) { fin(); return true; }
+      if (live.waiters.length >= WAIT_MAX) live.waiters[0]();
+      live.waiters.push(fin); t = setTimeout(fin, WAIT_MS); res.on('close', () => { clearTimeout(t); const i = live.waiters.indexOf(fin); if (i >= 0) live.waiters.splice(i, 1); });
+      return true;
+    }
     if (sub === 'live.m3u8') {
       if (mode === 'voice' || mode === 'none') { send(res, 404, 'text/plain; charset=utf-8', mode === 'none' ? '文だけの設定です' : '声だけの設定です'); return true; }
       send(res, 200, 'application/vnd.apple.mpegurl', live.playlist()); return true;
