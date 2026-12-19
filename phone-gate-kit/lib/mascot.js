@@ -37,7 +37,7 @@ class Live {
     o = o || {};
     this.now = o.now || Date.now; this.window = o.window || WINDOW; this.nseg = o.nseg || NSEG; this.loops = o.loops || ANSWER_LOOPS;
     this.beginTimeout = o.beginTimeout || BEGIN_TIMEOUT_MS;   // 枠 703
-    this.beginN = 1; this.waiters = [];   // 枠 910（棚85）：頼みが届いた回数と、それを待っている頁（/mascot/wait）
+    this.beginN = 1; this.beginSeq = 0; this.waiters = [];   // 枠 910（棚85）：頼みが届いた回数と、それを待っている頁（/mascot/wait）
     this.state = 'junbi'; this.since = this.now();
     this.segs = []; this.seq = 0; this.last = 0;
     this.queue = []; this.ai = 0;                 // 判定の後に挟む切れ（閉・開・準備中へ）と、答えの子を何切れ流したか
@@ -84,7 +84,7 @@ class Live {
     if (now - this.shutAt < SHUTTER_SKIP_MS) return false;
     this.queue = ['shut-from-' + this._screen() + '.ts'];
     this.state = 'hantei'; this.since = now;
-    this.beginN++; this.waiters.splice(0).forEach(f => f());   // 枠 910：待っている頁へすぐ知らせる（頁は溜めを飛ばして「受付中」を出す）
+    this.beginN++; this.beginSeq = this.seq; this.waiters.splice(0).forEach(f => f());   // 枠 910：待っている頁へすぐ知らせる（頁は溜めを飛ばして「受付中」を出す）
     return true;
   }
   setState(s, now) {
@@ -109,12 +109,14 @@ class Live {
     this.queue = ['shut-from-' + this._screen() + '.ts', 'open-' + s + '.ts'];
     this.state = s; this.since = now; this.ai = 0; this.shutAt = now; this.lastAns = s;
   }
-  playlist(now) {
+  // 枠 910：uke＝合図を受けて読み直した頁。Safari は生の目録の端から約 3 秒手前から流し始める（測り w910：今までの形は届いてから 3.1〜3.9 秒後に替わる）ので、
+  //   頼みが届く前の切れを「受付中」（shut-from-junbi）に読み替えて返す＝読み直した最初の絵から「受付中」になる。番号は同じ。ほかの頁の目録は変えない
+  playlist(now, uke) {
     this.advance(now);
     const s0 = this.segs[0].seq;
     const L = ['#EXTM3U', '#EXT-X-VERSION:6', '#EXT-X-TARGETDURATION:' + SEG_SEC, '#EXT-X-MEDIA-SEQUENCE:' + s0, '#EXT-X-DISCONTINUITY-SEQUENCE:' + s0, '#EXT-X-START:TIME-OFFSET=' + START_OFFSET.toFixed(1)];
     // 全ての切れの前に DISCONTINUITY（切れごとに PTS が 0 から）。番号は「切れの前の印」の数：窓から外れた切れの分（= s0）だけ進めてある
-    this.segs.forEach(g => { L.push('#EXT-X-DISCONTINUITY', '#EXTINF:' + SEG_SEC.toFixed(3) + ',', g.name + '?n=' + g.seq); });
+    this.segs.forEach(g => { L.push('#EXT-X-DISCONTINUITY', '#EXTINF:' + SEG_SEC.toFixed(3) + ',', (uke && g.seq < this.beginSeq ? 'shut-from-junbi.ts' : g.name) + '?n=' + g.seq); });
     return L.join('\n') + '\n';
   }
 }
@@ -165,9 +167,10 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + 'v.addEventListener("pause",function(){setTimeout(function(){if(v.paused)revive("pause の合図")},800)});'
   + 'setInterval(function(){if(!inPip()||!v.getAttribute("src")){rvLastT=-1;return}var n=Date.now(),t=v.currentTime;if(v.paused){revive("止まったまま");return}'
   + 'if(t!==rvLastT){rvLastT=t;rvLastTAt=n;return}if(n-rvLastTAt>=4000){var s=Math.round((n-rvLastTAt)/1000);rvLastTAt=n;revive("絵が "+s+" 秒進まない",true)}},2000);'
-  // 枠 910（棚85）：頼みが届いた合図を待ち、届いたら生の動画の溜め（2〜3 秒）を飛ばして一番新しい切れ（「受付中」）へ移る。動画は読み直さない（浮いた小窓を閉じさせない）。合図が取れない時は今まで通り遅れて替わるだけ
-  + 'var UKE="seek",ukeN=0,ukeAt=0;function ukeEnd(){try{return v.seekable.length?v.seekable.end(v.seekable.length-1):0}catch(e){return 0}}'
-  + 'function uke(){if(!v.getAttribute("src")||v.paused||UKE==="off")return;ukeAt=Date.now();if(UKE==="load"){v.src="/mascot/live.m3u8?t="+ukeAt;kick();return}var e0=ukeEnd(),k=0,h=setInterval(function(){var e=ukeEnd();if(e>e0+.5){clearInterval(h);if(e-.95>v.currentTime)v.currentTime=e-.95}else if(++k>30)clearInterval(h)},100)}'
+  // 枠 910（棚85）：頼みが届いた合図を待ち、届いたら目録を一度だけ読み直して、すぐ「受付中」を出す（今までの形は生の目録の溜めで 3 秒あまり遅れた）。合図が取れない時は今まで通り遅れて替わるだけ
+  //   読み直しで浮いた小窓が閉じる端末では、一度で止める（記録に一行残し、その端末では次から使わない）
+  + 'var UKE="load",ukeN=0,ukeAt=0;try{if(localStorage.getItem("ukeOff")==="1")UKE="off"}catch(e){}'
+  + 'function uke(){if(!v.getAttribute("src")||v.paused||UKE==="off")return;ukeAt=Date.now();var p=inPip();v.src="/mascot/live.m3u8?uke=1&t="+ukeAt;kick();if(p)setTimeout(function(){if(inPip())return;UKE="off";try{localStorage.setItem("ukeOff","1")}catch(e){}rep("絵:受付中の読み直しで小窓が閉じたので、この端末では止めた")},2000)}'
   + 'function ukeWait(){if(cur!=="both"&&cur!=="mascot"){setTimeout(ukeWait,3000);return}fetch("/mascot/wait?n="+ukeN,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var f=ukeN,n=+t||0;ukeN=n;if(f&&n&&n!==f)uke();setTimeout(ukeWait,50)}).catch(function(){setTimeout(ukeWait,5000)})}ukeWait();'
   + 'function sync(){fetch("/mascot/mode").then(function(r){return r.text()}).then(function(t){if(t!==cur){cur=t;draw();play()}}).catch(function(){})}sync();setInterval(sync,10000);</script></body></html>';
 
@@ -229,7 +232,7 @@ function makeRoute(o) {
     }
     if (sub === 'live.m3u8') {
       if (mode === 'voice' || mode === 'none') { send(res, 404, 'text/plain; charset=utf-8', mode === 'none' ? '文だけの設定です' : '声だけの設定です'); return true; }
-      send(res, 200, 'application/vnd.apple.mpegurl', live.playlist()); return true;
+      send(res, 200, 'application/vnd.apple.mpegurl', live.playlist(undefined, /[?&]uke=1/.test(q.url))); return true;
     }
     if (SEG_RE.test(sub) && mode !== 'voice' && mode !== 'none') {
       let b = null; try { b = fs.readFileSync(path.join(dir, sub)); } catch (e) { }

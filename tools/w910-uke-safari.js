@@ -1,5 +1,5 @@
-// 枠 910（棚85）：頼みが届いてから /mascot の絵が「受付中」に替わるまでの秒を、本物の Safari で三つの形で測る。
-//   off＝今まで（合図を使わない）・seek＝合図で一番新しい切れへ移る・load＝合図で目録を読み直す。判定は届いてから 3 秒後に来た事にする。
+// 枠 910（棚85）：頼みが届いてから /mascot の絵が「受付中」に替わるまでの秒を、本物の Safari で二つの形で測る。
+//   off＝今まで（合図を使わない）・load＝合図で目録を読み直す（手前の切れは受付中）。判定は届いてから 3 秒後に来た事にする。
 //   見分け：準備中の一枚だけ下に紙色の貼り紙がある。画は WebDriver の video の写し。結果は w910-out/（result.txt と写し）。
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), zlib = require('zlib');
@@ -101,7 +101,7 @@ async function one(base, how, round) {
   sid = s.sessionId;
   put('Safari ' + s.capabilities.browserVersion);
   try { const r = await wd('POST', '/session/' + sid + '/window/rect', { width: 390, height: 844 }); put('窓の幅 ' + r.width); } catch (e) { put('窓の幅を変えられない'); }
-  for (const how of ['off', 'seek', 'load']) for (const r of [1, 2]) { try { await one(base, how, r); } catch (e) { put(how + ' ' + r + ' 誤り ' + e.message); } }
+  for (const how of ['off', 'load']) for (const r of [1, 2, 3]) { try { await one(base, how, r); } catch (e) { put(how + ' ' + r + ' 誤り ' + e.message); } }
   try { await wd('DELETE', '/session/' + sid); } catch (e) { }
   process.exit(0);
 })();
