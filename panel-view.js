@@ -191,7 +191,8 @@ function horiView() {
     const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude');
     const o = JSON.parse(fs.readFileSync(path.join(home, 'okiba.json'), 'utf8').replace(/^\uFEFF/, ''));
     const its = Array.isArray(o.items) ? o.items : [];
-    return { n: Number(o.n) || 0, all: its.length, at: String(o.at || ''), items: its.slice(0, 15).map(x => ({ t: String(x.title || '').slice(0, 90), u: String(x.url || ''), why: String(x.why || '').slice(0, 160), st: String(x.state || ''), p: Number(x.prio) || 0, r: String(x.result || '').slice(0, 160) })) };
+    const wt = its.filter(x => x && x.state === '待ち').slice(0, 60);   /* 枠 903：釦の数は全部の「待ち」なのに一覧だけ 15 件で切っていた（18 と 15）。一覧も「待ち」の全部にし、数は一覧の長さそのもの */
+    return { n: wt.length, all: its.length, used: its.filter(x => x && (x.state === '使った' || x.state === '当て中')).length, at: String(o.at || ''), items: wt.map(x => ({ t: String(x.title || '').slice(0, 90), u: String(x.url || ''), why: String(x.why || '').slice(0, 160), st: String(x.state || ''), p: Number(x.prio) || 0, r: String(x.result || '').slice(0, 160) })) };
   } catch (e) { return null; }
 }
 function shelfView() {
