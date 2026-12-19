@@ -116,9 +116,11 @@
       if (pbEl) { pbEl.innerHTML = body5; pbEl.className = body5 ? 'progbox' : 'progbox hide'; }
     }
     else if (pbEl) { pbEl.innerHTML = (box.length ? '<div class="pg-sec" id="omoteSec">' + box.map(rowH).join('') + '</div>' : '') + (ura.length ? '<div class="pg-sec" id="uraSec">' + ura.map(rowH).join('') + '</div>' : ''); pbEl.className = (box.length || ura.length) ? 'progbox' : 'progbox hide'; }   /* v204：表の仕事と裏方の二つ（区切りの無い古い state の時だけ） */
+    var FR = []; try { FR = core().frameList((typeof lastFoot !== 'undefined') ? lastFoot : null, jobTitleText()); } catch (e) { FR = []; }   /* v359（枠 912）：枠の並び。1＝今の枠 */
+    if (FR.length && $('wjRemain')) { $('wjRemain').textContent = '残り ' + FR.length + '件'; }   /* 並んだ件数と「残り N件」を同じ数に */
     var stB = $('btnSteps');   /* v202：三行は釦を押した時だけ開く。三行が無い回は釦ごと出さない（v205：字は「くわしく」／開いたら「とじる」） */
-    if (stB) { stB.className = (rows.length || two5) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; try { document.documentElement.classList.toggle('kw-open', !!stepsOpen); } catch (e) { } stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
-    el.hidden = !(stepsOpen && rows.length);
+    if (stB) { stB.className = (rows.length || two5 || FR.length) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; try { document.documentElement.classList.toggle('kw-open', !!stepsOpen); } catch (e) { } stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
+    el.hidden = !(stepsOpen && (rows.length || FR.length));
     /* 枠 809（v330・本人「くわしくを押して見ても見づらくて何をやっているのかさっぱり分からない」）：今やっている物（▶）を一番上に大きく、括弧の中の細かい字は外して一行に。
        予定（⏳）は次の一つだけ見せ、済んだ物（✅）と残りの予定は件数だけの畳み（押せば中身が開く・中身は捨てない） */
     el.innerHTML = (function () {
@@ -128,10 +130,12 @@
       var fold = function (cls, lab, list) { return list.length ? '<li class="steps kw-fold ' + cls + '"><details><summary>' + esc(lab + ' ' + list.length + '件') + '</summary><ul class="kw-in">' + list.map(function (r) { return '<li><p class="m">' + esc(tx(r)) + '</p></li>'; }).join('') + '</ul></details></li>' : ''; };
       var G = rows.filter(function (r) { return r && r.c === 'gauge'; }), N = [], W = [], D = [], O = [];
       rows.forEach(function (r) { if (r && r.c === 'gauge') { return; } var t = tx(r); if (/^▶/.test(t)) { N.push(r); } else if (/^⏳/.test(t)) { W.push(r); } else if (/^✅/.test(t)) { D.push(r); } else { O.push(r); } });
-      return G.map(function (r) { return gaugeHtml(r); }).join('')
+      var frH = function (x) { return '<li class="steps fr-row' + (x.now ? ' fr-now' : '') + '"><p class="m"><span class="fr-n">' + x.n + '</span><span class="fr-t">' + esc((x.no ? '枠 ' + x.no + '　' : '') + x.t) + '</span></p></li>'; };   /* v359（枠 912） */
+      var frNow = FR.filter(function (x) { return x.now; }), frRest = FR.filter(function (x) { return !x.now; });
+      return G.map(function (r) { return gaugeHtml(r); }).join('') + frNow.map(frH).join('')
         + N.map(function (r) { return li('kw-now', '▶ ' + bare(tx(r)), tx(r)); }).join('')
         + O.map(function (r) { var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(tx(r)) + '</p></li>'; }).join('')
-        + (W.length ? li('kw-next', 'つぎ：' + bare(tx(W[0])), tx(W[0])) : '') + fold('kw-wait', 'ほかの予定', W.slice(1)) + fold('kw-done', '済んだ', D);
+        + (W.length ? li('kw-next', 'つぎ：' + bare(tx(W[0])), tx(W[0])) : '') + fold('kw-wait', 'ほかの予定', W.slice(1)) + fold('kw-done', '済んだ', D) + frRest.map(frH).join('');
     })();
   }
 

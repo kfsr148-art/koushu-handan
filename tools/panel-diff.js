@@ -13,13 +13,15 @@ const DEF = { at: 1797672000, stat: '作業中', subj: '作り値の仕事', sta
 const st = n => { const f = arg(n, ''); return f ? JSON.parse(fs.readFileSync(f, 'utf8')) : DEF; };
 const head = s => `<script>(function(){var R=Date,o=${DEF.at}*1000-R.now();class D extends R{constructor(){if(arguments.length){super(...arguments);}else{super(R.now()+o);}}static now(){return R.now()+o;}}window.Date=D;Math.random=function(){return .5;};
 localStorage.clear();var S=${JSON.stringify(s).replace(/</g, '\\u003c')};window.fetch=function(u){u=String(u);return /\\/state\\.json/.test(u)?Promise.resolve(new Response(JSON.stringify(S),{status:200})):Promise.reject(new TypeError('off'));};})();</script>`;
-const tail = `<script>setTimeout(function(){['btnOkiba','btnIhen'].forEach(function(i){var b=document.getElementById(i);if(b){b.click();}});},2500);setTimeout(function(){var o={};document.querySelectorAll('[id]').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.height){o[e.id]=[r.left,r.top+scrollY,r.width,r.height].map(Math.round);}});var t=document.createElement('template');t.id='PD_BOX';t.setAttribute('data-j',JSON.stringify(o));document.body.appendChild(t);},4500);</script>`;
+const VH = +arg('--h', 1400) || 1400;   // 描く窓の高さ
+const clicks = arg('--click', 'btnOkiba,btnIhen').split(',');   // 枠 912：開いて見る釦（例 --click btnSteps）
+const tail = `<script>setTimeout(function(){${JSON.stringify(clicks)}.forEach(function(i){var b=document.getElementById(i);if(b){b.click();}});},2500);setTimeout(function(){var o={};document.querySelectorAll('[id]').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.height){o[e.id]=[r.left,r.top+scrollY,r.width,r.height].map(Math.round);}});var t=document.createElement('template');t.id='PD_BOX';t.setAttribute('data-j',JSON.stringify(o));document.body.appendChild(t);},4500);</script>`;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'koushu-pdiff-'));
 function render(nm, html, core, s) {
   const d = path.join(tmp, nm); fs.mkdirSync(d);
   fs.writeFileSync(path.join(d, 'panel.html'), html.replace(/<head[^>]*>/, m => m + head(s)).replace('</body>', () => tail + '</body>')); fs.writeFileSync(path.join(d, 'panel-core.js'), core);
-  fs.writeFileSync(path.join(d, 'wrap.html'), '<!DOCTYPE html><body style="margin:0"><iframe src="panel.html" style="width:390px;height:1400px;border:0"></iframe></body>');
-  const run = a => new Promise((ok, ng) => cp.execFile(EDGE, ['--headless=new', '--disable-gpu', '--no-first-run', '--user-data-dir=' + path.join(d, 'u' + a.length), '--window-size=500,1400', '--virtual-time-budget=5500'].concat(a), { timeout: 45000, killSignal: 'SIGKILL', encoding: 'utf8', maxBuffer: 5e7 }, (e, so) => e ? ng(e) : ok(so)));
+  fs.writeFileSync(path.join(d, 'wrap.html'), '<!DOCTYPE html><body style="margin:0"><iframe src="panel.html" style="width:390px;height:' + VH + 'px;border:0"></iframe></body>');
+  const run = a => new Promise((ok, ng) => cp.execFile(EDGE, ['--headless=new', '--disable-gpu', '--no-first-run', '--user-data-dir=' + path.join(d, 'u' + a.length), '--window-size=500,' + VH, '--virtual-time-budget=5500'].concat(a), { timeout: 45000, killSignal: 'SIGKILL', encoding: 'utf8', maxBuffer: 5e7 }, (e, so) => e ? ng(e) : ok(so)));
   const url = f => 'file:///' + path.join(d, f).replace(/\\/g, '/');
   const sh = arg('--shot', ''); if (sh) { return run(['--hide-scrollbars', '--screenshot=' + path.resolve(sh + '-' + nm + '.png'), url('wrap.html')]); }
   return run(['--dump-dom', url('panel.html')]).then(dom => { fs.writeFileSync(path.join(d, 'dom.html'), dom); const m = /id="PD_BOX" data-j="([^"]*)"/.exec(dom); if (!m) { throw new Error(nm + '：描き終わっていない'); } const box = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')); return box; });

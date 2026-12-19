@@ -475,6 +475,11 @@
   /* 枠 809（v330）：くわしくの中は、いま（大きく）・つぎ（一つ）・畳んだ件数（押せば開く） */
   li.steps.kw-now p.m{font-size:15px; font-weight:700; color:var(--fg);}
   li.steps.kw-next p.m{font-size:12px; color:var(--fg);}
+  /* 枠 912（v359）：枠の並び。今の枠だけ番号に丸 */
+  li.steps.fr-row p.m{display:flex; gap:8px; align-items:baseline; font-size:14px; color:var(--fg); white-space:normal; overflow:visible; text-overflow:clip;}
+  li.steps.fr-row .fr-n{flex:0 0 22px; width:22px; height:22px; line-height:22px; text-align:center; font-weight:700;}
+  li.steps.fr-row.fr-now .fr-n{background:#4aa3ff; color:#0b1220; border-radius:50%;}
+  li.steps.fr-row .fr-t{flex:1 1 auto; min-width:0; overflow-wrap:anywhere;}
   li.steps.kw-fold summary{min-height:44px; display:flex; align-items:center; font-size:12px; cursor:pointer; color:var(--sub, #8a9);}
   li.steps.kw-fold ul.kw-in{margin:0; padding-left:1em; list-style:none;}
   li.steps.kw-fold ul.kw-in p.m{font-size:11px;}

@@ -882,7 +882,7 @@ function staticParts() {
       const pv4 = PV.panelView(Object.assign({ ura: U1, eta: { omote: { endAt: '23:50', src: 'x' }, ura: { endAt: '23:45', src: 'y' } } }, O1), [], [], 1795280000);
       if (pv4.omote.panel && pv4.omote.panel.gauge === '3/7' && pv4.omote.panel.end === '全部終わる見込み 23:50' && pv4.ura.panel && pv4.ura.panel.gauge === '3/5' && pv4.ura.panel.run === 2 && pv4.ura.panel.end === '全部終わる見込み 23:45' && pv4.omote.src === 'x' && pv4.ura.src === 'y') { ok('panelView.omote／ura.panel＝箱が出している物（ゲージの小さい字と一行）・src と元の数は state.json の中に残る'); } else { ng('panelView の panel が違う：' + JSON.stringify({ o: pv4.omote.panel, u: pv4.ura.panel })); }
     }
-    if (H.indexOf("el.hidden = !(stepsOpen && rows.length);") >= 0 && H.indexOf("$('btnSteps').addEventListener('click'") >= 0) { ok('三行は釦を押した時だけ開く'); } else { ng('三行の開け閉めの手が無い'); }
+    if (H.indexOf("el.hidden = !(stepsOpen && (rows.length || FR.length));") >= 0 && H.indexOf("$('btnSteps').addEventListener('click'") >= 0) { ok('三行は釦を押した時だけ開く'); } else { ng('三行の開け閉めの手が無い'); }
     if (H.indexOf("lastUra = (d.ura && typeof d.ura === 'object') ? d.ura : null;") >= 0) { ok('state.json の ura を読む'); } else { ng('state.json の ura を読んでいない'); }
   }
   /* ---- ⑤の十八 全部終わる見込み（v203・本人の枠 五十）：endat.js を偽の台帳・偽の段・偽の下請けと雲で回す。本物の控えは読まない・書かない ---- */
@@ -1094,6 +1094,12 @@ function staticParts() {
           const g809 = html.indexOf("li('kw-now', '▶ ' + bare(tx(r)), tx(r))") >= 0 && html.indexOf("fold('kw-done', '済んだ', D)") >= 0 && html.indexOf("fold('kw-wait', 'ほかの予定', W.slice(1))") >= 0 && html.indexOf('li.steps.kw-now p.m{font-size:15px; font-weight:700;') >= 0 && html.indexOf('li.steps.kw-fold summary{min-height:44px;') >= 0;
           if (g809) { ok('枠 809：くわしくは いま（大きく）・つぎ（一つ）・済んだ N件／ほかの予定 N件（畳み・押せば開く・44px）'); } else { ng('枠 809 の字面が違う'); }
           const g811 = html.indexOf('.weekjob .wj-end{display:inline;}') >= 0 && html.indexOf('.weekjob #wjRemain{display:inline; color:#4aa3ff; font-size:11px; font-weight:700; white-space:nowrap;}') >= 0;
+          /* 枠 912（v359）：枠の並び。1＝今の枠・残り全部・件数は残り N件と同じ・畳まない */
+          const FL = PCx.frameList, a912 = { allList: [{ kind: '今', head: '枠 909：置き場を当てる' }, { kind: '預け', head: '枠 910：棚の #85' }, { kind: '待ち', head: '枠 911（12-19 19:2x センコ）掘り先を絞る' }, { kind: '待ち', head: '（橋）枠 912（12-19 19:4x センコ）枠を並べる' }, { kind: '待ち', head: '番号の無い仕事' }] };
+          const f1 = FL(a912, '枠 909：置き場を当てる'), f2 = FL(a912, '枠 910：棚の #85'), f3 = FL(a912, '待機中'), f4 = FL(null, '待機中');
+          const g912 = f1.map(x => x.n + '/' + x.no + '/' + x.t).join('|') === '1/909/置き場を当てる|2/910/棚の #85|3/911/掘り先を絞る|4/912/枠を並べる|5//番号の無い仕事' && f1[0].now && f2.length === 4 && f2[0].no === '910' && f2[0].now && f3.length === 5 && f4.length === 0
+            && html.indexOf("+ fold('kw-done', '済んだ', D) + frRest.map(frH).join('');") >= 0 && html.indexOf("$('wjRemain').textContent = '残り ' + FR.length + '件'") >= 0;
+          if (g912) { ok('枠 912：くわしくに枠の並び（1＝今の枠に丸・残り全部・畳まない・残り N件と同じ数）'); } else { ng('枠 912 の並びが違う：' + JSON.stringify(f1) + JSON.stringify(f2)); }
           if (g811) { ok('枠 811：残り N件は終了予定と同じ行の後ろ・同じ青 11px 太字'); } else { ng('枠 811 の字面が違う'); }
           if (g807) { ok('枠 807・808：仕事の名は括弧の前（「' + jt + '」）・緑の文は出さない・「終了予定 HH:MM　残り N件」'); } else { ng('枠 807・808 の字面が違う：' + jt); }
         }
@@ -1185,7 +1191,7 @@ function staticParts() {
     /* 字数の見積もり：320px の視野で一つの釦の幅＝(320−左右の余白28−隙間8×3)÷4＝67px。「くわしく」「とじる」は13px×4字＝52px＋左右8pxで収まる */
     const bw = Math.floor((320 - 28 - 24) / 4), lw = Math.max('くわしく'.length, 'とじる'.length) * 13 + 8;
     if (lw <= bw && H.indexOf("stB.textContent = stepsOpen ? 'とじる' : 'くわしく';") >= 0) { ok('320px でも「くわしく」（' + lw + 'px）は四つ並びの釦の幅（' + bw + 'px）に一行で収まる見積もり（390・375 はもっと広い）'); } else { ng('くわしくの字が釦の幅に収まらない見積もり（' + lw + '／' + bw + '）'); }
-    if (H.indexOf("$('btnSteps').addEventListener('click', function () { stepsOpen = !stepsOpen; paintStateLine(); try { paintDoneFold(); } catch (e) { } });") >= 0 && H.indexOf('el.hidden = !(stepsOpen && rows.length);') >= 0) { ok('押した時の動き（完了・進行中・予定が開く／とじる）は今のまま'); } else { ng('くわしくの押した時の動きが変わった'); }
+    if (H.indexOf("$('btnSteps').addEventListener('click', function () { stepsOpen = !stepsOpen; paintStateLine(); try { paintDoneFold(); } catch (e) { } });") >= 0 && H.indexOf('el.hidden = !(stepsOpen && (rows.length || FR.length));') >= 0) { ok('押した時の動き（完了・進行中・予定が開く／とじる）は今のまま'); } else { ng('くわしくの押した時の動きが変わった'); }
     const dir = path.dirname(SRC), ex = (n) => { try { return fs.statSync(path.join(dir, n)).size; } catch (e) { return 0; } };
     const png = (n) => { try { const b = fs.readFileSync(path.join(dir, n)); return b.readUInt32BE(16) + 'x' + b.readUInt32BE(20); } catch (e) { return ''; } };
     /* 六十五 → v211（本人の枠 七十三）：ヨシ待ちの猫は二枚を交互に（こぶし＝yoshi-machi-240.png・親指＝yoshi-machi2-soroe-240.png）。前の絵 yoshi-machi2-240.png と原版は残す */

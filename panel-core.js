@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '358';
+  var VER = '359';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -484,6 +484,27 @@
     else if (stat === '作業中') { name = cut(headName(wakuNum(o.subj)), 60); }
     return name || IDLE_TITLE;
   }
+  /* v359（枠 912）：枠の並び（1＝今の枠・2 から先＝やる順）。元は state.json の foot.allList（残り N件と同じ物）。
+     live＝今の見出しの仕事の名。foot は5分おきなので、仕事が替わった直後はこちらを一番に置き、前の今の枠は外す。
+     返り：[{ n:通し番号, no:枠の番号（無ければ空）, t:件名, now:今の枠か }] */
+  function frameList(foot, live) {
+    var L = (foot && Array.isArray(foot.allList)) ? foot.allList : [], out = [], cur = null, rest = [];
+    var noOf = function (t) { var m = /枠 ?([0-9]{2,4})/.exec(String(t || '')); return m ? m[1] : ''; };
+    var name = function (t) { return String(t || '').replace(/^（橋）/, '').replace(/^枠 ?[0-9]{2,4}/, '').replace(/^（[^（）]*センコ[^（）]*）/, '').replace(/^[：:、 　]+/, '').trim(); };
+    live = (live && live !== IDLE_TITLE) ? String(live) : '';
+    var ln = noOf(live);
+    L.forEach(function (x) {
+      if (!x || !x.head) { return; }
+      var no = noOf(x.head);
+      if (live && ln && no === ln) { cur = { no: no, t: name(x.head), now: true }; return; }
+      if (x.kind === '今') { if (!live) { cur = { no: no, t: name(x.head), now: true }; } return; }
+      rest.push({ no: no, t: name(x.head), now: false });
+    });
+    if (live && !cur) { cur = { no: ln, t: name(live), now: true }; }
+    if (cur) { out.push(cur); }
+    out = out.concat(rest); out.forEach(function (x, i) { x.n = i + 1; });
+    return out;
+  }
   /* v287（枠 四百三十九）：表の仕事の箱の頭に出す『モデル・エフォート』の短い字。m＝{ name（statusline-last.json の model.display_name）, effort（effort.level） }。
      モデルは名の頭の語（"Fable 5.2"→Fable）。エフォートは low→低・medium→中・high→高・xhigh→特高・max→最大（知らない値はそのままの字）。取れない方は『不明』（空にしない）。 */
   function modelLabel(m) {
@@ -572,6 +593,6 @@
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
     stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
-    endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
+    endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });
