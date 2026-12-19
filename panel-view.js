@@ -505,6 +505,7 @@ function panelView(d, notices, ntfySent, now) {
 // v204（枠 五十一）：panel＝パネルの箱が今出している物だけ（gauge＝ゲージの横の小さい字・end＝「全部終わる見込み HH:MM」の一行。裏方は done／run も）。src・始まり・lines は state.json の中だけ。
 // v210（枠 七十四）：panel.eta＝箱の頭の「あと N分（HH:MM ごろ）」（パネルと同じ PC.headEta。表と全部は今の仕事の見込みを過ぎたら赤＝PC.workLate）。
 // v213（本人の枠 八十三）：今の仕事の見込みの終わりは PC.mikomiEnd 一つ（見込みを書いた刻 mikomiAt＋見込み・増えた段は endat.js の cur.endSec）
+// 枠 926（2026-12-20）：仕事が無い待機中は d.mikomi が空で来る（inbox-watch.ps1 が空にする）ので、終わりの刻は出ない。この台本だけの変更でも雲はパネルの検査を走らせる（scope-pick.js）
 function curEndOf(d) { const E = (d.eta && typeof d.eta === 'object') ? d.eta : null; return (E && E.omote && E.omote.cur && Number(E.omote.cur.endSec) > 0) ? Number(E.omote.cur.endSec) : 0; }
 function jobEnd(d) { const e = PC.mikomiEnd({ mikomi: d.mikomi, mikomiAt: d.mikomiAt, startedAt: d.startedAt, curEnd: curEndOf(d) }); const hm = (x) => { const t = new Date((x + 9 * 3600) * 1000); return ('0' + t.getUTCHours()).slice(-2) + ':' + ('0' + t.getUTCMinutes()).slice(-2); }; return { mikomi: String(d.mikomi || ''), mikomiAt: Number(d.mikomiAt) || 0, endSec: e, endAt: e > 0 ? hm(e) : '' }; }
 function lateOf(d, now) { return PC.workLate(d.stat, d.startedAt, d.mikomi, now, d.mikomiAt, curEndOf(d)); }
