@@ -417,6 +417,8 @@
      パネルが見て足す物（脈・送りの線・赤い行・見張りの止まり）は、同じ物が 60 秒続いた時だけ数える（数字は変わっても同じ物と見る）。
      一瞬だけ立って消える物は数えない。送れなかった釦（sfList）はパネル自身が控えた出来事なので、すぐ数える。VAIO の側の赤（843・854 の10分）はそのまま。 */
   var ihSeen = {};
+  /* 枠 924（v364・2026-12-19 本人「異変が一件出ていた。見ようとしたら無くなっていた」）：数え始めの刻を端末にも控える。前は頁を開き直すと数え直しになり、続いている異変も一分消えていた。10分より古い控えは使わない */
+  try { var ihS0 = JSON.parse(localStorage.getItem('ihSeen') || 'null'); if (ihS0 && Date.now() - ihS0.at < 600000 && ihS0.s) { ihSeen = ihS0.s; } } catch (e) { }
   /* 枠 895（v356・2026-12-18 本人「返事パネルの異変を、自分で開いて削除できるようにして」）：異変の一行ずつに「消す」。
      消した印は端末（localStorage 'ihenGone'）に { 鍵: { at: 消した刻, miss: 見えなくなった刻 } }。鍵は 862 と同じ（数字を # に替えた字）なので、
      「止まって 10分→11分」のように数字だけ変わる同じ物は消したまま。VAIO の書き出し・5秒ごとの描き直しでも出ない。
@@ -435,7 +437,7 @@
     var now = Date.now(), raw = ihenItems(), sf = []; try { sf = sfList().map(function (x) { return x.what; }); } catch (e) { }
     var keep = [], next = {}, gone = ihGoneSweep(raw, now);
     raw.forEach(function (t) { var own = sf.some(function (w) { return String(t).indexOf('「' + w + '」が ') === 0; }); if (own) { keep.push(t); return; } var k = String(t).replace(/[0-9]+/g, '#'); next[k] = ihSeen[k] || now; if (now - next[k] >= 60000) { keep.push(t); } });
-    ihSeen = next; return keep.filter(function (t) { return !gone[ihKey(t)]; });
+    ihSeen = next; try { localStorage.setItem('ihSeen', JSON.stringify({ at: now, s: next })); } catch (e) { } return keep.filter(function (t) { return !gone[ihKey(t)]; });
   }
   function paintIhen() {
     var b = $('btnIhen'), ul = $('ihenList'); if (!b || !ul) { return; }

@@ -360,6 +360,26 @@ function modelView() {
 //   本人の手：黒い窓に打つ一行（humanop）・本人の一言が要る止まり（tomari）／自動で直らない：同じ手伝いが二度落ちた（helper・出し直さない）・見張りが 6 分超止まったまま（watch・番の起こし直しが効いていない）。
 //   詰まり番の行は、番が付けた hand（本人を鳴らした後・本人に一行・本人に上げる脇）に従う。それ以外（番の起こし直しの済んだ記録・窓や番が自分で直せる間の受け取りの遅れ・拾える件・鈴だけ）は calm（様子の側）
 const RED_KINDS = { humanop: 1, tomari: 1, helper: 1, watch: 1 };
+// 2026-12-19 枠 924（本人「すぐ出ちゃうような異変は出てこないようにして」）：異変（red）は10分続いた物だけ出す。書くのは見張りの呼び（下の main）だけで、panelView そのものは変えない。
+//   ＊すぐ出す物：オヌシが黒い窓に打つ一行（humanop）・本人の一言が要る止まり（tomari）。どちらも本人が動くまで消えない。
+//   ＊同じ物は数字を除いた字で見る。3分までの途切れは続いた物と見る。出さずに消えた物は ihen-kieta.tsv に中身を残す（始まり・最後・字）。
+const HOLD = 600, HOLD_GAP = 180, HOLD_NOW = { humanop: 1, tomari: 1 };
+function holdRed(red, now, home) {
+  const f = path.join(home, 'ihen-hold.json'); let H = {}; try { H = JSON.parse(fs.readFileSync(f, 'utf8')) || {}; } catch (e) { }
+  const out = [];
+  (red || []).forEach(function (x) {
+    if (HOLD_NOW[x.k]) { out.push(x); return; }
+    const k = x.k + '|' + String(x.t).replace(/[0-9]+/g, '#'), h = H[k] && now - H[k].last <= HOLD_GAP ? H[k] : { at: now };
+    h.last = now; h.t = x.t; if (now - h.at >= HOLD) { h.shown = 1; out.push(x); } H[k] = h;
+  });
+  Object.keys(H).forEach(function (k) {
+    if (now - H[k].last <= HOLD_GAP) { return; }
+    if (!H[k].shown) { try { const hm = s => new Date((s + 32400) * 1000).toISOString().slice(0, 19).replace('T', ' '); fs.appendFileSync(path.join(home, 'ihen-kieta.tsv'), [hm(H[k].at), hm(H[k].last), String(H[k].t).replace(/[\t\r\n]+/g, ' ')].join('\t') + '\n'); } catch (e) { } }
+    delete H[k];
+  });
+  try { fs.writeFileSync(f, JSON.stringify(H)); } catch (e) { }
+  return out;
+}
 function isRed(x) { return x.hand !== undefined ? !!x.hand : !!RED_KINDS[x.k]; }
 function redThree(d, now) {
   const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), o = [];
@@ -507,7 +527,7 @@ function allView(d, now) {
 }
 
 // 字の組み立ては panel-core.js の物をそのまま出す（panel-check.js・endat の検査が読む口。写しではない）
-module.exports = { modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
+module.exports = { holdRed, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
 
 if (require.main === module) {
   // 使い方：node panel-view.js <state.json の道> [<出し先の道>]  出し先が無ければ標準出力（PowerShell の文字化けを避けるため、見張りは道を渡す）
@@ -517,7 +537,7 @@ if (require.main === module) {
   if (!d.ura) { try { d.ura = JSON.parse(fs.readFileSync(path.join(require('os').homedir(), '.claude', 'ura-out.json'), 'utf8').replace(/^﻿/, '')); } catch (e) { } }
   // v203（枠 五十）：表と裏方の全部終わる見込みは、隣の endat.js で組む（~/.claude の台帳・段の台帳・下請けと雲の控えを読む）。こけたら eta 無しで今までどおり
   if (!d.eta) { try { d.eta = require(path.join(ROOT, 'endat.js')).compute(d); } catch (e) { } }
-  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')); try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   try { pvo.frameUse = frameUseUpdate(d); } catch (e) { pvo.frameUse = null; }   /* 枠 515（棚 45）：今の枠の5時間枠の使用量 */   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
+  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')); try { pvo.red = holdRed(pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 924 */ try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   try { pvo.frameUse = frameUseUpdate(d); } catch (e) { pvo.frameUse = null; }   /* 枠 515（棚 45）：今の枠の5時間枠の使用量 */   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
   const out = JSON.stringify(pvo);
   if (process.argv[3]) { fs.writeFileSync(process.argv[3], out, 'utf8'); } else { process.stdout.write(out); }
 }

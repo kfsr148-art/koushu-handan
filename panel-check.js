@@ -1306,6 +1306,15 @@ function staticParts() {
       /* 枠 875（v355）：異変は panelView.red（本人の手が要る物）だけ数え、panelView.calm は一覧の下に様子として薄く。panel-view.js が isRed で分ける */
       if (H.indexOf('((lastStateObj || {}).panelView || {}).calm') >= 0 && H.indexOf('.ihen-calm .m{') >= 0 && /function isRed\(x\)/.test(fs.readFileSync(path.join(__dirname, 'panel-view.js'), 'utf8')) && /calm: all\.filter\(x => !isRed\(x\)\)/.test(fs.readFileSync(path.join(__dirname, 'panel-view.js'), 'utf8'))) { ok('枠 875：異変は本人の手が要る物だけ・ほかは様子として薄く'); }
       else { ng('枠 875：異変と様子の分けが無い'); }
+      /* 枠 924（v364）：すぐ消える異変は出さず中身を残す・続く落ちは10分で出る・本人の手が要る物はすぐ・開き直しても数え直さない */
+      try {
+        const fsQ = require('fs'), pQ = require('path'), dQ = fsQ.mkdtempSync(pQ.join(require('os').tmpdir(), 'koushu-hold-')), hr = require(pQ.join(__dirname, 'panel-view.js')).holdRed, t0 = 1797690000;
+        const A = { k: 'ochita', t: '手元の走りが落ちた：23:01 すぐ戻る' }, B = { k: 'ochita', t: '手元の走りが落ちた：23:01 続く' }, P = { k: 'tomari', t: '本人の一言' };
+        const n = []; for (let m = 0; m <= 12; m++) { n.push(hr((m < 3 ? [A] : []).concat([B], m === 1 ? [P] : []), t0 + m * 60, dQ).map(x => x.t)); }
+        const log = fsQ.readFileSync(pQ.join(dQ, 'ihen-kieta.tsv'), 'utf8'); fsQ.rmSync(dQ, { recursive: true, force: true });
+        const quick = n.every(a => a.indexOf(A.t) < 0) && /すぐ戻る/.test(log) && !/続く/.test(log), stay = n.slice(0, 10).every(a => a.indexOf(B.t) < 0) && n.slice(10).every(a => a.indexOf(B.t) >= 0), hand = n[1][0] === P.t;
+        if (quick && stay && hand && H.indexOf("localStorage.setItem('ihSeen'") >= 0) { ok('枠 924：3分で戻った落ちは異変に出ず中身が記録に残る・続いた落ちは10分で出る・本人の一言はすぐ'); } else { ng('枠 924：異変の関門 ' + JSON.stringify([quick, stay, hand])); }
+      } catch (e) { ng('枠 924：異変の関門の試しが走らない ' + e.message); }
       /* 枠 895（v356）：異変の一行ずつに「消す」。パネルの字から印の出し入れと ihenStable を切り出し、作り値の時計と端末の控えで動かす */
       try {
         const a = H.indexOf('  var IHEN_GONE_MISS'), b = H.indexOf('  function paintIhen()');
