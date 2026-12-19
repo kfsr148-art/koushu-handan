@@ -1255,6 +1255,15 @@ function staticParts() {
       const lw2 = (4 * 13 + 6 * 7) + 14 + (2 * 13 + 6 * 7);
       if (H.indexOf("$('stat').textContent = '更新 ' + hhmm(Math.floor(Date.now() / 1000));") >= 0 && H.indexOf("+ ' 更新'") < 0 && H.indexOf("s.textContent = '最終確認 ' + (atSec ? hhmm(atSec) : '—');") >= 0 && !/\.facts \.upd\{[^}]*margin-left:auto/.test(H) && /\.facts\{display:flex; flex-wrap:wrap; gap:4px 14px;/.test(H) && H.indexOf('@media (max-width: 359px) { .facts #fVer{flex:0 0 100%;} }') >= 0 && lw2 <= 292) { ok('版の行の終わりは「更新 HH:MM」（最終確認と同じく字が前）・v214（枠 九十一）：.facts .upd に margin-left:auto が無い＝右の端へ寄せず、最終確認のすぐ後ろに gap 14px で並ぶ・359px 以下では版の字を一段まるごとにし（v208）、最終確認と並ぶ下の段は約' + lw2 + 'px で 320px の行幅 292px に一行で収まる見積もり（実寸は ⑤の二十二・雲）'); } else { ng('「更新 HH:MM」の字面か行の指定が違う'); }
     }
+    /* 枠 900（v358）：受け口が応えない・届かない・断った時の訳を釦と異変に出す。本物の部品をそのまま回す */
+    {
+      const i9 = H.indexOf('  function gateFetch(u, o) {'), j9 = H.indexOf('  function gateSend(body, again) {');
+      const exp = [['応えが無い', 'VAIO の受け口が応えない'], ['Load failed', 'VAIO の受け口に届かない'], ['受け口 404', '受け口が断った 404'], ['受け口 502', '受け口の先の知らせが断った'], ['gist 403', '受け口の番地を読めない 403'], ['受け口が止まっている', 'VAIO の受け口が止まっている'], ['合言葉が違う', '鍵が違う（一番上の欄）'], ['鍵の字が無い', '鍵が無い（一番上の欄）']];
+      let bad = ['部品が無い'];
+      if (i9 >= 0 && j9 > i9) { const W = new Function('navigator', H.slice(i9, j9) + '; return gateWhy;')({ onLine: true }); bad = exp.filter((x) => W(new Error(x[0])) !== x[1]).map((x) => x[0] + '→' + W(new Error(x[0]))); }
+      const wire = ["return gateFetch(a + '/panel', {", "say('送っている…'); gateSend(body, false).then(function () { say('送った'); sfFlush(tp); }", "say('送れない ' + w); sfAdd(what, 0, w); }); return;", "(x.why || '送った字が知らせに届いていない')", "/^送れない/.test(t) ? 10000 : 4000"].filter((t) => H.indexOf(t) < 0);
+      if (!bad.length && !wire.length) { ok('枠 900：訳す・要点が送れない時は、受け口の落ち方八つを分けて訳を釦と異変に出す（12秒で切る）'); } else { ng('枠 900：送れない訳が違う：' + bad.concat(wire).join(' ／ ')); }
+    }
     /* 枠 848（v340）：訳す・要点が送れなかった時は端末に控えて異変に出し、次に送れた時に sendfail で VAIO へ知らせる（ブラウザで押す試しは雲の w848-webkit-send.yml） */
     {
       const need = ['var SF_KEY = \'kh_send_fail\';', 'sfAdd(what, 0);', 'say(\'送った\'); sfFlush(tp);', 'ntPub(tp, \'sendfail \' + x.what', 'sfList().forEach(function (x) { o.push(', 'referrerPolicy: \'no-referrer\''];

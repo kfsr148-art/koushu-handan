@@ -251,16 +251,34 @@
     var c = gateCfg(); if (!c) { return Promise.reject(new Error('鍵の字が無い')); }
     var a = ''; try { a = localStorage.getItem(GATE_ADDR) || ''; } catch (e) { a = ''; }
     if (a && !force) { return Promise.resolve(a); }
-    return fetch('https://api.github.com/gists/' + encodeURIComponent(c.id), { cache: 'no-store', credentials: 'omit' }).then(function (r) { if (!r.ok) { throw new Error('gist ' + r.status); } return r.json(); }).then(function (j) {
+    return gateFetch('https://api.github.com/gists/' + encodeURIComponent(c.id), { cache: 'no-store', credentials: 'omit' }).then(function (r) { if (!r.ok) { throw new Error('gist ' + r.status); } return r.json(); }).then(function (j) {
       var t = String((j && j.files && j.files['addr.txt'] && j.files['addr.txt'].content) || '').trim();
       if (!/^https:[/][/][a-z0-9-]+[.]trycloudflare[.]com$/.test(t)) { throw new Error('受け口が止まっている'); }
       try { localStorage.setItem(GATE_ADDR, t); } catch (e) { } return t;
     });
   }
+  /* 枠 900（v358・2026-12-19 本人「YouTube の動画で、訳すと要点がうまくいかない」）：受け口が黙った時は 12 秒で切る。落ちた訳を短い字にして、釦と異変の両方に出す。
+     ＊元は再起動の後に起きる受け口が /panel の道を持たない前の版だった事（直しは VAIO の側）。パネルには「届かない」としか出ず、訳が分からなかった。 */
+  function gateFetch(u, o) {
+    var ac = null; try { ac = new AbortController(); } catch (e) { } if (!ac) { return fetch(u, o); }
+    var t = setTimeout(function () { ac.abort(); }, 12000); o.signal = ac.signal;
+    return fetch(u, o).then(function (r) { clearTimeout(t); return r; }, function (e) { clearTimeout(t); throw (e && e.name === 'AbortError') ? new Error('応えが無い') : e; });
+  }
+  function gateWhy(e) {
+    var m = String((e && e.message) || ''), g = /^gist ([0-9]+)/.exec(m), k = /^受け口 ([0-9]+)/.exec(m);
+    if (/合言葉/.test(m)) { return '鍵が違う（一番上の欄）'; }
+    if (/鍵の字/.test(m)) { return '鍵が無い（一番上の欄）'; }
+    if (g) { return '受け口の番地を読めない ' + g[1]; }
+    if (/止まっている/.test(m)) { return 'VAIO の受け口が止まっている'; }
+    if (k) { return k[1] === '502' ? '受け口の先の知らせが断った' : '受け口が断った ' + k[1]; }
+    if (/応えが無い/.test(m)) { return 'VAIO の受け口が応えない'; }
+    try { if (navigator.onLine === false) { return '電波が無い'; } } catch (x) { }
+    return 'VAIO の受け口に届かない';
+  }
   function gateSend(body, again) {
     var c = gateCfg();
     return gateAddr(again).then(function (a) {
-      return fetch(a + '/panel', { method: 'POST', headers: { 'X-Key': c.key, 'Content-Type': 'text/plain' }, body: body, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) {
+      return gateFetch(a + '/panel', { method: 'POST', headers: { 'X-Key': c.key, 'Content-Type': 'text/plain' }, body: body, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) {
         if (r.status === 403) { try { localStorage.removeItem(GATE_KEY); } catch (e) { } gateAsk(); throw new Error('合言葉が違う'); }
         if (!r.ok) { throw new Error('受け口 ' + r.status); } return r;
       });
@@ -290,7 +308,7 @@
       if (r.ok) { say('送った（答えは知らせで）'); return; }
       if (r.status === 403) { try { localStorage.removeItem(GATE_KEY); } catch (e) { } gateAsk(); say('鍵が違う（一番上の欄）'); return; }
       r.text().then(function (t) { say('送れない ' + r.status + ' ' + String(t || '').slice(0, 20)); }, function () { say('送れない ' + r.status); }); sfAdd(what, r.status);
-    }, function () { if (!again) { askSend(kind, body, say, what, true); return; } say('送れない 受け口に届かない'); sfAdd(what, 0); });
+    }, function (ge) { if (!again) { askSend(kind, body, say, what, true); return; } var w = gateWhy(ge); say('送れない ' + w); sfAdd(what, 0, w); });
   }
   /* 枠 859（v348・2026-12-17 本人「本人がまとめを開いた時・見渡しを見た時に、ひとりでに読んだ印に」）：『yomu <秒>』を受け口の道（870）で送る。VAIO が senko-read-at.txt を新しい方へ進め、数（panelView.left）が減る。
      鍵の字がある時だけ（ntfy へ直には断られる）・60 秒に一度まで。センコが読んだ時の印は今まで通りセンコの側（read.txt）。 */
@@ -312,19 +330,22 @@
   function sfFlush(tp) { var a = sfList(); if (!a.length) { return; } sfSave([]); a.forEach(function (x) { try { ntPub(tp, 'sendfail ' + x.what + ' ' + x.st + ' ' + sfHm(x.at)).catch(function () { }); } catch (e) { } }); }
   function ntPost(tp, body, say, what) {
     var tries = 0, t0 = Math.floor(Date.now() / 1000) - 5;
-    var miss = function () { if (tries < 2) { setTimeout(go, 3000); return; } say('送れない 届かない'); sfAdd(what, 0); };
+    var miss = function () { if (tries < 2) { setTimeout(go, 3000); return; } say('送れない 届かない'); sfAdd(what, 0); gateAsk(); };
     var check = function () { setTimeout(function () { ntSeen(tp, body, t0).then(function (hit) { if (hit) { say('送った'); sfFlush(tp); } else { miss(); } }, function () { say('送った（確かめられない）'); }); }, 1500); };
+    if (gateCfg()) {   /* 枠 900（v358）：受け口の 200 は知らせの側まで渡った印。読み直しの空振りで「届かない」と出さない */
+      say('送っている…'); gateSend(body, false).then(function () { say('送った'); sfFlush(tp); }, function (e) { var w = gateWhy(e); say('送れない ' + w); sfAdd(what, 0, w); }); return;
+    }
     var go = function () {
       tries++;
       try { ntPub(tp, body).then(check, miss); } catch (e) { say('送れない 通信'); sfAdd(what, 0); }
     };
     go();
   }
-  function sfAdd(what, st) { var a = sfList(); a.push({ at: Date.now(), what: what || '訳す', st: st || 0 }); sfSave(a); try { paintIhen(); } catch (e) { } }
+  function sfAdd(what, st, why) { var a = sfList(); a.push({ at: Date.now(), what: what || '訳す', st: st || 0, why: String(why || '').slice(0, 40) }); sfSave(a); try { paintIhen(); } catch (e) { } }
   (function () {
     var yb = $('btnYaku'); if (!yb) { return; }
     var yNorm = function (s) { var m = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})\/status\/([0-9]{5,25})/.exec(String(s || '')); return m ? 'https://x.com/' + m[1] + '/status/' + m[2] : ''; };
-    var ySay = function (t) { yb.textContent = t; setTimeout(function () { yb.textContent = '訳す'; }, 4000); };
+    var yT = 0, ySay = function (t) { clearTimeout(yT); yb.textContent = t; if (/^送っている/.test(t)) { return; } yT = setTimeout(function () { yb.textContent = '訳す'; }, /^送れない/.test(t) ? 10000 : 4000); };
     /* 枠 787（v323）：YouTube のリンク（watch?v=・youtu.be/・shorts/）なら『yoyaku <www.youtube.com/watch?v=id>』を送る。VAIO が家の回線で字幕か音を取り、雲が要点 3〜4 行と声を知らせで返す */
     var ytNorm = function (s) { var m = /https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^ ]*&)?v=|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(String(s || '')); return m ? 'https://www.youtube.com/watch?v=' + m[1] : ''; };
     var yPick = function (s) { var x = yNorm(s); if (x) { return 'yaku ' + x; } var t = ytNorm(s); return t ? 'yaku ' + t : ''; };   /* 枠 801（v326）：YouTube も『yaku』＝日本語の全訳（要点は「要点」の釦だけ） */
@@ -340,7 +361,7 @@
   (function () {
     var tb = $('btnYt'); if (!tb) { return; }
     var tNorm = function (s) { var m = /https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^ ]*&)?v=|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(String(s || '')); return m ? 'https://www.youtube.com/watch?v=' + m[1] : ''; };
-    var tSay = function (t) { tb.textContent = t; setTimeout(function () { tb.textContent = '要点'; }, 4000); };   /* 枠 802（v326）：釦の字は「要点」 */
+    var tT = 0, tSay = function (t) { clearTimeout(tT); tb.textContent = t; if (/^送っている/.test(t)) { return; } tT = setTimeout(function () { tb.textContent = '要点'; }, /^送れない/.test(t) ? 10000 : 4000); };   /* 枠 802（v326）：釦の字は「要点」 */
     var tX = function (s) { var m = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})\/status\/([0-9]{5,25})/.exec(String(s || '')); return m ? 'https://x.com/' + m[1] + '/status/' + m[2] : ''; };   /* 枠 803（v326）：要点は X の動画も受ける（雲 x-honyaku を mode=yoyaku で） */
     /* 枠 835（v333）：要点は訳すが通す形のほか、https の無い x.com/…・/i/web/status/…・fixupx／fxtwitter／vxtwitter の写しも X の投稿として受ける（番地は x.com/<名>/status/<番号> に揃える） */
     var tX2 = function (s) { var m = /(?:^|[^A-Za-z0-9./])(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter|fixupx|fxtwitter|vxtwitter|fixvx)\.com\/(?:i\/web|([A-Za-z0-9_]{1,30}))\/status(?:es)?\/([0-9]{5,25})/.exec(' ' + String(s || '')); return m ? 'https://x.com/' + (m[1] || 'i') + '/status/' + m[2] : ''; };
@@ -393,7 +414,7 @@
     var bl = $('beatLine'); if (bl && !bl.hidden && String(bl.textContent || '').trim()) { o.push(String(bl.textContent).trim()); }
     var pw = $('pipeWarn'); if (pw && !/(^| )hide( |$)/.test(pw.className) && String(pw.textContent || '').trim()) { o.push(String(pw.textContent).trim()); }
     try { omoteRows().forEach(function (R) { if (R.key !== 'red' && R.key !== 'watchStop') { return; } var v = null; try { v = R.from(d, c); } catch (e) { v = null; } (Array.isArray(v) ? v : [v]).forEach(function (t) { if (t && o.indexOf(String(t)) < 0) { o.push(String(t)); } }); }); } catch (e) { }
-    try { sfList().forEach(function (x) { o.push('「' + x.what + '」が ' + sfHm(x.at) + ' に送れなかった（' + (x.st ? 'ntfy の応え ' + x.st + (x.st === 429 ? '・回線の上限' : '') : '送った字が知らせに届いていない') + '）。次に送れた時に VAIO へ知らせる'); }); } catch (e) { }   /* 枠 848 */
+    try { sfList().forEach(function (x) { o.push('「' + x.what + '」が ' + sfHm(x.at) + ' に送れなかった（' + (x.st ? 'ntfy の応え ' + x.st + (x.st === 429 ? '・回線の上限' : '') : (x.why || '送った字が知らせに届いていない')) + '）。次に送れた時に VAIO へ知らせる'); }); } catch (e) { }   /* 枠 848 */
     return o;
   }
   /* 枠 862（v345・2026-12-17 本人「すぐ消えて中身も写せない異変を上げてもしょうがない」）：異変の物差しを一つに。
@@ -446,7 +467,7 @@
     var hd = [], yn = 0; try { yn = (lastYoshiOpen || []).length; } catch (e) { }
     if (yn) { hd.push('ヨシ待ち ' + yn + '件（上の「👈 ヨシ待ち」から）'); }
     try { hopList(d).forEach(function (x) { hd.push('黒い窓に打つ：' + String(x.line).slice(0, 40)); }); } catch (e) { }
-    try { if (sfList().length) { hd.push('送れなかった釦 ' + sfList().length + '件（送りの道の決めが要る）'); } } catch (e) { }
+    try { if (sfList().length) { hd.push('送れなかった釦 ' + sfList().length + '件（訳は「異変」に）'); } } catch (e) { }
     return ['一 動いているか：' + run, '二 止まり：' + (st.length ? st.length + '件 ／ ' + st.slice(0, 3).join(' ／ ') : '無し'), '三 手が要る物：' + (hd.length ? hd.join(' ／ ') : '無し')];
   }
   function paintMiwa() { var b = $('btnMiwa'), ul = $('miwaList'); if (!b || !ul) { return; } b.setAttribute('aria-expanded', miwaOpen ? 'true' : 'false'); ul.hidden = !miwaOpen; ul.innerHTML = miwaOpen ? miwaLines().map(function (t) { return '<li class="steps"><p class="m">' + esc(t) + '</p></li>'; }).join('') : ''; }
