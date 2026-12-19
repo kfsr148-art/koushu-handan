@@ -65,7 +65,7 @@
     rows = rD.concat(rR, rW);
     var pbEl = $('progBox');   /* v186：箱。行が無い（作業も待ちも無い）時は箱ごと出さない */
     /* v363（枠 923・2026-12-19 本人「この情報も、赤枠で入ってる中のやつもいらない」）：今の段の中で起きた事の箱（枠 783・v322）は消した。記録は state.json の panelView に残る */
-    var rowH = function (r) { if (r.c === 'gauge') { return gaugeHtml(r, true); } if (r.c === 'head') { return '<div class="pb pg-h"><b class="pg-k">' + esc(r.k) + '</b>' + (r.t ? '<span class="pg-eta ' + (r.ec || 'eta') + '">' + esc(r.t) + '</span>' : '') + (r.m ? '<span class="pg-model">' + esc(r.m) + '</span>' : '') + '</div>'; } if (r.c === 'fuse') { return '<div class="pb pg-u"><span class="pg-use" id="frameUse">' + esc(r.t) + '</span></div>'; } if (r.c === 'now') { return '<div class="pb pg-n"><span class="pg-now">' + esc(r.t) + '</span></div>'; } return '<div class="pb"><p class="m ' + r.c + '">' + esc(r.t) + '</p></div>'; };
+    var rowH = function (r) { if (r.c === 'gauge') { return gaugeHtml(r, true); } if (r.c === 'head') { return '<div class="pb pg-h"><b class="pg-k">' + esc(r.k) + '</b>' + (r.t ? '<span class="pg-eta ' + (r.ec || 'eta') + '">' + esc(r.t) + '</span>' : '') + (r.m ? '<span class="pg-model">' + esc(r.m) + '</span>' : '') + '</div>'; } if (r.c === 'now') { return '<div class="pb pg-n"><span class="pg-now">' + esc(r.t) + '</span></div>'; } return '<div class="pb"><p class="m ' + r.c + '">' + esc(r.t) + '</p></div>'; };
     /* v205（本人の枠 五十四〜五十六）：箱は三つ——上から「全部」「表の仕事」「裏方」。どれも同じ形（頭に名と今動かしている物の一行・v185 のゲージ・v180 の「…終わる見込み HH:MM（あとN分）」）。
        ＊区切りは endat.js の束（state.json の panelView の seg）：表＝今の仕事の段＋順番待ちの枠、裏方＝今の束で動き出した下請けと雲、全部＝その和。済みは緑のまま残り、来たら M が増える。
        ＊赤（手順の一覧 未記入・見込み未記入・見込み不明）は今までどおり表の仕事の箱に（作法39 ①）。今の仕事の見込みを過ぎたら表の仕事の終わりの一行を赤に。

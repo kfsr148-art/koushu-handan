@@ -1798,7 +1798,7 @@ try {
     if (!r) { ng('測れない（見込みあり）'); }
     else {
       if (/終わる見込み [0-9]{2}:[0-9]{2}（あと(2[0-6])分）/.test(T(r))) { ok('見込みあり：「' + (T(r).match(/終わる見込み[^\n]*/) || [''])[0] + '」'); } else { ng('見込みありの字が違う（' + T(r).slice(0, 50) + '）'); }
-      if (r.gSegs === 5 && r.gDone === 2 && r.gCur === 2 && /^3\/5$/.test(String(r.gLabel || '')) && !/段 [0-9]/.test(T(r))) { ok('段は字でなく横長ゲージ：5区切り・済み2・今の手順3・横に「3/5」（v185）'); } else { ng('手順のゲージが違う（区切り' + r.gSegs + '・済み' + r.gDone + '・今' + r.gCur + '・字「' + r.gLabel + '」）'); }
+      if (r.gSegs === 5 && r.gDone === 2 && r.gCur === 2 && /^済み 2\/5$/.test(String(r.gLabel || '')) && !/段 [0-9]/.test(T(r))) { ok('段は字でなく横長ゲージ：5区切り・済み2・今の手順3・横に「済み 2/5」（枠 929）'); } else { ng('手順のゲージが違う（区切り' + r.gSegs + '・済み' + r.gDone + '・今' + r.gCur + '・字「' + r.gLabel + '」）'); }
       if (B(r)) { ng('見込みも段もあるのに赤が出た（' + B(r) + '）'); } else { ok('見込み・段があれば赤は出ない'); }
     }
     r = mk({ mikomi: '10分', startedAt: nowF - 1500 });
@@ -2570,8 +2570,8 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       && PVf.fuseUsed(fn) === null && PVf.fuseLine(fn, false) === '' && fl.late === true && PVf.fuseLine(fl, false) === 'この枠で使った分 0%（見始め33%→今33%）';
     if (goodF) { ok('今の枠の5時間枠の使用量：リセット前の最後の値が分かる時 80→95→R→10＝25%／分からない時 80→R→10＝約30%（100%と見た）／リセットなし 12%／resets_at 無しで%が下がればリセット 15%／二度のリセット 85%／同時に走った枠の一言／始まりが無ければ見始め'); }
     else { ng('今の枠の5時間枠の使用量の数え方が違う：' + JSON.stringify([PVf.fuseUsed(fa), PVf.fuseUsed(fb), PVf.fuseUsed(fc), PVf.fuseUsed(fd), PVf.fuseUsed(fe), PVf.fuseLine(fb, false), PVf.fuseLine(fl, false)])); }
-    if (html.indexOf("{ key: 'frameUse', cls: 'fuse', gauge: true, from: function (d) { var f = pv(d).frameUse; return (f && typeof f.line === 'string') ? f.line : ''; } }") >= 0 && html.indexOf("if (id === 'omoteSec') { omoteRowsOf(true, oC).forEach(function (x) { r.push(x); }); }") >= 0 && html.indexOf("if (r.c === 'fuse') { return '<div class=\"pb pg-u\"><span class=\"pg-use\" id=\"frameUse\">' + esc(r.t)") >= 0 && /\.progbox \.pg-use\{[^}]*white-space:normal;[^}]*\}/.test(html)) { ok('パネルは表の仕事のゲージの下に panelView.frameUse.line を一行出す字面がある（折り返して切らない）'); }
-    else { ng('パネルの「この枠で使った分」の字面が無い'); }
+    if (html.indexOf("key: 'frameUse'") < 0 && html.indexOf('pg-use') < 0 && html.indexOf("r.c === 'fuse'") < 0 && html.indexOf("if (id === 'omoteSec') { omoteRowsOf(true, oC).forEach(function (x) { r.push(x); }); }") >= 0) { ok('枠 930：「この枠で使った分」の行はパネルに出さない（数の記録 panelView.frameUse は残す・ゲージの下のほかの行はそのまま）'); }
+    else { ng('枠 930：「この枠で使った分」の行がパネルに残っている'); }
   }
   /* v225（枠 百六十二）：棚（panelView.shelf）。shelf.json から n・pct・items が組まれ、無ければ null。パネルは釦を「棚 N件・約M%」にし、直近に終わった三件は「くわしく」の rows に入る字面がある */
   {
@@ -3014,13 +3014,13 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     try {
       A = mk(oR); const R = A.rows(), keys = R.map(r => r.key).join(','), cls = R.map(r => r.cls + (r.gauge ? '+' : '-')).join(',');
       const g = A.of(D, true, C).map(x => x.c + ':' + x.t).join('|'), x = A.of(D, false, C).map(x => x.c + ':' + x.t).join('|');
-      rowsOk = keys === 'frameUse,split,crew,mikomiWait,help,frames,red,watchStop' && cls === 'fuse+,split+,split+,-,help-,split-,bad-,bad-' && R.every(r => typeof r.from === 'function') && new Set(R.map(r => r.key)).size === R.length
-        && g === 'fuse:この枠で使った分 2%|split:割り 2本：a／b|split:司令塔（fable）：割る：2本|split:hataraki-1（opus）：読み・3分・走り中'
+      rowsOk = keys === 'split,crew,mikomiWait,help,frames,red,watchStop' && cls === 'split+,split+,-,help-,split-,bad-,bad-' && R.every(r => typeof r.from === 'function') && new Set(R.map(r => r.key)).size === R.length
+        && g === 'split:割り 2本：a／b|split:司令塔（fable）：割る：2本|split:hataraki-1（opus）：読み・3分・走り中'
         && x === ':見込み 記入待ち（着手から90秒以内）|help:└ 手伝い：枠 566：手伝い（10分）|bad:赤い行|bad:見張りが止まった：状態の書き出しが15分止まっている'
         && A.of({ at: NOWS }, true, { now: NOWS }).length === 0 && A.of({ at: NOWS }, false, { now: NOWS }).length === 0;
       const at = oR.indexOf("      { key: 'mikomiWait',"), add = "      { key: 'trial', cls: 'split', gauge: true, from: function (d) { return '試しの行'; } },";
       T = mk(oR.slice(0, at) + add + LF3 + oR.slice(at)); const tg = T.of(D, true, C);
-      trialOk = at > 0 && tg.length === 5 && tg[4].c === 'split' && tg[4].t === '試しの行' && T.of(D, false, C).length === 4;
+      trialOk = at > 0 && tg.length === 4 && tg[3].c === 'split' && tg[3].t === '試しの行' && T.of(D, false, C).length === 4;
     } catch (e) { note('一覧を回せない：' + e.message); }
     const wired = !!oR && !!oF && pS.indexOf("if (id === 'omoteSec') { omoteRowsOf(true, oC).forEach(function (x) { r.push(x); }); }") >= 0 && pS.indexOf('oExtra = omoteRowsOf(false, oC)') >= 0
       && !/lastFrameUse|lastSplit|lastCrew|lastRed|lastStateAt/.test(html) && pU.indexOf('panelView.red') < 0 && pU.indexOf('frameUse') < 0 && aS.indexOf('lastStateObj = d || {}; lastStatePulledAt = new Date();') >= 0;

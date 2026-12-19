@@ -11,14 +11,14 @@
     return r;
   }
   /* 枠 566：表の仕事の箱（omoteSec）に出す行の一覧。上から並べた順に出る。**行を足す時は、この一覧に一行足すだけ**（paintStateLine・pullState・applySteps・上の var には触らない）。
-     key＝名（見分けと検査用）・cls＝行の class（'fuse' は「この枠で使った分」の形・ほかは <p class="m 〈cls〉">）・
+     key＝名（見分けと検査用）・cls＝行の class（<p class="m 〈cls〉">）・
      gauge＝true はゲージの下（段が残っている時だけ・行があっても箱は出さない）／false はゲージの後ろ（段が無くても行があれば箱を出す）。
      from(d, c)＝d は state.json（applySteps が控えた lastStateObj）・c は描く時の材料 { now: 描く刻の秒, pulledAt: state を読んだ時の Date, wait: 見込みの記入待ちの行（あれば） }。
      返すのは字か字の配列（空・null は出さない）。一つの行が落ちても、ほかの行は出る（omoteRowsOf）。 */
   function omoteRows() {
     var pv = function (d) { return (d && d.panelView && typeof d.panelView === 'object') ? d.panelView : {}; };
     return [
-      { key: 'frameUse', cls: 'fuse', gauge: true, from: function (d) { var f = pv(d).frameUse; return (f && typeof f.line === 'string') ? f.line : ''; } },   /* v295（枠 515・棚 45）：「この枠で使った分 N%（始まりA%→今B%）」（panelView.frameUse.line・panel-view.js の frameUseUpdate が組む） */
+      /* v366（枠 930・2026-12-20 本人「この赤枠で囲った情報はいらない」）：「この枠で使った分 N%」の行は消した。数は state.json の panelView.frameUse に残る */
       { key: 'split', cls: 'split', gauge: true, from: function (d) { return core().splitOf(d || {}).text; } },   /* v299（枠 551 四）：「割り N本：…／割らない：…」（steps.split を panel-core.js の splitOf で） */
       { key: 'crew', cls: 'split', gauge: true, from: function (d, c) { return crewRows(core().shireiOf(d || {}), core().hatarakiOf(d || {}, c.pulledAt || new Date())); } },   /* v300（枠 553 四）：割りの一行の下に「司令塔（model）：…」と働き手（三つまで） */
       { key: 'mikomiWait', cls: '', gauge: false, from: function (d, c) { return c.wait ? c.wait.t : null; } },   /* v198：見込み 記入待ち（着手から90秒以内・見込みを過ぎていない時だけ） */
