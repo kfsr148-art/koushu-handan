@@ -64,8 +64,7 @@
     UG.done.forEach(function (t) { rD.push('✅ 完了：' + t); }); UG.run.forEach(function (t) { rR.push('▶ 進行中：' + t); }); UG.wait.forEach(function (t) { rW.push('⏳ 予定：' + t); });
     rows = rD.concat(rR, rW);
     var pbEl = $('progBox');   /* v186：箱。行が無い（作業も待ちも無い）時は箱ごと出さない */
-    /* 枠 783（v322・本人「くわしくを開いても最初の表示のままずっと止まっているように見える。進んだら一つ進めて表示を変えるような形で」）：くわしくの中の表の仕事の下に、今の段の中で起きた事（雲を起こした N 回目・声を何本作った・通った／落ちた）を刻つきで新しい順に。元は state.json の panelView.stepLog（panel-view.js の stepLogOf）。顔（頭・ゲージ・釦）には出さない */
-    var stepLogH = function () { var L = (lastStateObj && lastStateObj.panelView && lastStateObj.panelView.stepLog) || null; if (!L || !Array.isArray(L.rows) || !L.rows.length) { return ''; } var hd = '段の中（' + L.since + ' から' + (L.runs ? '・雲 ' + L.runs + ' 回' : '') + (L.ok ? '・通った ' + L.ok : '') + (L.ng ? '・落ちた ' + L.ng : '') + '）'; return '<div class="pg-sec" id="stepLogSec"><div class="pb pg-n"><span class="pg-now">' + esc(hd) + '</span></div>' + L.rows.map(function (x) { return '<div class="pb"><p class="m sl-' + esc(String(x.c || '')) + '">' + esc(x.at + '　' + x.t) + '</p></div>'; }).join('') + '</div>'; };
+    /* v363（枠 923・2026-12-19 本人「この情報も、赤枠で入ってる中のやつもいらない」）：今の段の中で起きた事の箱（枠 783・v322）は消した。記録は state.json の panelView に残る */
     var rowH = function (r) { if (r.c === 'gauge') { return gaugeHtml(r, true); } if (r.c === 'head') { return '<div class="pb pg-h"><b class="pg-k">' + esc(r.k) + '</b>' + (r.t ? '<span class="pg-eta ' + (r.ec || 'eta') + '">' + esc(r.t) + '</span>' : '') + (r.m ? '<span class="pg-model">' + esc(r.m) + '</span>' : '') + '</div>'; } if (r.c === 'fuse') { return '<div class="pb pg-u"><span class="pg-use" id="frameUse">' + esc(r.t) + '</span></div>'; } if (r.c === 'now') { return '<div class="pb pg-n"><span class="pg-now">' + esc(r.t) + '</span></div>'; } return '<div class="pb"><p class="m ' + r.c + '">' + esc(r.t) + '</p></div>'; };
     /* v205（本人の枠 五十四〜五十六）：箱は三つ——上から「全部」「表の仕事」「裏方」。どれも同じ形（頭に名と今動かしている物の一行・v185 のゲージ・v180 の「…終わる見込み HH:MM（あとN分）」）。
        ＊区切りは endat.js の束（state.json の panelView の seg）：表＝今の仕事の段＋順番待ちの枠、裏方＝今の束で動き出した下請けと雲、全部＝その和。済みは緑のまま残り、来たら M が増える。
@@ -91,7 +90,7 @@
         (extra || []).forEach(function (x) { r.push(x); });
         return '<div class="pg-sec" id="' + id + '">' + r.map(rowH).join('') + '</div>';
       };
-      html5 = /* v219（本人の枠 百三十三）：「全部」の箱は外した（表の仕事が一番上・裏方は動いている時だけ） */ secH('omoteSec', BX.omote || { k: '表の仕事', total: 0 }, oLate, oExtra) + stepLogH() + secH('uraSec', BX.ura || { k: '裏方', total: 0 }, false, []) + secH('shadowSec', lastShadowBox || { k: '影の仕事', total: 0 }, false, []);   /* v224（枠 百五十六）：三つ目の箱「影の仕事」（影が走っている間だけ・ゲージつき・金額なし） */
+      html5 = /* v219（本人の枠 百三十三）：「全部」の箱は外した（表の仕事が一番上・裏方は動いている時だけ） */ secH('omoteSec', BX.omote || { k: '表の仕事', total: 0 }, oLate, oExtra) + secH('uraSec', BX.ura || { k: '裏方', total: 0 }, false, []) + secH('shadowSec', lastShadowBox || { k: '影の仕事', total: 0 }, false, []);   /* v224（枠 百五十六）：三つ目の箱「影の仕事」（影が走っている間だけ・ゲージつき・金額なし） */
       if (!html5 && wRow) { html5 = '<div class="pg-sec" id="waitSec">' + rowH(wRow) + '</div>'; }   /* 区切りが何も無い待ち（雲待ちだけ等）は待ちの見込みを一行 */
       /* v314（枠 759・本人「文字がごちゃごちゃ出過ぎてて何やってるかわかんねえ」）：箱の中は「いま：枠 N 題・段 x/y」と「手伝い n本 走り中」の二行（panel-core.js の omoteTwo）だけ。赤い行も
          割り・司令塔と働き手・使った分・枠ごとの行（オヌシの一手・刻待ち・急ぎの一行）・裏方と影の箱は「くわしく」を開いた時だけ二行の下に出す */

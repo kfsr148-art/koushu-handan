@@ -57,7 +57,6 @@
   .weekjob .wj-cap{display:block; color:var(--dim); font-size:10px; white-space:nowrap;}   /* v234（枠 二百十五）：今までの行のすぐ下・同じ灰色の小さい字 */
   .weekjob .wj-est:empty, .weekjob .wj-now:empty, .weekjob .wj-end:empty{display:none;}
   /* v287（枠 四百三十九）：上の見出しの帯の一番上に、今の仕事の名（表の仕事の箱で出していた一行）。一行で、長い名は「…」で切る。左の欄の幅の中だけ（右の猫には掛からない）。仕事が無い時は「待機中」 */
-  .usage-band{font-size:12px; line-height:1.4; opacity:.8; margin:2px 0 4px; word-break:break-all;}   /* v304（枠 572・573）：使用量の帯（週・今日のモデル別・セッション） */
   #hTitle{display:block; min-width:0; font-size:12px; font-weight:700; letter-spacing:normal; line-height:1.4; color:var(--fg); white-space:normal; overflow-wrap:anywhere;}   /* v289（枠 四百四十五）：14px の一行で「…」に切れていたので、12px にして折り返し、名を全部出す（左の欄の幅の中・猫には掛からない） */
   /* RunCat の猫（v103）。題字の右隣に常駐する。
      Cat sprites: RunCat Neo (runcat-dev, Apache-2.0)
@@ -249,7 +248,6 @@
   .btn4row > a.cpall.rc .rc-sub{font-size:9px; line-height:11px;}   /* v257（枠 二百八十八）：決め打ちの高さに収まるよう、遠隔の下の行を詰めた（11px/14px→9px/11px・三行でも収まる） */
   .btn4row > .cpall.steps-t{margin:0; font-size:13px;}
   .btn4row > .cpall.hide, .btn4row > a.cpall.rc.hide, .btn4row > .cpall.steps-t.hide, .btn4row > .done-box.hide{display:flex; visibility:hidden;}
-  #stepLogSec .m.sl-bad{color:#e0645a;} #stepLogSec .m.sl-ok{color:var(--jade, #3fae7a);} #stepLogSec .m{font-size:12px; line-height:1.35; margin:0;}   /* 枠 783（v322）：段の中の出来事 */
   .btn4row > #btnYaku.hide, .btn4row > .done-box.hide.yk{display:none;}   /* 枠 781（v321）：訳すは隠れている間は場所を取らない。訳すが出ている間は、隠れたヨシ待ちの箱が場所を譲る（四つの場所は動かない） */
   /* 枠 845（v338・2026-12-17 本人「段と段の隙間を一番上の隙間に合わせて」）：二段目の下にだけ 12px の余りが付いていて、二段目と三段目（異変・要点）の間が上の間より 12px 広かった。段の間はどこも .btn4row の上の 8px だけにし、下の余り 12px は最後の段（#ihenRow）の下へ移す */
   .shotsrow.btn4row{margin-bottom:0;}
@@ -440,9 +438,9 @@
   /* v313（枠 756・2026-12-15 本人の言葉「返事パネルすっきりしすぎて何もできないじゃん。今出てる言葉いらない」）：仕事が全部無い時（body.idle-clean）に畳むのは、押せない飾りの行だけ
      （頭の今する事の字・終了予定・使用量の帯と三本・表の仕事の箱・版と最終確認の行・panel の版・下の小さい行）。釦の段（#halfRow・.shotsrow）・オヌシの一手の釦（#hopBox）・棚・まとめて写す・くわしく・終わりましたは畳まない。
      v310 の言葉の箱（#idleBox）と、箱を押して畳んだ物を開く切り替えはやめた。止まりや赤（#beatLine・#pipeWarn・#usageMsg）は今どおり畳まない */
-  body.idle-clean #headWait, body.idle-clean .weekjob, body.idle-clean #usageBand, body.idle-clean #usageTag, body.idle-clean #progBox,
+  body.idle-clean #headWait, body.idle-clean .weekjob, body.idle-clean #usageTag, body.idle-clean #progBox,
   body.idle-clean .facts, body.idle-clean #verTag, body.idle-clean #footTag{display:none !important;}
-  html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain), html:not(.kw-open) #usageBand, html:not(.kw-open) #footTag{display:none !important;}   /* v317（枠 766）：使用量の長文の帯（#usageBand）も奥へ（使用量は顔の三本 #usageTag の一つだけ・同じ事を二度出さない）。v316（枠 765・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：見出しの小さい四つ（枠と予定の％・セッション％・棚・終了予定）と下の診断の三行（取得の刻・最後の合図・台帳）は「くわしく」を開いた時だけ（reports/w765.md） */
+  html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain), html:not(.kw-open) #footTag{display:none !important;}   /* v363（枠 922・2026-12-19 本人「この赤い線で囲ったところもいらない」）：使用量の長文の帯は消した（使用量は顔の三本 #usageTag だけ）。v316（枠 765・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：見出しの小さい四つ（枠と予定の％・セッション％・棚・終了予定）と下の診断の三行（取得の刻・最後の合図・台帳）は「くわしく」を開いた時だけ（reports/w765.md） */
   /* 枠 793（v324）：顔（くわしくを閉じた形）でも見出しの行の「終了予定 HH:MM」（#wjEnd・panelView.all＝表の仕事と雲の遅い方）だけは出す。仕事が無い時は刻が空で何も出ない（idle-clean も畳む） */
   /* 枠 792（v324）：くわしくを開いた時の下の重なった三行（本体と stable の版・最終確認・更新の行／panel の版／待ちと起こし直し）は出さない。顔の版の行は今どおり */
   html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}

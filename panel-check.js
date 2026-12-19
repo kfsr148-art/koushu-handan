@@ -1052,7 +1052,7 @@ function staticParts() {
           const hE = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: {} }).progBox.innerHTML, hH = paint(ED, U3, false, { OMOTE_TWO: true, lastStateObj: Object.assign({}, SO, { panelView: Object.assign({}, SO.panelView, { humanOp: [{ line: '白い太枠の一手' }] }) }) }).progBox.innerHTML;   /* 枠 766：#hopBox が出ている時はオヌシの一手を箱に重ねない */
           const g765 = hN.indexOf('id="nowBox"') >= 0 && hN.indexOf('オヌシの一手') < 0 && hN.indexOf('赤い知らせ一') < 0 && hNo.indexOf('VAIO で開く') > 0 && hNo.indexOf('赤い知らせ一') > 0 && hN.indexOf('赤い知らせ二') < 0 && hN.indexOf('枠 727') < 0 && hN.indexOf('stg-bar') > 0 && /<span class="stg-n">([0-9]+)\/\1<\/span>/.test(hN) && hH.indexOf('オヌシの一手') < 0 && hH.indexOf('赤い知らせ一') < 0
             && hNo.indexOf('枠 727') > 0 && hNo.indexOf('赤い知らせ二') > 0 && hE.indexOf('枠 727') < 0
-            && html.indexOf('html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain), html:not(.kw-open) #usageBand, html:not(.kw-open) #footTag{display:none !important;}') >= 0 && html.indexOf("document.documentElement.classList.toggle('kw-open', !!stepsOpen)") >= 0;
+            && html.indexOf('html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain), html:not(.kw-open) #footTag{display:none !important;}') >= 0 && html.indexOf("document.documentElement.classList.toggle('kw-open', !!stepsOpen)") >= 0;
           if (g765) { ok('枠 765・766：段が全部済んでもゲージ（n/n）は消えず、その下に顔の知らせ（オヌシの一手か赤の一番目・#hopBox が出ている時はオヌシの一手を重ねない）。ほかはオヌシの一手と赤い知らせ一つだけ（枠ごとの行と二つ目の赤はくわしくの中）・見出しの小さい四つと下の診断三行はくわしくを開いた時だけ'); }
           else { ng('枠 765 の片付けが違う：' + JSON.stringify({ hN: hN.slice(0, 600), hNo: hNo.slice(0, 300), hE: hE.slice(0, 300) })); }
         }
@@ -1099,6 +1099,8 @@ function staticParts() {
           const f1 = FL(a912, '枠 909：置き場を当てる'), f2 = FL(a912, '枠 910：棚の #85'), f3 = FL(a912, '待機中'), f4 = FL(null, '待機中');
           const g912 = f1.map(x => x.n + '/' + x.no + '/' + x.t).join('|') === '1/909/置き場を当てる|2/910/棚の #85|3/911/掘り先を絞る|4/912/枠を並べる|5//番号の無い仕事' && f1[0].now && f2.length === 4 && f2[0].no === '910' && f2[0].now && f3.length === 5 && f4.length === 0
             && html.indexOf("frNow.map(frH).join('') + frRest.map(frH).join('')") >= 0 && html.indexOf("$('wjRemain').textContent = '残り ' + FR.length + '件'") >= 0;
+          /* 枠 922・923（v363）：頭の使用量の長文の帯と、くわしくの段の中の記録の箱は外した。大きな数字の三本と番号の一覧は残す */
+          if (html.indexOf('usageBand') < 0 && html.indexOf('usage-band') < 0 && html.indexOf('stepLog') < 0 && html.indexOf("'段の中（'") < 0 && html.indexOf('<div class="usage" id="usageTag" hidden></div>') >= 0 && html.indexOf('fr-s') >= 0) { ok('枠 922・923：使用量の長文の帯と段の中の記録の箱が無い・大きな数字の三本と番号の一覧は残っている'); } else { ng('枠 922・923：消した欄が残っているか、残す欄が消えている'); }
           /* 枠 920（v362）：まとめた枠も一枠ずつ・今の枠に今の段 */
           const a920 = { allList: [{ kind: '続き', head: '（橋）枠 914：一の件名' }, { kind: '今', head: '（橋）枠 915：二の件名', step: '前と後を比べる' }, { kind: '待ち', head: '枠 919：三の件名' }, { kind: '待ち', head: '枠 921：届いたばかり（中身はこれから読む）' }] };
           const h1 = FL(a920, '枠 914・915：今：915 前と後を比べる'), h2 = FL(a920, '枠 914・915：今：検査を通す'), hs = a => a.map(x => x.n + '/' + x.no + '/' + x.t + (x.step ? '/' + x.step : '')).join('|');
@@ -2427,8 +2429,6 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     ['ヨシ待ち0件は釦を出さない', "dbx.classList.toggle('hide', lastYoshiOpen.length === 0 && h.textContent === '👈 ヨシ待ち 0件')", 'ヨシ待ちが0件でも釦が出ている'],
     ['表の仕事の赤い行は小さい字', '.progbox #omoteSec .m.bad{font-size:14px; font-weight:400; line-height:1.5;}', '表の仕事の箱の赤い行がとなりの行より大きい・太い'],
     /* v304（枠 570・571）：札の題と本文・上の見出し・残りの字の漢数字を算用数字で出す */
-    ['使用量の帯の箱', '<div class="usage-band" id="usageBand" hidden></div>', '使用量の帯の箱が無い'],
-    ['使用量の帯は panelView.usageBand から', "d.panelView.usageBand.text : ''; if (ubx) { ubx.hidden = !ubv;", '使用量の帯を panelView から出していない・無い時に隠していない'],
     ['札の本文は算用数字で', "esc(k570(d.message)) + '</p></li>'", '札の本文の漢数字を替えていない'],
     ['札の題は算用数字で', 'esc(k570(headOf(d)))', '札の題の漢数字を替えていない'],
     ['上の見出しは算用数字で', "return (typeof k570 === 'function' ? k570 : String)(core().headText(headObj()));", '上の見出しの漢数字を替えていない'],
@@ -2968,7 +2968,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       const FOLD = (html.match(/body\.idle-clean #[A-Za-z]+|body\.idle-clean \.[a-z]+/g) || []).map(x => x.replace('body.idle-clean ', ''));
       const NOFOLD = ['#halfRow', '.shotsrow', '#hopBox', '#shelfBox', '#todoList', '#stLine', '#btnCopyBoard', '#btnShots', '#btnRecent', '#btnCopyUrl', '#btnPoint', '#beatLine', '#pipeWarn', '#usageMsg'];
       const wired748 = html.indexOf('id="idleBox"') < 0 && html.indexOf('function paintIdle()') < 0 && html.indexOf('idle-open') < 0 && html.indexOf('function paintQuiet()') >= 0 && html.indexOf("b.classList.toggle('idle-clean', !!lastQuiet && !lastLost && !lastChecking)") >= 0
-        && FOLD.join(',') === '#headWait,.weekjob,#usageBand,#usageTag,#progBox,.facts,#verTag,#footTag' && NOFOLD.every(x => FOLD.indexOf(x) < 0)
+        && FOLD.join(',') === '#headWait,.weekjob,#usageTag,#progBox,.facts,#verTag,#footTag' && NOFOLD.every(x => FOLD.indexOf(x) < 0)
         && PVs.indexOf('look: look, quiet: !!idle,') >= 0 && PVs.indexOf('idle: idle,') < 0 && PVs.indexOf('left: idle ? 0 : left,') >= 0 && html.indexOf("lastQuiet = !!(d.panelView && d.panelView.quiet === true)") >= 0;
       /* 枠 749（v311）：実機の字は箱の一行（手が空いた時）・panel-view は一番新しい札の実機を渡し、鈴だけで枠なしは箱を止めない */
       const w10 = IO({ stat: '待ち', frames: [last], jikki: '箱が一つだけ出る' });
