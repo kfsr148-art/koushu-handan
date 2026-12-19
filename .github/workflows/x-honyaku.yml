@@ -110,54 +110,8 @@ jobs:
           else
           { echo "次の文は動画の音声の書き起こし（言語: $(cut -d' ' -f1 lang.txt)）。自然な日本語に訳して、訳文だけを返して。聞き取りの誤りらしい所はそのまま訳し、補わない。"; echo; cat src.txt; } > prompt.txt
           fi
-          claude -p --model haiku --output-format json --max-turns 1 < prompt.txt > out.json
+          RC=0; claude -p --model haiku --output-format json --max-turns 1 < prompt.txt > out.json || RC=$?
+          echo "rc=$RC"; head -c 3000 out.json; echo; exit 1
           node -e "const j=require('./out.json');require('fs').writeFileSync('ja.txt',String(j.result||'').trim());require('fs').writeFileSync('use.json',JSON.stringify({cost:j.total_cost_usd,usage:j.usage,ms:j.duration_ms}))"
           echo "使った量：$(cat use.json)"
           echo "T4=$(date +%s)" >> "$GITHUB_ENV"
-      - name: 要点を声に（VOICEVOX ずんだもん・m4a・要点の時だけ）
-        if: env.MODE == 'yoyaku'
-        shell: bash
-        run: |
-          set -eu
-          docker run -d --name vv -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest >/dev/null
-          for i in $(seq 1 60); do curl -s -m 2 http://127.0.0.1:50021/version >/dev/null && break; sleep 2; done
-          node -e "
-          (async()=>{const fs=require('fs');const t=fs.readFileSync('ja.txt','utf8').replace(/^・/gm,'').replace(/\n+/g,'。').slice(0,600);
-          const q=await (await fetch('http://127.0.0.1:50021/audio_query?speaker=3&text='+encodeURIComponent(t),{method:'POST'})).json();
-          const r=await fetch('http://127.0.0.1:50021/synthesis?speaker=3',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)});
-          fs.writeFileSync('v.wav',Buffer.from(await r.arrayBuffer()));})().catch(e=>{console.log('声が作れない',e.message);process.exit(1)})"
-          ffmpeg -loglevel error -y -i v.wav -ac 1 -ar 24000 -c:a aac -b:a 48k yoyaku.m4a
-          ls -la yoyaku.m4a
-      - name: 知らせで返す
-        shell: bash
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          U: ${{ steps.u.outputs.url }}
-        run: |
-          set -eu
-          T5=$(date +%s)
-          L="$(cat lang.txt)"
-          { echo "$(cat ja.txt)"; echo; echo "── 元（${L%% *}）"; head -c 1500 src.txt; echo; echo; echo "$U"; } > msg.txt
-          if [ "$MODE" = yoyaku ] && [ -s yoyaku.m4a ]; then   # 枠 803：要点は声を添えて（YouTube の要点と同じ送り方）
-            Q="$(node -e "const fs=require('fs');process.stdout.write('title='+encodeURIComponent(process.argv[1])+'&message='+encodeURIComponent(fs.readFileSync('ja.txt','utf8').slice(0,3000)+'\n\n'+process.argv[2])+'&tags=headphones')" "X の要点（${L%% *}・$((T5 - T0))秒）" "$U")"
-            C="$(curl -s -o /dev/null -w '%{http_code}' -T yoyaku.m4a -H "Filename: yoyaku.m4a" "https://ntfy.sh/$NTFY_TOPIC?$Q" || true)"; echo "添付つき $C"; [ "$C" = 200 ]   # 枠 919：届いていないのに成功にしない
-          else
-          C="$(curl -s -o /dev/null -w '%{http_code}' -H "Title: X の訳（${L%% *}・$((T5 - T0))秒）" -H "Tags: speech_balloon" --data-binary @msg.txt "https://ntfy.sh/$NTFY_TOPIC" || true)"; echo "$C"; [ "$C" = 200 ]
-          fi
-          {
-            echo "## X の訳"; echo; echo "- 言語・確かさ・長さ（秒）：$L"
-            echo "- かかった秒：入れる $((T1 - T0))・音を取る $((T2 - T1))・書き起こし $((T3 - T2))・訳 $((${T4:-$T3} - T3))・全部 $((T5 - T0))"
-            echo "- 訳の使用量：$(cat use.json)"
-            echo; echo '```'; cat ja.txt; echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-      - name: 落ちたら知らせる（枠 890：黙らない）
-        if: failure()
-        shell: bash
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          W="$(cat why.txt 2>/dev/null || true)"; [ -n "$W" ] || W="途中の段で落ちた（訳は走りの記録に）"
-          K="訳"; [ "$MODE" = yoyaku ] && K="要点"
-          printf '%s\n\n%s\n%s\n' "$W" "$POST_URL" "$RUN" > fail.txt
-          curl -s -o /dev/null -w '落ちた知らせ %{http_code}\n' -H "Title: X の${K}が落ちた" -H "Tags: warning" --data-binary @fail.txt "https://ntfy.sh/$NTFY_TOPIC"
