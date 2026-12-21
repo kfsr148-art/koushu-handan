@@ -1,23 +1,21 @@
-# 枠 937 の報告
+# 枠 939 の報告
 
-状態：終わり — 05:00
+状態：終わり — 20:46
 
-- 目的：落ちた X の要点 2 本を届け、次に落ちた時は訳がすぐ分かるようにする
+- 目的：YouTube の要点の知らせに混ざる字化けを無くす
 - センコの見込み：無し
-- 結果：2 本とも 04:59 に本人へ届けた（記事の本文 8,276 字と 15,870 字から要点と声）
-- 落ちた元：2 本とも X の「記事」だけの投稿だった。台本（tools/x-text.js）が記事の中身を読まず、訳す段にはリンク一つだけが渡った。claude がそれを道具で見に行こうとし、一往復の上限で落ちた
-- 元のエラーの行：error_max_turns・Reached maximum number of turns (1)・stop_reason は tool_use（run 50532272280）。元の 2 本の記録には訳が残っていなかったので、後の方の投稿（04:31 の分）を、知らせを送らない試しの枝で起こし直して読んだ。週の使用量 98% のせいではない
-- 直し：1 記事の本文を読む 2 訳す段に道具を持たせない 3 リンクだけで中身が読めない投稿は、訳す段へ渡さず止める 4 落ちた訳を、走りの記録・知らせ・様子の③・「届けられなかった」の行に出す
-- 選んだ訳：往復の上限を増やす案は、X の中のページが読めるとは限らず落ち方も残るので採らず、同じ API に入っている記事の本文を渡す方にした
-- 見渡して直した物：YouTube の要点と全訳も同じ作りだったので、2 と 4 を入れた（YouTube は走らせていない）
-- 条件：落ちた元と直しが札にある｜合格｜上の行と commit bdd5b00415
-- 条件：2 本の要点が「届けた」になった記録｜合格｜yoshi-btn.log の 04:59:16 に 2 行・走り 50532685132 と 50532690748 が成功・知らせの応えは添付つき 200
-- 条件：落ちた訳が③と届けられなかった行に出る｜合格｜作り値で両方に「error_max_turns・Reached maximum number of turns (1)」が出た。本物の落ちではまだ出ていない
-- 残り：試しの枝 w937-tameshi は消さずに残した（main には入っていない）
-- 見た：落ちた走り 2 本の記録・試しの走りの返し・x-honyaku.yml と x-text.js の全部・起こし直した 2 本の記録の要の行
-- 見ていない：届いた要点の文の中身・YouTube の走り・橋の古い札の頁（864 段）
-- 自分で足した：使用量のせいではないという判断（エラーの行と、直した後に同じ使用量のまま通った事から）
-- 残り0件
+- 字化けの元：字化けしていたのは要点ではなく、要点の後に付けている動画の題だった。VAIO の取り手（~/.claude/yt-fetch.js）が Windows の python で yt-dlp を起こし、題を標準出力から UTF-8 として読んでいた。Windows の python は管へ cp932 で書くので、日本語の題が化けた。段の頭の「�y」は「【」の cp932（81 79）を UTF-8 で読んだ形
+- 元の行：yt-fetch.js の 22 行目 cp.spawnSync('python', ['-m','yt_dlp', … '--print','%(title)s|||%(duration)s'] , { encoding:'utf8' })。雲の走りの記録は荷を鍵つきで受けるので題が出ず、雲の側には元が無かった
+- 英語の題（06:42）が化けなかった訳：英字だけなら cp932 と UTF-8 が同じ字になる
+- 直し：python の標準出力だけを UTF-8 にした（PYTHONIOENCODING=utf-8）。比べた案の PYTHONUTF8=1 は python のファイルの読み書きの既定まで変えるので採らなかった
+- 見渡した物：X の要点・訳す・全訳は雲（Linux）で題を取るので同じ元は無い。VAIO で python の出力を読む所は yt-fetch.js の一か所だけだった
+- 試し：字化けした 4 本と同じ動画の題を、知らせも雲も起こさずに同じ呼び方で取り直した
+- 条件：字化けした 4 本のどれかを、知らせを送らない試しで起こし直し、本文に字化けが無い写し｜合格｜4 本とも直す前は字化けあり（例「�y�_��I�z…」）・直した後は字化け無し（例「【神回！】『Claude Code』完全入門マニュアル！…」）。題が本文に入る所だけが化けていたので、題の取り直しで見た
+- 条件：字化けの元の行が札にある｜合格｜上の「元の行」
+- 条件：仕上げの commit に Closes kfsr148-art/koushu-ops#94｜合格｜報告 reports/w939.md の commit に入れた
+- 見た：yt-fetch.js の取り方の所・取り直した 4 本の題（直す前と後）・yt-fetch.log の 06:37〜06:39 の 5 行
+- 見ていない：届いた知らせの本文そのもの（雲の要点まで通して起こし直してはいない）
+- 自分で足した：「�y」が「【」の cp932 だという読み（手元で同じ字を起こして一致を確かめた）
 
 ---
 
@@ -26,11 +24,16 @@
 ## 控えの一覧（reports/・新しい順に20件）
 
 ＊report-latest.md は毎回上書きするので、**印ごとの控えを `reports/` に残してある**。
-　ここに出るのは新しい20件。全部で **1618件**ある。
+　ここに出るのは新しい20件。全部で **1623件**ある。
 　raw で読める（下の名を押すとその控えへ飛ぶ）。
 
 | 控え | 書いた刻 | 題 |
 |---|---|---|
+| [`w939.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w939.md) | 12-21 20:46 | 枠 939 の報告 |
+| [`r1221-0614-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1221-0614-2.md) | 12-21 06:14 | 再起動-2（r1221-0614・後の測り） |
+| [`r1221-0610-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1221-0610-2.md) | 12-21 06:10 | 再起動-2（r1221-0610・後の測り） |
+| [`r1221-0601-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1221-0601-2.md) | 12-21 06:02 | 再起動-2（r1221-0601・後の測り） |
+| [`r1220-0601-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1220-0601-2.md) | 12-20 06:02 | 再起動-2（r1220-0601・後の測り） |
 | [`w937.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w937.md) | 12-20 05:00 | 枠 937 の報告 |
 | [`w936.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w936.md) | 12-20 04:25 | 枠 936 の報告 |
 | [`w935.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w935.md) | 12-20 04:05 | 枠 935 の報告 |
@@ -46,10 +49,5 @@
 | [`w926.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w926.md) | 12-20 01:17 | 状態：終わり（残り0件） — 01:17 |
 | [`w925.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w925.md) | 12-20 00:30 | 状態：終わり（残り0件・雲の検査は結果待ち） — 00:30 |
 | [`w914-924.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w914-924.md) | 12-20 00:00 | 状態：終わり（残り0件） — 00:00 |
-| [`w907-913.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w907-913.md) | 12-19 21:06 | 状態：終わり — 21:06 |
-| [`w901-906.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w901-906.md) | 12-19 19:07 | 枠 901〜906：棚と置き場（2026-12-19） |
-| [`w900.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w900.md) | 12-19 18:44 | 枠 900：YouTube の訳す・要点が通らない元と直し（2026-12-19） |
-| [`statmis-20261219.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/statmis-20261219.md) | 12-19 06:32 | 状態：終わり — 06:32 |
-| [`r1219-0616-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1219-0616-2.md) | 12-19 06:16 | 再起動-2（r1219-0616・後の測り） |
 
 <!-- 控えの一覧 ここまで -->
