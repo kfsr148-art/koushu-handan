@@ -170,8 +170,8 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   + 'if(t!==rvLastT){rvLastT=t;rvLastTAt=n;return}if(n-rvLastTAt>=4000){var s=Math.round((n-rvLastTAt)/1000);rvLastTAt=n;revive("絵が "+s+" 秒進まない",true)}},2000);'
   // 枠 910（棚85）：頼みが届いた合図を待ち、届いたら目録を一度だけ読み直して、すぐ「受付中」を出す（今までの形は生の目録の溜めで 3 秒あまり遅れた）。合図が取れない時は今まで通り遅れて替わるだけ
   //   読み直しで浮いた小窓が閉じる端末では、一度で止める（記録に一行残し、その端末では次から使わない）
-  + 'var UKE="load",ukeN=0,ukeAt=0;try{if(localStorage.getItem("ukeOff")==="1")UKE="off"}catch(e){}'
-  + 'function uke(){if(!v.getAttribute("src")||v.paused||UKE==="off")return;ukeAt=Date.now();if(UKE==="seek"){try{var r=v.seekable;if(r&&r.length)v.currentTime=Math.max(r.start(r.length-1),r.end(r.length-1)-0.3)}catch(e){}return}var p=inPip();v.src="/mascot/live.m3u8?uke=1&t="+ukeAt;kick();if(p)setTimeout(function(){if(inPip())return;UKE="off";try{localStorage.setItem("ukeOff","1")}catch(e){}rep("絵:受付中の読み直しで小窓が閉じたので、この端末では止めた")},2000)}'
+  + 'var UKE="load",ukeN=0,ukeAt=0;try{(new Image()).src="/mascot/uke.png"}catch(e){}try{if(localStorage.getItem("ukeOff")==="1")UKE="off"}catch(e){}'
+  + 'function uke(){if(!v.getAttribute("src")||v.paused||UKE==="off")return;ukeAt=Date.now();if(UKE==="seek"){try{var r=v.seekable;if(r&&r.length)v.currentTime=Math.max(r.start(r.length-1),r.end(r.length-1)-0.3)}catch(e){}return}var p=inPip();v.poster="/mascot/uke.png";v.src="/mascot/live.m3u8?uke=1&t="+ukeAt;kick();if(p)setTimeout(function(){if(inPip())return;UKE="off";try{localStorage.setItem("ukeOff","1")}catch(e){}rep("絵:受付中の読み直しで小窓が閉じたので、この端末では止めた")},2000)}'
   + 'function ukeWait(){if(cur!=="both"&&cur!=="mascot"){setTimeout(ukeWait,3000);return}fetch("/mascot/wait?n="+ukeN,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var f=ukeN,n=+t||0;ukeN=n;if(f&&n&&n!==f)uke();setTimeout(ukeWait,50)}).catch(function(){setTimeout(ukeWait,5000)})}ukeWait();'
   + 'function sync(){fetch("/mascot/mode").then(function(r){return r.text()}).then(function(t){if(t!==cur){cur=t;draw();play()}}).catch(function(){})}sync();setInterval(sync,10000);</script></body></html>';
 
@@ -240,6 +240,11 @@ function makeRoute(o) {
       if (!b) { send(res, 404, 'text/plain; charset=utf-8', 'no'); return true; }
       if (res.writableEnded) return true;
       res.writeHead(200, { 'Content-Type': 'video/mp2t', 'Content-Length': b.length, 'Cache-Control': 'no-store', 'X-Gate': '1' }); res.end(q.method === 'HEAD' ? undefined : b); return true;
+    }
+    if (sub === 'uke.png' && mode !== 'voice' && mode !== 'none') {   // 枠 938：読み直しの間に黒を出さないための「受付中」の止め絵（video の poster）
+      let b = null; try { b = fs.readFileSync(path.join(dir, sub)); } catch (e) { }
+      if (!b) { send(res, 404, 'text/plain; charset=utf-8', 'no'); return true; }
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Content-Length': b.length, 'Cache-Control': 'max-age=3600', 'X-Gate': '1' }); res.end(q.method === 'HEAD' ? undefined : b); return true;
     }
     send(res, 404, 'text/plain; charset=utf-8', 'no'); return true;
   };

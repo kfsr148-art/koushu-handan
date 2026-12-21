@@ -55,6 +55,7 @@ jobs:
       - run: |
           cp "$(dirname "$(find got -name junbi.ts | head -1)")"/*.ts phone-gate-kit/mascot/
           mkdir -p ref && cp "$(dirname "$(find got -name ref-uke.png | head -1)")"/*.png ref/
+          cp ref/ref-uke.png phone-gate-kit/mascot/uke.png   # 枠 938：読み直しの間の止め絵
       - name: safaridriver を立てて測る
         run: |
           sudo safaridriver --enable
