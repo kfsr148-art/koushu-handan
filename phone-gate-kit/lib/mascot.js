@@ -27,7 +27,7 @@ const verdictToState = v => v === 'attack' ? 'seme' : v === 'defend' ? 'mamori' 
 //   閉（判定中）＝shut-from-<前の絵>.ts（seme・mamori は前の子の上に左右から閉まる／junbi は閉じたまま字が「判定中」）
 //   開＝open-<答え>.ts（左右に開いて答えの子）／準備中へ閉める＝rest-from-<答え>.ts／閉じたまま止まる＝junbi.ts（「準備中」）
 //   matsu-N.ts は 679 で使わなくなった（目録には載らない。道は今まで通り通す）
-const SEG_RE = /^((seme|mamori|matsu)-[0-2]|shut-from-(seme|mamori|junbi)|open-(seme|mamori)|rest-from-(seme|mamori)|junbi)\.ts$/;
+const SEG_RE = /^((seme|mamori|matsu)-[0-2]|shut-from-(seme|mamori|junbi)|open-(seme|mamori)|rest-from-(seme|mamori)|junbi|hantei)\.ts$/;   // hantei＝枠 938：閉じたまま「判定中」
 
 // ---- 生の目録 ----
 //   枠 679 の流れ：開いた直後（まだ判定が無い）＝閉じた「準備中」（junbi）。判定が来るたび（同じ答えが続いても毎回）
@@ -49,11 +49,12 @@ class Live {
     if (this.state === 'hantei' && t !== undefined && t - this.since >= this.beginTimeout) { this.state = 'junbi'; this.since = t; }
     if (this.queue.length) name = this.queue.shift();
     else if (this.state === 'junbi') name = 'junbi.ts';
-    else if (this.state === 'hantei') name = 'shut-from-junbi.ts';   // 閉じたまま字が「判定中」
+    else if (this.state === 'hantei') name = 'hantei.ts';   // 枠 938（棚96）：受付中（閉の切れ）の後は、答えが出るまで閉じたまま「判定中」
     else {
       name = this.state + '-' + (this.ai % this.nseg) + '.ts'; this.ai++;
       if (this.ai >= this.nseg * this.loops) { this.queue = ['rest-from-' + this.state + '.ts']; this.state = 'junbi'; }
     }
+    if (name === 'hantei.ts') this.hanteiShown = true;
     this.segs.push({ seq: this.seq, name }); this.seq++; if (this.segs.length > this.window) this.segs.shift();
   }
   // 今いちばん後ろに載っている切れの終わりの絵：seme・mamori＝その子が見えている／junbi＝シャッターが閉じている
@@ -83,7 +84,7 @@ class Live {
     if (this.state === 'hantei') return false;
     if (now - this.shutAt < SHUTTER_SKIP_MS) return false;
     this.queue = ['shut-from-' + this._screen() + '.ts'];
-    this.state = 'hantei'; this.since = now;
+    this.state = 'hantei'; this.since = now; this.hanteiShown = false;
     this.beginN++; this.beginSeq = this.seq; this.waiters.splice(0).forEach(f => f());   // 枠 910：待っている頁へすぐ知らせる（頁は溜めを飛ばして「受付中」を出す）
     return true;
   }
@@ -95,7 +96,7 @@ class Live {
     if (this.state === 'hantei') {   // 枠 703：先に閉めてある。閉の切れがまだ載っていなければそれは残し、開だけ続ける
       const pend = this.queue.filter(x => /^shut-from-/.test(x));
       if (s === 'junbi') { this.queue = pend; this.state = 'junbi'; this.since = now; return; }
-      this.queue = pend.concat(['open-' + s + '.ts']);
+      this.queue = pend.concat(this.hanteiShown ? [] : ['hantei.ts'], ['open-' + s + '.ts']);   // 枠 938：答えが早く来ても「判定中」を一度は挟む（受付中→判定中→答え）
       this.state = s; this.since = now; this.ai = 0; this.shutAt = now; this.lastAns = s;
       return;
     }
@@ -170,7 +171,7 @@ const PAGE = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="v
   // 枠 910（棚85）：頼みが届いた合図を待ち、届いたら目録を一度だけ読み直して、すぐ「受付中」を出す（今までの形は生の目録の溜めで 3 秒あまり遅れた）。合図が取れない時は今まで通り遅れて替わるだけ
   //   読み直しで浮いた小窓が閉じる端末では、一度で止める（記録に一行残し、その端末では次から使わない）
   + 'var UKE="load",ukeN=0,ukeAt=0;try{if(localStorage.getItem("ukeOff")==="1")UKE="off"}catch(e){}'
-  + 'function uke(){if(!v.getAttribute("src")||v.paused||UKE==="off")return;ukeAt=Date.now();var p=inPip();v.src="/mascot/live.m3u8?uke=1&t="+ukeAt;kick();if(p)setTimeout(function(){if(inPip())return;UKE="off";try{localStorage.setItem("ukeOff","1")}catch(e){}rep("絵:受付中の読み直しで小窓が閉じたので、この端末では止めた")},2000)}'
+  + 'function uke(){if(!v.getAttribute("src")||v.paused||UKE==="off")return;ukeAt=Date.now();if(UKE==="seek"){try{var r=v.seekable;if(r&&r.length)v.currentTime=Math.max(r.start(r.length-1),r.end(r.length-1)-0.3)}catch(e){}return}var p=inPip();v.src="/mascot/live.m3u8?uke=1&t="+ukeAt;kick();if(p)setTimeout(function(){if(inPip())return;UKE="off";try{localStorage.setItem("ukeOff","1")}catch(e){}rep("絵:受付中の読み直しで小窓が閉じたので、この端末では止めた")},2000)}'
   + 'function ukeWait(){if(cur!=="both"&&cur!=="mascot"){setTimeout(ukeWait,3000);return}fetch("/mascot/wait?n="+ukeN,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var f=ukeN,n=+t||0;ukeN=n;if(f&&n&&n!==f)uke();setTimeout(ukeWait,50)}).catch(function(){setTimeout(ukeWait,5000)})}ukeWait();'
   + 'function sync(){fetch("/mascot/mode").then(function(r){return r.text()}).then(function(t){if(t!==cur){cur=t;draw();play()}}).catch(function(){})}sync();setInterval(sync,10000);</script></body></html>';
 

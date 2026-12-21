@@ -3,6 +3,7 @@
 //   shut-from-junbi.ts … もう閉じている（準備中）時。閉じたまま字が「判定中」
 //   open-seme.ts／open-mamori.ts（開く）… 「判定中」のシャッターが少し止まってから左右に開き、答えの子（GIF の頭 1 秒）が現れる
 //   rest-from-seme.ts／rest-from-mamori.ts（準備中へ閉める・679）… 答えの子の 3 秒目（GIF の終わり 1 秒）の上に左右から閉まり、中央に「準備中」
+//   hantei.ts（938）… 閉じたまま「判定中」。受付中（shut-from-*）の後、答えが出るまで繰り返す。開く切れ（open-*）の頭も「判定中」
 //   junbi.ts（679）… 閉じたまま「準備中」で止まっている 1 秒（次の判定までこれを繰り返す・マスコットを開いた直後もこれ）
 //   形は今の切れ（tools/w625-mascot-seg.js・240x272・30fps・H.264 baseline・無音の AAC つき・mpegts）と同じ。
 // 使い方：node tools/w678-shutter-seg.js --seme <攻めの GIF> --mamori <守りの GIF> --out <出す所>
@@ -25,13 +26,13 @@ if (!font) { console.error('日本語の字体が無い（字が描けない）'
 
 // 閉じたシャッターの一枚（字なし・「判定中」・「準備中」）：灰の金属・横の板目・外の縁・真ん中の合わせ目
 const tmp = n => path.join(OUT, '.' + n);
-const PLAIN = tmp('closed-plain.png'), HANTEI = tmp('closed-hantei.png'), JUNBI = tmp('closed-junbi.png');
+const PLAIN = tmp('closed-plain.png'), UKE = tmp('closed-uke.png'), HANTEI = tmp('closed-hantei.png'), JUNBI = tmp('closed-junbi.png');
 const metal = `color=c=0x8d939b:s=${W}x${H}:d=1,format=rgb24,`
   + `drawgrid=width=${W}:height=17:thickness=2:color=0x5c626a,`
   + `drawbox=x=0:y=0:w=${W}:h=${H}:color=0x3c4148:t=3,`
   + `drawbox=x=${HALF - 2}:y=0:w=4:h=${H}:color=0x2e3238:t=fill`;
 sh('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', metal, '-frames:v', '1', PLAIN]);
-[[HANTEI, '受付中'], [JUNBI, '準備中']]   /* 枠 910（棚85）：判定の頼みを受けた時の字を「判定中」から「受付中」へ */.forEach(([png, word]) => {
+[[UKE, '受付中'], [HANTEI, '判定中'], [JUNBI, '準備中']]   /* 枠 910（棚85）：頼みを受けた時は「受付中」。枠 938（棚96）：その後、答えが出るまでは「判定中」（受付中→判定中→答え） */.forEach(([png, word]) => {
   const tf = tmp(path.basename(png) + '.txt'); fs.writeFileSync(tf, word);
   sh('ffmpeg', ['-y', '-loglevel', 'error', '-i', PLAIN, '-vf', `drawtext=fontfile='${font}':textfile='${tf}':fontcolor=white:fontsize=64:borderw=4:bordercolor=0x202020:x=(w-text_w)/2:y=(h-text_h)/2`, '-frames:v', '1', png]);
   fs.unlinkSync(tf);
@@ -70,12 +71,13 @@ function seg(out, st, start, panels, p, top, topWhen) {
 }
 const closing = `min(t/${CLOSE_SEC}\\,1)`, opening = `1-min(max((t-${OPEN_HOLD})/${OPEN_SEC}\\,0)\\,1)`;
 const made = [];
-['seme', 'mamori'].forEach(st => made.push(seg(`shut-from-${st}.ts`, st, 0, PLAIN, closing, HANTEI, `gte(t\\,${CLOSE_SEC})`)));
-made.push(seg('shut-from-junbi.ts', null, 0, HANTEI, '1', HANTEI, 'gte(t\\,0)'));
+['seme', 'mamori'].forEach(st => made.push(seg(`shut-from-${st}.ts`, st, 0, PLAIN, closing, UKE, `gte(t\\,${CLOSE_SEC})`)));
+made.push(seg('shut-from-junbi.ts', null, 0, UKE, '1', UKE, 'gte(t\\,0)'));
+made.push(seg('hantei.ts', null, 0, HANTEI, '1', HANTEI, 'gte(t\\,0)'));   // 枠 938：閉じたまま「判定中」（受付中の後・答えが出るまで繰り返す）
 ['seme', 'mamori'].forEach(st => made.push(seg(`open-${st}.ts`, st, 0, HANTEI, opening, HANTEI, 'lt(t\\,0)')));
 ['seme', 'mamori'].forEach(st => made.push(seg(`rest-from-${st}.ts`, st, 2, PLAIN, closing, JUNBI, `gte(t\\,${CLOSE_SEC})`)));
 made.push(seg('junbi.ts', null, 0, JUNBI, '1', JUNBI, 'gte(t\\,0)'));
-[PLAIN, HANTEI, JUNBI].forEach(f => { try { fs.unlinkSync(f); } catch (e) { } });
+[PLAIN, UKE, HANTEI, JUNBI].forEach(f => { try { fs.unlinkSync(f); } catch (e) { } });
 const rows = made.map(f => {
   let info = '';
   try { const j = JSON.parse(sh('ffprobe', ['-v', 'error', '-count_frames', '-show_entries', 'format=duration:stream=codec_name,profile,width,height,nb_read_frames', '-of', 'json', f]).toString()); info = JSON.stringify({ dur: j.format.duration, s: j.streams }); } catch (e) { info = 'ffprobe 失敗'; }
