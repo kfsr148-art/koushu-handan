@@ -71,7 +71,7 @@ jobs:
         run: |
           set -eu
           gh release download yt-in -R "$GITHUB_REPOSITORY" -p "$KEY.bin" -D . || true
-          gh release delete-asset yt-in "$KEY.bin" -R "$GITHUB_REPOSITORY" -y || true
+          gh release delete-asset -R "$GITHUB_REPOSITORY" -y -- yt-in "$KEY.bin" || true   # 枠 945：番号が「-」で始まると指定の字と取り違えるので -- の後に置く
           [ -s "$KEY.bin" ] || { echo "荷が無い"; exit 1; }
       - name: 鍵を開ける
         shell: bash
@@ -87,7 +87,7 @@ jobs:
           fs.writeFileSync('title.txt',String(j.title||''));fs.writeFileSync('meta.txt',(j.subLang||'音')+' '+(j.dur||0));
           if(j.subs){fs.writeFileSync('src.txt',j.subs)}else if(j.audio){fs.writeFileSync('a.'+(j.audioExt||'m4a'),Buffer.from(j.audio,'base64'))}
           console.log(j.subs?('字幕 '+j.subLang+' '+j.subs.length+'字'):('音 '+Math.round(j.audio.length*0.75/1024)+'KB'),'長さ',j.dur,'秒');"
-          rm -f "$KEY.bin"
+          rm -f -- "./$KEY.bin"   # 枠 945：-rzMXKpgAOY が「rm: invalid option -- 'z'」で落ちた
           echo "T1=$(date +%s)" >> "$GITHUB_ENV"
       - name: 字幕が無い時だけ書き起こす（faster-whisper small・頭の 10 分）
         shell: bash
@@ -142,7 +142,7 @@ jobs:
           const o={key:process.env.KEY,url:process.env.VURL,title:fs.readFileSync('title.txt','utf8'),meta:fs.readFileSync('meta.txt','utf8'),yoten:sum.split('\\n').filter(l=>/^・/.test(l)),mikata:m?m[1].trim():'',quiet:process.env.QUIET,at:new Date().toISOString()};
           const k=c.createHash('sha256').update('w787:'+process.env.NTFY_TOPIC.trim()).digest(),iv=c.randomBytes(12),x=c.createCipheriv('aes-256-gcm',k,iv);
           const b=Buffer.concat([x.update(Buffer.from(JSON.stringify(o),'utf8')),x.final()]);fs.writeFileSync(process.env.KEY+'.out.bin',Buffer.concat([iv,x.getAuthTag(),b]));console.log('見分け',o.mikata.split(' ')[0]||'無し','要点',o.yoten.length,'行')"
-          gh release upload yt-in "$KEY.out.bin" -R "$GITHUB_REPOSITORY" --clobber
+          gh release upload yt-in "./$KEY.out.bin" -R "$GITHUB_REPOSITORY" --clobber   # 枠 945：./ を付けて「-」始まりの名を指定の字と取らせない（荷の名は元のまま）
       - name: 要点を声に（VOICEVOX ずんだもん・m4a）
         if: env.MODE != 'zenyaku' && env.QUIET != '1'
         shell: bash
@@ -205,4 +205,4 @@ jobs:
       - name: 荷の消し残しを消す
         if: always()
         shell: bash
-        run: gh release delete-asset yt-in "$KEY.bin" -R "$GITHUB_REPOSITORY" -y 2>/dev/null || true
+        run: gh release delete-asset -R "$GITHUB_REPOSITORY" -y -- yt-in "$KEY.bin" 2>/dev/null || true
