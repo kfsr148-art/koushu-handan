@@ -33,7 +33,9 @@
   }
   function omoteRowsOf(gauge, c) {   /* 枠 566：一覧から、ゲージの下（gauge=true）かゲージの後ろ（false）の行を組む。返すのは rowH が描く { c, t } の並び */
     var out = [], d = lastStateObj || {};
-    omoteRows().forEach(function (R) { if (!!R.gauge !== gauge) { return; } var v = null; try { v = R.from(d, c || {}); } catch (e) { v = null; } (Array.isArray(v) ? v : [v]).forEach(function (t) { if (t) { out.push({ c: R.cls, t: String(t) }); } }); });
+    /* 枠 986（v370）：枠ごとの行（key frames）の頭の「枠 N」が棚の taken（{「枠 N」: 件数}・panelView.shelf、無ければ lastShelf）の名と合う時だけ、行の終わりに「・棚の残り N 件」。合わない・taken が無い時は前と同じ字 */
+    var tkN = {}; try { var shT = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf === 'object') ? d.panelView.shelf : ((typeof lastShelf !== 'undefined') ? lastShelf : null), tk = (shT && shT.taken && typeof shT.taken === 'object' && !Array.isArray(shT.taken)) ? shT.taken : {}; Object.keys(tk).forEach(function (k) { var m = /^枠[ 　]*([0-9]+)$/.exec(String(k).trim()), x = Number(tk[k]); if (m && isFinite(x)) { tkN[m[1]] = Math.floor(x); } }); } catch (e) { tkN = {}; }
+    omoteRows().forEach(function (R) { if (!!R.gauge !== gauge) { return; } var v = null; try { v = R.from(d, c || {}); } catch (e) { v = null; } if (R.key === 'frames' && Array.isArray(v)) { v = v.map(function (t) { var m = /^枠 ([0-9]+)[（：]/.exec(String(t)); return (m && tkN.hasOwnProperty(m[1])) ? (t + '・棚の残り ' + tkN[m[1]] + ' 件') : t; }); } (Array.isArray(v) ? v : [v]).forEach(function (t) { if (t) { out.push({ c: R.cls, t: String(t) }); } }); });
     return out;
   }
   var lastEta = null;   /* v203：表と裏方の全部終わる見込み（state.json の panelView.omote／ura） */

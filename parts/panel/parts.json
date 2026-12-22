@@ -1,7 +1,7 @@
 {
  "name": "panel",
  "target": "panel.html",
- "lines": 4458,
+ "lines": 4460,
  "parts": [
   {
    "file": "10-head-css.html",
@@ -30,37 +30,37 @@
   {
    "file": "50-js-progress.js.part",
    "start": 1515,
-   "end": 1685,
+   "end": 1687,
    "role": "進み箱：omoteRows／uraLines／boxSpec／ゲージ／ETA 行／statusText／vaioSignal（secH 系）"
   },
   {
    "file": "60-js-point-copy-shelf.js.part",
-   "start": 1686,
-   "end": 2225,
+   "start": 1688,
+   "end": 2227,
    "role": "指さす（point*）・まとめて写す（copy*・boardLabel・bundleBoard・buildBundle・copyBundle）・棚と雲の箱（paintShelf・cloudBox）"
   },
   {
    "file": "70-js-stateline-head-tick.js.part",
-   "start": 2226,
-   "end": 2927,
+   "start": 2228,
+   "end": 2929,
    "role": "状態の一行（paintStateLine）・札の数え・頭の行・猫（runCatTick）・showMain・tick・pull（巡回と取り込み）"
   },
   {
    "file": "80-js-facts-nowline.js.part",
-   "start": 2928,
-   "end": 3369,
+   "start": 2930,
+   "end": 3371,
    "role": "畳んだ札の件名・paintFacts／paintBar・stateWord・findFiles・sixLines・nowLine・copyAll・copyOne（足元の事実欄と写しの本文）"
   },
   {
    "file": "90-js-state-usage-yoshi.js.part",
-   "start": 3370,
-   "end": 3888,
+   "start": 3372,
+   "end": 3890,
    "role": "paintState・使用量（paintUsage・pullUsage）・済み箱・過去の札・人手待ち・ヨシ釦（yb*）・サイズ釦・古い札の一覧・pipe 警告・tickSince"
   },
   {
    "file": "95-js-pullstate-tail.js.part",
-   "start": 3889,
-   "end": 4458,
+   "start": 3891,
+   "end": 4460,
    "role": "pullState（状態の読み込み）・押しの受け（イベント配線）・loadCopied／showMain 起動・IIFE と html の閉じ"
   }
  ]
