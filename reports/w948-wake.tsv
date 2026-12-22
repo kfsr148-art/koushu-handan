@@ -1,0 +1,276 @@
+番号	元の行	箇条の頭（20字まで）	分け	置き場	台本名	訳（30字まで）
+1	5	着手→実装→納品。ヨシは待たない	短く残す	CLAUDE.md	なし	進め方の根。作法46/59/60と整合
+1	6	段と見込みが宣言の代わり	短く残す	CLAUDE.md	job-sync.js(frame-in)	宣言だけの札を出さない決め
+1	7	ヨシを待つのは作法46の二つ	物差し	CLAUDE.md	なし	待つ物/待たない物。削らない
+2	9	1回の応答につき操作は1つ	消す	消す	なし	作法48/52と矛盾し実態は並列
+3	11	頼まれていない改善を足さない	短く残す	CLAUDE.md	なし	範囲を守る物差し(一般論だが要)
+4	13	data-ver・verTag・ver.txt同時更新	台本へ	skill:koushu-handan-dev	split-build.js/check.js(要確認)	3箇所同期は機械で照合可
+5	15	analyze()に触る時も段と見込み	消す	消す	なし	作法1/45と重複
+5	16	shantenはanalyze外・㉒が指紋	短く残す	skill:koushu-handan-dev	check.js ㉒	本体を触る時だけ要る事実
+5	17	見た目の直しは検収待ち札を立てない	消す	消す	なし	作法24・50・60と重複
+5	18	裁定が要る時は止まらない	物差し	CLAUDE.md	なし	仕組み/言葉絵位置の分け。作法60
+5	19	人手待ちは未検収へ	消す	消す	なし	作法29末と同じ決めの重複
+6	21	納品後commitとpush	短く残す	CLAUDE.md	push-mine.ps1	commit題はv番号+内容
+7	23	html前にSKILL.mdを読む	短く残す	skill:koushu-handan-dev	なし	入口の案内。skill説明に寄せる
+8	25	確認を求めず実行してよい	消す	消す	なし	許し設定が効く・一般的な説明
+9	27	報告の後は待たない	消す	消す	なし	作法1/38/60と重複
+10	29	当たり判定44px・間隔8px	短く残す	skill:koushu-handan-dev	check.js	画面を触る時だけ要る仕様
+10	30	疑似要素はoverflow:auto内で使わない	短く残す	skill:koushu-handan-dev	なし	落とし穴
+11	32	ヨシは現場猫だけ	短く残す	skill:koushu-handan-dev	check.js ⑨	声/台詞を触る時の決め
+11	33	名簿の外・対象外	短く残す	skill:koushu-handan-dev	check.js ⑨	例外の範囲
+12	35	判定獣の対応(虎龍鳥羊鼠)	短く残す	skill:koushu-handan-dev	なし	本体仕様。崩さない
+12	36	一索の鳥は無言	短く残す	skill:koushu-handan-dev	check.js(要確認)	守る決まり
+12	37	遊び中は現場猫を出さない	短く残す	skill:koushu-handan-dev	なし	守る決まり
+13	39	同時◯羽とノルマ◯羽	短く残す	skill:koushu-handan-dev	なし	語の使い分け
+14	41	写しにprobe方式	短く残す	skill:koushu-handan-dev	なし	検査の手順。本体を触る時のみ
+14	42	作り値は偽の送り手へ	短く残す	skill:koushu-handan-dev	なし	本物を叩かない守り。削らない
+14	43	偽の枠の間は訴えを鳴らさない	短く残す	skill:koushu-handan-dev	なし	見張りの検査の落とし穴
+15	45	windowに診断口を残さない	短く残す	skill:koushu-handan-dev	adv-check.js	守る決まり
+16	47	⑦の合格条件	短く残す	skill:koushu-handan-dev	check.js ⑦	合否条件は仕様
+16	48	縦の溢れは咎めない等	短く残す	skill:koushu-handan-dev	check.js ⑦	例外の扱い
+17	50	台詞を触ったらserifu再抽出	台本へ	skill:koushu-handan-dev	serifu-extract.js	毎回同じ手。--checkが既存
+17	51	pre-pushで--check落ちた時	消す	消す	なし	一般的な切り分けの説明
+18	53	check-allの速い版/フル版の説明	短く残す	skill:koushu-handan-dev	check-all.js	何を回すかの事実
+18	54	手元で回さない・雲job.yml	短く残す	CLAUDE.md	job.yml	手元禁止の守り。置き場所事実
+18	55	⑬は既知例外なしのゼロ基準	短く残す	skill:koushu-handan-dev	check.js ⑬	基準の事実
+18	56	構文検査後に一度でcommit・落ちたら前へ	物差し	CLAUDE.md	.githooks/pre-push	出力の形と手順。削らない
+18	57	pre-pushは構文検査だけ	短く残す	skill:koushu-handan-dev	.githooks/pre-push	フック設定の事実
+19	59	stableは版を名指しされた時だけ	短く残す	CLAUDE.md	なし	stableの決め。削らない
+19	60	stableの進め方コマンド	短く残す	skill:koushu-handan-dev	なし	手順コマンド。stableは削らない
+20	62	見立て行と金枠は同じ材料	短く残す	skill:koushu-handan-dev	check.js(要確認)	人柄七人の担当表
+20	63	材料はtoneFacts()が一度組む	短く残す	skill:koushu-handan-dev	なし	本体仕様
+20	64	スイッチ三者の光らせ方	短く残す	skill:koushu-handan-dev	なし	本体仕様(色・印)
+20	65	点くのは常に一つ	短く残す	skill:koushu-handan-dev	なし	本体仕様
+20	66	tenLeans()は別物で触らない	短く残す	skill:koushu-handan-dev	なし	触らない境界
+20	67	toneBlocksOneSuitは片方だけ直さない	短く残す	skill:koushu-handan-dev	check.js ⑭	字面で突合される落とし穴
+21	69	元絵はsrc.pngで残す・同名禁止	短く残す	skill:koushu-handan-dev	なし	素材の守り(消さない)
+21	70	透過素材は暗背景と白地で目視	短く残す	skill:koushu-handan-dev	asset-proof.js	検収手順
+21	71	焼き付け四枚は消してよい	短く残す	skill:koushu-handan-dev	head-proof.js	消してよい物の範囲。削らない
+21	72	白抜きに明るさを使わない	短く残す	skill:koushu-handan-dev	char_export.js	処理の決まり
+21	73	斬撃の弧は旧法で薄い	短く残す	skill:koushu-handan-dev	なし	落とし穴
+21	74	内側の白い袋は人が目視	短く残す	skill:koushu-handan-dev	char_export.js	入れてはならない決め
+21	75	EDA_FOOT・体軸は目視読みが最終	短く残す	skill:koushu-handan-dev	char_export.js	測定の限界
+22	77	Service Workerは入れない	短く残す	CLAUDE.md	なし	更新経路の根。全仕事に響く
+23	79	以上かヨシで閉じた枠は着手	短く残す	CLAUDE.md	frame-in.ps1	枠の閉じ方の定義
+23	80	閉じない入力は断片受領の一行	短く残す	CLAUDE.md	frame-in.ps1	返事の形。削らない
+23	81	続けて等は合図・nextの説明	台本へ	skill:mawashi	inbox-watch.ps1	見張りの挙動の説明
+24	83	画面を直した回は実機:に書く	消す	消す	なし	作法5-17・25と重複
+24	84	panel.htmlの版は三箇所同時	台本へ	skill:koushu-handan-dev	split-build.js(要確認)	作法4と同型の同期
+25	86	控えは書いた欄だけ出る	短く残す	skill:mawashi	なし	控えの仕様
+25	87	件名は毎回	短く残す	skill:mawashi	job-sync.js	欄の決まり
+25	88	枠:は枠の印をそのまま写す	短く残す	skill:mawashi	frame-in.ps1/ledger-close.js	結びの鍵。削らない
+25	89	見込みは分の数で	短く残す	skill:mawashi	job-sync.js	欄の決まり
+25	90	待ち:は毎回行を省かない	短く残す	skill:mawashi	stop-guard.ps1	関門が見張る。削らない
+25	91	完了:ファイル:実測:等の欄	短く残す	skill:mawashi	card-out	欄の一覧
+25	92	版の行は写しが組む	消す	消す	なし	機械が組む。言われなくても動く
+25	93	見込みの終わり=mikomiAt+分	台本へ	skill:mawashi	inbox-watch.ps1/panel-view.js	計算は台本に既にある
+25	94	終了予定を過ぎたら一度だけ知らせる	台本へ	skill:mawashi	kumo-wait.ps1(Get-WarnLine)	見張りの挙動。台本が持つ
+26	96	ヨシ待ちは控えに印:を書く	消す	消す	watch-notify.ps1	作法50で待ちを立てない・機械が組む
+26	97	yoshi-open.tsvと受け方	台本へ	skill:mawashi	inbox-watch.ps1	台本の挙動の説明
+26	98	PowerShellの一覧は@()で包む	短く残す	skill:mawashi	なし	落とし穴
+27	100	ヨシ待ち最中に手を付けない範囲	消す	消す	なし	作法50/60で待ち自体を立てない
+27	101	待ち中に来た指示は積む	消す	消す	inbox-watch.ps1	同上・待ちが無い
+28	103	置換はEditで・String.replaceは関数で	短く残す	skill:koushu-handan-dev	なし	$'が展開される落とし穴
+28	104	壊した時の組み直し	短く残す	skill:koushu-handan-dev	split-build.js	復旧の手順。落とし穴
+29	106	止まってよい範囲の四つ	物差し	CLAUDE.md	なし	④削除範囲。作法46/60で縮小
+29	107	③は本体とstableだけ・git管理は④	物差し	CLAUDE.md	なし	消す前の確かめ。削らない
+29	108	~/.claudeの知らせの要を直す手順	短く残す	skill:mawashi	なし	写し→直す→構文検査→戻す
+29	109	常駐の起こし直しコマンド	短く残す	skill:mawashi	ClaudeInboxWatch.vbs	番地つき手順。置き場事実
+29	110	外の待ちは札を立てず見込みを延ばす	消す	消す	なし	作法38/50と重複
+30	112	/clearは区切りでのみ・畳む前に最新化	短く残す	skill:mawashi	なし	作法60/枠949で一枠ごと切る形に変化
+30.5	114	orders-open.tsvが無い場所では実装しない	短く残す	CLAUDE.md	なし	器の見分け。守る決まり
+31	116	枠が届いたら番号つきの項目を一件ずつ	短く残す	skill:mawashi	job-sync.js frame-in	台帳の形と未了の扱い
+32	118	報告に残りを必ず書く	短く残す	CLAUDE.md		終わりを名乗る条件
+32	119	窓の立ち上げ直後と/clear後	短く残す	skill:mawashi		起動直後の申告
+32	120	番号を振った枠の札は番号の数だけ	短く残す	skill:hashi	bridge-card.js	札の形
+32	121	札・digest・パネルの字は算用数字	物差し	CLAUDE.md		字の質
+33	123	毎回この順 report-latest→reports	台本へ	skill:hashi	reports-index.js（一部のみ）	書く順は手順・索引は台本あり
+33	124	一部だけ先に済ませた回も控え	短く残す	skill:hashi		-2の置き方と禁止
+34	126	PowerShellへregexを差し込む時	短く残す	skill:mawashi		落とし穴・構文検査で拾えない
+35	128	待つ側にtimeout既定180000	短く残す	skill:mawashi		上限の決まり
+35	129	一度に全部を流さず区切る	短く残す	skill:mawashi		区切りとkoushu-の名
+36	131	検査と見張りの決めを変えたら突き合わせ	物差し	skill:mawashi		札に書く確かめ
+37	133	job.yml前にgh run list確認	台本へ	skill:mawashi	台本なし	毎回同じ確認・お金が掛かる前
+37	134	同じ内容の枠が重ねて届いたら	短く残す	skill:mawashi		重複の扱い
+38	136	窓で長く待たない・雲待ち登録	短く残す	skill:mawashi	kumo-set.ps1	待たない決め
+38	137	雲待ちが15分起こせない時の見張り	台本へ	docs/sahou-keii.md	kumo-wait.ps1	自動で動く・窓の決めでない
+38	138	本人が要らないと言った確認	消す	消す		作法50/60で待ちを立てない
+39	140	札を先に立てる work-note・job-steps	台本へ	skill:mawashi	job-sync.js frame-in	45と重複・一手で書く
+39	141	止まっとるかも5分おき中央値2倍	台本へ	docs/sahou-keii.md	kumo-wait.ps1 Get-WarnLine	窓がする事なし・常駐の仕様
+39	142	stuck-alert.txtの知らせ	台本へ	docs/sahou-keii.md	kumo-wait.ps1	常駐の仕様・窓の決めでない
+39	143	雲待ちは立てた後の走りだけ	台本へ	docs/sahou-keii.md	kumo-wait.ps1	常駐の仕様
+40	145	run_in_backgroundをやめる	短く残す	CLAUDE.md	local-run.ps1	環境の落とし穴・3分の線
+41	147	重い計算は雲で回す	消す	消す		40の3分超は雲と重複
+42	149	声はAAC m4a 24kHz雲で作る	短く残す	skill:koushu-handan-dev	tools/voice-m4a.js	声の仕様
+42	150	公開は今使う声だけ voice-used	短く残す	skill:koushu-handan-dev	pack-site.js --make-manifest	台帳の作り直し
+42	151	公開の荷は1GBの手前	短く残す	skill:koushu-handan-dev		お金・容量の確かめ
+43	153	panel変更はpanel-check --static	短く残す	skill:koushu-handan-dev	panel-check.js --static	押す前の確かめ
+43	154	全部のpanel-checkは手元で回さない	消す	消す		40/41の重い物は雲と重複
+43	155	新しい表示は同じcommitで検査を足す	短く残す	skill:koushu-handan-dev		検査の決め
+44	157	橋の文書の所在と節id	短く残す	skill:hashi		置き場・id
+44	158	一 橋を読む手順1〜4	台本へ	skill:hashi	bridge-pick.js・bridge-ledger.js	手順は台本が持つ・読む合図の決めは残す
+44	159	一の5 枠の頭の外・owed	台本へ	skill:hashi	bridge-pick.js	拾いは台本・刻は機械から
+44	160	二 frame-inは橋も枠にする	台本へ	docs/sahou-keii.md	frame-in.ps1	機械の仕様・窓の決めでない
+44	161	三 札を窓から上へ・五枚残す	短く残す	skill:hashi		消す前の確かめ（hash）・守る
+44	162	四 橋の枠にも他の作法が掛かる	消す	消す		59と重複
+44	163	五 合図bell.txt指示は書かれない	短く残す	skill:hashi	inbox-watch.ps1 Check-SenkoBell	合図に指示無しは守る・巡回は台本
+44	164	五の2 見回りの鈴watch-frame	短く残す	skill:hashi	watch-frame-read.js	安全の線（権限・stable等）を残す
+44	165	六 センコが読んだ札senko-read	台本へ	docs/sahou-keii.md	inbox-watch.ps1	機械の仕様・raw直読み禁止だけ残す
+44	166	七 刻はdate・札はbridge-card	台本へ	skill:hashi	bridge-card.js	手で書かない・台本一本
+44	167	八 必ず全文・差分読みしない	短く残す	skill:hashi	bridge-pick.js	落とし穴・差分で落ちる
+44	168	九 本人のヨシ→yoshi-grant	台本へ	skill:hashi	yoshi-grant.js	処理は台本・ヨシの扱いは残す
+44	169	十 札を台帳の枠に結ぶ順	台本へ	skill:hashi	ledger-close.js	枠:を写す一点だけ残す
+44	170	十の2 押し送りPush-WhenVisible	台本へ	docs/sahou-keii.md	watch-notify.ps1・ntfy-say.ps1	常駐の仕様・窓の手なし
+44	171	十一 panelView panel-view.js	台本へ	docs/sahou-keii.md	panel-view.js（~/.claude に無し・リポジトリ側か要確認）	直す時の対だけ残す・panel-check⑤が見張る
+44	172	十二 last-reply.txt・秘密は伏せ	短く残す	skill:hashi	turn-mark.js	秘密を書かない決めは残す・組みは台本
+44	173	十三 note-baseline・Get-Note	台本へ	docs/sahou-keii.md	note-baseline.ps1・watch-notify.ps1	常駐の仕様・背後命令禁止は40と重複
+45	175	job-stepsとwork-noteを一緒に書く	消す	消す		39①・178と重複
+45	176	Interruptedの字で中断と見ない	台本へ	docs/sahou-keii.md	台本なし（見張り側）	見張りの仕様・窓の決めでない
+45	177	区切りではjob-sync.jsを呼ぶ	短く残す	skill:mawashi	job-sync.js	直書き禁止の落とし穴
+45	178	着手 frame-in --steps --mikomi	短く残す	skill:mawashi	job-sync.js frame-in	別の枠は別の仕事・merge条件
+45	179	許可を受けた手番はyoshi --mikomi	台本へ	skill:mawashi	job-sync.js yoshi	処理は台本・終了6の条件だけ
+45	180	段が済んだ step-done・card-out	短く残す	skill:mawashi	job-sync.js・card-out	止まるのはcard-outの後
+45	181	card-out --askは使わない	消す	消す		50の一と重複
+45	182	済んだ枠は表示から外す（枠747）	台本へ	docs/sahou-keii.md	card-out（job-steps/done移し）	card-outが自動でする
+46	184	一 本体の工事もヨシを待たず着手	消す	消す		1と重複
+46	185	二 ヨシが要る二つ イ・ロ	物差し	CLAUDE.md		待つ物と待たない物（削らない）
+46	186	三 渡し方 橋の枠で本人のヨシ	短く残す	skill:hashi	yoshi-grant.js	44九と重複気味・渡し方の道
+46	187	四 機械側のヨシは着手を止めない	消す	消す		言われなくても・1と重複
+46	188	五 戻せる備え stableと戻す手順	短く残す	CLAUDE.md		stableの決め（削らない）
+47	190	一 週の%は気にせずこなし続ける	短く残す	CLAUDE.md		止まらない決め・札に%を書く
+47	191	一の2 棚へ（言われた物だけ）	短く残す	skill:mawashi	shelf-turned.txt（台帳）	棚へ回す手順と札の一行
+47	192	三 戻り前の余りはshelf-run.js	台本へ	docs/sahou-keii.md	shelf-run.js	見張りが自動でする
+47	193	四 使い切る時の手順1〜4	短く残す	skill:mawashi		下請けに本体・声を入れない線
+47	194	四の5 棚-使い切り印	短く残す	skill:mawashi	senko-peek.js（shelf-in.mdは~/.claudeに無し）	付け方・今の物（2026-11-23の日付は古い）
+47	195	五 shelf-measure start/end	台本へ	skill:mawashi	shelf-measure.js	呼ぶ二語だけ残す
+48	197	仕事は段に切って並べる	消す	消す		53・52三と重複
+49	199	棚の課題は仕上げcommitにClosesを書く	短く残す	skill:mawashi	台本なし	書く条件と書かない条件・落とし穴
+50	201	一 窓はヨシ待ちを立てない	物差し	CLAUDE.md		待つ物と待たない物（削らない）
+50	202	二 断られたらやり直さない	短く残す	CLAUDE.md		権限の線（削らない）
+50	203	三 本人のヨシは受ける・stableは名指し	短く残す	CLAUDE.md		stableの決め（削らない）
+50	204	五 worker-wake on・auto mode・お金と鍵	短く残す	CLAUDE.md		許しを広げない・鍵（削らない）
+50	205	六 重い gitはgit-heavy.sh	短く残す	skill:mawashi	git-heavy.sh	経路の決め・台本あり
+51	207	一 済んだ枠を橋→archive→消す	短く残す	skill:hashi	台本なし	消す前に押せたか確かめ（削らない）
+51	208	二 鈴の時も全文を一頁で読む	消す	消す		44八と重複
+52	210	一〜二 検査待ち中は次へ・急ぎ割り込み	短く残す	skill:mawashi	job-sync.js frame-in --urgent	急ぎの取り方・終了8
+52	211	三 書き替えも並べる・mainと本CLAUDE.mdは窓	短く残す	skill:mawashi	helper-watch.js	窓一本の線は残す
+52	212	四 部品parts・split-build	短く残す	skill:koushu-handan-dev	tools/split-build.js	部品を触る時だけ要る
+52	213	五 inbox-batch・--cancels	台本へ	skill:mawashi	job-sync.js inbox-batch	処理は台本・押しは一度だけ残す
+53	215	一 20分超はsplitかnosplit	台本へ	skill:mawashi	job-sync.js frame-in	門がコード（終了7）
+53	216	二 割り:が札の頭に出る	台本へ	docs/sahou-keii.md	card-out・bridge-card.js	機械が出す
+53	217	三 10分超の段をturn-markが知らせる	台本へ	docs/sahou-keii.md	turn-mark.js	hookが自動・split呼びだけ残す
+53	218	四 割り方はまず機械・司令塔は例外	短く残す	skill:mawashi	frame-in（routeFrame）	呼ぶ条件と終了7
+53	219	四の2 働き手hataraki-1〜3	短く残す	skill:mawashi	job-sync.js hataraki	モデル既定は63で替わった（sonnet既定→種で分ける）
+53	220	四の2の2 文書はWrite道具で書く	短く残す	CLAUDE.md		枠628・落とし穴（頼み書きにも）
+53	221	四の3 shireitou not found時の代替	短く残す	skill:mawashi		落とし穴・Fable不可時のopus
+53	222	四の4 札の頭に司令塔・働き手・use-snap	台本へ	skill:mawashi	use-snap.js・bridge-card.js	札の頭は台本が書く
+53	223	五 組を長い順に配る・手は窓+2	物差し	skill:mawashi		配り方の優先順・worktree不使用
+54	224	54 見出し	消す	消す	-	箇条の要約の重複
+54	225	枠695 ゲームなど作る物の調べは/imozuru	短く残す	CLAUDE.md	-	呼ぶ条件・元二つ要る決め
+54	226	枠696 「調べて」の枠は/imozuru	短く残す	CLAUDE.md	-	呼ぶ引き金。225と並べて短く
+54	227	調べの言葉に番地・鍵を入れない	短く残す	CLAUDE.md	-	秘密を外へ出さない（削除不可）
+54	228	重さ：20分超なら割る	短く残す	skill:mawashi	-	作法53の割りと同じ決め
+54	229	三 直す時は元を調べ案二つ比べる	物差し	CLAUDE.md	-	直す前の優先の順
+54	230	四 本人の言葉/事実/見込みを分ける	物差し	skill:mawashi	-	③を案の一つへ降ろす判断
+54	231	五 直す前に同じ不具合を起こす	物差し	skill:mawashi	-	起こす→切る→直すの順
+54	231	use-where.js の呼び方	台本へ	skill:mawashi	use-where.js	台本あり・呼び方だけ残す
+55	232	55 見出し	消す	消す	-	見出しの重複
+55	233	受け口は訊かず起こし直す	短く残す	skill:mawashi	-	置き場の決め・起こし直す前に写し
+56	234	56 見出し	消す	消す	-	見出しの重複
+56	235	速くする番を回し続ける	物差し	skill:mawashi	-	優先の順（本人の枠が先）
+57	236	57 見出し	消す	消す	-	見出しの重複
+57	237	枠を受けたらやり方帳を引く	物差し	skill:mawashi	-	帳を引く順・札に一行
+58	238	58 見出し	消す	消す	-	見出しの重複
+58	239	枠813・814 本人の言葉の引用	消す	docs/sahou-keii.md	-	経緯・本人の言葉
+58	240	一 止まった訳を tomari.js add で控える	台本へ	skill:mawashi	tomari.js	台本あり・引数は台本が示す
+58	241	二 brief を頼み書きの頭に貼る	台本へ	skill:mawashi	tomari.js	台本あり（brief）
+58	242	三 本人の手/権限と回数の上限	短く残す	skill:mawashi	-	権限は調べ直さない（削除不可）
+58	243	四 「直す」行を job-stack に積む	台本へ	skill:mawashi	zan-pick.js	台本あり
+59	244	59 見出し	消す	消す	-	見出しの重複
+59	245	本人の言葉の引用	消す	docs/sahou-keii.md	-	経緯・本人の言葉
+59	246	一 橋の枠は本人のヨシ扱い	短く残す	CLAUDE.md	-	待つ物と待たない物（削除不可）
+59	247	二 途中で本人を待たず札に一行	短く残す	CLAUDE.md	-	待たない決め（削除不可）
+59	248	三 断られた操作は回り込まない	短く残す	CLAUDE.md	-	許し・見張り（削除不可）
+59	249	四 枠外へ広げる時はやらない側	短く残す	CLAUDE.md	-	60で替わった旨込みで残す
+60	250	60 見出し	消す	消す	-	見出しの重複
+60	251	本人の言葉の引用	消す	docs/sahou-keii.md	-	経緯・本人の言葉
+60	252	一 推しは待たずに作る	短く残す	CLAUDE.md	-	待つ物と待たない物（削除不可）
+60	253	二 今まで通り守る物	短く残す	CLAUDE.md	-	許し・見張り・消す禁止（削除不可）
+60	254	三 待ち中の物へ同じ決めを当てる	消す	消す	-	一回きりの洗い直し（枠878で済み）
+61	255	61 見出し	消す	消す	-	見出しの重複
+61	256	掘り出しは押した時だけ	短く残す	CLAUDE.md	-	お金が掛かる前の確かめ・使用量
+62	257	62 見出し	消す	消す	-	見出しの重複
+62	258	数が食い違ったら元ごとに並べる	物差し	skill:deepdive	bridge-card.js	deepdive手順5と重複・そちらへ寄せる
+63	259	63 見出し	消す	消す	-	見出しの重複
+63	260	下請けは種で分ける	短く残す	skill:mawashi	turn-mark.js	合わないと起こさない関門は台本あり
+skill:koushu-handan-dev	8	このスキルは編集の作法を定める	消す	消す	-	一般的な前置き
+skill:koushu-handan-dev	9	CLAUDE.mdと食い違えばCLAUDE.md	短く残す	skill:koushu-handan-dev	-	優先の順
+skill:koushu-handan-dev	13	対象ファイルと部品	短く残す	skill:koushu-handan-dev	-	置き場・番号
+skill:koushu-handan-dev	15	build/absorb/check の使い方	台本へ	skill:koushu-handan-dev	split-build.js	台本あり・手順だけ残す
+skill:koushu-handan-dev	21	着手→実装→納品	消す	消す	-	CLAUDE.md作法1と重複
+skill:koushu-handan-dev	23	着手/実装/納品の三行	消す	消す	-	作法1・3と重複
+skill:koushu-handan-dev	27	待つのは本人の手だけ	消す	消す	-	作法60と重複
+skill:koushu-handan-dev	31	一応答一操作	消す	消す	-	作法2と重複
+skill:koushu-handan-dev	35	頼まれていない改善を足さない	消す	消す	-	作法3と重複
+skill:koushu-handan-dev	38	改善案は報告で提案	短く残す	skill:koushu-handan-dev	-	作法3に無い落とし所
+skill:koushu-handan-dev	42	同じ字面が何度も出る	短く残す	skill:koushu-handan-dev	-	落とし穴
+skill:koushu-handan-dev	45	置換前にgrepで数える	物差し	skill:koushu-handan-dev	-	一意確認の手順
+skill:koushu-handan-dev	51	行番号を使い回さない	短く残す	skill:koushu-handan-dev	-	落とし穴
+skill:koushu-handan-dev	56	node --checkはJSだけ	短く残す	skill:koushu-handan-dev	-	落とし穴
+skill:koushu-handan-dev	58	scriptを切り出して検査	台本へ	skill:koushu-handan-dev	台本なし	毎回同じ手順・台本化の余地
+skill:koushu-handan-dev	63	一時ファイルはリポジトリに作らない	短く残す	skill:koushu-handan-dev	-	置き場の決め
+skill:koushu-handan-dev	68	セリフは既存をgrepしてから	物差し	skill:koushu-handan-dev	-	口調を合わせる判断
+skill:koushu-handan-dev	71	確認すべき点の四つ	物差し	skill:koushu-handan-dev	-	口調の物差し
+skill:koushu-handan-dev	83	テスト用シムは納品前に除去	短く残す	skill:koushu-handan-dev	-	確かめの手順
+skill:koushu-handan-dev	85	除去対象の五つ	短く残す	skill:koushu-handan-dev	-	確かめの手順
+skill:koushu-handan-dev	93	除去したと報告に明記	短く残す	skill:koushu-handan-dev	-	出力の形
+skill:koushu-handan-dev	97	版の三箇所を同時に	消す	消す	-	作法4と重複
+skill:koushu-handan-dev	100	三箇所の場所の説明	短く残す	skill:koushu-handan-dev	-	置き場
+skill:koushu-handan-dev	104	ver.txtの訳	消す	docs/sahou-keii.md	-	経緯・作法4と重複
+skill:koushu-handan-dev	108	更新チェックの動き	消す	docs/sahou-keii.md	-	作法22と重複の説明
+skill:koushu-handan-dev	112	三箇所が同じ値か確認	台本へ	skill:koushu-handan-dev	台本なし	機械で照合できる
+skill:koushu-handan-dev	113	base64を避けて2行目を見る	短く残す	skill:koushu-handan-dev	-	落とし穴
+skill:koushu-handan-dev	118	analyzeは枠に書かれた時だけ	消す	消す	-	作法5と重複
+skill:koushu-handan-dev	123	納品後はcommitとpush	消す	消す	-	作法6と重複
+skill:koushu-handan-dev	125	commit文はv番号と一行	消す	消す	-	作法6と重複
+skill:koushu-handan-dev	129	チェックリスト九行	短く残す	skill:koushu-handan-dev	-	納品前の確かめ
+skill:koushu-handan-dev	136	部品と一枚のcheck	台本へ	skill:koushu-handan-dev	split-build.js	台本あり
+skill:caveman	11	原文はreferences/original.md	短く残す	skill:caveman	-	置き場
+skill:caveman	14	効かせない所の一覧	短く残す	skill:caveman	-	守る範囲（削除不可）
+skill:caveman	15	本人が読む字を短くしすぎない	物差し	skill:caveman	-	迷ったら読める字
+skill:caveman	20	答えが先	物差し	skill:caveman	-	優先の順
+skill:caveman	21	前置き・まとめを書かない	物差し	skill:caveman	-	文の質
+skill:caveman	22	合間は何も書かない	物差し	skill:caveman	-	文の質
+skill:caveman	23	否定・数・道は削らない	物差し	skill:caveman	-	削ってはいけない字
+skill:caveman	24	誤りは決め手の一行だけ	物差し	skill:caveman	-	文の質
+skill:caveman	25	日本語のまま・助詞を落とさない	物差し	skill:caveman	-	文の質
+skill:caveman	28	長いgit出力にrtkを付ける	短く残す	skill:caveman	-	この環境の測り
+skill:caveman	29	フックは入れない	短く残す	skill:caveman	-	落とし穴・許しの一覧
+skill:deepdive	11	原文はreferences/original.md	短く残す	skill:deepdive	-	置き場
+skill:deepdive	14	調べるのは/imozuruの仕事	短く残す	skill:deepdive	-	分け方
+skill:deepdive	15	imozuruの報告は写すだけ	短く残す	skill:deepdive	-	分け方
+skill:deepdive	16	通していない物だけここで確かめる	短く残す	skill:deepdive	-	範囲の決め
+skill:deepdive	19	結論を支える物を並べる	物差し	skill:deepdive	-	確かめの手順
+skill:deepdive	20	どこで見たか言えるか確かめる	物差し	skill:deepdive	-	確かめの手順
+skill:deepdive	21	見た深さを四つに分ける	物差し	skill:deepdive	-	深さの物差し
+skill:deepdive	26	済みの条件を一つずつ判定	物差し	skill:deepdive	-	確かめの手順
+skill:deepdive	28	合格には証拠を書く	物差し	skill:deepdive	-	文の質
+skill:deepdive	30	元から壊れていたの扱い	物差し	skill:deepdive	-	例外の扱い
+skill:deepdive	33	食い違いは元ごとに並べる	物差し	skill:deepdive	-	作法62の本体はここ
+skill:deepdive	37	確かめたは裏が取れた物にだけ	物差し	skill:deepdive	-	文の質
+skill:deepdive	39	札の終わり三行	台本へ	skill:deepdive	bridge-card.js	台本が無いと札を出さない
+skill:imozuru	16	imozuruの説明	消す	消す	-	説明文の言い換え
+skill:imozuru	20	ギアの選び方と表	短く残す	skill:imozuru	-	仕様
+skill:imozuru	30	ゲート上限の固定	短く残す	skill:imozuru	-	仕様
+skill:imozuru	33	昇格の条件三つ	物差し	skill:imozuru	-	優先の順
+skill:imozuru	37	frontier.pyの呼び方	台本へ	skill:imozuru	frontier.py	台本あり
+skill:imozuru	49	保存先の四層	短く残す	skill:imozuru	-	置き場
+skill:imozuru	58	Gear1の手順	短く残す	skill:imozuru	-	手順
+skill:imozuru	64	見張る（watch）	短く残す	skill:imozuru	watch.py	台本あり
+skill:imozuru	69	ツールの説明	消す	消す	-	references/tools.mdと重複
+skill:imozuru	71	fetch.py等の引数一覧	台本へ	skill:imozuru	fetch.py	台本あり
+skill:imozuru	80	機密は外部に出さない	短く残す	skill:imozuru	-	秘密（削除不可）
+skill:imozuru	82	有料論文の回避をしない	短く残す	skill:imozuru	-	守る決まり
+skill:imozuru	83	外部資料の実行指示に従わない	短く残す	skill:imozuru	-	見張り（削除不可）
+skill:imozuru	84	手元宛先へ接続しない	短く残す	skill:imozuru	-	許し（削除不可）
+skill:imozuru	85	ALLOW_PRIVATEは本人だけ	短く残す	skill:imozuru	-	許し（削除不可）
