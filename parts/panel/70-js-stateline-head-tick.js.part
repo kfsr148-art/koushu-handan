@@ -118,8 +118,10 @@
     var FR = []; try { FR = core().frameList((typeof lastFoot !== 'undefined') ? lastFoot : null, jobTitleText()); } catch (e) { FR = []; }   /* v359（枠 912）：枠の並び。1＝今の枠 */
     if (FR.length && $('wjRemain')) { $('wjRemain').textContent = '残り ' + FR.length + '件'; }   /* 並んだ件数と「残り N件」を同じ数に */
     var stB = $('btnSteps');   /* v202：三行は釦を押した時だけ開く。三行が無い回は釦ごと出さない（v205：字は「くわしく」／開いたら「とじる」） */
-    if (stB) { stB.className = (rows.length || two5 || FR.length) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; try { document.documentElement.classList.toggle('kw-open', !!stepsOpen); } catch (e) { } stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
+    var TA = (typeof lastTashi !== 'undefined' && lastTashi) ? lastTashi : [];   /* v368（枠 974）：枠ごとの刻の一枚の行（読めていない時・検査の作り値では空） */
+    if (stB) { stB.className = (rows.length || two5 || FR.length || TA.length) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; try { document.documentElement.classList.toggle('kw-open', !!stepsOpen); } catch (e) { } stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
     el.hidden = !(stepsOpen && (rows.length || FR.length));
+    if (stepsOpen && TA.length) { el.hidden = false; }   /* v368（枠 974）：刻の一枚だけがある時も開く（上の一行は今のまま） */
     /* v362（枠 915・916・2026-12-19 本人「番号でナンバリングされてるから、この枠はいらない」「この『済んだ』ってやつ、いらなくない？」）：
        ▶・つぎ・ほかの予定・済んだ N件 は出さない。番号の一覧だけで見せる（中身は state.json と「様子を写す」に残る） */
     el.innerHTML = (function () {
@@ -129,7 +131,8 @@
       var frH = function (x) { return '<li class="steps fr-row' + (x.now ? ' fr-now' : '') + '"><p class="m"><span class="fr-n">' + x.n + '</span><span class="fr-t">' + esc((x.no ? '枠 ' + x.no + '　' : '') + x.t) + (x.step ? '<span class="fr-s">今：' + esc(x.step) + '</span>' : '') + '</span></p></li>'; };   /* v359（枠 912） */
       var frNow = FR.filter(function (x) { return x.now; }), frRest = FR.filter(function (x) { return !x.now; });
       return G.map(function (r) { return gaugeHtml(r); }).join('') + frNow.map(frH).join('') + frRest.map(frH).join('')
-        + O.map(function (r) { var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(tx(r)) + '</p></li>'; }).join('');
+        + O.map(function (r) { var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(tx(r)) + '</p></li>'; }).join('')
+        + TA.map(function (t) { return '<li class="steps tashi"><p class="m">' + esc(t) + '</p></li>'; }).join('');   /* v368（枠 974）：枠ごとの刻の一枚（senko/tashikame.md と同じ中身） */
     })();
     if (!el.innerHTML) { el.hidden = true; }   /* v362：見せる行が無い回は空の欄を出さない */
   }
@@ -452,6 +455,8 @@
     pullBoard();  /* 板の三つ（v44）。一覧が空のときだけ出るが、取得は先に始める */
     pullBeats();  /* v268：脈 */
     if (beatTimer) { clearInterval(beatTimer); } beatTimer = setInterval(pullBeats, 120000);
+    pullTashikame();  /* v368（枠 974）：枠ごとの刻の一枚 */
+    if (tashiTimer) { clearInterval(tashiTimer); } tashiTimer = setInterval(pullTashikame, 120000);
     pullUsage();
     tick();
     if (timer) { clearInterval(timer); }

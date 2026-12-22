@@ -1,66 +1,66 @@
 {
  "name": "panel",
  "target": "panel.html",
- "lines": 4088,
+ "lines": 4458,
  "parts": [
   {
    "file": "10-head-css.html",
    "start": 1,
-   "end": 538,
+   "end": 577,
    "role": "head（meta）と style（CSS 全部）。見た目の直しはここだけ"
   },
   {
    "file": "20-body.html",
-   "start": 539,
-   "end": 754,
+   "start": 578,
+   "end": 831,
    "role": "khErr 診断スクリプトと body の骨組み（見出しの帯・各箱・8個の釦・棚箱・過去の札）。verTag の手前まで"
   },
   {
    "file": "30-ver.html.part",
-   "start": 755,
-   "end": 799,
+   "start": 832,
+   "end": 876,
    "role": "版の三箇所（verTag の字・panel-core.js?_v=・PANEL_VER と巨大な版の履歴コメント）と、その間の足元の印・core()・honVer。版上げはここだけを触る"
   },
   {
    "file": "40-js-load-text.js.part",
-   "start": 800,
-   "end": 1428,
+   "start": 877,
+   "end": 1514,
    "role": "script 前半：版確認（checkPanelVer）・終了予定・写した印・見た印・拍・待ちの種類・状態行の字づくり・boardHtml・recentText・copyInto"
   },
   {
    "file": "50-js-progress.js.part",
-   "start": 1429,
-   "end": 1599,
+   "start": 1515,
+   "end": 1685,
    "role": "進み箱：omoteRows／uraLines／boxSpec／ゲージ／ETA 行／statusText／vaioSignal（secH 系）"
   },
   {
    "file": "60-js-point-copy-shelf.js.part",
-   "start": 1600,
-   "end": 2117,
+   "start": 1686,
+   "end": 2225,
    "role": "指さす（point*）・まとめて写す（copy*・boardLabel・bundleBoard・buildBundle・copyBundle）・棚と雲の箱（paintShelf・cloudBox）"
   },
   {
    "file": "70-js-stateline-head-tick.js.part",
-   "start": 2118,
-   "end": 2796,
+   "start": 2226,
+   "end": 2927,
    "role": "状態の一行（paintStateLine）・札の数え・頭の行・猫（runCatTick）・showMain・tick・pull（巡回と取り込み）"
   },
   {
    "file": "80-js-facts-nowline.js.part",
-   "start": 2797,
-   "end": 3239,
+   "start": 2928,
+   "end": 3369,
    "role": "畳んだ札の件名・paintFacts／paintBar・stateWord・findFiles・sixLines・nowLine・copyAll・copyOne（足元の事実欄と写しの本文）"
   },
   {
    "file": "90-js-state-usage-yoshi.js.part",
-   "start": 3240,
-   "end": 3808,
+   "start": 3370,
+   "end": 3888,
    "role": "paintState・使用量（paintUsage・pullUsage）・済み箱・過去の札・人手待ち・ヨシ釦（yb*）・サイズ釦・古い札の一覧・pipe 警告・tickSince"
   },
   {
    "file": "95-js-pullstate-tail.js.part",
-   "start": 3809,
-   "end": 4088,
+   "start": 3889,
+   "end": 4458,
    "role": "pullState（状態の読み込み）・押しの受け（イベント配線）・loadCopied／showMain 起動・IIFE と html の閉じ"
   }
  ]

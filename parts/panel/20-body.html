@@ -211,8 +211,9 @@
   <!-- 枠 886（v353）：五段目。「置き場 N件」＝掘り出しで見つかった物がひとりでに入る所（優先度の順・訳つきで下に開く。棚と同じ形）。「一番上を当てる」＝押した時だけ、窓が置き場の一番上を一つ調べて試す（効けば入れる・効かなければ外して訳を残す）。
        残りの二つの場所は空けておく（ほかの段と同じ四つ等分の幅にするため・見えない・押せない）。 -->
   <div class="horirow btn4row" id="horiRow">
-    <button type="button" class="cpall" id="btnOkiba" aria-expanded="false">置き場 0件</button>
-    <button type="button" class="cpall" id="btnAteru">一番上を当てる</button>
+    <!-- 枠 965（v367）：「置き場 N件」は「案 N件」に替えた（押すと棚の案の一覧：何の物か・今はやらない訳）。置き場の待ちが 0 になった（枠 964）ので「一番上を当てる」は外し、場所は空けておく（四つ等分の幅のため・見えない・押せない）。id は並びの控えのため btnOkiba のまま -->
+    <button type="button" class="cpall" id="btnOkiba" aria-expanded="false">案 0件</button>
+    <span class="cpall hide" aria-hidden="true"></span>
     <span class="cpall hide" aria-hidden="true"></span>
     <span class="cpall hide" aria-hidden="true"></span>
   </div>

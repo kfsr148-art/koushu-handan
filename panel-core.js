@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '366';
+  var VER = '369';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -262,7 +262,7 @@
   }
   /* 枠ごとの担当と待ちの訳（枠 728・一枠1台帳）：state.json の frames（[{in,name,owner,state,open,kime,kumo,total}]・inbox-watch が job-sync.js count --all から足す）→ 一枠一行の字の配列。
      形は司令塔と働き手の行（crewRows）に揃える：「枠 N（担当）：状態・訳・段 済/全部」。訳＝why があればそれ／[決] があれば「許可待ち N」／[雲] があれば「雲待ち N」。
-     済の枠は出さない。名は「枠 N」に縮め（無ければ 20 字で「…」）、五つまで（残りは「ほか N枠」）。frames が無い・配列でない→[]（行を出さない） */
+     済の枠は出さない。名は「枠 N」に縮め（無ければ 20 字で「…」）、全部を一行ずつ（枠 975 で五つまでの切りと「ほか N枠」をやめた）。frames が無い・配列でない→[]（行を出さない） */
   function framesOf(v) {
     var a = (v && typeof v === 'object' && !Array.isArray(v)) ? v.frames : v;
     if (!Array.isArray(a)) { return []; }
@@ -288,7 +288,7 @@
         T.push((m ? m[1] + (m[2] ? ' ' + m[2] : '') : at) + ' に：' + lab(o) + (tx ? '・' + (tx.length > 30 ? tx.slice(0, 30) + '…' : tx) : ''));
       });
     });
-    if (L.length > 5) { var more = L.length - 5; L = L.slice(0, 5); L.push('ほか ' + more + '枠'); }
+    /* 枠 975（v369・センコ）：「ほか N枠」にまとめず、並んでいる枠は何本でも全部一行ずつ出す（前は五つまで＋「ほか N枠」） */
     return H.concat(L, T);
   }
   /* 枠 748（v310）：札が「読まなくてよい札」（✅ 終わりました・返事不要）か。題の字で見る（panel.html の isDoneNotice と同じ決め＋返事不要・頭の ✅） */

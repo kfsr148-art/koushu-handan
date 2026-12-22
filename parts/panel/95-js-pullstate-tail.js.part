@@ -309,12 +309,13 @@
   /* 枠 859（v348・2026-12-17 本人「本人がまとめを開いた時・見渡しを見た時に、ひとりでに読んだ印に」）：『yomu <秒>』を受け口の道（870）で送る。VAIO が senko-read-at.txt を新しい方へ進め、数（panelView.left）が減る。
      鍵の字がある時だけ（ntfy へ直には断られる）・60 秒に一度まで。センコが読んだ時の印は今まで通りセンコの側（read.txt）。 */
   var lastHori = null, okibaOpen = false;
+  /* v367（枠 965）：「案 N件」。数は開いている棚の案の全部（state.json の panelView.shelf.ideas）、押すと一件ずつ「何の物か」と「今はやらない訳」を一行で（panelView.shelf.ideaList）。棚の一覧と同じ箱の形（.shelfbox） */
   function paintOkiba() {
-    var b = $('btnOkiba'), box = $('okibaBox'), h = lastHori, n = h ? (h.n | 0) : 0;
-    if (b) { b.textContent = '置き場 ' + n + '件'; b.setAttribute('aria-expanded', okibaOpen ? 'true' : 'false'); }
+    var b = $('btnOkiba'), box = $('okibaBox'), s = lastShelf, n = s ? (s.ideas | 0) : 0;
+    if (b) { b.textContent = '案 ' + n + '件'; b.setAttribute('aria-expanded', okibaOpen ? 'true' : 'false'); }
     if (!box) { return; } box.hidden = !okibaOpen; if (!okibaOpen) { return; }
-    var its = (h && Array.isArray(h.items)) ? h.items : [];
-    box.innerHTML = '<div class="sh-h">掘り出しの置き場 ' + n + '件（優先度の順・上から一つずつ当てる）</div>' + (its.length ? its.map(function (x, i) { return '<p class="sh-i"><span class="sh-t">' + (i + 1) + '. [' + esc(x.st) + '] ' + esc(x.t) + '</span><span class="sh-m">' + esc(x.why) + (x.r ? '／結果：' + esc(x.r) : '') + '</span></p>'; }).join('') : '<p class="sh-i">まだ何も無い（「掘り出し」を押すと入る）</p>');
+    var its = (s && Array.isArray(s.ideaList)) ? s.ideaList : [];
+    box.innerHTML = '<div class="sh-h">案 ' + n + '件（寝かせてある・本人が「やる」と言うまで回さない）</div>' + (its.length ? its.map(function (x) { return '<p class="sh-i"><span class="sh-t">#' + (x.no | 0) + ' ' + esc(String(x.what || x.title || '')) + '</span><span class="sh-m">今はやらない訳：' + esc(String(x.why || '')) + '</span></p>'; }).join('') : '<p class="sh-i">' + (n > 0 ? '案の一覧がまだ届いていない（棚の控えが次に組まれると出る）' : '案はありません。') + '</p>');
   }
   var yomuAt = 0;
   function yomuSend() { if (!gateCfg() || Date.now() - yomuAt < 60000) { return; } var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } yomuAt = Date.now(); ntPub(tp, 'yomu ' + Math.floor(Date.now() / 1000)).catch(function () { yomuAt = 0; }); }
@@ -389,9 +390,8 @@
     };
     one('btnKaku', '確かめる', 'kakunin', '確かめる');
     one('btnKaesu', '返しを書く', 'kaeshi', '返しを書く');
-    /* 枠 886（v353）：掘り出しの置き場。釦に件数（待ち＋当て中）、押すと優先度の順の一覧（訳つき）を下に開く。「一番上を当てる」は『ateru』を受け口の道で送る（VAIO の okiba.js ateru が一番上を当て中にして窓へ一行入れる） */
-    (function () { var ob = $('btnOkiba'), ab = $('btnAteru'); if (ob) { ob.addEventListener('click', function () { okibaOpen = !okibaOpen; paintOkiba(); }); }
-      if (ab) { var as = function (t) { ab.textContent = t; setTimeout(function () { ab.textContent = '一番上を当てる'; }, 4000); }; ab.addEventListener('click', function () { if (!gateCfg()) { gateAsk(); as('鍵が無い（一番上の欄）'); return; } var top = (lastHori && lastHori.items || []).filter(function (x) { return x.st === '待ち'; })[0]; if (!top) { as('待ちが無い'); return; } as('送っている…'); var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } ntPub(tp, 'ateru').then(function () { as('当て始めた（札で返す）'); }, function () { as('送れない'); }); }); } })();
+    /* 枠 886（v353）→ 枠 965（v367）：五段目の一つ目は「案 N件」（押すと棚の案の一覧を下に開く）。「一番上を当てる」（『ateru』の送り）は外した（置き場の待ちが 0 になった・枠 964） */
+    (function () { var ob = $('btnOkiba'); if (ob) { ob.addEventListener('click', function () { okibaOpen = !okibaOpen; paintOkiba(); }); } })();
     /* 枠 887（v354）：「掘り出し」は一言の欄を開け閉めする。「掘る」で『horidashi［ 一言］』を受け口の道で送る（空なら今まで通り・一言は 20 字まで） */
     (function () { var hb = $('btnHori'), box = $('horiAsk'), wi = $('horiWord'), go = $('btnHoriGo'); if (!hb || !box || !wi || !go) { return; } var hs = function (t) { go.textContent = t; setTimeout(function () { go.textContent = '掘る'; }, 4000); };
       hb.addEventListener('click', function () { box.hidden = !box.hidden; hb.setAttribute('aria-expanded', box.hidden ? 'false' : 'true'); if (!box.hidden) { try { wi.focus(); } catch (e) { } } });

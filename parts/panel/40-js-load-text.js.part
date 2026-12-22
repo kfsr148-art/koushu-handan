@@ -214,6 +214,15 @@
   function pullBeats() {
     fetch(BEATS_URL + '?_t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); }).then(function (b) { paintBeats(b); }).catch(function () { });
   }
+  /* v368（枠 974・センコ）：枠ごとの「鈴・受領・始まり・札」の刻の一枚（senko/tashikame.md・VAIO の tashikame-make.js が書く）を読むだけ。
+     中身（書いた刻・5 分を過ぎても受領の無い枠に打つ一行・未了の枠・直近一日に済んだ枠）を「くわしく」の一番下にそのまま並べる。読めない時は出さない */
+  var TASHIKAME_URL = 'https://kfsr148-art.github.io/koushu-state/senko/tashikame.md', tashiTimer = null, lastTashi = [];
+  function pullTashikame() {
+    fetch(TASHIKAME_URL + '?_t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); }).then(function (t) {
+      lastTashi = String(t || '').split(/\r?\n/).filter(function (l) { return /^(書いた刻：|## |- )/.test(l); }).map(function (l) { return l.replace(/^## /, '■ ').replace(/^- /, ''); });
+      try { paintStateLine(); } catch (e) { }
+    }).catch(function () { });
+  }
   (function () {
     var bt = document.getElementById('beatAck'); if (!bt) { return; }
     bt.onclick = function () {

@@ -99,6 +99,8 @@ function waitRows(raw, note, busy, now) {
   now = Number(now) || Math.floor(Date.now() / 1000);
   const since = String(process.env.OC_SINCE || WAIT_SINCE);
   const fresh = openRows(raw).filter(r => { const t = epoch(r.at); return t > 0 && now - t <= 86400 && String(r.at) >= since && !notWaiting(r.state); })   /* 枠 四百一：手を付けた行・一件目と同じ行も外す。枠 百三十五：後の枠が引き継いだ行（状態が「未了：引き継ぎ先 <刻>」）は順番待ちに数えない（その枠の札で一緒に済になる） */.sort((a, b) => (String(a.at) < String(b.at) ? 1 : (String(a.at) > String(b.at) ? -1 : 0)));
+  // 枠 969：着手した印（frame-in・--merge）がある行と、元の枠を扱い終えた見張りの知らせ（おかしい動き）は順番待ちにしない。判じは ~/.claude/uketori.js の settled 一つ（読めない時は今まで通り）
+  try { const UK = require(process.env.OC_UK || 'C:/Users/user/.claude/uketori.js'), UL = UK.load(ROOT, now); for (let i = fresh.length - 1; i >= 0; i--) { const rc = UL.row[fresh[i].at]; if (rc && rc[1] === fresh[i].id && rc[2] === fresh[i].item && UK.settled(fresh[i].at, UL)) { fresh.splice(i, 1); } } } catch (e) { }   /* 枠 969 の直し（panel-check ⑤）：uketori が読んだ台帳に、同じ刻・同じ番号・同じ項目の行がある時だけ外す（渡された台帳が作り値の時、本物の job-sync.log の刻と偶々重なって外さない） */
   if (fresh.length === 0) { return []; }
   const m = /^枠:[ 　]*(.+)$/m.exec(String(note || '').replace(/^\uFEFF/, ''));
   const mine = m ? m[1].split(/[・,、]/).map(s => s.trim()).filter(Boolean) : [];

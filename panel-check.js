@@ -1340,9 +1340,11 @@ function staticParts() {
         if (a > 0 && b > a && r0.length === 0 && r1.length === 2 && r2.length === 1 && r2[0] === 'ほかの異変' && r3.length === 1 && r4.length === 2 && css) { ok('枠 895：消した異変は5秒後・次の書き出しの後も出ず、2分見えなくなってからまた起きれば出る・消す釦は 64×44'); }
         else { ng('枠 895：異変の消す ' + JSON.stringify([a > 0, b > a, r0.length, r1.length, r2, r3.length, r4.length, css])); }
       } catch (e) { ng('枠 895：異変の消すの試しが走らない ' + e.message); }
-      /* 枠 886（v353）：五段目「置き場 N件」「一番上を当てる」。件数と一覧は state.json の panelView.hori（panel-view.js の horiView・~/.claude/okiba.json）。当てるは『ateru』を受け口の道で */
-      if (H.indexOf('id="btnOkiba"') >= 0 && H.indexOf('id="btnAteru"') >= 0 && H.indexOf('<div id="okibaBox" class="shelfbox" hidden></div>') >= 0 && H.indexOf('ntPub(tp, \'ateru\')') >= 0 && H.indexOf('d.panelView.hori') >= 0 && fs.readFileSync(path.join(__dirname, 'panel-view.js'), 'utf8').indexOf('hori: horiView()') >= 0) { ok('枠 886：置き場の釦（件数）・一覧（優先度の順・訳）・一番上を当てる'); }
-      else { ng('枠 886：置き場の釦か一覧か当てるの字面が無い'); }
+      /* 枠 886（v353）→ 枠 965（v367）：五段目の一つ目は「案 N件」（id は btnOkiba のまま・数と一覧は state.json の panelView.shelf.ideas／ideaList）。「一番上を当てる」と『ateru』の送りは無い。「掘り出し」は残る。
+         棚の釦の数は採用でまだ済んでいない物の全部（panelView.shelf.nAll・一件ずつ様子つきの all） */
+      { const PV965 = fs.readFileSync(path.join(__dirname, 'panel-view.js'), 'utf8');
+        if (H.indexOf('id="btnOkiba" aria-expanded="false">案 0件</button>') >= 0 && H.indexOf('id="btnAteru"') < 0 && H.indexOf('\'ateru\'') < 0 && H.indexOf('id="btnHori"') >= 0 && H.indexOf('<div id="okibaBox" class="shelfbox" hidden></div>') >= 0 && H.indexOf('b.textContent = \'案 \' + n + \'件\'') >= 0 && H.indexOf('s.ideaList') >= 0 && H.indexOf('今はやらない訳：') >= 0 && H.indexOf('typeof lastShelf.nAll === \'number\'') >= 0 && H.indexOf('function shelfAllHtml(items)') >= 0 && PV965.indexOf('ideaList: ideaV') >= 0 && PV965.indexOf('nAll: allV ? allV.length : null') >= 0) { ok('枠 965：「案 N件」の釦（案の一覧・何の物か・今はやらない訳）・一番上を当てるは無い・掘り出しは残る・棚の数は採用の全部（様子つき）'); }
+        else { ng('枠 965：案の釦か棚の数え方の字面が無い（または一番上を当てるが残る）'); } }
       /* 枠 885（v352）：使用量の下の「…にリセット」は一行（折り返さない・溢れる幅では三つとも短い形）。字の大きさは三つ同じ */
       if (H.indexOf('.usage .u-reset{display:block; font-size:10px; color:var(--dim); line-height:1.4; white-space:nowrap; overflow:hidden;}') >= 0 && H.indexOf('.usage.short .u-reset .rs{display:inline;}') >= 0 && H.indexOf('if (over()) { box.classList.add(\'short\'); putR(10); }') >= 0) { ok('枠 885：使用量の下のリセットは三つとも一行（10→9px で揃えて縮め、溢れる幅は短い形）'); }
       else { ng('枠 885：使用量の下のリセットを一行にする字面が無い'); }
@@ -2956,7 +2958,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     const good = r0.length === 0 && rN.length === 0 && rA.length === 4 && r1.length === 4
       && r1[0] === '枠 728（窓）：取りかかり・段 3/5' && r1[1] === '枠 729（hataraki-2）：並び・panel.html を枠 728 が触っている・段 0/3'
       && r1[2] === '枠 730：取りかかり・許可待ち 1・段 1/4' && r1[3] === '枠 2026-12-15 06:50:00（hataraki-1）：取りかかり・雲待ち 1'
-      && many.length === 6 && many[5] === 'ほか 2枠' && r1.every(x => x.indexOf(LF5) < 0);
+      && many.length === 7 && many.every(x => !/^ほか [0-9]+枠/.test(x)) && r1.every(x => x.indexOf(LF5) < 0);
     const oR5 = cutFn(html, 'omoteRows'), wired = oR5.indexOf("{ key: 'frames', cls: 'split', gauge: false, from: function (d) { return core().framesOf(d || {}); } }") >= 0
       && oR5.indexOf("{ key: 'help',") >= 0 && oR5.indexOf("{ key: 'help',") < oR5.indexOf("{ key: 'frames',") && oR5.indexOf("{ key: 'frames',") < oR5.indexOf("{ key: 'red',");
     let pvOk = false;
@@ -3001,7 +3003,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       { in: '2026-12-15 10:00:00', name: '枠 911：長い枠', owner: '', state: '順番待ち', open: 3, kime: 0, kumo: 0, total: 4 }] });
     const w754 = ['枠 912：作業中・段 0/1', '枠 912：急ぎで割り込んだ 10:05（預けた：枠 911：長い枠・どこまで：二）', '枠 911：順番待ち・段 1/4'];
     if (JSON.stringify(r754) === JSON.stringify(w754)) { ok('枠 754：急ぎで割り込んだ枠は、枠の行の下に預けた仕事とどこまでを一行（urgent の無い枠には出ない）'); } else { ng('枠 754 の急ぎの一行が違う：' + JSON.stringify(r754)); }
-    if (good && wired && pvOk) { ok('枠ごとの担当と待ちの訳（framesOf）：frames が無い→行なし・済は出さない・「枠 N（担当）：状態・訳・段 済/全部」・why＞許可待ち＞雲待ち・五つまで＋ほか N枠・パネルは手伝いの下に .m（split）の字・panel-view.js も同じ PC.framesOf'); }
+    if (good && wired && pvOk) { ok('枠ごとの担当と待ちの訳（framesOf）：frames が無い→行なし・済は出さない・「枠 N（担当）：状態・訳・段 済/全部」・why＞許可待ち＞雲待ち・全部一行ずつ（枠 975）・パネルは手伝いの下に .m（split）の字・panel-view.js も同じ PC.framesOf'); }
     else { ng('枠ごとの行が違う（中身 ' + good + '・パネルの配り ' + wired + '・panel-view ' + pvOk + '）：' + JSON.stringify([r1, many])); }
   }
   /* 枠 566：表の仕事の箱の行は一つの一覧（omoteRows）から描く。並び・class・出る段（ゲージの下／後ろ）を一覧で見張り、試しに一覧へ一行足すと、描く関数（paintStateLine・applySteps・pullState・omoteRowsOf）に触らずに箱へ出ること */
