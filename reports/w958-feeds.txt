@@ -1,0 +1,14 @@
+# 枠 958：VAIO の家の回線で新着の一覧（RSS）が取れるかの記録 2026-12-22 14:10:24
+UCkI2cTH_AYUynvtrC_J2lAQ 取れた（rss）15 本・一番新しい H7xGeCOWzTw 2026-12-05T13:30:18+00:00・984ms
+UCvHpETRVi1tXeRJoYiXHJqw 取れた（rss）15 本・一番新しい mkt3UkAwKYw 2026-12-22T03:37:13+00:00・730ms
+UCIAk415K5Z3GvKfwMbb5GWA 取れた（rss）15 本・一番新しい cORXavgDtwA 2026-12-20T11:00:22+00:00・854ms
+UCRxPq02pjQS_ax60gcTSDHQ 取れた（rss）15 本・一番新しい VAxgnxtBRuM 2026-12-18T12:00:13+00:00・582ms
+UC1fjHtboXa0ZxJQD7FOtwpQ 取れた（rss）15 本・一番新しい UH84iLEyVBQ 2026-12-21T09:00:22+00:00・809ms
+UCMb9OTW1GQL7q3mUqFeYD5g 取れた（rss）15 本・一番新しい Wvi9BHtUiiU 2026-12-21T09:00:05+00:00・184ms
+UCVmHbp7L5_SY7WkG0hSwh0g 取れた（android）20 本・一番新しい e24sr4gX1W0 ・1374ms
+（↑ この一本は RSS が二度とも取れず、別の取り方（ANDROID の browse・鍵なし）で取れた。14:10:4x に curl で同じ RSS を引くと 200。外の記事の「時々 404 になる」と合う）
+14:10:49 node yt-shinchaku.js --plan：拾う先 7 本・読めた 7・読めない 0・新しい 0（初めて読んだ並びは前からある物として拾わない）
+
+拾う先と選んだ元（node yt-shinchaku.js chan・14:05）：使える 70 本（senko/yoten-tabane.md と同じ数え方：見分けが「新しく使える」66 本＋「分からない」のうち要点に「新しく使える」とある 4 本）を watch の頁の channelId で数えた。チャンネル 10 本。
+使える動画が 2 本以上の 7 本を拾う先にした（23・19・13・6・2・2・2 本）。1 本だけの 3 本（UC--ZhY0FPuAJeAfC_IpmtGw・UCobPBtjfy1SOZvdFOjTtItw・UCYIqpw7ZJFgMGMSLhWq83Fg）は外した。
+拾う先の一覧は VAIO の ~/.claude/local-only/yt-channels.txt（git に載らない・一行一つで足し引きできる）。

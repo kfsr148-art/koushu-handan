@@ -7,6 +7,8 @@
 #   枠 941（2026-12-21・棚 #98・#99）：要点に三つの見分け（新しく使える・もう入っている・合わない）を付ける。物差しは tools/yt-mikata-base.md。
 #     要点と見分けは鍵を掛けて荷置き場（yt-in の <荷の名>.out.bin）に置き、VAIO の yt-yoten.js が取って控え（koushu-state の senko/yoten.md）に並べる。
 #     quiet=1（再生リストから起こした時）は声も知らせも出さず、控えにだけ残す（二百本を超えるリストで知らせが溢れないように）。
+#   枠 958（2026-12-22）：VAIO の yt-shinchaku.js が拾う先のチャンネルの新着を一日一回起こす（quiet=1）。荷に baseExtra（物差しの後に済んだ枠の題）があれば
+#     物差しに足して見分ける。控えの荷に使った分（use）を入れ、一日あたりの使用量を VAIO で数える。
 #   枠 801（2026-12-16）：入力 mode が zenyaku の時は要点でなく、動画で喋っている言葉を全部日本語に訳した字を返す（返事パネルの「訳す」に YouTube のリンク）。声は作らない。訳の全文は知らせの添付（zenyaku.txt）、本文には頭の 3500 字。
 name: YouTube の要点
 run-name: "YouTube の要点${{ github.event.inputs.tag && format('（受け {0}）', github.event.inputs.tag) }}"
@@ -84,7 +86,7 @@ jobs:
           const k=c.createHash('sha256').update('w787:'+process.env.NTFY_TOPIC.trim()).digest();
           const d=c.createDecipheriv('aes-256-gcm',k,b.subarray(0,12));d.setAuthTag(b.subarray(12,28));
           let j;try{j=JSON.parse(Buffer.concat([d.update(b.subarray(28)),d.final()]).toString('utf8'))}catch(e){console.log('鍵が合わない（VAIO の宛先と秘密 NTFY_TOPIC が違う）');process.exit(1)}
-          fs.writeFileSync('title.txt',String(j.title||''));fs.writeFileSync('meta.txt',(j.subLang||'音')+' '+(j.dur||0));
+          fs.writeFileSync('title.txt',String(j.title||''));fs.writeFileSync('meta.txt',(j.subLang||'音')+' '+(j.dur||0));fs.writeFileSync('base-extra.txt',String(j.baseExtra||'').slice(0,6000));
           if(j.subs){fs.writeFileSync('src.txt',j.subs)}else if(j.audio){fs.writeFileSync('a.'+(j.audioExt||'m4a'),Buffer.from(j.audio,'base64'))}
           console.log(j.subs?('字幕 '+j.subLang+' '+j.subs.length+'字'):('音 '+Math.round(j.audio.length*0.75/1024)+'KB'),'長さ',j.dur,'秒');"
           rm -f -- "./$KEY.bin"   # 枠 945：-rzMXKpgAOY が「rm: invalid option -- 'z'」で落ちた
@@ -124,7 +126,7 @@ jobs:
             echo "使った量：$(cat use.json)"; echo "訳の字数：$(wc -m < sum.txt)"
             echo "T3=$(date +%s)" >> "$GITHUB_ENV"; exit 0
           fi
-          { echo "次は YouTube の動画「$(cat title.txt)」の字幕か書き起こし。要点を日本語で 3〜4 行にまとめて（一行は 60 字まで・頭に「・」）、最後の一行に「見分け：」で始めて、下の『今もう入っている物』と比べた見分けを一つだけ書いて（「見分け：新しく使える — 訳」「見分け：もう入っている — 訳」「見分け：合わない — 訳」のどれか。訳は 40 字まで）。その行だけを返して（前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; echo '--- 今もう入っている物 ---'; cat tools/yt-mikata-base.md; echo; echo '--- 動画の字幕か書き起こし ---'; head -c 60000 src.txt; } > prompt.txt   # 枠 941：三つの見分け
+          { echo "次は YouTube の動画「$(cat title.txt)」の字幕か書き起こし。要点を日本語で 3〜4 行にまとめて（一行は 60 字まで・頭に「・」）、最後の一行に「見分け：」で始めて、下の『今もう入っている物』と比べた見分けを一つだけ書いて（「見分け：新しく使える — 訳」「見分け：もう入っている — 訳」「見分け：合わない — 訳」のどれか。訳は 40 字まで）。その行だけを返して（前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; echo '--- 今もう入っている物 ---'; cat tools/yt-mikata-base.md; cat base-extra.txt 2>/dev/null || true; echo; echo '--- 動画の字幕か書き起こし ---'; head -c 60000 src.txt; } > prompt.txt   # 枠 941：三つの見分け
           RC=0; claude -p --model haiku --tools "" --output-format json --max-turns 1 < prompt.txt > out.json || RC=$?   # 枠 937：道具を持たせない（リンクを見に行こうとして一往復の上限で落ちる）
           node tools/claude-kekka.js "$RC" sum.txt   # 枠 937：落ちたら訳を記録と知らせに出す
           grep -q '^見分け：' sum.txt || echo '見分け：分からない — 要点の答えに見分けの行が無かった' >> sum.txt   # 枠 941：行が無くても空にしない
@@ -139,7 +141,7 @@ jobs:
           set -eu
           node -e "
           const fs=require('fs'),c=require('crypto');const sum=fs.readFileSync('sum.txt','utf8').trim();const m=/^見分け：(.*)$/m.exec(sum);
-          const o={key:process.env.KEY,url:process.env.VURL,title:fs.readFileSync('title.txt','utf8'),meta:fs.readFileSync('meta.txt','utf8'),yoten:sum.split('\\n').filter(l=>/^・/.test(l)),mikata:m?m[1].trim():'',quiet:process.env.QUIET,at:new Date().toISOString()};
+          const o={key:process.env.KEY,url:process.env.VURL,title:fs.readFileSync('title.txt','utf8'),meta:fs.readFileSync('meta.txt','utf8'),yoten:sum.split('\\n').filter(l=>/^・/.test(l)),mikata:m?m[1].trim():'',quiet:process.env.QUIET,at:new Date().toISOString()};try{o.use=JSON.parse(fs.readFileSync('use.json','utf8'))}catch(e){}
           const k=c.createHash('sha256').update('w787:'+process.env.NTFY_TOPIC.trim()).digest(),iv=c.randomBytes(12),x=c.createCipheriv('aes-256-gcm',k,iv);
           const b=Buffer.concat([x.update(Buffer.from(JSON.stringify(o),'utf8')),x.final()]);fs.writeFileSync(process.env.KEY+'.out.bin',Buffer.concat([iv,x.getAuthTag(),b]));console.log('見分け',o.mikata.split(' ')[0]||'無し','要点',o.yoten.length,'行')"
           gh release upload yt-in "./$KEY.out.bin" -R "$GITHUB_REPOSITORY" --clobber   # 枠 945：./ を付けて「-」始まりの名を指定の字と取らせない（荷の名は元のまま）

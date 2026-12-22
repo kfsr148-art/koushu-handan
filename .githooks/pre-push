@@ -16,6 +16,9 @@ if ! command -v node >/dev/null 2>&1; then
   exit 0
 fi
 
+# 枠 954：押す範囲（標準入力の「<local ref> <sha> <remote ref> <sha>」）を先に受け取っておく（秘密の見張りが使う）
+refs=$(cat)
+
 node -e '
 const fs = require("fs"), os = require("os"), path = require("path"), cp = require("child_process");
 let bad = 0;
@@ -51,6 +54,24 @@ status=$?
 # 枠 750：役ごとの部品（parts/）を繋いだ物と、公開する一枚（koushu-handan.html・panel.html）が一字も違わないか
 if [ -d parts ] && [ -f tools/split-build.js ]; then
   node tools/split-build.js check || status=1
+fi
+
+# 枠 954：GitHub が見分けない形の秘密（ntfy の話題名・受け口の番地と合言葉・再生リストのリンクなど）を押す前に止める。
+#   見るのは押す commit の足した行だけ。字は出さず、場所と種類だけを言う（~/.claude/secret-gate.js）。
+#   見つけた時（1）だけ止める。見張り自体が動かない時（2）は止めずに一行言う。
+gate="$HOME/.claude/secret-gate.js"
+[ -f "$gate" ] || gate="C:/Users/user/.claude/secret-gate.js"
+if [ -f "$gate" ]; then
+  printf '%s\n' "$refs" | node "$gate" --hook "$PWD"
+  g=$?
+  if [ $g -eq 1 ]; then
+    status=1
+    echo "pre-push: 秘密の字か形が押す commit に入っている。外してから押すこと（場所は上・記録は ~/.claude/secret-gate.log）" >&2
+  elif [ $g -ne 0 ]; then
+    echo "pre-push: 秘密の見張りが動かなかった（$g）。この回は見ずに通す" >&2
+  fi
+else
+  echo "pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す" >&2
 fi
 
 if [ $status -ne 0 ]; then
