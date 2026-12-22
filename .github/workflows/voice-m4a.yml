@@ -1,11 +1,12 @@
 # 助言の声を AAC（m4a）で作る・分割して雲で回す（2026-11-18・y1118-0400 の枠：声の詰め方を変える）
 #
-#   ＊押しでは回らない。手で起こす：  gh workflow run voice-m4a.yml -f kind=dial   （dial／parts／convert／kana／level）
+#   ＊押しでは回らない。手で起こす：  powershell -File ~/.claude/kumo-run.ps1 -Workflow voice-m4a.yml -Mark <印> -Subj <件名> -Next <続き> -Field kind=dial   （dial／parts／convert／kana／level。印つきで起こして雲待ちまで一本・枠 972）
 #   ＊枠 707：kind=level は今ある声を作り直さず大きさだけ -16 LUFS・-1 dBTP に整えて同じ道へ書き戻し、整えた後の測り（8 本に一本）を reports/w707-loud-after.md・.tsv に書いて一緒に押す。
 #   ＊10分割で並べて回し（各 25 分以内）、最後の段が出来た声を reports/voice-m4a-out/ へまとめて押し戻す。
 #     足りない物は、同じ命令をもう一度起こせば続きから作る（出来た声は作らない）。
 #   ＊台本・名簿は voice-plan/（dial.txt・parts.txt）。出来た声は、こちらで直下へ移す（tools/voice-m4a.js の説明を見よ）。
 name: 声をm4aで作る
+run-name: "声をm4aで作る${{ github.event.inputs.mark && format('（印 {0}）', github.event.inputs.mark) }}"
 on:
   workflow_dispatch:
     inputs:
@@ -13,6 +14,10 @@ on:
         description: 'dial（方言の声）／parts（人格の部品）／convert（今の声を AAC へ）／kana（声は作らず今使う声の読みのカナだけ・枠 512）／level（今ある声の大きさだけ -16 LUFS・-1 dBTP に整える・枠 707）'
         required: true
         default: 'dial'
+      mark:
+        description: '雲待ちの印（走りの題に「（印 …）」で入れ、VAIO の見張りがその走りを印の走りと見る・枠 972）。空なら入れない'
+        required: false
+        default: ''
 permissions:
   contents: write
   actions: write   # 押し戻した後に配りの走り（state-deploy.yml）を呼ぶ（2026-11-19）

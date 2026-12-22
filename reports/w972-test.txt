@@ -92,3 +92,312 @@ L（足した）入力：bango yL（voice-m4a.yml）。窓の中に sha 違い�
 本物の API で一度だけ読む試し（書かない・$Root は scratchpad）：Get-BangoRuns を yt-yoyaku.yml・sha 75ff1c6ded・since 2026-12-21T14:06:30Z で呼んだ。
    18 本が返り（14:16:55〜14:21:16 UTC・全部 completed success）、w972-runs.txt の同じ刻の 18 行と合った。一番早いのは 50820156387。created の絞りが API で効く事を確かめた。
 E（回し直し）：写し kumo-wait.ps1.bak-20261222-w972b との差は 63a64,131 と 692a761 の二つ（足しただけ・消えた行 0）。Get-KumoRun は変えていない。
+
+裏取り 4 回目の直しの後（2026-12-22 20:09・写しは *.bak-20261222-w972e）
+  直した所：kumo-wait.ps1:115-122（候補がちょうど一本の時だけ決める。一本でも始まりが since+180 より後なら残す。二本以上は「候補が N 本で決められない」と記録して残す）
+            kumo-wait.ps1:124-129・134（cancelled など failure 以外の結論は bango を残す。落ちた走りに替えるのは failure だけ）
+            kumo-wait.ps1:69（BangoSaid：同じ印の同じ訳を記録に書き重ねない）
+  全部を回し直した（出た字：scratchpad/w972b/out4.txt）。A・B・C・C2・C3・D・T・F・F3・F4・F5・G・H は前と同じ字で合。
+F2（決めを替えた）voice-m4a・sha 違いの一本が登録の 5 分後に始まって success
+   出た字：list: 【雲待ちの番号が拾えない：20:09 件名 yF（voice-m4a.yml）・番号 yF】
+   記録：番号の拾えない赤を残す：yF（候補の走り 1007 は登録の 5 分後に始まった（3 分より後なので印の走りと見ない）・workflow=voice-m4a.yml）
+   合
+F2b 同じ形で登録の 100 秒後 → list: 落ちた走り無し　記録：…外した：yF（走り 1012 …）　合
+I（組み直し）窓の中に一本（2001・登録の 60 秒後・success）、窓の外に新しい 5 本
+   出た字：list: 落ちた走り無し　記録：…外した：yI（走り 2001 が成功で済んでいた・workflow=yt-yoyaku.yml）　合
+J（組み直し）窓の中に一本（3001・登録の 60 秒前・failure）、窓の外に success 2 本
+   出た字：ochita.json: [{"key":"yt-yoyaku.yml","run":"3001","subj":"件名 yJ","why":"落ちた"}]
+           list: 【雲の走りが落ちた：20:09 件名 yJ（落ちた）・番号 3001】　合
+K（組み直し）窓の中は走り中の一本（4001）だけ、窓の外に success 2 本
+   出た字：list: 【雲待ちの番号が拾えない：20:09 件名 yK（yt-yoyaku.yml）・番号 yK】　合
+L（組み直し）窓の中に sha 違いの failure（5002・60 秒後）と sha の合う success（5003・150 秒後）
+   出た字：list: 落ちた走り無し　記録：…外した：yL（走り 5003 …）　合
+M　本物は無く、窓の中に予定表の別の回が一本（6001・同じ sha・登録の 8 分後・success）
+   出た字：list: 【雲待ちの番号が拾えない：20:09 件名 yM（yt-yoyaku.yml）・番号 yM】
+   記録：番号の拾えない赤を残す：yM（候補の走り 6001 は登録の 8 分後に始まった（3 分より後なので印の走りと見ない）・workflow=yt-yoyaku.yml）
+   合
+M2 同じ形で別の回が登録の 150 秒後 → list: 落ちた走り無し（見分けられず外れる。決めの穴として w972.md に書いた）
+N　窓の中に 3 本（7001 success・7002 success・7003 failure）
+   出た字：list: 【雲待ちの番号が拾えない：20:09 件名 yN（yt-yoyaku.yml）・番号 yN】
+   記録：番号の拾えない赤を残す：yN（候補が 3 本で決められない・workflow=yt-yoyaku.yml）
+   N2 二度目を引いても同じ訳は記録に一行だけ（書き重ねない）　合
+P　check.yml の bango yP。窓の中の一本 8001 が cancelled。ura-cloud.json（作り値）の新しい 10 本に 8001（completed・cancelled）を置いた
+   出た字：ochita.json: [{"key":"bango","run":"yP",…}]
+           list: 【雲待ちの番号が拾えない：20:09 件名 yP（check.yml）・番号 yP】
+   記録：番号の拾えない赤を残す：yP（走り 8001 が cancelled で済んだ・workflow=check.yml）
+   合（赤が表に出たまま）
+Q（足した）同じ場で 8002 が failure・ura-cloud.json に 8002（completed・failure）
+   出た字：ochita.json: [{"key":"check.yml","run":"8002","subj":"件名 yQ","why":"落ちた"}]
+           list: 【雲の走りが落ちた：20:07 自動検査と配信（落ちた）・番号 8002】（雲の一覧の側から出る）
+   合
+E（回し直し）：写し kumo-wait.ps1.bak-20261222-w972b との差は 63a64,145 と 692a775（足しただけ・消えた行 0）。812 行・819 行に今の道が前と同じ字で残っている。
+構文：Parser::ParseFile kumo-wait.ps1 誤り 0。BOM は ef bb bf のまま。ochita.js は今回触っていない。
+
+裏取り 5 回目の直しの後（2026-12-22 20:25・窓の決め・写しは kumo-wait.ps1.bak-20261222-w972f）
+  直した所：kumo-wait.ps1:99（sha の控えが無い行は、どの workflow でも訳を一行書いて残す）
+            kumo-wait.ps1:104-127（控えの sha と head_sha が合う走りが窓［since−120, since+900］の中にちょうど一本、かつ同じ sha の走りが窓の外〔登録の24時間前から今まで〕に無い時だけ、その走りを印の走りと見る。sha の合わない走りは候補にしない。4 回目の since+180 の縛りは外した）
+  全部を回し直した（出た字：scratchpad/w972b/out5.txt。台本が 60 秒を少し超え、道具の時間切れで背後へ回ってそのまま 0 で終わった）。
+  前と同じ結果で合：A（外れた）・B（落ちた走りに替わった）・C・C2・C3・D（yD2 だけ外れた）・T・F・F2・F3・F4・F5・H・K・L（外れた）・N・P・Q・G
+  決めが替わった物（替わった訳）：
+   F2b　sha 違いの一本（登録の 100 秒後）→ 前は外した、今は残す。訳：sha の合わない走りは候補にしない。記録「sha の合う走りが窓の中に無い」
+   I　　窓の中に同じ sha の一本（success）・窓の外に同じ sha の 5 本 → 前は外した、今は残す。記録「同じ sha の走りが窓の外にも 5 本あり、同じ sha で何本も走る workflow と見た」
+   J　　窓の中に同じ sha の一本（failure）・窓の外に同じ sha の 2 本 → 前は落ちた走りに替えた、今は残す。記録「…窓の外にも 2 本あり…」
+   K　　（結果は同じく残す。訳が「窓の外にも 2 本あり…」に替わった）
+   M　　窓の中に同じ sha の一本（登録の 8 分後・success）・窓の外に同じ sha 無し → 前は残した、今は外す。訳：sha が合い、24 時間のうちにその sha の走りが一本だけなので一意に決まる。3 分の縛りは推しなので外した
+   M2　 同じ形で登録の 150 秒後 → 前と同じく外す（訳は M と同じ）
+   G　　sha の無い行 → 前と同じく残す。記録「sha の控えが無いので決められない」が出るようにした
+R　入力：bango yR（job.yml）。窓の中に sha の合う 9001（success）と sha 違いの 9002。窓の外に同じ sha 無し
+   出た字：list: 落ちた走り無し　記録：番号の拾えない赤を外した：yR（走り 9001 が成功で済んでいた・workflow=job.yml）　合
+S　入力：bango yS（yt-yoyaku.yml）。窓の中に同じ sha の 9101（登録の 60 秒後・success）、登録の 1000 秒前にも同じ sha の 9100
+   出た字：list: 【雲待ちの番号が拾えない：20:26 件名 yS（yt-yoyaku.yml）・番号 yS】
+   記録：番号の拾えない赤を残す：yS（同じ sha の走りが窓の外にも 1 本あり、同じ sha で何本も走る workflow と見た・workflow=yt-yoyaku.yml）　合
+U　入力：bango yU（yt-yoyaku.yml）。別の回 9201（登録の 60 秒後・success）が済み、本物 9202 が登録の 14 分後に始まって走り中。同じ sha
+   出た字：list: 【雲待ちの番号が拾えない：20:26 件名 yU（yt-yoyaku.yml）・番号 yU】
+   記録：番号の拾えない赤を残す：yU（sha の合う走りが窓の中に 2 本あって決められない・workflow=yt-yoyaku.yml）　合
+U2 本物 9203 が窓の後ろ（登録の 16 分後）に始まった形。窓の中は別の回 9201 の一本だけ
+   出た字：list: 【雲待ちの番号が拾えない：20:26 件名 yU（yt-yoyaku.yml）・番号 yU】
+   記録：番号の拾えない赤を残す：yU（同じ sha の走りが窓の外にも 1 本あり、同じ sha で何本も走る workflow と見た・workflow=yt-yoyaku.yml）　合
+V　入力：bango yV（check.yml）。窓の中に sha の合う 9301（success）と 9302（failure）
+   出た字：list: 【雲待ちの番号が拾えない：20:26 件名 yV（check.yml）・番号 yV】
+   記録：番号の拾えない赤を残す：yV（sha の合う走りが窓の中に 2 本あって決められない・workflow=check.yml）　合
+E（回し直し）：写し kumo-wait.ps1.bak-20261222-w972b との差は 63a64,150 と 692a780（足しただけ・消えた行 0）。817 行・824 行に今の道が前と同じ字で残っている。Get-KumoRun は変えていない。
+構文：Parser::ParseFile kumo-wait.ps1 誤り 0。BOM は ef bb bf のまま。
+
+裏取り 6 回目の直しの後（2026-12-22 20:40〜20:44・写しは kumo-wait.ps1.bak-20261222-w972g）
+  直した所：kumo-wait.ps1:100-101（窓が閉じる now > since+900 までは何もしない）
+            kumo-wait.ps1:120・125-127（窓の中の引き・登録の24時間前から今までの引きのどちらかが一枚目 100 本で埋まったら決めない）
+  試しの作り：Kumo-Now を作り値の刻（FAKENOW）にした。偽の Get-BangoRuns は API と同じく created が［lo, hi］の走りだけを返し、始まりの刻が来るまで走りを出さず、終わりの刻が来るまで in_progress にする。
+  台本は 30 秒を超えないよう六つに割った（common.ps1＋p1a・p1b・p2a・p2b・part3・part4）。一つは 15〜22 秒。p2b だけ 27 秒の待ちを越えたが、終わりまで走り（記録の最後は yG・20:44:23）、字は揃っている。
+
+時の順の試し（part3・出た字 out6-3.txt）
+  登録 s。見回りは s+3・6・9・12・15・18 分。
+  yR （job.yml）　　　：本物 9401 が s+30 秒に始まり s+400 秒に success
+  yU （yt-yoyaku）　　：別の回 9501 が s+60 秒に始まり s+300 秒に success、本物 9502 が s+840 秒（14 分後）に始まり s+1500 秒に failure
+  yU2（yt-yoyaku）　　：別の回 9601 が s+60 秒〜s+300 秒、本物 9602 が s+1000 秒（16 分後・窓の後ろ）に始まる
+  yM2（yt-yoyaku）　　：本物は無く、同じ sha の別の回 9701 が s+150 秒に始まり s+400 秒に success（ほかに同じ sha 無し）
+  各見回りでの赤の有無（赤＝bango が残る・-＝外れた）
+  分後 | yR | yU | yU2 | yM2 | 落ちた走りの行
+  3    | 赤 | 赤 | 赤  | 赤  | なし
+  6    | 赤 | 赤 | 赤  | 赤  | なし
+  9    | 赤 | 赤 | 赤  | 赤  | なし
+  12   | 赤 | 赤 | 赤  | 赤  | なし
+  15   | 赤 | 赤 | 赤  | 赤  | なし
+  18   | -  | 赤 | 赤  | -   | なし
+  記録（kumo-wait.log）は 15 分までは一行も無く、18 分後に四行だけ：
+   番号の拾えない赤を外した：yR（走り 9401 が成功で済んでいた・workflow=job.yml）
+   番号の拾えない赤を残す：yU（sha の合う走りが窓の中に 2 本あって決められない・workflow=yt-yoyaku.yml）
+   番号の拾えない赤を残す：yU2（同じ sha の走りが窓の外にも 1 本あり、同じ sha で何本も走る workflow と見た・workflow=yt-yoyaku.yml）
+   番号の拾えない赤を外した：yM2（走り 9701 が成功で済んでいた・workflow=yt-yoyaku.yml）
+  合否：R（18 分後に外れる）合。U（3〜12 分後の見回りで外れない・18 分後も残る）合。U2 合。M2 は 18 分後に外れた：sha と本数では本物と見分けられない形（同じ sha の走りが 24 時間でその一本だけ）。w972.md の残る所に書いた。
+
+取りこぼしと窓の前の試し（part4・出た字 out6-4.txt）
+W　窓の中の一覧が 100 本（sha の合う一本＋sha 違い 99 本）→ list: 【雲待ちの番号が拾えない…yW】　記録「窓の中の走りが一枚目（100 本）で埋まり、取りこぼしがあり得るので決められない」　合
+W2 窓の中は sha の合う一本、24 時間前から今までの一覧が 100 本 → list: 【…yW2】　記録「登録の24時間前から今までの走りが一枚目（100 本）で埋まり…決められない」　合
+X　job.yml・sha の合う一本が success・見回りが since+800 秒（窓が閉じる前）→ 赤が残り、記録も無し　合
+X2 同じ印を since+1000 秒に見回り → list: 落ちた走り無し　記録「…外した：yX（走り 9950 …）」　合
+
+前の試しの回し直し（p1a・p1b・p2a・p2b・見回りは since+900 より後の刻）
+  A 外れた／B 落ちた走りに替わった／C・C2・C3 残る／D yD2 だけ外れた／T・F・F2・F2b・F3・F4・F5 残る／H 残る（add が書けない）
+  I・J・K 残る（窓の外にも同じ sha）／L 外れた／M・M2 外れた／N 残る（3 本）／P 残る（cancelled）／Q 落ちた走りに替わった
+  R 外れた／S 残る／U・U2 残る／V 残る（2 本）／G 残る（sha の控え無し）
+  5 回目と同じ結果。決めが替わった物は無い（窓が閉じる前の見回りが無い形なので）。
+E（回し直し）：写し kumo-wait.ps1.bak-20261222-w972b との差は 63a64,154 と 692a784（足しただけ・消えた行 0）。821 行・828 行に今の道が前と同じ字で残っている。
+構文：Parser::ParseFile kumo-wait.ps1 誤り 0。BOM は ef bb bf のまま。
+
+裏取り 7 回目の直しの後（2026-12-22 21:07〜21:13・写しは kumo-wait.ps1.bak-20261222-w972h）
+  直した所：kumo-wait.ps1:101（決めるのは since+1800 より後だけ）
+            kumo-wait.ps1:85・123-125（API の event を持ち、push で起きた走りだけを印の走りと見る。dispatch などは記録に訳を書いて残す）
+  試しの作り：起こし方を持たない作り値は、job.yml・check.yml なら push、ほかは workflow_dispatch とした（本物の起こし方に合わせた）。見回りの刻は Kumo-Now の作り値。
+  台本は一つ 8〜19 秒に割った（part3 は位相ごと・part4・p1a・p1b・p2a・p2b）。
+
+位相の試し（part3・出た字 out7-3a〜3e.txt）
+  登録 s。yR＝job.yml・push の本物が s+30 秒〜s+400 秒 success。yX2＝job.yml・push の一本が s+50 秒〜s+200 秒 success。
+  yU＝別の回 s+60〜s+300 success と本物 s+840〜s+1500 failure（同じ sha）。yU2＝別の回 s+60〜s+300 success と本物 s+1000〜s+1300 failure（同じ sha）。
+  U・U2 は位相だけを見るため起こし方を push にした。930〜1080 秒は同じ置き方を続けて見回り、1830 秒より後はどれも置き直してその刻が初めての決めになる形。
+  秒後 | yR | yU | yU2 | yX2 | 落ちた走りの行
+  930  | 赤 | 赤 | 赤  | 赤  | なし
+  960  | 赤 | 赤 | 赤  | 赤  | なし
+  1010 | 赤 | 赤 | 赤  | 赤  | なし
+  1080 | 赤 | 赤 | 赤  | 赤  | なし
+  1830 | -  | 赤 | 赤  | -   | なし
+  1860 | -  | 赤 | 赤  | -   | なし
+  1910 | -  | 赤 | 赤  | -   | なし
+  1980 | -  | 赤 | 赤  | -   | なし
+  2700 | -  | 赤 | 赤  | -   | なし
+  記録は 1080 秒までは無し。1830 秒より後の五つは、どれも同じ四行：
+   …外した：yR（走り 9401 …）／…残す：yU（sha の合う走りが窓の中に 2 本あって決められない）／…残す：yU2（同じ sha の走りが窓の外にも 1 本あり…）／…外した：yX2（走り 9651 …）
+  合否：決めが見回りの刻に依らない。合
+
+M2 の試し（part3 -Mode m2・出た字 out7-3m.txt・見回り s+1830 秒）
+  yM2a＝job.yml・同じ sha の workflow_dispatch が s+150 秒に一本だけ（本物は無い）
+  yM2b＝yt-yoyaku・同じ sha の workflow_dispatch が s+150 秒に一本だけ（本物は無い）
+  yM2c＝job.yml・push の一本が s+150 秒（比べのため）
+  秒後 | yM2a | yM2b | yM2c | 落ちた走りの行
+  1830 | 赤   | 赤   | -    | なし
+  記録：…残す：yM2a（走り 9701 は push でなく workflow_dispatch で起きたので、本物と見分けられない・workflow=job.yml）
+        …残す：yM2b（走り 9702 は push でなく workflow_dispatch で起きたので、本物と見分けられない・workflow=yt-yoyaku.yml）
+        …外した：yM2c（走り 9703 が成功で済んでいた・workflow=job.yml）
+  合
+
+取りこぼしと決めの刻の前（part4・出た字 out7-4.txt）
+  W　窓の中の一覧が 100 本 → 残す（記録「窓の中の走りが一枚目（100 本）で埋まり…」）　合
+  W2 job.yml・push の一本・24 時間前から今までの一覧が 100 本 → 残す（記録「登録の24時間前から今までの走りが一枚目（100 本）で埋まり…」）　合
+  X　見回りが since+1700 秒（決めの刻の前）→ 赤が残り記録も無し　合
+  X2 見回りが since+1900 秒 → 外れた　合
+
+前の試しの回し直し（p1a・p1b・p2a・p2b・見回りは since+1800 より後）
+  A 外れた／B 落ちた走りに替わった／C・C2・C3 残る／D yD2 だけ外れた／T・F・F2・F2b・F3・F4・F5 残る／H 残る（add が書けない）
+  I・J・K 残る（訳が「push でなく workflow_dispatch」に替わった）／L 残る（前は外れた・dispatch なので替わった）／M・M2 残る（前は外れた・dispatch なので替わった）
+  N 残る（3 本）／P 残る（cancelled）／Q 落ちた走りに替わった／R 外れた／S・U 残る（訳が dispatch に替わった）／U2 残る／V 残る（2 本）／G 残る（sha の控え無し）
+E（回し直し）：写し kumo-wait.ps1.bak-20261222-w972b との差は 63a64,157 と 692a787（足しただけ・消えた行 0）。824 行・831 行に今の道が前と同じ字で残っている。Get-KumoRun は変えていない。
+構文：Parser::ParseFile kumo-wait.ps1 誤り 0。BOM は ef bb bf のまま。
+
+== 裏取り 8 回目（案A・題に印）2026-12-22 21:4x
+入力：part5.ps1 -Group 1〜4（登録 s＝t0、見回り s+1830・s+2640）、part6.ps1（kumo-set の Find-KumoMarkRun を作り値の一覧で）
+-- out8-g1.txt
+秒後 | yMA | yMB | yMC | yMD | 落ちた走りの行
+1830 | - | 赤 | 赤 | - | なし
+2640 | - | 赤 | 赤 | - | なし
+--- kumo-wait.log
+12-22 21:44:08 番号の拾えない赤を外した：yMA（走り 7110 が成功で済んでいた・workflow=yt-yoyaku.yml）
+12-22 21:44:09 番号の拾えない赤を残す：yMB（sha の合う走りが窓の中に 3 本あって決められない・workflow=yt-yoyaku.yml）
+12-22 21:44:10 番号の拾えない赤を残す：yMC（sha の合う走りが窓の中に 3 本あって決められない・workflow=yt-yoyaku.yml）
+12-22 21:44:10 題に印の入った走りが 14 本（落ち 0・成功でも落ちでもない 0）：yMD
+12-22 21:44:12 番号の拾えない赤を外した：yMD（走り 7140 が成功で済んでいた・workflow=yt-yoyaku.yml）
+-- out8-g2.txt
+秒後 | yME | yMF | yMG | yMH | 落ちた走りの行
+1830 | - | - | 赤 | 赤 | yt-yoyaku.yml:7202
+2640 | - | - | - | 赤 | yt-yoyaku.yml:7202
+--- kumo-wait.log
+12-22 21:44:43 題に印の入った走りが 3 本（落ち 1・成功でも落ちでもない 0）：yME
+12-22 21:44:48 番号の拾えない赤を「落ちた走り」に替えた：yME（走り 7202・failure・workflow=yt-yoyaku.yml）
+12-22 21:44:49 番号の拾えない赤を外した：yMF（走り 7210 が成功で済んでいた・workflow=job.yml）
+12-22 21:44:51 番号の拾えない赤を残す：yMH（sha の合う走りが窓の中に無い・workflow=yt-yoyaku.yml）
+12-22 21:44:55 番号の拾えない赤を外した：yMG（走り 7220 が成功で済んでいた・workflow=voice-m4a.yml）
+-- out8-g3.txt
+秒後 | w549-reach | w738-deploy | x1216-1500 | 落ちた走りの行
+1830 | - | 赤 | 赤 | なし
+2640 | - | 赤 | 赤 | なし
+--- kumo-wait.log
+12-22 21:45:34 番号の拾えない赤を外した：w549-reach（走り 7301 が成功で済んでいた・workflow=job.yml）
+12-22 21:45:37 番号の拾えない赤を残す：x1216-1500（走り 7310 は push でなく workflow_dispatch で起きたので、本物と見分けられない・workflow=job.yml）
+-- out8-g4.txt
+秒後 | 2026-12-19 20:29:36 | y1221-2037 | w941-retry14 | 落ちた走りの行
+1830 | 赤 | - | - | なし
+2640 | 赤 | - | - | なし
+--- kumo-wait.log
+12-22 21:46:18 番号の拾えない赤を残す：2026-12-19 20:29:36（sha の合う走りが窓の中に無い・workflow=check.yml）
+12-22 21:46:19 題に印の入った走りが 6 本（落ち 0・成功でも落ちでもない 0）：y1221-2037
+12-22 21:46:20 番号の拾えない赤を外した：y1221-2037（走り 7410 が成功で済んでいた・workflow=yt-yoyaku.yml）
+12-22 21:46:20 題に印の入った走りが 14 本（落ち 0・成功でも落ちでもない 0）：w941-retry14
+12-22 21:46:22 番号の拾えない赤を外した：w941-retry14（走り 7430 が成功で済んでいた・workflow=yt-yoyaku.yml）
+-- out8-g6.txt
+印 kA → 走り 1
+印 kB → 拾わない
+印 kC → 拾わない
+印 kZ → 拾わない
+印 （空） → 拾わない
+-- workflow の写しとの差
+== yt-yoyaku.yml
+14c14
+< run-name: "YouTube の要点${{ github.event.inputs.tag && format('（受け {0}）', github.event.inputs.tag) }}"
+---
+> run-name: "YouTube の要点${{ github.event.inputs.tag && format('（受け {0}）', github.event.inputs.tag) }}${{ github.event.inputs.mark && format('（印 {0}）', github.event.inputs.mark) }}"
+38a39,42
+>       mark:
+>         description: '雲待ちの印（走りの題に「（印 …）」で入れ、VAIO の見張りがその走りを印の走りと見る・枠 972）。空なら入れない'
+>         required: false
+>         default: ''
+== voice-m4a.yml
+8a9
+> run-name: "声をm4aで作る${{ github.event.inputs.mark && format('（印 {0}）', github.event.inputs.mark) }}"
+15a17,20
+>       mark:
+>         description: '雲待ちの印（走りの題に「（印 …）」で入れ、VAIO の見張りがその走りを印の走りと見る・枠 972）。空なら入れない'
+>         required: false
+>         default: ''
+== job.yml
+32a33,34
+> # 枠 972：手で起こした時に入力 mark（雲待ちの印）があれば、走りの題に「（印 …）」を入れる。押しで走った時の題は今まで通り commit の文
+> run-name: "${{ github.event_name == 'push' && github.event.head_commit.message || format('雲で回す{0}', github.event.inputs.mark && format('（印 {0}）', github.event.inputs.mark) || '') }}"
+50a53,56
+>         required: false
+>         default: ''
+>       mark:
+>         description: '雲待ちの印（走りの題に「（印 …）」で入れ、VAIO の見張りがその走りを印の走りと見る・枠 972）。空なら入れない'
+-- 合否：yMA 外れ・yMB 残・yMC 残・yMD 外れ・yME 落ちに替え・yMF 外れ・yMG s+2640 で外れ・yMH 残・w549 外れ・w738 残・x1216 残・check.yml 残・y1221 外れ・w941 外れ・kA 拾う・kB kC kZ 空 拾わない：全部 合
+構文：Parser 誤り 0（kumo-wait.ps1・kumo-set.ps1・BOM 保つ）、node --check yt-fetch.js 通る、yml は actionlint・yamllint・pyyaml が無く検査していない
+
+== 裏取り 9 回目（印を一本の口で・push の題は見ない）2026-12-22 22:0x
+-- out9-g5.txt
+秒後 | yPX | yPY | yPZ | 落ちた走りの行
+1830 | 赤 | 赤 | - | なし
+2640 | 赤 | 赤 | - | なし
+--- kumo-wait.log
+12-22 22:04:48 番号の拾えない赤を残す：yPX（sha の合う走りが窓の中に無い・workflow=job.yml）
+12-22 22:04:49 番号の拾えない赤を残す：yPY（sha の合う走りが窓の中に 2 本あって決められない・workflow=yt-yoyaku.yml）
+12-22 22:04:50 番号の拾えない赤を外した：yPZ（走り 7522 が成功で済んでいた・workflow=job.yml）
+-- out9-g1.txt
+秒後 | yMA | yMB | yMC | yMD | 落ちた走りの行
+1830 | - | 赤 | 赤 | - | なし
+2640 | - | 赤 | 赤 | - | なし
+--- kumo-wait.log
+12-22 22:05:20 番号の拾えない赤を外した：yMA（走り 7110 が成功で済んでいた・workflow=yt-yoyaku.yml）
+12-22 22:05:21 番号の拾えない赤を残す：yMB（sha の合う走りが窓の中に 3 本あって決められない・workflow=yt-yoyaku.yml）
+12-22 22:05:22 番号の拾えない赤を残す：yMC（sha の合う走りが窓の中に 3 本あって決められない・workflow=yt-yoyaku.yml）
+12-22 22:05:22 題に印の入った走りが 14 本（落ち 0・成功でも落ちでもない 0）：yMD
+12-22 22:05:23 番号の拾えない赤を外した：yMD（走り 7140 が成功で済んでいた・workflow=yt-yoyaku.yml）
+-- out9-g2.txt
+秒後 | yME | yMF | yMG | yMH | 落ちた走りの行
+1830 | - | - | 赤 | 赤 | yt-yoyaku.yml:7202
+2640 | - | - | - | 赤 | yt-yoyaku.yml:7202
+--- kumo-wait.log
+12-22 22:05:58 題に印の入った走りが 3 本（落ち 1・成功でも落ちでもない 0）：yME
+12-22 22:05:59 番号の拾えない赤を「落ちた走り」に替えた：yME（走り 7202・failure・workflow=yt-yoyaku.yml）
+12-22 22:05:59 番号の拾えない赤を外した：yMF（走り 7210 が成功で済んでいた・workflow=job.yml）
+12-22 22:05:59 番号の拾えない赤を残す：yMH（sha の合う走りが窓の中に無い・workflow=yt-yoyaku.yml）
+12-22 22:06:07 番号の拾えない赤を外した：yMG（走り 7220 が成功で済んでいた・workflow=voice-m4a.yml）
+-- out9-g3.txt
+秒後 | w549-reach | w738-deploy | x1216-1500 | 落ちた走りの行
+1830 | - | 赤 | 赤 | なし
+2640 | - | 赤 | 赤 | なし
+--- kumo-wait.log
+12-22 22:06:27 番号の拾えない赤を外した：w549-reach（走り 7301 が成功で済んでいた・workflow=job.yml）
+12-22 22:06:28 番号の拾えない赤を残す：x1216-1500（走り 7310 は push でなく workflow_dispatch で起きたので、本物と見分けられない・workflow=job.yml）
+-- out9-g4.txt
+秒後 | 2026-12-19 20:29:36 | y1221-2037 | w941-retry14 | 落ちた走りの行
+1830 | 赤 | - | - | なし
+2640 | 赤 | - | - | なし
+--- kumo-wait.log
+12-22 22:06:49 番号の拾えない赤を残す：2026-12-19 20:29:36（sha の合う走りが窓の中に無い・workflow=check.yml）
+12-22 22:06:50 題に印の入った走りが 6 本（落ち 0・成功でも落ちでもない 0）：y1221-2037
+12-22 22:06:53 番号の拾えない赤を外した：y1221-2037（走り 7410 が成功で済んでいた・workflow=yt-yoyaku.yml）
+12-22 22:06:55 題に印の入った走りが 14 本（落ち 0・成功でも落ちでもない 0）：w941-retry14
+12-22 22:06:57 番号の拾えない赤を外した：w941-retry14（走り 7430 が成功で済んでいた・workflow=yt-yoyaku.yml）
+-- out9-g6.txt
+印 kA → 走り 1
+印 kB → 拾わない
+印 kC → 拾わない
+印 kZ → 拾わない
+印 kP → 拾わない
+印 （空） → 拾わない
+-- out9-g7.txt
+job.yml の印つき → 終わり 0
+yt-fetch を印つき → 終わり 0
+印の字が悪い → 終わり 2・印の字が使えない（[A-Za-z0-9._:-] の 1〜60 字）：a b
+口の無い workflow → 終わり 2・この workflow は題に印を入れる口が無い（yt-yoyaku.yml・voice-m4a.yml・job.yml だけ）：check.yml
+-Field に mark → 終わり 2・-Field に mark は書かない（-Mark で渡す）
+--- 起こす筈だった命令
+gh workflow run job.yml -R kfsr148-art/koushu-handan -f mark=w972t1 -f only=hello.js
+kumo-set -Mark w972t1 -Next tnext -Sha fakesha0 -State waiting -Subj tsubj -Workflow job.yml
+node C:/Users/user/.claude/yt-fetch.js URL  （YT_MARK=y1222-t2）
+kumo-set -Mark y1222-t2 -Next  -Sha fakesha0 -State waiting -Subj tsubj -Workflow yt-yoyaku.yml
+-- job.yml の写し（w972j）との差
+33,34c33,34
+< # 枠 972：手で起こした時に入力 mark（雲待ちの印）があれば、走りの題に「（印 …）」を入れる。押しで走った時の題は今まで通り commit の文
+< run-name: "${{ github.event_name == 'push' && github.event.head_commit.message || format('雲で回す{0}', github.event.inputs.mark && format('（印 {0}）', github.event.inputs.mark) || '') }}"
+---
+> # 枠 972：手で起こした時に入力 mark（雲待ちの印）があれば、走りの題を「雲で回す（印 …）」にする。それ以外（押し・印なしで手で起こした時）の題は workflow の名「雲で回す」（commit の文は題に入れない）
+> run-name: "${{ github.event_name == 'workflow_dispatch' && github.event.inputs.mark && format('雲で回す（印 {0}）', github.event.inputs.mark) || github.workflow }}"
+-- 合否：g5 yPX 残・yPY 残・yPZ 外れ（push の題の落ちは数えない）／g1〜g4 は 3 回目と同じ／g6 kP 拾わない／g7 kumo-run 5 件：全部 合
+構文：Parser 誤り 0（kumo-run.ps1・kumo-wait.ps1・kumo-set.ps1・BOM あり）、yml の検査の道具は無い

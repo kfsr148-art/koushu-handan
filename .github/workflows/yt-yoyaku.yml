@@ -11,7 +11,7 @@
 #     物差しに足して見分ける。控えの荷に使った分（use）を入れ、一日あたりの使用量を VAIO で数える。
 #   枠 801（2026-12-16）：入力 mode が zenyaku の時は要点でなく、動画で喋っている言葉を全部日本語に訳した字を返す（返事パネルの「訳す」に YouTube のリンク）。声は作らない。訳の全文は知らせの添付（zenyaku.txt）、本文には頭の 3500 字。
 name: YouTube の要点
-run-name: "YouTube の要点${{ github.event.inputs.tag && format('（受け {0}）', github.event.inputs.tag) }}"
+run-name: "YouTube の要点${{ github.event.inputs.tag && format('（受け {0}）', github.event.inputs.tag) }}${{ github.event.inputs.mark && format('（印 {0}）', github.event.inputs.mark) }}"
 on:
   workflow_dispatch:
     inputs:
@@ -36,6 +36,10 @@ on:
         description: '1＝声も知らせも出さず控えにだけ残す（再生リストから起こした時・枠 941）'
         required: false
         default: '0'
+      mark:
+        description: '雲待ちの印（走りの題に「（印 …）」で入れ、VAIO の見張りがその走りを印の走りと見る・枠 972）。空なら入れない'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:

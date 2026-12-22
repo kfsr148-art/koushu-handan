@@ -30,6 +30,8 @@
 #     変わった物が読めない回（浅い写しに前の刻が無い）は、今までどおり全部を回す。
 
 name: 雲で回す
+# 枠 972：手で起こした時に入力 mark（雲待ちの印）があれば、走りの題を「雲で回す（印 …）」にする。それ以外（押し・印なしで手で起こした時）の題は workflow の名「雲で回す」（commit の文は題に入れない）
+run-name: "${{ github.event_name == 'workflow_dispatch' && github.event.inputs.mark && format('雲で回す（印 {0}）', github.event.inputs.mark) || github.workflow }}"
 
 on:
   push:
@@ -48,6 +50,10 @@ on:
     inputs:
       only:
         description: '回す台本の名（例 hello.js）。空なら scratchpad/jobs/ の全部'
+        required: false
+        default: ''
+      mark:
+        description: '雲待ちの印（走りの題に「（印 …）」で入れ、VAIO の見張りがその走りを印の走りと見る・枠 972）。空なら入れない'
         required: false
         default: ''
 
