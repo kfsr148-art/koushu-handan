@@ -1,0 +1,94 @@
+枠 972 の 2（棚 102）直し 2 回目の試し　2026-12-22 19:19（VAIO）
+作り値だけで回した。本物の ochita.json・kumo-wait.json/kumo-wait.txt・gh・ntfy には触っていない。
+  $Root＝OCHITA_HOME＝scratchpad/w972b（ochita.js をそこへ写した）。本物の kumo-wait.ps1 を読み込み、Get-KumoRun だけを偽物（印ごとに返す答えを決める）に差し替えて Check-OchitaBango を呼んだ。
+  台本：scratchpad/w972b/test.ps1　出た字：scratchpad/w972b/out.txt
+
+A　入力：bango yA（job.yml・sha aaaaaaa1…・since=今−300）／引き直すと completed・success（走り 1001）
+   出た字：ochita.json: []　list: 落ちた走り無し
+   見張りの記録：番号の拾えない赤を外した：yA（走り 1001 が成功で済んでいた・workflow=job.yml）
+   合
+
+B　入力：bango yB（job.yml）／引き直すと completed・failure（走り 1002）
+   出た字：ochita.json: [{"key":"job.yml","run":"1002","subj":"件名 yB","why":"落ちた"}]
+           list: 【雲の走りが落ちた：19:19 件名 yB（落ちた）・番号 1002】
+   見張りの記録：番号の拾えない赤を「落ちた走り」に替えた：yB（走り 1002・failure・workflow=job.yml）
+   合（bango は外れ、落ちた走りの赤が残る）
+
+C　入力：bango yC（job.yml）／引き直すと見つからない
+   出た字：list: 【雲待ちの番号が拾えない：19:19 件名 yC（job.yml）・番号 yC】
+   合（赤が残る）
+   C2 走り中（in_progress）→ 同じく残る　合
+   C3 Get-KumoRun が「token が取れない」で例外 → 何もしない・残る　合
+
+D　入力：bango yD1（job.yml・sha aaaaaaa1…）と yD2（check.yml・sha bbbbbbb2…）／yD2 だけ completed・success（走り 1004）
+   出た字：ochita.json: [{"key":"bango","run":"yD1",…}]
+           list: 【雲待ちの番号が拾えない：19:19 件名 yD1（job.yml）・番号 yD1】
+   見張りの記録：番号の拾えない赤を外した：yD2（走り 1004 が成功で済んでいた・workflow=check.yml）
+   合（見つかった方だけ外れた）
+   ＊一度目の試しでは D が不合だった：Windows PowerShell 5.1 の ConvertFrom-Json が配列を一つの物として返し、二行を一行として引いていた（呼びの記録に「mark=yD1 yD2」）。
+     流してほどく形に直し（kumo-wait.ps1:71）、二度目で合。
+
+E　見張りの今の道（台帳の待ちの時切れ → failed → Note-Ochita add）が前と同じ字で残っているか
+   写し kumo-wait.ps1.bak-20261222-w972b との差：消えた行 0、足した行は 64〜107 行（Check-OchitaBango）と 737 行（呼び一行）だけ。
+     diff の頭：63a64,107 ／ 692a737（どちらも a＝足しただけ）
+   「走りが見つからない（…分）→ failed … Note-Ochita $kw $false '走りが見つからない'」は 774 行、「Note-Ochita $kw ($st -eq 'ready') …」は 781 行に、前と同じ字で残っている。
+   合
+
+足した試し（頼みの外・訳：誤って外さないかを見るため）
+T　同じ行を 3 分のうちに二度目に引かない：一度目は見つからない、すぐ後に success に替えても引かず、赤が残った。合
+F　voice-m4a.yml の bango・sha の違う走りが登録の 50 分後に始まって success → 別の走りとみて外さない。合
+F2 同じ行で、登録の 5 分後に始まった走りが success → 外す。合
+G　sha の無い古い形の bango（job.yml）→ 引かない（別の走りを掴まないため）。赤は残り、24 時間で切れる。合
+
+ochita.js の今の動き（変えていない事の確かめ）
+   add bango y1／add job.yml 9／add job.yml 10 → list に三つ。ok job.yml（第三引数なし）→ job.yml の二つが消え bango だけ残る。合
+   list --json → 生きている行を JSON で出す（新しい口）。
+
+構文
+   node --check ochita.js：通った
+   Parser::ParseFile kumo-wait.ps1：誤り 0　kumo-set.ps1：誤り 0
+   BOM：kumo-wait.ps1・kumo-set.ps1 とも頭が ef bb bf のまま
+
+裏取り 2 回目の直しの後（2026-12-22 19:33・写しは *.bak-20261222-w972c）
+  直した所：kumo-wait.ps1:90-93（どの workflow も、始まりが［since−120, since+900］に無い走りは見ない。sha が合っても同じ）
+            kumo-wait.ps1:100-103（落ちた走りの add が書けたのを確かめてから bango を外す）
+  全部を回し直した（出た字：scratchpad/w972b/out2.txt）。A・B・C・C2・C3・D・T・F・F2・G は前と同じ字で合。
+F3 入力：bango yF3（yt-yoyaku.yml・sha aaaaaaa1…・since=今−3600）／引き直すと同じ sha の走り 1008 が since+3000 秒に始まって success
+   出た字：list: 【雲待ちの番号が拾えない：19:33 件名 yF3（yt-yoyaku.yml）・番号 yF3】
+   合（赤が残る）
+F4 入力：bango yF4（job.yml・同じ sha・since=今−3600）／走り 1009 が since+3000 秒に始まって success
+   出た字：list: 【雲待ちの番号が拾えない：19:33 件名 yF4（job.yml）・番号 yF4】
+   合（job.yml にも時の縛りが掛かる）
+F5 入力：bango yF5（job.yml・since=今−300）／走り 1010 が since−180 秒（縛りの外）に始まって success
+   出た字：list: 【雲待ちの番号が拾えない：19:33 件名 yF5（job.yml）・番号 yF5】
+   合
+H　入力：bango yH（job.yml）／走り 1011 が completed・failure。作り値で node の add だけを書かずに終わりの番号 1 にした
+   呼びの記録：node add を落とした（作り値）：…ochita.js add job.yml 1011 件名 yH 落ちた
+   出た字：list: 【雲待ちの番号が拾えない：19:33 件名 yH（job.yml）・番号 yH】
+   見張りの記録：番号の拾えない赤を「落ちた走り」に替えられなかった（落ちた走りの赤が書けない）ので残す：yH（走り 1011）
+   合（bango が残る）
+E（回し直し）：写し kumo-wait.ps1.bak-20261222-w972b との差は 63a64,109 と 692a739 の二つ（足しただけ・消えた行 0）。
+構文：Parser::ParseFile kumo-wait.ps1 誤り 0。BOM は ef bb bf のまま。
+
+裏取り 3 回目の直しの後（2026-12-22 19:49・写しは *.bak-20261222-w972d）
+  直した所：kumo-wait.ps1:69-87 Get-BangoRuns を足した（始まりが［since−120, since+900］の走りの一覧を API で引く。job.yml・check.yml は head_sha でも絞る）
+            kumo-wait.ps1:103-115 Check-OchitaBango は Get-KumoRun を使わず、窓の中の走りのうち sha が合う物（無ければ全部）から一番早く始まった走りをその印の走りと見る
+  試しの作り：Get-BangoRuns を偽物にした（印ごとに走りの並びを返す）。Get-KumoRun は「呼ばれたら記録に残す」偽物にし、一度も呼ばれなかった。
+  全部を回し直した（出た字：scratchpad/w972b/out3.txt）。A・B・C・C2・C3・D・T・F・F2・F3・F4・F5・G・H は前と同じ字で合。
+I　入力：bango yI（yt-yoyaku.yml・since=今−3600）。窓の中に 3 本（2001 since+60 success／2002 since+300 queued／2003 since+600 in_progress）、窓の外に新しい 5 本（since+3100〜3500・success・failure・in_progress を混ぜた）
+   出た字：ochita.json: []　list: 落ちた走り無し
+   見張りの記録：番号の拾えない赤を外した：yI（走り 2001 が成功で済んでいた・workflow=yt-yoyaku.yml）
+   合
+J　入力：bango yJ。窓の中に 3001（since−60・failure）・3002（since+300・in_progress）・3003（since+600・success）、窓の外に success 2 本
+   出た字：ochita.json: [{"key":"yt-yoyaku.yml","run":"3001","subj":"件名 yJ","why":"落ちた"}]
+           list: 【雲の走りが落ちた：19:49 件名 yJ（落ちた）・番号 3001】
+   合（落ちた走りの赤に替わった）
+K　入力：bango yK。窓の中は 4001（queued）・4002（in_progress）だけ、窓の外に success 2 本
+   出た字：list: 【雲待ちの番号が拾えない：19:49 件名 yK（yt-yoyaku.yml）・番号 yK】
+   合（赤が残る）
+L（足した）入力：bango yL（voice-m4a.yml）。窓の中に sha 違いの早い failure（5002）と sha の合う遅い success（5003）
+   出た字：list: 落ちた走り無し　記録：…外した：yL（走り 5003 …）
+   合（sha の合う方が先）
+本物の API で一度だけ読む試し（書かない・$Root は scratchpad）：Get-BangoRuns を yt-yoyaku.yml・sha 75ff1c6ded・since 2026-12-21T14:06:30Z で呼んだ。
+   18 本が返り（14:16:55〜14:21:16 UTC・全部 completed success）、w972-runs.txt の同じ刻の 18 行と合った。一番早いのは 50820156387。created の絞りが API で効く事を確かめた。
+E（回し直し）：写し kumo-wait.ps1.bak-20261222-w972b との差は 63a64,131 と 692a761 の二つ（足しただけ・消えた行 0）。Get-KumoRun は変えていない。

@@ -20,3 +20,53 @@
   1. estimate "a|b|調べ c|本体 d" の出力（組の分の元の行と見込み 14分の行を含む全部）：直す前と、直した後の控え無し・控え有り 3 回が md5 で一致
   2. estimate "a|b|調べ c|本体 d|パネル e|声 f"（見込み 20分）：直す前／控えを壊した時（'{broken'）／控えから 2 本を抜き、無い台帳を 1 本足した時／その次の回、の 4 つが md5 で一致（1fb7db9a）。足した幽霊の行は次の書き直しで消えた
   3. frame-in --dry（枠 9973）の出力：直す前と後の違いは "at" の刻の一行だけ
+
+■ 裏取り 1 回目の直し（2026-12-22 18:4x〜19:2x・hataraki-2・opus）
+不合格の中身：直した後も、窓の Bash から打った枠 974 の frame-in（新しい枠・--dry なし）が 30,032ms で切れた（18:27・rc=124）。切り離し（local-run）は rc=0・9,904ms。
+
+元（三つ。どれも窓の手だけの物ではない）
+  元1 書いたばかり・書き替わったばかりのファイルを開くと、一つ 0.5〜7 秒待たされる（同じ手の中でも 15ms の時と 1.9 秒の時がある・波がある）
+    記録：scratchpad/w973b/rdtest.js「写しを書いた直後の読み 1572ms・開くだけ 2543ms・元のファイルの読み 0〜1ms」
+          scratchpad/w973b/appendtest.js「足すだけ 0〜1ms・足した直後の読み 748ms・1152ms」
+          trace-b3.tsv「job-sync.log を開く 7120ms」・trace-b4.tsv「inbox.txt の読み 3351ms」・fi974 の cpuprofile「readFileUtf8 自分 7.1 秒（8KB の use-samples.tsv で 877ms）」
+    待たせている物は見込み：常駐の検査（MsMpEng・492MB）。Defender には触らないので確かめていない
+  元2 前面の子の起こし 5 本（cloud-route・bridge-ledger・frame-owner・usage-frac・budget-watch）。一本 0.2〜5.6 秒
+    記録：trace-sb1.tsv「cloud-route 5576ms・bridge-ledger 2957ms・budget-watch 1322ms・frame-owner 1097ms」・job-sync-slow.log 18:27:04「budget-watch.js start 5197ms」（枠 974 の窓の手は、この後に切れた）
+  元3 作りが、書いたばかりのファイルを必ず開き直す：writeAtomic の読み直し（新しい枠で 5〜7 本）と、bridgeRename の 1MB の写し（書いて・子が読み・親が読み直す）
+    記録：trace-sa1.tsv「job-stack.json の読み直し 2479ms・job-steps.txt の読み直し 1608ms（job-sync.js:1158）」・trace-b3.tsv「bridgeRename の子 3150ms・写しの読み 1144ms＋553ms」
+  窓の手と切り離しの違い：子の台本は CLAUDE* の環境・標準入力を見ない（usage-frac.js が標準入力を読むのは tick だけ・frame-in は snap）。
+    違いは道：窓の手の 974 は新しい枠（見込み・預け・前の台帳・frame-owner add・財布）で、切り離しの 974 は窓の手が書き終えた後の受け直し（軽い道）。
+    作り値の置き場で同じ直す前の台本を窓の形で打つと 2.4〜39.2 秒と揺れた（下の表）＝窓かどうかでなく、その刻の待ちと道の重さ
+
+直した所（C:/Users/user/.claude/job-sync.js・写し job-sync.js.bak-20261222-w973b・node --check 通った）
+  1 bridgeRename：刻が同じで項目に「頭：橋」の行がちょうど一つの時だけ写しを書いて bridge-ledger.js を起こす。ほかは起こさず同じ「書かずに 1」を返す（bridge-ledger.js は一つでない時は書かずに 1 で終わるので、答えは同じ）
+  2 writeAtomic：読み直しを、書いた同じ開き口で読む形にし、rename の後は stat で同じファイル（ino）・同じ大きさかを見る。ino が取れない時は前と同じく道で開き直して読む。違えば一度書き直し、それでも違えば止まる（前と同じ）
+    ino の確かめ：scratchpad/w973b/inotest.js「書いた開き口の ino と rename 後の ino が揃う・別のファイルに替えると違う」（Temp と作り値の置き場の二か所）
+  3 routeFrame：cloud-route.js を子でなく手の中で回す（同じ字を argv に渡し console.log の二行を受ける）。こけた・二行が出ない時は前と同じく子で回す
+    同じ答えの確かめ：scratchpad/w973b/crtest.js「子と手の中の答えが 6/6 同じ」
+  4 frame-in の後の子 usage-frac snap start と budget-watch start を切り離す（書き先は前と同じ）。出力の「財布：」の一行は「見込み N分で切り離して立てた（…frame-budget.json）」に替わる（card-out の usage-frac snap end は前のまま）
+  5 orders-full.jsonl（job-sync は書かない）を一つの手の中で一度だけ開く（frameText と棚の拾いの二度読み）
+  6 frame-in --dry で「控えから起こした札」を card-outbox へ足さない（!DRY を足した）
+    訳：直した後の本物の --dry（19:27・枠 9973・rc=0・19,301ms）が「（--dry：書いていない）」と出しながら、本物の card-outbox.jsonl に枠 972 の札 c1797935266-r23165 を足した（前からの穴）。その一行は触っていない（窓が見て、要らなければ card-outbox.js done で畳む）
+
+試し（作り値の置き場 C:/Users/user/AppData/Local/Temp/koushu-w973b/home/.claude・本物の台帳の中身は写さず、作り字で本物と同じ大きさ（orders-open 1MB・inbox 1MB・job-sync.log 1.5MB・frames-in 7.4MB・done/ 421 本）に作った）
+  形：timeout 28 node <置き場>/job-sync.js frame-in "<今の刻>" "枠 99NN（…作り）：…" --steps "作り|作り値の試し|裏取り|取り込み・札" --mikomi 60 --nosplit "作りの試し"（--dry なし・毎回新しい枠・前の枠は預けに回る）
+  台本：scratchpad/w973b/run1.sh（STIR=1 で直前によく書かれるファイルを書き替え、HAMMER=1 で 18MB と 14MB のログに足しては読むを 20 秒）
+  直す前（job-sync.js.bak-20261222-w973b）：
+    b1 39,234ms rc=124（控えが冷えた形・置き場を作った直後）／b2 30,550ms rc=124／b3 26,778ms rc=0／b4 17,518ms rc=0／b5 2,411ms rc=0
+    sb1 16,992ms rc=0（STIR）／hb1 8,811ms rc=0／hb2 5,695ms rc=0（STIR＋HAMMER）／cb 28,715ms rc=124（見張りを全部書く形）／db1 4,870ms rc=0
+  直した後（今の job-sync.js・直し 1〜5 全部）：
+    sa2 2,572ms rc=0（STIR）／ha1 6,581ms rc=0／ha2 5,240ms rc=0（STIR＋HAMMER）／ca 5,870ms rc=0（見張りを全部書く形・cb の直後）／da1 9,265ms rc=0（STIR＋HAMMER）
+    （途中の版・直し 1・4・5 だけ：a1 2,442ms／a2 5,034ms／a3 1,892ms／sa1 12,978ms・どれも rc=0）
+  前面の数（trace-ca.tsv）：子の起こし 5 本 → 1 本（frame-owner add だけ・cloud-route は手の中・usage-frac と budget-watch は切り離し）、書いたばかりのファイルの読み直し（writeAtomic・写し）→ 0 本
+  出力の違い（hb2 と ha2）：「財布：」の一行だけ（ほかは枠の番号・刻・預けの数だけ違う）
+  台帳：直した後の枠 9923 も job-steps/・orders-open・frame-owner.tsv・job-sync.log・frame-flow.tsv・frame-budget.json に載った。*.job-sync.tmp は残っていない
+  ＊待ちの波は止められないので、直した後でも待ちの強い刻には延びる。直した後の一番長いのは 9,265ms（直す前は同じ形で 26〜39 秒）
+
+残り
+  1 estHistory の控えは走りの終わりにだけ書く。控えが消えた・冷えた時は、書いたばかりの台帳を全部開いて 28 秒を超え（b1・b2）、切れるので控えが書かれず毎回冷えたまま。本物は控えが温まっているので今は当たらない（直していない）
+  2 bridgeRename が bridge-ledger.js を起こす時（頭：橋の行が一つある時）は、写しの置き場に bridge-pick-last.json が無いので、枠 960・969 の門で必ず「書かずに止めた」になる（bridge-ledger.js は枠 969 の手の物なので触っていない）
+
+## 本物の窓からの frame-in（直した後・19:4x）
+- 枠 975 を窓の Bash からそのまま打った（timeout 28・--dry なし）：rc=0・5,064ms。台帳に載り、仕事は枠 975 に替わった。
+- 直す前の窓からの新しい枠：973 は 18:18 に 28 秒超、974 は 18:27 に 30,032ms（どちらも rc=124）。
