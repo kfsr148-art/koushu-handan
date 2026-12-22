@@ -59,13 +59,14 @@ fi
 # 枠 954：GitHub が見分けない形の秘密（ntfy の話題名・受け口の番地と合言葉・再生リストのリンクなど）を押す前に止める。
 #   見るのは押す commit の足した行だけ。字は出さず、場所と種類だけを言う（~/.claude/secret-gate.js）。
 #   見つけた時（1）だけ止める。見張り自体が動かない時（2）は止めずに一行言う。
+secret=0
 gate="$HOME/.claude/secret-gate.js"
 [ -f "$gate" ] || gate="C:/Users/user/.claude/secret-gate.js"
 if [ -f "$gate" ]; then
   printf '%s\n' "$refs" | node "$gate" --hook "$PWD"
   g=$?
   if [ $g -eq 1 ]; then
-    status=1
+    secret=1
     echo "pre-push: 秘密の字か形が押す commit に入っている。外してから押すこと（場所は上・記録は ~/.claude/secret-gate.log）" >&2
   elif [ $g -ne 0 ]; then
     echo "pre-push: 秘密の見張りが動かなかった（$g）。この回は見ずに通す" >&2
@@ -74,10 +75,17 @@ else
   echo "pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す" >&2
 fi
 
-if [ $status -ne 0 ]; then
+if [ $status -ne 0 ] || [ $secret -ne 0 ]; then
   echo "" >&2
-  echo "pre-push: 構文が壊れているので push を止めた。直してから push すること。" >&2
+  if [ $status -ne 0 ] && [ $secret -ne 0 ]; then
+    echo "pre-push: 構文が壊れている上に、秘密の字か形が入っているので push を止めた。両方直してから push すること。" >&2
+  elif [ $secret -ne 0 ]; then
+    echo "pre-push: 秘密の字か形が入っているので push を止めた。外してから push すること。" >&2
+  else
+    echo "pre-push: 構文が壊れているので push を止めた。直してから push すること。" >&2
+  fi
   echo "          どうしても通したいときは git push --no-verify" >&2
+  status=1
 fi
 
 exit $status
