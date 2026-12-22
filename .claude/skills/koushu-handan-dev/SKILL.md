@@ -144,7 +144,11 @@ commit メッセージは、**v番号と変更内容を一行で書く**。
 - `koushu-handan.html` の `data-ver` 属性・`koushu-handan.html` の `verTag` div・リポジトリ直下の `ver.txt` の3箇所は**必ず同時に**更新する。どれか一つだけを更新しない（`ver.txt` は更新確認が読みに行く。古いと新版が配信されない）。経緯：docs/sahou-keii.md#作法4
 
 ### 作法5. analyze()・bestShapeOneSuit と、止まらずに進める決め
+- `analyze()`・`bestShapeOneSuit` に手を入れる時も、段と見込みを書いて着手する。判定の土台を枠に書かれていない所まで変える時は作法46 ロで止まる。読むだけ・台帳の書き替え・報告は宣言なしで進める。
 - `shanten` は `analyze()` の外へ持ち上げてあり、写し（`cutShanten`・`cutShantenMin`）は廃した。持ち上げた `shanten` の字面は `check.js` ㉒ が指紋で見張る。
+- ① 見た目（見え方・並び・大きさ・押した時の動き）の直しも検収待ちの札を立てない。終わりの札の `実機:` に、どの画面のどこがどう変わっていれば合格かまで書いて次へ（作法24・25）。
+- ② 裁定が要る時は止まらない。**仕組みの分かれ道**（押しの刻み・関門の敷居・台本の置き場 等）は一つ選び、理由を一行添えて実施し、選ばなかった案も札に書く。**言葉・絵・位置**（札の題・台詞の言い回し・猫の絵柄や大きさ・並び順や寄せ）は選ばない——候補を札に書き、今の形のまま進む（作法60：調べや札に推しがあれば、その推しで作る）。
+- 人手が要るだけの待ち（UAC の「はい」・線を挿す）は待ちを立てず、`未検収:` へ「（人手待ち）」と書いて次へ。止まらずに進めた回こそ `完了:` と `ファイル:` に何をどこまでしたかを厚く書く（`stable` は進めないので、戻すのは git の範囲）。経緯：docs/sahou-keii.md#作法5
 
 ### 作法7. 詳細な作法は SKILL.md を読む
 - `koushu-handan.html` に手を入れる前に、必ず `.claude/skills/koushu-handan-dev/SKILL.md` を読む。そこにある決め：編集は str.replace で、置換前に grep で一意性を確認／構文検証は `<script>` を一時 `.js` に切り出して `node --check`／キャラのセリフは書く前に既存を grep して口調を合わせる／テスト用のシムは納品前に除去し、除去したことを報告に明記／納品前チェックリスト。経緯：docs/sahou-keii.md#作法7
@@ -179,13 +183,17 @@ commit メッセージは、**v番号と変更内容を一行で書く**。
 
 ### 作法17. 台詞に触れた納品は serifu.txt の再抽出まで
 - 台詞を足した・変えた回は、`serifu.txt` の再抽出と口調の混入検査まで含めて納品。再抽出は `node serifu-extract.js`（手で書き換えない）。**版番号を上げてから**、**本体の編集が全部済んでから**回す。合っているかは `node serifu-extract.js --check`。
+- `pre-push` で `--check` が落ちたら、まず本体の編集が終わっているか（行がずれただけか）を見る。経緯：docs/sahou-keii.md#作法17
 
 ### 作法18. 納品前は `node check-all`（雲で回す）
 - `check-all` は `check.js` と `adv-check.js` を続けて回し、どちらか FAIL なら終了コード1。速い版 `node check-all --fast`（⑦は9画面×568x320のひと視野）／フル版 `node check-all`（9画面×21視野）。
+- **速い版もフル版も手元では回さない。**本体（`koushu-handan.html`・`check.js`・`adv-check.js`・`check-all.js`）を押せば、雲の `job.yml` が `scratchpad/jobs/check-fast.js`（＝`node check-all --fast`）を回し `reports/cloud-check-fast-<刻>.md` に返す。手で起こすなら `gh workflow run job.yml -f only=check-fast.js`。フル版は雲（`check.yml` の check の段）が本体の回だけ回す（控えの押しは検査に掛けず配信）。
 - ⑬（非日本語文字の混入）は既知例外なしのゼロ基準。1件でも FAIL。
+- 本体の工事は、構文検査（`node --check`）が通ってから**一度で commit し、押す**。落ちれば配信が止まる（deploy は check の後段）。落ちたら**戻さず前へ直して**改めて一度で commit。納品の報告は `reports/cloud-check-fast-*.md` の結果を読んでから書く。
 - push の前は `.githooks/pre-push` が構文検査だけを回す（一度だけ `git config core.hooksPath .githooks`）。`~/.claude` の見張り台本・報告・作法の直しはこの決めの外。経緯：docs/sahou-keii.md#作法18
 
 ### 作法19. 検収の済んだ版に `stable` を進める
+- `stable` は「実機で確かめて問題なしと言われた版」だけ。納品・検査を通しただけの版には付けない。どの版かはこちらで決めず、本人が版を名指ししてから進める（作法46 イ・50 四）。不具合の見つかった版を指したままにしない。
 - 進め方：`git tag -f stable <その版のcommit>` → `git push -f origin stable`。今の指し先：`git log -1 --format="%h %s" stable`。経緯：docs/sahou-keii.md#作法19
 
 ### 作法20. 人柄七人の担当
@@ -205,7 +213,11 @@ commit メッセージは、**v番号と変更内容を一行で書く**。
 - 内側の白い袋（腕と胴の間・脚の間・弧の内側）は黒で塗らず透過にし、袋に番号を振った図を出して人が目視で指定する。**この判定を `char_export.js` に入れてはならない。**
 - `EDA_FOOT`（足元の行）と体軸（`EDA_WHIP_AXIS` / `EDA_AXIS`）は、機械の測定が迷走したら目視読みが最終（角度の自動判定は止めてある）。`char_export.js` が書き出す目盛りつきの確認画像で読む。経緯：docs/sahou-keii.md#作法21
 
+### 作法22. Service Worker は入れない
+- オフライン化の Service Worker は採用しない（`ver.txt` 方式と衝突する）。更新の経路：起動のたびに `ver.txt` を `cache:'no-store'` ＋ `?_chk=<時刻>` で取り、新しければ `?_v=<新版>` を付けて本体へ跳ぶ。`ver.txt` が無ければ本体の `data-ver` を読む。どこにも中間のキャッシュを挟まない。経緯：docs/sahou-keii.md#作法22
+
 ### 作法24. 画面に出るものを直した回は、実機で見る所を書く
+- 画面に出るもの（見た目・字・並び・押した時の動き）を直した回は、検査を通しただけで済ませず、控えの `実機:` に**どの画面のどこが、どう変わっていれば合格か**まで書く（止まりはしない・作法29）。
 - 版を上げる仕掛けも併せて確かめる。`panel.html` の版は**三箇所を同時に**直す：`PANEL_VER`／`verTag` の字／`panel-ver.txt`（`cache:'no-store'` ＋ `?_chk=<時刻>` で見て、違えば `?_v=<新版>` で読み直す）。経緯：docs/sahou-keii.md#作法24
 
 ### 作法28. ファイルの置換は Edit の道具で行う
@@ -219,6 +231,7 @@ commit メッセージは、**v番号と変更内容を一行で書く**。
 
 ### 作法43. パネルを変えた回は、押す前に手元で panel-check の静かな部分を通す
 - `panel.html`・`panel-check.js` を変えた回は、押す前に `node panel-check.js --static`（ブラウザを立てない・数秒）を回し、全て PASS を見てから commit。結果（PASS 件数・所要）を `実測:` に。新しい項目はできるだけ静かな部分（`staticParts()` か ⑰）に置く。
+- ブラウザ込みの全部（`node panel-check.js`）は手元で回さない（雲の `check.yml` が回す）。雲が落ちたら戻さず前へ直す。
 - panel に新しい表示・釦・送りを足す直しは、同じ commit で panel-check に検査を足す。経緯：docs/sahou-keii.md#作法43
 
 ### 作法52. 急ぎは先に・書き替えの枠も並べて回す
