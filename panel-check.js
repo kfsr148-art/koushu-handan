@@ -2608,6 +2608,11 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       { const sv = PV2.sentView, e1 = { per: 0.8, nPer: 5, cur: { est: 1.5, used: 0.4 } }, t1 = sv({ stat: '作業中', foot: { wait: 5 } }, null, 16, e1), t2 = sv({ stat: '待機中', foot: { wait: 5 } }, null, 16, { per: 0.8, nPer: 5, cur: null }), t3 = sv({ stat: '作業中', foot: { wait: 3 } }, { n: 2, pct: 9.5, fb: 3 }, 16, null), hp2 = fs2.readFileSync(SRC, 'utf8');
         if (t1.pct === 1.1 && t1.src === '台帳 1件' && t2.pct === 0 && t2.n === 0 && t2.src === '' && t3.pct === 12.5 && t3.src === '' && typeof PV2.sentEst === 'function' && hp2.indexOf("(sn.src ? '（' + sn.src + '）' : '')") < 0 && hp2.indexOf("$('wjEst').textContent = (sn && (sn.n | 0) > 0) ? ('枠 ' + (sn.n | 0) + '件・予定 ' + (Math.round((Number(sn.pct) || 0) * 10) / 10).toFixed(1) + '%') : '';") >= 0) { ok('予定%は台帳と実測から出す：台帳の残り 1.1%（待ち5件は足さない）／待ちだけなら 0件・0%（パネルは件数と%を出さない）／実測も台帳も無い時だけ昔の数え（12.5%）・パネルは元の字を赤い行には出さない（v273・値は sent.src に残る）'); }
         else { ng('予定%の元の出し方が違う：' + JSON.stringify([t1, t2, t3])); } }
+      /* 枠 966 の足し：foot.allList がある時は、終わっていない枠を全部（今の枠の残り＋待ち・預け・下請け）足す。件数は「残り N件」と同じ PC.frameList、%は枠ごとの見込みの合計 */
+      { const sv = PV2.sentView, PCk = require(pth2.join(path.dirname(SRC), 'panel-core.js')), ft = { allList: [{ kind: '今', head: '枠 966（12-22 13:1x センコ）：一枠一本' }, { kind: '待ち', head: '枠 959（12-22 11:4x センコ）：探す' }, { kind: '預け', head: '枠 951（12-22 11:3x センコ）：裏取り' }] }, lv = '枠 966（12-22 13:1x センコ）：一枠一本', e9 = { per: 0.4, nPer: 5, cur: { est: 0.6, used: 0.1 }, byNo: { '959': 0.59 } };
+        const u1 = sv({ stat: '作業中', foot: ft }, { n: 0, pct: 0, fb: 1 }, 16, e9, lv), u2 = sv({ stat: '作業中', foot: { allList: ft.allList.slice(0, 2) } }, { n: 0, pct: 0, fb: 1 }, 16, e9, lv), fl = PCk.frameList(ft, lv);
+        if (u1.n === 3 && u1.n === fl.length && Math.abs(u1.pct - 1.5) < 0.051 && u1.items.length === 3 && u1.items[0].by === '台帳' && u1.items[1].by === '見込み' && u1.items[2].by === '実測' && u2.n === 2 && u2.pct < u1.pct) { ok('予定%は終わっていない枠を全部足す（枠 966）：件数は残り N件と同じ枠の並び・%は今の枠の台帳の残り＋枠ごとの見込み（無ければ実測の中央値）'); }
+        else { ng('終わっていない枠の足し方が違う（枠 966）：' + JSON.stringify([u1, u2, fl.length])); } }
       /* v268・v269（枠 三百五十九）：脈の赤い行と試しの知らせの釦（v268）・拾われなかったエラーの送り（v269）の検査。新しい表示・釦・送りを足す直しは、同じ commit でここに検査を足す。 */
       { const hp3 = fs2.readFileSync(SRC, 'utf8');
         let r1 = null;

@@ -164,17 +164,34 @@ function sentEst() {
     const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), now = Math.floor(Date.now() / 1000);
     const rows = String(fs.readFileSync(path.join(home, 'window-history.tsv'), 'utf8')).split(String.fromCharCode(10)).map(l => l.split(String.fromCharCode(9))).filter(c => c.length >= 5);
     const deltas = []; let st = null;
-    const cm = curCombo(), mineD = [];   // 枠 四百四十六：今の組（end 行の列10・11）の分も別に数える
-    rows.forEach(c => { const t = Number(c[0]); if (c[1] === 'start') { st = { t: t, w: Number(c[4]) }; } else if (c[1] === 'end' && st) { if (t >= now - 86400) { const dl = Number(c[4]) - st.w; if (dl > 0 && dl < 20) { deltas.push(dl); if (cm.m && c[10] === cm.m && c[11] === cm.e) { mineD.push(dl); } }   /* 0 は預けた・含めた枠の見かけの一件（使っていない）なので数えない */ } st = null; } });
+    const cm = curCombo(), mineD = [], durA = [], durM = [];   // 枠 四百四十六：今の組（end 行の列10・11）の分も別に数える   // 枠 966：分あたりの%（durA・durM＝その枠の分）
+    rows.forEach(c => { const t = Number(c[0]); if (c[1] === 'start') { st = { t: t, w: Number(c[4]) }; } else if (c[1] === 'end' && st) { if (t >= now - 86400) { const dl = Number(c[4]) - st.w, mn = (t - st.t) / 60; if (dl > 0 && dl < 20) { deltas.push(dl); durA.push([dl, mn]); if (cm.m && c[10] === cm.m && c[11] === cm.e) { mineD.push(dl); durM.push([dl, mn]); } }   /* 0 は預けた・含めた枠の見かけの一件（使っていない）なので数えない */ } st = null; } });
+    // 枠 966（足し）：枠ごとの見込み。frame-est.json の分（job-sync frame-in が受けた時に控える min）×直近24時間の実測の「分あたりの週%」（%の合計÷分の合計）。分が無い枠・実測が3件に満たない時は per（中央値）で数える
+    const dur = (mineD.length >= 3 ? durM : durA).filter(x => x[1] > 0), sumMin = dur.reduce((a, x) => a + x[1], 0), perMin = (dur.length >= 3 && sumMin > 0) ? dur.reduce((a, x) => a + x[0], 0) / sumMin : 0;
+    let byNo = {}; try { const fe = JSON.parse(fs.readFileSync(path.join(home, 'frame-est.json'), 'utf8')); if (perMin > 0) { Object.keys(fe).forEach(k => { const mn = Number(fe[k] && fe[k].min) || 0; if (mn > 0) { byNo[k] = Math.round(mn * perMin * 100) / 100; } }); } } catch (e) { byNo = {}; }
     let cur = null;
     try { const b = JSON.parse(fs.readFileSync(path.join(home, 'frame-budget.json'), 'utf8')), u = JSON.parse(fs.readFileSync(path.join(home, 'usage-frac.json'), 'utf8')), wn = Number(u.w.pct) + Number(u.w.frac || 0); if (b && !b.over && typeof b.est === 'number' && typeof b.startW === 'number') { cur = { est: b.est, used: Math.max(0, Math.round((wn - b.startW) * 100) / 100) }; } } catch (e) { }
     const useMine = mineD.length >= 3, dd = useMine ? mineD : deltas;
     let cb = ''; try { cb = String(JSON.parse(fs.readFileSync(path.join(home, 'frame-budget.json'), 'utf8')).basis || ''); } catch (e) { }
-    return { per: dd.length >= 3 ? Math.round(median(dd) * 100) / 100 : 0, nPer: dd.length, cur: cur, basis: (useMine ? '実測' + mineD.length + '件' : '目安') + '（' + (cm.m || '?') + '・' + (cm.e || '?') + '）', curBasis: cb };
+    return { per: dd.length >= 3 ? Math.round(median(dd) * 100) / 100 : 0, nPer: dd.length, cur: cur, byNo: byNo, perMin: Math.round(perMin * 10000) / 10000, basis: (useMine ? '実測' + mineD.length + '件' : '目安') + '（' + (cm.m || '?') + '・' + (cm.e || '?') + '）', curBasis: cb };
   } catch (e) { return null; }
 }
-function sentView(d, cl, capPct, est) {
-  const nw = (d && d.stat === '作業中') ? 1 : 0;   // 枠 四百三十：始まっていない順番待ち（wait）は件数にも予定の%にも入れない
+function sentView(d, cl, capPct, est, live) {
+  // 枠 966 の足し（2026-12-22・本人「枠1件で考えて0.何パーセントって出てるけど、そうじゃなくて、全部足した数を知りたい」）：
+  //   「枠 N件・予定 N%」と「セッション N%」は、まだ終わっていない枠を全部（今の枠の残り＋待っている枠・預けた枠・下請けの枠）足した数にする（枠 四百三十の「待ちは入れない」をやめる）。
+  //   枠の並びは「残り N件」と待ちの一覧と同じ PC.frameList(foot.allList, 今の仕事の名)。足しの鈴・済んだ枠は台帳（orders-count.js・bridge-ledger.js）で並びに入らない。
+  //   枠ごとの見込み：今の枠＝台帳（frame-budget.json）の残り、ほか＝frame-est.json の分×分あたりの週%（est.byNo）、無い枠は直近24時間の実測の中央値（est.per）。雲の待ち（棚）は%にだけ足す（件数は枠の並びと揃える）。
+  const FL = (d && d.foot && Array.isArray(d.foot.allList)) ? PC.frameList(d.foot, (typeof live === 'string') ? live : '') : null;
+  if (FL) {
+    const fb = (cl && cl.fb > 0) ? cl.fb : 3, nc = cl ? cl.n : 0, pc = cl ? cl.pct : 0, hasEst = !!(est && (est.per > 0 || est.cur)), per = (est && est.per > 0) ? est.per : fb;
+    let kb = 0, km = 0, kp = 0;
+    const items = FL.map(x => { let p, by; if (x.now && hasEst && est.cur) { p = Math.max(0, Math.round((est.cur.est - est.cur.used) * 100) / 100); by = '台帳'; kb++; } else if (hasEst && est.byNo && x.no && est.byNo[x.no] > 0) { p = est.byNo[x.no]; by = '見込み'; km++; } else { p = per; by = hasEst ? '実測' : '昔の数え'; kp++; } return { no: String(x.no || ''), t: String(x.t || '').slice(0, 40), now: !!x.now, pct: p, by: by }; });
+    const sum = Math.round((items.reduce((a, x) => a + x.pct, 0) + pc) * 10) / 10, cap = (Number(capPct) > 0) ? Number(capPct) : 16;
+    const src = [(kb ? '台帳 ' + kb + '件' : ''), (km ? '見込み ' + km + '件' : ''), (kp ? (hasEst ? '実測 ' : '昔の数え ') + kp + '件' : ''), (nc ? '雲 ' + nc + '件' : '')].filter(Boolean).join('＋');
+    return { n: items.length, nw: items.length, nc: nc, pct: sum, src: src, sess: Math.round(sum / cap * 1000) / 10, items: items, basis: est ? { per: est.basis || '', cur: est.curBasis || '' } : null };
+  }
+  // 枠の並び（foot.allList）が無い時だけ、前の数え（今の枠一件＋雲）
+  const nw = (d && d.stat === '作業中') ? 1 : 0;
   const fb = (cl && cl.fb > 0) ? cl.fb : 3, nc = cl ? cl.n : 0, pc = cl ? cl.pct : 0;
   let pct = Math.round((nw * fb + pc) * 10) / 10, src = '';
   if (est && (est.per > 0 || est.cur)) {   // 枠 三百五十二：台帳と実測から出す（件数×1%の決め打ちをやめる）
@@ -504,7 +521,7 @@ function panelView(d, notices, ntfySent, now) {
     owedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, owedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, rows: rows, kumo: ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : ((typeof d.temoto === 'string') ? d.temoto : ''), left: idle ? 0 : left, yoshiN: yoshiOpenList().length, statAt: (typeof d.statAt === 'number') ? d.statAt : 0, now: now, stepTotal: PC.stepsOf(d).total, stepDone: PC.stepsOf(d).done, waitN: (d.foot && Number(d.foot.wait) > 0) ? Number(d.foot.wait) : 0 });   // v250（枠 二百七十一）：ヨシ待ちが一件でもあれば作業中より先にヨシ待ち（パネルの headText と同じ）
   const shelfV = shelfView();
   const hops = hops0;   // 枠 565：本人が黒い窓に打つ一行（白枠の一番上・今は red の一番上にも）
-  return { stepLog: stepLogOf(d, now), ...(function () { const all = hops.map(x => ({ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：' + x.line })).concat(redThree(d, now).map(x => Object.assign({}, x, { t: KAN(x.t) }))); const strip = x => ({ k: x.k, t: x.t }); return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip) }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
+  return { stepLog: stepLogOf(d, now), ...(function () { const all = hops.map(x => ({ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：' + x.line })).concat(redThree(d, now).map(x => Object.assign({}, x, { t: KAN(x.t) }))); const strip = x => ({ k: x.k, t: x.t }); return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip) }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst(), (function () { try { return PC.jobTitle({ eta: { omote: omoteView(d, now) }, stat: d.stat, subj: String(d.subj || '') }); } catch (e) { return ''; } })()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
 }
 // v203（枠 五十）：omote／ura は {lines（様子を写すと同じ字。パネルの画面には出さない）, endAt（HH:MM・JST）, endSec, src（元の数の一言）, 元の数…}。E は d.eta（endat.js）。
 // v204（枠 五十一）：panel＝パネルの箱が今出している物だけ（gauge＝ゲージの横の小さい字・end＝「全部終わる見込み HH:MM」の一行。裏方は done／run も）。src・始まり・lines は state.json の中だけ。

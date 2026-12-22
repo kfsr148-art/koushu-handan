@@ -95,6 +95,22 @@ function markHandedFile(file, keys, opt) {
 // 2026-11-20 枠N：順番待ちに数えるのは「枠の印を出し始めた刻（14:19:48 の枠）より後に受けた未了」だけ。印が入る前に受けて結べなかった未了（この一日ぶん）は、待っている枠ではないので数えない（台帳の行には触らない）。
 //   ＊並びは新しい枠から（上から読めば、本当に待っている新しい枠が先に見える）。環境変数 OC_SINCE（作り値用）で刻を差し替えられる。
 const WAIT_SINCE = '2026-11-20 14:19:48';
+// 枠 966（2026-12-22）：一つの鈴で届いた枠は bridge-ledger.js が一枠一本の行に分ける（二枚目からは種類「橋（文書の枠を読む）・同じ鈴 <鈴の印>」）。
+//   控えの「枠:」に鈴の印があっても、同じ鈴の組の行は、窓が今受け持っている枠（控えの件名の番号・預けた仕事 job-stack.json の番号）だけを受け持ちに数え、残りは順番待ちに数える。
+//   組でない行は今まで通り「枠:」の刻で受け持ちに数える。返り：行 r が受け持ちなら true を返す判じ。
+function sameBellOf(id, at) { const m = /・同じ鈴 ([0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2})/.exec(String(id || '')); return m ? m[1] : String(at || ''); }
+function mineGroup(raw, note, mine) {
+  const size = {}; parse(raw).forEach(r => { if (/^橋/.test(String(r.id || '')) && /^（橋）/.test(String(r.item || ''))) { const b = sameBellOf(r.id, r.at); size[b] = (size[b] || 0) + 1; } });
+  const nos = new Set(), take = s => { (String(s || '').match(/枠[ 　]*[0-9]+(?:[ 　]*[・、][ 　]*[0-9]+)*/g) || []).forEach(x => (x.match(/[0-9]+/g) || []).forEach(n => nos.add(Number(n)))); };
+  take((/^件名:[ 　]*(.+)$/m.exec(String(note || '').replace(/^\uFEFF/, '')) || [])[1]);
+  try { JSON.parse(fs.readFileSync(ROOT + '/job-stack.json', 'utf8').replace(/^\uFEFF/, '')).forEach(j => take(j && j.job)); } catch (e) { }
+  return r => {
+    if (mine.indexOf(r.at) >= 0 && sameBellOf(r.id, r.at) === r.at && !(size[r.at] >= 2)) { return true; }
+    const b = sameBellOf(r.id, r.at);
+    if (size[b] >= 2 && (mine.indexOf(b) >= 0 || mine.indexOf(r.at) >= 0)) { const no = frameNo(r.item); return !no || nos.has(no); }
+    return mine.indexOf(r.at) >= 0;
+  };
+}
 function waitRows(raw, note, busy, now) {
   now = Number(now) || Math.floor(Date.now() / 1000);
   const since = String(process.env.OC_SINCE || WAIT_SINCE);
@@ -105,7 +121,7 @@ function waitRows(raw, note, busy, now) {
   const m = /^枠:[ 　]*(.+)$/m.exec(String(note || '').replace(/^\uFEFF/, ''));
   const mine = m ? m[1].split(/[・,、]/).map(s => s.trim()).filter(Boolean) : [];
   const b = busy || {}, open = ['UserPromptSubmit', 'PreToolUse', 'PostToolUse'].indexOf(String(b.ev || '')) >= 0;
-  if (mine.length) { return fresh.filter(r => mine.indexOf(r.at) < 0); }
+  if (mine.length) { const mg = mineGroup(raw, note, mine); return fresh.filter(r => !mg(r)); }
   if (!open) { return fresh; }
   return null;
 }
