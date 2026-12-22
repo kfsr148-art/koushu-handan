@@ -1,0 +1,22 @@
+枠 973 の確かめ（2026-12-22 18:1x〜18:22・hataraki-2・opus）
+直した所：C:/Users/user/.claude/job-sync.js の estHistory（台帳の中身を控え C:/Users/user/.claude/job-steps-hist-cache.json に、名前・mtime・大きさごとに残す。変わった台帳・新しい台帳だけ読み直す。控えが壊れている・読めない時は全部読む）
+写し：C:/Users/user/.claude/job-sync.js.bak-20261222-w973　node --check：通った
+
+■ 開くファイルの数（frame-in --dry・見込みを出す道を通る形。node -r で fs.readFileSync を数えた）
+  形：timeout 28 node job-sync.js frame-in "2026-12-22 18:09:41" "枠 9973（12-22 18:0x センコ）：試し" --steps "a|b" --mikomi 10 --dry
+  （枠 973 は登録済みで isCur になり estimateFrame を通らないので、通る形に枠 9973 で測った）
+  直す前：452 本（読みの時間 202ms・全体 1139ms）
+  直した後（控えが効いた二回目・三回目）：24 本（118ms・1024ms）／24 本（109ms・1108ms）
+  元の測り（cpu-prof・fi969）は一本あたり約 110ms だったので、遅い時の見積り：直す前 約 50 秒 → 直した後 約 2.6 秒
+
+■ 秒（窓の Bash と同じ形・timeout 28 node job-sync.js frame-in ... --dry）
+  この刻は機械の読み書きが大きく揺れた（同じ 200KB のファイルを読むのに 15ms の時と 1904ms の時があった）
+  直す前：1966ms・3601ms・1139ms
+  直した後：6153ms・6591ms・2061ms・1024ms・1108ms
+  （6 秒台の二回は枠 973 の登録済みの形で estHistory を通っていない回。cpu-prof では bridgeRename 3.5 秒（子の bridge-ledger.js と写しの読み）と frameFile 1.9 秒（rd）が占め、estHistory は出てこなかった）
+  切り離しの形（local-run）は測っていない（窓が fi973 に取っている）
+
+■ 見込みの数が同じ元
+  1. estimate "a|b|調べ c|本体 d" の出力（組の分の元の行と見込み 14分の行を含む全部）：直す前と、直した後の控え無し・控え有り 3 回が md5 で一致
+  2. estimate "a|b|調べ c|本体 d|パネル e|声 f"（見込み 20分）：直す前／控えを壊した時（'{broken'）／控えから 2 本を抜き、無い台帳を 1 本足した時／その次の回、の 4 つが md5 で一致（1fb7db9a）。足した幽霊の行は次の書き直しで消えた
+  3. frame-in --dry（枠 9973）の出力：直す前と後の違いは "at" の刻の一行だけ

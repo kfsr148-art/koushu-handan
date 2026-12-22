@@ -34,3 +34,35 @@
 - 動いている窓には Esc を送らない（E の 6 分の手を「受信箱へ一行」までにする）。止まっている窓にだけ next。
 - A が閉じている間は G・H は差し止めない（窓が出られない形を作らない）。
 - パネルの異変の一番上に、止めている元を一つだけ「何で・いつから・何が足りないか」で出す。
+
+## 表の抜け（働き手 hataraki-1 が足した・12-22 18:2x）
+
+| # | 台本（どこ） | 何を見て | いつ | 何をする |
+|---|---|---|---|---|
+| M | turn-mark.js:121-（枠 823 の門）の働き手の側 | A と同じ | 働き手（下請け）が道具を使う時ごと | 働き手の Edit・Write・Bash も断る。断った数（6 回）は窓と分け合う。urgent-gate.log の 14:58（SubagentHandback を二度）、969 の働き手が 17:49・18:05・18:10・18:19 に断られた。**窓の決めで外さない**（門を弱めない側）。下請けの返し SubagentHandback だけは通す（返せないと窓も止まる）。 |
+| N | 橋の「受領」の行（窓が書く字） | — | 窓が受領を書く時 | 字の刻が枠の印と合わない事が多い（「受領（17:0x・…）」「受領 2026-12-22 17:3x：…」）。字の刻で受けたかを決めると外れる。uketori.js は字の刻を読まず、見出しの id（Docs update の target）で決める。 |
+| O | tsumari-ban.js ④（受信箱の側） | 受信箱の [ ] の「橋（合図」の行 | 毎分 | 台帳の行が「該当せず」で閉じた鈴も、受信箱の行が [ ] のままだと数えた（16:55:46 の 16:49:50・17:15:42 の 17:02:20）。 |
+
+## 一つにまとめた後（12-22 18:2x・枠 969 の 2〜4）
+
+「受け取ったか」を決める所：`~/.claude/uketori.js` 一つ。
+
+uketori.js の答えを読む所：
+- turn-mark.js（門 A・PreToolUse）：`gateLate`
+- turn-mark.js（PostToolUse の Docs update）：`note`（受領を書いた見出しの id を uketori-anchors.tsv へ）
+- turn-mark.js（PreToolUse の frame-in の命令）：`noteTry`（uketori-tries.tsv へ）
+- bridge-ledger.js（B・枠 960）：recvHeads と uketori-anchors.tsv（受領を先に書いた枠）
+- bridge-ledger.js（--none）：`earlyReceipt`（鈴だけで枠なしを立てない）
+- tsumari-ban.js（D・E・F・K）：`pending`・`top`・`dropped`（読めない時だけ前の数え方）
+- stop-continue.js（G）：`gateLate`（門が閉じている間は差し止めない）
+- trouble-check.js（J の T1）：`earlyReceipt`
+
+別に数えたまま残る所（受けたかではない数え）：
+- stop-continue.js の untouched：受けた後の「着手したか」を数える（job-sync.log の frame-in）。
+- window-unstick.js（I）：受信箱の [ ] が 5 分より古いかで、窓を起こす。受けたかは決めない。
+- rewake.js（H）：受信箱の新しい行で、眠った窓を起こす。差し止めない。
+
+ぶつかりの今：
+- ★1：受領を先に書いても、後に書いても、書いた次の道具で門が開く（6.2 秒）。
+- ★2：門が閉じている間、G は差し止めない。
+- ★3：--merge の印は frame-in の行で受けた側に入る。動いている窓に Esc は送らない。

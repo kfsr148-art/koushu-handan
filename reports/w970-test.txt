@@ -18,3 +18,38 @@
 [合] 6 digest の頭（写した刻のすぐ下）：## 【比べ表が足りない・鈴を返した 12-22 17:20】足りない枠：枠 967／台帳の未了の枠が表に無い：枠 967。センコは senko/kurabe.md を鈴と同じ一回で書き直す
 
 合 6／6
+
+==== 裏取り 1 回目の直し：Check-SenkoBell を作り値で走らせた試し 2026-12-22 17:43:52 ====
+置き場 $Root=C:\Users\user\AppData\Local\Temp\claude\s\078682082510\scratchpad\w970\root（作り値）。inbox-watch.ps1 の本体は走らせず、Parser で関数（Check-SenkoBell・Check-SenkoRead・Get-PatrolBellNo・Invoke-GitQuiet・Get-SenkoReadAt）だけ読み、Get-SenkoHead と Say を偽に差し替えた。senko-peek は SENKO_PEEK_DIR・SHADOW_HOME・SHELF_FAKE_GH=1。動いている常駐・本物の受信箱・台帳・frames-in は触らない。
+[合] 1 表が無い鈴：inbox.txt 1→1行／frames-in.jsonl 1→1行（足した数 0・0）／senko-head.txt aaaaaaaa→11111111／窓の門の物（busy.txt・turn-state.txt・worker-wake.txt・frame-cut.txt・work-note.txt・last-order.txt）の印 bcd1bbffad→bcd1bbffad／鈴を見た印 prev-bel→prev-bel
+    Say：["枝 senko の鈴を返した（比べ表が足りない・窓へは渡さない）：aaaaaaaa → 11111111 縲先ｯ斐∋陦ｨ縺瑚ｶｳ繧翫↑縺・・驤ｴ繧定ｿ斐＠縺・12-22 17:44縲題ｶｳ繧翫↑縺・棧・壽棧 958繝ｻ譫 967・乗ｯ斐∋陦ｨ・・enko/kurabe.md・峨′辟｡縺・ゅそ繝ｳ繧ｳ縺ｯ senko/kurabe.md 繧帝斡縺ｨ蜷後§荳蝗槭〒譖ｸ縺咲峩縺"]
+[合] 2 一枠足りない鈴（967 が無い）：inbox.txt 1→1行／frames-in.jsonl 1→1行（足した数 0・0）／senko-head.txt aaaaaaaa→22222222／窓の門の物（busy.txt・turn-state.txt・worker-wake.txt・frame-cut.txt・work-note.txt・last-order.txt）の印 bcd1bbffad→bcd1bbffad／鈴を見た印 prev-bel→prev-bel
+    Say：["枝 senko の鈴を返した（比べ表が足りない・窓へは渡さない）：aaaaaaaa → 22222222 縲先ｯ斐∋陦ｨ縺瑚ｶｳ繧翫↑縺・・驤ｴ繧定ｿ斐＠縺・12-22 17:44縲題ｶｳ繧翫↑縺・棧・壽棧 967・丞床蟶ｳ縺ｮ譛ｪ莠・・譫縺瑚｡ｨ縺ｫ辟｡縺・ｼ壽棧 967縲ゅそ繝ｳ繧ｳ縺ｯ senko/kurabe.md 繧帝斡縺ｨ蜷後§荳蝗槭〒譖ｸ縺咲峩縺"]
+[合] 3 刻の合わない表の鈴：inbox.txt 1→1行／frames-in.jsonl 1→1行（足した数 0・0）／senko-head.txt aaaaaaaa→33333333／窓の門の物（busy.txt・turn-state.txt・worker-wake.txt・frame-cut.txt・work-note.txt・last-order.txt）の印 bcd1bbffad→bcd1bbffad／鈴を見た印 prev-bel→prev-bel
+    Say：["枝 senko の鈴を返した（比べ表が足りない・窓へは渡さない）：aaaaaaaa → 33333333 縲先ｯ斐∋陦ｨ縺瑚ｶｳ繧翫↑縺・・驤ｴ繧定ｿ斐＠縺・12-22 17:44縲題｡ｨ縺ｮ蛻ｻ 2026-12-22 16:27 縺碁斡縺ｮ蛻ｻ 2026-12-22 17:03 縺ｨ蜷医ｏ縺ｪ縺・ｼ亥燕縺ｮ陦ｨ縺ｮ菴ｿ縺・屓縺暦ｼ峨ゅそ繝ｳ繧ｳ縺ｯ senko/kurabe.md 繧帝斡縺ｨ蜷後§荳蝗槭〒譖ｸ縺咲峩縺"]
+[合] 4 全部そろった鈴：inbox.txt 1→2行／frames-in.jsonl 1→2行（足した数 1・1）／senko-head.txt aaaaaaaa→44444444／窓の門の物（busy.txt・turn-state.txt・worker-wake.txt・frame-cut.txt・work-note.txt・last-order.txt）の印 bcd1bbffad→bcd1bbffad／鈴を見た印 prev-bel→91afb559
+    Say：["枝 senko の合図を見た（頭 aaaaaaaa → 44444444）。橋と同じ道に乗せた：枠の印 2026-12-22 17:44:21・受信箱へ一行・台帳は frame-work が立てる"]
+    足された受信箱の行（頭 80 字）：[ ] 2026-12-22 17:44:21  橋（合図 17:44）：センコが橋の文書に枠を書いた合図（枝 senko の頭が変わった：aaaaaaaa →
+ps1 の構文検査（PowerShell の Parser・ParseFile C:/Users/user/.claude/inbox-watch.ps1）：誤り 0
+[合] 7 範囲・並びの行の番号：openNos=[950,951,952,953,954,955,956,957,961,962,967]（求める [950,951,952,953,954,955,956,957,961,962,967]・「・二重」の二は読まない）
+[合] 8 範囲の行を足した台帳で 962 だけ抜けた表：judge.ok=false・missing=[962]
+合 6／6（構文の誤り 0）
+
+==== 裏取り 2 回目の直し（全部を通し直し）：Check-SenkoBell を作り値で走らせた試し 2026-12-22 17:55:41 ====
+置き場 $Root=C:\Users\user\AppData\Local\Temp\claude\s\078682082510\scratchpad\w970\root（作り値）。inbox-watch.ps1 の本体は走らせず、Parser で関数（Check-SenkoBell・Check-SenkoRead・Get-PatrolBellNo・Invoke-GitQuiet・Get-SenkoReadAt）だけ読み、Get-SenkoHead と Say を偽に差し替えた。senko-peek は SENKO_PEEK_DIR・SHADOW_HOME・SHELF_FAKE_GH=1。動いている常駐・本物の受信箱・台帳・frames-in は触らない。
+[合] 1 表が無い鈴：inbox.txt 1→1行／frames-in.jsonl 1→1行（足した数 0・0）／senko-head.txt aaaaaaaa→11111111／窓の門の物（busy.txt・turn-state.txt・worker-wake.txt・frame-cut.txt・work-note.txt・last-order.txt）の印 bcd1bbffad→bcd1bbffad／鈴を見た印 prev-bel→prev-bel
+    Say：["枝 senko の鈴を返した（比べ表が足りない・窓へは渡さない）：aaaaaaaa → 11111111 縲先ｯ斐∋陦ｨ縺瑚ｶｳ繧翫↑縺・・驤ｴ繧定ｿ斐＠縺・12-22 17:56縲題ｶｳ繧翫↑縺・棧・壽棧 958繝ｻ譫 967・乗ｯ斐∋陦ｨ・・enko/kurabe.md・峨′辟｡縺・ゅそ繝ｳ繧ｳ縺ｯ senko/kurabe.md 繧帝斡縺ｨ蜷後§荳蝗槭〒譖ｸ縺咲峩縺"]
+[合] 2 一枠足りない鈴（967 が無い）：inbox.txt 1→1行／frames-in.jsonl 1→1行（足した数 0・0）／senko-head.txt aaaaaaaa→22222222／窓の門の物（busy.txt・turn-state.txt・worker-wake.txt・frame-cut.txt・work-note.txt・last-order.txt）の印 bcd1bbffad→bcd1bbffad／鈴を見た印 prev-bel→prev-bel
+    Say：["枝 senko の鈴を返した（比べ表が足りない・窓へは渡さない）：aaaaaaaa → 22222222 縲先ｯ斐∋陦ｨ縺瑚ｶｳ繧翫↑縺・・驤ｴ繧定ｿ斐＠縺・12-22 17:56縲題ｶｳ繧翫↑縺・棧・壽棧 967・丞床蟶ｳ縺ｮ譛ｪ莠・・譫縺瑚｡ｨ縺ｫ辟｡縺・ｼ壽棧 967縲ゅそ繝ｳ繧ｳ縺ｯ senko/kurabe.md 繧帝斡縺ｨ蜷後§荳蝗槭〒譖ｸ縺咲峩縺"]
+[合] 3 刻の合わない表の鈴：inbox.txt 1→1行／frames-in.jsonl 1→1行（足した数 0・0）／senko-head.txt aaaaaaaa→33333333／窓の門の物（busy.txt・turn-state.txt・worker-wake.txt・frame-cut.txt・work-note.txt・last-order.txt）の印 bcd1bbffad→bcd1bbffad／鈴を見た印 prev-bel→prev-bel
+    Say：["枝 senko の鈴を返した（比べ表が足りない・窓へは渡さない）：aaaaaaaa → 33333333 縲先ｯ斐∋陦ｨ縺瑚ｶｳ繧翫↑縺・・驤ｴ繧定ｿ斐＠縺・12-22 17:56縲題｡ｨ縺ｮ蛻ｻ 2026-12-22 16:27 縺碁斡縺ｮ蛻ｻ 2026-12-22 17:03 縺ｨ蜷医ｏ縺ｪ縺・ｼ亥燕縺ｮ陦ｨ縺ｮ菴ｿ縺・屓縺暦ｼ峨ゅそ繝ｳ繧ｳ縺ｯ senko/kurabe.md 繧帝斡縺ｨ蜷後§荳蝗槭〒譖ｸ縺咲峩縺"]
+[合] 4 全部そろった鈴：inbox.txt 1→2行／frames-in.jsonl 1→2行（足した数 1・1）／senko-head.txt aaaaaaaa→44444444／窓の門の物（busy.txt・turn-state.txt・worker-wake.txt・frame-cut.txt・work-note.txt・last-order.txt）の印 bcd1bbffad→bcd1bbffad／鈴を見た印 prev-bel→91afb559
+    Say：["枝 senko の合図を見た（頭 aaaaaaaa → 44444444）。橋と同じ道に乗せた：枠の印 2026-12-22 17:56:23・受信箱へ一行・台帳は frame-work が立てる"]
+    足された受信箱の行（頭 80 字）：[ ] 2026-12-22 17:56:23  橋（合図 17:56）：センコが橋の文書に枠を書いた合図（枝 senko の頭が変わった：aaaaaaaa →
+ps1 の構文検査（PowerShell の Parser・ParseFile C:/Users/user/.claude/inbox-watch.ps1）：誤り 0
+[合] 7 範囲・並びの行の番号：openNos=[950,951,952,953,954,955,956,957,961,962,967]（求める [950,951,952,953,954,955,956,957,961,962,967]・「・二重」の二は読まない）
+[合] 8 範囲の行を足した台帳で 962 だけ抜けた表：judge.ok=false・missing=[962]
+[合] 9 台帳 2740 行の形「（橋）枠 948（12-22 08:0x センコ）・枠 949（12-22 08:0x センコ）」：frameNos=[948,949]（求める [948,949]）
+[合] 10 「（橋）枠 970・三 段に割る」：frameNos=[970]（求める [970]・漢数字の 3 を読まない）
+[合] 11 2740 行の形を足した台帳で 949 だけ抜けた表：judge.ok=false・missing=[949]（求める [949]）
+合 9／9（構文の誤り 0）
