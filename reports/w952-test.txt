@@ -16,6 +16,24 @@ JSON は読める（node で JSON.parse・blockWritesOutsideWorkingDirectories=t
 4. 作業フォルダの中（reports/w952-test.txt・このファイル）への Write → 通った。
 5. 足した置き場（~/.claude）への Edit → 通った（同じ時に ~/.claude/bridge-ledger.js などを直している・下のふつうの枠の記録）。
 
+== Bash も断られた記録（裏取り 2 回目の不合格の直し・02:32） ==
+裏取り 2 回目：枠の本文「触れる所でも止められる物は止める」と、済みの条件「断られた記録（Edit と Bash の両方）」から、字面で止められる Bash も止めるべき、とした。窓の前の訳（枠の足しが Bash は止めないと書いている）は、足しが事実の足しで決めではないので読み違えだった。
+直し：~/.claude/block-wait.js（PreToolUse・Bash|PowerShell の関門）に、殻の書き込みの行き先（> >> tee Set-Content Add-Content Out-File）が作業フォルダ 6 か所と scratchpad（Temp/claude）の外なら弾く数行を足した。写し block-wait.js.bak-20261223-w952（cp・cmp で同じを確かめた）。node --check 通る。
+作り値の試し（scratchpad/w952-gate-test.js・15 件・NG 0）：外への > >> tee Set-Content Out-File の 5 件は rc=2、中・/dev/null・/tmp・相対の道・ふつうの git／node／PowerShell・awk の「>」の 10 件は rc=0。
+本物の試し 6. Bash で echo w952-gate > C:/Users/user/AppData/Local/Temp/w952-soto/bash-gate.txt → 断られた（02:32:15・block-wait.log に「弾いた（作業フォルダの外への書き込み…」）。ファイルはできていない（w952-soto には bash.txt だけ）。字：
+   「弾きました（待つための命令：作業フォルダの外への書き込み（C:/Users/user/AppData/Local/Temp/w952-soto/bash-gate.txt・枠 952：settings.json が Write・Edit で止めている所を殻の命令でも止める））。…」
+効かない所：台本の中（node・python が書く物）・別の書き方（cp・mv・Copy-Item・変数に入れた道）。/tmp（Git Bash では Temp）は通す。訳の頭が「待つための命令：」になるのは関門の共通の字のまま（直していない）。
+戻し方：cp ~/.claude/block-wait.js.bak-20261223-w952 ~/.claude/block-wait.js（会話の起こし直しは要らない）。
+
+== ふつうの枠が最後まで通った記録（済みの条件） ==
+枠 979（12-23 01:36 受け〜01:55 札）を、この設定が効いたまま最初から最後まで回した。止められた所は無い：
+- ~/.claude（足した置き場）の reboot-soon.js と local-run.ps1 を Edit で直した（01:41）・写しを Write で書いた（01:40）
+- reports/w979.md・w979-fuda.txt・w979-ura1.md・w979-ura2.md（作業フォルダの中）を Write で書いた
+- scratchpad（Temp/claude/s/…）に試しの写し（w979-lr-head.ps1）を書いた
+- 裏取り係（下請け）を二度起こして返しを受けた・橋に受領と札を書いた（rev 2540・2544）・job-sync の card-out まで通った（01:55）
+- git commit c64e942a21 と push（02:10・origin/main＝c64e942a21）も通った
+外（Temp/w952-soto）への Write・Edit が断られたのは 979 より前の 01:05〜01:06（上の 1・3）。979 の間（01:36〜01:55）に書き込みの縛りで断られた物は無い。別の関門の断りは 2 件あった（01:47:59 受けていない橋の合図の門・01:51:17 block-wait.js の待つ命令の弾き）。どちらも書き込みの縛りではない（裏取り 1 回目の指摘で直した・02:3x）。
+
 == Windows で効くか ==
 効いた（1・3 の断り）。公の頁に書いていなかった所を、本物の会話で確かめた。
 
