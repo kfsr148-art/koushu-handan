@@ -1552,7 +1552,7 @@ function staticParts() {
     { const HOME = path.join(require('os').homedir(), '.claude'), rdH = (f) => { try { return fs.readFileSync(path.join(HOME, f), 'utf8'); } catch (e) { return null; } };
       const IW = rdH('inbox-watch.ps1'), CD = rdH('compare-dest.js'), TM = rdH('turn-mark.js');
       if (IW == null || CD == null || TM == null) { note('~/.claude の台本が無い（雲）ので、運ぶ手の字面は見ない'); }
-      else if (IW.indexOf("'\"steps\":'     + $stepsJson") >= 0 && IW.indexOf("'\"pubVer\":'    + (ToJson $pubVer)") >= 0 && IW.indexOf("Join-Path $Root 'compare-dest-state.json'") >= 0 && IW.indexOf("-cmatch '^\\[( |x|雲|決)\\]") >= 0 && /mem\.pub = \{ ver: String\(r\.pubPanel\), since: NOW/.test(CD) && !/s\.sNow = d\.sNow/.test(TM)) { ok('運ぶ手：inbox-watch.ps1 が state.json に steps（readSteps と同じ読み方）と pubVer／pubVerAt を足す・compare-dest.js が公開の版を pub に控える（版が替わった時だけ since を打つ）・turn-mark.js は段の欄を書かない'); }
+      else if (IW.indexOf("'\"steps\":'     + $stepsJson") >= 0 && IW.indexOf("'\"pubVer\":'    + (ToJson $pubVer)") >= 0 && IW.indexOf("Join-Path $Root 'compare-dest-state.json'") >= 0 && /-cmatch '\^\\\[\( \|x\|雲\|決(\|下)?\)\\\]/.test(IW) && /mem\.pub = \{ ver: String\(r\.pubPanel\), since: NOW/.test(CD) && !/s\.sNow = d\.sNow/.test(TM)) { ok('運ぶ手：inbox-watch.ps1 が state.json に steps（readSteps と同じ読み方・枠 1002 の [下] も段に読む）と pubVer／pubVerAt を足す・compare-dest.js が公開の版を pub に控える（版が替わった時だけ since を打つ）・turn-mark.js は段の欄を書かない'); }
       else { ng('運ぶ手の字面が違う（inbox-watch.ps1・compare-dest.js・turn-mark.js）'); } }
     /* 六、endat.js：生の段（[雲] も未済の段に数える）・見込みの書き替えはその刻から数え直す（前の見込みの延びを捨てる）・その後の段は 新しい見込み÷その時の残り で延ばす */
     { const os = require('os'), T = fs.mkdtempSync(path.join(os.tmpdir(), 'koushu-steps-')), W = (n, t) => { const p = path.join(T, n); fs.writeFileSync(p, t); return p; };
@@ -3008,6 +3008,14 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       { in: '2026-12-15 10:00:00', name: '枠 911：長い枠', owner: '', state: '順番待ち', open: 3, kime: 0, kumo: 0, total: 4 }] });
     const w754 = ['枠 912：作業中・段 0/1', '枠 912：急ぎで割り込んだ 10:05（預けた：枠 911：長い枠・どこまで：二）', '枠 911：順番待ち・段 1/4'];
     if (JSON.stringify(r754) === JSON.stringify(w754)) { ok('枠 754：急ぎで割り込んだ枠は、枠の行の下に預けた仕事とどこまでを一行（urgent の無い枠には出ない）'); } else { ng('枠 754 の急ぎの一行が違う：' + JSON.stringify(r754)); }
+    /* 枠 1000（v372）：雲で走り中は、雲待ちの台帳（kumoWait）の枠と runid が ura.cloud.running の id に結べた時だけ。枠と関わらない流れ（自動検査と配信・YouTube の要点）が走っていても、順番待ちの枠・結べない枠は前の字のまま */
+    {
+      const F1000 = [{ in: 'a', name: '枠 1000：パネル', owner: '窓', state: '並び', open: 1, kime: 0, kumo: 1, total: 3 }, { in: 'b', name: '枠 999：要点', owner: '窓', state: '順番待ち', open: 0, kime: 0, kumo: 2, total: 3 }];
+      const RUN = { sub: { items: [] }, cloud: { running: [{ id: 111, name: '自動検査と配信' }, { id: 222, name: 'YouTube の要点' }] } };
+      const q0 = FO({ frames: F1000, ura: RUN }), q1 = FO({ frames: F1000, ura: RUN, kumoWait: { state: 'waiting', subj: '枠 1000 検査', runid: '333', local: false } }), q2 = FO({ frames: F1000, ura: RUN, kumoWait: { state: 'waiting', subj: '枠 1000 検査', runid: '222', local: false } });
+      const W0 = ['枠 1000（窓）：並び・雲待ち 1・段 1/3', '枠 999（窓）：順番待ち・雲待ち 2・段 1/3'];
+      if (JSON.stringify(q0) === JSON.stringify(W0) && JSON.stringify(q1) === JSON.stringify(W0) && JSON.stringify(q2) === JSON.stringify(['枠 1000（窓）：雲で走り中・雲待ち 1・段 1/3', '枠 999（窓）：順番待ち・雲待ち 2・段 1/3'])) { ok('枠 1000：雲で走り中は台帳の枠と runid が雲の走りの id に結べた時だけ（枠と関わらない流れ・順番待ちは前の字）'); } else { ng('枠 1000 の雲で走り中の見分けが違う：' + JSON.stringify([q0, q1, q2])); }
+    }
     if (good && wired && pvOk) { ok('枠ごとの担当と待ちの訳（framesOf）：frames が無い→行なし・済は出さない・「枠 N（担当）：状態・訳・段 済/全部」・why＞許可待ち＞雲待ち・全部一行ずつ（枠 975）・パネルは手伝いの下に .m（split）の字・panel-view.js も同じ PC.framesOf'); }
     else { ng('枠ごとの行が違う（中身 ' + good + '・パネルの配り ' + wired + '・panel-view ' + pvOk + '）：' + JSON.stringify([r1, many])); }
   }

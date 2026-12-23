@@ -106,6 +106,8 @@
          Claude アプリの Code タブから直に指せるようになったので、パネルから送る必要がない。
          このパネルは「見る」ためだけの道具になった。 -->
     <!-- 枠 846（v338・2026-12-17 本人「使用量の三つは画面を動かすと見えなくなる。上の段（枠の題・終了予定・猫）へ移して動かしても見えるように」）：使用量の三本を見出しの帯（position:sticky）の中、終了予定の行（#state）の下へ移した。見た目（.usage の CSS）と塗る所（paintUsage）は今のまま -->
+    <!-- 枠 996 の 1・枠 1000（v371）：手元の下請けの本数・雲の本数・VAIO の空きメモリと測った刻（panel-core.js の honLine・state.json の ura と freeMem）。測って5分を超えたら黄の字と「古い」。使用量の三本のすぐ上（使用量と見出しの帯の閉じの間・使用量から釦までの器の並びは今のまま） -->
+    <p class="hon-line" id="honLine" hidden></p>
     <div class="usage" id="usageTag" hidden></div>
     <p class="usage-msg" id="usageMsg" hidden></p>
   </header>

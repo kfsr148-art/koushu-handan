@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '370';
+  var VER = '372';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -272,16 +272,29 @@
        刻を待つ段（o.toki・[刻]）は「MM-DD HH:MM に：枠 N・段の字」の一行ずつ（残りの数には入れない）。並びは オヌシの一手 → 動いている枠 → 刻待ち */
     var lab = function (o) { var nm = wakuNum(s(o.name)), fm = /枠[ 　]*([0-9]+)/.exec(nm); return fm ? ('枠 ' + fm[1]) : (nm ? (nm.length > 20 ? nm.slice(0, 20) + '…' : nm) : ('枠 ' + s(o['in']))); };
     var live = a.filter(function (o) { return o && typeof o === 'object' && s(o.state) !== '済'; });
-    var H = [], L = [], T = [];
+    /* 枠 1000（v371）：今本当に走っている枠と、並んで待っているだけの枠を分ける。拠り所は state.json にある物だけ：
+       窓＝stat が「作業中」の間の subj の頭（「枠 N・M（…）：」の N と M）／手伝い＝ura.sub.items の frame（本数）／
+       雲（v372・裏取りの条件3）＝雲待ちの台帳（state.json の kumoWait：state・mark・subj・runid・local）が waiting で、その subj（無ければ mark の wN）の枠と、
+       runid が ura.cloud.running の id に在る時だけ。結べない枠（枠と関わらない流れ・順番待ち・手元の待ち）は前の字（雲待ち N）のまま青へ寄せない。
+       走っている枠は状態の字を「走り中」（手伝い N本 を添える）か「雲で走り中」にして、並びの頭へ寄せる。拠り所が無い（v が配列・subj も ura も無い）時は前と同じ字と並び */
+    var V = (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}, U = (V.ura && typeof V.ura === 'object') ? V.ura : {};
+    var curN = {}, hN = {}, KW = kumoWaitOf(V), cloudN = '';
+    if (KW.wait && !KW.local && KW.frame && KW.runid && (U.cloud && Array.isArray(U.cloud.running) ? U.cloud.running : []).some(function (x) { return x && String(x.id) === KW.runid; })) { cloudN = KW.frame; }
+    if (s(V.stat) === '作業中') { var sh = s(V.subj).split('：')[0].replace(/（[^）]*）/g, ''); if (/枠/.test(sh)) { (sh.match(/[0-9]+/g) || []).forEach(function (k) { curN[String(Number(k))] = true; }); } }
+    ((U.sub && Array.isArray(U.sub.items)) ? U.sub.items : []).forEach(function (y) { var k = (y && y.frame != null && isFinite(Number(y.frame))) ? String(Number(y.frame)) : ''; if (k) { hN[k] = (hN[k] || 0) + 1; } });
+    var H = [], L = [], R = [], T = [];
     live.forEach(function (o) {
       var op = n(o.open), ki = n(o.kime), ku = n(o.kumo), tot = n(o.total), rest = op + ki + ku;
       if (o.human) { H.push('オヌシの一手：' + s(o.human)); }
       else if (rest > 0) {
         var ow = s(o.owner), why = s(o.why) || (ki > 0 ? '許可待ち ' + ki : '') || (ku > 0 ? '雲待ち ' + ku : '');
         var dn = Math.max(0, tot - rest), stp = tot > 0 ? ('段 ' + dn + '/' + tot) : '';
-        L.push(lab(o) + (ow ? '（' + ow + '）' : '') + '：' + [s(o.state), why, stp].filter(Boolean).join('・'));
+        var fk = (/枠[ 　]*([0-9]+)/.exec(lab(o)) || [])[1], fkn = fk ? String(Number(fk)) : '', hc = fkn ? (hN[fkn] || 0) : 0, onCloud = !!fkn && fkn === cloudN;
+        var run = !!fkn && (curN[fkn] || hc > 0 || onCloud), stw = run ? [(onCloud && !curN[fkn] && hc === 0) ? '雲で走り中' : '走り中', hc > 0 ? '手伝い ' + hc + '本' : ''].filter(Boolean).join('・') : s(o.state);
+        var G = run ? R : L;
+        G.push(lab(o) + (ow ? '（' + ow + '）' : '') + '：' + [stw, why, stp].filter(Boolean).join('・'));
         /* 枠 754（v312）：急ぎで割り込んだ枠は、預けた仕事とどこまでを一行（job-sync の台帳の「急ぎ:」→ count --all の o.urgent） */
-        if (s(o.urgent)) { var ug = s(o.urgent); L.push(lab(o) + '：' + (ug.length > 60 ? ug.slice(0, 60) + '…' : ug)); }
+        if (s(o.urgent)) { var ug = s(o.urgent); G.push(lab(o) + '：' + (ug.length > 60 ? ug.slice(0, 60) + '…' : ug)); }
       }
       (Array.isArray(o.toki) ? o.toki : []).forEach(function (t) {
         var at = s(t && t.at), m = /^[0-9]{4}-([0-9]{2}-[0-9]{2})(?: ([0-9]{1,2}:[0-9]{2}))?/.exec(at), tx = s(t && t.t);
@@ -289,7 +302,31 @@
       });
     });
     /* 枠 975（v369・センコ）：「ほか N枠」にまとめず、並んでいる枠は何本でも全部一行ずつ出す（前は五つまで＋「ほか N枠」） */
-    return H.concat(L, T);
+    return H.concat(R, L, T);
+  }
+  /* 枠 1000（v372）：雲待ちの台帳（state.json の kumoWait・inbox-watch.ps1 が kumo-wait.txt から写す）→ { wait（state が waiting）, local（手元の待ち）, frame（subj の「枠 N」・無ければ mark の wN）, runid } */
+  function kumoWaitOf(d) {
+    var K = (d && d.kumoWait && typeof d.kumoWait === 'object') ? d.kumoWait : null, s = function (x) { return String(x == null ? '' : x).trim(); };
+    if (!K) { return { wait: false, local: false, frame: '', runid: '' }; }
+    var fm = /枠[ 　]*([0-9]+)/.exec(s(K.subj)) || /^w([0-9]+)/.exec(s(K.mark));
+    return { wait: s(K.state) === 'waiting', local: K.local === true || /^local:/.test(s(K.runid)), frame: fm ? String(Number(fm[1])) : '', runid: s(K.runid) };
+  }
+  /* 枠 996 の 1・枠 1000（v371・v372）：パネルの頭の一行「手元 N本・雲 N本・空き N.NGB（HH:MM）」。
+     手元＝ura.sub.running（無ければ items の数）＋雲待ちの台帳の手元の待ち（local:）・雲＝雲待ちの台帳の待ちの数（gh run list の全部ではない）・
+     空き＝freeMem（{at: 測った刻の秒, mb}・inbox-watch.ps1 が free-mem.txt を写す・mb が欠けたら null）。
+     nowSec は呼ぶ側が渡す。測った刻が 300 秒より前・刻が無い・空きが無いなら old=true（黄）。ura も kumoWait も無ければ本数は「?」。いつも行を返す */
+  function honLine(d, nowSec) {
+    d = (d && typeof d === 'object') ? d : {};
+    var U = (d.ura && typeof d.ura === 'object') ? d.ura : null, F = (d.freeMem && typeof d.freeMem === 'object') ? d.freeMem : null, KW = kumoWaitOf(d), hasK = !!(d.kumoWait && typeof d.kumoWait === 'object');
+    var S = (U && U.sub) || {};
+    var sub = (typeof S.running === 'number' && S.running >= 0) ? Math.floor(S.running) : (Array.isArray(S.items) ? S.items.length : null);
+    var kl = (KW.wait && KW.local) ? 1 : 0, kc = (KW.wait && !KW.local) ? 1 : 0;
+    var loc = (sub === null && !hasK) ? null : (sub || 0) + kl, cl = (!hasK && !U) ? null : kc;
+    var mb = (F && F.mb !== null && F.mb !== undefined && F.mb !== '') ? Number(F.mb) : NaN, at = F ? Number(F.at) : 0, now = Number(nowSec) || 0;
+    var okMb = isFinite(mb) && mb >= 0, old = !(at > 0) || !okMb || (now > 0 && now - at > 300) || loc === null || cl === null;
+    var mem = okMb ? ('空き ' + (mb / 1024).toFixed(1) + 'GB') : '空き ?';
+    var when = (at > 0) ? ('（' + pad2s(at) + ((now > 0 && now - at > 300) ? '・古い' : '') + '）') : '（刻なし）';
+    return { t: '手元 ' + (loc === null ? '?' : loc) + '本・雲 ' + (cl === null ? '?' : cl) + '本・' + mem + when, old: old, local: loc, cloud: cl, mb: okMb ? mb : null, at: at };
   }
   /* 枠 748（v310）：札が「読まなくてよい札」（✅ 終わりました・返事不要）か。題の字で見る（panel.html の isDoneNotice と同じ決め＋返事不要・頭の ✅） */
   /* 枠 759（v314・2026-12-15 本人の言葉「返事パネルのこれ、文字がごちゃごちゃ出過ぎてて何やってるかわかんねえ」）：表の仕事の箱の二行。
@@ -594,7 +631,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });

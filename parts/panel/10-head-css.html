@@ -362,6 +362,10 @@
   .foot-group{display:block; margin:0 0 calc(8px + env(safe-area-inset-bottom)); padding:0;}
   .usage-when .u-old{color:var(--ask);}
   .usage-msg{margin:0 14px 4px; font-size:12px; color:var(--dim); text-align:center;}
+  .hon-line{margin:0 14px 4px; font-size:11px; color:var(--dim); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}   /* 枠 996 の 1（v371）：使用量の下の小さい灰の一行 */
+  .hon-line.old{color:var(--ask);}   /* 測って5分を超えた空きメモリ */
+  .m.split.frun{color:var(--wait); font-weight:700;}   /* 枠 1000（v371）：今走っている枠の行は青の太字 */
+  .m.split.fwait{opacity:.6;}   /* 並んで待っているだけの枠の行は薄く */
   /* ＊使用量の下の断り書きの飾り（.usage-note）は、行ごと **v71 で外した**。
        ＊下端の余白はこの札が持っていたので、取得時刻の行（.usage-when）へ移した。 */
   /* 一覧が0件のときの理由。白紙にしない。 */

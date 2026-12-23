@@ -47,6 +47,7 @@
         var mkm = String(d.mikomi || '').match(/(\d+)/);
         lastMikomiMin = mkm ? parseInt(mkm[1], 10) : 0;
         lastMikomiRaw = String(d.mikomi || '').trim(); applySteps(d);   /* v180・v212：段の数・今の段は stepsOf（生の段から毎回数える） */
+        try { var hlEl = $('honLine'), hl = core().honLine(d, Math.floor(Date.now() / 1000)); if (hlEl) { hlEl.textContent = hl ? hl.t : ''; hlEl.hidden = !hl; hlEl.classList.toggle('old', !!(hl && hl.old)); } } catch (e) { }   /* 枠 996 の 1（v371）：頭の「手元 N本・雲 N本・空き N.NGB（HH:MM）」・5分を超えたら黄と「古い」 */
         try { paintQuiet(); } catch (e) { }   /* v313（枠 756）・v310（枠 748）：生存の途切れ（lastLost・lastChecking）を見た後で */
 
         paintBar();
