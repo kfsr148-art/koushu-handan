@@ -29,6 +29,7 @@
         /* v166：手番が閉じている間の雲待ちは、状態を作業中にせず、手待ちの下に一行（検査中：題・見込み HH:MM）。state.json の kumo。 */
         lastNya = (d.panelView && typeof d.panelView.nya === 'string') ? d.panelView.nya : '';   /* 枠 三百七十五 */
         lastHori = (d.panelView && d.panelView.hori && typeof d.panelView.hori === 'object') ? d.panelView.hori : null; try { paintOkiba(); } catch (e) { }   /* 枠 886 */
+        lastHoriTop = (d.panelView && d.panelView.horiTop && typeof d.panelView.horiTop === 'object') ? d.panelView.horiTop : null; try { paintHoriTop(); } catch (e) { }   /* 枠 998（v373）：置き場の上の 10 件 */
         lastTemoto = (typeof d.temoto === 'string') ? d.temoto : ''; lastModel = (d.panelView && d.panelView.model && typeof d.panelView.model === 'object') ? d.panelView.model : null;   /* v287 */ lastYoshiOpen = (d.panelView && Array.isArray(d.panelView.yoshiOpen)) ? d.panelView.yoshiOpen.filter(function (m) { return typeof m === 'string' && /^y[0-9]{4}-[0-9]{4}/.test(m); }) : []; lastHumanOp = hopList(d); hopReady = true; try { paintYoshiBtn(); } catch (e) { } lastShadowBox = (d.panelView && d.panelView.shadowBox && typeof d.panelView.shadowBox === 'object') ? d.panelView.shadowBox : null; lastShelf = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf === 'object') ? d.panelView.shelf : null; try { var wj = (d.panelView && d.panelView.weekJob && typeof d.panelView.weekJob === 'object') ? d.panelView.weekJob : null, wjB = $('weekJob'), wjCapT = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf.capacity === 'string') ? d.panelView.shelf.capacity : ''; if (wjB) { var sn = (d.panelView && d.panelView.sent && typeof d.panelView.sent === 'object') ? d.panelView.sent : null; $('wjEst').textContent = (sn && (sn.n | 0) > 0) ? ('枠 ' + (sn.n | 0) + '件・予定 ' + (Math.round((Number(sn.pct) || 0) * 10) / 10).toFixed(1) + '%') : '';   /* v273（枠 三百五十六・本人の決め）：赤い行のカッコ（予定%の元の短い字）は頭の字と重なって読めないので消した。sent.src の値は残す（字には出さない） */ $('wjNow').textContent = (sn && (sn.n | 0) > 0 && typeof sn.sess === 'number') ? ('セッション ' + (Math.round((Number(sn.sess) || 0) * 10) / 10).toFixed(1) + '%') : ''; $('wjCap').textContent = wjCapT; var eAt = (d.panelView && d.panelView.all && typeof d.panelView.all.fullEndAt === 'string' && d.panelView.all.fullEndAt) ? d.panelView.all.fullEndAt : ((d.panelView && d.panelView.all && typeof d.panelView.all.endAt === 'string' && d.panelView.all.endAt) ? d.panelView.all.endAt : '');   /* 枠 810（v329）：終了予定は順番待ちを一件ずつ足した全部の終わり（endat.js の fullEndAt）。無い時は今の仕事の終わり */ var wjE = $('wjEnd'); if (wjE) { var wjNo = !eAt && d.stat === '作業中'; wjE.textContent = eAt ? ('終了予定 ' + eAt) : (wjNo ? '終了予定 未記入' : ''); wjE.classList.toggle('wj-none', wjNo); }   /* 枠 797（v325）：作業中なのに刻が無い（窓が仕事の台帳を立てる前に動いた）時は黙って消さず赤で「終了予定 未記入」 */   /* v286（枠 四百三十）：刻が無い時は出さない（前は 0:00） */ var wl = $('wjLoop'); if (wl) { wl.textContent = (d.panelView && typeof d.panelView.loopLine === 'string') ? d.panelView.loopLine : ''; }   /* v278（枠 三百七十六）：直しの輪の一行（古い待ちの赤い行は外した） */
           wjB.hidden = false; }   /* v253（枠 二百七十六）：終了予定は常に出す（仕事が無い時・実測が無い時も 0:00） */   /* v237（枠 二百三十五）：下の『見込み』『今まで』は消し、送ってまだ終わっていない枠（窓も雲も合わせ）の件数と使用予定%。セッション（wjCap）は残す */ } catch (e) { }   /* v226（枠 百六十五）：今の仕事の週の使用量（state.json の panelView.weekJob・仕事が無い時は載らない） */ try { paintShelf(); } catch (e) { }   /* v225（枠 百六十二）：棚の釦と一覧の材料（state.json の panelView.shelf） */   /* v224（枠 百五十六）：影の仕事の箱（state.json の panelView.shadowBox・走っている間だけ載る） */
         lastKumo = ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : lastTemoto;   /* v169：現場猫の一言と上の帯が雲の見込みを見る（v218：手元の待ちも同じに見る） */
@@ -318,6 +319,39 @@
     var its = (s && Array.isArray(s.ideaList)) ? s.ideaList : [];
     box.innerHTML = '<div class="sh-h">案 ' + n + '件（寝かせてある・本人が「やる」と言うまで回さない）</div>' + (its.length ? its.map(function (x) { return '<p class="sh-i"><span class="sh-t">#' + (x.no | 0) + ' ' + esc(String(x.what || x.title || '')) + '</span><span class="sh-m">今はやらない訳：' + esc(String(x.why || '')) + '</span></p>'; }).join('') : '<p class="sh-i">' + (n > 0 ? '案の一覧がまだ届いていない（棚の控えが次に組まれると出る）' : '案はありません。') + '</p>');
   }
+  /* 枠 998（v373）：「置き場 N件」。数は尽きるまで掘った置き場の案（panelView.horiTop.n）、押すと上の 10 件（点の高い順）を一件ずつ「題・点・何の物か・訳」で開き、
+     一件ずつ「棚へ」で『horitana <id>』を受け口の道（掘り出しと同じ ntPub）で送る。VAIO が tools/horidashi-okiba.js tana <id> で棚へ移す（置き場の物は消さない）。
+     送った物は次の state.json で一覧から外れるまで「送った」で押せない（二度押しは tana の側でも「前に移した」で何もしない）。削除の釦は無い。
+     裏取り 1 回目の直し：VAIO の tana の返り（panelView.horiTop.fail・ok＝{id: {at 秒, why／how}}）を見て、送った後に落ちたら「棚へ落ちた：訳」を出し、釦を「もう一度棚へ」で押せる形に戻す。
+     送った後 5 分返りが無い時も押せる形に戻す。釦の様子は horiTopSent（{t, busy, at 秒}）だけに持ち、塗り直しの度に作り直す（送っている最中の塗り直しで押せなくならない）。id は 16 進 12 字の物だけ出す */
+  var lastHoriTop = null, horiTopOpen = false, horiTopSent = {};
+  var HT_ID = /^[0-9a-f]{12}$/;
+  function paintHoriTop() {
+    var b = $('btnHoriTop'), box = $('horiTopBox'), h = lastHoriTop, n = h ? (h.n | 0) : 0, nowS = Math.floor(Date.now() / 1000);
+    if (b) { b.textContent = '置き場 ' + n + '件'; b.setAttribute('aria-expanded', horiTopOpen ? 'true' : 'false'); }
+    if (!box) { return; } box.hidden = !horiTopOpen; if (!horiTopOpen) { return; }
+    var its = (h && Array.isArray(h.items)) ? h.items.filter(function (x) { return x && HT_ID.test(String(x.id || '')); }).slice(0, 10) : [];
+    var fails = (h && h.fail && typeof h.fail === 'object') ? h.fail : {}, oks = (h && h.ok && typeof h.ok === 'object') ? h.ok : {};
+    box.innerHTML = '<div class="sh-h">置き場の上の ' + its.length + ' 件（案 ' + n + '件・棚へ ' + (h ? (h.tana | 0) : 0) + '・外した ' + (h ? (h.soto | 0) : 0) + (h && (h.noTen | 0) > 0 ? '・点なし ' + (h.noTen | 0) : '') + '）</div>'
+      + (its.length ? its.map(function (x, i) {
+        var id = String(x.id), st = horiTopSent[id], fl = fails[id], okk = oks[id], ng = '';
+        if (st && !st.busy && fl && Number(fl.at) !== st.was && Number(fl.at) >= st.at - 5) { delete horiTopSent[id]; st = null; }   /* 送った後に落ちた：押せる形に戻す（押した時に見えていた前の落ち st.was とは別の返りだけ） */
+        if (st && st.t === '送った' && !(okk && Number(okk.at) >= st.at - 5) && nowS - st.at > 300) { delete horiTopSent[id]; st = null; ng = '棚へ送ったが 5 分返りが無い'; }
+        if (!st && fl) { ng = '棚へ落ちた：' + String(fl.why || '訳が無い'); }
+        var lab = st ? st.t : (okk ? '移した' : (ng ? 'もう一度棚へ' : '棚へ')), off = st ? !!st.busy || st.t === '送った' : !!okk;
+        return '<div class="sh-i ht-i"><span class="ht-b"><span class="sh-t">' + (i + 1) + '. ' + (typeof x.ten === 'number' ? '点 ' + x.ten + '・' : '') + esc(String(x.t || '')) + '</span><span class="sh-m">' + esc(String(x.src || '')) + (x.line ? '・' + esc(String(x.line)) : '') + '</span>' + (x.why ? '<span class="sh-m">訳：' + esc(String(x.why)) + '</span>' : '') + (ng ? '<span class="ht-ng">' + esc(ng.slice(0, 120)) + '</span>' : '') + '</span><button type="button" class="cpall ht-go" data-id="' + id + '"' + (off ? ' disabled' : '') + '>' + esc(lab) + '</button></div>'; }).join('')
+        : '<p class="sh-i">' + (h ? '案はありません。' : '置き場がまだありません（尽きるまで掘ると出る）。') + '</p>');
+  }
+  function horiTopSend(btn) {
+    var id = String(btn.getAttribute('data-id') || ''), st = horiTopSent[id]; if (!HT_ID.test(id) || (st && (st.busy || st.t === '送った'))) { return; }
+    var was = (lastHoriTop && lastHoriTop.fail && lastHoriTop.fail[id]) ? Number(lastHoriTop.fail[id].at) : 0;
+    var set = function (t, busy) { horiTopSent[id] = { t: t, busy: busy, at: Math.floor(Date.now() / 1000), was: was }; paintHoriTop(); };
+    var later = function (ms) { var mine = horiTopSent[id]; setTimeout(function () { if (horiTopSent[id] === mine) { delete horiTopSent[id]; paintHoriTop(); } }, ms); };
+    if (!gateCfg()) { gateAsk(); set('鍵が無い', false); later(4000); return; }
+    set('送っている…', true);
+    var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
+    ntPub(tp, 'horitana ' + id).then(function () { set('送った', false); }, function () { set('送れない', false); later(10000); });
+  }
   var yomuAt = 0;
   function yomuSend() { if (!gateCfg() || Date.now() - yomuAt < 60000) { return; } var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } yomuAt = Date.now(); ntPub(tp, 'yomu ' + Math.floor(Date.now() / 1000)).catch(function () { yomuAt = 0; }); }
   function ntPub(tp, body) {
@@ -393,6 +427,8 @@
     one('btnKaesu', '返しを書く', 'kaeshi', '返しを書く');
     /* 枠 886（v353）→ 枠 965（v367）：五段目の一つ目は「案 N件」（押すと棚の案の一覧を下に開く）。「一番上を当てる」（『ateru』の送り）は外した（置き場の待ちが 0 になった・枠 964） */
     (function () { var ob = $('btnOkiba'); if (ob) { ob.addEventListener('click', function () { okibaOpen = !okibaOpen; paintOkiba(); }); } })();
+    /* 枠 998（v373）：「置き場 N件」は上の 10 件を開け閉めする。箱の中の「棚へ」は一件ずつ『horitana <id>』を送る（箱は塗り直すので、押しは箱で一度受ける） */
+    (function () { var tb = $('btnHoriTop'), tx = $('horiTopBox'); if (tb) { tb.addEventListener('click', function () { horiTopOpen = !horiTopOpen; paintHoriTop(); }); } if (tx) { tx.addEventListener('click', function (e) { var t = e.target; while (t && t !== tx && !(t.classList && t.classList.contains('ht-go'))) { t = t.parentNode; } if (t && t !== tx && !t.disabled) { horiTopSend(t); } }); } })();
     /* 枠 887（v354）：「掘り出し」は一言の欄を開け閉めする。「掘る」で『horidashi［ 一言］』を受け口の道で送る（空なら今まで通り・一言は 20 字まで） */
     (function () { var hb = $('btnHori'), box = $('horiAsk'), wi = $('horiWord'), go = $('btnHoriGo'); if (!hb || !box || !wi || !go) { return; } var hs = function (t) { go.textContent = t; setTimeout(function () { go.textContent = '掘る'; }, 4000); };
       hb.addEventListener('click', function () { box.hidden = !box.hidden; hb.setAttribute('aria-expanded', box.hidden ? 'false' : 'true'); if (!box.hidden) { try { wi.focus(); } catch (e) { } } });

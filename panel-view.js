@@ -218,6 +218,51 @@ function horiView() {
     return { n: wt.length, all: its.length, used: its.filter(x => x && (x.state === '使った' || x.state === '当て中')).length, at: String(o.at || ''), items: wt.map(x => ({ t: String(x.title || '').slice(0, 90), u: String(x.url || ''), why: String(x.why || '').slice(0, 160), st: String(x.state || ''), p: Number(x.prio) || 0, r: String(x.result || '').slice(0, 160) })) };
   } catch (e) { return null; }
 }
+// 枠 998（v373）：尽きるまで掘った置き場（reports/horidashi/okiba・tools/horidashi-okiba.js の merged）の「案」の上の 10 件と数。並べ方は horidashi-okiba.js の build と同じ
+//   （二段目の点の高い順 → 掘り出しの見立ての点 → 新しい順）。棚へ移した物・一段目で外した物は出さない（数だけ）。削除の口は無い。
+//   置き場の物と印のファイルの刻と大きさが変わらない間は読み直さない（検査の総当たりで毎回読まない）。置き場が無い・読めない時は null。
+let horiTopMemo = { key: '', v: null };
+// 裏取り 1 回目の直し：パネルの「棚へ」の返り。受け口（yoshi-btn-recv.js の『horitana』）が ~/.claude/horitana/<id>.txt に「一行目＝起こした刻の秒・後ろ＝tana の出力」を書く。
+//   一日より古い物は見ない。返りの JSON の ok が真なら ok[id]、偽・JSON が無いまま終わった（#終わり の行がある）・3 分たっても終わらないなら fail[id]（訳つき）。走り中（終わりの印も JSON も無い）で 3 分以内の物はどちらにも入れない（受け口の除けと同じ線）
+function horiTanaRes(nowS) {
+  const ok = {}, fail = {};
+  try {
+    const dir = path.join(process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), 'horitana');
+    if (!fs.existsSync(dir)) { return { ok: ok, fail: fail }; }
+    fs.readdirSync(dir).filter(f => /^[0-9a-f]{12}[.]txt$/.test(f)).forEach(f => {
+      const id = f.slice(0, 12), ls = fs.readFileSync(path.join(dir, f), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/), at = Number(ls[0]) || 0;
+      if (!at || nowS - at > 86400) { return; }
+      const body = ls.slice(1).map(l => l.trim()).filter(l => l && l.charAt(0) !== '#'), js = body.filter(l => l.charAt(0) === '{').pop();
+      let j = null; try { j = js ? JSON.parse(js) : null; } catch (e) { j = null; }
+      if (j && j.ok === true) { ok[id] = { at: at, no: Number(j.no) || 0, how: String(j.how || '').slice(0, 40) }; return; }
+      if (j) { fail[id] = { at: at, why: String(j.why || '訳が無い').slice(0, 120) }; return; }
+      const end = ls.map(l => l.trim()).filter(l => /^#終わり/.test(l)).pop();   /* 裏取り 3 回目の直し：受け口の包みが子の終わりに書く印。JSON が無くても終わっていれば落ち（受け口の除けも同じ線で押し直しを通す） */
+      if (end) { fail[id] = { at: at, why: ('tana が落ちた（' + end.slice(1) + '）' + (body.length ? '：' + (body.filter(l => /^[A-Za-z]*Error\b/.test(l))[0] || body.join(' ')) : '')).slice(0, 120) }; return; }
+      if (nowS - at > 180) { fail[id] = { at: at, why: '3 分たっても tana の返りが無い' }; }
+    });
+  } catch (e) { }
+  return { ok: ok, fail: fail };
+}
+function horiTopView() {
+  const v = horiTopMain();
+  return v ? Object.assign({}, v, horiTanaRes(Math.floor(Date.now() / 1000))) : null;
+}
+function horiTopMain() {
+  try {
+    const OK = require(path.join(ROOT, 'tools', 'horidashi-okiba.js'));
+    const oki = path.join(process.env.HD_HORI_DIR || path.join(ROOT, 'reports', 'horidashi'), 'okiba');
+    if (!fs.existsSync(oki)) { return null; }
+    const key = fs.readdirSync(oki).filter(f => /^items-[0-9]{4}[.]jsonl$|^marks[.]jsonl$/.test(f)).sort().map(f => { const s = fs.statSync(path.join(oki, f)); return f + ':' + s.size + ':' + s.mtimeMs; }).join('|');
+    if (!key) { return null; }
+    if (key === horiTopMemo.key) { return horiTopMemo.v; }
+    const items = OK.merged(), an = items.filter(x => x.state === '案');
+    an.sort((a, b) => ((b.ni ? b.ni.ten : -1) - (a.ni ? a.ni.ten : -1)) || (((b.hint && b.hint.score) || 0) - ((a.hint && a.hint.score) || 0)) || String(b.at).localeCompare(String(a.at)));   /* horidashi-okiba.js の build の sortAn と同じ */
+    const v = { n: an.length, tana: items.filter(x => x.state === '棚へ').length, soto: items.filter(x => x.state === '外した').length, noTen: an.filter(x => !x.ni).length,
+      items: an.slice(0, 10).map(x => ({ id: String(x.id || ''), t: String(x.title || '').replace(/\s+/g, ' ').slice(0, 90), u: String(x.url || '').replace(/^git\+/, ''), src: String(x.srcName || x.src || '').slice(0, 30), ten: x.ni ? Number(x.ni.ten) : null, line: String(x.ni ? [x.ni.nani, x.ni.komari].filter(Boolean).join('・') : ((x.hint && x.hint.line) || '')).slice(0, 120), why: String((x.ni && x.ni.wake) || '').slice(0, 160) })) };
+    horiTopMemo = { key: key, v: v };
+    return v;
+  } catch (e) { return null; }
+}
 function shelfView() {
   const sh = shelfOnly(), cl = cloudQueueView();
   if (!sh && !cl) { return null; }
@@ -524,7 +569,7 @@ function panelView(d, notices, ntfySent, now) {
     owedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, owedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, rows: rows, kumo: ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : ((typeof d.temoto === 'string') ? d.temoto : ''), left: idle ? 0 : left, yoshiN: yoshiOpenList().length, statAt: (typeof d.statAt === 'number') ? d.statAt : 0, now: now, stepTotal: PC.stepsOf(d).total, stepDone: PC.stepsOf(d).done, waitN: (d.foot && Number(d.foot.wait) > 0) ? Number(d.foot.wait) : 0 });   // v250（枠 二百七十一）：ヨシ待ちが一件でもあれば作業中より先にヨシ待ち（パネルの headText と同じ）
   const shelfV = shelfView();
   const hops = hops0;   // 枠 565：本人が黒い窓に打つ一行（白枠の一番上・今は red の一番上にも）
-  return { stepLog: stepLogOf(d, now), ...(function () { const all = hops.map(x => ({ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：' + x.line })).concat(redThree(d, now).map(x => Object.assign({}, x, { t: KAN(x.t) }))); const strip = x => ({ k: x.k, t: x.t }); return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip) }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst(), (function () { try { return PC.jobTitle({ eta: { omote: omoteView(d, now) }, stat: d.stat, subj: String(d.subj || '') }); } catch (e) { return ''; } })()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
+  return { stepLog: stepLogOf(d, now), ...(function () { const all = hops.map(x => ({ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：' + x.line })).concat(redThree(d, now).map(x => Object.assign({}, x, { t: KAN(x.t) }))); const strip = x => ({ k: x.k, t: x.t }); return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip) }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), horiTop: horiTopView(), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst(), (function () { try { return PC.jobTitle({ eta: { omote: omoteView(d, now) }, stat: d.stat, subj: String(d.subj || '') }); } catch (e) { return ''; } })()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
 }
 // v203（枠 五十）：omote／ura は {lines（様子を写すと同じ字。パネルの画面には出さない）, endAt（HH:MM・JST）, endSec, src（元の数の一言）, 元の数…}。E は d.eta（endat.js）。
 // v204（枠 五十一）：panel＝パネルの箱が今出している物だけ（gauge＝ゲージの横の小さい字・end＝「全部終わる見込み HH:MM」の一行。裏方は done／run も）。src・始まり・lines は state.json の中だけ。

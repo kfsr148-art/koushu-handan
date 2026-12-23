@@ -215,7 +215,8 @@
   <div class="horirow btn4row" id="horiRow">
     <!-- 枠 965（v367）：「置き場 N件」は「案 N件」に替えた（押すと棚の案の一覧：何の物か・今はやらない訳）。置き場の待ちが 0 になった（枠 964）ので「一番上を当てる」は外し、場所は空けておく（四つ等分の幅のため・見えない・押せない）。id は並びの控えのため btnOkiba のまま -->
     <button type="button" class="cpall" id="btnOkiba" aria-expanded="false">案 0件</button>
-    <span class="cpall hide" aria-hidden="true"></span>
+    <!-- 枠 998（v373）：二つ目に「置き場 N件」。尽きるまで掘った置き場の案の数。押すと上の 10 件（点の高い順）を下に開き、一件ずつ「棚へ」で棚（koushu-ops の『棚』『棚-案』）へ移す。削除の釦は無い -->
+    <button type="button" class="cpall" id="btnHoriTop" aria-expanded="false">置き場 0件</button>
     <span class="cpall hide" aria-hidden="true"></span>
     <span class="cpall hide" aria-hidden="true"></span>
   </div>
@@ -225,6 +226,8 @@
   <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <ul id="miwaList" class="todoList ihenlist" hidden></ul>
   <div id="okibaBox" class="shelfbox" hidden></div>
+  <!-- 枠 998（v373）：「置き場 N件」を押すと開く上の 10 件（panelView.horiTop）。棚の一覧と同じ箱の形 -->
+  <div id="horiTopBox" class="shelfbox" hidden></div>
   <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。
        ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->
   <div id="shelfBox" class="shelfbox" hidden></div>
