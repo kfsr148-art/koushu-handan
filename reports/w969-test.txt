@@ -1,12 +1,12 @@
-枠 969 作り値の試し 2026-12-22 22:18:04
+枠 969 作り値の試し 2026-12-22 22:33:30
 置き場：C:\Users\user\AppData\Local\Temp\claude\s\078682082510\scratchpad\w969t（本物の台帳・受信箱・ntfy・キーは触らない：TM_GATE_DIR・UK_HOME・TB_HOME＋TB_NOSEND・BL_LEDGER）
 受領の記録の材料：窓の記録（*.jsonl の新しい 20 本）の Claude Docs update から組み直した scratchpad/w969-anchors.tsv
 窓の記録（本物の読み・12-22 21:3x）：窓が読んだ本物の 10 頁で、その時の本物の bridge-pick.js は head・chain・complete とも true・pages 10・open 0（readAt 1797942716）。同じ 10 頁の写しは scratchpad/real10b（下の realb・realb2 で今の bridge-pick.js に通し直した）
 
 ## gate
-[合] 門・一枠：鈴 2026-12-22 22:11:27（2分前）・読み（1分半前）で受領の無い枠 991。受領を書く前の道具＝断った（閉じたまま）／受領を書いた後の次の道具＝通した（開いた）・受領から開くまで 2.8秒
+[合] 門・一枠：鈴 2026-12-22 22:30:28（2分前）・読み（1分半前）で受領の無い枠 991。受領を書く前の道具＝断った（閉じたまま）／受領を書いた後の次の道具＝通した（開いた）・受領から開くまで 0.5秒
 [合] 門・二枠のうち一つだけ受けた：枠 991 だけに受領・992 は無い：次の道具＝断った（閉じたまま）／下請けの返し SubagentHandback＝通した
-[合] frame-in を打った印：uketori-tries.tsv：1797945214	2026-12-22 22:11:27
+[合] frame-in を打った印：uketori-tries.tsv：1797946349	2026-12-22 22:30:28
 
 ## gate2
 [合] 門・古い読み（pages 0）を鈴の後に渡した：次の道具＝断った（閉じたまま）
@@ -17,7 +17,7 @@
 [合] earlyReceipt・関わりの無い受領／その鈴の見出しの受領：関わりの無い受領だけ＝当たらない／枠 997（鈴の後の読みの見出し）の受領を足した後＝当たる
 
 ## kata
-[合] (a) 鈴の 5 分前に読んだ頁を鈴の後に渡した：鈴 22:09:22・頁の mtime 22:04:22：bridge-pick の控え readAt=22:04:22・open 0・次の道具＝断った（閉じ）／比べ：鈴の後に読んだ同じ頁（mtime 22:11:42）＝通した（開く）
+[合] (a) 鈴の 5 分前に読んだ頁を鈴の後に渡した：鈴 22:30:01・頁の mtime 22:25:01：bridge-pick の控え readAt=22:25:01・open 0・次の道具＝断った（閉じ）／比べ：鈴の後に読んだ同じ頁（mtime 22:32:21）＝通した（開く）
 [合] (b) 頭の頁だけ渡した：頭の頁だけ：控え pages 1・complete false・open 0・次の道具＝断った（閉じ）／二頁：complete true・open 1（枠 991）＝断った／991 に受領を書いた後＝通した（開く）
 [合] (c) 鈴 B に前の鈴 A の枠の名：bridge-ledger 終了 1：書かずに止めた（枠 960）：枠 970 は直近の読みで受領の無い枠として橋に無かった。橋を全文で読み bridge-pick.js に頁を／鈴 B の門＝閉じ（枠 971 の見出しの下に「受領」）
 [合] earlyReceipt・A の枠の受領で空の鈴 B：earlyReceipt＝当たらない（T1 が立つ）／bridge-ledger --none 終了 0（台帳の行を「該当せず」で閉じた）・鈴だけで枠なしの印＝立った／比べ：B の枠 972 の受領（鈴の 20 秒前・17:02 の形）＝当たる（立てない）
@@ -30,18 +30,19 @@
 [合] 前の見張り・本物の台帳の三つの形：（橋）枠 517（12-07 15:3x セ…の 518＝当たらない（T1 が立つ）／（橋）枠 821：片付いた異変を消す・枠 8…の 822＝当たらない（T1 が立つ）／（橋）枠 651：判定が守りなのに小窓が攻め…の 652＝当たらない（T1 が立つ）
 
 ## real
-[合] 本物の 10 頁（real10・rev 2513）：10 頁とも＝pages 10・head true・chain true・complete true・open 1・readAt 1797945099・比べの chainId true／5 頁目を抜いた＝pages 9・head true・chain false・complete false／2 頁目と 3 頁目を入れ替えた＝pages 10・head true・chain false・complete false／頭の頁だけ＝pages 1・head true・chain true・complete false
+[合] 本物の 10 頁（real10・rev 2513）：10 頁とも＝pages 10・head true・chain true・complete true・open 1・readAt 1797946255・比べの chainId true／5 頁目を抜いた＝pages 9・head true・chain false・complete false／2 頁目と 3 頁目を入れ替えた＝pages 10・head true・chain false・complete false／頭の頁だけ＝pages 1・head true・chain true・complete false
 
 ## real2
 [合] 本物の頁・頭の頁が無い形：最後の頁を抜いた＝pages 9・head true・chain true・complete false／後ろの 6 頁だけ（p05〜p10）＝読みの控えを書かない（枠の頭が無く bridge-pick が終了 4）／最後の頁だけ（p10）＝読みの控えを書かない（枠の頭が無く bridge-pick が終了 4）／頭の頁を抜いた（p02〜p10）＝読みの控えを書かない（枠の頭が無く bridge-pick が終了 4）
 
 ## realb
-[合] 本物の 10 頁（real10b・rev 2516）：10 頁とも＝pages 10・head true・chain true・complete true・open 0・readAt 1797945142・比べの chainId true／5 頁目を抜いた＝pages 9・head true・chain false・complete false／2 頁目と 3 頁目を入れ替えた＝pages 10・head true・chain false・complete false／頭の頁だけ＝pages 1・head true・chain true・complete false
+[合] 本物の 10 頁（real10b・rev 2516）：10 頁とも＝pages 10・head true・chain true・complete true・open 0・readAt 1797946286・比べの chainId true／5 頁目を抜いた＝pages 9・head true・chain false・complete false／2 頁目と 3 頁目を入れ替えた＝pages 10・head true・chain false・complete false／頭の頁だけ＝pages 1・head true・chain true・complete false
 
 ## realb2
 [合] 本物の頁・頭の頁が無い形：最後の頁を抜いた＝pages 9・head true・chain true・complete false／後ろの 6 頁だけ（p05〜p10）＝読みの控えを書かない（枠の頭が無く bridge-pick が終了 4）／最後の頁だけ（p10）＝読みの控えを書かない（枠の頭が無く bridge-pick が終了 4）／頭の頁を抜いた（p02〜p10）＝読みの控えを書かない（枠の頭が無く bridge-pick が終了 4）
 
 ## nest
+[合] 終わりの頁の偽の形（頭は「窓へ（枠）」・一頁・next 無し・complete true）：途中で終わる狭い読み（first .40・終わりの見出しなし）＝pages 1・head true・chain true・complete false／last が途中の枠の見出し＝pages 1・head true・chain true・complete false／終わりが別の見出し＝pages 1・head true・chain true・complete false／最後の n（2）と hits（4047）が違う＝pages 1・head true・chain true・complete false／比べ：終わりが「窓から（札）」で n＝hits＝pages 1・head true・chain true・complete true
 [合] 頭の頁の偽の形（一頁・n＝1・next 無し・complete true）：node 違い＝pages 1・head false・chain false・complete false／node 無し＝pages 1・head false・chain false・complete false／頭が枠の見出しの狭い読み＝pages 1・head false・chain false・complete false／頭の見出しが「窓から（札）」＝pages 1・head false・chain false・complete false／比べ：頭が「窓へ（枠）」の見出し＝pages 1・head true・chain true・complete true
 [合] 頭の頁の無い読み（枠の頭のある後ろの頁だけ・作り値）：pages 2・head false・chain false・complete false
 [合] 入れ子二段の切れ目：続きの id .700005 が次の頁の 5 つ目（list>listItem>list>listItem の中）＝pages 2・head true・chain true・complete true・比べの chainId true／比べ：次の頁の通し番号が前の頁の next.from と違う（続きの id も無い）＝pages 2・head true・chain false・complete false
@@ -59,16 +60,16 @@
 [合] orders-count-test.js（台帳の数え手・panel-check ⑤ が呼ぶ物）：終了 0・出力＝台帳の数え手（orders-count.js）：35件 合い
 
 ## tsumari
-[合] 本物の急ぎ・窓は動いている（7分）：キーの送り＝なし／記録＝② 急ぎ 2026-12-22 22:07:52 の受領が 7分無い（台帳の行が「未了：受領」のまま着手の印が無い） 受信箱へ「急ぎを先に」の一行 ｜ ② 急ぎ 2026-12-22 22:07:52 の受領が 7分無い（台帳の行が「未了：受領」のまま着手の印が無い）・窓は動いている（PostToolUse） 動いている窓には Esc を送らない（枠 969・受信箱の行は次の道具の後に窓へ見える）／パネル＝なし
+[合] 本物の急ぎ・窓は動いている（7分）：キーの送り＝なし／記録＝② 急ぎ 2026-12-22 22:25:52 の受領が 7分無い（台帳の行が「未了：受領」のまま着手の印が無い） 受信箱へ「急ぎを先に」の一行 ｜ ② 急ぎ 2026-12-22 22:25:52 の受領が 7分無い（台帳の行が「未了：受領」のまま着手の印が無い）・窓は動いている（PostToolUse） 動いている窓には Esc を送らない（枠 969・受信箱の行は次の道具の後に窓へ見える）／パネル＝なし
     tsumari-ban.js の終わり 0
 
 ## tsumari2
-[合] 本物の急ぎ・窓は手待ち（11分）：パネル＝[赤] tomarimoto：止まっている元：急ぎの着手待ち（22:04 から 11分）・足りない：job-sync.js frame-in での着手（急ぎは --urgent・まとめるなら --merge）／キーの送り＝2026-12-22 22:15:09	next	busy.ev=Stop
-2026-12-22 22:15:09	ntfy	🪟 オヌシがCodeタブで「next」と打つ（詰まり番：急ぎ 22:04 の受領が11分無い）
+[合] 本物の急ぎ・窓は手待ち（11分）：パネル＝[赤] tomarimoto：止まっている元：急ぎの着手待ち（22:21 から 11分）・足りない：job-sync.js frame-in での着手（急ぎは --urgent・まとめるなら --merge）／キーの送り＝2026-12-22 22:32:58	next	busy.ev=Stop
+2026-12-22 22:32:58	ntfy	🪟 オヌシがCodeタブで「next」と打つ（詰まり番：急ぎ 22:21 の受領が11分無い）
     tsumari-ban.js の終わり 0
 
 ## tsumari3
-[合] frame-in の登録が落ちた：パネル＝[赤] framein-drop：frame-in の登録が落ちた：枠の印 12-22 22:04（22:12 に打った・job-sync.log に無い）→もう一度 frame-in
+[合] frame-in の登録が落ちた：パネル＝[赤] framein-drop：frame-in の登録が落ちた：枠の印 12-22 22:22（22:29 に打った・job-sync.log に無い）→もう一度 frame-in
     tsumari-ban.js の終わり 0
 
 ## replay
@@ -118,4 +119,4 @@
 - T3② 12-22 17:18（急ぎ 12-22 16:51）：まだ：job-sync.js frame-in での着手（急ぎは --urgent・まとめるなら --merge）
 - T3② 12-22 21:02（急ぎ 12-22 20:55）：まだ：job-sync.js frame-in での着手（急ぎは --urgent・まとめるなら --merge）
 
-合否の付く試し：合 34／34
+合否の付く試し：合 35／35
