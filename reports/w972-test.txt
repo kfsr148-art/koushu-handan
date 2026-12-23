@@ -401,3 +401,29 @@ kumo-set -Mark y1222-t2 -Next  -Sha fakesha0 -State waiting -Subj tsubj -Workflo
 > run-name: "${{ github.event_name == 'workflow_dispatch' && github.event.inputs.mark && format('雲で回す（印 {0}）', github.event.inputs.mark) || github.workflow }}"
 -- 合否：g5 yPX 残・yPY 残・yPZ 外れ（push の題の落ちは数えない）／g1〜g4 は 3 回目と同じ／g6 kP 拾わない／g7 kumo-run 5 件：全部 合
 構文：Parser 誤り 0（kumo-run.ps1・kumo-wait.ps1・kumo-set.ps1・BOM あり）、yml の検査の道具は無い
+
+== 裏取り 10 回目（yt の道に印の札・kumo-run -YtList）2026-12-22 22:3x
+-- out10-yt.txt（t10.js：yt-list.js の liveMark と子の環境）
+札なし（予定表の回・今まで通り） → 印「」・子の YT_MARK「」・合
+期限の内の札 → 印「y1222-t2」・子の YT_MARK「y1222-t2」・合
+期限切れの札 → 印「」・子の YT_MARK「」・合
+字の悪い札 → 印「」・子の YT_MARK「」・合
+壊れた札 → 印「」・子の YT_MARK「」・合
+環境の YT_MARK が先 → 印「hand1」・子の YT_MARK「hand1」・合
+-- out10-g7.txt（part7.ps1：kumo-run.ps1 の作り値）
+job.yml の印つき → 終わり 0
+yt の回を待つ（-YtList） → 終わり 0
+-YtList に job.yml → 終わり 2・-YtList は -Workflow yt-yoyaku.yml だけ
+-YtList に -Field → 終わり 2・-YtList に -Field は付けない
+印の字が悪い → 終わり 2・印の字が使えない（[A-Za-z0-9._:-] の 1〜60 字）：a b
+口の無い workflow → 終わり 2・この workflow は題に印を入れる口が無い（yt-yoyaku.yml・voice-m4a.yml・job.yml だけ）：check.yml
+-Field に mark → 終わり 2・-Field に mark は書かない（-Mark で渡す）
+--- 起こす筈だった命令
+gh workflow run job.yml -R kfsr148-art/koushu-handan -f mark=w972t1 -f only=hello.js
+kumo-set -Mark w972t1 -Next tnext -Sha fakesha0 -State waiting -Subj tsubj -Workflow job.yml
+yt-mark y1222-t2 2h
+kumo-set -Mark y1222-t2 -Next tnext -Sha fakesha0 -State waiting -Subj tsubj -Workflow yt-yoyaku.yml
+--- 置いた印の札
+{"mark":"y1222-t2","until":1797953235497}
+-- 合否：yt-list 6 件・kumo-run 7 件 全部 合。見張りの側は触っておらず 9 回目の表のまま
+構文：node --check yt-list.js 通る、kumo-run.ps1 Parser 誤り 0（BOM あり）

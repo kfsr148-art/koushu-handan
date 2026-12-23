@@ -41,7 +41,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: koushu-w729-push-fold
+  group: koushu-w729-push-fold-${{ github.run_id }}   # 枠 992：雲は出せるだけ全部。main へ書くのは run_id 付きの新しい reports/w729-* だけ・押しは pull --rebase で 5 回置き直す
   cancel-in-progress: false
 
 jobs:

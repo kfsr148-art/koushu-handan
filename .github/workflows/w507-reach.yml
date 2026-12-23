@@ -16,7 +16,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: koushu-w507-reach
+  group: koushu-w507-reach-${{ github.run_id }}   # 枠 992：雲は出せるだけ全部。書くのは走りごとの artifacts だけで、ほかの走りと同じ物を上書きしない
   cancel-in-progress: false
 jobs:
   count:
