@@ -1,0 +1,5 @@
+前の normUrl の行が写しにあるか true・今の行と違うか true
+前（写しの normUrl）：終わりの番号 0・取れた 6・置き場 4 行（id 4）・HN の url の無い物 1 行（id 1：284177c0015e news.ycombinator.com/item?id=40000000）・外した（訳つき） 0・訳も無く消えた 2
+後（今の台本）：終わりの番号 0・取れた 6・置き場 6 行（id 6）・HN の url の無い物 3 行（id 3：999d0606e7b9 news.ycombinator.com/item?id=40000000・7b82043332c4 news.ycombinator.com/item?id=40000001・43cbbb7360b8 news.ycombinator.com/item?id=40000002）・外した（訳つき） 0・訳も無く消えた 0
+今の normUrl：https://news.ycombinator.com/item?id=123 → news.ycombinator.com/item?id=123・https://news.ycombinator.com/item?id=123#c → news.ycombinator.com/item?id=123・https://news.ycombinator.com/item?p=2&id=124 → news.ycombinator.com/item?id=124・news.ycombinator.com/item?id=123 → news.ycombinator.com/item?id=123・https://github.com/A/B.git?x=1#r → github.com/a/b.git・https://example.com/a/?utm=1 → example.com/a
+二度通しても同じか（shelf-seen は本文の印の行を idOf に通す）：true

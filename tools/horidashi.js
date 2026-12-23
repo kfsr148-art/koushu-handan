@@ -84,7 +84,7 @@ async function get(url, json) {
   const h = { 'User-Agent': 'horidashi-script', 'Accept': json ? 'application/json' : 'application/rss+xml, application/atom+xml, text/xml, */*' };
   if (TOKEN && /^https:\/\/api\.github\.com\//.test(url)) { h.Authorization = 'Bearer ' + TOKEN; }
   const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 20000);
-  try { const r = await fetch(url, { headers: h, signal: ac.signal }); if (!r.ok) { throw new Error('HTTP ' + r.status); } return json ? await r.json() : await r.text(); } finally { clearTimeout(t); }
+  try { const r = await fetch(url, { headers: h, signal: ac.signal }); if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; const ra = Number(r.headers.get('retry-after') || 0), rs = Number(r.headers.get('x-ratelimit-reset') || r.headers.get('rate-reset') || 0); if (ra) { e.waitMs = ra * 1000; } else if (rs) { e.resetAt = rs > 1e9 ? rs * 1000 : Date.now() + rs * 1000; } throw e; } return json ? await r.json() : await r.text(); } finally { clearTimeout(t); }   /* 枠 997：尽きるまで掘る時、回数の制限が解ける刻を待つため、落ちに番号と解ける刻を付ける（字は前のまま） */
 }
 function untag(s) { return String(s || '').replace(/<!\[CDATA\[([^]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); }
 function feedItems(xml) {
@@ -139,8 +139,12 @@ function match(it) {
 const WORD = String(process.env.HD_WORD || '').replace(/[\u0000-\u001f<>"'`$\\]/g, '').trim().slice(0, 20);
 function wordHit(it) { if (!WORD) { return true; } const t = TROUBLES.find(x => x.key === WORD || x.key === WORD.replace(/^調べ方$/, '調べ')); const ws = t ? t.words : [WORD]; const hay = (it.title + ' ' + it.text).toLowerCase(); return ws.some(w => has(hay, w)); }
 async function main() {
-  const sources = readJson(SRC, []);
+  const allSources = readJson(SRC, []), sources = allSources.filter(s => !s.deep);   /* 枠 997：deep の掘り先は「尽きるまで掘る」の時だけ使う（切り替えを切れば前の帳のまま） */
   const hist = history();
+  if (process.env.HD_TSUKUSU === '1' || process.env.HD_TSUKUSU === 'true') {   /* 枠 997：尽きるまで掘る切り替え（tools/horidashi-tsukusu.js） */
+    if (process.argv.includes('--plan')) { const W = require('./horidashi-tsukusu.js').expandWord(WORD, TROUBLES); console.log(JSON.stringify({ tsukusu: true, word: WORD, terms: W.terms, query: W.query, deep: allSources.filter(s => s.deep && !s.off).map(s => s.id + '（' + s.kind + '）') }, null, 1)); return; }
+    return require('./horidashi-tsukusu.js').run({ ROOT: ROOT, OUT: OUT, DRY: DRY, FAKE: FAKE, WORD: WORD, TROUBLES: TROUBLES, MUST: MUST, allSources: allSources, hist: hist, get: get, feedItems: feedItems, has: has, match: match });
+  }
   const seen = new Set(); hist.forEach(h => (h.picks || []).forEach(p => seen.add(p.url)));
   const p = plan(sources, hist);
   if (process.argv.includes('--plan')) { console.log(JSON.stringify({ use: p.use.map(u => u.id + '（上限 ' + u.limit + '）'), out: p.out.map(o => o.id), naoshi: p.naoshi }, null, 1)); return; }   /* 枠 888：掘らずに記録だけ読んで掘り方を見る（知らせも記録も出さない） */
