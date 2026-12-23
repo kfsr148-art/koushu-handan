@@ -38,4 +38,36 @@ koushu-ops
 | koushu-ops | vulnerability-alerts | 切 | w954.md:9 の言い分だけ（元が無い） |
 | 三つとも | PUT 204 の答え | — | 元が無い（今の 204 が「後」の裏づけになるだけ） |
 
-突き合わせ：「後」の値は w954.md:7-9 の「後」の欄と全部合う（押しの保護・秘密の走査は入、vulnerability-alerts は 204＝入、依存の直しの PR・非提供者の形・有効性の確かめは切、koushu-ops は null）。
+突き合わせ：「後」の値は、koushu-handan・koushu-state では w954.md:7-8 の「後」の欄と合う（押しの保護・秘密の走査は入、vulnerability-alerts は 204＝入、依存の直しの PR・非提供者の形・有効性の確かめは切）。koushu-ops は vulnerability-alerts 204＝入だけが合う。security_and_analysis が null なので、w954.md:9 の「依存の直しの PR 切のまま」の裏づけにはならない（設定の項目そのものが答えに無い）。
+（枠 983 棚128 で直した。前の字は「w954.md:7-9 の『後』の欄と全部合う」だった。）
+
+== 前（元が見つかった・枠 983 棚128・2026-12-23 09:1x 追記） ==
+
+上の「元が無い」は誤りだった。直す前の gh api の答えは、枠 954 の hataraki-1 の会話の記録に残っていた。
+元：C:/Users/user/.claude/projects/C--Users-user-Desktop-mahjong-koushu-handan/a32da7f2-45a4-46c6-8534-2cae1532ac1e/subagents/agent-a0dac6f774c10125c.jsonl
+  :28（2026-12-22T05:12:36Z）読んだ命令：for r in koushu-handan koushu-state koushu-ops; gh api repos/kfsr148-art/$r --jq '{vis:.visibility, sa:.security_and_analysis}'; gh api repos/kfsr148-art/$r/vulnerability-alerts -i | head -1
+  :29（2026-12-22T05:12:44Z）その答え（下に写す）。「記録 :NN」はこの .jsonl の行、「この写し :NN」はこのファイルの行
+  :32（05:12:51Z）PUT の命令、:34（05:13:09Z）その答え：204 が 6 行（三つの置き場で PUT 204・読み直し 204 の順）
+
+答えの写し（:29 のまま・前）：
+  koushu-handan
+    {"sa":{"dependabot_security_updates":{"status":"disabled"},"secret_scanning":{"status":"enabled"},"secret_scanning_non_provider_patterns":{"status":"disabled"},"secret_scanning_push_protection":{"status":"enabled"},"secret_scanning_validity_checks":{"status":"disabled"}},"vis":"public"}
+    HTTP/2.0 404 Not Found
+  koushu-state
+    {"sa":{"dependabot_security_updates":{"status":"disabled"},"secret_scanning":{"status":"enabled"},"secret_scanning_non_provider_patterns":{"status":"disabled"},"secret_scanning_push_protection":{"status":"enabled"},"secret_scanning_validity_checks":{"status":"disabled"}},"vis":"public"}
+    HTTP/2.0 404 Not Found
+  koushu-ops
+    {"sa":null,"vis":"private"}
+    HTTP/2.0 404 Not Found
+
+| 置き場 | 項目 | 前（:29） | 後（:10-23） | 元 |
+| koushu-handan | 押しの保護・秘密の走査 | 入・入 | 入・入 | 記録 :29／この写し :11 |
+| koushu-handan | vulnerability-alerts | 404＝切 | 204＝入 | 記録 :29・:34／この写し :12 |
+| koushu-handan | 依存の直しの PR・非提供者の形・有効性の確かめ | 切・切・切 | 切・切・切 | 記録 :29／この写し :11 |
+| koushu-state | 押しの保護・秘密の走査 | 入・入 | 入・入 | 記録 :29／この写し :16 |
+| koushu-state | vulnerability-alerts | 404＝切 | 204＝入 | 記録 :29・:34／この写し :17 |
+| koushu-state | 依存の直しの PR・非提供者の形・有効性の確かめ | 切・切・切 | 切・切・切 | 記録 :29／この写し :16 |
+| koushu-ops | security_and_analysis | null（項目が無い） | null（項目が無い） | 記録 :29／この写し :21 |
+| koushu-ops | vulnerability-alerts | 404＝切 | 204＝入 | 記録 :29・:34／この写し :22 |
+
+変わったのは三つの置き場の vulnerability-alerts（切→入）だけ。ほかは前と後で同じ。
