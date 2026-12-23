@@ -62,7 +62,7 @@ permissions:
   actions: write   # 押し戻した後に配りの走り（state-deploy.yml）を呼ぶ（2026-11-19）
 
 concurrency:
-  group: koushu-cloud-job
+  group: koushu-cloud-job-${{ github.run_id }}   # 枠 992（12-23 10:1x・本人の決め）：雲は出せるだけ全部。前は一つの組で一本ずつ（待ちは一本だけ残り、それより前の待ちは取り消されていた）
   cancel-in-progress: false
 
 jobs:
@@ -184,7 +184,7 @@ jobs:
           git ls-files -m -o --exclude-standard -- reports/ > /tmp/chg.txt
           if [ ! -s /tmp/chg.txt ]; then echo '置く物が無い'; exit 0; fi
           tar cf /tmp/chg.tar -T /tmp/chg.txt
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5 6 7 8; do   # 枠 992：同時に走る分だけ押しがぶつかるので置き直しを 3→8 回に
             if git fetch -q origin cloud-out 2>/dev/null; then
               git checkout -q -f -B cloud-out FETCH_HEAD
             else
