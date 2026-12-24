@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '373';
+  var VER = '374';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -535,9 +535,10 @@
     L.forEach(function (x) {
       if (!x || !x.head) { return; }
       var no = noOf(x.head);
-      if (live && ln && no === ln) { cur = { no: no, t: name(x.head), now: true, step: String(x.step || step) }; return; }
-      if (x.kind === '今' && nums.indexOf(no) < 0) { if (!live) { cur = { no: no, t: name(x.head), now: true, step: String(x.step || '') }; } return; }
-      rest.push({ no: no, t: name(x.head), now: false });
+      var rel = String(x.rel || '');
+      if (live && ln && no === ln) { cur = { no: no, t: name(x.head), now: true, step: String(x.step || step), rel: rel }; return; }
+      if (x.kind === '今' && nums.indexOf(no) < 0) { if (!live) { cur = { no: no, t: name(x.head), now: true, step: String(x.step || ''), rel: rel }; } return; }
+      rest.push({ no: no, t: name(x.head), now: false, rel: rel });
     });
     if (live && !cur) { cur = { no: ln, t: lm ? step : name(live), now: true, step: '' }; }
     if (cur) { out.push(cur); }

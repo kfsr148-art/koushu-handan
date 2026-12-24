@@ -128,7 +128,7 @@
       var tx = function (r) { return String((typeof r === 'string') ? r : (r && r.t) || ''); };
       var G = rows.filter(function (r) { return r && r.c === 'gauge'; }), O = [];
       rows.forEach(function (r) { if (r && r.c === 'gauge') { return; } var t = tx(r); if (!/^[▶⏳✅]/.test(t)) { O.push(r); } });
-      var frH = function (x) { return '<li class="steps fr-row' + (x.now ? ' fr-now' : '') + '"><p class="m"><span class="fr-n">' + x.n + '</span><span class="fr-t">' + esc((x.no ? '枠 ' + x.no + '　' : '') + x.t) + (x.step ? '<span class="fr-s">今：' + esc(x.step) + '</span>' : '') + '</span></p></li>'; };   /* v359（枠 912） */
+      var frH = function (x) { return '<li class="steps fr-row' + (x.now ? ' fr-now' : '') + '"><p class="m"><span class="fr-n">' + x.n + '</span><span class="fr-t">' + esc((x.no ? '枠 ' + x.no + '　' : '') + x.t) + (x.step ? '<span class="fr-s">今：' + esc(x.step) + '</span>' : '') + (x.rel ? '<span class="fr-s fr-rel">' + esc(x.rel) + '</span>' : '') + '</span></p></li>'; };   /* v359（枠 912） */
       var frNow = FR.filter(function (x) { return x.now; }), frRest = FR.filter(function (x) { return !x.now; });
       return G.map(function (r) { return gaugeHtml(r); }).join('') + frNow.map(frH).join('') + frRest.map(frH).join('')
         + O.map(function (r) { var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(tx(r)) + '</p></li>'; }).join('')
