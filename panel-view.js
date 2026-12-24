@@ -446,18 +446,39 @@ function holdRed(red, now, home) {
   Object.keys(H).forEach(function (k) {
     if (now - H[k].last <= HOLD_GAP) { return; }
     if (!H[k].shown) { try { const hm = s => new Date((s + 32400) * 1000).toISOString().slice(0, 19).replace('T', ' '); fs.appendFileSync(path.join(home, 'ihen-kieta.tsv'), [hm(H[k].at), hm(H[k].last), String(H[k].t).replace(/[\t\r\n]+/g, ' ')].join('\t') + '\n'); } catch (e) { } }
+    else if (!tameHasNow(now, home, k.split('|')[0], H[k].t)) { try { const hm = s => new Date((s + 32400) * 1000).toISOString().slice(0, 19).replace('T', ' '); fs.appendFileSync(path.join(home, 'ihen-kieta.tsv'), [hm(H[k].at), hm(H[k].last), '【赤を消した】' + String(H[k].t).replace(/[\t\r\n]+/g, ' ') + '／元の条件が消えた', hm(now)].join('\t') + '\n'); } catch (e) { } }   // 枠 1037 の足し：赤に出した物の元が無くなって見張りが消した時も一行（一つ目・二つ目は前の行と同じ始まり・最後、四つ目に消した刻。足すだけ）
     delete H[k];
   });
   try { fs.writeFileSync(f, JSON.stringify(H)); } catch (e) { }
   return out;
 }
 function isRed(x) { return x.hand !== undefined ? !!x.hand : !!RED_KINDS[x.k]; }
+// 枠 1037：溜める異変の表は詰まり番（~/.claude/tsumari-ban.js）の一か所、溜めの控えは詰まり番だけが書く tsumari-state.json の tame。ここは読むだけ（書かない）。
+//   表か控えが読めない所（雲・控えが無い・壊れた）は「表が無い＝全部すぐ直す」：list をそのまま返し、数の一行も出さない。
+function tameView(now) { const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'); try { const tn = JSON.parse(fs.readFileSync(path.join(home, 'tsumari-now.json'), 'utf8')); if (!tn || !(now - Number(tn.at) >= -120 && now - Number(tn.at) < 300)) { return null; } } catch (e) { return null; } try {   // 詰まり番の出（tsumari-now.json）が 5分の内の時だけ効かせる。古い・無い時は全部すぐ直す・数を出さない
+  const T = require(path.join(home, 'tsumari-ban.js')); if (!T || typeof T.tameState !== 'function') { return null; } const H = T.tameState(home); return H ? { T: T, H: H } : null; } catch (e) { return null; } }
+// 詰まり番の行（src tb）は番が付けた tame の印に従う。ほかの元（落ち・棚…）は、詰まり番が同じ元を見て書いた tame の行がある時だけ溜める（無ければすぐ直す側）
+//   二度目の裏取りの後：一度赤に出た物（ihen-hold.json で shown）は溜めない（元が消えて holdRed が消すまで赤のまま）。鍵は holdRed と同じ「k|字の数を # にした物」（字は KAN の後）
+function markTame(list, now) {
+  const V = tameView(now); if (!V) { return list.map(function (x) { const o = Object.assign({}, x); delete o.tame; return o; }); }
+  const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'); let HR = {}; try { HR = JSON.parse(fs.readFileSync(path.join(home, 'ihen-hold.json'), 'utf8')) || {}; } catch (e) { }
+  return list.map(function (x) {
+    const key = V.T.tameKey(x.k, x.t), hk = x.k + '|' + String(KAN(x.t)).replace(/[0-9]+/g, '#'), shown = !!(HR[hk] && HR[hk].shown);
+    if (shown) { return Object.assign({}, x, { tame: 0, tameShown: key || '' }); }
+    if (x.src === 'tb') { return x; }
+    return Object.assign({}, x, { tame: (key && V.T.tameIsNow(V.H, x.k, x.t, now) && V.H[key]) ? 1 : 0 });
+  });
+}
+// 枠 1037：この字（k・t）が今の回に溜めているか（詰まり番の出が 5分の内の時だけ）。holdRed は溜めている物を「赤を消した」に書かない。k でなく tameKey(k, t) で比べる
+function tameHasNow(now, home, k, t) { try { const tn = JSON.parse(fs.readFileSync(path.join(home, 'tsumari-now.json'), 'utf8')); if (!tn || !(now - Number(tn.at) >= -120 && now - Number(tn.at) < 300)) { return false; } const T = require(path.join(home, 'tsumari-ban.js')), H = T.tameState(home); if (!H) { return false; } const key = T.tameKey(k, t); if (!key) { return false; } return (!!H[key] && !H[key].gone && !H[key].up) || (tn.items || []).some(x => x && x.tame && T.tameKey(x.k, x.t) === key); } catch (e) { return false; } }
+// 件数＝控えで溜めている物（消していない・移していない）。控えが読めない時は 0（数の一行を出さない）
+function tameCount(now, list) { const V = tameView(now); if (!V) { return 0; } const red = {}; (list || []).forEach(function (x) { if (x.tameShown) { red[x.tameShown] = 1; } }); return Object.keys(V.H).filter(function (k) { return /^tame\|/.test(k) && V.H[k] && !V.H[k].gone && !V.H[k].up && !red[k]; }).length; }   // 赤に出ている物は数えない
 function redThree(d, now) {
   const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), o = [];
   // 2026-12-09 枠 564：詰まり番（~/.claude/tsumari-ban.js・毎分）が tsumari-now.json に出す行（①鈴だけで枠なし・②急ぎが割り込めない・③空回り・④受領が無い・⑤番の起こし直し）。
   //   新しい（5分以内）間は、受け取り3分超と鈴だけで枠なしはここを読まずに詰まり番の行を出す（同じ事を二か所で見ない）。古い・無い時は今までの見方に戻る。
   let tb = null; try { tb = JSON.parse(fs.readFileSync(path.join(home, 'tsumari-now.json'), 'utf8')); if (!tb || !Array.isArray(tb.items) || !(now - Number(tb.at) >= -120 && now - Number(tb.at) < 300)) { tb = null; } } catch (e) { tb = null; }
-  if (tb) { tb.items.forEach(function (x) { if (x && x.t) { o.push({ k: String(x.k || 'tsumari'), t: String(x.t).slice(0, 80), hand: x.hand === undefined ? undefined : !!x.hand }); } }); }
+  if (tb) { tb.items.forEach(function (x) { if (x && x.t) { o.push({ k: String(x.k || 'tsumari'), t: String(x.t).slice(0, 80), hand: x.hand === undefined ? undefined : !!x.hand, src: 'tb', tame: x.tame ? 1 : 0 }); } }); }   // 枠 1037：番が付けた溜めの印（tame）を運ぶ
   try {
     const nl = String.fromCharCode(10), tab = String.fromCharCode(9);
     if (!tb) fs.readFileSync(path.join(home, 'inbox.txt'), 'utf8').split(nl).forEach(function (l) {
@@ -561,7 +582,7 @@ function panelView(d, notices, ntfySent, now) {
   // ---- 残り（パネルの mergedTodo と同じ PC.todoList。端末の写した印は渡さない）----
   const todoL = PC.todoList({ rows: rows, ntfySent: ntfySent, readAt: PC.senkoEpoch(d.senkoReadAt) }), left = todoL.length;
   // 枠 748（v310）：読む札だけの数（look）と、仕事が全部無いか（idle）。idle の間は頭の字に終わりの札の数を数えない。枠 756（v313）：言葉の行は出さず、真偽（quiet）だけ出す
-  const look = PC.lookCount(todoL), hops0 = humanOpView(now), red0 = redThree(d, now);
+  const look = PC.lookCount(todoL), hops0 = humanOpView(now), redAll0 = markTame(redThree(d, now), now), red0 = redAll0.filter(x => !x.tame);   // 枠 1037：溜める物は数えない
   const sp0 = PC.stepsOf(d), idle = PC.idleOf({ stat: d.stat, lost: false, checking: false, detail: (typeof d.detail === 'string') ? d.detail : '', ura: d.ura || null, yoshiN: yoshiOpenList().length, waitN: (d.foot && Number(d.foot.wait) > 0) ? Number(d.foot.wait) : 0, stepTotal: sp0.total, stepDone: sp0.done,
     owedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, owedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, rows: rows, kumo: ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : ((typeof d.temoto === 'string') ? d.temoto : ''), now: now, look: look, redN: red0.filter(x => x.k !== 'bellnoframe').length, frames: d.frames, jikki: jikkiOf(rows, now), humanOp: hops0.map(x => x.line) });
   // ---- 頭の字（パネルの headText と同じ PC.headText）----
@@ -569,7 +590,10 @@ function panelView(d, notices, ntfySent, now) {
     owedAt: (typeof d.cardOwedAt === 'number') ? d.cardOwedAt : 0, owedEta: (typeof d.cardOwedEta === 'number') ? d.cardOwedEta : 0, rows: rows, kumo: ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : ((typeof d.temoto === 'string') ? d.temoto : ''), left: idle ? 0 : left, yoshiN: yoshiOpenList().length, statAt: (typeof d.statAt === 'number') ? d.statAt : 0, now: now, stepTotal: PC.stepsOf(d).total, stepDone: PC.stepsOf(d).done, waitN: (d.foot && Number(d.foot.wait) > 0) ? Number(d.foot.wait) : 0 });   // v250（枠 二百七十一）：ヨシ待ちが一件でもあれば作業中より先にヨシ待ち（パネルの headText と同じ）
   const shelfV = shelfView();
   const hops = hops0;   // 枠 565：本人が黒い窓に打つ一行（白枠の一番上・今は red の一番上にも）
-  return { stepLog: stepLogOf(d, now), ...(function () { const all = hops.map(x => ({ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：' + x.line })).concat(redThree(d, now).map(x => Object.assign({}, x, { t: KAN(x.t) }))); const strip = x => ({ k: x.k, t: x.t }); return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip) }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), horiTop: horiTopView(), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst(), (function () { try { return PC.jobTitle({ eta: { omote: omoteView(d, now) }, stat: d.stat, subj: String(d.subj || '') }); } catch (e) { return ''; } })()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
+  return { stepLog: stepLogOf(d, now), ...(function () { const all0 = hops.map(x => ({ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：' + x.line })).concat(redAll0.map(x => Object.assign({}, x, { t: KAN(x.t) }))); const strip = x => ({ k: x.k, t: x.t });
+    // 枠 1037：溜める物は異変にも様子にも出さず、件数だけの一行を様子の側に一つ（控えが読めない時は出さない）
+    const all = all0.filter(x => !x.tame), tn = tameCount(now, all0);
+    return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip).concat(tn > 0 ? [{ k: 'tame', t: '溜めた異変 ' + tn + ' 件（一日一回まとめて直す）' }] : []), tameN: tn }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), horiTop: horiTopView(), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst(), (function () { try { return PC.jobTitle({ eta: { omote: omoteView(d, now) }, stat: d.stat, subj: String(d.subj || '') }); } catch (e) { return ''; } })()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
 }
 // v203（枠 五十）：omote／ura は {lines（様子を写すと同じ字。パネルの画面には出さない）, endAt（HH:MM・JST）, endSec, src（元の数の一言）, 元の数…}。E は d.eta（endat.js）。
 // v204（枠 五十一）：panel＝パネルの箱が今出している物だけ（gauge＝ゲージの横の小さい字・end＝「全部終わる見込み HH:MM」の一行。裏方は done／run も）。src・始まり・lines は state.json の中だけ。
@@ -601,7 +625,7 @@ function allView(d, now) {
 }
 
 // 字の組み立ては panel-core.js の物をそのまま出す（panel-check.js・endat の検査が読む口。写しではない）
-module.exports = { holdRed, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
+module.exports = { holdRed, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
 
 if (require.main === module) {
   // 使い方：node panel-view.js <state.json の道> [<出し先の道>]  出し先が無ければ標準出力（PowerShell の文字化けを避けるため、見張りは道を渡す）
