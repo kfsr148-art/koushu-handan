@@ -2,6 +2,7 @@
   var rcLastMem = null;
   function rcLastSave(o) { rcLastMem = o; try { localStorage.setItem('rcLast', JSON.stringify(o)); } catch (e) {} }
   function rcLastLoad() { if (rcLastMem) { return rcLastMem; } try { var v = JSON.parse(localStorage.getItem('rcLast') || 'null'); if (v && typeof v === 'object') { rcLastMem = v; } } catch (e) {} return rcLastMem; }
+  var lastNidai = null, lastPbBad = [];   /* 枠 1041（v376）：二代目の様子（panel-core.js の nidaiView の返り）・ゲージの箱（#progBox・くわしくの中）の赤い行の字（異変の数に入れる） */
   var lastUra = null, stepsOpen = false;   /* v202：裏方（state.json の ura）・三行を開いているか */
   var lastStateObj = {}, lastStatePulledAt = null;   /* 枠 566：表の仕事の箱の行の一覧（omoteRows）が読む state.json（applySteps が控える）と、それを読んだ時の時計（働き手の「N分」は読んだ時の時計で数える＝前と同じ） */
   function crewRows(sh, hk) {
@@ -105,14 +106,14 @@
     var d = new Date(); d.setHours(Number(m[1]), Number(m[2]), 0, 0);
     var sec = Math.floor(d.getTime() / 1000); if (sec < nowS - 12 * 3600) { sec += 24 * 3600; }   /* v309：零時の直後（0:00〜0:15）は、15分前の刻 23:5x が今日の夜として先に出て超過の赤が消えた。12時間より先の刻は前の日の刻とみる */
     if (sec > nowS + 12 * 3600) { sec -= 24 * 3600; }
-    if (sec > nowS) { return { t: '終わる見込み ' + pad2s(sec) + '（あと' + Math.ceil((sec - nowS) / 60) + '分）', c: 'eta' }; }
+    if (sec > nowS) { return { t: '終わる見込み ' + ((typeof window !== 'undefined' && window.PanelCore && window.PanelCore.mdhm) ? window.PanelCore.mdhm(sec) : pad2s(sec)) + '（あと' + Math.ceil((sec - nowS) / 60) + '分）', c: 'eta' }; }
     return { t: '見込みを過ぎた ' + Math.floor((nowS - sec) / 60) + '分', c: 'bad' };
   }
   function etaLineText() {   /* 様子を写す用：作業中は mikomi、待ちは waitEtaRow。どちらでもなければ「なし」 */
     var nowS = Math.floor(Date.now() / 1000), r = null;
     if (lastStat === '作業中') {
       var e = mkEndSec();   /* v213：見込みを書いた刻＋見込み */
-      if (e > 0) { r = (e > nowS) ? ('終わる見込み ' + pad2s(e) + '（あと' + Math.ceil((e - nowS) / 60) + '分）') : ('見込みを過ぎた ' + Math.floor((nowS - e) / 60) + '分'); }
+      if (e > 0) { r = (e > nowS) ? ('終わる見込み ' + ((typeof window !== 'undefined' && window.PanelCore && window.PanelCore.mdhm) ? window.PanelCore.mdhm(e) : pad2s(e)) + '（あと' + Math.ceil((e - nowS) / 60) + '分）') : ('見込みを過ぎた ' + Math.floor((nowS - e) / 60) + '分'); }
       else if (lastStartedAt > 0 && nowS - lastStartedAt < 90 && !/[^ ]/.test(String(lastMikomiRaw || ''))) { r = '見込み 記入待ち（着手から90秒以内）'; }   /* v198 */
       else { r = /不明/.test(lastMikomiRaw) ? '見込み不明' : '見込み未記入'; }
     } else { var w = waitEtaRow(); if (w) { r = w.t; } }

@@ -22,7 +22,7 @@
     if (hw) { paintHeadAct(hw); }   /* v149：猫の絵と対の字（指差し＝まとめて写すヨシ！／待機＝待機中、、、。） */
     /* v173（2026-11-19 本人の枠）：題の行と同じ字を出していた黄色い帯は外した。空いた所に、段の台帳の「すんだ：」「いま：（何分たった）」「これから：」を一行ずつ出す。
        ＊字は state.json の sDone・sNow・sNowAt・sNext（見張りの決め所 state-decide.js が段の台帳から取る）。いまやる段が無い時は何も出さない。 */
-    var rows = [], box = [];   /* v186：見込みとゲージ（作業中・待ち）は box（#progBox）へ。完了・進行中・予定は今までどおり rows */
+    var rows = [], box = [], pbFull = '';   /* 枠 1041（v376）：pbFull＝くわしくの中に出すゲージの箱の全部（閉じていても組む・赤い行を異変へ渡すため） */   /* v186：見込みとゲージ（作業中・待ち）は box（#progBox）へ。完了・進行中・予定は今までどおり rows */
     /* v180（2026-11-20 本人の枠）：作業中は必ず「終わる見込み HH:MM（あとN分）」と「段 N/M」を出す。
        ＊見込みが無ければ空欄にせず赤で「見込み未記入」（窓が「不明」と書いた回は「見込み不明」）。見込みを過ぎたら「見込みを過ぎた N分」。
        ＊段は、済んでいない段があるときだけ「段 N/M」（N＝済み＋1）。台帳が無い・全部済みの回は赤で「段の台帳 未記入」。 */
@@ -36,7 +36,7 @@
       var nowS = Math.floor(Date.now() / 1000), mRow = null;
       var endS = mkEndSec();   /* v213：見込みを書いた刻＋見込み（数える所は mikomiEnd 一つ） */
       if (endS > 0) {
-        if (endS > nowS) { mRow = { t: '終わる見込み ' + pad2s(endS) + '（あと' + Math.ceil((endS - nowS) / 60) + '分）', c: 'eta' }; }
+        if (endS > nowS) { mRow = { t: '終わる見込み ' + ((typeof window !== 'undefined' && window.PanelCore && window.PanelCore.mdhm) ? window.PanelCore.mdhm(endS) : pad2s(endS)) + '（あと' + Math.ceil((endS - nowS) / 60) + '分）', c: 'eta' }; }
         else { mRow = { t: '見込みを過ぎた ' + Math.floor((nowS - endS) / 60) + '分', c: 'bad', late: true }; }
       } else if (/不明/.test(lastMikomiRaw)) { mRow = { t: '見込み不明', c: 'bad' }; }
       else if (lastStartedAt > 0 && nowS - lastStartedAt < 90 && !/[^ ]/.test(String(lastMikomiRaw || ''))) { mRow = { t: '見込み 記入待ち（着手から90秒以内）', c: '' }; }   /* v198：着手の直後は、窓が見込みを書くまでの間。赤くしない（90秒を過ぎても無ければ赤で未記入） */
@@ -111,16 +111,23 @@
         }
         else if (html5 && !stepsOpen) { two5 = fN.length ? '<div class="pg-two" id="nowBox">' + fN.map(rowH).join('') + '</div>' : '<!--kw-none-->'; }   /* v316（枠 765）：表の段が無い時の顔はオヌシの一手と赤の一番目だけ（無ければ箱を出さない） */
       }
-      var body5 = two5 ? (stepsOpen ? (html5 || (two5 === '<!--kw-none-->' ? '' : two5)) : (two5 === '<!--kw-none-->' ? '' : two5)) : html5;   /* 枠 764：くわしくを開いた時は今までの箱（頭とゲージを含む）だけを出し、表の三行と二重にしない */
+      var full5 = html5 || ((two5 && two5 !== '<!--kw-none-->') ? two5 : '');   /* 枠 764：くわしくを開いた時は今までの箱（頭とゲージを含む）だけを出し、表の三行と二重にしない */
+      /* 枠 1041 の二・足し3・足し4（v376）：ゲージの箱（表の仕事・裏方・影の仕事・待ち・顔の nowBox）は表から外し、くわしくを開いた時だけ同じ中身で出す（開いている間も拍ごとに描き直すので、あと N分と済み N/M は進む）。
+         閉じている間は CSS（html:not(.kw-open) #progBox{display:none}）で箱ごと隠し、空いた所は詰まって釦の並びが上がる。箱の赤い行は lastPbBad に控えて異変の数に入れる */
+      pbFull = full5;
+      var body5 = two5 ? (stepsOpen ? full5 : (two5 === '<!--kw-none-->' ? '' : two5)) : html5;   /* 閉じている間の中身（顔の nowBox）は今まで通り組むが、CSS（html:not(.kw-open) #progBox）で箱ごと隠す */
       if (pbEl) { pbEl.innerHTML = body5; pbEl.className = body5 ? 'progbox' : 'progbox hide'; }
     }
-    else if (pbEl) { pbEl.innerHTML = (box.length ? '<div class="pg-sec" id="omoteSec">' + box.map(rowH).join('') + '</div>' : '') + (ura.length ? '<div class="pg-sec" id="uraSec">' + ura.map(rowH).join('') + '</div>' : ''); pbEl.className = (box.length || ura.length) ? 'progbox' : 'progbox hide'; }   /* v204：表の仕事と裏方の二つ（区切りの無い古い state の時だけ） */
+    else if (pbEl) { pbFull = (box.length ? '<div class="pg-sec" id="omoteSec">' + box.map(rowH).join('') + '</div>' : '') + (ura.length ? '<div class="pg-sec" id="uraSec">' + ura.map(rowH).join('') + '</div>' : ''); pbEl.innerHTML = pbFull; pbEl.className = pbFull ? 'progbox' : 'progbox hide'; }   /* 枠 1041（v376）：古い形の箱も CSS でくわしくの中だけ */
+    try { var unE = function (x) { return String(x).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'); }, bd = [], bre = /(?:<b class="pg-k">([^<]*)<\/b>)?<(?:p|span) class="(?:m bad|pg-eta bad)">([^<]*)</g, bm; while ((bm = bre.exec(pbFull)) !== null) { var bt = (bm[1] ? unE(bm[1]) + '：' : '') + unE(bm[2]); if (bm[2] && bd.indexOf(bt) < 0) { bd.push(bt); } }   /* 頭の赤（見込みを過ぎた）には箱の名を付ける（表の仕事：…／裏方：…） */ if (typeof lastPbBad !== 'undefined') { lastPbBad = bd; } } catch (e) { }   /* 枠 1041 の足し3：箱の赤い行（くわしくの中）を異変へ */   /* v204：表の仕事と裏方の二つ（区切りの無い古い state の時だけ） */
     var FR = []; try { FR = core().frameList((typeof lastFoot !== 'undefined') ? lastFoot : null, jobTitleText()); } catch (e) { FR = []; }   /* v359（枠 912）：枠の並び。1＝今の枠 */
     if (FR.length && $('wjRemain')) { $('wjRemain').textContent = '残り ' + FR.length + '件'; }   /* 並んだ件数と「残り N件」を同じ数に */
     var stB = $('btnSteps');   /* v202：三行は釦を押した時だけ開く。三行が無い回は釦ごと出さない（v205：字は「くわしく」／開いたら「とじる」） */
     var TA = (typeof lastTashi !== 'undefined' && lastTashi) ? lastTashi : [];   /* v368（枠 974）：枠ごとの刻の一枚の行（読めていない時・検査の作り値では空） */
-    if (stB) { stB.className = (rows.length || two5 || FR.length || TA.length) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; try { document.documentElement.classList.toggle('kw-open', !!stepsOpen); } catch (e) { } stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
+    var ND = (typeof lastNidai !== 'undefined' && lastNidai && Array.isArray(lastNidai.rows)) ? lastNidai.rows : [];   /* 枠 1041（v376）：二代目の詳しい行（くわしくの中） */
+    if (stB) { stB.className = (rows.length || two5 || pbFull || FR.length || TA.length || ND.length) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; try { document.documentElement.classList.toggle('kw-open', !!stepsOpen); } catch (e) { } stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
     el.hidden = !(stepsOpen && (rows.length || FR.length));
+    if (stepsOpen && ND.length) { el.hidden = false; }   /* 枠 1041（v376）：二代目の行だけの時も開く（上の一行は今までの字のまま） */
     if (stepsOpen && TA.length) { el.hidden = false; }   /* v368（枠 974）：刻の一枚だけがある時も開く（上の一行は今のまま） */
     /* v362（枠 915・916・2026-12-19 本人「番号でナンバリングされてるから、この枠はいらない」「この『済んだ』ってやつ、いらなくない？」）：
        ▶・つぎ・ほかの予定・済んだ N件 は出さない。番号の一覧だけで見せる（中身は state.json と「様子を写す」に残る） */
@@ -132,7 +139,8 @@
       var frNow = FR.filter(function (x) { return x.now; }), frRest = FR.filter(function (x) { return !x.now; });
       return G.map(function (r) { return gaugeHtml(r); }).join('') + frNow.map(frH).join('') + frRest.map(frH).join('')
         + O.map(function (r) { var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(tx(r)) + '</p></li>'; }).join('')
-        + TA.map(function (t) { return '<li class="steps tashi"><p class="m">' + esc(t) + '</p></li>'; }).join('');   /* v368（枠 974）：枠ごとの刻の一枚（senko/tashikame.md と同じ中身） */
+        + TA.map(function (t) { return '<li class="steps tashi"><p class="m">' + esc(t) + '</p></li>'; }).join('')
+        + ND.map(function (t) { return '<li class="steps nidai' + (/返事が無い/.test(t) ? ' bad' : '') + '"><p class="m' + (/返事が無い/.test(t) ? ' bad' : '') + '">' + esc(t) + '</p></li>'; }).join('');   /* 枠 1041（v376）：二代目の様子（今の紙・待ち・最後の返り・生きている印の四つ・枝を読んだ刻） */   /* v368（枠 974）：枠ごとの刻の一枚（senko/tashikame.md と同じ中身） */
     })();
     if (!el.innerHTML) { el.hidden = true; }   /* v362：見せる行が無い回は空の欄を出さない */
   }

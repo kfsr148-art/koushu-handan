@@ -108,6 +108,8 @@
     <!-- 枠 846（v338・2026-12-17 本人「使用量の三つは画面を動かすと見えなくなる。上の段（枠の題・終了予定・猫）へ移して動かしても見えるように」）：使用量の三本を見出しの帯（position:sticky）の中、終了予定の行（#state）の下へ移した。見た目（.usage の CSS）と塗る所（paintUsage）は今のまま -->
     <!-- 枠 996 の 1・枠 1000（v371）：手元の下請けの本数・雲の本数・VAIO の空きメモリと測った刻（panel-core.js の honLine・state.json の ura と freeMem）。測って5分を超えたら黄の字と「古い」。使用量の三本のすぐ上（使用量と見出しの帯の閉じの間・使用量から釦までの器の並びは今のまま） -->
     <p class="hon-line" id="honLine" hidden></p>
+    <!-- 枠 1041 の一と足し6（v376）：一代目の行（頭に「一代目」）のすぐ下に二代目の一行「二代目 手元 N本・待ち N枚・空き …（HH:mm）」（panel-core.js の nidaiView・state.json の panelView.nidaime）。返りも印も 60 分無ければ「返事が無い・最後は HH:mm」。枝を読んで 15 分を超えたら黄と「古い」。くわしくの中に二代目の詳しい行 -->
+    <p class="hon-line" id="nidaiLine" hidden></p>
     <div class="usage" id="usageTag" hidden></div>
     <p class="usage-msg" id="usageMsg" hidden></p>
   </header>
@@ -220,11 +222,16 @@
     <!-- 枠 999（v375）：三つ目に「YouTube N件」。YouTube の要点の置き場の案の数。押すと VAIO へ『ytokiba』を送り（まだ仕分けていない要点を一段目に通し、点の無い物は窓の二段目へ）、
          点の高い 10 件と残りの全部を下に開く。一件ずつ「棚へ」で『yttana <id>』。動画の URL と番号は出さない。削除の釦は無い。空けておいた場所を使い、前の二つの並びと働きは変えない -->
     <button type="button" class="cpall" id="btnYtTop" aria-expanded="false">YouTube 0件</button>
-    <span class="cpall hide" aria-hidden="true"></span>
+    <!-- 枠 1041 の足し2（v376）：空けておいた四つ目に「二代目」。押すと二代目のつながり先（Claude アプリの Code の会話・claude.ai/code/session_ の形だけ）を開く。元は panelView.nidaime.iki.rc（枠 1038 の生きている印・まだ無い間は「まだ取れない」）。
+         つながっていない・先が 10 分より古い時は「つながっていない・最後は HH:mm」で古い先を開かせない。halfRow（遠隔の段）は四つで埋まっていて、足すと遠隔の見た目と端末に残した並び（kh_btn_order）が崩れるので、五段目の空けておいた場所に置いた -->
+    <a class="cpall rc rc-off" id="nidaiLink" target="_blank" rel="noopener"><span class="rc-top">二代目</span><span class="rc-sub">まだ取れない</span></a>
   </div>
   <!-- 枠 874（v350）：異変の一覧も四段目の下に（前は三段目と四段目の間に割り込んでいた）。釦の段の塊の中には、釦の段のほかに何も置かない（check の決め・枠 873）。 -->
   <!-- 枠 887（v354）：「掘り出し」を押すと開く一言の欄。打った一言の物だけ掘る（例：止まり・使用量）。空のまま「掘る」で今まで通り。もう一度「掘り出し」で閉じる -->
-  <div id="horiAsk" class="horiask" hidden><input type="text" id="horiWord" maxlength="20" placeholder="一言（空なら今まで通り）" autocomplete="off" enterkeyhint="go"><button type="button" class="cpall" id="btnHoriGo">掘る</button></div>
+  <div id="horiAsk" class="horiask" hidden><input type="text" id="horiWord" maxlength="20" placeholder="一言" autocomplete="off" enterkeyhint="go"><button type="button" class="cpall" id="btnHoriTsu" aria-pressed="false">尽きるまで</button><button type="button" class="cpall" id="btnHoriGo">掘る</button></div>
+  <!-- 枠 997 の残り（枠 1041・v376）：一言の欄に「尽きるまで」の切り替え（入れると次の「掘る」が『horidashi! ［一言］』＝受け口が horidashi.yml を tsukusu=1 で起こす・送ったら切れる）。
+       下の「掘るのを止める」は尽きるまで掘る走りの間だけ出る（panelView.horiTop.run の done が false で、刻が 20 分以内）。押すと『horistop』（受け口が止めの合図を書き、main へ押すのは窓）。今の釦の並びと働きは変えない -->
+  <div id="horiStopBox" class="horiask" hidden><button type="button" class="cpall" id="btnHoriStop">掘るのを止める</button></div>
   <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <ul id="miwaList" class="todoList ihenlist" hidden></ul>
   <div id="okibaBox" class="shelfbox" hidden></div>

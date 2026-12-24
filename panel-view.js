@@ -245,7 +245,9 @@ function horiTanaRes(nowS, sub) {   /* 枠 999：sub＝返りの置き場の名�
 }
 function horiTopView() {
   const v = horiTopMain();
-  return v ? Object.assign({}, v, horiTanaRes(Math.floor(Date.now() / 1000))) : null;
+  // 枠 997 の残り（枠 1041・v376）：尽きるまで掘る走りの様子（reports/horidashi/hori/state.json の done・updatedAt＝horidashi-okiba.js status の hori と同じ元）。パネルは done が false で updatedAt が 20 分以内の間だけ「掘るのを止める」を出す
+  let run = null; try { const st = JSON.parse(fs.readFileSync(path.join(process.env.HD_HORI_DIR || path.join(ROOT, 'reports', 'horidashi'), 'hori', 'state.json'), 'utf8').replace(/^\uFEFF/, '')); const ua = Date.parse(String(st.updatedAt || '')); run = { done: st.done === true, at: isNaN(ua) ? 0 : Math.floor(ua / 1000) }; } catch (e) { run = null; }
+  return v ? Object.assign({}, v, horiTanaRes(Math.floor(Date.now() / 1000)), { run: run }) : null;
 }
 function horiTopMain() {
   try {
@@ -638,8 +640,52 @@ function allView(d, now) {
   return Object.assign({}, (E && E.all) || {}, { panel: { box: box, eta: box ? etaOf(box, lateOf(d, now), now) : null } });
 }
 
+// 枠 1041（v376）：二代目の様子（panelView.nidaime）。元は枝 nidaime（koushu-state）の shigoto/（待ちの紙）と kekka/（返った紙）。
+//   読む頻度：見張りの呼び（require.main の時）だけ・控え（~/.claude/nidaime-view.json）が 3 分より新しければ読まない。
+//   取ってくるのは `git fetch -q origin nidaime`。裏取り 5：見張り（inbox-watch.ps1）は時間の上限なしで待つので、fetch は切り離して起こし（detached・20 秒で自分を切る）、
+//   終わったら ~/.claude/nidaime-fetch.txt に刻を書く。nidaimeView 自身は控えと手元の ref（ls-tree・log・show）を読むだけ（網に出ない）。
+//   3 分に一度：控えの at が 3 分より新しければ何もしない。ls-tree が落ちた時も、前の様子のまま at だけ新しくして控えを書く（毎回 git を叩かない）。
+//   検査（panel-check の panelView の呼び）からは走らない（網と git に触らない）。NIDAIME_NOFETCH=1 で取ってこない（作り値の試し）。
+//   載せる物：{ at, fetchedAt, wait: { n, names（上から 8 件） }, now: { name, startAt }|null（印の runName＝今の紙の名。始まりの刻は同じ紙の kekka/<番号>-hajimeta.md がある時だけ。印が無い間は hajimeta のある待ちの紙）,
+//     last: { name, at（kekka/<名> を書いた commit の刻）, startAt（頭の刻）, st: 済み|落ちた|受けない|不明 }|null, iki（枝の nidaime-iki.json・枠 1038 の生きている印）|null }。紙の本文は載せない。
+function nidaimeView(nowArg) {
+  const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude');
+  const ks = process.env.KS_HOME || path.join(require('os').homedir(), 'Desktop', 'mahjong', 'koushu-state');
+  const now = nowArg || Math.floor(Date.now() / 1000), cf = path.join(home, 'nidaime-view.json'), cp = require('child_process');
+  let prev = null; try { prev = JSON.parse(fs.readFileSync(cf, 'utf8')); } catch (e) { prev = null; }
+  if (prev && now - Number(prev.at) >= 0 && now - Number(prev.at) < 180) { return prev.view || null; }   /* 3 分に一度（読めなかった回の控えも守る） */
+  if (!fs.existsSync(path.join(ks, '.git'))) { return null; }
+  const keep = (v, err) => { const o = v ? Object.assign({}, v) : null; if (o && err) { o.err = err; } try { fs.writeFileSync(cf, JSON.stringify({ at: now, view: o }), 'utf8'); } catch (e) { } return o; };   /* 落ちた時も at を新しくして 3 分に一度を守る */
+  const git = (a, t) => { const r = cp.spawnSync('git', ['-C', ks].concat(a), { timeout: t || 10000, windowsHide: true, encoding: 'utf8' }); return r.status === 0 ? String(r.stdout || '') : null; };
+  const ff = path.join(home, 'nidaime-fetch.txt');
+  if (!process.env.NIDAIME_NOFETCH) {   /* 切り離して起こす（待たない）。子は spawnSync の timeout 20 秒で git を切り、通った時だけ刻を書く */
+    const W = "const cp=require('child_process'),fs=require('fs');const r=cp.spawnSync('git',['-C',process.argv[1],'fetch','-q','origin','nidaime'],{timeout:20000,windowsHide:true});if(r.status===0){try{fs.writeFileSync(process.argv[2],String(Math.floor(Date.now()/1000)));}catch(e){}}";
+    try { cp.spawn(process.execPath, ['-e', W, ks, ff], { detached: true, stdio: 'ignore', windowsHide: true }).unref(); } catch (e) { }
+  }
+  let fetchedAt = Number(String((function () { try { return fs.readFileSync(ff, 'utf8'); } catch (e) { return ''; } })()).trim()) || 0;   /* 枝を取ってきた刻（前の切り離しの起こしが書いた物）。無ければ 0＝パネルは「古い」と出す */
+  if (process.env.NIDAIME_NOFETCH && !fetchedAt) { fetchedAt = now; }
+  const ls = git(['ls-tree', '-r', '--name-only', 'origin/nidaime', '--', 'shigoto', 'kekka']);
+  if (ls === null) { return keep(prev && prev.view, 'ls-tree が読めない'); }
+  const NL = String.fromCharCode(10), S = [], K = {};
+  ls.split(NL).forEach(l => { const m = /^(shigoto|kekka)\/([^/]+\.md)$/.exec(l.trim()); if (!m) { return; } if (m[1] === 'shigoto') { S.push(m[2]); } else { K[m[2]] = 1; } });
+  const inS = {}; S.forEach(x => { inS[x] = 1; });
+  const wait = S.filter(x => !K[x]).sort();
+  const stamp = t => { const m = /([0-9]{4}-[0-9]{2}-[0-9]{2})[ T]([0-9]{2}):([0-9]{2})/.exec(String(t || '')); if (!m) { return 0; } const v = Date.parse(m[1] + 'T' + m[2] + ':' + m[3] + ':00+09:00'); return isNaN(v) ? 0 : Math.floor(v / 1000); };
+  let cur = null;
+  for (const w of wait) { const p = /^([0-9]+[a-z]?)-/.exec(w); if (p && K[p[1] + '-hajimeta.md']) { const tx = git(['show', 'origin/nidaime:kekka/' + p[1] + '-hajimeta.md']); cur = { name: w, startAt: stamp(tx) }; break; } }
+  let last = null;
+  const lg = git(['log', '-n', '40', '--format=@@%ct', '--name-only', 'origin/nidaime', '--', 'kekka']);
+  if (lg) { let at = 0; for (const l of lg.split(NL)) { const t = l.trim(); if (/^@@[0-9]+$/.test(t)) { at = Number(t.slice(2)); continue; } const m = /^kekka\/([^/]+\.md)$/.exec(t); if (m && inS[m[1]] && K[m[1]]) { last = { name: m[1], at: at }; break; } } }
+  if (last) { const tx = String(git(['show', 'origin/nidaime:kekka/' + last.name]) || '').slice(0, 800); last.startAt = stamp(tx); last.st = /落ちた/.test(tx) ? '落ちた' : (/受けない/.test(tx) ? '受けない' : (/済み|結果/.test(tx) ? '済み' : '不明')); }
+  let iki = null; const ik = git(['show', 'origin/nidaime:nidaime-iki.json']); if (ik) { try { const j = JSON.parse(ik.replace(/^\uFEFF/, '')); if (j && typeof j === 'object') { iki = { at: Number(j.at) || 0, runName: (typeof j.runName === 'string' && /^[0-9A-Za-z][0-9A-Za-z._-]{0,60}$/.test(j.runName)) ? j.runName : null, freeMb: (j.freeMb == null ? null : Number(j.freeMb)), kuroimado: (typeof j.kuroimado === 'boolean') ? j.kuroimado : null, skip: String(j.skip || '').slice(0, 80), rc: (j.rc && typeof j.rc === 'object') ? { name: String(j.rc.name || '').slice(0, 40), pid: Number(j.rc.pid) || 0, url: String(j.rc.url || ''), at: Number(j.rc.at) || 0 } : null }; } } catch (e) { iki = null; } }
+  if (iki && iki.runName) { const p = /^([0-9]+[a-z]?)-/.exec(iki.runName); let st0 = 0; if (p && K[p[1] + '-hajimeta.md']) { st0 = stamp(git(['show', 'origin/nidaime:kekka/' + p[1] + '-hajimeta.md'])); } cur = { name: iki.runName, startAt: st0 }; }   /* 裏取り 1：今の紙は印の runName（字）。印に紙が無い時は印を信じて「今の紙なし」 */
+  else if (iki) { cur = null; }
+  const view = { at: now, fetchedAt: fetchedAt, wait: { n: wait.length, names: wait.slice(0, 8) }, now: cur, last: last, iki: iki };
+  return keep(view, '');
+}
+
 // 字の組み立ては panel-core.js の物をそのまま出す（panel-check.js・endat の検査が読む口。写しではない）
-module.exports = { holdRed, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
+module.exports = { nidaimeView, holdRed, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
 
 if (require.main === module) {
   // 使い方：node panel-view.js <state.json の道> [<出し先の道>]  出し先が無ければ標準出力（PowerShell の文字化けを避けるため、見張りは道を渡す）
@@ -649,7 +695,7 @@ if (require.main === module) {
   if (!d.ura) { try { d.ura = JSON.parse(fs.readFileSync(path.join(require('os').homedir(), '.claude', 'ura-out.json'), 'utf8').replace(/^﻿/, '')); } catch (e) { } }
   // v203（枠 五十）：表と裏方の全部終わる見込みは、隣の endat.js で組む（~/.claude の台帳・段の台帳・下請けと雲の控えを読む）。こけたら eta 無しで今までどおり
   if (!d.eta) { try { d.eta = require(path.join(ROOT, 'endat.js')).compute(d); } catch (e) { } }
-  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')); try { pvo.red = holdRed(pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 924 */ try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   try { pvo.frameUse = frameUseUpdate(d); } catch (e) { pvo.frameUse = null; }   /* 枠 515（棚 45）：今の枠の5時間枠の使用量 */   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
+  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')); try { pvo.red = holdRed(pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 924 */ try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   try { pvo.frameUse = frameUseUpdate(d); } catch (e) { pvo.frameUse = null; }   try { pvo.nidaime = nidaimeView(); } catch (e) { pvo.nidaime = null; }   /* 枠 1041（v376）：二代目の様子（見張りの呼びの時だけ・3 分に一度） */   /* 枠 515（棚 45）：今の枠の5時間枠の使用量 */   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
   const out = JSON.stringify(pvo);
   if (process.argv[3]) { fs.writeFileSync(process.argv[3], out, 'utf8'); } else { process.stdout.write(out); }
 }

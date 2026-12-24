@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '375';
+  var VER = '376';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -27,6 +27,9 @@
     var t = new Date(sec * 1000);
     return ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
   }
+  /* 枠 1041 の足し5（v376）：終わりの見込みの刻は月日つき「12月24日 18:05」。いつも日本の時計で（端末の帯に依らない）。今日の内でも月日を付ける */
+  function mdhm(sec) { var d = new Date((Number(sec) + 9 * 3600) * 1000); return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日 ' + ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
+  function mdJi(sec) { var d = new Date((Number(sec) + 9 * 3600) * 1000); return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日 ' + d.getUTCHours() + '時' + ('0' + d.getUTCMinutes()).slice(-2) + '分'; }
   function newestTime(arr) {
     var t = 0;
     (arr || []).forEach(function (d) { if (d && (d.time || 0) > t) { t = d.time || 0; } });
@@ -174,7 +177,7 @@
     var jobEnd = n(o.endSec) > now ? n(o.endSec) : (n(o.etaMin) > 0 && now > 0 ? now + n(o.etaMin) * 60 : 0);
     var nya = noFrame(o.nya).replace(/にゃ[ーぁ]*(?=[ 　。．.、！!？?」』）)]|$)/g, '').replace(/[ 　。．.！!]+$/, '');   /* v278（枠 三百八十九）：普通の言葉。控えに前の口ぶりが残っていても、文末の語尾は落とす */
     var say = function (dflt) { return nya || dflt; };
-    var wait = function (dflt, end) { return say(dflt) + '。' + (end > 0 ? hm(end) + 'ごろ終わる見込みです。' : '') + '今は何もしなくて大丈夫です'; };
+    var wait = function (dflt, end) { return say(dflt) + '。' + (end > 0 ? mdJi(end) + 'ごろ終わる見込みです。' : '') + '今は何もしなくて大丈夫です'; };
     var stepsLeft = n(o.stepTotal) > n(o.stepDone);
     var hopLine = noFrame(o.hopLine).replace(/[ 　]+/g, ' ');
     if (hopLine && lab !== LOST_TEXT && lab !== YOSHI_TEXT) { return { t: 'オヌシが黒い窓に打つ一行があります。' + (n(o.hopAt) > 0 ? hm(n(o.hopAt)) + 'から待っています。' : '') + '「' + (hopLine.length > 40 ? hopLine.slice(0, 40) + '…' : hopLine) + '」を打ってください', c: 'r' }; }   /* 枠 732（v309）：本人が次にする事＝黒い窓に一行を打つ（panelView.humanOp の先頭）・その刻＝見つけた刻 */
@@ -328,6 +331,41 @@
     var when = (at > 0) ? ('（' + pad2s(at) + ((now > 0 && now - at > 300) ? '・古い' : '') + '）') : '（刻なし）';
     return { t: '手元 ' + (loc === null ? '?' : loc) + '本・雲 ' + (cl === null ? '?' : cl) + '本・' + mem + when, old: old, local: loc, cloud: cl, mb: okMb ? mb : null, at: at };
   }
+  /* 枠 1041（v376）：二代目の様子。nv＝state.json の panelView.nidaime（panel-view.js の nidaimeView が枝 nidaime の shigoto/・kekka/ を読んで組む）。
+     nv＝{ at: 組んだ刻, fetchedAt: 枝を取ってきた刻, wait: { n, names }, now: { name, startAt }|null, last: { name, at: 返った刻, startAt, st: 済み|落ちた|不明 }|null, iki: 生きている印|null }。
+     iki（枠 1038・1042 の生きている印 nidaime-iki.json）＝{ at: 最後に動いていた刻, runName: 今の紙の名（字）, freeMb, kuroimado: 真偽, skip: 取らなかった訳, rc: { name, pid, url, at } }。無い項は「まだ取れない」と出す（作り値で埋めない）。
+     返りも印も 60 分来ない（待ちがある時）は「返事が無い・最後は HH:mm」。枝を取ってきた刻が 15 分より前なら古い（黄）。
+     返す物：{ t: 頭の一行, old, rows: くわしくの行, rc: { href（つながっている時だけ）, top, sub, off } }。nowSec は呼ぶ側が渡す */
+  function nidaiView(nv, nowSec) {
+    var now = Number(nowSec) || 0, n = function (v) { return Number(v) || 0; }, s = function (v) { return String(v == null ? '' : v); };
+    var when = function (sec) { if (!(sec > 0)) { return '不明'; } var a = new Date((sec + 9 * 3600) * 1000), b = new Date((now + 9 * 3600) * 1000), hm = ('0' + a.getUTCHours()).slice(-2) + ':' + ('0' + a.getUTCMinutes()).slice(-2); return (now > 0 && a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth() && a.getUTCDate() === b.getUTCDate()) ? hm : mdhm(sec); };
+    var nm = function (x) { return s(x).replace(/[.]md$/, ''); };
+    var NO = 'まだ取れない';
+    if (!nv || typeof nv !== 'object') { return { t: '二代目 手元 ?本・待ち ?枚・空き ' + NO + '（VAIO がまだ枝を読んでいない）', old: true, rows: ['二代目：' + NO + '（VAIO がまだ枝を読んでいない）'], rc: { top: '二代目', sub: NO, off: true } }; }
+    var W = (nv.wait && typeof nv.wait === 'object') ? nv.wait : { n: 0, names: [] }, wn = n(W.n), L = (nv.last && typeof nv.last === 'object') ? nv.last : null, I = (nv.iki && typeof nv.iki === 'object') ? nv.iki : null, C = (nv.now && typeof nv.now === 'object') ? nv.now : null;
+    if (I) { C = (typeof I.runName === 'string' && I.runName) ? { name: I.runName, startAt: (C && C.name === I.runName) ? n(C.startAt) : 0 } : null; }   /* 裏取り 1：印がある時は今の紙は印の runName だけ（無ければ「今の紙なし」） */
+    var fAt = n(nv.fetchedAt), stale = !(fAt > 0) || (now > 0 && now - fAt > 900);
+    var lastSig = Math.max(L ? n(L.at) : 0, I ? n(I.at) : 0), silent = wn > 0 && (!(lastSig > 0) || (now > 0 && now - lastSig > 3600));
+    /* 足し6：頭の一行は一代目の honLine と同じ形「二代目 手元 N本・待ち N枚・空き N.NGB（HH:mm）」。手元＝印の run（紙を回す claude と黒い窓の下請け）・印が無い間は分かった紙の分だけ（受け取りの印のある紙＝1・無ければ ?）。刻＝枝を読んだ刻 */
+    /* 裏取り 1（v376）：手元は印の runName（今の紙の名・字）から。紙があれば 1 本・無ければ 0 本。印が無い間は受け取りの印（hajimeta）があっても数えず「?」 */
+    var run = I ? ((typeof I.runName === 'string' && I.runName) ? 1 : 0) : null;
+    var mem = (I && I.freeMb != null && isFinite(Number(I.freeMb))) ? '空き ' + (Number(I.freeMb) / 1024).toFixed(1) + 'GB' : '空き ' + NO;
+    var tail = '（' + (fAt > 0 ? when(fAt) : '刻なし') + (stale && fAt > 0 ? '・古い' : '') + '）';
+    var t = silent ? ('二代目 返事が無い・最後は ' + when(lastSig) + '・待ち ' + wn + '枚') : ('二代目 手元 ' + (run === null ? '?' : run) + '本・待ち ' + wn + '枚・' + mem);
+    var rows = [];
+    rows.push('二代目 今の紙：' + ((I && !(C && C.name)) ? '無い（印 ' + when(n(I.at)) + '）' : '') + ((I && !(C && C.name)) ? '' : (C && C.name ? nm(C.name) + (n(C.startAt) > 0 ? '（' + when(n(C.startAt)) + ' 受け取り）' : '（始まりの刻はまだ取れない）') : NO + (wn > 0 && Array.isArray(W.names) && W.names.length ? '（待ちの頭は ' + nm(W.names[0]) + '）' : ''))));
+    rows.push('二代目 待ち：' + wn + '枚' + (Array.isArray(W.names) && W.names.length ? '（' + W.names.slice(0, 5).map(nm).join('・') + (wn > 5 ? ' ほか' : '') + '）' : ''));
+    rows.push('二代目 最後に返った紙：' + (L ? nm(L.name) + '・' + when(n(L.at)) + ' に返った・' + (s(L.st) || '不明') : 'まだ無い'));
+    rows.push('二代目 最後に動いていた刻：' + (I && n(I.at) > 0 ? when(n(I.at)) : NO));
+    rows.push('二代目 空きメモリ：' + (I && I.freeMb != null && isFinite(Number(I.freeMb)) ? (Number(I.freeMb) / 1024).toFixed(1) + 'GB' : NO));
+    rows.push('二代目 黒い窓：' + (I && typeof I.kuroimado === 'boolean' ? (I.kuroimado ? '有る' : '無い') : NO));
+    rows.push('二代目 取らなかった訳：' + (I && I.skip ? s(I.skip).slice(0, 60) : (I ? '無し' : NO)));
+    rows.push('二代目 枝を読んだ刻：' + when(fAt) + (stale ? '（古い）' : ''));
+    if (silent) { rows.unshift('二代目：返事が無い・最後は ' + when(lastSig)); }
+    var R = (I && I.rc && typeof I.rc === 'object') ? I.rc : null, rcOk = !!(R && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9_]+$/.test(s(R.url))), rcFresh = !!(R && n(R.at) > 0 && now > 0 && now - n(R.at) <= 600);
+    var rc = !I ? { top: '二代目', sub: NO, off: true } : (rcOk && rcFresh ? { href: s(R.url), top: '二代目', sub: [s(R.name), n(R.pid) ? 'pid ' + n(R.pid) : ''].filter(Boolean).join('・'), off: false } : { top: '二代目', sub: 'つながっていない・最後は ' + when(R ? n(R.at) : n(I.at)), off: true });
+    return { t: t + tail, old: stale || silent, rows: rows, rc: rc };
+  }
   /* 枠 748（v310）：札が「読まなくてよい札」（✅ 終わりました・返事不要）か。題の字で見る（panel.html の isDoneNotice と同じ決め＋返事不要・頭の ✅） */
   /* 枠 759（v314・2026-12-15 本人の言葉「返事パネルのこれ、文字がごちゃごちゃ出過ぎてて何やってるかわかんねえ」）：表の仕事の箱の二行。
      o＝{ title（今の仕事の名）, done, total（段）, run（走っている手伝いの本数） }。返す物：字の配列（一行目「いま：枠 N 題・段 x/y」／二行目「手伝い n本 走り中」は n>0 の時だけ）。
@@ -444,7 +482,8 @@
   function endLine(E, k) {
     var s = function (v) { return String(v == null ? '' : v); }, nm = (k === 'ura') ? '裏方' : '表の仕事', x = (E && typeof E === 'object') ? E[k] : null;
     if (!x || typeof x !== 'object' || !('endAt' in x)) { return nm + 'の全部終わる見込み：state.json に載っていない'; }
-    return nm + 'の全部終わる見込み：' + (s(x.endAt) || ((k === 'ura') ? 'なし（動いている物が無い）' : 'なし（残りの仕事が無い）')) + (x.src ? '（' + s(x.src) + '）' : '');
+    var at = s(x.endAt) ? ((Number(x.endSec) > 0) ? mdhm(Number(x.endSec)) : s(x.endAt)) : '';   /* 枠 1041 の足し5：endSec があれば月日つき */
+    return nm + 'の全部終わる見込み：' + (at || ((k === 'ura') ? 'なし（動いている物が無い）' : 'なし（残りの仕事が無い）')) + (x.src ? '（' + s(x.src) + '）' : '');
   }
   /* 裏方の行（v202）。刻は state.json の値のまま */
   function uraLines(U) {
@@ -463,7 +502,7 @@
   /* 箱の一行（v204）：「全部終わる見込み HH:MM」だけ。刻が無ければ空 */
   function endShort(E, k) {
     var x = (E && typeof E === 'object') ? E[k] : null;
-    return (x && typeof x === 'object' && x.endAt) ? ('全部終わる見込み ' + String(x.endAt)) : '';
+    return (x && typeof x === 'object' && x.endAt) ? ('全部終わる見込み ' + ((Number(x.endSec) > 0) ? mdhm(Number(x.endSec)) : String(x.endAt))) : '';   /* 枠 1041 の足し5：endSec があれば月日つき */
   }
   /* 裏方のゲージの数（v204）。done＝直近に終わった分・run＝動いている分 */
   function uraCount(U) {
@@ -574,7 +613,7 @@
   function headEta(b, nowS, late) {
     var e = (b && b.endSec > 0) ? b.endSec : 0, left = b ? Math.max(0, (b.total | 0) - (b.done | 0)) : 0;
     if (b && b.idle) { return { t: '', c: 'eta' }; }   /* v285（枠 四百二十九） */
-    if (e > nowS) { return { t: 'あと ' + Math.ceil((e - nowS) / 60) + '分（' + pad2s(e) + ' ごろ）', c: (b.over || late) ? 'bad' : 'eta' }; }
+    if (e > nowS) { return { t: 'あと ' + Math.ceil((e - nowS) / 60) + '分（' + mdhm(e) + ' ごろ）', c: (b.over || late) ? 'bad' : 'eta' }; }
     if (e > 0 && left > 0) { return { t: '見込みを過ぎた ' + Math.floor((nowS - e) / 60) + '分', c: 'bad' }; }
     if (left > 0 && b && b.unk) { return { t: '見込み不明', c: 'eta' }; }
     if (left > 0) { return { t: 'あと 未定', c: 'eta' }; }   /* 残りがあるのに刻がまだ無い */
@@ -583,7 +622,7 @@
   /* 箱の終わりの一行（v205）。刻が無ければ null */
   function etaRow(b, nowS, late) {
     if (!b || !(b.endSec > 0)) { return null; }
-    if (b.endSec > nowS) { return { t: '全部終わる見込み ' + pad2s(b.endSec) + '（あと' + Math.ceil((b.endSec - nowS) / 60) + '分）', c: (b.over || late) ? 'bad' : 'eta' }; }
+    if (b.endSec > nowS) { return { t: '全部終わる見込み ' + mdhm(b.endSec) + '（あと' + Math.ceil((b.endSec - nowS) / 60) + '分）', c: (b.over || late) ? 'bad' : 'eta' }; }
     return { t: '見込みを過ぎた ' + Math.floor((nowS - b.endSec) / 60) + '分', c: 'bad' };
   }
 
@@ -632,7 +671,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });

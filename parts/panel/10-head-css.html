@@ -364,6 +364,8 @@
   .usage-msg{margin:0 14px 4px; font-size:12px; color:var(--dim); text-align:center;}
   .hon-line{margin:0 14px 4px; font-size:11px; color:var(--dim); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}   /* 枠 996 の 1（v371）：使用量の下の小さい灰の一行 */
   .hon-line.old{color:var(--ask);}   /* 測って5分を超えた空きメモリ */
+  #nidaiLine{white-space:normal; overflow:visible;}   /* 枠 1041（v376）：二代目の行は「空き まだ取れない」などで長くなるので、狭い幅（320）では「…」で切らず折り返す */
+  html:not(.kw-open) #progBox{display:none !important;}   /* 枠 1041 の二・足し3・足し4（v376）：ゲージの箱（表の仕事・裏方・影・待ち・顔の nowBox）は表に出さず、くわしくを開いた時（html.kw-open）だけ出す。空いた所は詰まり、釦の並びが上がる */
   .m.split.frun{color:var(--wait); font-weight:700;}   /* 枠 1000（v371）：今走っている枠の行は青の太字 */
   .m.split.fwait{opacity:.6;}   /* 並んで待っているだけの枠の行は薄く */
   /* ＊使用量の下の断り書きの飾り（.usage-note）は、行ごと **v71 で外した**。
@@ -432,6 +434,7 @@
   .progbox .pg-eta.eta{color:var(--wait);}
   .progbox .pg-model{flex:0 0 auto; margin-left:auto; font-size:12px; font-weight:400; color:var(--dim); white-space:nowrap;}   /* v287（枠 四百三十九）：表の仕事の頭の右に、今動いているモデルとエフォート（例「Fable・中」・取れない時は「不明」） */
   .progbox .pg-eta.bad{color:var(--act);}
+  .progbox .pg-eta{white-space:normal; overflow:visible; overflow-wrap:anywhere;}   /* 枠 1041 の足し5（v376）：箱の頭の刻に月日が付いて長くなったので、スマホの幅では「…」で切らず折り返す */
   .progbox .pg-n .pg-now{display:block;}
   .cpall.steps-t{margin-top:8px; font-size:14px;}
   .cpall.steps-t.hide{display:none;}
@@ -484,8 +487,10 @@
   .ihen-calm .m{opacity:.6; font-size:12px;}   /* 枠 875（v355）：異変の一覧の下の様子（本人の手は要らない物）は薄く小さく */
   .horiask{display:flex; gap:8px; margin:8px 14px 0; align-items:stretch;}
   .horiask[hidden]{display:none;}
+  .horiask #btnHoriTsu[aria-pressed="true"]{background:#2a6df4; color:#fff; border-color:#2a6df4;}   /* 枠 997 の残り（v376）：尽きるまで掘るが入っている間は青 */
   .horiask input{flex:3 1 0; min-width:0; min-height:48px; box-sizing:border-box; padding:8px 10px; font-size:16px; border:1px solid rgba(138,127,92,0.55); border-radius:10px; background:rgba(255,255,255,0.06); color:inherit;}
   .horiask .cpall{flex:1 1 0; min-width:0; min-height:48px; margin:0; box-sizing:border-box; font-size:13px;}
+  .horiask #btnHoriTsu{flex:0 0 auto; width:auto; white-space:nowrap; padding:0 10px;}   /* v376 裏取り：「尽きるまで」を折らない（字は変えず、釦を字の幅に。320 幅でも一行） */
   .shelfbox{margin:8px 14px 0; padding:8px 10px; border:1px solid rgba(138,127,92,0.35); border-radius:10px; font-size:13px; line-height:1.5;}
   .shelfbox .sh-h{font-weight:700; margin-bottom:4px;}
   .shelfbox .sh-i{margin:6px 0 0; padding:0;}
