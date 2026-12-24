@@ -52,6 +52,21 @@ function writeAtomic(f, s) { fs.mkdirSync(path.dirname(f), { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const ymd = d => new Date(d).toISOString().slice(0, 10);
 
+// 枠 999：仕分けの一段目を一つの関数に（掘り出しの run と YouTube の置き場 tools/yt-okiba.js が同じ物を使う・中身は枠 998 のまま）。
+//   have＝置き場に前からある物（外した物は重なりの元に数えない）。返す関数 (物 {id, url, title}, 小文字の題＋本文) → 外す訳（空なら通す）。通した物は次の重なりの元に足す
+function makeIchi(have) {
+  const repos = new Map(), titles = new Map();
+  have.forEach(x => { if (x.ichi && x.ichi.drop) { return; } const r = repoOf(x.url); if (r && !repos.has(r)) { repos.set(r, x.id); } const k = titleKey(x.title); if (k && !titles.has(k)) { titles.set(k, x.id); } });
+  return (it, hay) => {
+    const rp = repoOf(it.url), tk = titleKey(it.title);
+    let drop = '';
+    const nw = NOWIN.find(n => n[1].test(hay)); if (nw) { drop = 'Windows で動かない：' + nw[0]; }
+    if (!drop && rp && repos.has(rp)) { drop = '重なり：同じ倉（' + rp + '）が先に入っている（' + repos.get(rp) + '）'; }
+    if (!drop && tk && titles.has(tk)) { drop = '重なり：同じ題が先に入っている（' + titles.get(tk) + '）'; }
+    if (!drop) { if (rp) { repos.set(rp, it.id); } if (tk) { titles.set(tk, it.id); } }
+    return drop;
+  };
+}
 // 置き場の読み（雲・窓の両方が使う）
 function okibaFiles(dir) { if (!fs.existsSync(dir)) { return []; } return fs.readdirSync(dir).filter(f => /^items-[0-9]{4}\.jsonl$/.test(f)).sort(); }
 function okibaItems(dir) { const out = []; okibaFiles(dir).forEach(f => fs.readFileSync(path.join(dir, f), 'utf8').split('\n').forEach(l => { if (l.trim()) { try { out.push(JSON.parse(l)); } catch (e) { } } })); return out; }
@@ -161,8 +176,7 @@ async function run(h) {
   const have = okibaItems(OKI), seen = new Set(have.map(x => normUrl(x.url)));
   h.hist.forEach(r => (r.picks || []).forEach(p => seen.add(normUrl(p.url))));
   const shelfIds = new Set((readJson(path.join(OKI, 'shelf-seen.json'), {}).ids || []));   /* 枠 997 の直し：棚の写しは URL でなく idOf の hash だけ（公開の所に棚の字を出さない） */
-  const repos = new Map(), titles = new Map();
-  have.forEach(x => { if (x.ichi && x.ichi.drop) { return; } const r = repoOf(x.url); if (r && !repos.has(r)) { repos.set(r, x.id); } const k = titleKey(x.title); if (k && !titles.has(k)) { titles.set(k, x.id); } });
+  const ichiOf = makeIchi(have);   /* 枠 999：一段目は makeIchi 一つ（YouTube の置き場 tools/yt-okiba.js も同じ物を使う） */
   st.total = have.length;
   // 止めの合図
   let lastStopLook = 0, stopped = '';
@@ -225,12 +239,8 @@ async function run(h) {
       if (s.must && !h.MUST.some(w => h.has(hay, w))) { return; }
       if (W.terms.length && !W.terms.some(w => h.has(hay, w))) { return; }
       seen.add(nu);
-      const m = h.match(it), id = idOf(it.url), rp = repoOf(it.url), tk = titleKey(it.title);
-      let drop = '';
-      const nw = NOWIN.find(n => n[1].test(hay)); if (nw) { drop = 'Windows で動かない：' + nw[0]; }
-      if (!drop && rp && repos.has(rp)) { drop = '重なり：同じ倉（' + rp + '）が先に入っている（' + repos.get(rp) + '）'; }
-      if (!drop && tk && titles.has(tk)) { drop = '重なり：同じ題が先に入っている（' + titles.get(tk) + '）'; }
-      if (!drop) { if (rp) { repos.set(rp, id); } if (tk) { titles.set(tk, id); } }
+      const m = h.match(it), id = idOf(it.url);
+      const drop = ichiOf({ id: id, url: it.url, title: it.title }, hay);
       rows.push({ id: id, url: it.url, title: String(it.title).slice(0, 160), src: s.id, srcName: s.name, at: it.at ? new Date(it.at).toISOString() : '', foundAt: new Date().toISOString(), runId: st.runId, q: K.q, text: String(it.text || '').slice(0, 300), stars: it.stars || it.points || 0,
         hint: m ? { trouble: m.trouble.key, line: m.trouble.line + '（' + m.words.join('・') + '）', score: Math.round(m.score * 10) / 10 } : null,
         ichi: drop ? { drop: drop } : { ok: true }, ni: null });
@@ -284,4 +294,4 @@ function shime() {
   return { sent: true, note: note };
 }
 if (require.main === module) { if (process.argv[2] === 'shime') { console.log(JSON.stringify(shime())); } else { console.log('node tools/horidashi-tsukusu.js shime'); process.exitCode = 2; } }
-module.exports = { run, shime, expandWord, normUrl, idOf, repoOf, okibaItems, okibaFiles, NOWIN };
+module.exports = { run, shime, expandWord, normUrl, idOf, repoOf, okibaItems, okibaFiles, NOWIN, makeIchi, appendItems, titleKey };

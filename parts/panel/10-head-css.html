@@ -497,6 +497,9 @@
   .shelfbox .ht-go{flex:0 0 auto; width:auto; margin:0; min-height:44px; min-width:64px; box-sizing:border-box; font-size:13px;}   /* .cpall の width:calc(100% - 28px)・margin を打ち消す（.horiask .cpall と同じ形）。打ち消さないと釦が行をまるごと取り、題と訳が幅 0 に潰れる */
   .shelfbox .ht-ng{display:block; font-size:11px; color:#e0645a;}
   .shelfbox .ht-go[disabled]{opacity:0.5;}
+  /* 枠 999（v375）：YouTube から来た物の印と、残りの一覧の見出し */
+  .shelfbox .yt-mk{display:inline-block; margin-right:4px; padding:0 4px; border-radius:3px; background:#c4302b; color:#fff; font-size:11px; line-height:16px;}
+  .shelfbox .yt-rest-h{margin:10px 0 0; font-size:12px; opacity:0.8;}
   li.steps .m{margin:0; font-size:14px; line-height:1.5; color:var(--dim);}
   /* v180：作業中の「終わる見込み」（水色・太め）と「段 N/M」。見込み・段の台帳が無い／過ぎた時は赤（.bad）で空欄にしない */
   li.steps .m.eta{font-size:16px; font-weight:700; color:var(--wait);}

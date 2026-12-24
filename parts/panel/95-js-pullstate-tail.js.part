@@ -30,6 +30,7 @@
         lastNya = (d.panelView && typeof d.panelView.nya === 'string') ? d.panelView.nya : '';   /* 枠 三百七十五 */
         lastHori = (d.panelView && d.panelView.hori && typeof d.panelView.hori === 'object') ? d.panelView.hori : null; try { paintOkiba(); } catch (e) { }   /* 枠 886 */
         lastHoriTop = (d.panelView && d.panelView.horiTop && typeof d.panelView.horiTop === 'object') ? d.panelView.horiTop : null; try { paintHoriTop(); } catch (e) { }   /* 枠 998（v373）：置き場の上の 10 件 */
+        lastYtTop = (d.panelView && d.panelView.ytTop && typeof d.panelView.ytTop === 'object') ? d.panelView.ytTop : null; try { paintYtTop(); } catch (e) { }   /* 枠 999（v375）：YouTube の要点の置き場 */
         lastTemoto = (typeof d.temoto === 'string') ? d.temoto : ''; lastModel = (d.panelView && d.panelView.model && typeof d.panelView.model === 'object') ? d.panelView.model : null;   /* v287 */ lastYoshiOpen = (d.panelView && Array.isArray(d.panelView.yoshiOpen)) ? d.panelView.yoshiOpen.filter(function (m) { return typeof m === 'string' && /^y[0-9]{4}-[0-9]{4}/.test(m); }) : []; lastHumanOp = hopList(d); hopReady = true; try { paintYoshiBtn(); } catch (e) { } lastShadowBox = (d.panelView && d.panelView.shadowBox && typeof d.panelView.shadowBox === 'object') ? d.panelView.shadowBox : null; lastShelf = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf === 'object') ? d.panelView.shelf : null; try { var wj = (d.panelView && d.panelView.weekJob && typeof d.panelView.weekJob === 'object') ? d.panelView.weekJob : null, wjB = $('weekJob'), wjCapT = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf.capacity === 'string') ? d.panelView.shelf.capacity : ''; if (wjB) { var sn = (d.panelView && d.panelView.sent && typeof d.panelView.sent === 'object') ? d.panelView.sent : null; $('wjEst').textContent = (sn && (sn.n | 0) > 0) ? ('枠 ' + (sn.n | 0) + '件・予定 ' + (Math.round((Number(sn.pct) || 0) * 10) / 10).toFixed(1) + '%') : '';   /* v273（枠 三百五十六・本人の決め）：赤い行のカッコ（予定%の元の短い字）は頭の字と重なって読めないので消した。sent.src の値は残す（字には出さない） */ $('wjNow').textContent = (sn && (sn.n | 0) > 0 && typeof sn.sess === 'number') ? ('セッション ' + (Math.round((Number(sn.sess) || 0) * 10) / 10).toFixed(1) + '%') : ''; $('wjCap').textContent = wjCapT; var eAt = (d.panelView && d.panelView.all && typeof d.panelView.all.fullEndAt === 'string' && d.panelView.all.fullEndAt) ? d.panelView.all.fullEndAt : ((d.panelView && d.panelView.all && typeof d.panelView.all.endAt === 'string' && d.panelView.all.endAt) ? d.panelView.all.endAt : '');   /* 枠 810（v329）：終了予定は順番待ちを一件ずつ足した全部の終わり（endat.js の fullEndAt）。無い時は今の仕事の終わり */ var wjE = $('wjEnd'); if (wjE) { var wjNo = !eAt && d.stat === '作業中'; wjE.textContent = eAt ? ('終了予定 ' + eAt) : (wjNo ? '終了予定 未記入' : ''); wjE.classList.toggle('wj-none', wjNo); }   /* 枠 797（v325）：作業中なのに刻が無い（窓が仕事の台帳を立てる前に動いた）時は黙って消さず赤で「終了予定 未記入」 */   /* v286（枠 四百三十）：刻が無い時は出さない（前は 0:00） */ var wl = $('wjLoop'); if (wl) { wl.textContent = (d.panelView && typeof d.panelView.loopLine === 'string') ? d.panelView.loopLine : ''; }   /* v278（枠 三百七十六）：直しの輪の一行（古い待ちの赤い行は外した） */
           wjB.hidden = false; }   /* v253（枠 二百七十六）：終了予定は常に出す（仕事が無い時・実測が無い時も 0:00） */   /* v237（枠 二百三十五）：下の『見込み』『今まで』は消し、送ってまだ終わっていない枠（窓も雲も合わせ）の件数と使用予定%。セッション（wjCap）は残す */ } catch (e) { }   /* v226（枠 百六十五）：今の仕事の週の使用量（state.json の panelView.weekJob・仕事が無い時は載らない） */ try { paintShelf(); } catch (e) { }   /* v225（枠 百六十二）：棚の釦と一覧の材料（state.json の panelView.shelf） */   /* v224（枠 百五十六）：影の仕事の箱（state.json の panelView.shadowBox・走っている間だけ載る） */
         lastKumo = ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : lastTemoto;   /* v169：現場猫の一言と上の帯が雲の見込みを見る（v218：手元の待ちも同じに見る） */
@@ -352,6 +353,49 @@
     var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
     ntPub(tp, 'horitana ' + id).then(function () { set('送った', false); }, function () { set('送れない', false); later(10000); });
   }
+  /* 枠 999（v375）：「YouTube N件」。数は YouTube の要点の置き場の案（panelView.ytTop.n）。押して開く時に『ytokiba』を受け口の道で送る（60 秒に一度まで）：
+     VAIO が tools/yt-okiba.js wake で、まだ仕分けていない要点だけを一段目に通し（941 の印・重なりで外す・消さない）、点の無い案があれば窓へ二段目を頼む。
+     一覧は掘り出しの置き場と同じ形：点の高い 10 件を詳しく、残りの案は下に全部（題と点）。一件ずつ「棚へ」で『yttana <id>』。返りの見方（ok・fail・5 分）は置き場の「棚へ」と同じ。
+     YouTube から来た物には赤い「YouTube」の印。動画の URL と番号は state.json に無い（VAIO の側で抜いてある）。削除の釦は無い */
+  var lastYtTop = null, ytTopOpen = false, ytTopSent = {}, ytWakeAt = 0, ytWakeMsg = '';
+  function ytRow(x, label, h, nowS) {
+    var id = String(x.id), st = ytTopSent[id], fl = (h && h.fail && h.fail[id]) || null, okk = (h && h.ok && h.ok[id]) || null, ng = '';
+    if (st && !st.busy && fl && Number(fl.at) !== st.was && Number(fl.at) >= st.at - 5) { delete ytTopSent[id]; st = null; }
+    if (st && st.t === '送った' && !(okk && Number(okk.at) >= st.at - 5) && nowS - st.at > 300) { delete ytTopSent[id]; st = null; ng = '棚へ送ったが 5 分返りが無い'; }
+    if (!st && fl) { ng = '棚へ落ちた：' + String(fl.why || '訳が無い'); }
+    var lab = st ? st.t : (okk ? '移した' : (ng ? 'もう一度棚へ' : '棚へ')), off = st ? !!st.busy || st.t === '送った' : !!okk;
+    return '<div class="sh-i ht-i"><span class="ht-b"><span class="sh-t"><span class="yt-mk">YouTube</span>' + label + (typeof x.ten === 'number' ? '点 ' + x.ten + '・' : '') + esc(String(x.t || '')) + '</span>'
+      + (x.line ? '<span class="sh-m">' + esc(String(x.line)) + '</span>' : '') + (x.why ? '<span class="sh-m">訳：' + esc(String(x.why)) + '</span>' : '') + (ng ? '<span class="ht-ng">' + esc(ng.slice(0, 120)) + '</span>' : '')
+      + '</span><button type="button" class="cpall ht-go" data-id="' + id + '"' + (off ? ' disabled' : '') + '>' + esc(lab) + '</button></div>';
+  }
+  function paintYtTop() {
+    var b = $('btnYtTop'), box = $('ytTopBox'), h = lastYtTop, n = h ? (h.n | 0) : 0, nowS = Math.floor(Date.now() / 1000);
+    if (b) { b.textContent = 'YouTube ' + n + '件'; b.setAttribute('aria-expanded', ytTopOpen ? 'true' : 'false'); }
+    if (!box) { return; } box.hidden = !ytTopOpen; if (!ytTopOpen) { return; }
+    var ok = function (x) { return x && HT_ID.test(String(x.id || '')); };
+    var its = (h && Array.isArray(h.items)) ? h.items.filter(ok).slice(0, 10) : [], rest = (h && Array.isArray(h.rest)) ? h.rest.filter(ok) : [];
+    var dw = (h && h.dropWhy && typeof h.dropWhy === 'object') ? Object.keys(h.dropWhy).map(function (k) { return esc(k) + ' ' + (h.dropWhy[k] | 0); }).join('・') : '';
+    box.innerHTML = '<div class="sh-h">YouTube の要点：上の ' + its.length + ' 件（案 ' + n + '件・棚へ ' + (h ? (h.tana | 0) : 0) + '・外した ' + (h ? (h.soto | 0) : 0) + (h && (h.noTen | 0) > 0 ? '・点なし ' + (h.noTen | 0) : '') + '）</div>'
+      + (dw ? '<p class="sh-m">外した訳：' + dw + '</p>' : '') + (ytWakeMsg ? '<p class="sh-m">' + esc(ytWakeMsg) + '</p>' : '')
+      + (its.length ? its.map(function (x, i) { return ytRow(x, (i + 1) + '. ', h, nowS); }).join('') : '<p class="sh-i">' + (h ? '案はありません。' : 'YouTube の置き場がまだありません（押すと要点を通す）。') + '</p>')
+      + (rest.length ? '<p class="yt-rest-h">残りの案 ' + rest.length + ' 件（点の高い順）</p>' + rest.map(function (x, i) { return ytRow(x, (i + 11) + '. ', h, nowS); }).join('') : '');
+  }
+  function ytWake() {
+    if (!gateCfg() || Date.now() - ytWakeAt < 60000) { return; }
+    var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
+    ytWakeAt = Date.now(); ytWakeMsg = '要点を仕分けに通すよう頼んでいます…'; paintYtTop();
+    ntPub(tp, 'ytokiba ' + Math.floor(Date.now() / 1000)).then(function () { ytWakeMsg = '要点を仕分けに通すよう頼んだ（次の様子で数が変わる）'; paintYtTop(); }, function () { ytWakeAt = 0; ytWakeMsg = '仕分けの頼みを送れない'; paintYtTop(); });
+  }
+  function ytTopSend(btn) {
+    var id = String(btn.getAttribute('data-id') || ''), st = ytTopSent[id]; if (!HT_ID.test(id) || (st && (st.busy || st.t === '送った'))) { return; }
+    var was = (lastYtTop && lastYtTop.fail && lastYtTop.fail[id]) ? Number(lastYtTop.fail[id].at) : 0;
+    var set = function (t, busy) { ytTopSent[id] = { t: t, busy: busy, at: Math.floor(Date.now() / 1000), was: was }; paintYtTop(); };
+    var later = function (ms) { var mine = ytTopSent[id]; setTimeout(function () { if (ytTopSent[id] === mine) { delete ytTopSent[id]; paintYtTop(); } }, ms); };
+    if (!gateCfg()) { gateAsk(); set('鍵が無い', false); later(4000); return; }
+    set('送っている…', true);
+    var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
+    ntPub(tp, 'yttana ' + id).then(function () { set('送った', false); }, function () { set('送れない', false); later(10000); });
+  }
   var yomuAt = 0;
   function yomuSend() { if (!gateCfg() || Date.now() - yomuAt < 60000) { return; } var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } yomuAt = Date.now(); ntPub(tp, 'yomu ' + Math.floor(Date.now() / 1000)).catch(function () { yomuAt = 0; }); }
   function ntPub(tp, body) {
@@ -429,6 +473,8 @@
     (function () { var ob = $('btnOkiba'); if (ob) { ob.addEventListener('click', function () { okibaOpen = !okibaOpen; paintOkiba(); }); } })();
     /* 枠 998（v373）：「置き場 N件」は上の 10 件を開け閉めする。箱の中の「棚へ」は一件ずつ『horitana <id>』を送る（箱は塗り直すので、押しは箱で一度受ける） */
     (function () { var tb = $('btnHoriTop'), tx = $('horiTopBox'); if (tb) { tb.addEventListener('click', function () { horiTopOpen = !horiTopOpen; paintHoriTop(); }); } if (tx) { tx.addEventListener('click', function (e) { var t = e.target; while (t && t !== tx && !(t.classList && t.classList.contains('ht-go'))) { t = t.parentNode; } if (t && t !== tx && !t.disabled) { horiTopSend(t); } }); } })();
+    /* 枠 999（v375）：「YouTube N件」は一覧を開け閉めし、開く時に『ytokiba』を送る（60 秒に一度まで）。箱の中の「棚へ」は一件ずつ『yttana <id>』 */
+    (function () { var yb = $('btnYtTop'), yx = $('ytTopBox'); if (yb) { yb.addEventListener('click', function () { ytTopOpen = !ytTopOpen; paintYtTop(); if (ytTopOpen) { ytWake(); } }); } if (yx) { yx.addEventListener('click', function (e) { var t = e.target; while (t && t !== yx && !(t.classList && t.classList.contains('ht-go'))) { t = t.parentNode; } if (t && t !== yx && !t.disabled) { ytTopSend(t); } }); } })();
     /* 枠 887（v354）：「掘り出し」は一言の欄を開け閉めする。「掘る」で『horidashi［ 一言］』を受け口の道で送る（空なら今まで通り・一言は 20 字まで） */
     (function () { var hb = $('btnHori'), box = $('horiAsk'), wi = $('horiWord'), go = $('btnHoriGo'); if (!hb || !box || !wi || !go) { return; } var hs = function (t) { go.textContent = t; setTimeout(function () { go.textContent = '掘る'; }, 4000); };
       hb.addEventListener('click', function () { box.hidden = !box.hidden; hb.setAttribute('aria-expanded', box.hidden ? 'false' : 'true'); if (!box.hidden) { try { wi.focus(); } catch (e) { } } });

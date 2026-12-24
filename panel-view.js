@@ -224,10 +224,10 @@ function horiView() {
 let horiTopMemo = { key: '', v: null };
 // 裏取り 1 回目の直し：パネルの「棚へ」の返り。受け口（yoshi-btn-recv.js の『horitana』）が ~/.claude/horitana/<id>.txt に「一行目＝起こした刻の秒・後ろ＝tana の出力」を書く。
 //   一日より古い物は見ない。返りの JSON の ok が真なら ok[id]、偽・JSON が無いまま終わった（#終わり の行がある）・3 分たっても終わらないなら fail[id]（訳つき）。走り中（終わりの印も JSON も無い）で 3 分以内の物はどちらにも入れない（受け口の除けと同じ線）
-function horiTanaRes(nowS) {
+function horiTanaRes(nowS, sub) {   /* 枠 999：sub＝返りの置き場の名（既定 horitana・YouTube は yttana） */
   const ok = {}, fail = {};
   try {
-    const dir = path.join(process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), 'horitana');
+    const dir = path.join(process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), sub || 'horitana');
     if (!fs.existsSync(dir)) { return { ok: ok, fail: fail }; }
     fs.readdirSync(dir).filter(f => /^[0-9a-f]{12}[.]txt$/.test(f)).forEach(f => {
       const id = f.slice(0, 12), ls = fs.readFileSync(path.join(dir, f), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/), at = Number(ls[0]) || 0;
@@ -261,6 +261,20 @@ function horiTopMain() {
       items: an.slice(0, 10).map(x => ({ id: String(x.id || ''), t: String(x.title || '').replace(/\s+/g, ' ').slice(0, 90), u: String(x.url || '').replace(/^git\+/, ''), src: String(x.srcName || x.src || '').slice(0, 30), ten: x.ni ? Number(x.ni.ten) : null, line: String(x.ni ? [x.ni.nani, x.ni.komari].filter(Boolean).join('・') : ((x.hint && x.hint.line) || '')).slice(0, 120), why: String((x.ni && x.ni.wake) || '').slice(0, 160) })) };
     horiTopMemo = { key: key, v: v };
     return v;
+  } catch (e) { return null; }
+}
+// 枠 999：YouTube の要点の置き場（~/.claude/local-only/yt-okiba・tools/yt-okiba.js の view）。並べ方と作りは掘り出しの置き場と同じ okibaAt。
+//   上の 10 件は詳しく、残りの案は全部を短く（id・題・点）。URL・動画の番号は入れない（view の側で抜いてある）。置き場の物と印の刻と大きさが変わらない間は読み直さない
+let ytTopMemo = { key: '', v: null };
+function ytTopView() {
+  try {
+    const YT = require(path.join(ROOT, 'tools', 'yt-okiba.js'));
+    const oki = YT.Y.OKI;
+    if (!fs.existsSync(oki)) { return null; }
+    const key = fs.readdirSync(oki).filter(f => /^items-[0-9]{4}[.]jsonl$|^marks[.]jsonl$|^wake[.]json$/.test(f)).sort().map(f => { const s = fs.statSync(path.join(oki, f)); return f + ':' + s.size + ':' + s.mtimeMs; }).join('|');
+    if (!key) { return null; }
+    if (key !== ytTopMemo.key) { ytTopMemo = { key: key, v: YT.view() }; }
+    return Object.assign({}, ytTopMemo.v, horiTanaRes(Math.floor(Date.now() / 1000), 'yttana'));
   } catch (e) { return null; }
 }
 function shelfView() {
@@ -593,7 +607,7 @@ function panelView(d, notices, ntfySent, now) {
   return { stepLog: stepLogOf(d, now), ...(function () { const all0 = hops.map(x => ({ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：' + x.line })).concat(redAll0.map(x => Object.assign({}, x, { t: KAN(x.t) }))); const strip = x => ({ k: x.k, t: x.t });
     // 枠 1037：溜める物は異変にも様子にも出さず、件数だけの一行を様子の側に一つ（控えが読めない時は出さない）
     const all = all0.filter(x => !x.tame), tn = tameCount(now, all0);
-    return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip).concat(tn > 0 ? [{ k: 'tame', t: '溜めた異変 ' + tn + ' 件（一日一回まとめて直す）' }] : []), tameN: tn }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), horiTop: horiTopView(), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst(), (function () { try { return PC.jobTitle({ eta: { omote: omoteView(d, now) }, stat: d.stat, subj: String(d.subj || '') }); } catch (e) { return ''; } })()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
+    return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip).concat(tn > 0 ? [{ k: 'tame', t: '溜めた異変 ' + tn + ' 件（一日一回まとめて直す）' }] : []), tameN: tn }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), horiTop: horiTopView(), ytTop: ytTopView(), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst(), (function () { try { return PC.jobTitle({ eta: { omote: omoteView(d, now) }, stat: d.stat, subj: String(d.subj || '') }); } catch (e) { return ''; } })()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
 }
 // v203（枠 五十）：omote／ura は {lines（様子を写すと同じ字。パネルの画面には出さない）, endAt（HH:MM・JST）, endSec, src（元の数の一言）, 元の数…}。E は d.eta（endat.js）。
 // v204（枠 五十一）：panel＝パネルの箱が今出している物だけ（gauge＝ゲージの横の小さい字・end＝「全部終わる見込み HH:MM」の一行。裏方は done／run も）。src・始まり・lines は state.json の中だけ。

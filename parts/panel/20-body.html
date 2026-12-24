@@ -217,7 +217,9 @@
     <button type="button" class="cpall" id="btnOkiba" aria-expanded="false">案 0件</button>
     <!-- 枠 998（v373）：二つ目に「置き場 N件」。尽きるまで掘った置き場の案の数。押すと上の 10 件（点の高い順）を下に開き、一件ずつ「棚へ」で棚（koushu-ops の『棚』『棚-案』）へ移す。削除の釦は無い -->
     <button type="button" class="cpall" id="btnHoriTop" aria-expanded="false">置き場 0件</button>
-    <span class="cpall hide" aria-hidden="true"></span>
+    <!-- 枠 999（v375）：三つ目に「YouTube N件」。YouTube の要点の置き場の案の数。押すと VAIO へ『ytokiba』を送り（まだ仕分けていない要点を一段目に通し、点の無い物は窓の二段目へ）、
+         点の高い 10 件と残りの全部を下に開く。一件ずつ「棚へ」で『yttana <id>』。動画の URL と番号は出さない。削除の釦は無い。空けておいた場所を使い、前の二つの並びと働きは変えない -->
+    <button type="button" class="cpall" id="btnYtTop" aria-expanded="false">YouTube 0件</button>
     <span class="cpall hide" aria-hidden="true"></span>
   </div>
   <!-- 枠 874（v350）：異変の一覧も四段目の下に（前は三段目と四段目の間に割り込んでいた）。釦の段の塊の中には、釦の段のほかに何も置かない（check の決め・枠 873）。 -->
@@ -228,6 +230,8 @@
   <div id="okibaBox" class="shelfbox" hidden></div>
   <!-- 枠 998（v373）：「置き場 N件」を押すと開く上の 10 件（panelView.horiTop）。棚の一覧と同じ箱の形 -->
   <div id="horiTopBox" class="shelfbox" hidden></div>
+  <!-- 枠 999（v375）：「YouTube N件」を押すと開く一覧（panelView.ytTop）。掘り出しの置き場と同じ箱の形 -->
+  <div id="ytTopBox" class="shelfbox" hidden></div>
   <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。
        ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->
   <div id="shelfBox" class="shelfbox" hidden></div>
