@@ -140,7 +140,7 @@
       return G.map(function (r) { return gaugeHtml(r); }).join('') + frNow.map(frH).join('') + frRest.map(frH).join('')
         + O.map(function (r) { var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(tx(r)) + '</p></li>'; }).join('')
         + TA.map(function (t) { return '<li class="steps tashi"><p class="m">' + esc(t) + '</p></li>'; }).join('')
-        + ND.map(function (t) { return '<li class="steps nidai' + (/返事が無い/.test(t) ? ' bad' : '') + '"><p class="m' + (/返事が無い/.test(t) ? ' bad' : '') + '">' + esc(t) + '</p></li>'; }).join('');   /* 枠 1041（v376）：二代目の様子（今の紙・待ち・最後の返り・生きている印の四つ・枝を読んだ刻） */   /* v368（枠 974）：枠ごとの刻の一枚（senko/tashikame.md と同じ中身） */
+        + (stepsOpen ? ND : []).map(function (t) { return '<li class="steps nidai' + (/返事が無い/.test(t) ? ' bad' : '') + '"><p class="m' + (/返事が無い/.test(t) ? ' bad' : '') + '">' + esc(t) + '</p></li>'; }).join('');   /* 枠 1041（v376）：二代目の様子（今の紙・待ち・最後の返り・生きている印の四つ・枝を読んだ刻） */   /* v377（枠 1041）：二代目の行は くわしくを開いた時だけ #stLine に書く（閉じている間に隠れた字として残すと、検査の「黄色い帯の跡」に字が出る） */   /* v368（枠 974）：枠ごとの刻の一枚（senko/tashikame.md と同じ中身） */
     })();
     if (!el.innerHTML) { el.hidden = true; }   /* v362：見せる行が無い回は空の欄を出さない */
   }

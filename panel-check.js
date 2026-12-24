@@ -298,8 +298,10 @@ function probeSource(scene) {
           o.pBanner = txt(document.getElementById('pointBanner')); o.pBodyCls = document.body.className; o.pLabel = txt(bp);
           var cr = cb.getBoundingClientRect(); v.dispatchEvent(new MouseEvent('click', { clientX: cr.left + 3, clientY: cr.top + cr.height / 2, bubbles: true }));   /* 下の釦（まとめて写す）の上を押す */
           o.pBoardClicks1 = clicks; o.pClipAfterBoard = CAP.clip;
-          var ur = document.getElementById('btnCopyUrl').getBoundingClientRect();
           if (document.getElementById('pointVeil').hidden) { bp.click(); }
+          /* v377（枠 1041）：様子を写すが視野の下（320x568 など）にある時は、人が指でするのと同じく見える所まで送ってから押す（elementFromPoint は視野の外では何も返さない）。見えていれば動かさない */
+          var ue = document.getElementById('btnCopyUrl'); if (ue.scrollIntoView) { ue.scrollIntoView({ block: 'nearest' }); }
+          var ur = ue.getBoundingClientRect(); o.pUrlInView = ur.top >= 0 && ur.bottom <= window.innerHeight;
           v.dispatchEvent(new MouseEvent('click', { clientX: ur.left + ur.width / 2, clientY: ur.top + ur.height / 2, bubbles: true }));   /* 様子を写すの上を押す */
           setTimeout(function () {
             o.pClip = String(CAP.clip || ''); o.pVeilHiddenAfter = v.hidden; o.pLabelAfter = txt(bp); o.pBodyClsAfter = document.body.className; o.pBoardClicks2 = clicks;
@@ -2143,7 +2145,7 @@ try {
       if (r.pBoardClicks1 !== 0) { why.push('幕の間に下の釦が動いた（まとめて写す ' + r.pBoardClicks1 + '回）'); }
       const clip = String(r.pClip || '');
       if (clip.indexOf('ここがおかしい：') !== 0) { why.push('写す字の頭が「ここがおかしい：」でない（' + clip.slice(0, 20) + '）'); }
-      if (!/部品：様子（id btnCopyUrl／button）/.test(clip)) { why.push('部品の名と id が違う（' + clip.split('\n')[1] + '）'); }
+      if (!/部品：様子（id btnCopyUrl／button）/.test(clip)) { why.push('部品の名と id が違う（' + clip.split('\n')[1] + '）' + (r.pUrlInView === false ? '（送っても様子を写すが視野の外）' : '')); }
       if (!/出ていた字：様子/.test(clip)) { why.push('その時出ていた字が無い'); }
       if (!/現況：/.test(clip) || !/状態：/.test(clip) || !/押した刻：/.test(clip)) { why.push('「様子を写す」と同じ字が入っていない'); }
       if (!/札の結び：結べなかった札 2件（今日）／順番待ち 3件/.test(clip)) { why.push('様子を写すに「札の結び：結べなかった札 N件」「順番待ち」が入っていない'); }
