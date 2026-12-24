@@ -1,0 +1,98 @@
+===== [1 一致・範囲に本体なし（期待 0・回さない）] 押す範囲: refs/heads/main 7a390c8cfd32c6ff3c6292c097006dec2203ad3d refs/heads/main 0f9847a5f8efe1187830a171098fb8e4f63163ae
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+----- exit=0
+===== [2 一致・新しい枝（期待 0・回す）] 押す範囲: refs/heads/main 7a390c8cfd32c6ff3c6292c097006dec2203ad3d refs/heads/main 0000000000000000000000000000000000000000
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+serifu.txt は本体と一致しています。
+serifu-adv.txt は本体と一致しています。
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+----- exit=0
+===== [3 本体の台詞を変え二冊を作り直さず commit・範囲に本体（期待 1）] 押す範囲: refs/heads/main e877b2cb095f7c7c903d617cd87aa115efa05438 refs/heads/main 7a390c8cfd32c6ff3c6292c097006dec2203ad3d
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+serifu.txt が本体とずれています。node serifu-extract.js で作り直してください。
+serifu-adv.txt は本体と一致しています。
+pre-push: 台詞の二冊が押す commit（e877b2c）の本体とずれている。node serifu-extract.js で作り直して commit してから push すること（作法17）
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+
+pre-push: 台詞の二冊が本体とずれているので push を止めた。直してから push すること。
+          どうしても通したいときは git push --no-verify
+----- exit=1
+===== [4 押す commit 6f70a7543220290ab0b967bddb9a4e7b294d18c5 の二冊はずれているが、範囲 e877b2cb095f7c7c903d617cd87aa115efa05438..6f70a7543220290ab0b967bddb9a4e7b294d18c5 は other.txt だけ（期待 0・回さない）] 押す範囲: refs/heads/main 6f70a7543220290ab0b967bddb9a4e7b294d18c5 refs/heads/main e877b2cb095f7c7c903d617cd87aa115efa05438
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+----- exit=0
+===== [5 ずれ・相手の sha が手元に無い（期待 1）] 押す範囲: refs/heads/main 6f70a7543220290ab0b967bddb9a4e7b294d18c5 refs/heads/main 1234567890123456789012345678901234567890
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+serifu.txt が本体とずれています。node serifu-extract.js で作り直してください。
+serifu-adv.txt は本体と一致しています。
+pre-push: 台詞の二冊が押す commit（6f70a75）の本体とずれている。node serifu-extract.js で作り直して commit してから push すること（作法17）
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+
+pre-push: 台詞の二冊が本体とずれているので push を止めた。直してから push すること。
+          どうしても通したいときは git push --no-verify
+----- exit=1
+===== [6 枝を消す押し（期待 0・回さない）] 押す範囲: (delete) 0000000000000000000000000000000000000000 refs/heads/old 7a390c8cfd32c6ff3c6292c097006dec2203ad3d
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+----- exit=0
+===== [7 SERIFU_CHECK=1・範囲に本体なしでも回す・commit 7a390c8cfd32c6ff3c6292c097006dec2203ad3d は一致（期待 0）] 押す範囲: refs/heads/main 7a390c8cfd32c6ff3c6292c097006dec2203ad3d refs/heads/main 0f9847a5f8efe1187830a171098fb8e4f63163ae
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+serifu.txt は本体と一致しています。
+serifu-adv.txt は本体と一致しています。
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+----- exit=0
+===== [8 作業場では二冊を作り直したが commit していない・押すのは 6f70a7543220290ab0b967bddb9a4e7b294d18c5（期待 1）] 押す範囲: refs/heads/main 6f70a7543220290ab0b967bddb9a4e7b294d18c5 refs/heads/main 7a390c8cfd32c6ff3c6292c097006dec2203ad3d
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+serifu.txt が本体とずれています。node serifu-extract.js で作り直してください。
+serifu-adv.txt は本体と一致しています。
+pre-push: 台詞の二冊が押す commit（6f70a75）の本体とずれている。node serifu-extract.js で作り直して commit してから push すること（作法17）
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+
+pre-push: 台詞の二冊が本体とずれているので push を止めた。直してから push すること。
+          どうしても通したいときは git push --no-verify
+----- exit=1
+===== [9 作り直して commit した後（期待 0）] 押す範囲: refs/heads/main 8f7c0233d4484a9b4ccd0bebce74fda259a7926d refs/heads/main 7a390c8cfd32c6ff3c6292c097006dec2203ad3d
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+serifu.txt は本体と一致しています。
+serifu-adv.txt は本体と一致しています。
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+----- exit=0
+===== [10 台詞に触らず版だけ上げ二冊は作り直さず commit（期待 0）] 押す範囲: refs/heads/main bfebd60d85a3b700001f815b9212d41e6c8537fc refs/heads/main 8f7c0233d4484a9b4ccd0bebce74fda259a7926d
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+serifu.txt は本体と一致しています。
+serifu-adv.txt は本体と一致しています。
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+----- exit=0
+===== [11 作業場の serifu.txt だけ汚したが commit bfebd60d85a3b700001f815b9212d41e6c8537fc は一致（期待 0）] 押す範囲: refs/heads/main bfebd60d85a3b700001f815b9212d41e6c8537fc refs/heads/main 8f7c0233d4484a9b4ccd0bebce74fda259a7926d
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+serifu.txt は本体と一致しています。
+serifu-adv.txt は本体と一致しています。
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+----- exit=0
+===== [12 二つの ref を一度に押す・片方 6f70a7543220290ab0b967bddb9a4e7b294d18c5 がずれ（期待 1）] 押す範囲: refs/heads/main bfebd60d85a3b700001f815b9212d41e6c8537fc refs/heads/main 8f7c0233d4484a9b4ccd0bebce74fda259a7926d
+refs/heads/x 6f70a7543220290ab0b967bddb9a4e7b294d18c5 refs/heads/x 7a390c8cfd32c6ff3c6292c097006dec2203ad3d
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+serifu.txt は本体と一致しています。
+serifu-adv.txt は本体と一致しています。
+serifu.txt が本体とずれています。node serifu-extract.js で作り直してください。
+serifu-adv.txt は本体と一致しています。
+pre-push: 台詞の二冊が押す commit（6f70a75）の本体とずれている。node serifu-extract.js で作り直して commit してから push すること（作法17）
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+
+pre-push: 台詞の二冊が本体とずれているので push を止めた。直してから push すること。
+          どうしても通したいときは git push --no-verify
+----- exit=1
+===== [13 押す commit 3ced07b346228d007c4a0adb9330ec35de145e4a に serifu-extract.js が無い（期待 0・飛ばすと一行・作業場からは写さない）] 押す範囲: refs/heads/main 3ced07b346228d007c4a0adb9330ec35de145e4a refs/heads/main bfebd60d85a3b700001f815b9212d41e6c8537fc
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+pre-push: 押す commit（3ced07b）に serifu-extract.js が無いので、台詞の突き合わせを飛ばす
+pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す
+----- exit=0
+===== [14 本体のある範囲を回し、--check の最中に TERM（timeout -s TERM 20・作り値の node が 30 秒止まる）。置き場の親 hk3-tmp が空に戻るか]
+回す前の hk3-tmp：0 件
+pre-push: 構文検査 … 本体の <script> 1塊 ＋ 直下の .js。NG 0件
+Terminated                 ! ( cd "$d" && node serifu-extract.js --check )
+----- exit=124
+--check の最中の hk3-tmp（作り値の node が書いた）：1 件 tmp.MViRuXosDS
+殺した後の hk3-tmp：0 件 
+===== 全部終わり

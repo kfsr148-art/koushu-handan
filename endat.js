@@ -91,7 +91,7 @@ function curJob(d, now) {
   else {
     const tx = rd(P('ENDAT_STEPS', 'job-steps.txt')), m = /^仕事:[ 　]*(.+)$/m.exec(tx);
     job = m ? m[1].trim() : '';
-    tx.split(/\r?\n/).forEach(l => { const z = /^\[( |x|雲|決)\]/.exec(l.trim()); if (z) { flags.push(z[1] === 'x'); } });   // v205：段ごとの済み（上から順）。束の区切りに使う
+    tx.split(/\r?\n/).forEach(l => { const z = /^\[( |x|雲|決|下)\]/.exec(l.trim());   /* 枠 1002：[下] */ if (z) { flags.push(z[1] === 'x'); } });   // v205：段ごとの済み（上から順）。束の区切りに使う
   }
   const all = flags.length, left = flags.filter(f => !f).length;
   const mk = (String(d.mikomi || '').match(/([0-9]+)/) || [])[1]; const mikomi = mk ? Number(mk) : 0;
@@ -287,6 +287,40 @@ function liveEnd(d, J, handTotalMin, cloudMin) {
   } catch (e) { return 0; }
 }
 
+// ---- 枠 983（棚 #101・2026-12-23）：ほかの枠の札を待つ段（「938 の札が出るのを待つ」など）がまだ済んでいない時、表の終わりを「待つ相手の終わり＋その段より後の段の分」より前にしない。
+//   ＊相手の終わり＝相手が雲を待っている最中なら kumo-wait.txt の見込みの刻（eta）・でなければ受けた時の見込み（frame-est.json の at＋min）。相手の見込みが延びれば、こちらも一緒に延びる。
+//   ＊相手の札が出ていれば（frame-flow.tsv で相手の最後の frame-in／resume より後に card-out）、待ちは外す。
+//   ＊相手の見込みを過ぎてまだ札が無くても、刻は延ばさない（枠 四百二十九と同じ形）：相手の終わりは見込みの刻のまま、src に「相手の見込みを過ぎている」と書く。
+//     （前の出し方は今から5分刻みで延ばし、表の終わりがいつも今より先になって、過ぎた・赤・詰まり番が出なくなった。取り下げた枠・束ねた枠を待つと永久に延びた。裏取りで不合格）
+//   ＊相手の見込みが無ければ足さない（「見込み不明」と src に書く）。作り値：ENDAT_FEST（frame-est.json）・ENDAT_KUMO・ENDAT_FLOW・ENDAT_STEPS。
+//     ENDAT_EST は estimates.json（ratioToday）と frame-est.json（estOf）の二つに使われているので借りない（揃えるのは estOf を変える事になり、この枠の外）。
+//   ＊段の字の拾い方：数字の前に切れ目（字の頭か、数字・英字・小数点でない字）を求める（「v1516 の札待ち」を拾わない）。「待たず」「待たない」「待たなく」は拾わない。自分の番号は飛ばして同じ段の次を見る。
+//   戻し方：endat.js.bak-20261223-w983-101（直す前）・endat.js.bak-20261223-w983-101b（裏取りの前）
+const DEP_RE = /(?:^|[^0-9A-Za-zＡ-Ｚａ-ｚ０-９.])(?:枠[ 　]*)?([0-9]{2,4})[ 　]*の?[ 　]*札(?:が出る(?:の|まで)?を?|を)?[ 　]*待(?!た(?:ず|ない|なく))/g;
+function depWait(d, J, now, stepMin) {
+  try {
+    const own = (/枠[ ]*([0-9]+)/.exec(String(J.job || '')) || [])[1] || '';
+    let rows = (d.steps && Array.isArray(d.steps.rows)) ? d.steps.rows.filter(x => x && typeof x === 'object').map(x => ({ done: String(x.k) === 'x', t: String(x.t || '') })) : null;
+    if (!rows) { rows = []; rd(P('ENDAT_STEPS', 'job-steps.txt')).split(/\r?\n/).forEach(l => { const z = /^\[( |x|雲|決|下)\][ 　]*(.*)$/.exec(l.trim());   /* 枠 1002：[下] */ if (z) { rows.push({ done: z[1] === 'x', t: z[2] }); } }); }
+    let i = -1, n = '';
+    rows.some((r, k) => { if (r.done) { return false; } for (const m of r.t.matchAll(DEP_RE)) { if (m[1] !== own) { i = k; n = m[1]; return true; } } return false; });
+    if (i < 0) { return null; }
+    const ts = s => { const m = /^([0-9]{4})-([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2}):([0-9]{2})/.exec(s); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5], +m[6]) / 1000) : 0; };
+    let lastIn = 0, lastOut = 0;
+    rd(P('ENDAT_FLOW', 'frame-flow.tsv')).split(/\r?\n/).slice(1).forEach(l => { const c = l.split(TAB); if (c.length < 3 || c[2] !== n) { return; } const t = ts(c[0]); if (c[1] === 'frame-in' || c[1] === 'resume') { lastIn = Math.max(lastIn, t); } else if (c[1] === 'card-out') { lastOut = Math.max(lastOut, t); } });
+    if (lastOut > 0 && lastOut >= lastIn) { return null; }   // 相手の札はもう出た
+    const after = rows.slice(i + 1).filter(r => !r.done).length;
+    let end = 0, src = '';
+    const kt = rd(P('ENDAT_KUMO', 'kumo-wait.txt')), kg = k => { const m = new RegExp('^' + k + '=(.*)$', 'm').exec(kt); return m ? m[1].trim() : ''; };
+    const kn = (kg('subj').match(/枠[ ]*[0-9]+/g) || []).map(x => x.replace(/[^0-9]/g, ''));
+    if (kg('state') === 'waiting' && kn.indexOf(n) >= 0 && Number(kg('eta')) > 0) { end = Number(kg('eta')); src = '雲の待ちの見込み'; }
+    else { const e = (rj(P('ENDAT_FEST', 'frame-est.json'), {}) || {})[n]; if (e && Number(e.at) > 0 && Number(e.min) > 0) { end = Number(e.at) + Math.round(Number(e.min) * 60); src = '受けた時の見込み ' + e.min + '分'; } }
+    if (!(end > 0)) { return { n, after, end: 0, ourEnd: 0, src: '見込み不明', late: false }; }
+    const late = end < now;   // 過ぎても延ばさない（枠 四百二十九）
+    return { n, after, end, ourEnd: end + Math.round(after * stepMin * 60), src, late };
+  } catch (e) { return null; }
+}
+
 function compute(d, now) {
   d = d || {}; now = now || Number(process.env.ENDAT_NOW) || Math.floor(Date.now() / 1000);
   // 表
@@ -303,6 +337,8 @@ function compute(d, now) {
     curEnd = b.mkAt + Math.round((b.mk + extra * stepMin) * 60);
     if (!process.env.ENDAT_OLD) { const le = liveEnd(d, J, b.mk * (b.mkSteps > 0 ? J.all / Math.max(1, b.mkLeft || b.mkSteps) : 1), 0); if (le > 0) { curEnd = le; } }   // 枠 782：段が済むたびに計り直す（E）。ENDAT_OLD=1 で前の出し方
   }
+  const DEP = curEnd > 0 ? depWait(d, J, now, stepMin) : null;   // 枠 983（棚 #101）：ほかの枠の札を待つ段の分を足す
+  if (DEP && DEP.ourEnd > curEnd) { curEnd = DEP.ourEnd; }
   const F = d.foot || {}, wl = Array.isArray(F.waitList) ? F.waitList : [];
   const sig = wl.filter(x => /^橋（合図/.test(String((x && x.head) || ''))).length;
   const waitN = Math.max(0, (typeof F.wait === 'number' ? F.wait : wl.length) - sig);
@@ -314,10 +350,12 @@ function compute(d, now) {
   const fl = Math.ceil(now / 300) * 300;
   const omote = {
     endAt: omEnd ? hm(omEnd) : '', endSec: omEnd, over: omOver, startSec: J.base ? J.base.start : 0, mikomiAt: curEnd > 0 ? J.base.mkAt : 0, seg: SEG.o,
-    cur: { job: J.job, left: J.left, all: J.all, steps0: J.base ? J.base.steps0 : 0, addSteps: extra, mikomi: J.base ? J.base.mikomi0 : 0, mk: curEnd > 0 ? J.base.mk : 0, mikomiAt: curEnd > 0 ? J.base.mkAt : 0, stepMin: r1(stepMin), endAt: curEnd ? hm(curEnd) : '', endSec: curEnd },
-    wait: { n: waitN, signals: sig, frameMin: r1(frameMin), frameN: O.frameN },
+    // 枠 993 二：済んだ枠（段が 0・state.json の jobDone に名札の字）の間は、名札をその字に（'待機中' は空＝panel-core.js の jobTitle が「待機中」）。J.job（束・見込みの元）は替えない。戻し方：endat.js.bak-20261223-w993c
+    cur: { job: (J.left === 0 && typeof d.jobDone === 'string' && d.jobDone) ? (d.jobDone === '待機中' ? '' : d.jobDone) : J.job, left: J.left, all: J.all, steps0: J.base ? J.base.steps0 : 0, addSteps: extra, mikomi: J.base ? J.base.mikomi0 : 0, mk: curEnd > 0 ? J.base.mk : 0, mikomiAt: curEnd > 0 ? J.base.mkAt : 0, stepMin: r1(stepMin), endAt: curEnd ? hm(curEnd) : '', endSec: curEnd },
+    wait: Object.assign({ n: waitN, signals: sig, frameMin: r1(frameMin), frameN: O.frameN }, DEP ? { dep: { frame: DEP.n, endAt: hm(DEP.end), endSec: DEP.end, after: DEP.after, src: DEP.src, late: DEP.late } } : {}),
     ratio: { v: Math.round(R.r * 100) / 100, n: R.n },
     src: (J.base ? ('今の仕事 残り' + J.left + '段（始まり ' + hm(J.base.start) + (curEnd > 0 ? (reb ? '・見込みを ' + hm(J.base.mkAt) + ' に ' + J.base.mk + '分へ書き替え' : '・見込み ' + J.base.mk + '分（' + hm(J.base.mkAt) + ' に書いた）') : '・見込み 未記入（終わりは出さない）') + (extra ? '・段+' + extra + '×' + r1(stepMin) + '分' : '') + '）') : '今の仕事なし') +
+      (DEP ? '・枠 ' + DEP.n + ' の札を待つ段' + (DEP.end > 0 ? '：相手の終わり ' + hm(DEP.end) + '（' + DEP.src + (DEP.late ? '・相手の見込みを過ぎている（刻は延ばさない）' : '') + '）＋後の ' + DEP.after + '段' : '：相手の見込み不明で足していない') : '') +
       '・順番待ち ' + waitN + '件はまだ始めていないので見込みに入れない（参考：一件 ' + r1(frameMin) + '分＝直近24時間の' + (O.frameN ? O.frameN + '枠の中央値' : '実測なし・仮に30分') + (sig ? '・合図' + sig + '件は数えない' : '') + '）・見込みと実測の比 ' + (Math.round(R.r * 100) / 100) + '（直近24時間 ' + R.n + '組・参考：今の仕事の終わりには掛けない）' + (omOver ? '・今の仕事の見込みを過ぎている（刻は延ばさない）' : '')
   };
   // 裏方
