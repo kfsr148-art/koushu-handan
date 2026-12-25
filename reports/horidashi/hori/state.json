@@ -27,7 +27,7 @@
   "止まり",
   "hang"
  ],
- "legs": 6,
+ "legs": 7,
  "done": false,
  "notified": false,
  "total": 32892,
@@ -297,44 +297,44 @@
    "src": "d-npm",
    "q": "claude 止まり",
    "cur": {
-    "from": 12000
+    "from": 22250
    },
-   "pages": 48,
-   "got": 12000,
+   "pages": 89,
+   "got": 22250,
    "neu": 6,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798195097435,
-   "zeroRun": 27,
-   "waitUntil": 1798196037197,
-   "limits": 4,
+   "zeroRun": 68,
+   "waitUntil": 1798196551955,
+   "limits": 10,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude hang": {
    "src": "d-npm",
    "q": "claude hang",
    "cur": {
-    "from": 12000
+    "from": 21750
    },
-   "pages": 48,
-   "got": 12000,
+   "pages": 87,
+   "got": 21750,
    "neu": 54,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798194555743,
-   "zeroRun": 27,
-   "waitUntil": 1798196037896,
-   "limits": 4,
+   "top": 1798196279242,
+   "zeroRun": 66,
+   "waitUntil": 1798196550556,
+   "limits": 10,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-25T10:46:41.453Z",
+ "legAt": "2026-12-25T10:55:34.561Z",
  "press": "51767245683",
- "pressLegs": 6,
+ "pressLegs": 7,
  "pressPress": "51767245683",
- "updatedAt": "2026-12-25T10:52:57.897Z"
+ "updatedAt": "2026-12-25T11:01:31.955Z"
 }
