@@ -1,83 +1,96 @@
 {
  "v": 1,
- "runId": "2026-12-25T07:36:10.389Z",
- "startedAt": "2026-12-25T07:36:10.389Z",
- "word": "止まり",
+ "runId": "2026-12-25T08:21:16.242Z",
+ "startedAt": "2026-12-25T08:21:16.242Z",
+ "word": "mahjong dashboard my",
  "terms": [
-  "止まり",
-  "止まる",
-  "固まる",
-  "hang",
-  "stuck",
-  "freeze",
-  "frozen",
-  "deadlock",
-  "timeout",
-  "time out",
-  "resume",
-  "recover",
-  "watchdog",
-  "stall",
-  "止ま",
-  "固ま",
-  "再開",
-  "復帰"
+  "mahjong",
+  "dashboard",
+  "my",
+  "麻雀"
  ],
  "query": [
-  "止まり",
-  "hang"
+  "mahjong",
+  "dashboard",
+  "my"
  ],
  "legs": 1,
- "done": true,
- "notified": true,
- "total": 234,
- "newThisRun": 101,
- "droppedThisRun": 133,
+ "done": false,
+ "notified": false,
+ "total": 1266,
+ "newThisRun": 1010,
+ "droppedThisRun": 22,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
    "at": "2026-12-25T07:36:17.743Z"
   },
   "d-note|": {
-   "top": 1798184229000,
-   "at": "2026-12-25T07:37:55.549Z"
+   "top": 1798186714000,
+   "at": "2026-12-25T08:24:33.490Z"
+  },
+  "d-hn|claude mahjong": {
+   "top": 1793883097000,
+   "at": "2026-12-25T08:24:44.738Z"
+  },
+  "d-qiita|tag:claudecode mahjong": {
+   "top": 1797851564000,
+   "at": "2026-12-25T08:25:31.377Z"
   }
  },
  "keys": {
-  "d-gh-token|claude 止まり": {
+  "d-gh-token|claude mahjong": {
    "src": "d-gh-token",
-   "q": "claude 止まり",
+   "q": "claude mahjong",
    "cur": {
-    "to": "2026-08-28",
+    "to": "2026-06-29",
     "span": 60,
     "page": 1
    },
-   "pages": 2,
-   "got": 0,
-   "neu": 0,
+   "pages": 3,
+   "got": 9,
+   "neu": 9,
    "dropped": 0,
    "done": false,
-   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "why": "",
    "fails": 0,
-   "top": 0,
-   "zeroRun": 2
+   "top": 1797966469000,
+   "zeroRun": 0
   },
-  "d-gh-token|claude hang": {
+  "d-gh-token|claude dashboard": {
    "src": "d-gh-token",
-   "q": "claude hang",
+   "q": "claude dashboard",
    "cur": {
-    "to": "2026-10-27",
-    "span": 60,
-    "page": 1
+    "to": "2026-12-26",
+    "span": 15,
+    "page": 4
    },
-   "pages": 2,
-   "got": 103,
-   "neu": 74,
-   "dropped": 3,
+   "pages": 3,
+   "got": 300,
+   "neu": 293,
+   "dropped": 6,
    "done": false,
-   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "why": "",
    "fails": 0,
-   "top": 1798168796000,
+   "top": 1798184729000,
+   "zeroRun": 0
+  },
+  "d-gh-token|claude my": {
+   "src": "d-gh-token",
+   "q": "claude my",
+   "cur": {
+    "to": "2026-12-26",
+    "span": 15,
+    "page": 4
+   },
+   "pages": 3,
+   "got": 300,
+   "neu": 289,
+   "dropped": 6,
+   "done": false,
+   "why": "",
+   "fails": 0,
+   "top": 1798185514000,
    "zeroRun": 0
   },
   "d-gh-releases|": {
@@ -88,47 +101,65 @@
    },
    "pages": 2,
    "got": 200,
-   "neu": 1,
-   "dropped": 130,
+   "neu": 0,
+   "dropped": 1,
    "done": false,
-   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "why": "",
    "fails": 0,
    "top": 1798084501000,
    "zeroRun": 0
   },
-  "d-hn|claude 止まり": {
+  "d-hn|claude mahjong": {
    "src": "d-hn",
-   "q": "claude 止まり",
-   "cur": {},
-   "pages": 1,
-   "got": 0,
-   "neu": 0,
+   "q": "claude mahjong",
+   "cur": {
+    "before": 1709636009
+   },
+   "pages": 2,
+   "got": 5,
+   "neu": 4,
    "dropped": 0,
    "done": true,
    "why": "頁が空（一番古い所まで来た）",
    "fails": 0,
-   "top": 0,
+   "top": 1793883097000,
    "zeroRun": 1
   },
-  "d-hn|claude hang": {
+  "d-hn|claude dashboard": {
    "src": "d-hn",
-   "q": "claude hang",
+   "q": "claude dashboard",
    "cur": {
-    "before": 1791499280
+    "before": 1773513404
    },
    "pages": 2,
    "got": 200,
-   "neu": 6,
-   "dropped": 0,
+   "neu": 127,
+   "dropped": 2,
    "done": false,
-   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "why": "",
    "fails": 0,
-   "top": 1798148837000,
+   "top": 1798014927000,
    "zeroRun": 0
   },
-  "d-reddit|止まり": {
+  "d-hn|claude my": {
+   "src": "d-hn",
+   "q": "claude my",
+   "cur": {
+    "before": 1796151802
+   },
+   "pages": 2,
+   "got": 200,
+   "neu": 127,
+   "dropped": 5,
+   "done": false,
+   "why": "",
+   "fails": 0,
+   "top": 1798170489000,
+   "zeroRun": 0
+  },
+  "d-reddit|mahjong": {
    "src": "d-reddit",
-   "q": "止まり",
+   "q": "mahjong",
    "cur": {},
    "pages": 0,
    "got": 0,
@@ -140,9 +171,23 @@
    "top": 0,
    "lastErr": "HTTP 403"
   },
-  "d-reddit|hang": {
+  "d-reddit|dashboard": {
    "src": "d-reddit",
-   "q": "hang",
+   "q": "dashboard",
+   "cur": {},
+   "pages": 0,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "取れない（HTTP 403・3 回落ちた）",
+   "fails": 3,
+   "top": 0,
+   "lastErr": "HTTP 403"
+  },
+  "d-reddit|my": {
+   "src": "d-reddit",
+   "q": "my",
    "cur": {},
    "pages": 0,
    "got": 0,
@@ -162,59 +207,75 @@
    },
    "pages": 2,
    "got": 96,
-   "neu": 2,
+   "neu": 0,
    "dropped": 0,
    "done": false,
-   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "why": "",
    "fails": 0,
-   "top": 1798184147181,
-   "zeroRun": 0
+   "top": 1798186686390,
+   "zeroRun": 2
   },
-  "d-qiita|tag:claudecode 止まり": {
+  "d-qiita|tag:claudecode mahjong": {
    "src": "d-qiita",
-   "q": "tag:claudecode 止まり",
+   "q": "tag:claudecode mahjong",
+   "cur": {
+    "page": 2
+   },
+   "pages": 2,
+   "got": 5,
+   "neu": 3,
+   "dropped": 0,
+   "done": true,
+   "why": "頁が空",
+   "fails": 0,
+   "top": 1797851564000,
+   "zeroRun": 1
+  },
+  "d-qiita|tag:claudecode dashboard": {
+   "src": "d-qiita",
+   "q": "tag:claudecode dashboard",
    "cur": {
     "page": 3
    },
    "pages": 2,
    "got": 200,
-   "neu": 7,
+   "neu": 6,
    "dropped": 0,
    "done": false,
-   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "why": "",
    "fails": 0,
-   "top": 1798184016000,
+   "top": 1798159706000,
    "zeroRun": 0
   },
-  "d-qiita|tag:claudecode hang": {
+  "d-qiita|tag:claudecode my": {
    "src": "d-qiita",
-   "q": "tag:claudecode hang",
+   "q": "tag:claudecode my",
    "cur": {
-    "page": 2
+    "page": 3
    },
-   "pages": 1,
-   "got": 9,
-   "neu": 1,
+   "pages": 2,
+   "got": 200,
+   "neu": 0,
    "dropped": 0,
    "done": false,
-   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "why": "",
    "fails": 0,
-   "top": 1798077354000,
-   "zeroRun": 0
+   "top": 1798113693000,
+   "zeroRun": 2
   },
   "d-note|": {
    "src": "d-note",
    "q": "",
    "cur": {},
    "pages": 1,
-   "got": 24,
-   "neu": 1,
+   "got": 25,
+   "neu": 0,
    "dropped": 0,
    "done": true,
    "why": "RSS は新しい物だけ（遡れない）",
    "fails": 0,
-   "top": 1798184229000,
-   "zeroRun": 0
+   "top": 1798186714000,
+   "zeroRun": 1
   },
   "d-devto|": {
    "src": "d-devto",
@@ -230,44 +291,58 @@
    "top": 0,
    "lastErr": "(a.tags || a.tag_list || []).map is not a function"
   },
-  "d-npm|claude 止まり": {
+  "d-npm|claude mahjong": {
    "src": "d-npm",
-   "q": "claude 止まり",
+   "q": "claude mahjong",
    "cur": {
-    "from": 250
+    "from": 500
    },
-   "pages": 1,
-   "got": 250,
-   "neu": 0,
-   "dropped": 0,
+   "pages": 2,
+   "got": 500,
+   "neu": 20,
+   "dropped": 1,
    "done": false,
-   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "why": "",
    "fails": 0,
-   "top": 1798181542111,
-   "zeroRun": 1
+   "top": 1798187150721,
+   "zeroRun": 0
   },
-  "d-npm|claude hang": {
+  "d-npm|claude dashboard": {
    "src": "d-npm",
-   "q": "claude hang",
+   "q": "claude dashboard",
    "cur": {
-    "from": 250
+    "from": 500
    },
-   "pages": 1,
-   "got": 250,
-   "neu": 9,
+   "pages": 2,
+   "got": 500,
+   "neu": 97,
    "dropped": 0,
    "done": false,
-   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "why": "",
    "fails": 0,
-   "top": 1798183441405,
+   "top": 1798186499983,
+   "zeroRun": 0
+  },
+  "d-npm|claude my": {
+   "src": "d-npm",
+   "q": "claude my",
+   "cur": {
+    "from": 500
+   },
+   "pages": 2,
+   "got": 500,
+   "neu": 35,
+   "dropped": 1,
+   "done": false,
+   "why": "",
+   "fails": 0,
+   "top": 1798186892388,
    "zeroRun": 0
   }
  },
- "legAt": "2026-12-25T07:36:10.389Z",
- "press": "51748160288",
+ "legAt": "2026-12-25T08:21:16.243Z",
+ "press": "51754176828",
  "pressLegs": 1,
- "pressPress": "51748160288",
- "updatedAt": "2026-12-25T07:38:55.749Z",
- "why": "止めの合図（2026-12-25T07:38:28.623Z）で止めた",
- "noteAt": "2026-12-25T07:38:55.749Z"
+ "pressPress": "51754176828",
+ "updatedAt": "2026-12-25T08:27:41.474Z"
 }
