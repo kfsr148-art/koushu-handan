@@ -460,6 +460,31 @@ function staticParts() {
     } catch (x) { ng('三台の行と監視の図を確かめられない：' + x.message); }
   }
 
+  /* ---- 枠 1052（v380）：遠隔の線が番号の無い会話の一覧の番地（https://claude.ai/code）でも「繋がっている」。押す先は state.json の今の rcUrl だけ（端末に残った前の番地を開かせない） ---- */
+  head('枠 1052 遠隔の線は会話の一覧の番地でも繋がっている（前の番地は開かせない）');
+  {
+    try {
+      const PCr = require(path.join(path.dirname(SRC), 'panel-core.js')), H = String(html), w = [], now = 1798000000, LIST = 'https://claude.ai/code', SES = 'https://claude.ai/code/session_TEST0000';
+      const i0 = H.indexOf("var rcU = String(d.rcUrl || '');"), seg = i0 >= 0 ? H.slice(i0, i0 + 2400) : '';
+      const mR = seg.match(/if \((\/\^https:[^\n]*?\$\/)\.test\(rcU\)\)/);
+      if (!mR) { w.push('一台目の遠隔の見分けが見つからない'); }
+      else {
+        const re = new Function('return ' + mR[1])();
+        if (!re.test(LIST)) { w.push('一覧の番地 ' + LIST + ' が「繋がっている」にならない'); }
+        if (!re.test(SES)) { w.push('番号入りの番地が「繋がっている」にならない'); }
+        if (re.test('https://claude.ai/codeX') || re.test('https://claude.ai/code/') || re.test('http://x')) { w.push('形の違う番地まで「繋がっている」になる'); }
+      }
+      if (/rcA\.href = rcL\.u/.test(H)) { w.push('解除中の釦が端末に残った前の番地（rcL.u）を開く'); }
+      if (/rcLastSave\(\{ u:/.test(H)) { w.push('端末に番地を控えている（rcLastSave の u）'); }
+      if (H.indexOf("if ('u' in v) { delete v.u;") < 0) { w.push('前の版が控えた番地を読み捨てていない（rcLastLoad）'); }
+      const mK = H.match(/rcOk: (\/\^https:[^\n]*?\$\/)\.test\(String\(d\.rcUrl/);
+      if (!mK || !new Function('return ' + mK[1])().test(LIST)) { w.push('監視の図の一台目が一覧の番地で「繋がっている」にならない'); }
+      const K = PCr.kanshiView({ panelView: { nidaime: { iki: { at: now - 100, rc: { url: LIST, at: now - 100 } } } } }, now, { has: true, rcOk: true });
+      if (K.boxes[1].cl.c !== 'ok') { w.push('監視の図の二台目が一覧の番地で「繋がっている」にならない（' + K.boxes[1].cl.c + '）'); }
+      if (!w.length) { ok('一覧の番地（' + LIST + '）でも遠隔は繋がっている・押す先は今の rcUrl だけ・前の番地は控えず読み捨てる'); } else { ng('枠 1052：' + w.join('／')); }
+    } catch (x) { ng('枠 1052 の遠隔の見分けを確かめられない：' + x.message); }
+  }
+
   /* ---- ⑤の四十一 v335（枠 841）：「まとめ」の釦と三行（済んだ・止まった・手が要る）。印と数（todoList）は今までどおり＝digest.md の数は変わらない ---- */
   head('⑤の四十一 まとめの釦は三行（済んだ・止まった・手が要る）');
   {
@@ -1875,7 +1900,7 @@ try {
   /* ---- ⑤の続き 遠隔の釦（v175・2026-11-19 本人の枠）：二行（上に大きく「🔗 遠隔」・下に小さく「名・pid N」）。狭い時は下の行が折り返し、「…」で切らない ---- */
   head('⑤の続き 遠隔の釦（二行・折り返し込みで溢れない）');
   {
-    const rcS = Object.assign({}, ST['作業中'], { rcUrl: 'https://claude.ai/code/session_012aGgAFf5sHMiT4QraMojQR', rcName: 'koushu-handan-93', rcPid: 6308 });
+    const rcS = Object.assign({}, ST['作業中'], { rcUrl: 'https://claude.ai/code/session_TEST0000', rcName: 'koushu-handan-93', rcPid: 6308 });
     const r = run(tmp, { state: rcS, notices: MIX, settle: 1500 }, 390, 844);
     if (!r) { ng('測れない'); }
     else {

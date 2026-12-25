@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '379';
+  var VER = '380';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -362,7 +362,7 @@
     rows.push('二台目 取らなかった訳：' + (I && I.skip ? s(I.skip).slice(0, 60) : (I ? '無し' : NO)));
     rows.push('二台目 枝を読んだ刻：' + when(fAt) + (stale ? '（古い）' : ''));
     if (silent) { rows.unshift('二台目：返事が無い・最後は ' + when(lastSig)); }
-    var R = (I && I.rc && typeof I.rc === 'object') ? I.rc : null, rcOk = !!(R && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9_]+$/.test(s(R.url))), rcFresh = !!(R && n(R.at) > 0 && now > 0 && now - n(R.at) <= 600);
+    var R = (I && I.rc && typeof I.rc === 'object') ? I.rc : null, rcOk = !!(R && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(s(R.url))), rcFresh = !!(R && n(R.at) > 0 && now > 0 && now - n(R.at) <= 600);
     var rc = !I ? { top: '二台目', sub: NO, off: true } : (rcOk && rcFresh ? { href: s(R.url), top: '二台目', sub: [s(R.name), n(R.pid) ? 'pid ' + n(R.pid) : ''].filter(Boolean).join('・'), off: false } : { top: '二台目', sub: 'つながっていない・最後は ' + when(R ? n(R.at) : n(I.at)), off: true, last: when(R ? n(R.at) : n(I.at)) });
     return { t: t + tail, old: stale || silent, rows: rows, rc: rc };
   }
@@ -385,7 +385,7 @@
     var pv = (d.panelView && typeof d.panelView === 'object') ? d.panelView : {};
     var far = function (name, v) {
       var I = (v && typeof v === 'object' && v.iki && typeof v.iki === 'object') ? v.iki : null, R = (I && I.rc && typeof I.rc === 'object') ? I.rc : null;
-      var rcOk = !!(R && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9_]+$/.test(String(R.url == null ? '' : R.url)));
+      var rcOk = !!(R && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(String(R.url == null ? '' : R.url)));
       return mk(name, I ? lamp(I.at) : 'mada', rcOk ? lamp(R.at) : 'mada');
     };
     var p1 = !one.has ? 'mada' : (one.lost ? 'stop' : (one.checking ? 'late' : 'ok')), c1 = !one.has ? 'mada' : (one.lost ? 'stop' : (one.rcOk ? 'ok' : 'late'));

@@ -1,7 +1,7 @@
   /* v238：遠隔の最後の線（宛先・名・pid・見た刻）を端末に控える。読み書きできなくても欄は出る */
   var rcLastMem = null;
   function rcLastSave(o) { rcLastMem = o; try { localStorage.setItem('rcLast', JSON.stringify(o)); } catch (e) {} }
-  function rcLastLoad() { if (rcLastMem) { return rcLastMem; } try { var v = JSON.parse(localStorage.getItem('rcLast') || 'null'); if (v && typeof v === 'object') { rcLastMem = v; } } catch (e) {} return rcLastMem; }
+  function rcLastLoad() { if (rcLastMem) { return rcLastMem; } try { var v = JSON.parse(localStorage.getItem('rcLast') || 'null'); if (v && typeof v === 'object') { if ('u' in v) { delete v.u; try { localStorage.setItem('rcLast', JSON.stringify(v)); } catch (e2) {} } rcLastMem = v; } } catch (e) {} return rcLastMem; }   /* 枠 1052（v380）：前の版が控えた番地（u）は読まずに捨てる。控えるのは名・pid・見た刻だけ */
   var lastNidai = null, lastPbBad = [];   /* 枠 1041（v376）：二代目の様子（panel-core.js の nidaiView の返り）・ゲージの箱（#progBox・くわしくの中）の赤い行の字（異変の数に入れる） */
   var lastUra = null, stepsOpen = false;   /* v202：裏方（state.json の ura）・三行を開いているか */
   var lastStateObj = {}, lastStatePulledAt = null;   /* 枠 566：表の仕事の箱の行の一覧（omoteRows）が読む state.json（applySteps が控える）と、それを読んだ時の時計（働き手の「N分」は読んだ時の時計で数える＝前と同じ） */

@@ -50,10 +50,10 @@
         lastMikomiMin = mkm ? parseInt(mkm[1], 10) : 0;
         lastMikomiRaw = String(d.mikomi || '').trim(); applySteps(d);   /* v180・v212：段の数・今の段は stepsOf（生の段から毎回数える） */
         try { var hlEl = $('honLine'), hl = core().honLine(d, Math.floor(Date.now() / 1000)); if (hlEl) { hlEl.textContent = hl ? '一台目 ' + hl.t : ''; hlEl.hidden = !hl; hlEl.classList.toggle('old', !!(hl && hl.old)); } } catch (e) { }   /* 枠 996 の 1（v371）：頭の「手元 N本・雲 N本・空き N.NGB（HH:MM）」・5分を超えたら黄と「古い」 */
-        try { lastNidai = core().nidaiView((d.panelView && d.panelView.nidaime && typeof d.panelView.nidaime === 'object') ? d.panelView.nidaime : null, Math.floor(Date.now() / 1000)); var ndEl = $('nidaiLine'); if (ndEl) { ndEl.textContent = lastNidai.t; ndEl.hidden = false; ndEl.classList.toggle('old', !!lastNidai.old); } var ndA = $('nidaiLink'), ndR = lastNidai.rc || {}; if (ndA) { ndA.innerHTML = '<span class="rc-top">' + esc(ndR.top || '二台目') + '</span><span class="rc-sub">' + esc(ndR.sub || '') + '</span>'; if (ndR.href && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9_]+$/.test(ndR.href)) { ndA.href = ndR.href; ndA.classList.remove('rc-off'); } else { ndA.removeAttribute('href'); ndA.classList.add('rc-off'); } } } catch (e) { }   /* 枠 1041（v376）：二代目の一行・二代目の釦（つながっていない時は古い先を開かせない） */
-        try { var ndB = $('nidaiRc'), ndQ = (lastNidai && lastNidai.rc) || {}; if (ndB) { var ndOn = !!(ndQ.href && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9_]+$/.test(ndQ.href)); ndB.innerHTML = '<span class="rc-top">' + (ndOn ? '🔗 遠隔' : '🔗 遠隔 解除中') + '</span><span class="rc-sub">' + esc(ndOn ? (ndQ.sub || '') : (ndQ.last ? '最後 ' + ndQ.last : 'まだ')) + '</span>'; if (ndOn) { ndB.href = ndQ.href; ndB.classList.remove('rc-off'); } else { ndB.removeAttribute('href'); ndB.classList.add('rc-off'); } } } catch (e) { }   /* 枠 1058（v379）：二台目の行の遠隔の釦（一台目の rcLink と同じ二行の形・つながっていない時は古い先を開かせない） */
+        try { lastNidai = core().nidaiView((d.panelView && d.panelView.nidaime && typeof d.panelView.nidaime === 'object') ? d.panelView.nidaime : null, Math.floor(Date.now() / 1000)); var ndEl = $('nidaiLine'); if (ndEl) { ndEl.textContent = lastNidai.t; ndEl.hidden = false; ndEl.classList.toggle('old', !!lastNidai.old); } var ndA = $('nidaiLink'), ndR = lastNidai.rc || {}; if (ndA) { ndA.innerHTML = '<span class="rc-top">' + esc(ndR.top || '二台目') + '</span><span class="rc-sub">' + esc(ndR.sub || '') + '</span>'; if (ndR.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(ndR.href)) { ndA.href = ndR.href; ndA.classList.remove('rc-off'); } else { ndA.removeAttribute('href'); ndA.classList.add('rc-off'); } } } catch (e) { }   /* 枠 1041（v376）：二代目の一行・二代目の釦（つながっていない時は古い先を開かせない） */
+        try { var ndB = $('nidaiRc'), ndQ = (lastNidai && lastNidai.rc) || {}; if (ndB) { var ndOn = !!(ndQ.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(ndQ.href)); ndB.innerHTML = '<span class="rc-top">' + (ndOn ? '🔗 遠隔' : '🔗 遠隔 解除中') + '</span><span class="rc-sub">' + esc(ndOn ? (ndQ.sub || '') : (ndQ.last ? '最後 ' + ndQ.last : 'まだ')) + '</span>'; if (ndOn) { ndB.href = ndQ.href; ndB.classList.remove('rc-off'); } else { ndB.removeAttribute('href'); ndB.classList.add('rc-off'); } } } catch (e) { }   /* 枠 1058（v379）：二台目の行の遠隔の釦（一台目の rcLink と同じ二行の形・つながっていない時は古い先を開かせない） */
         try { var sdEl = $('sandaiLine'), sd = core().sandaiView((d.panelView && d.panelView.sandaime && typeof d.panelView.sandaime === 'object') ? d.panelView.sandaime : null, Math.floor(Date.now() / 1000)); if (sdEl) { sdEl.textContent = sd.t; sdEl.classList.toggle('stop', sd.c === 'stop'); } } catch (e) { }   /* 枠 1065（v379）：三台目の一行（40 分より古ければ止まりの色・読めなければ灰の「三台目 まだ」） */
-        lastKanshiD = d; lastKanshiOne = { has: true, lost: !!lastLost, checking: !!lastChecking, rcOk: /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9_]+$/.test(String(d.rcUrl || '')) }; try { paintKanshi(); } catch (e) { }   /* 枠 1067・1068（v379）：監視の図の元 */
+        lastKanshiD = d; lastKanshiOne = { has: true, lost: !!lastLost, checking: !!lastChecking, rcOk: /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(String(d.rcUrl || '')) }; try { paintKanshi(); } catch (e) { }   /* 枠 1067・1068（v379）：監視の図の元 */
         try { paintQuiet(); } catch (e) { }   /* v313（枠 756）・v310（枠 748）：生存の途切れ（lastLost・lastChecking）を見た後で */
 
         paintBar();
@@ -76,18 +76,18 @@
         var rcA = $('rcLink');
         if (rcA) {
           var rcU = String(d.rcUrl || '');
-          if (/^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9_]+$/.test(rcU)) {
+          if (/^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(rcU)) {
             rcA.href = rcU;
             var rcBits = [String(d.rcName || ''), (typeof d.rcPid === 'number' && d.rcPid) ? ('pid ' + d.rcPid) : ''].filter(Boolean);
             rcA.innerHTML = '<span class="rc-top">🔗 遠隔</span><span class="rc-sub">' + esc(rcBits.join('・')) + '</span>';   /* v175：二行（上＝遠隔・下＝名と pid） */
             rcA.classList.remove('hide'); rcA.classList.remove('rc-off');
-            rcLastSave({ u: rcU, n: String(d.rcName || ''), p: (typeof d.rcPid === 'number') ? d.rcPid : 0, at: Date.now() });
+            rcLastSave({ n: String(d.rcName || ''), p: (typeof d.rcPid === 'number') ? d.rcPid : 0, at: Date.now() });
           } else {
             /* v238（枠 二百三十七）：遠隔が解除された時も欄は消さず「解除中」と出し、最後の線と刻（この端末が最後に繋がりを見た刻）を下の行に */
             var rcL = rcLastLoad(), rcT2 = '';
             if (rcL && rcL.at) { var rcD = new Date(rcL.at); rcT2 = '最後 ' + ('0' + rcD.getHours()).slice(-2) + ':' + ('0' + rcD.getMinutes()).slice(-2) + (rcL.n ? '・' + rcL.n : ''); }
             rcA.innerHTML = '<span class="rc-top">🔗 遠隔 解除中</span><span class="rc-sub">' + esc(rcT2) + '</span>';
-            if (rcL && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9_]+$/.test(String(rcL.u || ''))) { rcA.href = rcL.u; } else { rcA.removeAttribute('href'); }
+            rcA.removeAttribute('href');   /* 枠 1052（v380）：端末に残った前の番地は開かせない（押す先は state.json の今の rcUrl だけ） */
             rcA.classList.remove('hide'); rcA.classList.add('rc-off');
           }
         }
