@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1645">
+<html lang="ja" data-ver="1647">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1502,7 +1502,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1645</div>
+  <div id="verTag">v1647</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -9856,6 +9856,16 @@ function advDecodeWav(ab) {
         '座　礁\n—— 操舵、ヨシではなかった ——'
       ];
     }
+    if(kind === 'wani'){   // 枠 1051：ワニの幕
+      var _sp = t.waniSpot || '';
+      return [
+        'ガブッ。\n現場猫の悲鳴が、水音に消えた。',
+        'やがて、遠くで汽笛が鳴った。\n\n——船は、犯人を乗せたまま港へ着く。',
+        t.kitten ? _sp + 'のふちで、ワトソン猫が悲鳴を上げた。\n「——先生ーーッ!!」'
+                 : '猫室の毛布の上で、ワトソン猫がひとり、うずくまっている。',
+        'ワ　ニ\n—— 泡、ヨシではなかった ——'
+      ];
+    }
     // kind === 'ap'
     var _q = [
       '犯人が、桟橋でこちらを振り返った。',
@@ -9874,15 +9884,17 @@ function advDecodeWav(ab) {
     advSkip = null;
     advPausing = false;
     advStageMode = 'end';
-    advEndPages = advEndSplit(((kind === 'floor' || kind === 'knife' || kind === 'aground') ? [] : ['長い汽笛が、朝もやに溶けた。\n—— デルタ・プリンセス号、入港。']).concat(advBuildEnding(kind)));
+    advEndPages = advEndSplit(((kind === 'floor' || kind === 'knife' || kind === 'aground' || kind === 'wani') ? [] : ['長い汽笛が、朝もやに溶けた。\n—— デルタ・プリンセス号、入港。']).concat(advBuildEnding(kind)));
     advEndIdx = 0;
     advView = 'end';
     advRender();
   }
   function advEndNext(){
+    advEndMark(advEndPages[advEndIdx]);   // 読み終えた頁の字を控える（早送り・枠 1051）
     advEndIdx++;
     if(advEndIdx >= advEndPages.length){
       if(advStageMode === 'intro'){
+        if(ADV_TECHO){ advTechoOpen(); return; }   // 帳面の形（枠 1051）：難易度は帳面の表紙で選ぶ
         advView = 'diff';                            // 乗船の幕が引けたら難易度選択へ。
         advRender();
         return;
@@ -9937,6 +9949,7 @@ function advDecodeWav(ab) {
       '容疑者は、七人。\n奇妙なことに、全員が茶色猫を憎んでいた——',
       '船の部屋をまわり、証拠の牌を13枚あつめよ。\nそろったら——犯人の嘘に「ロン」！'
     ];
+    if(ADV_TECHO) advEndPages = advEndPages.slice(0, 4);   // 帳面の形（枠 1051）：五枚目（牌13枚の言付け）の代わりに帳面の表紙の字を出す
     advEndIdx = 0;
     advView = 'intro';
     advRender();
@@ -10045,6 +10058,7 @@ function advDecodeWav(ab) {
     advEl.headText.textContent = (inNote ? '探偵ノート'
       : inEnd ? ('デルタ・プリンセス号　—— ' + (advView === 'intro' ? '乗船' : '終局'))
       : ((inHall ? 'デルタ・プリンセス号・廊下' : room.label) + '　行動力:' + t.ap + '　証拠:' + advTiles() + '/13')) + advVer;
+    if(t.techo && !inEnd && room) advEl.headText.textContent = room.label + advVer;   // 帳面から来たロンの場面（枠 1051）
     advEl.hallRow.style.display = inHall ? 'flex' : 'none';
     advEl.diffRow.style.display = inDiff ? 'flex' : 'none';
     /* 探偵ノートでも釦の列を出す。中身は「ろうかへ」一つだけにする（下の inNote のところ）。
@@ -10215,6 +10229,7 @@ function advDecodeWav(ab) {
     // コマンド活性
     const dis = t.over || advPausing || inEnd;
     advEl.bNext.style.display = (dis || inEnd) ? '' : 'none';
+    if(advEl.bFast) advEl.bFast.style.display = (inEnd && advEndSeen(advEndPages[advEndIdx])) ? '' : 'none';   // 一度読んだ頁でだけ（枠 1051）
     advEl.bRon.style.display = (!dis && t.ron && t.room === t.culprit) ? '' : 'none';
     if(advEl.bBribeYes) advEl.bBribeYes.style.display = 'none';
     if(advEl.bBribeNo) advEl.bBribeNo.style.display = 'none';
@@ -10234,6 +10249,7 @@ function advDecodeWav(ab) {
       advEl.bHall.style.display = '';
     }
     [advEl.bSearch, advEl.bHear, advEl.bPhone, advEl.bAuto, advEl.bHearCat, advEl.bHearBody, advEl.bKitten, advEl.bRon, advEl.bHall].forEach(b => b.disabled = dis);
+    if(t.techo){ [advEl.bSearch, advEl.bHear, advEl.bPhone, advEl.bAuto, advEl.bHearCat, advEl.bHearBody, advEl.bKitten, advEl.bHall].forEach(function(b){ if(b) b.style.display = 'none'; }); }   // 枠 1051
     advEl.msg.style.display = (inEnd || inDiff || inNote) ? 'none' : '';
     advEl.inv.innerHTML = '';
     advEl.inv.appendChild(document.createTextNode('手牌：'));
@@ -10683,6 +10699,9 @@ function advDecodeWav(ab) {
     });
     bNext.style.marginLeft = 'auto';
     bNext.style.background = '#3d4a5c';
+    const bFast = mkBtn('早送り', advEndFast);   // 枠 1051：一度読んだ頁だけ飛ばす
+    bFast.style.minHeight = '44px'; bFast.style.minWidth = '44px'; bFast.style.display = 'none';
+    row.insertBefore(bFast, bNext);
     const hallRow = document.createElement('div');
     hallRow.style.cssText = 'display:none; gap:8px; padding:8px 12px; flex-wrap:wrap; align-items:center;';
     const doors = [];
@@ -10731,7 +10750,1055 @@ function advDecodeWav(ab) {
     deck.appendChild(msg); deck.appendChild(diffRow); deck.appendChild(hallRow); deck.appendChild(row);
     root.appendChild(inv); root.appendChild(scene); root.appendChild(deck); root.appendChild(head);
     document.body.appendChild(root);
-    advEl = { root, head, headText, inv, scene, msg, diffRow, hallRow, row, doors, bSearch, bHear, bPhone, bAuto, bHearCat, bHearBody, bKitten, bRon, bBribeYes, bBribeNo, bNext, bHall };
+    advEl = { root, head, headText, inv, scene, msg, diffRow, hallRow, row, doors, bSearch, bHear, bPhone, bAuto, bHearCat, bHearBody, bKitten, bRon, bBribeYes, bBribeNo, bNext, bHall, bFast };
+  }
+
+  // ============================================================
+  // 枠 1051：現場猫事件「帳面」——枠 1049 の試作（帳面・円の線・突きつけ・名指し一度・三段・評し）を入れた形
+  //   ADV_TECHO を false にすると、前の形（牌を13枚あつめてロン）へ戻る。
+  //   行動力は ADV_TECHO_AP の一か所（初歩・中級・上級）。
+  // ============================================================
+  const ADV_TECHO = true;
+  /* 帳面の作り：始め */
+  const ADV_TECHO_AP = [14, 13, 12];   // 行動力（初歩・中級・上級）。数を替える時はここだけ
+  /* 遊びの作り（画面に触らない）。枠 1049 の試作 shisaku.html の作りをそのまま写した。周回の台本はこの間だけを切り出して回す。 */
+  var ADV_KH = (function(){
+    'use strict';
+    var NAME = ['執事','軍師','ずんだ','お嬢様','マダム','一姫','先生'];
+    var KEY = ['butler','strategist','blunt','lady','french','ichihime','sensei'];
+    var RNAME = ['執事の部屋','軍師の部屋','ずんだの部屋','お嬢様の部屋','マダムの部屋','一姫の部屋','先生の部屋','14号室','16号室'];
+    var MAXL = 2;   // 遊ぶ人に知らせる決まり：嘘をつく無実の客は、多くて二人
+    /* 段の数（shuukai.js で回して決めた。訳は sekkei.md の表） */
+    var LV = [
+      {name:'初歩', liars:0, ap:ADV_TECHO_AP[0], night:4, pen:1, saves:2, clue:'both', cself:0.5},
+      {name:'中級', liars:1, ap:ADV_TECHO_AP[1], night:5, pen:2, saves:1, clue:'one', cself:0.5},
+      {name:'上級', liars:2, ap:ADV_TECHO_AP[2], night:5, pen:3, saves:0, clue:'faint', cself:0, xlink:true}
+    ];
+    function mkRng(seed){
+      var s = seed >>> 0;
+      return function(){
+        s = (s + 0x6D2B79F5) >>> 0; var t = s;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function pick(a, r){ return a[Math.floor(r() * a.length)]; }
+    function shuffle(a, r){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+    /* ありうる世の中を全部並べる：犯人7 × 無実6人の組み方15 × 組ごとにどちらの部屋か8 ＝ 840 */
+    var W = [], W_BY_C = [[],[],[],[],[],[],[]];
+    (function(){
+      function pairings(arr){
+        if(!arr.length) return [[]];
+        var a = arr[0], out = [];
+        for(var i = 1; i < arr.length; i++){
+          var rest = arr.slice(1, i).concat(arr.slice(i + 1));
+          pairings(rest).forEach(function(p){ out.push([[a, arr[i]]].concat(p)); });
+        }
+        return out;
+      }
+      for(var c = 0; c < 7; c++){
+        var inn = []; for(var k = 0; k < 7; k++) if(k !== c) inn.push(k);
+        pairings(inn).forEach(function(pp){
+          for(var h = 0; h < 8; h++){
+            var part = [-1,-1,-1,-1,-1,-1,-1], host = [-1,-1,-1,-1,-1,-1,-1], prs = [];
+            pp.forEach(function(pr, j){
+              var hp = ((h >> j) & 1) ? pr[1] : pr[0];
+              var gp = (hp === pr[0]) ? pr[1] : pr[0];
+              part[pr[0]] = pr[1]; part[pr[1]] = pr[0];
+              host[pr[0]] = hp; host[pr[1]] = hp;
+              prs.push([hp, gp]);
+            });
+            W_BY_C[c].push(W.length);
+            W.push({c:c, part:part, host:host, pairs:prs});
+          }
+        });
+      }
+    })();
+    function hosted(w, i){ return (i < 7 && w.host[i] === i) ? w.part[i] : -1; }
+    function cm(w, a, cl){ return !!cl && w.part[a] === cl.w && w.host[a] === cl.r; }
+
+    /* 一周を作る。犯人を渡せばその者で作る。 */
+    function makeRound(lv, culprit, seed){
+      var r = mkRng(seed);
+      var L = LV[lv];
+      for(var tries = 0; tries < 500; tries++){
+        var c = (culprit == null) ? Math.floor(r() * 7) : culprit;
+        var wi = pick(W_BY_C[c], r), w = W[wi];
+        var inn = []; for(var k = 0; k < 7; k++) if(k !== c) inn.push(k);
+        var liars = shuffle(inn, r).slice(0, L.liars);
+        var claim = [];
+        inn.forEach(function(a){ if(liars.indexOf(a) < 0) claim[a] = {w:w.part[a], r:w.host[a]}; });
+        // 上級では、犯人が名を借りる相手を「嘘つきの相方」から選ぶ（借りた相手の側の線も濁って、すぐには割れない）
+        var xs = (L.xlink && liars.length) ? liars.map(function(q){ return w.part[q]; }) : inn;
+        var X = pick(xs, r);
+        claim[c] = {w:X, r:(r() < L.cself ? c : X)};
+        liars.forEach(function(a){
+          var opts = []; for(var z = 0; z < 7; z++) if(z !== a && z !== w.part[a]) opts.push(z);
+          var Z = pick(opts, r);
+          claim[a] = {w:Z, r:(r() < 0.5 ? a : Z)};
+        });
+        // 嘘の線が「互いに指し合う」形にならない事（遊ぶ人に知らせる決まり：互いに指し合う二人は本当に一緒）
+        var ok = true;
+        [c].concat(liars).forEach(function(a){ var b = claim[a].w; if(claim[b] && claim[b].w === a) ok = false; });
+        if(!ok) continue;
+        var pi = shuffle([0,1,2], r);
+        var s14 = {a:w.pairs[pi[0]][0], b:w.pairs[pi[0]][1], r:w.pairs[pi[0]][0]};
+        var s16 = {a:w.pairs[pi[1]][0], b:w.pairs[pi[1]][1], r:w.pairs[pi[1]][0]};
+        var SPOTS = ['浴槽','便器','ピアノの中','麻雀卓の下','救命ボート','衣装箪笥'];
+        var nw = (r() < 0.2) ? 0 : (r() < 0.6 ? 1 : 2);
+        var wani = [];
+        var at = 1 + Math.floor(r() * 5);
+        for(var q = 0; q < nw; q++){ wani.push({at:at, spot:pick(SPOTS, r)}); at += 3 + Math.floor(r() * 4); }
+        return {lv:lv, c:c, wi:wi, w:w, liars:liars, claim:claim, s14:s14, s16:s16, wani:wani,
+                killOrder:shuffle(inn, r), seed:seed, X:X};
+      }
+      throw new Error('round gen failed');
+    }
+
+    /* 知っている事（遊ぶ人の帳面と同じ中身）。合う世の中だけを残していく。 */
+    function Know(){
+      this.alive = new Int32Array(W.length); for(var i = 0; i < W.length; i++) this.alive[i] = i;
+      this.n = W.length; this.lc = new Int8Array(W.length);
+      this.claim = []; this.conf = []; this.nalibi = -1;
+    }
+    Know.prototype.clone = function(){
+      var k = Object.create(Know.prototype);
+      k.alive = this.alive.slice(0, this.n); k.n = this.n; k.lc = this.lc.slice();
+      k.claim = this.claim.slice(); k.conf = this.conf.slice(); k.nalibi = this.nalibi; return k;
+    };
+    Know.prototype.filter = function(fn){
+      var a = this.alive, m = 0;
+      for(var i = 0; i < this.n; i++){ var wi = a[i]; if(fn(W[wi], wi)) a[m++] = wi; }
+      this.n = m;
+    };
+    Know.prototype.addClaim = function(a, cl){
+      if(this.claim[a]) return;
+      this.claim[a] = cl; var lc = this.lc;
+      this.filter(function(w, wi){
+        if(w.c === a) return true;
+        if(cm(w, a, cl)) return true;
+        lc[wi]++; return lc[wi] <= MAXL;
+      });
+      var b = cl.w, cb = this.claim[b];
+      if(cb && cb.w === a) this.filter(function(w){ return cm(w, a, cl) && cm(w, b, cb); });
+    };
+    Know.prototype.addRoom = function(i, g){ this.filter(function(w){ return hosted(w, i) === g; }); };
+    Know.prototype.addSight = function(s){ this.filter(function(w){ return w.part[s.a] === s.b && w.host[s.a] === s.r; }); };
+    Know.prototype.addConf = function(a, p, rr){ this.conf[a] = {w:p, r:rr}; this.filter(function(w){ return w.c !== a && w.part[a] === p && w.host[a] === rr; }); };
+    Know.prototype.addNalibi = function(a){ this.nalibi = a; this.filter(function(w){ return w.c === a; }); };
+    Know.prototype.culprits = function(){
+      var m = 0; for(var i = 0; i < this.n; i++) m |= (1 << W[this.alive[i]].c);
+      var out = []; for(var c = 0; c < 7; c++) if(m & (1 << c)) out.push(c); return out;
+    };
+
+    /* ===== 一局 ===== */
+    function newGame(R, opt){
+      opt = opt || {};
+      var L = LV[R.lv];
+      var g = {R:R, L:L, ap:(opt.ap || L.ap), night:(opt.night != null ? opt.night : L.night), pen:(opt.pen || L.pen),
+        saves:(opt.saves != null ? opt.saves : L.saves), spent:0, K:new Know(), heard:[], searched:[], dead:[], deadCount:0,
+        disarmed:[], trapDone:[], room:-1, waniHere:null, waniUsed:[], resolved:[], misses:0, broken:0, confronts:0,
+        over:false, result:null, cards:[], log:[], acts:[], clearedBy:[], waniSeen:0};
+      return g;
+    }
+    function say(g, s, cls){ g.log.push({s:s, cls:cls || ''}); }
+    function addCard(g, c){ c.id = g.cards.length; g.cards.push(c); return c; }
+    function end(g, kind){ if(g.over) return; g.over = true; g.result = kind; }
+    function spend(g, n){
+      for(var i = 0; i < n && !g.over; i++){
+        g.ap--; g.spent++;
+        if(g.ap <= 0){ end(g, 'ap'); return false; }
+        if(g.ap <= g.night){
+          var R = g.R, v = -1;
+          for(var j = 0; j < R.killOrder.length; j++){ if(!g.dead[R.killOrder[j]]){ v = R.killOrder[j]; break; } }
+          if(v >= 0){
+            g.dead[v] = true; g.deadCount++;
+            say(g, '……悲鳴。' + NAME[v] + 'の部屋で、また壁牌が崩れた。', 'bad');
+            if(!g.heard[v]) say(g, '（' + NAME[v] + 'の話は、もう聞けない。部屋を「しらべる」と、書き置きが残っているかもしれない）', 'dim');
+            if(g.deadCount >= 6){ end(g, 'alldead'); return false; }
+          }
+        }
+      }
+      return !g.over;
+    }
+    function effClaim(g, a){ return g.K.conf[a] || g.K.claim[a] || null; }
+    function isMutual(g, a){
+      var ca = effClaim(g, a); if(!ca) return false;
+      var cb = effClaim(g, ca.w); return !!cb && cb.w === a;
+    }
+    function trusted(g, card){
+      if(card.type === 'claim' || card.type === 'note') return isMutual(g, card.who) && !g.K.conf[card.who] && g.K.nalibi !== card.who;
+      return true;
+    }
+    function cardMatch(g, w, card){
+      switch(card.type){
+        case 'claim': case 'note': return cm(w, card.who, g.K.claim[card.who]);
+        case 'room': return hosted(w, card.room) === card.g;
+        case 'sight': return w.part[card.a] === card.b && w.host[card.a] === card.r;
+        case 'conf': return w.c !== card.who && w.part[card.who] === card.p && w.host[card.who] === card.r;
+        case 'nalibi': return w.c === card.who;
+      }
+      return true;
+    }
+    /* この一枚が本当なら、a の言い分は成り立たないか（840 の世の中を全部見る） */
+    function contradicts(g, a, card){
+      var cl = g.K.claim[a]; if(!cl) return false;
+      if((card.type === 'claim' || card.type === 'note') && card.who === a) return false;
+      for(var i = 0; i < W.length; i++){ var w = W[i]; if(cm(w, a, cl) && cardMatch(g, w, card)) return false; }
+      return true;
+    }
+    function proofCard(g, a){
+      for(var i = 0; i < g.cards.length; i++){ var c = g.cards[i]; if(trusted(g, c) && contradicts(g, a, c)) return c; }
+      return null;
+    }
+    /* 帳面の線 */
+    function lines(g){
+      var out = [];
+      for(var a = 0; a < 7; a++){
+        var cl = g.K.claim[a]; if(!cl) continue;
+        var st;
+        if(g.K.nalibi === a) st = 'broken';
+        else if(g.K.conf[a]) st = 'broken';
+        else if(isMutual(g, a)) st = 'mutual';
+        else {
+          var cb = effClaim(g, cl.w);
+          st = ((cb && cb.w !== a) || proofCard(g, a)) ? 'red' : 'open';
+        }
+        out.push({a:a, b:cl.w, r:cl.r, st:st});
+        if(g.K.conf[a]) out.push({a:a, b:g.K.conf[a].w, r:g.K.conf[a].r, st:(isMutual(g, a) ? 'mutual' : 'open'), conf:true});
+      }
+      return out;
+    }
+    function cleared(g){
+      var cl = [];
+      for(var a = 0; a < 7; a++) if(isMutual(g, a)) cl[a] = true;
+      g.cards.forEach(function(c){
+        if(c.type === 'room' && c.g >= 0){ cl[c.room] = true; cl[c.g] = true; }
+        if(c.type === 'sight'){ cl[c.a] = true; cl[c.b] = true; }
+      });
+      return cl;
+    }
+    function suspects(g){ var c = cleared(g), n = 0; for(var a = 0; a < 7; a++) if(!c[a]) n++; return n; }
+    function redPairs(g){ return lines(g).filter(function(l){ return l.st === 'red'; }); }
+
+    /* ===== 手 ===== */
+    function claimText(a, cl){ return NAME[a] + '：「' + NAME[cl.w] + 'と、' + RNAME[cl.r] + 'にいた」'; }
+    function enter(g, room){
+      if(g.over) return;
+      g.acts.push(['enter', room]);
+      if(g.waniHere && g.waniHere.room !== room) g.waniHere = null;
+      g.room = room;
+      if(room < 0) return;
+      if(room < 7 && !g.searched[room] && !g.waniHere){
+        for(var i = 0; i < g.R.wani.length; i++){
+          if(!g.waniUsed[i] && g.R.wani[i].at <= g.spent){ g.waniUsed[i] = true; g.waniHere = {room:room, spot:g.R.wani[i].spot}; g.waniSeen++; break; }
+        }
+      }
+    }
+    function omenText(g){
+      var L = g.L, out = [];
+      if(g.waniHere && g.waniHere.room === g.room){
+        var sp = g.waniHere.spot;
+        if(L.clue === 'both') out.push('床に、濡れた足跡が点々と続いている。' + sp + 'の水面に、ぶくぶくと泡が立っている。');   // 初歩は、目と尻尾の絵も部屋の絵に重ねる（adtWaniOmenArt）
+        else if(L.clue === 'one') out.push(sp + 'のあたりで、ぶくぶくと泡が立っている。');
+        else out.push('……' + sp + 'のほうで、こぽ、と小さな泡の音がした。');
+      }
+      if(g.room === 7 && !g.disarmed[7] && !g.trapDone[7]) out.push('床板の継ぎ目が、ほんの少し浮いている。');
+      if(g.room === 8 && !g.disarmed[8] && !g.trapDone[8]) out.push('左の暗がりで、何かが一瞬だけ光った気がする。');
+      return out;
+    }
+    function hear(g, a){
+      if(g.over || g.room !== a || g.heard[a]) return false;
+      if(g.dead[a]){ say(g, '呻き声しか返ってこない。'); return false; }
+      g.acts.push(['hear', a]);
+      g.heard[a] = true;
+      var cl = g.R.claim[a];
+      g.K.addClaim(a, cl);
+      addCard(g, {type:'claim', who:a, text:claimText(a, cl)});
+      say(g, NAME[a] + ((typeof ADV_TALK !== 'undefined') ? ADV_TALK.alibi[KEY[a]].replace(/\{n\}/g, NAME[cl.w]) : '') + '\n（場所は、' + RNAME[cl.r] + 'だという。控えておく）');
+      spend(g, 1);
+      return true;
+    }
+    var ITEM = ['紅茶の茶葉','破れた海図','ずんだ餅の跡','ドレスの糸くず','ワインのコルク','魚の小骨','採点表の裏書き'];
+    function search(g, room){
+      if(g.over || g.room !== room || g.searched[room]) return false;
+      g.acts.push(['search', room]);
+      if(g.waniHere && g.waniHere.room === room){
+        say(g, '「しらべる」…… ' + g.waniHere.spot + 'から、ワニが飛び出した。\nガブッ。', 'bad');
+        end(g, 'wani'); return true;
+      }
+      if(room >= 7 && !g.disarmed[room] && !g.trapDone[room]){
+        g.trapDone[room] = true;
+        if(g.saves > 0){
+          g.saves--;
+          if(room === 7) say(g, '「しらべる」…… その一歩の先、床が無い。\n探偵猫「足元、ヨシじゃないね。踏まないのがオレの『ヨシ』だ。」', 'omen');
+          else say(g, '「しらべる」…… 左の暗がりで、何かが光った。\n探偵猫「見えた。この角度から飛ぶなら、ここの辺でナイフキャッチヨシ！」', 'omen');
+          say(g, '（味方が受け止めた。残りの受け止め：' + g.saves + '回）', 'dim');
+          return true;
+        }
+        if(room === 7){ say(g, '「しらべる」…… 床板が鳴り、穴が口を開ける。「ヨシ！」より早く、現場猫はまっさかさま。', 'bad'); end(g, 'floor'); }
+        else { say(g, '「しらべる」…… 左の暗がりで、何かが光った。\n刃が、一直線に———。\n「ヨシ！」の声より早く、現場猫に届いた。', 'bad'); end(g, 'knife'); }
+        return true;
+      }
+      g.searched[room] = true;
+      var w = g.R.w;
+      if(room < 7){
+        var gg = hosted(w, room);
+        g.K.addRoom(room, gg);
+        if(gg >= 0){
+          addCard(g, {type:'room', room:room, g:gg, text:RNAME[room] + '：' + NAME[gg] + 'の' + ITEM[gg] + '。あの時刻、' + NAME[gg] + 'はここにいた'});
+          say(g, '「しらべる」…… ' + NAME[gg] + 'の' + ITEM[gg] + 'が落ちている。\nあの時刻、' + NAME[gg] + 'は、この部屋にいたらしい。');
+        } else {
+          addCard(g, {type:'room', room:room, g:-1, text:RNAME[room] + '：あの時刻、誰もいなかった跡'});
+          say(g, '「しらべる」…… 灯りの油が、少しも減っていない。\nあの時刻、この部屋には誰もいなかったらしい。');
+        }
+        if(g.dead[room] && !g.heard[room]){
+          g.heard[room] = true;
+          var cl = g.R.claim[room];
+          g.K.addClaim(room, cl);
+          addCard(g, {type:'note', who:room, text:claimText(room, cl) + '（書き置き）'});
+          say(g, '机の上に、' + NAME[room] + 'の書き置き。\n「あの晩は、' + NAME[cl.w] + 'と、' + RNAME[cl.r] + 'にいた」');
+        }
+      } else {
+        var s = (room === 7) ? g.R.s14 : g.R.s16;
+        g.K.addSight(s);
+        addCard(g, {type:'sight', a:s.a, b:s.b, r:s.r, text:(room === 7 ? '見回りの走り書き' : '給仕の伝票') + '：あの時刻、' + RNAME[s.r] + 'に' + NAME[s.a] + 'と' + NAME[s.b]});
+        if(room === 7) say(g, '「しらべる」…… 棚の帳簿に、見回りの走り書き。\n『あの時刻、' + RNAME[s.r] + 'に' + NAME[s.a] + 'と' + NAME[s.b] + '。異常なし、ヨシ』');
+        else say(g, '「しらべる」…… 床に落ちた給仕の伝票。\n『' + RNAME[s.r] + 'へ紅茶を二つ。' + NAME[s.a] + '様と' + NAME[s.b] + '様』');
+      }
+      spend(g, 1);
+      return true;
+    }
+    function yubi(g, room){
+      if(g.over || g.room !== room || room < 7 || g.disarmed[room] || g.trapDone[room]) return false;
+      g.acts.push(['yubi', room]);
+      g.disarmed[room] = true;
+      if(room === 7) say(g, '現場猫は、足元を指差した。\n「床板、浮き、ヨシ！」\n……継ぎ目を踏まずに、棚の前へ回り込んだ。', 'good');
+      else say(g, '現場猫は、暗がりを指差した。\n「死角、ヨシ！」\n……柱の陰の仕掛け刃を、先に倒しておいた。', 'good');
+      spend(g, 1);
+      return true;
+    }
+    var CONF = [
+      '「……申し訳ございません。本当は{n}様と{r}で、お客様用の高級茶葉を、こっそり二人で味見しておりました」',
+      '「……白状しよう。{n}と{r}で、賭け碁を打っておった。負けが込んでな、言えなんだ」',
+      '「……ほんとは{n}と{r}で、夜食のずんだ餅を食べてたのだ。夜は食べちゃだめって言われてるのだ」',
+      '「……仕方ありませんわね。{n}さんと{r}で、恋占いをしておりましたの。……誰にも言わないでくださいまし」',
+      '「ノン……本当は{n}と{r}で、船長のワインを一本、開けてしまったの。セ・ラ・ヴィ」',
+      '「……ほんとは{n}と{r}で、厨房のおさかなをもらってたにゃ。ないしょにゃ」',
+      '「……訂正します。{n}と{r}で、明日の小テストの答えを作っていました。生徒には内密に」'
+    ];
+    var NALIBI = [
+      '「……ご一緒では、ございませんでした。では、どこに、と申されましても……」',
+      '「……ふむ。一緒ではなかった。それ以上は、言わぬ」',
+      '「……い、一緒じゃなかったのだ。どこにいたかは……言わないのだ」',
+      '「……ええ、一緒ではありませんでしたわ。どこに、ですって？ ……さあ」',
+      '「ノン……一緒じゃなかったわ。どこにいたかなんて、どうでもいいでしょう」',
+      '「……いっしょじゃ、なかったにゃ。どこって……おぼえてないにゃ」',
+      '「……訂正します。一緒ではありませんでした。それ以上の記録は、ありません」'
+    ];
+    var DEFLECT = [
+      '「その紙切れが、わたくしの何を証すと仰るのです？」',
+      '「その一枚で、ワシの何が崩れる。読み違えておるぞ」',
+      '「それ、ボクとは関係ないのだ。なんにもならないのだ」',
+      '「あら、それがわたくしの何を示すのかしら。ふふ」',
+      '「ノン。その紙は、わたくしのことは何も言っていないわ」',
+      '「それ、一姫のことじゃないにゃ。はずれにゃ」',
+      '「その資料では、私の証言は否定できません。減点です」'
+    ];
+    function confront(g, a, cardId){
+      if(g.over || !g.heard[a] || g.dead[a] || g.K.conf[a] || g.K.nalibi === a) return null;
+      var card = g.cards[cardId]; if(!card) return null;
+      g.acts.push(['conf', a, cardId]);
+      g.confronts++;
+      var R = g.R, liar = (a === R.c || R.liars.indexOf(a) >= 0);
+      var ok = liar && trusted(g, card) && contradicts(g, a, card);
+      say(g, '現場猫は、帳面の一枚を突きつけた。\n「' + card.text + '」');
+      if(ok){
+        g.broken++;
+        if(a === R.c){
+          g.K.addNalibi(a);
+          addCard(g, {type:'nalibi', who:a, text:NAME[a] + '：嘘が崩れた。だが、別の相手を言えない（アリバイなし）'});
+          say(g, NAME[a] + NALIBI[a] + '\n——嘘が崩れた。だが、代わりに一緒だった相手の名が出てこない。', 'bad');
+        } else {
+          var w = R.w;
+          g.K.addConf(a, w.part[a], w.host[a]);
+          addCard(g, {type:'conf', who:a, p:w.part[a], r:w.host[a], text:NAME[a] + 'の白状：本当は' + NAME[w.part[a]] + 'と、' + RNAME[w.host[a]] + 'にいた'});
+          say(g, NAME[a] + CONF[a].replace('{n}', NAME[w.part[a]]).replace('{r}', RNAME[w.host[a]]) + '\n——嘘が崩れた。しょうもない隠し事だった。', 'good');
+        }
+        spend(g, 1);
+      } else {
+        g.misses++;
+        say(g, NAME[a] + DEFLECT[a] + '\n（外れ。行動力が ' + g.pen + ' 減った）', 'bad');
+        spend(g, g.pen);
+      }
+      return ok;
+    }
+    function name(g, a, cardId){
+      if(g.over) return;
+      g.acts.push(['name', a, cardId]);
+      g.named = a; g.basis = (cardId != null) ? g.cards[cardId] : null;
+      end(g, (a === g.R.c) ? 'win' : 'miss');
+    }
+    /* 根拠の一枚が、名指しの訳として通るか */
+    function basisOk(g){
+      var b = g.basis; if(!b || g.named !== g.R.c) return false;
+      if(b.type === 'nalibi' && b.who === g.R.c) return true;
+      return trusted(g, b) && contradicts(g, g.R.c, b);
+    }
+
+    /* 評し：何手で解いたか・外した数・崩した嘘の数（枠 1049 の 5）を点にして足す。
+       手数（par＝推理を外さない手の行動力と比べる）：par 以内 +2／par+2 以内 +1／par+4 以内 0／それより多い −1
+       外した突き合わせ：0 回 +1／1 回 0／2 回 −1／3 回以上 −2
+       崩した嘘（犯人の嘘も数える）：全部 +2／一つ以上 +1／0 0
+       根拠の一枚が名指しの訳になっていない：−1
+       点：5 役満／4 倍満／3 跳満／2 満貫／1 以下 一翻 */
+    var RANKS = ['役満','倍満','跳満','満貫','一翻'];
+    function grade(g, par){
+      if(g.result !== 'win') return null;
+      var ok = basisOk(g), sp = g.spent, total = g.R.liars.length + 1, pt = 0;
+      pt += (sp <= par) ? 2 : (sp <= par + 2) ? 1 : (sp <= par + 4) ? 0 : -1;
+      pt += (g.misses === 0) ? 1 : (g.misses === 1) ? 0 : (g.misses === 2) ? -1 : -2;
+      pt += (g.broken >= total) ? 2 : (g.broken >= 1) ? 1 : 0;
+      if(!ok) pt -= 1;
+      var i = (pt >= 5) ? 0 : (pt === 4) ? 1 : (pt === 3) ? 2 : (pt === 2) ? 3 : 4;
+      var allBroken = (g.K.nalibi === g.R.c) && g.R.liars.every(function(q){ return !!g.K.conf[q]; });
+      return {rank:RANKS[i], pt:pt, ok:ok, allBroken:allBroken, broken:g.broken, total:total};
+    }
+
+    /* ===== 推理を外さない手（答えを知らずに、帳面だけで選ぶ） ===== */
+    var KW = new Float64Array(1000), KM = new Int32Array(1000), KL = new Int32Array(1000);
+    function expectCulprits(K, keyFn, multi){
+      var used = 0, tot = 0;
+      for(var i = 0; i < K.n; i++){
+        var w = W[K.alive[i]];
+        if(multi){
+          for(var j = 0; j < 3; j++){ var k = keyFn(w, j); if(KW[k] === 0 && KM[k] === 0) KL[used++] = k; KW[k] += 1; KM[k] |= (1 << w.c); tot += 1; }
+        } else {
+          var k2 = keyFn(w); if(KW[k2] === 0 && KM[k2] === 0) KL[used++] = k2; KW[k2] += 1; KM[k2] |= (1 << w.c); tot += 1;
+        }
+      }
+      var e = 0;
+      for(var u = 0; u < used; u++){
+        var kk = KL[u], m = KM[kk], pc = 0; while(m){ pc += m & 1; m >>= 1; }
+        e += KW[kk] * pc; KW[kk] = 0; KM[kk] = 0;
+      }
+      return tot ? e / tot : 7;
+    }
+    function options(g){
+      var out = [];
+      for(var a = 0; a < 7; a++) if(!g.heard[a] && !g.dead[a]) out.push({t:'hear', a:a, cost:1});
+      for(var i = 0; i < 9; i++) if(!g.searched[i]){
+        var cost = 1;
+        if(i >= 7 && !g.disarmed[i] && !g.trapDone[i] && g.saves <= 0) cost = 2;
+        out.push({t:'search', room:i, cost:cost});
+      }
+      for(var b = 0; b < 7; b++){
+        if(!g.heard[b] || g.dead[b] || g.K.conf[b] || g.K.nalibi === b) continue;
+        var pc = proofCard(g, b); if(pc) out.push({t:'conf', a:b, card:pc.id, cost:1});
+      }
+      return out;
+    }
+    function score(g, o){
+      var K = g.K;
+      if(o.t === 'hear'){ var a = o.a; return expectCulprits(K, function(w){ return w.c === a ? 999 : w.part[a] * 10 + w.host[a]; }); }
+      if(o.t === 'conf'){ var b = o.a; return expectCulprits(K, function(w){ return w.c === b ? 999 : w.part[b] * 10 + w.host[b]; }); }
+      if(o.room < 7){ var i = o.room; return expectCulprits(K, function(w){ var h = hosted(w, i) + 1; if(g.dead[i] && !g.heard[i]) h = h * 100 + (w.c === i ? 99 : w.part[i] * 10 + w.host[i]); return h; }); }
+      return expectCulprits(K, function(w, j){ var p = w.pairs[j]; return p[0] * 10 + p[1]; }, true);
+    }
+    function bestOption(g){
+      var ops = options(g), best = null, bs = 1e9;
+      for(var i = 0; i < ops.length; i++){
+        var s = score(g, ops[i]) + 0.35 * (ops[i].cost - 1);
+        if(s < bs - 1e-9){ bs = s; best = ops[i]; }
+      }
+      return best;
+    }
+    /* 一手を打つ（ワニの兆しは読む／読まないを渡す） */
+    function doOption(g, o, readsOmen){
+      if(o.t === 'hear'){ enter(g, o.a); hear(g, o.a); return; }
+      if(o.t === 'conf'){ confront(g, o.a, o.card); return; }
+      enter(g, o.room);
+      if(g.waniHere && g.waniHere.room === o.room && readsOmen){ enter(g, -1); enter(g, o.room); }
+      if(o.room >= 7 && !g.disarmed[o.room] && !g.trapDone[o.room] && g.saves <= 0 && readsOmen){ yubi(g, o.room); if(g.over) return; }
+      search(g, o.room);
+      if(!g.over && o.room >= 7 && !g.searched[o.room] && g.trapDone[o.room]) search(g, o.room);   // 受け止めてもらった後に、もう一度
+    }
+    function solverBasis(g, c){
+      if(g.K.nalibi === c){ for(var i = 0; i < g.cards.length; i++) if(g.cards[i].type === 'nalibi') return i; }
+      var pc = proofCard(g, c); return pc ? pc.id : null;
+    }
+    function runPerfect(R, opt){
+      var g = newGame(R, opt);
+      while(!g.over){
+        var cs = g.K.culprits();
+        if(cs.length === 1){ g.decidedAt = g.spent; name(g, cs[0], solverBasis(g, cs[0])); break; }
+        var o = bestOption(g);
+        if(!o){ g.guessed = true; name(g, cs[0], null); break; }
+        doOption(g, o, true);
+      }
+      return g;
+    }
+    /* 人に近い手：ときどき見落とし・突き合わせを外し・兆しを見逃し・急いで名指しする */
+    var HUMAN = {slip:0.25, badConf:0.12, omenMiss:[0.10, 0.20, 0.30], rush:0.08, guessAt:2};
+    function runHuman(R, seed, opt){
+      var r = mkRng(seed ^ 0x9e3779b9), g = newGame(R, opt), H = HUMAN;
+      while(!g.over){
+        var cs = g.K.culprits();
+        if(cs.length === 1){ g.decidedAt = g.spent; name(g, cs[0], solverBasis(g, cs[0])); break; }
+        if(g.ap <= H.guessAt || (cs.length <= 2 && r() < H.rush)){ g.guessed = true; name(g, pick(cs, r), null); break; }
+        var miss = H.omenMiss[R.lv];
+        if(r() < H.badConf){
+          var reds = redPairs(g);
+          if(reds.length && g.cards.length){
+            var l = pick(reds, r), who = (r() < 0.5) ? l.a : l.b;
+            if(g.heard[who] && !g.dead[who] && !g.K.conf[who] && g.K.nalibi !== who){ confront(g, who, Math.floor(r() * g.cards.length)); continue; }
+          }
+        }
+        var o;
+        if(r() < H.slip){ var ops = options(g).filter(function(x){ return x.t !== 'conf'; }); o = ops.length ? pick(ops, r) : bestOption(g); }
+        else o = bestOption(g);
+        if(!o){ g.guessed = true; name(g, pick(cs, r), null); break; }
+        doOption(g, o, r() >= miss);
+      }
+      return g;
+    }
+    /* 当てずっぽうの手 */
+    function runRandom(R, seed, opt){
+      var r = mkRng(seed ^ 0x85ebca6b), g = newGame(R, opt);
+      while(!g.over){
+        if(g.ap <= 1 || r() < 0.06){ g.guessed = true; name(g, Math.floor(r() * 7), null); break; }
+        var x = r();
+        if(x < 0.15 && g.cards.length){
+          var who = Math.floor(r() * 7);
+          if(g.heard[who] && !g.dead[who] && !g.K.conf[who] && g.K.nalibi !== who){ confront(g, who, Math.floor(r() * g.cards.length)); continue; }
+        }
+        var ops = options(g).filter(function(o){ return o.t !== 'conf'; });
+        if(!ops.length){ g.guessed = true; name(g, Math.floor(r() * 7), null); break; }
+        doOption(g, pick(ops, r), false);
+      }
+      return g;
+    }
+    /* 見通しの最短：答えを知っている者が、犯人を一人に決めるのに要る行動力の一番少ない数（夜・ワニは数えない） */
+    function oracleShortest(R, maxCost){
+      maxCost = maxCost || 10;
+      var w = R.w, L = LV[R.lv];
+      var trapCost = (L.saves >= 2) ? [1, 1] : (L.saves === 1 ? [1, 2] : [2, 2]);  // 受け止めは一度ずつ
+      function base(){ return {K:new Know(), cards:[], heard:[], conf:[], nal:-1}; }
+      // 手を打った写しを作る
+      function apply(st, act){
+        var s = {K:st.K.clone(), cards:st.cards.slice(), heard:st.heard.slice(), conf:st.conf.slice(), nal:st.nal};
+        if(act[0] === 'h'){ s.heard[act[1]] = true; s.K.addClaim(act[1], R.claim[act[1]]); s.cards.push({type:'claim', who:act[1]}); }
+        else if(act[0] === 's'){
+          var i = act[1];
+          if(i < 7){ s.K.addRoom(i, hosted(w, i)); s.cards.push({type:'room', room:i, g:hosted(w, i)}); }
+          else { var sg = (i === 7) ? R.s14 : R.s16; s.K.addSight(sg); s.cards.push({type:'sight', a:sg.a, b:sg.b, r:sg.r}); }
+        } else if(act[0] === 'c'){
+          var a = act[1];
+          if(a === R.c){ s.K.addNalibi(a); s.nal = a; s.cards.push({type:'nalibi', who:a}); }
+          else { s.K.addConf(a, w.part[a], w.host[a]); s.conf[a] = true; s.cards.push({type:'conf', who:a, p:w.part[a], r:w.host[a]}); }
+        }
+        return s;
+      }
+      function canConf(s, a){
+        if(!s.heard[a] || s.conf[a] || s.nal === a) return false;
+        if(!(a === R.c || R.liars.indexOf(a) >= 0)) return false;
+        var gg = {K:s.K, cards:s.cards};
+        for(var i = 0; i < s.cards.length; i++){ if(trusted(gg, s.cards[i]) && contradicts(gg, a, s.cards[i])) return true; }
+        return false;
+      }
+      var best = null;
+      function dfs(s, cost, lastBase, limit, path){
+        if(s.K.culprits().length === 1){ best = {cost:cost, path:path.slice()}; return true; }
+        if(cost >= limit) return false;
+        for(var a = 0; a < 7; a++){
+          if(canConf(s, a) && cost + 1 <= limit){ path.push('突合' + NAME[a]); if(dfs(apply(s, ['c', a]), cost + 1, lastBase, limit, path)) return true; path.pop(); }
+        }
+        for(var b = lastBase + 1; b < 16; b++){
+          var act, c;
+          if(b < 7){ act = ['h', b]; c = 1; }
+          else { var i = b - 7; act = ['s', i]; c = (i >= 7) ? trapCost[i - 7] : 1; }
+          if(cost + c > limit) continue;
+          path.push(b < 7 ? 'きく' + NAME[b] : 'しらべる' + RNAME[b - 7]);
+          if(dfs(apply(s, act), cost + c, b, limit, path)) return true;
+          path.pop();
+        }
+        return false;
+      }
+      for(var lim = 1; lim <= maxCost; lim++){ if(dfs(base(), 0, -1, lim, [])) return best; }
+      return null;
+    }
+    return {NAME:NAME, KEY:KEY, RNAME:RNAME, LV:LV, MAXL:MAXL, W:W, HUMAN:HUMAN, mkRng:mkRng,
+      makeRound:makeRound, newGame:newGame, enter:enter, hear:hear, search:search, yubi:yubi, confront:confront, name:name,
+      omenText:omenText, lines:lines, cleared:cleared, suspects:suspects, redPairs:redPairs, trusted:trusted, contradicts:contradicts,
+      proofCard:proofCard, basisOk:basisOk, grade:grade, RANKS:RANKS, runPerfect:runPerfect, runHuman:runHuman, runRandom:runRandom, oracleShortest:oracleShortest,
+      hosted:hosted, isMutual:isMutual, effClaim:effClaim};
+  })();
+  /* 帳面の作り：終わり */
+  /* ワニの絵（枠 1049 の足し 4・センコの三枚。透明の地・1 升が 1）。升目を崩さないよう 1 倍のまま出す */
+  const ADV_WANI_SVG = {
+    me:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 28" width="84" height="28" shape-rendering="crispEdges"> <path fill="#18161c" d=" M52 0h5v1h-5z M51 1h7v1h-7z M65 1h4v1h-4z M50 2h2v1h-2z M57 2h2v1h-2z M63 2h8v1h-8z M49 3h2v1h-2z M58 3h2v1h-2z M62 3h3v1h-3z M69 3h3v1h-3z M48 4h2v1h-2z M59 4h4v1h-4z M71 4h2v1h-2z M47 5h2v1h-2z M60 5h3v1h-3z M71 5h2v1h-2z M47 6h2v1h-2z M50 6h4v1h-4z M60 6h2v1h-2z M72 6h2v1h-2z M47 7h2v1h-2z M50 7h4v1h-4z M60 7h2v1h-2z M63 7h4v1h-4z M72 7h2v1h-2z M47 8h2v1h-2z M50 8h4v1h-4z M60 8h2v1h-2z M63 8h4v1h-4z M72 8h2v1h-2z M47 9h2v1h-2z M50 9h4v1h-4z M60 9h2v1h-2z M63 9h4v1h-4z M72 9h2v1h-2z M48 10h2v1h-2z M59 10h1v1h-1z M62 10h5v1h-5z M71 10h2v1h-2z M49 11h2v1h-2z M58 11h1v1h-1z M62 11h1v1h-1z M71 11h3v1h-3z M20 12h1v1h-1z M47 12h2v1h-2z M51 12h1v1h-1z M57 12h1v1h-1z M63 12h2v1h-2z M69 12h2v1h-2z M74 12h2v1h-2z M8 13h12v1h-12z M21 13h8v1h-8z M46 13h1v1h-1z M52 13h5v1h-5z M65 13h4v1h-4z M76 13h1v1h-1z M7 14h1v1h-1z M29 14h8v1h-8z M45 14h1v1h-1z M77 14h2v1h-2z M6 15h1v1h-1z M9 15h3v1h-3z M37 15h8v1h-8z M79 15h1v1h-1z M6 16h1v1h-1z M9 16h3v1h-3z M79 16h1v1h-1z M5 17h1v1h-1z M79 17h1v1h-1z M5 18h1v1h-1z M80 18h1v1h-1z M4 19h1v1h-1z M80 19h1v1h-1z M4 20h1v1h-1z M80 20h1v1h-1z M3 21h1v1h-1z M80 21h1v1h-1z M3 22h1v1h-1z M81 22h1v1h-1z M3 23h1v1h-1z M81 23h1v1h-1z M3 25h1v1h-1z M81 25h1v1h-1z M4 26h77v1h-77z"/> <path fill="#f8f6e8" d=" M52 2h5v1h-5z M51 3h7v1h-7z M65 3h4v1h-4z M50 4h9v1h-9z M63 4h8v1h-8z M49 5h11v1h-11z M63 5h8v1h-8z M49 6h1v1h-1z M54 6h6v1h-6z M62 6h10v1h-10z M49 7h1v1h-1z M54 7h6v1h-6z M62 7h1v1h-1z M67 7h5v1h-5z M49 8h1v1h-1z M54 8h6v1h-6z M62 8h1v1h-1z M67 8h5v1h-5z M49 9h1v1h-1z M54 9h6v1h-6z M62 9h1v1h-1z M67 9h5v1h-5z M50 10h9v1h-9z M67 10h4v1h-4z M51 11h7v1h-7z M63 11h8v1h-8z M52 12h5v1h-5z M65 12h4v1h-4z"/> <path fill="#4a7a34" d=" M60 10h2v1h-2z M59 11h3v1h-3z M49 12h2v1h-2z M58 12h5v1h-5z M71 12h3v1h-3z M20 13h1v1h-1z M47 13h5v1h-5z M57 13h8v1h-8z M69 13h7v1h-7z M8 14h21v1h-21z M46 14h31v1h-31z M7 15h2v1h-2z M12 15h25v1h-25z M45 15h34v1h-34z M7 16h2v1h-2z M12 16h67v1h-67z M6 17h73v1h-73z M6 18h16v1h-16z M26 18h4v1h-4z M34 18h4v1h-4z M42 18h38v1h-38z M5 19h17v1h-17z M26 19h4v1h-4z M34 19h4v1h-4z M42 19h38v1h-38z M5 20h75v1h-75z M5 21h75v1h-75z M43 22h38v1h-38z"/> <path fill="#305828" d=" M22 18h4v1h-4z M30 18h4v1h-4z M38 18h4v1h-4z M22 19h4v1h-4z M30 19h4v1h-4z M38 19h4v1h-4z M4 21h1v1h-1z M4 22h39v1h-39z M4 23h77v1h-77z M31 24h23v1h-23z M4 25h22v1h-22z M61 25h20v1h-20z"/> <path fill="#aad6e2" d=" M0 24h31v1h-31z M54 24h30v1h-30z M26 25h35v1h-35z M8 27h33v1h-33z M48 27h29v1h-29z"/> </svg>',
+    shippo:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 49" width="41" height="49" shape-rendering="crispEdges"> <path fill="#18161c" d=" M34 0h1v1h-1z M33 1h1v1h-1z M35 1h2v1h-2z M32 2h1v1h-1z M37 2h3v1h-3z M32 3h1v1h-1z M40 3h1v1h-1z M24 4h1v1h-1z M31 4h1v1h-1z M40 4h1v1h-1z M23 5h1v1h-1z M25 5h4v1h-4z M30 5h1v1h-1z M40 5h1v1h-1z M24 6h1v1h-1z M29 6h2v1h-2z M40 6h1v1h-1z M24 7h1v1h-1z M40 7h1v1h-1z M25 8h1v1h-1z M40 8h1v1h-1z M25 9h1v1h-1z M40 9h1v1h-1z M26 10h1v1h-1z M39 10h1v1h-1z M26 11h1v1h-1z M39 11h1v1h-1z M16 12h1v1h-1z M26 12h1v1h-1z M39 12h1v1h-1z M15 13h1v1h-1z M17 13h4v1h-4z M25 13h1v1h-1z M39 13h1v1h-1z M16 14h1v1h-1z M21 14h4v1h-4z M39 14h1v1h-1z M16 15h1v1h-1z M39 15h1v1h-1z M17 16h1v1h-1z M39 16h1v1h-1z M17 17h1v1h-1z M39 17h1v1h-1z M17 18h2v1h-2z M38 18h1v1h-1z M16 19h1v1h-1z M37 19h1v1h-1z M7 20h1v1h-1z M14 20h2v1h-2z M36 20h1v1h-1z M6 21h1v1h-1z M8 21h4v1h-4z M13 21h1v1h-1z M36 21h1v1h-1z M7 22h1v1h-1z M12 22h1v1h-1z M35 22h1v1h-1z M7 23h1v1h-1z M34 23h1v1h-1z M8 24h1v1h-1z M33 24h1v1h-1z M8 25h1v1h-1z M32 25h1v1h-1z M9 26h1v1h-1z M31 26h1v1h-1z M9 27h1v1h-1z M31 27h1v1h-1z M8 28h1v1h-1z M30 28h1v1h-1z M8 29h1v1h-1z M29 29h1v1h-1z M1 30h1v1h-1z M7 30h1v1h-1z M28 30h1v1h-1z M0 31h1v1h-1z M2 31h5v1h-5z M28 31h1v1h-1z M1 32h1v1h-1z M6 32h1v1h-1z M27 32h1v1h-1z M1 33h1v1h-1z M27 33h1v1h-1z M2 34h1v1h-1z M26 34h1v1h-1z M2 35h1v1h-1z M25 35h1v1h-1z M3 36h1v1h-1z M25 36h1v1h-1z M3 37h1v1h-1z M24 37h1v1h-1z M4 38h1v1h-1z M24 38h1v1h-1z M4 39h1v1h-1z M23 39h1v1h-1z M4 40h1v1h-1z M23 40h1v1h-1z M4 41h1v1h-1z M23 41h1v1h-1z M4 42h1v1h-1z M23 42h1v1h-1z M4 43h1v1h-1z M23 43h1v1h-1z M3 44h1v1h-1z M23 44h1v1h-1z M3 45h1v1h-1z M23 45h1v1h-1z M3 46h1v1h-1z M23 46h1v1h-1z M3 47h1v1h-1z M23 47h1v1h-1z M4 48h19v1h-19z"/> <path fill="#4a7a34" d=" M34 1h1v1h-1z M33 2h4v1h-4z M33 3h6v1h-6z M32 4h7v1h-7z M31 5h8v1h-8z M31 6h7v1h-7z M34 7h4v1h-4z M33 8h5v1h-5z M32 9h6v1h-6z M31 10h6v1h-6z M31 11h6v1h-6z M27 12h1v1h-1z M30 12h7v1h-7z M26 13h2v1h-2z M29 13h8v1h-8z M25 14h11v1h-11z M26 15h10v1h-10z M25 16h10v1h-10z M24 17h10v1h-10z M23 18h10v1h-10z M17 19h2v1h-2z M23 19h9v1h-9z M16 20h4v1h-4z M22 20h9v1h-9z M14 21h6v1h-6z M21 21h10v1h-10z M13 22h17v1h-17z M17 23h12v1h-12z M16 24h12v1h-12z M15 25h12v1h-12z M14 26h12v1h-12z M14 27h11v1h-11z M9 28h2v1h-2z M13 28h12v1h-12z M9 29h2v1h-2z M12 29h12v1h-12z M8 30h15v1h-15z M7 31h15v1h-15z M7 32h15v1h-15z M11 33h10v1h-10z M10 34h10v1h-10z M9 35h10v1h-10z M8 36h11v1h-11z M8 37h10v1h-10z M7 38h11v1h-11z M6 39h12v1h-12z M5 40h12v1h-12z M5 41h12v1h-12z M5 42h12v1h-12z M5 43h12v1h-12z M4 44h13v1h-13z M4 45h12v1h-12z M4 46h12v1h-12z M4 47h12v1h-12z"/> <path fill="#305828" d=" M39 3h1v1h-1z M39 4h1v1h-1z M24 5h1v1h-1z M39 5h1v1h-1z M25 6h4v1h-4z M38 6h2v1h-2z M25 7h9v1h-9z M38 7h2v1h-2z M26 8h7v1h-7z M38 8h2v1h-2z M26 9h6v1h-6z M38 9h2v1h-2z M27 10h4v1h-4z M37 10h2v1h-2z M27 11h4v1h-4z M37 11h2v1h-2z M28 12h2v1h-2z M37 12h2v1h-2z M16 13h1v1h-1z M28 13h1v1h-1z M37 13h2v1h-2z M17 14h4v1h-4z M36 14h3v1h-3z M17 15h9v1h-9z M36 15h3v1h-3z M18 16h7v1h-7z M35 16h4v1h-4z M18 17h6v1h-6z M34 17h5v1h-5z M19 18h4v1h-4z M33 18h5v1h-5z M19 19h4v1h-4z M32 19h5v1h-5z M20 20h2v1h-2z M31 20h5v1h-5z M7 21h1v1h-1z M20 21h1v1h-1z M31 21h5v1h-5z M8 22h4v1h-4z M30 22h5v1h-5z M8 23h9v1h-9z M29 23h5v1h-5z M9 24h7v1h-7z M28 24h5v1h-5z M9 25h6v1h-6z M27 25h5v1h-5z M10 26h4v1h-4z M26 26h5v1h-5z M10 27h4v1h-4z M25 27h6v1h-6z M11 28h2v1h-2z M25 28h5v1h-5z M11 29h1v1h-1z M24 29h5v1h-5z M23 30h5v1h-5z M1 31h1v1h-1z M22 31h6v1h-6z M2 32h4v1h-4z M22 32h5v1h-5z M2 33h9v1h-9z M21 33h6v1h-6z M3 34h7v1h-7z M20 34h6v1h-6z M3 35h6v1h-6z M19 35h6v1h-6z M4 36h4v1h-4z M19 36h6v1h-6z M4 37h4v1h-4z M18 37h6v1h-6z M5 38h2v1h-2z M18 38h6v1h-6z M5 39h1v1h-1z M18 39h5v1h-5z M17 40h6v1h-6z M17 41h6v1h-6z M17 42h6v1h-6z M17 43h6v1h-6z M17 44h6v1h-6z M16 45h7v1h-7z M16 46h7v1h-7z M16 47h7v1h-7z"/> </svg>',
+    zenshin:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 88" width="170" height="88" shape-rendering="crispEdges"> <path fill="#18161c" d=" M5 0h1v1h-1z M4 1h1v1h-1z M6 1h5v1h-5z M3 2h1v1h-1z M11 2h5v1h-5z M2 3h1v1h-1z M6 3h3v1h-3z M16 3h2v1h-2z M2 4h1v1h-1z M6 4h3v1h-3z M18 4h2v1h-2z M1 5h1v1h-1z M20 5h1v1h-1z M42 5h1v1h-1z M0 6h1v1h-1z M21 6h2v1h-2z M41 6h5v1h-5z M48 6h5v1h-5z M0 7h1v1h-1z M23 7h2v1h-2z M41 7h14v1h-14z M1 8h1v1h-1z M25 8h2v1h-2z M42 8h7v1h-7z M53 8h3v1h-3z M66 8h1v1h-1z M1 9h1v1h-1z M27 9h1v1h-1z M44 9h2v1h-2z M49 9h4v1h-4z M55 9h2v1h-2z M63 9h5v1h-5z M1 10h1v1h-1z M28 10h2v1h-2z M43 10h2v1h-2z M52 10h6v1h-6z M59 10h9v1h-9z M2 11h1v1h-1z M30 11h2v1h-2z M43 11h2v1h-2z M55 11h12v1h-12z M2 12h1v1h-1z M32 12h2v1h-2z M42 12h2v1h-2z M45 12h4v1h-4z M57 12h4v1h-4z M63 12h3v1h-3z M3 13h2v1h-2z M34 13h3v1h-3z M42 13h2v1h-2z M45 13h4v1h-4z M56 13h2v1h-2z M65 13h2v1h-2z M5 14h1v1h-1z M37 14h2v1h-2z M42 14h2v1h-2z M45 14h4v1h-4z M56 14h1v1h-1z M65 14h2v1h-2z M161 14h1v1h-1z M6 15h1v1h-1z M39 15h5v1h-5z M45 15h4v1h-4z M55 15h1v1h-1z M66 15h2v1h-2z M160 15h1v1h-1z M162 15h3v1h-3z M7 16h1v1h-1z M42 16h2v1h-2z M55 16h1v1h-1z M66 16h2v1h-2z M158 16h1v1h-1z M160 16h1v1h-1z M165 16h3v1h-3z M7 17h1v1h-1z M44 17h1v1h-1z M55 17h1v1h-1z M61 17h3v1h-3z M66 17h2v1h-2z M157 17h1v1h-1z M159 17h2v1h-2z M168 17h1v1h-1z M7 18h1v1h-1z M44 18h1v1h-1z M55 18h1v1h-1z M61 18h3v1h-3z M66 18h2v1h-2z M156 18h1v1h-1z M159 18h1v1h-1z M168 18h1v1h-1z M7 19h1v1h-1z M45 19h1v1h-1z M55 19h1v1h-1z M61 19h3v1h-3z M66 19h2v1h-2z M156 19h1v1h-1z M168 19h1v1h-1z M8 20h1v1h-1z M10 20h1v1h-1z M46 20h2v1h-2z M53 20h4v1h-4z M61 20h3v1h-3z M65 20h2v1h-2z M79 20h1v1h-1z M89 20h1v1h-1z M155 20h1v1h-1z M168 20h1v1h-1z M8 21h1v1h-1z M10 21h2v1h-2z M48 21h5v1h-5z M54 21h3v1h-3z M65 21h2v1h-2z M69 21h1v1h-1z M78 21h1v1h-1z M80 21h1v1h-1z M88 21h1v1h-1z M90 21h1v1h-1z M155 21h1v1h-1z M168 21h1v1h-1z M9 22h1v1h-1z M12 22h1v1h-1z M55 22h4v1h-4z M63 22h3v1h-3z M68 22h1v1h-1z M70 22h1v1h-1z M77 22h1v1h-1z M80 22h1v1h-1z M87 22h1v1h-1z M90 22h1v1h-1z M99 22h1v1h-1z M154 22h1v1h-1z M168 22h1v1h-1z M13 23h1v1h-1z M56 23h9v1h-9z M67 23h1v1h-1z M70 23h1v1h-1z M77 23h1v1h-1z M81 23h1v1h-1z M87 23h1v1h-1z M91 23h1v1h-1z M98 23h1v1h-1z M100 23h1v1h-1z M154 23h1v1h-1z M168 23h1v1h-1z M14 24h1v1h-1z M56 24h1v1h-1z M59 24h4v1h-4z M67 24h1v1h-1z M71 24h1v1h-1z M76 24h1v1h-1z M81 24h1v1h-1z M86 24h1v1h-1z M91 24h1v1h-1z M97 24h1v1h-1z M100 24h1v1h-1z M153 24h1v1h-1z M168 24h1v1h-1z M14 25h1v1h-1z M57 25h2v1h-2z M60 25h1v1h-1z M66 25h1v1h-1z M71 25h1v1h-1z M76 25h1v1h-1z M82 25h1v1h-1z M86 25h1v1h-1z M92 25h1v1h-1z M97 25h1v1h-1z M101 25h1v1h-1z M153 25h1v1h-1z M168 25h1v1h-1z M15 26h1v1h-1z M18 26h1v1h-1z M60 26h1v1h-1z M66 26h1v1h-1z M72 26h1v1h-1z M75 26h1v1h-1z M82 26h1v1h-1z M85 26h1v1h-1z M92 26h1v1h-1z M96 26h1v1h-1z M101 26h1v1h-1z M109 26h1v1h-1z M152 26h1v1h-1z M154 26h4v1h-4z M169 26h1v1h-1z M15 27h1v1h-1z M17 27h1v1h-1z M19 27h1v1h-1z M61 27h1v1h-1z M65 27h1v1h-1z M72 27h1v1h-1z M75 27h1v1h-1z M83 27h1v1h-1z M85 27h1v1h-1z M93 27h1v1h-1z M96 27h1v1h-1z M102 27h1v1h-1z M108 27h1v1h-1z M110 27h1v1h-1z M153 27h1v1h-1z M155 27h1v1h-1z M157 27h1v1h-1z M169 27h1v1h-1z M15 28h1v1h-1z M17 28h1v1h-1z M20 28h1v1h-1z M61 28h1v1h-1z M65 28h1v1h-1z M73 28h2v1h-2z M83 28h2v1h-2z M93 28h1v1h-1z M95 28h1v1h-1z M102 28h1v1h-1z M107 28h1v1h-1z M110 28h1v1h-1z M152 28h1v1h-1z M155 28h1v1h-1z M157 28h1v1h-1z M169 28h1v1h-1z M16 29h1v1h-1z M21 29h1v1h-1z M62 29h3v1h-3z M73 29h1v1h-1z M94 29h2v1h-2z M103 29h1v1h-1z M107 29h1v1h-1z M111 29h1v1h-1z M152 29h1v1h-1z M156 29h2v1h-2z M169 29h1v1h-1z M22 30h1v1h-1z M62 30h1v1h-1z M103 30h1v1h-1z M106 30h1v1h-1z M111 30h1v1h-1z M151 30h1v1h-1z M156 30h1v1h-1z M169 30h1v1h-1z M22 31h1v1h-1z M25 31h1v1h-1z M104 31h3v1h-3z M112 31h1v1h-1z M117 31h1v1h-1z M151 31h1v1h-1z M169 31h1v1h-1z M22 32h1v1h-1z M24 32h1v1h-1z M26 32h1v1h-1z M112 32h1v1h-1z M116 32h1v1h-1z M118 32h1v1h-1z M150 32h1v1h-1z M169 32h1v1h-1z M23 33h1v1h-1z M27 33h1v1h-1z M113 33h1v1h-1z M115 33h1v1h-1z M118 33h1v1h-1z M150 33h1v1h-1z M169 33h1v1h-1z M28 34h1v1h-1z M113 34h1v1h-1z M115 34h1v1h-1z M119 34h1v1h-1z M147 34h1v1h-1z M149 34h1v1h-1z M169 34h1v1h-1z M29 35h1v1h-1z M93 35h2v1h-2z M114 35h1v1h-1z M119 35h1v1h-1z M146 35h1v1h-1z M148 35h2v1h-2z M168 35h1v1h-1z M29 36h1v1h-1z M114 36h1v1h-1z M120 36h1v1h-1z M145 36h1v1h-1z M148 36h1v1h-1z M150 36h3v1h-3z M168 36h1v1h-1z M29 37h1v1h-1z M93 37h2v1h-2z M120 37h1v1h-1z M145 37h1v1h-1z M149 37h1v1h-1z M151 37h1v1h-1z M167 37h1v1h-1z M30 38h1v1h-1z M93 38h2v1h-2z M121 38h1v1h-1z M128 38h1v1h-1z M138 38h1v1h-1z M144 38h1v1h-1z M149 38h2v1h-2z M167 38h1v1h-1z M30 39h1v1h-1z M32 39h2v1h-2z M121 39h1v1h-1z M127 39h1v1h-1z M129 39h1v1h-1z M137 39h1v1h-1z M139 39h1v1h-1z M144 39h1v1h-1z M166 39h1v1h-1z M31 40h1v1h-1z M34 40h1v1h-1z M93 40h2v1h-2z M122 40h1v1h-1z M126 40h1v1h-1z M129 40h1v1h-1z M136 40h1v1h-1z M139 40h1v1h-1z M143 40h1v1h-1z M166 40h1v1h-1z M35 41h1v1h-1z M93 41h2v1h-2z M122 41h1v1h-1z M126 41h1v1h-1z M130 41h1v1h-1z M136 41h1v1h-1z M140 41h1v1h-1z M143 41h1v1h-1z M165 41h1v1h-1z M36 42h1v1h-1z M121 42h1v1h-1z M123 42h1v1h-1z M125 42h1v1h-1z M130 42h1v1h-1z M135 42h1v1h-1z M140 42h1v1h-1z M142 42h1v1h-1z M165 42h1v1h-1z M35 43h1v1h-1z M93 43h2v1h-2z M122 43h1v1h-1z M125 43h1v1h-1z M131 43h1v1h-1z M135 43h1v1h-1z M141 43h2v1h-2z M164 43h1v1h-1z M34 44h1v1h-1z M93 44h2v1h-2z M122 44h1v1h-1z M124 44h1v1h-1z M131 44h1v1h-1z M134 44h1v1h-1z M141 44h1v1h-1z M164 44h1v1h-1z M26 45h1v1h-1z M34 45h1v1h-1z M122 45h3v1h-3z M132 45h1v1h-1z M134 45h1v1h-1z M164 45h1v1h-1z M6 46h1v1h-1z M25 46h1v1h-1z M27 46h1v1h-1z M33 46h1v1h-1z M93 46h2v1h-2z M132 46h2v1h-2z M163 46h1v1h-1z M5 47h1v1h-1z M7 47h1v1h-1z M25 47h1v1h-1z M27 47h1v1h-1z M31 47h2v1h-2z M93 47h2v1h-2z M163 47h1v1h-1z M5 48h1v1h-1z M7 48h1v1h-1z M17 48h1v1h-1z M25 48h1v1h-1z M28 48h3v1h-3z M162 48h1v1h-1z M5 49h1v1h-1z M8 49h1v1h-1z M16 49h1v1h-1z M18 49h1v1h-1z M23 49h3v1h-3z M28 49h1v1h-1z M93 49h2v1h-2z M162 49h1v1h-1z M5 50h1v1h-1z M8 50h1v1h-1z M16 50h1v1h-1z M18 50h1v1h-1z M20 50h3v1h-3z M93 50h2v1h-2z M161 50h1v1h-1z M5 51h1v1h-1z M8 51h1v1h-1z M15 51h1v1h-1z M19 51h1v1h-1z M161 51h1v1h-1z M5 52h1v1h-1z M9 52h1v1h-1z M14 52h2v1h-2z M93 52h2v1h-2z M160 52h1v1h-1z M4 53h1v1h-1z M9 53h1v1h-1z M11 53h3v1h-3z M93 53h2v1h-2z M160 53h1v1h-1z M4 54h1v1h-1z M10 54h1v1h-1z M159 54h1v1h-1z M4 55h1v1h-1z M10 55h2v1h-2z M93 55h2v1h-2z M157 55h2v1h-2z M4 56h1v1h-1z M10 56h2v1h-2z M33 56h2v1h-2z M93 56h2v1h-2z M156 56h1v1h-1z M4 57h1v1h-1z M32 57h1v1h-1z M154 57h2v1h-2z M4 58h1v1h-1z M21 58h4v1h-4z M93 58h2v1h-2z M153 58h1v1h-1z M2 59h2v1h-2z M93 59h2v1h-2z M151 59h2v1h-2z M1 60h1v1h-1z M150 60h1v1h-1z M2 61h1v1h-1z M148 61h2v1h-2z M1 62h1v1h-1z M147 62h1v1h-1z M2 63h1v1h-1z M145 63h2v1h-2z M3 64h1v1h-1z M53 64h2v1h-2z M144 64h1v1h-1z M4 65h1v1h-1z M50 65h3v1h-3z M55 65h3v1h-3z M135 65h9v1h-9z M5 66h4v1h-4z M48 66h2v1h-2z M57 66h1v1h-1z M132 66h3v1h-3z M9 67h4v1h-4z M45 67h3v1h-3z M57 67h1v1h-1z M132 67h1v1h-1z M13 68h4v1h-4z M42 68h3v1h-3z M57 68h1v1h-1z M132 68h1v1h-1z M17 69h4v1h-4z M22 69h20v1h-20z M57 69h1v1h-1z M93 69h15v1h-15z M132 69h1v1h-1z M21 70h1v1h-1z M58 70h1v1h-1z M81 70h12v1h-12z M107 70h1v1h-1z M132 70h1v1h-1z M58 71h1v1h-1z M81 71h1v1h-1z M107 71h1v1h-1z M132 71h1v1h-1z M58 72h1v1h-1z M81 72h1v1h-1z M108 72h1v1h-1z M132 72h1v1h-1z M58 73h1v1h-1z M80 73h1v1h-1z M103 73h6v1h-6z M132 73h1v1h-1z M56 74h3v1h-3z M80 74h1v1h-1z M102 74h1v1h-1z M132 74h1v1h-1z M54 75h2v1h-2z M80 75h1v1h-1z M102 75h1v1h-1z M131 75h1v1h-1z M51 76h3v1h-3z M80 76h1v1h-1z M102 76h1v1h-1z M131 76h1v1h-1z M50 77h1v1h-1z M80 77h1v1h-1z M102 77h1v1h-1z M130 77h1v1h-1z M50 78h1v1h-1z M71 78h9v1h-9z M103 78h6v1h-6z M130 78h1v1h-1z M50 79h1v1h-1z M71 79h1v1h-1z M108 79h1v1h-1z M129 79h1v1h-1z M50 80h1v1h-1z M70 80h1v1h-1z M108 80h1v1h-1z M129 80h1v1h-1z M49 81h1v1h-1z M70 81h1v1h-1z M108 81h1v1h-1z M128 81h1v1h-1z M49 82h1v1h-1z M54 82h2v1h-2z M60 82h2v1h-2z M66 82h4v1h-4z M107 82h1v1h-1z M128 82h1v1h-1z M48 83h1v1h-1z M67 83h1v1h-1z M107 83h1v1h-1z M112 83h2v1h-2z M118 83h2v1h-2z M124 83h4v1h-4z M48 84h1v1h-1z M52 84h3v1h-3z M58 84h3v1h-3z M64 84h3v1h-3z M106 84h1v1h-1z M125 84h1v1h-1z M47 85h1v1h-1z M49 85h3v1h-3z M53 85h1v1h-1z M55 85h3v1h-3z M59 85h1v1h-1z M61 85h3v1h-3z M106 85h1v1h-1z M110 85h3v1h-3z M116 85h3v1h-3z M122 85h3v1h-3z M48 86h1v1h-1z M54 86h1v1h-1z M60 86h1v1h-1z M105 86h1v1h-1z M107 86h3v1h-3z M111 86h1v1h-1z M113 86h3v1h-3z M117 86h1v1h-1z M119 86h3v1h-3z M106 87h1v1h-1z M112 87h1v1h-1z M118 87h1v1h-1z"/> <path fill="#709e46" d=" M5 1h1v1h-1z M4 2h7v1h-7z M3 3h3v1h-3z M9 3h7v1h-7z M3 4h3v1h-3z M9 4h9v1h-9z M2 5h18v1h-18z M1 6h1v1h-1z M10 6h11v1h-11z M12 7h11v1h-11z M15 8h10v1h-10z M17 9h10v1h-10z M19 10h9v1h-9z M21 11h9v1h-9z M22 12h10v1h-10z M24 13h10v1h-10z M26 14h11v1h-11z M28 15h11v1h-11z M29 16h13v1h-13z M31 17h13v1h-13z M33 18h11v1h-11z M36 19h8v1h-8z M38 20h6v1h-6z M41 21h3v1h-3z M43 22h1v1h-1z M76 37h1v1h-1z M99 38h1v1h-1z M64 41h1v1h-1z M88 42h1v1h-1z M108 47h1v1h-1z M68 50h1v1h-1z M82 50h1v1h-1z M148 52h1v1h-1z M134 54h1v1h-1z"/> <path fill="#4a7a34" d=" M2 6h8v1h-8z M1 7h11v1h-11z M2 8h13v1h-13z M2 9h15v1h-15z M2 10h17v1h-17z M3 11h3v1h-3z M7 11h14v1h-14z M3 12h2v1h-2z M9 12h13v1h-13z M5 13h1v1h-1z M11 13h13v1h-13z M6 14h1v1h-1z M13 14h13v1h-13z M13 15h15v1h-15z M161 15h1v1h-1z M14 16h15v1h-15z M161 16h4v1h-4z M16 17h15v1h-15z M161 17h7v1h-7z M17 18h16v1h-16z M160 18h8v1h-8z M19 19h17v1h-17z M44 19h1v1h-1z M160 19h8v1h-8z M21 20h17v1h-17z M44 20h2v1h-2z M160 20h8v1h-8z M20 21h21v1h-21z M44 21h4v1h-4z M53 21h1v1h-1z M161 21h7v1h-7z M22 22h21v1h-21z M44 22h11v1h-11z M161 22h7v1h-7z M23 23h33v1h-33z M162 23h6v1h-6z M25 24h31v1h-31z M162 24h6v1h-6z M26 25h31v1h-31z M163 25h5v1h-5z M28 26h30v1h-30z M158 26h11v1h-11z M29 27h30v1h-30z M158 27h11v1h-11z M31 28h29v1h-29z M158 28h11v1h-11z M32 29h28v1h-28z M74 29h1v1h-1z M84 29h1v1h-1z M158 29h11v1h-11z M33 30h28v1h-28z M63 30h2v1h-2z M94 30h1v1h-1z M157 30h12v1h-12z M34 31h28v1h-28z M63 31h1v1h-1z M74 31h10v1h-10z M85 31h9v1h-9z M157 31h8v1h-8z M166 31h3v1h-3z M35 32h27v1h-27z M63 32h11v1h-11z M75 32h17v1h-17z M104 32h2v1h-2z M157 32h8v1h-8z M167 32h2v1h-2z M36 33h25v1h-25z M64 33h28v1h-28z M96 33h8v1h-8z M105 33h1v1h-1z M158 33h6v1h-6z M37 34h24v1h-24z M64 34h28v1h-28z M96 34h9v1h-9z M158 34h6v1h-6z M39 35h25v1h-25z M65 35h28v1h-28z M96 35h9v1h-9z M159 35h4v1h-4z M40 36h64v1h-64z M153 36h10v1h-10z M41 37h35v1h-35z M77 37h15v1h-15z M95 37h19v1h-19z M152 37h10v1h-10z M42 38h33v1h-33z M79 38h14v1h-14z M96 38h3v1h-3z M100 38h14v1h-14z M151 38h11v1h-11z M43 39h32v1h-32z M79 39h19v1h-19z M102 39h11v1h-11z M150 39h11v1h-11z M44 40h31v1h-31z M79 40h13v1h-13z M95 40h3v1h-3z M102 40h11v1h-11z M150 40h11v1h-11z M46 41h18v1h-18z M65 41h28v1h-28z M96 41h2v1h-2z M102 41h10v1h-10z M151 41h9v1h-9z M48 42h15v1h-15z M67 42h21v1h-21z M89 42h32v1h-32z M151 42h9v1h-9z M50 43h13v1h-13z M67 43h20v1h-20z M91 43h1v1h-1z M95 43h27v1h-27z M152 43h7v1h-7z M52 44h11v1h-11z M67 44h20v1h-20z M91 44h2v1h-2z M96 44h26v1h-26z M143 44h16v1h-16z M54 45h33v1h-33z M91 45h31v1h-31z M142 45h16v1h-16z M53 46h39v1h-39z M95 46h29v1h-29z M142 46h16v1h-16z M52 47h41v1h-41z M96 47h12v1h-12z M109 47h15v1h-15z M133 47h1v1h-1z M143 47h14v1h-14z M51 48h56v1h-56z M111 48h12v1h-12z M124 48h9v1h-9z M134 48h22v1h-22z M49 49h43v1h-43z M95 49h12v1h-12z M111 49h44v1h-44z M48 50h20v1h-20z M69 50h13v1h-13z M83 50h10v1h-10z M96 50h11v1h-11z M111 50h43v1h-43z M47 51h20v1h-20z M71 51h10v1h-10z M85 51h9v1h-9z M98 51h54v1h-54z M46 52h21v1h-21z M71 52h10v1h-10z M85 52h7v1h-7z M98 52h50v1h-50z M149 52h2v1h-2z M43 53h24v1h-24z M71 53h10v1h-10z M85 53h8v1h-8z M98 53h49v1h-49z M42 54h92v1h-92z M135 54h12v1h-12z M42 55h50v1h-50z M95 55h38v1h-38z M137 55h10v1h-10z M39 56h54v1h-54z M96 56h37v1h-37z M137 56h10v1h-10z M33 57h2v1h-2z M36 57h97v1h-97z M137 57h8v1h-8z M11 58h3v1h-3z M32 58h21v1h-21z M54 58h38v1h-38z M95 58h17v1h-17z M115 58h29v1h-29z M4 59h10v1h-10z M21 59h4v1h-4z M26 59h25v1h-25z M54 59h39v1h-39z M96 59h13v1h-13z M116 59h27v1h-27z M2 60h46v1h-46z M55 60h38v1h-38z M116 60h20v1h-20z M3 61h43v1h-43z M55 61h1v1h-1z M57 61h16v1h-16z M116 61h16v1h-16z M3 62h40v1h-40z M58 62h15v1h-15z M116 62h16v1h-16z M9 63h32v1h-32z M58 63h15v1h-15z M116 63h16v1h-16z M16 64h15v1h-15z M58 64h15v1h-15z M116 64h16v1h-16z M58 65h15v1h-15z M116 65h16v1h-16z M58 66h15v1h-15z M116 66h16v1h-16z M58 67h15v1h-15z M116 67h16v1h-16z M58 68h16v1h-16z M116 68h16v1h-16z M58 69h16v1h-16z M117 69h15v1h-15z M59 70h15v1h-15z M117 70h15v1h-15z M59 71h15v1h-15z M117 71h15v1h-15z M59 72h15v1h-15z M117 72h15v1h-15z M59 73h14v1h-14z M117 73h15v1h-15z M59 74h14v1h-14z M117 74h15v1h-15z M56 75h16v1h-16z M115 75h16v1h-16z M54 76h18v1h-18z M113 76h18v1h-18z M51 77h21v1h-21z M111 77h19v1h-19z M51 78h20v1h-20z M109 78h21v1h-21z M51 79h20v1h-20z M109 79h20v1h-20z M52 80h5v1h-5z M58 80h5v1h-5z M64 80h6v1h-6z M109 80h20v1h-20z M53 81h3v1h-3z M59 81h3v1h-3z M65 81h5v1h-5z M110 81h5v1h-5z M116 81h5v1h-5z M122 81h6v1h-6z M111 82h3v1h-3z M117 82h3v1h-3z M123 82h5v1h-5z"/> <path fill="#f8f6e8" d=" M49 8h4v1h-4z M46 9h3v1h-3z M53 9h2v1h-2z M45 10h7v1h-7z M6 11h1v1h-1z M45 11h10v1h-10z M6 12h3v1h-3z M44 12h1v1h-1z M49 12h8v1h-8z M61 12h2v1h-2z M7 13h4v1h-4z M44 13h1v1h-1z M49 13h7v1h-7z M58 13h7v1h-7z M7 14h6v1h-6z M44 14h1v1h-1z M49 14h7v1h-7z M57 14h8v1h-8z M7 15h6v1h-6z M44 15h1v1h-1z M49 15h6v1h-6z M56 15h10v1h-10z M8 16h4v1h-4z M13 16h1v1h-1z M44 16h11v1h-11z M56 16h10v1h-10z M8 17h4v1h-4z M13 17h3v1h-3z M45 17h10v1h-10z M56 17h5v1h-5z M64 17h2v1h-2z M8 18h3v1h-3z M14 18h3v1h-3z M45 18h10v1h-10z M56 18h5v1h-5z M64 18h2v1h-2z M8 19h3v1h-3z M14 19h5v1h-5z M46 19h9v1h-9z M56 19h5v1h-5z M64 19h2v1h-2z M9 20h1v1h-1z M14 20h7v1h-7z M48 20h5v1h-5z M57 20h4v1h-4z M64 20h1v1h-1z M9 21h1v1h-1z M14 21h6v1h-6z M57 21h8v1h-8z M15 22h5v1h-5z M21 22h1v1h-1z M59 22h4v1h-4z M15 23h4v1h-4z M21 23h2v1h-2z M15 24h4v1h-4z M21 24h4v1h-4z M15 25h3v1h-3z M22 25h4v1h-4z M16 26h2v1h-2z M22 26h6v1h-6z M16 27h1v1h-1z M22 27h5v1h-5z M16 28h1v1h-1z M22 28h5v1h-5z M28 28h1v1h-1z M22 29h4v1h-4z M28 29h2v1h-2z M23 30h2v1h-2z M29 30h3v1h-3z M23 31h2v1h-2z M29 31h4v1h-4z M23 32h1v1h-1z M29 32h6v1h-6z M29 33h7v1h-7z M30 34h5v1h-5z M30 35h5v1h-5z M30 36h4v1h-4z M30 37h3v1h-3z M31 38h2v1h-2z M31 39h1v1h-1z M26 46h1v1h-1z M6 47h1v1h-1z M26 47h1v1h-1z M6 48h1v1h-1z M26 48h2v1h-2z M39 48h1v1h-1z M6 49h2v1h-2z M17 49h1v1h-1z M26 49h2v1h-2z M39 49h1v1h-1z M6 50h2v1h-2z M17 50h1v1h-1z M26 50h3v1h-3z M38 50h3v1h-3z M6 51h2v1h-2z M16 51h3v1h-3z M26 51h3v1h-3z M38 51h3v1h-3z M6 52h3v1h-3z M16 52h3v1h-3z M26 52h3v1h-3z M37 52h4v1h-4z M5 53h4v1h-4z M16 53h3v1h-3z M25 53h5v1h-5z M37 53h4v1h-4z M5 54h5v1h-5z M16 54h3v1h-3z M25 54h5v1h-5z M36 54h6v1h-6z M5 55h5v1h-5z M15 55h5v1h-5z M25 55h6v1h-6z M36 55h6v1h-6z M5 56h5v1h-5z M15 56h5v1h-5z M25 56h6v1h-6z M35 56h4v1h-4z M5 57h6v1h-6z M15 57h5v1h-5z M25 57h7v1h-7z M35 57h1v1h-1z M5 58h6v1h-6z M14 58h7v1h-7z M25 58h7v1h-7z M14 59h7v1h-7z M25 59h1v1h-1z M51 80h1v1h-1z M57 80h1v1h-1z M63 80h1v1h-1z M50 81h3v1h-3z M56 81h3v1h-3z M62 81h3v1h-3z M109 81h1v1h-1z M115 81h1v1h-1z M121 81h1v1h-1z M50 82h4v1h-4z M56 82h4v1h-4z M62 82h4v1h-4z M108 82h3v1h-3z M114 82h3v1h-3z M120 82h3v1h-3z M49 83h18v1h-18z M108 83h4v1h-4z M114 83h4v1h-4z M120 83h4v1h-4z M49 84h3v1h-3z M55 84h3v1h-3z M61 84h3v1h-3z M107 84h18v1h-18z M48 85h1v1h-1z M54 85h1v1h-1z M60 85h1v1h-1z M107 85h3v1h-3z M113 85h3v1h-3z M119 85h3v1h-3z M106 86h1v1h-1z M112 86h1v1h-1z M118 86h1v1h-1z"/> <path fill="#b0282c" d=" M5 12h1v1h-1z M6 13h1v1h-1z M12 16h1v1h-1z M12 17h1v1h-1z M11 18h3v1h-3z M11 19h3v1h-3z M11 20h3v1h-3z M12 21h2v1h-2z M13 22h2v1h-2z M20 22h1v1h-1z M14 23h1v1h-1z M19 23h2v1h-2z M19 24h2v1h-2z M18 25h4v1h-4z M19 26h3v1h-3z M20 27h2v1h-2z M27 27h2v1h-2z M21 28h1v1h-1z M27 28h1v1h-1z M29 28h2v1h-2z M26 29h2v1h-2z M30 29h2v1h-2z M25 30h4v1h-4z M32 30h1v1h-1z M26 31h3v1h-3z M33 31h1v1h-1z M27 32h2v1h-2z M28 33h1v1h-1z M29 34h1v1h-1z M36 34h1v1h-1z M37 35h2v1h-2z M34 36h1v1h-1z M39 36h1v1h-1z M33 37h2v1h-2z M40 37h1v1h-1z M33 38h3v1h-3z M41 38h1v1h-1z M34 39h3v1h-3z M35 40h2v1h-2z M36 41h2v1h-2z M37 42h2v1h-2z M36 43h4v1h-4z M35 44h5v1h-5z M35 45h6v1h-6z M34 46h6v1h-6z M33 47h7v1h-7z M31 48h8v1h-8z M29 49h6v1h-6z M36 49h2v1h-2z M42 52h3v1h-3z M41 53h2v1h-2z M34 55h2v1h-2z M31 56h2v1h-2z M11 57h2v1h-2z"/> <path fill="#305828" d=" M158 17h1v1h-1z M157 18h2v1h-2z M157 19h3v1h-3z M156 20h4v1h-4z M79 21h1v1h-1z M89 21h1v1h-1z M156 21h5v1h-5z M69 22h1v1h-1z M78 22h2v1h-2z M88 22h2v1h-2z M155 22h6v1h-6z M68 23h2v1h-2z M78 23h3v1h-3z M88 23h3v1h-3z M99 23h1v1h-1z M155 23h7v1h-7z M68 24h3v1h-3z M77 24h4v1h-4z M87 24h4v1h-4z M98 24h2v1h-2z M154 24h8v1h-8z M59 25h1v1h-1z M67 25h4v1h-4z M77 25h5v1h-5z M87 25h5v1h-5z M98 25h3v1h-3z M154 25h9v1h-9z M58 26h2v1h-2z M67 26h5v1h-5z M76 26h6v1h-6z M86 26h6v1h-6z M97 26h4v1h-4z M153 26h1v1h-1z M59 27h2v1h-2z M66 27h6v1h-6z M76 27h7v1h-7z M86 27h7v1h-7z M97 27h5v1h-5z M109 27h1v1h-1z M154 27h1v1h-1z M60 28h1v1h-1z M66 28h7v1h-7z M75 28h8v1h-8z M85 28h8v1h-8z M96 28h6v1h-6z M108 28h2v1h-2z M153 28h2v1h-2z M60 29h2v1h-2z M65 29h8v1h-8z M75 29h9v1h-9z M85 29h9v1h-9z M96 29h7v1h-7z M108 29h3v1h-3z M153 29h3v1h-3z M61 30h1v1h-1z M65 30h29v1h-29z M95 30h8v1h-8z M107 30h4v1h-4z M152 30h4v1h-4z M62 31h1v1h-1z M64 31h10v1h-10z M84 31h1v1h-1z M94 31h10v1h-10z M107 31h5v1h-5z M152 31h5v1h-5z M165 31h1v1h-1z M62 32h1v1h-1z M74 32h1v1h-1z M96 32h8v1h-8z M106 32h6v1h-6z M117 32h1v1h-1z M151 32h6v1h-6z M165 32h2v1h-2z M61 33h3v1h-3z M104 33h1v1h-1z M106 33h7v1h-7z M116 33h2v1h-2z M151 33h7v1h-7z M164 33h5v1h-5z M61 34h3v1h-3z M105 34h8v1h-8z M116 34h3v1h-3z M150 34h8v1h-8z M164 34h5v1h-5z M64 35h1v1h-1z M105 35h9v1h-9z M115 35h4v1h-4z M147 35h1v1h-1z M150 35h9v1h-9z M163 35h5v1h-5z M104 36h10v1h-10z M115 36h5v1h-5z M146 36h2v1h-2z M149 36h1v1h-1z M163 36h5v1h-5z M114 37h6v1h-6z M146 37h3v1h-3z M162 37h5v1h-5z M75 38h4v1h-4z M114 38h7v1h-7z M145 38h4v1h-4z M162 38h5v1h-5z M75 39h4v1h-4z M98 39h4v1h-4z M113 39h8v1h-8z M128 39h1v1h-1z M138 39h1v1h-1z M145 39h5v1h-5z M161 39h5v1h-5z M75 40h4v1h-4z M98 40h4v1h-4z M113 40h9v1h-9z M127 40h2v1h-2z M137 40h2v1h-2z M144 40h6v1h-6z M161 40h5v1h-5z M98 41h4v1h-4z M112 41h10v1h-10z M127 41h3v1h-3z M137 41h3v1h-3z M144 41h7v1h-7z M160 41h5v1h-5z M63 42h4v1h-4z M122 42h1v1h-1z M126 42h4v1h-4z M136 42h4v1h-4z M143 42h8v1h-8z M160 42h5v1h-5z M63 43h4v1h-4z M87 43h4v1h-4z M126 43h5v1h-5z M136 43h5v1h-5z M143 43h9v1h-9z M159 43h5v1h-5z M63 44h4v1h-4z M87 44h4v1h-4z M125 44h6v1h-6z M135 44h6v1h-6z M142 44h1v1h-1z M159 44h5v1h-5z M87 45h4v1h-4z M125 45h7v1h-7z M135 45h7v1h-7z M158 45h6v1h-6z M124 46h8v1h-8z M134 46h8v1h-8z M158 46h5v1h-5z M124 47h9v1h-9z M134 47h9v1h-9z M157 47h6v1h-6z M107 48h4v1h-4z M123 48h1v1h-1z M133 48h1v1h-1z M156 48h6v1h-6z M107 49h4v1h-4z M155 49h7v1h-7z M107 50h4v1h-4z M154 50h7v1h-7z M67 51h4v1h-4z M81 51h4v1h-4z M94 51h4v1h-4z M152 51h9v1h-9z M67 52h4v1h-4z M81 52h4v1h-4z M95 52h3v1h-3z M151 52h9v1h-9z M67 53h4v1h-4z M81 53h4v1h-4z M96 53h2v1h-2z M147 53h13v1h-13z M147 54h12v1h-12z M133 55h4v1h-4z M147 55h10v1h-10z M133 56h4v1h-4z M147 56h9v1h-9z M133 57h4v1h-4z M145 57h9v1h-9z M144 58h9v1h-9z M143 59h8v1h-8z M136 60h14v1h-14z M132 61h16v1h-16z M132 62h15v1h-15z M132 63h13v1h-13z M132 64h12v1h-12z M114 65h2v1h-2z M132 65h3v1h-3z M112 66h4v1h-4z M110 67h6v1h-6z M108 68h8v1h-8z M108 69h9v1h-9z M74 70h3v1h-3z M78 70h3v1h-3z M108 70h9v1h-9z M74 71h7v1h-7z M108 71h9v1h-9z M74 72h7v1h-7z M109 72h8v1h-8z M73 73h7v1h-7z M109 73h8v1h-8z M73 74h7v1h-7z M103 74h14v1h-14z M72 75h8v1h-8z M103 75h12v1h-12z M72 76h8v1h-8z M103 76h10v1h-10z M72 77h8v1h-8z M103 77h8v1h-8z"/> <path fill="#fad628" d=" M92 32h4v1h-4z M92 33h4v1h-4z M92 34h4v1h-4z"/> <path fill="#781622" d=" M35 34h1v1h-1z M35 35h2v1h-2z M35 36h4v1h-4z M35 37h5v1h-5z M36 38h5v1h-5z M37 39h6v1h-6z M37 40h7v1h-7z M38 41h8v1h-8z M39 42h9v1h-9z M40 43h10v1h-10z M40 44h12v1h-12z M41 45h13v1h-13z M40 46h13v1h-13z M40 47h12v1h-12z M40 48h11v1h-11z M38 49h1v1h-1z M40 49h9v1h-9z M41 50h7v1h-7z M41 51h6v1h-6z M45 52h1v1h-1z"/> <path fill="#b2a268" d=" M95 35h1v1h-1z M92 37h1v1h-1z M95 38h1v1h-1z M92 40h1v1h-1z M95 41h1v1h-1z M92 43h1v1h-1z M95 44h1v1h-1z M92 46h1v1h-1z M95 47h1v1h-1z M92 49h1v1h-1z M95 50h1v1h-1z M92 52h1v1h-1z M95 53h1v1h-1z M92 55h1v1h-1z M95 56h1v1h-1z M92 58h1v1h-1z M95 59h1v1h-1z M73 61h1v1h-1z M80 61h1v1h-1z M87 61h1v1h-1z M94 61h1v1h-1z M101 61h1v1h-1z M108 61h1v1h-1z M73 62h1v1h-1z M80 62h1v1h-1z M87 62h1v1h-1z M94 62h1v1h-1z M101 62h1v1h-1z M108 62h1v1h-1z M73 63h1v1h-1z M80 63h1v1h-1z M87 63h1v1h-1z M94 63h1v1h-1z M101 63h1v1h-1z M108 63h1v1h-1z M73 64h1v1h-1z M80 64h1v1h-1z M87 64h1v1h-1z M94 64h1v1h-1z M101 64h1v1h-1z M108 64h1v1h-1z M79 65h1v1h-1z M86 65h1v1h-1z M93 65h1v1h-1z M100 65h1v1h-1z M107 65h1v1h-1z M79 66h1v1h-1z M86 66h1v1h-1z M93 66h1v1h-1z M100 66h1v1h-1z M107 66h1v1h-1z M79 67h1v1h-1z M86 67h1v1h-1z M93 67h1v1h-1z M100 67h1v1h-1z M107 67h1v1h-1z M79 68h1v1h-1z M86 68h1v1h-1z M93 68h1v1h-1z M100 68h1v1h-1z M107 68h1v1h-1z"/> <path fill="#e2626e" d=" M35 49h1v1h-1z M23 50h3v1h-3z M29 50h9v1h-9z M20 51h6v1h-6z M29 51h9v1h-9z M19 52h7v1h-7z M29 52h8v1h-8z M41 52h1v1h-1z M14 53h2v1h-2z M19 53h6v1h-6z M30 53h7v1h-7z M11 54h5v1h-5z M19 54h6v1h-6z M30 54h6v1h-6z M12 55h3v1h-3z M20 55h5v1h-5z M31 55h3v1h-3z M12 56h3v1h-3z M20 56h5v1h-5z M13 57h2v1h-2z M20 57h5v1h-5z"/> <path fill="#d6cc8c" d=" M53 58h1v1h-1z M112 58h3v1h-3z M51 59h3v1h-3z M109 59h7v1h-7z M48 60h7v1h-7z M93 60h23v1h-23z M46 61h9v1h-9z M56 61h1v1h-1z M74 61h6v1h-6z M81 61h6v1h-6z M88 61h6v1h-6z M95 61h6v1h-6z M102 61h6v1h-6z M109 61h7v1h-7z M2 62h1v1h-1z M43 62h15v1h-15z M74 62h6v1h-6z M81 62h6v1h-6z M88 62h6v1h-6z M95 62h6v1h-6z M102 62h6v1h-6z M109 62h7v1h-7z M3 63h6v1h-6z M41 63h17v1h-17z M74 63h6v1h-6z M81 63h6v1h-6z M88 63h6v1h-6z M95 63h6v1h-6z M102 63h6v1h-6z M109 63h7v1h-7z M4 64h12v1h-12z M31 64h22v1h-22z M55 64h3v1h-3z M74 64h6v1h-6z M81 64h6v1h-6z M88 64h6v1h-6z M95 64h6v1h-6z M102 64h6v1h-6z M109 64h7v1h-7z M5 65h45v1h-45z M73 65h6v1h-6z M80 65h6v1h-6z M87 65h6v1h-6z M94 65h6v1h-6z M101 65h6v1h-6z M108 65h6v1h-6z M9 66h39v1h-39z M73 66h6v1h-6z M80 66h6v1h-6z M87 66h6v1h-6z M94 66h6v1h-6z M101 66h6v1h-6z M108 66h4v1h-4z M13 67h32v1h-32z M73 67h6v1h-6z M80 67h6v1h-6z M87 67h6v1h-6z M94 67h6v1h-6z M101 67h6v1h-6z M108 67h2v1h-2z M17 68h25v1h-25z M74 68h5v1h-5z M80 68h6v1h-6z M87 68h6v1h-6z M94 68h6v1h-6z M101 68h6v1h-6z M21 69h1v1h-1z M74 69h19v1h-19z M77 70h1v1h-1z"/> </svg>'
+  };
+  /* ---- 帳面の画面（枠 1051）。試作 shisaku.html の画面を本体の器へ移した物 ----
+     廊下・部屋・帳面・突き合わせ・名指し・終局を一枚の覆い（#advTechoRoot）に出す。
+     名指しが当たったら今の「手がかりは、すべて揃った。」→ロン→買収の問い→今の幕へ、
+     外れ・行動力切れ・夜・罠は今の幕へ、ワニは足した幕へつなぐ（advTechoFinish）。
+     続き：一周分だけ localStorage（ADV_TECHO_SAVE）に周回の種と打った手の並びを控え、読み込み直したら同じ種から打ち直す。
+     終わった周は、終わったその手の中で消す（死んだ周には戻れない）。 */
+  const ADV_TECHO_KEY = ['butler','strategist','blunt','lady','french','ichihime','sensei','room12','room16'];
+  const ADV_TECHO_SAVE = 'advTechoSave';
+  let adtEl = null, adtG = null, adtPar = 0, adtView = 'title', adtLogFrom = 0;
+  let adtConf = {line:null, who:null}, adtName = {who:null, card:null}, adtFocus = null;
+  function adtEsc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function adtBtn(label, fn, cls, dis){
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+    if(cls) b.className = cls; if(dis) b.disabled = true;
+    b.onclick = function(e){ if(e) e.stopPropagation(); fn(); }; return b;
+  }
+  function adtBox(html, cls){ const d = document.createElement('div'); d.className = 'adt-box' + (cls ? ' ' + cls : ''); d.innerHTML = html; return d; }
+  function adtRow(){ const d = document.createElement('div'); d.className = 'adt-row'; for(let i = 0; i < arguments.length; i++) if(arguments[i]) d.appendChild(arguments[i]); return d; }
+  function adtCols(left, right){
+    const d = document.createElement('div'); d.className = 'adt-cols';
+    const l = document.createElement('div'); l.className = 'adt-colL'; if(left) l.appendChild(left);
+    const r = document.createElement('div'); r.className = 'adt-colR'; (right || []).forEach(function(x){ if(x) r.appendChild(x); });
+    d.appendChild(l); d.appendChild(r); return d;
+  }
+  function adtBuild(){
+    const st = document.createElement('style');
+    st.textContent =
+      '#advTechoRoot{display:none; position:fixed; inset:0; z-index:100000; background:#101418; color:#e8e2d0; overflow-y:auto; -webkit-overflow-scrolling:touch; font-size:14px; line-height:1.6; box-sizing:border-box;}' +
+      '#advTechoRoot *{box-sizing:border-box;}' +
+      '#advTechoRoot .adt-head{position:sticky; top:0; z-index:5; background:#1b222a; padding:4px 10px; display:flex; gap:8px; align-items:center; font-size:13px;}' +
+      '#advTechoRoot .adt-t{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}' +
+      '#advTechoRoot .adt-ap{color:#f2d98a; white-space:nowrap;}' +
+      '#advTechoRoot .adt-sus{color:#f2c9bd; white-space:nowrap;}' +
+      '#advTechoRoot .adt-main{max-width:760px; margin:0 auto; padding:8px 10px 16px;}' +
+      '#advTechoRoot .adt-box{background:#1b222a; border:1px solid #3a4452; border-radius:10px; padding:8px 10px; margin-bottom:8px; white-space:pre-line; overflow-wrap:anywhere;}' +
+      '#advTechoRoot .adt-msg{background:#232c36; border-left:3px solid #8a7f5c;}' +
+      '#advTechoRoot .adt-omen{color:#9fd3e6;} #advTechoRoot .adt-bad{color:#ff9a8a;} #advTechoRoot .adt-good{color:#a8e0a0;} #advTechoRoot .adt-dim{color:#8a93a0; font-size:12px;}' +
+      '#advTechoRoot h2{font-size:15px; margin:4px 0;}' +
+      '#advTechoRoot .adt-row{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0;}' +
+      '#advTechoRoot button{min-height:44px; min-width:44px; padding:8px 12px; margin:0; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:14px; font-family:inherit; line-height:1.4; white-space:pre-line; text-align:center;}' +
+      '#advTechoRoot button.adt-wide{flex:1 1 100%; text-align:left;}' +
+      '#advTechoRoot button.adt-half{flex:1 1 40%;}' +
+      '#advTechoRoot button.adt-third{flex:1 1 28%;}' +
+      '#advTechoRoot button.adt-red{border-color:#d98a6a; background:#4a2b28; color:#f2c9bd;}' +
+      '#advTechoRoot button.adt-go{border-color:#a8c46a; background:#2f3d26;}' +
+      '#advTechoRoot button[disabled]{opacity:.45;}' +
+      '#advTechoRoot .adt-top{flex:none; font-size:12px; color:#c9bf9a; background:#243040; border:1px solid #5a5340;}' +
+      '#advTechoRoot .adt-card{border:1px solid #3a4452; border-radius:8px; padding:6px 8px; margin:6px 0; background:#161c23;}' +
+      '#advTechoRoot .adt-tag{display:inline-block; font-size:12px; padding:0 6px; border-radius:4px; margin-right:6px;}' +
+      '#advTechoRoot .adt-sure{background:#2f3d26; color:#c8eab8;} #advTechoRoot .adt-unsure{background:#3a3220; color:#e8d6a0;}' +
+      '#advTechoRoot .adt-graph svg{width:100%; height:auto; display:block; background:#e8e0c8; border-radius:10px;}' +
+      '#advTechoRoot .adt-cols{display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start;}' +
+      '#advTechoRoot .adt-colL{flex:0 0 280px; max-width:100%;}' +
+      '#advTechoRoot .adt-colR{flex:1 1 240px; min-width:0;}' +
+      '#advTechoRoot .adt-scene{position:relative; width:100%; height:240px; border-radius:8px; overflow:hidden; background:#243040;}' +
+      '#advTechoRoot .adt-scene svg{display:block;}' +
+      '@media (orientation: portrait){ #advTechoRoot{display:none !important;} }';
+    document.head.appendChild(st);
+    const root = document.createElement('div'); root.id = 'advTechoRoot';
+    const head = document.createElement('div'); head.className = 'adt-head';
+    const top = document.createElement('button'); top.type = 'button'; top.className = 'adt-top'; top.textContent = 'トップ';
+    top.onclick = function(e){ stopEv(e); root.style.display = 'none'; window.ssGoTitle(); };
+    const t = document.createElement('span'); t.className = 'adt-t';
+    const ap = document.createElement('span'); ap.className = 'adt-ap';
+    const sus = document.createElement('span'); sus.className = 'adt-sus';
+    head.appendChild(top); head.appendChild(t); head.appendChild(ap); head.appendChild(sus);
+    const main = document.createElement('div'); main.className = 'adt-main';
+    root.appendChild(head); root.appendChild(main);
+    document.body.appendChild(root);
+    adtEl = {root:root, t:t, ap:ap, sus:sus, main:main};
+  }
+  function advTechoOpen(){
+    if(!adtEl) adtBuild();
+    if(advEl) advEl.root.style.display = 'none';
+    adtG = null; adtView = 'title';
+    adtEl.root.style.display = 'block';
+    adtRender();
+  }
+
+  /* ---- 続き（一周分だけ。終わった周は消す。死んだ周には戻れない） ---- */
+  function adtSave(){
+    try{
+      if(!adtG || adtG.over){ localStorage.removeItem(ADV_TECHO_SAVE); return; }
+      localStorage.setItem(ADV_TECHO_SAVE, JSON.stringify({lv:adtG.R.lv, seed:adtG.R.seed, acts:adtG.acts}));
+    }catch(e){}
+  }
+  function adtLoadSave(){ try{ const s = localStorage.getItem(ADV_TECHO_SAVE); const o = s ? JSON.parse(s) : null; return (o && ADV_KH.LV[o.lv] && Array.isArray(o.acts)) ? o : null; }catch(e){ return null; } }
+  function adtReplay(sv){
+    const KH = ADV_KH, R = KH.makeRound(sv.lv, null, sv.seed);
+    adtG = KH.newGame(R); adtPar = KH.runPerfect(R).spent;
+    sv.acts.forEach(function(a){
+      if(adtG.over) return;
+      if(a[0] === 'enter') KH.enter(adtG, a[1]);
+      else if(a[0] === 'hear') KH.hear(adtG, a[1]);
+      else if(a[0] === 'search') KH.search(adtG, a[1]);
+      else if(a[0] === 'yubi') KH.yubi(adtG, a[1]);
+      else if(a[0] === 'conf') KH.confront(adtG, a[1], a[2]);
+    });
+    if(adtG.over){ adtG = null; adtSave(); adtView = 'title'; return; }
+    adtLogFrom = Math.max(0, adtG.log.length - 3);
+    adtView = (adtG.room >= 0) ? 'room' : 'hall';
+    adtG.log.push({s:'（つづき）帳面を開き直した。', cls:'adt-dim'});
+  }
+  function adtStart(lv){
+    const KH = ADV_KH;
+    const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
+    const R = KH.makeRound(lv, null, seed);
+    adtG = KH.newGame(R); adtPar = KH.runPerfect(R).spent;
+    adtG.log.push({s:'船の部屋をまわり、七人の「あの晩、誰とどこにいたか」を帳面に集める。\n食い違った線は赤くなる。赤い線を突き合わせて嘘を崩し、最後の一人を名指しせよ。', cls:''});
+    adtLogFrom = 0; adtView = 'hall'; adtSave(); adtRender();
+  }
+  function adtAct(fn){
+    const from = adtG.log.length;
+    fn();
+    if(adtG.log.length > from) adtLogFrom = from;
+    adtSave();
+    if(adtG.over) adtView = 'end';
+    adtRender();
+  }
+
+  /* ---- 見出し ---- */
+  function adtHead(){
+    if(!adtG || adtView === 'title' || adtView === 'rules'){ adtEl.t.textContent = 'デルタ・プリンセス号'; adtEl.ap.textContent = ''; adtEl.sus.textContent = ''; return; }
+    const RN = ADV_KH.RNAME;
+    const place = (adtView === 'room') ? RN[adtG.room] : (adtView === 'note' ? '帳面' : (adtView === 'conf' ? '突き合わせ' : (adtView === 'name' ? '名指し' : (adtView === 'end' ? '終局' : '廊下'))));
+    adtEl.t.textContent = adtG.L.name + '・' + place;
+    adtEl.ap.textContent = '行動力 ' + Math.max(0, adtG.ap);
+    adtEl.sus.textContent = '容疑者 ' + ADV_KH.suspects(adtG) + '人';
+  }
+  function adtLogBox(){
+    if(!adtG) return null;
+    const parts = adtG.log.slice(adtLogFrom).map(function(l){ return '<div class="' + (l.cls ? 'adt-' + l.cls.replace(/^adt-/, '') : '') + '">' + adtEsc(l.s) + '</div>'; });
+    return parts.length ? adtBox(parts.join('<div style="height:6px"></div>'), 'adt-msg') : null;
+  }
+  /* 部屋の絵：今の部屋の絵と人の絵をそのまま敷く。ワニの絵（目・尻尾・全身）は升目のまま 1 倍で重ねる。 */
+  function adtScene(i, extra){
+    const k = ADV_TECHO_KEY[i];
+    let h = '<div class="adt-scene">';
+    if(ADV_ROOM_IMG[k]) h += '<img src="' + ADV_ROOM_IMG[k] + '" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; image-rendering:pixelated;" alt="">';
+    if(i < 7 && !adtG.dead[i] && ADV_CHAR_IMG[k]) h += '<img src="' + ADV_CHAR_IMG[k] + '" style="position:absolute; left:32%; bottom:' + (k==='sensei'?'8%':(k==='butler'||k==='strategist'||k==='lady'?'12%':'19%')) + '; transform:translateX(-50%); height:36%; image-rendering:pixelated; image-rendering:-webkit-optimize-contrast; filter:drop-shadow(1px 0 0 rgba(20,18,26,1)) drop-shadow(-1px 0 0 rgba(20,18,26,1)) drop-shadow(0 1px 0 rgba(20,18,26,1)) drop-shadow(0 -1px 0 rgba(20,18,26,1));" alt="">';
+    return h + (extra || '') + '</div>';
+  }
+  function adtWaniOmenArt(){
+    const g = adtG;
+    if(!(g.waniHere && g.waniHere.room === g.room) || g.L.clue !== 'both') return '';
+    return '<div class="adt-wani-me" style="position:absolute; right:6%; bottom:8%; width:84px; height:28px;">' + ADV_WANI_SVG.me + '</div>'
+      + '<div class="adt-wani-shippo" style="position:absolute; right:44%; bottom:6%; width:41px; height:49px;">' + ADV_WANI_SVG.shippo + '</div>';
+  }
+
+  /* ---- 表紙 ---- */
+  function adtTitle(){
+    const KH = ADV_KH, M = adtEl.main;
+    M.appendChild(adtBox('<h2>ミシシッピー現場猫事件</h2>七人の証言を帳面で突き合わせ、嘘を崩して、犯人を名指しする。'));
+    const sv = adtLoadSave();
+    if(sv) M.appendChild(adtRow(adtBtn('続きから（' + KH.LV[sv.lv].name + '）', function(){ adtReplay(sv); adtRender(); }, 'adt-wide adt-go')));
+    KH.LV.forEach(function(L, i){
+      const d = ['嘘をつくのは犯人だけ。罠は二度まで味方が受け止める。', '無実の客にも、隠し事の嘘が一人。罠は一度だけ受け止める。', '無実の客の隠し事が二人。罠は一度目から終わる（前触れは必ず出る）。'][i];
+      M.appendChild(adtRow(adtBtn(L.name + '（行動力 ' + L.ap + '）\n' + d, function(){ adtStart(i); }, 'adt-wide')));
+    });
+    M.appendChild(adtRow(adtBtn('遊び方と決まり', function(){ adtView = 'rules'; adtRender(); }, 'adt-wide')));
+  }
+  const ADV_TECHO_RULES =
+    '一　あの時刻、無実の六人は二人ずつ組になって、どちらかの部屋にいた。\n' +
+    '二　犯人は、誰かと一緒だったと嘘をつく。\n' +
+    '三　無実の客にも、しょうもない隠し事で嘘をつく者がいる。多くて二人。誰が隠しているかは、周回ごとに変わる。\n' +
+    '四　互いに相手を指し合った二人は、本当に一緒だった（帳面で緑の線。二人とも名前が消える）。\n' +
+    '五　部屋の物証・見回りの記録・白状は、本当の事。\n' +
+    '六　食い違った線は赤くなる。赤い線の片方を問い詰め、その者の言い分が成り立たなくなる一枚を突きつけると、嘘が崩れる。外れると行動力が減る（一度では終わらない）。\n' +
+    '七　嘘が崩れて本当の相手を白状した者は、無実。崩れても相手の名が出てこない者が、犯人。\n' +
+    '八　名指しは一度だけ。根拠の一枚を選んで名指しする。容疑者が残っていても、決まりから一人に絞れたなら名指ししてよい。\n' +
+    '九　行動力は、きく・しらべる・突き合わせで減る。歩くだけなら減らない。残りが少なくなると、夜が来て客が襲われる。\n' +
+    '十　14号室と16号室には仕掛けがある。前触れを読んだら「指差し確認」。部屋で泡の気配がしたら、しらべずに廊下へ出る。';
+  function adtRules(){
+    const M = adtEl.main;
+    M.appendChild(adtBox('<h2>帳面の決まり</h2>' + adtEsc(ADV_TECHO_RULES)));
+    M.appendChild(adtRow(adtBtn('もどる', function(){ adtView = (adtG && !adtG.over) ? 'hall' : 'title'; adtRender(); }, 'adt-wide')));
+  }
+
+  /* ---- 廊下 ---- */
+  function adtHall(){
+    const KH = ADV_KH, G = adtG, RN = KH.RNAME, M = adtEl.main;
+    const lb = adtLogBox(); if(lb) M.appendChild(lb);
+    M.appendChild(adtBox('入り口がならんでいる。<span class="adt-dim">（調＝しらべた　聞＝話を聞いた　労＝襲われた）</span>'));
+    const r = document.createElement('div'); r.className = 'adt-row';
+    for(let i = 0; i < 9; i++){
+      let mk = '';
+      if(G.searched[i]) mk += '調';
+      if(i < 7 && G.heard[i]) mk += '聞';
+      if(i < 7 && G.dead[i]) mk += '労';
+      r.appendChild(adtBtn(RN[i] + (mk ? '・' + mk : ''), function(){ adtAct(function(){ KH.enter(G, i); }); adtView = 'room'; adtRender(); }, 'adt-third' + ((i < 7 && G.dead[i]) ? ' adt-red' : '')));
+    }
+    M.appendChild(r);
+    M.appendChild(adtRow(adtBtn('帳面', function(){ adtView = 'note'; adtRender(); }, 'adt-half'), adtBtn('名指し', function(){ adtName = {who:null, card:null}; adtView = 'name'; adtRender(); }, 'adt-half adt-red')));
+  }
+  /* ---- 部屋 ---- */
+  function adtRoom(){
+    const KH = ADV_KH, G = adtG, N = KH.NAME, M = adtEl.main;
+    const i = G.room;
+    let who = '';
+    if(i < 7) who = G.dead[i] ? (N[i] + 'の部屋は現場になっている……') : (N[i] + 'がいる');
+    else who = (i === 7) ? '物置になった空き部屋。棚に帳簿が積まれている。' : '給仕の控え室。床に紙が散らばっている。';
+    const om = KH.omenText(G);
+    const right = [];
+    const lb = adtLogBox(); if(lb) right.push(lb);
+    right.push(adtBox(adtEsc(who) + (om.length ? '\n<span class="adt-omen">' + adtEsc(om.join('\n')) + '</span>' : '')));
+    const bs = [];
+    if(!G.searched[i]) bs.push(adtBtn('しらべる（−1）', function(){ adtAct(function(){ KH.search(G, i); }); }, 'adt-half'));
+    if(i < 7 && !G.heard[i] && !G.dead[i]) bs.push(adtBtn('きく（−1）', function(){ adtAct(function(){ KH.hear(G, i); }); }, 'adt-half'));
+    if(i >= 7 && !G.disarmed[i] && !G.trapDone[i]) bs.push(adtBtn('指差し確認（−1）', function(){ adtAct(function(){ KH.yubi(G, i); }); }, 'adt-half adt-go'));
+    bs.push(adtBtn('ろうかへ', function(){ adtAct(function(){ KH.enter(G, -1); }); adtView = 'hall'; adtRender(); }, 'adt-half'));
+    bs.push(adtBtn('帳面', function(){ adtView = 'note'; adtRender(); }, 'adt-half'));
+    const r = document.createElement('div'); r.className = 'adt-row'; bs.forEach(function(b){ r.appendChild(b); }); right.push(r);
+    const sc = document.createElement('div'); sc.innerHTML = adtScene(i, adtWaniOmenArt());
+    M.appendChild(adtCols(sc.firstChild, right));
+  }
+
+  /* ---- 帳面 ---- */
+  function adtGraph(g, opts){
+    opts = opts || {};
+    const KH = ADV_KH, N = KH.NAME;
+    const cx = 180, cy = 150, R0 = 112, pos = [];
+    for(let a = 0; a < 7; a++){ const th = -Math.PI / 2 + a * 2 * Math.PI / 7; pos.push([cx + R0 * Math.cos(th), cy + R0 * Math.sin(th)]); }
+    const cl = KH.cleared(g), ls = KH.lines(g);
+    let s = '';
+    s += '<defs>' + ['g','r','o','b'].map(function(k){ const col = {g:'#2f7a3a', r:'#c0392b', o:'#6b6556', b:'#9a9384'}[k]; return '<marker id="adtM' + k + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="' + col + '"/></marker>'; }).join('') + '</defs>';
+    ls.forEach(function(l){
+      const p = pos[l.a], q = pos[l.b], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const ux = dx / d, uy = dy / d, ox = -uy * 5, oy = ux * 5;
+      const x1 = p[0] + ux * 29 + ox, y1 = p[1] + uy * 29 + oy, x2 = q[0] - ux * 31 + ox, y2 = q[1] - uy * 31 + oy;
+      const k = {mutual:'g', red:'r', open:'o', broken:'b'}[l.st];
+      const col = {g:'#2f7a3a', r:'#c0392b', o:'#6b6556', b:'#9a9384'}[k];
+      const dash = (l.st === 'open') ? ' stroke-dasharray="6 4"' : (l.st === 'broken' ? ' stroke-dasharray="2 4"' : '');
+      const wdt = (l.st === 'red' || l.st === 'mutual') ? 3 : 2;
+      const hi = (opts.hl && opts.hl.a === l.a && opts.hl.b === l.b && !l.conf) ? ' stroke-width="5"' : ' stroke-width="' + wdt + '"';
+      s += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '"' + hi + dash + ' marker-end="url(#adtM' + k + ')"/>';
+      if(l.st === 'broken') s += '<text x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + ((y1 + y2) / 2 + 5).toFixed(1) + '" font-size="15" text-anchor="middle" fill="#c0392b">×</text>';
+    });
+    for(let b = 0; b < 7; b++){
+      const p2 = pos[b];
+      let fill = '#fffaf0', stroke = '#3a3226', sw = 2, dash2 = '', txt = '#3a3226', sub = '';
+      if(!g.heard[b]) dash2 = ' stroke-dasharray="4 3"';
+      if(cl[b]){ fill = '#cfc8b2'; txt = '#7a7466'; sub = '消'; }
+      if(g.K.nalibi === b){ fill = '#f6d2c8'; stroke = '#c0392b'; sw = 4; sub = 'アリバイなし'; }
+      if(g.dead[b]){ fill = '#4a2b28'; txt = '#f2c9bd'; sub = sub || '労災'; }
+      const sel = (opts.focus === b) ? '<circle cx="' + p2[0].toFixed(1) + '" cy="' + p2[1].toFixed(1) + '" r="31" fill="none" stroke="#d4a017" stroke-width="3"/>' : '';
+      s += sel + '<circle cx="' + p2[0].toFixed(1) + '" cy="' + p2[1].toFixed(1) + '" r="26" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"' + dash2 + '/>';
+      s += '<text x="' + p2[0].toFixed(1) + '" y="' + (p2[1] + 5).toFixed(1) + '" font-size="14" text-anchor="middle" fill="' + txt + '"' + (cl[b] ? ' text-decoration="line-through"' : '') + '>' + N[b] + '</text>';
+      if(sub) s += '<text x="' + p2[0].toFixed(1) + '" y="' + (p2[1] + 40).toFixed(1) + '" font-size="11" text-anchor="middle" fill="#7a3a2a">' + sub + '</text>';
+      // 押す的：見た目の円（半径 26）より一回り大きい透明の円（半径 29＝280px 幅で約 45px）を上に重ねる
+      if(opts.onPick) s += '<circle class="adt-pick" cx="' + p2[0].toFixed(1) + '" cy="' + p2[1].toFixed(1) + '" r="29" fill="#000" fill-opacity="0" data-p="' + b + '" style="cursor:pointer;"/>';
+    }
+    const el = document.createElement('div'); el.className = 'adt-graph';
+    el.innerHTML = '<svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">' + s + '</svg>';
+    el.querySelector('svg').addEventListener('click', function(ev){ const p = ev.target.getAttribute('data-p'); if(p != null && opts.onPick){ ev.stopPropagation(); opts.onPick(+p); } });
+    return el;
+  }
+  function adtCardHTML(c){
+    const tr = ADV_KH.trusted(adtG, c);
+    return '<span class="adt-tag ' + (tr ? 'adt-sure' : 'adt-unsure') + '">' + (tr ? '確か' : '言い分') + '</span>' + adtEsc(c.text);
+  }
+  function adtNote(){
+    const KH = ADV_KH, G = adtG, N = KH.NAME, RN = KH.RNAME, M = adtEl.main;
+    const right = [];
+    const lb = adtLogBox(); if(lb && G.log.length - adtLogFrom <= 2) right.push(lb);
+    const reds = KH.redPairs(G);
+    right.push(adtBox('<b>帳面</b>　容疑者 ' + KH.suspects(G) + ' 人　赤い線 ' + reds.length + ' 本\n<span class="adt-dim">緑＝互いに指し合った（本当）　赤＝食い違い　点線＝相手の話はまだ　×＝崩れた嘘　顔を押すとその者の頁</span>'));
+    if(adtFocus != null){
+      const p = adtFocus, lines = [];
+      const cl = G.K.claim[p];
+      lines.push('<b>' + N[p] + '</b>' + (G.dead[p] ? '（襲われた）' : ''));
+      lines.push(cl ? ('言い分：' + adtEsc(N[cl.w] + 'と、' + RN[cl.r] + 'にいた')) : '言い分：まだ聞いていない');
+      if(G.K.conf[p]) lines.push('白状：' + adtEsc(N[G.K.conf[p].w] + 'と、' + RN[G.K.conf[p].r] + 'にいた'));
+      if(G.K.nalibi === p) lines.push('<span class="adt-bad">嘘が崩れた。代わりの相手の名が出ない。</span>');
+      G.cards.forEach(function(c){ if(c.who === p || c.g === p || c.a === p || c.b === p || c.room === p || c.p === p) lines.push('・' + adtEsc(c.text)); });
+      right.push(adtBox(lines.join('\n')));
+    }
+    if(reds.length){
+      right.push(adtBox('<b>食い違い</b>\n' + reds.map(function(l){ return '<span class="adt-bad">' + adtEsc(N[l.a] + ' → ' + N[l.b]) + '</span>' + adtEsc('（' + RN[l.r] + '）'); }).join('\n')));
+    }
+    const cs = G.cards.length ? G.cards.map(function(c){ return '<div class="adt-card">' + adtCardHTML(c) + '</div>'; }).join('') : '<span class="adt-dim">……まだ何も書かれていない。</span>';
+    right.push(adtBox('<b>集めた紙（' + G.cards.length + '枚）</b>' + cs));
+    right.push(adtRow(adtBtn('突き合わせ', function(){ adtConf = {line:null, who:null}; adtView = 'conf'; adtRender(); }, 'adt-half adt-red', !reds.length),
+      adtBtn('名指し', function(){ adtName = {who:null, card:null}; adtView = 'name'; adtRender(); }, 'adt-half adt-red')));
+    right.push(adtRow(adtBtn(G.room >= 0 ? 'へやへ戻る' : 'ろうかへ', function(){ adtView = G.room >= 0 ? 'room' : 'hall'; adtRender(); }, 'adt-wide')));
+    M.appendChild(adtCols(adtGraph(G, {focus:adtFocus, onPick:function(p){ adtFocus = (adtFocus === p) ? null : p; adtRender(); }}), right));
+  }
+  /* ---- 突き合わせ ---- */
+  function adtConfront(){
+    const KH = ADV_KH, G = adtG, N = KH.NAME, RN = KH.RNAME, M = adtEl.main;
+    const reds = KH.redPairs(G), right = [];
+    const lb = adtLogBox(); if(lb && adtConf.done) right.push(lb);
+    if(!reds.length && !adtConf.done) right.push(adtBox('赤い線が無い。'));
+    if(!adtConf.line){
+      right.push(adtBox('一　どの食い違いを突き合わせる？'));
+      reds.forEach(function(l){ right.push(adtRow(adtBtn(N[l.a] + ' → ' + N[l.b] + '（' + RN[l.r] + '）', function(){ adtConf = {line:l, who:null}; adtRender(); }, 'adt-wide adt-red'))); });
+    } else if(adtConf.who == null){
+      const l = adtConf.line, opts = [l.a, l.b].filter(function(x){ return G.heard[x] && !G.dead[x] && !G.K.conf[x] && G.K.nalibi !== x; });
+      right.push(adtBox('二　' + adtEsc(N[l.a] + 'は「' + N[l.b] + 'と一緒」と言う。') + 'どちらを問い詰める？' + (opts.length < 2 ? '\n<span class="adt-dim">（話を聞いていない者・襲われた者・もう崩れた者は問い詰められない）</span>' : '')));
+      const r = document.createElement('div'); r.className = 'adt-row';
+      opts.forEach(function(x){ r.appendChild(adtBtn(N[x] + 'を問い詰める', function(){ adtConf.who = x; adtRender(); }, 'adt-half')); });
+      right.push(r);
+    } else {
+      const w = adtConf.who;
+      right.push(adtBox('三　' + adtEsc(N[w]) + 'の「' + adtEsc(N[G.K.claim[w].w] + 'と、' + RN[G.K.claim[w].r] + 'にいた') + '」に、どの一枚を突きつける？\n<span class="adt-dim">外れると行動力 −' + G.pen + '</span>'));
+      G.cards.forEach(function(c){
+        const b = adtBtn('', function(){ adtAct(function(){ KH.confront(G, w, c.id); }); adtConf = {line:null, who:null, done:true}; adtView = G.over ? 'end' : 'conf'; adtRender(); }, 'adt-wide adt-cardbtn');
+        b.innerHTML = adtCardHTML(c); right.push(adtRow(b));
+      });
+    }
+    right.push(adtRow(adtBtn('やめて帳面へ', function(){ adtConf = {line:null, who:null}; adtView = 'note'; adtRender(); }, 'adt-wide')));
+    M.appendChild(adtCols(adtGraph(G, {hl:adtConf.line}), right));
+  }
+  /* ---- 名指し ---- */
+  function adtNaming(){
+    const KH = ADV_KH, G = adtG, N = KH.NAME, M = adtEl.main;
+    M.appendChild(adtBox('<b>名指し</b>（一度だけ）\n容疑者 ' + KH.suspects(G) + ' 人。決まりから一人に絞れたなら、残りが多くても名指ししてよい。'));
+    if(adtName.who == null){
+      const cl = KH.cleared(G), r = document.createElement('div'); r.className = 'adt-row';
+      for(let a = 0; a < 7; a++){ r.appendChild(adtBtn(N[a] + (cl[a] ? '（消）' : ''), function(){ adtName.who = a; adtRender(); }, 'adt-third' + (cl[a] ? '' : ' adt-red'))); }
+      M.appendChild(adtBox('一　誰を名指しする？')); M.appendChild(r);
+    } else if(adtName.card == null){
+      M.appendChild(adtBox('二　' + adtEsc(N[adtName.who]) + 'を名指しする根拠は、どの一枚？'));
+      G.cards.forEach(function(c){ const b = adtBtn('', function(){ adtName.card = c.id; adtRender(); }, 'adt-wide adt-cardbtn'); b.innerHTML = adtCardHTML(c); M.appendChild(adtRow(b)); });
+      M.appendChild(adtRow(adtBtn('根拠なしで名指しする', function(){ adtName.card = -1; adtRender(); }, 'adt-wide')));
+    } else {
+      const c = (adtName.card >= 0) ? G.cards[adtName.card] : null;
+      M.appendChild(adtBox('三　本当に名指しする？　外れたら、犯人は船を降りてしまう。\n名指し：<b>' + adtEsc(N[adtName.who]) + '</b>\n根拠：' + (c ? adtEsc(c.text) : 'なし')));
+      M.appendChild(adtRow(adtBtn('名指しする', function(){ adtAct(function(){ KH.name(G, adtName.who, c ? c.id : null); }); }, 'adt-half adt-red'), adtBtn('考え直す', function(){ adtName = {who:null, card:null}; adtRender(); }, 'adt-half')));
+    }
+    M.appendChild(adtRow(adtBtn('やめて帳面へ', function(){ adtView = 'note'; adtRender(); }, 'adt-wide')));
+  }
+
+  /* ---- 終局：評しと振り返り。「次へ」で今の幕切れへつなぐ ---- */
+  const ADV_TECHO_END = {win:'勝ち', miss:'名指しの外れ', ap:'行動力切れ', alldead:'夜', floor:'罠（床）', knife:'罠（刃）', wani:'ワニ'};
+  function adtWhy(g){
+    const KH = ADV_KH, N = KH.NAME, RN = KH.RNAME, out = [], cl = KH.cleared(g);
+    for(let a = 0; a < 7; a++){
+      if(a === g.R.c) continue;
+      const rs = [];
+      if(KH.isMutual(g, a)){ const e = KH.effClaim(g, a); rs.push((g.K.conf[a] ? '白状して' : '') + N[a] + 'と' + N[e.w] + 'が互いに指し合った（' + RN[e.r] + '）'); }
+      g.cards.forEach(function(c){
+        if(c.type === 'room' && c.g >= 0 && (c.g === a || c.room === a)) rs.push(c.text);
+        if(c.type === 'sight' && (c.a === a || c.b === a)) rs.push(c.text);
+        if(c.type === 'conf' && c.who === a && !KH.isMutual(g, a)) rs.push(c.text);
+      });
+      out.push((cl[a] || g.K.conf[a] ? '<span class="adt-good">消えた</span> ' : '<span class="adt-dim">残った</span> ') + adtEsc(N[a]) + (rs.length ? '：' + adtEsc(rs[0]) : '：決め手の一枚は集まっていない'));
+    }
+    return out;
+  }
+  function adtEnd(){
+    const KH = ADV_KH, g = adtG, R = g.R, N = KH.NAME, RN = KH.RNAME, M = adtEl.main, win = g.result === 'win';
+    const right = [];
+    const lb = adtLogBox(); if(lb) right.push(lb);
+    const gr = KH.grade(g, adtPar);
+    let h = '<h2>' + (win ? '<span class="adt-good">名指し、当たり</span>' : '<span class="adt-bad">' + adtEsc(ADV_TECHO_END[g.result]) + '</span>') + '</h2>';
+    h += '犯人は <b>' + adtEsc(N[R.c]) + '</b>。嘘は「' + adtEsc(N[R.claim[R.c].w] + 'と、' + RN[R.claim[R.c].r] + 'にいた') + '」。\n';
+    if(g.named != null && !win) h += '名指ししたのは ' + adtEsc(N[g.named]) + '。\n';
+    h += '隠し事の嘘：' + (R.liars.length ? R.liars.map(function(q){ return N[q] + '（本当は' + N[R.w.part[q]] + 'と' + RN[R.w.host[q]] + '）'; }).join('、') : 'なし') + '\n';
+    h += '使った行動力 ' + g.spent + '（推理を外さない手なら ' + adtPar + '）／外した突き合わせ ' + g.misses + '／崩した嘘 ' + g.broken + ' / ' + (R.liars.length + 1);
+    if(gr){
+      h += '\n\n評し：<b>' + gr.rank + '</b>（' + gr.pt + '点。手数・外した数・崩した嘘の数で数えた）' + (gr.ok ? '' : '\n（根拠の一枚が、名指しの訳になっていない。一点引いた）');
+      if(gr.allBroken) h += '\n<b>九 蓮 宝 燈</b>——全部の嘘を崩してから名指しした。';
+    }
+    right.push(adtBox(h));
+    const w = adtWhy(g);
+    const pc = KH.proofCard(g, R.c);
+    let tail = '';
+    if(g.K.nalibi === R.c) tail = adtEsc(N[R.c]) + 'の嘘が崩れ、代わりの相手の名が出なかった。だから、この一人が残った。';
+    else if(pc) tail = adtEsc(N[R.c]) + 'の言い分は「' + adtEsc(pc.text) + '」と食い違い、白状する相手もいない。だから、この一人が残った。';
+    else if(g.K.claim[R.c]) tail = adtEsc(N[R.c]) + 'の言い分を崩す一枚が、まだ帳面に無かった。';
+    else tail = adtEsc(N[R.c]) + 'の話を、まだ聞いていなかった。';
+    right.push(adtBox('<b>' + (win ? 'どの証言で誰が消え、なぜこの一人が残ったか' : 'どこで見落としたか') + '</b>\n' + w.join('\n') + '\n\n' + tail));
+    if(!win){
+      const o = KH.oracleShortest(R, 9);
+      if(o) right.push(adtBox('<b>近道</b>\n答えを知っていれば、行動力 ' + o.cost + ' で決まった：\n' + adtEsc(o.path.join(' → '))));
+    }
+    right.push(adtRow(adtBtn('次へ ▶️', advTechoFinish, 'adt-wide adt-go')));
+    let left;
+    if(g.result === 'wani' && g.room >= 0){
+      const sc = document.createElement('div');
+      sc.innerHTML = adtScene(g.room, '<div class="adt-wani-zenshin" style="position:absolute; right:2%; bottom:10%; width:170px; height:88px;">' + ADV_WANI_SVG.zenshin + '</div>');
+      left = sc.firstChild;
+    } else left = adtGraph(g, {focus:R.c});
+    M.appendChild(adtCols(left, right));
+    // ワニは横から速く出す（光の点滅は使わない）
+    const wz = M.querySelector('.adt-wani-zenshin');
+    if(wz && wz.animate){ try{ wz.animate([{transform:'translateX(140%)'}, {transform:'translateX(0)'}], {duration:220, easing:'ease-out'}); }catch(e){} }
+  }
+  function advTechoFinish(){
+    const g = adtG; if(!g || !g.over) return;
+    const kind = g.result;
+    try{ localStorage.removeItem(ADV_TECHO_SAVE); }catch(e){}
+    adtEl.root.style.display = 'none';
+    if(!advEl) advBuild();
+    const ck = ADV_P[g.R.c];
+    advNew(ck);
+    const t = advSt;
+    t.culprit = ck; t.techo = true; t.ap = Math.max(0, g.ap);
+    t.dead = {}; ADV_P.forEach(function(k, i){ if(g.dead[i]) t.dead[k] = true; }); t.deadCount = g.deadCount;
+    t.waniSpot = (kind === 'wani' && g.waniHere) ? g.waniHere.spot : '';
+    advQ = []; advSkip = null; advPausing = false; advDone = false;
+    if(advOutTimer){ clearTimeout(advOutTimer); advOutTimer = null; }
+    advEl.root.style.display = 'flex';
+    adtG = null;
+    if(kind === 'win'){ t.room = ck; advView = 'room'; advTechoRon(); return; }
+    advEnd(kind === 'miss' ? 'ap' : kind);
+  }
+  /* 名指しが当たった後：今の「手がかりは、すべて揃った。」の二段を、そのまま犯人の部屋で出す。読み終えたら「ロン！」 */
+  function advTechoRon(){
+    const t = advSt, who = t.culprit;
+    advPausing = true;
+    advEl.msg.textContent = '手がかりは、すべて揃った。\n\n——あなたには、もう分かっているはずだ。';
+    advRender();
+    advSkip = function(){
+      advEl.msg.textContent = ADV_NAME[who] + ADV_TALK.lie[who] + '——嘘だ。切られた牌は【中】。もう一度この部屋で、ロンを！';
+      advRender();
+      advSkip = function(){ advSkip = null; advPausing = false; t.ron = true; advRender(); };
+    };
+  }
+  function adtRender(){
+    if(!adtEl) return;
+    adtEl.main.innerHTML = '';
+    adtHead();
+    if(adtView === 'rules') adtRules();
+    else if(!adtG || adtView === 'title') adtTitle();
+    else if(adtG.over || adtView === 'end') adtEnd();
+    else if(adtView === 'hall') adtHall();
+    else if(adtView === 'room') adtRoom();
+    else if(adtView === 'note') adtNote();
+    else if(adtView === 'conf') adtConfront();
+    else if(adtView === 'name') adtNaming();
+    adtEl.root.scrollTop = 0;
+  }
+
+  /* ---- 幕切れの早送り（枠 1051・足し 3 の 2）：一度読み終えた頁の字だけを控え、控えに在る頁でだけ「早送り」を出す ---- */
+  const ADV_SEEN_KEY = 'advSeenPages';
+  let advSeen = null;
+  function advSeenHash(s){ s = String(s); let h = 5381; for(let i = 0; i < s.length; i++){ h = ((h << 5) + h + s.charCodeAt(i)) | 0; } return (h >>> 0).toString(36) + '.' + s.length; }
+  function advSeenLoad(){
+    if(advSeen) return advSeen;
+    advSeen = {};
+    try{ JSON.parse(localStorage.getItem(ADV_SEEN_KEY) || '[]').forEach(function(k){ advSeen[k] = 1; }); }catch(e){}
+    return advSeen;
+  }
+  function advEndSeen(pg){ return !!pg && !!advSeenLoad()[advSeenHash(pg)]; }
+  function advEndMark(pg){
+    if(!pg) return;
+    const m = advSeenLoad(), k = advSeenHash(pg);
+    if(m[k]) return;
+    m[k] = 1;
+    try{ let a = Object.keys(m); if(a.length > 600) a = a.slice(a.length - 600); localStorage.setItem(ADV_SEEN_KEY, JSON.stringify(a)); }catch(e){}
+  }
+  function advEndFast(){
+    let i = advEndIdx;
+    while(i < advEndPages.length - 1 && advEndSeen(advEndPages[i])) i++;
+    advEndIdx = i;
+    advRender();
   }
 
   // ===== 誤診記録（標本箱）=====
