@@ -1,6 +1,0 @@
-data/
-config.json
-cloudflared
-cloudflared.exe
-node/
-node-dist/

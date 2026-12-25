@@ -1,3 +1,0 @@
-写し：棚の写し：掘り出しの物 2 件（hash だけ）・見なかった課題 2 件
-shelf-seen.json に URL・棚の字が出ていないか：ntfy false・github false・hash の数 2
-掘った 10 件のうち置き場に入ったのは 8 件・棚にあったので入れなかったのは 2 件（n-0 と n-5。棚の物でない課題 4 の n-7 は入る）・n-0 false・n-5 false・n-7 true

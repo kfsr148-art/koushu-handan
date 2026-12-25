@@ -1,0 +1,102 @@
+# 枠 1076：できた声を文字に戻して元の文と比べる（voice-asr）
+#
+#   ＊押しでは回らない。手で起こす：  powershell -File ~/.claude/kumo-run.ps1 -Workflow voice-asr.yml -Mark <印> -Subj <件名> -Next <続き>
+#   ＊道具：faster-whisper small（CPU・int8・日本語）。倉の x-honyaku.yml・yt-yoyaku.yml で雲に入れて回した実績がある物を同じ入れ方で使う。
+#     鍵もお金の掛かる口も使わない。声は走りの中で読むだけで、外へ送らない（型を Hugging Face から引くだけ・声は上げない）。
+#   ＊声は名で渡した物だけ通す（今ある声を全部は通さない）。今ある声・台本・voice-yomi-fix.json は読むだけ。
+#   ＊fake=1 なら見分けの試し（正しい声とわざと読みを変えた声を混ぜて、正しいのを違うと言った数・違うのを見逃した数を出す）を同じ走りで回す。
+#   ＊押すのは reports/voice-asr/<刻>.md 一つだけ（新しいファイルでなければ押さない）。github.token の押しはほかの走り（check.yml）を起こさない。
+name: 声を文字に戻して比べる
+run-name: "声を文字に戻して比べる${{ github.event.inputs.mark && format('（印 {0}）', github.event.inputs.mark) }}"
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: '通す声の名（空白区切り・拡張子なし・英数と - _ だけ）'
+        required: true
+        default: 'advp-attack advp-defend advp-oshi advp-sen advp-order advp-from advt-m5r advt-p5r advt-s5r'
+      fake:
+        description: '見分けの試しを回すか（1＝回す・0＝本物だけ）'
+        required: false
+        default: '1'
+      thresh:
+        description: '合うとみる度合いの敷居（1＝揃えたかなが一字も違わない）'
+        required: false
+        default: '1'
+      mark:
+        description: '雲待ちの印（走りの題に「（印 …）」で入れる）。空なら入れない'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: koushu-voice-asr
+  cancel-in-progress: false
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/
+            /voice-plan/
+            /voice-user-dict.json
+            /voice-yomi-fix.json
+          sparse-checkout-cone-mode: false
+      - name: 名を確かめて、その声だけを取る
+        env:
+          NAMES: ${{ github.event.inputs.names }}
+        run: |
+          set -eu
+          for n in $NAMES; do
+            case "$n" in (*[!A-Za-z0-9_-]*|'') echo "名に使えない字：$n"; exit 1;; esac
+          done
+          # 声は voice/ の下のどの深さでも（tools/voice-path.js の一段深い置き場も）と、直下の古い声を取る。その名の声だけ
+          PATHS=""
+          for n in $NAMES; do PATHS="$PATHS /voice/**/$n.m4a /$n.m4a"; done
+          echo "$PATHS"
+          set -f   # /voice/**/… を殻が広げないように（型のまま git に渡す）
+          git sparse-checkout add $PATHS
+          set +f
+          ls -la voice/*/ 2>/dev/null | head -40 || true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: 道具を入れる（ffmpeg・faster-whisper）
+        run: |
+          set -eu
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+          python3 -m pip install --quiet faster-whisper numpy
+          python3 -c "import faster_whisper; print('faster-whisper', faster_whisper.__version__)"
+      - name: 文字に戻して比べる
+        env:
+          NAMES: ${{ github.event.inputs.names }}
+          FAKE: ${{ github.event.inputs.fake }}
+          THRESH: ${{ github.event.inputs.thresh }}
+          WORK: ${{ runner.temp }}/voice-asr
+        run: timeout 960 node tools/voice-asr.js
+      - name: 結果の表だけを押す
+        if: always()
+        env:
+          MARK: ${{ github.event.inputs.mark }}
+        run: |
+          set -eu
+          ls reports/voice-asr/*.md >/dev/null 2>&1 || { echo "表が無い（押さない）"; exit 0; }
+          cat reports/voice-asr/*.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f --sparse -- reports/voice-asr/
+          # 押す前の見張り：足す物は reports/voice-asr/ の下の新しい .md だけ。ほかが混じる・今ある物を書き換える時は押さない
+          OTHER=$(git diff --cached --name-status | grep -v -E '^A[[:space:]]+reports/voice-asr/[^/]+[.]md$' || true)
+          if [ -n "$OTHER" ]; then echo "押さない：新しい表の他が混じっている：$OTHER"; exit 1; fi
+          git diff --cached --quiet && { echo "足す物が無い"; exit 0; }
+          git commit -q -m "voice-asr: 声を文字に戻して比べた表（印 ${MARK:-なし}）"
+          for i in 1 2 3 4 5; do
+            if git push -q origin HEAD:main; then echo "押した"; exit 0; fi
+            git pull -q --rebase origin main || true
+            sleep 5
+          done
+          echo "押せなかった"; exit 1
