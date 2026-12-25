@@ -109,7 +109,9 @@
     <!-- 枠 996 の 1・枠 1000（v371）：手元の下請けの本数・雲の本数・VAIO の空きメモリと測った刻（panel-core.js の honLine・state.json の ura と freeMem）。測って5分を超えたら黄の字と「古い」。使用量の三本のすぐ上（使用量と見出しの帯の閉じの間・使用量から釦までの器の並びは今のまま） -->
     <p class="hon-line" id="honLine" hidden></p>
     <!-- 枠 1041 の一と足し6（v376）：一代目の行（頭に「一代目」）のすぐ下に二代目の一行「二代目 手元 N本・待ち N枚・空き …（HH:mm）」（panel-core.js の nidaiView・state.json の panelView.nidaime）。返りも印も 60 分無ければ「返事が無い・最後は HH:mm」。枝を読んで 15 分を超えたら黄と「古い」。くわしくの中に二代目の詳しい行 -->
-    <p class="hon-line" id="nidaiLine" hidden></p>
+    <!-- 枠 1058・1059・1060・1065（v379）：二台目の行の右に遠隔の釦（一台目の「🔗 遠隔」と同じ二行の形・つながっている時だけ開ける）。その下に三台目の一行（生きている印の刻と古さ・40 分より古ければ止まりの色・読めなければ「三台目 まだ」の灰） -->
+    <div class="dai-row" id="nidaiRow"><p class="hon-line" id="nidaiLine" hidden></p><a class="cpall rc rc-off dai-rc" id="nidaiRc" target="_blank" rel="noopener"><span class="rc-top">🔗 遠隔</span><span class="rc-sub">まだ</span></a></div>
+    <p class="hon-line" id="sandaiLine">三台目 まだ</p>
     <div class="usage" id="usageTag" hidden></div>
     <p class="usage-msg" id="usageMsg" hidden></p>
   </header>
@@ -224,13 +226,14 @@
     <button type="button" class="cpall" id="btnYtTop" aria-expanded="false">YouTube 0件</button>
     <!-- 枠 1041 の足し2（v376）：空けておいた四つ目に「二代目」。押すと二代目のつながり先（Claude アプリの Code の会話・claude.ai/code/session_ の形だけ）を開く。元は panelView.nidaime.iki.rc（枠 1038 の生きている印・まだ無い間は「まだ取れない」）。
          つながっていない・先が 10 分より古い時は「つながっていない・最後は HH:mm」で古い先を開かせない。halfRow（遠隔の段）は四つで埋まっていて、足すと遠隔の見た目と端末に残した並び（kh_btn_order）が崩れるので、五段目の空けておいた場所に置いた -->
-    <a class="cpall rc rc-off" id="nidaiLink" target="_blank" rel="noopener"><span class="rc-top">二代目</span><span class="rc-sub">まだ取れない</span></a>
+    <a class="cpall rc rc-off" id="nidaiLink" target="_blank" rel="noopener"><span class="rc-top">二台目</span><span class="rc-sub">まだ取れない</span></a>
   </div>
   <!-- 枠 996（v378）：六段目（今の釦の後ろ）。「鳴らし直す」＝見込みの刻を過ぎて段が進んでいない枠（panelView.stall・元は ~/.claude/job-steps）を下に開き、一枠ずつ「鳴らす」で『narashi <枠>』を受け口の道で送る（どの枠か・何分進んでいないかを見てから押す）。
        止まった枠が無い時は「止まった枠は無い」。同じ枠は 30 分の間もう送らない（続けて押しても一度だけ）。残りの三つの場所は空けておく（ほかの段と同じ四つ等分の幅にするため・見えない・押せない） -->
   <div class="narashirow btn4row" id="narashiRow">
     <button type="button" class="cpall" id="btnNarashi" aria-expanded="false">鳴らし直す</button>
-    <button type="button" class="cpall hide" tabindex="-1" aria-hidden="true" disabled>　</button>
+    <!-- 枠 1067・1068（v379）：二つ目に「監視」。押すと三台の箱（電源＝●・Claude＝■・緑＝動いている／黄＝遅れ／赤＝止まり／灰＝まだ）を下に開く。もう一度押すと閉じる -->
+    <button type="button" class="cpall" id="btnKanshi" aria-expanded="false">監視</button>
     <button type="button" class="cpall hide" tabindex="-1" aria-hidden="true" disabled>　</button>
     <button type="button" class="cpall hide" tabindex="-1" aria-hidden="true" disabled>　</button>
   </div>
@@ -250,6 +253,8 @@
   <div id="ytTopBox" class="shelfbox" hidden></div>
   <!-- 枠 996（v378）：「鳴らし直す」を押すと開く止まった枠の一覧（panelView.stall）。置き場と同じ箱の形 -->
   <div id="narashiBox" class="shelfbox" hidden></div>
+  <!-- 枠 1067・1068（v379）：「監視」を押すと開く三台の箱（panel-core.js の kanshiView）。置き場と同じ箱の形 -->
+  <div id="kanshiBox" class="shelfbox kanshi-box" hidden></div>
   <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。
        ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->
   <div id="shelfBox" class="shelfbox" hidden></div>

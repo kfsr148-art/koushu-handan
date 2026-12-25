@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '378';
+  var VER = '379';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -341,7 +341,7 @@
     var when = function (sec) { if (!(sec > 0)) { return '不明'; } var a = new Date((sec + 9 * 3600) * 1000), b = new Date((now + 9 * 3600) * 1000), hm = ('0' + a.getUTCHours()).slice(-2) + ':' + ('0' + a.getUTCMinutes()).slice(-2); return (now > 0 && a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth() && a.getUTCDate() === b.getUTCDate()) ? hm : mdhm(sec); };
     var nm = function (x) { return s(x).replace(/[.]md$/, ''); };
     var NO = 'まだ取れない';
-    if (!nv || typeof nv !== 'object') { return { t: '二代目 手元 ?本・待ち ?枚・空き ' + NO + '（VAIO がまだ枝を読んでいない）', old: true, rows: ['二代目：' + NO + '（VAIO がまだ枝を読んでいない）'], rc: { top: '二代目', sub: NO, off: true } }; }
+    if (!nv || typeof nv !== 'object') { return { t: '二台目 手元 ?本・待ち ?枚・空き ?（刻なし）', old: true, rows: ['二台目：' + NO + '（VAIO がまだ枝を読んでいない）'], rc: { top: '二台目', sub: NO, off: true } }; }
     var W = (nv.wait && typeof nv.wait === 'object') ? nv.wait : { n: 0, names: [] }, wn = n(W.n), L = (nv.last && typeof nv.last === 'object') ? nv.last : null, I = (nv.iki && typeof nv.iki === 'object') ? nv.iki : null, C = (nv.now && typeof nv.now === 'object') ? nv.now : null;
     if (I) { C = (typeof I.runName === 'string' && I.runName) ? { name: I.runName, startAt: (C && C.name === I.runName) ? n(C.startAt) : 0 } : null; }   /* 裏取り 1：印がある時は今の紙は印の runName だけ（無ければ「今の紙なし」） */
     var fAt = n(nv.fetchedAt), stale = !(fAt > 0) || (now > 0 && now - fAt > 900);
@@ -349,22 +349,47 @@
     /* 足し6：頭の一行は一代目の honLine と同じ形「二代目 手元 N本・待ち N枚・空き N.NGB（HH:mm）」。手元＝印の run（紙を回す claude と黒い窓の下請け）・印が無い間は分かった紙の分だけ（受け取りの印のある紙＝1・無ければ ?）。刻＝枝を読んだ刻 */
     /* 裏取り 1（v376）：手元は印の runName（今の紙の名・字）から。紙があれば 1 本・無ければ 0 本。印が無い間は受け取りの印（hajimeta）があっても数えず「?」 */
     var run = I ? ((typeof I.runName === 'string' && I.runName) ? 1 : 0) : null;
-    var mem = (I && I.freeMb != null && isFinite(Number(I.freeMb))) ? '空き ' + (Number(I.freeMb) / 1024).toFixed(1) + 'GB' : '空き ' + NO;
+    var mem = (I && I.freeMb != null && isFinite(Number(I.freeMb))) ? '空き ' + (Number(I.freeMb) / 1024).toFixed(1) + 'GB' : '空き ?';   /* 枠 1058（v379）：一台目の行（honLine）と同じ「空き ?」 */
     var tail = '（' + (fAt > 0 ? when(fAt) : '刻なし') + (stale && fAt > 0 ? '・古い' : '') + '）';
-    var t = silent ? ('二代目 返事が無い・最後は ' + when(lastSig) + '・待ち ' + wn + '枚') : ('二代目 手元 ' + (run === null ? '?' : run) + '本・待ち ' + wn + '枚・' + mem);
+    var t = silent ? ('二台目 返事が無い・最後は ' + when(lastSig) + '・待ち ' + wn + '枚') : ('二台目 手元 ' + (run === null ? '?' : run) + '本・待ち ' + wn + '枚・' + mem);
     var rows = [];
-    rows.push('二代目 今の紙：' + ((I && !(C && C.name)) ? '無い（印 ' + when(n(I.at)) + '）' : '') + ((I && !(C && C.name)) ? '' : (C && C.name ? nm(C.name) + (n(C.startAt) > 0 ? '（' + when(n(C.startAt)) + ' 受け取り）' : '（始まりの刻はまだ取れない）') : NO + (wn > 0 && Array.isArray(W.names) && W.names.length ? '（待ちの頭は ' + nm(W.names[0]) + '）' : ''))));
-    rows.push('二代目 待ち：' + wn + '枚' + (Array.isArray(W.names) && W.names.length ? '（' + W.names.slice(0, 5).map(nm).join('・') + (wn > 5 ? ' ほか' : '') + '）' : ''));
-    rows.push('二代目 最後に返った紙：' + (L ? nm(L.name) + '・' + when(n(L.at)) + ' に返った・' + (s(L.st) || '不明') : 'まだ無い'));
-    rows.push('二代目 最後に動いていた刻：' + (I && n(I.at) > 0 ? when(n(I.at)) : NO));
-    rows.push('二代目 空きメモリ：' + (I && I.freeMb != null && isFinite(Number(I.freeMb)) ? (Number(I.freeMb) / 1024).toFixed(1) + 'GB' : NO));
-    rows.push('二代目 黒い窓：' + (I && typeof I.kuroimado === 'boolean' ? (I.kuroimado ? '有る' : '無い') : NO));
-    rows.push('二代目 取らなかった訳：' + (I && I.skip ? s(I.skip).slice(0, 60) : (I ? '無し' : NO)));
-    rows.push('二代目 枝を読んだ刻：' + when(fAt) + (stale ? '（古い）' : ''));
-    if (silent) { rows.unshift('二代目：返事が無い・最後は ' + when(lastSig)); }
+    rows.push('二台目 今の紙：' + ((I && !(C && C.name)) ? '無い（印 ' + when(n(I.at)) + '）' : '') + ((I && !(C && C.name)) ? '' : (C && C.name ? nm(C.name) + (n(C.startAt) > 0 ? '（' + when(n(C.startAt)) + ' 受け取り）' : '（始まりの刻はまだ取れない）') : NO + (wn > 0 && Array.isArray(W.names) && W.names.length ? '（待ちの頭は ' + nm(W.names[0]) + '）' : ''))));
+    rows.push('二台目 待ち：' + wn + '枚' + (Array.isArray(W.names) && W.names.length ? '（' + W.names.slice(0, 5).map(nm).join('・') + (wn > 5 ? ' ほか' : '') + '）' : ''));
+    rows.push('二台目 最後に返った紙：' + (L ? nm(L.name) + '・' + when(n(L.at)) + ' に返った・' + (s(L.st) || '不明') : 'まだ無い'));
+    rows.push('二台目 最後に動いていた刻：' + (I && n(I.at) > 0 ? when(n(I.at)) : NO));
+    rows.push('二台目 空きメモリ：' + (I && I.freeMb != null && isFinite(Number(I.freeMb)) ? (Number(I.freeMb) / 1024).toFixed(1) + 'GB' : NO));
+    rows.push('二台目 黒い窓：' + (I && typeof I.kuroimado === 'boolean' ? (I.kuroimado ? '有る' : '無い') : NO));
+    rows.push('二台目 取らなかった訳：' + (I && I.skip ? s(I.skip).slice(0, 60) : (I ? '無し' : NO)));
+    rows.push('二台目 枝を読んだ刻：' + when(fAt) + (stale ? '（古い）' : ''));
+    if (silent) { rows.unshift('二台目：返事が無い・最後は ' + when(lastSig)); }
     var R = (I && I.rc && typeof I.rc === 'object') ? I.rc : null, rcOk = !!(R && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9_]+$/.test(s(R.url))), rcFresh = !!(R && n(R.at) > 0 && now > 0 && now - n(R.at) <= 600);
-    var rc = !I ? { top: '二代目', sub: NO, off: true } : (rcOk && rcFresh ? { href: s(R.url), top: '二代目', sub: [s(R.name), n(R.pid) ? 'pid ' + n(R.pid) : ''].filter(Boolean).join('・'), off: false } : { top: '二代目', sub: 'つながっていない・最後は ' + when(R ? n(R.at) : n(I.at)), off: true });
+    var rc = !I ? { top: '二台目', sub: NO, off: true } : (rcOk && rcFresh ? { href: s(R.url), top: '二台目', sub: [s(R.name), n(R.pid) ? 'pid ' + n(R.pid) : ''].filter(Boolean).join('・'), off: false } : { top: '二台目', sub: 'つながっていない・最後は ' + when(R ? n(R.at) : n(I.at)), off: true, last: when(R ? n(R.at) : n(I.at)) });
     return { t: t + tail, old: stale || silent, rows: rows, rc: rc };
+  }
+  /* 枠 1058・1059・1060・1065（v379）：三台目の一行。sv＝state.json の panelView.sandaime（二台目の panelView.nidaime と同じ形を読むだけ・新しい鍵や置き場は作らない）。
+     見るのは生きている印 iki.at だけ。「三台目 生きている印 HH:mm（N分前）」・40 分より古ければ stop（止まりの色）・読めなければ「三台目 まだ」（灰）。nowSec は呼ぶ側が渡す */
+  function sandaiView(sv, nowSec) {
+    var now = Number(nowSec) || 0, I = (sv && typeof sv === 'object' && sv.iki && typeof sv.iki === 'object') ? sv.iki : null, at = I ? (Number(I.at) || 0) : 0;
+    if (!(at > 0) || !(now > 0)) { return { t: '三台目 まだ', c: 'mada' }; }
+    var age = Math.max(0, now - at), min = Math.floor(age / 60);
+    return { t: '三台目 生きている印 ' + pad2s(at) + '（' + min + '分前）', c: age > 2400 ? 'stop' : 'ok', age: age };
+  }
+  /* 枠 1067・1068（v379）：「監視」の図。三台の箱に、電源（●）と Claude（■）を別々の印で。c＝ok（緑・動いている）／late（黄・遅れ）／stop（赤・止まり）／mada（灰・まだ＝読めない）。
+     一台目：one＝{ has（state.json を一度でも読めた）, lost（記録が LOST_SEC より古い）, checking（CHECK_SEC より古い）, rcOk（遠隔の線が claude.ai/code の形） }。電源＝記録の古さ・Claude＝遠隔の線（記録が止まりなら止まり・線が無ければ遅れ）。
+     二台目・三台目：panelView.nidaime・sandaime の iki。電源＝iki.at・Claude＝iki.rc.at（線が claude.ai/code の形の時だけ）。10 分まで緑・40 分まで黄・それより古ければ赤・無ければ灰 */
+  function kanshiView(d, nowSec, one) {
+    d = (d && typeof d === 'object') ? d : {}; one = (one && typeof one === 'object') ? one : {};
+    var now = Number(nowSec) || 0, W = { ok: '動いている', late: '遅れ', stop: '止まり', mada: 'まだ' };
+    var lamp = function (at) { at = Number(at) || 0; if (!(at > 0) || !(now > 0)) { return 'mada'; } var a = now - at; return a <= 600 ? 'ok' : (a <= 2400 ? 'late' : 'stop'); };
+    var mk = function (name, pw, cl) { return { name: name, pw: { c: pw, w: W[pw] }, cl: { c: cl, w: W[cl] } }; };
+    var pv = (d.panelView && typeof d.panelView === 'object') ? d.panelView : {};
+    var far = function (name, v) {
+      var I = (v && typeof v === 'object' && v.iki && typeof v.iki === 'object') ? v.iki : null, R = (I && I.rc && typeof I.rc === 'object') ? I.rc : null;
+      var rcOk = !!(R && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9_]+$/.test(String(R.url == null ? '' : R.url)));
+      return mk(name, I ? lamp(I.at) : 'mada', rcOk ? lamp(R.at) : 'mada');
+    };
+    var p1 = !one.has ? 'mada' : (one.lost ? 'stop' : (one.checking ? 'late' : 'ok')), c1 = !one.has ? 'mada' : (one.lost ? 'stop' : (one.rcOk ? 'ok' : 'late'));
+    return { boxes: [mk('一台目', p1, c1), far('二台目', pv.nidaime), far('三台目', pv.sandaime)] };
   }
   /* 枠 748（v310）：札が「読まなくてよい札」（✅ 終わりました・返事不要）か。題の字で見る（panel.html の isDoneNotice と同じ決め＋返事不要・頭の ✅） */
   /* 枠 759（v314・2026-12-15 本人の言葉「返事パネルのこれ、文字がごちゃごちゃ出過ぎてて何やってるかわかんねえ」）：表の仕事の箱の二行。
@@ -671,7 +696,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, sandaiView: sandaiView, kanshiView: kanshiView, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });

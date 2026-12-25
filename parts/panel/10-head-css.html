@@ -364,6 +364,20 @@
   .usage-msg{margin:0 14px 4px; font-size:12px; color:var(--dim); text-align:center;}
   .hon-line{margin:0 14px 4px; font-size:11px; color:var(--dim); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}   /* 枠 996 の 1（v371）：使用量の下の小さい灰の一行 */
   .hon-line.old{color:var(--ask);}   /* 測って5分を超えた空きメモリ */
+  .dai-row{display:flex; align-items:center; justify-content:center; gap:8px; margin:0 14px 4px;}   /* 枠 1058（v379）：二台目の行＝字と遠隔の釦（一台目の「🔗 遠隔」と同じ形）を横に。間 8px */
+  .dai-row > .hon-line{margin:0; flex:0 1 auto; min-width:0;}
+  .dai-row > a.cpall.rc.dai-rc{flex:0 0 auto; width:auto; min-width:44px; min-height:44px; margin:0; padding:4px 8px; display:flex; flex-direction:column; justify-content:center;}   /* 当たり判定 44px */
+  .dai-row > a.cpall.rc.dai-rc .rc-top{font-size:12px; line-height:16px;}
+  .dai-row > a.cpall.rc.dai-rc .rc-sub{font-size:9px; line-height:11px;}
+  .hon-line.stop{color:var(--act);}   /* 枠 1065（v379）：三台目の印が 40 分より古い（止まりの色）。読めない間は灰（.hon-line の色のまま） */
+  .kanshi-box .ks-row{display:flex; gap:8px;}   /* 枠 1067・1068（v379）：監視の図。三台の箱を横に並べる */
+  .kanshi-box .ks-dai{flex:1 1 0; min-width:0; padding:6px; border:1px solid var(--line); border-radius:8px; text-align:center;}
+  .kanshi-box .ks-name{font-weight:700; margin-bottom:4px;}
+  .kanshi-box .ks-sig{font-size:12px; line-height:1.6; white-space:nowrap;}
+  .kanshi-box .ks-dot{display:inline-block; width:10px; height:10px; margin-right:4px; vertical-align:-1px; border-radius:50%;}   /* 電源＝丸 */
+  .kanshi-box .ks-sq{border-radius:2px;}   /* Claude＝四角 */
+  .kanshi-box .ks-ok{background:var(--done);} .kanshi-box .ks-late{background:var(--ask);} .kanshi-box .ks-stop{background:var(--act);} .kanshi-box .ks-mada{background:#8a8a8a;}
+  .kanshi-box .ks-w-mada{color:var(--dim);}
   #nidaiLine{white-space:normal; overflow:visible;}   /* 枠 1041（v376）：二代目の行は「空き まだ取れない」などで長くなるので、狭い幅（320）では「…」で切らず折り返す */
   html:not(.kw-open) #progBox{display:none !important;}   /* 枠 1041 の二・足し3・足し4（v376）：ゲージの箱（表の仕事・裏方・影・待ち・顔の nowBox）は表に出さず、くわしくを開いた時（html.kw-open）だけ出す。空いた所は詰まり、釦の並びが上がる */
   .m.split.frun{color:var(--wait); font-weight:700;}   /* 枠 1000（v371）：今走っている枠の行は青の太字 */

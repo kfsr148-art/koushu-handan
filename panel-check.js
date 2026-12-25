@@ -436,6 +436,30 @@ head('① 構文');
 
 /* ブラウザを使わない部分（作り値と字面）。通常の回でも --static の回でも同じ物を回す。 */
 function staticParts() {
+  /* ---- 枠 1058・1059・1060・1065・1067・1068（v379）：一台目・二台目・三台目の字／二台目の行の遠隔の釦／三台目の一行／監視の図 ---- */
+  head('枠 1058〜1068 三台の行と監視の図（呼び名に台・二台目の遠隔の釦・三台目の印・監視の三つの箱）');
+  {
+    try {
+      const PCd = require(path.join(path.dirname(SRC), 'panel-core.js')), H = String(html), w = [], now = 1798000000;
+      if (/[一二三]代目/.test(H.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, ''))) { w.push('字の中に「代目」が残る'); }
+      if (H.indexOf("'一台目 ' + hl.t") < 0) { w.push('一台目の行の頭が無い'); }
+      if (H.indexOf('<div class="dai-row" id="nidaiRow"><p class="hon-line" id="nidaiLine" hidden></p><a class="cpall rc rc-off dai-rc" id="nidaiRc" target="_blank" rel="noopener">') < 0) { w.push('二台目の行に遠隔の釦が無い'); }
+      if (H.indexOf('.dai-row > a.cpall.rc.dai-rc{flex:0 0 auto; width:auto; min-width:44px; min-height:44px;') < 0 || H.indexOf('.dai-row{display:flex; align-items:center; justify-content:center; gap:8px;') < 0) { w.push('遠隔の釦の当たり判定 44px か間 8px が無い'); }
+      if (H.indexOf("(ndOn ? '🔗 遠隔' : '🔗 遠隔 解除中')") < 0 || H.indexOf('ndB.removeAttribute(\'href\')') < 0) { w.push('二台目の遠隔の釦が一台目と同じ形でないか、古い先を開かせる'); }
+      if (H.indexOf('<p class="hon-line" id="sandaiLine">三台目 まだ</p>') < 0 || H.indexOf("sdEl.classList.toggle('stop', sd.c === 'stop')") < 0) { w.push('三台目の一行が無い'); }
+      if (H.indexOf('<button type="button" class="cpall" id="btnKanshi" aria-expanded="false">監視</button>') < 0 || H.indexOf('<div id="kanshiBox" class="shelfbox kanshi-box" hidden></div>') < 0 || H.indexOf("kanshiOpen = !kanshiOpen; paintKanshi();") < 0) { w.push('監視の釦か箱が無い'); }
+      const s0 = PCd.sandaiView(null, now), s1 = PCd.sandaiView({ iki: { at: now - 2401 } }, now), s2 = PCd.sandaiView({ iki: { at: now - 120 } }, now);
+      if (!(s0.t === '三台目 まだ' && s0.c === 'mada' && s1.c === 'stop' && /^三台目 生きている印 [0-9]{2}:[0-9]{2}（40分前）$/.test(s1.t) && s2.c === 'ok')) { w.push('sandaiView が違う：' + JSON.stringify([s0, s1, s2])); }
+      const n0 = PCd.nidaiView(null, now);
+      if (n0.t !== '二台目 手元 ?本・待ち ?枚・空き ?（刻なし）' || n0.rc.top !== '二台目') { w.push('二台目の行の形が一台目と揃わない：' + n0.t); }
+      const U = 'https://claude.ai/code/session_abc';
+      const K = PCd.kanshiView({ panelView: { nidaime: { iki: { at: now - 100, rc: { url: U, at: now - 1000 } } }, sandaime: { iki: { at: now - 3000, rc: { url: 'http://x', at: now } } } } }, now, { has: true, lost: false, checking: true, rcOk: true });
+      const got = K.boxes.map(b => b.name + ':' + b.pw.c + '/' + b.cl.c).join(' '), K0 = PCd.kanshiView(null, now, { has: false }).boxes.map(b => b.pw.w + b.cl.w).join('');
+      if (got !== '一台目:late/ok 二台目:ok/late 三台目:stop/mada' || K0 !== 'まだまだまだまだまだまだ') { w.push('kanshiView が違う：' + got + '／' + K0); }
+      if (!w.length) { ok('三台の行（一台目・二台目の字・二台目の遠隔の釦 44px・三台目は 40 分で止まりの色・読めなければ灰）と監視の図（電源 ●・Claude ■・緑黄赤灰）'); } else { ng('枠 1058〜1068：' + w.join('／')); }
+    } catch (x) { ng('三台の行と監視の図を確かめられない：' + x.message); }
+  }
+
   /* ---- ⑤の四十一 v335（枠 841）：「まとめ」の釦と三行（済んだ・止まった・手が要る）。印と数（todoList）は今までどおり＝digest.md の数は変わらない ---- */
   head('⑤の四十一 まとめの釦は三行（済んだ・止まった・手が要る）');
   {
