@@ -27,11 +27,11 @@
   "止まり",
   "hang"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
- "total": 32712,
- "newThisRun": 188,
+ "total": 32769,
+ "newThisRun": 245,
  "droppedThisRun": 4,
  "covered": {
   "d-hn|claude 止まり": {
@@ -89,6 +89,10 @@
   "d-qiita|tag:claudecode hang": {
    "top": 1798077354000,
    "at": "2026-12-25T10:07:57.692Z"
+  },
+  "d-hn|claude hang": {
+   "top": 1798148837000,
+   "at": "2026-12-25T10:19:02.860Z"
   }
  },
  "keys": {
@@ -96,11 +100,11 @@
    "src": "d-gh-token",
    "q": "claude 止まり",
    "cur": {
-    "to": "2025-01-05",
+    "to": "2024-01-11",
     "span": 60,
     "page": 1
    },
-   "pages": 12,
+   "pages": 18,
    "got": 0,
    "neu": 0,
    "dropped": 0,
@@ -108,26 +112,26 @@
    "why": "",
    "fails": 0,
    "top": 0,
-   "zeroRun": 12,
+   "zeroRun": 18,
    "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-gh-token|claude hang": {
    "src": "d-gh-token",
    "q": "claude hang",
    "cur": {
-    "to": "2025-03-06",
+    "to": "2024-05-10",
     "span": 60,
     "page": 1
    },
-   "pages": 12,
-   "got": 239,
-   "neu": 105,
+   "pages": 17,
+   "got": 240,
+   "neu": 106,
    "dropped": 4,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798192355000,
-   "zeroRun": 1,
+   "zeroRun": 4,
    "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-gh-releases|": {
@@ -162,17 +166,17 @@
    "src": "d-hn",
    "q": "claude hang",
    "cur": {
-    "before": 1756398122
+    "before": 1209102151
    },
-   "pages": 13,
-   "got": 1300,
-   "neu": 37,
+   "pages": 17,
+   "got": 1599,
+   "neu": 40,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空（一番古い所まで来た）",
    "fails": 0,
    "top": 1798148837000,
-   "zeroRun": 0
+   "zeroRun": 1
   },
   "d-reddit|止まり": {
    "src": "d-reddit",
@@ -220,18 +224,18 @@
    "src": "d-qiita",
    "q": "tag:claudecode 止まり",
    "cur": {
-    "page": 5
+    "page": 12
    },
-   "pages": 4,
-   "got": 400,
-   "neu": 11,
+   "pages": 11,
+   "got": 1100,
+   "neu": 49,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798191420000,
    "zeroRun": 0,
-   "lastErr": "間あけ 53 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "lastErr": "間あけ 58 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-qiita|tag:claudecode hang": {
    "src": "d-qiita",
@@ -281,27 +285,27 @@
    "src": "d-npm",
    "q": "claude 止まり",
    "cur": {
-    "from": 3000
+    "from": 4250
    },
-   "pages": 12,
-   "got": 3000,
+   "pages": 17,
+   "got": 4250,
    "neu": 3,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798193350105,
-   "zeroRun": 1
+   "top": 1798193828650,
+   "zeroRun": 6
   },
   "d-npm|claude hang": {
    "src": "d-npm",
    "q": "claude hang",
    "cur": {
-    "from": 3000
+    "from": 4250
    },
-   "pages": 12,
-   "got": 3000,
-   "neu": 31,
+   "pages": 17,
+   "got": 4250,
+   "neu": 46,
    "dropped": 0,
    "done": false,
    "why": "",
@@ -310,9 +314,9 @@
    "zeroRun": 0
   }
  },
- "legAt": "2026-12-25T10:04:13.087Z",
+ "legAt": "2026-12-25T10:12:39.758Z",
  "press": "51767245683",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "51767245683",
- "updatedAt": "2026-12-25T10:10:38.548Z"
+ "updatedAt": "2026-12-25T10:19:04.940Z"
 }
