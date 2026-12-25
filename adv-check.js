@@ -10,7 +10,17 @@
    ②について。単純に行動力を使い切ると、先に6人が殺されて「流局」の幕に落ちる
    （killOrder が犯人以外の6人ぶんあり、仲間が増えないと必ずそちらが先に来る）。
    行動力0の幕を安定して踏めるのは、証拠を持たぬまま犯人に二度「きく」経路なので、そちらを通す。
-   ネルソンと「電話する」は座礁の幕へ逸れるため触らない。 */
+   ネルソンと「電話する」は座礁の幕へ逸れるため触らない。
+
+   帳面の形（枠 1051・本体に `const ADV_TECHO = true;` がある時）。
+   乗船の幕のあとは帳面の画面（#advTechoRoot）で遊ぶので、①②は帳面の釦の字で辿る。
+     ① 上級（罠の受け止めが無い）で 16号室 → 「しらべる」→ 刃の帯 → 罠（刃）→ 労災の幕。
+     ② 初歩で部屋を順に回って「きく」「しらべる」「指差し確認」で行動力を使い切る
+        （泡の気配がある部屋はしらべない＝ワニの幕へ逸れない）。夜が来て扉に「労」が付き、
+        行動力 0 で終わる → 行動力切れ → 完全黙秘の幕。
+   前の形も残っているので、③で `ADV_TECHO = false` に書き替えた写しを作り、前の①②の手順を
+   そのまま通す（v1334 のナイフ二重発火の回帰はここで見る）。帳面の形ではナイフの絵が飛ばないので、
+   ①では「二回以上飛ばない」だけを見る。本体には何も足さない（写しの中で一行を書き替えるだけ）。 */
 'use strict';
 
 const fs = require('fs');
@@ -56,7 +66,7 @@ const ADV_PROBE = `
 <script>
 window.addEventListener('load', function(){
   var route = (location.hash || '').replace('#','') || 'knife';
-  var res = { route: route, steps: [], knife: 0, ap: null, aps: [], pages: [], line: '', who: '', err: null };
+  var res = { route: route, steps: [], knife: 0, ap: null, aps: [], pages: [], line: '', who: '', err: null, techo: false, endKind: '', night: 0 };
   var knifeSeen = 0, obs = null, ticks = 0, done = false, timer = null;
   var f = { entered:false, searched:false, tapped:false, i:0, round:1, cur:'', heard:false, taps:0 };
   var ORDER = ['執事','軍師','ずんだ','お嬢様','マダム','一姫','先生'];
@@ -114,7 +124,60 @@ window.addEventListener('load', function(){
     if(ticks > 400){ fail('手数が尽きた'); return; }
     try{ drive(); }catch(e){ fail('途中で転んだ：' + (e && e.message)); }
   }
+  /* 帳面の画面（枠 1051）。出ていれば帳面の手順で辿る。 */
+  function techo(){
+    var t = document.getElementById('advTechoRoot');
+    return (t && t.style.display !== 'none' && getComputedStyle(t).display !== 'none') ? t : null;
+  }
+  function tAp(t){ var s = t.querySelector('.adt-ap'), m = /行動力 (\\d+)/.exec(s ? s.textContent : ''); return m ? Number(m[1]) : null; }
+  function driveTecho(t){
+    var M = t.querySelector('.adt-main'), txt = M.innerText || '';
+    res.techo = true;
+    var lv = (route === 'knife') ? '上級（' : '初歩（';
+    if(btn(M, '初歩（')){ click(btn(M, lv), '帳面：' + lv.slice(0, 2)); return; }
+    var nx = btn(M, '次へ ▶');
+    if(nx){
+      var h2 = M.querySelector('h2');
+      res.endKind = h2 ? (h2.textContent || '') : '';
+      res.line = txt; res.ap = tAp(t);
+      click(nx, '帳面の終わり：次へ（' + res.endKind + '）');
+      return;
+    }
+    if(btn(M, '16号室')){   // 廊下
+      var nd = [].slice.call(M.querySelectorAll('button')).filter(function(b){ return /・[^・]*労/.test(b.textContent || ''); }).length;
+      if(nd > (res.night || 0)) res.night = nd;
+      if(route === 'knife'){
+        if(f.entered){ fail('16号室から廊下へ戻ってしまった'); return; }
+        f.entered = true;
+        click(btn(M, '16号室'), '帳面：16号室へ入る');
+        return;
+      }
+      var RN = ['執事の部屋','軍師の部屋','ずんだの部屋','お嬢様の部屋','マダムの部屋','一姫の部屋','先生の部屋','14号室','16号室'];
+      if(f.i >= RN.length){ fail('部屋を回り切っても行動力が尽きない（行動力 ' + tAp(t) + '）'); return; }
+      f.cur = RN[f.i++];
+      click(btn(M, f.cur), '帳面：' + f.cur + 'へ');
+      return;
+    }
+    if(btn(M, 'ろうかへ')){   // 部屋
+      if(route === 'knife'){
+        if(f.searched){ fail('しらべても終わらない：' + txt.slice(0, 40)); return; }
+        f.searched = true;
+        res.aps.push(tAp(t));
+        click(btn(M, 'しらべる'), '帳面：「しらべる」');
+        return;
+      }
+      res.aps.push(tAp(t));
+      var trap = (f.cur === '14号室' || f.cur === '16号室');
+      var b = btn(M, 'きく') || btn(M, '指差し確認') || ((trap || !M.querySelector('.adt-omen')) ? btn(M, 'しらべる') : null);
+      if(b){ click(b, '帳面：' + f.cur + 'で「' + (b.textContent || '').replace(/（.*$/, '') + '」'); return; }
+      click(btn(M, 'ろうかへ'), '帳面：「ろうかへ」');
+      return;
+    }
+    fail('帳面の見知らぬ画面：' + txt.slice(0, 40));
+  }
   function drive(){
+    var tt = techo();
+    if(tt){ driveTecho(tt); return; }
     var r = root();
     if(!r || r.style.display === 'none'){ finish(); return; }   // 幕が引けた
     var h = headText(), m = msgEl().textContent || '';
@@ -207,13 +270,17 @@ const browser = [
 let skipped = false;
 let tmpDir = null;
 let probePath = null;
+let probeOldPath = null;
+/* 帳面の形か。帳面の形なら①②は帳面で辿り、③で前の形（写しで false に書き替えた物）を通す。 */
+const TECHO_ON = 'const ADV_TECHO = true;';
+const TECHO = src.split(TECHO_ON).length === 2;
 
-function play(route) {
+function play(route, file) {
   const args = ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
     '--window-size=900,700', '--mute-audio',
     '--user-data-dir=' + path.join(tmpDir, 'prof'),
     '--virtual-time-budget=60000', '--dump-dom',
-    'file:///' + probePath.replace(/\\/g, '/') + '#' + route];
+    'file:///' + (file || probePath).replace(/\\/g, '/') + '#' + route];
   const r = spawnSync(browser, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true });
   const hit = /KOUSHU_ADV_BEGIN([A-Za-z0-9+/=]+)KOUSHU_ADV_END/.exec(String(r.stdout || ''));
   if (!hit) return { fatal: '結果を取り出せない（船に乗れていない可能性）' };
@@ -230,9 +297,45 @@ if (browser) {
   tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'koushu-adv-'));
   probePath = path.join(tmpDir, 'probe.html');
   fs.writeFileSync(probePath, src.replace(/<\/body>\s*$/m, ADV_PROBE + '</body>'), 'utf8');
+  if (TECHO) {
+    probeOldPath = path.join(tmpDir, 'probe-old.html');
+    fs.writeFileSync(probeOldPath, src.replace(TECHO_ON, () => 'const ADV_TECHO = false;')
+      .replace(/<\/body>\s*$/m, ADV_PROBE + '</body>'), 'utf8');
+  }
   console.log('駆動に使うブラウザ : ' + path.basename(browser));
+  console.log('探偵編の形 : ' + (TECHO ? '帳面（①②は帳面で辿る・③で前の形の写しを通す）' : '前の形（帳面なし）'));
 } else {
   skipped = true;
+}
+
+/* 前の形の①（16号室のナイフ）。帳面の無い本体と、③の写しで使う。 */
+function checkOldKnife(d) {
+  if (d.techo) { ng('前の形のはずが帳面の画面が出た'); return; }
+  if (d.line.indexOf('刃が、一直線に') >= 0) ok('16号室の「しらべる」で刃が飛ぶ');
+  else ng('刃の帯が出ない：' + String(d.line).slice(0, 40));
+
+  /* v1334 の回帰。発動の直後は advRender が続けて呼ばれるので、素直に書くと二回飛ぶ。 */
+  if (d.knife === 1) ok('ナイフの絵は1回だけ飛ぶ（v1334 の二重発火の回帰）');
+  else ng('ナイフの絵が ' + d.knife + ' 回飛んでいる（1回であるべき）');
+
+  const pages = d.pages.join('\n');
+  if (pages.indexOf('死角なし、ヨシではなかった') >= 0) ok('労災の幕で終わる（死角なし、ヨシではなかった）');
+  else ng('労災の幕に届かない。読んだ幕 ' + d.pages.length + '枚：' + pages.replace(/\n/g, ' ').slice(0, 60));
+  if (pages.indexOf('流　局') >= 0) ng('流局の幕が混ざっている（別の終わり方に落ちている）');
+}
+/* 前の形の②（犯人に二度きいて見透かされる）。 */
+function checkOldAp(d) {
+  if (d.techo) { ng('前の形のはずが帳面の画面が出た'); return; }
+  if (d.line.indexOf('不敵な笑み') >= 0) ok('犯人（' + d.who + '）に二度「きく」と見透かされる');
+  else ng('見透かされる帯が出ない：' + String(d.line).slice(0, 40));
+
+  if (d.ap === 0) ok('その場で行動力が0になる');
+  else ng('行動力が0になっていない（' + d.ap + '）');
+
+  const pages = d.pages.join('\n');
+  if (pages.indexOf('犯人は、また乗船する') >= 0) ok('完全黙秘の幕で終わる（犯人は、また乗船する）');
+  else ng('完全黙秘の幕に届かない。読んだ幕 ' + d.pages.length + '枚：' + pages.replace(/\n/g, ' ').slice(0, 60));
+  if (pages.indexOf('流　局') >= 0) ng('流局の幕が混ざっている（先に全員殺されている）');
 }
 
 try {
@@ -245,13 +348,17 @@ try {
     if (d.fatal) { ng(d.fatal); return; }
     trail(d);
     if (d.err) { ng('経路を通せない：' + d.err); return; }
+    if (!TECHO) { checkOldKnife(d); return; }
 
-    if (d.line.indexOf('刃が、一直線に') >= 0) ok('16号室の「しらべる」で刃が飛ぶ');
+    if (d.techo) ok('乗船の幕のあと帳面の画面が開く');
+    else ng('帳面の画面が開かない');
+    if (d.line.indexOf('刃が、一直線に') >= 0) ok('帳面：上級の16号室で「しらべる」と刃が飛ぶ');
     else ng('刃の帯が出ない：' + String(d.line).slice(0, 40));
-
-    /* v1334 の回帰。発動の直後は advRender が続けて呼ばれるので、素直に書くと二回飛ぶ。 */
-    if (d.knife === 1) ok('ナイフの絵は1回だけ飛ぶ（v1334 の二重発火の回帰）');
-    else ng('ナイフの絵が ' + d.knife + ' 回飛んでいる（1回であるべき）');
+    if (d.endKind.indexOf('罠（刃）') >= 0) ok('帳面の終わりは「罠（刃）」');
+    else ng('帳面の終わりが罠（刃）でない：' + d.endKind);
+    /* 帳面の形ではナイフの絵を飛ばさない（飛ばすのは前の形の部屋の絵）。二重に飛ばない事だけ見る。 */
+    if (d.knife <= 1) ok('ナイフの絵は二回以上飛ばない（' + d.knife + '回・前の形の1回は③で見る）');
+    else ng('ナイフの絵が ' + d.knife + ' 回飛んでいる');
 
     const pages = d.pages.join('\n');
     if (pages.indexOf('死角なし、ヨシではなかった') >= 0) ok('労災の幕で終わる（死角なし、ヨシではなかった）');
@@ -267,19 +374,42 @@ try {
     const d = play('ap');
     if (d.fatal) { ng(d.fatal); return; }
     trail(d);
-    if (d.aps.length) note('行動力の推移 : ' + d.aps.join(' → ') + '（「きく」の直前で読んだ値）');
+    if (d.aps.length) note('行動力の推移 : ' + d.aps.join(' → ') + '（手を打つ直前で読んだ値）');
     if (d.err) { ng('経路を通せない：' + d.err); return; }
+    if (!TECHO) { checkOldAp(d); return; }
 
-    if (d.line.indexOf('不敵な笑み') >= 0) ok('犯人（' + d.who + '）に二度「きく」と見透かされる');
-    else ng('見透かされる帯が出ない：' + String(d.line).slice(0, 40));
-
-    if (d.ap === 0) ok('その場で行動力が0になる');
+    if (d.techo) ok('乗船の幕のあと帳面の画面が開く');
+    else ng('帳面の画面が開かない');
+    if (d.night > 0) ok('行動力が減ると夜が来て、扉に「労」が付く（' + d.night + '部屋）');
+    else ng('夜が来ない（扉に「労」が付かない）');
+    if (d.endKind.indexOf('行動力切れ') >= 0) ok('帳面の終わりは「行動力切れ」');
+    else ng('帳面の終わりが行動力切れでない：' + d.endKind);
+    if (d.ap === 0) ok('終わりの時の行動力は0');
     else ng('行動力が0になっていない（' + d.ap + '）');
 
     const pages = d.pages.join('\n');
     if (pages.indexOf('犯人は、また乗船する') >= 0) ok('完全黙秘の幕で終わる（犯人は、また乗船する）');
     else ng('完全黙秘の幕に届かない。読んだ幕 ' + d.pages.length + '枚：' + pages.replace(/\n/g, ' ').slice(0, 60));
     if (pages.indexOf('流　局') >= 0) ng('流局の幕が混ざっている（先に全員殺されている）');
+  });
+
+  /* ============================================================
+     ③ 前の形（ADV_TECHO = false の写し）で①②の前の手順
+     ============================================================ */
+  section('③', '前の形（帳面を切った写し）で①②', () => {
+    if (skipped) { note('ブラウザが見つからないため駆動を飛ばす（Edge か Chrome があれば通す）'); ok('駆動なし'); return; }
+    if (!TECHO) { note('帳面の無い本体なので、①②が前の形そのもの'); ok('①②で済み'); return; }
+    note('写しの一行 ' + TECHO_ON + ' を false に書き替えて通す（本体には触らない）');
+    const k = play('knife', probeOldPath);
+    if (k.fatal) ng('ナイフ：' + k.fatal);
+    else { trail(k); if (k.err) ng('ナイフの経路を通せない：' + k.err); else checkOldKnife(k); }
+    const a = play('ap', probeOldPath);
+    if (a.fatal) ng('時間切れ：' + a.fatal);
+    else {
+      trail(a);
+      if (a.aps.length) note('行動力の推移 : ' + a.aps.join(' → ') + '（「きく」の直前で読んだ値）');
+      if (a.err) ng('時間切れの経路を通せない：' + a.err); else checkOldAp(a);
+    }
   });
 } finally {
   if (tmpDir) fs.rmSync(tmpDir, { recursive: true, force: true });

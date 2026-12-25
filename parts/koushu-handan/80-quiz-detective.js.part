@@ -2974,6 +2974,15 @@
       '#advTechoRoot .adt-colR{flex:1 1 240px; min-width:0;}' +
       '#advTechoRoot .adt-scene{position:relative; width:100%; height:240px; border-radius:8px; overflow:hidden; background:#243040;}' +
       '#advTechoRoot .adt-scene svg{display:block;}' +
+      /* 低い横画面（高さ420px以下）では、表紙の間だけ詰めて一画面に収める（字・並びは同じ・釦は44px のまま）。 */
+      '@media (max-height: 420px){' +
+        '#advTechoRoot.adt-r-title .adt-head{padding:2px 10px;}' +
+        '#advTechoRoot .adt-v-title{padding:2px 10px 2px;}' +
+        '#advTechoRoot .adt-v-title .adt-box{padding:4px 10px; margin-bottom:4px; line-height:1.35;}' +
+        '#advTechoRoot .adt-v-title h2{margin:0;}' +
+        '#advTechoRoot .adt-v-title .adt-row{margin:0 0 8px;}' +
+        '#advTechoRoot .adt-v-title button{padding:3px 12px; line-height:1.3;}' +
+      '}' +
       '@media (orientation: portrait){ #advTechoRoot{display:none !important;} }';
     document.head.appendChild(st);
     const root = document.createElement('div'); root.id = 'advTechoRoot';
@@ -3070,6 +3079,8 @@
   /* ---- 表紙 ---- */
   function adtTitle(){
     const KH = ADV_KH, M = adtEl.main;
+    M.className = 'adt-main adt-v-title';
+    adtEl.root.className = 'adt-r-title';
     M.appendChild(adtBox('<h2>ミシシッピー現場猫事件</h2>七人の証言を帳面で突き合わせ、嘘を崩して、犯人を名指しする。'));
     const sv = adtLoadSave();
     if(sv) M.appendChild(adtRow(adtBtn('続きから（' + KH.LV[sv.lv].name + '）', function(){ adtReplay(sv); adtRender(); }, 'adt-wide adt-go')));
@@ -3340,6 +3351,8 @@
   function adtRender(){
     if(!adtEl) return;
     adtEl.main.innerHTML = '';
+    adtEl.main.className = 'adt-main';
+    adtEl.root.className = '';
     adtHead();
     if(adtView === 'rules') adtRules();
     else if(!adtG || adtView === 'title') adtTitle();
