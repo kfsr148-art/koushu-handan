@@ -102,6 +102,17 @@ _YM['adva-tn'] = 'なんじゅんめまで、とは、決めないのだ。';
 Object.keys(_CC.ADV_BLUNT_NEW).forEach(id => add(id, _CC.ADV_BLUNT_NEW[id], _YM[id] || _PP.say(_CC.ADV_BLUNT_NEW[id])));
 Object.keys(_CC.ADV_SHORT_IDS).forEach(id => { if (_CC.ADV_SHORT_SRC[id]) { return; } const g = _CC.advGen(T[id]); add(id + '-s', g, _PP.say(g)); });
 
+/* 枠 983（棚63）：シンプルの声の部品（中立・標準語）。字は本体の _simpleLine と一字も違わない切れ端。間に入る数は advn-<数>・牌の名は advt-<符号> */
+add('advp-attack', '攻め。', 'せめ。');
+add('advp-defend', '守り。', 'まもり。');
+add('advp-oshi', '巡目まで押す。', 'じゅんめまで、おす。');
+add('advp-sen', '6巡目までに字牌と端と対子を合わせて7枚。', 'ろくじゅんめまでに、ジハイと、はしと、トイツを、あわせて、ななまい。');
+add('advp-order', 'の順に切る。', 'の、じゅんに、きる。');
+add('advp-from', 'から切る。', 'から、きる。');
+add('advt-m5r', '赤五萬', 'アカウーマン');   // 枠 1072：赤五の牌の名（字は赤五萬・声は赤の読み）
+add('advt-p5r', '赤五筒', 'アカウーピン');
+add('advt-s5r', '赤五索', 'アカウーソー');
+
 module.exports = { T, SAY };
 if (require.main === module) {
   const ids = Object.keys(T);

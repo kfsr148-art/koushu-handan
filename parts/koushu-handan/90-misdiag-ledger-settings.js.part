@@ -2004,7 +2004,8 @@
     const _adv = _jHide ? null : adviceFor(a, hand, attack);   // 全判定の助言（v1484）。三場面が当たる手は今まで通り
     /* 枠 675：盤面の下の「声：ON／OFF」（localStorage modeLast）が OFF（mascot・none）の時は判定の声を鳴らさない。絵の口（gatePicSend）は下でそのまま送る。ON（both・voice・未設定）は今まで通り。 */
     const _voiceOff = (function(){ var m = null; try { m = localStorage.getItem('modeLast'); } catch(e){} return m === 'mascot' || m === 'none'; })();
-    if(!_voiceOff){ if(_adv && _adv.audio && !advSimpleOn()){ playAdvice(_adv, attack); } else { playVerdictOrScene(attack, (attack && !_jHide && !advSimpleOn()) ? sceneVoiceName(a, hand) : ''); } }   // 判定を声で告げる（攻めの三場面は長い声。v1480）（盤面から目を上げずに結果を受け取れる）
+    const _simpleVoice = !_voiceOff && !_jHide && advSimpleOn();   // 枠 983（棚63）：シンプルの声は字（_simpleLine）を組んだ後で鳴らす（下の _simpleAdv）
+    if(!_voiceOff && !_simpleVoice){ if(_adv && _adv.audio && !advSimpleOn()){ playAdvice(_adv, attack); } else { playVerdictOrScene(attack, (attack && !_jHide && !advSimpleOn()) ? sceneVoiceName(a, hand) : ''); } }   // 判定を声で告げる（攻めの三場面は長い声。v1480）（盤面から目を上げずに結果を受け取れる）
     lastAttack = attack;
     window._lastA = a;   // 人柄を切り替えたときに材料の一行を引き直すため
     try { if(typeof window.gatePicSend === 'function') window.gatePicSend(a.verdict); } catch(e){}   // 枠 655：受け口の小窓の絵を替える（設定の字が無ければ何もしない）
@@ -2061,16 +2062,21 @@
     window._lastCut23 = _CUT23;
     /* 枠 700（棚61）：シンプルの字。数は撤退予約線（retreatLine）と切り順「1」（_CUTV・枠 698）からだけ取る。元の無い文は出さない。方言に関わらず標準語 */
     window._simpleHasAdv = !!_adv;
+    window._simpleAdv = null;
     window._simpleLine = (function(){
       if(_jHide) return '';
       const s = [attack ? '攻め。' : '守り。'];
+      /* 枠 983（棚63）：声の列は字と同じ所で同じ順に積む（部品は ADV_TEXT の advp-・数は advn-・牌は advt-）。advp- の声がまだ無い間は飛ばす（opt）。頭は判定の一言（attack／defend）へ落ちる（fb） */
+      const au = [{ name: attack ? 'advp-attack' : 'advp-defend', fb: attack ? 'attack' : 'defend', gap: 0 }];
       const m = attack ? /^撤退予約線：([0-9]+)巡目までに一向聴/.exec(retreatLine || '') : null;
-      if(m) s.push(m[1] + '巡目まで押す。');
-      if(!attack && /^撤退予約線：6巡目までに字牌と端と対子を合わせて7枚/.test(retreatLine || '')) s.push('6巡目までに字牌と端と対子を合わせて7枚。');
+      if(m){ s.push(m[1] + '巡目まで押す。'); au.push({ name: 'advn-' + m[1], gap: 0.15 }, { name: 'advp-oshi', opt: true, gap: 0.07 }); }
+      if(!attack && /^撤退予約線：6巡目までに字牌と端と対子を合わせて7枚/.test(retreatLine || '')) { s.push('6巡目までに字牌と端と対子を合わせて7枚。'); au.push({ name: 'advp-sen', opt: true, gap: 0.15 }); }
       const t = (_CUTV && _CUTV.idx >= 0) ? judgedTiles[_CUTV.idx] : null;
-      if(t && t.suit !== 'cat'){ const nm = [t].concat(_CUT23.map(function(i){ return judgedTiles[i]; })).filter(function(x){ return x && x.suit !== 'cat'; }).map(toneTileName); s.push(nm.length > 1 ? nm.join('、') + 'の順に切る。' : nm[0] + 'から切る。'); }   // 枠 708：牌の名は 3 つまで
+      if(t && t.suit !== 'cat'){ const tl = [t].concat(_CUT23.map(function(i){ return judgedTiles[i]; })).filter(function(x){ return x && x.suit !== 'cat'; }), nm = tl.map(toneTileName); s.push(nm.length > 1 ? nm.join('、') + 'の順に切る。' : nm[0] + 'から切る。'); tl.forEach(function(x){ au.push(x.red ? { name: 'advt-' + advKey(x) + 'r', fb: 'advt-' + advKey(x), gap: 0.15 } : { name: 'advt-' + advKey(x), gap: 0.15 });   /* 枠 1072：赤五は字（赤五萬）と同じに赤の声（advt-m5r）・無ければ赤の無い声へ落ちる */ }); au.push({ name: nm.length > 1 ? 'advp-order' : 'advp-from', opt: true, gap: 0.07 }); }   // 枠 708：牌の名は 3 つまで
+      window._simpleAdv = { key: 'simple', text: s.join(''), audio: au };
       return s.join('');
     })();
+    if(_simpleVoice){ if(window._simpleLine && window._simpleAdv){ playAdvice(window._simpleAdv, attack); } else { playVerdictOrScene(attack, ''); } }   // 枠 983（棚63）：シンプルの声（字と同じ並び）。組めない時は今までどおり判定の一言
     let _hi = 0;
     const judgedHandHTML = judgedTiles.map(function(t){
       // 実物の猫牌も猫牌の一枚。現場猫を点けたときは、この牌も一緒に光る。
