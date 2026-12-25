@@ -14,9 +14,9 @@
   "dashboard",
   "my"
  ],
- "legs": 9,
- "done": false,
- "notified": false,
+ "legs": 10,
+ "done": true,
+ "notified": true,
  "total": 32520,
  "newThisRun": 30557,
  "droppedThisRun": 1729,
@@ -334,63 +334,65 @@
    "src": "d-npm",
    "q": "claude mahjong",
    "cur": {
-    "from": 67000
+    "from": 70000
    },
-   "pages": 268,
-   "got": 67000,
+   "pages": 280,
+   "got": 70000,
    "neu": 69,
    "dropped": 1,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "回数の制限が 20 回続いた（次の掘りでまた試す）",
    "fails": 0,
    "top": 1798190409814,
-   "zeroRun": 249,
+   "zeroRun": 261,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798191347158,
-   "limits": 17
+   "waitUntil": 1798191628630,
+   "limits": 20
   },
   "d-npm|claude dashboard": {
    "src": "d-npm",
    "q": "claude dashboard",
    "cur": {
-    "from": 66750
+    "from": 72750
    },
-   "pages": 267,
-   "got": 66750,
+   "pages": 291,
+   "got": 72750,
    "neu": 643,
    "dropped": 6,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "回数の制限が 20 回続いた（次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798189491266,
-   "zeroRun": 246,
+   "top": 1798191542286,
+   "zeroRun": 270,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798191345757,
-   "limits": 16
+   "waitUntil": 1798191696951,
+   "limits": 20
   },
   "d-npm|claude my": {
    "src": "d-npm",
    "q": "claude my",
    "cur": {
-    "from": 67000
+    "from": 69500
    },
-   "pages": 268,
-   "got": 67000,
+   "pages": 278,
+   "got": 69500,
    "neu": 182,
    "dropped": 2,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "回数の制限が 20 回続いた（次の掘りでまた試す）",
    "fails": 0,
    "top": 1798190252498,
-   "zeroRun": 247,
+   "zeroRun": 257,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798191347857,
-   "limits": 17
+   "waitUntil": 1798191626530,
+   "limits": 20
   }
  },
- "legAt": "2026-12-25T09:28:47.230Z",
+ "legAt": "2026-12-25T09:37:01.690Z",
  "press": "51754176828",
- "pressLegs": 9,
+ "pressLegs": 10,
  "pressPress": "51754176828",
- "updatedAt": "2026-12-25T09:34:47.857Z"
+ "updatedAt": "2026-12-25T09:40:36.952Z",
+ "why": "全部の掘り先が尽きた",
+ "noteAt": "2026-12-25T09:40:36.952Z"
 }
