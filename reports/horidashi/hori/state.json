@@ -27,11 +27,11 @@
   "止まり",
   "hang"
  ],
- "legs": 5,
+ "legs": 6,
  "done": false,
  "notified": false,
- "total": 32880,
- "newThisRun": 356,
+ "total": 32892,
+ "newThisRun": 368,
  "droppedThisRun": 4,
  "covered": {
   "d-hn|claude 止まり": {
@@ -101,6 +101,10 @@
   "d-gh-token|claude hang": {
    "top": 1798192355000,
    "at": "2026-12-25T10:34:56.270Z"
+  },
+  "d-qiita|tag:claudecode 止まり": {
+   "top": 1798191420000,
+   "at": "2026-12-25T10:51:42.394Z"
   }
  },
  "keys": {
@@ -232,17 +236,17 @@
    "src": "d-qiita",
    "q": "tag:claudecode 止まり",
    "cur": {
-    "page": 33
+    "page": 38
    },
-   "pages": 32,
-   "got": 3200,
-   "neu": 149,
+   "pages": 38,
+   "got": 3648,
+   "neu": 161,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798191420000,
-   "zeroRun": 0,
+   "zeroRun": 1,
    "lastErr": "間あけ 57 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-qiita|tag:claudecode hang": {
@@ -293,44 +297,44 @@
    "src": "d-npm",
    "q": "claude 止まり",
    "cur": {
-    "from": 9750
+    "from": 12000
    },
-   "pages": 39,
-   "got": 9750,
+   "pages": 48,
+   "got": 12000,
    "neu": 6,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798195097435,
-   "zeroRun": 18,
-   "waitUntil": 1798195517382,
-   "limits": 2,
+   "zeroRun": 27,
+   "waitUntil": 1798196037197,
+   "limits": 4,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude hang": {
    "src": "d-npm",
    "q": "claude hang",
    "cur": {
-    "from": 9250
+    "from": 12000
    },
-   "pages": 37,
-   "got": 9250,
+   "pages": 48,
+   "got": 12000,
    "neu": 54,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798194555743,
-   "zeroRun": 16,
-   "waitUntil": 1798195515980,
-   "limits": 2,
+   "zeroRun": 27,
+   "waitUntil": 1798196037896,
+   "limits": 4,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-25T10:38:04.429Z",
+ "legAt": "2026-12-25T10:46:41.453Z",
  "press": "51767245683",
- "pressLegs": 5,
+ "pressLegs": 6,
  "pressPress": "51767245683",
- "updatedAt": "2026-12-25T10:44:17.382Z"
+ "updatedAt": "2026-12-25T10:52:57.897Z"
 }
