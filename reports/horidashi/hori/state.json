@@ -27,11 +27,11 @@
   "止まり",
   "hang"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
- "total": 32769,
- "newThisRun": 245,
+ "total": 32812,
+ "newThisRun": 288,
  "droppedThisRun": 4,
  "covered": {
   "d-hn|claude 止まり": {
@@ -100,11 +100,11 @@
    "src": "d-gh-token",
    "q": "claude 止まり",
    "cur": {
-    "to": "2024-01-11",
+    "to": "2023-03-17",
     "span": 60,
     "page": 1
    },
-   "pages": 18,
+   "pages": 23,
    "got": 0,
    "neu": 0,
    "dropped": 0,
@@ -112,18 +112,18 @@
    "why": "",
    "fails": 0,
    "top": 0,
-   "zeroRun": 18,
+   "zeroRun": 23,
    "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-gh-token|claude hang": {
    "src": "d-gh-token",
    "q": "claude hang",
    "cur": {
-    "to": "2024-05-10",
+    "to": "2023-05-16",
     "span": 60,
     "page": 1
    },
-   "pages": 17,
+   "pages": 23,
    "got": 240,
    "neu": 106,
    "dropped": 4,
@@ -131,7 +131,7 @@
    "why": "",
    "fails": 0,
    "top": 1798192355000,
-   "zeroRun": 4,
+   "zeroRun": 10,
    "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-gh-releases|": {
@@ -224,18 +224,18 @@
    "src": "d-qiita",
    "q": "tag:claudecode 止まり",
    "cur": {
-    "page": 12
+    "page": 19
    },
-   "pages": 11,
-   "got": 1100,
-   "neu": 49,
+   "pages": 18,
+   "got": 1800,
+   "neu": 81,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798191420000,
    "zeroRun": 0,
-   "lastErr": "間あけ 58 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "lastErr": "間あけ 54 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-qiita|tag:claudecode hang": {
    "src": "d-qiita",
@@ -285,38 +285,38 @@
    "src": "d-npm",
    "q": "claude 止まり",
    "cur": {
-    "from": 4250
+    "from": 5750
    },
-   "pages": 17,
-   "got": 4250,
-   "neu": 3,
+   "pages": 23,
+   "got": 5750,
+   "neu": 6,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798193828650,
-   "zeroRun": 6
+   "top": 1798194146191,
+   "zeroRun": 2
   },
   "d-npm|claude hang": {
    "src": "d-npm",
    "q": "claude hang",
    "cur": {
-    "from": 4250
+    "from": 5750
    },
-   "pages": 17,
-   "got": 4250,
-   "neu": 46,
+   "pages": 23,
+   "got": 5750,
+   "neu": 54,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798193130873,
-   "zeroRun": 0
+   "top": 1798193761446,
+   "zeroRun": 2
   }
  },
- "legAt": "2026-12-25T10:12:39.758Z",
+ "legAt": "2026-12-25T10:20:57.257Z",
  "press": "51767245683",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "51767245683",
- "updatedAt": "2026-12-25T10:19:04.940Z"
+ "updatedAt": "2026-12-25T10:27:22.708Z"
 }
