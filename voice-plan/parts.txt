@@ -1250,3 +1250,12 @@ advd-sen-j.wav.wav	6じゅんめまでに、ジハイとはしとトイツを7�
 gate-err-key.wav.wav	合言葉が違うのじゃ。
 gate-err-hand.wav.wav	はいが読めんかった。
 gate-err-notgame.wav.wav	まーじゃんのきょくの画面ではないようじゃ。
+advp-attack.wav.wav	せめ。
+advp-defend.wav.wav	まもり。
+advp-oshi.wav.wav	じゅんめまで、おす。
+advp-sen.wav.wav	ろくじゅんめまでに、ジハイと、はしと、トイツを、あわせて、ななまい。
+advp-order.wav.wav	の、じゅんに、きる。
+advp-from.wav.wav	から、きる。
+advt-m5r.wav.wav	アカウーマン
+advt-p5r.wav.wav	アカウーピン
+advt-s5r.wav.wav	アカウーソー
