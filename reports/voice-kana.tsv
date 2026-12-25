@@ -1,4 +1,13 @@
 # 声のカナの台帳（枠 555）：名<TAB>声に渡した読みの字<TAB>VOICEVOX のカナ。雲の voice-m4a が声を作るたびに tools/voice-kana-merge.js で差し替える
+advp-attack.wav.wav	せめ。	セメ'
+advp-defend.wav.wav	まもり。	マモリ'
+advp-from.wav.wav	から、きる。	カラ'、キ'ル
+advp-order.wav.wav	の、じゅんに、きる。	ノ'、ジュ'ンニ、キ'ル
+advp-oshi.wav.wav	じゅんめまで、おす。	ジュンメマ'デ、オ'ス
+advp-sen.wav.wav	ろくじゅんめまでに、ジハイと、はしと、トイツを、あわせて、ななまい。	ロク'/ジュンメマ'デニ、ジ'ハイト、ハ'_シト、ト'イツオ、アワセ'テ、ナナマ'イ
+advt-m5r.wav.wav	アカウーマン	アカウ'ウマン
+advt-p5r.wav.wav	アカウーピン	アカ'ウウ/ピ'ン
+advt-s5r.wav.wav	アカウーソー	アカ'ウウ/ソ'オ
 advx-blunt-scene-nashi.wav.wav	このままだと上がれないのだ。リーチか、ないてヤクを付けるのだ。	コノ'/ママ'ダト/アガレナイ'/ノダ'、リ'イ_チカ、ナ'イテ/ヤ'クオ/_ツケ'ル/ノダ'
 advx-blunt-scene-some1.wav.wav	枚あるのだ。ほかの色から切って、	マ'イアル/ノダ'、ホカノ'/イロ'カラ/キ'ッテ
 advx-blunt-scene-some2.wav.wav	とジハイをのこしてそめるのだ。	トジ'ハイオ/ノコ'_シテ/ソメ'ル/ノダ'
