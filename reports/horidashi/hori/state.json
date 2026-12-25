@@ -14,12 +14,12 @@
   "dashboard",
   "my"
  ],
- "legs": 3,
+ "legs": 4,
  "done": false,
  "notified": false,
- "total": 9793,
- "newThisRun": 9312,
- "droppedThisRun": 247,
+ "total": 17529,
+ "newThisRun": 16711,
+ "droppedThisRun": 584,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
@@ -56,6 +56,10 @@
   "d-gh-token|claude mahjong": {
    "top": 1797966469000,
    "at": "2026-12-25T08:42:42.668Z"
+  },
+  "d-hn|claude my": {
+   "top": 1798170489000,
+   "at": "2026-12-25T08:48:42.418Z"
   }
  },
  "keys": {
@@ -81,14 +85,14 @@
    "src": "d-gh-token",
    "q": "claude dashboard",
    "cur": {
-    "to": "2026-10-27",
+    "to": "2026-07-14",
     "span": 15,
     "page": 4
    },
-   "pages": 34,
-   "got": 3216,
-   "neu": 3083,
-   "dropped": 79,
+   "pages": 73,
+   "got": 6895,
+   "neu": 6597,
+   "dropped": 187,
    "done": false,
    "why": "",
    "fails": 0,
@@ -99,14 +103,14 @@
    "src": "d-gh-token",
    "q": "claude my",
    "cur": {
-    "to": "2026-11-11",
-    "span": 15,
-    "page": 7
+    "to": "2026-08-28",
+    "span": 30,
+    "page": 10
    },
-   "pages": 33,
-   "got": 3133,
-   "neu": 2974,
-   "dropped": 89,
+   "pages": 72,
+   "got": 6665,
+   "neu": 6223,
+   "dropped": 301,
    "done": false,
    "why": "",
    "fails": 0,
@@ -165,17 +169,17 @@
    "src": "d-hn",
    "q": "claude my",
    "cur": {
-    "before": 1766615102
+    "before": 1202944306
    },
-   "pages": 33,
-   "got": 3300,
-   "neu": 2054,
-   "dropped": 61,
-   "done": false,
-   "why": "",
+   "pages": 46,
+   "got": 4494,
+   "neu": 2687,
+   "dropped": 78,
+   "done": true,
+   "why": "頁が空（一番古い所まで来た）",
    "fails": 0,
    "top": 1798170489000,
-   "zeroRun": 0
+   "zeroRun": 1
   },
   "d-reddit|mahjong": {
    "src": "d-reddit",
@@ -223,17 +227,17 @@
    "src": "d-zenn",
    "q": "",
    "cur": {
-    "page": 34
+    "page": 73
    },
-   "pages": 33,
-   "got": 1584,
-   "neu": 2,
+   "pages": 72,
+   "got": 3456,
+   "neu": 5,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798186686390,
-   "zeroRun": 8
+   "zeroRun": 16
   },
   "d-qiita|tag:claudecode mahjong": {
    "src": "d-qiita",
@@ -316,54 +320,54 @@
    "src": "d-npm",
    "q": "claude mahjong",
    "cur": {
-    "from": 8250
+    "from": 18000
    },
-   "pages": 33,
-   "got": 8250,
+   "pages": 72,
+   "got": 18000,
    "neu": 69,
    "dropped": 1,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798188124501,
-   "zeroRun": 14
+   "top": 1798188674184,
+   "zeroRun": 53
   },
   "d-npm|claude dashboard": {
    "src": "d-npm",
    "q": "claude dashboard",
    "cur": {
-    "from": 8250
+    "from": 18000
    },
-   "pages": 33,
-   "got": 8250,
+   "pages": 72,
+   "got": 18000,
    "neu": 643,
    "dropped": 6,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798188124501,
-   "zeroRun": 12
+   "top": 1798188449366,
+   "zeroRun": 51
   },
   "d-npm|claude my": {
    "src": "d-npm",
    "q": "claude my",
    "cur": {
-    "from": 8250
+    "from": 18000
    },
-   "pages": 33,
-   "got": 8250,
+   "pages": 72,
+   "got": 18000,
    "neu": 182,
    "dropped": 2,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798188124501,
-   "zeroRun": 12
+   "top": 1798188449366,
+   "zeroRun": 51
   }
  },
- "legAt": "2026-12-25T08:38:04.184Z",
+ "legAt": "2026-12-25T08:46:34.928Z",
  "press": "51754176828",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "51754176828",
- "updatedAt": "2026-12-25T08:44:31.867Z"
+ "updatedAt": "2026-12-25T08:53:01.265Z"
 }
