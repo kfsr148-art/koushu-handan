@@ -1,0 +1,273 @@
+{
+ "v": 1,
+ "runId": "2026-12-25T07:36:10.389Z",
+ "startedAt": "2026-12-25T07:36:10.389Z",
+ "word": "止まり",
+ "terms": [
+  "止まり",
+  "止まる",
+  "固まる",
+  "hang",
+  "stuck",
+  "freeze",
+  "frozen",
+  "deadlock",
+  "timeout",
+  "time out",
+  "resume",
+  "recover",
+  "watchdog",
+  "stall",
+  "止ま",
+  "固ま",
+  "再開",
+  "復帰"
+ ],
+ "query": [
+  "止まり",
+  "hang"
+ ],
+ "legs": 1,
+ "done": true,
+ "notified": true,
+ "total": 234,
+ "newThisRun": 101,
+ "droppedThisRun": 133,
+ "covered": {
+  "d-hn|claude 止まり": {
+   "top": 0,
+   "at": "2026-12-25T07:36:17.743Z"
+  },
+  "d-note|": {
+   "top": 1798184229000,
+   "at": "2026-12-25T07:37:55.549Z"
+  }
+ },
+ "keys": {
+  "d-gh-token|claude 止まり": {
+   "src": "d-gh-token",
+   "q": "claude 止まり",
+   "cur": {
+    "to": "2026-08-28",
+    "span": 60,
+    "page": 1
+   },
+   "pages": 2,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": false,
+   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "fails": 0,
+   "top": 0,
+   "zeroRun": 2
+  },
+  "d-gh-token|claude hang": {
+   "src": "d-gh-token",
+   "q": "claude hang",
+   "cur": {
+    "to": "2026-10-27",
+    "span": 60,
+    "page": 1
+   },
+   "pages": 2,
+   "got": 103,
+   "neu": 74,
+   "dropped": 3,
+   "done": false,
+   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "fails": 0,
+   "top": 1798168796000,
+   "zeroRun": 0
+  },
+  "d-gh-releases|": {
+   "src": "d-gh-releases",
+   "q": "",
+   "cur": {
+    "page": 3
+   },
+   "pages": 2,
+   "got": 200,
+   "neu": 1,
+   "dropped": 130,
+   "done": false,
+   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "fails": 0,
+   "top": 1798084501000,
+   "zeroRun": 0
+  },
+  "d-hn|claude 止まり": {
+   "src": "d-hn",
+   "q": "claude 止まり",
+   "cur": {},
+   "pages": 1,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "頁が空（一番古い所まで来た）",
+   "fails": 0,
+   "top": 0,
+   "zeroRun": 1
+  },
+  "d-hn|claude hang": {
+   "src": "d-hn",
+   "q": "claude hang",
+   "cur": {
+    "before": 1791499280
+   },
+   "pages": 2,
+   "got": 200,
+   "neu": 6,
+   "dropped": 0,
+   "done": false,
+   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "fails": 0,
+   "top": 1798148837000,
+   "zeroRun": 0
+  },
+  "d-reddit|止まり": {
+   "src": "d-reddit",
+   "q": "止まり",
+   "cur": {},
+   "pages": 0,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "取れない（HTTP 403・3 回落ちた）",
+   "fails": 3,
+   "top": 0,
+   "lastErr": "HTTP 403"
+  },
+  "d-reddit|hang": {
+   "src": "d-reddit",
+   "q": "hang",
+   "cur": {},
+   "pages": 0,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "取れない（HTTP 403・3 回落ちた）",
+   "fails": 3,
+   "top": 0,
+   "lastErr": "HTTP 403"
+  },
+  "d-zenn|": {
+   "src": "d-zenn",
+   "q": "",
+   "cur": {
+    "page": 3
+   },
+   "pages": 2,
+   "got": 96,
+   "neu": 2,
+   "dropped": 0,
+   "done": false,
+   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "fails": 0,
+   "top": 1798184147181,
+   "zeroRun": 0
+  },
+  "d-qiita|tag:claudecode 止まり": {
+   "src": "d-qiita",
+   "q": "tag:claudecode 止まり",
+   "cur": {
+    "page": 3
+   },
+   "pages": 2,
+   "got": 200,
+   "neu": 7,
+   "dropped": 0,
+   "done": false,
+   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "fails": 0,
+   "top": 1798184016000,
+   "zeroRun": 0
+  },
+  "d-qiita|tag:claudecode hang": {
+   "src": "d-qiita",
+   "q": "tag:claudecode hang",
+   "cur": {
+    "page": 2
+   },
+   "pages": 1,
+   "got": 9,
+   "neu": 1,
+   "dropped": 0,
+   "done": false,
+   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "fails": 0,
+   "top": 1798077354000,
+   "zeroRun": 0
+  },
+  "d-note|": {
+   "src": "d-note",
+   "q": "",
+   "cur": {},
+   "pages": 1,
+   "got": 24,
+   "neu": 1,
+   "dropped": 0,
+   "done": true,
+   "why": "RSS は新しい物だけ（遡れない）",
+   "fails": 0,
+   "top": 1798184229000,
+   "zeroRun": 0
+  },
+  "d-devto|": {
+   "src": "d-devto",
+   "q": "",
+   "cur": {},
+   "pages": 0,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "取れない（(a.tags || a.tag_list || []).map is not a function・3 回落ちた）",
+   "fails": 3,
+   "top": 0,
+   "lastErr": "(a.tags || a.tag_list || []).map is not a function"
+  },
+  "d-npm|claude 止まり": {
+   "src": "d-npm",
+   "q": "claude 止まり",
+   "cur": {
+    "from": 250
+   },
+   "pages": 1,
+   "got": 250,
+   "neu": 0,
+   "dropped": 0,
+   "done": false,
+   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "fails": 0,
+   "top": 1798181542111,
+   "zeroRun": 1
+  },
+  "d-npm|claude hang": {
+   "src": "d-npm",
+   "q": "claude hang",
+   "cur": {
+    "from": 250
+   },
+   "pages": 1,
+   "got": 250,
+   "neu": 9,
+   "dropped": 0,
+   "done": false,
+   "why": "止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）",
+   "fails": 0,
+   "top": 1798183441405,
+   "zeroRun": 0
+  }
+ },
+ "legAt": "2026-12-25T07:36:10.389Z",
+ "press": "51748160288",
+ "pressLegs": 1,
+ "pressPress": "51748160288",
+ "updatedAt": "2026-12-25T07:38:55.749Z",
+ "why": "止めの合図（2026-12-25T07:38:28.623Z）で止めた",
+ "noteAt": "2026-12-25T07:38:55.749Z"
+}
