@@ -14,7 +14,7 @@
   "dashboard",
   "my"
  ],
- "legs": 8,
+ "legs": 9,
  "done": false,
  "notified": false,
  "total": 32520,
@@ -334,63 +334,63 @@
    "src": "d-npm",
    "q": "claude mahjong",
    "cur": {
-    "from": 60250
+    "from": 67000
    },
-   "pages": 241,
-   "got": 60250,
+   "pages": 268,
+   "got": 67000,
    "neu": 69,
    "dropped": 1,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798190409814,
-   "zeroRun": 222,
+   "zeroRun": 249,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798190877381,
-   "limits": 11
+   "waitUntil": 1798191347158,
+   "limits": 17
   },
   "d-npm|claude dashboard": {
    "src": "d-npm",
    "q": "claude dashboard",
    "cur": {
-    "from": 59750
+    "from": 66750
    },
-   "pages": 239,
-   "got": 59750,
+   "pages": 267,
+   "got": 66750,
    "neu": 643,
    "dropped": 6,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798189491266,
-   "zeroRun": 218,
+   "zeroRun": 246,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798190875981,
-   "limits": 10
+   "waitUntil": 1798191345757,
+   "limits": 16
   },
   "d-npm|claude my": {
    "src": "d-npm",
    "q": "claude my",
    "cur": {
-    "from": 59500
+    "from": 67000
    },
-   "pages": 238,
-   "got": 59500,
+   "pages": 268,
+   "got": 67000,
    "neu": 182,
    "dropped": 2,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798190252498,
-   "zeroRun": 217,
+   "zeroRun": 247,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798190874582,
-   "limits": 11
+   "waitUntil": 1798191347857,
+   "limits": 17
   }
  },
- "legAt": "2026-12-25T09:20:56.719Z",
+ "legAt": "2026-12-25T09:28:47.230Z",
  "press": "51754176828",
- "pressLegs": 8,
+ "pressLegs": 9,
  "pressPress": "51754176828",
- "updatedAt": "2026-12-25T09:26:57.381Z"
+ "updatedAt": "2026-12-25T09:34:47.857Z"
 }
