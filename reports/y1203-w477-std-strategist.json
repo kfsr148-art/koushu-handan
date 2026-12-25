@@ -1,0 +1,2346 @@
+[
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「端牌が多い手」と言って、国士の芽が出た。乾坤一擲だ、十三種のうち、いま{n}種そろっているぞ。真ん中の牌から切り、{turn}巡目までに聴牌へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w071 乾坤一擲だ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と言って、国士の芽だ。十三種のうち、いま{n}種そろっているぞ。真ん中の牌から切り、端の牌と字牌を残すといい。",
+  "wordsUsedBeforeW477": [
+   "w050 端牌が多い手"
+  ],
+  "beforeW477": "「端牌が多い手」と言って、国士の芽だ。十三種のうち、いま{n}種そろっているぞ。真ん中の牌から切り、{turn}巡目までに聴牌へ進めるといい。"
+ },
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "国士の芽だ、十三種のうち{n}種まで陣がそろった。死中に活を求める、と言う。真ん中の牌から切り捨て、{turn}巡目までに聴牌へ持ち込むのが上策だ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w105 死中に活を求める"
+  ],
+  "colorUsed": [
+   "陣",
+   "上策"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "国士の芽だ、十三種のうち{n}種まで陣がそろった。真ん中の牌は捨て、端の牌と字牌で固めるのが上策だ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "国士の芽だ、十三種のうち{n}種まで陣がそろった。真ん中の牌から切り捨て、{turn}巡目までに聴牌へ持ち込むのが上策だ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "役満の芽が見えているぞ、好機到来だ。役に使う牌を残し、{turn}巡目までに聴牌へ進めるといい。",
+  "changed": true,
+  "round": 1,
+  "before": "役満の芽が見えているぞ。その役に使う牌を残し、使わぬ牌から切るといい。",
+  "wordsUsed": [
+   "w067 好機到来だ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 27,
+  "turnAdded": true,
+  "beforeTurn": "役満の芽が見えているぞ。役に使う牌を残し、使わぬ牌から切るといい。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "役満の芽が見えているぞ。役に使う牌を残し、{turn}巡目までに聴牌へ進めるといい。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "役満の芽だ、討って出るぞ。役に使う牌が本陣、固めて残せ。使わぬ牌から切り捨て、{turn}巡目までに聴牌を取れ。",
+  "changed": true,
+  "round": 1,
+  "before": "役満の芽だ、そなた。その役に使う牌が本陣、ここは崩さぬ。使わぬ牌から切り捨てよ。",
+  "wordsUsed": [
+   "w066 討って出るぞ"
+  ],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 25,
+  "turnAdded": true,
+  "beforeTurn": "役満の芽だ。役に使う牌が本陣、固めて残せ。切り捨てるのは、使わぬ牌からだ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "役満の芽だ。役に使う牌が本陣、固めて残せ。使わぬ牌から切り捨て、{turn}巡目までに聴牌を取れ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "対子が{n}組、「七対子の道」が見えているぞ。兵は詭道なり、と孫子は言う。一枚きりの牌を入れ替え、{turn}巡目までに聴牌へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w092 兵は詭道なり"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "対子が{n}組、「七対子の道」が見えているぞ。対子は崩さず、一枚の牌を入れ替えるといい。",
+  "wordsUsedBeforeW477": [
+   "w088 七対子の道"
+  ],
+  "beforeW477": "対子が{n}組、「七対子の道」が見えているぞ。一枚きりの牌を入れ替え、{turn}巡目までに聴牌へ進めるといい。"
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "七対子の形だ、奇襲の利く手になる。対子が{n}組、二枚一組の陣が並んでいる。浮いた一枚を入れ替え、{turn}巡目までに聴牌を取れ。",
+  "changed": true,
+  "round": 1,
+  "before": "七対子の形だ、対子が{n}組ある。二枚一組の陣は崩さぬ事だ。浮いた一枚を入れ替えよ。",
+  "wordsUsed": [
+   "w048 奇襲"
+  ],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 25,
+  "turnAdded": true,
+  "beforeTurn": "七対子の形だ。対子が{n}組、二枚一組の陣が並んでいる。対子の陣は残し、浮いた一枚を入れ替えよ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "七対子の形だ。対子が{n}組、二枚一組の陣が並んでいる。浮いた一枚を入れ替え、{turn}巡目までに聴牌を取れ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "刻子の三段撃ちが{n}組、対子が{m}組、「対々和の形」だぞ。順子になりそうな牌から切り、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w017 刻子の三段撃ち"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "刻子が{n}組、対子が{m}組、「対々和の形」だぞ。順子になりそうな牌から切り、刻子と対子を残すといい。",
+  "wordsUsedBeforeW477": [
+   "w090 対々和の形"
+  ],
+  "beforeW477": "刻子が{n}組、対子が{m}組、「対々和の形」だぞ。順子になりそうな牌から切り、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "対々和の形だ、兵を挙げよ。刻子{n}組に対子{m}組、魚鱗のごとく固まっている。順子になりそうな牌から切り、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 1,
+  "before": "対々和の形だ。刻子{n}組に対子{m}組、魚鱗のごとく固まっている。順子になりそうな牌から切り、固まりは崩さぬ事だ。",
+  "wordsUsed": [
+   "w068 兵を挙げよ"
+  ],
+  "colorUsed": [
+   "魚鱗"
+  ],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "対々和の形だ。刻子{n}組に対子{m}組、魚鱗のごとく固まっている。順子になりそうな牌から切り、固まった牌を残せ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対々和の形だ。刻子{n}組に対子{m}組、魚鱗のごとく固まっている。順子になりそうな牌から切り、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "精鋭ぞろいで、端の牌と字牌が{n}枚しかない。「タンヤオの形」と言って、リャンからパーの牌で作る手だ。",
+  "changed": true,
+  "round": 1,
+  "before": "端の牌と字牌が{n}枚しかない。「タンヤオの形」と言って、2〜8で作る手だ。",
+  "wordsUsed": [
+   "w057 精鋭"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 27,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w091 タンヤオの形"
+  ],
+  "beforeW477": "端の牌と字牌が{n}枚しかない。「タンヤオの形」と言って、リャンからパーの牌で作る手だ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "端の牌と字牌は{n}枚のみ。「断么九の素材」と言って、魚鱗の陣のごとく兵は真ん中に集まっているぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w035 魚鱗の陣"
+  ],
+  "colorUsed": [
+   "兵"
+  ],
+  "sentences": 2,
+  "longestSentence": 34,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w030 断么九の素材"
+  ],
+  "beforeW477": "端の牌と字牌は{n}枚のみ。「断么九の素材」と言って、兵は真ん中に集まっているぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と言う。兵は神速を貴ぶ、だ。受けの広い方を残し、{turn}巡目までに聴牌へまっすぐ押せ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w111 兵は神速を貴ぶ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "「配牌一向聴は天の恵み」と言う。あと一枚で聴牌だ。受けの広い方を残して、まっすぐ押せ。",
+  "wordsUsedBeforeW477": [
+   "w066 配牌一向聴は天の恵み"
+  ],
+  "beforeW477": "「配牌一向聴は天の恵み」と言う。受けの広い方を残し、{turn}巡目までに聴牌へまっすぐ押せ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "配牌で一向聴だ。疾きこと風の如く攻めよ。受けの広い方を残し、{turn}巡目までに聴牌を取るのが策だ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w072 疾きこと風の如く攻めよ"
+  ],
+  "colorUsed": [
+   "策"
+  ],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "あと一枚で聴牌だ。疾きこと風のごとく、まっすぐ押す。受けの広い方を残すのが策だ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "配牌で一向聴だ。疾きこと風のごとく、まっすぐ押す。受けの広い方を残し、{turn}巡目までに聴牌を取るのが策だ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "つながらない牌が{n}枚ある。先んずれば人を制す、だ。「孤立牌から切れ」と言う通り先に切り、{turn}巡目までに一向聴を取るぞ。",
+  "changed": true,
+  "round": 1,
+  "before": "つながらない牌が{n}枚ある。「孤立牌から切れ」と言う通り、そこから切って形を作るぞ。",
+  "wordsUsed": [
+   "w098 先んずれば人を制す"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "つながらない牌が{n}枚ある。「孤立牌から切れ」と言う通り、先に切って形を作るぞ。",
+  "wordsUsedBeforeW477": [
+   "w005 孤立牌から切れ"
+  ],
+  "beforeW477": "つながらない牌が{n}枚ある。「孤立牌から切れ」と言う通り先に切り、{turn}巡目までに一向聴を取るぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "「猫牌が四枚」と言って、つながらない牌が{n}枚ある。はぐれた兵から退かせ、{turn}巡目までに一向聴へ進軍せよ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w065 進軍せよ"
+  ],
+  "colorUsed": [
+   "兵",
+   "陣"
+  ],
+  "sentences": 2,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "「猫牌が四枚」と言って、つながらない牌が{n}枚ある。はぐれた兵から退かせ、陣を組み直せ。",
+  "wordsUsedBeforeW477": [
+   "w097 猫牌が四枚"
+  ],
+  "beforeW477": "「猫牌が四枚」と言って、つながらない牌が{n}枚ある。はぐれた兵から退かせ、{turn}巡目までに一向聴へ陣を進めよ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「ドラ持ち」と言って、一騎当千の打点の高い手だぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w043 一騎当千"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 24,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w055 ドラ持ち"
+  ],
+  "beforeW477": "「ドラ持ち」と言って、打点の高い手だぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "ドラの総大将を抱えた、一撃の重い手だ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w013 ドラの総大将"
+  ],
+  "colorUsed": [
+   "一撃"
+  ],
+  "sentences": 1,
+  "longestSentence": 18,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "ドラを抱えた、一撃の重い手だ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「受け入れが広い」と言って、有効牌の種類が多い手だ。廟算では勝ち目が多いぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w052 廟算"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 25,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w074 受け入れが広い"
+  ],
+  "beforeW477": "「受け入れが広い」と言って、有効牌の種類が多い手だ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "鶴翼の陣のごとく翼を広げた手だ、受け入れが広いぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w034 鶴翼の陣"
+  ],
+  "colorUsed": [
+   "鶴翼"
+  ],
+  "sentences": 1,
+  "longestSentence": 24,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "鶴翼のごとく翼を広げた手だ、受け入れが広いぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「両面を残せ」と言う。良い形がそろい、精鋭ぞろいだぞ。",
+  "changed": true,
+  "round": 2,
+  "before": "良い形がそろっているぞ。「両面を残せ」と言う通り、このまとまりは崩さぬ事だ。",
+  "wordsUsed": [
+   "w057 精鋭"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 15,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w008 両面を残せ"
+  ],
+  "beforeW477": "「両面を残せ」と言う。良い形がそろっているぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "良い形がそろっている、破竹の勢いだ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w044 破竹の勢い"
+  ],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 1,
+  "longestSentence": 17,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "良い形がそろっている、陣立ては上々だ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "守りに使える牌が少ない、肉を切らせて骨を断つ、だ。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少ない。ゆえに、押すぞ。",
+  "wordsUsed": [
+   "w106 肉を切らせて骨を断つ"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 24,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "守りに使える牌が少ない。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "守りに使える牌が少ない、背に川を置く陣だ。攻撃は最大の防御、と言う。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少ない。ならば、前に活路を開くのみだ。",
+  "wordsUsed": [
+   "w107 攻撃は最大の防御"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 20,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "守りに使える牌が少ない、背に川を置く陣だ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "浮いた牌が少なく、手に無駄が無いぞ。勝って兜の緒を締めよ、と言う。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w095 勝って兜の緒を締めよ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 17,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "浮いた牌が少なく、手に無駄が無いぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "浮き牌のはぐれ足軽が少ない、まとまった陣だぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w022 浮き牌のはぐれ足軽"
+  ],
+  "colorUsed": [
+   "兵",
+   "陣"
+  ],
+  "sentences": 1,
+  "longestSentence": 22,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "はぐれた兵のおらぬ陣だ、浮いた牌が少ないぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "対子が多く、手が見えているぞ。多々益々弁ず、と言う。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w116 多々益々弁ず"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 14,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が多く、手が見えているぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "対子の双璧が多い、攻め口の定まった手だ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w016 対子の双璧"
+  ],
+  "colorUsed": [
+   "攻め口"
+  ],
+  "sentences": 1,
+  "longestSentence": 19,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が多い、攻め口の定まった手だ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "染めの形が見えているぞ。「一色は三色に勝る」と言う。敵は本能寺にあり、だ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w100 敵は本能寺にあり"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 13,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w029 一色は三色に勝る"
+  ],
+  "beforeW477": "染めの形が見えているぞ。「一色は三色に勝る」と言う。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "染めの形が見えている、鋒矢の陣だ。旗印を一色にそろえた軍は強いぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w037 鋒矢の陣"
+  ],
+  "colorUsed": [
+   "旗印"
+  ],
+  "sentences": 2,
+  "longestSentence": 16,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "染めの形が見えている、旗印を一色にそろえた軍は強いぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "出陣せよ。まず{cut}から切り、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w060 出陣せよ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "まず{cut}から切るといい。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "まず{cut}から切り、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "一番槍をつけよ。初手は{cut}を切り、{turn}巡目までに一向聴へ手を進めよ。",
+  "changed": true,
+  "round": 1,
+  "before": "初手は{cut}だ、これを切って前へ進め。",
+  "wordsUsed": [
+   "w063 一番槍をつけよ"
+  ],
+  "colorUsed": [
+   "初手"
+  ],
+  "sentences": 2,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "初手は{cut}、切って手を前へ進めよ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "初手は{cut}を切り、{turn}巡目までに一向聴へ手を進めよ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "{yomi}が{n}枚ある、旗揚げだ。「混一色の道」と言う。{yomi}と字牌で染め、{turn}巡目までに一向聴を取るぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w074 旗揚げだ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 27,
+  "turnAdded": true,
+  "beforeTurn": "{yomi}が{n}枚ある。「混一色の道」と言う。ほかの色から切り、{yomi}と字牌を残して染めるぞ。",
+  "wordsUsedBeforeW477": [
+   "w026 混一色の道"
+  ],
+  "beforeW477": "{yomi}が{n}枚ある。「混一色の道」と言う。{yomi}と字牌で染め、{turn}巡目までに一向聴を取るぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "{yomi}が{n}枚ある、旗印は一色と決めよ。兵は拙速を尊ぶ、と言う。ほかの色から切り、{turn}巡目までに一向聴へ陣を進めるぞ。",
+  "changed": true,
+  "round": 1,
+  "before": "{yomi}が{n}枚ある、旗印は{yomi}と決めよ。ほかの色から切り、{yomi}と字牌で陣を染め上げるぞ。",
+  "wordsUsed": [
+   "w090 兵は拙速を尊ぶ"
+  ],
+  "colorUsed": [
+   "旗印",
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "{yomi}が{n}枚ある、旗印は一色と決めよ。ほかの色から切り、{yomi}と字牌で陣を染め上げるぞ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{yomi}が{n}枚ある、旗印は一色と決めよ。ほかの色から切り、{turn}巡目までに一向聴へ陣を進めるぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "{lab}の対子がある。「ポン材」と言う、電光石火で攻めよ。出たらすぐ鳴いて役を決め、{turn}巡目までに一向聴を取るぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w070 電光石火で攻めよ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子がある。「ポン材」と言う。出たらすぐ鳴いて、役を決めるぞ。",
+  "wordsUsedBeforeW477": [
+   "w031 ポン材"
+  ],
+  "beforeW477": "{lab}の対子がある。「ポン材」と言う。出たらすぐ鳴いて役を決め、{turn}巡目までに一向聴を取るぞ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "{lab}の対子がある、士気は高い。機を見て動くのが兵法だ。出たらすぐ鳴き、{turn}巡目までに一向聴へ進めよ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子がある。機を見て動くのが兵法、出たらすぐ鳴け。それで役が決まるぞ。",
+  "wordsUsed": [
+   "w051 士気"
+  ],
+  "colorUsed": [
+   "兵法"
+  ],
+  "sentences": 3,
+  "longestSentence": 24,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子がある。機を見て動くのが兵法だ。出たらすぐ鳴いて、役を決めよ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{lab}の対子がある。機を見て動くのが兵法だ。出たらすぐ鳴き、{turn}巡目までに一向聴へ進めよ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "役が無い、このままでは上がれぬぞ。彼を知り己を知れば百戦殆うからず、だ。{turn}巡目までの聴牌を目指し、立直か、鳴いて役を付けるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w091 彼を知り己を知れば百戦殆うからず"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "役が無い、このままでは上がれぬぞ。立直か、鳴いて役を付けるといい。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "役が無い、このままでは上がれぬぞ。{turn}巡目までの聴牌を目指し、立直か、鳴いて役を付けるといい。"
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "機先を制する手だが役が無い、このままでは上がれぬ。名分なき戦には勝てぬ。{turn}巡目までに聴牌を取り、立直か、鳴いて役を付けよ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w053 機先"
+  ],
+  "colorUsed": [
+   "戦"
+  ],
+  "sentences": 3,
+  "longestSentence": 27,
+  "turnAdded": true,
+  "beforeTurn": "手は速いが役が無い、このままでは上がれぬ。名分なき戦には勝てぬ。立直か、鳴いて役を付けよ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "手は速いが役が無い、このままでは上がれぬ。名分なき戦には勝てぬ。{turn}巡目までに聴牌を取り、立直か、鳴いて役を付けよ。"
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "九種九牌、休戦だ。捲土重来、陣を敷き直すつもりで流すといい。",
+  "changed": true,
+  "round": 1,
+  "before": "九種九牌だ。陣を敷き直すつもりで、流すのが基本だ。",
+  "wordsUsed": [
+   "w085 休戦だ",
+   "w103 捲土重来"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "九種九牌だ。陣を敷き直すつもりで、流すといい。",
+  "sentences": 2,
+  "longestSentence": 20
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "九種九牌だ。国士は9種だと約2%。三十六計逃げるに如かず、と言う。兵を惜しんで、流せ。",
+  "changed": true,
+  "round": 1,
+  "before": "九種九牌だ。国士は9種だと約2%。兵を無駄にするな、流せ。",
+  "wordsUsed": [
+   "w094 三十六計逃げるに如かず"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "九種九牌だ。国士は9種だと約2%。兵を惜しんで、流せ。",
+  "sentences": 4,
+  "longestSentence": 15
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "輜重が追いつかず、兵を割く値打ちの無い安い手だ。",
+  "changed": true,
+  "round": 1,
+  "before": "遠い上に、打点も安いぞ。兵を割く値打ちの無い戦だ。",
+  "wordsUsed": [
+   "w033 輜重"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "兵を割く値打ちの無い、打点の安い手だ。",
+  "sentences": 1,
+  "longestSentence": 23
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "「降りる勇気」と言う。上がっても打点の安い、寡兵の手だ。",
+  "changed": true,
+  "round": 1,
+  "before": "遠くて安い手だ。「降りる勇気」と言う。退くのも兵法のうちだ。",
+  "wordsUsed": [
+   "w056 寡兵"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w085 降りる勇気"
+  ],
+  "beforeW477": "「降りる勇気」と言う。上がっても打点の安い手だ。",
+  "sentences": 2,
+  "longestSentence": 16
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "鶏肋だ。兵站が延び切り、上がりまで山ひとつ越えるほど遠いぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w031 兵站",
+   "w058 鶏肋"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "この手は、上がりまで山ひとつ越えるほど遠いぞ。",
+  "sentences": 2,
+  "longestSentence": 25
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "「三向聴は見切り所」と言う。斥候の報せでは、上がりまで遠い手だ。",
+  "changed": true,
+  "round": 1,
+  "before": "「三向聴は見切り所」と言う。遠い手は早めに見切り、陣を固めるといい。",
+  "wordsUsed": [
+   "w049 斥候"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w069 三向聴は見切り所"
+  ],
+  "beforeW477": "「三向聴は見切り所」と言う。上がりまで遠い手だ。",
+  "sentences": 2,
+  "longestSentence": 17
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "烏合の衆だ。鶴翼も魚鱗も組めぬほど、形が悪くてまとまらないぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w042 烏合の衆"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "鶴翼も魚鱗も組めぬほど、形が悪くてまとまらないぞ。",
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "「愚形を嫌え」と言う。形が悪く、砂上の楼閣だ。",
+  "changed": true,
+  "round": 1,
+  "before": "形が悪い。「愚形を嫌え」と言う。乱れた陣は動かさぬ。",
+  "wordsUsed": [
+   "w054 砂上の楼閣"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w007 愚形を嫌え"
+  ],
+  "beforeW477": "「愚形を嫌え」と言う。形が悪く、陣の乱れた手だ。",
+  "sentences": 2,
+  "longestSentence": 11
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "字牌の城壁と老頭牌の古参兵が厚く、守れるぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w010 字牌の城壁",
+   "w029 老頭牌の古参兵"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "字牌と端の牌という城壁が厚く、守れるぞ。",
+  "sentences": 1,
+  "longestSentence": 21
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "「ベタオリの準備」と言う。字牌と端の牌で、籠城に足る蓄えがあるぞ。",
+  "changed": true,
+  "round": 1,
+  "before": "「ベタオリの準備」と言う。字牌と端は城壁だ、崩すな。",
+  "wordsUsed": [
+   "w047 籠城"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w080 ベタオリの準備"
+  ],
+  "beforeW477": "「ベタオリの準備」と言う。字牌と端の牌で、城壁は厚いぞ。",
+  "sentences": 2,
+  "longestSentence": 19
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "城壁にする安全牌が、少ないぞ。やれやれ、兵が足りぬ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w118 兵が足りぬ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "城壁にする安全牌が、少ないぞ。",
+  "sentences": 2,
+  "longestSentence": 14
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "「現物はまだ無い」と言う。安全牌が少なく、守りの備えが薄い。腹が減っては戦ができぬ、だ。",
+  "changed": true,
+  "round": 1,
+  "before": "「現物はまだ無い」と言う。安全牌が少ない。守りの備えを急げ。",
+  "wordsUsed": [
+   "w096 腹が減っては戦ができぬ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w082 現物はまだ無い"
+  ],
+  "beforeW477": "「現物はまだ無い」と言う。安全牌が少なく、守りの備えが薄い。",
+  "sentences": 3,
+  "longestSentence": 16
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "対子が多い。二枚ひと組の盾として、方円の陣が組める。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w036 方円の陣"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が多い。二枚ひと組の盾として、守りに回せる。",
+  "sentences": 2,
+  "longestSentence": 19
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "対子が多い。二段構えの守りが敷ける手だ。治にいて乱を忘れず、と言う。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w110 治にいて乱を忘れず"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が多い。二段構えの守りが敷ける手だ。",
+  "sentences": 3,
+  "longestSentence": 13
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "守りだ、城門を閉じよ。まず{cut}から切るといい。{keep}は城壁だ、残しておけ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w077 城門を閉じよ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "まず{cut}から切るといい。{keep}は城壁だ、残しておけ。",
+  "sentences": 3,
+  "longestSentence": 14
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と言う。転進せよ、{cut}を先に下げよ。{keep}は陣に残せ。",
+  "changed": true,
+  "round": 1,
+  "before": "「孤立牌から切れ」と言う。{cut}を先に下げよ。{keep}は崩すな。",
+  "wordsUsed": [
+   "w080 転進せよ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w005 孤立牌から切れ"
+  ],
+  "beforeW477": "「孤立牌から切れ」と言う。{cut}を先に下げよ。{keep}は陣に残せ。",
+  "sentences": 3,
+  "longestSentence": 15
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "対子が3組以上ある。同じ牌を2回続けて切れるゆえ、降りる時の盾になるぞ。柔よく剛を制す、と言う。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w114 柔よく剛を制す"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が3組以上ある。同じ牌を2回続けて切れるゆえ、降りる時の盾になるぞ。",
+  "sentences": 3,
+  "longestSentence": 25
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "対子の双璧は二枚の盾だ。同じ牌を2回続けて切れる。降りる時に物を言うぞ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子は二枚の盾だ。同じ牌を2回続けて切れる。退く時に物を言うぞ。",
+  "wordsUsed": [
+   "w016 対子の双璧"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子は二枚の盾だ。同じ牌を2回続けて切れる。降りる時に物を言うぞ。",
+  "sentences": 3,
+  "longestSentence": 12
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "対子が3組以上ある。同じ牌を2回続けて切れるゆえ、安全牌の代わりになるぞ。背に腹はかえられぬ、と言う。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w115 背に腹はかえられぬ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子が3組以上ある。同じ牌を2回続けて切れるゆえ、安全牌の代わりになるぞ。",
+  "sentences": 3,
+  "longestSentence": 26
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れる。安全牌の盾が足りぬ陣では、対子が代わりを務めるぞ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子は、同じ牌を2回続けて切れる。安全牌の足りぬ陣では、これが代わりの盾だ。",
+  "wordsUsed": [
+   "w023 安全牌の盾"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "対子は、同じ牌を2回続けて切れる。安全牌の足りぬ陣では、対子が代わりの盾だ。",
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "深追いは無用だ、追うのは一兎のみ。対子は、安全牌に回すぞ。",
+  "changed": true,
+  "round": 1,
+  "before": "二兎は追わぬ。対子は、安全牌に回すぞ。",
+  "wordsUsed": [
+   "w084 深追いは無用だ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "追うのは一兎のみ。対子は、安全牌に回すぞ。",
+  "sentences": 2,
+  "longestSentence": 16
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "定石では、二兎の対子は安全牌に回す。動かざること山の如しだ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w082 動かざること山の如しだ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "定石では、二兎の対子は安全牌に回す。動かざること山のごとし、だ。",
+  "sentences": 2,
+  "longestSentence": 17
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "{keep}は対子だ。本陣の守りとして、最後まで抱えておけ。堅守だ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w087 堅守だ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{keep}は対子だ。本陣の守りとして、最後まで抱えておけ。",
+  "sentences": 3,
+  "longestSentence": 18
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "{keep}の対子は、最後の砦。終いまで手元に置き、持久戦に持ち込め。",
+  "changed": true,
+  "round": 1,
+  "before": "{keep}の対子は、最後の砦だ。終いまで手放すな。",
+  "wordsUsed": [
+   "w083 持久戦に持ち込め"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{keep}の対子は、最後の砦。終いまで手元に置け。",
+  "sentences": 2,
+  "longestSentence": 18
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "ドラが浮いているぞ。定石どおり、先に切る。泣いて馬謖を斬る、だ。",
+  "changed": true,
+  "round": 1,
+  "before": "ドラが浮いているぞ。定石では、持たずに切る。",
+  "wordsUsed": [
+   "w104 泣いて馬謖を斬る"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "ドラが浮いているぞ。定石どおり、先に切る。",
+  "sentences": 3,
+  "longestSentence": 10
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "「ドラ浮き」と言う。孤立無援のドラは、惜しまず先に切れ。",
+  "changed": true,
+  "round": 1,
+  "before": "「ドラ浮き」と言う。孤立した兵は抱えるな、持たずに切れ。",
+  "wordsUsed": [
+   "w046 孤立無援"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w058 ドラ浮き"
+  ],
+  "beforeW477": "「ドラ浮き」と言う。孤立したドラは、惜しまず先に切れ。",
+  "sentences": 2,
+  "longestSentence": 17
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "振り込めば敵に塩を送る事になる。ドラの近くの牌は、6巡目までは切って、過ぎたら抱えよ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w109 敵に塩を送る"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "ドラの近くの牌は、6巡目までは切って、過ぎたら抱えよ。",
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "「ドラそば」と言う。ドラの近くの牌は、6巡目までは切れ。過ぎたら陣の内に抱え、静観せよ。",
+  "changed": true,
+  "round": 2,
+  "before": "「ドラそば」と言う。6巡目までは切れ。過ぎたら陣の内に抱えよ。",
+  "wordsUsed": [
+   "w089 静観せよ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w059 ドラそば"
+  ],
+  "beforeW477": "「ドラそば」と言う。ドラの近くの牌は、6巡目までは切れ。過ぎたら陣の内に抱えよ。",
+  "sentences": 3,
+  "longestSentence": 17
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "退き戦だ。字牌は、降りる時に切るために、最後まで抱えておけ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w075 退き戦だ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "字牌は、降りる時に切るために、最後まで抱えておけ。",
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "「安全牌を温存」と言う。字牌は退き口の備えだ、最後まで抱えよ。鳴かぬなら鳴くまで待とう時鳥、だ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w108 鳴かぬなら鳴くまで待とう時鳥"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w081 安全牌を温存"
+  ],
+  "beforeW477": "「安全牌を温存」と言う。字牌は退き口の備えだ、最後まで抱えよ。",
+  "sentences": 3,
+  "longestSentence": 18
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "退き口の備えだ、守りを固めよ。6巡目までに、字牌と端と対子を合わせて7枚にするぞ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w078 守りを固めよ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "退き口の備えだ。6巡目までに、字牌と端と対子を合わせて7枚にするぞ。",
+  "sentences": 2,
+  "longestSentence": 25
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "戦わずして勝つ、と孫子は言う。6巡目までに、字牌と端と対子を7枚そろえ、退き口を固めよ。",
+  "changed": true,
+  "round": 1,
+  "before": "「ベタオリの準備」と言う。6巡目までに、字牌と端と対子を7枚そろえよ。",
+  "wordsUsed": [
+   "w093 戦わずして勝つ"
+  ],
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "6巡目までに、字牌と端と対子を7枚そろえ、退き口を固めよ。",
+  "sentences": 2,
+  "longestSentence": 28
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「端のターツ」と言って、チャンタの芽だ。端牌の外堀か字牌の絡む組が、{n}組あるぞ。スー・ウー・ローの牌から切り、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 1,
+  "before": "「端のターツ」と言って、チャンタの芽だ。端の牌か字牌の絡む組が、{n}組あるぞ。四・五・六の牌から切り、その組を残すといい。",
+  "wordsUsed": [
+   "w011 端牌の外堀"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "「端のターツ」と言って、チャンタの芽だ。端の牌か字牌の絡む組が、{n}組あるぞ。スー・ウー・ローの牌から切り、端と字牌の組を残すといい。",
+  "wordsUsedBeforeW477": [
+   "w053 端のターツ"
+  ],
+  "beforeW477": "「端のターツ」と言って、チャンタの芽だ。端の牌か字牌の絡む組が、{n}組あるぞ。スー・ウー・ローの牌から切り、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "チャンタの芽だ。端の牌か字牌の絡む組が{n}組、虚実を突いて両端で戦う手になる。スー・ウー・ローの牌から切り、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 1,
+  "before": "チャンタの芽だ、端の牌か字牌の絡む組が{n}組ある。陣の両端を固めて戦う手だ。四・五・六の牌から切り、その組を残せ。",
+  "wordsUsed": [
+   "w040 虚実"
+  ],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "チャンタの芽だ。端の牌か字牌の絡む組が{n}組、陣の両端を固めて戦う手になる。スー・ウー・ローの牌から切り、端と字牌の組を残せ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "チャンタの芽だ。端の牌か字牌の絡む組が{n}組、陣の両端を固めて戦う手になる。スー・ウー・ローの牌から切り、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "{lab}の順子の長蛇の陣が二組ぶん、重なっているぞ。一盃口の芽だ。鳴かずに重なった並びを残し、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の並びが二組ぶん、重なっているぞ。一盃口の芽だ。鳴かずに、この並びの牌を残すといい。",
+  "wordsUsed": [
+   "w018 順子の長蛇の陣"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の並びが二組ぶん、重なっているぞ。一盃口の芽だ。鳴かずに、重なった並びを残すといい。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{lab}の並びが二組ぶん、重なっているぞ。一盃口の芽だ。鳴かずに重なった並びを残し、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "一盃口の芽だ。{lab}の並びが重なり、同じ雁行の陣が二つ並ぶ。鳴かずに重なった並びを残し、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 2,
+  "before": "一盃口の芽だ、{lab}の並びが重なっている。同じ陣を二つ並べる手、鳴けば消える役だ。鳴かずに、この並びを崩さぬ事だ。",
+  "wordsUsed": [
+   "w038 雁行の陣"
+  ],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "一盃口の芽だ。{lab}の並びが重なり、同じ陣が二つ並ぶ。鳴かずに、重なった並びを残せ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "一盃口の芽だ。{lab}の並びが重なり、同じ陣が二つ並ぶ。鳴かずに重なった並びを残し、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「両面を残せ」と言う。両面の組が{n}組、平和の芽だぞ。鳴かずに両面と雀頭の本丸を残し、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w015 雀頭の本丸"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "「両面を残せ」と言う。両面の組が{n}組、平和の芽だぞ。鳴かずに、両面と雀頭を残すといい。",
+  "wordsUsedBeforeW477": [
+   "w008 両面を残せ"
+  ],
+  "beforeW477": "「両面を残せ」と言う。両面の組が{n}組、平和の芽だぞ。鳴かずに両面と雀頭を残し、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "平和の芽だ。両面の鶴翼が{n}組、左右どちらからも兵を迎えられる。鳴かずに両面と雀頭を残し、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 1,
+  "before": "平和の芽だ、両面の組が{n}組ある。両面は、左右どちらからも兵を迎えられる陣だ。鳴かずに、両面と雀頭を崩さぬ事だ。",
+  "wordsUsed": [
+   "w019 両面の鶴翼"
+  ],
+  "colorUsed": [
+   "兵"
+  ],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "平和の芽だ。両面の組が{n}組、左右どちらからも兵を迎えられる。鳴かずに、両面と雀頭を残せ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "平和の芽だ。両面の組が{n}組、左右どちらからも兵を迎えられる。鳴かずに両面と雀頭を残し、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "役牌の旗印、{lab}の対子が一組ある。「ポン材」と言って、鳴けば役になるぞ。三枚目が出たら鳴き、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w028 役牌の旗印"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子が一組ある。「ポン材」と言って、鳴けば役になるぞ。対子は切らず、三枚目が出たら鳴くといい。",
+  "wordsUsedBeforeW477": [
+   "w031 ポン材"
+  ],
+  "beforeW477": "{lab}の対子が一組ある。「ポン材」と言って、鳴けば役になるぞ。三枚目が出たら鳴き、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "{lab}の対子が一組、手の旗印だ。三枚そろえば役が立つ、鬨の声を上げよ。三枚目が出たら鳴き、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子が一組、これが手の旗印だ。三枚そろえば、それだけで役が立つ。対子は切らず、三枚目が出たら鳴け。",
+  "wordsUsed": [
+   "w073 鬨の声を上げよ"
+  ],
+  "colorUsed": [
+   "旗印"
+  ],
+  "sentences": 3,
+  "longestSentence": 25,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子が一組、手の旗印だ。三枚そろえば役が立つ。対子は残し、三枚目が出たら鳴け。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{lab}の対子が一組、手の旗印だ。三枚そろえば役が立つ。三枚目が出たら鳴き、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "{lab}と{lab2}、「役牌が二組」だ。一組鳴けば役が付き、二組なら打点も上がるぞ。追撃せよ、出た方から鳴き、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w069 追撃せよ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "{lab}と{lab2}、「役牌が二組」だ。一組鳴けば役が付き、二組なら打点も上がるぞ。どちらも切らず、出た方から鳴くといい。",
+  "wordsUsedBeforeW477": [
+   "w032 役牌が二組"
+  ],
+  "beforeW477": "{lab}と{lab2}、「役牌が二組」だ。一組鳴けば役が付き、二組なら打点も上がるぞ。出た方から鳴き、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "{lab}と{lab2}の対子がある、二段構えで全軍突撃だ。一組鳴けば役が立ち、二組なら打点も上がる。先に出た方から鳴き、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w061 全軍突撃だ"
+  ],
+  "colorUsed": [
+   "二段構え"
+  ],
+  "sentences": 3,
+  "longestSentence": 26,
+  "turnAdded": true,
+  "beforeTurn": "{lab}と{lab2}の対子がある、二段構えの手だ。一組鳴けば役が立ち、二組なら打点も上がる。どちらも切らず、先に出た方から鳴け。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "{lab}と{lab2}の対子がある、二段構えの手だ。一組鳴けば役が立ち、二組なら打点も上がる。先に出た方から鳴き、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "孤立した字牌と端の牌が{n}枚、まとまりの少ない配牌だ。「安全牌を温存」と言う、守勢に回れ。ヤオチュー牌の砦は、手元に残すといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w012 ヤオチュー牌の砦",
+   "w088 守勢に回れ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [
+   "w081 安全牌を温存"
+  ],
+  "beforeW477": "孤立した字牌と端の牌が{n}枚、まとまりの少ない配牌だ。「安全牌を温存」と言う。字牌と端の牌は、手元に残すといい。"
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "孤立した字牌と端の牌が{n}枚、多勢に無勢で兵のそろわぬ配牌だ。臥薪嘗胆、字牌と端の牌を城壁に残せ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w041 多勢に無勢",
+   "w102 臥薪嘗胆"
+  ],
+  "colorUsed": [
+   "兵",
+   "動かざること山のごとし",
+   "城壁"
+  ],
+  "sentences": 2,
+  "longestSentence": 32,
+  "turnAdded": false,
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "孤立した字牌と端の牌が{n}枚、兵のそろわぬ配牌だ。動かざること山のごとし、字牌と端の牌を城壁に残せ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「小三元の気配」と言う、今が天王山だ。{lab}と{lab2}が、二枚以上ずつあるぞ。出たら鳴いて刻子にし、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w059 天王山"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "「小三元の気配」と言う。{lab}と{lab2}が、二枚以上ずつあるぞ。どちらも切らず、出たら鳴いて刻子にするといい。",
+  "wordsUsedBeforeW477": [
+   "w034 小三元の気配"
+  ],
+  "beforeW477": "「小三元の気配」と言う。{lab}と{lab2}が、二枚以上ずつあるぞ。出たら鳴いて刻子にし、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "小三元の芽だ、{lab}と{lab2}が二枚以上ずつある。残る一種を雀頭に据えれば、布陣が整う。三元牌は出たら鳴き、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w050 布陣"
+  ],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 25,
+  "turnAdded": true,
+  "beforeTurn": "小三元の芽だ、{lab}と{lab2}が二枚以上ずつある。残る一種を雀頭に据えれば、陣が整う。三元牌は切らず、出たら鳴け。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "小三元の芽だ、{lab}と{lab2}が二枚以上ずつある。残る一種を雀頭に据えれば、陣が整う。三元牌は出たら鳴き、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「大三元の入り口」と言う。白と發の伏兵と中の本陣が、三種とも二枚以上あるぞ。三元牌は出たら鳴き、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 1,
+  "before": "「大三元の入り口」と言う。白・發・中が、三種とも二枚以上あるぞ。三種とも切らず、出たら鳴いて刻子にするといい。",
+  "wordsUsed": [
+   "w006 發の伏兵",
+   "w007 中の本陣"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "「大三元の入り口」と言う。白・發・中が、三種とも二枚以上あるぞ。三元牌は残し、出たら鳴いて刻子にするといい。",
+  "wordsUsedBeforeW477": [
+   "w033 大三元の入り口"
+  ],
+  "beforeW477": "「大三元の入り口」と言う。白・發・中が、三種とも二枚以上あるぞ。三元牌は出たら鳴き、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "大三元の芽だ、白・發・中が三種とも二枚以上ある。三つの陣がそろえば、役満だ。三元牌の三本の矢は出たら鳴き、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w008 三元牌の三本の矢"
+  ],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "大三元の芽だ、白・發・中が三種とも二枚以上ある。三つの陣がそろえば、役満だ。三元牌は切らず、出たら鳴け。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "大三元の芽だ、白・發・中が三種とも二枚以上ある。三つの陣がそろえば、役満だ。三元牌は出たら鳴き、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「字一色の香り」と言う、突破せよ。字牌が{n}枚、対子も重なっているぞ。数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w064 突破せよ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "「字一色の香り」と言う。字牌が{n}枚、対子も重なっているぞ。数牌から切り、字牌は出たら鳴くといい。",
+  "wordsUsedBeforeW477": [
+   "w046 字一色の香り"
+  ],
+  "beforeW477": "「字一色の香り」と言う。字牌が{n}枚、対子も重なっているぞ。数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "字一色の芽だ、字牌が{n}枚ある。字牌だけで陣を固める、一騎当千の手だ。数牌から切って字牌は鳴き、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w043 一騎当千"
+  ],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "字一色の芽だ、字牌が{n}枚ある。字牌だけで陣を固める手だ。数牌から切り、字牌は出たら鳴け。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "字一色の芽だ、字牌が{n}枚ある。字牌だけで陣を固める手だ。数牌から切って字牌は鳴き、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「四喜の夢」と言う、先陣を切れ。風牌が{n}種、二枚以上ずつあるぞ。風牌は出たら鳴き、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w062 先陣を切れ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "「四喜の夢」と言う。風牌が{n}種、二枚以上ずつあるぞ。風牌は切らず、出たら鳴いて刻子にするといい。",
+  "wordsUsedBeforeW477": [
+   "w039 四喜の夢"
+  ],
+  "beforeW477": "「四喜の夢」と言う。風牌が{n}種、二枚以上ずつあるぞ。風牌は出たら鳴き、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "小四喜の芽だ、風牌が{n}種、二枚以上ずつある。三種を刻子に、残る一種を雀頭の本丸に据える陣だ。風牌は出たら鳴き、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w015 雀頭の本丸"
+  ],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 24,
+  "turnAdded": true,
+  "beforeTurn": "小四喜の芽だ、風牌が{n}種、二枚以上ずつある。三種を刻子に、残る一種を雀頭に据える陣だ。風牌は切らず、出たら鳴け。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "小四喜の芽だ、風牌が{n}種、二枚以上ずつある。三種を刻子に、残る一種を雀頭に据える陣だ。風牌は出たら鳴き、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「風牌が四種そろい」と言って、どれも二枚以上あるぞ。四種とも刻子になれば、大四喜だ。風牌の四天王は出たら鳴き、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w009 風牌の四天王"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "「風牌が四種そろい」と言って、どれも二枚以上あるぞ。四種とも刻子になれば、大四喜だ。風牌は切らず、出たら鳴くといい。",
+  "wordsUsedBeforeW477": [
+   "w038 風牌が四種そろい"
+  ],
+  "beforeW477": "「風牌が四種そろい」と言って、どれも二枚以上あるぞ。四種とも刻子になれば、大四喜だ。風牌は出たら鳴き、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "大四喜の芽だ、東の先鋒・南・西・北の浮き兵がどれも二枚以上ある。四方に陣を張る手、風林火山の風だ。風牌は出たら鳴き、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w001 東の先鋒",
+   "w004 北の浮き兵"
+  ],
+  "colorUsed": [
+   "陣",
+   "風林火山"
+  ],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "大四喜の芽だ、東・南・西・北がどれも二枚以上ある。四方に陣を張る手、風林火山の風だ。風牌は切らず、出たら鳴け。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "大四喜の芽だ、東・南・西・北がどれも二枚以上ある。四方に陣を張る手、風林火山の風だ。風牌は出たら鳴き、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「一色は三色に勝る」と言う。虎穴に入らずんば虎子を得ず、{yomi}が{n}枚で九蓮宝燈の芽だぞ。鳴かずにほかの色と字牌から切り、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 0,
+  "wordsUsed": [
+   "w097 虎穴に入らずんば虎子を得ず"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "「一色は三色に勝る」と言う。{yomi}が{n}枚、九蓮宝燈の芽だぞ。鳴かずに、ほかの色と字牌から切るといい。",
+  "wordsUsedBeforeW477": [
+   "w029 一色は三色に勝る"
+  ],
+  "beforeW477": "「一色は三色に勝る」と言う。{yomi}が{n}枚、九蓮宝燈の芽だぞ。鳴かずにほかの色と字牌から切り、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "天下分け目の一局だ、{yomi}が{n}枚で九蓮宝燈の芽がある。イーとキューを三枚ずつ、リャンからパーを一枚ずつ並べる陣だ。鳴かずにほかの色と字牌から切り捨て、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 1,
+  "before": "九蓮宝燈の芽だ、{yomi}が{n}枚ある。一と九を三枚ずつ、二から八を一枚ずつ並べる陣だ。鳴かずに、ほかの色と字牌から切り捨てよ。",
+  "wordsUsed": [
+   "w117 天下分け目"
+  ],
+  "colorUsed": [
+   "陣"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "九蓮宝燈の芽だ、{yomi}が{n}枚ある。イーとキューを三枚ずつ、リャンからパーを一枚ずつ並べる陣だ。鳴かずに、ほかの色と字牌から切り捨てよ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "九蓮宝燈の芽だ、{yomi}が{n}枚ある。イーとキューを三枚ずつ、リャンからパーを一枚ずつ並べる陣だ。鳴かずにほかの色と字牌から切り捨て、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "緑の牌が{n}枚、緑一色の芽だ。發の伏兵を「發は緑のやつ」と呼ぶ者もいる。ソーズのリャン・サン・スー・ロー・パーと發を残し、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 1,
+  "before": "緑の牌が{n}枚、緑一色の芽だ。「發は緑のやつ」と呼ぶ者もいる。索子の二・三・四・六・八と發のほかから、切るといい。",
+  "wordsUsed": [
+   "w006 發の伏兵"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 40,
+  "turnAdded": true,
+  "beforeTurn": "緑の牌が{n}枚、緑一色の芽だ。「發は緑のやつ」と呼ぶ者もいる。ソーズのリャン・サン・スー・ロー・パーと發を残し、ほかから切るといい。",
+  "wordsUsedBeforeW477": [
+   "w041 發は緑のやつ"
+  ],
+  "beforeW477": "緑の牌が{n}枚、緑一色の芽だ。「發は緑のやつ」と呼ぶ者もいる。ソーズのリャン・サン・スー・ロー・パーと發を残し、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "緑一色の芽だ、緑の牌が{n}枚ある。旗印は緑ひと色、兵は六種だけの鋒矢の陣だ。ソーズのリャン・サン・スー・ロー・パーと發を残し、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 1,
+  "before": "緑一色の芽だ、緑の牌が{n}枚ある。旗印は緑ひと色、兵は六種だけだ。索子の二・三・四・六・八と發を残し、ほかは切り捨てよ。",
+  "wordsUsed": [
+   "w037 鋒矢の陣"
+  ],
+  "colorUsed": [
+   "旗印",
+   "兵"
+  ],
+  "sentences": 3,
+  "longestSentence": 40,
+  "turnAdded": true,
+  "beforeTurn": "緑一色の芽だ、緑の牌が{n}枚ある。旗印は緑ひと色、兵は六種だけだ。ソーズのリャン・サン・スー・ロー・パーと發を残し、ほかは切り捨てよ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "緑一色の芽だ、緑の牌が{n}枚ある。旗印は緑ひと色、兵は六種だけだ。ソーズのリャン・サン・スー・ロー・パーと發を残し、{turn}巡目までに一向聴を取れ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 1,
+  "text": "「端牌が多い手」と言って、清老頭の芽だ。端牌の外堀、イーとキューの牌が、いま{n}枚あるぞ。イーとキューは出たら鳴き、{turn}巡目までに一向聴へ進めるといい。",
+  "changed": true,
+  "round": 1,
+  "before": "「端牌が多い手」と言って、清老頭の芽だ。一と九の牌が、いま{n}枚あるぞ。一と九は切らず、出たら鳴いて刻子にするといい。",
+  "wordsUsed": [
+   "w011 端牌の外堀"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と言って、清老頭の芽だ。イーとキューの牌が、いま{n}枚あるぞ。イーとキューは残し、出たら鳴いて刻子にするといい。",
+  "wordsUsedBeforeW477": [
+   "w050 端牌が多い手"
+  ],
+  "beforeW477": "「端牌が多い手」と言って、清老頭の芽だ。イーとキューの牌が、いま{n}枚あるぞ。イーとキューは出たら鳴き、{turn}巡目までに一向聴へ進めるといい。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "軍師",
+  "personaKey": "strategist",
+  "variant": 2,
+  "text": "清老頭の芽だ、イーとキューの牌が{n}枚ある。両翼だけで戦う、鶴翼の陣の極みだ。リャンからパーの牌と字牌から切り捨て、{turn}巡目までに一向聴を取れ。",
+  "changed": true,
+  "round": 1,
+  "before": "清老頭の芽だ、一と九の牌が{n}枚ある。両翼だけで戦う、鶴翼の極みだ。二から八の牌と字牌から切り捨てよ。",
+  "wordsUsed": [
+   "w034 鶴翼の陣"
+  ],
+  "colorUsed": [
+   "鶴翼"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "清老頭の芽だ、イーとキューの牌が{n}枚ある。両翼だけで戦う、鶴翼の極みだ。リャンからパーの牌と字牌から切り捨てよ。",
+  "wordsUsedBeforeW477": [],
+  "beforeW477": "清老頭の芽だ、イーとキューの牌が{n}枚ある。両翼だけで戦う、鶴翼の極みだ。リャンからパーの牌と字牌から切り捨て、{turn}巡目までに一向聴を取れ。"
+ }
+]

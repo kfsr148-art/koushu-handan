@@ -1,0 +1,2289 @@
+[
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「端牌が多い手」と申しまして、国士の芽ですの。十三種のうち、いま{n}種そろっていますわ。乾坤一擲、真ん中の牌から切って、{turn}巡目までに聴牌へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w068 乾坤一擲"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と申しまして、国士の芽ですの。十三種のうち、いま{n}種そろっていますわ。真ん中の牌から切って、端の牌と字牌を残しましょう。",
+  "wordsUsedW458": [
+   "w050 端牌が多い手"
+  ],
+  "beforeW477": "「端牌が多い手」と申しまして、国士の芽ですの。十三種のうち、いま{n}種そろっていますわ。真ん中の牌から切って、{turn}巡目までに聴牌へ進めましょう。"
+ },
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、国士の芽ですわ。イーソーの小鳥さんも入れた十三種のうち、もう{n}種そろっていますの。真ん中の牌からお切りあそばせ、{turn}巡目までに聴牌を目指しますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w001 イーソーの小鳥さん"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "あら、国士の芽ですわ。十三種のうち、もう{n}種そろっていますの。真ん中の牌からお切りあそばせ、端の牌と字牌は残しますわ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、国士の芽ですわ。十三種のうち、もう{n}種そろっていますの。真ん中の牌からお切りあそばせ、{turn}巡目までに聴牌を目指しますわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "役満の芽が見えていますわ。「人事を尽くして天命を待つ」と申しますもの。役に使う牌を残して、{turn}巡目までに聴牌を目指しますの。",
+  "changed": true,
+  "round": 1,
+  "before": "役満の芽が見えていますわ。その役に使う牌を残して、使わない牌から切りますの。",
+  "wordsUsed": [
+   "w119 人事を尽くして天命を待つ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "役満の芽が見えていますわ。役に使う牌を残して、使わない牌から切りますの。",
+  "wordsUsedW458": [],
+  "beforeW477": "役満の芽が見えていますわ。役に使う牌を残して、{turn}巡目までに聴牌を目指しますの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、役満の芽、百花繚乱の手ですわ。役に使う牌は、大事にお残しあそばせ。使わない牌から切って、{turn}巡目までに聴牌へ進めましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "あら、役満の芽ですわ。その役に使う牌は、大事にお残しあそばせ。使わない牌から切りましょう。",
+  "wordsUsed": [
+   "w077 百花繚乱"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "あら、役満の芽ですわ。役に使う牌は、大事にお残しあそばせ。使わない牌から切りましょう。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、役満の芽ですわ。役に使う牌は、大事にお残しあそばせ。使わない牌から切って、{turn}巡目までに聴牌へ進めましょう。"
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "対子が{n}組、「七対子の道」が見えていますわ。「先んずれば人を制す」と申しますの。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w111 先んずれば人を制す"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "対子が{n}組、「七対子の道」が見えていますわ。対子は崩さずに、一枚の牌を入れ替えましょう。",
+  "wordsUsedW458": [
+   "w088 七対子の道"
+  ],
+  "beforeW477": "対子が{n}組、「七対子の道」が見えていますわ。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌へ進めましょう。"
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "七対子の形ですわ、対子の連弾が{n}組ありますの。二枚ずつ揃うのは、美しいですもの。一枚きりの牌をお入れ替えあそばせ、{turn}巡目までに聴牌を目指しますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w015 対子の連弾"
+  ],
+  "colorUsed": [
+   "ですもの"
+  ],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "七対子の形ですわ、対子が{n}組ありますの。二枚ずつ揃うのは、美しいですもの。対子は崩さず、一枚の牌をお入れ替えあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "七対子の形ですわ、対子が{n}組ありますの。二枚ずつ揃うのは、美しいですもの。一枚きりの牌をお入れ替えあそばせ、{turn}巡目までに聴牌を目指しますわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "刻子の三重奏が{n}組、対子が{m}組、「対々和の形」ですわ。順子になりそうな牌から切って、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w016 刻子の三重奏"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "刻子が{n}組、対子が{m}組、「対々和の形」ですわ。順子になりそうな牌から切って、刻子と対子を残しましょう。",
+  "wordsUsedW458": [
+   "w090 対々和の形"
+  ],
+  "beforeW477": "刻子が{n}組、対子が{m}組、「対々和の形」ですわ。順子になりそうな牌から切って、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、対々和の形、フォルテの小節ですわ。刻子が{n}組、対子が{m}組ありますの。順子になりそうな牌からお切りあそばせ、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w046 フォルテ"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "あら、対々和の形ですわ。刻子が{n}組、対子が{m}組ありますの。刻子と対子は残して、順子になりそうな牌からお切りあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、対々和の形ですわ。刻子が{n}組、対子が{m}組ありますの。順子になりそうな牌からお切りあそばせ、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "端の牌と字牌が{n}枚しかありませんの。「タンヤオの形」と申しまして、ウーピンの梅の花などリャンからパーの牌で作りますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "端の牌と字牌が{n}枚しかありませんの。「タンヤオの形」と申しまして、2〜8で作る手ですわ。",
+  "wordsUsed": [
+   "w007 ウーピンの梅の花"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 31,
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w091 タンヤオの形"
+  ],
+  "beforeW477": "端の牌と字牌が{n}枚しかありませんの。「タンヤオの形」と申しまして、リャンからパーの牌で作る手ですわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、端の牌と字牌は{n}枚だけですわ。真ん中の牌ばかり、「断么九の素材」がそろっていますの。茶筅を振るように、手早く仕上がりますもの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w032 茶筅"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 2,
+  "longestSentence": 26,
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w030 断么九の素材"
+  ],
+  "beforeW477": "あら、端の牌と字牌は{n}枚だけですわ。真ん中の牌ばかり、「断么九の素材」がそろっていますの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と申しますわ。受けの広い方を残して、アレグロの速さで{turn}巡目までに聴牌へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w052 アレグロ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "「配牌一向聴は天の恵み」と申しますわ。あと一枚で聴牌ですの。受けの広い方を残して、まっすぐ押しますわ。",
+  "wordsUsedW458": [
+   "w066 配牌一向聴は天の恵み"
+  ],
+  "beforeW477": "「配牌一向聴は天の恵み」と申しますわ。受けの広い方を残して、{turn}巡目までに聴牌へ進めましょう。"
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、棚から牡丹餅、配牌で一向聴ですわ。受けの広い方をお残しあそばせ、わたくしと{turn}巡目までに聴牌へ参りましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w115 棚から牡丹餅"
+  ],
+  "colorUsed": [
+   "あら",
+   "わたくし"
+  ],
+  "sentences": 2,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "あら、あと一枚で聴牌ですわ。受けの広い方をお残しあそばせ。わたくしと、まっすぐ押して参りましょう。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、配牌で一向聴ですわ。受けの広い方をお残しあそばせ、わたくしと{turn}巡目までに聴牌へ参りましょう。"
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「孤立牌から切れ」と申しまして、つながらない牌が{n}枚ですの。花鋏を入れるように先に切って、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "つながらない牌が{n}枚ありますわ。「孤立牌から切れ」と申します通り、そこから切って形を作りましょう。",
+  "wordsUsed": [
+   "w043 花鋏"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "つながらない牌が{n}枚ありますわ。「孤立牌から切れ」と申します通り、先に切って形を作りましょう。",
+  "wordsUsedW458": [
+   "w005 孤立牌から切れ"
+  ],
+  "beforeW477": "「孤立牌から切れ」と申しまして、つながらない牌が{n}枚ですの。先に切って、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、「猫牌が四枚」ですわ。浮き牌の壁の花が{n}枚ありますの。先にお切りあそばせ、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "あら、「猫牌が四枚」ですわ。つながらない牌が{n}枚ありますの。そこからお切りあそばせ、形が整いますわ。",
+  "wordsUsed": [
+   "w021 浮き牌の壁の花"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "あら、「猫牌が四枚」ですわ。つながらない牌が{n}枚ありますの。先にお切りあそばせ、形が整いますわ。",
+  "wordsUsedW458": [
+   "w097 猫牌が四枚"
+  ],
+  "beforeW477": "あら、「猫牌が四枚」ですわ。つながらない牌が{n}枚ありますの。先にお切りあそばせ、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「ドラ持ち」と申しまして、打点の高い手ですの。赤五の紅一点のように、手が華やぎますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w012 赤五の紅一点"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 22,
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w055 ドラ持ち"
+  ],
+  "beforeW477": "「ドラ持ち」と申しまして、打点の高い手ですの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、ドラのご正客がいらしていますわ。打点の高い、楽しみな手ですの。",
+  "changed": true,
+  "round": 1,
+  "before": "あら、ドラがありますわ。打点の高い手ですもの、大事に育てましょう。",
+  "wordsUsed": [
+   "w013 ドラのご正客"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 2,
+  "longestSentence": 14,
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "あら、ドラがありますわ。打点の高い、楽しみな手ですの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「受け入れが広い」と申しまして、有効牌の種類が多い手ですの。クレッシェンドのように、伸びていきますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w048 クレッシェンド"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 29,
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w074 受け入れが広い"
+  ],
+  "beforeW477": "「受け入れが広い」と申しまして、有効牌の種類が多い手ですの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "受け入れが広いですわ、舞踏会のように、どの牌がいらしても喜んでお迎えできますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w059 舞踏会"
+  ],
+  "colorUsed": [
+   "いらしても"
+  ],
+  "sentences": 1,
+  "longestSentence": 31,
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "受け入れが広いですわ、どの牌がいらしても喜んでお迎えできますの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「両面を残せ」と申しますの。良い形がそろって、序破急の急まで見えていますわ。",
+  "changed": true,
+  "round": 2,
+  "before": "良い形がそろっていますわ。「両面を残せ」と申します通り、このまとまりは崩しませんわ。",
+  "wordsUsed": [
+   "w040 序破急"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 13,
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w008 両面を残せ"
+  ],
+  "beforeW477": "「両面を残せ」と申しますの。良い形がそろっていますわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、良い形がそろっていますわ。剣山に挿した花のように整った手は、美しいですもの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w041 剣山"
+  ],
+  "colorUsed": [
+   "あら",
+   "ですもの"
+  ],
+  "sentences": 2,
+  "longestSentence": 15,
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "あら、良い形がそろっていますわ。整った手は、美しいですもの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "守りに使える牌が少ないんですの。「虎穴に入らずんば虎子を得ず」と申しますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少ないんですの。ですから、押しますわ。",
+  "wordsUsed": [
+   "w113 虎穴に入らずんば虎子を得ず"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 15,
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "守りに使える牌が少ないんですの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "守りに使える牌が少なくて、デビュタントのように後ろへ下がれない手ですわ。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少ないですわ。それでしたら、迷わず前へ参りますの。",
+  "wordsUsed": [
+   "w060 デビュタント"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 25,
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "守りに使える牌が少なくて、後ろに下がれない手ですわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "浮いた牌が少なくて、袱紗さばきのように無駄のない手ですわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w033 袱紗さばき"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 19,
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "浮いた牌が少なくて、無駄のない手ですわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "浮いた牌が少ないですわ。打ち水をした庭のようにすっきりした手は、気持ちがよろしいですもの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w063 打ち水"
+  ],
+  "colorUsed": [
+   "ですもの"
+  ],
+  "sentences": 2,
+  "longestSentence": 21,
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "浮いた牌が少ないですわ。すっきりした手は、気持ちがよろしいですもの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "対子が多くて、手が見えていますわ。顔ぶれのそろった、一座建立の配牌ですの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w031 一座建立"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 16,
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "対子が多くて、手が見えていますわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、対子が多いですわ。行き先のはっきりした手は、迷いませんの。「案ずるより産むが易し」と申しますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w114 案ずるより産むが易し"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 2,
+  "longestSentence": 19,
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "あら、対子が多いですわ。行き先のはっきりした手は、迷いませんの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "濃茶のように練るほど濃くなる、染めの形が見えていますわ。「一色は三色に勝る」と申しますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w034 濃茶"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 16,
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w029 一色は三色に勝る"
+  ],
+  "beforeW477": "染めの形が見えていますわ。「一色は三色に勝る」と申しますの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、染めの形が見えていますわ。ピンズの真珠を連ねたように一色に揃った手は、美しいですもの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w008 ピンズの真珠"
+  ],
+  "colorUsed": [
+   "あら",
+   "ですもの"
+  ],
+  "sentences": 2,
+  "longestSentence": 16,
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "あら、染めの形が見えていますわ。一色に揃った手は、美しいですもの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "いざ、参りますわ。まず{cut}から切って、{turn}巡目までに一向聴を目指しますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w064 いざ、参りますわ"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "まず{cut}から切るといいですわ。",
+  "wordsUsedW458": [],
+  "beforeW477": "まず{cut}から切って、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "一気呵成に、{cut}からお切りあそばせ、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w066 一気呵成"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "{cut}からお切りあそばせ。手を前へ進めましょう。",
+  "wordsUsedW458": [],
+  "beforeW477": "{cut}からお切りあそばせ、{turn}巡目までに一向聴へ手を進めましょう。"
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "{yomi}が{n}枚ありますわ。「混一色の道」と申しますの。初志貫徹、{yomi}と字牌で染めて、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w069 初志貫徹"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "{yomi}が{n}枚ありますわ。「混一色の道」と申しますの。ほかの色から切って、{yomi}と字牌を残して染めましょう。",
+  "wordsUsedW458": [
+   "w026 混一色の道"
+  ],
+  "beforeW477": "{yomi}が{n}枚ありますわ。「混一色の道」と申しますの。{yomi}と字牌で染めて、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、{yomi}が{n}枚ありますわ。「一色は三色に勝る」と申しますもの。一意専心、ほかの色からお切りあそばせ、{turn}巡目までに一向聴を目指しますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w075 一意専心"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "あら、{yomi}が{n}枚ありますわ。「一色は三色に勝る」と申しますもの。ほかの色からお切りあそばせ、{yomi}と字牌で染めますの。",
+  "wordsUsedW458": [
+   "w029 一色は三色に勝る"
+  ],
+  "beforeW477": "あら、{yomi}が{n}枚ありますわ。「一色は三色に勝る」と申しますもの。ほかの色からお切りあそばせ、{turn}巡目までに一向聴を目指しますの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "{lab}の対子、役牌の家紋がありますわ。「ポン材」と申しますの。出たらすぐ鳴いて、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w028 役牌の家紋"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子がありますわ。「ポン材」と申しますの。出たらすぐ鳴いて、役を決めましょう。",
+  "wordsUsedW458": [
+   "w031 ポン材"
+  ],
+  "beforeW477": "{lab}の対子がありますわ。「ポン材」と申しますの。出たらすぐ鳴いて、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、{lab}の対子がありますわ。「好機逸すべからず」と申しますもの。出たら遠慮なさらずお鳴きあそばせ、{turn}巡目までに一向聴を目指しますの。",
+  "changed": true,
+  "round": 1,
+  "before": "あら、{lab}の対子がありますわ。出たら遠慮なさらず、すぐお鳴きあそばせ。それで役が決まりますの。",
+  "wordsUsed": [
+   "w110 好機逸すべからず"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 2,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "あら、{lab}の対子がありますわ。出たら遠慮なさらず、すぐお鳴きあそばせ。役が決まりますの。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、{lab}の対子がありますわ。出たら遠慮なさらずお鳴きあそばせ、{turn}巡目までに一向聴を目指しますの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "役が無くて、このままだと上がれませんわ。「蒔かぬ種は生えぬ」と申しますもの。{turn}巡目までの聴牌を目指して、臨機応変に立直か、鳴いて役を付けますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w112 蒔かぬ種は生えぬ",
+   "w091 臨機応変"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "役が無くて、このままだと上がれませんわ。立直か、鳴いて役を付けますの。",
+  "wordsUsedW458": [],
+  "beforeW477": "役が無くて、このままだと上がれませんわ。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けますの。"
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、役が一つも無くて、このままだと上がれませんわ。「為せば成る」と申しますの。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w117 為せば成る"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "あら、このままだと上がれませんわ。役が一つも無いんですの。立直をかけるか、鳴いて役を付けましょう。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、このままだと上がれませんわ。役が一つも無いんですの。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けましょう。"
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "九種九牌ですわ。ごきげんよう、潔くお流しあそばせ。「明日は明日の風が吹く」と申しますもの。",
+  "changed": true,
+  "round": 1,
+  "before": "九種九牌ですわ。ここは潔く、お流しあそばせ。",
+  "wordsUsed": [
+   "w089 ごきげんよう",
+   "w120 明日は明日の風が吹く"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "九種九牌ですわ。潔く、お流しあそばせ。"
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "九種九牌ですわ、お暇いたしますの。国士は9種だと約2%ですから、流すのが基本ですわ。休符も音楽のうちですもの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w083 お暇いたします",
+   "w050 休符"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "九種九牌ですわ。国士は9種だと約2%ですから、流すのが基本ですの。"
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "薄茶のように軽くて、無理をするお値打ちの無い、打点の安い手ですわ。「命あっての物種」と申しますの。",
+  "changed": true,
+  "round": 1,
+  "before": "遠い上に、打点も安いですわ。無理をするお値打ちはありませんの。",
+  "wordsUsed": [
+   "w035 薄茶",
+   "w105 命あっての物種"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "無理をするお値打ちの無い、打点の安い手ですわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "「降りる勇気」と申しますわ。上がっても、水揚げの足りない花のように打点の安い手ですの。「果報は寝て待て」とも申しますもの。",
+  "changed": true,
+  "round": 1,
+  "before": "遠くて安い手ですわ。「降りる勇気」と申しますわ。欲張るのは、はしたないですわ。",
+  "wordsUsed": [
+   "w042 水揚げ",
+   "w098 果報は寝て待て"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w085 降りる勇気"
+  ],
+  "beforeW477": "「降りる勇気」と申しますわ。上がっても、打点の安い手ですの。"
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "この手は、アンダンテで歩くには、上がりまでの道のりが遠すぎますわ。「待てば海路の日和あり」と申しますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w053 アンダンテ",
+   "w097 待てば海路の日和あり"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "この手は、上がりまでの道のりが遠すぎますわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "「三向聴は見切り所」と申しますわ。上がりまで遠い、フェルマータの掛かった手ですの。「急いては事を仕損じる」とも申しますもの。",
+  "changed": true,
+  "round": 1,
+  "before": "上がりは遠いですわ。「三向聴は見切り所」と申しますわ。早めにお見切りあそばせ。",
+  "wordsUsed": [
+   "w049 フェルマータ",
+   "w096 急いては事を仕損じる"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w069 三向聴は見切り所"
+  ],
+  "beforeW477": "「三向聴は見切り所」と申しますわ。上がりまで、遠い手ですの。"
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "カンチャンの飛び石のように形が悪くて、お行儀よくまとまりませんわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w024 カンチャンの飛び石"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "形が悪くて、お行儀よくまとまりませんわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "「愚形を嫌え」と申しますわ。ペンチャンの袋小路のように、形が悪くて伸びにくい手ですの。",
+  "changed": true,
+  "round": 1,
+  "before": "形が悪いですわ。「愚形を嫌え」と申しますわ。伸びにくい手ですの。",
+  "wordsUsed": [
+   "w026 ペンチャンの袋小路"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w007 愚形を嫌え"
+  ],
+  "beforeW477": "「愚形を嫌え」と申しますわ。形が悪くて、伸びにくい手ですの。"
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "字牌と端牌のお詰めが多くて、アフタヌーンティーのようにゆったり守れますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w020 端牌のお詰め",
+   "w057 アフタヌーンティー"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "字牌と端の牌が多くて、安心して守れますわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "「ベタオリの準備」と申しますの。字牌と端の牌が多くて、園遊会に傘の備えがあるように心強いですわ。",
+  "changed": true,
+  "round": 1,
+  "before": "「ベタオリの準備」と申しますわ。字牌と端の牌が多くて、心強いですわ。",
+  "wordsUsed": [
+   "w056 園遊会"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w080 ベタオリの準備"
+  ],
+  "beforeW477": "「ベタオリの準備」と申しますの。字牌と端の牌が多くて、心強いですわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "安全牌のお日傘が少なくて、ピアニッシモのように心もとないですわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w019 安全牌のお日傘",
+   "w047 ピアニッシモ"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "安全牌が少なくて、心もとないですわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "「現物はまだ無い」と申しますわ。現物のお墨付きどころか、安全牌も少ないんですの。",
+  "changed": true,
+  "round": 1,
+  "before": "「現物はまだ無い」と申しますわ。安全牌が少ないですから、ご用心あそばせ。",
+  "wordsUsed": [
+   "w023 現物のお墨付き"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w082 現物はまだ無い"
+  ],
+  "beforeW477": "「現物はまだ無い」と申しますわ。安全牌が、少ないんですの。"
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "おそろいの対子が多くて、守りに回せますわ。「備えあれば憂いなし」と申しますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w094 備えあれば憂いなし"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "おそろいの対子が多くて、守りに回せますわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "対子が多いですわ。二枚ずつある牌は、転ばぬ先の杖として守りに回せますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w095 転ばぬ先の杖"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "対子が多いですわ。二枚ずつある牌は、守りに回せますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "お淑やかに、まず{cut}からお切りあそばせ。{keep}は手元に残しますの。「君子危うきに近寄らず」と申しますもの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w086 お淑やかに",
+   "w092 君子危うきに近寄らず"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "まず{cut}からお切りあそばせ。{keep}は手元に残しますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と申しますわ。メトロノームのように淡々と、まず{cut}から。{keep}は残しておきますの。「石橋を叩いて渡る」と申しますもの。",
+  "changed": true,
+  "round": 1,
+  "before": "「孤立牌から切れ」と申しますわ。まず{cut}ですわ。{keep}は残しておきますの。",
+  "wordsUsed": [
+   "w054 メトロノーム",
+   "w093 石橋を叩いて渡る"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w005 孤立牌から切れ"
+  ],
+  "beforeW477": "「孤立牌から切れ」と申しますわ。まず{cut}から。{keep}は残しておきますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "対子が3組以上ありますわ。同じ牌を2回続けて切れますから、降りる時の盾になりますの。「念には念を入れよ」と申しますもの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w101 念には念を入れよ"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "対子が3組以上ありますわ。同じ牌を2回続けて切れますから、降りる時の盾になりますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れますの。降りる時に柳に風と受け流せる、頼れる盾ですわ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子は、同じ牌を2回続けて切れますの。降りる時に、二度も守ってくれますわ。",
+  "wordsUsed": [
+   "w087 柳に風"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "対子は、同じ牌を2回続けて切れますの。降りる時の、頼れる盾ですわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "対子が3組以上ありますわ。同じ牌を2回続けて切れますから、安全牌の代わりになりますの。「柳に雪折れなし」と申しますもの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w100 柳に雪折れなし"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "対子が3組以上ありますわ。同じ牌を2回続けて切れますから、安全牌の代わりになりますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れますの。借景のように、足りない安全牌の代わりになりますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w061 借景"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "対子は、同じ牌を2回続けて切れますの。足りない安全牌の、代わりになりますわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "追うのは一兎だけですわ。対子は奥ゆかしく、安全牌に回しますの。「雉も鳴かずば撃たれまい」と申しますもの。",
+  "changed": true,
+  "round": 1,
+  "before": "二兎は追いませんわ。対子は、安全牌に回しますの。",
+  "wordsUsed": [
+   "w090 奥ゆかしく",
+   "w107 雉も鳴かずば撃たれまい"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "追うのは一兎だけですわ。対子は、安全牌に回しますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "定石では、二兎の対子は安全牌に回しますの。欲張らないのが、和敬清寂のたしなみですわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w030 和敬清寂"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "定石では、二兎の対子は安全牌に回しますの。欲張らないのが、たしなみですわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "{keep}は対子ですから、隠忍自重、最後まで抱えておきますわ。「沈黙は金」と申しますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w080 隠忍自重",
+   "w102 沈黙は金"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "{keep}は対子ですから、最後まで抱えておきますわ。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "{keep}は対子ですの。深窓にこもる令嬢のように、最後まで大切にお持ちあそばせ。「能ある鷹は爪を隠す」と申しますもの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w081 深窓にこもる",
+   "w103 能ある鷹は爪を隠す"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "{keep}は対子ですの。最後まで、大切にお持ちあそばせ。"
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "ドラが浮いていますわ。ごめんあそばせ、定石どおり先に切りますの。「触らぬ神に祟りなし」と申しますもの。",
+  "changed": true,
+  "round": 1,
+  "before": "ドラが浮いていますわ。定石では、持たずに切りますの。",
+  "wordsUsed": [
+   "w088 ごめんあそばせ",
+   "w104 触らぬ神に祟りなし"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "ドラが浮いていますわ。定石どおり、先に切りますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "「ドラ浮き」と申しますわ。惜しくても泰然自若、浮いたドラは先にお切りあそばせ。「負けるが勝ち」と申しますもの。",
+  "changed": true,
+  "round": 1,
+  "before": "「ドラ浮き」と申しますわ。惜しくても、持たずにお切りあそばせ。",
+  "wordsUsed": [
+   "w078 泰然自若",
+   "w099 負けるが勝ち"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w058 ドラ浮き"
+  ],
+  "beforeW477": "「ドラ浮き」と申しますわ。惜しくても、浮いたドラは先にお切りあそばせ。"
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "ドラの近くの牌は、門限の6巡目まではお切りあそばせ。過ぎたら、名残の茶事のように静かに抱えますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w082 門限",
+   "w036 名残の茶事"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "ドラの近くの牌は、6巡目まではお切りあそばせ。過ぎたら抱えますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "「ドラそば」と申しますわ。ドラの近くの牌は、6巡目までは切って、過ぎたら残心を忘れず抱えますの。",
+  "changed": true,
+  "round": 2,
+  "before": "「ドラそば」と申しますわ。6巡目までは切って、過ぎたら抱えますわ。",
+  "wordsUsed": [
+   "w038 残心"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w059 ドラそば"
+  ],
+  "beforeW477": "「ドラそば」と申しますわ。ドラの近くの牌は、6巡目までは切って、過ぎたら抱えますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "白のお懐紙のような字牌は、降りる時に切るために、最後までお持ちあそばせ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w002 白のお懐紙"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "字牌は、降りる時に切るために、最後までお持ちあそばせ。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "「安全牌を温存」と申しますわ。字牌のお軸は降りる時のために、明鏡止水の心で最後まで抱えますの。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w011 字牌のお軸",
+   "w079 明鏡止水"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w081 安全牌を温存"
+  ],
+  "beforeW477": "「安全牌を温存」と申しますわ。字牌は降りる時のために、最後まで抱えますの。"
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "守破離の守ですわ。6巡目までに、字牌と端と対子を、合わせて7枚おそろえあそばせ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w039 守破離"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "6巡目までに、字牌と端と対子を、合わせて7枚おそろえあそばせ。"
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "雨宿りですわ。6巡目までに、字牌と端と対子を7枚、お守りとしてそろえますの。",
+  "changed": true,
+  "round": 1,
+  "before": "「ベタオリの準備」と申しますわ。6巡目までに、字牌と端と対子を7枚にしますの。",
+  "wordsUsed": [
+   "w085 雨宿り"
+  ],
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "6巡目までに、字牌と端と対子を7枚、お守りとしてそろえますの。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「端のターツ」と申しまして、チャンタの芽ですの。端の牌か字牌の絡む組が、{n}組ありますわ。凛として、スー・ウー・ローの牌から切って、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「端のターツ」と申しまして、チャンタの芽ですの。端の牌か字牌の絡む組が、{n}組ありますわ。四・五・六の牌から切って、その組を残しましょう。",
+  "wordsUsed": [
+   "w071 凛として"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "「端のターツ」と申しまして、チャンタの芽ですの。端の牌か字牌の絡む組が、{n}組ありますわ。スー・ウー・ローの牌から切って、端と字牌の組を残しましょう。",
+  "wordsUsedW458": [
+   "w053 端のターツ"
+  ],
+  "beforeW477": "「端のターツ」と申しまして、チャンタの芽ですの。端の牌か字牌の絡む組が、{n}組ありますわ。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、チャンタの芽ですわ。端牌のお詰めか字牌の絡む組が、{n}組ありますの。スー・ウー・ローの牌からお切りあそばせ、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "あら、チャンタの芽ですわ。端の牌か字牌の絡む組が、{n}組ありますの。四・五・六の牌からお切りあそばせ、その組は残しますわ。",
+  "wordsUsed": [
+   "w020 端牌のお詰め"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 39,
+  "turnAdded": true,
+  "beforeTurn": "あら、チャンタの芽ですわ。端の牌か字牌の絡む組が、{n}組ありますの。スー・ウー・ローの牌からお切りあそばせ、端と字牌の組は残しますわ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、チャンタの芽ですわ。端の牌か字牌の絡む組が、{n}組ありますの。スー・ウー・ローの牌からお切りあそばせ、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "{lab}の順子の音階が二組ぶん、重なっていますわ。一盃口の芽ですの。鳴かずに重なった並びを残して、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の並びが二組ぶん、重なっていますわ。一盃口の芽ですの。鳴かずに、この並びの牌を残しましょう。",
+  "wordsUsed": [
+   "w018 順子の音階"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の並びが二組ぶん、重なっていますわ。一盃口の芽ですの。鳴かずに、重なった並びを残しましょう。",
+  "wordsUsedW458": [],
+  "beforeW477": "{lab}の並びが二組ぶん、重なっていますわ。一盃口の芽ですの。鳴かずに重なった並びを残して、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、{lab}の並びが重なっていますわ。おそろいの順子の音階を二つ作る、一盃口の芽ですの。鳴かずに重なった並びを残して、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "あら、{lab}の並びが重なっていますわ。おそろいの順子を二つ作る、一盃口の芽ですの。鳴かずに、この並びの牌をお残しあそばせ。",
+  "wordsUsed": [
+   "w018 順子の音階"
+  ],
+  "colorUsed": [
+   "あら",
+   "おそろい"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "あら、{lab}の並びが重なっていますわ。おそろいの順子を二つ作る、一盃口の芽ですの。鳴かずに、重なった並びをお残しあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、{lab}の並びが重なっていますわ。おそろいの順子を二つ作る、一盃口の芽ですの。鳴かずに重なった並びを残して、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「両面を残せ」と申しますわ。両面の組が{n}組、平和の芽ですの。鳴かずに両面と雀頭のお内裏さまを残して、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w014 雀頭のお内裏さま"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "「両面を残せ」と申しますわ。両面の組が{n}組、平和の芽ですの。鳴かずに、両面と雀頭を残しましょう。",
+  "wordsUsedW458": [
+   "w008 両面を残せ"
+  ],
+  "beforeW477": "「両面を残せ」と申しますわ。両面の組が{n}組、平和の芽ですの。鳴かずに両面と雀頭を残して、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、平和の芽ですわ。リャンメンの観音開きが、{n}組もありますの。鳴かずに両面と雀頭を残して、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w025 リャンメンの観音開き"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "あら、平和の芽ですわ。両面の組が、{n}組もありますの。鳴かずに、両面と雀頭はお残しあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、平和の芽ですわ。両面の組が、{n}組もありますの。鳴かずに両面と雀頭を残して、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "{lab}の対子が一組、床の間の一輪の花ですわ。「ポン材」と申しまして、鳴けば役になりますの。三枚目が出たら鳴いて、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w044 床の間"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子が一組ありますわ。「ポン材」と申しまして、鳴けば役になりますの。対子は切らずに、三枚目が出たら鳴きましょう。",
+  "wordsUsedW458": [
+   "w031 ポン材"
+  ],
+  "beforeW477": "{lab}の対子が一組ありますわ。「ポン材」と申しまして、鳴けば役になりますの。三枚目が出たら鳴いて、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、{lab}の対子が一組ありますわ。三枚そろえば、役になりますもの。出たら「思い立ったが吉日」とお鳴きあそばせ、{turn}巡目までに一向聴へ進めますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "あら、{lab}の対子が一組ありますわ。三枚そろえば、それだけで役になりますもの。対子は切らずに、出たらお鳴きあそばせ。",
+  "wordsUsed": [
+   "w109 思い立ったが吉日"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "あら、{lab}の対子が一組ありますわ。三枚そろえば、役になりますもの。対子は残して、出たらお鳴きあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、{lab}の対子が一組ありますわ。三枚そろえば、役になりますもの。出たらお鳴きあそばせ、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "{lab}と{lab2}、「役牌が二組」ですわ。一組鳴けば役が付いて、二組なら打点も上がりますの。正々堂々、出た方から鳴いて、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w065 正々堂々"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "{lab}と{lab2}、「役牌が二組」ですわ。一組鳴けば役が付いて、二組なら打点も上がりますの。どちらも切らずに、出た方から鳴きましょう。",
+  "wordsUsedW458": [
+   "w032 役牌が二組"
+  ],
+  "beforeW477": "{lab}と{lab2}、「役牌が二組」ですわ。一組鳴けば役が付いて、二組なら打点も上がりますの。出た方から鳴いて、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、{lab}と{lab2}の対子がありますわ。一組で役、二組なら鬼に金棒、打点も上がりますもの。出た方からお鳴きあそばせ、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w116 鬼に金棒"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "あら、{lab}と{lab2}の対子がありますわ。一組で役、二組なら打点も上がりますもの。どちらも切らずに、出た方からお鳴きあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、{lab}と{lab2}の対子がありますわ。一組で役、二組なら打点も上がりますもの。出た方からお鳴きあそばせ、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "字牌の一輪挿しと、孤立した端の牌が{n}枚、まとまりの少ない配牌ですわ。「安全牌を温存」と申しまして、字牌と端の牌は手元に残して、高みの見物ですの。",
+  "changed": true,
+  "round": 1,
+  "before": "孤立した字牌と端の牌が{n}枚、まとまりの少ない配牌ですわ。「安全牌を温存」と申しますわ。字牌と端の牌は、手元に残しますの。",
+  "wordsUsed": [
+   "w027 字牌の一輪挿し",
+   "w084 高みの見物"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 30,
+  "turnAdded": false,
+  "wordsUsedW458": [
+   "w081 安全牌を温存"
+  ],
+  "beforeW477": "孤立した字牌と端の牌が{n}枚、まとまりの少ない配牌ですわ。「安全牌を温存」と申しまして、字牌と端の牌は手元に残しますの。"
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、孤立した字牌と端の牌が{n}枚もありますわ。まとまりが少なくて、不協和音の混じる心もとない配牌ですの。字牌と端の牌は、聞香の心で静かにお残しあそばせ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w051 不協和音",
+   "w062 聞香"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 25,
+  "turnAdded": false,
+  "wordsUsedW458": [],
+  "beforeW477": "あら、孤立した字牌と端の牌が{n}枚もありますわ。まとまりが少なくて、心もとない配牌ですの。字牌と端の牌は、お残しあそばせ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「小三元の気配」と申しますわ。{lab}と{lab2}が二枚以上ずつ、茶柱の立ったような配牌ですの。出たら鳴いて刻子にして、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w045 茶柱"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "「小三元の気配」と申しますわ。{lab}と{lab2}が、二枚以上ずつありますの。どちらも切らずに、出たら鳴いて刻子にしましょう。",
+  "wordsUsedW458": [
+   "w034 小三元の気配"
+  ],
+  "beforeW477": "「小三元の気配」と申しますわ。{lab}と{lab2}が、二枚以上ずつありますの。出たら鳴いて刻子にして、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、小三元の芽ですわ。{lab}と{lab2}が、二枚以上ずつありますの。三元牌は出たら威風堂々とお鳴きあそばせ、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w070 威風堂々"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "あら、小三元の芽ですわ。{lab}と{lab2}が、二枚以上ずつありますの。三元牌は切らずに、出たらお鳴きあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、小三元の芽ですわ。{lab}と{lab2}が、二枚以上ずつありますの。三元牌は出たらお鳴きあそばせ、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「大三元の入り口」と申しますわ。三元牌の三幅対が、三種とも二枚以上ありますの。三元牌は出たら鳴いて、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「大三元の入り口」と申しますわ。白・發・中が、三種とも二枚以上ありますの。三種とも切らずに、出たら鳴いて刻子にしましょう。",
+  "wordsUsed": [
+   "w005 三元牌の三幅対"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "「大三元の入り口」と申しますわ。白・發・中が、三種とも二枚以上ありますの。三元牌は残して、出たら鳴いて刻子にしましょう。",
+  "wordsUsedW458": [
+   "w033 大三元の入り口"
+  ],
+  "beforeW477": "「大三元の入り口」と申しますわ。白・發・中が、三種とも二枚以上ありますの。三元牌は出たら鳴いて、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、大三元の芽ですわ。白・お抹茶色の發・紅をさした中が三種とも二枚以上、めったにない手ですもの。三元牌は出たらお鳴きあそばせ、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w003 お抹茶色の發",
+   "w004 紅をさした中"
+  ],
+  "colorUsed": [
+   "あら",
+   "ですもの"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "あら、大三元の芽ですわ。白・發・中が三種とも二枚以上、めったにない手ですもの。三元牌は切らずに、出たらお鳴きあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、大三元の芽ですわ。白・發・中が三種とも二枚以上、めったにない手ですもの。三元牌は出たらお鳴きあそばせ、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「字一色の香り」と申しますわ。字牌が{n}枚、対子も重なっていますの。快刀乱麻、数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w076 快刀乱麻"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "「字一色の香り」と申しますわ。字牌が{n}枚、対子も重なっていますの。数牌から切って、字牌は出たら鳴きましょう。",
+  "wordsUsedW458": [
+   "w046 字一色の香り"
+  ],
+  "beforeW477": "「字一色の香り」と申しますわ。字牌が{n}枚、対子も重なっていますの。数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、字一色の芽、勇往邁進ですわ。字牌が、{n}枚もありますの。数牌からお切りあそばせ、字牌は鳴いて{turn}巡目までに一向聴を目指しますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w067 勇往邁進"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 37,
+  "turnAdded": true,
+  "beforeTurn": "あら、字一色の芽ですわ。字牌が、{n}枚もありますの。数牌からお切りあそばせ、字牌は出たら鳴きますわ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、字一色の芽ですわ。字牌が、{n}枚もありますの。数牌からお切りあそばせ、字牌は鳴いて{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「四喜の夢」と申しますわ。風牌が{n}種、二枚以上ずつある、花道を進む手ですの。風牌は出たら鳴いて、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w072 花道を進む"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "「四喜の夢」と申しますわ。風牌が{n}種、二枚以上ずつありますの。風牌は切らずに、出たら鳴いて刻子にしましょう。",
+  "wordsUsedW458": [
+   "w039 四喜の夢"
+  ],
+  "beforeW477": "「四喜の夢」と申しますわ。風牌が{n}種、二枚以上ずつありますの。風牌は出たら鳴いて、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、小四喜の芽、真っ向勝負ですわ。風牌が{n}種、二枚以上ずつありますの。風牌は出たらお鳴きあそばせ、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w074 真っ向勝負"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "あら、小四喜の芽ですわ。風牌が{n}種、二枚以上ずつありますの。風牌は切らずに、出たらお鳴きあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、小四喜の芽ですわ。風牌が{n}種、二枚以上ずつありますの。風牌は出たらお鳴きあそばせ、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「風牌が四種そろい」と申しまして、どれも二枚以上ですの。四種とも刻子になれば、大四喜ですわ。「善は急げ」と風牌は出たら鳴いて、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w108 善は急げ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "「風牌が四種そろい」と申しまして、どれも二枚以上ですの。四種とも刻子になれば、大四喜ですわ。風牌は切らずに、出たら鳴きましょう。",
+  "wordsUsedW458": [
+   "w038 風牌が四種そろい"
+  ],
+  "beforeW477": "「風牌が四種そろい」と申しまして、どれも二枚以上ですの。四種とも刻子になれば、大四喜ですわ。風牌は出たら鳴いて、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、大四喜の芽、カデンツァの見せ場ですわ。東・南・西・北が、どれも二枚以上ありますの。風牌は出たらお鳴きあそばせ、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w055 カデンツァ"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "あら、大四喜の芽ですわ。東・南・西・北が、どれも二枚以上ありますの。風牌は切らずに、出たらお鳴きあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、大四喜の芽ですわ。東・南・西・北が、どれも二枚以上ありますの。風牌は出たらお鳴きあそばせ、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「一色は三色に勝る」と申しますわ。{yomi}が{n}枚、九蓮宝燈の芽、晴れ舞台ですの。鳴かずにほかの色と字牌から切って、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w073 晴れ舞台"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "「一色は三色に勝る」と申しますわ。{yomi}が{n}枚、九蓮宝燈の芽ですの。鳴かずに、ほかの色と字牌から切りましょう。",
+  "wordsUsedW458": [
+   "w029 一色は三色に勝る"
+  ],
+  "beforeW477": "「一色は三色に勝る」と申しますわ。{yomi}が{n}枚、九蓮宝燈の芽ですの。鳴かずにほかの色と字牌から切って、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、一期一会の配牌、九蓮宝燈の芽ですわ。{yomi}が{n}枚、イーからキューまで並ぶ手ですもの。鳴かずにほかの色と字牌から切って、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "あら、九蓮宝燈の芽ですわ。{yomi}が{n}枚、一から九まで並ぶ手ですもの。鳴かずに、ほかの色と字牌からお切りあそばせ。",
+  "wordsUsed": [
+   "w029 一期一会"
+  ],
+  "colorUsed": [
+   "あら",
+   "ですもの"
+  ],
+  "sentences": 3,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "あら、九蓮宝燈の芽ですわ。{yomi}が{n}枚、イーからキューまで並ぶ手ですもの。鳴かずに、ほかの色と字牌からお切りあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、九蓮宝燈の芽ですわ。{yomi}が{n}枚、イーからキューまで並ぶ手ですもの。鳴かずにほかの色と字牌から切って、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "緑の牌が{n}枚、緑一色の芽ですわ。「發は緑のやつ」と申しまして、ソーズのリャン・サン・スー・ロー・パーも緑ですの。威風堂々、ほかの牌から切って、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "緑の牌が{n}枚、緑一色の芽ですわ。「發は緑のやつ」と呼ぶ方もいらっしゃいますわ。索子の二・三・四・六・八と發のほかから、切りましょう。",
+  "wordsUsed": [
+   "w070 威風堂々"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 39,
+  "turnAdded": true,
+  "beforeTurn": "緑の牌が{n}枚、緑一色の芽ですわ。「發は緑のやつ」と呼ぶ方もいらっしゃいますの。ソーズのリャン・サン・スー・ロー・パーと發を残しましょう。",
+  "wordsUsedW458": [
+   "w041 發は緑のやつ"
+  ],
+  "beforeW477": "緑の牌が{n}枚、緑一色の芽ですわ。「發は緑のやつ」と申しまして、ソーズのリャン・サン・スー・ロー・パーも緑ですの。ほかの牌から切って、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、緑の牌が{n}枚、緑一色の芽ですわ。緑の牌は、ソーズのリャン・サン・スー・ロー・パーとお抹茶色の發ですの。ほかの牌からお切りあそばせ、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "あら、緑一色の芽ですわ。緑の牌が、{n}枚もありますの。索子の二・三・四・六・八と發を、お残しあそばせ。",
+  "wordsUsed": [
+   "w003 お抹茶色の發"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "あら、緑一色の芽ですわ。緑の牌が、{n}枚もありますの。ソーズのリャン・サン・スー・ロー・パーと發を、お残しあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、緑の牌が{n}枚、緑一色の芽ですわ。緑の牌は、ソーズのリャン・サン・スー・ロー・パーと發ですの。ほかの牌からお切りあそばせ、{turn}巡目までに一向聴を目指しますわ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 1,
+  "text": "「端牌が多い手」と申しまして、清老頭の芽ですの。イーピンのお月さまのような、イーとキューの牌がいま{n}枚ありますわ。イーとキューは出たら鳴いて、{turn}巡目までに一向聴へ進めましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「端牌が多い手」と申しまして、清老頭の芽ですの。一と九の牌が、いま{n}枚ありますわ。一と九は切らずに、出たら鳴いて刻子にしましょう。",
+  "wordsUsed": [
+   "w006 イーピンのお月さま"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と申しまして、清老頭の芽ですの。イーとキューの牌が、いま{n}枚ありますわ。イーとキューは残して、出たら鳴いて刻子にしましょう。",
+  "wordsUsedW458": [
+   "w050 端牌が多い手"
+  ],
+  "beforeW477": "「端牌が多い手」と申しまして、清老頭の芽ですの。イーとキューの牌が、いま{n}枚ありますわ。イーとキューは出たら鳴いて、{turn}巡目までに一向聴へ進めましょう。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "お嬢様",
+  "personaKey": "lady",
+  "variant": 2,
+  "text": "あら、初釜のように晴れやかな、清老頭の芽ですわ。イーとキューの牌が、{n}枚もありますの。リャンからパーの牌と字牌から切って、{turn}巡目までに一向聴を目指しますわ。",
+  "changed": true,
+  "round": 1,
+  "before": "あら、清老頭の芽ですわ。一と九の牌が、{n}枚もありますの。二から八の牌と字牌から、お切りあそばせ。",
+  "wordsUsed": [
+   "w037 初釜"
+  ],
+  "colorUsed": [
+   "あら"
+  ],
+  "sentences": 3,
+  "longestSentence": 37,
+  "turnAdded": true,
+  "beforeTurn": "あら、清老頭の芽ですわ。イーとキューの牌が、{n}枚もありますの。リャンからパーの牌と字牌から、お切りあそばせ。",
+  "wordsUsedW458": [],
+  "beforeW477": "あら、清老頭の芽ですわ。イーとキューの牌が、{n}枚もありますの。リャンからパーの牌と字牌から切って、{turn}巡目までに一向聴を目指しますわ。"
+ }
+]

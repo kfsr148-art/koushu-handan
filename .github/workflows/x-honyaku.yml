@@ -1,0 +1,165 @@
+# 枠 779：X の公開の動画の言葉を日本語に訳して、知らせ（ntfy）で返す。
+#   起こし方：iPhone の共有（ショートカット）から workflow_dispatch（入力 url＝X の投稿の URL）。窓からは gh workflow run x-honyaku.yml -f url=…
+#   流れ：yt-dlp で音だけ取る（鍵なし・公開の投稿だけ）→ faster-whisper（small・CPU）で書き起こす → claude -p（haiku）で日本語に訳す → ntfy へ送る。
+#   ＊X の鍵・合言葉は使わない（公開の投稿だけ）。koushu-handan の本体と声には触らない。main には何も書かない（結果は知らせと走りのまとめだけ）。
+#   ＊URL は X の投稿の形（https://x.com/<名>/status/<数>）だけ通し、shell へは env で渡す（字を命令として読ませない）。
+#   枠 803（2026-12-16）：入力 mode が yoyaku の時は訳の全文でなく、喋っている言葉の要点を日本語で 3〜4 行にし、読み上げた声（m4a）を添えて返す（返事パネルの「要点」に X のリンク）。既定は今までどおり訳（yaku）。
+name: X の動画を訳す
+run-name: "X の動画を訳す${{ github.event.inputs.tag && format('（受け {0}）', github.event.inputs.tag) }}"
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'X の投稿の URL（https://x.com/<名>/status/<数>）'
+        required: true
+      mode:
+        description: 'yaku（日本語の訳）か yoyaku（3〜4 行の要点と声）'
+        required: false
+        default: 'yaku'
+      tag:
+        description: 'VAIO が受けた印（走りの題に入れて、届いたかを VAIO が見る・枠 919）'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: x-honyaku-${{ github.run_id }}
+jobs:
+  honyaku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      POST_URL: ${{ github.event.inputs.url }}
+      MODE: ${{ github.event.inputs.mode || 'yaku' }}
+    steps:
+      - uses: actions/checkout@v4   # 枠 890：tools/x-text.js（動画の無い投稿の文）を読む
+        with:
+          sparse-checkout: |
+            tools/x-text.js
+            tools/claude-kekka.js
+          sparse-checkout-cone-mode: false
+      - name: URL の形を確かめる
+        id: u
+        shell: bash
+        run: |
+          set -eu
+          u="$(printf '%s' "$POST_URL" | tr -d '\r\n ' | sed -E 's#^https://(mobile\.)?(twitter|x)\.com/#https://x.com/#; s#\?.*$##')"
+          if ! printf '%s' "$u" | grep -Eq '^https://x\.com/[A-Za-z0-9_]{1,30}/status/[0-9]{5,25}$'; then echo "X の投稿の URL ではない" | tee why.txt; exit 1; fi
+          case "$MODE" in yaku|yoyaku) ;; *) echo "mode の形が違う"; exit 1;; esac
+          echo "url=$u" >> "$GITHUB_OUTPUT"
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 道具を入れる（yt-dlp・ffmpeg・faster-whisper・claude）
+        shell: bash
+        run: |
+          set -eu
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          python3 -m pip install --quiet --upgrade yt-dlp faster-whisper
+          npm install -g --silent @anthropic-ai/claude-code >/dev/null 2>&1
+          echo "T1=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 音を取る
+        shell: bash
+        env:
+          U: ${{ steps.u.outputs.url }}
+        run: |
+          set -eu
+          if ! python3 -m yt_dlp --no-playlist -f 'bestaudio/best' --max-filesize 80M -x --audio-format m4a -o 'a.%(ext)s' "$U"; then
+            # 枠 779：yt-dlp が「動画が無い」と言う投稿がある（試しでは同じ投稿が取れた・揺れる）。fxtwitter の状態の API から mp4 を取って音を抜く
+            ID="${U##*/}"
+            V="$(curl -s -m 30 -A 'koushu-honyaku' "https://api.fxtwitter.com/status/$ID" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const m=JSON.parse(s).tweet.media;const v=(m.videos&&m.videos[0])||(m.all||[]).find(x=>x.type==='video'||x.type==='gif');process.stdout.write(v&&v.url||'')}catch(e){}})")"
+            if [ -z "$V" ]; then
+              # 枠 890：動画の無い投稿（見出しとリンクだけ等）は、投稿の文とリンク先のページの頭を src.txt にして続ける（書き起こしは飛ばす）
+              echo "動画が無い：投稿の文を使う"
+              if ! node tools/x-text.js "$U"; then echo "この投稿から動画も文も取れない（消えた・鍵つき・文が無い）" > why.txt; exit 1; fi
+              echo "NOVID=1" >> "$GITHUB_ENV"; echo "T2=$(date +%s)" >> "$GITHUB_ENV"; echo "T3=$(date +%s)" >> "$GITHUB_ENV"; exit 0
+            fi
+            curl -s -L -m 120 --max-filesize 83886080 -o v.mp4 "$V"
+            ffmpeg -loglevel error -y -i v.mp4 -vn -c:a aac -b:a 64k a.m4a
+            echo "fxtwitter の道で取った"
+          fi
+          ls -la a.m4a
+          echo "T2=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 書き起こす（faster-whisper small）
+        if: env.NOVID != '1'
+        shell: bash
+        run: |
+          set -eu
+          # 枠 779：faster-whisper の音の読み（PyAV）が雲の python と合わず落ちた。ffmpeg で 16kHz・一つの声の生の値にして渡す。長い動画は頭の 10 分だけ（走りの上限 20 分に収める）
+          ffmpeg -loglevel error -y -i a.m4a -t 600 -ac 1 -ar 16000 -f f32le a.raw
+          python3 - <<'EOF'
+          import numpy as np
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          audio = np.frombuffer(open("a.raw", "rb").read(), dtype=np.float32)
+          segs, info = m.transcribe(audio, vad_filter=True)
+          text = " ".join(s.text.strip() for s in segs).strip()
+          open("src.txt", "w", encoding="utf-8").write(text)
+          open("lang.txt", "w").write(f"{info.language} {info.language_probability:.2f} {info.duration:.0f}")
+          print(info.language, round(info.duration), "秒・", len(text), "字")
+          EOF
+          echo "T3=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 日本語に訳す（claude haiku）
+        shell: bash
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          set -eu
+          if [ ! -s src.txt ]; then echo "（声が無い・聞き取れない）" > ja.txt; echo '{}' > use.json; exit 0; fi
+          if [ "${NOVID:-}" = 1 ]; then   # 枠 890：動画の無い投稿は投稿の文（とリンク先のページの頭）から
+            if [ "$MODE" = yoyaku ]; then H="次は X の投稿の文と、投稿が指すリンク先のページの文（頭だけ）。中身の要点を日本語で 3〜4 行にまとめて、その行だけを返して（一行は 60 字まで・頭に「・」・前置きと締めは書かない）。ページの広告・関連記事・案内の字は要点に入れない。"; else H="次は X の投稿の文（と、投稿が指すリンク先のページの文の頭）。投稿の文（【X の記事】があればその本文も）を自然な日本語に訳して、訳文だけを返して。日本語の投稿なら、そのまま返して。"; fi
+            { echo "$H"; echo; cat src.txt; } > prompt.txt
+          elif [ "$MODE" = yoyaku ]; then   # 枠 803：要点を 3〜4 行（YouTube の要点と同じ言い付け）
+            { echo "次の文は X の動画の音声の書き起こし（言語: $(cut -d' ' -f1 lang.txt)）。要点を日本語で 3〜4 行にまとめて、その行だけを返して（一行は 60 字まで・頭に「・」・前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; cat src.txt; } > prompt.txt
+          else
+          { echo "次の文は動画の音声の書き起こし（言語: $(cut -d' ' -f1 lang.txt)）。自然な日本語に訳して、訳文だけを返して。聞き取りの誤りらしい所はそのまま訳し、補わない。"; echo; cat src.txt; } > prompt.txt
+          fi
+          RC=0; claude -p --model haiku --tools "" --output-format json --max-turns 1 < prompt.txt > out.json || RC=$?   # 枠 937：道具を持たせない（リンクを見に行こうとして一往復の上限で落ちる）
+          node tools/claude-kekka.js "$RC" ja.txt   # 枠 937：落ちたら訳を記録と知らせに出す
+          echo "使った量：$(cat use.json)"
+          echo "T4=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 要点を声に（VOICEVOX ずんだもん・m4a・要点の時だけ）
+        if: env.MODE == 'yoyaku'
+        shell: bash
+        run: |
+          set -eu
+          docker run -d --name vv -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest >/dev/null
+          for i in $(seq 1 60); do curl -s -m 2 http://127.0.0.1:50021/version >/dev/null && break; sleep 2; done
+          node -e "
+          (async()=>{const fs=require('fs');const t=fs.readFileSync('ja.txt','utf8').replace(/^・/gm,'').replace(/\n+/g,'。').slice(0,600);
+          const q=await (await fetch('http://127.0.0.1:50021/audio_query?speaker=3&text='+encodeURIComponent(t),{method:'POST'})).json();
+          const r=await fetch('http://127.0.0.1:50021/synthesis?speaker=3',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)});
+          fs.writeFileSync('v.wav',Buffer.from(await r.arrayBuffer()));})().catch(e=>{console.log('声が作れない',e.message);process.exit(1)})"
+          ffmpeg -loglevel error -y -i v.wav -ac 1 -ar 24000 -c:a aac -b:a 48k yoyaku.m4a
+          ls -la yoyaku.m4a
+      - name: 知らせで返す
+        shell: bash
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          U: ${{ steps.u.outputs.url }}
+        run: |
+          set -eu
+          T5=$(date +%s)
+          L="$(cat lang.txt)"
+          { echo "$(cat ja.txt)"; echo; echo "── 元（${L%% *}）"; head -c 1500 src.txt; echo; echo; echo "$U"; } > msg.txt
+          if [ "$MODE" = yoyaku ] && [ -s yoyaku.m4a ]; then   # 枠 803：要点は声を添えて（YouTube の要点と同じ送り方）
+            Q="$(node -e "const fs=require('fs');process.stdout.write('title='+encodeURIComponent(process.argv[1])+'&message='+encodeURIComponent(fs.readFileSync('ja.txt','utf8').slice(0,3000)+'\n\n'+process.argv[2])+'&tags=headphones')" "X の要点（${L%% *}・$((T5 - T0))秒）" "$U")"
+            C="$(curl -s -o /dev/null -w '%{http_code}' -T yoyaku.m4a -H "Filename: yoyaku.m4a" "https://ntfy.sh/$NTFY_TOPIC?$Q" || true)"; echo "添付つき $C"; [ "$C" = 200 ]   # 枠 919：届いていないのに成功にしない
+          else
+          C="$(curl -s -o /dev/null -w '%{http_code}' -H "Title: X の訳（${L%% *}・$((T5 - T0))秒）" -H "Tags: speech_balloon" --data-binary @msg.txt "https://ntfy.sh/$NTFY_TOPIC" || true)"; echo "$C"; [ "$C" = 200 ]
+          fi
+          {
+            echo "## X の訳"; echo; echo "- 言語・確かさ・長さ（秒）：$L"
+            echo "- かかった秒：入れる $((T1 - T0))・音を取る $((T2 - T1))・書き起こし $((T3 - T2))・訳 $((${T4:-$T3} - T3))・全部 $((T5 - T0))"
+            echo "- 訳の使用量：$(cat use.json)"
+            echo; echo '```'; cat ja.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: 落ちたら知らせる（枠 890：黙らない）
+        if: failure()
+        shell: bash
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          W="$(cat why.txt 2>/dev/null || true)"; [ -n "$W" ] || W="途中の段で落ちた（訳は走りの記録に）"
+          K="訳"; [ "$MODE" = yoyaku ] && K="要点"
+          printf '%s\n\n%s\n%s\n' "$W" "$POST_URL" "$RUN" > fail.txt
+          curl -s -o /dev/null -w '落ちた知らせ %{http_code}\n' -H "Title: X の${K}が落ちた" -H "Tags: warning" --data-binary @fail.txt "https://ntfy.sh/$NTFY_TOPIC"

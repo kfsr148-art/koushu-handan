@@ -1,0 +1,1034 @@
+{
+ "persona": "マダム",
+ "key": "french",
+ "row": "標準",
+ "made": "2026-12-01",
+ "frame": "枠 四百五十六",
+ "rules": "口調表の標準の行に合わせた・方言なし・使い方の例は40字以内・指示語なし・文の終わりの禁止なし・呼びかけ（モナミ等）なし",
+ "verify": "元URLは 2026-12-01 に機械で取りに行き、ページが在る事（200）を確かめた。意味の欄は窓が書いた短い言い換えで、元の頁の写しではない。note のある件（何を）は、元が「添えた語」か「牌の事実」の頁で、牌の呼び名としての用例ではない",
+ "counts": {
+  "何を": 29,
+  "なぜ": 33,
+  "どうする": 29,
+  "締め": 32,
+  "計": 123,
+  "元URLあり": 123,
+  "作った言葉": 0,
+  "呼び名は組み合わせ": 29
+ },
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "イーソーのコック",
+   "meaning": "一索（鳥の絵の牌。雄鶏はフランスの象徴）",
+   "usage": "イーソーのコックは、一枚きりなら切りますの。",
+   "source": "https://fr.wikipedia.org/wiki/Coq_gaulois",
+   "fits": "both",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "白のナップ",
+   "meaning": "白（何も書かれていない牌を、白いテーブルクロスに見立てる）",
+   "usage": "白のナップは、安全ですから手元に敷いておきますの。",
+   "source": "https://fr.wiktionary.org/wiki/nappe",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "發のアブサン",
+   "meaning": "發（緑の字の牌。緑の酒アブサン）",
+   "usage": "發のアブサンが対子ですの、鳴いて攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%96%E3%82%B5%E3%83%B3",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "中のルージュ",
+   "meaning": "中（赤い字の牌。口紅の赤）",
+   "usage": "中のルージュは、重なるまで残しますの。",
+   "source": "https://fr.wiktionary.org/wiki/rouge",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "三元牌のトリコロール",
+   "meaning": "白・發・中の三色の組（三色旗）",
+   "usage": "三元牌のトリコロールがそろえば、大物ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9%E3%81%AE%E5%9B%BD%E6%97%97",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "イーピンのカマンベール",
+   "meaning": "一筒（丸が一つの牌。丸いチーズ）",
+   "usage": "イーピンのカマンベールは、端ですから先に切りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%9E%E3%83%B3%E3%83%99%E3%83%BC%E3%83%AB%E3%83%81%E3%83%BC%E3%82%BA",
+   "fits": "both",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "ピンズのマカロン",
+   "meaning": "筒子（丸い模様の牌）",
+   "usage": "ピンズのマカロンを一色に並べて、攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%82%AB%E3%83%AD%E3%83%B3",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "ソーズのバゲット",
+   "meaning": "索子（棒の形の模様。バゲットは「棒」の意）",
+   "usage": "危ないのはソーズのバゲットですの、抱えて守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%90%E3%82%B2%E3%83%83%E3%83%88",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "マンズのエチケット",
+   "meaning": "萬子（字の入った数牌。ワインのラベル）",
+   "usage": "マンズのエチケットが多い手ですの、染めて攻めますの。",
+   "source": "https://fr.wiktionary.org/wiki/%C3%A9tiquette",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "字牌のモノグラム",
+   "meaning": "字牌（文字を図案にした印）",
+   "usage": "字牌のモノグラムは、守りの盾に残しますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%8E%E3%82%B0%E3%83%A9%E3%83%A0",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "赤五のスリーズ",
+   "meaning": "赤五（赤ドラ。菓子に乗る赤いさくらんぼ）",
+   "usage": "赤五のスリーズが乗りましたの、攻めますの。",
+   "source": "https://fr.wiktionary.org/wiki/cerise",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "ドラのトリュフ",
+   "meaning": "ドラ（高価な一粒）",
+   "usage": "ドラのトリュフが二枚ですの、惜しまず攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%88%E3%83%AA%E3%83%A5%E3%83%95",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "雀頭のアベック",
+   "meaning": "雀頭（二枚一組。二人連れ）",
+   "usage": "雀頭のアベックは、字牌で決めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%99%E3%83%83%E3%82%AF",
+   "fits": "both",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "対子のパ・ド・ドゥ",
+   "meaning": "対子（同じ牌二枚。二人の踊り）",
+   "usage": "対子のパ・ド・ドゥが四組ですの、七対子へ進みますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%91%E3%83%BB%E3%83%89%E3%83%BB%E3%83%89%E3%82%A5",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "刻子の三つ星",
+   "meaning": "刻子（同じ牌三枚。ミシュランの最高の評価）",
+   "usage": "刻子の三つ星がそろいましたの、攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%9F%E3%82%B7%E3%83%A5%E3%83%A9%E3%83%B3%E3%82%AC%E3%82%A4%E3%83%89",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "槓子のミルフィーユ",
+   "meaning": "槓子（同じ牌四枚の重ね）",
+   "usage": "槓子のミルフィーユは、崩さず抱えて守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%9F%E3%83%AB%E3%83%95%E3%82%A3%E3%83%BC%E3%83%A6",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "順子のフルコース",
+   "meaning": "順子（続きの三枚。前菜・主菜・デザート）",
+   "usage": "順子のフルコースが二組ですの、まっすぐ攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%AB%E3%82%B3%E3%83%BC%E3%82%B9",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "安全牌のパラプリュイ",
+   "meaning": "安全牌（雨傘）",
+   "usage": "安全牌のパラプリュイを二本、手元に残しますの。",
+   "source": "https://fr.wiktionary.org/wiki/parapluie",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "端牌のテラス席",
+   "meaning": "一と九の数牌（店のいちばん外側の席）",
+   "usage": "端牌のテラス席から、順に片づけますの。",
+   "source": "https://fr.wiktionary.org/wiki/terrasse",
+   "fits": "both",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "浮き牌のガルニチュール",
+   "meaning": "浮き牌（主菜に添える付け合わせ）",
+   "usage": "浮き牌のガルニチュールから、下げますの。",
+   "source": "https://fr.wiktionary.org/wiki/garniture",
+   "fits": "both",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "オタ風のエトランジェ",
+   "meaning": "役にならない風牌（よそ者）",
+   "usage": "オタ風のエトランジェから、お帰りいただきますの。",
+   "source": "https://fr.wiktionary.org/wiki/%C3%A9tranger",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "現物のアペラシオン",
+   "meaning": "現物（必ず通る牌。産地の保証）",
+   "usage": "現物のアペラシオンつきの牌から、切りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%9A%E3%83%A9%E3%82%B7%E3%82%AA%E3%83%B3%E3%83%BB%E3%83%89%E3%83%AA%E3%82%B8%E3%83%BC%E3%83%8C%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%88%E3%83%AD%E3%83%AC",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "カンチャンのアントルメ",
+   "meaning": "嵌張（間に挟まる形。皿と皿の間の一品）",
+   "usage": "カンチャンのアントルメばかりですの、守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%B3%E3%83%88%E3%83%AB%E3%83%A1",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "リャンメンのフランス窓",
+   "meaning": "両面（両側に開く窓）",
+   "usage": "リャンメンのフランス窓が三つですの、攻めますの。",
+   "source": "https://www.weblio.jp/content/%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9%E7%AA%93",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "ペンチャンのキュルドサック",
+   "meaning": "辺張（待ちが片側だけ。袋小路）",
+   "usage": "ペンチャンのキュルドサックは、早めに払いますの。",
+   "source": "https://fr.wiktionary.org/wiki/cul-de-sac",
+   "fits": "both",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "河のセーヌ",
+   "meaning": "河（捨て牌の並び）",
+   "usage": "河のセーヌに二枚流れた牌から、切りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%BB%E3%83%BC%E3%83%8C%E5%B7%9D",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "牌山のカーヴ",
+   "meaning": "牌山（ワインの蔵）",
+   "usage": "牌山のカーヴに、欲しい牌がまだ眠っていますの。",
+   "source": "https://fr.wiktionary.org/wiki/cave",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "役牌のグリフ",
+   "meaning": "役牌（場風・自風・三元牌。仕立て屋の銘）",
+   "usage": "役牌のグリフが対子ですの、鳴いて攻めますの。",
+   "source": "https://fr.wiktionary.org/wiki/griffe",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "字牌のソリテール",
+   "meaning": "一枚きりの字牌（一粒石の指輪・ひとり）",
+   "usage": "字牌のソリテールは、盾に残しますの。",
+   "source": "https://fr.wiktionary.org/wiki/solitaire",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ミザンプラス",
+   "meaning": "調理の前の下準備",
+   "usage": "ミザンプラスの済んだ厨房のように、整った手ですの。",
+   "source": "https://fr.wikipedia.org/wiki/Mise_en_place",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "フォン・ド・ヴォー",
+   "meaning": "仔牛の骨で取る出汁",
+   "usage": "フォン・ド・ヴォーのように、じっくり煮込む手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%BB%E3%83%89%E3%83%BB%E3%83%B4%E3%82%A9%E3%83%BC",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "コンソメ",
+   "meaning": "澄んだスープ",
+   "usage": "コンソメのように、澄むまで待つ手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%B3%E3%82%BD%E3%83%A1",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "アミューズ",
+   "meaning": "食前の小さな一品",
+   "usage": "アミューズだけの軽い手ですの、守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%BA",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "フランベ",
+   "meaning": "酒をかけて火を上げる調理",
+   "usage": "フランベのように、一気に燃え上がる手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%A9%E3%83%B3%E3%83%99",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "スフレ",
+   "meaning": "ふくらませて焼く料理。すぐしぼむ",
+   "usage": "スフレのように、しぼみやすい手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%95%E3%83%AC",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "コンフィ",
+   "meaning": "低い温度の油で煮て寝かせる料理",
+   "usage": "コンフィのように、低い火で寝かせる手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "デセール",
+   "meaning": "コースの終わりの甘い皿",
+   "usage": "デセールまであと一皿ですの、仕上げに進みますの。",
+   "source": "https://fr.wiktionary.org/wiki/dessert",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ソース",
+   "meaning": "料理の味を決める液",
+   "usage": "ソースの決まった一皿のように、役が決まりましたの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%BD%E3%83%BC%E3%82%B9_(%E8%AA%BF%E5%91%B3%E6%96%99)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "クロワッサン",
+   "meaning": "三日月形のパン",
+   "usage": "クロワッサンは焼きたてが命ですの、すぐ攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%AF%E3%83%AD%E3%83%AF%E3%83%83%E3%82%B5%E3%83%B3",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ブイヤベース",
+   "meaning": "魚介の寄せ鍋（マルセイユ）",
+   "usage": "ブイヤベースのように、寄せ集めでも味の出る手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%96%E3%82%A4%E3%83%A4%E3%83%99%E3%83%BC%E3%82%B9",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "テロワール",
+   "meaning": "葡萄畑の土地の個性",
+   "usage": "テロワールの良い畑のように、配牌が恵まれましたの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%86%E3%83%AD%E3%83%AF%E3%83%BC%E3%83%AB",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ヴィンテージ",
+   "meaning": "葡萄の収穫年。当たり年",
+   "usage": "当たり年のヴィンテージですの、攻めどきですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%B4%E3%82%A3%E3%83%B3%E3%83%86%E3%83%BC%E3%82%B8",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "デキャンタージュ",
+   "meaning": "ワインを移し替えて開かせること",
+   "usage": "デキャンタージュのように、時間を置けば開く手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%87%E3%82%AD%E3%83%A3%E3%83%B3%E3%82%BF",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ブショネ",
+   "meaning": "コルクの傷みで劣化したワイン",
+   "usage": "ブショネのワインのように、傷んだ手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%96%E3%82%B7%E3%83%A7%E3%83%8D",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "マリアージュ",
+   "meaning": "料理とワインの組み合わせ（結婚）",
+   "usage": "ドラと役のマリアージュが見事ですの。",
+   "source": "https://fr.wiktionary.org/wiki/mariage",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "シャンパン",
+   "meaning": "シャンパーニュ地方の発泡ワイン",
+   "usage": "シャンパンの栓を抜くときですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%91%E3%83%B3",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ボジョレー・ヌーヴォー",
+   "meaning": "秋に出る新酒",
+   "usage": "ボジョレー・ヌーヴォーのように、早さが命の手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%9C%E3%82%B8%E3%83%A7%E3%83%AC%E3%83%BC%E3%83%AF%E3%82%A4%E3%83%B3",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "オートクチュール",
+   "meaning": "注文仕立ての高級服",
+   "usage": "オートクチュールのように、手間をかけて仕立てますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%BC%E3%83%88%E3%82%AF%E3%83%81%E3%83%A5%E3%83%BC%E3%83%AB",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "プレタポルテ",
+   "meaning": "高級既製服",
+   "usage": "プレタポルテのように、すぐ着られる手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%97%E3%83%AC%E3%82%BF%E3%83%9D%E3%83%AB%E3%83%86",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "仮縫い",
+   "meaning": "本縫いの前の試し縫い",
+   "usage": "仮縫いの途中ですの、表へ出るには早いですの。",
+   "source": "https://www.weblio.jp/content/%E4%BB%AE%E7%B8%AB%E3%81%84",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "シルエット",
+   "meaning": "服の輪郭",
+   "usage": "シルエットの崩れた手ですの、守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%AB%E3%82%A8%E3%83%83%E3%83%88",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "リトル・ブラック・ドレス",
+   "meaning": "飾りの少ない黒のドレス（シャネル）",
+   "usage": "黒いドレスのように、飾らず静かに守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%88%E3%83%AB%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%89%E3%83%AC%E3%82%B9",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ランウェイ",
+   "meaning": "ファッションショーの花道",
+   "usage": "ランウェイを歩くように、まっすぐ進みますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%BC",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "サロン",
+   "meaning": "上流の婦人が客を招く社交の場",
+   "usage": "サロンでは聞き役が上手ですの、守って様子を見ますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%B5%E3%83%AD%E3%83%B3",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "エスプリ",
+   "meaning": "機知・才気",
+   "usage": "エスプリの利いた配牌ですの、攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%82%B9%E3%83%97%E3%83%AA",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "メトロ",
+   "meaning": "パリの地下鉄",
+   "usage": "終電のメトロに乗るように、早めに引き上げますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%88%E3%83%AD_(%E3%83%91%E3%83%AA)",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "マルシェ",
+   "meaning": "朝に立つ市場",
+   "usage": "マルシェは朝が勝負ですの、早い手は急ぎますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ソムリエ",
+   "meaning": "ワインを選ぶ給仕の専門家",
+   "usage": "ソムリエのように、場の香りを確かめて守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%BD%E3%83%A0%E3%83%AA%E3%82%A8",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "エッフェル塔",
+   "meaning": "パリの鉄の塔",
+   "usage": "エッフェル塔も鉄骨を一本ずつですの、手を育てますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%83%E3%83%95%E3%82%A7%E3%83%AB%E5%A1%94",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "チーズの熟成",
+   "meaning": "寝かせて味を深めること",
+   "usage": "チーズの熟成のように、待つほど良くなる手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%81%E3%83%BC%E3%82%BA",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ベル・エポック",
+   "meaning": "パリが華やいだ良き時代",
+   "usage": "ベル・エポックのように、華やかな手ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%99%E3%83%AB%E3%83%BB%E3%82%A8%E3%83%9D%E3%83%83%E3%82%AF",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "蚤の市",
+   "meaning": "古物の露天市（パリが発祥）",
+   "usage": "蚤の市のように、がらくたばかりの手ですの、守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%9A%A4%E3%81%AE%E5%B8%82",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "アレ（allez）",
+   "meaning": "行け、さあ",
+   "usage": "アレ！ まっすぐ攻めますの。",
+   "source": "https://fr.wiktionary.org/wiki/allez",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "アン・ナヴァン（en avant）",
+   "meaning": "前へ",
+   "usage": "アン・ナヴァン。前へ出ますの。",
+   "source": "https://fr.wiktionary.org/wiki/en_avant",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "セ・パルティ（c’est parti）",
+   "meaning": "さあ始まり",
+   "usage": "セ・パルティ。攻めの始まりですの。",
+   "source": "https://fr.wiktionary.org/wiki/c%E2%80%99est_parti",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "オン・ニ・ヴァ（on y va）",
+   "meaning": "行きましょう",
+   "usage": "オン・ニ・ヴァ。攻めましょう。",
+   "source": "https://fr.wiktionary.org/wiki/y_aller",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ア・ラタック（à l’attaque）",
+   "meaning": "攻撃へ",
+   "usage": "ア・ラタック。攻めますの。",
+   "source": "https://fr.wiktionary.org/wiki/attaque",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "トレビアン（très bien）",
+   "meaning": "とても良い",
+   "usage": "トレビアン。攻めの手ですの。",
+   "source": "https://www.weblio.jp/content/tres+bien",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ウィ（oui）",
+   "meaning": "はい",
+   "usage": "ウィ。攻めですの。",
+   "source": "https://fr.wiktionary.org/wiki/oui",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ヴォワラ（voilà）",
+   "meaning": "ほら、できました",
+   "usage": "ヴォワラ、聴牌ですの。押しますの。",
+   "source": "https://fr.wiktionary.org/wiki/voil%C3%A0",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ヴィット（vite）",
+   "meaning": "急いで",
+   "usage": "ヴィット、ヴィット。急いで攻めますの。",
+   "source": "https://fr.wiktionary.org/wiki/vite",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "マニフィーク（magnifique）",
+   "meaning": "見事",
+   "usage": "マニフィーク。迷わず攻めますの。",
+   "source": "https://fr.wiktionary.org/wiki/magnifique",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "パルフェ（parfait）",
+   "meaning": "完璧",
+   "usage": "パルフェ。押しどきですの。",
+   "source": "https://fr.wiktionary.org/wiki/parfait",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "サンテ（santé）",
+   "meaning": "乾杯（健康に）",
+   "usage": "サンテ。乾杯の前に、攻めますの。",
+   "source": "https://fr.wiktionary.org/wiki/sant%C3%A9",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ボナペティ（bon appétit）",
+   "meaning": "召し上がれ",
+   "usage": "ボナペティ。いただきに参りますの。",
+   "source": "https://fr.wiktionary.org/wiki/bon_app%C3%A9tit",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ボン・クラージュ（bon courage）",
+   "meaning": "がんばって（良い勇気を）",
+   "usage": "ボン・クラージュ。勇気を出して押しますの。",
+   "source": "https://fr.wiktionary.org/wiki/bon_courage",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "アン・ギャルド（en garde）",
+   "meaning": "構え（フェンシングの号令）",
+   "usage": "アン・ギャルド。構えて、攻めますの。",
+   "source": "https://fr.wiktionary.org/wiki/en_garde",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ノン（non）",
+   "meaning": "いいえ",
+   "usage": "ノン。守りですの。",
+   "source": "https://fr.wiktionary.org/wiki/non",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ノン・メルシー（non merci）",
+   "meaning": "いいえ、結構",
+   "usage": "ノン・メルシー。勝負はお断りしますの。",
+   "source": "https://fr.wiktionary.org/wiki/non_merci",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "アタンシオン（attention）",
+   "meaning": "気をつけて",
+   "usage": "アタンシオン。守りに回りますの。",
+   "source": "https://fr.wiktionary.org/wiki/attention",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ドゥースマン（doucement）",
+   "meaning": "そっと、ゆっくり",
+   "usage": "ドゥースマン。そっと守りますの。",
+   "source": "https://fr.wiktionary.org/wiki/doucement",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "オ・ルヴォワール（au revoir）",
+   "meaning": "さようなら",
+   "usage": "オ・ルヴォワール。降りますの。",
+   "source": "https://fr.wiktionary.org/wiki/au_revoir",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "アデュー（adieu）",
+   "meaning": "長い別れのあいさつ",
+   "usage": "アデュー。手とお別れして守りますの。",
+   "source": "https://fr.wiktionary.org/wiki/adieu",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "サ・スフィ（ça suffit）",
+   "meaning": "もう十分",
+   "usage": "サ・スフィ。攻めはおしまいですの。",
+   "source": "https://fr.wiktionary.org/wiki/%C3%A7a_suffit",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "アントラクト（entracte）",
+   "meaning": "幕間の休み",
+   "usage": "アントラクト。幕間は守りますの。",
+   "source": "https://fr.wiktionary.org/wiki/entracte",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ルトレット（retraite）",
+   "meaning": "退却",
+   "usage": "ルトレット。退きますの。",
+   "source": "https://fr.wiktionary.org/wiki/retraite",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "タン・ピ（tant pis）",
+   "meaning": "仕方ない",
+   "usage": "タン・ピ。あきらめて守りますの。",
+   "source": "https://fr.wiktionary.org/wiki/tant_pis",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "オーララ（oh là là）",
+   "meaning": "あらまあ",
+   "usage": "オーララ。危ないので守りますの。",
+   "source": "https://fr.wiktionary.org/wiki/oh_l%C3%A0_l%C3%A0",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ジュ・パス（je passe）",
+   "meaning": "パスします",
+   "usage": "ジュ・パス。一局、見送りますの。",
+   "source": "https://fr.wiktionary.org/wiki/passer",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ボンヌ・ニュイ（bonne nuit）",
+   "meaning": "おやすみなさい",
+   "usage": "ボンヌ・ニュイ。手を寝かせて守りますの。",
+   "source": "https://fr.wiktionary.org/wiki/bonne_nuit",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "プリュダンス（prudence）",
+   "meaning": "用心",
+   "usage": "プリュダンス。用心して守りますの。",
+   "source": "https://fr.wiktionary.org/wiki/prudence",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Paris ne s’est pas fait en un jour",
+   "meaning": "パリは一日にして成らず",
+   "usage": "パリは一日にして成らず、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/Paris_ne_s%E2%80%99est_pas_fait_en_un_jour",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Qui ne risque rien n’a rien",
+   "meaning": "危険を冒さぬ者は何も得ない",
+   "usage": "危険を冒さぬ者は何も得ない、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/qui_ne_risque_rien_n%E2%80%99a_rien",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "Mieux vaut prévenir que guérir",
+   "meaning": "治すより防ぐが勝る",
+   "usage": "治すより防ぐが勝る、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/mieux_vaut_pr%C3%A9venir_que_gu%C3%A9rir",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Prudence est mère de sûreté",
+   "meaning": "用心は安全の母",
+   "usage": "用心は安全の母、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/prudence_est_m%C3%A8re_de_s%C3%BBret%C3%A9",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Petit à petit, l’oiseau fait son nid",
+   "meaning": "少しずつ、鳥は巣を作る",
+   "usage": "少しずつ、鳥は巣を作りますの。",
+   "source": "https://fr.wiktionary.org/wiki/petit_%C3%A0_petit,_l%E2%80%99oiseau_fait_son_nid",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "Tout vient à point à qui sait attendre",
+   "meaning": "待てる人に、すべては程よく届く",
+   "usage": "待てる人に、すべては程よく届きますの。",
+   "source": "https://fr.wiktionary.org/wiki/tout_vient_%C3%A0_point_%C3%A0_qui_sait_attendre",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "L’appétit vient en mangeant",
+   "meaning": "食欲は食べるうちに湧く",
+   "usage": "食欲は食べるうちに湧く、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/l%E2%80%99app%C3%A9tit_vient_en_mangeant",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "Qui vivra verra",
+   "meaning": "生きていれば分かる（先のことは時が教える）",
+   "usage": "生きていれば分かる、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/qui_vivra_verra",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "Rira bien qui rira le dernier",
+   "meaning": "最後に笑う者がいちばんよく笑う",
+   "usage": "最後に笑う者が、いちばんよく笑いますの。",
+   "source": "https://fr.wiktionary.org/wiki/rira_bien_qui_rira_le_dernier",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Il faut battre le fer pendant qu’il est chaud",
+   "meaning": "鉄は熱いうちに打つもの",
+   "usage": "鉄は熱いうちに打つもの、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/il_faut_battre_le_fer_pendant_qu%E2%80%99il_est_chaud",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "Chat échaudé craint l’eau froide",
+   "meaning": "やけどした猫は冷たい水も怖がる",
+   "usage": "やけどした猫は、冷たい水も怖がりますの。",
+   "source": "https://fr.wiktionary.org/wiki/chat_%C3%A9chaud%C3%A9_craint_l%E2%80%99eau_froide",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Après la pluie, le beau temps",
+   "meaning": "雨の後は良い天気",
+   "usage": "雨の後は良い天気、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/apr%C3%A8s_la_pluie,_le_beau_temps",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "Il ne faut pas vendre la peau de l’ours avant de l’avoir tué",
+   "meaning": "熊の毛皮は仕留めてから売るもの",
+   "usage": "熊の毛皮は、仕留めてから売るものですの。",
+   "source": "https://fr.wiktionary.org/wiki/il_ne_faut_pas_vendre_la_peau_de_l%E2%80%99ours_avant_de_l%E2%80%99avoir_tu%C3%A9",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Rien ne sert de courir, il faut partir à point",
+   "meaning": "走るより、ちょうどよく発つこと（ラ・フォンテーヌ）",
+   "usage": "走るより、ちょうどよく発つことですの。",
+   "source": "https://fr.wiktionary.org/wiki/rien_ne_sert_de_courir_;_il_faut_partir_%C3%A0_point",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "Un tiens vaut mieux que deux tu l’auras",
+   "meaning": "手の中の一つは、約束の二つに勝る",
+   "usage": "手の中の一つは、約束の二つに勝りますの。",
+   "source": "https://fr.wiktionary.org/wiki/un_tiens_vaut_mieux_que_deux_tu_l%E2%80%99auras",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "La nuit porte conseil",
+   "meaning": "夜は知恵を運ぶ（一晩置けば考えがまとまる）",
+   "usage": "夜は知恵を運ぶ、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/la_nuit_porte_conseil",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Les jeux sont faits",
+   "meaning": "賭けは済んだ（ルーレットの掛け声）",
+   "usage": "賭けはもう済みましたの、後は進むだけですの。",
+   "source": "https://fr.wiktionary.org/wiki/les_jeux_sont_faits",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "Noblesse oblige",
+   "meaning": "高貴な者には務めがある",
+   "usage": "高貴な者には務めがある、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/noblesse_oblige",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "C’est la vie",
+   "meaning": "人生とはままならぬもの",
+   "usage": "セ・ラ・ヴィ。人生は思うままになりませんの。",
+   "source": "https://fr.wiktionary.org/wiki/c%E2%80%99est_la_vie",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "À chaque jour suffit sa peine",
+   "meaning": "一日の苦労は一日ぶんで足りる",
+   "usage": "一日の苦労は、一日ぶんで足りますの。",
+   "source": "https://fr.wiktionary.org/wiki/%C3%A0_chaque_jour_suffit_sa_peine",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Le jeu n’en vaut pas la chandelle",
+   "meaning": "ろうそく代にもならない勝負（割に合わない）",
+   "usage": "ろうそく代にもならない勝負、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/le_jeu_n%E2%80%99en_vaut_pas_la_chandelle",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "À cœur vaillant rien d’impossible",
+   "meaning": "勇敢な心に不可能はない",
+   "usage": "勇敢な心に不可能はない、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/%C3%A0_c%C5%93ur_vaillant_rien_d%E2%80%99impossible",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "La fortune sourit aux audacieux",
+   "meaning": "幸運は大胆な者に微笑む",
+   "usage": "幸運は大胆な者に微笑む、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/la_fortune_sourit_aux_audacieux",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "Fluctuat nec mergitur",
+   "meaning": "たゆたえども沈まず（パリ市の標語）",
+   "usage": "たゆたえども沈まず。パリの合言葉ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%81%9F%E3%82%86%E3%81%9F%E3%81%88%E3%81%A9%E3%82%82%E6%B2%88%E3%81%BE%E3%81%9A",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Qui va à la chasse perd sa place",
+   "meaning": "狩りに出る者は席を失う",
+   "usage": "狩りに出る者は席を失う、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/qui_va_%C3%A0_la_chasse_perd_sa_place",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Mettre tous ses œufs dans le même panier",
+   "meaning": "卵を一つの籠に盛る（危うい賭け方）",
+   "usage": "卵は一つの籠に盛らないものですの。",
+   "source": "https://fr.wiktionary.org/wiki/mettre_tous_ses_%C5%93ufs_dans_le_m%C3%AAme_panier",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Il n’y a pas de fumée sans feu",
+   "meaning": "火のない所に煙は立たない",
+   "usage": "火のない所に煙は立ちませんの。",
+   "source": "https://fr.wiktionary.org/wiki/il_n%E2%80%99y_a_pas_de_fum%C3%A9e_sans_feu",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Vouloir, c’est pouvoir",
+   "meaning": "望むことは、できること",
+   "usage": "望むことは、できること、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/vouloir,_c%E2%80%99est_pouvoir",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "Qui sème le vent récolte la tempête",
+   "meaning": "風を蒔く者は嵐を刈り取る",
+   "usage": "風を蒔く者は、嵐を刈り取りますの。",
+   "source": "https://fr.wiktionary.org/wiki/qui_s%C3%A8me_le_vent_r%C3%A9colte_la_temp%C3%AAte",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "Quand le vin est tiré, il faut le boire",
+   "meaning": "抜いたワインは飲むもの（始めたら最後まで）",
+   "usage": "抜いたワインは飲むもの、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/quand_le_vin_est_tir%C3%A9,_il_faut_le_boire",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "Il y a un temps pour tout",
+   "meaning": "何事にもふさわしい時がある",
+   "usage": "何事にもふさわしい時がある、と言いますの。",
+   "source": "https://fr.wiktionary.org/wiki/il_y_a_un_temps_pour_tout",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "La vie en rose",
+   "meaning": "バラ色の人生",
+   "usage": "人生はバラ色ですの、迷わず進みますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%81%B0%E3%82%89%E8%89%B2%E3%81%AE%E4%BA%BA%E7%94%9F",
+   "fits": "attack"
+  }
+ ]
+}

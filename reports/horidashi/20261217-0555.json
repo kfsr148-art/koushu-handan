@@ -1,0 +1,184 @@
+{
+ "at": "2026-12-17T05:55:59.418Z",
+ "run": 1,
+ "plan": [
+  {
+   "id": "cc-releases",
+   "limit": 10,
+   "trial": false,
+   "boost": false
+  },
+  {
+   "id": "gh-topic",
+   "limit": 30,
+   "trial": false,
+   "boost": false
+  },
+  {
+   "id": "gh-skills",
+   "limit": 30,
+   "trial": false,
+   "boost": false
+  },
+  {
+   "id": "hn",
+   "limit": 30,
+   "trial": false,
+   "boost": false
+  },
+  {
+   "id": "zenn",
+   "limit": 30,
+   "trial": false,
+   "boost": false
+  },
+  {
+   "id": "note",
+   "limit": 30,
+   "trial": false,
+   "boost": false
+  },
+  {
+   "id": "qiita",
+   "limit": 20,
+   "trial": true,
+   "boost": false
+  }
+ ],
+ "naoshi": [
+  "試す：Qiita の claudecode（控えから一つ）"
+ ],
+ "weights": {
+  "止まり": 3,
+  "遅れ": 3,
+  "落ち": 3,
+  "異変": 3,
+  "使用量": 3,
+  "調べ": 3
+ },
+ "sources": {
+  "cc-releases": {
+   "name": "Claude Code の版（公式）",
+   "ok": true,
+   "fetched": 10,
+   "fresh": 10,
+   "hits": 0
+  },
+  "gh-topic": {
+   "name": "GitHub の topic:claude-code（更新が新しい順）",
+   "ok": true,
+   "fetched": 30,
+   "fresh": 30,
+   "hits": 3
+  },
+  "gh-skills": {
+   "name": "GitHub の topic:claude-code-skills（新しく出来た物）",
+   "ok": true,
+   "fetched": 30,
+   "fresh": 30,
+   "hits": 5
+  },
+  "hn": {
+   "name": "Hacker News（Claude Code）",
+   "ok": true,
+   "fetched": 30,
+   "fresh": 30,
+   "hits": 0
+  },
+  "zenn": {
+   "name": "Zenn の claudecode",
+   "ok": true,
+   "fetched": 20,
+   "fresh": 20,
+   "hits": 0
+  },
+  "note": {
+   "name": "note の #claudecode",
+   "ok": true,
+   "fetched": 25,
+   "fresh": 25,
+   "hits": 0
+  },
+  "qiita": {
+   "name": "Qiita の claudecode",
+   "ok": true,
+   "fetched": 4,
+   "fresh": 4,
+   "hits": 0
+  }
+ },
+ "picks": [
+  {
+   "src": "gh-skills",
+   "srcName": "GitHub の topic:claude-code-skills（新しく出来た物）",
+   "title": "cocoindex-io/cocomem：Log is the memory. Give your agent the tool to search memory, cheap, fast and reliable",
+   "url": "https://github.com/cocoindex-io/cocomem",
+   "trouble": "調べ",
+   "line": "調べ方に効きそう（search・skill・memory）",
+   "score": 25.44715803134222
+  },
+  {
+   "src": "gh-skills",
+   "srcName": "GitHub の topic:claude-code-skills（新しく出来た物）",
+   "title": "aiopshwang/deepdive-skill：The anti-skim skill for Claude Code & Codex. Your agent says it read the docs — deepdive makes",
+   "url": "https://github.com/aiopshwang/deepdive-skill",
+   "trouble": "調べ",
+   "line": "調べ方に効きそう（research・search・skill）",
+   "score": 21.602059991327963
+  },
+  {
+   "src": "gh-topic",
+   "srcName": "GitHub の topic:claude-code（更新が新しい順）",
+   "title": "affaan-m/ECC：The agent harness performance optimization system. Skills, instincts, memory, security, and research-first ",
+   "url": "https://github.com/affaan-m/ECC",
+   "trouble": "調べ",
+   "line": "調べ方に効きそう（research・search・skill）",
+   "score": 21
+  },
+  {
+   "src": "gh-topic",
+   "srcName": "GitHub の topic:claude-code（更新が新しい順）",
+   "title": "career-ops-hq/career-ops：Open-source AI job search agent and job finder with a shared map of who's hiring: millions of j",
+   "url": "https://github.com/career-ops-hq/career-ops",
+   "trouble": "調べ",
+   "line": "調べ方に効きそう（search・skill・agent）",
+   "score": 21
+  },
+  {
+   "src": "gh-topic",
+   "srcName": "GitHub の topic:claude-code（更新が新しい順）",
+   "title": "headroomlabs-ai/headroom：Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens ",
+   "url": "https://github.com/headroomlabs-ai/headroom",
+   "trouble": "調べ",
+   "line": "調べ方に効きそう（prompt・agent・mcp）",
+   "score": 21
+  },
+  {
+   "src": "gh-skills",
+   "srcName": "GitHub の topic:claude-code-skills（新しく出来た物）",
+   "title": "songyz-623/24-billys：Turn any AI coding agent into a self-evolving, context-isolated team of specialists — 228KB, zero d",
+   "url": "https://github.com/songyz-623/24-billys",
+   "trouble": "調べ",
+   "line": "調べ方に効きそう（skill・memory・agent）",
+   "score": 19.30102999566398
+  },
+  {
+   "src": "gh-skills",
+   "srcName": "GitHub の topic:claude-code-skills（新しく出来た物）",
+   "title": "shipafk/afk-build：Claude Code plugin that turns an idea into tested, reviewed, committed code while you sleep: spec inte",
+   "url": "https://github.com/shipafk/afk-build",
+   "trouble": "調べ",
+   "line": "調べ方に効きそう（skill・agent・plugin）",
+   "score": 18.602059991327963
+  },
+  {
+   "src": "gh-skills",
+   "srcName": "GitHub の topic:claude-code-skills（新しく出来た物）",
+   "title": "ashalzaryab/website-factory：A Claude Code plugin that builds an original, researched, story-led website for every busine",
+   "url": "https://github.com/ashalzaryab/website-factory",
+   "trouble": "調べ",
+   "line": "調べ方に効きそう（research・search・skill）",
+   "score": 18.477121254719663
+  }
+ ]
+}

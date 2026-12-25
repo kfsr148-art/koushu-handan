@@ -1,0 +1,214 @@
+# 枠 787：YouTube の動画の要点を 3〜4 行にまとめ、読み上げた声（m4a）を添えて知らせ（ntfy）で返す。
+#   起こし方：返事パネルの「訳す」釦に YouTube のリンク → VAIO の yoshi-btn-recv.js が『yoyaku <URL>』を受け → ~/.claude/yt-fetch.js が家の回線で
+#     字幕（無ければ音）を取り、鍵を掛けて release yt-in に一時に置き、この走りを起こす（入力 key・url・t0）。
+#   ＊雲から YouTube は「ボットでないか確かめる」で断られるので、雲は YouTube に取りに行かない。
+#   ＊荷は取ったらすぐ消す（落ちても消す）。鍵は秘密 NTFY_TOPIC から作る（VAIO と同じ作り）。要点の字は走りのまとめに書かない（知らせだけ）。
+#   ＊koushu-handan の本体と声には触らない。main には何も書かない。
+#   枠 941（2026-12-21・棚 #98・#99）：要点に三つの見分け（新しく使える・もう入っている・合わない）を付ける。物差しは tools/yt-mikata-base.md。
+#     要点と見分けは鍵を掛けて荷置き場（yt-in の <荷の名>.out.bin）に置き、VAIO の yt-yoten.js が取って控え（koushu-state の senko/yoten.md）に並べる。
+#     quiet=1（再生リストから起こした時）は声も知らせも出さず、控えにだけ残す（二百本を超えるリストで知らせが溢れないように）。
+#   枠 958（2026-12-22）：VAIO の yt-shinchaku.js が拾う先のチャンネルの新着を一日一回起こす（quiet=1）。荷に baseExtra（物差しの後に済んだ枠の題）があれば
+#     物差しに足して見分ける。控えの荷に使った分（use）を入れ、一日あたりの使用量を VAIO で数える。
+#   枠 801（2026-12-16）：入力 mode が zenyaku の時は要点でなく、動画で喋っている言葉を全部日本語に訳した字を返す（返事パネルの「訳す」に YouTube のリンク）。声は作らない。訳の全文は知らせの添付（zenyaku.txt）、本文には頭の 3500 字。
+name: YouTube の要点
+run-name: "YouTube の要点${{ github.event.inputs.tag && format('（受け {0}）', github.event.inputs.tag) }}${{ github.event.inputs.mark && format('（印 {0}）', github.event.inputs.mark) }}"
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: '荷の名（<動画の id>-<刻>）'
+        required: true
+      url:
+        description: 'YouTube の URL（https://www.youtube.com/watch?v=<id>）'
+        required: true
+      t0:
+        description: 'VAIO が受けた刻（秒）'
+        required: false
+      mode:
+        description: 'yoyaku（要点と声）か zenyaku（日本語の全訳）'
+        required: false
+        default: 'yoyaku'
+      tag:
+        description: 'VAIO が受けた印（走りの題に入れて、届いたかを VAIO が見る・枠 919）'
+        required: false
+        default: ''
+      quiet:
+        description: '1＝声も知らせも出さず控えにだけ残す（再生リストから起こした時・枠 941）'
+        required: false
+        default: '0'
+      mark:
+        description: '雲待ちの印（走りの題に「（印 …）」で入れ、VAIO の見張りがその走りを印の走りと見る・枠 972）。空なら入れない'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: yt-yoyaku-${{ github.run_id }}
+jobs:
+  yoyaku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KEY: ${{ github.event.inputs.key }}
+      VURL: ${{ github.event.inputs.url }}
+      VT0: ${{ github.event.inputs.t0 }}
+      MODE: ${{ github.event.inputs.mode || 'yoyaku' }}
+      QUIET: ${{ github.event.inputs.quiet || '0' }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4   # 枠 937：tools/claude-kekka.js（落ちた訳を出す）を読む
+        with:
+          sparse-checkout: |
+            tools/claude-kekka.js
+            tools/yt-mikata-base.md
+          sparse-checkout-cone-mode: false
+      - name: 入力の形を確かめる
+        shell: bash
+        run: |
+          set -eu
+          printf '%s' "$KEY" | grep -Eq '^[A-Za-z0-9_-]{11}-[0-9a-z]{6,12}$' || { echo "荷の名の形が違う"; exit 1; }
+          printf '%s' "$VURL" | grep -Eq '^https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}$' || { echo "YouTube の URL ではない"; exit 1; }
+          printf '%s' "${VT0:-0}" | grep -Eq '^[0-9]{0,12}$' || { echo "刻の形が違う"; exit 1; }
+          case "$MODE" in yoyaku|zenyaku) ;; *) echo "mode の形が違う"; exit 1;; esac
+          case "$QUIET" in 0|1) ;; *) echo "quiet の形が違う"; exit 1;; esac
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 荷を取ってすぐ消す
+        shell: bash
+        run: |
+          set -eu
+          gh release download yt-in -R "$GITHUB_REPOSITORY" -p "$KEY.bin" -D . || true
+          gh release delete-asset -R "$GITHUB_REPOSITORY" -y -- yt-in "$KEY.bin" || true   # 枠 945：番号が「-」で始まると指定の字と取り違えるので -- の後に置く
+          [ -s "$KEY.bin" ] || { echo "荷が無い"; exit 1; }
+      - name: 鍵を開ける
+        shell: bash
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set -eu
+          node -e "
+          const fs=require('fs'),c=require('crypto');const b=fs.readFileSync(process.env.KEY+'.bin');
+          const k=c.createHash('sha256').update('w787:'+process.env.NTFY_TOPIC.trim()).digest();
+          const d=c.createDecipheriv('aes-256-gcm',k,b.subarray(0,12));d.setAuthTag(b.subarray(12,28));
+          let j;try{j=JSON.parse(Buffer.concat([d.update(b.subarray(28)),d.final()]).toString('utf8'))}catch(e){console.log('鍵が合わない（VAIO の宛先と秘密 NTFY_TOPIC が違う）');process.exit(1)}
+          fs.writeFileSync('title.txt',String(j.title||''));fs.writeFileSync('meta.txt',(j.subLang||'音')+' '+(j.dur||0));fs.writeFileSync('base-extra.txt',String(j.baseExtra||'').slice(0,6000));
+          if(j.subs){fs.writeFileSync('src.txt',j.subs)}else if(j.audio){fs.writeFileSync('a.'+(j.audioExt||'m4a'),Buffer.from(j.audio,'base64'))}
+          console.log(j.subs?('字幕 '+j.subLang+' '+j.subs.length+'字'):('音 '+Math.round(j.audio.length*0.75/1024)+'KB'),'長さ',j.dur,'秒');"
+          rm -f -- "./$KEY.bin"   # 枠 945：-rzMXKpgAOY が「rm: invalid option -- 'z'」で落ちた
+          echo "T1=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 字幕が無い時だけ書き起こす（faster-whisper small・頭の 10 分）
+        shell: bash
+        run: |
+          set -eu
+          if [ -s src.txt ]; then echo "字幕があるので書き起こさない"; echo "T2=$(date +%s)" >> "$GITHUB_ENV"; exit 0; fi
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          python3 -m pip install --quiet faster-whisper
+          LIM=600; [ "$MODE" = zenyaku ] && LIM=1800   # 枠 801：全訳は頭の 30 分まで
+          ffmpeg -loglevel error -y -i a.* -t "$LIM" -ac 1 -ar 16000 -f f32le a.raw
+          python3 - <<'EOF'
+          import numpy as np
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          audio = np.frombuffer(open("a.raw", "rb").read(), dtype=np.float32)
+          segs, info = m.transcribe(audio, vad_filter=True)
+          text = " ".join(s.text.strip() for s in segs).strip()
+          open("src.txt", "w", encoding="utf-8").write(text)
+          print(info.language, round(info.duration), "秒・", len(text), "字")
+          EOF
+          echo "T2=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 要点を 3〜4 行に（claude haiku）
+        shell: bash
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          set -eu
+          if [ ! -s src.txt ]; then echo "（声も字幕も無い・聞き取れない）" > sum.txt; echo '{}' > use.json; echo "T3=$(date +%s)" >> "$GITHUB_ENV"; exit 0; fi
+          npm install -g --silent @anthropic-ai/claude-code >/dev/null 2>&1
+          if [ "$MODE" = zenyaku ]; then
+            { echo "次は YouTube の動画「$(cat title.txt)」の字幕か書き起こし。喋っている言葉を、要約せずに頭から順に全部、自然な日本語に訳して、訳だけを返して（元が日本語なら、字幕の切れ目だけ繋いで整える。前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; head -c 120000 src.txt; } > prompt.txt
+            RC=0; claude -p --model haiku --tools "" --output-format json --max-turns 1 < prompt.txt > out.json || RC=$?   # 枠 937：道具を持たせない（リンクを見に行こうとして一往復の上限で落ちる）
+            node tools/claude-kekka.js "$RC" sum.txt   # 枠 937：落ちたら訳を記録と知らせに出す
+            echo "使った量：$(cat use.json)"; echo "訳の字数：$(wc -m < sum.txt)"
+            echo "T3=$(date +%s)" >> "$GITHUB_ENV"; exit 0
+          fi
+          { echo "次は YouTube の動画「$(cat title.txt)」の字幕か書き起こし。要点を日本語で 3〜4 行にまとめて（一行は 60 字まで・頭に「・」）、最後の一行に「見分け：」で始めて、下の『今もう入っている物』と比べた見分けを一つだけ書いて（「見分け：新しく使える — 訳」「見分け：もう入っている — 訳」「見分け：合わない — 訳」のどれか。訳は 40 字まで）。その行だけを返して（前置きと締めは書かない）。書き起こしの誤りらしい所は補わない。"; echo; echo '--- 今もう入っている物 ---'; cat tools/yt-mikata-base.md; cat base-extra.txt 2>/dev/null || true; echo; echo '--- 動画の字幕か書き起こし ---'; head -c 60000 src.txt; } > prompt.txt   # 枠 941：三つの見分け
+          RC=0; claude -p --model haiku --tools "" --output-format json --max-turns 1 < prompt.txt > out.json || RC=$?   # 枠 937：道具を持たせない（リンクを見に行こうとして一往復の上限で落ちる）
+          node tools/claude-kekka.js "$RC" sum.txt   # 枠 937：落ちたら訳を記録と知らせに出す
+          grep -q '^見分け：' sum.txt || echo '見分け：分からない — 要点の答えに見分けの行が無かった' >> sum.txt   # 枠 941：行が無くても空にしない
+          echo "使った量：$(cat use.json)"
+          echo "T3=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 要点と見分けを控えの荷に（鍵つき・VAIO が取る・枠 941）
+        if: env.MODE != 'zenyaku'
+        shell: bash
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set -eu
+          node -e "
+          const fs=require('fs'),c=require('crypto');const sum=fs.readFileSync('sum.txt','utf8').trim();const m=/^見分け：(.*)$/m.exec(sum);
+          const o={key:process.env.KEY,url:process.env.VURL,title:fs.readFileSync('title.txt','utf8'),meta:fs.readFileSync('meta.txt','utf8'),yoten:sum.split('\\n').filter(l=>/^・/.test(l)),mikata:m?m[1].trim():'',quiet:process.env.QUIET,at:new Date().toISOString()};try{o.use=JSON.parse(fs.readFileSync('use.json','utf8'))}catch(e){}
+          const k=c.createHash('sha256').update('w787:'+process.env.NTFY_TOPIC.trim()).digest(),iv=c.randomBytes(12),x=c.createCipheriv('aes-256-gcm',k,iv);
+          const b=Buffer.concat([x.update(Buffer.from(JSON.stringify(o),'utf8')),x.final()]);fs.writeFileSync(process.env.KEY+'.out.bin',Buffer.concat([iv,x.getAuthTag(),b]));console.log('見分け',o.mikata.split(' ')[0]||'無し','要点',o.yoten.length,'行')"
+          gh release upload yt-in "./$KEY.out.bin" -R "$GITHUB_REPOSITORY" --clobber   # 枠 945：./ を付けて「-」始まりの名を指定の字と取らせない（荷の名は元のまま）
+      - name: 要点を声に（VOICEVOX ずんだもん・m4a）
+        if: env.MODE != 'zenyaku' && env.QUIET != '1'
+        shell: bash
+        run: |
+          set -eu
+          docker run -d --name vv -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest >/dev/null
+          for i in $(seq 1 60); do curl -s -m 2 http://127.0.0.1:50021/version >/dev/null && break; sleep 2; done
+          node -e "
+          (async()=>{const fs=require('fs');const t=fs.readFileSync('sum.txt','utf8').replace(/^見分け：.*$/gm,'').trim().replace(/^・/gm,'').replace(/\n+/g,'。').slice(0,600);
+          const q=await (await fetch('http://127.0.0.1:50021/audio_query?speaker=3&text='+encodeURIComponent(t),{method:'POST'})).json();
+          const r=await fetch('http://127.0.0.1:50021/synthesis?speaker=3',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)});
+          fs.writeFileSync('v.wav',Buffer.from(await r.arrayBuffer()));})().catch(e=>{console.log('声が作れない',e.message);process.exit(1)})"
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null; fi
+          ffmpeg -loglevel error -y -i v.wav -ac 1 -ar 24000 -c:a aac -b:a 48k yoyaku.m4a
+          ls -la yoyaku.m4a
+          echo "T4=$(date +%s)" >> "$GITHUB_ENV"
+      - name: 知らせで返す（声を添えて）
+        if: env.QUIET != '1'
+        shell: bash
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set -eu
+          T5=$(date +%s); V0="${VT0:-0}"; [ "$V0" -gt 0 ] || V0=$T0; T4="${T4:-$T3}"
+          if [ "$MODE" = zenyaku ]; then   # 枠 801：全訳は字の添付で返す（本文は頭の 3500 字）
+            { echo "$(cat title.txt)"; echo "$VURL"; echo; cat sum.txt; } > zenyaku.txt
+            TL="YouTube の訳（$(cut -d' ' -f1 meta.txt)・$(wc -m < sum.txt)字・$((T5 - V0))秒）"
+            Q="$(node -e "const fs=require('fs');process.stdout.write('title='+encodeURIComponent(process.argv[1])+'&message='+encodeURIComponent(fs.readFileSync('zenyaku.txt','utf8').slice(0,3500))+'&tags=books')" "$TL")"
+            C="$(curl -s -o /dev/null -w '%{http_code}' -T zenyaku.txt -H "Filename: zenyaku.txt" "https://ntfy.sh/$NTFY_TOPIC?$Q" || true)"; echo "添付つき $C"; [ "$C" = 200 ]   # 枠 919：届いていないのに成功にしない
+            { echo "## YouTube の訳"; echo; echo "- 字幕か音・長さ（秒）：$(cat meta.txt)"; echo "- 訳の字数：$(wc -m < sum.txt)"
+              echo "- かかった秒：VAIO が受けてから雲が始まるまで $((T0 - V0))・荷 $((T1 - T0))・書き起こし $((T2 - T1))・訳 $((T3 - T2))・送るまで全部 $((T5 - V0))"
+              echo "- 訳の使用量：$(cat use.json)"; } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          { cat sum.txt; echo; echo "$(cat title.txt)"; echo "$VURL"; } > msg.txt
+          TL="YouTube の要点（$(cut -d' ' -f1 meta.txt)・$((T5 - V0))秒）"
+          Q="$(node -e "const fs=require('fs');process.stdout.write('title='+encodeURIComponent(process.argv[1])+'&message='+encodeURIComponent(fs.readFileSync('msg.txt','utf8').slice(0,3500))+'&tags=headphones')" "$TL")"
+          if [ -s yoyaku.m4a ]; then
+            C="$(curl -s -o /dev/null -w '%{http_code}' -T yoyaku.m4a -H "Filename: yoyaku.m4a" "https://ntfy.sh/$NTFY_TOPIC?$Q" || true)"; echo "添付つき $C"; [ "$C" = 200 ]
+          else
+            C="$(curl -s -o /dev/null -w '%{http_code}' -H "Title: $TL" --data-binary @msg.txt "https://ntfy.sh/$NTFY_TOPIC" || true)"; echo "字だけ $C"; [ "$C" = 200 ]
+          fi
+          {
+            echo "## YouTube の要点"; echo; echo "- 字幕か音・長さ（秒）：$(cat meta.txt)"
+            echo "- かかった秒：VAIO が受けてから雲が始まるまで $((T0 - V0))・荷 $((T1 - T0))・書き起こし $((T2 - T1))・要点 $((T3 - T2))・声 $((T4 - T3))・送るまで全部 $((T5 - V0))"
+            echo "- 要点の使用量：$(cat use.json)"
+            echo "- 声の大きさ：$(stat -c %s yoyaku.m4a 2>/dev/null || echo 0) バイト"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: 落ちたら知らせる（枠 890：黙らない）
+        if: failure() && env.QUIET != '1'   # 枠 941：リストから起こした分は VAIO の控えに「落ちた」と残す（知らせを溢れさせない）
+        shell: bash
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          K="要点"; [ "$MODE" = zenyaku ] && K="全訳"
+          W="$(cat why.txt 2>/dev/null || true)"; [ -n "$W" ] || W="途中の段で落ちた（訳は走りの記録に）"
+          printf '%s\n\n%s\n' "$W" "$RUN" > fail.txt
+          curl -s -o /dev/null -w '落ちた知らせ %{http_code}\n' -H "Title: YouTube の${K}が落ちた" -H "Tags: warning" --data-binary @fail.txt "https://ntfy.sh/$NTFY_TOPIC"
+      - name: 荷の消し残しを消す
+        if: always()
+        shell: bash
+        run: gh release delete-asset -R "$GITHUB_REPOSITORY" -y -- yt-in "$KEY.bin" 2>/dev/null || true

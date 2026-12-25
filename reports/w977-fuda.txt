@@ -1,0 +1,12 @@
+状態：終わり（一行を足した・断られなかった）
+1. ~/.claude/settings.json の "permissions" の中、"defaultMode": "auto" の後ろに「,」を足し、952 の札の一行（外への書き込みを止める決めと、作業フォルダ 5 か所）を足した（12-23 01:05 ごろ・本人の言葉「952 の札にある一行を、~/.claude/settings.json に足して」を受けて、枠 977 が橋に書かれる前に足した）。ほかの行は変えていない。札の「任意の二つ目の一行」は足していない。
+2. 断られていない。足した直後に会話へ「作業フォルダに 5 か所」が届いた（起こし直さずに効いた）。
+3. JSON として読めた（node の JSON.parse・blockWritesOutsideWorkingDirectories=true・additionalDirectories 5 本）。
+4. 足す前と後の差：その一行とカンマだけ。足す前の写しは先に取っていなかったので、~/.claude の git の HEAD（436fde2・12-22 12:47 の控え）の settings.json と比べた（settings.json を最後に変えた控えは 498cc15・12-17 で、そこから HEAD まで変わっていない）（git diff：2 行足し・1 行消し＝カンマを付けた行と足した一行だけ・全文は reports/w977-git-diff.txt）。今の写しは ~/.claude/settings.json.bak-20261223-w977-after。
+5. 足した後の試し（952 の段）：作業フォルダの外への Write と Edit はこの設定で断られ、Bash の書き込みは通った（reports/w952-test.txt）。
+6. 戻し方：足した一行を消し、"auto" の後ろの「,」を外して、開いている会話を起こし直す。
+見た：settings.json の今の中身・diff の出力・JSON の読み・reports/w952-test.txt。
+見ていない：足す前の本物の写し（取っていない）。
+自分で足した：足す前の組み直し。
+条件：足す前と後の差がその一行とカンマだけの記録｜合格｜reports/w977-git-diff.txt（git の HEAD 436fde2 との差）
+条件：JSON として読めた記録｜合格｜reports/w977.md

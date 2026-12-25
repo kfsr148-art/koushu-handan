@@ -1,0 +1,78 @@
+# 枠 675：声：OFF（modeLast が mascot・none）の時は判定の声を鳴らさず、絵の口（/mascot/pic）は送るかを雲で当てる（手で起こす）。
+#   ＊起こし方：gh workflow run w675.yml。見込み 4分・上限 15分。
+#   ＊番地・鍵は使わない（偽の gist・偽の番地は tools/w675-test.js が雲の中で受ける）。
+#   ＊結果は main に書かない。専用の枝 cloud-out の reports/ へ積む。
+
+name: w675 声：OFF の時は判定の声を鳴らさない
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w675
+  cancel-in-progress: false
+
+jobs:
+  w675:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/w675-test.js
+            koushu-handan.html
+            ver.txt
+            voice/wav/attack.wav.wav
+            voice/wav/defend.wav.wav
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Playwright を入れる
+        run: |
+          npm install playwright@1.48.2 --no-save
+          npx playwright install --with-deps chromium
+
+      - name: (S) 字面と (P) 四つの組で判定を一度ずつ
+        run: |
+          mkdir -p reports
+          node tools/w675-test.js
+        timeout-minutes: 6
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .w675-chg.txt
+          if [ ! -s .w675-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w675-chg.tar -T .w675-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .w675-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w675 声：OFF の時は判定の声を鳴らさないの結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            sleep 5
+          done
+          echo '置けなかった'
+          exit 1

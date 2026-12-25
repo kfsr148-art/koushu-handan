@@ -1,0 +1,82 @@
+# 枠 665：/mascot の頁の video（生の HLS）を本物の Safari（雲の macOS・safaridriver）で見る（手で起こす）。
+#   ＊起こし方：gh workflow run w665-safari.yml。見込み 5分・上限 15分。
+#   ＊受け口は雲の中の偽（tools/w665-safari-hls.js が mascot.js の Live・makeRoute で 127.0.0.1 に立てる）。番地・鍵は使わない。
+#   ＊結果は main に書かない。専用の枝 cloud-out の reports/ へ積む。
+
+name: w665 マスコットの HLS（Safari）
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w665-safari
+  cancel-in-progress: false
+
+jobs:
+  w665:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/w665-safari-hls.js
+            phone-gate-kit/lib/mascot.js
+            phone-gate-kit/lib/m4a.js
+            phone-gate-kit/mascot/
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: safaridriver を立てる
+        run: |
+          sudo safaridriver --enable
+          nohup safaridriver -p 4444 > safaridriver.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4444/status > /dev/null; then echo '立った'; exit 0; fi
+            sleep 1
+          done
+          echo '立たない'; cat safaridriver.log || true; exit 1
+
+      - name: /mascot の頁と (b)(c) を Safari で開いて video を見る
+        run: |
+          mkdir -p reports
+          SAFARIDRIVER_PORT=4444 node tools/w665-safari-hls.js
+        timeout-minutes: 6
+
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .w665-chg.txt
+          if [ ! -s .w665-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .w665-chg.tar -T .w665-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .w665-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m 'w665 マスコットの HLS（Safari）の結果を reports/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            sleep 5
+          done
+          echo '置けなかった'
+          exit 1

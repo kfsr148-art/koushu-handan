@@ -1,0 +1,442 @@
+  /* 畳んだ札の表紙に添える件名（v75）。本文の一行目＝控えの「件名:」がそのまま来る。
+     ＊題（「✅ 終わりました（返事不要）」など）は種別しか語らないので、
+       畳んだ札が並ぶとどれが何の件か分からない。一行目を添えて見分けられるようにする。 */
+  function headOf(d) {
+    var NL = String.fromCharCode(10);
+    var L = String((d && d.message) || '').split(NL);
+    for (var i = 0; i < L.length; i++) {
+      var t = L[i].replace(/^\s+|\s+$/g, '');
+      if (t) { return t; }
+    }
+    return '';
+  }
+
+  /* 受け取り確認かどうか。ここだけ一覧で畳む。 */
+  function isAck(t) {
+    t = String(t || '');
+    return (t.indexOf('📥') >= 0 || t.indexOf('👍') >= 0 || t.indexOf('受けました') >= 0);
+  }
+
+  /* 一覧の上の行。出すのは最後に取りに行った時刻だけ。
+     ＊「未処理◯件」は撤去した（v16）。数えていたのは受信箱（inbox.txt）の未処理で、
+       その受信箱に書く者はパネルからの送信だけだった。v11 でその送信を撤去したので、
+       いまは構造上いつも0にしかならない（最後に増えたのは 17:28:33）。
+       数える先の無い表示は誤解を生むので、行ごと落とした。 */
+  /* 版の並びと生存の時刻。どちらもずれ／古さが分かるように色を変える。 */
+  var SEEN_WARN_SEC = 300;   /* 生存がこれより古ければ、止まっている恐れ */
+  function paintFacts(atSec) {
+    var v = $('fVer'), s = $('fSeen');
+    if (!v || !s) { return; }
+    var hv = honVer || '未確認', sv = stbVer || '未確認';
+    /* 右の数は stable の枝の ver.txt（STB_URL）。v76 まで「公開v」と呼んでいたが、
+       公開しているのは main（VER_URL＝左の数）なので、名と中身が食い違っていた。
+       v77 で「stable v」へ改めた。下の nowLine() も同じ名にしてある。 */
+    v.textContent = '本体 v' + hv + ' ／ stable v' + sv;
+    /* 二つがずれている＝検収の済んだ版（stable）が本体より遅れている。 */
+    v.className = (honVer && stbVer && honVer !== stbVer) ? 'warn' : '';
+    var age = atSec ? Math.floor(Date.now() / 1000 - atSec) : -1;
+    s.textContent = '最終確認 ' + (atSec ? hhmm(atSec) : '—');
+    s.className = (age < 0 || age > SEEN_WARN_SEC) ? 'warn' : '';
+  }
+
+  function paintBar() {
+    $('stat').textContent = '更新 ' + hhmm(Math.floor(Date.now() / 1000));   /* v207（本人の枠 六十八）：「最終確認 HH:MM」と同じく字が前・刻が後ろ */
+  }
+
+  /* 写しの中身は、相談役のクロードへ貼るためのもの（v9）。
+     相談役はこの機械の中が一切見えないので、貼られた文だけで状況を判断する。
+     したがって六行を決まった順で書き、確かめていないことは「未確認」と明記する。
+
+       状態:      作業中／ヨシ待ち／終わり／異常 のどれか
+       したこと:  二文以内
+       版:        本体とstableの両方
+       ファイル:  触ったファイル名と、変えた行の位置
+       実測:      時刻・数値・PASS/FAIL をそのまま
+       未決:      無ければ「未決なし」
+
+     絵文字と飾りの記号、行頭の時刻の見出し、「返事不要」などの案内文は入れない。
+     ただし実測の中の時刻は残す（数値だからで、見出しではない）。 */
+
+  /* 題から状態の一語を取り出す。絵文字は落とす。 */
+  function stateWord(title) {
+    var t = String(title || '');
+    if (t.indexOf('ヨシしてください') >= 0 || t.indexOf('返事してください') >= 0) { return 'ヨシ待ち'; }
+    /* 調べた＝手を入れていないが、訊かれたことの答えが出た状態（v22 で足した五つ目）。
+       「終わりました」より先に見ること。どちらも「〜ました」で終わるため。 */
+    if (t.indexOf('調べました') >= 0 || t.indexOf('調べた') >= 0) { return '調べた'; }
+    if (t.indexOf('終わりました') >= 0) { return '終わり'; }
+    if (t.indexOf('異常') >= 0) { return '異常'; }
+    /* ＊「未確認」は返さない。状態は五つだけと決めてある。
+         題から読み取れないもの（試しの一本など）は、確かめの最中とみなして「作業中」。 */
+    return '作業中';
+  }
+
+  /* 絵文字と飾りの記号だけを落とす。
+     ＊矢印（U+2190〜U+21FF）は落とさない。「パネル→受信箱→この窓」のように
+       向きを表す意味があり、消すと文が壊れる（v9 の実測で実際に壊れた）。
+     ＊鉤括弧も落とさない。引用の範囲が分からなくなる。 */
+  function plain(s) {
+    return String(s || '')
+      .replace(/[\u{1F000}-\u{1FAFF}]/gu, '')       /* 絵文字の本体 */
+      .replace(/[\u{2600}-\u{27BF}]/gu, '')         /* ✅ ★ などの記号と絵記号 */
+      .replace(/[\u{2B00}-\u{2BFF}]/gu, '')         /* 飾りの図形 */
+      .replace(/[\u{FE00}-\u{FE0F}\u{200D}]/gu, '') /* 異体字選択子とゼロ幅接合子 */
+      .replace(/[■□◆◇▲△▼▽◎]/g, '')                /* 飾りの図形（続き） */
+      .replace(/^[・\-*\s]+/, '')
+      /* ＊改行も潰す。潰さないと「したこと」が二行になり、写しが七行を超える
+         （2026-08-23 実測：本文が二行の件で八行になった）。写しは必ず七行。 */
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /* 二文までに切る。句点で数える。 */
+  function twoSentences(s) {
+    var t = String(s || '').trim();
+    if (!t) { return ''; }
+    var parts = t.split('。').filter(function (x) { return x.trim(); });
+    if (parts.length <= 2) { return t; }
+    return parts.slice(0, 2).join('。') + '。';
+  }
+
+  /* 本文に「版:」「ファイル:」のような見出しの行があれば拾う。無ければ空。 */
+  function pick(body, names) {
+    var lines = String(body || '').split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i].trim();
+      for (var j = 0; j < names.length; j++) {
+        var re = new RegExp('^' + names[j] + '[:：]\\s*(.+)$');
+        var m = ln.match(re);
+        if (m) { return plain(m[1]); }
+      }
+    }
+    return '';
+  }
+
+  /* 本文からファイル名を拾う。「名前.拡張子」と、すぐ後ろに続く行の位置まで。
+     ＊見出しの「ファイル:」が本文にあればそちらが優先。ここは無いときの拾い方。 */
+  function findFiles(body) {
+    /* ＊長い拡張子を先に並べること。js を json より前に置くと、
+         state.json が state.js で切れる（2026-08-23 実測）。 */
+    var re = /[A-Za-z0-9_.\-]+\.(?:jsonl|json|html|ps1|tsv|txt|png|md|js)(?::[\d,\-]+行?)?/g;
+    var seen = {}, out = [];
+    var m;
+    while ((m = re.exec(String(body || ''))) !== null) {
+      var t = m[0];
+      if (!seen[t]) { seen[t] = 1; out.push(t); }
+    }
+    return out.join(' / ');
+  }
+
+  /* 実測らしい言い回し。時刻・数値・PASS/FAIL・「実測」「とも正」など。 */
+  var MEAS = /(PASS|FAIL|実測|確かめ|とも正|通りとも|\d{1,2}:\d{2}|HTTP=?\d|\d+\s*(?:件|本|回|px|バイト|通り))/;
+
+  /* 本文を「したこと」と「実測」に振り分ける。
+     ＊括弧の中に実測が入ることが多い（「（932で起こしても UTF-8 で出ることを実測）」）。
+       先に括弧を取り出して判じ、実測なら本文から抜く。残りを句点で切って同じ判じにかける。 */
+  function splitFacts(body) {
+    var text = String(body || '');
+    var meas = [];
+    text = text.replace(/[（(]([^（）()]{4,})[）)]/g, function (whole, inner) {
+      if (MEAS.test(inner)) { meas.push(inner.trim()); return ''; }
+      return whole;
+    });
+    var did = [];
+    text.split('\n').forEach(function (ln) {
+      ln.split('。').forEach(function (s) {
+        s = s.trim();
+        if (!s) { return; }
+        if (MEAS.test(s)) { meas.push(s); } else { did.push(s); }
+      });
+    });
+    return { did: did.join('。') + (did.length ? '。' : ''), meas: meas.join(' ／ ') };
+  }
+
+  /* 六行を組む。 */
+  function sixLines(d) {
+    var body = String(d.message || '');
+    /* ⑧そのままから下は、③したことにも⑥実測にも回さない。
+       ＊⑧は見出しの無い行が並ぶので、切らずに渡すと⑧の中身が③へ流れ込む
+         （2026-08-24 実測：「■ 一段目 - 字下げを残す行」が したこと に出た）。
+       ＊見出しの拾い（pick）も head だけを見る。⑧の中に「実測:」のような行が
+         あっても、それは貼った本文の一部で、この件の見出しではない。 */
+    var rawIdx = body.search(/^そのまま[:：]/m);
+    var head = (rawIdx >= 0) ? body.slice(0, rawIdx) : body;
+    var lines = head.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+
+    /* 見出しの付いた行は「したこと」から外す。件名（一行目）も外す。 */
+    var LABEL = /^(版|ファイル|実測|未決|待ち|完了|件名|状態|したこと|食い違い|答え|そのまま|種類|実機|未検収)[:：]/;
+    var rest = lines.slice(1).filter(function (x) { return !LABEL.test(x); }).join('\n');
+    if (!rest) { rest = lines[0] || ''; }
+
+    /* 見出しの「実測:」が本文にあるなら、振り分けはしない。残り全部が「したこと」。
+       ＊振り分けを掛けると、数値を含む一文まで実測へ回り、「したこと」が空になる
+         （2026-08-23 実測：「一覧も控えの実体も最新5件に揃えた」が5件で実測扱いになり未確認に落ちた）。
+       見出しが無い古い知らせだけ、本文から実測を拾い分ける。 */
+    var hasMeasLabel = pick(head, ['実測', '確かめ方', '結果']);
+    var f = hasMeasLabel ? { did: rest, meas: '' } : splitFacts(rest);
+    var did = twoSentences(plain(f.did));
+    if (!did) { did = twoSentences(plain(rest)); }   /* 全部が実測に見えたときの落ち */
+    /* v161：本文が複数行（番号ごとの答えなど）の時は、二文に切らず全行を載せる（二文に切ると一行目しか残らなかった・2026-11-18） */
+    if (rest.indexOf('\n') >= 0) { did = rest; }
+
+    var ver = pick(head, ['版', 'バージョン']);
+    if (!ver) {
+      /* 版は公開ページの ver.txt から取る。main の分が本体、stable の枝の分が stable。
+         取れなかった側だけ「未確認」と書く。
+         ＊panel の版も並べる。三つのうち panel だけは取りに行かず、この写し自身が
+           持っている値（PANEL_VER）をそのまま書く。読んでいる写しの版そのものなので、
+           取り違えようがない（2026-08-24 のご指摘：panel が落ちている回があった）。 */
+      var a = honVer ? ('本体v' + honVer) : '本体 未確認';
+      var b = stbVer ? ('stable v' + stbVer) : 'stable 未確認';
+      ver = a + ' ／ ' + b + ' ／ panel v' + PANEL_VER;
+    }
+    /* 見出しがあればそれを使う。無ければ本文から拾ったものを使う。 */
+    var files = pick(head, ['ファイル', '触ったファイル']);
+    if (!files) { files = findFiles(rest); }
+    var meas  = pick(head, ['実測', '確かめ方', '結果']);
+    if (!meas) { meas = plain(f.meas); }
+    /* ⑦は三つに書き分ける。空なら「なし」。
+       食い違い＝受けた指示のうち、そのままでは成立しない点と、どう読み替えたか
+       答え＝指示の中で訊かれたことへの答え（③したことには書かない）
+       未決＝判断待ちの項目 */
+    var gap   = pick(head, ['食い違い']);
+    var ans   = pick(head, ['答え']);
+    var open  = pick(head, ['未決', '待ち']);
+    /* 実機で見るところ＝画面に出るものを直した回に、どの画面のどこがどう変わっていれば
+       合格かを一行で（作法24）。直していない回は控えに欄が無いので、ここも出ない。
+       未検収＝ヨシがまだ出ていない件。日時と件名で並べる。 */
+    var jikki = pick(head, ['実機', '実機で見るところ']);
+    var pend  = pick(head, ['未検収']);
+
+    /* ⑧そのまま＝要約せずに貼る欄。字数の上限なし。
+       ＊ここだけは plain も twoSentences も通さない。改行も原文のまま残す。
+         迷ったら削らずここへ貼る、という決めなので、削る処理を一切かけない。 */
+    var raw = '';
+    if (rawIdx >= 0) { raw = body.slice(rawIdx).replace(/^そのまま[:：]\s*/, '').trim(); }
+
+    /* 「調べた」の回だけ、⑥実測を一項目一行の箇条書きにする。
+       ＊調べた結果はファイル名・行番号・パスの並びで、一行に詰めると読めない。
+         表にもしない（画面から切れて写しが撮り直しになる）。省略記号でも切らない。
+       ＊控えの側は一行に収める決まりなので、「 ／ 」で区切って書き、ここで行に開く。 */
+    var st = stateWord(d.title);
+    if (st === '調べた' && meas) {
+      meas = '\n' + meas.split(/\s*／\s*/).filter(Boolean).map(function (x) { return '- ' + x; }).join('\n');
+    }
+
+    /* 欄の組み立て。**中身の無い欄は行ごと出さない**（2026-08-24 の決め）。
+       ＊以前は「未確認」「なし」で埋めていた。その便が持たない欄まで毎回並ぶので、
+         一覧が空欄の行で埋まって読めなくなる。書けないなら出さない。
+       ＊必ず出るのは一行目（いつの何の件か）と「状態」の二つだけ。 */
+    /* 「なし」「無し」「未確認」だけが書かれた欄は、中身が無いのと同じ扱いにする。
+       ＊控えの側で「待ち: なし」と書く決めにしたので、そのまま出すと「未決: なし」が
+         毎回並ぶ。書いてある語ではなく、中身があるかで出し分ける。 */
+    function has(v) {
+      var s = String(v || '').trim();
+      if (!s) { return ''; }
+      if (/^(なし|無し|ない|無い|未確認|不明|-|—|―)$/.test(s)) { return ''; }
+      return s;
+    }
+    did = has(did); files = has(files); meas = has(meas); jikki = has(jikki);
+    gap = has(gap); ans = has(ans); open = has(open); pend = has(pend);
+
+    var out = [];
+    /* 一行目は「いつの何の件か」。一件でも一括でも同じ形にする。
+       件名は本文の一行目。**題は使わない**——題の中身（終わりました／異常です など）は
+       次の行の「状態」と同じことを言うので、写しに二度書くことになる
+       （2026-08-23 実測：件名の無い件で「終わりました（返事不要）」が一行目に出た）。 */
+    out.push('[' + hhmm(d.time) + '] ' + (plain(lines[0] || '') || '（件名なし）'));
+    out.push('状態: ' + st);
+    if (did)   { out.push('したこと: ' + did); }
+    if (ver)   { out.push('版: ' + ver); }
+    if (files) { out.push('ファイル: ' + files); }
+    if (meas)  { out.push('実測: ' + meas); }
+    if (jikki) { out.push('実機で見るところ: ' + jikki); }
+    if (gap)   { out.push('食い違い: ' + gap); }
+    if (ans)   { out.push('答え: ' + ans); }
+    if (open)  { out.push('未決: ' + open); }
+    if (pend)  { out.push('未検収: ' + pend); }
+    /* ⑧は最後。要約せず原文のまま。四つの該当（成立しなかった箇所と理由／訊かれたことへの答え／
+       調べて出たファイル名・行番号・パスの一覧／判断の根拠にしたコマンドの出力）が
+       あれば必ず全文が入る。無ければ欄ごと出さない。 */
+    if (raw)   { out.push('そのまま: ' + raw); }
+    return out.join('\n');
+  }
+
+  /* いまの現況を一行に。上部に出しているのと同じ値をそのまま使う。
+     ＊「全部写す」の末尾だけに付ける。一件ずつの写しには付けない。 */
+  /* v196：まとめて写す・全部写すの頭の「現況：」は、件名の頭の一語（lastState.word＝作業中は枠の印）でなく、状態の言葉（作業中・検査中・待ち・手待ち…）と終わる見込みの刻にする。
+     ＊withEta を渡した時だけ見込みの行（etaLineText）を足す（様子を写す＝statusText は自分で見込みを別の行に持つので渡さない）。 */
+  function nowLine(withEta) {
+    var a = [];
+    var sw = String(lastStat || '') || lastState.word || '—';
+    /* v199：窓が止まってから終わりの札が一覧に載るまでの間は、現況も頭の字と同じ「札まとめ中」 */
+    try { if (withEta && lastStat !== '作業中' && cardsPending()) { sw = '札まとめ中'; } } catch (e) { }
+    if (withEta) {
+      var kk = String(lastKumo || ''); if (kk && sw !== '作業中') { sw += '（' + kk.split('：')[0] + '）'; }
+      var et = ''; try { et = etaLineText(); } catch (e) { et = ''; }
+      a.push('現況：' + sw + (et && !/^なし/.test(et) ? '・' + et : ''));
+      if (typeof lastTemoto !== 'undefined' && lastTemoto) { a.push(lastTemoto); }   /* v218（枠 百二十九）：VAIO の手元の待ちの一行「手元：…」 */
+    } else {
+      a.push('現況：' + (lastState.word || '—') + (lastState.since ? '・' + lastState.since : ''));
+    }
+    a.push('本体v' + (honVer || '未確認'));
+    /* stable の枝の ver.txt。v77 で「公開v」から名を改めた（上の paintFacts と同じ理由）。 */
+    a.push('stable v' + (stbVer || '未確認'));
+    a.push('最終確認' + (lastState.at ? hhmm(lastState.at) : '—'));
+    return a.join(' ／ ');
+  }
+
+  /* 「全部写す」の釦の字（v38）。写す対象の件数を添える。
+     ＊Nの数え方は**一覧に出している札と同じ**（`shown`）。写した札は一覧から落ちる作りなので、
+       画面に見えている枚数と釦の数が食い違わない。別の数え方を持ち込まないこと。
+     ＊0件のときは**押せなくし**、「写す物なし」と出す。押しても何も起きない釦を
+       押せる顔で置いておくと、写し損ねたのか写す物が無いのかが見分けられない。
+     ＊写した直後の「N件 写した」から戻すときも、この関数を通す。固定の字に戻すと
+       件数が消えたまま残る。 */
+  function setCopyAllLabel() {
+    var b = $('btnCopyAll');
+    if (!b) { return; }
+    var n = shown.length;
+    if (n === 0) {
+      /* 0件のときは**行ごと出さない**（v51）。
+         ＊v38 から v50 までは「写す物なし」の灰色の帯を残していたが、
+           押せない帯が常に居座るぶん、読む場所が一つ増えるだけだった。
+         ＊字と押せない印はそのまま残す。出し直したときに元の姿へ戻る。 */
+      b.textContent = '写す物なし';
+      b.disabled = true;
+      b.className = 'cpall';
+      b.hidden = true;
+    } else {
+      b.textContent = 'お知らせ（' + n + '件）';   /* v48：字だけ変えた。数え方も動きもそのまま */
+      b.disabled = false;
+      b.className = 'cpall';
+      b.hidden = false;
+    }
+  }
+
+  /* 写していない件を、古い順にまとめて一本の文にする。 */
+  function copyAllText() {
+    var todo = shown.filter(function (d) { return !isDone(d); });
+    todo.sort(function (a, b) { return (a.time || 0) - (b.time || 0); });   /* 古い順。上から読めば時系列 */
+    if (!todo.length) { return null; }
+    var parts = todo.map(function (d) { return sixLines(d); });
+    parts.push(nowLine(true));
+    return { text: parts.join('\n\n'), items: todo };
+  }
+
+  function copyAll(btn) {
+    var r = copyAllText();
+    if (!r) {
+      btn.textContent = '未写しなし';
+      setTimeout(setCopyAllLabel, 2000);   /* v38：件数つきの字へ戻す */
+      return;
+    }
+    var done = function () {
+      /* 写した刻（秒）を控える。あとで「届いた」を判じる物差しになる（v32）。
+         ＊v31 以前は 1 を入れていた。その古い印は刻が無いので、印を付けない側へ倒れる。 */
+      var nowSec = Math.floor(Date.now() / 1000);
+      r.items.forEach(function (d) { copied[keyOf(d)] = nowSec; });
+      saveCopied();
+      btn.textContent = r.items.length + '件 写した';
+      btn.className = 'cpall ok';
+      pull();   /* 写した件は一覧から消える（v24） */
+      setTimeout(setCopyAllLabel, 2000);   /* v38：件数つきの字へ戻す（className もここで直る） */
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(r.text).then(done, function () { fallback(r.text); done(); });
+    } else {
+      fallback(r.text); done();
+    }
+  }
+
+  /* 下の箱に収まった札の写す釦（v67）。
+     ＊写る中身も釦の見え方も、上の一覧の写す釦（copyOne）と同じ。
+     ＊違うのは**札を動かさない**ところだけ。ここに居る札はもう片付いた札なので、
+       印を付け直す相手も、落とす先も無い。箱に収まったまま置く。
+     ＊どの札かは、箱を組んだときに控えた並び（arcItems／copiedItems）から引く。 */
+  /* 写しの一行目には、必ず notices.json の道を置く（v79）。
+     ＊まとめて写しは前から入れていたが、個別の「写す」には入っていなかった。
+       受け取る側は写された文だけを見るので、どの札の写しにも読み元を添える。
+     ＊「URLを写す」の釦（#btnCopyUrl・L319）はそのまま残す。あちらは道だけを渡す口。 */
+  function withPage(t) { return copySrcUrl + String.fromCharCode(10) + String(t); }
+  function copyBoxed(items, i, btn) {
+    var d = (items || [])[i];
+    if (!d) { return; }
+    /* 写すのは**本文の全文**。上の一覧の写す釦（copyOne）は七行にまとめた形を渡すが、
+       こちらは「本文が全文で写る」ことを求められている箱なので、
+       題と時刻の一行を頭に付けたうえで、本文をそのまま渡す（どこも切らない）。 */
+    var NL = String.fromCharCode(10);
+    var text = '［' + (d.title || '(題なし)') + '］' + hhmm(d.time) + NL + String(d.message || '');
+    copyInto(btn, withPage(text), '写す');
+  }
+
+  function copyOne(i, btn) {
+    var d = shown[i];
+    if (!d) { return; }
+    var text = withPage(sixLines(d));   /* 一行目に notices.json の道（v79） */
+    var done = function () {
+      /* 写した印を端末の中に残す。開き直しても消えない。 */
+      copied[keyOf(d)] = Math.floor(Date.now() / 1000);   /* 写した刻。届いた印の物差し（v32） */
+      saveCopied();
+      /* 押した直後に下の箱も組み直す（v50）。
+         ＊これが無いと、箱へ現れるのは次の取得（15秒後）になる。上からは同じ瞬間に
+           消えているので、そのあいだ**札がどこにも無いように見える**。
+         ＊終わりました（返事不要）は「終わりました N件」の箱、
+           調べました・その他は「写した札 N件」の箱。振り分けは箱の側が持つ。 */
+      paintDoneBox(allRows);
+      /* 写した札は、押した時点で一覧から消す（v24）。薄く残さない。
+         ＊次の取得を待たずにその場で消す。待つと、押したのに残って見える。 */
+      var li = btn.parentNode && btn.parentNode.parentNode;
+      if (li && li.tagName === 'LI' && li.parentNode) { li.parentNode.removeChild(li); }
+      /* 最後の一枚を写して空になったら、その場で板の三つへ入れ替える（v44）。
+         ＊次の取得を待たない。待つと、写し終えた直後だけ真っ白になる。 */
+      shown = shown.filter(function (x) { return x !== d; });
+      /* 二つの釦の件数も、その場で組み直す（v52）。
+         ＊しないと、次の取得（15秒後）まで古い数字が残る。件数つきの字にした以上、
+           **数字が実際と食い違って見える時間**を作らない。 */
+      setCopyAllLabel();
+      setCopyBoardLabel();
+      paintBoard();
+    };
+    /* 写せなかったとき。**成功に見せない**——done は通さない。
+       ＊v20 で「落ちたのか分からない」を直そうとして done を通したが、それだと
+         写せていないのに「写した」と出て、失敗が成功に見える（2026-08-23 のご指摘）。
+       ＊印も付けない。付けると一覧から畳まれ、写せていない件が片付いたように見える。
+       ＊手で写す逃げ道（選択済みの箱）は出す。字は3秒で元へ戻す。 */
+    var failed = function () {
+      fallback(text);
+      btn.textContent = '写せません';
+      btn.className = 'cp ng';
+      /* 写せなかった札は一覧に残る（消すのは写せたときだけ）。字を戻す。 */
+      setTimeout(function () {
+        btn.textContent = '写す';
+        btn.className = 'cp';
+      }, 3000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      /* ＊writeText はその場で例外を投げることもある。then だけでは拾えない。 */
+      try { navigator.clipboard.writeText(text).then(done, failed); }
+      catch (e) { failed(); }
+    } else {
+      failed();
+    }
+  }
+
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.className = 'copybox';
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.setSelectionRange(0, ta.value.length);
+    var close = function () {
+      if (ta.parentNode) { ta.parentNode.removeChild(ta); }
+      document.removeEventListener('touchstart', close, true);
+      document.removeEventListener('mousedown', close, true);
+    };
+    setTimeout(function () {
+      document.addEventListener('touchstart', close, true);
+      document.addEventListener('mousedown', close, true);
+    }, 0);
+  }
+

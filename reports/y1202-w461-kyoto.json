@@ -1,0 +1,815 @@
+{
+ "dialect": "kyoto",
+ "name": "⑤京都",
+ "made": "2026-12-02",
+ "note": "枠 四百六十一・方言の行 ⑤京都 の言葉の蓄え。例の文は京都の行の決め（どす・え・よし・おし・お〜やす・おくれやす・とぉくれやす・はる・まひょ・さかい・よって・のや）で書いた。「なはれ」「でおす」「やわ」は使っていない。source は語か形の元の頁（2026-12-02 に取り、語か形が載っている事を読み手の要約で確かめた）で、例の文そのものの用例ではない。「何を」の呼び名（京の語＋牌の名）の組み合わせは今回作った物で、元は京の語の側の頁（一索の鳥は麻雀牌の頁）。元URLの無い語（made）は 0。",
+ "counts": {
+  "何を": 25,
+  "なぜ": 25,
+  "どうする": 25,
+  "締め": 25
+ },
+ "total": 100,
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "おひやの白",
+   "meaning": "白。御所ことばの「おひや」（水）の澄んだ色に見立てる",
+   "usage": "おひやの白は、早めに流しよし。",
+   "source": "https://www.keihan.co.jp/navi/kyoto_tsu/tsu202310.html",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "おくどさんの中",
+   "meaning": "中（赤い字）。おくどさん（かまど）の火に見立てる",
+   "usage": "おくどさんの中は、二枚になるまで待ちよし。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "九条ねぎの發",
+   "meaning": "發（緑の字）。京野菜の九条ねぎの青さに見立てる",
+   "usage": "九条ねぎの發が重なったら、鳴いとおみ。",
+   "source": "https://ja.wikipedia.org/wiki/京野菜",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "お日いさんの一筒",
+   "meaning": "一筒（大きな丸）。「お日いさん」（太陽）に見立てる",
+   "usage": "お日いさんの一筒は、端やさかい切りやすおす。",
+   "source": "https://www.keihan.co.jp/navi/kyoto_tsu/tsu202310.html",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "鴨川の鳥の一索",
+   "meaning": "一索（鳥の図柄）。鴨川の鳥に見立てる。元は一索が鳥の図柄である事",
+   "usage": "鴨川の鳥の一索は、浮いてたら流しよし。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "東入ルの東",
+   "meaning": "東。京都の所番地の「東入ル」に掛ける",
+   "usage": "東入ルの東が二枚どす。鳴いて攻めまひょ。",
+   "source": "https://ja.wikipedia.org/wiki/京都市内の通り",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "西入ルの西",
+   "meaning": "西。京都の所番地の「西入ル」に掛ける",
+   "usage": "西入ルの西は、一枚きりなら先に流しよし。",
+   "source": "https://ja.wikipedia.org/wiki/京都市内の通り",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "碁盤の目",
+   "meaning": "順子がきれいに並んだ手の形。京の通りの碁盤の目に見立てる",
+   "usage": "碁盤の目がそろうまで、じっくり待ちまひょ。",
+   "source": "https://ja.wikipedia.org/wiki/京都市内の通り",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "送り火の赤五",
+   "meaning": "赤五。五山の送り火の赤い火に見立てる",
+   "usage": "送り火の赤五は、使い切る形に組みよし。",
+   "source": "https://ja.wikipedia.org/wiki/五山送り火",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "山鉾の手",
+   "meaning": "高い大物手。祇園祭の飾り立てた山鉾に見立てる",
+   "usage": "山鉾の手が見えてますえ。押しよし。",
+   "source": "https://ja.wikipedia.org/wiki/祇園祭",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "長刀鉾",
+   "meaning": "親。巡行の先頭を進む長刀鉾に見立てる",
+   "usage": "長刀鉾の親が立直どす。回りまひょ。",
+   "source": "https://ja.wikipedia.org/wiki/祇園祭",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "くじ取らずの役牌",
+   "meaning": "鳴けば役が決まる役牌の対子。順が決まっている「くじ取らず」に見立てる",
+   "usage": "くじ取らずの役牌どす。出たら鳴きよし。",
+   "source": "https://ja.wikipedia.org/wiki/祇園祭",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "厄除けの粽",
+   "meaning": "安全牌。祇園祭の厄除けの粽に見立てる",
+   "usage": "厄除けの粽を一枚、手の内に持ちよし。",
+   "source": "https://ja.wikipedia.org/wiki/祇園祭",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "おばんざいの手",
+   "meaning": "安いが堅い普段使いの手。おばんざい（普段のおかず）に見立てる",
+   "usage": "おばんざいの手でも、上がれば勝ちどす。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "一見さんの字牌",
+   "meaning": "場に一枚も出ていない字牌（生牌）。花街の「一見さん」に見立てる",
+   "usage": "一見さんの字牌は、終盤に切るとこわおすえ。",
+   "source": "https://www.gltjp.com/ja/article/item/21204/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "お座敷",
+   "meaning": "卓の上・河。芸を披露する「お座敷」に見立てる",
+   "usage": "お座敷に三枚見えてます。残りは一枚どす。",
+   "source": "https://www.gltjp.com/ja/article/item/21204/",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "だらりの帯",
+   "meaning": "長くつながった連続形。舞妓の長い「だらり」の帯に見立てる",
+   "usage": "だらりの帯の五連形どす。大事に伸ばしよし。",
+   "source": "https://www.gltjp.com/ja/article/item/21204/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "濃茶の手",
+   "meaning": "じっくり練って作る高い手。泡を立てず練る濃茶に見立てる",
+   "usage": "濃茶の手どす。ゆっくり練りよし。",
+   "source": "https://ja.wikipedia.org/wiki/茶道",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "正客のドラ",
+   "meaning": "ドラ。茶会の主賓「正客」に見立てる",
+   "usage": "正客のドラは、もてなして最後まで残しよし。",
+   "source": "https://ja.wikipedia.org/wiki/茶道",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "詰めの一枚",
+   "meaning": "四枚目の最後の一枚。茶席の末席「詰め」に見立てる",
+   "usage": "詰めの一枚しか残ってへん待ちは薄おす。",
+   "source": "https://ja.wikipedia.org/wiki/茶道",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "金神の牌",
+   "meaning": "極めて危ない牌。方位が極めて凶とされる金神に見立てる",
+   "usage": "金神の牌どす。手の内に止めておくれやす。",
+   "source": "https://www.ndl.go.jp/koyomi/chapter3/s2.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "何を",
+   "word": "恵方の待ち",
+   "meaning": "受けが広く上がりやすい待ち。万事に吉の方位「恵方」に見立てる",
+   "usage": "恵方の待ちどす。立直でいきまひょ。",
+   "source": "https://www.ndl.go.jp/koyomi/chapter3/s2.html",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "べべたこ",
+   "meaning": "ラス（最下位）。京都弁の「べべたこ」＝びり",
+   "usage": "べべたこやったら、手を大きゅう育てよし。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "路地の辺張",
+   "meaning": "辺張。行き止まりの「路地」に見立てる",
+   "usage": "路地の辺張は行き止まりどす。早めに見切りよし。",
+   "source": "https://ja.wikipedia.org/wiki/京都市内の通り",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "図子の両面",
+   "meaning": "両面。通り抜けられる小路「図子」に見立てる",
+   "usage": "図子の両面どす。どっちへも抜けられますえ。",
+   "source": "https://ja.wikipedia.org/wiki/京都市内の通り",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "一寸先は闇",
+   "meaning": "先の事は分からない（上方いろはかるたの「い」）",
+   "usage": "一寸先は闇やさかい、安全牌を一枚持ちよし。",
+   "source": "https://ja.wikipedia.org/wiki/いろはかるた",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "京に田舎あり",
+   "meaning": "にぎやかな都にも田舎めいた所がある＝良い手にも弱い所がある（上方いろはかるたの「京」）",
+   "usage": "京に田舎ありどす。ええ手にも穴がおすえ。",
+   "source": "https://ja.wikipedia.org/wiki/いろはかるた",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "後の祭り",
+   "meaning": "時機を逃して役に立たない（祇園祭の後祭に由来する説）",
+   "usage": "鳴きそびれたら後の祭りどす。早う決めよし。",
+   "source": "https://ja.wikipedia.org/wiki/祇園祭",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "清水の舞台から飛び降りる",
+   "meaning": "思い切って決断する",
+   "usage": "清水の舞台から飛び降りるつもりで、押しよし。",
+   "source": "https://ja.wikipedia.org/wiki/清水寺",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "京の着倒れ",
+   "meaning": "見栄えに金をかけて身を崩す＝手役に凝りすぎて崩れる",
+   "usage": "京の着倒れどす。手役に凝りすぎたら崩れるえ。",
+   "source": "https://kotobank.jp/word/京の着倒れ",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "一期一会",
+   "meaning": "同じ機会は二度と無い（茶道の心得）",
+   "usage": "聴牌は一期一会どす。逃がさず受けよし。",
+   "source": "https://ja.wikipedia.org/wiki/一期一会",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "和敬清寂",
+   "meaning": "利休流の茶道の根本の標語。静かに落ち着く",
+   "usage": "和敬清寂どす。立直が来ても静かに受けまひょ。",
+   "source": "https://ja.wikipedia.org/wiki/茶道",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "まかぬ種は生えぬ",
+   "meaning": "元を作らなければ結果は出ない（上方いろはかるた）",
+   "usage": "まかぬ種は生えぬえ。攻めの種は残しよし。",
+   "source": "https://ja.wikipedia.org/wiki/いろはかるた",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "仏の顔も三度",
+   "meaning": "何度も無理は通らない（上方いろはかるた）",
+   "usage": "仏の顔も三度どす。三枚目の無筋は通らしまへん。",
+   "source": "https://ja.wikipedia.org/wiki/いろはかるた",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "足元から鳥が立つ",
+   "meaning": "身近で急に事が起こる（上方いろはかるた）",
+   "usage": "足元から鳥が立つえ。急な立直に備えよし。",
+   "source": "https://ja.wikipedia.org/wiki/いろはかるた",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "闇に鉄砲",
+   "meaning": "当てずっぽう（上方いろはかるた）",
+   "usage": "読みなしの押しは、闇に鉄砲どすえ。",
+   "source": "https://ja.wikipedia.org/wiki/いろはかるた",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "瓢箪から駒",
+   "meaning": "思いがけない所から思いがけない物が出る（上方いろはかるた）",
+   "usage": "瓢箪から駒どす。安手が満貫に化けますえ。",
+   "source": "https://ja.wikipedia.org/wiki/いろはかるた",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "しんきくさい",
+   "meaning": "じれったい・もどかしい",
+   "usage": "遠い手はしんきくさいさかい、守りに回りまひょ。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "なんぎ",
+   "meaning": "困る・手を焼く",
+   "usage": "端牌ばっかりはなんぎどす。守りを固めよし。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "やにこい",
+   "meaning": "壊れやすい・ひ弱",
+   "usage": "嵌張はやにこいさかい、無理押しは控えよし。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "わや",
+   "meaning": "台無し",
+   "usage": "親に振り込んだら、手がわやになるえ。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "こーとな",
+   "meaning": "地味で上品・質素（「はんなり」の対）",
+   "usage": "こーとな手どすけど、堅う上がれますえ。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "しぶうこぶう",
+   "meaning": "質素に倹約して（商家の言葉）",
+   "usage": "しぶうこぶうに、点棒を守りまひょ。",
+   "source": "https://www.keihan.co.jp/navi/kyoto_tsu/tsu202310.html",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "先勝",
+   "meaning": "六曜。早めに済ませると良い日",
+   "usage": "先勝どす。早い手は早う上がりよし。",
+   "source": "https://ja.wikipedia.org/wiki/六曜",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "先負",
+   "meaning": "六曜。急がず落ち着いて過ごすのが良い日",
+   "usage": "先負どす。急がず、落ち着いて受けよし。",
+   "source": "https://ja.wikipedia.org/wiki/六曜",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "方違え",
+   "meaning": "凶の方角を避けて回り道をする陰陽道の風習＝危ない筋を避けて回す",
+   "usage": "方違えどす。危ない筋を避けて回りまひょ。",
+   "source": "https://ja.wikipedia.org/wiki/方違え",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "じゅんさいな",
+   "meaning": "つかみ所が無い・どっちつかず",
+   "usage": "じゅんさいな打ち方やと、上がりが逃げるえ。",
+   "source": "https://bjtp.tokyo/dangerous-kyotoben/",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "あほみる",
+   "meaning": "馬鹿を見る",
+   "usage": "欲張って押したら、あほみるえ。",
+   "source": "https://bjtp.tokyo/dangerous-kyotoben/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ぶぶ漬け",
+   "meaning": "ぶぶ漬けを勧められたら帰り時、という京の会話術＝引き時の合図",
+   "usage": "ぶぶ漬けが出たら引き時どす。降りよし。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "defense"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "〜よって",
+   "meaning": "理由をつなぐ京言葉（〜だから）",
+   "usage": "親の立直どすよって、筋から切りまひょ。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "降りよし",
+   "meaning": "降りなさい（連用形＋よし）",
+   "usage": "立直が二軒どす。迷わず降りよし。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "やめときよし",
+   "meaning": "やめておきなさい",
+   "usage": "無筋押しはやめときよし。筋を選びまひょ。",
+   "source": "https://bjtp.tokyo/dangerous-kyotoben/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ええかげんにしよし",
+   "meaning": "ほどほどにしなさい",
+   "usage": "深追いはええかげんにしよし。守りが先どす。",
+   "source": "https://bjtp.tokyo/dangerous-kyotoben/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "たいがいにおしやす",
+   "meaning": "ほどほどにしておきなさい（お＋連用形＋やす）",
+   "usage": "押しはたいがいにおしやす。親の立直どすえ。",
+   "source": "https://bjtp.tokyo/dangerous-kyotoben/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "守りおし",
+   "meaning": "守りなさい（「帰りおし」の型）",
+   "usage": "上がりが遠おす。早う守りおし。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "鳴き",
+   "meaning": "鳴きなさい（連用形だけの軽い命令。「走り」の型）",
+   "usage": "役牌が重なったえ。一枚目から鳴き。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "見とおみ",
+   "meaning": "見てごらん",
+   "usage": "切る前に、河をよう見とおみ。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "数えてみ",
+   "meaning": "数えてみなさい（「よーみてみ」の型）",
+   "usage": "残りの枚数を、よう数えてみ。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "お切りやす",
+   "meaning": "切ってください（「お読みやす」「お書きやす」の型）",
+   "usage": "浮いた字牌から、お切りやす。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "おあがりやす",
+   "meaning": "上がってください。家へ上げる時の「おあがりやす」を和了に掛ける",
+   "usage": "高めが出ましたえ。どうぞ、おあがりやす。",
+   "source": "https://bjtp.tokyo/dangerous-kyotoben/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "おきばりやす",
+   "meaning": "頑張ってください",
+   "usage": "勝負手どす。最後までおきばりやす。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "抱えておくれやす",
+   "meaning": "抱えてください（「掃除しておくれやす」の型）",
+   "usage": "ドラは最後まで抱えておくれやす。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "残しとぉくれやす",
+   "meaning": "残しておいてください（「納めとぉくれやす」の型）",
+   "usage": "安全牌を一枚、残しとぉくれやす。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "お待ちやしとくれやす",
+   "meaning": "お待ちになってください（「おいでやしとーくれやす」の型）",
+   "usage": "鳴きは一巡、お待ちやしとくれやす。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "いきまひょ",
+   "meaning": "行きましょう（〜まひょ＝〜ましょう）",
+   "usage": "両面が二つどす。立直でいきまひょ。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "回りまひょ",
+   "meaning": "回りましょう（回し打ちの誘い）",
+   "usage": "現物を切って、ゆっくり回りまひょ。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ほかす",
+   "meaning": "捨てる",
+   "usage": "一枚きりの字牌は、先にほかしよし。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "なおす",
+   "meaning": "しまう・片づける＝手の内に取っておく",
+   "usage": "安全牌は一枚、手の内になおしといて。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "のく",
+   "meaning": "どく・よける",
+   "usage": "危ない筋からは、早うのきよし。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "きばる",
+   "meaning": "がんばる",
+   "usage": "親番の勝負手や。きばりよし。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "たく",
+   "meaning": "煮る＝手をじっくり育てる",
+   "usage": "遠い手は、じっくりたいて育てよし。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "辻回し",
+   "meaning": "山鉾の向きを交差点で変える＝攻めから守りへ向きを変える",
+   "usage": "辻回しどす。攻めから守りへ向きを変えまひょ。",
+   "source": "https://ja.wikipedia.org/wiki/祇園祭",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "かんがえときます",
+   "meaning": "「考えておきます」＝実はやめておく、の京の断り方で見送る",
+   "usage": "安い鳴きは「かんがえときます」で見送りまひょ。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "三つ指ついて",
+   "meaning": "畳に指をついて丁寧に頭を下げる＝丁寧に降りる",
+   "usage": "親の立直には、三つ指ついて降りまひょ。",
+   "source": "https://www.gltjp.com/ja/article/item/21204/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "どうする",
+   "word": "鳴かはったらよろし",
+   "meaning": "お鳴きになればよい（尊敬「はる」＋「よろし」）",
+   "usage": "役牌の二枚目どす。鳴かはったらよろし。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜どす",
+   "meaning": "です（名詞に付く丁寧な断定）",
+   "usage": "両面が二つ。攻めどす。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜どすえ",
+   "meaning": "ですよ（どす＋え。「江戸べらぼうに京どすえ」）",
+   "usage": "字牌が多おす。守りどすえ。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜え",
+   "meaning": "よ（共通語の「よ」に当たる終助詞。「できるえ」）",
+   "usage": "無筋を押したら、後悔するえ。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜どすな",
+   "meaning": "ですね（「きれーどすな」）",
+   "usage": "ええ配牌どすな。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜どっしゃろ",
+   "meaning": "でしょう（どすやろ）",
+   "usage": "あと一枚で聴牌どっしゃろ。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜おす",
+   "meaning": "ございます（形容詞に付く。「嬉しおす」）",
+   "usage": "上がりが近おす。",
+   "source": "https://hougen.me/list-kyoto/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜おへん",
+   "meaning": "ありません（「誰もおへん」）",
+   "usage": "安全牌が一枚もおへん。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やおへん",
+   "meaning": "ではありません（どす の打ち消し）",
+   "usage": "まだ攻め時やおへん。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜のや",
+   "meaning": "のだ（「ようすするのや」）",
+   "usage": "守りが先なのや。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜やな",
+   "meaning": "だね（「えろー静かなやな」）",
+   "usage": "ええ形やな。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜がな",
+   "meaning": "〜じゃないか（「こーたらえーがな」）",
+   "usage": "役牌やったら、鳴いたらえーがな。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜さかいに",
+   "meaning": "〜だから（理由で言いさす。「つきおうてられんさかいに」）",
+   "usage": "降りまひょ。筋が見えへんさかいに。",
+   "source": "https://bjtp.tokyo/dangerous-kyotoben/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "おおきに",
+   "meaning": "ありがとう",
+   "usage": "ええ上がりどした。おおきに。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "かんにんえ",
+   "meaning": "ごめんね・許してください",
+   "usage": "降りさせてもらいます。かんにんえ。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "はばかりさん",
+   "meaning": "ご苦労さん",
+   "usage": "よう凌がはりました。はばかりさん。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "おしずかに",
+   "meaning": "送り出す時の「何事もなく」",
+   "usage": "守りの局どす。おしずかに。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "おたのもうします",
+   "meaning": "お願いします（舞妓・芸妓の挨拶）",
+   "usage": "次の局も、おたのもうします。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "よろしゅうおあがり",
+   "meaning": "「ごちそうさま」への返し。「おあがり」を和了に掛ける",
+   "usage": "満貫どす。よろしゅうおあがり。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "うれこいな",
+   "meaning": "うれしいな",
+   "usage": "一向聴や。うれこいな。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "ぼちぼちですわ",
+   "meaning": "はっきり答えない時の「まあまあです」",
+   "usage": "手はぼちぼちですわ。様子を見まひょ。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "よういわんわ",
+   "meaning": "あきれて言葉が無い",
+   "usage": "三枚目の無筋どすか。よういわんわ。",
+   "source": "https://bjtp.tokyo/dangerous-kyotoben/",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "かましまへん",
+   "meaning": "構いません",
+   "usage": "一枚切れどす。押してもかましまへん。",
+   "source": "https://bjtp.tokyo/dangerous-kyotoben/",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "どなたさんもおさきどす",
+   "meaning": "お先に失礼します（待合で先に立つ時）",
+   "usage": "先制立直どす。どなたさんもおさきどす。",
+   "source": "https://ja.wikipedia.org/wiki/京言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜のと違いますやろか",
+   "meaning": "〜のではないでしょうか（遠回しに勧める）",
+   "usage": "降りるのがええのと違いますやろか。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "defense"
+  },
+  {
+   "drawer": "締め",
+   "word": "おはようおかえり",
+   "meaning": "無事に早く帰っておいで（送り出す言葉）",
+   "usage": "押すなら、おはようおかえり。",
+   "source": "https://www.fun-japan.jp/jp/articles/14126",
+   "fits": "attack"
+  }
+ ]
+}

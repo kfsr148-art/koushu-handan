@@ -1,0 +1,6 @@
+2026-12-22 14:29:10 始め
+secret-gate: 見られなかった（Command failed: git -C C:/Users/user/Desktop/mahjong/koushu-handan log -p -U0 --no-color --no-ext-diff --no-renames --format=%x01C %h --all）
+koushu-handan rc=2 1334秒
+secret-gate: 見られなかった（Cannot create a string longer than 0x1fffffe8 characters）
+koushu-state rc=2 6159秒
+2026-12-22 16:34:05 終わり

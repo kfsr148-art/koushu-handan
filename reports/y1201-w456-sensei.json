@@ -1,0 +1,1088 @@
+{
+ "persona": "sensei",
+ "name": "先生",
+ "row": "標準",
+ "made": "2026-12-01",
+ "note": "枠 四百五十六・棚 #36 の標準の行。口調は reports/kuchou-sensei.md ①標準（です・ます・なさい）。source の URL は、語の元（学校の語・ことわざ・牌の事実）の頁で、例の文そのものの用例ではない。",
+ "counts": {
+  "何を": 29,
+  "なぜ": 35,
+  "どうする": 30,
+  "締め": 40
+ },
+ "total": 134,
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "白紙答案の白",
+   "meaning": "白（図柄の無い牌）。白紙の答案に見立てる",
+   "usage": "白紙答案の白は、先に出しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/白紙",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "赤ペンの中",
+   "meaning": "中（赤い字の牌）。採点の赤ペンに見立てる",
+   "usage": "赤ペンの中は、二枚そろうまで残しなさい。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "黒板色の發",
+   "meaning": "發（緑の字の牌）。緑の黒板に見立てる",
+   "usage": "黒板色の發から切りなさい。",
+   "source": "https://ja.wikipedia.org/wiki/黒板",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "一時間目の東",
+   "meaning": "東（風牌の一番目）",
+   "usage": "一時間目の東は、親なら残しなさい。",
+   "source": "https://ja.wikipedia.org/wiki/時間割",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "二時間目の南",
+   "meaning": "南（風牌の二番目）",
+   "usage": "二時間目の南から切りなさい。",
+   "source": "https://ja.wikipedia.org/wiki/時間割",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "三時間目の西",
+   "meaning": "西（風牌の三番目）",
+   "usage": "三時間目の西は、守りの盾に残します。",
+   "source": "https://ja.wikipedia.org/wiki/時間割",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "四時間目の北",
+   "meaning": "北（風牌の四番目）",
+   "usage": "四時間目の北を、先に片づけなさい。",
+   "source": "https://ja.wikipedia.org/wiki/時間割",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "三色チョークの白・發・中",
+   "meaning": "三元牌（白・緑・赤の三枚）",
+   "usage": "三色チョークの白・發・中は、対子で持ちなさい。",
+   "source": "https://ja.wikipedia.org/wiki/チョーク",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "地図帳の東南西北",
+   "meaning": "風牌の四種（東・南・西・北）",
+   "usage": "地図帳の東南西北は、一枚ずつ切りなさい。",
+   "source": "https://ja.wikipedia.org/wiki/地図帳",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "漢字ドリルのマンズ",
+   "meaning": "萬子（漢数字の牌）",
+   "usage": "漢字ドリルのマンズを、手の柱にしなさい。",
+   "source": "https://ja.wikipedia.org/wiki/ドリル",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "そろばん玉のピンズ",
+   "meaning": "筒子（丸い図柄の牌）",
+   "usage": "そろばん玉のピンズは、端から切りなさい。",
+   "source": "https://ja.wikipedia.org/wiki/そろばん",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "竹定規のソーズ",
+   "meaning": "索子（竹の図柄の牌）",
+   "usage": "竹定規のソーズを、まっすぐ伸ばしなさい。",
+   "source": "https://ja.wikipedia.org/wiki/定規",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "花丸のイーピン",
+   "meaning": "一筒（大きな丸が一つの牌）",
+   "usage": "花丸のイーピンは、盾として抱えなさい。",
+   "source": "https://ja.wikipedia.org/wiki/はなまる",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "二重丸のリャンピン",
+   "meaning": "二筒（丸が二つの牌）",
+   "usage": "二重丸のリャンピンを、先に切りなさい。",
+   "source": "https://ja.wikipedia.org/wiki/二重丸",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "図工の鳥、イーソー",
+   "meaning": "一索（鳥の図柄の牌）",
+   "usage": "図工の鳥、イーソーは手元に残しなさい。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "一年生のイーマン",
+   "meaning": "一萬（数牌の一。学年の一番下に見立てる）",
+   "usage": "一年生のイーマンは、守りの盾に残します。",
+   "source": "https://ja.wiktionary.org/wiki/一年生",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "最上級生のキューソー",
+   "meaning": "九索（数牌の九。いちばん上の学年に見立てる）",
+   "usage": "最上級生のキューソーから切りなさい。",
+   "source": "https://ja.wiktionary.org/wiki/上級生",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "両端の席の一と九",
+   "meaning": "端牌（数牌の一と九）",
+   "usage": "両端の席の一と九は、守りで抱えなさい。",
+   "source": "https://ja.wikipedia.org/wiki/席替え",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "真ん中の席のウーピン",
+   "meaning": "五筒（数牌の真ん中の五）",
+   "usage": "真ん中の席のウーピンは、最後まで使います。",
+   "source": "https://ja.wikipedia.org/wiki/席替え",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "出席番号順の三枚",
+   "meaning": "順子（同じ色の続き番号三枚。例は二・三・四筒）",
+   "usage": "出席番号順のリャン・サン・スーピンは崩さず残します。",
+   "source": "https://ja.wikipedia.org/wiki/出席簿",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "双子の対子",
+   "meaning": "対子（同じ牌が二枚）",
+   "usage": "双子の西は、雀頭に残しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/双子",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "三つ子の暗刻",
+   "meaning": "刻子（同じ牌が三枚）",
+   "usage": "三つ子の南は、三枚とも抱えなさい。",
+   "source": "https://ja.wiktionary.org/wiki/三つ子",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "転校生の浮き牌",
+   "meaning": "孤立牌（どのまとまりにも入らない一枚）",
+   "usage": "転校生の北から切りなさい。",
+   "source": "https://ja.wikipedia.org/wiki/転校生",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "赤鉛筆の赤ウーピン",
+   "meaning": "赤五筒（赤く塗られた五）",
+   "usage": "赤鉛筆の赤ウーピンは、最後まで持ちなさい。",
+   "source": "https://ja.wikipedia.org/wiki/ドラ_(麻雀)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "加点のドラ",
+   "meaning": "ドラ（和了の点が上がる牌）",
+   "usage": "加点のドラは、手の中で使いなさい。",
+   "source": "https://ja.wiktionary.org/wiki/加点",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "模範解答の現物",
+   "meaning": "現物（相手が既に捨てた安全な牌）",
+   "usage": "模範解答の現物から切りなさい。",
+   "source": "https://ja.wikipedia.org/wiki/安全牌・危険牌",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "学級委員の役牌",
+   "meaning": "役牌（三枚そろえると役になる字牌）",
+   "usage": "学級委員の役牌、白の対子を大事にしなさい。",
+   "source": "https://ja.wikipedia.org/wiki/学級委員",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "隣の席の両面",
+   "meaning": "両面搭子（続き番号の二枚。例は四筒・五筒）",
+   "usage": "隣の席のスーピン・ウーピンは残しなさい。",
+   "source": "https://ja.wikipedia.org/wiki/聴牌",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "一つ空きの席の嵌張",
+   "meaning": "嵌張搭子（一つ飛びの二枚。例は三萬・五萬）",
+   "usage": "一つ空きの席のサンマン・ウーマンから崩します。",
+   "source": "作った言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "予習の済んだ手",
+   "meaning": "良い形がそろい、準備ができている",
+   "usage": "予習の済んだ手のように、形がそろっています。",
+   "source": "https://ja.wiktionary.org/wiki/予習",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "一夜漬けの答案",
+   "meaning": "急ごしらえで、形がもろい",
+   "usage": "一夜漬けの答案のように、形のもろい手です。",
+   "source": "https://ja.wikipedia.org/wiki/一夜漬け",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "零点に近い答案",
+   "meaning": "聴牌までが遠すぎる",
+   "usage": "零点に近い答案と同じで、聴牌まで遠い手です。",
+   "source": "https://ja.wiktionary.org/wiki/零点",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "満点の見える答案",
+   "meaning": "高い点の和了が見込める",
+   "usage": "満点の見える答案のように、高い手が見えています。",
+   "source": "https://ja.wiktionary.org/wiki/満点",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "赤点すれすれ",
+   "meaning": "形が足りず、勝負にならない",
+   "usage": "赤点すれすれで、面子の足りない手です。",
+   "source": "https://ja.wiktionary.org/wiki/赤点",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "抜き打ちテストへの備え",
+   "meaning": "急な攻めに備えて安全な牌を持つ",
+   "usage": "抜き打ちテストに備えるように、字牌を抱えます。",
+   "source": "https://ja.wikipedia.org/wiki/抜き打ちテスト",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "避難訓練",
+   "meaning": "逃げ道を先に作っておく",
+   "usage": "避難訓練と同じで、逃げ道を先に作ります。",
+   "source": "https://ja.wikipedia.org/wiki/避難訓練",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "徒競走",
+   "meaning": "速い手は先に走った方が勝つ",
+   "usage": "徒競走と同じで、速い手は先に走ります。",
+   "source": "https://ja.wikipedia.org/wiki/徒競走",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "板書の並び",
+   "meaning": "良い形がきれいに並んでいる",
+   "usage": "板書のように、良い形が三つ並んでいます。",
+   "source": "https://ja.wikipedia.org/wiki/板書",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "山積みの宿題",
+   "meaning": "足りない面子が多い",
+   "usage": "山積みの宿題のように、足りない面子が多い手です。",
+   "source": "https://ja.wikipedia.org/wiki/宿題",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "過去問で見た形",
+   "meaning": "何度も出てくる勝ちやすい形",
+   "usage": "過去問で何度も見た、勝ちやすい形です。",
+   "source": "https://ja.wikipedia.org/wiki/過去問題集",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "滑り止め",
+   "meaning": "安全な牌を先に確保する",
+   "usage": "滑り止めの受験のように、安全な牌を確保します。",
+   "source": "https://ja.wikipedia.org/wiki/滑り止め",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "通知表の五",
+   "meaning": "配牌の出来がとても良い",
+   "usage": "通知表なら五が並ぶ、出来の良い配牌です。",
+   "source": "https://ja.wikipedia.org/wiki/通知表",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "追試がある",
+   "meaning": "今局を譲っても次で取り返せる",
+   "usage": "追試があるように、次の局で取り返せます。",
+   "source": "https://ja.wikipedia.org/wiki/追試",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "遠足のしおり",
+   "meaning": "和了までの道筋がはっきりしている",
+   "usage": "遠足のしおりのように、道筋のはっきりした手です。",
+   "source": "https://ja.wikipedia.org/wiki/遠足",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "修学旅行の班行動",
+   "meaning": "牌がまとまって働いている",
+   "usage": "修学旅行の班行動のように、牌がまとまっています。",
+   "source": "https://ja.wikipedia.org/wiki/修学旅行",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "席替えの直後",
+   "meaning": "牌がばらばらで、つながりが無い",
+   "usage": "席替えの直後のように、牌がばらばらです。",
+   "source": "https://ja.wikipedia.org/wiki/席替え",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "補習が要る",
+   "meaning": "面子が足りず、手直しに時間がかかる",
+   "usage": "補習が要るほど、面子の足りない手です。",
+   "source": "https://ja.wikipedia.org/wiki/補習",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "皆勤賞の並び",
+   "meaning": "欠けの無い良い並び",
+   "usage": "皆勤賞のように、欠けのない並びです。",
+   "source": "https://ja.wikipedia.org/wiki/皆勤賞",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "基礎のできた手",
+   "meaning": "土台の形がしっかりしている",
+   "usage": "基礎のできた手です、応用は後から付いてきます。",
+   "source": "https://ja.wiktionary.org/wiki/基礎",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "復習の習慣",
+   "meaning": "安全な牌を早めに確かめておく",
+   "usage": "復習と同じで、安全な牌は早めに確かめます。",
+   "source": "https://ja.wiktionary.org/wiki/復習",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "夏休みの自由研究",
+   "meaning": "仕上げまで時間のかかる手",
+   "usage": "夏休みの自由研究のように、仕上げの遠い手です。",
+   "source": "https://ja.wikipedia.org/wiki/自由研究",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "組体操の土台",
+   "meaning": "端牌と字牌が手を支える",
+   "usage": "組体操の土台のように、端と字牌が手を支えます。",
+   "source": "https://ja.wikipedia.org/wiki/組体操",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "リレーのバトン",
+   "meaning": "順子がつながって伸びる",
+   "usage": "リレーのバトンのように、順子がつながっています。",
+   "source": "https://ja.wikipedia.org/wiki/リレー走",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "綱引き",
+   "meaning": "引く時は迷わずそろって引く",
+   "usage": "綱引きと同じで、引く時は迷わず引きます。",
+   "source": "https://ja.wikipedia.org/wiki/綱引き",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "解けかけの方程式",
+   "meaning": "あと一枚で形が決まる",
+   "usage": "解けかけの方程式のように、あと一枚で決まります。",
+   "source": "https://ja.wikipedia.org/wiki/方程式",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "逆上がり",
+   "meaning": "勢いのある時に回り切る",
+   "usage": "逆上がりと同じで、勢いのある時に回ります。",
+   "source": "https://ja.wikipedia.org/wiki/逆上がり",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "助走の足りない跳び箱",
+   "meaning": "聴牌までの距離が足りない",
+   "usage": "助走の足りない跳び箱のように、聴牌まで遠い手です。",
+   "source": "https://ja.wikipedia.org/wiki/跳び箱",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "チャイムの前",
+   "meaning": "早い巡目で仕上がる",
+   "usage": "チャイムが鳴る前に、仕上がる速さの手です。",
+   "source": "https://ja.wikipedia.org/wiki/チャイム",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "偏差値の高い配牌",
+   "meaning": "平均よりずっと良い配牌",
+   "usage": "偏差値の高い配牌です、上位に入る形です。",
+   "source": "https://ja.wikipedia.org/wiki/偏差値",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "書き初めの一画目",
+   "meaning": "出だしが良い",
+   "usage": "書き初めの一画目のように、出だしの良い配牌です。",
+   "source": "https://ja.wikipedia.org/wiki/書き初め",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "忘れ物の多い鞄",
+   "meaning": "足りない牌が目立つ",
+   "usage": "忘れ物の多い鞄のように、足りない牌が目立ちます。",
+   "source": "https://ja.wikipedia.org/wiki/忘れ物",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "防災頭巾",
+   "meaning": "字牌が身を守る",
+   "usage": "防災頭巾のように、字牌が身を守ります。",
+   "source": "https://ja.wikipedia.org/wiki/防災頭巾",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "下書きの段階",
+   "meaning": "完成までまだ遠い",
+   "usage": "下書きの段階で、清書まで遠い手です。",
+   "source": "https://ja.wikipedia.org/wiki/下書き",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "百ます計算",
+   "meaning": "速さで勝負できる",
+   "usage": "百ます計算のように、速さで勝負できる手です。",
+   "source": "https://ja.wikipedia.org/wiki/百ます計算",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "挙手しなさい",
+   "meaning": "攻めを言い切る（手を挙げる＝名乗り出る）",
+   "usage": "攻めです、迷わず挙手しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/挙手",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "起立、前へ",
+   "meaning": "攻めを言い切る（立って前に出る）",
+   "usage": "攻めです。起立、前へ出なさい。",
+   "source": "https://ja.wiktionary.org/wiki/起立",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "本番のつもりで",
+   "meaning": "攻めを言い切る（練習でなく本番）",
+   "usage": "攻めです、本番のつもりで押しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/本番",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "首席を取りに行きなさい",
+   "meaning": "攻めを言い切る（一番を狙う）",
+   "usage": "攻めです、首席を取りに行きなさい。",
+   "source": "https://ja.wikipedia.org/wiki/首席",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "答案を出しなさい",
+   "meaning": "攻めを言い切る（自信を持って出す）",
+   "usage": "攻めです、胸を張って答案を出しなさい。",
+   "source": "https://ja.wikipedia.org/wiki/答案",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "まっすぐ前進しなさい",
+   "meaning": "攻めを言い切る",
+   "usage": "攻めです、まっすぐ前進しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/前進",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "すぐに着手しなさい",
+   "meaning": "攻めを言い切る（すぐ取りかかる）",
+   "usage": "攻めです、すぐに着手しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/着手",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "一番を目指しなさい",
+   "meaning": "攻めを言い切る（先に和了る）",
+   "usage": "攻めです、一番を目指しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/一番",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "先生が号令をかけます",
+   "meaning": "攻めを言い切る（先生の合図で進む）",
+   "usage": "攻めです。先生が号令をかけます、進みなさい。",
+   "source": "https://ja.wiktionary.org/wiki/号令",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "飛び級のつもりで",
+   "meaning": "攻めを言い切る（段を飛ばして進む）",
+   "usage": "攻めです、飛び級のつもりで進みなさい。",
+   "source": "https://ja.wikipedia.org/wiki/飛び級",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "卒業まで走りなさい",
+   "meaning": "攻めを言い切る（和了まで押し切る）",
+   "usage": "攻めです、和了という卒業まで走りなさい。",
+   "source": "https://ja.wikipedia.org/wiki/卒業",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "合格を取りに行きましょう",
+   "meaning": "攻めを言い切る（誘いの形）",
+   "usage": "攻めです、合格を取りに行きましょう。",
+   "source": "https://ja.wiktionary.org/wiki/合格",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "始業です",
+   "meaning": "攻めを言い切る（始まりの合図）",
+   "usage": "攻めです、始業の鐘が鳴りました。",
+   "source": "https://ja.wiktionary.org/wiki/始業",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "進級しなさい",
+   "meaning": "攻めを言い切る（次の段へ上がる）",
+   "usage": "攻めです、聴牌へ進級しなさい。",
+   "source": "https://ja.wikipedia.org/wiki/進級",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "着席しなさい",
+   "meaning": "守りを言い切る（座って動かない）",
+   "usage": "守りです、静かに着席しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/着席",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "見直しの時間です",
+   "meaning": "守りを言い切る（攻めずに確かめる）",
+   "usage": "守りです、見直しの時間に充てなさい。",
+   "source": "https://ja.wiktionary.org/wiki/見直し",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "自習にします",
+   "meaning": "守りを言い切る（勝負に出ない）",
+   "usage": "守りです、今局は自習にします。",
+   "source": "https://ja.wikipedia.org/wiki/自習",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "見学に回りなさい",
+   "meaning": "守りを言い切る（参加せず見る）",
+   "usage": "守りです、今局は見学に回りなさい。",
+   "source": "https://ja.wiktionary.org/wiki/見学",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "早退しなさい",
+   "meaning": "守りを言い切る（早めに引く）",
+   "usage": "守りです、無理をせず早退しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/早退",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "教室で待機しなさい",
+   "meaning": "守りを言い切る（動かず待つ）",
+   "usage": "守りです、教室で待機しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/待機",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "保留にしなさい",
+   "meaning": "守りを言い切る（勝負を決めない）",
+   "usage": "守りです、勝負は保留にしなさい。",
+   "source": "https://ja.wiktionary.org/wiki/保留",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "きっぱり撤退しなさい",
+   "meaning": "守りを言い切る",
+   "usage": "守りです、きっぱり撤退しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/撤退",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "辞退しなさい",
+   "meaning": "守りを言い切る（勝負を断る）",
+   "usage": "守りです、今局の勝負は辞退しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/辞退",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "整列して下がりなさい",
+   "meaning": "守りを言い切る（乱れず下がる）",
+   "usage": "守りです、整列して一歩下がりなさい。",
+   "source": "https://ja.wiktionary.org/wiki/整列",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "先送りにしなさい",
+   "meaning": "守りを言い切る（次の局に回す）",
+   "usage": "守りです、勝負は次局へ先送りにしなさい。",
+   "source": "https://ja.wiktionary.org/wiki/先送り",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "居残りしなさい",
+   "meaning": "守りを言い切る（安全な牌と残る）",
+   "usage": "守りです、安全な牌と居残りしなさい。",
+   "source": "https://ja.wiktionary.org/wiki/居残り",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "順序よく退却しなさい",
+   "meaning": "守りを言い切る（安全な順に切る）",
+   "usage": "守りです、順序よく退却しなさい。",
+   "source": "https://ja.wiktionary.org/wiki/退却",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "欠席にしなさい",
+   "meaning": "守りを言い切る（勝負に出ない）",
+   "usage": "守りです、今局の勝負は欠席にしなさい。",
+   "source": "https://ja.wiktionary.org/wiki/欠席",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "押さない、が合言葉",
+   "meaning": "守りを言い切る（避難の合言葉「おはしも」の「お」）",
+   "usage": "守りです。押さない、が避難の合言葉です。",
+   "source": "https://ja.wikipedia.org/wiki/おはしも",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "気をつけ、の姿勢",
+   "meaning": "守りを言い切る（構えて動かない）",
+   "usage": "守りです。気をつけ、の姿勢で構えなさい。",
+   "source": "https://ja.wikipedia.org/wiki/気をつけ",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "善は急げ",
+   "meaning": "良い事はすぐに行う",
+   "usage": "善は急げ、と言います。",
+   "source": "https://ja.wiktionary.org/wiki/善は急げ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "鉄は熱いうちに打て",
+   "meaning": "機を逃さず動く",
+   "usage": "鉄は熱いうちに打て、と覚えなさい。",
+   "source": "https://ja.wiktionary.org/wiki/鉄は熱い内に打て",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "思い立ったが吉日",
+   "meaning": "決めたらすぐ始める",
+   "usage": "思い立ったが吉日、と言いますよ。",
+   "source": "https://ja.wiktionary.org/wiki/思い立ったが吉日",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "先んずれば人を制す",
+   "meaning": "先に動けば有利になる",
+   "usage": "先んずれば人を制す、と言います。",
+   "source": "https://ja.wiktionary.org/wiki/先んずれば人を制す",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "虎穴に入らずんば虎子を得ず",
+   "meaning": "危険を冒さなければ成果は無い",
+   "usage": "虎穴に入らずんば虎子を得ず、です。",
+   "source": "https://ja.wiktionary.org/wiki/虎穴に入らずんば虎子を得ず",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "案ずるより産むが易し",
+   "meaning": "心配するより、やってみれば易しい",
+   "usage": "案ずるより産むが易し、と言いますよ。",
+   "source": "https://ja.wiktionary.org/wiki/案ずるより生むが易し",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "習うより慣れろ",
+   "meaning": "教わるより実地で身につく",
+   "usage": "習うより慣れろ、と覚えなさい。",
+   "source": "https://ja.wiktionary.org/wiki/習うより慣れろ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "好きこそものの上手なれ",
+   "meaning": "好きな事は上達が早い",
+   "usage": "好きこそものの上手なれ、です。",
+   "source": "https://ja.wiktionary.org/wiki/好きこそものの上手なれ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "千里の道も一歩から",
+   "meaning": "大きな事も一歩目から始まる",
+   "usage": "千里の道も一歩から、と言います。",
+   "source": "https://ja.wiktionary.org/wiki/千里の道も一歩から",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "為せば成る",
+   "meaning": "やれば出来る",
+   "usage": "為せば成る、と信じなさい。",
+   "source": "https://ja.wiktionary.org/wiki/為せば成る",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "光陰矢の如し",
+   "meaning": "時は早く過ぎる（機を逃さない）",
+   "usage": "光陰矢の如し、です。",
+   "source": "https://ja.wiktionary.org/wiki/光陰矢の如し",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "時は金なり",
+   "meaning": "時間は貴重",
+   "usage": "時は金なり、と言いますよ。",
+   "source": "https://ja.wiktionary.org/wiki/時は金なり",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "人事を尽くして天命を待つ",
+   "meaning": "やるだけやって結果を待つ",
+   "usage": "人事を尽くして天命を待つ、です。",
+   "source": "https://ja.wikipedia.org/wiki/人事を尽くして天命を待つ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "石橋を叩いて渡る",
+   "meaning": "用心を重ねて進む",
+   "usage": "石橋を叩いて渡る、と言います。",
+   "source": "https://ja.wiktionary.org/wiki/石橋を叩いて渡る",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "転ばぬ先の杖",
+   "meaning": "失敗する前に用心する",
+   "usage": "転ばぬ先の杖、と覚えなさい。",
+   "source": "https://ja.wiktionary.org/wiki/転ばぬ先の杖",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "備えあれば憂いなし",
+   "meaning": "準備があれば心配が無い",
+   "usage": "備えあれば憂いなし、です。",
+   "source": "https://ja.wiktionary.org/wiki/備えあれば憂いなし",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "念には念を入れよ",
+   "meaning": "重ねて確かめる",
+   "usage": "念には念を入れよ、と言いますよ。",
+   "source": "https://ja.wiktionary.org/wiki/念には念を入れよ",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "君子危うきに近寄らず",
+   "meaning": "賢い人は危険を避ける",
+   "usage": "君子危うきに近寄らず、と言います。",
+   "source": "https://ja.wikipedia.org/wiki/君子危うきに近寄らず",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "三十六計逃げるに如かず",
+   "meaning": "逃げるのが最上の策の時がある",
+   "usage": "三十六計逃げるに如かず、です。",
+   "source": "https://ja.wiktionary.org/wiki/三十六計逃げるに如かず",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "負けるが勝ち",
+   "meaning": "譲った方が結局は得になる",
+   "usage": "負けるが勝ち、と覚えなさい。",
+   "source": "https://ja.wiktionary.org/wiki/負けるが勝ち",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "後悔先に立たず",
+   "meaning": "済んだ後で悔やんでも遅い",
+   "usage": "後悔先に立たず、と言いますよ。",
+   "source": "https://ja.wiktionary.org/wiki/後悔先に立たず",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "油断大敵",
+   "meaning": "気のゆるみが一番の敵",
+   "usage": "油断大敵、です。",
+   "source": "https://ja.wiktionary.org/wiki/油断大敵",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "二兎を追う者は一兎をも得ず",
+   "meaning": "欲張ると両方失う",
+   "usage": "二兎を追う者は一兎をも得ず、と言います。",
+   "source": "https://ja.wiktionary.org/wiki/二兎を追う者は一兎をも得ず",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "過ぎたるは猶及ばざるが如し",
+   "meaning": "やり過ぎは足りないのと同じ",
+   "usage": "過ぎたるは猶及ばざるが如し、です。",
+   "source": "https://ja.wiktionary.org/wiki/過ぎたるは猶及ばざるが如し",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "待てば海路の日和あり",
+   "meaning": "待てば良い機会が来る",
+   "usage": "待てば海路の日和あり、と言いますよ。",
+   "source": "https://ja.wiktionary.org/wiki/待てば海路の日和あり",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "果報は寝て待て",
+   "meaning": "焦らず良い知らせを待つ",
+   "usage": "果報は寝て待て、と覚えなさい。",
+   "source": "https://ja.wiktionary.org/wiki/果報は寝て待て",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "触らぬ神に祟りなし",
+   "meaning": "関わらなければ災いも無い",
+   "usage": "触らぬ神に祟りなし、と言います。",
+   "source": "https://ja.wiktionary.org/wiki/触らぬ神に祟り無し",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "猿も木から落ちる",
+   "meaning": "上手な人も失敗する（用心する）",
+   "usage": "猿も木から落ちる、ものです。",
+   "source": "https://ja.wiktionary.org/wiki/猿も木から落ちる",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "学問に王道なし",
+   "meaning": "近道は無く、基礎から積む",
+   "usage": "学問に王道なし、です。",
+   "source": "https://ja.wikipedia.org/wiki/学問に王道なし",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "蛍雪の功",
+   "meaning": "苦労して学んだ成果",
+   "usage": "蛍雪の功は、いつか実を結びます。",
+   "source": "https://ja.wikipedia.org/wiki/蛍雪の功",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "温故知新",
+   "meaning": "前の学びから新しい事を知る",
+   "usage": "温故知新、と覚えなさい。",
+   "source": "https://ja.wiktionary.org/wiki/温故知新",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "失敗は成功のもと",
+   "meaning": "失敗が次の成功を生む",
+   "usage": "失敗は成功のもと、と言いますよ。",
+   "source": "https://ja.wiktionary.org/wiki/失敗は成功のもと",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "石の上にも三年",
+   "meaning": "辛抱すれば報われる",
+   "usage": "石の上にも三年、と言います。",
+   "source": "https://ja.wiktionary.org/wiki/石の上にも三年",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "雨垂れ石を穿つ",
+   "meaning": "小さな積み重ねが大きな力になる",
+   "usage": "雨垂れ石を穿つ、ものです。",
+   "source": "https://ja.wiktionary.org/wiki/雨垂れ石を穿つ",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "ちりも積もれば山となる",
+   "meaning": "小さな物も積めば大きくなる",
+   "usage": "ちりも積もれば山となる、です。",
+   "source": "https://ja.wiktionary.org/wiki/ちりも積もれば山となる",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "継続は力なり",
+   "meaning": "続ける事が力になる",
+   "usage": "継続は力なり、と言いますよ。",
+   "source": "https://ja.wiktionary.org/wiki/継続は力なり",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "勝って兜の緒を締めよ",
+   "meaning": "勝っても気を引き締める",
+   "usage": "勝って兜の緒を締めよ、と覚えなさい。",
+   "source": "https://ja.wiktionary.org/wiki/勝って兜の緒を締めよ",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "守破離",
+   "meaning": "型を守り、破り、離れる修業の段階",
+   "usage": "守破離の「守」、型を守る時です。",
+   "source": "https://ja.wikipedia.org/wiki/守破離",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "論より証拠",
+   "meaning": "理屈より実際の結果",
+   "usage": "論より証拠、と言いますよ。",
+   "source": "https://ja.wiktionary.org/wiki/論より証拠",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "ローマは一日にして成らず",
+   "meaning": "大きな事は時間をかけて成る",
+   "usage": "ローマは一日にして成らず、と言います。",
+   "source": "https://ja.wiktionary.org/wiki/ローマは一日にして成らず",
+   "fits": "both"
+  }
+ ]
+}

@@ -1,0 +1,994 @@
+{
+ "dialect": "yoji",
+ "name": "⑨幼児",
+ "made": "2026-12-02",
+ "note": "枠 四百六十一・方言の行 ⑨幼児 の言葉の蓄え（四つの引き出し）。語と例の字は、標準のかなで書いた文を reports/kuchou-*.md の ⑨幼児 の「幼児の音の決まり」（つ→ちゅ／さ→しゃ・す→しゅ・せ→しぇ・そ→しょ・ざ→じゃ・ず→じゅ・ぜ→じぇ・ぞ→じょ／し→ち〔拗音と、隣の拍が ち・ちゃ・ちゅ・ちょ になる時は残す〕／ら行は崩さない／小さい「っ」は変えない）に機械で一度だけ通した字。例の語り口は先生の丁寧語（です・ます・なさい・ましょう）で揃え、締めの引き出しにだけ他の人格の語尾を入れた。助言の頭と終わりの「ばぶ」は締めの三語の例にだけ付けた。source は語の元（幼児語・童歌・ことわざ・遊び・語尾の辞書の頁）で、機械で頁を取り、鍵の語が載っている事までを確かめた。牌の呼び名（何を）の見立ての組み合わせは今回作った物で、例の文そのものの用例ではない。fits は 456 の表と同じ attack／defend／both。",
+ "counts": {
+  "何を": 29,
+  "なぜ": 30,
+  "どうする": 30,
+  "締め": 33
+ },
+ "total": 122,
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "ちゅみきのぱい",
+   "meaning": "牌ぜんたい。積み木に見立てる",
+   "usage": "ちゅみきのぱいは、たかくちゅむよりしょろえるのがしゃきでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/積木",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "ちゅみきのおやま",
+   "meaning": "牌山。積み木を積んだ山に見立てる",
+   "usage": "ちゅみきのおやまは、あとしゅこちでなくなりましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/積木",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "まんまのまんじゅ",
+   "meaning": "萬子。幼児語の「まんま（ごはん）」と音を重ねる",
+   "usage": "まんまのまんじゅを、いっしょくにあちゅめましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "おはじきのぴんじゅ",
+   "meaning": "筒子。丸いおはじきに見立てる",
+   "usage": "おはじきのぴんじゅが、てにたくしゃんありましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/おはじき",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "たけうまのしょーじゅ",
+   "meaning": "索子。竹の柄を竹馬に見立てる",
+   "usage": "たけうまのしょーじゅは、まんなかがちゅよいのでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/竹馬",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "ぴよぴよのいーしょー",
+   "meaning": "一索。鳥の絵を幼児語の「ぴよぴよ（鳥）」で呼ぶ",
+   "usage": "ぴよぴよのいーしょーは、はちっこなのでしゃきにきりましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "しゃぼんだまのいーぴん",
+   "meaning": "一筒。大きな丸一つをしゃぼん玉に見立てる",
+   "usage": "しゃぼんだまのいーぴんは、はちっこでこわれやしゅいのでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/シャボン玉",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "おめめのりゃんぴん",
+   "meaning": "二筒。丸二つを幼児語の「おめめ（目）」に見立てる",
+   "usage": "おめめのりゃんぴんは、のこちておきましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "おもちのはく",
+   "meaning": "白。白い餅に見立てる",
+   "usage": "おもちのはくは、にまいしょろうまでまちましょう。",
+   "source": "https://ja.wikipedia.org/wiki/餅",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "はっぱのはちゅ",
+   "meaning": "發。緑の字を葉っぱに見立てる",
+   "usage": "はっぱのはちゅがかしゃなれば、やくになりましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "りんごのちゅん",
+   "meaning": "中。赤い字をりんごに見立てる",
+   "usage": "りんごのちゅんは、しゃんまいでやくがちゅきましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/リンゴ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "おひしゃまのとん",
+   "meaning": "東。日の昇る方角",
+   "usage": "おひしゃまのとんは、おやならのこちましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/東",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "おほちしゃまのぺー",
+   "meaning": "北。幼児語の「おほしさま（星）」。北の空の星に見立てる",
+   "usage": "おほちしゃまのぺーは、まもりのたてにのこちましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "おしょろいのといちゅ",
+   "meaning": "対子。同じ牌二枚＝お揃い",
+   "usage": "おしょろいのといちゅが、よっちゅもありましゅ。",
+   "source": "https://kotobank.jp/word/御揃い-452759",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "しゃんりんしゃのこーちゅ",
+   "meaning": "刻子。同じ牌三枚を三輪車の三つの輪に見立てる",
+   "usage": "しゃんりんしゃのこーちゅは、もうできていましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/三輪車",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "きしゃぽっぽのしゅんちゅ",
+   "meaning": "順子。連なる三枚を幼児語の「きしゃぽっぽ（汽車）」に見立てる",
+   "usage": "きしゃぽっぽのしゅんちゅが、ふたちゅできまちた。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "おとなりしゃんのりゃんめん",
+   "meaning": "両面。隣り合う二枚",
+   "usage": "おとなりしゃんのりゃんめんは、まちがひろいのでしゅ。",
+   "source": "https://ja.wiktionary.org/wiki/隣",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "かくれんぼのかんちゃん",
+   "meaning": "嵌張。真ん中の牌が隠れている形",
+   "usage": "かくれんぼのかんちゃんは、まんなかがみちゅかりにくいのでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/かくれんぼ",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "しゅみっこのぺんちゃん",
+   "meaning": "辺張。端に寄った形",
+   "usage": "しゅみっこのぺんちゃんは、まちがひとちゅだけでしゅ。",
+   "source": "https://ja.wiktionary.org/wiki/隅っこ",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "まいごのうきはい",
+   "meaning": "浮き牌。どのまとまりにも入らない牌を迷子に見立てる",
+   "usage": "まいごのうきはいを、しゃきにしぇーりちましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/迷子",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "おやちゅのどら",
+   "meaning": "ドラ。ごほうびのおやつに見立てる",
+   "usage": "おやちゅのどらがにまいあるので、しぇめましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/おやつ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "じーじとばーばのいちきゅーはい",
+   "meaning": "一九牌（老頭牌）。幼児語の「じいじ・ばあば」",
+   "usage": "じーじとばーばのいちきゅーはいが、おおいてでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "おふとんのあんじぇんぱい",
+   "meaning": "安全牌。安心して眠れる布団に見立てる",
+   "usage": "おふとんのあんじぇんぱいを、いちまいもっておきましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/布団",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "おまもりのじはい",
+   "meaning": "字牌。守りの盾になるのでお守りに見立てる",
+   "usage": "おまもりのじはいは、まもりのたてになりましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/お守り",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "おしゅなばのかわ",
+   "meaning": "河（捨て牌の並ぶ所）。砂場に見立てる",
+   "usage": "おしゅなばのかわに、あんじぇんなはいがみえましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/砂場",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "おちゅむのじゃんとー",
+   "meaning": "雀頭。幼児語の「おつむ（頭）」",
+   "usage": "おちゅむのじゃんとーは、もうきまっていましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "both"
+  },
+  {
+   "drawer": "何を",
+   "word": "おばけのきけんはい",
+   "meaning": "危険牌。こわい物＝お化けに見立てる",
+   "usage": "おばけのきけんはいは、てにちまっておきましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/お化け",
+   "fits": "defend"
+  },
+  {
+   "drawer": "何を",
+   "word": "だいじだいじのはい",
+   "meaning": "大切に持つ牌（強い形）。幼児語の「だいじだいじ（大切なもの）」",
+   "usage": "だいじだいじのはいは、ちゅよいかたちのぶぶんでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "attack"
+  },
+  {
+   "drawer": "何を",
+   "word": "ばっちいはい",
+   "meaning": "要らない牌。幼児語の「ばっちい（汚い）」",
+   "usage": "ばっちいはいから、しゃきにてばなちましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ねるこはしょだちゅ",
+   "meaning": "寝る子は育つ。待てば手が育つ",
+   "usage": "ねるこはしょだちゅといいましゅ。まてば、てはのびましゅ。",
+   "source": "https://ja.wiktionary.org/wiki/寝る子は育つ",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "みちゅごのたまちいひゃくまで",
+   "meaning": "三つ子の魂百まで。初めの形が最後まで効く",
+   "usage": "みちゅごのたまちいひゃくまで。はじめのかたちがだいじでしゅ。",
+   "source": "https://ja.wiktionary.org/wiki/三つ子の魂百まで",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "かわいいこにはたびをしゃしぇよ",
+   "meaning": "かわいい子には旅をさせよ。惜しい牌も手放す",
+   "usage": "かわいいこにはたびをしゃしぇよ。どらもてばなちましゅ。",
+   "source": "https://ja.wiktionary.org/wiki/かわいい子には旅をさせよ",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "はえばたてたてばあゆめ",
+   "meaning": "這えば立て立てば歩めの親心。一歩ずつ進める",
+   "usage": "はえばたて、たてばあゆめ。いっぽいっぽ、まえへいきましゅ。",
+   "source": "https://kotobank.jp/word/這えば立て立てば歩めの親心-599561",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "なくことじとーにはかてぬ",
+   "meaning": "泣く子と地頭には勝てぬ。逆らえない相手",
+   "usage": "なくことじとーにはかてぬ。おやのりーちにはひきましゅ。",
+   "source": "https://kotobank.jp/word/泣く子と地頭には勝てぬ-588398",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "あかごのてをひねる",
+   "meaning": "赤子の手をひねる。たやすい",
+   "usage": "あかごのてをひねるようにあがれる、ひろいまちでしゅ。",
+   "source": "https://kotobank.jp/word/赤子の手を捻る-422593",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "いぬもあるけばぼーにあたる",
+   "meaning": "犬も歩けば棒に当たる（いろはかるた）。出歩けば当たる",
+   "usage": "いぬもあるけばぼーにあたる。おしぇばあたりましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "まけるがかち",
+   "meaning": "負けるが勝ち（いろはかるた）",
+   "usage": "まけるがかちでしゅ。おりて、ちゅぎをまちましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "いしょがばまわれ",
+   "meaning": "急がば回れ",
+   "usage": "いしょがばまわれ。とおまわりでも、かたちをよくちましゅ。",
+   "source": "https://ja.wiktionary.org/wiki/急がば回れ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ちりもちゅもればやまとなる",
+   "meaning": "塵も積もれば山となる（いろはかるた）",
+   "usage": "ちりもちゅもればやまとなる。やしゅいあがりもだいじでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "なきっちゅらにはち",
+   "meaning": "泣きっ面に蜂（いろはかるた）。悪い事が重なる",
+   "usage": "なきっちゅらにはちにならぬよう、ひいてまもりましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/かるた",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "いきはよいよいかえりはこわい",
+   "meaning": "童歌「通りゃんせ」の文句。押すのは楽でも後が怖い",
+   "usage": "いきはよいよい、かえりはこわい。おちたあとがこわいのでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/通りゃんせ",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "だるましゃんがころんだ",
+   "meaning": "子どもの遊び。動いた者が負ける",
+   "usage": "だるましゃんがころんだとおなじで、うごけばまけでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/だるまさんがころんだ",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "もういいかいまあだだよ",
+   "meaning": "かくれんぼの掛け声。まだ早い",
+   "usage": "もういいかい、まあだだよ。りーちはまだはやいのでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/かくれんぼ",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ゆびきりげんまん",
+   "meaning": "指切り。約束を守る",
+   "usage": "ゆびきりげんまん。おりるときめたら、まもりとおちましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/ゆびきり",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "あとだちじゃんけん",
+   "meaning": "じゃんけんの後出し。相手を見てから決める",
+   "usage": "あとだちじゃんけんのように、あいてをみてからきめましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/じゃんけん",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "かってうれちいはないちもんめ",
+   "meaning": "童歌「はないちもんめ」の文句",
+   "usage": "かってうれちいはないちもんめ。あがれば、てんがふえましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/はないちもんめ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "うちろのしょーめんだあれ",
+   "meaning": "童歌「かごめかごめ」の文句。見えない相手の手を読む",
+   "usage": "うちろのしょーめんだあれ。あいてのまちをよみましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/かごめかごめ",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ちちんぷいぷい",
+   "meaning": "痛みを飛ばすおまじない",
+   "usage": "ちちんぷいぷい。ふりこんでも、ちゅぎでとりかえしぇましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/ちちんぷいぷい",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "おひるねのじかん",
+   "meaning": "昼寝。休む時",
+   "usage": "おひるねのじかんでしゅ。てがとおいので、やしゅみましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/昼寝",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "じゅんばんこ",
+   "meaning": "順番こ。代わりばんこ",
+   "usage": "じゅんばんこでしゅ。あがりのばんは、またまわってきましゅ。",
+   "source": "https://ja.wiktionary.org/wiki/順番",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "あしょんだあとはおかたづけ",
+   "meaning": "片付け。使わない物から片づける",
+   "usage": "あしょんだあとは、おかたづけ。いらないはいからきりましゅ。",
+   "source": "https://kotobank.jp/word/片付け-463524",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "うしゃぎとかめ",
+   "meaning": "イソップの話。ゆっくりでも勝つ",
+   "usage": "うしゃぎとかめのかめのように、ゆっくりでもあがれましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/ウサギとカメ",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ありときりぎりしゅ",
+   "meaning": "イソップの話。備えた者が助かる",
+   "usage": "ありのように、たてをためておけば、ふゆもあんちんでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/アリとキリギリス",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "しゃんびきのこぶた",
+   "meaning": "昔話。れんがの家は崩れない",
+   "usage": "しゃんびきのこぶたのれんがのいえのように、かたくまもりましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/三匹の子豚",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "しゃぼんだまとんだ",
+   "meaning": "童謡「シャボン玉」。屋根まで飛んで壊れて消えた",
+   "usage": "やねまでとんで、こわれてきえた。たかいてほど、こわれましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/シャボン玉_(唱歌)",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "おやちゅはしゃんじ",
+   "meaning": "三時のおやつ。ちょうどよい時がある",
+   "usage": "おやちゅはしゃんじ。あがりにも、ちょーどよいときがありましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/おやつ",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "おおきなかぶ",
+   "meaning": "ロシアの昔話。力を合わせて抜く",
+   "usage": "おおきなかぶのように、といちゅをあちゅめれば、ぬけましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/おおきなかぶ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "あわてんぼー",
+   "meaning": "童謡「あわてんぼうのサンタクロース」。急ぎすぎる者",
+   "usage": "あわてんぼーはしょんをちましゅ。りーちは、いちじゅんまちましゅ。",
+   "source": "https://kotobank.jp/word/慌てん坊-1829445",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ももたろーのきびだんご",
+   "meaning": "昔話。仲間（牌）を集めてから出かける",
+   "usage": "ももたろーも、なかまをあちゅめてからおにがちまへいきまちた。",
+   "source": "https://ja.wikipedia.org/wiki/桃太郎",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ないないちましょう",
+   "meaning": "幼児語の「ないない（片付ける）」＝要らない牌を切る",
+   "usage": "いらないじはいは、ないないちましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ぽいちましょう",
+   "meaning": "幼児語の「ポイ（捨てる）」",
+   "usage": "はちっこのはいから、ぽいちましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ちょっきんちましょう",
+   "meaning": "幼児語の「ちょっきん（切る）」＝牌を切る",
+   "usage": "まいごのうきはいを、ちょっきんちましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ねんねしゃしぇましょう",
+   "meaning": "幼児語の「ねんね（寝る）」＝手を寝かせて守る",
+   "usage": "てはねんねしゃしぇて、まもりにまわりましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "おんりちましょう",
+   "meaning": "幼児語の「おんり（降りる）」＝オリる",
+   "usage": "おやのりーちには、おんりちましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "あんよちましょう",
+   "meaning": "幼児語の「あんよ（歩く）」＝手を進める",
+   "usage": "いっぽいっぽ、あんよちてまえへいきましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "たっちしなしゃい",
+   "meaning": "幼児語の「たっち（立つ）」＝立直する",
+   "usage": "てんぱいちたら、たっちしてりーちでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "おっきちなしゃい",
+   "meaning": "幼児語の「おっき（起き上がる）」＝守りから攻めへ起きる",
+   "usage": "てがととのったら、おっきちてしぇめなしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "くるくるまわちましょう",
+   "meaning": "幼児語の「くるくる（回る）」＝回し打ち",
+   "usage": "あたりしょうなはいをもったまま、くるくるまわちましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "かえかえちましょう",
+   "meaning": "幼児語の「かえかえ（替える）」＝待ちを替える",
+   "usage": "まちがわるければ、かえかえちましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "もぐもぐちましょう",
+   "meaning": "幼児語の「もぐもぐ（食べる）」＝チーで食う",
+   "usage": "ほちいはいは、もぐもぐとちーしましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ごっくんちましょう",
+   "meaning": "幼児語の「ごっくん（食べる・飲み込む）」＝当たり牌を抱える",
+   "usage": "あたりはいは、ごっくんとのみこみましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "きれいきれいちましょう",
+   "meaning": "幼児語の「きれいきれい（きれいにする）」＝手を整える",
+   "usage": "うきはいをきって、てをきれいきれいちましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "おててをちゅなぎましょう",
+   "meaning": "幼児語の「おてて（手）」＝隣の数とつなげる",
+   "usage": "となりのかじゅと、おててをちゅなぎましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "おんもへでましょう",
+   "meaning": "幼児語の「おんも（外）」＝攻めに出る",
+   "usage": "てんぱいちたので、おんもへでましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "えんとちてまちましょう",
+   "meaning": "幼児語の「えんと（座る・主に関東）」＝動かず待つ",
+   "usage": "まちがひろいので、えんとちてまちましょう。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "だっこちていなしゃい",
+   "meaning": "抱っこ。抱えて放さない",
+   "usage": "どらは、しゃいごまでだっこちていなしゃい。",
+   "source": "https://ja.wikipedia.org/wiki/だっこ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "はいはいでしゅしゅみなしゃい",
+   "meaning": "はいはい。ゆっくり進む",
+   "usage": "あわてじゅに、はいはいでしゅしゅみなしゃい。",
+   "source": "https://ja.wiktionary.org/wiki/はいはい",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "よちよちしゅしゅみましょう",
+   "meaning": "よちよち。少しずつ進む",
+   "usage": "てがとおいので、よちよちしゅしゅみましょう。",
+   "source": "https://ja.wiktionary.org/wiki/よちよち",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ちょーだいちましょう",
+   "meaning": "ちょうだい。牌をもらう＝ポンする",
+   "usage": "やくはいがでたら、ちょーだいちてぽんちましょう。",
+   "source": "https://ja.wiktionary.org/wiki/ちょうだい",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "にぎにぎちましょう",
+   "meaning": "にぎにぎ。握って放さない",
+   "usage": "あたりしょうなはいは、にぎにぎちておきましょう。",
+   "source": "https://kotobank.jp/word/握握-591169",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ばいばいちましょう",
+   "meaning": "バイバイ。手放す",
+   "usage": "うきはいには、はやめにばいばいちましょう。",
+   "source": "https://ja.wiktionary.org/wiki/バイバイ",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "おかたづけちましょう",
+   "meaning": "お片付け。要らない牌から片づける",
+   "usage": "じはいから、おかたづけちましょう。",
+   "source": "https://kotobank.jp/word/片付け-463524",
+   "fits": "both"
+  },
+  {
+   "drawer": "どうする",
+   "word": "おるしゅばんちましょう",
+   "meaning": "留守番。出かけずに守る",
+   "usage": "おやのりーちには、おるしゅばんでまもりましょう。",
+   "source": "https://ja.wikipedia.org/wiki/留守番",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "がまんちなしゃい",
+   "meaning": "我慢。切りたい牌をこらえる",
+   "usage": "あたりはいをちゅかんだら、がまんちなしゃい。",
+   "source": "https://ja.wiktionary.org/wiki/我慢",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ちゅみあげましょう",
+   "meaning": "積み木のように積む",
+   "usage": "ちゅみきのように、といちゅをちゅみあげましょう。",
+   "source": "https://ja.wikipedia.org/wiki/積木",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "かくれていましょう",
+   "meaning": "かくれんぼ。大きい手の前では隠れる",
+   "usage": "おおきいてのまえでは、かくれていましょう。",
+   "source": "https://ja.wikipedia.org/wiki/かくれんぼ",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "おひるねちましょう",
+   "meaning": "昼寝。その局は休む",
+   "usage": "てがわるいきょくは、おひるねちましょう。",
+   "source": "https://ja.wikipedia.org/wiki/昼寝",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "おきがえちましょう",
+   "meaning": "着替え＝手替わりを待つ",
+   "usage": "よいはいがきたら、まちをおきがえちましょう。",
+   "source": "https://ja.wiktionary.org/wiki/着替え",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ちーっとだまっていましょう",
+   "meaning": "「しーっ」。黙って聴牌（ダマ）",
+   "usage": "たかいてなので、ちーっとだまっていましょう。",
+   "source": "",
+   "fits": "attack",
+   "made": true
+  },
+  {
+   "drawer": "締め",
+   "word": "ばぶ。",
+   "meaning": "助言の終わりに置く一言（ミント型の決め）",
+   "usage": "まもりのたてを、いちまいのこちましゅ。ばぶ。",
+   "source": "",
+   "fits": "both",
+   "made": true
+  },
+  {
+   "drawer": "締め",
+   "word": "ばぶー。",
+   "meaning": "助言の頭か終わりに置く延ばしの形。延ばすのは「ばぶー」だけ",
+   "usage": "ばぶー。てんぱいまで、あといちまいでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/サザエさんの登場人物",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "ばぶばぶ。",
+   "meaning": "助言の頭に置く重ねの形",
+   "usage": "ばぶばぶ。おやのりーちには、ひいてまもりましゅ。",
+   "source": "",
+   "fits": "both",
+   "made": true
+  },
+  {
+   "drawer": "締め",
+   "word": "〜でしゅ",
+   "meaning": "です（す→しゅ）。先生の言い切り",
+   "usage": "しぇめでしゅ。",
+   "source": "https://ja.wiktionary.org/wiki/です",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ましゅ",
+   "meaning": "ます（す→しゅ）",
+   "usage": "ひいて、まもりましゅ。",
+   "source": "https://ja.wiktionary.org/wiki/ます",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜のでしゅ",
+   "meaning": "のです（す→しゅ）。訳を言う結び",
+   "usage": "まちがひろいので、あがりやしゅいのでしゅ。",
+   "source": "https://ja.wiktionary.org/wiki/のです",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜でしゅから",
+   "meaning": "ですから（す→しゅ）。訳をつなぐ",
+   "usage": "きゅーしゅきゅーはいでしゅから、ながちましゅ。",
+   "source": "https://ja.wiktionary.org/wiki/ですから",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜なしゃい",
+   "meaning": "なさい（さ→しゃ）。先生の指図",
+   "usage": "あんじぇんなはいから、きりなしゃい。",
+   "source": "https://ja.wiktionary.org/wiki/なさい",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜ましょう",
+   "meaning": "ましょう（「しょ」は元の拗音で崩さない＝標準と同じ字）",
+   "usage": "まもりをかためましょう。",
+   "source": "https://ja.wiktionary.org/wiki/ましょう",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜でごじゃいましゅ",
+   "meaning": "でございます（ざ→じゃ・す→しゅ）。執事の言い切り",
+   "usage": "しぇめでごじゃいましゅ。",
+   "source": "https://ja.wiktionary.org/wiki/ございます",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜なしゃいましぇ",
+   "meaning": "なさいませ（さ→しゃ・せ→しぇ）。執事の頼み",
+   "usage": "はちのはいから、おきりなしゃいましぇ。",
+   "source": "https://ja.wiktionary.org/wiki/ませ",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜いたちましゅ",
+   "meaning": "いたします（し→ち・す→しゅ）。執事のへりくだり",
+   "usage": "しゃいごまで、おともいたちましゅ。",
+   "source": "https://ja.wiktionary.org/wiki/致す",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜じょ",
+   "meaning": "ぞ（ぞ→じょ）。軍師の言い切り",
+   "usage": "しぇめるじょ。",
+   "source": "https://ja.wiktionary.org/wiki/ぞ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜というものだ",
+   "meaning": "というものだ（崩す音なし）。軍師の小難しい結び",
+   "usage": "ひいてまもるのが、へーほーというものだ。",
+   "source": "https://kotobank.jp/word/と言う-579242",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜のだ",
+   "meaning": "のだ（崩す音なし）。ずんだの語尾",
+   "usage": "しぇめなのだ。",
+   "source": "https://ja.wikipedia.org/wiki/ずんだもん",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜でしゅわ",
+   "meaning": "ですわ（す→しゅ）。お嬢様の語尾",
+   "usage": "しぇめでしゅわ。",
+   "source": "https://ja.wikipedia.org/wiki/お嬢様言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜あしょばしぇ",
+   "meaning": "あそばせ（そ→しょ・せ→しぇ）。お嬢様の頼み",
+   "usage": "あぶないはいは、おやめあしょばしぇ。",
+   "source": "https://kotobank.jp/word/遊ばす-424885",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜でしゅの",
+   "meaning": "ですの（す→しゅ）。マダムの語尾",
+   "usage": "あといちまいで、てんぱいでしゅの。",
+   "source": "https://ja.wikipedia.org/wiki/女性語",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜なしゃいな",
+   "meaning": "なさいな（さ→しゃ）。マダムの指図",
+   "usage": "うきはいから、おきりなしゃいな。",
+   "source": "https://ja.wiktionary.org/wiki/なさい",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜にゃ",
+   "meaning": "にゃ（崩す音なし）。一姫の語尾",
+   "usage": "あといちまいで、てんぱいだにゃ。",
+   "source": "https://ja.wiktionary.org/wiki/にゃ",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "よくできまちた",
+   "meaning": "よくできました（し→ち）。あがった時のほめ言葉",
+   "usage": "あがりでしゅ。たいへんよくできまちた。",
+   "source": "https://ja.wikipedia.org/wiki/はなまる",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "はなまるでしゅ",
+   "meaning": "花丸。よくできた印",
+   "usage": "きれいなてんぱいで、はなまるでしゅ。",
+   "source": "https://ja.wikipedia.org/wiki/はなまる",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "おちまい",
+   "meaning": "おしまい（し→ち）。局を畳む時",
+   "usage": "おりて、きょくをおちまいにちましゅ。",
+   "source": "https://ja.wiktionary.org/wiki/おしまい",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "めでたちめでたち",
+   "meaning": "めでたしめでたし（し→ち）。昔話の結び",
+   "usage": "あがれば、めでたちめでたちでしゅ。",
+   "source": "https://ja.wiktionary.org/wiki/めでたしめでたし",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "またあちた",
+   "meaning": "また明日（し→ち）。次の局へ回す",
+   "usage": "むりをしぇじゅ、しょーぶはまたあちたでしゅ。",
+   "source": "https://kotobank.jp/word/また明日-1724307",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "おやしゅみなしゃい",
+   "meaning": "おやすみなさい（す→しゅ・さ→しゃ）。手を畳む時",
+   "usage": "てをたたんで、おやしゅみなしゃい。",
+   "source": "https://ja.wiktionary.org/wiki/おやすみなさい",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "いただきましゅ",
+   "meaning": "いただきます（す→しゅ）。あがりを取る時",
+   "usage": "ひろいまちで、あがりをいただきましゅ。",
+   "source": "https://ja.wiktionary.org/wiki/いただきます",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "ごちしょーしゃまでちた",
+   "meaning": "ごちそうさまでした（そ→しょ・さ→しゃ・し→ち）。鳴いて取った後",
+   "usage": "ぽんで、やくができまちた。ごちしょーしゃまでちた。",
+   "source": "https://ja.wiktionary.org/wiki/御馳走様",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "いってきましゅ",
+   "meaning": "行ってきます（す→しゅ）。攻めに出る時",
+   "usage": "てんぱいでしゅ。りーちに、いってきましゅ。",
+   "source": "https://ja.wiktionary.org/wiki/行ってきます",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "だいじょーぶでしゅ",
+   "meaning": "大丈夫です。安全を言う結び",
+   "usage": "しゅじのはいなので、だいじょーぶでしゅ。",
+   "source": "https://ja.wiktionary.org/wiki/大丈夫",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "おりこーしゃんでしゅ",
+   "meaning": "お利口さんです（さ→しゃ）。守れた時のほめ言葉",
+   "usage": "おりられたので、おりこーしゃんでしゅ。",
+   "source": "https://ja.wiktionary.org/wiki/利口",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "いいこいいこ",
+   "meaning": "いい子いい子。ほめる結び",
+   "usage": "たてをのこしぇまちた。いいこいいこでしゅ。",
+   "source": "https://kotobank.jp/word/好い子-430174",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "〜しゃん",
+   "meaning": "さん（さ→しゃ）。幼児風の訛りの形（うさぎさん→うさぎしゃん）",
+   "usage": "おとなりしゃんのりゃんめんが、ふたちゅありましゅ。",
+   "source": "https://ja.wikipedia.org/wiki/幼児語",
+   "fits": "attack"
+  }
+ ]
+}

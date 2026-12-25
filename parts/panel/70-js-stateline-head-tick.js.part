@@ -1,0 +1,710 @@
+  /* 状態の一行を、固定の置き場（#stLine）へ塗る（v97）。
+     ＊お知らせの一覧とも板とも切り離してあるので、**どの回でも同じ場所に出る**。
+     ＊字が取れないとき（連絡なし・読めないとき）は器を空にする。行ごと消える。 */
+  function paintStateLine() {
+    var el = $('stLine');
+    if (!el) { return; }
+    var sl = stateLineText();
+    /* 刻だけを包む（v108）。**逃がしたあとで包む**——包んでから逃がすと、
+       足した札そのものが字として出てしまう。刻は数字と漢字だけなので、逃がしても形は変わらない。
+       ＊包むのは「HH時MM分終了予定」の形だけ。「終了予定不明」「終了予定 未定」は包まない
+         （刻が無いので、目立たせる相手がいない）。 */
+    /* ＊v115 から、手待ちの行は**組んだ時点で札を含む**（題を色分けするため）。
+         その回は逃がさない——逃がすと札そのものが字として出る。
+         刻の色分け（v108）は作業中の行だけなので、包む相手も作業中のときだけ。 */
+    var hasTag = (sl.indexOf('<span') >= 0);
+    var sh = sl ? (hasTag ? sl : esc(sl).replace(/([0-9]+時[0-9]+分終了予定)/, '<span class="pred">$1</span>')) : '';
+    /* ヨシ待ちの回は、字を**題の行へ移した**（2026-09-13・頭の猫-4）。
+       ＊「ヨシを返してください」は題の行の三つ目（#headWait）に出す。
+       ＊字を失った黄色い札は、ヨシ待ちの回は**出さない**（器を空にすれば縦線ごと消える）。
+       ＊ヨシ待ちでない回は今までどおり——黄色い札に字を出し、題の右には何も出さない。 */
+    var hw = $('headWait');
+    if (hw) { paintHeadAct(hw); }   /* v149：猫の絵と対の字（指差し＝まとめて写すヨシ！／待機＝待機中、、、。） */
+    /* v173（2026-11-19 本人の枠）：題の行と同じ字を出していた黄色い帯は外した。空いた所に、段の台帳の「すんだ：」「いま：（何分たった）」「これから：」を一行ずつ出す。
+       ＊字は state.json の sDone・sNow・sNowAt・sNext（見張りの決め所 state-decide.js が段の台帳から取る）。いまやる段が無い時は何も出さない。 */
+    var rows = [], box = [], pbFull = '';   /* 枠 1041（v376）：pbFull＝くわしくの中に出すゲージの箱の全部（閉じていても組む・赤い行を異変へ渡すため） */   /* v186：見込みとゲージ（作業中・待ち）は box（#progBox）へ。完了・進行中・予定は今までどおり rows */
+    /* v180（2026-11-20 本人の枠）：作業中は必ず「終わる見込み HH:MM（あとN分）」と「段 N/M」を出す。
+       ＊見込みが無ければ空欄にせず赤で「見込み未記入」（窓が「不明」と書いた回は「見込み不明」）。見込みを過ぎたら「見込みを過ぎた N分」。
+       ＊段は、済んでいない段があるときだけ「段 N/M」（N＝済み＋1）。台帳が無い・全部済みの回は赤で「段の台帳 未記入」。 */
+    /* v204（本人の枠 五十一）：箱の上＝表の仕事（段の台帳のゲージ＋「全部終わる見込み HH:MM」の一行）、下＝裏方（下請けと雲のゲージ＋一行）。
+       ＊全部終わる見込みは state.json の panelView.omote／ura の endAt（endat.js）。載っていない古い state の時だけ、前の今の枠の見込み（終わる見込み HH:MM（あとN分））を出す。
+       ＊赤（手順の一覧 未記入・見込み未記入・見込み不明・過ぎた）は今までどおり（作法39 ①）。過ぎた時は全部終わる見込みの一行を赤にする（字は増やさない）。 */
+    var E4 = (typeof lastEta !== 'undefined') ? lastEta : null, eo = endShort(E4, 'omote'), eu = endShort(E4, 'ura'), ura = [];
+    var hasG = !!(lastSNow && lastStepTotal > 0), gO = { c: 'gauge', k: '表の仕事', done: lastStepDone, total: lastStepTotal };
+    var oEta = function (late) { return { t: eo, c: (late || (E4 && E4.omote && E4.omote.over)) ? 'bad' : 'eta' }; };
+    if (lastStat === '作業中') {
+      var nowS = Math.floor(Date.now() / 1000), mRow = null;
+      var endS = mkEndSec();   /* v213：見込みを書いた刻＋見込み（数える所は mikomiEnd 一つ） */
+      if (endS > 0) {
+        if (endS > nowS) { mRow = { t: '終わる見込み ' + ((typeof window !== 'undefined' && window.PanelCore && window.PanelCore.mdhm) ? window.PanelCore.mdhm(endS) : pad2s(endS)) + '（あと' + Math.ceil((endS - nowS) / 60) + '分）', c: 'eta' }; }
+        else { mRow = { t: '見込みを過ぎた ' + Math.floor((nowS - endS) / 60) + '分', c: 'bad', late: true }; }
+      } else if (/不明/.test(lastMikomiRaw)) { mRow = { t: '見込み不明', c: 'bad' }; }
+      else if (lastStartedAt > 0 && nowS - lastStartedAt < 90 && !/[^ ]/.test(String(lastMikomiRaw || ''))) { mRow = { t: '見込み 記入待ち（着手から90秒以内）', c: '' }; }   /* v198：着手の直後は、窓が見込みを書くまでの間。赤くしない（90秒を過ぎても無ければ赤で未記入） */
+      else { mRow = { t: '見込み未記入', c: 'bad' }; }
+      if (hasG) { box.push(gO); }   /* v219（枠 百三十四）：段の一覧が無い時は赤字も出さない */   /* v185：横長ゲージ＋小さく N/M（v204：頭に小さく「表の仕事」） */
+      if (eo) { box.push(oEta(!!mRow.late)); if (mRow.c === 'bad' && !mRow.late) { box.push(mRow); } }   /* v204：全部終わる見込みの一行。見込みの書き忘れ（未記入・不明）だけ赤で残す */
+      else { box.push(mRow); }
+    }
+    var wRow = null; try { wRow = waitEtaRow(); } catch (e) { wRow = null; }   /* v182 */
+    if (wRow) { if (hasG) { box.push(gO); } box.push(eo ? oEta(false) : wRow); }   /* v186：待ちでも段が残っていればゲージ */
+    else if (lastStat !== '作業中' && eo) { box.push(oEta(false)); }   /* v204：手すきでも順番待ちがあれば全部終わる見込み */
+    var ug = core().uraGauge((typeof lastUra !== 'undefined') ? lastUra : null, E4);   /* v210：裏方のゲージの数は panel-core.js（VAIO の panelView.ura.panel と同じ） */
+    if (ug) {   /* v204：裏方のゲージ。済み（直近に終わった分）＝緑・動いている分＝青。横に小さく 済み/全体 */
+      ura.push({ c: 'gauge', k: '裏方', done: ug.done, run: ug.run, total: ug.total, lab: ug.lab });
+      if (eu) { ura.push({ t: eu, c: (E4 && E4.ura && E4.ura.over) ? 'bad' : 'eta' }); }
+    }
+    var UG = uraGroups((typeof lastUra !== 'undefined') ? lastUra : null), rD = [], rR = [], rW = [];   /* v205（枠 五十二の一）：裏方の一本ずつは三行の中へ（進行中・完了・予定に分ける） */
+    if (lastSNow) {
+      if (lastSDone) { rD.push('✅ 完了：' + lastSDone); }   /* v176：頭の字を替えた（ひらがなの「すんだ」は「ずんだ」と読み違えるので使わない） */
+      var mins = lastSNowAt > 0 ? Math.max(0, Math.floor((Date.now() / 1000 - lastSNowAt) / 60)) : -1;
+      rR.push('▶ 進行中：' + lastSNow + (mins >= 0 ? '（' + mins + '分）' : ''));
+      if (lastSNext) { rW.push('⏳ 予定：' + lastSNext); }
+    }
+    try { ((typeof board !== 'undefined' && board && board.recent) ? board.recent : []).slice(0, 3).forEach(function (it) { rD.push('✅ 直近に終わった：' + String(it.name || '') + (it.result ? '（' + String(it.result).split(String.fromCharCode(10)).join(' ').slice(0, 60) + '）' : '')); }); } catch (e) { }   /* v225：直近に終わった仕事の三件は「くわしく」の中へ */
+    UG.done.forEach(function (t) { rD.push('✅ 完了：' + t); }); UG.run.forEach(function (t) { rR.push('▶ 進行中：' + t); }); UG.wait.forEach(function (t) { rW.push('⏳ 予定：' + t); });
+    rows = rD.concat(rR, rW);
+    var pbEl = $('progBox');   /* v186：箱。行が無い（作業も待ちも無い）時は箱ごと出さない */
+    /* v363（枠 923・2026-12-19 本人「この情報も、赤枠で入ってる中のやつもいらない」）：今の段の中で起きた事の箱（枠 783・v322）は消した。記録は state.json の panelView に残る */
+    var rowH = function (r) { if (r.c === 'gauge') { return gaugeHtml(r, true); } if (r.c === 'head') { return '<div class="pb pg-h"><b class="pg-k">' + esc(r.k) + '</b>' + (r.t ? '<span class="pg-eta ' + (r.ec || 'eta') + '">' + esc(r.t) + '</span>' : '') + (r.m ? '<span class="pg-model">' + esc(r.m) + '</span>' : '') + '</div>'; } if (r.c === 'now') { return '<div class="pb pg-n"><span class="pg-now">' + esc(r.t) + '</span></div>'; } return '<div class="pb"><p class="m ' + r.c + '">' + esc(r.t) + '</p></div>'; };
+    /* v205（本人の枠 五十四〜五十六）：箱は三つ——上から「全部」「表の仕事」「裏方」。どれも同じ形（頭に名と今動かしている物の一行・v185 のゲージ・v180 の「…終わる見込み HH:MM（あとN分）」）。
+       ＊区切りは endat.js の束（state.json の panelView の seg）：表＝今の仕事の段＋順番待ちの枠、裏方＝今の束で動き出した下請けと雲、全部＝その和。済みは緑のまま残り、来たら M が増える。
+       ＊赤（手順の一覧 未記入・見込み未記入・見込み不明）は今までどおり表の仕事の箱に（作法39 ①）。今の仕事の見込みを過ぎたら表の仕事の終わりの一行を赤に。
+       ＊区切りの無い古い state（seg が無い）の時だけ、v204 の二つの箱（下の else）で出す。 */
+    var BX = { all: boxSpec(E4, (typeof lastUra !== 'undefined') ? lastUra : null, 'all'), omote: boxSpec(E4, (typeof lastUra !== 'undefined') ? lastUra : null, 'omote'), ura: boxSpec(E4, (typeof lastUra !== 'undefined') ? lastUra : null, 'ura') };
+    var html5 = '', two5 = '';   /* v314（枠 759）：two5＝表の仕事の箱の二行（いま・手伝い） */
+    if (BX.omote || BX.ura) {
+      var nS = Math.floor(Date.now() / 1000), oLate = false, oWait = null;
+      /* v206（本人の枠 六十二）：赤い「見込み未記入」「見込み不明」は箱に出さない（窓が見込みを書いていない事は state.json の panelView.noEstimate と札にだけ残す）。手順の一覧 未記入・記入待ちは今までどおり。 */
+      if (lastStat === '作業中') { /* v219（本人の枠 百三十四）：段の一覧が無い間の赤字「手順の一覧 未記入」は出さない（secH は段が無ければゲージの行ごと出さない） */ if (core().workLate(lastStat, lastStartedAt, lastMikomiRaw, nS, lastMikomiAt, (lastEta && lastEta.omote && lastEta.omote.cur) ? lastEta.omote.cur.endSec : 0)) { oLate = true; } else if (mRow && mRow.c === '') { oWait = mRow; } }
+      /* 枠 566：箱の中の行は一覧（omoteRows）から組む。v297（枠 534）の今の枠の手伝い・528 の赤三つ・見張りの止まり、v198 の記入待ちも一覧の行。行を足す時は omoteRows に一行足すだけ */
+      var oC = { now: nS, pulledAt: lastStatePulledAt, wait: oWait }, oExtra = omoteRowsOf(false, oC);   /* v210：今の仕事の見込みを過ぎたかは panel-core.js（VAIO の panelView の箱の頭と同じ） */
+      /* v206（本人の枠 五十九・六十）：箱の形＝頭（名＋「あと N分（HH:MM ごろ）」）／作業の名の一行／ゲージ／「全部終わる見込み HH:MM（あと N分）」（三つとも必ず。刻がまだ無ければ「全部終わる見込み 未定」）。
+         ＊動いている物も待っている物も無く全部済んだ箱（残り0）は箱ごと出さない。新しく動き出したらまた出る。三つとも出なければ箱ごと隠す。 */
+      var secH = function (id, b, late, extra) {
+        var r = [], has = !!(b && b.total > 0 && b.total - b.done > 0);
+        if (!has && !(extra && extra.length)) { return ''; }
+        var he = headEta(has ? b : null, nS, late);
+        r.push({ c: 'head', k: b.k, t: he.t, ec: he.c, m: (id === 'omoteSec') ? modelText() : '' });   /* v287（枠 四百三十九）：表の仕事の頭に、モデルとエフォートの短い字 */
+        /* v207（本人の枠 六十七）：時間は頭の「あと N分（HH:MM ごろ）」の一つだけ。ゲージの下の「全部終わる見込み HH:MM（あと N分）」の行は出さない（見込みを過ぎた時・延ばした刻の赤は頭の一行が持つ） */
+        if (has) { if (b.now) { r.push({ c: 'now', t: b.now }); } r.push({ c: 'gauge', done: b.done, run: b.run, total: b.total, lab: b.lab || null }); if (id === 'omoteSec') { omoteRowsOf(true, oC).forEach(function (x) { r.push(x); }); } }   /* 枠 566：ゲージの下の行は一覧（omoteRows の gauge:true）から */   /* v300（枠 553 四）：割りの一行の下に司令塔と働き手の行（割りと同じ .progbox .m の字） */   /* v299（枠 551 四）：ゲージの下に割りの一行（字は .progbox .m＝赤い行と同じ 14px・太字なし・行の高さ 1.5） */   /* v295（枠 515・棚 45）：表の仕事のゲージの下に「この枠で使った分 N%（始まりA%→今B%）」 */
+        (extra || []).forEach(function (x) { r.push(x); });
+        return '<div class="pg-sec" id="' + id + '">' + r.map(rowH).join('') + '</div>';
+      };
+      html5 = /* v219（本人の枠 百三十三）：「全部」の箱は外した（表の仕事が一番上・裏方は動いている時だけ） */ secH('omoteSec', BX.omote || { k: '表の仕事', total: 0 }, oLate, oExtra) + secH('uraSec', BX.ura || { k: '裏方', total: 0 }, false, []) + secH('shadowSec', lastShadowBox || { k: '影の仕事', total: 0 }, false, []);   /* v224（枠 百五十六）：三つ目の箱「影の仕事」（影が走っている間だけ・ゲージつき・金額なし） */
+      if (!html5 && wRow) { html5 = '<div class="pg-sec" id="waitSec">' + rowH(wRow) + '</div>'; }   /* 区切りが何も無い待ち（雲待ちだけ等）は待ちの見込みを一行 */
+      /* v314（枠 759・本人「文字がごちゃごちゃ出過ぎてて何やってるかわかんねえ」）：箱の中は「いま：枠 N 題・段 x/y」と「手伝い n本 走り中」の二行（panel-core.js の omoteTwo）だけ。赤い行も
+         割り・司令塔と働き手・使った分・枠ごとの行（オヌシの一手・刻待ち・急ぎの一行）・裏方と影の箱は「くわしく」を開いた時だけ二行の下に出す */
+      if (html5 && (typeof OMOTE_TWO === 'undefined' || OMOTE_TWO)) {
+        var tU = (typeof lastUra !== 'undefined' && lastUra && lastUra.sub && Array.isArray(lastUra.sub.items)) ? lastUra.sub.items.length : 0, tC = 0;
+        try { tC = core().hatarakiOf(lastStateObj || {}, new Date()).filter(function (h) { return h.state === '走り中'; }).length; } catch (e) { tC = 0; }
+        var oB = BX.omote;   /* 枠 763・764（本人「ゲージはさ、消すなよ」）：箱の表は今までの頭（表の仕事・あと N分・モデル）とゲージ（n/m）をそのまま残し、その下に今の段の短い字を一行だけ。ほかの行はくわしくの中 */
+        var fN = [], fBad = null, hopOn = hopList(lastStateObj || {}).length > 0;   /* 枠 766（v317）：顔の知らせは一つ（オヌシの一手か赤の一番目）。オヌシの一手は上の白い太枠（#hopBox）が出ている時は箱に重ねない */
+        oExtra.forEach(function (x) { if (/^オヌシの一手/.test(String(x.t))) { if (!hopOn) { fN.push(x); } } else if (x.c === 'bad' && !fBad && !/^鈴だけで枠なし/.test(String(x.t))) { fBad = x; } });   /* 枠 774 の3（v320）：「鈴だけで枠なし」は本人の手が要らない赤なので顔に出さない（くわしくの中には今まで通り出る） */
+        /* 枠 790（v324）：赤の一番目は顔に積まない（「異変」の釦の中へ）。オヌシの一手（本人の手が要る）は今どおり顔に */
+        /* 枠 771（v318・本人「仕事が終わるたびに毎回ひとりでに消える仕組みを」）：仕事が閉じた（段が全部済み、かつ今の仕事を始めた後に札が出た／今の仕事が無い）時は箱（ゲージ）を出さない。札の前の n/n は 766 のとおり残す */
+        var oClosed = !!(oB && oB.total > 0 && oB.done >= oB.total && ((typeof lastCardAt === 'number' && lastCardAt > 0 && lastCardAt >= (lastStartedAt || 0)) || !(lastStartedAt > 0)));
+        if (oB && oB.total > 0 && !oClosed) {   /* 枠 766（v317・本人「ゲージは消すな」）：段が全部済んでもゲージ（n/n）を消さない。今の段の一行は段が残っている時だけ */
+          var heB = headEta(oB, nS, oLate), bB = core().omoteBar({ title: jobTitleText(), rows: (lastStateObj && lastStateObj.steps && Array.isArray(lastStateObj.steps.rows)) ? lastStateObj.steps.rows : [], run: Math.max(tU, tC) });
+          var fB = [{ c: 'head', k: oB.k, t: heB.t, ec: heB.c, m: modelText() }, { c: 'gauge', done: oB.done, run: oB.run, total: oB.total, lab: oB.lab || null }];
+          /* 枠 777・778（v319・本人「ゲージの下の字は全部、くわしくを押せば出るので顔には要らない」）：顔は頭とゲージだけ。「今：…」の一行と知らせ（オヌシの一手・赤）は箱の顔に積まない（くわしくの中には今まで通り出る） */
+          two5 = '<div class="pg-two" id="nowBox">' + fB.map(rowH).join('') + '</div>';
+        }
+        else if (html5 && !stepsOpen) { two5 = fN.length ? '<div class="pg-two" id="nowBox">' + fN.map(rowH).join('') + '</div>' : '<!--kw-none-->'; }   /* v316（枠 765）：表の段が無い時の顔はオヌシの一手と赤の一番目だけ（無ければ箱を出さない） */
+      }
+      var full5 = html5 || ((two5 && two5 !== '<!--kw-none-->') ? two5 : '');   /* 枠 764：くわしくを開いた時は今までの箱（頭とゲージを含む）だけを出し、表の三行と二重にしない */
+      /* 枠 1041 の二・足し3・足し4（v376）：ゲージの箱（表の仕事・裏方・影の仕事・待ち・顔の nowBox）は表から外し、くわしくを開いた時だけ同じ中身で出す（開いている間も拍ごとに描き直すので、あと N分と済み N/M は進む）。
+         閉じている間は CSS（html:not(.kw-open) #progBox{display:none}）で箱ごと隠し、空いた所は詰まって釦の並びが上がる。箱の赤い行は lastPbBad に控えて異変の数に入れる */
+      pbFull = full5;
+      var body5 = two5 ? (stepsOpen ? full5 : (two5 === '<!--kw-none-->' ? '' : two5)) : html5;   /* 閉じている間の中身（顔の nowBox）は今まで通り組むが、CSS（html:not(.kw-open) #progBox）で箱ごと隠す */
+      if (pbEl) { pbEl.innerHTML = body5; pbEl.className = body5 ? 'progbox' : 'progbox hide'; }
+    }
+    else if (pbEl) { pbFull = (box.length ? '<div class="pg-sec" id="omoteSec">' + box.map(rowH).join('') + '</div>' : '') + (ura.length ? '<div class="pg-sec" id="uraSec">' + ura.map(rowH).join('') + '</div>' : ''); pbEl.innerHTML = pbFull; pbEl.className = pbFull ? 'progbox' : 'progbox hide'; }   /* 枠 1041（v376）：古い形の箱も CSS でくわしくの中だけ */
+    try { var unE = function (x) { return String(x).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'); }, bd = [], bre = /(?:<b class="pg-k">([^<]*)<\/b>)?<(?:p|span) class="(?:m bad|pg-eta bad)">([^<]*)</g, bm; while ((bm = bre.exec(pbFull)) !== null) { var bt = (bm[1] ? unE(bm[1]) + '：' : '') + unE(bm[2]); if (bm[2] && bd.indexOf(bt) < 0) { bd.push(bt); } }   /* 頭の赤（見込みを過ぎた）には箱の名を付ける（表の仕事：…／裏方：…） */ if (typeof lastPbBad !== 'undefined') { lastPbBad = bd; } } catch (e) { }   /* 枠 1041 の足し3：箱の赤い行（くわしくの中）を異変へ */   /* v204：表の仕事と裏方の二つ（区切りの無い古い state の時だけ） */
+    var FR = []; try { FR = core().frameList((typeof lastFoot !== 'undefined') ? lastFoot : null, jobTitleText()); } catch (e) { FR = []; }   /* v359（枠 912）：枠の並び。1＝今の枠 */
+    if (FR.length && $('wjRemain')) { $('wjRemain').textContent = '残り ' + FR.length + '件'; }   /* 並んだ件数と「残り N件」を同じ数に */
+    var stB = $('btnSteps');   /* v202：三行は釦を押した時だけ開く。三行が無い回は釦ごと出さない（v205：字は「くわしく」／開いたら「とじる」） */
+    var TA = (typeof lastTashi !== 'undefined' && lastTashi) ? lastTashi : [];   /* v368（枠 974）：枠ごとの刻の一枚の行（読めていない時・検査の作り値では空） */
+    var ND = (typeof lastNidai !== 'undefined' && lastNidai && Array.isArray(lastNidai.rows)) ? lastNidai.rows : [];   /* 枠 1041（v376）：二代目の詳しい行（くわしくの中） */
+    if (stB) { stB.className = (rows.length || two5 || pbFull || FR.length || TA.length || ND.length) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; try { document.documentElement.classList.toggle('kw-open', !!stepsOpen); } catch (e) { } stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
+    el.hidden = !(stepsOpen && (rows.length || FR.length));
+    if (stepsOpen && ND.length) { el.hidden = false; }   /* 枠 1041（v376）：二代目の行だけの時も開く（上の一行は今までの字のまま） */
+    if (stepsOpen && TA.length) { el.hidden = false; }   /* v368（枠 974）：刻の一枚だけがある時も開く（上の一行は今のまま） */
+    /* v362（枠 915・916・2026-12-19 本人「番号でナンバリングされてるから、この枠はいらない」「この『済んだ』ってやつ、いらなくない？」）：
+       ▶・つぎ・ほかの予定・済んだ N件 は出さない。番号の一覧だけで見せる（中身は state.json と「様子を写す」に残る） */
+    el.innerHTML = (function () {
+      var tx = function (r) { return String((typeof r === 'string') ? r : (r && r.t) || ''); };
+      var G = rows.filter(function (r) { return r && r.c === 'gauge'; }), O = [];
+      rows.forEach(function (r) { if (r && r.c === 'gauge') { return; } var t = tx(r); if (!/^[▶⏳✅]/.test(t)) { O.push(r); } });
+      var frH = function (x) { return '<li class="steps fr-row' + (x.now ? ' fr-now' : '') + '"><p class="m"><span class="fr-n">' + x.n + '</span><span class="fr-t">' + esc((x.no ? '枠 ' + x.no + '　' : '') + x.t) + (x.step ? '<span class="fr-s">今：' + esc(x.step) + '</span>' : '') + (x.rel ? '<span class="fr-s fr-rel">' + esc(x.rel) + '</span>' : '') + '</span>' + sakiCell(x) + '</p></li>'; };   /* v359（枠 912） */   /* 枠 996（v378）：行の横に「先に」（今の枠には出さない・前へ出せない枠は待ちの字） */
+      var frNow = FR.filter(function (x) { return x.now; }), frRest = FR.filter(function (x) { return !x.now; });
+      return G.map(function (r) { return gaugeHtml(r); }).join('') + frNow.map(frH).join('') + frRest.map(frH).join('')
+        + O.map(function (r) { var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(tx(r)) + '</p></li>'; }).join('')
+        + TA.map(function (t) { return '<li class="steps tashi"><p class="m">' + esc(t) + '</p></li>'; }).join('')
+        + (stepsOpen ? ND : []).map(function (t) { return '<li class="steps nidai' + (/返事が無い/.test(t) ? ' bad' : '') + '"><p class="m' + (/返事が無い/.test(t) ? ' bad' : '') + '">' + esc(t) + '</p></li>'; }).join('');   /* 枠 1041（v376）：二代目の様子（今の紙・待ち・最後の返り・生きている印の四つ・枝を読んだ刻） */   /* v377（枠 1041）：二代目の行は くわしくを開いた時だけ #stLine に書く（閉じている間に隠れた字として残すと、検査の「黄色い帯の跡」に字が出る） */   /* v368（枠 974）：枠ごとの刻の一枚（senko/tashikame.md と同じ中身） */
+    })();
+    if (!el.innerHTML) { el.hidden = true; }   /* v362：見せる行が無い回は空の欄を出さない */
+  }
+
+  /* ＊v202〜v203 の paintWorkBox（表の仕事と裏方の字の箱）は v204 で外した（本人の枠 五十一：字だらけで分からない）。字は様子を写す（statusText）と state.json の panelView にだけ残す。 */
+  /* この札は片付いているか。「写す」を押した／「ここまで読んだ」に含まれる、のどちらか。 */
+  function isDone(d) {
+    if (copied[keyOf(d)]) { return true; }
+    if (seenUpto && d && typeof d.time === 'number' && d.time <= seenUpto) { return true; }
+    return false;
+  }
+  /* 写した印だけで見る側（v104・写しの食い違い-1）。
+     ＊「まとめて写す」の束ねと残の数えは**こちら**を使う。
+       isDone は seenUpto（ヨシした数の印）でも札を落とすが、**写せますの N を数える側
+       （watch-notify.ps1）は印より後を種類も問わず全部数える**。seenUpto で落ちた札
+       （ヨシ済みの定時の報せ・延びています等）が「数えたのに束ねない」ずれを作っていた
+       ——2026-08-31 の実測：写せます（4件）に対し、束ねる側だけが札を落とし得た。
+     ＊束ねる側は**写した印（copied）だけ**で落とす。押せば全部に印が付くので、
+       次の回からは残0。数える側には例外を入れない（あちらは触らない）。
+     ＊seenUpto は「ヨシした数」の箱の見せ方に残る。役目を分けた。 */
+  /* v200（橋の枠 六）：センコが読んだ刻（lastSenkoReadAt）までの札と知らせは、写した扱い。端末の写した印とは、どちらかが写した扱いなら写した。刻より新しい札は未写しのまま。手で押す道は今のまま。 */
+  function senkoEpoch(s) { return core().senkoEpoch(s); }
+  function senkoReadCovers(t) { return lastSenkoReadAt > 0 && Number(t || 0) > 0 && Number(t) <= lastSenkoReadAt; }
+  function isCopied(d) { return !!copied[keyOf(d)] || senkoReadCovers(d && d.time); }
+  /* 最後の更新からこれを超えたら「連絡なし」。
+     ＊見張りは「変化があったときだけ」流す作りだったので、**手待ちの間は何も書かない**。
+       そこへ v39 で 30分の脈（`$PULSE_SEC`）を入れた。**この閾値は脈と対で決まる**——
+       脈より短い閾値だと、脈を打っているのに赤帯が出る。**片方だけ変えないこと。**
+     ＊v40 で 1200 へ戻したのは「あの3時間半は窓が落ちていて赤帯は正しかった」という
+       読みによるが、**その読みが誤りだった**。記録では窓は生きていた——08:48:41 の
+       resume が 05:07 に付けた題のまま同じ取っ手へ繋がり、usage.json は帯の全域で
+       `windows:1`・cpu 0.5〜0.9% を出し続けている。v41 で 2700 へ戻した。
+     ＊**赤帯は「本当に止まった時だけ」出す。**手待ちと窓落ちの見分けは、この閾値ではなく
+       **`watch.claude` の本数**（v40 で「窓に繋がっている claude の数」へ直した）で行う。 */
+  function aliveSecOf(d) { var v = (d && typeof d.aliveSec === 'number') ? d.aliveSec : 0; return (v > 0 && v <= 1800) ? v : 0; }   /* 枠 569 二：state.json の aliveSec（見張りが中身の同じ間に打ち直す間・秒）。無い古い state・おかしな値は 0（今までどおり）。STALE/LOST/CHECK はこの分を越えてからの途切れ */
+  var STALE_SEC = 2700, LOST_SEC = 900, CHECK_SEC = 300;   /* v256（枠 二百八十七）：二段。記録が5分（CHECK_SEC）途切れたら『確認中、、、。』（寝姿の猫）・15分（LOST_SEC）戻らない時だけ『接続不良、、、。』 */   /* v252（枠 二百七十五）：3分（v251）だと公開の state.json が押しの間隔で1〜2分遅れて着く間に寝姿の猫がちらつく恐れがあるので5分に延ばした。v251（枠 二百七十二）：猫と字の『接続不良』は見張りの最後の記録から3分（いつもの間隔の2〜3倍）。赤い帯の『連絡なし』は今までの 45分（STALE_SEC） */
+
+  function $(id) { return document.getElementById(id); }
+
+  /* 枠 570・571：札の題と本文に出る漢数字（項目の頭・番号・数え）を算用数字で出す（写すは元の字のまま）。元は ~/.claude/kansuji.js の toArabicSrc() の写し */
+  var k570 = (function () { try {
+    function toArabic(text) {
+      var s = String(text == null ? '' : text);
+      var FIXED = ['一人で', '一手', '一緒', '一番', '一度に', '一つずつ', '一枚', '一行', '一度', '一気', '一部', '一応', '一覧', '一斉', '一字', '一本で', '唯一', '統一', '同一', '万一', '十分', '二択', '一姫', '一索',
+        '一方', '一旦', '一時', '一切', '一致', '一定', '一般', '一連', '一言', '一息', '一律', '一層', '一体', '一環', '一目', '一瞬', '一段落', '一安心', '一歩', '一押し', '一打', '一筋', '一面', '一向', '一新', '一掃', '一服', '一休み', '一通り', '一例', '一同', '一角', '一味', '一文字', '一括', '一発', '一巡', '一周', '一回り', '一続き', '一揃い', '一往復',
+        '二度と', '二重', '二の次', '二人三脚', '五分五分', '三日坊主', '十字', '十八番', '四角', '三角', '四方', '八方', '五十音', '七夕', '三色', '九種', '一盃口', '二盃口', '七対子', '三元', '四暗刻', '四喜', '十三面', '九蓮', '一向聴', '二向聴', '三向聴', '一通', '一石二鳥', '千差万別', '百も承知', '十人十色', '再三', '三拍子'];
+      var COUNTERS = ['か所', 'カ所', 'ヶ所', '箇所', '種類', '通り', '時間', '分間', '日間', '週間', 'か月', 'ヶ月', 'カ月', '文字', '段階', '世代', '画面', '視野', '人格',
+        'つ', '本', '件', '人', '回', '分', '秒', '時', '日', '週', '月', '年', '枚', '行', '個', '字', '段', '度', '割', '組', '周', '匹', '羽', '点', '枠', '版', '層', '列', '冊', '節', '章', '項', '問', '番', '倍', '台', '体', '者', '役', '案', '桁', '票', '名', '歳', '位', '巡', '局', '戦', '勝', '敗', '杯', '軒', '語', '色目'];
+      var DIG = { '〇': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+      function val(t) {
+        if (!/[十百千]/.test(t)) { var v = 0; for (var i = 0; i < t.length; i++) { v = v * 10 + DIG[t.charAt(i)]; } return v; }
+        var total = 0, cur = 0;
+        for (var j = 0; j < t.length; j++) {
+          var c = t.charAt(j);
+          if (c === '十' || c === '百' || c === '千') { var u = c === '十' ? 10 : (c === '百' ? 100 : 1000); total += (cur || 1) * u; cur = 0; }
+          else { cur = cur * 10 + DIG[c]; }
+        }
+        return total + cur;
+      }
+      // 決まった言い方の場所を塗る
+      var mask = [];
+      FIXED.forEach(function (w) { var p = 0; while ((p = s.indexOf(w, p)) >= 0) { mask.push([p, p + w.length, w]); p += 1; } });
+      function maskedBy(a, b) { for (var i = 0; i < mask.length; i++) { if (mask[i][0] < b && a < mask[i][1]) { return mask[i][2]; } } return ''; }
+      var out = '', last = 0, changed = [], kept = [];
+      var re = /[〇一二三四五六七八九十百千]+/g, m;
+      while ((m = re.exec(s))) {
+        var tok = m[0], at = m.index, end = at + tok.length;
+        var before = out + s.slice(last, at);   // 左の文脈は替えた後の字で見る（「376・三百八十七」の続きも拾う）
+        var right = s.slice(end), r1 = right.charAt(0);
+        var lineHead = /(^|[\n\r])[ \t　]*(?:[-*・][ 　]*)?$/.test(before);
+        var fw = maskedBy(at, end);
+        var why = '', conv = false, v = val(tok);
+        var counter = '';
+        for (var k = 0; k < COUNTERS.length; k++) { if (right.indexOf(COUNTERS[k]) === 0) { counter = COUNTERS[k]; break; } }
+        if (fw) {
+          why = '決まった言い方：' + fw;
+        } else if (lineHead && /^(、|の[0-9０-９〇一二三四五六七八九]|[ 　：:．.])/.test(right)) {
+          conv = true;   // 項目の頭
+        } else if (/[(（]$/.test(before) && /^[)）]/.test(right)) {
+          conv = true;   // （三）
+        } else if (/(^|[\n\r。／|｜])[ 　]*$/.test(before) && r1 === '、') {
+          conv = true;   // 文の頭の「二、」
+        } else if (/(枠|段|項|第|問|番号|その)[ 　]?$/.test(before)) {
+          conv = true;   // 枠 三百・段 二・第三
+        } else if (/[0-9][ 　]?$/.test(before) && (right === '' || /^[ 　：:、・）)\]\n\r。／|｜の]/.test(right))) {
+          conv = true;   // 565 二：・537 二 一部
+        } else if (/[0-9][・〜~\-－と][ 　]?$/.test(before) && (right === '' || /^[ 　：:、・）)\n\r。／の]/.test(right) || counter)) {
+          conv = true;   // 376・三百八十七
+        } else if (tok.length === 1 && /(^|[0-9][ 　]?の|[0-9]|[／は、 　])$/.test(before) && r1 === '（') {
+          conv = true;   // 「565 の一（許し）」「は一（見張り）／二（…）」＝項目の番号
+        } else if (tok.length === 1 && /(^|[\n\r、。：:（(「 　／・])$/.test(before) && /^[のはでがをにと][^の次]/.test(right) && !/^の(字|漢数字)/.test(right)) {
+          conv = true;   // 「一は窓が」「二の試し」「四で同じ」＝項目を指す番号
+        } else if (tok.length === 1 && /^[＝=]/.test(right)) {
+          conv = true;   // 枠 842：「一＝急ぎの届き／二＝…」＝項目の頭
+        } else if (counter) {
+          conv = true;   // 枠 842（2026-12-17 本人「一本ではなく1本」）：1 の数えも替える。決まった言い方（一度・一行・一枚 等）は FIXED で先に塗ってある
+        } else if (/[十百千]/.test(tok) && tok.length > 1) {
+          conv = true;   // 三百四十三
+        } else if (tok.length > 1) {
+          why = '数の文脈が無い（' + tok + '）';
+        }
+        if (conv) {
+          var to = (/[0-9]$/.test(before) ? ' ' : '') + String(v);   // 「569二」は「569 2」（つなげると 5692 に読める）
+          out = before + to; last = end; changed.push({ from: tok, to: to, at: at });
+        } else if (why) {
+          kept.push({ word: s.slice(Math.max(0, at - 2), Math.min(s.length, end + 3)), at: at, why: why });
+        }
+      }
+      out += s.slice(last);
+      return { text: out, changed: changed, kept: kept };
+    }
+    return function (t) { try { return toArabic(t).text; } catch (e) { return t; } };
+  } catch (e) { return function (t) { return t; }; } })();
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* ＊話題名の設定は v17 で丸ごと撤去した。
+       一覧は notices.json、状態は state.json、版は ver.txt から読む。どれも話題名を使わない。
+       送る側の道具は v11 で、ntfy そのものは v15 で無くなった。話題名の出番はもう無い。
+       ＊残しておくと罠になる。load() が話題名の保存を必須にしていたので、
+         新しい端末では設定画面から先へ進めなくなる。
+       ＊保存済みの値（localStorage の kh-panel-topics）は消さない。害が無く、
+         古い写しへ戻したくなったときに要る。 */
+
+  var sinceTimer = null;
+  var usageTimer = null;
+  var boardTimer = null;
+  var honTimer = null;
+  var pipeTimer = null;
+  var verTimer = null;
+
+  /* 版の見張りを**一度きりにしない**（v42）。
+     ＊`checkPanelVer` は `showMain()` から**開いた一度だけ**呼ばれていた。パネルは
+       開きっぱなしで使うもので、中身は15秒ごとに取りに行くが**頁は読み直されない**。
+       そのため v38 を掴んだ端末が **v39・v40・v41 を三度続けて取り逃がした**
+       （2026-08-27 実機。公開側は panel-ver.txt も panel.html も v41 で正しかった）。
+     ＊二本立てで見る——**5分ごと**と、**画面が手前に戻ったとき**。
+       iOS は背面に回すと時計を止めるので、時間だけでは間に合わない。
+     ＊`checkPanelVer` 自身が「同じ版へ二度は跳ばない」を持っているので、
+       何度呼んでも堂々巡りにはならない。 */
+  function watchPanelVer() {
+    if (verTimer) { clearInterval(verTimer); }
+    verTimer = setInterval(checkPanelVer, 300000);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) { checkPanelVer(); }
+  });
+
+  /* ---- RunCat の猫（v103）----
+     Cat sprites: RunCat Neo (runcat-dev, Apache-2.0)
+     ＊現況（lastStat）で切り替える。**新しい取得はしない**——パネルが既に読んでいる値だけ見る。
+         作業中       … cat0→1→2→3→4→0 のコマ送り（1コマ100ミリ秒）
+         それ以外全部 … cat-sleep の静止絵（次の指示待ち・ヨシ待ち・連絡なし・読めない、みな眠る）
+     ＊六枚は最初に一度だけ先読みして持つ。毎コマ src を替えるだけなので、通信は起きない。
+     ＊眠りへ入るときに src を一度だけ替え、眠っている間は書き換えない（無駄な描き直しを避ける）。 */
+  var catTimer = null;
+  /* 頭の猫は**白版で揃える**（2026-09-09・猫を全部白へ-1）。
+     元の六枚（cat0〜cat4・cat-sleep）は黒一色の影絵で、返事パネルの地（--bg #14241c）との
+     コントラスト比が **1.3** しかなく地に沈んでいた。色だけ白へ塗り替えた *-w.png は **16.17**。
+     形・余白・透過は一画素も変えていない（56x36・alpha そのまま。焼くのは cat-frames-white.js）。
+     ＊元の六枚は消していない。ウィジェットの猫（*-white.png）にも触っていない。 */
+  var catFrames = ['cat0-w.png', 'cat1-w.png', 'cat2-w.png', 'cat3-w.png', 'cat4-w.png'];
+  var catI = 0;
+  var catAwake = false;
+  /* 「まとめて写す」の残り（未写しの札の数）。setCopyBoardLabel が釦の N と同じ値を置く（v145）。
+     runCatTick は毎コマ（100ms）呼ばれるので、数え直さずここだけを見る。 */
+  var copyLeft = 0;
+  /* 待機の猫（genba-taiki-80.png）の横の字（v148）。出すのは待ちの時だけ＝手待ち・写していない札が0件・連絡なしでない。
+     場所と字の大きさは、ヨシ待ちの時の「まとめて写すヨシ！」と同じ #headWait（出る時だけ字が入り、空なら畳む）。 */
+  /* v188（2026-11-20 本人の枠）：仕事が済んで窓が止まってから、札が一覧に出るまでの間は「待機中」でなく「札まとめ中、、、」を出す。
+     ＊印は見張りが state.json の cardOwedAt に立てる（窓が止まる Stop の押しに載る）。パネルは、その刻より新しい札が一覧に出るまで「まとめ中」、出たら今までどおり「まとめて写すヨシ！」。
+     ＊見込みの刻は待ち始めから約2分半（実測 89〜140秒）。3分たっても出なければ赤で「札が遅れている」。10分で印は消える。印が無ければ今までどおり。
+     ＊10秒おきに読み直す（下の cardPoll）。ntfy の EventSource は使わない（宛先の名を公開ページに書くことになり、誰でも送れてしまうため）。 */
+  function cardArg() { return { owedAt: lastCardOwedAt, owedEta: lastCardOwedEta, rows: allRows || [], now: Math.floor(Date.now() / 1000) }; }   /* v210：札まとめ中の材料（端末の今の刻と state.json の印） */
+  function cardsPending() { return core().cardsPending(cardArg()); }
+  function cardEtaSec() { return core().cardEtaSec(cardArg()); }
+  function cardLate() { return core().cardLate(cardArg()); }
+  function cardPendText() { return core().cardPendText(cardArg()); }
+  var WAIT_TEXT = '待機中、、、。';
+  /* 猫の絵と頭の字は必ず対（v149）。runCatTick の判定の順と同じ順で決める：
+       ヨシ待ち → 指差し／連絡なし → 寝姿（字なし）／作業中 → コマ送り（「作業中、、、。」・v150）／写していない札が残る → 指差し／それ以外 → 待機の猫。
+     ＊指差しの猫が出ている時は、ヨシ待ちでも「写していない札が残っている」でも必ず「まとめて写すヨシ！」。待機の猫の時は「待機中、、、。」。 */
+  var POINT_TEXT = 'まとめて写すヨシ！';
+  var YB_PASS_MS = 2000, YB_FAIL_MS = 4000;   /* v254（枠 二百七十八）：通った字は約2秒・しくじった字は約4秒で元の字へ戻す／件数が変わっても戻す */
+  var YB_KEY = 'kh-yoshi-topic', ybSent = '', ybKind = '', ybPassedAt = 0, ybFailAt = 0, ybLastN = -1, lastYoshiOpen = [], lastHumanOp = [], hopAsk = '', hopReady = false, hopPend = hopPendRead();
+  /* v231（枠 二百八）：ヨシ待ちの ntfy の知らせの Click が、パネルを『…/panel.html#k=<鍵>』で開く（# の後ろはサーバーへ送られない）。開いたらその鍵を localStorage に覚え、アドレスから # を消す。鍵は公開の字（札・state.json・橋・このパネルの中身）には書かない。 */
+  try {
+    var hk = /^#k=([A-Za-z0-9_-]{8,80})$/.exec(String(location.hash || ''));
+    if (hk) { try { localStorage.setItem(YB_KEY, hk[1]); } catch (e) { } try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
+  } catch (e) { }   /* v228：ヨシの釦の持ち物は、使う関数より前（ここ）で宣言する（後ろに置くと、起動の途中の塗りで undefined を読む） */
+  var lastKumo = '', lastTemoto = '', lastShadowBox = null, lastShelf = null, shelfOpen = false;   /* v218（枠 百二十九）：lastTemoto＝state.json の temoto（VAIO の手元の待ち「手元：題・見込み」）。頭の字・現場猫・見込みは lastKumo（kumo が無ければ temoto）を見る */
+  /* v169（2026-11-19 本人の決め）：雲待ちの一行（kumo）の「見込み HH:MM」を秒に。見込みの前なら刻を、過ぎていれば 0 を返す。 */
+  function kumoEtaSec() { return core().kumoEtaSec(lastKumo, Math.floor(Date.now() / 1000)); }
+  var WORK_TEXT = '作業中、、、。';
+  var CHECK_TEXT = '検査中、、、。';   /* v207（本人の枠 六十六） */
+  var LOST_TEXT = '接続不良、、、。';
+  /* v157：ヨシ待ちは待機中と別の猫（yoshi-cat-icon.png）と別の字。順は 作業中＞ヨシ待ち＞まとめて写す＞待機中＞接続不良。 */
+  var YOSHI_TEXT = 'ヨシ待ち、、、。';
+  /* v162：雲の走りやヨシ待ちで仕事が続いている間は「検査中：<走っている物>・見込みHH:MM」。本当に何も無い時だけ「待機中」。 */
+  function checkText() {
+    var sub = String(lastSubj || '').replace(/^[^：]*：/, '');
+    var cut = sub.indexOf('（'); if (cut > 0) { sub = sub.slice(0, cut); }
+    if (sub.length > 26) { sub = sub.slice(0, 26) + '…'; }
+    var eta = '見込み未定';
+    var mkE = mkEndSec(); if (mkE > 0) { eta = '見込み' + pad2s(mkE); }   /* v213：見込みを書いた刻から */
+    return '検査中：' + (sub ? sub + '（雲の走り）' : '雲の走り') + '・' + eta;
+  }
+  var lastEvAt = 0;
+  /* v206（本人の枠 五十八）：窓が止まって「待ち」でも、下請けか雲が動いている間は「裏方作業中、、、。（下請け N本・雲 N本）」。detail の「次「…」」は後ろにそのまま残す。
+     どちらも動いていない時は空（headText が今までの「待ち：…」を出す）。本数は state.json の ura（下請け＝sub.running と items の数の多い方・雲＝cloud.running の数）。
+     ＊v210：中身は panel-core.js（VAIO の panelView と同じ物）。 */
+  function uraBusyText(U, det) { return core().uraBusyText(U, det); }
+  function headText() {
+    if (!window.PanelCore) { return '部品が読めない'; }   /* v210：panel-core.js が読めない時（黙って待機中と出さない） */
+    return (typeof k570 === 'function' ? k570 : String)(core().headText(headObj()));   /* 枠 570・571：数は算用数字で */
+  }
+  /* 枠 三百二十六（v263）：頭の字と猫の絵が同じ材料で決める（headText／headCat） */
+  /* 枠 三百三十八（v267）：頭の字は『本人が今する事』（headAct）。元の状態の短い字は data-label に持つ（検査・panelView と同じ字） */
+  function headActOf() {
+    if (!window.PanelCore) { return { t: '部品が読めない', c: 'y' }; }
+    try { return core().headAct(headObj()); } catch (e) { return { t: headText(), c: 'y' }; }
+  }
+  function paintHeadAct(hw) {
+    var a = headActOf();
+    var ht = $('hTitle'), jt = jobTitleText(); if (ht && ht.textContent !== jt) { ht.textContent = jt; }   /* v287（枠 四百三十九）：上の見出しに今の仕事の名 */
+    var aT = a.c === 'g' ? '' : a.t;   /* 枠 808（v328）：緑（今は何もしなくてよい）の文は終了予定を見れば分かるので出さない（#headWait:empty で畳む） */
+    if (hw.textContent !== aT) { hw.textContent = aT; }
+    if (hw.getAttribute('data-c') !== a.c) { hw.setAttribute('data-c', a.c); }
+    var lb = headText(); if (hw.getAttribute('data-label') !== lb) { hw.setAttribute('data-label', lb); }
+  }
+  function headObj() {
+    return ({ stat: lastStat, cloud: lastCloud, detail: lastDetail, ura: (typeof lastUra !== 'undefined') ? lastUra : null, lost: lastLost, checking: lastChecking, resting: lastResting, nya: (typeof lastNya !== 'undefined') ? lastNya : '', endSec: (function () { try { return (lastStat === '作業中' && typeof mkEndSec === 'function') ? mkEndSec() : 0; } catch (xe) { return 0; } })(), owedAt: lastCardOwedAt, owedEta: lastCardOwedEta, rows: allRows || [], kumo: lastKumo, left: ((typeof lastQuiet !== 'undefined') && lastQuiet) ? 0 : copyLeft, yoshiN: yoshiWaitN(), statAt: (typeof lastStatAt !== 'undefined') ? lastStatAt : 0, now: Math.floor(Date.now() / 1000), subj: (typeof lastSubj !== 'undefined') ? lastSubj : '', etaMin: (function () { try { var ns = Math.floor(Date.now() / 1000), e = (lastStat === '作業中' && typeof mkEndSec === 'function') ? mkEndSec() : 0; return e > ns ? Math.ceil((e - ns) / 60) : 0; } catch (xe) { return 0; } })(), stepTotal: lastStepTotal, stepDone: lastStepDone, waitN: (typeof lastFoot !== 'undefined' && lastFoot && Number(lastFoot.wait) > 0) ? Number(lastFoot.wait) : 0, hopLine: (typeof lastHumanOp !== 'undefined' && lastHumanOp && lastHumanOp[0] && typeof lastHumanOp[0].line === 'string') ? lastHumanOp[0].line : '', hopAt: (typeof lastHumanOp !== 'undefined' && lastHumanOp && lastHumanOp[0]) ? (Number(lastHumanOp[0].atSec) || 0) : 0, yoshiSince: (function () { try { var ns = Math.floor(Date.now() / 1000), best = 0; (lastYoshiOpen || []).forEach(function (m) { var t = core().markSec(m, ns); if (t > 0 && (best === 0 || t < best)) { best = t; } }); return best; } catch (xe) { return 0; } })() });   /* 枠 732（v309）：本人が次にする事とその刻の材料（黒い窓の一行・ヨシ待ちを立てた刻） */
+  }
+  function yoshiWaitN() { return (typeof lastYoshiOpen !== 'undefined' && lastYoshiOpen && lastYoshiOpen.length) ? lastYoshiOpen.length : 0; }   /* v287（枠 四百三十九）：数は届いた問いの札（panelView.yoshiOpen）だけ。窓の状態がヨシ待ちでも、札が0件なら 0（上の猫・赤い字と下の釦が同じ一つの数） */
+  function modelText() { try { return window.PanelCore ? core().modelLabel((typeof lastModel !== 'undefined') ? lastModel : null) : '不明'; } catch (e) { return '不明'; } }   /* v287：panelView.model（元は statusline-last.json）。無ければ「不明」 */
+  function jobTitleText() { try { return window.PanelCore ? core().jobTitle({ eta: (typeof lastEta !== 'undefined') ? lastEta : null, stat: lastStat, subj: (typeof lastSubj !== 'undefined') ? lastSubj : '' }) : ''; } catch (e) { return ''; } }   /* v287：上の見出しの今の仕事の名（無ければ「待機中」） */   /* v250（枠 二百七十一）：ヨシ待ちの数（一覧の件数・無ければ状態がヨシ待ちなら1） */
+  var lastQuiet = false;
+  var OMOTE_TWO = true;   /* v314（枠 759）：表の仕事の箱は二行。false にすると v313 までの箱（検査の写しが使う） */
+  /* v313（枠 756）：仕事が全部無いか（panelView.quiet・真偽だけ。言葉の行は作らない）。接続不良・確認中は畳まない。畳むのは押せない飾りの行だけ（上の CSS） */
+  function paintQuiet() {
+    var b = document.body; if (!b) { return; }
+    b.classList.toggle('idle-clean', !!lastQuiet && !lastLost && !lastChecking);
+  }
+  function paintStandbyText() {
+    var hw = $('headWait');
+    if (!hw) { return; }   /* v153：ヨシ待ちでも、字は headText（猫の絵と対）に従う */
+    paintHeadAct(hw);   /* 枠 三百三十八（v267）：字は本人が今する事・色は data-c・元の字は data-label */
+    var lt = cardLate(); if (hw.className !== (lt ? 'late' : '')) { hw.className = lt ? 'late' : ''; }   /* v188：札が遅れている時は赤 */
+  }
+  /* v211（本人の枠 七十三）：ヨシ待ちの猫は二枚を交互に。こぶしの絵（IMG_3458・yoshi-machi-240.png）と親指を立てた絵（IMG_3470）。
+     ＊親指の絵は、字の所（左上 67x65）だけこぶしの絵と同じ画素にした新しい名の絵（yoshi-machi2-soroe-240.png）。二枚とも 240x240・猫の位置と大きさは画素で同じ（差は手の所だけ）なので、切り替えても字も猫もずれない。
+       前の絵 yoshi-machi2-240.png と原版（yoshi-machi_src.jpeg・yoshi-machi2_src.jpeg）は消さずに残す。
+     ＊切り替えの間合いは YOSHI_FLIP_MS（始めの値 500ms）。ほかの猫（作業中・指差し・待機・寝姿）は今のまま。 */
+  var YOSHI_FLIP_MS = 500;
+  /* v214（本人の枠 九十）：二枚を、縁から繋がる外側の白だけを透明にした新しい名の絵へ（お腹・耳の白は残す）。前の絵（yoshi-machi2-soroe-240.png・yoshi-machi-240.png）と原版は残す */
+  var YOSHI_FRAMES = ['yoshi-machi2-t-240.png', 'yoshi-machi-t-240.png'];
+  (function () {   /* 先読み。読めなくても画面は壊れない（img が出ないだけ） */
+    catFrames.concat(['cat-sleep-w.png', 'genba-cat-80.png', 'genba-taiki-80.png'], YOSHI_FRAMES)
+      .forEach(function (n) { var im = new Image(); im.src = n; });
+  })();
+  function runCatTick() {
+    var el = $('runcat');
+    if (!el) { return; }
+    paintStandbyText();   /* 待機の猫の横の字（v148） */
+    var yoshiNow = yoshiWaitN() > 0 && !lastLost;   /* v214（本人の枠 九十）：ヨシ待ちの絵の間だけ class="yoshi-fit"（全体を枠に収める・地は --bg。v215：釦の .yoshi と名が重ならないように） */
+    if (yoshiNow) { if (el.className !== 'yoshi-fit') { el.className = 'yoshi-fit'; } } else if (el.className === 'yoshi-fit' && el.src.indexOf('yoshi-machi') < 0 && el.complete) { el.className = ''; }   /* v290（枠 四百四十五の決め足し）：ヨシを受けた時、class を先に外すと次の絵が読み終わるまで 240px のヨシ待ちの絵が素の大きさで出て「拡大」に見えた。次の絵（どれも 80x80 なので contain でも同じ見え方）を読み終えてから外す */
+    /* 頭の枠の猫（2026-09-13・頭の猫-1／-5）。
+       ＊**ヨシ待ちの回だけ**、現場猫の原寸80px（genba-cat-80.png）へ替える。
+         出す条件は、黄色い札の字を題の行へ移すのと同じ（lastStat === 'ヨシ待ち'）。
+       ＊その条件でないときは今までどおり——作業中はコマ送り（cat0〜4-w）、
+         それ以外は寝姿（cat-sleep-w）。
+       ＊**枠は二通りとも 80x80 で同じ**（頭の猫-5）。中身は原寸のまま置くので、
+         白猫は 56x36 のまま枠の中ほどに出る。寸を書き替える手は要らなくなった。
+       ＊2026-09-07 の黒猫の待機-1 から 09-12 のヨシの猫-8 まで、ここには影絵・ドット絵・顔を
+         置いては外してきた。今回は**全身の原寸**で、下の札と同じ絵柄に揃えている。 */
+    /* v152：順は 作業中＞まとめて写す（ヨシ待ち・写していない札）＞待機中＞接続不良。字（headText）と同じ順。
+       ＊走り出しが最後の終わりより新しい間は、ヨシ待ちの札が残っていても走らせる（isRunning が、ヨシ待ちの刻より新しく着手し直したかを見る）。
+       ＊生存が途切れていても、写す物が残っていれば指差しの猫。寝姿（接続不良）は、作業中でも写す物も無いときだけ。 */
+    var hcat = ''; try { hcat = window.PanelCore ? core().headCat(headObj()) : ''; } catch (e) { hcat = ''; }   /* 枠 三百二十六（v263）：絵は頭の字と同じ判定（headCat）。仕事が残る確認中は緑の服の猫（genba-taiki-80）・全部無い時と接続不良は寝ている猫 */
+    if (hcat === 'green') {
+      catAwake = false;
+      if (el.src.indexOf('genba-taiki') < 0) { el.src = 'genba-taiki-80.png'; }
+    } else if (hcat === 'sleep' || lastLost || lastChecking) {   /* v251（枠 二百七十二）：記録が3分途切れたら、作業中・ヨシ待ちより上に寝姿の猫（今ある cat-sleep-w.png）と『接続不良、、、。』 */
+      catAwake = false;
+      if (el.src.indexOf('cat-sleep-w') < 0) { el.src = 'cat-sleep-w.png'; }
+    } else if (yoshiWaitN() > 0) {   /* v250（枠 二百七十一）：ヨシ待ちは作業中より先（ヨシ待ちが一件でもあればヨシ待ちの猫） */
+      catAwake = false;
+      var yf0 = YOSHI_FRAMES[Math.floor(Date.now() / YOSHI_FLIP_MS) % YOSHI_FRAMES.length];
+      if (el.src.indexOf(yf0) < 0) { el.src = yf0; }
+    } else if (isRunning()) {
+      catAwake = true;
+      catI = (catI + 1) % catFrames.length;
+      el.src = catFrames[catI];
+    } else if (lastStat === 'ヨシ待ち' && yoshiWaitN() > 0) {   /* v157：ヨシ待ちは専用の猫／v287：届いた問いの札がある時だけ */
+      catAwake = false;
+      var yf = YOSHI_FRAMES[Math.floor(Date.now() / YOSHI_FLIP_MS) % YOSHI_FRAMES.length];   /* v211（本人の枠 七十三）：二枚を YOSHI_FLIP_MS ごとに交互に。刻から選ぶので、runCatTick（100ms）の回り方に依らず同じ間隔。画面が隠れている時は端末が時計を緩めるので切り替えも休む */
+      if (el.src.indexOf(yf) < 0) { el.src = yf; }   /* v207（枠 六十五）：本人の新しい絵（IMG_3470・親指を立てた猫。原版 yoshi-machi2_src.jpeg）の黒い「ヨシ！待ち。」を、四十五と同じ山吹色（#FFD54F）＋黒縁にした絵。前の絵 yoshi-machi-240.png は消さずに残す ／ v201（枠 四十五）：本人の絵（IMG_3458）の「ヨシ！待ち。」を山吹色＋黒縁にした絵。前の絵 yoshi-cat-icon.png は消さずに残す */
+    } else if (kumoEtaSec() > 0 || copyLeft > 0) {   /* v169：雲待ちの見込みの前も指差しの猫（字は「HH:MM になったら まとめて写すヨシ！」）。v153：写す物が1件以上ある時だけ指差し。ヨシ待ちでも0件なら待機の猫 */
+      catAwake = false;
+      if (el.src.indexOf('genba-cat-80') < 0) { el.src = 'genba-cat-80.png'; }
+    } else if (lastLost) {
+      catAwake = false;
+      if (el.src.indexOf('cat-sleep-w') < 0) { el.src = 'cat-sleep-w.png'; }
+    } else if (catAwake || el.src.indexOf('cat-sleep-w') < 0) {   /* 枠 三百十五（v262）：全部終わった待ちは立っている現場猫でなく寝ている猫（cat-sleep-w）＋『休憩中、、、。』 */   /* 走り・指差し・寝姿のどれからでも待機の猫へ戻る */
+      catAwake = false;
+      el.src = 'cat-sleep-w.png';
+    }
+  }
+
+  function showMain() {
+    $('main').className = '';
+    checkCore();   /* v210 */
+    checkPanelVer();
+    watchPanelVer();
+    pullVer();
+    pullEst();   /* 過去の実測（estimates.json）。見込みが無いときの終了予定に使う（v82） */
+    pullSeen();   /* 「ここまで読んだ」を先に取る（v34）。一覧を組む前に間に合わせる */
+    pullBoard();  /* 板の三つ（v44）。一覧が空のときだけ出るが、取得は先に始める */
+    pullBeats();  /* v268：脈 */
+    if (beatTimer) { clearInterval(beatTimer); } beatTimer = setInterval(pullBeats, 120000);
+    pullTashikame();  /* v368（枠 974）：枠ごとの刻の一枚 */
+    if (tashiTimer) { clearInterval(tashiTimer); } tashiTimer = setInterval(pullTashikame, 120000);
+    pullUsage();
+    tick();
+    if (timer) { clearInterval(timer); }
+    pullNtfyLatest();     /* 押したその場で写せるよう、開いたときに一度取っておく */
+    timer = setInterval(tick, 15000);
+    /* v188：札が一覧に出るまでの間（印がある間）は10秒おきに札と状態を読み直す */
+    if (cardPollTimer) { clearInterval(cardPollTimer); }
+    cardPollTimer = setInterval(function () { if (cardsPending()) { tick(); } }, 10000);
+    /* 使用量は10分ごとにしか動かないので、取りに行くのも控えめでよい（2分ごと）。 */
+    if (usageTimer) { clearInterval(usageTimer); }
+    usageTimer = setInterval(pullUsage, 120000);
+    /* 板は10分ごとにしか書き直されないので、取りに行くのも2分ごとでよい。 */
+    if (boardTimer) { clearInterval(boardTimer); }
+    boardTimer = setInterval(pullBoard, 120000);
+    /* 本体と stable の版も2分ごとに取り直す（v138）。開いた一度だけだと、開きっぱなしの間に
+       版が上がっても「本体v1451／stable v1451」のまま動かなかった（2026-09-19 の v1452）。
+       stable の ver.txt は raw の手前で5分の預かりが掛かるので、動いてから最大7分ほどで追いつく。 */
+    if (honTimer) { clearInterval(honTimer); }
+    honTimer = setInterval(pullVer, 120000);
+    /* 連携の訴えの行も自前の時計で読み直す（v139）。使用量の取得に相乗りしていると、
+       あちらが落ちている間だけ赤い行が古いまま残る。 */
+    paintPipeWarn();
+    if (pipeTimer) { clearInterval(pipeTimer); }
+    pipeTimer = setInterval(paintPipeWarn, 120000);
+    /* 現況行の経過だけは毎秒。取得（15秒）とは別の時計で回す。 */
+    if (sinceTimer) { clearInterval(sinceTimer); }
+    sinceTimer = setInterval(tickSince, 1000);
+    catTimer = setInterval(runCatTick, 100);   /* 猫のコマ送り（v103）。1コマ100ミリ秒 */
+  }
+
+  /* 本体の版を一度だけ取りに行く。取れなければ写しには「未確認」と出る。
+     画面には出さない。写しの中だけで使う。 */
+  /* 版が届いたら、その場で塗り直す（v33）。
+     ＊版の取得は投げっぱなしで、塗るのは状態の取得（15秒おき）のときだけだった。
+       そのため開いた直後は「公開 v未確認」のまま最大15秒あり、
+       stable の枝は別の宿（raw.githubusercontent）なので、そちらが後から届くと取り残された。
+       ＊塗る材料の at は、直近に読めた状態の時刻を使い回す。無ければ 0（＝横棒）。 */
+  function reFacts() {
+    try { paintFacts((lastState && lastState.at) || 0); } catch (e) {}
+  }
+
+  function pullVer() {
+    fetch(VER_URL + '?_t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) { honVer = String(t || '').trim().replace(/[^0-9]/g, ''); reFacts(); })
+      .catch(function () { honVer = ''; reFacts(); });
+    /* stable の枝の ver.txt が、検収の済んだ版。タグを動かすとこちらも動く。 */
+    fetch(STB_URL + '?_t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) { stbVer = String(t || '').trim().replace(/[^0-9]/g, ''); reFacts(); })
+      .catch(function () { stbVer = ''; reFacts(); });
+  }
+
+  /* 15秒ごとに、知らせの一覧と状態の両方を取りに行く。 */
+  /* ＊「ここまで読んだ」も毎回見に行く（v34）。こちらで書き換えた直後に、
+       パネルを開き直さなくても札が片付くようにするため。中身は二つの数だけで軽い。 */
+  function tick() { pull(); pullState(); pullSeen(); pullNtfyLatest(); }
+
+  /* 題の種類で色を分ける。絵文字で頭が揃っているので、そこを見る。
+       🙋 ヨシしてください   … 黄（返事が要る）
+       📥 返事を受けました    … 灰（受け取りの控え。何もしなくてよい）
+       👍 ヨシを受けました    … 灰（同上）
+       ✅ 終わりました        … 緑
+       👀 異常です（待てば戻ります）… 青
+       🪟 異常です（手が要ります）  … 赤 */
+  function kind(t) {
+    t = String(t || '');
+    if (t.indexOf('🙋') >= 0) { return 'ask'; }
+    if (t.indexOf('📥') >= 0 || t.indexOf('👍') >= 0) { return ''; }
+    if (t.indexOf('🔎') >= 0) { return 'wait'; }   /* 調べた。青。手は入れていない */
+    if (t.indexOf('✅') >= 0) { return 'done'; }
+    if (t.indexOf('👀') >= 0) { return 'wait'; }
+    if (t.indexOf('🪟') >= 0) { return 'act'; }
+    if (t.indexOf('📮') >= 0) { return 'act'; }   /* 郵便受けが詰まった（v74）。手が要るので act と同じ扱い */
+    /* 絵文字の無い古い知らせも読めるようにしておく */
+    if (t.indexOf('ヨシしてください') >= 0 || t.indexOf('返事してください') === 0) { return 'ask'; }
+    if (t.indexOf('受けました') >= 0) { return ''; }
+    if (t.indexOf('終わりました') === 0) { return 'done'; }
+    if (t.indexOf('待てば戻ります') >= 0) { return 'wait'; }
+    if (t.indexOf('手が要ります') >= 0) { return 'act'; }
+    if (t.indexOf('異常です') === 0) { return 'act'; }
+    return '';
+  }
+
+  function hhmm(sec) {
+    try {
+      var d = new Date(sec * 1000);
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch (e) { return ''; }
+  }
+
+  /* ntfy の poll は一行に一件の JSON（JSON の配列ではない）。行ごとに解く。 */
+  /* 一覧が0件のときは、白紙にせず理由を出す。 */
+  function sayWhy(msg) {
+    /* ＊出し先は **#board**（v97）。#list は画面から消したので、そこへ入れると
+         「一覧を読めません」が**誰にも見えないまま**消える。
+         「無い」と「読めない」を混ぜないための文言なので、見える器へ出す。 */
+    $('board').innerHTML = '<li class="why"><p class="m">' + esc(msg) + '</p></li>';
+  }
+
+  /* ---- 古い並びを掴んだら取り直す（v142・古い並びの取り直し-1）----
+     ＊公開の `notices.json` は**道ごとにキャッシュを持ち**、配信が遅れた回は古い並びが返る
+       （2026-09-20 20:26 の巻き戻しでは、20:19 の並びが 19:23 の並びへ戻った）。
+       読んだ側からは、古いのか「本当に新しい札が無い」のかが見分けられない。
+     ＊そこで `state.json` の `cardAt`（＝書いた側が控えた、いちばん新しい札の刻）と突き合わせる。
+       掴んだ並びの頭がそれより古ければ、`latest-name.txt` の道から**取り直す**。
+       あの綴りは毎回名が変わる道を指すので、**一度も取られていない道＝必ず新しい中身**が来る。
+     ＊取り直しても古ければ、**今までどおり次の巡回を待つ**（掴んだ並びをそのまま使う）。
+     ＊`latest-name.txt` が読めない・道の形が違う回も、今までどおり（掴んだ並びを使う）。 */
+  var LATEST_NAME_URL = 'https://kfsr148-art.github.io/koushu-state/latest-name.txt';
+  /* 一意の名を取り直す（v143）。取れたら写しの頭に置く道を差し替える。
+     ＊取れない回・道の形が違う回は `notices.json` へ戻す（黙って古い名を持ち続けない）。
+     ＊綴りは一行しかないので、毎回の巡回で取っても軽い。 */
+  function refreshCopyUrl() {
+    return fetch(LATEST_NAME_URL + '?_t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); })
+      .then(function (u) {
+        u = String(u || '').trim();
+        if (u.indexOf('https://') !== 0 || u.indexOf('notices-') < 0) { throw new Error('道の形が違います'); }
+        copySrcUrl = u;
+        return u;
+      })
+      .catch(function () { copySrcUrl = NOTICES_PAGE; return NOTICES_PAGE; });
+  }
+  function newestTime(arr) { return core().newestTime(arr); }
+  function freshen(arr) {
+    if (!Array.isArray(arr)) { return Promise.resolve(arr); }
+    if (!(lastCardAt > 0)) { return Promise.resolve(arr); }        /* 突き合わせる相手が無い */
+    if (newestTime(arr) >= lastCardAt) { return Promise.resolve(arr); }   /* 新しい → 取り直さない */
+    return fetch(LATEST_NAME_URL + '?_t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); })
+      .then(function (u) {
+        u = String(u || '').trim();
+        if (u.indexOf('https://') !== 0) { throw new Error('道の形が違います'); }
+        return fetch(u + '?_t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); });
+      })
+      .then(function (alt) {
+        if (!Array.isArray(alt)) { return arr; }
+        return (newestTime(alt) > newestTime(arr)) ? alt : arr;
+      })
+      .catch(function () { return arr; });   /* 読めない回は今までどおり */
+  }
+
+  function pull() {
+    /* ＊「送る側」の話題名は、もう一覧には要らない（v10）。
+       押し通知を iPhone で受けるために ntfy の側で購読する名前として残してあるだけ。 */
+    /* 一覧は notices.json から読む（v10）。ntfy へ出るのは異常のときだけになったので、
+       話題を読んでも異常しか並ばない。読み物はリポジトリ経由に一本化した。
+       中身は status.md と同じ二十件で、書いているのは notify-record.ps1。 */
+    fetch(NOTICES_URL + '?_t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) { throw new Error('HTTP ' + r.status); }
+        return r.json();
+      })
+      .then(function (arr) { refreshCopyUrl(); return freshen(arr); })   /* v142：古い並びを掴んだら取り直す ／ v143：写しの頭の道も取り直す */
+      .then(function (arr) {
+        /* 配列でなければ「読めません」へ落とす（v31）。
+           以前は空配列と同じ扱いにしていたので、控えに20件積まれていても
+           画面は「まだ知らせがありません」になった（2026-08-25 実測）。
+           **空の一覧**と**壊れた一覧**は別物で、混ぜると気づけない。 */
+        if (!Array.isArray(arr)) { throw new Error('形が違います（一覧が配列ではありません）'); }
+        var rows = arr.slice();
+        rows.sort(function (a, b) { return (b.time || 0) - (a.time || 0); });
+        /* 控えに無くなった件の印は捨てる。端末の中に溜め続けない。
+           ＊これは「写した札を落とす」より**前**に行う。あとで行うと、落としたばかりの
+             札を「控えに無い」と判じて印まで消し、次の取得でまた出てくる。 */
+        var live = {}, changed = false;
+        rows.forEach(function (d) { live[keyOf(d)] = 1; });
+        Object.keys(copied).forEach(function (k) { if (!live[k]) { delete copied[k]; changed = true; } });
+        if (changed) { saveCopied(); }
+
+        /* 写した札は一覧から落とす（v24）。押していない札は、何件あっても全部残す。
+           ＊localStorage に残っている印も、ここで効く。開き直しても写した札は出ない。 */
+        /* 落とす前の全件を控える。写した札の控え（下の畳んだ箱）がここから作られる。 */
+        allRows = rows.slice();
+        rows = rows.filter(function (d) { return !isCopied(d); });   /* v104：写した印だけで落とす。seenUpto では落とさない */
+        shown = rows;
+        setCopyAllLabel();   /* 釦の字を件数つきに（v38）。落としたあとの数で組む */
+        setCopyBoardLabel(); /* まとめて写すの側も同じ数で組む（v52） */
+        paintDoneBox(allRows);   /* 「終わりました」の箱（v47）。写した写さないに関わらず全部 */
+
+        /* ＊「◯件ぜんぶ片付いています」の枠と「片付いた札を出す」の釦は **v43 で外した**。
+             ＊もともとは「控えには届いているのに『ありません』と出ると壊れて見える」ため
+               置いたものだが、片付いている日は毎回この枠が居座って、
+               **空であることのほうが読み取りにくくなっていた**。
+             ＊出し直したいときは、下の畳んだ箱（写した札の控え）を開けば全件そのまま読める。
+               控え（notices.json）には最初から触っていないので、失われるものは無い。
+           ＊**v44 で、その跡地に三つ出すことにした**——台帳の残り／今日の押し送り／控えの最終実行。
+             未処理が無い日にこそ読みたいのは「知らせがない」ことではなく、
+             **仕組みが動いているか**だから。中身は `board.json`（下の pullBoard）。
+           ＊**読めなかったとき**の断りは今までどおり出す（下の catch）。
+             「無い」と「読めない」は別物なので、そちらは黙らせない。 */
+
+        var html = '';
+        rows.forEach(function (d, i) {
+          var k = kind(d.title);
+          /* 受け取り確認（📥／👍）は畳む。題の行を押せば開く。 */
+          var ack = isAck(d.title);
+          /* ⑧そのままを持つ件は畳んでおく。長いので開いたままだと一覧が読めない。
+             題の行を押せば開く（畳んだ件と同じ受け）。 */
+          var hasRaw = /^そのまま[:：]/m.test(String(d.message || ''));
+          /* 「終わりました（返事不要）」も畳む（v48）。
+             ＊本文を最初から全部出すと、報告が長い日は一覧が読めなくなる。
+               **表紙の一行（題と時刻）だけを出し、押したときに本文が開く。**
+             ＊畳んだ状態が初期値。写す釦は題の行にあるので、畳んだままでも押せる。 */
+          var isDoneCard = isDoneNotice(d.title);
+          /* 「調べました」も畳む（v53）。畳む理由は終わりましたと同じで、
+             調べ物の報告は長くなりやすく、開いたままだと一覧が読めなくなる。
+             ＊表紙は題と時刻と写す釦の一行だけ。押せば本文が**全文**開く（どこも切らない）。
+             ＊開閉は openKeys に載るので、15秒の読み直しでも開いたまま保たれる（v47）。 */
+          var isLookCard = isLookNotice(d.title);
+          /* 「🕘 定時の報せ」も畳む（v55）。畳む理由は調べました・終わりましたと同じ。
+             ＊表紙は題と時刻と写す釦の一行だけ。押せば本文が**全文**開く（どこも切らない）。
+             ＊開閉は openKeys に載るので、15秒の読み直しでも開いたまま保たれる（v47）。 */
+          var isDailyCard = isDailyNotice(d.title);
+          /* 写した札はここへ来ない（上で落としてある）。 */
+          var fold = (ack || hasRaw || isDoneCard || isLookCard || isDailyCard);
+          var cls = k + (fold ? ' ack' : '');
+          /* 開いてあった件は、開いた形で組み直す（v47）。 */
+          if (fold && isOpen(keyOf(d))) { cls = cls + ' open'; }
+          html += '<li class="' + cls.trim() + '" data-i="' + i + '" data-k="' + okey(keyOf(d)) + '">'
+                + '<p class="t"><span class="tx">' + esc(d.title || '(題なし)')
+                + '<span class="when">' + hhmm(d.time) + '</span></span>'
+                + '<button type="button" class="cp" data-i="' + i + '">写す</button></p>'
+                + (fold ? '<p class="sj">' + esc(k570(headOf(d))) + '</p>' : '')
+                + '<p class="m">' + esc(k570(d.message)) + '</p></li>';
+        });
+        /* 未処理が無ければ、跡地に板の三つを出す（v44）。札があるときは今までどおり札だけ。 */
+        $('list').innerHTML = html;   /* 器は残す（画面には出さない・v97） */
+        paintBoard();                  /* 板はいつでも塗る（v97） */
+        paintStateLine();              /* 状態の一行も塗り直す（v97） */
+        paintBar();
+      })
+      .catch(function (e) {
+        /* 取得に失敗したことと、その理由を必ず画面に出す。白紙にしない。 */
+        sayWhy('一覧を読めません（' + e.message + '）。'
+             + 'notices.json が公開ページに無いか、通信が届いていません。');
+        paintBar();
+      });
+  }
+

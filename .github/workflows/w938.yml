@@ -1,0 +1,70 @@
+# 枠 938（棚96）：シャッターの切れを「受付中」「判定中」の二枚で作り直し（ubuntu）、頼みが届いてから答えまでの小窓の流れを本物の Safari（macOS）で撮る。手で起こす。見込み 8分
+#   受け口は雲の中の偽（127.0.0.1）。番地・鍵は使わない。結果は走りの添え物（artifact）だけ。main には書かない。
+name: w938 受付中→判定中→答えの流れ
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: koushu-w938
+  cancel-in-progress: false
+
+jobs:
+  seg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scratchpad/jobs/w678-shutter.js || true   # 当ての数は 678 の 8 本の形（hantei.ts は下で確かめる）
+      - name: 見本の絵（受付中・判定中）
+        run: |
+          set -e
+          ls -la reports/w678-seg/hantei.ts reports/w678-seg/shut-from-junbi.ts
+          mkdir -p reports/w938-ref
+          ffmpeg -y -loglevel error -i reports/w678-seg/shut-from-junbi.ts -vf "select=eq(n\,29)" -frames:v 1 reports/w938-ref/ref-uke.png
+          ffmpeg -y -loglevel error -i reports/w678-seg/hantei.ts -vf "select=eq(n\,29)" -frames:v 1 reports/w938-ref/ref-hantei.png
+          ffmpeg -y -loglevel error -i reports/w678-seg/open-seme.ts -vf "select=eq(n\,0)" -frames:v 1 reports/w938-ref/open-seme-head.png
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seg
+          path: |
+            reports/w678-seg/*.ts
+            reports/w678/compare.png
+            reports/w678-*.md
+            reports/w938-ref/*.png
+  safari:
+    needs: seg
+    runs-on: macos-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: seg
+          path: got
+      - run: |
+          cp "$(dirname "$(find got -name junbi.ts | head -1)")"/*.ts phone-gate-kit/mascot/
+          mkdir -p ref && cp "$(dirname "$(find got -name ref-uke.png | head -1)")"/*.png ref/
+          cp ref/ref-uke.png phone-gate-kit/mascot/uke.png   # 枠 938：読み直しの間の止め絵
+      - name: safaridriver を立てて測る
+        run: |
+          sudo safaridriver --enable
+          nohup safaridriver -p 4444 > safaridriver.log 2>&1 &
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:4444/status
+          node tools/w938-uke-safari.js
+        timeout-minutes: 8
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari
+          path: w938-out/

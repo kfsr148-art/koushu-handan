@@ -1,0 +1,235 @@
+{
+ "v": 1,
+ "runId": "2026-12-23T16:01:46.417Z",
+ "startedAt": "2026-12-23T16:01:46.418Z",
+ "word": "",
+ "terms": [],
+ "query": [],
+ "legs": 6,
+ "done": true,
+ "notified": true,
+ "total": 1570,
+ "newThisRun": 1542,
+ "droppedThisRun": 28,
+ "covered": {
+  "d-gh-verify|claude verify": {
+   "top": 0,
+   "at": "2026-12-23T16:01:46.522Z"
+  },
+  "d-gh-claudecode|claude-code": {
+   "top": 0,
+   "at": "2026-12-23T16:01:46.525Z"
+  },
+  "d-gh-releases|": {
+   "top": 0,
+   "at": "2026-12-23T16:01:46.528Z"
+  },
+  "d-reddit|claude code": {
+   "top": 0,
+   "at": "2026-12-23T16:01:49.252Z"
+  },
+  "d-qiita|tag:claudecode": {
+   "top": 0,
+   "at": "2026-12-23T16:01:50.817Z"
+  },
+  "d-note|": {
+   "top": 0,
+   "at": "2026-12-23T16:01:50.820Z"
+  },
+  "d-devto|": {
+   "top": 0,
+   "at": "2026-12-23T16:01:50.824Z"
+  },
+  "d-npm|claude": {
+   "top": 1797897600000,
+   "at": "2026-12-23T16:01:53.057Z"
+  },
+  "d-zenn|": {
+   "top": 1797897600000,
+   "at": "2026-12-23T16:01:55.464Z"
+  },
+  "d-hn|claude": {
+   "top": 1797897600000,
+   "at": "2026-12-23T16:01:58.337Z"
+  },
+  "d-gh-token|claude token": {
+   "top": 1797897600000,
+   "at": "2026-12-23T16:01:58.647Z"
+  }
+ },
+ "keys": {
+  "d-gh-token|claude token": {
+   "src": "d-gh-token",
+   "q": "claude token",
+   "cur": {
+    "page": 7
+   },
+   "pages": 7,
+   "got": 700,
+   "neu": 672,
+   "dropped": 28,
+   "done": true,
+   "why": "頁が空（作り物の全部 700 件）",
+   "fails": 0,
+   "top": 1797897600000,
+   "zeroRun": 0
+  },
+  "d-gh-verify|claude verify": {
+   "src": "d-gh-verify",
+   "q": "claude verify",
+   "cur": {},
+   "pages": 1,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "作り値に無い",
+   "fails": 0,
+   "top": 0,
+   "zeroRun": 1
+  },
+  "d-gh-claudecode|claude-code": {
+   "src": "d-gh-claudecode",
+   "q": "claude-code",
+   "cur": {},
+   "pages": 1,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "作り値に無い",
+   "fails": 0,
+   "top": 0,
+   "zeroRun": 1
+  },
+  "d-gh-releases|": {
+   "src": "d-gh-releases",
+   "q": "",
+   "cur": {},
+   "pages": 1,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "作り値に無い",
+   "fails": 0,
+   "top": 0,
+   "zeroRun": 1
+  },
+  "d-hn|claude": {
+   "src": "d-hn",
+   "q": "claude",
+   "cur": {
+    "page": 6
+   },
+   "pages": 6,
+   "got": 600,
+   "neu": 600,
+   "dropped": 0,
+   "done": true,
+   "why": "頁が空（作り物の全部 600 件）",
+   "fails": 1,
+   "top": 1797897600000,
+   "zeroRun": 0,
+   "lastErr": "作り物の落ち"
+  },
+  "d-reddit|claude code": {
+   "src": "d-reddit",
+   "q": "claude code",
+   "cur": {},
+   "pages": 1,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "作り値に無い",
+   "fails": 0,
+   "top": 0,
+   "zeroRun": 1
+  },
+  "d-zenn|": {
+   "src": "d-zenn",
+   "q": "",
+   "cur": {
+    "page": 3
+   },
+   "pages": 3,
+   "got": 150,
+   "neu": 150,
+   "dropped": 0,
+   "done": true,
+   "why": "頁が空（作り物の全部 150 件）",
+   "fails": 0,
+   "top": 1797897600000,
+   "zeroRun": 0,
+   "waitUntil": 1798041714352,
+   "limits": 1,
+   "lastErr": "回数の制限（HTTP 429）・2 秒待つ"
+  },
+  "d-qiita|tag:claudecode": {
+   "src": "d-qiita",
+   "q": "tag:claudecode",
+   "cur": {},
+   "pages": 1,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "作り値に無い",
+   "fails": 0,
+   "top": 0,
+   "zeroRun": 1
+  },
+  "d-note|": {
+   "src": "d-note",
+   "q": "",
+   "cur": {},
+   "pages": 1,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "作り値に無い",
+   "fails": 0,
+   "top": 0,
+   "zeroRun": 1
+  },
+  "d-devto|": {
+   "src": "d-devto",
+   "q": "",
+   "cur": {},
+   "pages": 1,
+   "got": 0,
+   "neu": 0,
+   "dropped": 0,
+   "done": true,
+   "why": "作り値に無い",
+   "fails": 0,
+   "top": 0,
+   "zeroRun": 1
+  },
+  "d-npm|claude": {
+   "src": "d-npm",
+   "q": "claude",
+   "cur": {
+    "page": 2
+   },
+   "pages": 2,
+   "got": 120,
+   "neu": 120,
+   "dropped": 0,
+   "done": true,
+   "why": "頁が空（作り物の全部 120 件）",
+   "fails": 0,
+   "top": 1797897600000,
+   "zeroRun": 0
+  }
+ },
+ "legAt": "2026-12-23T16:01:57.903Z",
+ "press": "p1",
+ "pressLegs": 6,
+ "pressPress": "p1",
+ "updatedAt": "2026-12-23T16:01:58.649Z",
+ "why": "全部の掘り先が尽きた",
+ "noteAt": "2026-12-23T16:01:58.649Z"
+}

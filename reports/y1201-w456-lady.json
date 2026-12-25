@@ -1,0 +1,1025 @@
+{
+ "persona": "お嬢様",
+ "key": "lady",
+ "row": "標準",
+ "made": "2026-12-01",
+ "frame": "枠 四百五十六",
+ "rules": "口調表の標準の行に合わせた・方言なし・使い方の例は40字以内・指示語なし・文の終わりの禁止なし・呼びかけ（モナミ等）なし",
+ "verify": "元URLは 2026-12-01 に機械で取りに行き、ページが在る事（200）を確かめた。意味の欄は窓が書いた短い言い換えで、元の頁の写しではない。note のある件（何を）は、元が「添えた語」か「牌の事実」の頁で、牌の呼び名としての用例ではない",
+ "counts": {
+  "何を": 28,
+  "なぜ": 35,
+  "どうする": 28,
+  "締め": 31,
+  "計": 122,
+  "元URLあり": 122,
+  "作った言葉": 0,
+  "呼び名は組み合わせ": 28
+ },
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "イーソーの小鳥さん",
+   "meaning": "一索（鳥の絵が描かれた牌）",
+   "usage": "イーソーの小鳥さんは、一枚きりなら先に切りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%BA%BB%E9%9B%80%E7%89%8C",
+   "fits": "both",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "白のお懐紙",
+   "meaning": "白（何も書かれていない牌を、茶席の懐紙に見立てる）",
+   "usage": "白のお懐紙は、最後まで抱えますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%87%90%E7%B4%99",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "お抹茶色の發",
+   "meaning": "發（緑の字の牌）",
+   "usage": "お抹茶色の發は、重なるまで残しますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%8A%B9%E8%8C%B6",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "紅をさした中",
+   "meaning": "中（赤い字の牌）",
+   "usage": "紅をさした中が重なれば、鳴いて攻めますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%8F%A3%E7%B4%85",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "三元牌の三幅対",
+   "meaning": "白・發・中の三種（三本一組の掛け軸）",
+   "usage": "三元牌の三幅対がそろえば、大物ですわ。",
+   "source": "https://www.weblio.jp/content/%E4%B8%89%E5%B9%85%E5%AF%BE",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "イーピンのお月さま",
+   "meaning": "一筒（丸が一つの牌。一筒撈月の見立て）",
+   "usage": "イーピンのお月さまは、端ですから先に切りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%B5%B7%E5%BA%95_(%E9%BA%BB%E9%9B%80)",
+   "fits": "both",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "ウーピンの梅の花",
+   "meaning": "五筒（五つの丸を梅の花に見立てる。五筒開花）",
+   "usage": "ウーピンの梅の花は、真ん中ですから残しますわ。",
+   "source": "https://wiki3.jp/mjlocal/name/%E4%BA%94%E7%AD%92%E9%96%8B%E8%8A%B1",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "ピンズの真珠",
+   "meaning": "筒子（丸い模様の牌）",
+   "usage": "ピンズの真珠を一色に連ねて、攻めますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%9C%9F%E7%8F%A0",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "ソーズの竹垣",
+   "meaning": "索子（竹の模様の牌）",
+   "usage": "ソーズの竹垣で囲って、守りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%AB%B9%E5%9E%A3",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "マンズのお習字",
+   "meaning": "萬子（漢字の書かれた数牌）",
+   "usage": "危ないのはマンズのお習字ですわ、抱えて守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%9B%B8%E5%86%99",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "字牌のお軸",
+   "meaning": "字牌（字の書かれた牌を掛け軸に見立てる）",
+   "usage": "字牌のお軸は、守りの盾に掛けておきますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%8E%9B%E8%BB%B8",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "赤五の紅一点",
+   "meaning": "赤五（赤ドラ。多くの中で一つだけ赤い）",
+   "usage": "赤五の紅一点が、手を華やかにしますわ。",
+   "source": "https://www.weblio.jp/content/%E7%B4%85%E4%B8%80%E7%82%B9",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "ドラのご正客",
+   "meaning": "ドラ（茶席でいちばん上座の客）",
+   "usage": "ドラのご正客を真ん中にお迎えして、攻めますわ。",
+   "source": "https://www.weblio.jp/content/%E6%AD%A3%E5%AE%A2",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "雀頭のお内裏さま",
+   "meaning": "雀頭（二枚一組。男雛と女雛の一対）",
+   "usage": "雀頭のお内裏さまは、字牌で並べますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%9B%9B%E7%A5%AD%E3%82%8A",
+   "fits": "both",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "対子の連弾",
+   "meaning": "対子（同じ牌二枚。二人で一台を弾く）",
+   "usage": "対子の連弾が四組ですわ、七対子へ進みますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%80%A3%E5%BC%BE",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "刻子の三重奏",
+   "meaning": "刻子（同じ牌三枚）",
+   "usage": "刻子の三重奏がそろいましたわ、攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%87%8D%E5%A5%8F",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "槓子の四重奏",
+   "meaning": "槓子（同じ牌四枚）",
+   "usage": "槓子の四重奏は、鳴らさず抱えて守りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%87%8D%E5%A5%8F",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "順子の音階",
+   "meaning": "順子（続きの三枚。ドレミの並び）",
+   "usage": "順子の音階が二組ですわ、まっすぐ攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%9F%B3%E9%9A%8E",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "安全牌のお日傘",
+   "meaning": "安全牌（身を守る傘）",
+   "usage": "安全牌のお日傘を二本さして、守りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%97%A5%E5%82%98_(%E6%9B%96%E6%98%A7%E3%81%95%E5%9B%9E%E9%81%BF)",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "端牌のお詰め",
+   "meaning": "一と九の数牌（茶席の末席の客）",
+   "usage": "端牌のお詰めから、順にお切りあそばせ。",
+   "source": "https://www.weblio.jp/content/%E6%9C%AB%E5%AE%A2",
+   "fits": "both",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "浮き牌の壁の花",
+   "meaning": "浮き牌（舞踏会で踊りの輪に入れない人）",
+   "usage": "浮き牌の壁の花から、お切りあそばせ。",
+   "source": "https://www.weblio.jp/content/%E5%A3%81%E3%81%AE%E8%8A%B1",
+   "fits": "both",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "オタ風の招かれざるお客様",
+   "meaning": "役にならない風牌（客風牌）",
+   "usage": "オタ風の招かれざるお客様から、お帰りいただきますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%BA%BB%E9%9B%80%E7%89%8C",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "現物のお墨付き",
+   "meaning": "現物（必ず通る牌。保証の書きつけ）",
+   "usage": "現物のお墨付きがある牌から、切りますわ。",
+   "source": "https://www.weblio.jp/content/%E3%81%8A%E5%A2%A8%E4%BB%98%E3%81%8D",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "カンチャンの飛び石",
+   "meaning": "嵌張（間が一つ抜けた形。庭の飛び石）",
+   "usage": "カンチャンの飛び石ばかりですから、守りますわ。",
+   "source": "https://www.weblio.jp/content/%E9%A3%9B%E3%81%B3%E7%9F%B3",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "リャンメンの観音開き",
+   "meaning": "両面（両側に開く扉）",
+   "usage": "リャンメンの観音開きが三つですわ、攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%A6%B3%E9%9F%B3%E9%96%8B%E3%81%8D",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "ペンチャンの袋小路",
+   "meaning": "辺張（待ちが片側だけの形）",
+   "usage": "ペンチャンの袋小路が二つですわ、守りますの。",
+   "source": "https://www.weblio.jp/content/%E8%A2%8B%E5%B0%8F%E8%B7%AF",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "字牌の一輪挿し",
+   "meaning": "一枚きりの字牌（花を一輪だけ挿す器）",
+   "usage": "字牌の一輪挿しは、盾に残しますわ。",
+   "source": "https://www.weblio.jp/content/%E4%B8%80%E8%BC%AA%E6%8C%BF%E3%81%97",
+   "fits": "defend",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "何を",
+   "word": "役牌の家紋",
+   "meaning": "役牌（場風・自風・三元牌。家の印）",
+   "usage": "役牌の家紋が対子ですわ、鳴いて攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%AE%B6%E7%B4%8B",
+   "fits": "attack",
+   "note": "呼び方は組み合わせ（牌の名を残し、元は添えた語の出どころ）"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "一期一会",
+   "meaning": "茶の湯の心得。一生に一度の出会い",
+   "usage": "良い配牌は一期一会ですわ、逃さず攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%B8%80%E6%9C%9F%E4%B8%80%E4%BC%9A",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "和敬清寂",
+   "meaning": "茶道の心得（和・敬・清・寂）",
+   "usage": "和敬清寂の心で、静かに守りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%92%8C%E6%95%AC%E6%B8%85%E5%AF%82",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "一座建立",
+   "meaning": "亭主と客が一体になる茶席",
+   "usage": "面子が出そろって、一座建立の手ですわ。",
+   "source": "https://www.weblio.jp/content/%E4%B8%80%E5%BA%A7%E5%BB%BA%E7%AB%8B",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "茶筅",
+   "meaning": "抹茶を点てる竹の道具",
+   "usage": "茶筅を振るように、手早く仕上がる手ですわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%8C%B6%E7%AD%85",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "袱紗さばき",
+   "meaning": "茶道具を清める布の扱い",
+   "usage": "袱紗さばきのように、手順の整った手ですわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%A2%B1%E7%B4%97",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "濃茶",
+   "meaning": "練って点てる濃い抹茶",
+   "usage": "濃茶のように、練るほど濃くなる手ですわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%8A%B9%E8%8C%B6",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "薄茶",
+   "meaning": "軽く点てる抹茶",
+   "usage": "薄茶のように軽い手ですから、守りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%8A%B9%E8%8C%B6",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "名残の茶事",
+   "meaning": "秋の終わりの侘びた茶事",
+   "usage": "名残の茶事のように、終盤は静かに守りますわ。",
+   "source": "https://www.weblio.jp/content/%E5%90%8D%E6%AE%8B%E3%81%AE%E8%8C%B6%E4%BA%8B",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "初釜",
+   "meaning": "新年最初の茶会",
+   "usage": "初釜のように、幕開けから晴れやかな手ですわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%88%9D%E9%87%9C",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "残心",
+   "meaning": "動作の後も気を抜かない心構え",
+   "usage": "残心を忘れず、切った後も守りを見ますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%AE%8B%E5%BF%83",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "守破離",
+   "meaning": "稽古の三段階（型を守る・破る・離れる）",
+   "usage": "守破離の守ですわ、まず型どおりに守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%AE%88%E7%A0%B4%E9%9B%A2",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "序破急",
+   "meaning": "ゆるやかに始まり急で結ぶ三段の構成",
+   "usage": "序破急の急ですわ、一気に仕上げますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%BA%8F%E7%A0%B4%E6%80%A5",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "剣山",
+   "meaning": "花を挿して留める針の台",
+   "usage": "剣山に挿した花のように、形の定まった手ですわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%89%A3%E5%B1%B1",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "水揚げ",
+   "meaning": "切り花に水を吸わせる手当て",
+   "usage": "水揚げの足りない花のように、弱い手ですわ。",
+   "source": "https://www.weblio.jp/content/%E6%B0%B4%E6%8F%9A%E3%81%92",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "花鋏",
+   "meaning": "生け花で枝を切る鋏",
+   "usage": "花鋏を入れるように、余分な牌から落としますわ。",
+   "source": "https://www.weblio.jp/content/%E8%8A%B1%E9%8B%8F",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "床の間",
+   "meaning": "座敷の飾りの場。花は一輪で足りる",
+   "usage": "床の間の花は一輪で足りますわ、役は一つで攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%BA%8A%E3%81%AE%E9%96%93",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "茶柱",
+   "meaning": "湯呑みに立つ茶の茎。吉兆",
+   "usage": "茶柱が立ったような配牌ですわ、攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%8C%B6%E6%9F%B1",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "フォルテ",
+   "meaning": "強く弾く印",
+   "usage": "フォルテの小節ですわ、強く押しますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A9%E3%83%AB%E3%83%86",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ピアニッシモ",
+   "meaning": "とても弱く弾く印",
+   "usage": "ピアニッシモで弾くように、静かに守りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%94%E3%82%A2%E3%83%8B%E3%83%83%E3%82%B7%E3%83%A2",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "クレッシェンド",
+   "meaning": "だんだん強くする印",
+   "usage": "クレッシェンドのように、手が育っていますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%AF%E3%83%AC%E3%83%83%E3%82%B7%E3%82%A7%E3%83%B3%E3%83%89",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "フェルマータ",
+   "meaning": "音や休みを延ばす印",
+   "usage": "フェルマータですわ、手を止めて守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A7%E3%83%AB%E3%83%9E%E3%83%BC%E3%82%BF",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "休符",
+   "meaning": "音を出さない間の印",
+   "usage": "休符も音楽のうちですわ、休む局も大切ですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%BC%91%E7%AC%A6",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "不協和音",
+   "meaning": "濁って響く和音",
+   "usage": "不協和音の混じる手ですから、守りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E4%B8%8D%E5%8D%94%E5%92%8C%E9%9F%B3",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "アレグロ",
+   "meaning": "速く、の速度記号",
+   "usage": "アレグロの速さで、聴牌まで進める手ですわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AC%E3%82%B0%E3%83%AD",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "アンダンテ",
+   "meaning": "歩く速さで、の速度記号",
+   "usage": "アンダンテで歩くように、ゆっくり守りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%B3%E3%83%80%E3%83%B3%E3%83%86",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "メトロノーム",
+   "meaning": "拍を刻む器械",
+   "usage": "メトロノームのように、淡々と安全牌を切りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%88%E3%83%AD%E3%83%8E%E3%83%BC%E3%83%A0",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "カデンツァ",
+   "meaning": "独奏者の見せ場",
+   "usage": "カデンツァですわ、見せ場は思いきり攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%87%E3%83%B3%E3%83%84%E3%82%A1",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "園遊会",
+   "meaning": "庭園で開く宴",
+   "usage": "園遊会に雨雲ですわ、傘を用意して守りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%9C%92%E9%81%8A%E4%BC%9A",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "アフタヌーンティー",
+   "meaning": "午後のお茶の習わし",
+   "usage": "アフタヌーンティーのように、ゆったり構えて守りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%95%E3%82%BF%E3%83%8C%E3%83%BC%E3%83%B3%E3%83%BB%E3%83%86%E3%82%A3%E3%83%BC",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "カトラリー",
+   "meaning": "食卓のナイフ・フォーク。外側から使う",
+   "usage": "カトラリーは外側から使いますわ、牌も端から切りますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%88%E3%83%A9%E3%83%AA%E3%83%BC",
+   "fits": "both"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "舞踏会",
+   "meaning": "正装で踊る夜会",
+   "usage": "舞踏会の一曲目ですわ、ためらわず踏み出しますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%88%9E%E8%B8%8F%E4%BC%9A",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "デビュタント",
+   "meaning": "社交界に初めて出る令嬢",
+   "usage": "デビュタントのように、晴れの舞台へ進みますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%83%87%E3%83%93%E3%83%A5%E3%82%BF%E3%83%B3%E3%83%88",
+   "fits": "attack"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "借景",
+   "meaning": "庭の外の景色を取り入れる造り",
+   "usage": "借景のように、相手の捨て牌を借りて守りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%80%9F%E6%99%AF",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "聞香",
+   "meaning": "香道で香りを「聞く」こと",
+   "usage": "香を聞くように、場の気配を聞いて守りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%A6%99%E9%81%93",
+   "fits": "defend"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "打ち水",
+   "meaning": "庭や道に水をまいて鎮めること",
+   "usage": "打ち水をした庭のように静かな場ですわ、攻めますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E6%89%93%E3%81%A1%E6%B0%B4",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "いざ、参りますわ",
+   "meaning": "さあ、と踏み出す掛け声",
+   "usage": "いざ、参りますわ。攻めですの。",
+   "source": "https://ja.wiktionary.org/wiki/%E3%81%84%E3%81%96",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "正々堂々",
+   "meaning": "態度が正しく立派なさま",
+   "usage": "正々堂々、まっすぐ押しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%AD%A3%E6%AD%A3%E5%A0%82%E5%A0%82",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "一気呵成",
+   "meaning": "ひと息に仕上げること",
+   "usage": "一気呵成に攻めますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B8%80%E6%B0%97%E5%91%B5%E6%88%90",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "勇往邁進",
+   "meaning": "ためらわず突き進むこと",
+   "usage": "勇往邁進ですわ、押しますの。",
+   "source": "https://www.weblio.jp/content/%E5%8B%87%E5%BE%80%E9%82%81%E9%80%B2",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "乾坤一擲",
+   "meaning": "運を賭けた大勝負",
+   "usage": "乾坤一擲、勝負に出ますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B9%BE%E5%9D%A4%E4%B8%80%E6%93%B2",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "初志貫徹",
+   "meaning": "初めの志を貫くこと",
+   "usage": "初志貫徹ですわ、攻め抜きますの。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%88%9D%E5%BF%97%E8%B2%AB%E5%BE%B9",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "威風堂々",
+   "meaning": "威厳があって立派なさま（エルガーの行進曲の名）",
+   "usage": "威風堂々と攻めますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E5%A8%81%E9%A2%A8%E5%A0%82%E3%80%85_(%E8%A1%8C%E9%80%B2%E6%9B%B2)",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "凛として",
+   "meaning": "引き締まって美しいさま",
+   "usage": "凛として、前へ出ますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%87%9B",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "花道を進む",
+   "meaning": "晴れやかな道筋（歌舞伎の花道から）",
+   "usage": "花道を進みますわ、攻めですの。",
+   "source": "https://ja.wikipedia.org/wiki/%E8%8A%B1%E9%81%93",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "晴れ舞台",
+   "meaning": "晴れがましい場面",
+   "usage": "晴れ舞台ですわ、攻めますの。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%99%B4%E3%82%8C%E8%88%9E%E5%8F%B0",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "真っ向勝負",
+   "meaning": "正面からの勝負",
+   "usage": "真っ向勝負ですわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%9C%9F%E3%81%A3%E5%90%91",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "一意専心",
+   "meaning": "一つの事に心を注ぐこと",
+   "usage": "一意専心、和了へ向かいますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B8%80%E6%84%8F%E5%B0%82%E5%BF%83",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "快刀乱麻",
+   "meaning": "もつれを鮮やかに断つこと",
+   "usage": "快刀乱麻ですわ、迷わず攻めますの。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%BF%AB%E5%88%80%E4%B9%B1%E9%BA%BB",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "百花繚乱",
+   "meaning": "花が咲き乱れるさま",
+   "usage": "百花繚乱の手ですわ、咲かせに参りますの。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%99%BE%E8%8A%B1%E7%B9%9A%E4%B9%B1",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "泰然自若",
+   "meaning": "落ち着いて動じないさま",
+   "usage": "泰然自若、守りますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%B3%B0%E7%84%B6%E8%87%AA%E8%8B%A5",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "明鏡止水",
+   "meaning": "澄み切って静かな心",
+   "usage": "明鏡止水の心で守りますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%98%8E%E9%8F%A1%E6%AD%A2%E6%B0%B4",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "隠忍自重",
+   "meaning": "こらえて軽々しく動かないこと",
+   "usage": "隠忍自重ですわ、守りますの。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%9A%A0%E5%BF%8D%E8%87%AA%E9%87%8D",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "深窓にこもる",
+   "meaning": "屋敷の奥の部屋にとどまる（深窓の令嬢から）",
+   "usage": "深窓にこもって守りますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%B7%B1%E7%AA%93",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "門限",
+   "meaning": "帰宅の決まりの刻",
+   "usage": "門限ですわ、早めに引き上げますの。",
+   "source": "https://ja.wikipedia.org/wiki/%E9%96%80%E9%99%90",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "お暇いたします",
+   "meaning": "辞去のあいさつ",
+   "usage": "お暇いたしますわ、守りですの。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%9A%87%E4%B9%9E%E3%81%84",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "高みの見物",
+   "meaning": "離れた所から成り行きを眺めること",
+   "usage": "高みの見物といたしますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%AB%98%E3%81%BF%E3%81%AE%E8%A6%8B%E7%89%A9",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "雨宿り",
+   "meaning": "雨がやむまで軒先で待つこと",
+   "usage": "雨宿りですわ、守りますの。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%9B%A8%E5%AE%BF%E3%82%8A",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "お淑やかに",
+   "meaning": "物静かで上品なさま",
+   "usage": "お淑やかに守りますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%B7%91%E3%82%84%E3%81%8B",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "柳に風",
+   "meaning": "逆らわず受け流すこと",
+   "usage": "柳に風と受け流しますわ。",
+   "source": "https://www.weblio.jp/content/%E6%9F%B3%E3%81%AB%E9%A2%A8",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ごめんあそばせ",
+   "meaning": "丁寧な断り・詫びの言葉（あそばせ言葉）",
+   "usage": "ごめんあそばせ、降りますわ。",
+   "source": "https://oggi.jp/7697634",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ごきげんよう",
+   "meaning": "出会いと別れのあいさつ（山の手の言葉）",
+   "usage": "ごきげんよう。お先に降りますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E3%81%94%E3%81%8D%E3%81%92%E3%82%93%E3%82%88%E3%81%86",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "奥ゆかしく",
+   "meaning": "慎み深く品のあるさま",
+   "usage": "奥ゆかしく、守りに回りますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%A5%A5%E3%82%86%E3%81%8B%E3%81%97%E3%81%84",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "臨機応変",
+   "meaning": "場に応じて手立てを変えること",
+   "usage": "臨機応変に参りますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%87%A8%E6%A9%9F%E5%BF%9C%E5%A4%89",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "君子危うきに近寄らず",
+   "meaning": "賢い人は危ない所へ近づかない",
+   "usage": "君子危うきに近寄らず、と申しますわ。",
+   "source": "https://www.weblio.jp/content/%E5%90%9B%E5%AD%90%E5%8D%B1%E3%81%86%E3%81%8D%E3%81%AB%E8%BF%91%E5%AF%84%E3%82%89%E3%81%9A",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "石橋を叩いて渡る",
+   "meaning": "用心の上にも用心する",
+   "usage": "石橋は叩いて渡るもの、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%9F%B3%E6%A9%8B%E3%82%92%E5%8F%A9%E3%81%84%E3%81%A6%E6%B8%A1%E3%82%8B",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "備えあれば憂いなし",
+   "meaning": "準備があれば心配は無い",
+   "usage": "備えあれば憂いなし、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%82%99%E3%81%88%E3%81%82%E3%82%8C%E3%81%B0%E6%86%82%E3%81%84%E3%81%AA%E3%81%97",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "転ばぬ先の杖",
+   "meaning": "しくじる前に用心する",
+   "usage": "転ばぬ先の杖、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%BB%A2%E3%81%B0%E3%81%AC%E5%85%88%E3%81%AE%E6%9D%96",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "急いては事を仕損じる",
+   "meaning": "焦るとしくじる",
+   "usage": "急いては事を仕損じる、と申しますわ。",
+   "source": "https://www.weblio.jp/content/%E6%80%A5%E3%81%84%E3%81%A6%E3%81%AF%E4%BA%8B%E3%82%92%E4%BB%95%E6%90%8D%E3%81%98%E3%82%8B",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "待てば海路の日和あり",
+   "meaning": "待てば良い時が来る",
+   "usage": "待てば海路の日和あり、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%BE%85%E3%81%A6%E3%81%B0%E6%B5%B7%E8%B7%AF%E3%81%AE%E6%97%A5%E5%92%8C%E3%81%82%E3%82%8A",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "果報は寝て待て",
+   "meaning": "幸運は焦らず待つもの",
+   "usage": "果報は寝て待て、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%9E%9C%E5%A0%B1%E3%81%AF%E5%AF%9D%E3%81%A6%E5%BE%85%E3%81%A6",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "負けるが勝ち",
+   "meaning": "譲ったほうが結局は得",
+   "usage": "負けるが勝ち、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%B2%A0%E3%81%91%E3%82%8B%E3%81%8C%E5%8B%9D%E3%81%A1",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "柳に雪折れなし",
+   "meaning": "しなやかな物は折れない",
+   "usage": "柳に雪折れなし、と申しますわ。",
+   "source": "https://www.weblio.jp/content/%E6%9F%B3%E3%81%AB%E9%9B%AA%E6%8A%98%E3%82%8C%E3%81%AA%E3%81%97",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "念には念を入れよ",
+   "meaning": "用心を重ねよ",
+   "usage": "念には念を入れよ、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%BF%B5%E3%81%AB%E3%81%AF%E5%BF%B5%E3%82%92%E5%85%A5%E3%82%8C%E3%82%88",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "沈黙は金",
+   "meaning": "黙っているのが何より尊い",
+   "usage": "沈黙は金、と申しますわ。",
+   "source": "https://www.weblio.jp/content/%E6%B2%88%E9%BB%99%E3%81%AF%E9%87%91",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "能ある鷹は爪を隠す",
+   "meaning": "力のある者は見せびらかさない",
+   "usage": "能ある鷹は爪を隠す、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%83%BD%E3%81%82%E3%82%8B%E9%B7%B9%E3%81%AF%E7%88%AA%E3%82%92%E9%9A%A0%E3%81%99",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "触らぬ神に祟りなし",
+   "meaning": "関わらなければ災いも無い",
+   "usage": "触らぬ神に祟りなし、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%A7%A6%E3%82%89%E3%81%AC%E7%A5%9E%E3%81%AB%E7%A5%9F%E3%82%8A%E3%81%AA%E3%81%97",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "命あっての物種",
+   "meaning": "命があってこそ",
+   "usage": "命あっての物種、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%91%BD%E3%81%82%E3%81%A3%E3%81%A6%E3%81%AE%E7%89%A9%E7%A8%AE",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "言わぬが花",
+   "meaning": "口に出さないほうが趣がある",
+   "usage": "言わぬが花、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%A8%80%E3%82%8F%E3%81%AC%E3%81%8C%E8%8A%B1",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "雉も鳴かずば撃たれまい",
+   "meaning": "余計な動きをしなければ災いを招かない",
+   "usage": "雉も鳴かずば撃たれまい、と申しますわ。",
+   "source": "https://www.weblio.jp/content/%E9%9B%89%E3%82%82%E9%B3%B4%E3%81%8B%E3%81%9A%E3%81%B0%E6%92%83%E3%81%9F%E3%82%8C%E3%81%BE%E3%81%84",
+   "fits": "defend"
+  },
+  {
+   "drawer": "締め",
+   "word": "善は急げ",
+   "meaning": "良いことはすぐに行え",
+   "usage": "善は急げ、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%96%84%E3%81%AF%E6%80%A5%E3%81%92",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "思い立ったが吉日",
+   "meaning": "やろうと思った日が良い日",
+   "usage": "思い立ったが吉日、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%80%9D%E3%81%84%E7%AB%8B%E3%81%A3%E3%81%9F%E3%81%8C%E5%90%89%E6%97%A5",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "好機逸すべからず",
+   "meaning": "良い機会は逃さないもの",
+   "usage": "好機は逃さぬもの、と申しますわ。",
+   "source": "https://www.weblio.jp/content/%E5%A5%BD%E6%A9%9F%E9%80%B8%E3%81%99%E3%81%B9%E3%81%8B%E3%82%89%E3%81%9A",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "先んずれば人を制す",
+   "meaning": "先手を取れば優位に立てる",
+   "usage": "先んずれば人を制す、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%85%88%E3%82%93%E3%81%9A%E3%82%8C%E3%81%B0%E4%BA%BA%E3%82%92%E5%88%B6%E3%81%99",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "蒔かぬ種は生えぬ",
+   "meaning": "何もしなければ実りは無い",
+   "usage": "蒔かぬ種は生えぬ、と申しますわ。",
+   "source": "https://www.weblio.jp/content/%E8%92%94%E3%81%8B%E3%81%AC%E7%A8%AE%E3%81%AF%E7%94%9F%E3%81%88%E3%81%AC",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "虎穴に入らずんば虎子を得ず",
+   "meaning": "危険を冒さねば成果は無い",
+   "usage": "虎穴に入らずんば虎子を得ず、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E8%99%8E%E7%A9%B4%E3%81%AB%E5%85%A5%E3%82%89%E3%81%9A%E3%82%93%E3%81%B0%E8%99%8E%E5%AD%90%E3%82%92%E5%BE%97%E3%81%9A",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "案ずるより産むが易し",
+   "meaning": "やってみれば案外たやすい",
+   "usage": "案ずるより産むが易し、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%A1%88%E3%81%9A%E3%82%8B%E3%82%88%E3%82%8A%E7%94%A3%E3%82%80%E3%81%8C%E6%98%93%E3%81%97",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "棚から牡丹餅",
+   "meaning": "思いがけない幸運",
+   "usage": "棚から牡丹餅の配牌ですわ、ありがたくいただきますの。",
+   "source": "https://ja.wiktionary.org/wiki/%E6%A3%9A%E3%81%8B%E3%82%89%E7%89%A1%E4%B8%B9%E9%A4%85",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "鬼に金棒",
+   "meaning": "強い者がさらに強くなる",
+   "usage": "ドラまで乗って、鬼に金棒ですわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E9%AC%BC%E3%81%AB%E9%87%91%E6%A3%92",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "為せば成る",
+   "meaning": "やればできる",
+   "usage": "為せば成る、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E7%82%BA%E3%81%9B%E3%81%B0%E6%88%90%E3%82%8B",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "勝って兜の緒を締めよ",
+   "meaning": "勝っても気を緩めない",
+   "usage": "勝って兜の緒を締めよ、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E5%8B%9D%E3%81%A3%E3%81%A6%E5%85%9C%E3%81%AE%E7%B7%92%E3%82%92%E7%B7%A0%E3%82%81%E3%82%88",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "人事を尽くして天命を待つ",
+   "meaning": "力を尽くして後は天に任せる",
+   "usage": "人事を尽くして天命を待つ、と申しますわ。",
+   "source": "https://www.weblio.jp/content/%E4%BA%BA%E4%BA%8B%E3%82%92%E5%B0%BD%E3%81%8F%E3%81%97%E3%81%A6%E5%A4%A9%E5%91%BD%E3%82%92%E5%BE%85%E3%81%A4",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "明日は明日の風が吹く",
+   "meaning": "先のことは案じても始まらない",
+   "usage": "明日は明日の風が吹く、と申しますわ。",
+   "source": "https://www.weblio.jp/content/%E6%98%8E%E6%97%A5%E3%81%AF%E6%98%8E%E6%97%A5%E3%81%AE%E9%A2%A8%E3%81%8C%E5%90%B9%E3%81%8F",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "終わり良ければ全て良し",
+   "meaning": "結末が良ければ途中は問わない",
+   "usage": "終わり良ければ全て良し、と申しますわ。",
+   "source": "https://ja.wikipedia.org/wiki/%E7%B5%82%E3%82%8F%E3%82%8A%E3%82%88%E3%81%91%E3%82%8C%E3%81%B0%E5%85%A8%E3%81%A6%E3%82%88%E3%81%97",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "七転び八起き",
+   "meaning": "何度しくじっても立ち上がる",
+   "usage": "七転び八起き、と申しますわ。",
+   "source": "https://ja.wiktionary.org/wiki/%E4%B8%83%E8%BB%A2%E3%81%B3%E5%85%AB%E8%B5%B7%E3%81%8D",
+   "fits": "both"
+  }
+ ]
+}

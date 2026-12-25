@@ -1,0 +1,3 @@
+脚 1（12 頁目＝npm の 2 頁目を書き足した後・state を保つ前に落ちる）：終わりの番号 4・置き場 84 行（id 84）・state の頁 d-gh-token 1・d-gh-verify 1・d-gh-claudecode 1・d-gh-releases 1・d-hn 1・d-reddit 1・d-zenn 1・d-qiita 1・d-note 1・d-devto 1・d-npm 1（落ちた頁は state に入っていない）
+脚 2（続きから・同じ頁を取り直す）：終わりの番号 0・置き場 114 行（id 114）・done true・state.total 114
+二重：無し（行と id が同じ）・作り値の全部 114 件と置き場 114 行が同じか true

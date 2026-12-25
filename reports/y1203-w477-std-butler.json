@@ -1,0 +1,2377 @@
+[
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「端牌が多い手」と申しまして、国士の芽、門出でございます。十三種のうち、いま{n}種。真ん中の牌から切って、{turn}巡目までに聴牌へお進めなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "「端牌が多い手」と申しまして、国士の芽でございます。十三種のうち、いま{n}種そろっております。真ん中の牌から切って、端の牌と字牌をお残しなさいませ。",
+  "wordsUsed": [
+   "w070 門出でございます"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と申しまして、国士の芽でございます。十三種のうち、いま{n}種。真ん中の牌から切って、端の牌と字牌をお残しなさいませ。",
+  "beforeW477": "「端牌が多い手」と申しまして、国士の芽でございます。十三種のうち、いま{n}種。真ん中の牌から切って、{turn}巡目までに聴牌へお進めなさいませ。",
+  "wordsUsedBeforeW477": [
+   "w050 端牌が多い手"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "国士の芽でございます。千里の道も一歩から、十三種のうち{n}種まで参りました。切るのは真ん中の牌から、{turn}巡目までに聴牌へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "国士の芽、十三種のうち{n}種がそろっております。銀器を一つずつ磨くように、端の牌と字牌を残して参ります。切るのは真ん中の牌からでございます。",
+  "wordsUsed": [
+   "w105 千里の道も一歩から"
+  ],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "国士の芽でございます。銀器を一つずつ揃えるように、十三種のうち{n}種まで参りました。切るのは真ん中の牌から、端の牌と字牌はお残しなさいませ。",
+  "beforeW477": "国士の芽でございます。銀器を一つずつ揃えるように、十三種のうち{n}種まで参りました。切るのは真ん中の牌から、{turn}巡目までに聴牌へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "役満の芽、晴れ舞台でございます。役に使う牌を残して、{turn}巡目までに聴牌へお進めなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "役満の芽が見えております。その役に使う牌は残し、使わない牌から切って参ります。",
+  "wordsUsed": [
+   "w062 晴れ舞台でございます"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "役満の芽が見えております。役に使う牌は残し、使わない牌からお切りなさいませ。",
+  "beforeW477": "役満の芽が見えております。役に使う牌を残して、{turn}巡目までに聴牌へお進めなさいませ。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "役満の芽が見えております。食事の段どりと同じく、役に使う牌を先に取り置きましょう。使わない牌から切って、{turn}巡目までに聴牌へお進めなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "役満の芽が見えております。食事の段どりと同じく、その役に使う牌を先に取り置きます。使わない牌からお切りなさいませ。",
+  "wordsUsed": [
+   "w030 食事の段どり"
+  ],
+  "colorUsed": [
+   "食事の段どり"
+  ],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "役満の芽が見えております。食事の段どりと同じく、役に使う牌を先に取り置きましょう。切るのは、使わない牌からでございます。",
+  "beforeW477": "役満の芽が見えております。食事の段どりと同じく、役に使う牌を先に取り置きましょう。使わない牌から切って、{turn}巡目までに聴牌へお進めなさいませ。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "対子のカフスボタンが{n}組、「七対子の道」が見えております。一枚きりの浮き牌の片手袋を入れ替えて、{turn}巡目までに聴牌へお進めなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が{n}組、「七対子の道」が見えております。対子は崩さず、一枚きりの牌を入れ替えて参ります。",
+  "wordsUsed": [
+   "w016 対子のカフスボタン",
+   "w022 浮き牌の片手袋"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 39,
+  "turnAdded": true,
+  "beforeTurn": "対子が{n}組、「七対子の道」が見えております。対子は残して、一枚きりの牌をお入れ替えなさいませ。",
+  "beforeW477": "対子が{n}組、「七対子の道」が見えております。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌へお進めなさいませ。",
+  "wordsUsedBeforeW477": [
+   "w088 七対子の道"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "七対子の形でございます。塵も積もれば山となる、対子が{n}組まで揃いました。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌へお進めなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "七対子の形、対子が{n}組ございます。テーブルのセッティングと同じく、二枚ずつ揃えて参ります。対子は崩さず、一枚の牌をお入れ替えなさいませ。",
+  "wordsUsed": [
+   "w106 塵も積もれば山となる"
+  ],
+  "colorUsed": [
+   "テーブルのセッティング"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "七対子の形でございます。テーブルのセッティングのように、対子が{n}組揃いました。対子は残して、一枚きりの牌をお入れ替えなさいませ。",
+  "beforeW477": "七対子の形でございます。テーブルのセッティングのように、対子が{n}組揃いました。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌へお進めなさいませ。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "刻子の三つ揃いが{n}組、対子が{m}組、「対々和の形」でございます。順子になりそうな牌から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "刻子が{n}組、対子が{m}組、「対々和の形」でございます。順子になりそうな牌から切り、刻子と対子を残して参ります。",
+  "wordsUsed": [
+   "w017 刻子の三つ揃い"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "刻子が{n}組、対子が{m}組、「対々和の形」でございます。順子になりそうな牌から切り、刻子と対子をお残しなさいませ。",
+  "beforeW477": "刻子が{n}組、対子が{m}組、「対々和の形」でございます。順子になりそうな牌から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w090 対々和の形"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "刻子が{n}組、対子が{m}組、対々和の形でございます。刻子の三つ揃いも対子のカフスボタンも、お残しなさいませ。順子になりそうな牌から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w017 刻子の三つ揃い",
+   "w016 対子のカフスボタン"
+  ],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "刻子が{n}組、対子が{m}組、対々和の形でございます。揃いの銀器をしまうように、刻子と対子をお残しなさいませ。切るのは順子になりそうな牌からでございます。",
+  "beforeW477": "刻子が{n}組、対子が{m}組、対々和の形でございます。揃いの銀器をしまうように、刻子と対子をお残しなさいませ。順子になりそうな牌から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "端の牌と字牌が{n}枚しかございません。「タンヤオの形」と申しまして、リャンからパーの牌で作る手。早起きは三文の徳、とも申します。",
+  "changed": true,
+  "round": 1,
+  "before": "端の牌と字牌が{n}枚しかございません。「タンヤオの形」と申しまして、2〜8で作る手でございます。",
+  "wordsUsed": [
+   "w111 早起きは三文の徳"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": false,
+  "beforeW477": "端の牌と字牌が{n}枚しかございません。「タンヤオの形」と申しまして、リャンからパーの牌で作る手でございます。",
+  "wordsUsedBeforeW477": [
+   "w091 タンヤオの形"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "端の牌と字牌は{n}枚きり。真ん中の牌ばかり、ワインセラーに「断么九の素材」がそろっております。",
+  "changed": true,
+  "round": 1,
+  "before": "端の牌と字牌は{n}枚きりでございます。真ん中の牌ばかり、「断么九の素材」がそろっております。",
+  "wordsUsed": [
+   "w036 ワインセラー"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 33,
+  "turnAdded": false,
+  "beforeW477": "端の牌と字牌は{n}枚きり。真ん中の牌ばかり、「断么九の素材」がそろっております。",
+  "wordsUsedBeforeW477": [
+   "w030 断么九の素材"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と申しまして、総仕上げに入ります。受けの広い方を残して、{turn}巡目までに聴牌へまっすぐ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「配牌一向聴は天の恵み」と申します。あと一枚で聴牌でございます。受けの広い方を残して、まっすぐ押して参ります。",
+  "wordsUsed": [
+   "w069 総仕上げに入ります"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "「配牌一向聴は天の恵み」と申します。あと一枚で聴牌。受けの広い方を残して、まっすぐ押して参りましょう。",
+  "beforeW477": "「配牌一向聴は天の恵み」と申します。受けの広い方を残して、{turn}巡目までに聴牌へまっすぐ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w066 配牌一向聴は天の恵み"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "配牌で一向聴でございます。晩餐会の前夜と同じく、支度は万全。受けの広い方を残して、{turn}巡目までに聴牌へ花道をお進みください。",
+  "changed": true,
+  "round": 1,
+  "before": "あと一枚で聴牌でございます。招待客をお迎えする支度が、整ったも同然でございます。受けの広い方を残して、まっすぐ押して参ります。",
+  "wordsUsed": [
+   "w044 晩餐会",
+   "w068 花道をお進みください"
+  ],
+  "colorUsed": [
+   "招待客"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "あと一枚で聴牌でございます。招待客をお迎えする支度が、整ったも同然。受けの広い方を残して、まっすぐ押して参りましょう。",
+  "beforeW477": "配牌で一向聴でございます。招待客をお迎えする支度が、整ったも同然。受けの広い方を残して、{turn}巡目までに聴牌へまっすぐ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「孤立牌から切れ」と申しまして、浮き牌の片手袋が{n}枚。思い立ったが吉日、先に切って、{turn}巡目までに一向聴へお進めなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "つながらない牌が{n}枚ございます。「孤立牌から切れ」と申します通り、そこから切って形を作って参ります。",
+  "wordsUsed": [
+   "w022 浮き牌の片手袋",
+   "w104 思い立ったが吉日"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "つながらない牌が{n}枚ございます。「孤立牌から切れ」と申します通り、先に切って形をお作りなさいませ。",
+  "beforeW477": "「孤立牌から切れ」と申しまして、つながらない牌が{n}枚。先に切って、{turn}巡目までに一向聴へお進めなさいませ。",
+  "wordsUsedBeforeW477": [
+   "w005 孤立牌から切れ"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "「猫牌が四枚」と申しまして、つながらない牌が{n}枚ございます。先手を打って余分な牌から切り、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「猫牌が四枚」と申しまして、つながらない牌が{n}枚ございます。テーブルのセッティングと同じく、余分な牌から下げて形を整えます。",
+  "wordsUsed": [
+   "w065 先手を打ちます"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "「猫牌が四枚」と申しまして、つながらない牌が{n}枚ございます。テーブルを整えるように、余分な牌からお下げなさいませ。",
+  "beforeW477": "「猫牌が四枚」と申しまして、つながらない牌が{n}枚ございます。テーブルを整えるように余分な牌から切り、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w097 猫牌が四枚"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「ドラ持ち」と申しまして、ドラの銀器が光る、打点の高い手でございます。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w013 ドラの銀器"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 34,
+  "turnAdded": false,
+  "beforeW477": "「ドラ持ち」と申しまして、打点の高い手でございます。",
+  "wordsUsedBeforeW477": [
+   "w055 ドラ持ち"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "銀器を磨き上げたように、ドラの光る打点の高い手でございます。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w031 銀器磨き"
+  ],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 1,
+  "longestSentence": 29,
+  "turnAdded": false,
+  "beforeW477": "磨いた銀器のように、ドラの光る打点の高い手でございます。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「受け入れが広い」と申しまして、千客万来、有効牌の種類が多い手でございます。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w043 千客万来"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 37,
+  "turnAdded": false,
+  "beforeW477": "「受け入れが広い」と申しまして、有効牌の種類が多い手でございます。",
+  "wordsUsedBeforeW477": [
+   "w074 受け入れが広い"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "受け入れの在庫は豊富、有効牌の多い手でございます。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w039 在庫"
+  ],
+  "colorUsed": [
+   "招待客"
+  ],
+  "sentences": 1,
+  "longestSentence": 24,
+  "turnAdded": false,
+  "beforeW477": "招待客を何人でもお迎えできるように、受け入れが広うございます。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「両面を残せ」と申しまして、両面の観音開きがそろった良い形でございます。",
+  "changed": true,
+  "round": 2,
+  "before": "良い形がそろっております。「両面を残せ」と申します通り、このまとまりは崩さずに参ります。",
+  "wordsUsed": [
+   "w019 両面の観音開き"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 35,
+  "turnAdded": false,
+  "beforeW477": "「両面を残せ」と申しまして、良い形がそろっております。",
+  "wordsUsedBeforeW477": [
+   "w008 両面を残せ"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "食事の段どりが済んだ後のように、良い形がそろっております。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w030 食事の段どり"
+  ],
+  "colorUsed": [
+   "食事の段どり"
+  ],
+  "sentences": 1,
+  "longestSentence": 28,
+  "turnAdded": false,
+  "beforeW477": "食事の段どりが済んだ後のように、良い形がそろっております。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "守りに使える牌が少ない手。油断大敵、と申します。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少のうございます。ですから、この手は押して参ります。",
+  "wordsUsed": [
+   "w108 油断大敵"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 12,
+  "turnAdded": false,
+  "beforeW477": "守りに使える牌が少のうございます。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "守りに使える牌が少なく、退く支度の整わぬ手。やれやれ、銀器磨きの方が気楽でございます。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少ない手でございます。それならば、前へ参るのが最善かと存じます。",
+  "wordsUsed": [
+   "w118 銀器磨きの方が気楽でございます"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 21,
+  "turnAdded": false,
+  "beforeW477": "守りに使える牌が少なく、退く支度の整わぬ手でございます。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "浮き牌の片手袋が少なく、無駄のない手でございます。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w022 浮き牌の片手袋"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 24,
+  "turnAdded": false,
+  "beforeW477": "浮いた牌が少なく、無駄のない手でございます。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "靴磨きまで済んだように、浮いた牌が少のうございます。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w048 靴磨き"
+  ],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 1,
+  "longestSentence": 25,
+  "turnAdded": false,
+  "beforeW477": "銀器を磨き終えた後のように、浮いた牌が少のうございます。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "対子が多く、馬車の支度は整い、手の行き先が見えております。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w053 馬車"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 28,
+  "turnAdded": false,
+  "beforeW477": "対子が多く、手の行き先が見えております。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "段取り八分と申しまして、対子が多く、手の行き先が見えております。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w093 段取り八分"
+  ],
+  "colorUsed": [
+   "食事の段どり"
+  ],
+  "sentences": 1,
+  "longestSentence": 31,
+  "turnAdded": false,
+  "beforeW477": "食事の段どりが決まった時のように、対子が多く、手の行き先が見えております。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「一色は三色に勝る」と申しまして、ドレスコードのそろった染めの形が見えております。",
+  "changed": true,
+  "round": 1,
+  "before": "染めの形が見えております。「一色は三色に勝る」と申します。",
+  "wordsUsed": [
+   "w056 ドレスコード"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 40,
+  "turnAdded": false,
+  "beforeW477": "「一色は三色に勝る」と申しまして、染めの形が見えております。",
+  "wordsUsedBeforeW477": [
+   "w029 一色は三色に勝る"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "揃いの銀器のように、一色でまとまる染めの形。二兎を追う者は一兎をも得ず、と申します。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w114 二兎を追う者は一兎をも得ず"
+  ],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 2,
+  "longestSentence": 21,
+  "turnAdded": false,
+  "beforeW477": "揃いの銀器のように、一色でまとまる染めの形が見えております。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "開宴でございます。まずは{cut}から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w059 開宴でございます"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "まずは{cut}から切るのがようございます。",
+  "beforeW477": "まずは{cut}から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "鉄は熱いうちに打て、と申します。{cut}から切って、{turn}巡目までに一向聴へ手をお進めなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "{cut}からお切りなさいませ。それで手が前へ進んで参ります。",
+  "wordsUsed": [
+   "w095 鉄は熱いうちに打て"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "{cut}からお切りなさいませ。手が前へ進んで参ります。",
+  "beforeW477": "{cut}から切って、{turn}巡目までに一向聴へ手をお進めなさいませ。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "{yomi}が{n}枚、「混一色の道」が見えております。{yomi}と字牌で染めて、{turn}巡目までに一向聴のお披露目と参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{yomi}が{n}枚ございます。「混一色の道」と申します。ほかの色から切って、{yomi}と字牌を残して染めて参ります。",
+  "wordsUsed": [
+   "w061 お披露目と参りましょう"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "{yomi}が{n}枚、「混一色の道」が見えております。ほかの色から切って、{yomi}と字牌で染めて参りましょう。",
+  "beforeW477": "{yomi}が{n}枚、「混一色の道」が見えております。{yomi}と字牌で染めて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w026 混一色の道"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "{yomi}が{n}枚ございます。ドレスコードをそろえるように、一色でまとめる手。ほかの色から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{yomi}が{n}枚ございます。銀器の柄を揃えるように、一色でまとめて参ります。ほかの色から切り、{yomi}と字牌をお残しなさいませ。",
+  "wordsUsed": [
+   "w056 ドレスコード"
+  ],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "{yomi}が{n}枚ございます。銀器の柄を揃えるように、一色でまとめる手。ほかの色から切り、{yomi}と字牌をお残しなさいませ。",
+  "beforeW477": "{yomi}が{n}枚ございます。銀器の柄を揃えるように、一色でまとめる手。ほかの色から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「ポン材」と申しまして、{lab}の対子がございます。出ましたら鳴いて役を決め、{turn}巡目までに一向聴へ万全を期して押しましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子がございます。「ポン材」と申します。出ましたらすぐ鳴いて、役を決めて参ります。",
+  "wordsUsed": [
+   "w067 万全を期して押します"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "「ポン材」と申しまして、{lab}の対子がございます。出ましたらすぐ鳴いて、役をお決めなさいませ。",
+  "beforeW477": "「ポン材」と申しまして、{lab}の対子がございます。出ましたら鳴いて役を決め、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w031 ポン材"
+  ]
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "{lab}の対子がございます。招待客がお着きになったら、すぐお迎えするもの。善は急げ、出ましたらすぐ鳴いて、{turn}巡目までに一向聴へお進めなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子がございます。招待客がお着きになったら、すぐお迎えするものでございます。出ましたらすぐ鳴いて、役をお決めなさいませ。",
+  "wordsUsed": [
+   "w094 善は急げ"
+  ],
+  "colorUsed": [
+   "招待客"
+  ],
+  "sentences": 3,
+  "longestSentence": 37,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子がございます。招待客がお着きになったら、すぐお迎えするもの。出ましたらすぐ鳴いて、役をお決めなさいませ。",
+  "beforeW477": "{lab}の対子がございます。招待客がお着きになったら、すぐお迎えするもの。出ましたらすぐ鳴いて、{turn}巡目までに一向聴へお進めなさいませ。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "このままでは役が無く、上がれません。時は金なり、{turn}巡目までの聴牌を目指し、立直か、鳴いて役をお付けなさいませ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w112 時は金なり"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 39,
+  "turnAdded": true,
+  "beforeTurn": "このままでは役が無く、上がれません。立直をかけるか、鳴いて役をお付けなさいませ。",
+  "beforeW477": "このままでは役が無く、上がれません。{turn}巡目までの聴牌を目指し、立直か、鳴いて役をお付けなさいませ。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "呼び鈴にすぐ応じられる早い手ながら、役がございません。招待状の無い方は、お通しできぬもの。{turn}巡目までの聴牌を目指し、立直か、鳴いて役をお付けなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "手は早うございますが、役がございません。招待状の無いお客様は、お通しできぬのと同じでございます。立直か、鳴いて役を付けて参ります。",
+  "wordsUsed": [
+   "w051 呼び鈴"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "手は早うございますが、役がございません。招待状の無い方は、お通しできぬもの。立直か、鳴いて役をお付けなさいませ。",
+  "beforeW477": "手は早うございますが、役がございません。招待状の無い方は、お通しできぬもの。{turn}巡目までの聴牌を目指し、立直か、鳴いて役をお付けなさいませ。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "九種九牌、お見送りが筋でございます。立つ鳥跡を濁さず、お流しなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "九種九牌でございます。テーブルを整え直すつもりで、流すのがようございます。",
+  "wordsUsed": [
+   "w072 お見送りが筋でございます",
+   "w100 立つ鳥跡を濁さず"
+  ],
+  "turnAdded": false,
+  "beforeW477": "九種九牌でございます。テーブルを整え直すつもりで、お流しなさいませ。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 17
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "九種九牌でございます。国士は9種だと約2%。流すのが基本、お開きでございます。",
+  "changed": true,
+  "round": 1,
+  "before": "お客様、九種九牌でございます。国士は9種だと約2%。流すのが基本でございます。",
+  "wordsUsed": [
+   "w073 お開きでございます"
+  ],
+  "turnAdded": false,
+  "beforeW477": "九種九牌でございます。国士は9種だと約2%。流すのが基本でございます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 3,
+  "longestSentence": 16
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "献立の主菜が欠け、前菜ばかり並んだ打点の安い手でございます。",
+  "changed": true,
+  "round": 1,
+  "before": "遠い上に、打点も安うございます。骨を折る値打ちはございません。",
+  "wordsUsed": [
+   "w034 献立",
+   "w035 前菜"
+  ],
+  "turnAdded": false,
+  "beforeW477": "骨を折る値打ちの無い、打点の安い手でございます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 1,
+  "longestSentence": 29
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "「降りる勇気」と申しまして、上がっても家計簿は赤字、打点の安い手。負けるが勝ち、と申します。",
+  "changed": true,
+  "round": 1,
+  "before": "遠く、打点も安い手でございます。「降りる勇気」と申します。お見送りがようございます。",
+  "wordsUsed": [
+   "w040 家計簿",
+   "w116 負けるが勝ち"
+  ],
+  "turnAdded": false,
+  "beforeW477": "「降りる勇気」と申しまして、上がっても打点の安い手でございます。",
+  "wordsUsedBeforeW477": [
+   "w085 降りる勇気"
+  ],
+  "sentences": 2,
+  "longestSentence": 32
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "デキャンタの酒が開くのを待つほど、上がりまで遠い手。長引きますと、紅茶が冷めてしまいます。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w037 デキャンタ",
+   "w119 紅茶が冷めてしまいます"
+  ],
+  "turnAdded": false,
+  "beforeW477": "上がりまで、まだ仕込みも済まぬほど遠うございます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 25
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "「三向聴は見切り所」と申しまして、砂時計が足りぬほど遠い手。急いては事を仕損じる、と申します。",
+  "changed": true,
+  "round": 1,
+  "before": "「三向聴は見切り所」と申します。上がりまで遠い手は、早めに見切るのがようございます。",
+  "wordsUsed": [
+   "w045 砂時計",
+   "w102 急いては事を仕損じる"
+  ],
+  "turnAdded": false,
+  "beforeW477": "「三向聴は見切り所」と申しまして、上がりまで遠い手でございます。",
+  "wordsUsedBeforeW477": [
+   "w069 三向聴は見切り所"
+  ],
+  "sentences": 2,
+  "longestSentence": 29
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "カトラリーが一本欠けたように、形が悪く、まとまらぬ手。触らぬ神に祟りなし、と申します。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w057 カトラリー",
+   "w099 触らぬ神に祟りなし"
+  ],
+  "turnAdded": false,
+  "beforeW477": "銀器のそろわぬ食卓のように、形が悪く、まとまりません。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 26
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "「愚形を嫌え」と申しまして、嵌張の空席や辺張の末席の残る手でございます。",
+  "changed": true,
+  "round": 1,
+  "before": "形が悪うございます。「愚形を嫌え」と申します。伸びにくい手でございます。",
+  "wordsUsed": [
+   "w020 嵌張の空席",
+   "w021 辺張の末席"
+  ],
+  "turnAdded": false,
+  "beforeW477": "「愚形を嫌え」と申しまして、形の悪い、伸びにくい手でございます。",
+  "wordsUsedBeforeW477": [
+   "w007 愚形を嫌え"
+  ],
+  "sentences": 1,
+  "longestSentence": 35
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "字牌と端の牌が多く、救急箱の備えは万全でございます。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w055 救急箱"
+  ],
+  "turnAdded": false,
+  "beforeW477": "字牌と端の牌が多く、守りの備えは万全でございます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 1,
+  "longestSentence": 25
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "「ベタオリの準備」と申しまして、番犬役の字牌と端の牌がたっぷりございます。",
+  "changed": true,
+  "round": 1,
+  "before": "「ベタオリの準備」と申します。字牌と端の牌が、たっぷりございます。",
+  "wordsUsed": [
+   "w041 番犬"
+  ],
+  "turnAdded": false,
+  "beforeW477": "「ベタオリの準備」と申しまして、字牌と端の牌がたっぷりございます。",
+  "wordsUsedBeforeW477": [
+   "w080 ベタオリの準備"
+  ],
+  "sentences": 1,
+  "longestSentence": 36
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "安全牌の置き傘が少なく、備えが手薄でございます。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w023 安全牌の置き傘"
+  ],
+  "turnAdded": false,
+  "beforeW477": "安全牌が少なく、備えが手薄でございます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 1,
+  "longestSentence": 23
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "「現物はまだ無い」と申しまして、棚卸しをいたしますと安全牌が少ない手。一寸先は闇、と申します。",
+  "changed": true,
+  "round": 1,
+  "before": "「現物はまだ無い」と申します。安全牌が少のうございますので、ご用心なさいませ。",
+  "wordsUsed": [
+   "w038 棚卸し",
+   "w110 一寸先は闇"
+  ],
+  "turnAdded": false,
+  "beforeW477": "「現物はまだ無い」と申しまして、安全牌が少のうございます。",
+  "wordsUsedBeforeW477": [
+   "w082 現物はまだ無い"
+  ],
+  "sentences": 2,
+  "longestSentence": 34
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "対子が多く、二枚ひと組で守りに回せる手。君子危うきに近寄らず、と申します。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w098 君子危うきに近寄らず"
+  ],
+  "turnAdded": false,
+  "beforeW477": "対子が多く、二枚ひと組で守りに回せます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 19
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "揃いの銀器のように二枚ずつある対子が多く、守りに回せる手。備えあれば憂いなし、と申します。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が多うございます。二枚ずつの牌は、守りに回すのがようございます。",
+  "wordsUsed": [
+   "w089 備えあれば憂いなし"
+  ],
+  "turnAdded": false,
+  "beforeW477": "揃いの銀器のように二枚ずつある対子が多く、守りに回せます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 28
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "まず{cut}からお引き取り願います。{keep}は、お手元にお残しなさいませ。念には念を入れよ、と申します。",
+  "changed": true,
+  "round": 1,
+  "before": "まず{cut}からお下げするのがようございます。{keep}はお手元に残します。",
+  "wordsUsed": [
+   "w074 お引き取り願います",
+   "w092 念には念を入れよ"
+  ],
+  "turnAdded": false,
+  "beforeW477": "まず{cut}からお下げいたします。{keep}は、お手元にお残しなさいませ。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 3,
+  "longestSentence": 18
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と申しまして、まず浮き牌の片手袋、{cut}からでございます。{keep}はお残しなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "「孤立牌から切れ」と申します。まず{cut}からでございます。{keep}は残しておきます。",
+  "wordsUsed": [
+   "w022 浮き牌の片手袋"
+  ],
+  "turnAdded": false,
+  "beforeW477": "「孤立牌から切れ」と申しまして、まず{cut}からでございます。{keep}はお残しなさいませ。",
+  "wordsUsedBeforeW477": [
+   "w005 孤立牌から切れ"
+  ],
+  "sentences": 2,
+  "longestSentence": 38
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "対子のカフスボタンが3組以上。同じ牌を2回続けて切れますので、降りる時の盾になります。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が3組以上ございます。同じ牌を2回続けて切れますので、降りる時の盾になります。",
+  "wordsUsed": [
+   "w016 対子のカフスボタン"
+  ],
+  "turnAdded": false,
+  "beforeW477": "対子が3組以上。同じ牌を2回続けて切れますので、降りる時の盾になります。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 27
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れる牌。降りる折には、二枚重ねの盾でございます。能ある鷹は爪を隠す、とも申しましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "対子は、同じ牌を2回続けて切れます。降りる折には、二枚重ねの盾でございます。",
+  "wordsUsed": [
+   "w107 能ある鷹は爪を隠す"
+  ],
+  "turnAdded": false,
+  "beforeW477": "対子は、同じ牌を2回続けて切れる牌。降りる折には、二枚重ねの盾でございます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 3,
+  "longestSentence": 19
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "対子が3組以上。同じ牌を2回続けて切れますので、安全牌の置き傘の代わりになります。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が3組以上ございます。同じ牌を2回続けて切れますので、安全牌の代わりになります。",
+  "wordsUsed": [
+   "w023 安全牌の置き傘"
+  ],
+  "turnAdded": false,
+  "beforeW477": "対子が3組以上。同じ牌を2回続けて切れますので、安全牌の代わりになります。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 32
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "対子のカフスボタンは、同じ牌を2回続けて切れる牌。足りぬ安全牌の、代役が務まります。",
+  "changed": true,
+  "round": 1,
+  "before": "対子は、同じ牌を2回続けて切れます。足りぬ安全牌の、代役が務まります。",
+  "wordsUsed": [
+   "w016 対子のカフスボタン"
+  ],
+  "turnAdded": false,
+  "beforeW477": "対子は、同じ牌を2回続けて切れる牌。足りぬ安全牌の、代役が務まります。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "二兎目は、門前払いにいたします。対子は、安全牌に回しましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "二兎は追いません。対子は、安全牌に回します。",
+  "wordsUsed": [
+   "w075 門前払いにいたします"
+  ],
+  "turnAdded": false,
+  "beforeW477": "追うのは一兎だけでございます。対子は、安全牌に回しましょう。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 15
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "定石どおり、二兎の対子は安全牌にお回しなさいませ。過ぎたるは猶及ばざるが如し、欲は自重いたします。",
+  "changed": true,
+  "round": 1,
+  "before": "定石では、二兎の対子は安全牌に回します。欲を張らぬのが、執事の心得でございます。",
+  "wordsUsed": [
+   "w101 過ぎたるは猶及ばざるが如し",
+   "w081 自重いたします"
+  ],
+  "turnAdded": false,
+  "beforeW477": "定石どおり、二兎の対子は安全牌にお回しなさいませ。欲は控えめが、執事の心得でございます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 24
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "{keep}は対子ですので、最後まで手放さずに温存いたします。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w082 温存いたします"
+  ],
+  "turnAdded": false,
+  "beforeW477": "{keep}は対子ですので、最後まで抱えておきます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 1,
+  "longestSentence": 28
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "{keep}は対子でございます。大切な銀器と同じく、最後までお手元にお持ちなさいませ。石橋を叩いて渡る、と申します。",
+  "changed": true,
+  "round": 2,
+  "before": "{keep}は対子でございます。大切な銀器と同じく、最後までお手元に置きます。",
+  "wordsUsed": [
+   "w091 石橋を叩いて渡る"
+  ],
+  "turnAdded": false,
+  "beforeW477": "{keep}は対子でございます。大切な銀器と同じく、最後までお手元にお持ちなさいませ。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 3,
+  "longestSentence": 26
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "浮いたドラに、長居は無用でございます。定石どおり、先にお切りなさいませ。後悔先に立たず、と申します。",
+  "changed": true,
+  "round": 1,
+  "before": "ドラが浮いております。定石では、持たずに切ります。",
+  "wordsUsed": [
+   "w077 長居は無用でございます",
+   "w115 後悔先に立たず"
+  ],
+  "turnAdded": false,
+  "beforeW477": "ドラが浮いております。定石どおり、先にお切りなさいませ。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 3,
+  "longestSentence": 18
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "「ドラ浮き」と申しまして、ドラが一枚離れております。惜しゅうございますが、先にお下げなさいませ。捕らぬ狸の皮算用、と申します。",
+  "changed": true,
+  "round": 1,
+  "before": "「ドラ浮き」と申します。惜しゅうございますが、抱えずにお下げいたします。",
+  "wordsUsed": [
+   "w113 捕らぬ狸の皮算用"
+  ],
+  "turnAdded": false,
+  "beforeW477": "「ドラ浮き」と申しまして、ドラが一枚離れております。惜しゅうございますが、先にお下げなさいませ。",
+  "wordsUsedBeforeW477": [
+   "w058 ドラ浮き"
+  ],
+  "sentences": 3,
+  "longestSentence": 25
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "ドラの近くの牌は、火の用心。6巡目まではお下げして、過ぎたら抱えます。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w046 火の用心"
+  ],
+  "turnAdded": false,
+  "beforeW477": "ドラの近くの牌は、6巡目まではお下げして、過ぎたら抱えます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 20
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "「ドラそば」と申しまして、ドラの近くの牌は毒見の済まぬ牌でございます。6巡目まではお下げして、過ぎましたら抱えて、雨宿りといたしましょう。",
+  "changed": true,
+  "round": 2,
+  "before": "「ドラそば」と申します。6巡目まではお下げして、過ぎましたら抱えます。",
+  "wordsUsed": [
+   "w049 毒見",
+   "w083 雨宿りといたします"
+  ],
+  "turnAdded": false,
+  "beforeW477": "「ドラそば」と申しまして、ドラの近くの牌でございます。6巡目まではお下げして、過ぎましたら抱えて参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w059 ドラそば"
+  ],
+  "sentences": 2,
+  "longestSentence": 34
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "字牌の錠前は、降りる時に切るために、最後までお手元に置きましょう。転ばぬ先の杖、と申します。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w010 字牌の錠前",
+   "w090 転ばぬ先の杖"
+  ],
+  "turnAdded": false,
+  "beforeW477": "字牌は、降りる時に切るために、最後までお手元に置きます。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 32
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "「安全牌を温存」と申しまして、字牌は降りる時のために最後まで取り置きましょう。残り物には福がある、と申します。",
+  "changed": true,
+  "round": 1,
+  "before": "「安全牌を温存」と申します。字牌は、降りる時のために最後まで取り置きます。",
+  "wordsUsed": [
+   "w103 残り物には福がある"
+  ],
+  "turnAdded": false,
+  "beforeW477": "「安全牌を温存」と申しまして、字牌は降りる時のために最後まで取り置きます。",
+  "wordsUsedBeforeW477": [
+   "w081 安全牌を温存"
+  ],
+  "sentences": 2,
+  "longestSentence": 38
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "急がば回れ、と申します。6巡目までに、字牌と端牌の雨戸と対子を、合わせて7枚ご用意いたしましょう。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w088 急がば回れ",
+   "w011 端牌の雨戸"
+  ],
+  "turnAdded": false,
+  "beforeW477": "6巡目までに、字牌と端と対子を、合わせて7枚ご用意いたします。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 2,
+  "longestSentence": 36
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "6巡目までに、字牌の錠前と端と対子を7枚そろえ、戸締まりに徹します。",
+  "changed": true,
+  "round": 1,
+  "before": "「ベタオリの準備」と申します。6巡目までに、字牌と端と対子を7枚にいたします。",
+  "wordsUsed": [
+   "w010 字牌の錠前",
+   "w078 戸締まりに徹します"
+  ],
+  "turnAdded": false,
+  "beforeW477": "6巡目までに、字牌と端と対子を7枚、備えの銀器のようにおそろえなさいませ。",
+  "wordsUsedBeforeW477": [],
+  "sentences": 1,
+  "longestSentence": 33
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「端のターツ」と申しまして、チャンタの芽、幕開けでございます。端の牌か字牌の絡む組が、{n}組。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「端のターツ」と申しまして、チャンタの芽でございます。端の牌か字牌の絡む組が、{n}組ございます。四・五・六の牌から切って、その組を残して参ります。",
+  "wordsUsed": [
+   "w066 幕開けでございます"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "「端のターツ」と申しまして、チャンタの芽でございます。端の牌か字牌の絡む組が、{n}組。スー・ウー・ローの牌から切って、端と字牌の組をお残しなさいませ。",
+  "beforeW477": "「端のターツ」と申しまして、チャンタの芽でございます。端の牌か字牌の絡む組が、{n}組。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w053 端のターツ"
+  ]
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "端の牌か字牌の絡む組が{n}組、チャンタの芽でございます。テーブルセッティングと同じく、端から揃える手。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "端の牌か字牌の絡む組が{n}組、チャンタの芽でございます。テーブルのセッティングと同じく、端から揃える手でございます。四・五・六の牌からお切りなさいませ。",
+  "wordsUsed": [
+   "w032 テーブルセッティング"
+  ],
+  "colorUsed": [
+   "テーブルのセッティング"
+  ],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "端の牌か字牌の絡む組が{n}組、チャンタの芽でございます。テーブルのセッティングと同じく、端から揃える手。スー・ウー・ローの牌からお切りなさいませ。",
+  "beforeW477": "端の牌か字牌の絡む組が{n}組、チャンタの芽でございます。テーブルのセッティングと同じく、端から揃える手。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "{lab}の並びが二組ぶん重なり、一盃口の芽でございます。正装でお出ましを。鳴かずに重なった並びを残し、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の並びが二組ぶん、重なっております。一盃口の芽でございます。鳴かずに、この並びの牌を残して参ります。",
+  "wordsUsed": [
+   "w071 正装でお出ましを"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の並びが二組ぶん重なり、一盃口の芽でございます。鳴かずに、重なった並びをお残しなさいませ。",
+  "beforeW477": "{lab}の並びが二組ぶん重なり、一盃口の芽でございます。鳴かずに重なった並びを残し、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "{lab}の並びが重なり、一盃口の芽でございます。同じ順子のフルコースを、二つ作る役。鳴かずに重なった並びを残し、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の並びが重なり、一盃口の芽でございます。揃いの銀器を二組並べるように、同じ順子を二つ作る役でございます。鳴かずに、この並びの牌をお残しなさいませ。",
+  "wordsUsed": [
+   "w018 順子のフルコース"
+  ],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の並びが重なり、一盃口の芽でございます。揃いの銀器を二組並べるように、同じ順子を二つ作る役。鳴かずに、重なった並びをお残しなさいませ。",
+  "beforeW477": "{lab}の並びが重なり、一盃口の芽でございます。揃いの銀器を二組並べるように、同じ順子を二つ作る役。鳴かずに重なった並びを残し、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「両面を残せ」と申します。両面の組が{n}組、平和の芽。鳴かずに両面の観音開きと雀頭の上座を残し、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「両面を残せ」と申します。両面の組が{n}組、平和の芽でございます。鳴かずに、両面と雀頭を残して参ります。",
+  "wordsUsed": [
+   "w019 両面の観音開き",
+   "w015 雀頭の上座"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 40,
+  "turnAdded": true,
+  "beforeTurn": "「両面を残せ」と申します。両面の組が{n}組、平和の芽。鳴かずに、両面と雀頭をお残しなさいませ。",
+  "beforeW477": "「両面を残せ」と申します。両面の組が{n}組、平和の芽。鳴かずに両面と雀頭を残し、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w008 両面を残せ"
+  ]
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "両面の組が{n}組、平和の芽でございます。順子のフルコースを、一皿ずつ仕上げる役。鳴かずに両面と雀頭を残し、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "両面の組が{n}組、平和の芽でございます。食事の段どりのように、順子を一つずつ仕上げる役でございます。鳴かずに、両面と雀頭をお残しなさいませ。",
+  "wordsUsed": [
+   "w018 順子のフルコース"
+  ],
+  "colorUsed": [
+   "食事の段どり"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "両面の組が{n}組、平和の芽でございます。食事の段どりのように、順子を一つずつ仕上げる役。鳴かずに、両面と雀頭をお残しなさいませ。",
+  "beforeW477": "両面の組が{n}組、平和の芽でございます。食事の段どりのように、順子を一つずつ仕上げる役。鳴かずに両面と雀頭を残し、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "{lab}の対子が一組ございます。「ポン材」と申しまして、鳴けば役になる、役牌の招待状。三枚目が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子が一組ございます。「ポン材」と申しまして、鳴けば役になります。対子は切らず、三枚目が出ましたら鳴いて参ります。",
+  "wordsUsed": [
+   "w028 役牌の招待状"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子が一組ございます。「ポン材」と申しまして、鳴けば役になる牌。対子は残して、三枚目が出ましたらお鳴きなさいませ。",
+  "beforeW477": "{lab}の対子が一組ございます。「ポン材」と申しまして、鳴けば役になる牌。三枚目が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w031 ポン材"
+  ]
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "{lab}の対子が一組ございます。果報は寝て待て、三枚そろえば役になる牌。三枚目が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子が一組ございます。三枚そろえば役になる、大事な招待客でございます。対子は切らず、三枚目が出ましたらお鳴きなさいませ。",
+  "wordsUsed": [
+   "w096 果報は寝て待て"
+  ],
+  "colorUsed": [
+   "招待客"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子が一組ございます。三枚そろえば役になる、大事な招待客。対子は残して、三枚目が出ましたらお鳴きなさいませ。",
+  "beforeW477": "{lab}の対子が一組ございます。三枚そろえば役になる、大事な招待客。三枚目が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "{lab}と{lab2}、「役牌が二組」、本領発揮でございます。一組鳴けば役、二組なら打点も上がる牌。出ました方から鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}と{lab2}、「役牌が二組」でございます。一組鳴けば役が付き、二組なら打点も上がります。どちらも切らず、出ました方から鳴いて参ります。",
+  "wordsUsed": [
+   "w064 本領発揮でございます"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "{lab}と{lab2}、「役牌が二組」でございます。一組鳴けば役、二組なら打点も上がる牌。どちらも残して、出ました方からお鳴きなさいませ。",
+  "beforeW477": "{lab}と{lab2}、「役牌が二組」でございます。一組鳴けば役、二組なら打点も上がる牌。出ました方から鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w032 役牌が二組"
+  ]
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "{lab}と{lab2}の対子がございます。合鍵が二本あるように、どちらが先に出ても役になる手。出ました方から鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}と{lab2}の対子がございます。招待客がお二組、どちらが先にお着きでも役になります。どちらも切らず、出ました方からお鳴きなさいませ。",
+  "wordsUsed": [
+   "w052 合鍵"
+  ],
+  "colorUsed": [
+   "招待客"
+  ],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "{lab}と{lab2}の対子がございます。招待客がお二組、どちらが先にお着きでも役になる手。どちらも残して、出ました方からお鳴きなさいませ。",
+  "beforeW477": "{lab}と{lab2}の対子がございます。招待客がお二組、どちらが先にお着きでも役になる手。出ました方から鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "孤立した字牌と端の牌が{n}枚、下ごしらえの足りぬ配牌でございます。「安全牌を温存」と申しまして、ヤオチュー牌の非常食はお手元にお残しなさいませ。",
+  "changed": true,
+  "round": 1,
+  "before": "孤立した字牌と端の牌が{n}枚、まとまりの少ない配牌でございます。「安全牌を温存」と申します。字牌と端の牌は、お手元に残して参ります。",
+  "wordsUsed": [
+   "w029 下ごしらえ",
+   "w012 ヤオチュー牌の非常食"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 38,
+  "turnAdded": false,
+  "beforeW477": "孤立した字牌と端の牌が{n}枚、まとまりの少ない配牌でございます。「安全牌を温存」と申しまして、字牌と端の牌はお手元にお残しなさいませ。",
+  "wordsUsedBeforeW477": [
+   "w081 安全牌を温存"
+  ]
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "孤立した字牌と端の牌が{n}枚、主力の牌が不在の配牌でございます。字牌と端の牌は、留守番役としてお手元にお残しなさいませ。待てば海路の日和あり、と申します。",
+  "changed": true,
+  "round": 1,
+  "before": "孤立した字牌と端の牌が{n}枚、テーブルの整わぬ配牌でございます。字牌と端の牌は、備えとしてお手元に残します。",
+  "wordsUsed": [
+   "w042 留守番",
+   "w097 待てば海路の日和あり"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": false,
+  "beforeW477": "孤立した字牌と端の牌が{n}枚、テーブルの整わぬ配牌でございます。字牌と端の牌は、備えとしてお手元にお残しなさいませ。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「小三元の気配」と申します。{lab}と{lab2}が、二枚以上ずつ。三元牌の家宝が出ましたら鳴いて刻子にし、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「小三元の気配」と申します。{lab}と{lab2}が、二枚以上ずつございます。どちらも切らず、出ましたら鳴いて刻子にして参ります。",
+  "wordsUsed": [
+   "w008 三元牌の家宝"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 39,
+  "turnAdded": true,
+  "beforeTurn": "「小三元の気配」と申します。{lab}と{lab2}が、二枚以上ずつ。どちらも残して、出ましたら鳴いて刻子になさいませ。",
+  "beforeW477": "「小三元の気配」と申します。{lab}と{lab2}が、二枚以上ずつ。出ましたら鳴いて刻子にし、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w034 小三元の気配"
+  ]
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "{lab}と{lab2}が二枚以上ずつ、小三元の芽でございます。残る一種が雀頭の上座に着けば、食事の段どりは万全。三元牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}と{lab2}が二枚以上ずつ、小三元の芽でございます。残る一種が雀頭になれば、食事の段どりは整います。三元牌は切らず、出ましたらお鳴きなさいませ。",
+  "wordsUsed": [
+   "w015 雀頭の上座",
+   "w030 食事の段どり"
+  ],
+  "colorUsed": [
+   "食事の段どり"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "{lab}と{lab2}が二枚以上ずつ、小三元の芽でございます。残る一種が雀頭になれば、食事の段どりは万全。三元牌は残して、出ましたらお鳴きなさいませ。",
+  "beforeW477": "{lab}と{lab2}が二枚以上ずつ、小三元の芽でございます。残る一種が雀頭になれば、食事の段どりは万全。三元牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「大三元の入り口」と申します。白のテーブルクロスも發も中も、三種とも二枚以上。三元牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「大三元の入り口」と申します。白・發・中が、三種とも二枚以上ございます。三種とも切らず、出ましたら鳴いて刻子にして参ります。",
+  "wordsUsed": [
+   "w005 白のテーブルクロス"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "「大三元の入り口」と申します。白・發・中が、三種とも二枚以上。三元牌は残して、出ましたら鳴いて刻子になさいませ。",
+  "beforeW477": "「大三元の入り口」と申します。白・發・中が、三種とも二枚以上。三元牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w033 大三元の入り口"
+  ]
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "白と發の庭木と中の封蝋が三種とも二枚以上、大三元の芽でございます。銀器が三組そろうのを待つ心持ち。三元牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "白・發・中が三種とも二枚以上、大三元の芽でございます。銀器が三組そろうのを待つ心持ちでございます。三元牌は切らず、出ましたらお鳴きなさいませ。",
+  "wordsUsed": [
+   "w006 發の庭木",
+   "w007 中の封蝋"
+  ],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "白・發・中が三種とも二枚以上、大三元の芽でございます。銀器が三組そろうのを待つ心持ち。三元牌は残して、出ましたらお鳴きなさいませ。",
+  "beforeW477": "白・發・中が三種とも二枚以上、大三元の芽でございます。銀器が三組そろうのを待つ心持ち。三元牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「字一色の香り」と申します。字牌が{n}枚、対子も重なった手。数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ満を持して参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「字一色の香り」と申します。字牌が{n}枚、対子も重なっております。数牌から切って、字牌は出ましたら鳴いて参ります。",
+  "wordsUsed": [
+   "w058 満を持して参ります"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 37,
+  "turnAdded": true,
+  "beforeTurn": "「字一色の香り」と申します。字牌が{n}枚、対子も重なった手。数牌から切って、字牌は出ましたらお鳴きなさいませ。",
+  "beforeW477": "「字一色の香り」と申します。字牌が{n}枚、対子も重なった手。数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w046 字一色の香り"
+  ]
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "字牌が{n}枚、字一色の芽。人事を尽くして天命を待つ、と申します。数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "字牌が{n}枚、字一色の芽でございます。招待客を字牌だけに絞るような手でございます。数牌から切って、字牌は出ましたらお鳴きなさいませ。",
+  "wordsUsed": [
+   "w109 人事を尽くして天命を待つ"
+  ],
+  "colorUsed": [
+   "招待客"
+  ],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "字牌が{n}枚、字一色の芽でございます。招待客を字牌だけに絞るような手。数牌から切って、字牌は出ましたらお鳴きなさいませ。",
+  "beforeW477": "字牌が{n}枚、字一色の芽でございます。招待客を字牌だけに絞るような手。数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「四喜の夢」とも申します。風牌の招待客が{n}種、二枚以上ずつ。風牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「四喜の夢」とも申します。風牌が{n}種、二枚以上ずつございます。風牌は切らず、出ましたら鳴いて刻子にして参ります。",
+  "wordsUsed": [
+   "w009 風牌の招待客"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "「四喜の夢」とも申します。風牌が{n}種、二枚以上ずつ。風牌は残して、出ましたら鳴いて刻子になさいませ。",
+  "beforeW477": "「四喜の夢」とも申します。風牌が{n}種、二枚以上ずつ。風牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w039 四喜の夢"
+  ]
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "風牌が{n}種、二枚以上ずつ、小四喜の芽でございます。招待客のお席のように、三種を刻子、一種を雀頭の上座に据える役。風牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "風牌が{n}種、二枚以上ずつ、小四喜の芽でございます。招待客のお席のように、三種を刻子、一種を雀頭に据える役でございます。風牌は切らず、出ましたらお鳴きなさいませ。",
+  "wordsUsed": [
+   "w015 雀頭の上座"
+  ],
+  "colorUsed": [
+   "招待客"
+  ],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "風牌が{n}種、二枚以上ずつ、小四喜の芽でございます。招待客のお席のように、三種を刻子、一種を雀頭に据える役。風牌は残して、出ましたらお鳴きなさいませ。",
+  "beforeW477": "風牌が{n}種、二枚以上ずつ、小四喜の芽でございます。招待客のお席のように、三種を刻子、一種を雀頭に据える役。風牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「風牌が四種そろい」と申しまして、どれも二枚以上ございます。北の先客まで四種とも刻子になれば、大四喜。風牌の招待客が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「風牌が四種そろい」と申しまして、どれも二枚以上ございます。四種とも刻子になれば、大四喜でございます。風牌は切らず、出ましたら鳴いて参ります。",
+  "wordsUsed": [
+   "w004 北の先客",
+   "w009 風牌の招待客"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "「風牌が四種そろい」と申しまして、どれも二枚以上ございます。四種とも刻子になれば、大四喜。風牌は残して、出ましたらお鳴きなさいませ。",
+  "beforeW477": "「風牌が四種そろい」と申しまして、どれも二枚以上ございます。四種とも刻子になれば、大四喜。風牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w038 風牌が四種そろい"
+  ]
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "東の主賓、南の日傘、西、北がどれも二枚以上、大四喜の芽でございます。テーブルの四隅が揃うように、四種とも刻子にする役。風牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "東・南・西・北がどれも二枚以上、大四喜の芽でございます。テーブルの四隅が揃うように、四種とも刻子にする役でございます。風牌は切らず、出ましたらお鳴きなさいませ。",
+  "wordsUsed": [
+   "w001 東の主賓",
+   "w002 南の日傘"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "東・南・西・北がどれも二枚以上、大四喜の芽でございます。テーブルの四隅が揃うように、四種とも刻子にする役。風牌は残して、出ましたらお鳴きなさいませ。",
+  "beforeW477": "東・南・西・北がどれも二枚以上、大四喜の芽でございます。テーブルの四隅が揃うように、四種とも刻子にする役。風牌が出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「一色は三色に勝る」と申します。{yomi}が{n}枚、ドレスコードのそろった九蓮宝燈の芽。鳴かずにほかの色と字牌から切り、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「一色は三色に勝る」と申します。{yomi}が{n}枚、九蓮宝燈の芽でございます。鳴かずに、ほかの色と字牌から切って参ります。",
+  "wordsUsed": [
+   "w056 ドレスコード"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "「一色は三色に勝る」と申します。{yomi}が{n}枚、九蓮宝燈の芽。鳴かずに、ほかの色と字牌からお切りなさいませ。",
+  "beforeW477": "「一色は三色に勝る」と申します。{yomi}が{n}枚、九蓮宝燈の芽。鳴かずにほかの色と字牌から切り、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w029 一色は三色に勝る"
+  ]
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "{yomi}が{n}枚、九蓮宝燈の芽、一期一会でございます。銀器をイーからキューまで並べ、両端だけ三本ずつ置く形。鳴かずにほかの色と字牌から切り、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "{yomi}が{n}枚、九蓮宝燈の芽でございます。銀器を一から九まで並べ、両端だけ三本ずつ置く形でございます。鳴かずに、ほかの色と字牌からお切りなさいませ。",
+  "wordsUsed": [
+   "w117 一期一会"
+  ],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "{yomi}が{n}枚、九蓮宝燈の芽でございます。銀器をイーからキューまで並べ、両端だけ三本ずつ置く形。鳴かずに、ほかの色と字牌からお切りなさいませ。",
+  "beforeW477": "{yomi}が{n}枚、九蓮宝燈の芽でございます。銀器をイーからキューまで並べ、両端だけ三本ずつ置く形。鳴かずにほかの色と字牌から切り、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "緑の牌が{n}枚、緑一色の芽でございます。「發は緑のやつ」と申しまして、ソーズのリャン・サン・スー・ロー・パーも緑の牌。ほかの牌から切って、{turn}巡目までに一向聴へ一気呵成に参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "緑の牌が{n}枚、緑一色の芽でございます。「發は緑のやつ」と呼ぶ向きもございます。索子の二・三・四・六・八と發のほかから、切って参ります。",
+  "wordsUsed": [
+   "w063 一気呵成に参ります"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "緑の牌が{n}枚、緑一色の芽でございます。「發は緑のやつ」と申しまして、發も仲間に入る役。ソーズのリャン・サン・スー・ロー・パーと發をお残しなさいませ。",
+  "beforeW477": "緑の牌が{n}枚、緑一色の芽でございます。「發は緑のやつ」と申しまして、ソーズのリャン・サン・スー・ロー・パーも緑の牌。ほかの牌から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w041 發は緑のやつ"
+  ]
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "食卓を一色で整えるように、緑の牌{n}枚でまとめる緑一色の芽でございます。緑の牌は、ソーズの竹箒のリャン・サン・スー・ロー・パーと發の庭木。ほかの牌から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "緑の牌が{n}枚、緑一色の芽でございます。食卓を一色で整えるように、緑の牌だけでまとめる役でございます。索子の二・三・四・六・八と發をお残しなさいませ。",
+  "wordsUsed": [
+   "w026 索子の竹箒",
+   "w006 發の庭木"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 37,
+  "turnAdded": true,
+  "beforeTurn": "緑の牌が{n}枚、緑一色の芽でございます。食卓を一色で整えるように、緑の牌だけでまとめる役。ソーズのリャン・サン・スー・ロー・パーと發をお残しなさいませ。",
+  "beforeW477": "食卓を一色で整えるように、緑の牌{n}枚でまとめる緑一色の芽でございます。緑の牌は、ソーズのリャン・サン・スー・ロー・パーと發。ほかの牌から切って、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 1,
+  "text": "「端牌が多い手」と申しまして、清老頭の芽、晴れ舞台でございます。イーとキューの牌が、いま{n}枚。イーとキューが出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "「端牌が多い手」と申しまして、清老頭の芽でございます。一と九の牌が、いま{n}枚ございます。一と九は切らず、出ましたら鳴いて刻子にして参ります。",
+  "wordsUsed": [
+   "w062 晴れ舞台でございます"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 35,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と申しまして、清老頭の芽でございます。イーとキューの牌が、いま{n}枚。イーとキューは残して、出ましたら鳴いて刻子になさいませ。",
+  "beforeW477": "「端牌が多い手」と申しまして、清老頭の芽でございます。イーとキューの牌が、いま{n}枚。イーとキューが出ましたら鳴いて、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": [
+   "w050 端牌が多い手"
+  ]
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "執事",
+  "personaKey": "butler",
+  "variant": 2,
+  "text": "イーとキューの牌が{n}枚、清老頭の芽でございます。テーブルセッティングで両端だけに銀器を置くような手。リャンからパーの牌と字牌から切り、{turn}巡目までに一向聴へ参りましょう。",
+  "changed": true,
+  "round": 1,
+  "before": "一と九の牌が{n}枚、清老頭の芽でございます。テーブルの両端だけに銀器を置くような手でございます。二から八の牌と字牌から、お切りなさいませ。",
+  "wordsUsed": [
+   "w032 テーブルセッティング"
+  ],
+  "colorUsed": [
+   "銀器"
+  ],
+  "sentences": 3,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "イーとキューの牌が{n}枚、清老頭の芽でございます。テーブルの両端だけに銀器を置くような手。リャンからパーの牌と字牌から、お切りなさいませ。",
+  "beforeW477": "イーとキューの牌が{n}枚、清老頭の芽でございます。テーブルの両端だけに銀器を置くような手。リャンからパーの牌と字牌から切り、{turn}巡目までに一向聴へ参りましょう。",
+  "wordsUsedBeforeW477": []
+ }
+]

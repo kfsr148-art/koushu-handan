@@ -1,0 +1,2456 @@
+[
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「端牌が多い手」と言って、国士の芽だにゃ！ 十三種のうち、いま{n}種。真ん中の牌から切って、{turn}巡目までに聴牌へ猫まっしぐらにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「端牌が多い手」と言って、国士の芽だにゃ！ 十三種のうち、いま{n}種そろっているにゃ。真ん中の牌から切って、端の牌と字牌を残すにゃ。",
+  "wordsUsed": [
+   "w050 端牌が多い手",
+   "w056 猫まっしぐらにゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と言って、国士の芽だにゃ！ 十三種のうち、いま{n}種。真ん中の牌から切って、端の牌と字牌を残すにゃ。",
+  "wordsW477": [
+   "w056 猫まっしぐらにゃ"
+  ],
+  "beforeW477": "「端牌が多い手」と言って、国士の芽だにゃ！ 十三種のうち、いま{n}種。真ん中の牌から切って、{turn}巡目までに聴牌を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "kokushi",
+  "sceneJa": "国士",
+  "group": "国士",
+  "condition": "攻め・国士が見える手（a.kokushiSeen）。選び順の一番目。{n}＝そろった么九牌の種数（13まで）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "国士の芽だにゃ！ 十三種のうち{n}種、豪徳寺の招き猫みたいにずらっと勢ぞろい。真ん中の牌から切って、{turn}巡目までに聴牌を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、国士の芽だにゃ！ 十三種のうち{n}種、招き猫みたいにずらっと並んだにゃ。真ん中の牌から切って、端の牌と字牌は残すにゃ。",
+  "wordsUsed": [
+   "w049 豪徳寺の招き猫"
+  ],
+  "colorUsed": [
+   "招き猫"
+  ],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "国士の芽だにゃ！ 十三種のうち{n}種、招き猫みたいにずらっと勢ぞろい。真ん中の牌から切って、端の牌と字牌は残すにゃ。",
+  "wordsW477": [
+   "w049 豪徳寺の招き猫"
+  ],
+  "beforeW477": "国士の芽だにゃ！ 十三種のうち{n}種、招き猫みたいにずらっと勢ぞろい。真ん中の牌から切って、{turn}巡目までに聴牌を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "役満の芽が見えているにゃ！ 残すのは、役に使う牌。使わない牌から切って、{turn}巡目までに聴牌へ、鈴を付けに行くにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "役満の芽が見えているにゃ！ その役に使う牌を残して、使わない牌から切るにゃ。",
+  "wordsUsed": [
+   "w062 鈴を付けに行くにゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "役満の芽が見えているにゃ！ 残すのは、役に使う牌。使わない牌から切るにゃ。",
+  "wordsW477": [
+   "w062 鈴を付けに行くにゃ"
+  ],
+  "beforeW477": "役満の芽が見えているにゃ！ 残すのは、役に使う牌。使わない牌から切って、{turn}巡目までに聴牌を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuman",
+  "sceneJa": "役満手前",
+  "group": "役満手前",
+  "condition": "攻め・役満の一歩手前（a.yakumanReach）。国士の次に見る。どの役満かは文に出さない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "役満の芽だにゃ！ キャットタワーの一番上みたいな、とびきりの手。役に使う牌を残して、{turn}巡目までに聴牌を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、役満の芽だにゃ！ 招き猫も右手を上げる手だにゃ。その役に使う牌を残して、使わない牌から切るにゃ。",
+  "wordsUsed": [
+   "w043 キャットタワー"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 27,
+  "turnAdded": true,
+  "beforeTurn": "役満の芽だにゃ！ 招き猫も右手を上げる、とびきりの手。役に使う牌を残して、使わない牌から切るにゃ。",
+  "wordsW477": [
+   "w043 キャットタワー"
+  ],
+  "beforeW477": "役満の芽だにゃ！ 招き猫も右手を上げる、とびきりの手。役に使う牌を残して、{turn}巡目までに聴牌を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「七対子の道」が見えた、対子{n}組の手。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌へ、黙って鼠を捕るにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が{n}組、「七対子の道」が見えているにゃ！ 対子は崩さないで、一枚の牌を入れ替えるにゃ。",
+  "wordsUsed": [
+   "w088 七対子の道",
+   "w064 黙って鼠を捕るにゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "「七対子の道」が見えた、対子{n}組の手。対子は残して、一枚きりの牌を入れ替えるにゃ。",
+  "wordsW477": [
+   "w064 黙って鼠を捕るにゃ"
+  ],
+  "beforeW477": "「七対子の道」が見えた、対子{n}組の手。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "chiitoi",
+  "sceneJa": "七対子",
+  "group": "七対子",
+  "condition": "攻め・見える手に七対子がある。{n}＝対子の組数。＊「対子は崩さず一枚を入れ替える」の文（と案2の「二枚ずつ」のたとえの文）は向かう話で、今の本体では対子5組の時だけ出る",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "七対子の形だにゃ！ 猫の耳みたいに、対子が{n}組。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌へ猫足で進むにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "七対子の形だにゃ、対子が{n}組あるにゃ。猫の耳みたいに、二枚ずつそろえるにゃ。対子は崩さず、一枚の牌を入れ替えるにゃ。",
+  "wordsUsed": [
+   "w060 猫足で進むにゃ"
+  ],
+  "colorUsed": [
+   "猫"
+  ],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "七対子の形だにゃ！ 猫の耳みたいに、対子が{n}組。対子は残して、一枚きりの牌を入れ替えるにゃ。",
+  "wordsW477": [
+   "w060 猫足で進むにゃ"
+  ],
+  "beforeW477": "七対子の形だにゃ！ 猫の耳みたいに、対子が{n}組。一枚きりの牌を入れ替えて、{turn}巡目までに聴牌を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "刻子が{n}組に対子が{m}組、「対々和の形」。順子になりそうな牌から切って、{turn}巡目までに一向聴を目指す、狩りの時間にゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "刻子が{n}組、対子が{m}組、「対々和の形」だにゃ。順子になりそうな牌から切って、刻子と対子を残すにゃ。",
+  "wordsUsed": [
+   "w090 対々和の形",
+   "w073 狩りの時間にゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "刻子が{n}組に対子が{m}組、「対々和の形」。順子になりそうな牌から切って、刻子と対子を残すにゃ。",
+  "wordsW477": [
+   "w073 狩りの時間にゃ"
+  ],
+  "beforeW477": "刻子が{n}組に対子が{m}組、「対々和の形」。順子になりそうな牌から切って、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "toitoi",
+  "sceneJa": "対々和",
+  "group": "対々和",
+  "condition": "攻め・見える手に対々和がある（七対子が無い時）。{n}＝刻子の組数・{m}＝対子の組数。＊切る牌の文は、今の本体では暗刻2組の時は出ない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "対々和の形だにゃ！ 刻子が{n}組に対子が{m}組、ふたご猫の仲良しがいっぱい。仲良しの牌を残して、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、対々和の形だにゃ！ 刻子が{n}組、対子が{m}組、仲良しがいっぱいだにゃ。順子になりそうな牌から切って、仲良しは残すにゃ。",
+  "wordsUsed": [
+   "w017 ふたご猫の〈牌の名〉"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "対々和の形だにゃ！ 刻子が{n}組に対子が{m}組、仲良しがいっぱい。順子になりそうな牌から切って、仲良しの牌は残すにゃ。",
+  "wordsW477": [
+   "w017 ふたご猫の〈牌の名〉"
+  ],
+  "beforeW477": "対々和の形だにゃ！ 刻子が{n}組に対子が{m}組、仲良しがいっぱい。仲良しの牌を残して、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "端の牌と字牌は、{n}枚だけ。「タンヤオの形」と言って、おなかのリャンからパーで作る手だにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "端の牌と字牌が{n}枚しかないにゃ。「タンヤオの形」と言って、2〜8で作る手だにゃ。",
+  "wordsUsed": [
+   "w091 タンヤオの形",
+   "w010 おなかの二〜八"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 29,
+  "turnAdded": false,
+  "wordsW477": [
+   "w010 おなかの二〜八"
+  ],
+  "beforeW477": "端の牌と字牌は、{n}枚だけ。「タンヤオの形」と言って、リャンからパーの牌で作る手だにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tanyao",
+  "sceneJa": "タンヤオ",
+  "group": "タンヤオ",
+  "condition": "攻め・見える手にタンヤオがある（七対子・対々和が無い時）。{n}＝端の牌と字牌の枚数。＊今の本体は「真ん中で作れ」の文を外してある（結論は測りの一文）ので、ここも見立てだけ",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "端の牌と字牌は、{n}枚だけ。おなかの牌、リャンからパーがぎゅっと集まって、「断么九の素材」だにゃ！",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、端の牌と字牌は{n}枚だけだにゃ。真ん中の牌がぎゅっと集まって、「断么九の素材」だにゃ！",
+  "wordsUsed": [
+   "w030 断么九の素材",
+   "w010 おなかの二〜八"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 26,
+  "turnAdded": false,
+  "wordsW477": [
+   "w010 おなかの二〜八"
+  ],
+  "beforeW477": "端の牌と字牌は、{n}枚だけ。真ん中の牌がぎゅっと集まって、「断么九の素材」だにゃ！"
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「配牌一向聴は天の恵み」と言う通りの手！ 受けの広い方を残して、猫パンチみたいに速く、{turn}巡目までに聴牌を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「配牌一向聴は天の恵み」と言うにゃ。あと一枚で聴牌だにゃ！ 受けの広い方を残して、まっすぐ押すにゃ。",
+  "wordsUsed": [
+   "w066 配牌一向聴は天の恵み",
+   "w046 猫パンチ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "「配牌一向聴は天の恵み」と言うにゃ。あと一枚で聴牌！ 受けの広い方を残して、まっすぐ押すにゃ。",
+  "wordsW477": [
+   "w046 猫パンチ"
+  ],
+  "beforeW477": "「配牌一向聴は天の恵み」と言う通りの手！ 受けの広い方を残して、{turn}巡目までに聴牌を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "ikk",
+  "sceneJa": "向聴0〜1",
+  "group": "向聴0〜1",
+  "condition": "攻め・上の形に当たらず、向聴が0〜1",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "配牌で一向聴だにゃ！ 爪とぎの済んだ猫みたいに、用意のできた手。受けの広い方を残して、{turn}巡目までに聴牌を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、あと一枚で聴牌だにゃ！ てんぱいそっこーは、一姫の得意技にゃ。受けの広い方を残して、まっすぐ押すにゃ。",
+  "wordsUsed": [
+   "w033 爪とぎ"
+  ],
+  "colorUsed": [
+   "てんぱいそっこー"
+  ],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "あと一枚で聴牌だにゃ！ てんぱいそっこーは、一姫の得意技。受けの広い方を残して、まっすぐ押すにゃ。",
+  "wordsW477": [
+   "w033 爪とぎ"
+  ],
+  "beforeW477": "配牌で一向聴だにゃ！ てんぱいそっこーは、一姫の得意技。受けの広い方を残して、{turn}巡目までに聴牌を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "つながらない迷子の牌が、{n}枚。「孤立牌から切れ」と言う通り先に切って、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "つながらない牌が{n}枚あるにゃ。「孤立牌から切れ」と言う通り、そこから切って形を作るにゃ。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ",
+   "w014 迷子の〈牌の名〉"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 38,
+  "turnAdded": true,
+  "beforeTurn": "つながらない牌が、{n}枚。「孤立牌から切れ」と言う通り、先に切って形を作るにゃ。",
+  "wordsW477": [
+   "w014 迷子の〈牌の名〉"
+  ],
+  "beforeW477": "つながらない牌が、{n}枚。「孤立牌から切れ」と言う通り先に切って、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "neko",
+  "sceneJa": "猫牌4枚以上",
+  "group": "猫牌4枚以上",
+  "condition": "攻め・上のどれにも当たらず、つながらない牌（猫牌）が4枚以上。{n}＝その枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "にゃにゃ、「猫牌が四枚」だにゃ！ つながらない牌が{n}枚、迷子の牌ばかり。先に切って、{turn}巡目までに一向聴へ猫足で進むにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "にゃにゃ、「猫牌が四枚」だにゃ！ つながらない牌が{n}枚、迷子の猫みたいだにゃ。そこから切って形を作るにゃ。",
+  "wordsUsed": [
+   "w097 猫牌が四枚",
+   "w014 迷子の〈牌の名〉",
+   "w060 猫足で進むにゃ"
+  ],
+  "colorUsed": [
+   "猫"
+  ],
+  "sentences": 3,
+  "longestSentence": 24,
+  "turnAdded": true,
+  "beforeTurn": "にゃにゃ、「猫牌が四枚」だにゃ！ つながらない牌が{n}枚、迷子の猫みたい。先に切って、形を作るにゃ。",
+  "wordsW477": [
+   "w014 迷子の〈牌の名〉",
+   "w060 猫足で進むにゃ"
+  ],
+  "beforeW477": "にゃにゃ、「猫牌が四枚」だにゃ！ つながらない牌が{n}枚、迷子の猫みたい。先に切って、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「ドラ持ち」と言って、右手を上げた招き猫みたいに打点の高い手だにゃ！",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w055 ドラ持ち",
+   "w048 右手を上げた招き猫"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 20,
+  "turnAdded": false,
+  "wordsW477": [
+   "w048 右手を上げた招き猫"
+  ],
+  "beforeW477": "「ドラ持ち」と言って、打点の高い手だにゃ！"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-butler",
+  "sceneJa": "通常・訳（ドラがあって打点が高い）",
+  "group": "通常",
+  "condition": "通常の攻め（上のどれにも当たらない）で、見方の審判が執事の時の訳の一文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "暗がりで光る目みたいにドラが光って、打点が高い手だにゃ！",
+  "changed": true,
+  "round": 1,
+  "before": "招き猫の右手みたいに点を呼ぶ手だにゃ、ドラがあって打点が高いにゃ！",
+  "wordsUsed": [
+   "w037 暗がりで光る目"
+  ],
+  "colorUsed": [
+   "招き猫の右手"
+  ],
+  "sentences": 1,
+  "longestSentence": 30,
+  "turnAdded": false,
+  "wordsW477": [
+   "w037 暗がりで光る目"
+  ],
+  "beforeW477": "ドラがあって打点が高い、招き猫の右手みたいに点を呼ぶ手だにゃ！"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「受け入れが広い」と言って、有効牌が千客万来の手だにゃ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w074 受け入れが広い",
+   "w070 千客万来にゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 27,
+  "turnAdded": false,
+  "wordsW477": [
+   "w070 千客万来にゃ"
+  ],
+  "beforeW477": "「受け入れが広い」と言って、有効牌の種類が多い手だにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-strategist",
+  "sceneJa": "通常・訳（受け入れが広い）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が軍師の時の訳の一文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "左手で招くみたいにいろんな牌を呼べる、受け入れが広い手だにゃ！",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w103 左手で招くにゃ"
+  ],
+  "colorUsed": [
+   "招き猫の左手"
+  ],
+  "sentences": 1,
+  "longestSentence": 31,
+  "turnAdded": false,
+  "wordsW477": [
+   "w103 左手で招くにゃ"
+  ],
+  "beforeW477": "招き猫の左手みたいにいろんな牌を呼べる、受け入れが広い手だにゃ！"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「両面を残せ」と言って、両手招きの良い形がそろっているにゃ。",
+  "changed": true,
+  "round": 2,
+  "before": "良い形がそろっているにゃ。「両面を残せ」と言う通り、このまとまりは崩さないにゃ。",
+  "wordsUsed": [
+   "w008 両面を残せ",
+   "w020 両手招きの〈二枚〉"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 24,
+  "turnAdded": false,
+  "wordsW477": [
+   "w020 両手招きの〈二枚〉"
+  ],
+  "beforeW477": "「両面を残せ」と言って、良い形がそろっているにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-blunt",
+  "sceneJa": "通常・訳（良い形がそろっている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がずんだの時の訳の一文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "足から着地する猫みたいに、良い形がそろっているにゃ！",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w038 足からの着地"
+  ],
+  "colorUsed": [
+   "猫"
+  ],
+  "sentences": 1,
+  "longestSentence": 24,
+  "turnAdded": false,
+  "wordsW477": [
+   "w038 足からの着地"
+  ],
+  "beforeW477": "毛並みのいい猫みたいに、良い形がそろっているにゃ！"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "守りに使える牌は、猫の子一匹いないくらい少ないにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少ないにゃ。だから、押すにゃ！",
+  "wordsUsed": [
+   "w085 猫の子一匹いない"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 13,
+  "turnAdded": false,
+  "wordsW477": [
+   "w085 猫の子一匹いない"
+  ],
+  "beforeW477": "守りに使える牌が少ないにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-lady",
+  "sceneJa": "通常・訳（守りに使える牌が少ないから押す）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がお嬢様の時の訳の一文（攻める訳として言う）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "守りに使える牌が、猫の額くらいしかない手だにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "守りに使える牌が少ないにゃ。それなら一姫は、前に出る方を選ぶにゃ！",
+  "wordsUsed": [
+   "w083 猫の額"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 26,
+  "turnAdded": false,
+  "wordsW477": [
+   "w083 猫の額"
+  ],
+  "beforeW477": "守りに使える牌が少なくて、逃げ道の屋根がない手だにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "浮いた牌が少なくて、毛づくろいの済んだ、すっきりした手だにゃ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w032 毛づくろい"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 20,
+  "turnAdded": false,
+  "wordsW477": [
+   "w032 毛づくろい"
+  ],
+  "beforeW477": "浮いた牌が少なくて、すっきりした手だにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-french",
+  "sceneJa": "通常・訳（浮いた牌が少ない）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判がマダムの時の訳の一文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "浮いた牌が少なくて、迷子の牌がいない手だにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "浮いた牌が少ないにゃ。迷子の牌がいなくて、一姫も安心にゃ。",
+  "wordsUsed": [
+   "w014 迷子の〈牌の名〉"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 20,
+  "turnAdded": false,
+  "wordsW477": [
+   "w014 迷子の〈牌の名〉"
+  ],
+  "beforeW477": "浮いた牌が少なくて、迷子のいない手だにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "対子が多くて、箱を開ける前から、どんな手になるか見えているにゃ！",
+  "changed": true,
+  "round": 1,
+  "before": "対子が多いにゃ、どんな手になるか見えているにゃ！",
+  "wordsUsed": [
+   "w095 シュレーディンガーの猫"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 22,
+  "turnAdded": false,
+  "wordsW477": [
+   "w095 シュレーディンガーの猫"
+  ],
+  "beforeW477": "対子が多くて、どんな手になるか見えているにゃ！"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-ichihime",
+  "sceneJa": "通常・訳（対子が多くて手が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が一姫の時の訳の一文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "ふたご猫の対子がいっぱい、仲良しの牌が多くて手が見えるにゃ！",
+  "changed": true,
+  "round": 1,
+  "before": "対子がいっぱいだにゃ、仲良しの牌が多いと手が見えるにゃ！",
+  "wordsUsed": [
+   "w017 ふたご猫の〈牌の名〉"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 24,
+  "turnAdded": false,
+  "wordsW477": [
+   "w017 ふたご猫の〈牌の名〉"
+  ],
+  "beforeW477": "対子がいっぱい、仲良しの牌が多くて手が見えるにゃ！"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「一色は三色に勝る」と言って、染めの形。猫にまたたび、一姫に一色だにゃ！",
+  "changed": true,
+  "round": 1,
+  "before": "染めの形が見えているにゃ。「一色は三色に勝る」と言うにゃ！",
+  "wordsUsed": [
+   "w029 一色は三色に勝る",
+   "w081 猫にまたたび"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 27,
+  "turnAdded": false,
+  "wordsW477": [
+   "w081 猫にまたたび"
+  ],
+  "beforeW477": "「一色は三色に勝る」と言って、染めの形が見えているにゃ！"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-w-sensei",
+  "sceneJa": "通常・訳（染めの形が見えている）",
+  "group": "通常",
+  "condition": "通常の攻めで、見方の審判が先生の時の訳の一文。＊今の本体は、染めを本線にしない手と「寄せると損」の測りが出る手では、この訳を言わない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "同じ色の牌が猫の集会みたいに集まって、染めの形が見えているにゃ！",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w040 猫の集会"
+  ],
+  "colorUsed": [
+   "猫"
+  ],
+  "sentences": 1,
+  "longestSentence": 31,
+  "turnAdded": false,
+  "wordsW477": [
+   "w040 猫の集会"
+  ],
+  "beforeW477": "同じ色の牌が猫の集会みたいに集まって、染めの形が見えているにゃ！"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "初手は、一姫が猫の手を貸す番。{cut}から切って、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w061 猫の手を貸すにゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "まず{cut}から切るといいにゃ。",
+  "wordsW477": [
+   "w061 猫の手を貸すにゃ"
+  ],
+  "beforeW477": "まず{cut}から切って、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "tsujo-cut",
+  "sceneJa": "通常・切る牌",
+  "group": "通常",
+  "condition": "通常の攻めで、訳の次に言う切る牌の一文。{cut}＝切る牌の名（切る牌が決まらない手は「つながりの薄い牌」を入れる）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "最初の一枚は、一姫におまかせ。{cut}から切って、{turn}巡目までに一向聴へ手を進めるにゃ！",
+  "changed": true,
+  "round": 1,
+  "before": "{cut}から切るにゃ！ それで手が前に進むにゃ。",
+  "wordsUsed": [
+   "w079 一姫におまかせにゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 1,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "{cut}から切ると、手が前に進むにゃ！",
+  "wordsW477": [
+   "w079 一姫におまかせにゃ"
+  ],
+  "beforeW477": "{cut}から切って、{turn}巡目までに一向聴へ手を進めるにゃ！"
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「混一色の道」が見えた、{yomi}が{n}枚の手。{yomi}と字牌で染めて、{turn}巡目までに一向聴へ猫まっしぐらにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "{yomi}が{n}枚あるにゃ。「混一色の道」と言うにゃ。ほかの色から切って、{yomi}と字牌を残して染めるにゃ。",
+  "wordsUsed": [
+   "w026 混一色の道",
+   "w056 猫まっしぐらにゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "「混一色の道」が見えた、{yomi}が{n}枚の手。ほかの色から切って、{yomi}と字牌を残して染めるにゃ。",
+  "wordsW477": [
+   "w056 猫まっしぐらにゃ"
+  ],
+  "beforeW477": "「混一色の道」が見えた、{yomi}が{n}枚の手。{yomi}と字牌で染めて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "some",
+  "sceneJa": "染め",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。見える手に染めがあり、他の色に完成面子がなく、最多の色が6〜13枚。{yomi}＝その色の名・{n}＝枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "{yomi}が{n}枚あるにゃ！ 猫の集会みたいに同じ色で、手をいっぱいにする作戦。ほかの色から切って、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、{yomi}が{n}枚あるにゃ！ 同じ色の仲間で、手をいっぱいにするにゃ。ほかの色から切って、{yomi}と字牌を残すにゃ。",
+  "wordsUsed": [
+   "w040 猫の集会"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "{yomi}が{n}枚あるにゃ！ 同じ色の仲間で、手をいっぱいにする作戦。ほかの色から切って、{yomi}と字牌を残すにゃ。",
+  "wordsW477": [
+   "w040 猫の集会"
+  ],
+  "beforeW477": "{yomi}が{n}枚あるにゃ！ 同じ色の仲間で、手をいっぱいにする作戦。ほかの色から切って、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「ポン材」になる、看板猫の役牌。{lab}の対子は出たらすぐ鳴いて、{turn}巡目までに一向聴を目指すにゃ！",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子があるにゃ。「ポン材」と言うにゃ。出たらすぐ鳴いて、役を決めるにゃ！",
+  "wordsUsed": [
+   "w031 ポン材",
+   "w024 看板猫の役牌"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 27,
+  "turnAdded": true,
+  "beforeTurn": "「ポン材」になる、{lab}の対子。出たらすぐ鳴いて、役を決めるにゃ！",
+  "wordsW477": [
+   "w024 看板猫の役牌"
+  ],
+  "beforeW477": "「ポン材」になる、{lab}の対子。出たらすぐ鳴いて、{turn}巡目までに一向聴を目指すにゃ！"
+ },
+ {
+  "side": "攻め",
+  "scene": "yakuhai",
+  "sceneJa": "役牌の対子",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めに入らない手で、役牌の対子がある。{lab}＝その牌の名",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "{lab}の対子があるにゃ！ 猫じゃらしに飛びつくみたいに、出たらすぐ鳴く作戦。鳴いて役を決めて、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、{lab}の対子があるにゃ！ 出たら猫じゃらしに飛びつくみたいに、すぐ鳴くにゃ。それで役が決まるにゃ。",
+  "wordsUsed": [
+   "w034 猫じゃらし"
+  ],
+  "colorUsed": [
+   "猫"
+  ],
+  "sentences": 3,
+  "longestSentence": 27,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子があるにゃ！ 猫じゃらしに飛びつくみたいに、出たらすぐ鳴く作戦。鳴けば役が決まるにゃ。",
+  "wordsW477": [
+   "w034 猫じゃらし"
+  ],
+  "beforeW477": "{lab}の対子があるにゃ！ 猫じゃらしに飛びつくみたいに、出たらすぐ鳴く作戦。鳴いて役を決めて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "役が無くて、このままだと上がれないにゃ。ねこまんまでも、おなかがふくれれば上がり。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "役が無いから、このままだと上がれないにゃ。立直か、鳴いて役を付けるにゃ。",
+  "wordsUsed": [
+   "w108 ねこまんま"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "役が無くて、このままだと上がれない手。立直か、鳴いて役を付けるにゃ。",
+  "wordsW477": [
+   "w108 ねこまんま"
+  ],
+  "beforeW477": "役が無くて、このままだと上がれない手。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けるにゃ。"
+ },
+ {
+  "side": "攻め",
+  "scene": "nashi",
+  "sceneJa": "役なしの早い手",
+  "group": "場面の文（sceneAdvice）",
+  "condition": "攻め・国士／役満手前／猫牌ありを除く。染めにも役牌の対子にも当たらず、向聴0〜2で役もドラもない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "このままだと上がれないにゃ！ 役が無いなら、追い詰められたら噛みつく番。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、このままだと上がれないにゃ！ 役が無いと、ごはん抜きと同じにゃ。立直か、鳴いて役を付けるにゃ。",
+  "wordsUsed": [
+   "w063 追い詰められたら噛みつくにゃ"
+  ],
+  "colorUsed": [
+   "ごはん"
+  ],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "このままだと上がれないにゃ！ 役が無いのは、ごはん抜きと同じ。立直か、鳴いて役を付けるにゃ。",
+  "wordsW477": [
+   "w063 追い詰められたら噛みつくにゃ"
+  ],
+  "beforeW477": "このままだと上がれないにゃ！ 役が無いのは、ごはん抜きと同じ。{turn}巡目までの聴牌を目指して、立直か、鳴いて役を付けるにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "九種九牌！ 流すのが基本、今回はごめん寝だにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "九種九牌だにゃ。ご主人、流すのが基本だにゃ。",
+  "wordsUsed": [
+   "w074 ごめん寝にゃ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w074 ごめん寝にゃ"
+  ],
+  "beforeW477": "九種九牌！ 流すのが基本だにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "kyu",
+  "sceneJa": "訳：九種九牌",
+  "parts": "advd-kyu（＋adva-yk-2）",
+  "condition": "九種九牌の手（a.kyushu）。訳はこれ一つで、「遠い」などの訳は重ねない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "九種九牌！ 国士は9種だと約2%だから、百万回生きたねこみたいに流してやり直すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "九種九牌だにゃ。国士は9種だと約2%だから、流してやり直すにゃ。",
+  "wordsUsed": [
+   "w105 100万回生きたねこ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w105 100万回生きたねこ"
+  ],
+  "beforeW477": "九種九牌！ 国士は9種だと約2%だから、流してやり直すにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "苦労してもおやつの小さい、打点の安い手。一姫、もうおなかすいたにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "遠い上に、打点も安いにゃ。苦労しても、おやつが小さいにゃ。",
+  "wordsUsed": [
+   "w100 おなかすいたにゃ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w100 おなかすいたにゃ"
+  ],
+  "beforeW477": "苦労してもおやつの小さい、打点の安い手だにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "cheap",
+  "sceneJa": "訳：打点が安い",
+  "parts": "advd-w-cheap",
+  "condition": "向聴3以上で、役もドラの値打ちも無い（九種九牌の次に見る訳）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "「降りる勇気」と言って、上がっても打点の安い手。猫も杓子も攻める日は、守るが勝ちだにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "遠くて安い手だにゃ。「降りる勇気」と言うにゃ。一姫も爪をしまうにゃ。",
+  "wordsUsed": [
+   "w085 降りる勇気",
+   "w084 猫も杓子も"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w084 猫も杓子も"
+  ],
+  "beforeW477": "「降りる勇気」と言って、上がっても打点の安い手だにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "この手は、目が開く前の子猫みたいに、上がりまで遠いにゃ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w047 目が開く前の子猫"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w047 目が開く前の子猫"
+  ],
+  "beforeW477": "この手は、屋根をいくつも越えるくらい、上がりまで遠いにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "far",
+  "sceneJa": "訳：遠い",
+  "parts": "advd-w-far",
+  "condition": "向聴3以上（役かドラはある）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "「三向聴は見切り所」と言って、上がりまで遠い手。猫は寝子、寝て待つのも仕事だにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "上がりは遠いにゃ。「三向聴は見切り所」と言うにゃ。ご主人、早めに見切るにゃ。",
+  "wordsUsed": [
+   "w069 三向聴は見切り所",
+   "w097 猫は寝子"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w097 猫は寝子"
+  ],
+  "beforeW477": "「三向聴は見切り所」と言って、上がりまで遠い手だにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "毛玉みたいにこんがらがって、形が悪いにゃ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w044 毛玉"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w044 毛玉"
+  ],
+  "beforeW477": "毛糸玉みたいにこんがらがって、形が悪いにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "shape",
+  "sceneJa": "訳：形が悪い（既定もこれ）",
+  "parts": "advd-w-shape",
+  "condition": "良い形が1つ以下。どの訳にも当たらない時の既定もこの文",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "「愚形を嫌え」と言って、穴あきや行き止まりで形が悪くて、伸びにくい手だにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "形が悪いにゃ。「愚形を嫌え」と言うにゃ。この手は伸びにくいにゃ。",
+  "wordsUsed": [
+   "w007 愚形を嫌え",
+   "w021 穴あきの〈二枚〉",
+   "w022 行き止まりの〈二枚〉"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w021 穴あきの〈二枚〉",
+   "w022 行き止まりの〈二枚〉"
+  ],
+  "beforeW477": "「愚形を嫌え」と言って、形が悪くて伸びにくい手だにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "字牌と端の牌が多くて、香箱座りみたいにどっしり守れるにゃ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w029 香箱座り"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w029 香箱座り"
+  ],
+  "beforeW477": "字牌と端の牌が多くて、招き猫みたいにどっしり守れるにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "honor",
+  "sceneJa": "訳：安全牌が多い",
+  "parts": "advd-w-honor",
+  "condition": "字牌＋端牌が守りの線以上（向聴3以下は5枚・4以上は6枚）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "「ベタオリの準備」と言って、字牌と端がいっぱい。猫ちぐらみたいに、ぬくぬく守れるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「ベタオリの準備」と言うにゃ。字牌と端がいっぱいで、守れるにゃ。",
+  "wordsUsed": [
+   "w080 ベタオリの準備",
+   "w042 猫ちぐら"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w042 猫ちぐら"
+  ],
+  "beforeW477": "「ベタオリの準備」と言って、字牌と端がいっぱいで守れるにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "安全牌が少なくて、へそ天みたいに守りががら空きだにゃ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w030 へそ天"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w030 へそ天"
+  ],
+  "beforeW477": "安全牌が少なくて、隠れる箱が足りないにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "few",
+  "sceneJa": "訳：安全牌が少ない",
+  "parts": "advd-w-few",
+  "condition": "字牌＋端牌が1枚以下",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "「現物はまだ無い」と言って、隠れ家になる安全牌が少ないにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「現物はまだ無い」と言うにゃ。安全牌が少ないから、気をつけるにゃ、ご主人。",
+  "wordsUsed": [
+   "w082 現物はまだ無い",
+   "w025 隠れ家の〈牌の名〉"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w025 隠れ家の〈牌の名〉"
+  ],
+  "beforeW477": "「現物はまだ無い」と言って、安全牌が少ないにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "ふたご猫の対子が多くて、守りに回せるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が多いにゃ。ふたごの牌は、守りに回せるにゃ。",
+  "wordsUsed": [
+   "w017 ふたご猫の〈牌の名〉"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w017 ふたご猫の〈牌の名〉"
+  ],
+  "beforeW477": "対子が多くて、ふたごの牌を守りに回せるにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "pair",
+  "sceneJa": "訳：対子が多い",
+  "parts": "advd-w-pair",
+  "condition": "対子が3種以上（上の訳のどれにも当たらない時）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "対子がいっぱい。二枚ずつあるから、待ち伏せの構えで守りに回せるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が多いにゃ。二枚ずつあるから、守りに回せるにゃ。",
+  "wordsUsed": [
+   "w039 待ち伏せ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w039 待ち伏せ"
+  ],
+  "beforeW477": "対子がいっぱい。二枚ずつあるから、守りに回せるにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "切るのは、まず迷子の{cut}から。{keep}は、しっぽの下に隠しておくにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "まず{cut}から切るといいにゃ。{keep}は、しっぽの下に隠しておくにゃ。",
+  "wordsUsed": [
+   "w014 迷子の〈牌の名〉"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w014 迷子の〈牌の名〉"
+  ],
+  "beforeW477": "切るのは、まず{cut}から。{keep}は、しっぽの下に隠しておくにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "cutkeep",
+  "sceneJa": "切る牌と残す牌",
+  "parts": "advd-cut-a＋{cut}＋advd-cut／{keep}＋advd-keep",
+  "condition": "浮いた牌があれば「まず{cut}から」、字牌か数牌の対子があれば「{keep}は残す」（訳のすぐ後）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "「孤立牌から切れ」と言うにゃ。まず{cut}から。{keep}は残して、猫をかぶるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「孤立牌から切れ」と言うにゃ。まず{cut}にゃ。{keep}は残しておくにゃ。",
+  "wordsUsed": [
+   "w005 孤立牌から切れ",
+   "w058 猫をかぶるにゃ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w058 猫をかぶるにゃ"
+  ],
+  "beforeW477": "「孤立牌から切れ」と言うにゃ。まず{cut}から。{keep}は残しておくにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "対子が3組以上。同じ牌を2回続けて切れるから、抜き足差し足で降りる時の盾になるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が3組以上あるにゃ。同じ牌を2回続けて切れるから、降りる時の盾になるにゃ。",
+  "wordsUsed": [
+   "w076 抜き足差し足にゃ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w076 抜き足差し足にゃ"
+  ],
+  "beforeW477": "対子が3組以上。同じ牌を2回続けて切れるから、降りる時の盾になるにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-t",
+  "sceneJa": "対子の種：降りる時の盾",
+  "parts": "advd-w-chi-n＋advd-w-chi-t",
+  "condition": "対子が3種以上（九種九牌と訳「安全牌が多い」は除く）で、訳が「安全牌が少ない」以外",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "対子は、右手と左手の二枚の盾。猫に九生あり、同じ牌を2回続けて切れるから降りる時に守れるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子は、同じ牌を2回続けて切れるにゃ。降りる時に、右手と左手で2回守れるにゃ。",
+  "wordsUsed": [
+   "w090 猫に九生あり"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w090 猫に九生あり"
+  ],
+  "beforeW477": "対子は、右手と左手の二枚の盾。同じ牌を2回続けて切れるから、降りる時に守れるにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "対子が3組以上。同じ牌を2回続けて切れるから、隠れ家の安全牌の代わりになるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子が3組以上あるにゃ。同じ牌を2回続けて切れるから、安全牌の代わりになるにゃ。",
+  "wordsUsed": [
+   "w025 隠れ家の〈牌の名〉"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w025 隠れ家の〈牌の名〉"
+  ],
+  "beforeW477": "対子が3組以上。同じ牌を2回続けて切れるから、安全牌の代わりになるにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "chi-f",
+  "sceneJa": "対子の種：安全牌の代わり",
+  "parts": "advd-w-chi-n＋advd-w-chi-f",
+  "condition": "対子が3種以上で、訳が「安全牌が少ない」",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "対子は、同じ牌を2回続けて切れる牌。安全牌が足りない分を、ひげで測ったみたいにうめてくれるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "対子は、同じ牌を2回続けて切れるにゃ。安全牌が足りない分を、うめてくれるにゃ。",
+  "wordsUsed": [
+   "w036 ひげ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w036 ひげ"
+  ],
+  "beforeW477": "対子は、同じ牌を2回続けて切れる牌。安全牌が足りない分を、うめてくれるにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "追うのは一兎だけ。対子は安全牌に回して、こたつで丸くなるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "二兎は追わないにゃ。対子は、安全牌に回すにゃ。",
+  "wordsUsed": [
+   "w067 こたつで丸くなるにゃ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w067 こたつで丸くなるにゃ"
+  ],
+  "beforeW477": "追うのは一兎だけ。対子は、安全牌に回すにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "nito",
+  "sceneJa": "ひと言：二兎の対子",
+  "parts": "advd-s-nito",
+  "condition": "対子が3組以上で刻子も1組以上（ひと言の一番手）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "好奇心は、猫を殺す。定石では、二兎の対子は安全牌に回すにゃ。",
+  "changed": true,
+  "round": 2,
+  "before": "定石では、二兎の対子は安全牌に回すにゃ。よくばらない猫が、長生きするにゃ。",
+  "wordsUsed": [
+   "w091 好奇心は猫を殺す"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w091 好奇心は猫を殺す"
+  ],
+  "beforeW477": "長生きするのは、よくばらない猫。定石では、二兎の対子は安全牌に回すにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "{keep}は対子だから、眠り猫みたいに寝たふりで最後まで抱えておくにゃ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w107 眠り猫"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w107 眠り猫"
+  ],
+  "beforeW477": "{keep}は対子だから、最後まで抱えておくにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihai",
+  "sceneJa": "ひと言：字牌の対子",
+  "parts": "{keep}＋advd-s-jihai",
+  "condition": "字牌の対子がある（ひと言の二番手）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "{keep}は対子。猫鍋みたいに丸まって、最後まで抱っこしておくにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "{keep}は対子だにゃ。お気に入りみたいに、最後まで抱っこしておくにゃ。",
+  "wordsUsed": [
+   "w050 猫鍋"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w050 猫鍋"
+  ],
+  "beforeW477": "{keep}は対子。お気に入りみたいに、最後まで抱っこしておくにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "浮いているのは、迷子のドラ。定石どおり、猫またぎで先に切るにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ドラが浮いてるにゃ。定石では、持たずに切るにゃ。",
+  "wordsUsed": [
+   "w014 迷子の〈牌の名〉",
+   "w065 猫またぎにゃ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w014 迷子の〈牌の名〉",
+   "w065 猫またぎにゃ"
+  ],
+  "beforeW477": "浮いているのは、ドラ。定石どおり、先に切るにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "ukai",
+  "sceneJa": "ひと言：浮いたドラ",
+  "parts": "advd-s-ukai",
+  "condition": "ドラが他の牌とつながらず浮いている（ひと言の三番手）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "「ドラ浮き」と言って、きらきらは猫撫で声。浮いたドラは、先に切るにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「ドラ浮き」と言うにゃ。きらきらしてても、持たずに切るにゃ。",
+  "wordsUsed": [
+   "w058 ドラ浮き",
+   "w086 猫撫で声"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w086 猫撫で声"
+  ],
+  "beforeW477": "「ドラ浮き」と言って、きらきらしてても浮いたドラは先に切るにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "ドラの近くの牌は、猫に鰹節。6巡目までは切って、過ぎたら抱っこするにゃ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w087 猫に鰹節"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w087 猫に鰹節"
+  ],
+  "beforeW477": "ドラの近くの牌は、6巡目までは切って、過ぎたら抱っこするにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "sobat",
+  "sceneJa": "ひと言：ドラの近くの牌",
+  "parts": "advd-s-sobat",
+  "condition": "ドラの隣の牌を持つ・九種九牌でない（ひと言の四番手）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "「ドラそば」と言って、ドラの近くの牌の話。6巡目までは切って、過ぎたら猫の目で変えて抱えるにゃ。",
+  "changed": true,
+  "round": 2,
+  "before": "「ドラそば」と言うにゃ。6巡目までは切るにゃ。過ぎたら抱えるにゃ。",
+  "wordsUsed": [
+   "w059 ドラそば",
+   "w066 猫の目で切り替えるにゃ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w066 猫の目で切り替えるにゃ"
+  ],
+  "beforeW477": "「ドラそば」と言って、ドラの近くの牌の話。6巡目までは切って、過ぎたら抱えるにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "字牌は隠れ家、降りる時に切るために最後までしまっておくにゃ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w025 隠れ家の〈牌の名〉"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w025 隠れ家の〈牌の名〉"
+  ],
+  "beforeW477": "字牌は、降りる時に切るために、最後までしまっておくにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "jihaio",
+  "sceneJa": "ひと言：字牌は抱える",
+  "parts": "advd-s-jihaio",
+  "condition": "字牌を1枚でも持つ・九種九牌でない（ひと言の五番手）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "「安全牌を温存」と言って、字牌は降りる時のお守り。果報は寝て待つつもりで、最後まで持つにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「安全牌を温存」と言うにゃ。字牌は降りる時のお守りだから、最後まで持つにゃ。",
+  "wordsUsed": [
+   "w081 安全牌を温存",
+   "w072 果報は寝て待つにゃ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w072 果報は寝て待つにゃ"
+  ],
+  "beforeW477": "「安全牌を温存」と言って、字牌は降りる時のお守りだから最後まで持つにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "6巡目までに、字牌と端と対子を合わせて7枚ためこんで、箱に入るにゃ。",
+  "changed": false,
+  "round": 0,
+  "wordsUsed": [
+   "w077 箱に入るにゃ"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w077 箱に入るにゃ"
+  ],
+  "beforeW477": "6巡目までに、字牌と端と対子を、合わせて7枚ためこむにゃ。"
+ },
+ {
+  "side": "守り",
+  "scene": "sen",
+  "sceneJa": "撤退の線",
+  "parts": "advd-sen",
+  "condition": "守りに毎回（九種九牌は除く）。6巡目までに字牌・端・対子を合わせて7枚",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "6巡目までに、縄張りの見回りみたいに、字牌と端と対子を7枚集めるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「ベタオリの準備」と言うにゃ。6巡目までに、字牌と端と対子を7枚にするにゃ。",
+  "wordsUsed": [
+   "w041 縄張りの見回り"
+  ],
+  "turnAdded": false,
+  "wordsW477": [
+   "w041 縄張りの見回り"
+  ],
+  "beforeW477": "6巡目までに、字牌と端と対子を7枚、冬ごもりのつもりで集めるにゃ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「端のターツ」と言って、チャンタの芽だにゃ。端の牌か字牌の絡む組が、{n}組。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴へ猫足で進むにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「端のターツ」と言って、チャンタの芽だにゃ。端の牌か字牌の絡む組が、{n}組あるにゃ。四・五・六の牌から切って、その組を残すにゃ。",
+  "wordsUsed": [
+   "w053 端のターツ",
+   "w060 猫足で進むにゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "「端のターツ」と言って、チャンタの芽だにゃ。端の牌か字牌の絡む組が、{n}組。スー・ウー・ローの牌から切って、端と字牌の組を残すにゃ。",
+  "wordsW477": [
+   "w060 猫足で進むにゃ"
+  ],
+  "beforeW477": "「端のターツ」と言って、チャンタの芽だにゃ。端の牌か字牌の絡む組が、{n}組。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "chanta",
+  "sceneJa": "チャンタ・純チャン",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・一か九か字牌を含む組（123・789の順子とその種、一・九・字牌の刻子と対子）が2組以上あり、雀頭の候補も一・九・字牌。{n}＝その組の数（雀頭は数えない）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "チャンタの芽だにゃ！ 端の牌か字牌の絡む組が{n}組、すみっこ好きの手。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴へ、肉球で静かに進むにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、チャンタの芽だにゃ！ 端の牌か字牌の絡む組が{n}組、すみっこ好きの手だにゃ。四・五・六の牌から切って、その組は残すにゃ。",
+  "wordsUsed": [
+   "w035 肉球"
+  ],
+  "colorUsed": [
+   "すみっこ"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "チャンタの芽だにゃ！ 端の牌か字牌の絡む組が{n}組、すみっこ好きの手。スー・ウー・ローの牌から切って、端と字牌の組は残すにゃ。",
+  "wordsW477": [
+   "w035 肉球"
+  ],
+  "beforeW477": "チャンタの芽だにゃ！ 端の牌か字牌の絡む組が{n}組、すみっこ好きの手。スー・ウー・ローの牌から切って、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "{lab}のしっぽ並びが二組ぶん重なっているにゃ。一盃口の芽！ 鳴かないで重なった並びを残して、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の並びが二組ぶん、重なっているにゃ。一盃口の芽だにゃ。鳴かないで、この並びの牌を残すにゃ。",
+  "wordsUsed": [
+   "w019 しっぽ並びの〈数の並び〉"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の並びが二組ぶん重なっているにゃ。一盃口の芽！ 鳴かないで、重なった並びを残すにゃ。",
+  "wordsW477": [
+   "w019 しっぽ並びの〈数の並び〉"
+  ],
+  "beforeW477": "{lab}の並びが二組ぶん重なっているにゃ。一盃口の芽！ 鳴かないで重なった並びを残して、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "ipeko",
+  "sceneJa": "一盃口",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、同じ色の同じ並びの順子が二組ぶん重なっている（二二三三四の5枚か、二二三三四四の6枚）。{lab}＝その並びの名（例「萬子の二三四」）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "一盃口の芽だにゃ！ {lab}の並びが重なった、黙って鼠を捕る形。鳴かないで重なった並びを残して、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、一盃口の芽だにゃ！ {lab}の並びが重なって、ふたごの順子になりそうだにゃ。鳴かないで、この並びを残すにゃ。",
+  "wordsUsed": [
+   "w064 黙って鼠を捕るにゃ"
+  ],
+  "colorUsed": [
+   "ふたご"
+  ],
+  "sentences": 3,
+  "longestSentence": 34,
+  "turnAdded": true,
+  "beforeTurn": "一盃口の芽だにゃ！ {lab}の並びが重なって、ふたごの順子になりそう。鳴かないで、重なった並びを残すにゃ。",
+  "wordsW477": [
+   "w064 黙って鼠を捕るにゃ"
+  ],
+  "beforeW477": "一盃口の芽だにゃ！ {lab}の並びが重なって、ふたごの順子になりそう。鳴かないで重なった並びを残して、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「両面を残せ」と言うにゃ。両手招きの両面が{n}組、平和の芽！ 鳴かないで両面と雀頭を残して、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「両面を残せ」と言うにゃ。両面の組が{n}組、平和の芽だにゃ。鳴かないで、両面と雀頭を残すにゃ。",
+  "wordsUsed": [
+   "w008 両面を残せ",
+   "w020 両手招きの〈二枚〉"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "「両面を残せ」と言うにゃ。両面の組が{n}組、平和の芽！ 鳴かないで、両面と雀頭を残すにゃ。",
+  "wordsW477": [
+   "w020 両手招きの〈二枚〉"
+  ],
+  "beforeW477": "「両面を残せ」と言うにゃ。両面の組が{n}組、平和の芽！ 鳴かないで両面と雀頭を残して、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "pinfu",
+  "sceneJa": "平和",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・鳴いていない手で、両面の組（二三〜七八の隣り合う2枚）が2組以上あり、雀頭になる数牌の対子がある。{n}＝両面の組の数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "平和の芽だにゃ！ 両面の組が{n}組、両手招きでどっちに来てもつかまえる形。鳴かないで両面と雀頭を残して、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、平和の芽だにゃ！ 両面の組が{n}組、どっちの端に来てもつかまえられるにゃ。鳴かないで、両面と雀頭を残すにゃ。",
+  "wordsUsed": [
+   "w020 両手招きの〈二枚〉"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 33,
+  "turnAdded": true,
+  "beforeTurn": "平和の芽だにゃ！ 両面の組が{n}組、どっちの端に来てもつかまえられる形。鳴かないで、両面と雀頭を残すにゃ。",
+  "wordsW477": [
+   "w020 両手招きの〈二枚〉"
+  ],
+  "beforeW477": "平和の芽だにゃ！ 両面の組が{n}組、どっちの端に来てもつかまえられる形。鳴かないで両面と雀頭を残して、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "{lab}の対子が一組あるにゃ。「ポン材」と言って、鳴けば役になる牌。三枚目が出たら隠した爪を出して鳴き、{turn}巡目までに一向聴を目指すにゃ！",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}の対子が一組あるにゃ。「ポン材」と言って、鳴けば役になるにゃ。対子は切らないで、三枚目が出たら鳴くにゃ！",
+  "wordsUsed": [
+   "w031 ポン材",
+   "w057 隠した爪を出すにゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子が一組あるにゃ。「ポン材」と言って、鳴けば役になる牌。対子は残して、三枚目が出たら鳴くにゃ！",
+  "wordsW477": [
+   "w057 隠した爪を出すにゃ"
+  ],
+  "beforeW477": "{lab}の対子が一組あるにゃ。「ポン材」と言って、鳴けば役になる牌。三枚目が出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ！"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai1",
+  "sceneJa": "役牌の対子（1組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子がちょうど1組。{lab}＝その牌の名　＊条件は枠 四百四十八の `yakuhai` と同じ（字は別に書いた）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "ふたご猫の{lab}が一組あるにゃ！ 三枚そろえば役になる、お宝の対子。出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、{lab}の対子が一組あるにゃ！ 三枚そろえば役になる、お宝の二枚だにゃ。切らないで、出たら鳴くにゃ。",
+  "wordsUsed": [
+   "w017 ふたご猫の〈牌の名〉"
+  ],
+  "colorUsed": [
+   "お宝"
+  ],
+  "sentences": 3,
+  "longestSentence": 25,
+  "turnAdded": true,
+  "beforeTurn": "{lab}の対子が一組あるにゃ！ 三枚そろえば役になる、お宝の二枚。対子は残して、出たら鳴くにゃ。",
+  "wordsW477": [
+   "w017 ふたご猫の〈牌の名〉"
+  ],
+  "beforeW477": "{lab}の対子が一組あるにゃ！ 三枚そろえば役になる、お宝の二枚。出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "{lab}と{lab2}、「役牌が二組」だにゃ。一組鳴けば役、二組なら打点も商売繁盛の牌。出た方から鳴いて、{turn}巡目までに一向聴を目指すにゃ！",
+  "changed": true,
+  "round": 1,
+  "before": "{lab}と{lab2}、「役牌が二組」だにゃ。一組鳴けば役が付いて、二組なら打点も上がるにゃ。どっちも切らないで、出た方から鳴くにゃ！",
+  "wordsUsed": [
+   "w032 役牌が二組",
+   "w104 商売繁盛にゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 27,
+  "turnAdded": true,
+  "beforeTurn": "{lab}と{lab2}、「役牌が二組」だにゃ。一組鳴けば役、二組なら打点も上がる牌。どっちも残して、出た方から鳴くにゃ！",
+  "wordsW477": [
+   "w104 商売繁盛にゃ"
+  ],
+  "beforeW477": "{lab}と{lab2}、「役牌が二組」だにゃ。一組鳴けば役、二組なら打点も上がる牌。出た方から鳴いて、{turn}巡目までに一向聴を目指すにゃ！"
+ },
+ {
+  "issue": 35,
+  "side": "攻め",
+  "scene": "yakuhai2",
+  "sceneJa": "役牌の対子（2組）",
+  "group": "特殊な形（棚35）",
+  "condition": "攻め・役牌（三元牌と、場風にあたる牌）の対子が2組。{lab}・{lab2}＝その2種の牌の名",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "{lab}と{lab2}の対子があるにゃ！ 右手を上げた招き猫が、左手も上げたみたいな手。先に出た方から鳴いて、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、{lab}と{lab2}の対子があるにゃ！ 招き猫が右手も左手も上げたみたいだにゃ。どっちも切らないで、先に出た方から鳴くにゃ。",
+  "wordsUsed": [
+   "w048 右手を上げた招き猫"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "{lab}と{lab2}の対子があるにゃ！ 招き猫が右手も左手も上げたみたいな手。どっちも残して、先に出た方から鳴くにゃ。",
+  "wordsW477": [
+   "w048 右手を上げた招き猫"
+  ],
+  "beforeW477": "{lab}と{lab2}の対子があるにゃ！ 招き猫が右手も左手も上げたみたいな手。先に出た方から鳴いて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "迷子の字牌と端の牌が{n}枚、まとまりの少ない配牌。「安全牌を温存」と言って、字牌と、すみっこ好きのイーとキューは手元に残すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "孤立した字牌と端の牌が{n}枚、まとまりの少ない配牌だにゃ。「安全牌を温存」と言うにゃ。字牌と端の牌は、手元に残すにゃ。",
+  "wordsUsed": [
+   "w081 安全牌を温存",
+   "w014 迷子の〈牌の名〉",
+   "w012 すみっこ好きの一と九"
+  ],
+  "colorUsed": [],
+  "sentences": 2,
+  "longestSentence": 27,
+  "turnAdded": false,
+  "wordsW477": [
+   "w014 迷子の〈牌の名〉",
+   "w012 すみっこ好きの一と九"
+  ],
+  "beforeW477": "孤立した字牌と端の牌が{n}枚、まとまりの少ない配牌。「安全牌を温存」と言って、字牌と端の牌は手元に残すにゃ。"
+ },
+ {
+  "issue": 35,
+  "side": "守り",
+  "scene": "warui",
+  "sceneJa": "悪い配牌（孤立した字牌と端が多い）",
+  "group": "特殊な形（棚35）",
+  "condition": "守り・対子にも順子の種にもなっていない孤立した字牌と端の牌（一・九）が多く、まとまりが少なくて向聴が遠い配牌。{n}＝孤立した字牌と端の牌の枚数（何枚からこの場面にするかは、測りの枠で決める）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "孤立した字牌と端の牌が{n}枚あるにゃ。そろってそっぽを向いた、ばらばらの配牌。字牌と端の牌は残して、借りてきた猫になるにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、孤立した字牌と端の牌が{n}枚あるにゃ。みんなそっぽを向いた、ばらばらの配牌だにゃ。字牌と端の牌は、残しておくにゃ。",
+  "wordsUsed": [
+   "w059 借りてきた猫になるにゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 20,
+  "turnAdded": false,
+  "wordsW477": [
+   "w059 借りてきた猫になるにゃ"
+  ],
+  "beforeW477": "孤立した字牌と端の牌が{n}枚あるにゃ。そろってそっぽを向いた、ばらばらの配牌。字牌と端の牌は、残しておくにゃ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「小三元の気配」と言うにゃ。看板猫の役牌、{lab}と{lab2}が二枚以上ずつ。出たら鳴いて刻子にして、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「小三元の気配」と言うにゃ。{lab}と{lab2}が、二枚以上ずつあるにゃ。どっちも切らないで、出たら鳴いて刻子にするにゃ。",
+  "wordsUsed": [
+   "w034 小三元の気配",
+   "w024 看板猫の役牌"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 30,
+  "turnAdded": true,
+  "beforeTurn": "「小三元の気配」と言うにゃ。{lab}と{lab2}が、二枚以上ずつ。どっちも残して、出たら鳴いて刻子にするにゃ。",
+  "wordsW477": [
+   "w024 看板猫の役牌"
+  ],
+  "beforeW477": "「小三元の気配」と言うにゃ。{lab}と{lab2}が、二枚以上ずつ。出たら鳴いて刻子にして、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "shosangen",
+  "sceneJa": "小三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）のうち2種が対子か暗刻（残りの1種は0〜1枚）。{lab}・{lab2}＝二枚以上ある2種の牌の名",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "小三元の芽だにゃ！ {lab}と{lab2}が二枚以上ずつ、右手を上げた招き猫みたいな手。三毛の白・發・中は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、小三元の芽だにゃ！ {lab}と{lab2}が二枚以上ずつ、招き猫も右手を上げるにゃ。三元牌は切らないで、出たら鳴くにゃ。",
+  "wordsUsed": [
+   "w048 右手を上げた招き猫",
+   "w008 三毛の白・發・中"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "小三元の芽だにゃ！ {lab}と{lab2}が二枚以上ずつ、招き猫も右手を上げる手。三元牌は残して、出たら鳴くにゃ。",
+  "wordsW477": [
+   "w048 右手を上げた招き猫",
+   "w008 三毛の白・發・中"
+  ],
+  "beforeW477": "小三元の芽だにゃ！ {lab}と{lab2}が二枚以上ずつ、招き猫も右手を上げる手。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「大三元の入り口」と言うにゃ。三毛の白・發・中が、三種とも二枚以上。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「大三元の入り口」と言うにゃ。白・發・中が、三種とも二枚以上あるにゃ。三種とも切らないで、出たら鳴いて刻子にするにゃ。",
+  "wordsUsed": [
+   "w033 大三元の入り口",
+   "w008 三毛の白・發・中"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "「大三元の入り口」と言うにゃ。白・發・中が、三種とも二枚以上。三元牌は残して、出たら鳴いて刻子にするにゃ。",
+  "wordsW477": [
+   "w008 三毛の白・發・中"
+  ],
+  "beforeW477": "「大三元の入り口」と言うにゃ。白・發・中が、三種とも二枚以上。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 25,
+  "side": "攻め",
+  "scene": "daisangen",
+  "sceneJa": "大三元",
+  "group": "三元牌（棚25）",
+  "condition": "攻め・三元牌（白・發・中）が3種とも対子か暗刻（三元牌が6枚以上）。牌の名も数も入れない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "大三元の芽だにゃ！ 白猫の白、發、赤い首輪の中が、三種とも二枚以上。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、大三元の芽だにゃ！ 白・發・中が三種とも二枚以上、一姫のしっぽもぴんと立つにゃ。三元牌は切らないで、出たら鳴くにゃ。",
+  "wordsUsed": [
+   "w005 白猫の白",
+   "w006 赤い首輪の中"
+  ],
+  "colorUsed": [
+   "一姫",
+   "しっぽ"
+  ],
+  "sentences": 3,
+  "longestSentence": 29,
+  "turnAdded": true,
+  "beforeTurn": "大三元の芽だにゃ！ 白・發・中が三種とも二枚以上、一姫のしっぽもぴんと立つ手。三元牌は残して、出たら鳴くにゃ。",
+  "wordsW477": [
+   "w005 白猫の白",
+   "w006 赤い首輪の中"
+  ],
+  "beforeW477": "大三元の芽だにゃ！ 白・發・中が三種とも二枚以上、一姫のしっぽもぴんと立つ手。三元牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「字一色の香り」と言うにゃ。字牌が{n}枚、対子も重なった手。数牌から切り、字牌は隠した爪を出して鳴き、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「字一色の香り」と言うにゃ。字牌が{n}枚、対子も重なっているにゃ。数牌から切って、字牌は出たら鳴くにゃ。",
+  "wordsUsed": [
+   "w046 字一色の香り",
+   "w057 隠した爪を出すにゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "「字一色の香り」と言うにゃ。字牌が{n}枚、対子も重なった手。数牌から切って、字牌は出たら鳴くにゃ。",
+  "wordsW477": [
+   "w057 隠した爪を出すにゃ"
+  ],
+  "beforeW477": "「字一色の香り」と言うにゃ。字牌が{n}枚、対子も重なった手。数牌から切って字牌は鳴き、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "tsuiso",
+  "sceneJa": "字一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・字牌が8枚以上あり、字牌の対子か暗刻が2組以上。{n}＝字牌の枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "字一色の芽だにゃ！ 字牌が{n}枚、数牌はお休みの手。数牌から切って字牌は鳴き、{turn}巡目までに一向聴へ、毛を逆立てて進むにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、字一色の芽だにゃ！ 字牌が{n}枚、数牌はお休みの手だにゃ。数牌から切って、字牌は出たら鳴くにゃ。",
+  "wordsUsed": [
+   "w069 毛を逆立てるにゃ"
+  ],
+  "colorUsed": [
+   "お休み"
+  ],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "字一色の芽だにゃ！ 字牌が{n}枚、数牌はお休みの手。数牌から切って、字牌は出たら鳴くにゃ。",
+  "wordsW477": [
+   "w069 毛を逆立てるにゃ"
+  ],
+  "beforeW477": "字一色の芽だにゃ！ 字牌が{n}枚、数牌はお休みの手。数牌から切って字牌は鳴き、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「四喜の夢」って言うにゃ。風牌が{n}種、二枚以上ずつ。風牌は出たら鳴いて、{turn}巡目までに一向聴へ、夜の運動会にゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「四喜の夢」って言うにゃ。風牌が{n}種、二枚以上ずつあるにゃ。風牌は切らないで、出たら鳴いて刻子にするにゃ。",
+  "wordsUsed": [
+   "w039 四喜の夢",
+   "w078 夜の運動会にゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "「四喜の夢」って言うにゃ。風牌が{n}種、二枚以上ずつ。風牌は残して、出たら鳴いて刻子にするにゃ。",
+  "wordsW477": [
+   "w078 夜の運動会にゃ"
+  ],
+  "beforeW477": "「四喜の夢」って言うにゃ。風牌が{n}種、二枚以上ずつ。風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "shosushi",
+  "sceneJa": "小四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）のうち3種が対子か暗刻（残りの1種は0〜1枚）。{n}＝二枚以上ある風牌の種の数（ここは3）",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "小四喜の芽だにゃ！ 風牌が{n}種、二枚以上ずつ、のどがゴロゴロ鳴る手。風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、小四喜の芽だにゃ！ 風牌が{n}種、二枚以上ずつ、ひげがぴくぴくする手だにゃ。風牌は切らないで、出たら鳴くにゃ。",
+  "wordsUsed": [
+   "w045 のどのゴロゴロ"
+  ],
+  "colorUsed": [
+   "ひげ"
+  ],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "小四喜の芽だにゃ！ 風牌が{n}種、二枚以上ずつ、ひげがぴくぴくする手。風牌は残して、出たら鳴くにゃ。",
+  "wordsW477": [
+   "w045 のどのゴロゴロ"
+  ],
+  "beforeW477": "小四喜の芽だにゃ！ 風牌が{n}種、二枚以上ずつ、ひげがぴくぴくする手。風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「風牌が四種そろい」と言って、どれも二枚以上あるにゃ。四種とも刻子になれば、大四喜でおやつの時間！ 風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「風牌が四種そろい」と言って、どれも二枚以上あるにゃ。四種とも刻子になれば、大四喜だにゃ。風牌は切らないで、出たら鳴くにゃ。",
+  "wordsUsed": [
+   "w038 風牌が四種そろい",
+   "w101 おやつの時間"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "「風牌が四種そろい」と言って、どれも二枚以上あるにゃ。四種とも刻子になれば、大四喜！ 風牌は残して、出たら鳴くにゃ。",
+  "wordsW477": [
+   "w101 おやつの時間"
+  ],
+  "beforeW477": "「風牌が四種そろい」と言って、どれも二枚以上あるにゃ。四種とも刻子になれば、大四喜！ 風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "daisushi",
+  "sceneJa": "大四喜",
+  "group": "役満（棚26）",
+  "condition": "攻め・風牌（東・南・西・北）が4種とも対子か暗刻（風牌が8枚以上）。牌の名も数も入れない",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "大四喜の芽だにゃ！ 東・南・西・北がどれも二枚以上、四方から千客万来の手。風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、大四喜の芽だにゃ！ 東・南・西・北がどれも二枚以上、四方から福が来るにゃ。風牌は切らないで、出たら鳴くにゃ。",
+  "wordsUsed": [
+   "w070 千客万来にゃ"
+  ],
+  "colorUsed": [
+   "福"
+  ],
+  "sentences": 3,
+  "longestSentence": 28,
+  "turnAdded": true,
+  "beforeTurn": "大四喜の芽だにゃ！ 東・南・西・北がどれも二枚以上、四方から福が来る手。風牌は残して、出たら鳴くにゃ。",
+  "wordsW477": [
+   "w070 千客万来にゃ"
+  ],
+  "beforeW477": "大四喜の芽だにゃ！ 東・南・西・北がどれも二枚以上、四方から福が来る手。風牌は出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「一色は三色に勝る」と言うにゃ。{yomi}が{n}枚、三毛猫のオスより珍しい九蓮宝燈の芽！ 鳴かないでほかの色と字牌から切って、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「一色は三色に勝る」と言うにゃ。{yomi}が{n}枚、九蓮宝燈の芽だにゃ。鳴かないで、ほかの色と字牌から切るにゃ。",
+  "wordsUsed": [
+   "w029 一色は三色に勝る",
+   "w052 三毛猫のオス"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "「一色は三色に勝る」と言うにゃ。{yomi}が{n}枚、九蓮宝燈の芽！ 鳴かないで、ほかの色と字牌から切るにゃ。",
+  "wordsW477": [
+   "w052 三毛猫のオス"
+  ],
+  "beforeW477": "「一色は三色に勝る」と言うにゃ。{yomi}が{n}枚、九蓮宝燈の芽！ 鳴かないでほかの色と字牌から切って、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "churen",
+  "sceneJa": "九蓮宝燈",
+  "group": "役満（棚26）",
+  "condition": "攻め・鳴いていない手で、一つの色が9枚以上あり、その色の一と九を2枚以上ずつ持つ。{yomi}＝その色の名・{n}＝その色の枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "九蓮宝燈の芽だにゃ！ {yomi}が{n}枚、イーからキューまで、しっぽ並びが行列の手。鳴かないでほかの色と字牌から切って、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、九蓮宝燈の芽だにゃ！ {yomi}が{n}枚、一から九まで行列ができるにゃ。鳴かないで、ほかの色と字牌から切るにゃ。",
+  "wordsUsed": [
+   "w019 しっぽ並びの〈数の並び〉"
+  ],
+  "colorUsed": [
+   "行列"
+  ],
+  "sentences": 3,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "九蓮宝燈の芽だにゃ！ {yomi}が{n}枚、イーからキューまで行列ができる手。鳴かないで、ほかの色と字牌から切るにゃ。",
+  "wordsW477": [
+   "w019 しっぽ並びの〈数の並び〉"
+  ],
+  "beforeW477": "九蓮宝燈の芽だにゃ！ {yomi}が{n}枚、イーからキューまで行列ができる手。鳴かないでほかの色と字牌から切って、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "緑の牌が{n}枚、緑一色の芽だにゃ。「發は緑のやつ」って言って、ソーズのリャン・サン・スー・ロー・パーも緑の牌。ほかの牌から切って、{turn}巡目までに一向聴へ、狩りの時間にゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "緑の牌が{n}枚、緑一色の芽だにゃ。「發は緑のやつ」って呼ぶ人もいるにゃ。索子の二・三・四・六・八と發のほかから、切るにゃ。",
+  "wordsUsed": [
+   "w041 發は緑のやつ",
+   "w073 狩りの時間にゃ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 37,
+  "turnAdded": true,
+  "beforeTurn": "緑の牌が{n}枚、緑一色の芽だにゃ。「發は緑のやつ」って呼ぶ人もいるくらい。ソーズのリャン・サン・スー・ロー・パーと發を残すにゃ。",
+  "wordsW477": [
+   "w073 狩りの時間にゃ"
+  ],
+  "beforeW477": "緑の牌が{n}枚、緑一色の芽だにゃ。「發は緑のやつ」って言って、ソーズのリャン・サン・スー・ロー・パーも緑の牌。ほかの牌から切って、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "ryuiso",
+  "sceneJa": "緑一色",
+  "group": "役満（棚26）",
+  "condition": "攻め・緑の牌（索子の二・三・四・六・八と發）が9枚以上。{n}＝緑の牌の枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "猫じゃらしの草むらみたいに緑の牌が{n}枚、緑一色の芽だにゃ！ 緑の牌は、ソーズのリャン・サン・スー・ロー・パーと猫の目色の發。ほかの牌から切って、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、緑一色の芽だにゃ！ 緑の牌が{n}枚、猫じゃらしの草むらみたいだにゃ。索子の二・三・四・六・八と發を残すにゃ。",
+  "wordsUsed": [
+   "w034 猫じゃらし",
+   "w007 猫の目色の發"
+  ],
+  "colorUsed": [
+   "猫じゃらし"
+  ],
+  "sentences": 3,
+  "longestSentence": 31,
+  "turnAdded": true,
+  "beforeTurn": "緑一色の芽だにゃ！ 緑の牌が{n}枚、猫じゃらしの草むらみたいな手。ソーズのリャン・サン・スー・ロー・パーと發を残すにゃ。",
+  "wordsW477": [
+   "w034 猫じゃらし",
+   "w007 猫の目色の發"
+  ],
+  "beforeW477": "猫じゃらしの草むらみたいに緑の牌が{n}枚、緑一色の芽だにゃ！ 緑の牌は、ソーズのリャン・サン・スー・ロー・パーと發。ほかの牌から切って、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 1,
+  "text": "「端牌が多い手」と言って、清老頭の芽だにゃ。イーとキューの牌が、いま{n}枚。イーとキューは待ち伏せで出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "「端牌が多い手」と言って、清老頭の芽だにゃ。一と九の牌が、いま{n}枚あるにゃ。一と九は切らないで、出たら鳴いて刻子にするにゃ。",
+  "wordsUsed": [
+   "w050 端牌が多い手",
+   "w039 待ち伏せ"
+  ],
+  "colorUsed": [],
+  "sentences": 3,
+  "longestSentence": 32,
+  "turnAdded": true,
+  "beforeTurn": "「端牌が多い手」と言って、清老頭の芽だにゃ。イーとキューの牌が、いま{n}枚。イーとキューは残して、出たら鳴いて刻子にするにゃ。",
+  "wordsW477": [
+   "w039 待ち伏せ"
+  ],
+  "beforeW477": "「端牌が多い手」と言って、清老頭の芽だにゃ。イーとキューの牌が、いま{n}枚。イーとキューは出たら鳴いて、{turn}巡目までに一向聴を目指すにゃ。"
+ },
+ {
+  "issue": 26,
+  "side": "攻め",
+  "scene": "chinroto",
+  "sceneJa": "清老頭",
+  "group": "役満（棚26）",
+  "condition": "攻め・一と九の数牌が8枚以上。{n}＝一と九の数牌の枚数",
+  "persona": "一姫",
+  "personaKey": "ichihime",
+  "variant": 2,
+  "text": "清老頭の芽だにゃ！ イーとキューの牌が{n}枚、はしっこばかり集まった手。おなかのリャンからパーと字牌から切って、{turn}巡目までに一向聴を目指すにゃ。",
+  "changed": true,
+  "round": 1,
+  "before": "ご主人、清老頭の芽だにゃ！ 一と九の牌が{n}枚、はしっこばかり集まったにゃ。二から八の牌と字牌から切るにゃ。",
+  "wordsUsed": [
+   "w010 おなかの二〜八"
+  ],
+  "colorUsed": [
+   "はしっこ"
+  ],
+  "sentences": 3,
+  "longestSentence": 36,
+  "turnAdded": true,
+  "beforeTurn": "清老頭の芽だにゃ！ イーとキューの牌が{n}枚、はしっこばかり集まった手。リャンからパーの牌と字牌から切るにゃ。",
+  "wordsW477": [
+   "w010 おなかの二〜八"
+  ],
+  "beforeW477": "清老頭の芽だにゃ！ イーとキューの牌が{n}枚、はしっこばかり集まった手。リャンからパーの牌と字牌から切って、{turn}巡目までに一向聴を目指すにゃ。"
+ }
+]

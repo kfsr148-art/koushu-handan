@@ -1,0 +1,150 @@
+#!/bin/sh
+# push の前は**構文検査だけ**（2026-09-12・検査を雲へ-1 ③）。
+#
+#   ＊画面の実測（check.js ⑦⑯⑰⑱・adv-check・panel-check）は **GitHub Actions へ移した**。
+#     VAIO は総物理メモリ 4GB で、headless の Edge を立てると検査そのものが重さでこける
+#     （09-12 01:56 の FAIL がそれ。出直したら全部 PASS だった）。
+#   ＊**VAIO で headless の Edge／Chrome は二度と立てない。**
+#   ＊ここで見るのは、壊れた字を押し出さないための最低限——
+#     本体の <script> と、リポジトリ直下の .js の構文。数秒で終わる。
+#   ＊通らない版を押し出しても、雲側の検査が落ちれば **Pages の配信は止まる**（deploy は check の後段）。
+
+cd "$(dirname "$0")/.." || exit 1
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-push: node が見つからないので構文検査を飛ばす" >&2
+  exit 0
+fi
+
+# 枠 954：押す範囲（標準入力の「<local ref> <sha> <remote ref> <sha>」）を先に受け取っておく（秘密の見張りが使う）
+refs=$(cat)
+
+node -e '
+const fs = require("fs"), os = require("os"), path = require("path"), cp = require("child_process");
+let bad = 0;
+// 本体の <script> を切り出して node --check
+const html = fs.readFileSync("koushu-handan.html", "utf8");
+const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+blocks.forEach((m, i) => {
+  const f = path.join(os.tmpdir(), "koushu-prepush-" + i + ".js");
+  fs.writeFileSync(f, m[1]);
+  const r = cp.spawnSync(process.execPath, ["--check", f], { encoding: "utf8" });
+  if (r.status !== 0) { bad++; console.error("NG 本体の <script> #" + (i + 1) + "\n" + (r.stderr || "")); }
+  try { fs.unlinkSync(f); } catch (e) {}
+});
+// リポジトリ直下の .js
+//   ＊頭の階層に await があるもの（Scriptable の usage-widget-loader.js）は CommonJS では落ちる。
+//     そのときだけ .mjs として見直す。両方で落ちたときだけ NG。
+fs.readdirSync(".").filter(n => n.endsWith(".js")).forEach(n => {
+  let r = cp.spawnSync(process.execPath, ["--check", n], { encoding: "utf8" });
+  if (r.status !== 0) {
+    const f = path.join(os.tmpdir(), "koushu-prepush-" + n + ".mjs");
+    fs.writeFileSync(f, fs.readFileSync(n));
+    const m = cp.spawnSync(process.execPath, ["--check", f], { encoding: "utf8" });
+    try { fs.unlinkSync(f); } catch (e) {}
+    if (m.status === 0) { console.log("  " + n + " … モジュールとして通った"); return; }
+  }
+  if (r.status !== 0) { bad++; console.error("NG " + n + "\n" + (r.stderr || "")); }
+});
+console.log("pre-push: 構文検査 … 本体の <script> " + blocks.length + "塊 ＋ 直下の .js。NG " + bad + "件");
+process.exit(bad ? 1 : 0);
+'
+status=$?
+
+# 枠 750：役ごとの部品（parts/）を繋いだ物と、公開する一枚（koushu-handan.html・panel.html）が一字も違わないか
+if [ -d parts ] && [ -f tools/split-build.js ]; then
+  node tools/split-build.js check || status=1
+fi
+
+# 枠 983（棚 #100）：作法17 の台詞の二冊（serifu.txt・serifu-adv.txt）が本体と食い違っていたら止める。
+#   見るのは**押す commit の字**（作業場ではない）：git show で本体・serifu-extract.js・二冊を一時の置き場へ出し、
+#   置き場で serifu-extract.js --check を回す。二冊の 2 行目「版 v…」だけは先に本体の版へ合わせる（台詞に触らない版上げで止めない）。
+#   commit に serifu-extract.js が無い時は、その commit を飛ばすと一行言う（作業場からは写さない）。置き場は trap で必ず消す。
+#   本体 13MB を組み立てるので一回 12〜30 秒。押す範囲に本体・二冊・serifu-extract.js のどれかが入っている時だけ回す
+#   （範囲が読めない時は回す）。serifu-extract.js は変えない。作り値：SERIFU_CHECK=1 で範囲に関係なく回す。
+serifu_shas=""
+while read -r lref lsha rref rsha; do
+  [ -n "$lsha" ] || continue
+  case "$lsha" in 0000000000000000000000000000000000000000) continue ;; esac
+  one=${SERIFU_CHECK:-0}
+  case "$rsha" in 0000000000000000000000000000000000000000) one=1 ;; esac
+  if [ "$one" != "1" ]; then
+    if files=$(git diff --name-only "$rsha" "$lsha" 2>/dev/null); then
+      if printf '%s\n' "$files" | grep -qxE 'koushu-handan\.html|serifu\.txt|serifu-adv\.txt|serifu-extract\.js'; then one=1; fi
+    else
+      one=1
+    fi
+  fi
+  [ "$one" = "1" ] && serifu_shas="$serifu_shas $lsha"
+done <<SERIFU_REFS
+$refs
+SERIFU_REFS
+serifu_bad=0
+d=""
+trap '[ -n "$d" ] && rm -rf "$d"' EXIT
+trap 'exit 1' INT TERM HUP
+for s in $serifu_shas; do
+  d=$(mktemp -d 2>/dev/null) || d="${TMPDIR:-/tmp}/koushu-serifu-$$-$s"
+  mkdir -p "$d"
+  if ! git show "$s:serifu-extract.js" > "$d/serifu-extract.js" 2>/dev/null; then
+    echo "pre-push: 押す commit（${s%"${s#???????}"}）に serifu-extract.js が無いので、台詞の突き合わせを飛ばす" >&2
+  elif git show "$s:koushu-handan.html" > "$d/koushu-handan.html" 2>/dev/null; then
+    git show "$s:serifu.txt" > "$d/serifu.txt" 2>/dev/null || : > "$d/serifu.txt"
+    git show "$s:serifu-adv.txt" > "$d/serifu-adv.txt" 2>/dev/null || : > "$d/serifu-adv.txt"
+    # 二冊の 2 行目「版 v…」だけを、押す commit の本体の data-ver に合わせてから --check（版だけ上げた直しで止めない）
+    node -e '
+const fs = require("fs"), p = require("path"), d = process.argv[1];
+const m = /<html[^>]*data-ver="([^"]*)"/.exec(fs.readFileSync(p.join(d, "koushu-handan.html"), "utf8")), v = m ? m[1] : "?";
+["serifu.txt", "serifu-adv.txt"].forEach(f => { const q = p.join(d, f); fs.writeFileSync(q, fs.readFileSync(q, "utf8").replace(/^([^\n]*\n)版 v[^ \r\n]*/, (a, h) => h + "版 v" + v)); });
+' "$d"
+    if ! ( cd "$d" && node serifu-extract.js --check ); then
+      echo "pre-push: 台詞の二冊が押す commit（${s%"${s#???????}"}）の本体とずれている。node serifu-extract.js で作り直して commit してから push すること（作法17）" >&2
+      serifu_bad=1
+    fi
+  fi
+  rm -rf "$d"
+  d=""
+done
+
+# 枠 954：GitHub が見分けない形の秘密（ntfy の話題名・受け口の番地と合言葉・再生リストのリンクなど）を押す前に止める。
+#   見るのは押す commit の足した行だけ。字は出さず、場所と種類だけを言う（~/.claude/secret-gate.js）。
+#   見つけた時（1）だけ止める。見張り自体が動かない時（2）は止めずに一行言う。
+secret=0
+gate="$HOME/.claude/secret-gate.js"
+[ -f "$gate" ] || gate="C:/Users/user/.claude/secret-gate.js"
+if [ -f "$gate" ]; then
+  printf '%s\n' "$refs" | node "$gate" --hook "$PWD"
+  g=$?
+  if [ $g -eq 1 ]; then
+    secret=1
+    echo "pre-push: 秘密の字か形が押す commit に入っている。外してから押すこと（場所は上・記録は ~/.claude/secret-gate.log）" >&2
+  elif [ $g -ne 0 ]; then
+    echo "pre-push: 秘密の見張りが動かなかった（$g）。この回は見ずに通す" >&2
+  fi
+else
+  echo "pre-push: 秘密の見張り（secret-gate.js）が無いので見ずに通す" >&2
+fi
+
+if [ $serifu_bad -ne 0 ]; then
+  # 枠 983：台詞のずれで止める時は、まとめの一行も台詞の訳で出す（「構文が壊れている」と取り違えさせない）
+  echo "" >&2
+  why="台詞の二冊が本体とずれている"
+  [ $status -ne 0 ] && why="構文が壊れている上に、$why"
+  [ $secret -ne 0 ] && why="$why上に、秘密の字か形が入っている"
+  echo "pre-push: ${why}ので push を止めた。直してから push すること。" >&2
+  echo "          どうしても通したいときは git push --no-verify" >&2
+  status=1
+elif [ $status -ne 0 ] || [ $secret -ne 0 ]; then
+  echo "" >&2
+  if [ $status -ne 0 ] && [ $secret -ne 0 ]; then
+    echo "pre-push: 構文が壊れている上に、秘密の字か形が入っているので push を止めた。両方直してから push すること。" >&2
+  elif [ $secret -ne 0 ]; then
+    echo "pre-push: 秘密の字か形が入っているので push を止めた。外してから push すること。" >&2
+  else
+    echo "pre-push: 構文が壊れているので push を止めた。直してから push すること。" >&2
+  fi
+  echo "          どうしても通したいときは git push --no-verify" >&2
+  status=1
+fi
+
+exit $status

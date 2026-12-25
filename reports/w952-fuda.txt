@@ -1,0 +1,16 @@
+状態：止めた（裏取り 3 回不合格・棚 #95 は閉じない）
+1. Write・Edit：~/.claude/settings.json に本人の一行（blockWritesOutsideWorkingDirectories と作業フォルダ 5 か所）を 12-23 01:05 に足した（枠 977）。外（Temp/w952-soto）への Write と Edit は断られる。これは今も効いている。
+2. Bash・PowerShell：~/.claude/block-wait.js（PreToolUse の関門）に、殻の書き込み（> >> tee Set-Content Add-Content Out-File）の行き先が作業フォルダの外なら弾く数行を足した（02:3x）。02:32:15 に外への echo が本当に断られた。ところが裏取り 3 回目で、ふつうの命令も誤って弾く事が分かった（node -e の「=>」の「>」を書き込みとみなす）。夜の仕事を止めないよう 02:38 に写し block-wait.js.bak-20261223-w952 から戻した。試した版は ~/.claude/block-wait.js.w952-gate-tried に残した。今、Bash の外への書き込みは止まっていない。
+3. 裏取り：1 回目は表の物差しと記録の食い違いと Bash、2 回目は Bash を止めていない、3 回目は表の物差し（関門で止められる 74・76・77・78・83 行を本人の一行に回したまま）と関門の誤り。記録は reports/w952-ura1.md〜ura3.md。
+4. 推し（次に回す時）：関門は「>」の前が空白か数字で、後ろが「=」「>」でない時だけ書き込みとみなす形に直し、node -e・awk・比べの式の作り値を足してから入れ直す。表は「今の止め」を今の物に揃え、関門で止められる行（checkout -f・git clean・Restart-Computer・shutdown・Set-MpPreference・horidashi・card-out --ask）も関門に入れるかを一行ずつ決める。
+5. 戻し方：settings.json の一行と「,」を消して会話を起こし直す（関門はもう戻してある）。
+見た：settings.json・block-wait.js の今と写し（cmp で同じ）・block-wait.log・w952-soto の中身・裏取り 3 回の返し。
+関門を足していた 02:31〜02:38 に弾いたのは block-wait.log で 6 件、どれも窓の試し（作り値 5 件・本物 1 件）で、ほかの仕事が誤って弾かれた物は無い。
+見ていない：働き手の一晩の仕事にこの関門を通した場合（入れていた間に働き手は走っていない）。
+自分で足した：関門の数行（戻した）。
+条件：書いた決めだけで止めていた物の一覧と、止めたか・止められない訳｜不合格｜reports/w952-kakikomi.md の表。物差しが揃わない（裏取り 3 回目・w952-ura3.md）
+条件：外の置き場へ書こうとして断られた記録（Edit と Bash の両方）｜合格｜w952-test.txt（Edit 01:06・Bash 02:32:15）。Bash の関門はその後 02:38 に戻した
+条件：ふつうの枠一つが止められずに最後まで通った記録｜不合格｜関門がふつうの命令を誤って弾く（w952-ura3.md）。関門を戻した今の形では 979 の記録が当たる
+条件：戻し方｜合格｜w952-kakikomi.md・w952-test.txt
+条件：仕上げの commit に Closes kfsr148-art/koushu-ops#95｜未実行｜止めたので打たない（棚 #95 は開いたまま）
+数の食い違い：無し（数を比べた話ではない。「食い違い」は記録の字と事実の食い違いで、直した）

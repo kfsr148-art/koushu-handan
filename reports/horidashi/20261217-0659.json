@@ -1,0 +1,186 @@
+{
+ "at": "2026-12-17T06:59:36.736Z",
+ "run": 4,
+ "plan": [
+  {
+   "id": "cc-releases",
+   "limit": 20,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "gh-skills",
+   "limit": 40,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "gh-topic",
+   "limit": 35,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "hn",
+   "limit": 35,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "note",
+   "limit": 35,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "zenn",
+   "limit": 32,
+   "trial": false,
+   "boost": true
+  },
+  {
+   "id": "npm",
+   "limit": 30,
+   "trial": false,
+   "boost": false
+  },
+  {
+   "id": "cc-commits",
+   "limit": 20,
+   "trial": true,
+   "boost": false
+  },
+  {
+   "id": "qiita",
+   "out": true
+  },
+  {
+   "id": "hatena",
+   "out": true
+  }
+ ],
+ "naoshi": [
+  "外した：はてなブックマーク（claude code）（二回続けて当たり 0 か取れない）",
+  "試す：Claude Code のコミット（公式）（控えから一つ）",
+  "先に掘る：Claude Code の版（公式）（前に当たり 11・上限 20）",
+  "先に掘る：GitHub の topic:claude-code-skills（新しく出来た物）（前に当たり 11・上限 40）",
+  "先に掘る：GitHub の topic:claude-code（更新が新しい順）（前に当たり 5・上限 35）",
+  "先に掘る：Hacker News（Claude Code）（前に当たり 5・上限 35）",
+  "先に掘る：note の #claudecode（前に当たり 5・上限 35）",
+  "先に掘る：Zenn の claudecode（前に当たり 2・上限 32）"
+ ],
+ "word": "",
+ "weights": {
+  "止まり": 3,
+  "遅れ": 3,
+  "落ち": 3,
+  "異変": 3,
+  "使用量": 3,
+  "調べ": 3
+ },
+ "sources": {
+  "cc-releases": {
+   "name": "Claude Code の版（公式）",
+   "ok": true,
+   "fetched": 10,
+   "fresh": 4,
+   "hits": 0
+  },
+  "gh-skills": {
+   "name": "GitHub の topic:claude-code-skills（新しく出来た物）",
+   "ok": true,
+   "fetched": 30,
+   "fresh": 21,
+   "hits": 0
+  },
+  "gh-topic": {
+   "name": "GitHub の topic:claude-code（更新が新しい順）",
+   "ok": true,
+   "fetched": 30,
+   "fresh": 25,
+   "hits": 0
+  },
+  "hn": {
+   "name": "Hacker News（Claude Code）",
+   "ok": true,
+   "fetched": 30,
+   "fresh": 28,
+   "hits": 1
+  },
+  "note": {
+   "name": "note の #claudecode",
+   "ok": true,
+   "fetched": 25,
+   "fresh": 25,
+   "hits": 1
+  },
+  "zenn": {
+   "name": "Zenn の claudecode",
+   "ok": true,
+   "fetched": 20,
+   "fresh": 20,
+   "hits": 0
+  },
+  "npm": {
+   "name": "npm の claude-code-plugin",
+   "ok": true,
+   "fetched": 30,
+   "fresh": 24,
+   "hits": 7
+  },
+  "cc-commits": {
+   "name": "Claude Code のコミット（公式）",
+   "ok": true,
+   "fetched": 20,
+   "fresh": 20,
+   "hits": 0
+  }
+ },
+ "picks": [
+  {
+   "src": "npm",
+   "srcName": "npm の claude-code-plugin",
+   "title": "aiwg：Reusable project context and specialist workflows for the AI tools you already use. AIWG places agents, skills, com",
+   "url": "git+https://github.com/jmagly/aiwg.git",
+   "trouble": "落ち",
+   "line": "落ちに効きそう（crash・fail・flaky）",
+   "score": 42
+  },
+  {
+   "src": "npm",
+   "srcName": "npm の claude-code-plugin",
+   "title": "kedovi：Claude Code · Codex 팀 개발 하네스: 룰 · 스킬(가이드)과 훅 · 커밋 검사(센서)로 의도 인터뷰 → 착수 전 확인 → 검사 → 리뷰를 지킴 · 메인은 대화, 작업은 리더 · 팀원 병렬",
+   "url": "git+https://github.com/evrenjo/kedovi.git",
+   "trouble": "遅れ",
+   "line": "遅れに効きそう（subagent・worktree）",
+   "score": 24
+  },
+  {
+   "src": "npm",
+   "srcName": "npm の claude-code-plugin",
+   "title": "tokenbuild：Build more. Use less. Cut costs and prove the savings.",
+   "url": "git+https://github.com/lidarstore/tokenbuild.git",
+   "trouble": "使用量",
+   "line": "使用量に効きそう（token・cost）",
+   "score": 9
+  },
+  {
+   "src": "hn",
+   "srcName": "Hacker News（Claude Code）",
+   "title": "Parallel – run many Claude Code agents side by side, each in its own worktree",
+   "url": "https://github.com/tjag01/parallel",
+   "trouble": "遅れ",
+   "line": "遅れに効きそう（parallel・worktree）",
+   "score": 6.477121254719663
+  },
+  {
+   "src": "note",
+   "srcName": "note の #claudecode",
+   "title": "Claude Code を毎日自動で動かして分かった、止まる理由と止める仕組み｜launchd・1日の上限・2回失敗で停止・ロック（実際の設定）",
+   "url": "https://note.com/kinkin_ai/n/n24817394807a",
+   "trouble": "止まり",
+   "line": "止まりに効きそう（止ま）",
+   "score": 6
+  }
+ ]
+}

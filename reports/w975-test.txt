@@ -1,0 +1,59 @@
+枠 975 と、枠 974 の panel-check で落ちた三つの直し（2026-12-22 18:5x・働き手 1）
+版：panel v369（PANEL_VER・verTag「panel v369（12月22日）」・panel-ver.txt・panel-core.js の VER・panel-core.js?_v=369 の五か所が揃っている）
+手元で回した物：node --check panel-core.js 通過・panel.html の中の script を抜いて node --check 通過。panel-check --static は窓が切り離しで回す（働き手は走らせていない）。
+
+==== 一 枠 974 の三つ（panel-check v368 の FAIL）====
+元：panel-check.js 885 行目と 1208 行目は字面「el.hidden = !(stepsOpen && (rows.length || FR.length));」を探す。v368 でこの行に「|| lastTashi.length」を足したので、
+  「三行の開け閉めの手が無い」と「くわしくの押した時の動きが変わった」の二つが落ちた。
+  「三つの箱が回らない：lastTashi is not defined」は、検査が paintStateLine を作り値の中で回す時に、外の lastTashi が無かったため。
+直し（panel.html の paintStateLine）：
+  - el.hidden の行は元の字のまま戻した。その次の行に「if (stepsOpen && TA.length) { el.hidden = false; }」を足した。
+  - lastTashi を直に読まず「var TA = (typeof lastTashi !== 'undefined' && lastTashi) ? lastTashi : [];」で受けた。釦の出し入れと行の並びは TA を使う。作り値では TA が空なので、前の動きと同じになる。
+字面の確かめ（node で panel.html を読んで）：
+  885・1208 行目の el.hidden の字 → 有る（true）
+  1208 行目の btnSteps の click の字 → 有る（true）
+  paintStateLine の中の lastTashi は typeof で守った一つの式の中だけ
+
+==== 二 枠 975：「ほか N枠」をやめて全部一行ずつ ====
+作っている所：panel-core.js の framesOf（panel.html の omoteRows の 'frames' と panel-view.js の PC.framesOf の両方がここを呼ぶ）。
+  前：if (L.length > 5) { … L = L.slice(0, 5); L.push('ほか ' + more + '枠'); }
+  今：この行を外した。並んでいる枠は何本でも同じ形で一行ずつ出し、まとめたり切ったりしない。ほかの箱の中身と見た目は変えていない。
+作り値：枠 950〜961 の 12 本（担当 窓・状態 並び・段 7/10）を framesOf に渡した（PC.VER 369）
+  12本→行 12・「ほか N枠」は無い
+  枠 950（窓）：並び・段 7/10
+  枠 951（窓）：並び・段 7/10
+  枠 952（窓）：並び・段 7/10
+  枠 953（窓）：並び・段 7/10
+  枠 954（窓）：並び・段 7/10
+  枠 955（窓）：並び・段 7/10
+  枠 956（窓）：並び・段 7/10
+  枠 957（窓）：並び・段 7/10
+  枠 958（窓）：並び・段 7/10
+  枠 959（窓）：並び・段 7/10
+  枠 960（窓）：並び・段 7/10
+  枠 961（窓）：並び・段 7/10
+  7本→行 7
+→ 合格（段の台帳に並んだ枠の数と、箱に出る行の数が同じ）
+
+==== 三 panel-check が前の決めのまま落ちる所（働き手は触っていない） ====
+panel-check.js 2961 行目は前の決め「五つまで＋ほか N枠」を見ている：「many.length === 6 && many[5] === 'ほか 2枠'」（7 本を渡す作り値）。
+v369 では 7 本は 7 行になるので、この行は落ちる。枠 975 の決めに合わせるなら「many.length === 7 && many.every(x => !/^ほか [0-9]+枠/.test(x))」に替え、3006 行目の ok の字の「五つまで＋ほか N枠」を「全部一行ずつ（枠 975）」に替える。
+panel-check.js は名指しされていないので触っていない。窓が直すか、直す手を名指しする。
+
+==== まだの物 ====
+- 公開のパネルに出た版の番号の写しと、箱に出た行の数の写しは、窓が押した後に撮る。
+- panel-check --static の 4 件目（台帳の数え手の作り値・枠 969 の orders-count.js から来た物）は、言われたとおり触っていない。
+
+## 公開と本物の写し（2026-12-22 20:33:45・窓）
+- 公開の panel-ver.txt（github.io を ?_=乱数 付きで読んだ）：369（配信の走り 0c66f3963c は success）
+state.json at 2026-12-22 20:33:26 JST
+frames 行数 9 ・ほか の行 0
+  枠 950（窓）：並び・段 7/10
+  枠 951（窓）：並び・段 2/4
+  枠 959（窓）：並び・段 1/5
+  枠 960（窓）：並び・段 1/4
+  枠 963（窓）：並び・段 5/6
+  枠 969（窓）：並び・段 0/5
+  枠 972（窓）：並び・段 4/6
+  枠 974（窓）：並び・段 0/4
+  枠 975（窓）：並び・段 4/6

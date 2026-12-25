@@ -1,0 +1,1017 @@
+{
+ "persona": "ichihime",
+ "name": "一姫",
+ "row": "標準（方言なし）",
+ "made": "2026-12-01",
+ "frame": "枠 四百五十六（棚 #36 の標準の百語）",
+ "drawers": [
+  "何を",
+  "なぜ",
+  "どうする",
+  "締め"
+ ],
+ "counts": {
+  "何を": 28,
+  "なぜ": 27,
+  "どうする": 26,
+  "締め": 27
+ },
+ "total": 108,
+ "entries": [
+  {
+   "drawer": "何を",
+   "word": "小判のピンズ",
+   "meaning": "筒子（ピンズ）全体。図柄は貨幣の形が元",
+   "usage": "小判のピンズを集めて攻めるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack",
+   "sourceCheck": "本文に「貨幣」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "じゃれひものソーズ",
+   "meaning": "索子（ソーズ）全体。図柄は貨幣を通す縄が元とされる",
+   "usage": "じゃれひものソーズは残すにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「縄」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "お宝のマンズ",
+   "meaning": "萬子（マンズ）全体。金銭の多寡を表す図柄とされる",
+   "usage": "お宝のマンズから一枚切るにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「金銭」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "一索の鳥さん",
+   "meaning": "一索。図柄は鳥（孔雀が多い）",
+   "usage": "一索の鳥さんは端っこ、先に逃がすにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「孔雀」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "白猫の白",
+   "meaning": "白（白板）。何も書いていない白い牌",
+   "usage": "白猫の白が二枚、鳴いて攻めるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack",
+   "sourceCheck": "本文に「白板」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "赤い首輪の中",
+   "meaning": "中（紅中）。赤い字の牌",
+   "usage": "赤い首輪の中は、重なるまで抱えるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「紅中」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "猫の目色の發",
+   "meaning": "發（緑發）。緑の字の牌",
+   "usage": "猫の目色の發を鳴いて攻めるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack",
+   "sourceCheck": "本文に「緑發」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "三毛の白・發・中",
+   "meaning": "三元牌の三種。三色なので三毛",
+   "usage": "三毛の白・發・中は、二枚そろえば抱えるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「三元牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "よそ猫の風（オタ風）",
+   "meaning": "客風牌。役にならない風牌。必ず東南西北の名と並べて言う",
+   "usage": "よそ猫の風、西から切るにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "both",
+   "sourceCheck": "本文に「客風牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "おなかの二〜八",
+   "meaning": "中張牌（タンヤオ牌）。数牌の二から八",
+   "usage": "おなかの二から八で攻めるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack",
+   "sourceCheck": "本文に「中張牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "おかわりのダブ南",
+   "meaning": "連風牌。場風と自風が重なった南",
+   "usage": "おかわりのダブ南、鳴いて攻めるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀牌",
+   "fits": "attack",
+   "sourceCheck": "本文に「ダブ南」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "すみっこ好きの一と九",
+   "meaning": "老頭牌・端牌。数牌の1と9",
+   "usage": "すみっこ好きの一と九を抱えて守るにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「端牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "とがり爪の三と七",
+   "meaning": "尖張牌。数牌の3と7",
+   "usage": "とがり爪の三と七は残すにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「尖張牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "迷子の〈牌の名〉",
+   "meaning": "孤立牌・浮き牌。対子も搭子も作っていない一枚",
+   "usage": "迷子の北から切るにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "both",
+   "sourceCheck": "本文に「浮き牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "初顔の生牌",
+   "meaning": "生牌。まだ場に一枚も出ていない牌。必ず牌の名と並べて言う",
+   "usage": "初顔の生牌、中は握って守るにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「生牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "四枚見えの塀",
+   "meaning": "壁。場と手で四枚（三枚）見えている牌",
+   "usage": "七筒が四枚見えの塀、八筒は切れるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「4枚ないし3枚」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "ふたご猫の〈牌の名〉",
+   "meaning": "対子。同じ牌の二枚組",
+   "usage": "ふたご猫の東は雀頭にするにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "both",
+   "sourceCheck": "本文に「対子」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "三匹きょうだいの〈牌の名〉",
+   "meaning": "暗刻。同じ牌の三枚組",
+   "usage": "三匹きょうだいの九萬で守るにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「暗刻」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "しっぽ並びの〈数の並び〉",
+   "meaning": "順子。同じ色の三つ続き",
+   "usage": "しっぽ並びの三四五索は崩さず進むにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「順子」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "両手招きの〈二枚〉",
+   "meaning": "両門（両面）の搭子。両側で受ける二枚",
+   "usage": "両手招きの四五筒を軸に攻めるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「両門」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "穴あきの〈二枚〉",
+   "meaning": "嵌張の搭子。間が一つ抜けた二枚",
+   "usage": "穴あきの三五萬は後回しにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "both",
+   "sourceCheck": "本文に「嵌張」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "行き止まりの〈二枚〉",
+   "meaning": "辺張の搭子。一二・八九の二枚",
+   "usage": "行き止まりの八九索から外すにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "both",
+   "sourceCheck": "本文に「辺張」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "金魚色の赤五",
+   "meaning": "赤ドラ。赤い五の牌。必ず色（萬・筒・索）と並べて言う",
+   "usage": "金魚色の赤五萬は宝物、使い切るにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「赤ドラ」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "看板猫の役牌",
+   "meaning": "役牌。三枚で役になる字牌。必ず牌の名と並べて言う",
+   "usage": "看板猫の役牌、發が二枚で攻めるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「役牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "隠れ家の〈牌の名〉",
+   "meaning": "安全牌。誰にも当たらない牌",
+   "usage": "隠れ家の北は最後まで持つにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「安全牌」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "足あとつきの現物",
+   "meaning": "現物。相手が既に捨てた牌と同じ牌",
+   "usage": "足あとつきの現物、二索から切るにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「現物」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "金の鈴のドラ",
+   "meaning": "ドラ。持つだけで点が上がる牌。必ず牌の名と並べて言う",
+   "usage": "金の鈴のドラ六筒は抱えて攻めるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "attack",
+   "sourceCheck": "本文に「ドラ」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "何を",
+   "word": "通り道の筋",
+   "meaning": "筋。一四七・二五八・三六九のつながり",
+   "usage": "五萬が通れば、通り道の二萬と八萬にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/麻雀用語一覧",
+   "fits": "defend",
+   "sourceCheck": "本文に「筋」あり",
+   "note": "言い回しは組み合わせて作った。元URLは種の語（牌の呼び名・図柄）の出どころ。牌の名を必ず一緒に言う"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "香箱座り",
+   "meaning": "前足を体の下にしまう座り方。休みつつ警戒も残す",
+   "usage": "香箱座りみたいに、形を固めて待つ手にゃ。",
+   "source": "https://www.businessinsider.jp/article/2502-cat-sleeping-positions/",
+   "fits": "defend",
+   "sourceCheck": "本文に「香箱」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "へそ天",
+   "meaning": "仰向けでお腹を出して寝る無防備な寝姿",
+   "usage": "へそ天みたいに、守りががら空きの手にゃ。",
+   "source": "https://www.businessinsider.jp/article/2502-cat-sleeping-positions/",
+   "fits": "defend",
+   "sourceCheck": "本文に「へそ天」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ふみふみ",
+   "meaning": "前足で交互に押す子猫の名残のしぐさ",
+   "usage": "ふみふみみたいに、じっくりこねて育てる手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "defend",
+   "sourceCheck": "本文に「ふみふみ」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "毛づくろい",
+   "meaning": "舌で毛並みを整えるしぐさ",
+   "usage": "毛づくろいが済んだみたいに、形が整ったにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "attack",
+   "sourceCheck": "本文に「毛づくろい」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "爪とぎ",
+   "meaning": "爪を研いで狩りに備えるしぐさ",
+   "usage": "爪とぎが済んだ猫みたいに、攻める用意ができたにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "attack",
+   "sourceCheck": "本文に「爪とぎ」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "猫じゃらし",
+   "meaning": "エノコログサの俗称。穂で猫をじゃれさせる",
+   "usage": "猫じゃらしが揺れたみたいに、飛びつきたい手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/エノコログサ",
+   "fits": "attack",
+   "sourceCheck": "本文に「猫じゃらし」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "肉球",
+   "meaning": "足の裏のやわらかい部分。足音を消す",
+   "usage": "肉球で歩くみたいに、静かに進める手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/肉球",
+   "fits": "both",
+   "sourceCheck": "本文に「音」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "ひげ",
+   "meaning": "ひげ（洞毛）で幅やすき間を測る",
+   "usage": "ひげで幅を測るみたいに、通れる道が見えるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/洞毛",
+   "fits": "defend",
+   "sourceCheck": "本文に「ネコ」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "暗がりで光る目",
+   "meaning": "目の奥の輝板（タペタム）が光を反射する",
+   "usage": "暗がりで光る目みたいに、ドラが光っているにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/輝板",
+   "fits": "attack",
+   "sourceCheck": "本文に「ネコ」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "足からの着地",
+   "meaning": "高い所から落ちても体をひねって足から降りる",
+   "usage": "足から着地する猫みたいに、崩れにくい手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "attack",
+   "sourceCheck": "本文に「着地」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "待ち伏せ",
+   "meaning": "猫の狩りは待ち伏せ型",
+   "usage": "待ち伏せの狩りみたいに、じっと構える手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "both",
+   "sourceCheck": "本文に「待ち伏せ」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "猫の集会",
+   "meaning": "夜、猫が集まって静かに過ごす習性",
+   "usage": "猫の集会みたいに、同じ色が集まったにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/猫の集会",
+   "fits": "attack",
+   "sourceCheck": "本文に「集」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "縄張りの見回り",
+   "meaning": "猫は縄張りを持ち、見回る",
+   "usage": "縄張りの見回りみたいに、端から固めるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/縄張り",
+   "fits": "defend",
+   "sourceCheck": "本文に「動物」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "猫ちぐら",
+   "meaning": "わらで編んだ猫の寝床（新潟などの民芸品）",
+   "usage": "猫ちぐらにこもるみたいに、ぬくぬく守るにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/猫つぐら",
+   "fits": "defend",
+   "sourceCheck": "本文に「藁」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "キャットタワー",
+   "meaning": "猫が登って遊ぶ背の高い家具",
+   "usage": "キャットタワーの一番上みたいに、高い手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/キャットタワー",
+   "fits": "attack",
+   "sourceCheck": "本文に「猫」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "毛玉",
+   "meaning": "毛づくろいで飲んだ毛が固まった物",
+   "usage": "毛玉みたいに、もつれてほどけない手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/毛玉",
+   "fits": "defend",
+   "sourceCheck": "本文に「猫」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "のどのゴロゴロ",
+   "meaning": "満足した時などにのどを鳴らす音",
+   "usage": "のどがゴロゴロ鳴るくらい、良い配牌にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "attack",
+   "sourceCheck": "本文に「ゴロゴロ」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "猫パンチ",
+   "meaning": "前足で素早くたたく動き",
+   "usage": "猫パンチみたいに、速くて軽い手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/猫パンチ",
+   "fits": "attack",
+   "sourceCheck": "本文に「パンチ」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "目が開く前の子猫",
+   "meaning": "子猫は生後しばらく目が開かない",
+   "usage": "目が開く前の子猫みたいに、育つ前の手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "defend",
+   "sourceCheck": "本文に「子猫」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "右手を上げた招き猫",
+   "meaning": "招き猫は右手で金運、左手で人を招くとされる",
+   "usage": "右手を上げた招き猫みたいに、お金を呼ぶ手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/招き猫",
+   "fits": "attack",
+   "sourceCheck": "本文に「金運」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "豪徳寺の招き猫",
+   "meaning": "招き猫発祥の地の一つとされる東京の寺。招き猫が並ぶ",
+   "usage": "豪徳寺の招き猫みたいに、福がずらりと並んだにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/豪徳寺",
+   "fits": "attack",
+   "sourceCheck": "本文に「招き猫」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "猫鍋",
+   "meaning": "土鍋に丸まって入った猫",
+   "usage": "猫鍋みたいに、丸まってやり過ごすにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/猫鍋",
+   "fits": "defend",
+   "sourceCheck": "本文に「土鍋」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "縁側の昼寝",
+   "meaning": "縁側＝家の外側の板敷き。日なたの昼寝場所（猫と結ぶのは作った見立て）",
+   "usage": "縁側の昼寝みたいに、急がなくて良い手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/縁側",
+   "fits": "defend",
+   "sourceCheck": "本文に「縁側」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "三毛猫のオス",
+   "meaning": "三毛猫のオスはごくまれ",
+   "usage": "三毛猫のオスくらい、珍しい配牌にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/三毛猫",
+   "fits": "attack",
+   "sourceCheck": "本文に「オス」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "フレーメン反応",
+   "meaning": "においをかいで口を半開きにする反応",
+   "usage": "フレーメン顔になるくらい、におう捨て牌にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/フレーメン反応",
+   "fits": "defend",
+   "sourceCheck": "本文に「ネコ」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "猫舌",
+   "meaning": "熱い物が苦手なこと",
+   "usage": "猫舌みたいに、熱い牌は冷めるまで待つにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/猫舌",
+   "fits": "defend",
+   "sourceCheck": "本文に「熱」あり"
+  },
+  {
+   "drawer": "なぜ",
+   "word": "今戸焼の招き猫",
+   "meaning": "江戸・浅草の今戸焼で作られた招き猫",
+   "usage": "今戸焼の招き猫みたいに、落とすと割れる手にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/今戸焼",
+   "fits": "defend",
+   "sourceCheck": "本文に「招き猫」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "猫まっしぐらにゃ",
+   "meaning": "キャットフードの宣伝文句「猫まっしぐら」＝一直線に向かう",
+   "usage": "攻めにゃ、猫まっしぐらにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/カルカン",
+   "fits": "attack",
+   "sourceCheck": "本文に「まっしぐら」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "隠した爪を出すにゃ",
+   "meaning": "「能ある鷹は爪を隠す」の逆。力を見せる時",
+   "usage": "攻めにゃ、隠した爪を出すにゃ。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "attack",
+   "sourceCheck": "本文に「能ある鷹」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "猫をかぶるにゃ",
+   "meaning": "猫被り＝本性を隠しておとなしくする",
+   "usage": "守りにゃ、猫をかぶってやり過ごすにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "defend",
+   "sourceCheck": "本文に「猫被り」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "借りてきた猫になるにゃ",
+   "meaning": "借りてきた猫＝いつもと違っておとなしい",
+   "usage": "守りにゃ、借りてきた猫になるにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "defend",
+   "sourceCheck": "本文に「借りてきた猫」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "猫足で進むにゃ",
+   "meaning": "猫足＝音を立てずにそっと歩く",
+   "usage": "攻めにゃ、猫足でそっと進むにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "attack",
+   "sourceCheck": "本文に「猫足」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "猫の手を貸すにゃ",
+   "meaning": "「猫の手も借りたい」から。一姫が手伝う",
+   "usage": "攻めにゃ、一姫が猫の手を貸すにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "attack",
+   "sourceCheck": "本文に「猫の手も借りたい」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "鈴を付けに行くにゃ",
+   "meaning": "「猫の首に鈴を付ける」＝難しい役目を引き受ける",
+   "usage": "攻めにゃ、一姫が鈴を付けに行くにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "attack",
+   "sourceCheck": "本文に「鈴」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "追い詰められたら噛みつくにゃ",
+   "meaning": "「窮鼠猫を噛む」＝追い詰められた弱者の反撃",
+   "usage": "攻めにゃ、追い詰められたら噛みつくにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "attack",
+   "sourceCheck": "本文に「窮鼠」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "黙って鼠を捕るにゃ",
+   "meaning": "「鳴く猫は鼠を捕らぬ」の逆。黙って実行",
+   "usage": "攻めにゃ、黙って鼠を捕るにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "attack",
+   "sourceCheck": "本文に「鳴く猫」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "猫またぎにゃ",
+   "meaning": "「猫も跨いで通る」＝見向きもしない",
+   "usage": "守りにゃ、危ない勝負は猫またぎにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "defend",
+   "sourceCheck": "本文に「跨いで」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "猫の目で切り替えるにゃ",
+   "meaning": "猫の眼＝状況で目まぐるしく変わる",
+   "usage": "相手が動いたら、猫の目で守りに変えるにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "both",
+   "sourceCheck": "本文に「猫の眼」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "こたつで丸くなるにゃ",
+   "meaning": "童謡「雪」の「猫はこたつで丸くなる」",
+   "usage": "守りにゃ、こたつで丸くなるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/雪 (童謡)",
+   "fits": "defend",
+   "sourceCheck": "本文に「猫は」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "高い所へ逃げるにゃ",
+   "meaning": "猫は高い所を好み、危ない時に登る",
+   "usage": "守りにゃ、高い所へ逃げるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "defend",
+   "sourceCheck": "本文に「高い所」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "毛を逆立てるにゃ",
+   "meaning": "猫は威嚇の時に毛を逆立てる",
+   "usage": "攻めにゃ、毛を逆立てて押すにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "attack",
+   "sourceCheck": "本文に「逆立」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "千客万来にゃ",
+   "meaning": "千客万来＝客がひっきりなしに来ること",
+   "usage": "攻めにゃ、良い牌が千客万来にゃ。",
+   "source": "https://ja.wiktionary.org/wiki/千客万来",
+   "fits": "attack",
+   "sourceCheck": "本文に「客」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "まず猫だましにゃ",
+   "meaning": "猫騙し＝相撲の立合いで手を叩いて驚かす奇襲",
+   "usage": "攻めにゃ、まず猫だましにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/猫騙し",
+   "fits": "attack",
+   "sourceCheck": "本文に「相撲」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "果報は寝て待つにゃ",
+   "meaning": "果報は寝て待て＝焦らず時を待つ",
+   "usage": "守りにゃ、果報は寝て待つにゃ。",
+   "source": "https://ja.wiktionary.org/wiki/果報は寝て待て",
+   "fits": "defend",
+   "sourceCheck": "本文に「果報」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "狩りの時間にゃ",
+   "meaning": "猫は明け方と夕方に活発に狩りをする",
+   "usage": "攻めにゃ、狩りの時間にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "attack",
+   "sourceCheck": "本文に「狩り」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "ごめん寝にゃ",
+   "meaning": "顔を伏せて謝るように寝る寝姿",
+   "usage": "守りにゃ、今回はごめん寝にゃ。",
+   "source": "https://www.businessinsider.jp/article/2502-cat-sleeping-positions/",
+   "fits": "defend",
+   "sourceCheck": "本文に「ごめん寝」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "シャーと押し返すにゃ",
+   "meaning": "猫が威嚇する時の声",
+   "usage": "攻めにゃ、シャーと押し返すにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "attack",
+   "sourceCheck": "本文に「シャー」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "抜き足差し足にゃ",
+   "meaning": "抜き足＝音を立てないようにそっと足を上げて歩く",
+   "usage": "守りにゃ、抜き足差し足で帰るにゃ。",
+   "source": "https://ja.wiktionary.org/wiki/抜き足",
+   "fits": "defend",
+   "sourceCheck": "本文に「足」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "箱に入るにゃ",
+   "meaning": "猫は狭い箱に入りたがる",
+   "usage": "守りにゃ、箱に入ってやり過ごすにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "defend",
+   "sourceCheck": "本文に「箱」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "夜の運動会にゃ",
+   "meaning": "夜中に猫が走り回ること（作った言い回し）",
+   "usage": "攻めにゃ、夜の運動会にゃ。",
+   "source": "作った言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "どうする",
+   "word": "一姫におまかせにゃ",
+   "meaning": "一姫の決め台詞（作った）",
+   "usage": "攻めにゃ、一姫におまかせにゃ。",
+   "source": "作った言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫に小判",
+   "meaning": "値打ちの分からない者には無意味",
+   "usage": "猫に小判、でも一姫はドラが好きにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "attack",
+   "sourceCheck": "本文に「猫に小判」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫にまたたび",
+   "meaning": "大好物のたとえ",
+   "usage": "猫にまたたび、一姫にドラにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "attack",
+   "sourceCheck": "本文に「またたび」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫を追うより魚をのけよ",
+   "meaning": "追い払うより根本を正せ",
+   "usage": "猫を追うより魚をのけよ、と言うにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "defend",
+   "sourceCheck": "本文に「魚をのけよ」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫の額",
+   "meaning": "とても狭い場所",
+   "usage": "猫の額くらいの待ちでも、当たれば上がりにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "attack",
+   "sourceCheck": "本文に「猫の額」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫も杓子も",
+   "meaning": "誰も彼も",
+   "usage": "猫も杓子も攻める日は、守るが勝ちにゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "defend",
+   "sourceCheck": "本文に「猫も杓子も」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫の子一匹いない",
+   "meaning": "誰もいなくてひっそりしている",
+   "usage": "猫の子一匹いない場なら、通り放題にゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "attack",
+   "sourceCheck": "本文に「猫の子一匹」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫撫で声",
+   "meaning": "機嫌を取る甘い声",
+   "usage": "猫撫で声の誘いには、乗らないのが一姫にゃ。",
+   "source": "https://news.mynavi.jp/article/20220830-2417846/",
+   "fits": "defend",
+   "sourceCheck": "本文に「猫撫で声」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫に鰹節",
+   "meaning": "好物をそばに置くと危ない＝油断できない",
+   "usage": "猫に鰹節、ドラのそばは危ないにゃ。",
+   "source": "https://ja.wikiquote.org/wiki/日本の諺",
+   "fits": "defend",
+   "sourceCheck": "本文に「猫に鰹節」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫は三年の恩を三日で忘れる",
+   "meaning": "猫は恩をすぐ忘れるという言い伝え",
+   "usage": "三日で忘れる猫でも、放銃は忘れないにゃ。",
+   "source": "https://www.excite.co.jp/news/article/nekochan_cat49801/",
+   "fits": "defend",
+   "sourceCheck": "本文に「3日」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫が顔を洗うと雨",
+   "meaning": "猫が顔を洗うと雨になるという言い伝え",
+   "usage": "猫が顔を洗うと雨、荒れる前に帰るにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/観天望気",
+   "fits": "defend",
+   "sourceCheck": "本文に「ネコが顔を洗うと雨」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫に九生あり",
+   "meaning": "猫は九つの命を持つという西洋の言い伝え",
+   "usage": "猫に九生あり、一度の負けは平気にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコの文化",
+   "fits": "both",
+   "sourceCheck": "本文に「九生」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "好奇心は猫を殺す",
+   "meaning": "余計な詮索は身を滅ぼす（英語のことわざ）",
+   "usage": "好奇心は猫を殺す、深追いは危ないにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/好奇心は猫を殺す",
+   "fits": "defend",
+   "sourceCheck": "本文に「好奇心」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "犬は人につき猫は家につく",
+   "meaning": "犬は飼い主に、猫は家になつく",
+   "usage": "猫は家につく、一姫はご主人につくにゃ。",
+   "source": "https://www.excite.co.jp/news/article/nekochan_cat49801/",
+   "fits": "both",
+   "sourceCheck": "本文に「猫は家に付く」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "吾輩は猫である",
+   "meaning": "夏目漱石の小説。書き出し「名前はまだ無い」",
+   "usage": "吾輩は猫である、役はまだ無いにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/吾輩は猫である",
+   "fits": "defend",
+   "sourceCheck": "本文に「名前はまだ」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "長靴をはいた猫",
+   "meaning": "知恵で主人を出世させる猫の昔話",
+   "usage": "長靴をはいた猫みたいに、ご主人を勝たせるにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/長靴をはいた猫",
+   "fits": "attack",
+   "sourceCheck": "本文に「主人」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "シュレーディンガーの猫",
+   "meaning": "箱を開けるまで結果が決まらない思考実験",
+   "usage": "箱を開けるまで分からない、裏ドラも同じにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/シュレーディンガーの猫",
+   "fits": "both",
+   "sourceCheck": "本文に「箱」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "黒猫は福猫",
+   "meaning": "日本では黒猫は福を招く「福猫」とされた",
+   "usage": "黒猫は福猫、横切っても平気にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/黒猫",
+   "fits": "attack",
+   "sourceCheck": "本文に「福猫」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫は寝子",
+   "meaning": "ネコの語源説の一つ「寝る子」",
+   "usage": "猫は寝子、寝て待つのも仕事にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ネコ",
+   "fits": "defend",
+   "sourceCheck": "本文に「寝子」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫背",
+   "meaning": "背中が丸まった姿勢",
+   "usage": "猫背になるほど悩む手じゃないにゃ。",
+   "source": "https://ja.wiktionary.org/wiki/猫背",
+   "fits": "both",
+   "sourceCheck": "本文に「背」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫糞（ねこばば）",
+   "meaning": "拾い物を黙って自分の物にする。猫が糞に砂をかけて隠すことから",
+   "usage": "ロンで点棒をねこばば、とはいかないにゃ。",
+   "source": "https://ja.wiktionary.org/wiki/猫糞",
+   "fits": "defend",
+   "sourceCheck": "本文に「ねこばば」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "おなかすいたにゃ",
+   "meaning": "一姫のぼやき（作った）",
+   "usage": "一姫、頭を使っておなかすいたにゃ。",
+   "source": "作った言葉",
+   "fits": "both"
+  },
+  {
+   "drawer": "締め",
+   "word": "おやつの時間",
+   "meaning": "一姫のぼやき（作った）",
+   "usage": "上がったら、おやつの時間にゃ。",
+   "source": "作った言葉",
+   "fits": "attack"
+  },
+  {
+   "drawer": "締め",
+   "word": "なでてほしいにゃ",
+   "meaning": "一姫のぼやき（作った）",
+   "usage": "守りきったら、ご主人になでてほしいにゃ。",
+   "source": "作った言葉",
+   "fits": "defend"
+  },
+  {
+   "drawer": "どうする",
+   "word": "左手で招くにゃ",
+   "meaning": "招き猫は左手で人（客）を招くとされる",
+   "usage": "攻めにゃ、左手で良い牌を招くにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/招き猫",
+   "fits": "attack",
+   "sourceCheck": "本文に「左手」あり"
+  },
+  {
+   "drawer": "どうする",
+   "word": "商売繁盛にゃ",
+   "meaning": "招き猫は商売繁盛の縁起物",
+   "usage": "攻めにゃ、点棒が商売繁盛にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/招き猫",
+   "fits": "attack",
+   "sourceCheck": "本文に「商売繁盛」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "100万回生きたねこ",
+   "meaning": "何度も生まれ変わる猫の絵本（佐野洋子）",
+   "usage": "百万回生きた猫みたいに、何度でもやり直すにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/100万回生きたねこ",
+   "fits": "both",
+   "sourceCheck": "本文に「佐野洋子」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "猫又",
+   "meaning": "年を取った猫は尾が二つに分かれて猫又になるという言い伝え",
+   "usage": "長生きすれば猫又、粘れば聴牌にゃ。",
+   "source": "https://ja.wikipedia.org/wiki/猫又",
+   "fits": "defend",
+   "sourceCheck": "本文に「尾」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "眠り猫",
+   "meaning": "日光東照宮の彫刻（伝・左甚五郎）。眠って見える猫",
+   "usage": "眠り猫みたいに、寝たふりで見張るにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/眠り猫",
+   "fits": "defend",
+   "sourceCheck": "本文に「左甚五郎」あり"
+  },
+  {
+   "drawer": "締め",
+   "word": "ねこまんま",
+   "meaning": "飯に鰹節や味噌汁をかけた簡単な食事",
+   "usage": "ねこまんまでも、おなかがふくれれば上がりにゃ。",
+   "source": "https://ja.wikipedia.org/wiki/ねこまんま",
+   "fits": "attack",
+   "sourceCheck": "本文に「鰹節」あり"
+  }
+ ]
+}

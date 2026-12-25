@@ -1,0 +1,37 @@
+name: 組める声の名を総なめで書く（枠507）
+# 枠 507（2026-12-04）：方言ごとに人格×語り口×印×攻守×頭の一言×書いた文の鍵を全部回し、組める声の名を書く（tools/w507-enum.js）。
+#   乱数の数え（w507-reach.yml）と合わせ、どちらにも出ない声だけを「呼ばれない」とする。数えるだけ。main へ押さない。
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: koushu-w507-enum
+  cancel-in-progress: false
+jobs:
+  enum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        dial: [std, miyazaki, hakata, osaka, kyoto, aomori, okinawa, bushi, yoji]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/
+            /koushu-handan.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: 回す
+        run: |
+          mkdir -p out
+          timeout 900 node --max-old-space-size=4096 tools/w507-enum.js ${{ matrix.dial }} out/enum-${{ matrix.dial }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w507-enum-${{ matrix.dial }}
+          path: out
+          retention-days: 7
