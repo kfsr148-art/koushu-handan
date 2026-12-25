@@ -246,7 +246,7 @@ function horiTanaRes(nowS, sub) {   /* 枠 999：sub＝返りの置き場の名�
 function horiTopView() {
   const v = horiTopMain();
   // 枠 997 の残り（枠 1041・v376）：尽きるまで掘る走りの様子（reports/horidashi/hori/state.json の done・updatedAt＝horidashi-okiba.js status の hori と同じ元）。パネルは done が false で updatedAt が 20 分以内の間だけ「掘るのを止める」を出す
-  let run = null; try { const st = JSON.parse(fs.readFileSync(path.join(process.env.HD_HORI_DIR || path.join(ROOT, 'reports', 'horidashi'), 'hori', 'state.json'), 'utf8').replace(/^\uFEFF/, '')); const ua = Date.parse(String(st.updatedAt || '')); run = { done: st.done === true, at: isNaN(ua) ? 0 : Math.floor(ua / 1000) }; } catch (e) { run = null; }
+  let run = null; try { const st = JSON.parse(fs.readFileSync(path.join(process.env.HD_HORI_DIR || path.join(ROOT, 'reports', 'horidashi'), 'hori', 'state.json'), 'utf8').replace(/^\uFEFF/, '')); const ua = Date.parse(String(st.updatedAt || '')); run = { done: st.done === true, at: isNaN(ua) ? 0 : Math.floor(ua / 1000), n: (typeof st.total === 'number' && st.total >= 0) ? Math.floor(st.total) : null }; } catch (e) { run = null; }   /* 枠 997（v378）：n＝今まで貯まった数（state の total・パネルは掘っている間「今 N件貯まった」） */
   return v ? Object.assign({}, v, horiTanaRes(Math.floor(Date.now() / 1000)), { run: run }) : null;
 }
 function horiTopMain() {
@@ -592,6 +592,32 @@ function stepLogOf(d, now) {
   } catch (e) { return null; }
 }
 
+// 枠 996（v378）：止まった枠と並びの待ち（返事パネルの「鳴らし直す」「先に」）。元は ~/.claude/job-steps/*.txt（一枠一枚・done/ と shelf/ は見ない）。
+//   一枚から：「仕事:」の行の枠 N／「枠:」の受領の刻（日本の時計）／「見込み N分」（司令・回しの行）／段（[ ] と [x]）／「つながり:」の「並び：…」。
+//   止まった＝残りの段があり、段が一つ以上済んでいるか窓の今の仕事（stat が作業中の subj の頭の枠）で、受領＋見込みの刻を過ぎ、一枚の刻（段が最後に動いた刻）から 15 分以上たった物。
+//   rows＝[{no, name, min（何分進んでいない）, over（見込みを何分過ぎた）}]（進んでいない長い順）／after＝{枠の番号: 並びの字}（「の後」を含み「未記入」を含まない物だけ＝前へ出せない訳）。読めない時は null
+function stallView(d, now) {
+  try {
+    const dir = path.join(process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), 'job-steps');
+    if (!fs.existsSync(dir)) { return null; }
+    const cur = {}; if (String(d.stat || '') === '作業中') { const sh = String(d.subj || '').split('：')[0].replace(/（[^）]*）/g, ''); if (/枠/.test(sh)) { (sh.match(/[0-9]+/g) || []).forEach(k => { cur[String(Number(k))] = true; }); } }
+    const rows = [], after = {};
+    fs.readdirSync(dir).filter(f => /^[0-9]{8}-[0-9]{6}-[0-9]+[.]txt$/.test(f)).forEach(f => {
+      const p = path.join(dir, f), t = fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, ''), mt = Math.floor(fs.statSync(p).mtimeMs / 1000);
+      const job = ((/^仕事:[ ]*(.*)$/m.exec(t) || [])[1] || '').trim(), fk = (/枠[ 　]*([0-9]+)/.exec(job) || [])[1]; if (!fk) { return; }
+      const no = String(Number(fk)), nara = ((/^つながり:.*?並び：([^｜\r\n]*)/m.exec(t) || [])[1] || '').trim();
+      if (nara && /の後/.test(nara) && !/未記入/.test(nara)) { after[no] = nara.slice(0, 60); }
+      const open = (t.match(/^\[ \]/gm) || []).length, done = (t.match(/^\[x\]/gim) || []).length;
+      if (!open || !(done > 0 || cur[no])) { return; }
+      const fm = /^枠:[ ]*([0-9]{4})-([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2})(?::([0-9]{2}))?/m.exec(t), mk = Number((/見込み[ ]*([0-9]+)分/.exec(t) || [])[1]) || 0;
+      if (!fm || !mk) { return; }
+      const inAt = Math.floor(Date.UTC(+fm[1], +fm[2] - 1, +fm[3], +fm[4] - 9, +fm[5], +(fm[6] || 0)) / 1000), min = Math.floor((now - mt) / 60), over = Math.floor((now - inAt - mk * 60) / 60);
+      if (over > 0 && min >= 15) { rows.push({ no: no, name: job.replace(/^（橋）/, '').replace(/\s+/g, ' ').slice(0, 60), min: min, over: over }); }
+    });
+    rows.sort((a, b) => b.min - a.min);
+    return { rows: rows, after: after, at: now };
+  } catch (e) { return null; }
+}
 function panelView(d, notices, ntfySent, now) {
   d = d || {}; now = now || Math.floor(Date.now() / 1000);
   const rows = Array.isArray(notices) ? notices : [];
@@ -609,7 +635,7 @@ function panelView(d, notices, ntfySent, now) {
   return { stepLog: stepLogOf(d, now), ...(function () { const all0 = hops.map(x => ({ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：' + x.line })).concat(redAll0.map(x => Object.assign({}, x, { t: KAN(x.t) }))); const strip = x => ({ k: x.k, t: x.t });
     // 枠 1037：溜める物は異変にも様子にも出さず、件数だけの一行を様子の側に一つ（控えが読めない時は出さない）
     const all = all0.filter(x => !x.tame), tn = tameCount(now, all0);
-    return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip).concat(tn > 0 ? [{ k: 'tame', t: '溜めた異変 ' + tn + ' 件（一日一回まとめて直す）' }] : []), tameN: tn }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), horiTop: horiTopView(), ytTop: ytTopView(), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst(), (function () { try { return PC.jobTitle({ eta: { omote: omoteView(d, now) }, stat: d.stat, subj: String(d.subj || '') }); } catch (e) { return ''; } })()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
+    return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip).concat(tn > 0 ? [{ k: 'tame', t: '溜めた異変 ' + tn + ' 件（一日一回まとめて直す）' }] : []), tameN: tn }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), horiTop: horiTopView(), ytTop: ytTopView(), stall: stallView(d, now), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst(), (function () { try { return PC.jobTitle({ eta: { omote: omoteView(d, now) }, stat: d.stat, subj: String(d.subj || '') }); } catch (e) { return ''; } })()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
 }
 // v203（枠 五十）：omote／ura は {lines（様子を写すと同じ字。パネルの画面には出さない）, endAt（HH:MM・JST）, endSec, src（元の数の一言）, 元の数…}。E は d.eta（endat.js）。
 // v204（枠 五十一）：panel＝パネルの箱が今出している物だけ（gauge＝ゲージの横の小さい字・end＝「全部終わる見込み HH:MM」の一行。裏方は done／run も）。src・始まり・lines は state.json の中だけ。
@@ -685,7 +711,7 @@ function nidaimeView(nowArg) {
 }
 
 // 字の組み立ては panel-core.js の物をそのまま出す（panel-check.js・endat の検査が読む口。写しではない）
-module.exports = { nidaimeView, holdRed, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
+module.exports = { stallView, nidaimeView,holdRed, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
 
 if (require.main === module) {
   // 使い方：node panel-view.js <state.json の道> [<出し先の道>]  出し先が無ければ標準出力（PowerShell の文字化けを避けるため、見張りは道を渡す）

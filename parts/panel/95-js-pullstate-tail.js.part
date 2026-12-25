@@ -29,7 +29,7 @@
         /* v166：手番が閉じている間の雲待ちは、状態を作業中にせず、手待ちの下に一行（検査中：題・見込み HH:MM）。state.json の kumo。 */
         lastNya = (d.panelView && typeof d.panelView.nya === 'string') ? d.panelView.nya : '';   /* 枠 三百七十五 */
         lastHori = (d.panelView && d.panelView.hori && typeof d.panelView.hori === 'object') ? d.panelView.hori : null; try { paintOkiba(); } catch (e) { }   /* 枠 886 */
-        lastHoriTop = (d.panelView && d.panelView.horiTop && typeof d.panelView.horiTop === 'object') ? d.panelView.horiTop : null; try { var hsB = $('horiStopBox'), hR = (lastHoriTop && lastHoriTop.run && typeof lastHoriTop.run === 'object') ? lastHoriTop.run : null; if (hsB) { hsB.hidden = !(hR && hR.done === false && Number(hR.at) > 0 && Math.floor(Date.now() / 1000) - Number(hR.at) <= 1200); } } catch (e) { }   /* 枠 997 の残り（v376）：掘るのを止めるは尽きるまで掘る走りの間だけ（done が false・刻が 20 分以内） */ try { paintHoriTop(); } catch (e) { }   /* 枠 998（v373）：置き場の上の 10 件 */
+        lastHoriTop = (d.panelView && d.panelView.horiTop && typeof d.panelView.horiTop === 'object') ? d.panelView.horiTop : null; try { var hsB = $('horiStopBox'), hR = (lastHoriTop && lastHoriTop.run && typeof lastHoriTop.run === 'object') ? lastHoriTop.run : null; if (hsB) { hsB.hidden = !(hR && hR.done === false && Number(hR.at) > 0 && Math.floor(Date.now() / 1000) - Number(hR.at) <= 1200); var hcE = $('horiCount'); if (hcE) { hcE.textContent = (hR && typeof hR.n === 'number' && hR.n >= 0) ? '今 ' + Math.floor(hR.n) + '件貯まった（' + hmJst(hR.at) + '）' : '貯まった数はまだ取れない'; } } } catch (e) { }   /* 枠 997（v378）：掘っている間は今何件貯まったか */ try { lastStall = (d.panelView && d.panelView.stall && typeof d.panelView.stall === 'object') ? d.panelView.stall : null; paintNarashi(); } catch (e) { }   /* 枠 996（v378）：止まった枠と並びの待ち */   /* 枠 997 の残り（v376）：掘るのを止めるは尽きるまで掘る走りの間だけ（done が false・刻が 20 分以内） */ try { paintHoriTop(); } catch (e) { }   /* 枠 998（v373）：置き場の上の 10 件 */
         lastYtTop = (d.panelView && d.panelView.ytTop && typeof d.panelView.ytTop === 'object') ? d.panelView.ytTop : null; try { paintYtTop(); } catch (e) { }   /* 枠 999（v375）：YouTube の要点の置き場 */
         lastTemoto = (typeof d.temoto === 'string') ? d.temoto : ''; lastModel = (d.panelView && d.panelView.model && typeof d.panelView.model === 'object') ? d.panelView.model : null;   /* v287 */ lastYoshiOpen = (d.panelView && Array.isArray(d.panelView.yoshiOpen)) ? d.panelView.yoshiOpen.filter(function (m) { return typeof m === 'string' && /^y[0-9]{4}-[0-9]{4}/.test(m); }) : []; lastHumanOp = hopList(d); hopReady = true; try { paintYoshiBtn(); } catch (e) { } lastShadowBox = (d.panelView && d.panelView.shadowBox && typeof d.panelView.shadowBox === 'object') ? d.panelView.shadowBox : null; lastShelf = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf === 'object') ? d.panelView.shelf : null; try { var wj = (d.panelView && d.panelView.weekJob && typeof d.panelView.weekJob === 'object') ? d.panelView.weekJob : null, wjB = $('weekJob'), wjCapT = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf.capacity === 'string') ? d.panelView.shelf.capacity : ''; if (wjB) { var sn = (d.panelView && d.panelView.sent && typeof d.panelView.sent === 'object') ? d.panelView.sent : null; $('wjEst').textContent = (sn && (sn.n | 0) > 0) ? ('枠 ' + (sn.n | 0) + '件・予定 ' + (Math.round((Number(sn.pct) || 0) * 10) / 10).toFixed(1) + '%') : '';   /* v273（枠 三百五十六・本人の決め）：赤い行のカッコ（予定%の元の短い字）は頭の字と重なって読めないので消した。sent.src の値は残す（字には出さない） */ $('wjNow').textContent = (sn && (sn.n | 0) > 0 && typeof sn.sess === 'number') ? ('セッション ' + (Math.round((Number(sn.sess) || 0) * 10) / 10).toFixed(1) + '%') : ''; $('wjCap').textContent = wjCapT; var eAt = (d.panelView && d.panelView.all && typeof d.panelView.all.fullEndAt === 'string' && d.panelView.all.fullEndAt) ? d.panelView.all.fullEndAt : ((d.panelView && d.panelView.all && typeof d.panelView.all.endAt === 'string' && d.panelView.all.endAt) ? d.panelView.all.endAt : '');   /* 枠 810（v329）：終了予定は順番待ちを一件ずつ足した全部の終わり（endat.js の fullEndAt）。無い時は今の仕事の終わり */ try { var pvA = (d.panelView && d.panelView.all) || {}, eSec = (Number(pvA.fullEndSec) > 0 && pvA.fullEndAt) ? Number(pvA.fullEndSec) : ((Number(pvA.endSec) > 0 && pvA.endAt && !pvA.fullEndAt) ? Number(pvA.endSec) : 0); if (eAt && eSec > 0 && typeof window !== 'undefined' && window.PanelCore && window.PanelCore.mdhm) { eAt = window.PanelCore.mdhm(eSec); } } catch (e) { }   /* 枠 1041 の足し5（v376）：終了予定はいつも月日つき「12月24日 18:05」（日本の時計・endat.js の fullEndSec／endSec から。秒が無い古い state は今までの HH:MM） */ var wjE = $('wjEnd'); if (wjE) { var wjNo = !eAt && d.stat === '作業中'; wjE.textContent = eAt ? ('終了予定 ' + eAt) : (wjNo ? '終了予定 未記入' : ''); wjE.classList.toggle('wj-none', wjNo); }   /* 枠 797（v325）：作業中なのに刻が無い（窓が仕事の台帳を立てる前に動いた）時は黙って消さず赤で「終了予定 未記入」 */   /* v286（枠 四百三十）：刻が無い時は出さない（前は 0:00） */ var wl = $('wjLoop'); if (wl) { wl.textContent = (d.panelView && typeof d.panelView.loopLine === 'string') ? d.panelView.loopLine : ''; }   /* v278（枠 三百七十六）：直しの輪の一行（古い待ちの赤い行は外した） */
           wjB.hidden = false; }   /* v253（枠 二百七十六）：終了予定は常に出す（仕事が無い時・実測が無い時も 0:00） */   /* v237（枠 二百三十五）：下の『見込み』『今まで』は消し、送ってまだ終わっていない枠（窓も雲も合わせ）の件数と使用予定%。セッション（wjCap）は残す */ } catch (e) { }   /* v226（枠 百六十五）：今の仕事の週の使用量（state.json の panelView.weekJob・仕事が無い時は載らない） */ try { paintShelf(); } catch (e) { }   /* v225（枠 百六十二）：棚の釦と一覧の材料（state.json の panelView.shelf） */   /* v224（枠 百五十六）：影の仕事の箱（state.json の panelView.shadowBox・走っている間だけ載る） */
@@ -321,6 +321,53 @@
     var its = (s && Array.isArray(s.ideaList)) ? s.ideaList : [];
     box.innerHTML = '<div class="sh-h">案 ' + n + '件（寝かせてある・本人が「やる」と言うまで回さない）</div>' + (its.length ? its.map(function (x) { return '<p class="sh-i"><span class="sh-t">#' + (x.no | 0) + ' ' + esc(String(x.what || x.title || '')) + '</span><span class="sh-m">今はやらない訳：' + esc(String(x.why || '')) + '</span></p>'; }).join('') : '<p class="sh-i">' + (n > 0 ? '案の一覧がまだ届いていない（棚の控えが次に組まれると出る）' : '案はありません。') + '</p>');
   }
+  /* 枠 996（v378）：「鳴らし直す」と「先に」。材料は state.json の panelView.stall（panel-view.js の stallView・元は ~/.claude/job-steps の一枠一枚）：
+     rows＝止まった枠（{no, name, min＝段が最後に動いてから何分, over＝見込みの刻を何分過ぎたか}）／after＝{枠の番号: 並びの字}（先に済ませる物があって前へ出せない枠）／at＝見た刻。
+     送りは今ある釦と同じ ntPub（受け口の道・無ければ ntfy）。『narashi <枠>』＝その枠の鈴をもう一度窓へ／『sakini <枠>』＝その枠を待ちの一番前へ／『sakimodosu <枠>』＝先にやらせる前の順へ戻す。
+     続けて押しても一度だけ：送れた枠はこの端末に刻を残し（kh_narashi）、30 分は「鳴らした HH:MM」で押せない。送っている間も押せない。走っている仕事は止めない（今の枠の行には「先に」を出さない） */
+  var lastStall = null, narashiOpen = false, narashiSent = {}, sakiSent = {}, NR_KEY = 'kh_narashi', SK_KEY = 'kh_sakini', NR_HOLD = 1800;
+  function lsObj(k) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && typeof v === 'object') ? v : null; } catch (e) { return null; } }
+  function lsPut(k, v) { try { if (v == null) { localStorage.removeItem(k); } else { localStorage.setItem(k, JSON.stringify(v)); } } catch (e) { } }
+  function hmJst(sec) { var t = new Date((Number(sec) + 9 * 3600) * 1000); return ('0' + t.getUTCHours()).slice(-2) + ':' + ('0' + t.getUTCMinutes()).slice(-2); }
+  function narashiAt(no, nowS) { var m = lsObj(NR_KEY) || {}, at = Number(m[no]) || 0; return (at > 0 && nowS - at < NR_HOLD) ? at : 0; }
+  function paintNarashi() {
+    var b = $('btnNarashi'), box = $('narashiBox'), S = (lastStall && typeof lastStall === 'object') ? lastStall : null, nowS = Math.floor(Date.now() / 1000);
+    var rows = (S && Array.isArray(S.rows)) ? S.rows.filter(function (x) { return x && /^[0-9]{1,5}$/.test(String(x.no)); }) : [];
+    if (b) { b.textContent = rows.length ? '鳴らし直す ' + rows.length + '件' : '鳴らし直す'; b.setAttribute('aria-expanded', narashiOpen ? 'true' : 'false'); }
+    if (!box) { return; } box.hidden = !narashiOpen; if (!narashiOpen) { return; }
+    box.innerHTML = '<div class="sh-h">止まった枠（見込みの刻を過ぎて段が進んでいない）' + (S && Number(S.at) > 0 ? '・' + hmJst(S.at) + ' に見た' : '') + '</div>'
+      + (rows.length ? rows.map(function (x) {
+        var no = String(x.no), st = narashiSent[no], at = narashiAt(no, nowS), lab = st ? st.t : (at ? '鳴らした ' + hmJst(at) : '鳴らす'), off = !!(st && st.busy) || !!at;
+        return '<div class="sh-i ht-i"><span class="ht-b"><span class="sh-t">枠 ' + esc(no) + '・' + (x.min | 0) + '分進んでいない</span><span class="sh-m">' + esc(String(x.name || '')) + ((x.over | 0) > 0 ? '・見込みを ' + (x.over | 0) + '分過ぎた' : '') + '</span></span><button type="button" class="cpall ht-go nr-go" data-no="' + esc(no) + '"' + (off ? ' disabled' : '') + '>' + esc(lab) + '</button></div>';
+      }).join('') : '<p class="sh-i">' + (S ? '止まった枠は無い。' : '止まった枠の様子がまだ届いていない（VAIO の見張りが次に state.json を書くと出る）。') + '</p>');
+  }
+  function narashiSend(btn) {
+    var no = String(btn.getAttribute('data-no') || ''), nowS = Math.floor(Date.now() / 1000), st = narashiSent[no];
+    if (!/^[0-9]{1,5}$/.test(no) || (st && st.busy) || narashiAt(no, nowS)) { return; }   /* 続けて押しても一度だけ */
+    var set = function (t, busy) { narashiSent[no] = { t: t, busy: busy }; paintNarashi(); };
+    var later = function (ms) { var mine = narashiSent[no]; setTimeout(function () { if (narashiSent[no] === mine) { delete narashiSent[no]; paintNarashi(); } }, ms); };
+    if (!gateCfg()) { gateAsk(); set('鍵が無い', false); later(4000); return; }
+    set('送っている…', true);
+    var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
+    ntPub(tp, 'narashi ' + no).then(function () { var m = lsObj(NR_KEY) || {}; Object.keys(m).forEach(function (k) { if (!(nowS - Number(m[k]) < NR_HOLD)) { delete m[k]; } }); m[no] = nowS; lsPut(NR_KEY, m); delete narashiSent[no]; paintNarashi(); }, function () { set('送れない', false); later(4000); });
+  }
+  function sakiCell(x) {   /* 枠の並びの一行の横の物：今の枠＝何も出さない／先にやらせたばかりの枠＝「元へ」／前へ出せない枠＝「待ち：…」／ほか＝「先に」 */
+    if (!x || x.now || !/^[0-9]{1,5}$/.test(String(x.no || ''))) { return ''; }
+    var no = String(Number(x.no)), nowS = Math.floor(Date.now() / 1000), k = lsObj('kh_sakini'), st = (sakiSent && typeof sakiSent === 'object') ? sakiSent[no] : null, busy = !!(st && st.busy);   /* 上の var が走る前（最初の塗り）に呼ばれても落ちない */
+    if (k && String(k.no) === no && nowS - Number(k.at) < 1800) { return '<button type="button" class="cpall fr-saki" data-modosu="' + no + '"' + (busy ? ' disabled' : '') + '>' + esc(st ? st.t : '元へ') + '</button>'; }
+    var af = (lastStall && lastStall.after && typeof lastStall.after === 'object') ? String(lastStall.after[no] || '') : '';
+    if (af) { return '<span class="fr-mati">待ち：' + esc(af.slice(0, 60)) + '</span>'; }
+    return '<button type="button" class="cpall fr-saki" data-saki="' + no + '"' + (busy ? ' disabled' : '') + '>' + esc(st ? st.t : '先に') + '</button>';
+  }
+  function sakiSend(no, back) {
+    var st = sakiSent[no]; if (!/^[0-9]{1,5}$/.test(no) || (st && st.busy)) { return; }
+    var set = function (t, busy) { sakiSent[no] = { t: t, busy: busy }; try { paintStateLine(); } catch (e) { } };
+    var later = function (ms) { var mine = sakiSent[no]; setTimeout(function () { if (sakiSent[no] === mine) { delete sakiSent[no]; try { paintStateLine(); } catch (e) { } } }, ms); };
+    if (!gateCfg()) { gateAsk(); set('鍵が無い', false); later(4000); return; }
+    set('送っている…', true);
+    var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
+    ntPub(tp, (back ? 'sakimodosu ' : 'sakini ') + no).then(function () { lsPut(SK_KEY, back ? null : { no: no, at: Math.floor(Date.now() / 1000) }); set(back ? '戻した' : '前へ送った', false); later(4000); }, function () { set('送れない', false); later(4000); });
+  }
   /* 枠 998（v373）：「置き場 N件」。数は尽きるまで掘った置き場の案（panelView.horiTop.n）、押すと上の 10 件（点の高い順）を一件ずつ「題・点・何の物か・訳」で開き、
      一件ずつ「棚へ」で『horitana <id>』を受け口の道（掘り出しと同じ ntPub）で送る。VAIO が tools/horidashi-okiba.js tana <id> で棚へ移す（置き場の物は消さない）。
      送った物は次の state.json で一覧から外れるまで「送った」で押せない（二度押しは tana の側でも「前に移した」で何もしない）。削除の釦は無い。
@@ -473,6 +520,8 @@
     /* 枠 886（v353）→ 枠 965（v367）：五段目の一つ目は「案 N件」（押すと棚の案の一覧を下に開く）。「一番上を当てる」（『ateru』の送り）は外した（置き場の待ちが 0 になった・枠 964） */
     (function () { var ob = $('btnOkiba'); if (ob) { ob.addEventListener('click', function () { okibaOpen = !okibaOpen; paintOkiba(); }); } })();
     /* 枠 998（v373）：「置き場 N件」は上の 10 件を開け閉めする。箱の中の「棚へ」は一件ずつ『horitana <id>』を送る（箱は塗り直すので、押しは箱で一度受ける） */
+    (function () { var nb = $('btnNarashi'), nx = $('narashiBox'), sl = $('stLine'); if (nb) { nb.addEventListener('click', function () { narashiOpen = !narashiOpen; paintNarashi(); }); } if (nx) { nx.addEventListener('click', function (e) { var t = e.target; while (t && t !== nx && !(t.classList && t.classList.contains('nr-go'))) { t = t.parentNode; } if (t && t !== nx && !t.disabled) { narashiSend(t); } }); }
+      if (sl) { sl.addEventListener('click', function (e) { var t = e.target; while (t && t !== sl && !(t.classList && t.classList.contains('fr-saki'))) { t = t.parentNode; } if (!t || t === sl || t.disabled) { return; } var bk = t.getAttribute('data-modosu'); sakiSend(String(bk || t.getAttribute('data-saki') || ''), !!bk); }); } })();   /* 枠 996（v378）：鳴らし直すの開け閉め・一枠ずつの「鳴らす」・枠の並びの「先に」「元へ」 */
     (function () { var tb = $('btnHoriTop'), tx = $('horiTopBox'); if (tb) { tb.addEventListener('click', function () { horiTopOpen = !horiTopOpen; paintHoriTop(); }); } if (tx) { tx.addEventListener('click', function (e) { var t = e.target; while (t && t !== tx && !(t.classList && t.classList.contains('ht-go'))) { t = t.parentNode; } if (t && t !== tx && !t.disabled) { horiTopSend(t); } }); } })();
     /* 枠 999（v375）：「YouTube N件」は一覧を開け閉めし、開く時に『ytokiba』を送る（60 秒に一度まで）。箱の中の「棚へ」は一件ずつ『yttana <id>』 */
     (function () { var yb = $('btnYtTop'), yx = $('ytTopBox'); if (yb) { yb.addEventListener('click', function () { ytTopOpen = !ytTopOpen; paintYtTop(); if (ytTopOpen) { ytWake(); } }); } if (yx) { yx.addEventListener('click', function (e) { var t = e.target; while (t && t !== yx && !(t.classList && t.classList.contains('ht-go'))) { t = t.parentNode; } if (t && t !== yx && !t.disabled) { ytTopSend(t); } }); } })();

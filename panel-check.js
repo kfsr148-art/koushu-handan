@@ -983,7 +983,7 @@ function staticParts() {
       if (src.some(x => !x)) { ng('切り出せない関数がある（' + SRCN.filter((n, i) => !src[i]).join('・') + '）'); }
       else {
         const VARS = ['lastEta', 'lastUra', 'lastSNow', 'lastStepTotal', 'lastStepDone', 'lastStat', 'lastStartedAt', 'lastMikomiMin', 'lastMikomiRaw', 'lastSDone', 'lastSNowAt', 'lastSNext', 'stepsOpen', 'lastKumo', 'lastDetail', 'lastMikomiAt', 'lastShadowBox', 'lastModel', 'lastStateObj', 'lastStatePulledAt', 'OMOTE_TWO', 'lastCardAt'];   /* 枠 566：lastFrameUse・lastSplit・lastCrew は state の控え（lastStateObj）に一つにした */
-        const fp = new Function('S', 'var window = S.win, ' + VARS.map(v => v + ' = S.' + v).join(', ') + ';' + LF + 'function $(id) { return S.el[id] || null; }' + LF + "function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }" + LF + "function stateLineText() { return ''; }" + LF + "function headText() { return ''; }" + LF + "function paintHeadAct(hw) { hw.textContent = headText(); }" + LF + src.join(LF) + LF + 'paintStateLine();');
+        const fp = new Function('S', 'var window = S.win, ' + VARS.map(v => v + ' = S.' + v).join(', ') + ';' + LF + 'function $(id) { return S.el[id] || null; }' + LF + "function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }" + LF + "function stateLineText() { return ''; }" + LF + "function headText() { return ''; }" + LF + "function sakiCell(x) { return ''; }" + LF +"function paintHeadAct(hw) { hw.textContent = headText(); }" + LF + src.join(LF) + LF + 'paintStateLine();');
         const paint = (d, ura, open, ov) => {
           const el = { progBox: { innerHTML: '', className: '' }, btnSteps: { className: '', textContent: '', setAttribute: function () { } }, stLine: { hidden: true, innerHTML: '' }, headWait: { textContent: '' } };
           const pv = d ? PV.panelView(Object.assign({ eta: d, ura: ura }, st({})), [], [], nS) : null;
@@ -1361,6 +1361,32 @@ function staticParts() {
         if (rowsAt.length >= 4 && !between.length && slots.every(n => n === 4) && !perRow.length) { ok('枠 873・874：釦の段は ' + rowsAt.length + ' つ続けて並び（間に一覧を挟まない）・どの段も場所は四つ・段ごとの下の余りの名指しは無い'); }
         else { ng('枠 873・874：釦の段の決めが崩れた（間の物 ' + JSON.stringify(between) + '／場所の数 ' + slots.join(',') + '／名指し ' + perRow.join(',') + '）'); }
       }
+      /* 枠 996・997（v378）：鳴らし直す（六段目・止まった枠の一覧・一枠ずつ narashi・30 分は二度送らない）／枠の並びの「先に」「元へ」（sakini・sakimodosu・今の枠には出さない・前へ出せない枠は待ちの字）／
+         掘るのを止めるの左に今の数。panel-view.js の stallView を作り値の job-steps（一時の家）で回し、止まった枠・止まっていない枠・並びの待ちを見る */
+      {
+        const w = [];
+        const iHr = H.indexOf('<div class="horirow btn4row" id="horiRow">'), iNr = H.indexOf('<div class="narashirow btn4row" id="narashiRow">'), iHa = H.indexOf('<div id="horiAsk"');
+        if (!(iHr >= 0 && iNr > iHr && iHa > iNr)) { w.push('鳴らし直すの段が掘り出しの段の後ろ（一覧の前）に無い'); }
+        if (H.indexOf('<button type="button" class="cpall" id="btnNarashi" aria-expanded="false">鳴らし直す</button>') < 0 || H.indexOf('<div id="narashiBox" class="shelfbox" hidden></div>') < 0) { w.push('鳴らし直すの釦か箱が無い'); }
+        if (H.indexOf("ntPub(tp, 'narashi ' + no)") < 0 || H.indexOf('|| narashiAt(no, nowS)) { return; }') < 0 || H.indexOf('NR_HOLD = 1800') < 0) { w.push('narashi の送りか二度送らない決めが無い'); }
+        if (H.indexOf("'止まった枠は無い。'") < 0) { w.push('止まった枠が無い時の字が無い'); }
+        if (H.indexOf("ntPub(tp, (back ? 'sakimodosu ' : 'sakini ') + no)") < 0 || H.indexOf("if (!x || x.now ||") < 0 || H.indexOf("'<span class=\"fr-mati\">待ち：'") < 0 || H.indexOf("+ sakiCell(x) + '</p></li>'") < 0) { w.push('先に・元へ・待ちの字のどれかが無い'); }
+        if (H.indexOf("li.steps.fr-row .fr-saki{flex:0 0 auto; align-self:center; width:auto; margin:0; min-height:44px;") < 0) { w.push('先にの当たり判定 44px が無い'); }
+        if (H.indexOf('<span id="horiCount" class="hori-cnt"></span>') < 0 || H.indexOf("'今 ' + Math.floor(hR.n) + '件貯まった（'") < 0) { w.push('掘っている間の今の数が無い'); }
+        try {
+          const PV = require(path.join(path.dirname(SRC), 'panel-view.js')), home = fs.mkdtempSync(path.join(os.tmpdir(), 'koushu-stall-')), js = path.join(home, 'job-steps'), old = process.env.SHADOW_HOME;
+          fs.mkdirSync(js); const now = Math.floor(Date.UTC(2026, 11, 25, 3, 0, 0) / 1000);   /* 12-25 12:00（日本） */
+          const put = (f, t, ago) => { const p = path.join(js, f); fs.writeFileSync(p, t); const s = now - ago; fs.utimesSync(p, s, s); };
+          put('20261225-100000-901.txt', '仕事: 枠 901：止まった枠\n枠: 2026-12-25 10:00:00\n司令: 機械｜見込み 30分\n[x] 一\n[ ] 二\n', 40 * 60);   /* 見込み 10:30 を過ぎ・40 分動いていない＝止まった */
+          put('20261225-114000-902.txt', '仕事: 枠 902：動いている枠\n枠: 2026-12-25 11:00:00\n司令: 機械｜見込み 30分\n[x] 一\n[ ] 二\n', 5 * 60);   /* 5 分前に動いた＝止まっていない */
+          put('20261225-115000-903.txt', '仕事: 枠 903：並んでいる枠\n枠: 2026-12-25 09:00:00\n司令: 機械｜見込み 30分\nつながり: x｜並び：枠 901 の後に並ぶ｜書き物：panel.html\n[ ] 一\n', 90 * 60);   /* 始まっていない＝止まりに数えない・前へ出せない */
+          put('20261225-115500-904.txt', '仕事: 枠 904：未記入で並ぶ枠\n枠: 2026-12-25 09:00:00\nつながり: x｜並び：書き物未記入のため枠 901 の後に並ぶ｜\n[ ] 一\n', 90 * 60);
+          process.env.SHADOW_HOME = home; const v = PV.stallView({ stat: '待機' }, now); if (old === undefined) { delete process.env.SHADOW_HOME; } else { process.env.SHADOW_HOME = old; }
+          fs.rmSync(home, { recursive: true, force: true });
+          if (!v || v.rows.length !== 1 || v.rows[0].no !== '901' || v.rows[0].min !== 40 || v.rows[0].over !== 90 || v.after['903'] !== '枠 901 の後に並ぶ' || v.after['904'] !== undefined) { w.push('stallView の作り値が合わない：' + JSON.stringify(v)); }
+        } catch (e) { w.push('stallView を回せない：' + e.message); }
+        if (!w.length) { ok('枠 996・997（v378）：鳴らし直す（六段目・止まった枠の一覧・二度送らない）・先に／元へ／待ちの字・掘っている間の今の数・stallView の作り値（止まった 1・動いている 0・並びの待ち 1）'); } else { ng('枠 996・997（v378）：' + w.join('｜')); }
+      }
     }
     /* 枠 854：「手伝い0本なのに拾える件」は窓が作業中（足跡10分以内）なら出さず、一番古い件が10分待った時だけ出す（panel-view.js の redThree） */
     {
@@ -1496,7 +1522,7 @@ function staticParts() {
     const css = ['.btn4row{display:flex; flex-wrap:nowrap; gap:8px; margin:8px 14px 0; align-items:stretch;}', '.btn4row > .cpall, .btn4row > .done-box{flex:1 1 25%; min-width:0; width:auto; margin:0; box-sizing:border-box; min-height:72px; height:72px;}', '.btn4row > a.cpall.rc{display:flex; padding:6px 4px; line-height:1.25;}', '.btn4row > .cpall.hide, .btn4row > a.cpall.rc.hide, .btn4row > .cpall.steps-t.hide, .btn4row > .done-box.hide{display:flex; visibility:hidden;}', '@media (max-width: 359px) { .btn4row > .cpall, .btn4row > .done-box{min-height:88px; height:88px;} }'];
     const missC = css.filter(c => H.indexOf(c) < 0);
     const oldC = ['.halfrow > .cpall, .halfrow > .done-box{', '.shotsrow > .cpall{', '.shotsrow{flex-wrap:wrap;}'].filter(c => H.indexOf(c) >= 0);
-    if (!missC.length && !oldC.length && (H.match(/class="[^"]*btn4row[^"]*"/g) || []).length === 5) { ok('五つの段（枠 886 で置き場の段を足した・枠 790・796 で異変・YouTube 要点の段、枠 863・865 で確かめる・返しを書く・分かりやすくの段を足した）は同じ一つの決め（.btn4row：四つ等分 flex:1 1 25%・border-box・高さ72px以上（359px 以下は88px）・折り返さない・隠す物は visibility:hidden で場所を取る）・前の段ごとの指定（.halfrow／.shotsrow）は残っていない'); } else { ng('四つ並びの決めが揃っていない（無い ' + missC.length + '件：' + missC.map(c => c.slice(0, 30)).join('｜') + '／残る前の指定 ' + oldC.join('｜') + '）'); }
+    if (!missC.length && !oldC.length && (H.match(/class="[^"]*btn4row[^"]*"/g) || []).length === 6) { ok('六つの段（枠 996 で鳴らし直すの段を足した・枠 886 で置き場の段を足した・枠 790・796 で異変・YouTube 要点の段、枠 863・865 で確かめる・返しを書く・分かりやすくの段を足した）は同じ一つの決め（.btn4row：四つ等分 flex:1 1 25%・border-box・高さ72px以上（359px 以下は88px）・折り返さない・隠す物は visibility:hidden で場所を取る）・前の段ごとの指定（.halfrow／.shotsrow）は残っていない'); } else { ng('四つ並びの決めが揃っていない（無い ' + missC.length + '件：' + missC.map(c => c.slice(0, 30)).join('｜') + '／残る前の指定 ' + oldC.join('｜') + '）'); }
     /* 三、まとめて写す：id は一つだけ・隠さない（hidden を立てない）・上「まとめて写す」下「N件」（0件は空で高さを取る）・0件は押せない普段の色・1件以上は青 */
     const sc = cutFn(H, 'setCopyBoardLabel');
     const cbOk = (H.match(/id="btnCopyBoard"/g) || []).length === 1 && sc.indexOf('b.hidden = true') < 0 && sc.indexOf('b.hidden = false;') >= 0 && sc.indexOf("b.innerHTML = '<span class=\"cb-top\">まとめ</span><span class=\"cb-sub\">' + (n > 0 ? esc(n + '件') : '') + '</span>';") >= 0 && sc.indexOf('b.disabled = !(n > 0);') >= 0

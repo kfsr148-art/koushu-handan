@@ -226,12 +226,21 @@
          つながっていない・先が 10 分より古い時は「つながっていない・最後は HH:mm」で古い先を開かせない。halfRow（遠隔の段）は四つで埋まっていて、足すと遠隔の見た目と端末に残した並び（kh_btn_order）が崩れるので、五段目の空けておいた場所に置いた -->
     <a class="cpall rc rc-off" id="nidaiLink" target="_blank" rel="noopener"><span class="rc-top">二代目</span><span class="rc-sub">まだ取れない</span></a>
   </div>
+  <!-- 枠 996（v378）：六段目（今の釦の後ろ）。「鳴らし直す」＝見込みの刻を過ぎて段が進んでいない枠（panelView.stall・元は ~/.claude/job-steps）を下に開き、一枠ずつ「鳴らす」で『narashi <枠>』を受け口の道で送る（どの枠か・何分進んでいないかを見てから押す）。
+       止まった枠が無い時は「止まった枠は無い」。同じ枠は 30 分の間もう送らない（続けて押しても一度だけ）。残りの三つの場所は空けておく（ほかの段と同じ四つ等分の幅にするため・見えない・押せない） -->
+  <div class="narashirow btn4row" id="narashiRow">
+    <button type="button" class="cpall" id="btnNarashi" aria-expanded="false">鳴らし直す</button>
+    <button type="button" class="cpall hide" tabindex="-1" aria-hidden="true" disabled>　</button>
+    <button type="button" class="cpall hide" tabindex="-1" aria-hidden="true" disabled>　</button>
+    <button type="button" class="cpall hide" tabindex="-1" aria-hidden="true" disabled>　</button>
+  </div>
   <!-- 枠 874（v350）：異変の一覧も四段目の下に（前は三段目と四段目の間に割り込んでいた）。釦の段の塊の中には、釦の段のほかに何も置かない（check の決め・枠 873）。 -->
   <!-- 枠 887（v354）：「掘り出し」を押すと開く一言の欄。打った一言の物だけ掘る（例：止まり・使用量）。空のまま「掘る」で今まで通り。もう一度「掘り出し」で閉じる -->
   <div id="horiAsk" class="horiask" hidden><input type="text" id="horiWord" maxlength="20" placeholder="一言" autocomplete="off" enterkeyhint="go"><button type="button" class="cpall" id="btnHoriTsu" aria-pressed="false">尽きるまで</button><button type="button" class="cpall" id="btnHoriGo">掘る</button></div>
   <!-- 枠 997 の残り（枠 1041・v376）：一言の欄に「尽きるまで」の切り替え（入れると次の「掘る」が『horidashi! ［一言］』＝受け口が horidashi.yml を tsukusu=1 で起こす・送ったら切れる）。
        下の「掘るのを止める」は尽きるまで掘る走りの間だけ出る（panelView.horiTop.run の done が false で、刻が 20 分以内）。押すと『horistop』（受け口が止めの合図を書き、main へ押すのは窓）。今の釦の並びと働きは変えない -->
-  <div id="horiStopBox" class="horiask" hidden><button type="button" class="cpall" id="btnHoriStop">掘るのを止める</button></div>
+  <!-- 枠 997（v378）：止める釦の左に「今 N件貯まった（HH:MM）」（panelView.horiTop.run.n＝reports/horidashi/hori/state.json の total・刻は updatedAt） -->
+  <div id="horiStopBox" class="horiask" hidden><span id="horiCount" class="hori-cnt"></span><button type="button" class="cpall" id="btnHoriStop">掘るのを止める</button></div>
   <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <ul id="miwaList" class="todoList ihenlist" hidden></ul>
   <div id="okibaBox" class="shelfbox" hidden></div>
@@ -239,6 +248,8 @@
   <div id="horiTopBox" class="shelfbox" hidden></div>
   <!-- 枠 999（v375）：「YouTube N件」を押すと開く一覧（panelView.ytTop）。掘り出しの置き場と同じ箱の形 -->
   <div id="ytTopBox" class="shelfbox" hidden></div>
+  <!-- 枠 996（v378）：「鳴らし直す」を押すと開く止まった枠の一覧（panelView.stall）。置き場と同じ箱の形 -->
+  <div id="narashiBox" class="shelfbox" hidden></div>
   <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。
        ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->
   <div id="shelfBox" class="shelfbox" hidden></div>
