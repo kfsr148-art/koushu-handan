@@ -54,17 +54,38 @@ function voiceFile(name) {
 
 /* ── VOICEVOX（tools/voice-m4a.js と同じ立て方） ── */
 async function waitUp() { for (let i = 0; i < 90; i++) { try { const r = await fetch(BASE + '/version'); if (r.ok) return await r.text(); } catch (e) { /* まだ */ } await new Promise(r => setTimeout(r, 2000)); } throw new Error('エンジンが立たない'); }
+/* 枠 1076（12-26・run 51910486689）：whisper の後の audio_query で「fetch failed / other side closed」。容器が死んだのか・繋ぎ直しの行き違いかを記録に残し、死んでいれば起こし直して同じ頼みを引き直す */
+function vvState() { try { return cp.execSync('docker inspect -f "{{.State.Status}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}} err={{.State.Error}}" vv', { encoding: 'utf8', timeout: 20000 }).trim(); } catch (e) { return '（inspect できない）'; } }
+function vvDump(why) {
+  console.log('── エンジンの様子（' + why + '）：' + vvState());
+  try { sh('docker logs --tail 60 vv 2>&1 || true', { timeout: 20000 }); } catch (e) { /* */ }
+  try { sh('free -m || true', { timeout: 10000 }); } catch (e) { /* */ }
+}
+async function loadDict() {
+  try { const r = await fetch(BASE + '/user_dict'); if (r.ok && Object.keys(await r.json()).length) return; } catch (e) { /* 入れ直す */ }   // 止めて起こした容器は辞書を持っている。無い時だけ入れる（重ねて入れない）
+  try { const ud = JSON.parse(fs.readFileSync(path.join(ROOT, 'voice-user-dict.json'), 'utf8')); for (const w of ud) { await fetch(BASE + '/user_dict_word?surface=' + encodeURIComponent(w.surface) + '&pronunciation=' + encodeURIComponent(w.pronunciation) + '&accent_type=' + (w.accent_type || 0), { method: 'POST' }); } console.log('ユーザー辞書 ' + ud.length + '語'); } catch (e) { console.log('ユーザー辞書を入れられなかった：' + e.message); }
+}
+async function vvFetch(url, opt, what) {   // 3 回まで。落ちたら容器を見て、止まっていれば docker start して待つ。動いていれば 2 秒待って引き直す
+  for (let t = 1; ; t++) {
+    try { return await fetch(url, opt); } catch (e) {
+      const st = vvState(); console.log('エンジンへの頼みが落ちた（' + what + '・' + t + '回目）：' + (e.cause && e.cause.message || e.message) + '／容器 ' + st);
+      if (t >= 3) { vvDump('3 回落ちた'); throw e; }
+      if (!/^running/.test(st)) { vvDump('容器が動いていない'); sh('docker start vv', { timeout: 60000 }); await waitUp(); await loadDict(); }
+      else await new Promise(r => setTimeout(r, 2000));
+    }
+  }
+}
 async function startVV() {
   sh('docker pull -q voicevox/voicevox_engine:cpu-latest'); sh('docker rm -f vv 2>/dev/null || true');
   sh('docker run -d --name vv -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest');
   console.log('エンジンの版: ' + await waitUp());
-  try { const ud = JSON.parse(fs.readFileSync(path.join(ROOT, 'voice-user-dict.json'), 'utf8')); for (const w of ud) { await fetch(BASE + '/user_dict_word?surface=' + encodeURIComponent(w.surface) + '&pronunciation=' + encodeURIComponent(w.pronunciation) + '&accent_type=' + (w.accent_type || 0), { method: 'POST' }); } console.log('ユーザー辞書 ' + ud.length + '語'); } catch (e) { console.log('ユーザー辞書を入れられなかった：' + e.message); }
+  await loadDict();
 }
-async function query(text) { const r = await fetch(BASE + '/audio_query?speaker=' + SPEAKER + '&text=' + encodeURIComponent(text), { method: 'POST' }); if (!r.ok) throw new Error('audio_query ' + r.status); return r.json(); }
+async function query(text) { const r = await vvFetch(BASE + '/audio_query?speaker=' + SPEAKER + '&text=' + encodeURIComponent(text), { method: 'POST' }, 'audio_query ' + Array.from(String(text)).length + '字'); if (!r.ok) throw new Error('audio_query ' + r.status); return r.json(); }
 async function kanaOf(text) { if (!String(text).trim()) return ''; return (await query(text)).kana || ''; }
 async function synthWav(text) {   // tools/voice-m4a.js の synth と同じ値（24kHz・一つの声・前後 0.12 秒）
   const q = await query(text); q.outputSamplingRate = RATE; q.outputStereo = false; q.prePhonemeLength = 0.12; q.postPhonemeLength = 0.12;
-  const r = await fetch(BASE + '/synthesis?speaker=' + SPEAKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) });
+  const r = await vvFetch(BASE + '/synthesis?speaker=' + SPEAKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) }, 'synthesis');
   if (!r.ok) throw new Error('synthesis ' + r.status); return Buffer.from(await r.arrayBuffer());
 }
 
@@ -160,8 +181,12 @@ const cell = s => String(s == null ? '' : s).replace(/[|\r\n]/g, ' ').trim() || 
     '    out[i] = "".join(s.text for s in segs).strip()',
     'json.dump(out, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False)',
     ''].join('\n'));
+  /* 枠 1076：whisper の間はエンジンを止めて記憶を空ける（二つを同時に載せない）。止める前に一度様子を残す。辞書は容器の中に残るので docker start で戻る */
+  console.log('whisper の前の容器：' + vvState()); try { sh('free -m || true', { timeout: 10000 }); } catch (e) { /* */ }
+  sh('docker stop -t 10 vv', { timeout: 60000 });
   cp.execFileSync(PY, ['-I', pyF, list, outJ], { stdio: 'inherit', timeout: 900000 });
   const asr = JSON.parse(fs.readFileSync(outJ, 'utf8'));
+  sh('docker start vv', { timeout: 60000 }); console.log('起こし直したエンジンの版: ' + await waitUp()); await loadDict();
   const T2 = Date.now();
 
   for (let i = 0; i < items.length; i++) {
@@ -197,4 +222,4 @@ const cell = s => String(s == null ? '' : s).replace(/[|\r\n]/g, ' ').trim() || 
   L.push('', '＊偽の声は走りの一時置き場（RUNNER_TEMP）にだけ作り、聞き直した後に捨てた。倉にも成果物にも出していない。今ある声・台本・voice-yomi-fix.json は読んだだけ。');
   fs.writeFileSync(OUT_MD, L.join('\n') + '\n');
   console.log('書いた：' + path.relative(ROOT, OUT_MD) + '／本物 ' + real.length + '本・合わない ' + real.filter(r => !r.pass).length + (FAKE ? '／違うと言った ' + fr + '・見逃し ' + mi : ''));
-})().catch(e => { console.error(e); try { sh('docker rm -f vv || true'); } catch (x) { /* */ } process.exit(1); });
+})().catch(e => { console.error(e); vvDump('落ちた時'); try { sh('docker rm -f vv || true'); } catch (x) { /* */ } process.exit(1); });
