@@ -2,15 +2,15 @@
  "kind": "fail",
  "ver": "1652",
  "brk": null,
- "at": "2026-12-26T09:33:07.004Z",
- "sec": 62,
+ "at": "2026-12-26T12:08:22.765Z",
+ "sec": 65,
  "flows": [
   {
    "name": "kantei",
    "ok": false,
-   "sec": 12,
+   "sec": 13,
    "bad": [
-    "声の取り寄せが落ちた：404 https://kfsr148-art.github.io/koushu-voice/voice/wav/advn-10.wav.wav・404 https://kfsr148-art.github.io/koushu-voice/voice/advy/8/advy-84d1cf90.wav.wav・404 https://kfsr148-art.github.io/koushu-voice/voice/advy/e/advy-e01a7bf2.wav.wav"
+    "声の取り寄せが落ちた：404 https://kfsr148-art.github.io/koushu-voice/voice/wav/advn-10.wav.wav・404 https://kfsr148-art.github.io/koushu-voice/voice/advy/8/advy-84d1cf90.wav.wav・404 https://kfsr148-art.github.io/koushu-voice/voice/advy/1/advy-1f42db4e.wav.wav"
    ]
   },
   {
@@ -28,7 +28,7 @@
   {
    "name": "settei",
    "ok": true,
-   "sec": 3,
+   "sec": 5,
    "bad": []
   }
  ]
