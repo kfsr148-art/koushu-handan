@@ -2,13 +2,13 @@
  "kind": "fail",
  "ver": "1652",
  "brk": null,
- "at": "2026-12-26T05:53:39.073Z",
- "sec": 55,
+ "at": "2026-12-26T06:24:57.956Z",
+ "sec": 54,
  "flows": [
   {
    "name": "kantei",
    "ok": false,
-   "sec": 10,
+   "sec": 9,
    "bad": [
     "page.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#pickerBody .tile.pick[data-code=\"m3\"]')\n  -   locator resolved to <div data-num=\"3\" data-red=\"0\" data-label=\"3\" data-code=\"m3\" "
    ]
