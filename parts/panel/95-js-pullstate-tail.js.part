@@ -50,9 +50,8 @@
         lastMikomiMin = mkm ? parseInt(mkm[1], 10) : 0;
         lastMikomiRaw = String(d.mikomi || '').trim(); applySteps(d);   /* v180・v212：段の数・今の段は stepsOf（生の段から毎回数える） */
         try { var hlEl = $('honLine'), hl = core().honLine(d, Math.floor(Date.now() / 1000)); if (hlEl) { hlEl.textContent = hl ? '一台目 ' + hl.t : ''; hlEl.hidden = !hl; hlEl.classList.toggle('old', !!(hl && hl.old)); } } catch (e) { }   /* 枠 996 の 1（v371）：頭の「手元 N本・雲 N本・空き N.NGB（HH:MM）」・5分を超えたら黄と「古い」 */
-        try { lastNidai = core().nidaiView((d.panelView && d.panelView.nidaime && typeof d.panelView.nidaime === 'object') ? d.panelView.nidaime : null, Math.floor(Date.now() / 1000)); var ndEl = $('nidaiLine'); if (ndEl) { ndEl.textContent = lastNidai.t; ndEl.hidden = false; ndEl.classList.toggle('old', !!lastNidai.old); } var ndA = $('nidaiLink'), ndR = lastNidai.rc || {}; if (ndA) { ndA.innerHTML = '<span class="rc-top">' + esc(ndR.top || '二台目') + '</span><span class="rc-sub">' + esc(ndR.sub || '') + '</span>'; if (ndR.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(ndR.href)) { ndA.href = ndR.href; ndA.classList.remove('rc-off'); } else { ndA.removeAttribute('href'); ndA.classList.add('rc-off'); } } } catch (e) { }   /* 枠 1041（v376）：二代目の一行・二代目の釦（つながっていない時は古い先を開かせない） */
-        try { var ndB = $('nidaiRc'), ndQ = (lastNidai && lastNidai.rc) || {}; if (ndB) { var ndOn = !!(ndQ.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(ndQ.href)); ndB.innerHTML = '<span class="rc-top">' + (ndOn ? '🔗 遠隔' : '🔗 遠隔 解除中') + '</span><span class="rc-sub">' + esc(ndOn ? (ndQ.sub || '') : (ndQ.last ? '最後 ' + ndQ.last : 'まだ')) + '</span>'; if (ndOn) { ndB.href = ndQ.href; ndB.classList.remove('rc-off'); } else { ndB.removeAttribute('href'); ndB.classList.add('rc-off'); } } } catch (e) { }   /* 枠 1058（v379）：二台目の行の遠隔の釦（一台目の rcLink と同じ二行の形・つながっていない時は古い先を開かせない） */
-        try { var sdEl = $('sandaiLine'), sd = core().sandaiView((d.panelView && d.panelView.sandaime && typeof d.panelView.sandaime === 'object') ? d.panelView.sandaime : null, Math.floor(Date.now() / 1000)); if (sdEl) { sdEl.textContent = sd.t; sdEl.classList.toggle('stop', sd.c === 'stop'); } } catch (e) { }   /* 枠 1065（v379）：三台目の一行（40 分より古ければ止まりの色・読めなければ灰の「三台目 まだ」） */
+        try { lastNidai = core().nidaiView((d.panelView && d.panelView.nidaime && typeof d.panelView.nidaime === 'object') ? d.panelView.nidaime : null, Math.floor(Date.now() / 1000)); var ndEl = $('nidaiLine'); if (ndEl) { ndEl.textContent = lastNidai.t; ndEl.hidden = false; ndEl.classList.toggle('old', !!lastNidai.old); } var ndA = $('nidaiLink'), ndR = lastNidai.rc || {}; if (ndA) { ndA.innerHTML = '<span class="rc-top">' + esc(ndR.top || '🔗 2台目 遠隔').replace('2台目', '<span class="rc-nw">2台目</span>').replace(/遠隔$/, '<span class="rc-nw">遠隔</span>') + '</span><span class="rc-sub">' + esc(ndR.sub || '') + '</span>'; if (ndR.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(ndR.href)) { ndA.href = ndR.href; ndA.classList.remove('rc-off'); } else { ndA.removeAttribute('href'); ndA.classList.add('rc-off'); } } } catch (e) { }   /* 枠 1041（v376）：二代目の一行・二代目の釦（つながっていない時は古い先を開かせない） */
+        try { var sdEl = $('sandaiLine'), sd = core().sandaiView((d.panelView && d.panelView.sandaime && typeof d.panelView.sandaime === 'object') ? d.panelView.sandaime : null, Math.floor(Date.now() / 1000)); if (sdEl) { sdEl.textContent = sd.t; sdEl.classList.toggle('stop', sd.c === 'stop'); } } catch (e) { }   /* 枠 1065（v379・v381）：三台目の一行（70 分より古ければ「便りが無い」の色・印がまだ無ければ灰の「最後の知らせ」） */
         lastKanshiD = d; lastKanshiOne = { has: true, lost: !!lastLost, checking: !!lastChecking, rcOk: /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(String(d.rcUrl || '')) }; try { paintKanshi(); } catch (e) { }   /* 枠 1067・1068（v379）：監視の図の元 */
         try { paintQuiet(); } catch (e) { }   /* v313（枠 756）・v310（枠 748）：生存の途切れ（lastLost・lastChecking）を見た後で */
 
@@ -79,14 +78,14 @@
           if (/^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(rcU)) {
             rcA.href = rcU;
             var rcBits = [String(d.rcName || ''), (typeof d.rcPid === 'number' && d.rcPid) ? ('pid ' + d.rcPid) : ''].filter(Boolean);
-            rcA.innerHTML = '<span class="rc-top">🔗 遠隔</span><span class="rc-sub">' + esc(rcBits.join('・')) + '</span>';   /* v175：二行（上＝遠隔・下＝名と pid） */
+            rcA.innerHTML = '<span class="rc-top">🔗 <span class="rc-nw">1台目</span> <span class="rc-nw">遠隔</span></span><span class="rc-sub">' + esc(rcBits.join('・')) + '</span>';   /* v175：二行（上＝遠隔・下＝名と pid） */
             rcA.classList.remove('hide'); rcA.classList.remove('rc-off');
             rcLastSave({ n: String(d.rcName || ''), p: (typeof d.rcPid === 'number') ? d.rcPid : 0, at: Date.now() });
           } else {
             /* v238（枠 二百三十七）：遠隔が解除された時も欄は消さず「解除中」と出し、最後の線と刻（この端末が最後に繋がりを見た刻）を下の行に */
             var rcL = rcLastLoad(), rcT2 = '';
             if (rcL && rcL.at) { var rcD = new Date(rcL.at); rcT2 = '最後 ' + ('0' + rcD.getHours()).slice(-2) + ':' + ('0' + rcD.getMinutes()).slice(-2) + (rcL.n ? '・' + rcL.n : ''); }
-            rcA.innerHTML = '<span class="rc-top">🔗 遠隔 解除中</span><span class="rc-sub">' + esc(rcT2) + '</span>';
+            rcA.innerHTML = '<span class="rc-top">🔗 <span class="rc-nw">1台目</span> <span class="rc-nw">遠隔</span> <span class="rc-nw">解除中</span></span><span class="rc-sub">' + esc(rcT2) + '</span>';
             rcA.removeAttribute('href');   /* 枠 1052（v380）：端末に残った前の番地は開かせない（押す先は state.json の今の rcUrl だけ） */
             rcA.classList.remove('hide'); rcA.classList.add('rc-off');
           }
@@ -221,7 +220,7 @@
        ヨシか指示かを分ける作りだったことも、そこに残っている。 */
 
   $('btnCopyAll').addEventListener('click', function () { copyAll(this); });
-  $('btnCopyBoard').addEventListener('click', function () { copyBundle(this); try { yomuSend(); } catch (e) { } });   /* 枠 859（v348）：まとめを写したら、その刻までの札を読んだ印にする */
+  if ($('btnCopyBoard')) { $('btnCopyBoard').addEventListener('click', function () { copyBundle(this); try { yomuSend(); } catch (e) { } }); }   /* 枠 859（v348）：まとめを写したら、その刻までの札を読んだ印にする／枠 1099（v381）：釦は外した（無ければ掛けない）。読み印はセンコの read.txt で進む（パネルからは送らない＝センコが読む前の札を digest から落とさない） */
   (function () { var bx = $('matomeBox'); if (bx) { bx.addEventListener('click', function () { bx.hidden = true; }); } })();   /* 枠 841：三行の箱は押すと閉じる */
   $('btnCopyUrl').addEventListener('click', function () { copyUrl(this); });
   $('btnSteps').addEventListener('click', function () { stepsOpen = !stepsOpen; paintStateLine(); });   /* v202 */
@@ -350,8 +349,10 @@
     var b = $('btnKanshi'), box = $('kanshiBox'); if (b) { b.setAttribute('aria-expanded', kanshiOpen ? 'true' : 'false'); }
     if (!box) { return; } box.hidden = !kanshiOpen; if (!kanshiOpen) { return; }
     var K = core().kanshiView(lastKanshiD, Math.floor(Date.now() / 1000), lastKanshiOne || { has: false });
-    var sig = function (lab, x, sq) { return '<div class="ks-sig"><span class="ks-dot' + (sq ? ' ks-sq' : '') + ' ks-' + esc(x.c) + '"></span>' + lab + ' <span class="ks-w-' + esc(x.c) + '">' + esc(x.w) + '</span></div>'; };
-    box.innerHTML = '<div class="sh-h">監視</div><div class="ks-row">' + K.boxes.map(function (x) { return '<div class="ks-dai"><div class="ks-name">' + esc(x.name) + '</div>' + sig('電源', x.pw, false) + sig('Claude', x.cl, true) + '</div>'; }).join('') + '</div>';
+    var sig = function (lab, x, sq) { return '<div class="ks-sig"><span class="ks-dot' + (sq ? ' ks-sq' : '') + ' ks-' + esc(x.c) + '"></span>' + lab + '<span class="ks-w ks-w-' + esc(x.c) + '">' + esc(x.w) + '</span></div>'; };
+    /* 枠 1067・1068（v381 の直し）：箱の下に矢印（誰が誰を見ているか）。線の色と字は様子・そばに最後に確かめた刻（まだの線は灰の点線で刻なし）。三台目の箱は電源だけ */
+    var line = function (l) { return '<div class="ks-ln"><span class="ks-ft">' + esc(l.from) + '</span><span class="ks-ar ks-ar-' + esc(l.c) + '"></span><span class="ks-ft">' + esc(l.to) + '</span><span class="ks-lw ks-w-' + esc(l.c) + '">' + esc(l.w) + (l.t ? ' ' + esc(l.t) : '') + '</span></div>'; };
+    box.innerHTML = '<div class="sh-h">監視</div><div class="ks-row">' + K.boxes.map(function (x) { return '<div class="ks-dai"><div class="ks-name">' + esc(x.name) + '</div>' + sig('電源', x.pw, false) + (x.cl ? sig('Claude', x.cl, true) : '') + '</div>'; }).join('') + '</div><div class="ks-lns">' + (K.lines || []).map(line).join('') + '</div>';
   }
   function narashiSend(btn) {
     var no = String(btn.getAttribute('data-no') || ''), nowS = Math.floor(Date.now() / 1000), st = narashiSent[no];
@@ -553,11 +554,14 @@
   /* 枠 790（v324）：「異変」の釦。顔から外した異常の知らせを一か所に：見出しの帯（#beatLine）・赤い帯（#pipeWarn）・表の仕事の赤い行（panelView.red・オヌシの一手は除く）・見張りの止まり。
      数を釦に出し（1 件以上は赤）、押すと下に全部を一行ずつ開く。知らせは捨てない（くわしくの中の赤い行も今どおり） */
   var ihenOpen = false, pasteHold = 0;   /* 枠 833（v333）：pasteHold＝要点の吹き出しを待つ間の締め切り（ミリ秒） */
+  /* 枠 1094・1096（v381）：VAIO の帳面（panelView.ihen・panel-view.js の ihenChou）が届いている時は、赤い行（panelView.red）は帳面の box から出す（ここでは集めない）。
+     帯・赤い帯・見張りの止まり・ゲージの赤・送れなかった釦はパネルが自分で見る物なので今どおりここで集める。帳面が無い古い VAIO の時は今までどおり red も集める */
+  function ihenPv() { var v = null; try { v = ((lastStateObj || {}).panelView || {}).ihen; } catch (e) { v = null; } return (v && Array.isArray(v.box)) ? v : null; }
   function ihenItems() {
-    var o = [], d = lastStateObj || {}, c = { now: Math.floor(Date.now() / 1000), pulledAt: lastStatePulledAt || new Date() };
+    var o = [], d = lastStateObj || {}, c = { now: Math.floor(Date.now() / 1000), pulledAt: lastStatePulledAt || new Date() }, hasChou = !!ihenPv();
     var bl = $('beatLine'); if (bl && !bl.hidden && String(bl.textContent || '').trim()) { o.push(String(bl.textContent).trim()); }
     var pw = $('pipeWarn'); if (pw && !/(^| )hide( |$)/.test(pw.className) && String(pw.textContent || '').trim()) { o.push(String(pw.textContent).trim()); }
-    try { omoteRows().forEach(function (R) { if (R.key !== 'red' && R.key !== 'watchStop') { return; } var v = null; try { v = R.from(d, c); } catch (e) { v = null; } (Array.isArray(v) ? v : [v]).forEach(function (t) { if (t && o.indexOf(String(t)) < 0) { o.push(String(t)); } }); }); } catch (e) { }
+    try { omoteRows().forEach(function (R) { if (R.key !== 'red' && R.key !== 'watchStop') { return; } if (R.key === 'red' && hasChou) { return; } var v = null; try { v = R.from(d, c); } catch (e) { v = null; } (Array.isArray(v) ? v : [v]).forEach(function (t) { if (t && o.indexOf(String(t)) < 0) { o.push(String(t)); } }); }); } catch (e) { }
     try { (lastPbBad || []).forEach(function (t) { if (t && o.indexOf(String(t)) < 0) { o.push(String(t)); } }); } catch (e) { }   /* 枠 1041 の足し3（v376）：ゲージの箱はくわしくの中へ移したので、箱の赤い行（頭の「見込みを過ぎた」・赤い見込みの行など）も異変の数に入れる（同じ字は一度だけ） */
     try { sfList().forEach(function (x) { o.push('「' + x.what + '」が ' + sfHm(x.at) + ' に送れなかった（' + (x.st ? 'ntfy の応え ' + x.st + (x.st === 429 ? '・回線の上限' : '') : (x.why || '送った字が知らせに届いていない')) + '）。次に送れた時に VAIO へ知らせる'); }); } catch (e) { }   /* 枠 848 */
     return o;
@@ -588,29 +592,97 @@
     raw.forEach(function (t) { var own = sf.some(function (w) { return String(t).indexOf('「' + w + '」が ') === 0; }); if (own) { keep.push(t); return; } var k = String(t).replace(/[0-9]+/g, '#'); next[k] = ihSeen[k] || now; if (now - next[k] >= 60000) { keep.push(t); } });
     ihSeen = next; try { localStorage.setItem('ihSeen', JSON.stringify({ at: now, s: next })); } catch (e) { } return keep.filter(function (t) { return !gone[ihKey(t)]; });
   }
+  /* 枠 1094・1096（v381・2026-12-25 本人「消すんじゃなくて、保存して消えて、別のボタンのところに溜まり続ける」「赤く出てると気になる」）：
+     箱の中身＝VAIO の帳面の box（panelView.ihen.box）＋パネルが自分で見た物（ihenStable）。猫の横の釦は灰色の「異変 N」（N＝まだしまっていない新しい物の数）。赤にしない。
+     一行ごとに「出た刻・しまった刻・回数・どうなったか」と「しまう」。箱の頭に「全部しまう」、一番下に「溜まった異変 N」（しまった物の一覧・新しい順・帳面からは消えない）。
+     しまった控えは一代目（VAIO の ihen-chou.json）に置く：「しまう」は『ihenshimau <id>』（帳面の行）・『ihenshimau+ <字>』（パネルが見た行）・全部は『ihenshimau all』を受け口の道で送る。
+     端末の ihenPend は、VAIO の帳面に移るまでの間（15 分まで）その行を箱から外して見せるだけの写し。送れない時は戻して「送れない」 */
+  var IHEN_PEND_MS = 900000, ihTamOpen = false, ihImo = {}, ihImoOpen = '', ihLastBox = [], ihMsg = { t: '', until: 0 };
+  function ihPendGet() { try { var g = JSON.parse(localStorage.getItem('ihenPend') || '{}'); return (g && typeof g === 'object') ? g : {}; } catch (e) { return {}; } }
+  function ihPendSet(g) { try { localStorage.setItem('ihenPend', JSON.stringify(g)); } catch (e) { } }
+  function ihCopy(r, ex) { var o = {}; Object.keys(r || {}).forEach(function (k) { o[k] = r[k]; }); Object.keys(ex || {}).forEach(function (k) { o[k] = ex[k]; }); return o; }
+  function ihenView() {
+    var pv = ihenPv(), now = Date.now(), pend = ihPendGet(), ch = false, box = [], tam = [], tamN = 0;
+    if (pv) {
+      var inBox = {}; pv.box.forEach(function (r) { if (r && r.id) { inBox[r.id] = 1; } });
+      Object.keys(pend).forEach(function (id) { if (!inBox[id] || now - Number(pend[id]) > IHEN_PEND_MS) { delete pend[id]; ch = true; } }); if (ch) { ihPendSet(pend); }
+      var tv = Array.isArray(pv.tamatta) ? pv.tamatta : [];
+      pv.box.forEach(function (r) { if (!r || !r.t) { return; } if (pend[r.id]) { tam.push(ihCopy(r, { shimai: Math.floor(Number(pend[r.id]) / 1000), src: 'v' })); return; } box.push(ihCopy(r, { src: 'v' })); });
+      tamN = tam.length + (Number(pv.tamattaN) || tv.length);
+      tv.forEach(function (r) { if (r && r.t) { tam.push(ihCopy(r, { src: 'v' })); } });
+    }
+    ihenStable().forEach(function (t) { var s0 = Number(ihSeen[ihKey(t)]) || now; box.push({ id: '', t: t, at: Math.floor(s0 / 1000), shimai: 0, n: 1, how: 'まだ', src: 'p' }); });
+    return { box: box, tam: tam, tamN: tamN };
+  }
+  function ihHm(sec) { sec = Number(sec); if (!(sec > 0)) { return '—'; } var d = new Date(sec * 1000), n = new Date(), p = function (x) { return ('0' + x).slice(-2); }; return (d.toDateString() === n.toDateString() ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ') + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function ihMeta(r) { return '出 ' + ihHm(r.at) + '・しまった ' + ihHm(r.shimai) + '・' + (Number(r.n) || 1) + '回・' + String(r.how || 'まだ'); }
+  function ihenShimau(rows) {
+    var pend = ihPendGet(), now = Date.now(), vs = rows.filter(function (r) { return r.src === 'v' && r.id; }), ps = rows.filter(function (r) { return r.src === 'p'; });
+    var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
+    if (!gateCfg() && !tp) { ihMsg = { t: 'しまえない（送りの鍵が無い・一台目に控えられない）', until: now + 6000 }; try { gateAsk(); } catch (e) { } return; }
+    vs.forEach(function (r) { pend[r.id] = now; }); ihPendSet(pend);
+    ps.forEach(function (r) { ihenGone(r.t); });
+    var back = function () { var g = ihPendGet(); vs.forEach(function (r) { delete g[r.id]; }); ihPendSet(g); ihMsg = { t: '送れない（しまえなかった）', until: Date.now() + 6000 }; paintIhen(); };
+    var msgs = (vs.length > 1 ? ['ihenshimau all'] : vs.map(function (r) { return 'ihenshimau ' + r.id; })).concat(ps.map(function (r) { return 'ihenshimau+ ' + String(r.t).replace(/[\r\n\t]+/g, ' ').slice(0, 100); }));
+    msgs.forEach(function (m, i) { try { ntPub(tp, m).then(function () { }, function () { if (i === 0 && vs.length) { back(); } }); } catch (e) { if (i === 0 && vs.length) { back(); } } });
+  }
+  /* 枠 1098（v381・2026-12-25 本人「急いだ方がいいかな。それ、異変と重なる部分があるから」）：溜まった異変の「芋づるで探す」を押すと、始まる前に段ごとのモデルと考える深さを選ぶ欄を出す。
+     初めの値は 篩い＝Haiku・低／掘り＝Sonnet・中／見極めと直し＝Opus・高。前回選んだ物を端末に覚える（kh_imo_pick）。深さを選べないモデル（IMO_NO_EFFORT）は「選べない」。
+     「この形で始める」のもう一押しで『imozuru <id> <段の選び>』を受け口の道で送る（一代目に決まった形で残すだけ・探す本体は別の段）。送った行は「探し中」 */
+  var IMO_STEPS = [{ k: 'furui', n: '篩い', m: 'haiku', e: 'low' }, { k: 'hori', n: '掘り', m: 'sonnet', e: 'medium' }, { k: 'mikiwame', n: '見極めと直し', m: 'opus', e: 'high' }];
+  var IMO_MODELS = [['haiku', 'Haiku'], ['sonnet', 'Sonnet'], ['opus', 'Opus']], IMO_EFFORTS = [['low', '低'], ['medium', '中'], ['high', '高']], IMO_NO_EFFORT = {}, IMO_KEY = 'kh_imo_pick';
+  function imoPick() { var p = null; try { p = JSON.parse(localStorage.getItem(IMO_KEY) || 'null'); } catch (e) { p = null; } var o = {}; IMO_STEPS.forEach(function (s) { var x = (p && p[s.k]) || {}; var m = IMO_MODELS.some(function (a) { return a[0] === x.m; }) ? x.m : s.m, e = IMO_EFFORTS.some(function (a) { return a[0] === x.e; }) ? x.e : s.e; o[s.k] = { m: m, e: IMO_NO_EFFORT[m] ? '' : e }; }); return o; }
+  function imoPickSave(o) { try { localStorage.setItem(IMO_KEY, JSON.stringify(o)); } catch (e) { } }
+  function imoHtml(id) { var p = imoPick(); return '<li class="steps imo-ask" data-id="' + esc(id) + '"><div class="imo-box">' + IMO_STEPS.map(function (s) { var x = p[s.k]; return '<label class="imo-row"><span class="imo-n">' + esc(s.n) + '</span><select class="imo-m" data-k="' + s.k + '">' + IMO_MODELS.map(function (a) { return '<option value="' + a[0] + '"' + (a[0] === x.m ? ' selected' : '') + '>' + a[1] + '</option>'; }).join('') + '</select>' + (IMO_NO_EFFORT[x.m] ? '<span class="imo-no">深さは選べない</span>' : '<select class="imo-e" data-k="' + s.k + '">' + IMO_EFFORTS.map(function (a) { return '<option value="' + a[0] + '"' + (a[0] === x.e ? ' selected' : '') + '>' + a[1] + '</option>'; }).join('') + '</select>') + '</label>'; }).join('') + '<button type="button" class="imo-go" data-id="' + esc(id) + '">この形で始める</button></div></li>'; }
+  function imoLine(o) { return IMO_STEPS.map(function (s) { var x = o[s.k]; return s.k + '=' + x.m + (x.e ? ':' + x.e : ''); }).join(','); }
+  function imoAsk(id) { ihImoOpen = (ihImoOpen === id) ? '' : id; paintIhen(); }
+  function imoGo(id) {
+    var o = imoPick(); imoPickSave(o); var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
+    if (!gateCfg() && !tp) { ihMsg = { t: '探しを始められない（送りの鍵が無い）', until: Date.now() + 6000 }; try { gateAsk(); } catch (e) { } paintIhen(); return; }
+    ihImo[id] = 1; ihImoOpen = ''; paintIhen();
+    try { ntPub(tp, 'imozuru ' + id + ' ' + imoLine(o)).then(function () { }, function () { delete ihImo[id]; ihMsg = { t: '送れない（探しを始められなかった）', until: Date.now() + 6000 }; paintIhen(); }); } catch (e) { delete ihImo[id]; paintIhen(); }
+  }
   function paintIhen() {
     var b = $('btnIhen'), ul = $('ihenList'); if (!b || !ul) { return; }
     if (pasteHold > Date.now()) { return; }   /* 枠 833（v333）：要点の「ペースト」の吹き出しが出ている間は塗らない */
-    var it = ihenStable(), bt = '異変 ' + it.length + '件', bc = 'cpall' + (it.length ? ' on' : '');
-    if (b.textContent !== bt) { b.textContent = bt; } if (b.className !== bc) { b.className = bc; }   /* 枠 833：同じ字・同じ形なら書き替えない */ b.setAttribute('aria-expanded', ihenOpen ? 'true' : 'false');
+    var V = ihenView(), it = V.box, bt = '異変 ' + it.length; ihLastBox = it;
+    if (b.textContent !== bt) { b.textContent = bt; } if (b.className !== 'ihen-neko') { b.className = 'ihen-neko'; }   /* 枠 833：同じ字なら書き替えない・枠 1096：数が増えても色は変えない（灰のまま） */ b.setAttribute('aria-expanded', ihenOpen ? 'true' : 'false');
     ul.hidden = !ihenOpen;
     /* 枠 875（v355・本人「本人がする事が無い異変は、出す意味がない」）：本人の手が要らない物（番の起こし直しの済んだ記録・番や窓が自分で直せる間の物＝panelView.calm）は異変の数に入れず、一覧の下に「様子」として薄く出す */
     var calm = []; try { calm = ((lastStateObj || {}).panelView || {}).calm || []; } catch (e) { calm = []; }
-    ul.innerHTML = ihenOpen ? ((it.length ? it.map(function (t, i) { return '<li class="steps ihen-row"><p class="m">' + esc(t) + '</p><button type="button" class="ihx" data-i="' + i + '" aria-label="この異変を消す">消す</button></li>'; }).join('') : '<li class="steps"><p class="m">異変はありません</p></li>') + (calm.length ? '<li class="steps ihen-calm"><p class="m">様子（本人の手は要らない・番や窓が直す）</p></li>' + calm.slice(0, 5).map(function (x) { return '<li class="steps ihen-calm"><p class="m">' + esc(String(x && x.t || '')) + '</p></li>'; }).join('') : '')) : '';
+    var msg = ihMsg.until > Date.now() ? ihMsg.t : '';
+    var tamH = ihTamOpen ? (V.tam.length ? V.tam.map(function (r) { var id = String(r.id || ''); return '<li class="steps ihen-row ih-old"><p class="m">' + esc(r.t) + '<span class="ih-meta">' + esc(ihMeta(r)) + '</span></p>' + (id ? '<button type="button" class="ihimo" data-id="' + esc(id) + '"' + (ihImo[id] ? ' disabled' : '') + '>' + (ihImo[id] ? '探し中' : '芋づるで探す') + '</button>' : '') + '</li>' + (id && ihImoOpen === id && !ihImo[id] ? imoHtml(id) : ''); }).join('') : '<li class="steps ih-old"><p class="m">溜まった異変はまだありません</p></li>') : '';
+    var h = ihenOpen ? ((it.length ? '<li class="steps ih-head">' + (msg ? '<p class="m">' + esc(msg) + '</p>' : '') + '<button type="button" class="ih-all">全部しまう</button></li>' + it.map(function (r, i) { return '<li class="steps ihen-row"><p class="m">' + esc(r.t) + '<span class="ih-meta">' + esc(ihMeta(r)) + '</span></p><button type="button" class="ihx" data-i="' + i + '" aria-label="この異変をしまう">しまう</button></li>'; }).join('') : '<li class="steps"><p class="m">' + esc(msg || '新しい異変はありません') + '</p></li>')
+      + (calm.length ? '<li class="steps ihen-calm"><p class="m">様子（本人の手は要らない・番や窓が直す）</p></li>' + calm.slice(0, 5).map(function (x) { return '<li class="steps ihen-calm"><p class="m">' + esc(String(x && x.t || '')) + '</p></li>'; }).join('') : '')
+      + '<li class="steps ih-foot"><button type="button" class="ih-tam" aria-expanded="' + (ihTamOpen ? 'true' : 'false') + '">溜まった異変 ' + V.tamN + '</button></li>' + tamH) : '';
+    if (ul.getAttribute('data-h') !== h) { ul.innerHTML = h; ul.setAttribute('data-h', h); }   /* 5 秒ごとの描き直しで同じ中身なら張り替えない（選びの欄・押している途中の釦を消さない） */
   }
-  $('btnIhen').addEventListener('click', function () { ihenOpen = !ihenOpen; paintIhen(); });
-  /* 枠 895（v356）：「消す」を押した行は、その場で一覧から消す（描き直しを待たない） */
+  $('btnIhen').addEventListener('click', function () { ihenOpen = !ihenOpen; paintIhen(); if (ihenOpen) { try { $('ihenList').scrollIntoView({ block: 'nearest' }); } catch (e) { } } });
+  /* 枠 1094・1096（v381）：「しまう」を押した行は、その場で箱から溜まった方へ移す（描き直しを待たない）。「芋づるで探す」は選ぶ欄を開くだけ（枠 1098） */
   $('ihenList').addEventListener('click', function (e) {
-    var b = e.target; if (!b || !b.classList || !b.classList.contains('ihx')) { return; }
-    var li = b.parentNode, p = li ? li.querySelector('p.m') : null; if (!p) { return; }
-    ihenGone(p.textContent || ''); paintIhen();
+    var b = e.target; if (!b || !b.classList) { return; }
+    if (b.classList.contains('ih-tam')) { ihTamOpen = !ihTamOpen; paintIhen(); return; }
+    if (b.classList.contains('ihimo')) { var id = b.getAttribute('data-id') || ''; if (id && !ihImo[id]) { imoAsk(id); } return; }
+    if (b.classList.contains('imo-go')) { var id2 = b.getAttribute('data-id') || ''; if (id2) { imoGo(id2); } return; }
+    if (b.classList.contains('ih-all')) { ihenShimau(ihLastBox.slice()); paintIhen(); return; }
+    if (!b.classList.contains('ihx')) { return; }
+    var r = ihLastBox[parseInt(b.getAttribute('data-i'), 10)]; if (!r) { return; }
+    ihenShimau([r]); paintIhen();
   });
+  /* 枠 1098：選ぶ欄の値が変わったらすぐ覚える（深さを選べないモデルに替えたら深さの欄を「選べない」に描き直す） */
+  $('ihenList').addEventListener('change', function (e) {
+    var s = e.target; if (!s || !s.classList || !(s.classList.contains('imo-m') || s.classList.contains('imo-e'))) { return; }
+    var o = imoPick(), k = s.getAttribute('data-k'); if (!o[k]) { return; }
+    if (s.classList.contains('imo-m')) { o[k].m = s.value; o[k].e = IMO_NO_EFFORT[s.value] ? '' : (o[k].e || (IMO_STEPS.filter(function (x) { return x.k === k; })[0] || {}).e || 'medium'); } else { o[k].e = s.value; }
+    imoPickSave(o); ul0Reset(); paintIhen();
+  });
+  function ul0Reset() { var u = $('ihenList'); if (u) { u.removeAttribute('data-h'); } }
   /* 枠 858（v344）：見渡し。一 動いているか（状態と、その様子が何分前か）二 止まり（異変の一覧と同じ物差し・枠 862 と揃える）三 手が要る物（ヨシ待ち・黒い窓に打つ一行・送れなかった釦）。 */
   var miwaOpen = false;
   function miwaLines() {
     var d = lastStateObj || {}, now = Math.floor(Date.now() / 1000), age = d.at ? Math.max(0, Math.round((now - Number(d.at)) / 60)) : -1;
     var run = (age < 0) ? '分からない（様子がまだ届いていない）' : (age > 5 ? '連絡なし（最後の様子は ' + age + '分前・' + String(d.stat || '') + '）' : String(d.stat || '不明') + (d.subj ? '：' + String(d.subj).slice(0, 40) : '') + (d.kumo ? '／' + String(d.kumo).slice(0, 30) : '') + '（' + age + '分前の様子）');
-    var st = []; try { st = ihenStable().slice(); } catch (e) { }
+    var st = []; try { st = ihenView().box.map(function (r) { return r.t; }); } catch (e) { }   /* 枠 1094：止まりは異変の箱と同じ数（帳面の箱＋パネルが見た物） */
     var hd = [], yn = 0; try { yn = (lastYoshiOpen || []).length; } catch (e) { }
     if (yn) { hd.push('ヨシ待ち ' + yn + '件（上の「👈 ヨシ待ち」から）'); }
     try { hopList(d).forEach(function (x) { hd.push('黒い窓に打つ：' + String(x.line).slice(0, 40)); }); } catch (e) { }

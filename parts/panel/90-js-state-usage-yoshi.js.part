@@ -256,8 +256,26 @@
       hopAsk = (hopAsk === k) ? '' : k; paintHumanOp();
     };
   }
+  /* 枠 1094・1096・1099（v381）：本人の答えか手が要る物は異変の箱に混ぜず、ここ（ヨシ待ちの段のすぐ上・白い太枠の一手の下）に黄色の普通の字で一行ずつ。
+     元は二つ：VAIO の帳面の hito（panelView.ihen.hito・今も続く「本人の一言が要る止まり」・同じ件は帳面の側で一件にまとめてある）と、答えが要る札（🙋 の札・済んだ札は数えない）。無ければ箱ごと作らない */
+  function hitoLines() {
+    var L = [], v = null; try { v = ((lastStateObj || {}).panelView || {}).ihen; } catch (e) { v = null; }
+    ((v && Array.isArray(v.hito)) ? v.hito : []).forEach(function (x) { if (x && x.t) { L.push('答え待ち：' + String(x.t) + (Number(x.n) > 1 ? '（同じ件 ' + Number(x.n) + ' つを一行に）' : '')); } });
+    try { mergedTodo().forEach(function (m) { if (m && m.kind === 'card' && m.card && kindMark(m.card.title) === '🙋') { var t = '答えが要る札：' + (plain(headOf(m.card)) || '（件名なし）'); if (L.indexOf(t) < 0) { L.push(t); } } }); } catch (e) { }
+    return L;
+  }
+  function paintHito() {
+    var row = $('halfRow'), box = document.getElementById('hitoBox'), L = hitoLines();
+    if (!L.length) { if (box && box.parentNode) { box.parentNode.removeChild(box); } return; }
+    if (!row || !row.parentNode) { return; }
+    if (!box) { box = document.createElement('div'); box.id = 'hitoBox'; }
+    if (box.nextSibling !== row) { row.parentNode.insertBefore(box, row); }   /* 白い太枠（#hopBox）が後から出来ても、黄色の行はいつも段のすぐ上 */
+    var h = L.map(function (t) { return '<p class="hito-line">' + esc(t) + '</p>'; }).join('');
+    if (box.innerHTML !== h) { box.innerHTML = h; }
+  }
   function paintYoshiBtn() {
     try { paintHumanOp(); } catch (e) { }
+    try { paintHito(); } catch (e) { }
     var h = $('doneHead'); if (!h) { return; }
     if (ybLastN >= 0 && lastYoshiOpen.length !== ybLastN && ybSent && lastYoshiOpen.indexOf(ybSent) < 0) { ybSent = ''; ybKind = ''; ybPassedAt = 0; }   /* v254（枠 二百七十八）：件数が変わった時も元の字へ */
     ybLastN = lastYoshiOpen.length;

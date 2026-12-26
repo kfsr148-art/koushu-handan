@@ -98,6 +98,13 @@
   h1 > #hTitle{grid-column:1; grid-row:1;}   /* v287：題の字の所に今の仕事の名（v253〜v286 は空で場所を取らせなかった） */
   h1 > #runcat{grid-column:2; grid-row:1 / span 3; margin-left:0;}
   h1{position:relative;} h1 > #runcat{position:absolute; top:0; left:0;}   /* v287：猫は右の欄の上に置くだけで、行の高さの勘定に入れない（三行にまたがる猫の 80px が行に配られ、帯が題の一行ぶん 19.6px 余っていた）。帯の最小は h1 の min-height:80px が持つ */
+  /* 枠 1094・1096（v381・2026-12-25 本人「赤く出てると気になるじゃん」）：猫の左隣に灰色の「異変 N」（#btnIhen・まだしまっていない新しい物の数だけ）。
+     見出しの欄を三つにし（左の字の欄・異変の釦・猫）、釦は上から三行にまたがって置く（帯の高さは変えない）。押せる箱は 44×44 より小さくしない（作法10）。赤にしない */
+  h1{grid-template-columns:minmax(0,1fr) auto 80px;}
+  h1 > #runcat{grid-column:3;}
+  h1 > #btnIhen.ihen-neko{grid-column:2; grid-row:1 / span 3; align-self:start; box-sizing:border-box; min-width:44px; min-height:44px; height:44px; margin:0; padding:0 8px;
+    font-size:13px; font-weight:400; letter-spacing:normal; line-height:1; white-space:nowrap; color:var(--dim); background:none; border:1px solid var(--line); border-radius:8px;}
+  h1 > #btnIhen.ihen-neko:active{filter:brightness(1.5);}
   #headWait{display:block; grid-column:1; grid-row:3; min-width:0; align-self:start; font-size:11px; font-weight:400;
     color:var(--ask); letter-spacing:normal; line-height:1.5;
     white-space:normal; overflow-wrap:anywhere;}
@@ -364,12 +371,10 @@
   .usage-msg{margin:0 14px 4px; font-size:12px; color:var(--dim); text-align:center;}
   .hon-line{margin:0 14px 4px; font-size:11px; color:var(--dim); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}   /* 枠 996 の 1（v371）：使用量の下の小さい灰の一行 */
   .hon-line.old{color:var(--ask);}   /* 測って5分を超えた空きメモリ */
-  .dai-row{display:flex; align-items:center; justify-content:center; gap:8px; margin:0 14px 4px;}   /* 枠 1058（v379）：二台目の行＝字と遠隔の釦（一台目の「🔗 遠隔」と同じ形）を横に。間 8px */
-  .dai-row > .hon-line{margin:0; flex:0 1 auto; min-width:0;}
-  .dai-row > a.cpall.rc.dai-rc{flex:0 0 auto; width:auto; min-width:44px; min-height:44px; margin:0; padding:4px 8px; display:flex; flex-direction:column; justify-content:center;}   /* 当たり判定 44px */
-  .dai-row > a.cpall.rc.dai-rc .rc-top{font-size:12px; line-height:16px;}
-  .dai-row > a.cpall.rc.dai-rc .rc-sub{font-size:9px; line-height:11px;}
-  .hon-line.stop{color:var(--act);}   /* 枠 1065（v379）：三台目の印が 40 分より古い（止まりの色）。読めない間は灰（.hon-line の色のまま） */
+  /* 枠 1104（v381）：二台目の行の右の遠隔の釦（.dai-row・.dai-rc）は外した（二台目の行は一台目・三台目と同じ .hon-line の一行）。
+     遠隔の釦の上の字「🔗 1台目 遠隔」「🔗 2台目 遠隔」は、狭い幅で折り返す時も「1台目」「遠隔」「解除中」の語の中では切らない（語の間でだけ折り返す） */
+  a.cpall.rc .rc-top .rc-nw{white-space:nowrap;}
+  .hon-line.stop{color:var(--ask);}   /* 枠 1065（v379・v381）：三台目の印が 70 分より古い（「便りが無い」・一台目の「古い」の .hon-line.old と同じ色に揃えた）。読めない間は灰（.hon-line の色のまま） */
   .kanshi-box .ks-row{display:flex; gap:8px;}   /* 枠 1067・1068（v379）：監視の図。三台の箱を横に並べる */
   .kanshi-box .ks-dai{flex:1 1 0; min-width:0; padding:6px; border:1px solid var(--line); border-radius:8px; text-align:center;}
   .kanshi-box .ks-name{font-weight:700; margin-bottom:4px;}
@@ -378,6 +383,18 @@
   .kanshi-box .ks-sq{border-radius:2px;}   /* Claude＝四角 */
   .kanshi-box .ks-ok{background:var(--done);} .kanshi-box .ks-late{background:var(--ask);} .kanshi-box .ks-stop{background:var(--act);} .kanshi-box .ks-mada{background:#8a8a8a;}
   .kanshi-box .ks-w-mada{color:var(--dim);}
+  /* 枠 1067・1068（v381 の直し）：幅 320 で三つの箱に字が入るよう、様子の字は印の下の行へ。箱の下に矢印の行（色＝様子・まだは灰の点線） */
+  .kanshi-box .ks-dai{padding:6px 4px;}
+  .kanshi-box .ks-sig .ks-w{display:block;}
+  .kanshi-box .ks-w-ok{color:var(--done);} .kanshi-box .ks-w-late{color:var(--ask);} .kanshi-box .ks-w-stop{color:var(--act);}
+  .kanshi-box .ks-lns{margin-top:8px;}
+  .kanshi-box .ks-ln{display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; font-size:12px; line-height:1.6;}
+  .kanshi-box .ks-ft{flex:0 0 auto; white-space:nowrap;}
+  .kanshi-box .ks-ar{position:relative; flex:1 1 24px; min-width:24px; max-width:80px; height:0; border-top:2px solid; margin-right:6px;}
+  .kanshi-box .ks-ar::after{content:''; position:absolute; right:-7px; top:-6px; border:5px solid transparent; border-left:7px solid; border-left-color:inherit; border-right:0;}
+  .kanshi-box .ks-ar-ok{border-color:var(--done);} .kanshi-box .ks-ar-late{border-color:var(--ask);} .kanshi-box .ks-ar-stop{border-color:var(--act);}
+  .kanshi-box .ks-ar-mada{border-top-style:dotted; border-color:#8a8a8a;}
+  .kanshi-box .ks-lw{flex:0 0 auto; white-space:nowrap;}
   #nidaiLine{white-space:normal; overflow:visible;}   /* 枠 1041（v376）：二代目の行は「空き まだ取れない」などで長くなるので、狭い幅（320）では「…」で切らず折り返す */
   html:not(.kw-open) #progBox{display:none !important;}   /* 枠 1041 の二・足し3・足し4（v376）：ゲージの箱（表の仕事・裏方・影・待ち・顔の nowBox）は表に出さず、くわしくを開いた時（html.kw-open）だけ出す。空いた所は詰まり、釦の並びが上がる */
   .m.split.frun{color:var(--wait); font-weight:700;}   /* 枠 1000（v371）：今走っている枠の行は青の太字 */
@@ -474,6 +491,24 @@
   .ihx{flex:0 0 auto; min-width:64px; min-height:44px; font-size:14px; font-weight:400;
     color:var(--dim); background:none; border:1px solid var(--line); border-radius:8px;}
   .ihx:active{filter:brightness(1.5);}
+  /* 枠 1094・1096（v381）：異変の箱の行は赤にしない（ふだんの字）。一行の下に灰の小さい字で「出た刻・しまった刻・回数・どうなったか」。
+     箱の頭に「全部しまう」、一番下に「溜まった異変 N」（押すとしまった物の一覧・新しい順）。溜まった行の「芋づるで探す」は置き場だけ（押すと「探し中」） */
+  #ihenList li{color:var(--fg);}
+  #ihenList .ih-meta{display:block; margin-top:2px; font-size:11px; color:var(--dim);}
+  #ihenList li.ih-head, #ihenList li.ih-foot{justify-content:flex-end; padding:4px 0;}
+  #ihenList li.ih-foot{justify-content:flex-start;}
+  #ihenList .ih-all, #ihenList .ih-tam{flex:0 0 auto; min-height:44px; padding:0 12px; font-size:14px; font-weight:400; color:var(--dim); background:none; border:1px solid var(--line); border-radius:8px;}
+  #ihenList li.ih-old .m{opacity:.75;}
+  #ihenList .ihimo{flex:0 0 auto; min-width:64px; min-height:44px; font-size:13px; font-weight:400; color:var(--dim); background:none; border:1px solid var(--line); border-radius:8px;}
+  /* 枠 1094・1096（v381）：本人の答えか手が要る物（止まりの本人の一言）は箱に混ぜず、ヨシ待ちの段のすぐ上（白い太枠の一手の下）に黄色の普通の字で一行ずつ・同じ件は一行 */
+  /* 枠 1098（v381）：「芋づるで探す」の選ぶ欄（段ごとにモデルと考える深さ・押せる物は 44px より低くしない） */
+  #ihenList li.imo-ask{display:block; padding:4px 0 8px;}
+  #ihenList .imo-row{display:flex; align-items:center; gap:8px; margin:0 0 6px; font-size:13px;}
+  #ihenList .imo-n{flex:1 1 auto; min-width:0;}
+  #ihenList .imo-row select{flex:0 0 auto; min-height:44px; min-width:88px; font-size:14px; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:8px;}
+  #ihenList .imo-no{flex:0 0 auto; min-width:88px; font-size:12px; color:var(--dim);}
+  #ihenList .imo-go{display:block; width:100%; min-height:44px; font-size:14px; color:var(--fg); background:none; border:1px solid var(--line); border-radius:8px;}
+  #hitoBox{margin:4px 14px 4px;} #hitoBox .hito-line{margin:0 0 6px; font-size:13px; font-weight:400; line-height:1.45; color:var(--ask); overflow-wrap:anywhere;}
   /* 枠 797（v325）：残り N件は下の行の包み（.foot-group）の後ろなので、包みの下の余白（8px＋iPhone の下の安全域）が panel の版の行との間の空きになっていた。残り N件が出ている時は余白をこの行の下へ移す */
   #wjEnd.wj-none{color:var(--act);}
   /* 枠 912（v359）：枠の並び。今の枠だけ番号に丸 */

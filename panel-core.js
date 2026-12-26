@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '380';
+  var VER = '381';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -341,7 +341,7 @@
     var when = function (sec) { if (!(sec > 0)) { return '不明'; } var a = new Date((sec + 9 * 3600) * 1000), b = new Date((now + 9 * 3600) * 1000), hm = ('0' + a.getUTCHours()).slice(-2) + ':' + ('0' + a.getUTCMinutes()).slice(-2); return (now > 0 && a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth() && a.getUTCDate() === b.getUTCDate()) ? hm : mdhm(sec); };
     var nm = function (x) { return s(x).replace(/[.]md$/, ''); };
     var NO = 'まだ取れない';
-    if (!nv || typeof nv !== 'object') { return { t: '二台目 手元 ?本・待ち ?枚・空き ?（刻なし）', old: true, rows: ['二台目：' + NO + '（VAIO がまだ枝を読んでいない）'], rc: { top: '二台目', sub: NO, off: true } }; }
+    if (!nv || typeof nv !== 'object') { return { t: '二台目 手元 ?本・待ち ?枚・空き ?（刻なし）', old: true, rows: ['二台目：' + NO + '（VAIO がまだ枝を読んでいない）'], rc: { top: '🔗 2台目 遠隔', sub: NO, off: true } }; }
     var W = (nv.wait && typeof nv.wait === 'object') ? nv.wait : { n: 0, names: [] }, wn = n(W.n), L = (nv.last && typeof nv.last === 'object') ? nv.last : null, I = (nv.iki && typeof nv.iki === 'object') ? nv.iki : null, C = (nv.now && typeof nv.now === 'object') ? nv.now : null;
     if (I) { C = (typeof I.runName === 'string' && I.runName) ? { name: I.runName, startAt: (C && C.name === I.runName) ? n(C.startAt) : 0 } : null; }   /* 裏取り 1：印がある時は今の紙は印の runName だけ（無ければ「今の紙なし」） */
     var fAt = n(nv.fetchedAt), stale = !(fAt > 0) || (now > 0 && now - fAt > 900);
@@ -363,33 +363,48 @@
     rows.push('二台目 枝を読んだ刻：' + when(fAt) + (stale ? '（古い）' : ''));
     if (silent) { rows.unshift('二台目：返事が無い・最後は ' + when(lastSig)); }
     var R = (I && I.rc && typeof I.rc === 'object') ? I.rc : null, rcOk = !!(R && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(s(R.url))), rcFresh = !!(R && n(R.at) > 0 && now > 0 && now - n(R.at) <= 600);
-    var rc = !I ? { top: '二台目', sub: NO, off: true } : (rcOk && rcFresh ? { href: s(R.url), top: '二台目', sub: [s(R.name), n(R.pid) ? 'pid ' + n(R.pid) : ''].filter(Boolean).join('・'), off: false } : { top: '二台目', sub: 'つながっていない・最後は ' + when(R ? n(R.at) : n(I.at)), off: true, last: when(R ? n(R.at) : n(I.at)) });
+    var rc = !I ? { top: '🔗 2台目 遠隔', sub: NO, off: true } : (rcOk && rcFresh ? { href: s(R.url), top: '🔗 2台目 遠隔', sub: [s(R.name), n(R.pid) ? 'pid ' + n(R.pid) : ''].filter(Boolean).join('・'), off: false } : { top: '🔗 2台目 遠隔', sub: 'つながっていない・最後は ' + when(R ? n(R.at) : n(I.at)), off: true, last: when(R ? n(R.at) : n(I.at)) });
     return { t: t + tail, old: stale || silent, rows: rows, rc: rc };
   }
   /* 枠 1058・1059・1060・1065（v379）：三台目の一行。sv＝state.json の panelView.sandaime（二台目の panelView.nidaime と同じ形を読むだけ・新しい鍵や置き場は作らない）。
-     見るのは生きている印 iki.at だけ。「三台目 生きている印 HH:mm（N分前）」・40 分より古ければ stop（止まりの色）・読めなければ「三台目 まだ」（灰）。nowSec は呼ぶ側が渡す */
+     枠 1065（v381）：字は三つの形。印 iki.at が 70 分以内＝「三台目 正常監視中（HH:MM）」（ok）／70 分より古い＝「三台目 便りが無い・最後は HH:MM」（stop・一台目の「古い」と同じ色）／
+     印がまだ一度も無い（または今の刻が無く確かめられない）＝「三台目 最後の知らせ HH:MM」（sv.shiraseAt＝三台目の最後の ntfy の刻・無ければ「まだ取れない」・mada）。nowSec は呼ぶ側が渡す。
+     敷居 70 分の訳（枠 1066）：三台目は 5 分おきの回で、送りが一回落ちると間が最大 41.6 分になり、40 分では網の一回のまばたきで「便りが無い」と言い得る */
   function sandaiView(sv, nowSec) {
-    var now = Number(nowSec) || 0, I = (sv && typeof sv === 'object' && sv.iki && typeof sv.iki === 'object') ? sv.iki : null, at = I ? (Number(I.at) || 0) : 0;
-    if (!(at > 0) || !(now > 0)) { return { t: '三台目 まだ', c: 'mada' }; }
-    var age = Math.max(0, now - at), min = Math.floor(age / 60);
-    return { t: '三台目 生きている印 ' + pad2s(at) + '（' + min + '分前）', c: age > 2400 ? 'stop' : 'ok', age: age };
+    var now = Number(nowSec) || 0, o = (sv && typeof sv === 'object') ? sv : null, I = (o && o.iki && typeof o.iki === 'object') ? o.iki : null, at = I ? (Number(I.at) || 0) : 0, sh = o ? (Number(o.shiraseAt) || 0) : 0;
+    if (!(at > 0) || !(now > 0)) { return { t: '三台目 最後の知らせ ' + (sh > 0 ? pad2s(sh) : 'まだ取れない'), c: 'mada' }; }
+    var age = Math.max(0, now - at);
+    return age > 4200 ? { t: '三台目 便りが無い・最後は ' + pad2s(at), c: 'stop', age: age } : { t: '三台目 正常監視中（' + pad2s(at) + '）', c: 'ok', age: age };
   }
   /* 枠 1067・1068（v379）：「監視」の図。三台の箱に、電源（●）と Claude（■）を別々の印で。c＝ok（緑・動いている）／late（黄・遅れ）／stop（赤・止まり）／mada（灰・まだ＝読めない）。
      一台目：one＝{ has（state.json を一度でも読めた）, lost（記録が LOST_SEC より古い）, checking（CHECK_SEC より古い）, rcOk（遠隔の線が claude.ai/code の形） }。電源＝記録の古さ・Claude＝遠隔の線（記録が止まりなら止まり・線が無ければ遅れ）。
-     二台目・三台目：panelView.nidaime・sandaime の iki。電源＝iki.at・Claude＝iki.rc.at（線が claude.ai/code の形の時だけ）。10 分まで緑・40 分まで黄・それより古ければ赤・無ければ灰 */
+     二台目・三台目：panelView.nidaime・sandaime の iki。電源＝iki.at・Claude＝iki.rc.at（線が claude.ai/code の形の時だけ）。10 分まで緑・40 分まで黄・それより古ければ赤・無ければ灰。
+     枠 1065（v381）：三台目の電源も 40 分のまま（図は二台目と三台目を同じ 10・40 分の敷居で並べる枠 1067・1068 の決めを崩さない。70 分の「便りが無い」は三台目の一行が受け持つ）
+     →枠 1067・1068 の直し（v381）で、三台目は印の間隔から 45・70 分に改めた（枠 1068「分かれ目は、それぞれの印の間隔から決める」。下の注を見る） */
+  /* 枠 1067・1068（v381 の直し）：字は「正常」「遅れ」「止まり」「まだ」。三台目の箱は「電源」だけ（cl は null）。分かれ目は印ごとの間隔から（秒）：
+     一台目の電源＝state.json の古さ（パネルの CHECK_SEC 300・LOST_SEC 900 のまま）／二台目の電源・Claude＝iki.at・iki.rc.at（10 分・40 分のまま）／
+     三台目の電源＝sandaime.iki.at（印は 約 28.5〜36.6 分おき・一回落ちて最大 41.6 分なので 45 分まで正常・70 分まで遅れ＝三台目の一行の「便りが無い」と同じ 70 分）。
+     矢印（lines）＝誰が誰を見ているか。一台目→二台目＝nidaime.fetchedAt（一台目が二台目の枝を読んだ刻・15 分まで正常・45 分まで遅れ）／一台目→三台目＝sandaime.iki.at（一台目の読み手が三台目の印を見た刻・三台目の電源と同じ 45・70 分）／
+     二台目→一台目・三台目→一台目＝state.json に印が無いので「まだ」（確かめていない線を正常と出さない）。刻 t は最後に確かめた刻（日本の時計・今日なら HH:MM・ほかの日は「12月24日 21:05」） */
   function kanshiView(d, nowSec, one) {
     d = (d && typeof d === 'object') ? d : {}; one = (one && typeof one === 'object') ? one : {};
-    var now = Number(nowSec) || 0, W = { ok: '動いている', late: '遅れ', stop: '止まり', mada: 'まだ' };
-    var lamp = function (at) { at = Number(at) || 0; if (!(at > 0) || !(now > 0)) { return 'mada'; } var a = now - at; return a <= 600 ? 'ok' : (a <= 2400 ? 'late' : 'stop'); };
-    var mk = function (name, pw, cl) { return { name: name, pw: { c: pw, w: W[pw] }, cl: { c: cl, w: W[cl] } }; };
+    var now = Number(nowSec) || 0, W = { ok: '正常', late: '遅れ', stop: '止まり', mada: 'まだ' };
+    var lampBy = function (at, okS, lateS) { at = Number(at) || 0; if (!(at > 0) || !(now > 0)) { return 'mada'; } var a = now - at; return a <= okS ? 'ok' : (a <= lateS ? 'late' : 'stop'); };
+    var lamp = function (at) { return lampBy(at, 600, 2400); };
+    var when = function (sec) { sec = Number(sec) || 0; if (!(sec > 0)) { return ''; } var a = new Date((sec + 9 * 3600) * 1000), b = new Date((now + 9 * 3600) * 1000); return (now > 0 && a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth() && a.getUTCDate() === b.getUTCDate()) ? ('0' + a.getUTCHours()).slice(-2) + ':' + ('0' + a.getUTCMinutes()).slice(-2) : mdhm(sec); };
+    var sg = function (c) { return { c: c, w: W[c] }; };
+    var mk = function (name, pw, cl) { return { name: name, pw: sg(pw), cl: cl == null ? null : sg(cl) }; };
+    var ln = function (from, to, c, at) { return { from: from, to: to, c: c, w: W[c], t: c === 'mada' ? '' : when(at) }; };
     var pv = (d.panelView && typeof d.panelView === 'object') ? d.panelView : {};
-    var far = function (name, v) {
-      var I = (v && typeof v === 'object' && v.iki && typeof v.iki === 'object') ? v.iki : null, R = (I && I.rc && typeof I.rc === 'object') ? I.rc : null;
-      var rcOk = !!(R && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(String(R.url == null ? '' : R.url)));
-      return mk(name, I ? lamp(I.at) : 'mada', rcOk ? lamp(R.at) : 'mada');
-    };
+    var ikiOf = function (v) { return (v && typeof v === 'object' && v.iki && typeof v.iki === 'object') ? v.iki : null; };
+    var I2 = ikiOf(pv.nidaime), R2 = (I2 && I2.rc && typeof I2.rc === 'object') ? I2.rc : null, I3 = ikiOf(pv.sandaime);
+    var rcOk2 = !!(R2 && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(String(R2.url == null ? '' : R2.url)));
     var p1 = !one.has ? 'mada' : (one.lost ? 'stop' : (one.checking ? 'late' : 'ok')), c1 = !one.has ? 'mada' : (one.lost ? 'stop' : (one.rcOk ? 'ok' : 'late'));
-    return { boxes: [mk('一台目', p1, c1), far('二台目', pv.nidaime), far('三台目', pv.sandaime)] };
+    var at3 = I3 ? (Number(I3.at) || 0) : 0, f2 = (pv.nidaime && typeof pv.nidaime === 'object') ? (Number(pv.nidaime.fetchedAt) || 0) : 0;
+    return {
+      boxes: [mk('一台目', p1, c1), mk('二台目', I2 ? lamp(I2.at) : 'mada', rcOk2 ? lamp(R2.at) : 'mada'), mk('三台目', lampBy(at3, 2700, 4200), null)],
+      lines: [ln('一台目', '二台目', lampBy(f2, 900, 2700), f2), ln('二台目', '一台目', 'mada', 0), ln('一台目', '三台目', lampBy(at3, 2700, 4200), at3), ln('三台目', '一台目', 'mada', 0)]
+    };
   }
   /* 枠 748（v310）：札が「読まなくてよい札」（✅ 終わりました・返事不要）か。題の字で見る（panel.html の isDoneNotice と同じ決め＋返事不要・頭の ✅） */
   /* 枠 759（v314・2026-12-15 本人の言葉「返事パネルのこれ、文字がごちゃごちゃ出過ぎてて何やってるかわかんねえ」）：表の仕事の箱の二行。
