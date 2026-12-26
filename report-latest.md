@@ -1,15 +1,15 @@
-﻿# 再起動-2（r1225-0636・後の測り）
+﻿# 再起動-2（r1227-0534・後の測り）
 
-**終わり** — 2026-12-25 06:36（VAIO）。定時の再起動（毎日 05:30・2026-12-16 に 03:00 から移した）で再起動し、起き上がった。
+**終わり** — 2026-12-27 05:34（VAIO）。定時の再起動（毎日 04:30・2026-12-26 に 05:30 から移した）で再起動し、起き上がった。
 
 | | 前 | 後 | 差 |
 |---|---|---|---|
-| 空き物理メモリ | 3377MB | **3640MB** | +263MB |
-| claude | 503MB | **173MB** | -330MB |
+| 空き物理メモリ | 3306MB | **3555MB** | +249MB |
+| claude | 558MB | **194MB** | -364MB |
 
-起き上がった刻 … 12/25/2026 05:34:07
-claude が起きた刻 … 2026-12-25 06:05:30（1本）
-前の測りの刻 … 2026-12-25 05:30:38
+起き上がった刻 … 12/27/2026 04:33:56
+claude が起きた刻 … 2026-12-27 05:22:06（2本）
+前の測りの刻 … 2026-12-27 04:30:52
 
 ---
 
@@ -18,11 +18,20 @@ claude が起きた刻 … 2026-12-25 06:05:30（1本）
 ## 控えの一覧（reports/・新しい順に20件）
 
 ＊report-latest.md は毎回上書きするので、**印ごとの控えを `reports/` に残してある**。
-　ここに出るのは新しい20件。全部で **1797件**ある。
+　ここに出るのは新しい20件。全部で **1806件**ある。
 　raw で読める（下の名を押すとその控えへ飛ぶ）。
 
 | 控え | 書いた刻 | 題 |
 |---|---|---|
+| [`r1227-0534-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1227-0534-2.md) | 12-27 05:34 | 再起動-2（r1227-0534・後の測り） |
+| [`r1227-0524-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1227-0524-2.md) | 12-27 05:24 | 再起動-2（r1227-0524・後の測り） |
+| [`r1227-0514-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1227-0514-2.md) | 12-27 05:14 | 再起動-2（r1227-0514・後の測り） |
+| [`r1227-0504-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1227-0504-2.md) | 12-27 05:04 | 再起動-2（r1227-0504・後の測り） |
+| [`r1226-0624-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1226-0624-2.md) | 12-26 06:24 | 再起動-2（r1226-0624・後の測り） |
+| [`r1226-0614-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1226-0614-2.md) | 12-26 06:14 | 再起動-2（r1226-0614・後の測り） |
+| [`r1226-0602-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1226-0602-2.md) | 12-26 06:02 | 再起動-2（r1226-0602・後の測り） |
+| [`w1043-15.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w1043-15.md) | 12-25 07:02 | 枠 1043 の足し 15（w1043-15・再起動の後に 10 本を続きから） |
+| [`r1225-0640-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1225-0640-2.md) | 12-25 06:40 | 再起動-2（r1225-0640・後の測り） |
 | [`r1225-0636-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1225-0636-2.md) | 12-25 06:36 | 再起動-2（r1225-0636・後の測り） |
 | [`r1225-0626-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1225-0626-2.md) | 12-25 06:26 | 再起動-2（r1225-0626・後の測り） |
 | [`r1225-0616-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1225-0616-2.md) | 12-25 06:16 | 再起動-2（r1225-0616・後の測り） |
@@ -34,14 +43,5 @@ claude が起きた刻 … 2026-12-25 06:05:30（1本）
 | [`w983-130.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w983-130.md) | 12-24 01:44 | 枠 983 の #130：枠 957 の続き（札の前の確かめを抜き取りに） |
 | [`w997.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w997.md) | 12-24 01:00 | 枠 997・998：掘り出しの「尽きるまで掘る」と置き場（作りの側） |
 | [`w983-112b.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w983-112b.md) | 12-24 00:15 | 枠 983・棚 112b：inbox-watch.ps1 の Wake-Claude に claude -p の exit を残す（2 回目・裏取り 1 回目の不合格を直した） |
-| [`w983-128.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w983-128.md) | 12-24 00:00 | 枠 983 棚128（枠 954 の続き）の記録（hataraki-1・2026-12-23 09:1x） |
-| [`w1005.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w1005.md) | 12-23 22:32 | 枠 1005：窓が一つの返しに掛かりきりになる元・下請けが遅い元・残った shell 二つ（見極め・読むだけ） |
-| [`w983-126.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w983-126.md) | 12-23 21:30 | 枠 983・棚 #126：毎分の見張り（watch-notify）が何度も止まる元 |
-| [`w983-127.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w983-127.md) | 12-23 21:06 | 枠 983 の 1 本：棚 #127「枠が1本ずつ（並べられるのに下請けが走っていない）」の元と直し |
-| [`w1002.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w1002.md) | 12-23 20:57 | 枠 1002：終わった手の段が自動で変わる形（作りの手 hataraki-3 の返し・裏取り 1 回目の不合格を直した版） |
-| [`w1004.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w1004.md) | 12-23 20:56 | 枠 1004：2 台目のパソコンで Claude Code を回す準備 |
-| [`w1007.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w1007.md) | 12-23 20:34 | 枠 1007：前の走りの「止まっとるかも」が残る元を直す（作りの手 hataraki-3 の返し） |
-| [`w1011.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w1011.md) | 12-23 19:31 | 枠 1011 の 1：雲の走り w848 が落ちた元と回し直し |
-| [`w953.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w953.md) | 12-23 18:58 | 枠 953：待機中の見回り |
 
 <!-- 控えの一覧 ここまで -->
