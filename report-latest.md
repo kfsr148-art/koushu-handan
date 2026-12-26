@@ -1,11 +1,11 @@
-﻿# 再起動-2（r1227-0534・後の測り）
+﻿# 再起動-2（r1227-0544・後の測り）
 
-**終わり** — 2026-12-27 05:34（VAIO）。定時の再起動（毎日 04:30・2026-12-26 に 05:30 から移した）で再起動し、起き上がった。
+**終わり** — 2026-12-27 05:44（VAIO）。定時の再起動（毎日 04:30・2026-12-26 に 05:30 から移した）で再起動し、起き上がった。
 
 | | 前 | 後 | 差 |
 |---|---|---|---|
-| 空き物理メモリ | 3306MB | **3555MB** | +249MB |
-| claude | 558MB | **194MB** | -364MB |
+| 空き物理メモリ | 3306MB | **3379MB** | +73MB |
+| claude | 558MB | **210MB** | -348MB |
 
 起き上がった刻 … 12/27/2026 04:33:56
 claude が起きた刻 … 2026-12-27 05:22:06（2本）
@@ -18,11 +18,12 @@ claude が起きた刻 … 2026-12-27 05:22:06（2本）
 ## 控えの一覧（reports/・新しい順に20件）
 
 ＊report-latest.md は毎回上書きするので、**印ごとの控えを `reports/` に残してある**。
-　ここに出るのは新しい20件。全部で **1806件**ある。
+　ここに出るのは新しい20件。全部で **1807件**ある。
 　raw で読める（下の名を押すとその控えへ飛ぶ）。
 
 | 控え | 書いた刻 | 題 |
 |---|---|---|
+| [`r1227-0544-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1227-0544-2.md) | 12-27 05:44 | 再起動-2（r1227-0544・後の測り） |
 | [`r1227-0534-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1227-0534-2.md) | 12-27 05:34 | 再起動-2（r1227-0534・後の測り） |
 | [`r1227-0524-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1227-0524-2.md) | 12-27 05:24 | 再起動-2（r1227-0524・後の測り） |
 | [`r1227-0514-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1227-0514-2.md) | 12-27 05:14 | 再起動-2（r1227-0514・後の測り） |
@@ -42,6 +43,5 @@ claude が起きた刻 … 2026-12-27 05:22:06（2本）
 | [`r1224-0605-2.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/r1224-0605-2.md) | 12-24 06:05 | 再起動-2（r1224-0605・後の測り） |
 | [`w983-130.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w983-130.md) | 12-24 01:44 | 枠 983 の #130：枠 957 の続き（札の前の確かめを抜き取りに） |
 | [`w997.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w997.md) | 12-24 01:00 | 枠 997・998：掘り出しの「尽きるまで掘る」と置き場（作りの側） |
-| [`w983-112b.md`](https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/w983-112b.md) | 12-24 00:15 | 枠 983・棚 112b：inbox-watch.ps1 の Wake-Claude に claude -p の exit を残す（2 回目・裏取り 1 回目の不合格を直した） |
 
 <!-- 控えの一覧 ここまで -->
