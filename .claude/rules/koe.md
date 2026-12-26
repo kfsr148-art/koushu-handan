@@ -10,7 +10,7 @@ paths:
 ---
 # 声を触る時の決め（写し）
 
-元：`.claude/skills/koushu-handan-dev/SKILL.md` の節「CLAUDE.md から移した決め」（227〜230 行）。一字も変えずに写した。元の字は消していない。CLAUDE.md の一行と食い違えば CLAUDE.md が勝つ。声の中身は枠に名指しされた時だけ触る。
+元：`.claude/skills/koushu-handan-dev/SKILL.md` の節「CLAUDE.md から移した決め」の作法42。写した（枠 1119 で、元の行番号を節の名に直した）。元の字は消していない。CLAUDE.md の一行と食い違えば CLAUDE.md が勝つ。声の中身は枠に名指しされた時だけ触る。
 
 ### 作法42. 声は m4a・24kHz、公開するのは今使う声だけ、1GB の手前に保つ
 - 助言の声は AAC（m4a・24kHz・mono・48kbps）で、雲（`voice-m4a.yml`・`tools/voice-m4a.js`・VOICEVOX ずんだもん）で作る。

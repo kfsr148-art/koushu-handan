@@ -9,7 +9,7 @@ paths:
 ---
 # 本体の検査を触る時の決め（写し）
 
-元：`.claude/skills/koushu-handan-dev/SKILL.md` の節「CLAUDE.md から移した決め」（188〜193 行）。一字も変えずに写した。元の字は消していない。CLAUDE.md の一行と食い違えば CLAUDE.md が勝つ。
+元：`.claude/skills/koushu-handan-dev/SKILL.md` の節「CLAUDE.md から移した決め」の作法18。写した（枠 1119 で、元の行番号を節の名に直した）。元の字は消していない。CLAUDE.md の一行と食い違えば CLAUDE.md が勝つ。
 
 作法14（検査は写しに probe・作り値は偽の送り手へ）は CLAUDE.md の作法14 と `/koushu-handan-dev` に在るまま。本物の送りを止める決めなので、ここへは写さない。
 
