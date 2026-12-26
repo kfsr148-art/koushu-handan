@@ -261,7 +261,7 @@
   function hitoLines() {
     var L = [], v = null; try { v = ((lastStateObj || {}).panelView || {}).ihen; } catch (e) { v = null; }
     ((v && Array.isArray(v.hito)) ? v.hito : []).forEach(function (x) { if (x && x.t) { L.push('答え待ち：' + String(x.t) + (Number(x.n) > 1 ? '（同じ件 ' + Number(x.n) + ' つを一行に）' : '')); } });
-    try { mergedTodo().forEach(function (m) { if (m && m.kind === 'card' && m.card && kindMark(m.card.title) === '🙋') { var t = '答えが要る札：' + (plain(headOf(m.card)) || '（件名なし）'); if (L.indexOf(t) < 0) { L.push(t); } } }); } catch (e) { }
+    try { mergedTodo().forEach(function (m) { if (m && m.kind === 'card' && m.card && kindMark(m.card.title) === '🙋') { var t = '答えが要る札：' + (String(m.card.title || '').replace(/^\s+|\s+$/g, '') || plain(headOf(m.card)) || '（件名なし）');   /* 枠 1104 の続き（v382）：一行は札の題（🙋 のまま）。前は本文の頭の行（headOf）で、本文が短いと「答えが要る札：答えが要る札」になった */ if (L.indexOf(t) < 0) { L.push(t); } } }); } catch (e) { }
     return L;
   }
   function paintHito() {

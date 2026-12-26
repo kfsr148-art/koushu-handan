@@ -163,7 +163,7 @@
   function setCopyBoardLabel() {
     var b = $('btnCopyBoard');
     paintTodoList();   /* 目次は釦の字と同じ回に塗る（v115） */
-    if (!b) { return; }
+    if (!b) { var n0 = (lastPanelLeft >= 0) ? lastPanelLeft : buildBundle().count; if (document.body && document.body.classList.contains('idle-clean')) { n0 = 0; } copyLeft = n0; return; }   /* 枠 1104 の続き（v382）：枠 1099 で釦を外した後も、頭の猫が見る残り（copyLeft）は下と同じ数え方で置く（前は釦が無いと return して 0 のまま・頭が「休憩中」になり panelView の head「まとめて写すヨシ！」と食い違った） */
     /* ＊v92：この関数は作業中かどうかを見なくなった。釦の出し入れは
          「写せる札が在るか」だけで決まる。状態は板の跡地の一行が受け持つ。
          （v82 で入れた `var busy = (lastStat === '作業中')` は、見る相手が無くなったので外した。） */

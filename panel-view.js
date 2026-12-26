@@ -469,6 +469,70 @@ function holdRed(red, now, home) {
   return out;
 }
 function isRed(x) { return x.hand !== undefined ? !!x.hand : !!RED_KINDS[x.k]; }
+// 枠 1094・1096（2026-12-25・本人「保存して消えて、別のボタンのところに溜まり続ける」「赤く出るようにするんじゃなくて」）：異変の帳面（一代目の ~/.claude/ihen-chou.json・書くのはここだけ）。
+//   出た異変は必ず一行（10分の関門の前の字＝自分で消えた物も）。同じ種類（k と、数字を # にした字）は一行にまとめ、回数（n）と最後の刻（last）を増やす。3分までの途切れは同じ回。
+//   しまう・直したの頼みは yoshi-btn-recv.js が ihen-shimau.jsonl に一行ずつ足し（パネルの『ihenshimau <id|all>』『ihenshimau+ <字>』・窓の『ihennaoshita <id>』）、ここが次の回に帳面へ移す（読んだ行の数は帳面の qN）。
+//   返す物（state.json の panelView.ihen・公開に出る）：box＝まだしまっていない新しい物（10分の関門を越えて出た物・本人の答えが要る物は除く・終わって一日で溜まった方へ）／
+//   tamatta＝しまった物と、箱に出ずに消えた物（新しい順・100 行まで見せる・帳面からは消さない）／hito＝本人の答えか手が要る物（今も続く止まり・同じ件は一件）。
+//   字は ihenSafe で鍵・話題の名・会話の番号・番地・使う人の名を落としてから帳面に書く。
+const IHEN_HITO = { tomari: 1, humanop: 1 }, IHEN_GAP = 180, IHEN_BOX_DAY = 86400, IHEN_ROWS = 500, IHEN_SHOW = 100;
+function ihenKey(x) { return String(x.k || '') + '|' + String(x.t || '').replace(/[0-9]+/g, '#'); }
+function ihenId(key) { let h = 5381; for (let i = 0; i < key.length; i++) { h = ((h * 33) ^ key.charCodeAt(i)) >>> 0; } return 'i' + h.toString(36); }
+function ihenSafe(t, home) {
+  let s = String(t || '').replace(/[\t\r\n]+/g, ' ');
+  ['yoshi-btn-topic.txt', 'rc-ntfy-topic.txt', 'client-err-topic.txt'].forEach(function (f) { try { const v = String(fs.readFileSync(path.join(home, f), 'utf8')).replace(/^\uFEFF/, '').trim(); if (v.length >= 6) { s = s.split(v).join('（話題）'); } } catch (e) { } });
+  let u = ''; try { u = require('os').userInfo().username || ''; } catch (e) { u = ''; }
+  s = s.replace(/https?:[/][/][^ 　）)」]+/g, '（番地）').replace(/session_[A-Za-z0-9_-]+/g, '（会話）').replace(/(sk-|ghp_|github_pat_|xox[a-z]-|AKIA|AIza)[A-Za-z0-9_-]*/g, '（鍵）').replace(/eyJ[A-Za-z0-9_-]{10,}/g, '（鍵）')
+    .replace(/[0-9a-fA-F]{16,}/g, '（長い番号）').replace(/[A-Za-z0-9+/_=-]{32,}/g, '（長い字）').replace(/(Users|home)[/\\][^/\\ ]+/gi, '$1/…');
+  if (u.length >= 3) { s = s.split(u).join('…'); }
+  return s.slice(0, 160);
+}
+function ihenHow(r) { return r.live ? 'まだ' : (r.fixed ? '窓が直した' : '自分で直った'); }
+function ihenInBox(r, now) { return !IHEN_HITO[r.k] && !!r.shownCur && !(Number(r.shimai) >= Number(r.cur)) && (r.live || now - Number(r.end) < IHEN_BOX_DAY); }
+function ihenTomariDone(home, t) {   // 止まりの字の頭の鍵（「止まり：<鍵>（」）が tomari.jsonl で done になっていれば、窓が直した
+  const m = /止まり：([^（]+)（/.exec(String(t || '')); if (!m) { return false; }
+  try { let last = null; fs.readFileSync(path.join(home, 'tomari.jsonl'), 'utf8').split('\n').forEach(function (l) { if (l.indexOf(m[1]) < 0) { return; } try { const r = JSON.parse(l); if (r && r.key === m[1]) { last = r; } } catch (e) { } }); return !!(last && last.t === 'done'); } catch (e) { return false; }
+}
+function ihenChou(raw, shown, now, home) {
+  const f = path.join(home, 'ihen-chou.json'); let C = {}; try { C = JSON.parse(fs.readFileSync(f, 'utf8')) || {}; } catch (e) { C = {}; }
+  const R = (C.rows && typeof C.rows === 'object') ? C.rows : {}, byId = {}; Object.keys(R).forEach(function (k) { byId[R[k].id] = k; });
+  // 一 しまう・直したの頼み（読んでいない行だけ・ファイルが縮んでいたら頭から）
+  let Q = []; try { Q = fs.readFileSync(path.join(home, 'ihen-shimau.jsonl'), 'utf8').split('\n').filter(Boolean); } catch (e) { Q = []; }
+  const X = (C.ext && typeof C.ext === 'object') ? C.ext : {}; let qN = Number(C.qN) || 0; if (qN > Q.length) { qN = 0; }
+  Q.slice(qN).forEach(function (l) { let q = null; try { q = JSON.parse(l); } catch (e) { return; } if (!q) { return; } const at = Number(q.at) > 0 ? Number(q.at) : now;
+    if (q.op === 'shimau' && q.id === 'all') { Object.keys(R).forEach(function (k) { if (ihenInBox(R[k], now)) { R[k].shimai = at; } }); X.all = at; }
+    else if (q.op === 'shimau' && /^nozoku-[a-z-]{1,30}$/.test(String(q.id || ''))) { X[q.id] = at; }   // 枠 1099：窓を覗く帳面（ihen-nozoku.jsonl）の行は向こうの帳面を書かず、しまった刻だけここ（ext）に控える
+    else if (q.op === 'shimau' && byId[q.id]) { R[byId[q.id]].shimai = at; }
+    else if (q.op === 'shimau+' && q.t) { const x = { k: 'panel', t: ihenSafe(q.t, home) }, key = ihenKey(x); if (!R[key]) { R[key] = { id: ihenId(key), k: 'panel', t: x.t, first: at, cur: at, last: at, n: 1, live: 0, end: at, shownCur: 1, fixed: 0, shimai: 0 }; byId[R[key].id] = key; } R[key].shimai = at; }
+    else if (q.op === 'naoshita' && byId[q.id]) { R[byId[q.id]].fixed = at; } });
+  qN = Q.length;
+  // 二 今の回の異変（関門の前の字）を帳面へ。続きなら last を、新しい回なら n を進める
+  const live = {}; (raw || []).forEach(function (x) { if (!x || !x.t) { return; } const key = ihenKey(x), t = ihenSafe(x.t, home); live[key] = 1; let r = R[key];
+    if (!r) { r = R[key] = { id: ihenId(key), k: String(x.k || ''), t: t, first: now, cur: now, last: now, n: 1, live: 1, end: 0, shownCur: 0, fixed: 0, shimai: 0 }; byId[r.id] = key; return; }
+    if (r.live || now - Number(r.last) <= IHEN_GAP) { r.live = 1; r.last = now; r.end = 0; r.t = t; return; }
+    r.n = (Number(r.n) || 0) + 1; r.cur = now; r.last = now; r.live = 1; r.end = 0; r.shownCur = 0; r.fixed = 0; r.t = t; });
+  (shown || []).forEach(function (x) { const r = x && R[ihenKey(x)]; if (r) { r.shownCur = 1; } });
+  Object.keys(R).forEach(function (k) { const r = R[k]; if (r.live && !live[k]) { r.live = 0; r.end = now; if (r.k === 'tomari' && ihenTomariDone(home, r.t)) { r.fixed = now; } } });
+  // 三 行が多すぎたら、終わった物の古い方から帳面の外へ（500 行より上だけ）
+  const ks = Object.keys(R); if (ks.length > IHEN_ROWS) { ks.filter(k => !R[k].live).sort((a, b) => Number(R[a].last) - Number(R[b].last)).slice(0, ks.length - IHEN_ROWS).forEach(k => { delete R[k]; }); }
+  try { fs.writeFileSync(f, JSON.stringify({ v: 1, qN: qN, at: now, rows: R, ext: X })); } catch (e) { }
+  // 四 見せる形（公開に出る：id・種類・字・刻・回数・どうなったか だけ）
+  const v = r => ({ id: r.id, k: r.k, t: r.t, at: Number(r.cur) || Number(r.first) || 0, last: Number(r.last) || 0, shimai: Number(r.shimai) || 0, n: Number(r.n) || 1, how: ihenHow(r) });
+  const all = Object.keys(R).map(k => R[k]), box = all.filter(r => ihenInBox(r, now)).sort((a, b) => b.last - a.last);
+  const tam = all.filter(r => !ihenInBox(r, now) && !(r.live && IHEN_HITO[r.k]) && !(r.live && !r.shownCur && !(Number(r.shimai) >= Number(r.cur)))).sort((a, b) => Math.max(b.shimai || 0, b.end || 0, b.last || 0) - Math.max(a.shimai || 0, a.end || 0, a.last || 0));
+  const G = {}, hito = []; all.filter(r => r.live && r.k === 'tomari').sort((a, b) => a.first - b.first).forEach(function (r) {   // humanop は白い太枠（#hopBox）が今の場所で出す
+    const g = ((/(?:^|[^0-9a-f])([0-9a-f]{7,40})(?![0-9a-f])/.exec(r.t) || [])[1]) || ((/止まり：([^（]+)（/.exec(r.t) || [])[1] || r.t).split('-').slice(0, 2).join('-');
+    if (G[g]) { G[g].n++; G[g].ids.push(r.id); return; } G[g] = { t: String(r.t).replace(/^🙋[ ]*/, '').replace(/^本人の一言が要る止まり：/, ''), n: 1, at: Number(r.first) || 0, ids: [r.id] }; hito.push(G[g]); });
+  // 五 枠 1099：窓を覗く帳面（~/.claude/ihen-nozoku.jsonl・nozoku.js が書く・形ごとに一行・同じ id の後の行が今）も同じ箱に出す。しまった刻は ext（id ごと・全部しまうは ext.all）。
+  //   詰まり番と重なった印（tb：7|<枠> は詰まり番の居続け koe の同じ枠の行・3|… は空回り spin の行）がある物は、詰まり番の側の行を箱から外して一つに畳む
+  let bx = box.map(v), tm = tam.map(v); const NZ = {}; try { fs.readFileSync(path.join(home, 'ihen-nozoku.jsonl'), 'utf8').split('\n').forEach(function (l) { if (!l.trim()) { return; } try { const z = JSON.parse(l); if (z && /^nozoku-[a-z-]{1,30}$/.test(String(z.id || ''))) { NZ[z.id] = z; } } catch (e) { } }); } catch (e) { }
+  Object.keys(NZ).forEach(function (id) { const z = NZ[id], st = String(z.state || z.how || ''), lv = st === '止まっている', cur = Number(z.ep) || Number(z.first) || Number(z.at) || 0, last = Number(z.last) || cur;
+    const sh = Math.max(Number(z.shimai) || 0, Number(X[id]) || 0, (Number(X.all) || 0) >= cur ? Number(X.all) : 0), row = { id: id, k: String(z.kind || 'nozoku'), t: ihenSafe(z.t || z.what || '', home), at: Number(z.first) || cur, last: last, shimai: sh >= cur ? sh : 0, n: Number(z.count) || Number(z.n) || 1, how: lv ? 'まだ' : st };
+    const inB = !(sh >= cur) && (lv || now - last < IHEN_BOX_DAY); if (inB) { bx.push(row); } else { tm.push(row); }
+    const tb = String(z.tb || ''), fno = String(z.fno || ''); if (inB && tb) { bx = bx.filter(function (r) { return !((/^7[|]/.test(tb) && r.k === 'koe' && fno && r.t.indexOf('枠 ' + fno) >= 0) || (/^3[|]/.test(tb) && r.k === 'spin')); }); row.t += '（詰まり番の行と一つに）'; } });
+  bx.sort((a, b) => b.last - a.last); tm.sort((a, b) => Math.max(b.shimai || 0, b.last || 0) - Math.max(a.shimai || 0, a.last || 0));
+  return { box: bx, tamatta: tm.slice(0, IHEN_SHOW), tamattaN: tm.length, hito: hito };
+}
 // 枠 1037：溜める異変の表は詰まり番（~/.claude/tsumari-ban.js）の一か所、溜めの控えは詰まり番だけが書く tsumari-state.json の tame。ここは読むだけ（書かない）。
 //   表か控えが読めない所（雲・控えが無い・壊れた）は「表が無い＝全部すぐ直す」：list をそのまま返し、数の一行も出さない。
 function tameView(now) { const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'); try { const tn = JSON.parse(fs.readFileSync(path.join(home, 'tsumari-now.json'), 'utf8')); if (!tn || !(now - Number(tn.at) >= -120 && now - Number(tn.at) < 300)) { return null; } } catch (e) { return null; } try {   // 詰まり番の出（tsumari-now.json）が 5分の内の時だけ効かせる。古い・無い時は全部すぐ直す・数を出さない
@@ -703,15 +767,34 @@ function nidaimeView(nowArg) {
   const lg = git(['log', '-n', '40', '--format=@@%ct', '--name-only', 'origin/nidaime', '--', 'kekka']);
   if (lg) { let at = 0; for (const l of lg.split(NL)) { const t = l.trim(); if (/^@@[0-9]+$/.test(t)) { at = Number(t.slice(2)); continue; } const m = /^kekka\/([^/]+\.md)$/.exec(t); if (m && inS[m[1]] && K[m[1]]) { last = { name: m[1], at: at }; break; } } }
   if (last) { const tx = String(git(['show', 'origin/nidaime:kekka/' + last.name]) || '').slice(0, 800); last.startAt = stamp(tx); last.st = /落ちた/.test(tx) ? '落ちた' : (/受けない/.test(tx) ? '受けない' : (/済み|結果/.test(tx) ? '済み' : '不明')); }
-  let iki = null; const ik = git(['show', 'origin/nidaime:nidaime-iki.json']); if (ik) { try { const j = JSON.parse(ik.replace(/^\uFEFF/, '')); if (j && typeof j === 'object') { iki = { at: Number(j.at) || 0, runName: (typeof j.runName === 'string' && /^[0-9A-Za-z][0-9A-Za-z._-]{0,60}$/.test(j.runName)) ? j.runName : null, freeMb: (j.freeMb == null ? null : Number(j.freeMb)), kuroimado: (typeof j.kuroimado === 'boolean') ? j.kuroimado : null, skip: String(j.skip || '').slice(0, 80), rc: (j.rc && typeof j.rc === 'object') ? { name: String(j.rc.name || '').slice(0, 40), pid: Number(j.rc.pid) || 0, url: String(j.rc.url || ''), at: Number(j.rc.at) || 0 } : null }; } } catch (e) { iki = null; } }
+  /* 枠 1104（v382）：二台目の印は枝の iki/iki.json（nidaime-iki.ps1 が書く・鍵は t（ISO の刻）・free_mb・loop_window・paper・last_skip・rc{ name, pid, bridge }）。
+     前は根の nidaime-iki.json だけを読んでいて、枝に無いので iki がいつも null になり「解除中・まだ」「手元 ?本」「空き ?」と出ていた。新しい置き場を先に読み、無ければ前の置き場と前の鍵の名も読む。
+     会話の番号（bridge・session_ の字）は state.json（公開）に載せない（枠 1052）：繋がっている時の先は番号の無い会話の一覧 https://claude.ai/code だけ。rc.at は印の刻（rc に刻が無いので） */
+  const ikiAt = v => { if (typeof v === 'number') { return v > 0 ? Math.floor(v) : 0; } const ms = Date.parse(String(v || '')); return isNaN(ms) ? 0 : Math.floor(ms / 1000); };
+  let iki = null; const ik = git(['show', 'origin/nidaime:iki/iki.json']) || git(['show', 'origin/nidaime:nidaime-iki.json']); if (ik) { try { const j = JSON.parse(ik.replace(/^\uFEFF/, '')); if (j && typeof j === 'object') { const at0 = ikiAt(j.at != null ? j.at : j.t), rn = (j.runName != null ? j.runName : j.paper), fm = (j.freeMb != null ? j.freeMb : j.free_mb), kw = (typeof j.kuroimado === 'boolean') ? j.kuroimado : ((typeof j.loop_window === 'boolean') ? j.loop_window : null), R0 = (j.rc && typeof j.rc === 'object') ? j.rc : null, rcLive = !!(R0 && (/^session_[A-Za-z0-9_]+$/.test(String(R0.bridge || '')) || /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(String(R0.url || '')))); iki = { at: at0, runName: (typeof rn === 'string' && /^[0-9A-Za-z][0-9A-Za-z._-]{0,60}$/.test(rn)) ? rn : null, freeMb: (fm == null || !isFinite(Number(fm))) ? null : Number(fm), kuroimado: kw, skip: String(j.skip || j.last_skip || '').slice(0, 80), rc: R0 ? { name: String(R0.name || '').slice(0, 40), pid: Number(R0.pid) || 0, url: rcLive ? 'https://claude.ai/code' : '', at: ikiAt(R0.at) || at0 } : null }; } } catch (e) { iki = null; } }
   if (iki && iki.runName) { const p = /^([0-9]+[a-z]?)-/.exec(iki.runName); let st0 = 0; if (p && K[p[1] + '-hajimeta.md']) { st0 = stamp(git(['show', 'origin/nidaime:kekka/' + p[1] + '-hajimeta.md'])); } cur = { name: iki.runName, startAt: st0 }; }   /* 裏取り 1：今の紙は印の runName（字）。印に紙が無い時は印を信じて「今の紙なし」 */
   else if (iki) { cur = null; }
   const view = { at: now, fetchedAt: fetchedAt, wait: { n: wait.length, names: wait.slice(0, 8) }, now: cur, last: last, iki: iki };
   return keep(view, '');
 }
 
+// 枠 1065（v381）：三台目の様子（panelView.sandaime）。元は ~/.claude/sandaime-iki.json（枠 1066 の読み手 sandaime-iki.js が 10 分おきに書く控え）。網には出ない（控えを読むだけ）。
+//   載せるのは刻だけ：{ iki: { at: 三台目の生きている印を最後に見た刻 }, shiraseAt: 三台目の最後の ntfy の刻 }（無い刻は 0）。話題の名・番地・err の字は載せない（state.json は公開）。
+//   控えが読めなければ null（何も足さない）。読み手は読めない回（yomenai）に sandaimeAt を null で書くので、見た中で一番新しい刻を ~/.claude/sandaime-view.json に覚える（刻一つだけ）。
+function sandaimeView() {
+  const home = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude');
+  const rdj = f => { try { const j = JSON.parse(fs.readFileSync(path.join(home, f), 'utf8').replace(/^\uFEFF/, '')); return (j && typeof j === 'object') ? j : null; } catch (e) { return null; } };
+  const L = rdj('sandaime-iki.json'); if (!L) { return null; }
+  const M = rdj('sandaime-view.json') || {};
+  const num = v => { const x = Number(v); return (isFinite(x) && x > 0) ? Math.floor(x) : 0; };
+  const tk = /^[0-9]+$/.test(String(L.tomariKey || '')) ? num(L.tomariKey) : 0;   // 止まりの鍵＝止まる前の最後の印の刻
+  const at = Math.max(num(L.sandaimeAt), tk, num(M.at));
+  if (at > num(M.at)) { try { fs.writeFileSync(path.join(home, 'sandaime-view.json'), JSON.stringify({ at: at })); } catch (e) { } }
+  return { iki: { at: at }, shiraseAt: num(L.shiraseAt) };
+}
+
 // 字の組み立ては panel-core.js の物をそのまま出す（panel-check.js・endat の検査が読む口。写しではない）
-module.exports = { stallView, nidaimeView,holdRed, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
+module.exports = { stallView, nidaimeView, sandaimeView,holdRed, ihenChou, ihenSafe, ihenKey, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
 
 if (require.main === module) {
   // 使い方：node panel-view.js <state.json の道> [<出し先の道>]  出し先が無ければ標準出力（PowerShell の文字化けを避けるため、見張りは道を渡す）
@@ -721,7 +804,7 @@ if (require.main === module) {
   if (!d.ura) { try { d.ura = JSON.parse(fs.readFileSync(path.join(require('os').homedir(), '.claude', 'ura-out.json'), 'utf8').replace(/^﻿/, '')); } catch (e) { } }
   // v203（枠 五十）：表と裏方の全部終わる見込みは、隣の endat.js で組む（~/.claude の台帳・段の台帳・下請けと雲の控えを読む）。こけたら eta 無しで今までどおり
   if (!d.eta) { try { d.eta = require(path.join(ROOT, 'endat.js')).compute(d); } catch (e) { } }
-  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')); try { pvo.red = holdRed(pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 924 */ try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   try { pvo.frameUse = frameUseUpdate(d); } catch (e) { pvo.frameUse = null; }   try { pvo.nidaime = nidaimeView(); } catch (e) { pvo.nidaime = null; }   /* 枠 1041（v376）：二代目の様子（見張りの呼びの時だけ・3 分に一度） */   /* 枠 515（棚 45）：今の枠の5時間枠の使用量 */   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
+  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')), redRaw = (pvo.red || []).slice(); try { pvo.red = holdRed(pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 924 */   try { pvo.ihen = ihenChou(redRaw, pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 1094・1096：異変の帳面（関門の前の字を全部・関門を越えた物に出た印） */ try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   try { pvo.frameUse = frameUseUpdate(d); } catch (e) { pvo.frameUse = null; }   try { pvo.nidaime = nidaimeView(); } catch (e) { pvo.nidaime = null; }   try { const sv = sandaimeView(); if (sv) { pvo.sandaime = sv; } } catch (e) { }   /* 枠 1065（v381）：三台目の一行（~/.claude/sandaime-iki.json の刻だけ・読めなければ足さない） */   /* 枠 1041（v376）：二代目の様子（見張りの呼びの時だけ・3 分に一度） */   /* 枠 515（棚 45）：今の枠の5時間枠の使用量 */   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
   const out = JSON.stringify(pvo);
   if (process.argv[3]) { fs.writeFileSync(process.argv[3], out, 'utf8'); } else { process.stdout.write(out); }
 }
