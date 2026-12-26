@@ -70,8 +70,11 @@ jobs:
           set -eu
           if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
           ffmpeg -version | head -1
-          python3 -m pip install --quiet faster-whisper numpy
-          python3 -c "import faster_whisper; print('faster-whisper', faster_whisper.__version__)"
+          # 枠 1076（12-26 15:26）：voice-asr.js は python3 -I で読むので、利用者の置き場（~/.local）へ入れた物は見えない（numpy が無いで落ちた）。venv に入れて PATH の頭に置く（-I でも venv の物は見える）
+          python3 -m venv "$RUNNER_TEMP/asrvenv"
+          echo "$RUNNER_TEMP/asrvenv/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/asrvenv/bin/python3" -m pip install --quiet faster-whisper numpy
+          "$RUNNER_TEMP/asrvenv/bin/python3" -I -c "import numpy, faster_whisper; print('faster-whisper', faster_whisper.__version__)"
       - name: 文字に戻して比べる
         env:
           NAMES: ${{ github.event.inputs.names }}
