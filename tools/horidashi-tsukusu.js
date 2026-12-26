@@ -32,10 +32,18 @@ const SYN = [['トークン', 'token', 'tokens'], ['検証', '確かめ', '裏�
   ['並列', 'parallel', 'concurrent'], ['通知', '知らせ', 'notification', 'notify', 'alert'], ['監視', '見張り', 'monitor', 'watch'], ['調査', '調べ', 'research'], ['テスト', '検査', 'test', 'testing'],
   ['エラー', '落ち', 'error', 'crash'], ['記憶', 'メモリ', 'memory'], ['フック', 'hook', 'hooks'], ['スキル', 'skill', 'skills'], ['エージェント', '下請け', 'agent', 'agents', 'subagent'],
   ['キャッシュ', 'cache', 'caching'], ['画面', '見た目', 'screenshot', 'visual'], ['音声', '声', 'voice', 'speech', 'tts'], ['麻雀', 'mahjong'], ['文脈', 'コンテキスト', 'context']];
+// 枠 1095：一言の中のよく出る英語の語と、2 字以下の英字だけの語は、当たりの語にも探し言葉にも使わない。
+//   has() は英語の語の頭だけを見るので、「mahjong dashboard my」の my が myself・mysql・my-… の全部に当たり、12-25 08:21 の掘りの 32,286 件のうち 18,077 件（56%）が my だけで入った。
+//   全部の語が外れる一言（「AI」だけ等）は、本人が打った字なので外さずに使う
+const STOP_EN = new Set(['a', 'an', 'the', 'my', 'me', 'mine', 'i', 'you', 'your', 'we', 'our', 'us', 'it', 'its', 'he', 'she', 'they', 'them', 'their', 'is', 'am', 'are', 'was', 'were', 'be', 'been',
+  'to', 'of', 'in', 'on', 'at', 'for', 'and', 'or', 'but', 'with', 'by', 'from', 'as', 'this', 'that', 'these', 'those', 'what', 'how', 'why', 'when', 'where', 'who', 'which',
+  'can', 'do', 'does', 'did', 'not', 'no', 'so', 'if', 'up', 'out', 'get', 'got', 'use', 'using', 'vs', 'about', 'into', 'over', 'all', 'any', 'some', 'new', 'just', 'than', 'then', 'there', 'here', 'via']);
+const weakPiece = x => /^[A-Za-z]+$/.test(x) && (x.length < 3 || STOP_EN.has(x.toLowerCase()));
 function expandWord(word, troubles) {
   const w = String(word || '').trim(); if (!w) { return { pieces: [], terms: [], query: [] }; }
-  const pieces = [];
+  let pieces = [];
   w.split(/[\s\u3000、,・／/]+/).filter(Boolean).forEach(p => (p.match(/[A-Za-z0-9_.+-]+|[^A-Za-z0-9_.+\-\s]+/g) || []).forEach(x => { if (pieces.indexOf(x) < 0) { pieces.push(x); } }));
+  const strong = pieces.filter(x => !weakPiece(x)); if (strong.length) { pieces = strong; }
   const terms = pieces.slice(), query = pieces.slice();
   const jaHit = (g, p) => g.some(x => x === p || (/[^\x00-\x7f]/.test(x) && (x.indexOf(p) >= 0 || p.indexOf(x) >= 0)));
   pieces.forEach(p => {
@@ -82,6 +90,12 @@ function appendItems(dir, rows) {
 }
 
 // 掘り先の形ごとの「一頁の取り方」と「次の頁」。返り：{ items, next（次の頁の印・null なら尽きた）, why（尽きた訳） }
+// 枠 1095：札の読み。qiita は tags＝[{name}]、dev.to は tags＝"a, b" の字で tag_list＝["a","b"]（字に .map が無く d-devto が毎回落ちた）。並び・字・どちらも無い、のどれでも語の並びにする
+function tagWords(a) {
+  const pick = v => Array.isArray(v) ? v.map(t => (t && typeof t === 'object') ? t.name : t) : (typeof v === 'string' ? v.split(/[,\s]+/) : []);
+  const out = pick(a.tag_list).concat(pick(a.tags)).map(t => String(t == null ? '' : t).trim()).filter(Boolean);
+  return out.filter((t, i) => out.indexOf(t) === i);
+}
 function buildUrl(s, cur, q) { return s.url.replace(/\{q\}/g, () => encodeURIComponent(q)).replace(/\{page\}/g, () => String(cur.page || 1)).replace(/\{from\}/g, () => String(cur.from || 0)).replace(/\{after\}/g, () => encodeURIComponent(cur.after || '')).replace(/\{before\}/g, () => String(cur.before || 9999999999)); }
 async function pageOf(s, cur, q, get, feedItems) {
   if (s.kind === 'gh-search-deep') {
@@ -110,7 +124,7 @@ async function pageOf(s, cur, q, get, feedItems) {
   }
   if (s.kind === 'qiita-api' || s.kind === 'devto-api') {
     const arr = await get(buildUrl(s, cur, q), true), page = cur.page || 1;
-    const items = (arr || []).map(a => ({ title: a.title, url: a.url, at: new Date(a.created_at || a.published_at).getTime(), text: String(a.description || '') + ' ' + (a.tags || a.tag_list || []).map(t => t.name || t).join(' '), points: a.likes_count || a.positive_reactions_count || 0 }));
+    const items = (arr || []).map(a => ({ title: a.title, url: a.url, at: new Date(a.created_at || a.published_at).getTime(), text: String(a.description || '') + ' ' + tagWords(a).join(' '), points: a.likes_count || a.positive_reactions_count || 0 }));
     if (!items.length) { return { items: [], next: null, why: '頁が空' }; }
     if (s.maxPage && page >= s.maxPage) { return { items: items, next: null, why: 'API の頁の天井（' + s.maxPage + ' 頁）' }; }
     return { items: items, next: { page: page + 1 } };
@@ -148,6 +162,26 @@ function fakePage(f, cur) {
 }
 
 function hostOf(u) { return (/^https?:\/\/([^/]+)/.exec(u) || [])[1] || ''; }
+// 枠 1095：掘り先の終わり方を分けて数える。tsukita＝尽きた／kireta＝途中で切れた（回数の制限）／kotowari＝断られた（401・403）／torenai＝取れない（落ちが 3 回）／kieta＝帳から消えた。
+//   end の無い前の state（枠 1095 より前）の物は why の字から読む
+const END_NAME = { tsukita: '尽きた', kireta: '途中で切れた', kotowari: '断られた', torenai: '取れない', kieta: '帳から消えた' };
+function endOf(K) {
+  if (K.end && END_NAME[K.end]) { return K.end; }
+  const w = String(K.why || '');
+  if (/回数の制限/.test(w)) { return 'kireta'; }
+  if (/HTTP 40[13]|断られた/.test(w)) { return 'kotowari'; }
+  if (/^取れない/.test(w)) { return 'torenai'; }
+  if (/帳から消えた/.test(w)) { return 'kieta'; }
+  return 'tsukita';
+}
+function endCounts(keys) {
+  const c = { n: 0, tsukita: 0, kireta: 0, kotowari: 0, torenai: 0, kieta: 0 };
+  Object.keys(keys || {}).forEach(k => { if (!keys[k].done) { return; } c.n++; c[endOf(keys[k])]++; });
+  c.all = c.n > 0 && c.tsukita === c.n;
+  return c;
+}
+function endLine(c) { return '掘り先 ' + c.n + ' のうち' + ['tsukita', 'kireta', 'kotowari', 'torenai', 'kieta'].filter(e => c[e]).map(e => END_NAME[e] + ' ' + c[e]).join('・'); }
+function endShort(c) { return '尽きた ' + c.tsukita + '/' + c.n + ['kireta', 'kotowari', 'torenai', 'kieta'].filter(e => c[e]).map(e => '・' + END_NAME[e] + ' ' + c[e]).join(''); }
 
 async function run(h) {
   const t0 = Date.now(), BUDGET = Number(process.env.HD_BUDGET_SEC || 420) * 1000, MAXPAGES = Number(process.env.HD_MAX_PAGES || 0), CRASH = Number(process.env.HD_FAKE_CRASH_AFTER || 0), CRASH_MID = Number(process.env.HD_FAKE_CRASH_MID || 0);
@@ -207,7 +241,7 @@ async function run(h) {
     }
     ready.sort((a, b) => st.keys[a].pages - st.keys[b].pages);   // 頁の少ない掘り先から（偏らずに遡る）
     const key = ready[0], K = st.keys[key], s = sources.find(x => x.id === K.src);
-    if (!s) { K.done = true; K.why = '帳から消えた'; save(); continue; }
+    if (!s) { K.done = true; K.end = 'kieta'; K.why = '帳から消えた'; save(); continue; }
     const host = s.kind === 'gh-search-deep' ? 'gh-search' : hostOf(s.url), gap = s.gapMs || (host === 'gh-search' ? 2200 : 700);
     const gapLeft = (h.FAKE && !process.env.HD_FAKE_GAP) || !lastCall[host] ? 0 : Math.max(0, gap - (Date.now() - lastCall[host]));
     if (Date.now() + gapLeft + FETCH_MS > DEADLINE) { legSkip.add(key); K.lastErr = '間あけ ' + Math.round(gapLeft / 1000) + ' 秒＋取りが手止めの刻を越えるので次の脚へ回した'; save(); continue; }   /* 枠 997 の直し：qiita の 60 秒の間あけで 8 分の段を越えない */
@@ -222,11 +256,13 @@ async function run(h) {
         const wait = e.waitMs || (e.resetAt ? e.resetAt - Date.now() : 60000);
         K.waitUntil = Date.now() + Math.max(1000, wait); K.limits = (K.limits || 0) + 1; K.lastErr = '回数の制限（HTTP ' + status + '）・' + Math.round(wait / 1000) + ' 秒待つ';
         if (h.FAKE) { K.cur.limited = true; }
-        if (K.limits >= 20) { K.done = true; K.why = '回数の制限が 20 回続いた（次の掘りでまた試す）'; }
+        if (K.limits >= 20) { K.done = true; K.end = 'kireta'; K.why = '途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）'; }
         save(); continue;
       }
       K.fails++; K.lastErr = String(e.message || e).slice(0, 80); if (h.FAKE) { K.cur.failed = true; }
-      if (K.fails >= 3) { K.done = true; K.why = '取れない（' + K.lastErr + '・3 回落ちた）'; }
+      // 枠 1095：解ける刻の無い 401・403 は断り。同じ掘りの中で取り直しても通らないので一度で「断られた」にする（前は 3 回取り直して「取れない」と数えた・reddit）
+      if (status === 401 || status === 403) { K.done = true; K.end = 'kotowari'; K.why = '断られた（HTTP ' + status + '・取り直さない・次の掘りでまた試す）'; }
+      else if (K.fails >= 3) { K.done = true; K.end = 'torenai'; K.why = '取れない（' + K.lastErr + '・3 回落ちた）'; }
       save(); continue;
     }
     if (pg.again) { K.cur = pg.next; save(); continue; }
@@ -251,20 +287,20 @@ async function run(h) {
     K.neu += rows.length - nd; K.dropped += nd; st.newThisRun += rows.length - nd; st.droppedThisRun += nd; st.total += rows.length;
     K.zeroRun = rows.length ? 0 : (K.zeroRun || 0) + 1;
     const cov = st.covered[key];
-    if (!pg.next) { K.done = true; K.why = pg.why || '尽きた'; }
-    else if (s.newest && cov && cov.top && minAt < cov.top && K.zeroRun >= 1) {   /* 枠 997 の直し：新しい順に並ぶ掘り先（帳の newest:true）だけ。並ばない掘り先は頁の終わりまで掘る */ K.done = true; K.why = '前に掘り尽くした所（' + new Date(cov.top).toISOString().slice(0, 10) + ' より古い）まで来て、新しい物が出なくなった'; }
+    if (!pg.next) { K.done = true; K.end = 'tsukita'; K.why = pg.why || '尽きた'; }
+    else if (s.newest && cov && cov.top && minAt < cov.top && K.zeroRun >= 1) {   /* 枠 997 の直し：新しい順に並ぶ掘り先（帳の newest:true）だけ。並ばない掘り先は頁の終わりまで掘る */ K.done = true; K.end = 'tsukita'; K.why = '前に掘り尽くした所（' + new Date(cov.top).toISOString().slice(0, 10) + ' より古い）まで来て、新しい物が出なくなった'; }
     else { K.cur = pg.next; }
     if (K.done) { st.covered[key] = { top: Math.max(K.top || 0, cov ? cov.top || 0 : 0), at: new Date().toISOString() }; }
     save();
     if (CRASH && pagesThisLeg >= CRASH) { console.error('作り物の落ち（' + pagesThisLeg + ' 頁で手を離す）'); process.exit(3); }
   }
   if (stopped) { st.done = true; st.why = '止めの合図（' + stopped + '）で止めた'; Object.keys(st.keys).forEach(k => { if (!st.keys[k].done) { st.keys[k].why = '止めた（置き場の物は残っている・次の掘りは頭から、二重には入らない）'; } }); }
-  else if (!live().length) { st.done = true; st.why = '全部の掘り先が尽きた'; }
+  else if (!live().length) { const ec = endCounts(st.keys); st.ends = ec; st.why = ec.all ? '全部の掘り先が尽きた' : endLine(ec); st.done = true; }   /* 枠 1095：切れた・断られた・取れない掘り先があるのに「全部尽きた」と書いていた（npm の回数の制限・reddit の 403・dev.to の落ち） */
   const rest = live().length;
   let note = '';
   if (st.done && !st.notified) {
-    const lines = Object.keys(st.keys).map(k => { const K = st.keys[k], s = sources.find(x => x.id === K.src); return '・' + (s ? s.name : K.src) + (K.q ? '「' + K.q + '」' : '') + '：' + K.pages + ' 頁・新しい ' + K.neu + '・外した ' + K.dropped + '・' + (K.why || '途中'); });
-    note = (stopped ? '止めた' : '掘り尽くした') + '：置き場に全部で ' + st.total + ' 件（この掘りで新しい ' + st.newThisRun + ' 件・一段目で外した ' + st.droppedThisRun + ' 件・' + st.legs + ' 脚）' + (st.word ? '\n一言「' + st.word + '」（' + st.terms.join('・') + '）' : '') + '\n' + lines.join('\n');
+    const lines = Object.keys(st.keys).map(k => { const K = st.keys[k], s = sources.find(x => x.id === K.src); return '・' + (s ? s.name : K.src) + (K.q ? '「' + K.q + '」' : '') + '：' + K.pages + ' 頁・新しい ' + K.neu + '・外した ' + K.dropped + '・' + (K.done ? END_NAME[endOf(K)] + '（' + (K.why || '') + '）' : (K.why || '途中')); });
+    note = (stopped ? '止めた' : (st.ends && !st.ends.all ? '掘り終わった（' + endShort(st.ends) + '）' : '掘り尽くした')) + '：置き場に全部で ' + st.total + ' 件（この掘りで新しい ' + st.newThisRun + ' 件・一段目で外した ' + st.droppedThisRun + ' 件・' + st.legs + ' 脚）' + (st.word ? '\n一言「' + st.word + '」（' + st.terms.join('・') + '）' : '') + '\n' + lines.join('\n');
     st.notified = true; st.noteAt = new Date().toISOString();
   } else if (!st.done && LEGS && st.pressLegs >= LEGS && st.pressNoted !== PRESS) {
     // 枠 997 の直し：この押しの脚を全部使っても尽きなかった。押しの終わりに一度だけ「まだ尽きていない」を出す（本人に止まったかが分かるように）
@@ -294,4 +330,4 @@ function shime() {
   return { sent: true, note: note };
 }
 if (require.main === module) { if (process.argv[2] === 'shime') { console.log(JSON.stringify(shime())); } else { console.log('node tools/horidashi-tsukusu.js shime'); process.exitCode = 2; } }
-module.exports = { run, shime, expandWord, normUrl, idOf, repoOf, okibaItems, okibaFiles, NOWIN, makeIchi, appendItems, titleKey };
+module.exports = { run, shime, expandWord, normUrl, idOf, repoOf, okibaItems, okibaFiles, NOWIN, makeIchi, appendItems, titleKey, tagWords, endOf, endCounts, endLine };
