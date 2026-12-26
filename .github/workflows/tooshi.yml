@@ -1,0 +1,136 @@
+# 枠 1074：配牌攻守判定を最初から最後まで通しで動かして確かめる係（tools/tooshi-test.js ＋ 探偵編は今ある adv-check.js を公開の写しに当てる）。
+#   ＊公開の後に回す：「公開の後の試し」（post-publish.yml）が通った後と、毎晩 03:40（日本時間）。納品の道（check.yml）には足さない（毎回の納品に待ちを足さないため）。
+#   ＊作った手とは別の手が見る：雲の ubuntu で、公開の本物の頁を本物の押しで辿る。VAIO の手元では回さない。
+#   ＊落ちた所は、押した順と写し（png）を reports/tooshi/ に残し、専用の枝 cloud-out へ置く（main には書かない）。
+#   ＊止め：同じ通しが二度続けて落ちたら（今ある「二度で赤」の決めと同じ・三度より早い）、題だけを ntfy へ一度出して、それ以上は鳴らさない。戻しはしない（戻しは post-publish の受け持ち）。
+#   ＊わざと壊した写し（break=true）：公開の写しを三通りに壊して、通しが落ちる（終了コード 10）のを見る。本物の公開には何もしない。
+name: 通しの確かめ（枠 1074）
+on:
+  workflow_run:
+    workflows: ['公開の後の試し']
+    types: [completed]
+  schedule:
+    - cron: '40 18 * * *'
+  workflow_dispatch:
+    inputs:
+      break:
+        description: 'わざと壊した写しでも回し、落ちるのを見る（true）'
+        required: false
+        default: 'false'
+permissions:
+  contents: write
+concurrency:
+  group: koushu-tooshi
+  cancel-in-progress: false
+jobs:
+  tooshi:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PAGE: https://kfsr148-art.github.io/koushu-handan
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/tooshi-test.js
+            adv-check.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Playwright と日本語の字体を入れる
+        run: |
+          npm install playwright@1.48.2 --no-save
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-cjk > /dev/null || true
+      - name: 前の回の続き数を cloud-out から読む
+        run: |
+          mkdir -p reports/tooshi
+          git fetch -q --depth 1 origin cloud-out 2>/dev/null && git show FETCH_HEAD:reports/tooshi/state.json > reports/tooshi/state.json 2>/dev/null || echo '{}' > reports/tooshi/state.json
+      - name: 公開の版を通しで辿る（判定・見張り台・一索の鳥・設定）
+        id: t
+        run: |
+          set +e
+          s=$(date +%s)
+          node tools/tooshi-test.js "$PAGE"; c=$?
+          echo "code=$c" >> "$GITHUB_OUTPUT"; echo "sec=$(( $(date +%s) - s ))" >> "$GITHUB_OUTPUT"
+        continue-on-error: true
+        timeout-minutes: 14
+      - name: 探偵編を始めから幕まで（今ある adv-check.js を公開の写しに当てる）
+        id: adv
+        run: |
+          set +e
+          curl -fsSL --max-time 60 "$PAGE/koushu-handan.html?_=$(date +%s)" -o /tmp/pub.html
+          s=$(date +%s)
+          node adv-check.js /tmp/pub.html > reports/tooshi/adv-check-last.txt 2>&1; c=$?
+          tail -20 reports/tooshi/adv-check-last.txt
+          echo "code=$c" >> "$GITHUB_OUTPUT"; echo "sec=$(( $(date +%s) - s ))" >> "$GITHUB_OUTPUT"
+        continue-on-error: true
+        timeout-minutes: 6
+      - name: わざと壊した写しで、通しが落ちるのを見る
+        if: github.event.inputs.break == 'true'
+        run: |
+          set +e
+          : > reports/tooshi/break-check.md
+          echo "# わざと壊した写しの試し（$(date -u +%Y%m%d-%H%M) UTC）" >> reports/tooshi/break-check.md
+          for k in judge watch setting; do
+            case $k in judge) o=kantei;; watch) o=mihari;; setting) o=settei;; esac
+            TOOSHI_BREAK=$k TOOSHI_ONLY=$o node tools/tooshi-test.js "$PAGE" > /tmp/b.txt 2>&1; c=$?
+            if [ "$c" = 10 ]; then r='落ちた（見張りが効く）'; else r="落ちなかった（終了コード $c・見張りが効かない）"; fi
+            echo "- $k を壊して $o を辿った：$r" >> reports/tooshi/break-check.md
+            grep -m2 '^FAIL' /tmp/b.txt | sed 's/^/  - /' >> reports/tooshi/break-check.md || true
+          done
+          cat reports/tooshi/break-check.md
+      - name: 続き数を数え、二度続けて落ちたら題だけ知らせる
+        id: d
+        run: |
+          node -e '
+            const fs=require("fs"),f="reports/tooshi/state.json";
+            let s={};try{s=JSON.parse(fs.readFileSync(f,"utf8"))}catch(e){}
+            const t=Number(process.argv[1]),a=Number(process.argv[2]);
+            const bad=(t===10)||(a===1); const infra=(t===20);
+            s.streak=infra?(s.streak||0):(bad?(s.streak||0)+1:0);
+            s.last={at:new Date().toISOString(),tooshi:t,adv:a};
+            const red=bad&&s.streak===2; fs.writeFileSync(f,JSON.stringify(s,null,1));
+            console.log("streak="+s.streak); console.log("red="+(red?"yes":"no"));
+          ' "${{ steps.t.outputs.code }}" "${{ steps.adv.outputs.code }}" | tee -a "$GITHUB_OUTPUT"
+      - name: 題だけを ntfy へ（二度続けて落ちた一回目だけ）
+        if: steps.d.outputs.red == 'yes'
+        run: |
+          v=$(node -e 'try{console.log(require("./reports/tooshi/last-result.json").ver)}catch(e){console.log("?")}')
+          curl -s -H "Title: $(printf '%s' '🪟 通しの確かめに二度続けて落ちた：v')${v}" -d '' "https://ntfy.sh/${{ secrets.NTFY_TOPIC }}" > /dev/null || true
+      - name: 結果を専用の枝 cloud-out へ置く（main には書かない）
+        if: always()
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-files -m -o --exclude-standard -- reports/ > .tooshi-chg.txt
+          if [ ! -s .tooshi-chg.txt ]; then echo '置く物が無い'; exit 0; fi
+          tar cf .tooshi-chg.tar -T .tooshi-chg.txt
+          git sparse-checkout disable || true
+          for i in 1 2 3; do
+            if git fetch -q origin cloud-out 2>/dev/null; then
+              git checkout -q -f -B cloud-out FETCH_HEAD
+            else
+              git checkout -q -f --orphan cloud-out
+              git rm -rf -q --ignore-unmatch . || true
+            fi
+            tar xf .tooshi-chg.tar
+            git add reports/
+            if git diff --cached --quiet; then echo '置く物が無い'; exit 0; fi
+            git commit -q -m '通しの確かめ（枠 1074）の結果を reports/tooshi/ へ（専用の枝 cloud-out）'
+            if git push -q origin cloud-out; then echo '置いた：枝 cloud-out'; exit 0; fi
+            echo "置き直す（$i 回目）"
+            sleep 5
+          done
+          echo '置けなかった'
+          exit 1
+      - name: 落ちていたら走りも赤にする
+        if: steps.t.outputs.code == '10' || steps.adv.outputs.code == '1'
+        run: exit 1
