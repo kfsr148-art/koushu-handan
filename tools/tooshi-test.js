@@ -118,6 +118,18 @@ async function main() {
     await wait(500);
   }
   const titleShown = page => page.evaluate(() => { const t = document.getElementById('titleScreen'); return !!t && getComputedStyle(t).display !== 'none' && t.getBoundingClientRect().height > 0; });
+  // 落ちの字：一行目と、呼びの控え（call log）の終わりの 4 行（なぜ押せなかったかが出る所）。v1652 の雲では 200 字で切れて訳が見えなかった。
+  const errText = e => { const ls = String(e && e.message || e).split('\n').map(s => s.trim()).filter(Boolean); return [ls[0]].concat(ls.slice(1).filter(l => !/locator resolved to/.test(l)).slice(-4)).join(' / ').slice(0, 500); };
+  // 本物の押し。v1652 の雲で、牌 m3 と「攻」は押せていた（写しに一枚目・答えが出ていた）のに page.click が 5 秒で時間切れになった。
+  //   押した後の待ち（noWaitAfter）を外し、待ちを 15 秒にする。それでも時間切れなら、押した後の様子（effect）が出ていれば通ったとみなし INFO に残す。様子が出ていなければ落ち。
+  async function press(page, target, effect, label) {
+    const loc = typeof target === 'string' ? page.locator(target).first() : target;
+    try { await loc.click({ timeout: 15000, noWaitAfter: true }); return; }
+    catch (e) {
+      if (effect) { await wait(300); if (await effect().catch(() => false)) { put('INFO', label + '：押しは効いたが返りが時間切れ（' + errText(e).slice(0, 160) + '）'); return; } }
+      throw e;
+    }
+  }
 
   // 一つの通し。押した順を steps に積み、落ちたらその場の写しを撮って先へ進まない（同じ通しの残りは押さない）。
   async function flow(name, body) {
@@ -133,7 +145,7 @@ async function main() {
       await body(P.page, step, need, P.rec);
       need(P.rec.errs.length === 0, '頁の誤り：' + P.rec.errs.slice(0, 3).join(' ／ '));
     } catch (e) {
-      f.ok = false; f.bad.push(String(e && e.message || e).slice(0, 200));
+      f.ok = false; f.bad.push(errText(e));
       // 頁が開かない・タイトルが出ない所で止まったのは、本体より取り寄せの側の不調のことが多い。落ちに数えず 20 へ回す（post-publish と同じ分け方）
       if (f.steps.length <= 1 && !e.need) { infra++; put('INFRA', name + '：' + f.bad[0]); }
       else put('FAIL', name + '：' + f.bad[0] + '（押した順：' + f.steps.join(' → ') + '）');
@@ -154,9 +166,15 @@ async function main() {
     await step('盤が出るのを待つ', () => page.waitForSelector('#judgeBtn:visible', { timeout: 15000 }));
     if (await page.locator('#clearBtn:visible').count()) await step('クリアを押す', () => page.click('#clearBtn'));
     const HAND = ['m3', 'm4', 'm5', 'm5', 'p2', 'p3', 'p6', 'p7', 's1', 's1', 's8', 's9', 'C'];
-    for (const c of HAND) await step('盤の牌 ' + c + ' を押す', () => page.click('#pickerBody .tile.pick[data-code="' + c + '"]', { timeout: 5000 }));
+    const handN = () => page.evaluate(() => document.querySelectorAll('#hand .tile').length);
+    for (const c of HAND) {
+      const n0 = await handN();
+      // 赤五も data-code="m5" なので data-red="0" で並の牌に絞る
+      await step('盤の牌 ' + c + ' を押す', () => press(page, '#pickerBody .tile.pick[data-code="' + c + '"][data-red="0"]', async () => (await handN()) > n0, 'kantei：牌 ' + c));
+    }
+    need((await handN()) === 13, '盤から押した牌が 13 枚にならない（' + (await handN()) + ' 枚）');
     const t0 = await page.evaluate(() => Date.now());
-    await step('判定するを押す', () => page.click('#judgeBtn', { timeout: 5000 }));
+    await step('判定するを押す', () => press(page, '#judgeBtn', async () => (await page.locator('.verdict-card').count()) > 0, 'kantei：判定する'));
     await step('判定の札を待つ', () => page.waitForSelector('.verdict-card', { timeout: 15000 }).catch(() => null));
     need(await page.locator('.verdict-card').count(), '判定の札が出ない');
     const card = await page.evaluate(() => (document.querySelector('.verdict-card').innerText || '').replace(/\s+/g, ' ').trim());
@@ -170,7 +188,7 @@ async function main() {
     const TONES = ['butler', 'strategist', 'blunt', 'lady', 'french', 'ichihime', 'sensei'];
     const said = {};
     for (const tn of TONES) {
-      await step('人格 ' + tn + ' を押す', () => page.click('.tone-row [data-tone="' + tn + '"]:visible', { timeout: 5000 }));
+      await step('人格 ' + tn + ' を押す', () => press(page, '.tone-row [data-tone="' + tn + '"]:visible', null, 'kantei：人格 ' + tn));
       await wait(350);
       said[tn] = await page.evaluate(() => { const e = document.querySelector('.scene-line'); return e ? e.innerText.trim() : ''; });
     }
@@ -179,8 +197,8 @@ async function main() {
     need(kinds.size >= 2, '人格を替えても助言の字が変わらない（' + kinds.size + ' 通り）');
     const nd = await page.locator('.dialect-row .dialect-btn:visible').count();
     need(nd >= 2, '方言の釦が見えない（' + nd + '）');
-    for (let i = 0; i < nd; i++) { await step('方言 ' + (i + 1) + ' 番目を押す', () => page.locator('.dialect-row .dialect-btn:visible').nth(i).click({ timeout: 5000 })); await wait(250); }
-    await step('トップを押す', () => page.click('#topBtn', { timeout: 5000 }));
+    for (let i = 0; i < nd; i++) { await step('方言 ' + (i + 1) + ' 番目を押す', () => press(page, page.locator('.dialect-row .dialect-btn:visible').nth(i), null, 'kantei：方言 ' + (i + 1))); await wait(250); }
+    await step('トップを押す', () => press(page, '#topBtn', () => titleShown(page), 'kantei：トップ'));
     await wait(600);
     need(await titleShown(page), 'トップを押してもタイトルへ戻らない');
   });
@@ -192,17 +210,18 @@ async function main() {
     if (await page.locator('#watchGuideOverlay:visible').count()) await step('見かたを閉じる', () => page.evaluate(() => window.watchGuideClose()));
     const h0 = await page.evaluate(() => document.getElementById('watchHand').innerHTML);
     need(h0.length > 50, '見張り台に配牌が出ない');
-    await step('攻を押す', () => page.click('#watchAtk', { timeout: 5000 }));
+    const answered = () => page.evaluate(() => { const n = document.getElementById('watchNext'); return !!n && getComputedStyle(n).display !== 'none'; });
+    await step('攻を押す', () => press(page, '#watchAtk', answered, 'mihari：攻'));
     await wait(800);
     const msg = await page.evaluate(() => (document.getElementById('watchMsg').innerText || '').trim());
     need(msg.length > 0 || await page.locator('#watchNext:visible').count(), '攻を押しても答えが出ない');
     if (await page.locator('#watchNext:visible').count()) {
-      await step('次の配牌を押す', () => page.click('#watchNext', { timeout: 5000 }));
+      await step('次の配牌を押す', () => press(page, '#watchNext', async () => (await page.evaluate(() => document.getElementById('watchHand').innerHTML)) !== h0, 'mihari：次の配牌'));
       await wait(600);
       const h1 = await page.evaluate(() => document.getElementById('watchHand').innerHTML);
       need(h1 !== h0, '次の配牌を押しても配牌が変わらない');
     }
-    await step('✕ を押す', () => page.click('#watchOverlay [onclick*="watchClose"]:visible', { timeout: 5000 }));
+    await step('✕ を押す', () => press(page, '#watchOverlay [onclick*="watchClose"]:visible', () => titleShown(page), 'mihari：✕'));
     await wait(600);
     need(await titleShown(page), '見張り台を閉じてもタイトルへ戻らない');
   });
@@ -226,7 +245,12 @@ async function main() {
   await flow('settei', async (page, step, need) => {
     const SE = /^効果音：(ON|OFF)$/;
     const label = () => page.evaluate(() => { const b = Array.from(document.querySelectorAll('#catRoomOverlay button')).find(x => /^効果音：(ON|OFF)$/.test(x.textContent.trim())); return b ? b.textContent.trim() : ''; });
-    const openSet = async () => { await step('タイトルの「⚙️ 設定」を押す', () => page.click('[onclick*="titleGo(\'cat\')"]', { timeout: 10000 })); await step('設定を待つ', () => page.waitForSelector('#catRoomOverlay', { state: 'visible', timeout: 15000 })); };
+    // 枠 706 から効果音の釦は「音 ▾」の組の中（組を開くまで頁に無い）。開き直すと組は閉じているので、毎回「音 ▾」を押して開く。
+    const openSet = async () => {
+      await step('タイトルの「⚙️ 設定」を押す', () => page.click('[onclick*="titleGo(\'cat\')"]', { timeout: 10000 }));
+      await step('設定を待つ', () => page.waitForSelector('#catRoomOverlay', { state: 'visible', timeout: 15000 }));
+      if (!SE.test(await label())) await step('「音 ▾」を押して組を開く', () => press(page, page.locator('#catRoomOverlay .cat-group-btn', { hasText: /^音 / }), async () => SE.test(await label()), 'settei：音 ▾'));
+    };
     await openSet();
     const a = await label(); need(SE.test(a), '設定に効果音の釦が無い');
     await step('「' + a + '」を押す', () => page.locator('#catRoomOverlay button', { hasText: a }).first().click({ timeout: 5000 }));
