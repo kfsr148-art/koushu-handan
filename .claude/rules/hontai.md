@@ -6,7 +6,7 @@ paths:
 ---
 # 本体を触る時の決め（写し）
 
-元：`.claude/skills/koushu-handan-dev/SKILL.md` の節「CLAUDE.md から移した決め」（144〜182 行・216〜217 行）。一字も変えずに写した。元の字は消していない。CLAUDE.md の一行と食い違えば CLAUDE.md が勝つ。細部は `/koushu-handan-dev`。
+元：`.claude/skills/koushu-handan-dev/SKILL.md` の節「CLAUDE.md から移した決め」（144〜182 行・216〜217 行）。写した（枠 1119 で強調語を外した所がある・元と同じ字に揃えてある）。元の字は消していない。CLAUDE.md の一行と食い違えば CLAUDE.md が勝つ。細部は `/koushu-handan-dev`。
 
 ### 作法4. バージョン表記の同時更新
 - `koushu-handan.html` の `data-ver` 属性・`koushu-handan.html` の `verTag` div・リポジトリ直下の `ver.txt` の3箇所は**必ず同時に**更新する。どれか一つだけを更新しない（`ver.txt` は更新確認が読みに行く。古いと新版が配信されない）。経緯：docs/sahou-keii.md#作法4
@@ -16,7 +16,7 @@ paths:
 - `shanten` は `analyze()` の外へ持ち上げてあり、写し（`cutShanten`・`cutShantenMin`）は廃した。持ち上げた `shanten` の字面は `check.js` ㉒ が指紋で見張る。
 
 ### 作法7. 詳細な作法は SKILL.md を読む
-- `koushu-handan.html` に手を入れる前に、必ず `.claude/skills/koushu-handan-dev/SKILL.md` を読む。そこにある決め：編集は str.replace で、置換前に grep で一意性を確認／構文検証は `<script>` を一時 `.js` に切り出して `node --check`／キャラのセリフは書く前に既存を grep して口調を合わせる／テスト用のシムは納品前に除去し、除去したことを報告に明記／納品前チェックリスト。経緯：docs/sahou-keii.md#作法7
+- `koushu-handan.html` に手を入れる前に `.claude/skills/koushu-handan-dev/SKILL.md` を読む。そこにある決め：編集は str.replace で、置換前に grep で一意性を確認／構文検証は `<script>` を一時 `.js` に切り出して `node --check`／キャラのセリフは書く前に既存を grep して口調を合わせる／テスト用のシムは納品前に除去し、除去したことを報告に明記／納品前チェックリスト。経緯：docs/sahou-keii.md#作法7
 
 ### 作法10. 当たり判定は外箱44px方式
 - 指で押す的は **44px 以上**、的同士の間隔は **8px 以上**。見た目を小さくしたい時も**箱そのものを44px**にする（外箱＝当たり判定、中身＝見た目の入れ子）。
