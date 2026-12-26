@@ -1,0 +1,39 @@
+{
+ "kind": "fail",
+ "ver": "1651",
+ "brk": null,
+ "at": "2026-12-26T04:36:39.636Z",
+ "sec": 56,
+ "flows": [
+  {
+   "name": "kantei",
+   "ok": false,
+   "sec": 10,
+   "bad": [
+    "page.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#pickerBody .tile.pick[data-code=\"m3\"]')\n  -   locator resolved to <div data-num=\"3\" data-red=\"0\" data-label=\"3\" data-code=\"m3\" "
+   ]
+  },
+  {
+   "name": "mihari",
+   "ok": false,
+   "sec": 9,
+   "bad": [
+    "page.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#watchAtk')\n  -   locator resolved to <button type=\"button\" id=\"watchAtk\" class=\"watch-btn atk\" onclick=\"window.watchAnswer('att"
+   ]
+  },
+  {
+   "name": "tori",
+   "ok": true,
+   "sec": 33,
+   "bad": []
+  },
+  {
+   "name": "settei",
+   "ok": false,
+   "sec": 3,
+   "bad": [
+    "設定に効果音の釦が無い"
+   ]
+  }
+ ]
+}
