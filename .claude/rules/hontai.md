@@ -6,10 +6,10 @@ paths:
 ---
 # 本体を触る時の決め（写し）
 
-元：`.claude/skills/koushu-handan-dev/SKILL.md` の節「CLAUDE.md から移した決め」の作法4・5・7・10〜13・15・16・22。写した（枠 1119 で強調語を外した所がある・元と同じ字に揃えてある）。元の字は消していない。CLAUDE.md の一行と食い違えば CLAUDE.md が勝つ。細部は `/koushu-handan-dev`。
+元：`.claude/skills/koushu-handan-dev/SKILL.md` の節「CLAUDE.md から移した決め」の作法4・5・7・10〜13・15・16・22。写した（枠 1119 で強調語を外し、合格の形に直した所がある・元と同じ字に揃えてある）。元の字は消していない。CLAUDE.md の一行と食い違えば CLAUDE.md が勝つ。細部は `/koushu-handan-dev`。
 
 ### 作法4. バージョン表記の同時更新
-- `koushu-handan.html` の `data-ver` 属性・`koushu-handan.html` の `verTag` div・リポジトリ直下の `ver.txt` の3箇所は**必ず同時に**更新する。どれか一つだけを更新しない（`ver.txt` は更新確認が読みに行く。古いと新版が配信されない）。経緯：docs/sahou-keii.md#作法4
+- 合格：`koushu-handan.html` の `data-ver` 属性・`koushu-handan.html` の `verTag` div・リポジトリ直下の `ver.txt` の3箇所が、同じ commit の中で同じ値になっている（一つだけ上がった版を作らない）。なぜ：`ver.txt` は更新確認が読みに行く。古いと新版が配信されない。経緯：docs/sahou-keii.md#作法4
 
 ### 作法5. analyze()・bestShapeOneSuit と、止まらずに進める決め
 - `analyze()`・`bestShapeOneSuit` に手を入れる時も、段と見込みを書いて着手する。判定の土台を枠に書かれていない所まで変える時は止まらず、やらない側を取り札に一行（作法59 四・60。CLAUDE.md 作法5 に寄せた）。読むだけ・台帳の書き替え・報告は宣言なしで進める。
