@@ -168,7 +168,8 @@ window.addEventListener('load', function(){
       }
       res.aps.push(tAp(t));
       var trap = (f.cur === '14号室' || f.cur === '16号室');
-      var b = btn(M, 'きく') || btn(M, '指差し確認') || ((trap || !M.querySelector('.adt-omen')) ? btn(M, 'しらべる') : null);
+      // 枠 1085：斧の客の部屋では、先に「なだめる」（前触れのまま「きく」と斧が落ちて②の行動力切れに届かない）
+      var b = btn(M, 'なだめる') || btn(M, 'きく') || btn(M, '指差し確認') || ((trap || !M.querySelector('.adt-omen')) ? btn(M, 'しらべる') : null);
       if(b){ click(b, '帳面：' + f.cur + 'で「' + (b.textContent || '').replace(/（.*$/, '') + '」'); return; }
       click(btn(M, 'ろうかへ'), '帳面：「ろうかへ」');
       return;

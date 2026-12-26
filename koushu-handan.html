@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1651">
+<html lang="ja" data-ver="1652">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1502,7 +1502,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1651</div>
+  <div id="verTag">v1652</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -9866,6 +9866,24 @@ function advDecodeWav(ab) {
         'ワ　ニ\n—— 泡、ヨシではなかった ——'
       ];
     }
+    if(kind === 'same'){   // 枠 1083：サメの幕（なぜ部屋にサメがいるのかは、誰も説明しない）
+      return [
+        'ガブッ。\n現場猫の悲鳴が、水音に消えた。',
+        'やがて、遠くで汽笛が鳴った。\n\n——船は、犯人を乗せたまま港へ着く。',
+        (t.kitten || t.techoKitten) ? '水たまりのふちで、ワトソン猫が悲鳴を上げた。\n「——先生ーーッ!!」'
+                 : '猫室の毛布の上で、ワトソン猫がひとり、うずくまっている。',
+        'サ　メ\n—— 川でも海でもなく、部屋だった ——'
+      ];
+    }
+    if(kind === 'ono'){   // 枠 1085：斧の幕
+      return [
+        'うあー・・・\n現場猫の悲鳴が響く。',
+        'やがて、遠くで汽笛が鳴った。\n\n——船は、犯人を乗せたまま港へ着く。',
+        (t.kitten || t.techoKitten) ? '倒れた現場猫のそばで、ワトソン猫が声を張り上げた。\n「——先生ーーッ!!」'
+                 : '猫室の毛布の上で、ワトソン猫がひとり、うずくまっている。',
+        '斧\n—— 怖かったのは、向こうだった ——'
+      ];
+    }
     // kind === 'ap'
     var _q = [
       '犯人が、桟橋でこちらを振り返った。',
@@ -9884,7 +9902,7 @@ function advDecodeWav(ab) {
     advSkip = null;
     advPausing = false;
     advStageMode = 'end';
-    advEndPages = advEndSplit(((kind === 'floor' || kind === 'knife' || kind === 'aground' || kind === 'wani') ? [] : ['長い汽笛が、朝もやに溶けた。\n—— デルタ・プリンセス号、入港。']).concat(advBuildEnding(kind)));
+    advEndPages = advEndSplit(((kind === 'floor' || kind === 'knife' || kind === 'aground' || kind === 'wani' || kind === 'same' || kind === 'ono') ? [] : ['長い汽笛が、朝もやに溶けた。\n—— デルタ・プリンセス号、入港。']).concat(advBuildEnding(kind)));
     advEndIdx = 0;
     advView = 'end';
     advRender();
@@ -10783,6 +10801,10 @@ function advDecodeWav(ab) {
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
     }
+    /* 枠 1083・1085・1086 の出る割合（周回の台本で回して決めた。訳は w1083 の札）。same＝サメの居る周回／axe＝斧を握る者が出る周回／
+       item1・item3＝拾える物が一つ・三つの周回（残りは二つ）／items＝拾える物を置くか */
+    var EX = {same:[1, 0.7, 0.3], axe:[0.5, 0.5, 0.45], axeEarly:[7, 5, 4], item1:0.3, item3:0.15, items:true, dry0:0, dry:3};
+    function exv(k, lv){ var v = EX[k]; return Array.isArray(v) ? v[lv] : v; }   // 段ごとに替えられる（[初歩, 中級, 上級]）
     function pick(a, r){ return a[Math.floor(r() * a.length)]; }
     function shuffle(a, r){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
@@ -10851,8 +10873,23 @@ function advDecodeWav(ab) {
         var wani = [];
         var at = 1 + Math.floor(r() * 5);
         for(var q = 0; q < nw; q++){ wani.push({at:at, spot:pick(SPOTS, r)}); at += 3 + Math.floor(r() * 4); }
+        var killOrder = shuffle(inn, r);
+        /* 枠 1083・1085・1086：サメ・斧・拾える物は、別の種で引く（前からある世の中・嘘・ワニ・夜の順は一つも変わらない） */
+        var r2 = mkRng((seed ^ 0x51ED270B) >>> 0), u = [];
+        for(var q2 = 0; q2 < 8; q2++) u.push(r2());
+        var same = (u[0] < exv('same', lv)) ? {room:Math.floor(u[1] * 7), at:1 + Math.floor(u[2] * 6)} : null;
+        var axe = null;
+        if(u[3] < exv('axe', lv)){
+          // 握るのは、最初に襲われる者（killOrder[0]）のほかの六人から等しく。犯人も入る。
+          var alive6 = []; for(var k6 = 0; k6 < 7; k6++) if(k6 !== killOrder[0]) alive6.push(k6);
+          var aw = alive6[Math.floor(u[4] * alive6.length)];
+          axe = {who:aw, culprit:(aw === c)};
+        }
+        var ni = EX.items ? ((u[5] < EX.item1) ? 1 : (u[5] < EX.item1 + EX.item3 ? 3 : 2)) : 0;
+        var ik = shuffle(['helmet','niku','niboshi'], r2), ir = shuffle([0,1,2,3,4,5,6], r2), items = [];
+        for(var q3 = 0; q3 < ni; q3++) items.push({k:ik[q3], room:ir[q3]});
         return {lv:lv, c:c, wi:wi, w:w, liars:liars, claim:claim, s14:s14, s16:s16, wani:wani,
-                killOrder:shuffle(inn, r), seed:seed, X:X};
+                killOrder:killOrder, seed:seed, X:X, same:same, axe:axe, items:items};
       }
       throw new Error('round gen failed');
     }
@@ -10900,8 +10937,130 @@ function advDecodeWav(ab) {
       var g = {R:R, L:L, ap:(opt.ap || L.ap), night:(opt.night != null ? opt.night : L.night), pen:(opt.pen || L.pen),
         saves:(opt.saves != null ? opt.saves : L.saves), spent:0, K:new Know(), heard:[], searched:[], dead:[], deadCount:0,
         disarmed:[], trapDone:[], room:-1, waniHere:null, waniUsed:[], resolved:[], misses:0, broken:0, confronts:0,
-        over:false, result:null, cards:[], log:[], acts:[], clearedBy:[], waniSeen:0};
+        over:false, result:null, cards:[], log:[], acts:[], clearedBy:[], waniSeen:0,
+        // 枠 1083・1085・1086
+        kitten:(opt.kitten != null ? !!opt.kitten : true), sameHere:false, sameUsed:false, sameSeen:0,
+        axe:null, axeMet:0, screamed:false, boxCard:false, inv:{}, got:[], used:{helmet:0, niku:0, niboshi:0}, dry:0};
+      lookBox(g);   // 遊びは廊下から始まる
       return g;
+    }
+    /* ===== 枠 1083・1085・1086：サメ・斧・拾える物・廊下の箱 ===== */
+    function axeLiveIn(g, room){ var A = g.axe; return !!A && A.live && !A.calmed && !g.dead[A.who] && A.who === room; }
+    function boxFull(g){ var A = g.R.axe; return !A || (!A.culprit && !g.axe); }
+    function lookBox(g){
+      say(g, boxFull(g) ? '廊下の箱に、消火用の斧が一本。' : '廊下の箱は、空だった。斧の形に、ほこりが抜けている。', 'dim');
+      // 初歩と中級は、悲鳴の前に見た箱の様子を帳面に一枚残す。上級は字だけ。
+      if(!g.screamed && !g.boxCard && g.R.lv < 2){
+        g.boxCard = true;
+        var full = boxFull(g);
+        addCard(g, {type:'box', full:full, text:full ? '廊下の箱：悲鳴の前は、消火用の斧が一本あった' : '廊下の箱：悲鳴の前から、空だった（斧の形に、ほこりが抜けている）'});
+      }
+    }
+    var AXE_WARN = [
+      '「……お近づきになりませぬよう。これ以上は、給仕いたしかねます」',
+      '「寄るな。この間合いは、ワシの間合いなり」',
+      '「来ないでほしいのだ！ ボク、本気なのだ！」',
+      '「それ以上いらしたら、わたくし、何をするかわかりませんわ」',
+      '「ノン。その足を止めて。お願い、止めて」',
+      '「ち、近づいたら、ほんとに振るにゃ！」',
+      '「そこまで。……そこから先は、採点の外です」'
+    ];
+    var AXE_HEAVY = ['『……重うございました』','『……重かったのう』','『……重かったのだ』','『……重かったですわ』','『……ウィ。重かったわ』','『……重かったにゃ』','『……重かったです』'];
+    var AXE_TOOK = [
+      '「……悲鳴を聞いてから、廊下の箱の斧を取りました。それだけでございます」',
+      '「悲鳴を聞いてから、箱の斧を取った。備えあれば、なり」',
+      '「悲鳴が聞こえてから、箱の斧を取ったのだ。こわかったのだ」',
+      '「悲鳴を聞いてから、箱の斧を取りましたの。……仕方なくってよ」',
+      '「悲鳴を聞いてから、箱の斧を取ったの。それだけよ」',
+      '「ひめいがきこえてから、箱の斧をとったにゃ」',
+      '「悲鳴を聞いてから、箱の斧を取りました。順序は正確です」'
+    ];
+    var AXE_BARE = ['「……ばれましたか」','「……ばれたか。読まれておったわ」','「……ば、ばれたのだ」','「……ばれてしまいましたのね」','「……ノン。ばれちゃったのね」','「……ばれたにゃ」','「……ばれましたか。満点の答えです」'];
+    var ITEM_NAME = {helmet:'ヘルメット', niku:'生肉', niboshi:'煮干し'};
+    function itemGet(g, k){
+      g.inv[k] = true; g.got.push(k);
+      if(k === 'helmet') say(g, '部屋の隅に、ヘルメットが落ちている。\n……誰の忘れ物だ。かぶっておく。ヨシ！', 'good');
+      else if(k === 'niku') say(g, '包みが落ちている。中は、生肉だった。\n……なぜ持っていくのか、自分でも分からない。', 'good');
+      else say(g, '床に、煮干しが一本。\n' + (g.kitten ? 'ワトソン猫の目が、それを追っている。' : '……とっておく。ヨシ。'), 'good');
+    }
+    /* 部屋をしらべ終えた時に、落ちている物を拾う（行動力は余分に減らない）。三部屋続けて何も無ければ、残りの物をこの部屋へ寄せる。 */
+    function itemSearch(g, room){
+      var its = g.R.items, hit = -1, left = -1;
+      for(var i = 0; i < its.length; i++){
+        if(g.got.indexOf(its[i].k) >= 0) continue;
+        if(left < 0) left = i;
+        if(its[i].room === room){ hit = i; break; }
+      }
+      // まだ何も拾っていなければ EX.dry0 部屋目で、一つ拾った後は EX.dry 部屋続けて空振りした所で、残りの物をこの部屋へ寄せる（3 周に 2 周は一つ以上拾えるように）
+      if(hit < 0 && left >= 0 && g.dry >= (g.got.length ? exv('dry', g.R.lv) : exv('dry0', g.R.lv)) && room < 7) hit = left;
+      if(hit >= 0){ g.dry = 0; itemGet(g, its[hit].k); }
+      else g.dry++;
+    }
+    /* 部屋の中から廊下へ戻る（手の並びには積まない・助かった後に使う） */
+    function toHall(g){
+      if(g.waniHere) g.waniHere = null;
+      if(g.sameHere){ g.sameHere = false; g.sameUsed = true; }
+      g.room = -1;
+      lookBox(g);
+    }
+    function axeFall(g){
+      var a = g.axe.who;
+      if(g.inv.helmet){
+        g.inv.helmet = false; g.used.helmet++;
+        say(g, '斧が落ちた。ヘルメットが、真っ二つに割れた。\n現場猫「……ヨシ！」', 'omen');
+        toHall(g);
+        return true;
+      }
+      say(g, NAME[a] + 'は、現場猫の顔を見ていなかった。\n——斧が、落ちた。', 'bad');
+      end(g, 'ono');
+      return true;
+    }
+    /* ワニ・サメに食われる所。生肉があれば一度だけ助かる */
+    function bite(g, who, line){
+      if(g.inv.niku){
+        g.inv.niku = false; g.used.niku++;
+        say(g, line.replace(/ガブッ。$/, '').replace(/\n$/, ''), 'bad');
+        say(g, 'とっさに、生肉を投げた。\n' + who + 'は、そっちへ行った。', 'good');
+        toHall(g);
+        return true;
+      }
+      say(g, line, 'bad');
+      end(g, who === 'サメ' ? 'same' : 'wani');
+      return true;
+    }
+    function hearCore(g, a){
+      g.heard[a] = true;
+      var cl = g.R.claim[a];
+      g.K.addClaim(a, cl);
+      addCard(g, {type:'claim', who:a, text:claimText(a, cl)});
+      say(g, NAME[a] + ((typeof ADV_TALK !== 'undefined') ? ADV_TALK.alibi[KEY[a]].replace(/\{n\}/g, NAME[cl.w]) : '') + '\n（場所は、' + RNAME[cl.r] + 'だという。控えておく）');
+    }
+    /* 斧の客に会った時（部屋に入って前触れを見た時）。悲鳴の前の箱に斧があったと帳面にあれば、この者は犯人ではない */
+    function axeMeet(g){
+      var A = g.axe; if(A.met) return;
+      A.met = true; g.axeMet++;
+      var bc = null; for(var i = 0; i < g.cards.length; i++) if(g.cards[i].type === 'box') bc = g.cards[i];
+      if(bc && bc.full){
+        var h = A.who;
+        g.K.filter(function(w){ return w.c !== h; });
+        addCard(g, {type:'axeok', who:h, text:NAME[h] + '：斧の客。悲鳴の前は箱に斧があった（後から取った）'});
+      }
+    }
+    function nadame(g, a){
+      if(g.over || g.room !== a || !axeLiveIn(g, a)) return false;
+      g.acts.push(['nadame', a]);
+      var A = g.axe, nib = !!g.inv.niboshi;
+      if(nib){ g.inv.niboshi = false; g.used.niboshi++; }
+      var s = g.kitten
+        ? (nib ? 'ワトソン猫は、煮干しをくわえたまま、' : 'ワトソン猫が、') + '一歩だけ前に出た。\nワトソン猫『……あの、それ、重くないですかにゃ』\n'
+        : '現場猫が、一歩だけ前に出た。\n現場猫『……おい、それ、重くないか』\n';
+      say(g, s + NAME[a] + 'は、斧を見た。それから、床に置いた。\n' + AXE_HEAVY[a], 'good');
+      A.calmed = true; A.told = true;
+      say(g, NAME[a] + AXE_TOOK[a]);
+      addCard(g, {type:'axe', who:a, text:NAME[a] + '：「悲鳴を聞いてから、箱の斧を取った」'});
+      if(!g.heard[a] && !g.dead[a]) hearCore(g, a);
+      spend(g, nib ? 0 : 1);
+      return true;
     }
     function say(g, s, cls){ g.log.push({s:s, cls:cls || ''}); }
     function addCard(g, c){ c.id = g.cards.length; g.cards.push(c); return c; }
@@ -10910,14 +11069,33 @@ function advDecodeWav(ab) {
       for(var i = 0; i < n && !g.over; i++){
         g.ap--; g.spent++;
         if(g.ap <= 0){ end(g, 'ap'); return false; }
-        if(g.ap <= g.night){
+        // 枠 1085：斧の周回だけ、最初の悲鳴を EX.axeEarly 手ぶん早める（夜はその後もいつもの刻から）
+        //   早めた悲鳴の分は、夜の初めの一手を空けて返す（一周に襲われる数は前と同じまま・夜で全員がやられて終わる事を増やさない）
+        if(g.ap <= g.night && g.nightSkip){ g.nightSkip = false; continue; }
+        if(g.ap <= g.night || (g.R.axe && !g.screamed && g.ap <= g.night + exv('axeEarly', g.R.lv))){
           var R = g.R, v = -1;
+          if(g.ap > g.night) g.nightSkip = true;
           for(var j = 0; j < R.killOrder.length; j++){ if(!g.dead[R.killOrder[j]]){ v = R.killOrder[j]; break; } }
           if(v >= 0){
+            // 枠 1085：斧の客はおとなしく殺されない。一度だけ追い返す（その一手は誰も死なない）
+            var A = g.axe;
+            if(A && A.who === v && !A.calmed && !A.repelled){
+              A.repelled = true;
+              say(g, '……悲鳴。けれど、壁牌は崩れなかった。' + NAME[v] + 'の部屋から、誰かが走って逃げた。', 'bad');
+              continue;
+            }
             g.dead[v] = true; g.deadCount++;
             say(g, '……悲鳴。' + NAME[v] + 'の部屋で、また壁牌が崩れた。', 'bad');
             if(!g.heard[v]) say(g, '（' + NAME[v] + 'の話は、もう聞けない。部屋を「しらべる」と、書き置きが残っているかもしれない）', 'dim');
             if(g.deadCount >= 6){ end(g, 'alldead'); return false; }
+            // 枠 1085：最初の一人がやられた時、周回によっては生きている者の一人が斧を握る（己のいる部屋では、次に入った時から）
+            if(!g.screamed){
+              g.screamed = true;
+              if(R.axe && !g.dead[R.axe.who]){
+                g.axe = {who:R.axe.who, live:(g.room !== R.axe.who), calmed:false, repelled:false, told:false, met:false};
+                say(g, '……どこかの部屋で、家具を引きずる音がした。', 'omen');
+              }
+            }
           }
         }
       }
@@ -10930,6 +11108,7 @@ function advDecodeWav(ab) {
     }
     function trusted(g, card){
       if(card.type === 'claim' || card.type === 'note') return isMutual(g, card.who) && !g.K.conf[card.who] && g.K.nalibi !== card.who;
+      if(card.type === 'axe') return false;   // 枠 1086：斧の客の「悲鳴の後に取った」は言い分
       return true;
     }
     function cardMatch(g, w, card){
@@ -10939,12 +11118,15 @@ function advDecodeWav(ab) {
         case 'sight': return w.part[card.a] === card.b && w.host[card.a] === card.r;
         case 'conf': return w.c !== card.who && w.part[card.who] === card.p && w.host[card.who] === card.r;
         case 'nalibi': return w.c === card.who;
+        case 'axeok': return w.c !== card.who;
       }
       return true;
     }
     /* この一枚が本当なら、a の言い分は成り立たないか（840 の世の中を全部見る） */
     function contradicts(g, a, card){
       var cl = g.K.claim[a]; if(!cl) return false;
+      // 枠 1086：「悲鳴の前から箱は空だった」は、「悲鳴を聞いてから箱の斧を取った」と言った斧の客の嘘を崩す
+      if(card.type === 'box') return !card.full && !!g.axe && g.axe.who === a && g.axe.told;
       if((card.type === 'claim' || card.type === 'note') && card.who === a) return false;
       for(var i = 0; i < W.length; i++){ var w = W[i]; if(cm(w, a, cl) && cardMatch(g, w, card)) return false; }
       return true;
@@ -10977,6 +11159,7 @@ function advDecodeWav(ab) {
       g.cards.forEach(function(c){
         if(c.type === 'room' && c.g >= 0){ cl[c.room] = true; cl[c.g] = true; }
         if(c.type === 'sight'){ cl[c.a] = true; cl[c.b] = true; }
+        if(c.type === 'axeok') cl[c.who] = true;
       });
       return cl;
     }
@@ -10989,13 +11172,22 @@ function advDecodeWav(ab) {
       if(g.over) return;
       g.acts.push(['enter', room]);
       if(g.waniHere && g.waniHere.room !== room) g.waniHere = null;
+      if(g.sameHere && room !== g.R.same.room){ g.sameHere = false; g.sameUsed = true; }   // 枠 1083：廊下へ出れば、サメはいなくなる
+      var from = g.room;
       g.room = room;
-      if(room < 0) return;
-      if(room < 7 && !g.searched[room] && !g.waniHere){
+      if(room < 0){ lookBox(g); return; }   // 枠 1086：廊下に出るたび、箱の様子を一言
+      if(g.axe && !g.axe.live && g.axe.who === room && from !== room) g.axe.live = true;   // 己のいた部屋では、次に入った時から
+      if(room < 7 && !g.searched[room] && !g.waniHere && !g.sameHere && !axeLiveIn(g, room)){
         for(var i = 0; i < g.R.wani.length; i++){
           if(!g.waniUsed[i] && g.R.wani[i].at <= g.spent){ g.waniUsed[i] = true; g.waniHere = {room:room, spot:g.R.wani[i].spot}; g.waniSeen++; break; }
         }
       }
+      // 枠 1083：サメは一周に一度だけ。周回ごとに決まった部屋に潜み、ワニのいる部屋・斧の部屋には出ない
+      var S = g.R.same;
+      if(S && !g.sameUsed && !g.sameHere && room === S.room && g.spent >= S.at && !g.searched[room] && !(g.waniHere && g.waniHere.room === room) && !axeLiveIn(g, room)){
+        g.sameHere = true; g.sameSeen++;
+      }
+      if(axeLiveIn(g, room)) axeMeet(g);
     }
     function omenText(g){
       var L = g.L, out = [];
@@ -11005,6 +11197,18 @@ function advDecodeWav(ab) {
         else if(L.clue === 'one') out.push(sp + 'のあたりで、ぶくぶくと泡が立っている。');
         else out.push('……' + sp + 'のほうで、こぽ、と小さな泡の音がした。');
       }
+      if(g.sameHere && g.room === g.R.same.room){   // 枠 1083：サメの前触れは床の水たまり（初歩は背びれの絵も重ねる・adtSameOmenArt）
+        if(L.clue === 'both') out.push('床に、大きな水たまりがある。……水たまりに、背びれが立っている。');
+        else if(L.clue === 'one') out.push('床に、やけに深そうな水たまりがある。');
+        else out.push('……床が、少し濡れている。');
+      }
+      if(axeLiveIn(g, g.room)){   // 枠 1085：斧の前触れは、入った時に必ず出す
+        var an = NAME[g.room];
+        if(L.clue === 'both') out.push(an + 'が、斧を握りしめている。目が、合わない。');
+        else if(L.clue === 'one') out.push('扉の内側に家具が積んである。床に、木くずが散っている。');
+        else out.push('……' + an + 'が、こちらに背中を見せない。');
+        out.push(an + AXE_WARN[g.room]);
+      }
       if(g.room === 7 && !g.disarmed[7] && !g.trapDone[7]) out.push('床板の継ぎ目が、ほんの少し浮いている。');
       if(g.room === 8 && !g.disarmed[8] && !g.trapDone[8]) out.push('左の暗がりで、何かが一瞬だけ光った気がする。');
       return out;
@@ -11013,11 +11217,8 @@ function advDecodeWav(ab) {
       if(g.over || g.room !== a || g.heard[a]) return false;
       if(g.dead[a]){ say(g, '呻き声しか返ってこない。'); return false; }
       g.acts.push(['hear', a]);
-      g.heard[a] = true;
-      var cl = g.R.claim[a];
-      g.K.addClaim(a, cl);
-      addCard(g, {type:'claim', who:a, text:claimText(a, cl)});
-      say(g, NAME[a] + ((typeof ADV_TALK !== 'undefined') ? ADV_TALK.alibi[KEY[a]].replace(/\{n\}/g, NAME[cl.w]) : '') + '\n（場所は、' + RNAME[cl.r] + 'だという。控えておく）');
+      if(axeLiveIn(g, a)) return axeFall(g);   // 枠 1085：前触れのまま「きく」と、斧が落ちる
+      hearCore(g, a);
       spend(g, 1);
       return true;
     }
@@ -11025,10 +11226,9 @@ function advDecodeWav(ab) {
     function search(g, room){
       if(g.over || g.room !== room || g.searched[room]) return false;
       g.acts.push(['search', room]);
-      if(g.waniHere && g.waniHere.room === room){
-        say(g, '「しらべる」…… ' + g.waniHere.spot + 'から、ワニが飛び出した。\nガブッ。', 'bad');
-        end(g, 'wani'); return true;
-      }
+      if(g.waniHere && g.waniHere.room === room) return bite(g, 'ワニ', '「しらべる」…… ' + g.waniHere.spot + 'から、ワニが飛び出した。\nガブッ。');
+      if(g.sameHere && g.R.same.room === room) return bite(g, 'サメ', '「しらべる」…… 水たまりから、サメが飛び出した。ガブッ。');   // 枠 1083
+      if(axeLiveIn(g, room)) return axeFall(g);   // 枠 1085
       if(room >= 7 && !g.disarmed[room] && !g.trapDone[room]){
         g.trapDone[room] = true;
         if(g.saves > 0){
@@ -11061,8 +11261,10 @@ function advDecodeWav(ab) {
           addCard(g, {type:'note', who:room, text:claimText(room, cl) + '（書き置き）'});
           say(g, '机の上に、' + NAME[room] + 'の書き置き。\n「あの晩は、' + NAME[cl.w] + 'と、' + RNAME[cl.r] + 'にいた」');
         }
+        itemSearch(g, room);   // 枠 1086：拾える物（14号室・16号室には置かない）
       } else {
         var s = (room === 7) ? g.R.s14 : g.R.s16;
+        g.dry++;   // 枠 1086：何も拾えなかった部屋に数える（ここには物を置かない）
         g.K.addSight(s);
         addCard(g, {type:'sight', a:s.a, b:s.b, r:s.r, text:(room === 7 ? '見回りの走り書き' : '給仕の伝票') + '：あの時刻、' + RNAME[s.r] + 'に' + NAME[s.a] + 'と' + NAME[s.b]});
         if(room === 7) say(g, '「しらべる」…… 棚の帳簿に、見回りの走り書き。\n『あの時刻、' + RNAME[s.r] + 'に' + NAME[s.a] + 'と' + NAME[s.b] + '。異常なし、ヨシ』');
@@ -11120,7 +11322,7 @@ function advDecodeWav(ab) {
         if(a === R.c){
           g.K.addNalibi(a);
           addCard(g, {type:'nalibi', who:a, text:NAME[a] + '：嘘が崩れた。だが、別の相手を言えない（アリバイなし）'});
-          say(g, NAME[a] + NALIBI[a] + '\n——嘘が崩れた。だが、代わりに一緒だった相手の名が出てこない。', 'bad');
+          say(g, NAME[a] + (card.type === 'box' ? AXE_BARE[a] : NALIBI[a]) + '\n——嘘が崩れた。だが、代わりに一緒だった相手の名が出てこない。', 'bad');   // 枠 1086：箱の一枚で崩れた時は「……ばれたか」
         } else {
           var w = R.w;
           g.K.addConf(a, w.part[a], w.host[a]);
@@ -11217,10 +11419,17 @@ function advDecodeWav(ab) {
     }
     /* 一手を打つ（ワニの兆しは読む／読まないを渡す） */
     function doOption(g, o, readsOmen){
-      if(o.t === 'hear'){ enter(g, o.a); hear(g, o.a); return; }
+      if(o.t === 'hear'){
+        enter(g, o.a);
+        if(axeLiveIn(g, o.a) && readsOmen){ nadame(g, o.a); if(g.over || g.heard[o.a]) return; }   // 枠 1085：前触れを読めば、先になだめる（証言も聞ける）
+        hear(g, o.a); return;
+      }
       if(o.t === 'conf'){ confront(g, o.a, o.card); return; }
       enter(g, o.room);
       if(g.waniHere && g.waniHere.room === o.room && readsOmen){ enter(g, -1); enter(g, o.room); }
+      // 枠 1083：水たまりを読めば廊下へ出て入り直す（サメはいなくなる）。入り直しでワニが出たらもう一度
+      for(var k = 0; k < 3 && readsOmen && ((g.sameHere && g.R.same.room === o.room) || (g.waniHere && g.waniHere.room === o.room)); k++){ enter(g, -1); enter(g, o.room); }
+      if(axeLiveIn(g, o.room) && readsOmen){ nadame(g, o.room); if(g.over) return; }
       if(o.room >= 7 && !g.disarmed[o.room] && !g.trapDone[o.room] && g.saves <= 0 && readsOmen){ yubi(g, o.room); if(g.over) return; }
       search(g, o.room);
       if(!g.over && o.room >= 7 && !g.searched[o.room] && g.trapDone[o.room]) search(g, o.room);   // 受け止めてもらった後に、もう一度
@@ -11333,7 +11542,8 @@ function advDecodeWav(ab) {
       makeRound:makeRound, newGame:newGame, enter:enter, hear:hear, search:search, yubi:yubi, confront:confront, name:name,
       omenText:omenText, lines:lines, cleared:cleared, suspects:suspects, redPairs:redPairs, trusted:trusted, contradicts:contradicts,
       proofCard:proofCard, basisOk:basisOk, grade:grade, RANKS:RANKS, runPerfect:runPerfect, runHuman:runHuman, runRandom:runRandom, oracleShortest:oracleShortest,
-      hosted:hosted, isMutual:isMutual, effClaim:effClaim};
+      hosted:hosted, isMutual:isMutual, effClaim:effClaim,
+      EX:EX, nadame:nadame, axeLiveIn:axeLiveIn, boxFull:boxFull, ITEM_NAME:ITEM_NAME};
   })();
   /* 帳面の作り：終わり */
   /* ワニの絵（枠 1049 の足し 4・センコの三枚。透明の地・1 升が 1）。升目を崩さないよう 1 倍のまま出す */
@@ -11341,6 +11551,15 @@ function advDecodeWav(ab) {
     me:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 28" width="84" height="28" shape-rendering="crispEdges"> <path fill="#18161c" d=" M52 0h5v1h-5z M51 1h7v1h-7z M65 1h4v1h-4z M50 2h2v1h-2z M57 2h2v1h-2z M63 2h8v1h-8z M49 3h2v1h-2z M58 3h2v1h-2z M62 3h3v1h-3z M69 3h3v1h-3z M48 4h2v1h-2z M59 4h4v1h-4z M71 4h2v1h-2z M47 5h2v1h-2z M60 5h3v1h-3z M71 5h2v1h-2z M47 6h2v1h-2z M50 6h4v1h-4z M60 6h2v1h-2z M72 6h2v1h-2z M47 7h2v1h-2z M50 7h4v1h-4z M60 7h2v1h-2z M63 7h4v1h-4z M72 7h2v1h-2z M47 8h2v1h-2z M50 8h4v1h-4z M60 8h2v1h-2z M63 8h4v1h-4z M72 8h2v1h-2z M47 9h2v1h-2z M50 9h4v1h-4z M60 9h2v1h-2z M63 9h4v1h-4z M72 9h2v1h-2z M48 10h2v1h-2z M59 10h1v1h-1z M62 10h5v1h-5z M71 10h2v1h-2z M49 11h2v1h-2z M58 11h1v1h-1z M62 11h1v1h-1z M71 11h3v1h-3z M20 12h1v1h-1z M47 12h2v1h-2z M51 12h1v1h-1z M57 12h1v1h-1z M63 12h2v1h-2z M69 12h2v1h-2z M74 12h2v1h-2z M8 13h12v1h-12z M21 13h8v1h-8z M46 13h1v1h-1z M52 13h5v1h-5z M65 13h4v1h-4z M76 13h1v1h-1z M7 14h1v1h-1z M29 14h8v1h-8z M45 14h1v1h-1z M77 14h2v1h-2z M6 15h1v1h-1z M9 15h3v1h-3z M37 15h8v1h-8z M79 15h1v1h-1z M6 16h1v1h-1z M9 16h3v1h-3z M79 16h1v1h-1z M5 17h1v1h-1z M79 17h1v1h-1z M5 18h1v1h-1z M80 18h1v1h-1z M4 19h1v1h-1z M80 19h1v1h-1z M4 20h1v1h-1z M80 20h1v1h-1z M3 21h1v1h-1z M80 21h1v1h-1z M3 22h1v1h-1z M81 22h1v1h-1z M3 23h1v1h-1z M81 23h1v1h-1z M3 25h1v1h-1z M81 25h1v1h-1z M4 26h77v1h-77z"/> <path fill="#f8f6e8" d=" M52 2h5v1h-5z M51 3h7v1h-7z M65 3h4v1h-4z M50 4h9v1h-9z M63 4h8v1h-8z M49 5h11v1h-11z M63 5h8v1h-8z M49 6h1v1h-1z M54 6h6v1h-6z M62 6h10v1h-10z M49 7h1v1h-1z M54 7h6v1h-6z M62 7h1v1h-1z M67 7h5v1h-5z M49 8h1v1h-1z M54 8h6v1h-6z M62 8h1v1h-1z M67 8h5v1h-5z M49 9h1v1h-1z M54 9h6v1h-6z M62 9h1v1h-1z M67 9h5v1h-5z M50 10h9v1h-9z M67 10h4v1h-4z M51 11h7v1h-7z M63 11h8v1h-8z M52 12h5v1h-5z M65 12h4v1h-4z"/> <path fill="#4a7a34" d=" M60 10h2v1h-2z M59 11h3v1h-3z M49 12h2v1h-2z M58 12h5v1h-5z M71 12h3v1h-3z M20 13h1v1h-1z M47 13h5v1h-5z M57 13h8v1h-8z M69 13h7v1h-7z M8 14h21v1h-21z M46 14h31v1h-31z M7 15h2v1h-2z M12 15h25v1h-25z M45 15h34v1h-34z M7 16h2v1h-2z M12 16h67v1h-67z M6 17h73v1h-73z M6 18h16v1h-16z M26 18h4v1h-4z M34 18h4v1h-4z M42 18h38v1h-38z M5 19h17v1h-17z M26 19h4v1h-4z M34 19h4v1h-4z M42 19h38v1h-38z M5 20h75v1h-75z M5 21h75v1h-75z M43 22h38v1h-38z"/> <path fill="#305828" d=" M22 18h4v1h-4z M30 18h4v1h-4z M38 18h4v1h-4z M22 19h4v1h-4z M30 19h4v1h-4z M38 19h4v1h-4z M4 21h1v1h-1z M4 22h39v1h-39z M4 23h77v1h-77z M31 24h23v1h-23z M4 25h22v1h-22z M61 25h20v1h-20z"/> <path fill="#aad6e2" d=" M0 24h31v1h-31z M54 24h30v1h-30z M26 25h35v1h-35z M8 27h33v1h-33z M48 27h29v1h-29z"/> </svg>',
     shippo:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 49" width="41" height="49" shape-rendering="crispEdges"> <path fill="#18161c" d=" M34 0h1v1h-1z M33 1h1v1h-1z M35 1h2v1h-2z M32 2h1v1h-1z M37 2h3v1h-3z M32 3h1v1h-1z M40 3h1v1h-1z M24 4h1v1h-1z M31 4h1v1h-1z M40 4h1v1h-1z M23 5h1v1h-1z M25 5h4v1h-4z M30 5h1v1h-1z M40 5h1v1h-1z M24 6h1v1h-1z M29 6h2v1h-2z M40 6h1v1h-1z M24 7h1v1h-1z M40 7h1v1h-1z M25 8h1v1h-1z M40 8h1v1h-1z M25 9h1v1h-1z M40 9h1v1h-1z M26 10h1v1h-1z M39 10h1v1h-1z M26 11h1v1h-1z M39 11h1v1h-1z M16 12h1v1h-1z M26 12h1v1h-1z M39 12h1v1h-1z M15 13h1v1h-1z M17 13h4v1h-4z M25 13h1v1h-1z M39 13h1v1h-1z M16 14h1v1h-1z M21 14h4v1h-4z M39 14h1v1h-1z M16 15h1v1h-1z M39 15h1v1h-1z M17 16h1v1h-1z M39 16h1v1h-1z M17 17h1v1h-1z M39 17h1v1h-1z M17 18h2v1h-2z M38 18h1v1h-1z M16 19h1v1h-1z M37 19h1v1h-1z M7 20h1v1h-1z M14 20h2v1h-2z M36 20h1v1h-1z M6 21h1v1h-1z M8 21h4v1h-4z M13 21h1v1h-1z M36 21h1v1h-1z M7 22h1v1h-1z M12 22h1v1h-1z M35 22h1v1h-1z M7 23h1v1h-1z M34 23h1v1h-1z M8 24h1v1h-1z M33 24h1v1h-1z M8 25h1v1h-1z M32 25h1v1h-1z M9 26h1v1h-1z M31 26h1v1h-1z M9 27h1v1h-1z M31 27h1v1h-1z M8 28h1v1h-1z M30 28h1v1h-1z M8 29h1v1h-1z M29 29h1v1h-1z M1 30h1v1h-1z M7 30h1v1h-1z M28 30h1v1h-1z M0 31h1v1h-1z M2 31h5v1h-5z M28 31h1v1h-1z M1 32h1v1h-1z M6 32h1v1h-1z M27 32h1v1h-1z M1 33h1v1h-1z M27 33h1v1h-1z M2 34h1v1h-1z M26 34h1v1h-1z M2 35h1v1h-1z M25 35h1v1h-1z M3 36h1v1h-1z M25 36h1v1h-1z M3 37h1v1h-1z M24 37h1v1h-1z M4 38h1v1h-1z M24 38h1v1h-1z M4 39h1v1h-1z M23 39h1v1h-1z M4 40h1v1h-1z M23 40h1v1h-1z M4 41h1v1h-1z M23 41h1v1h-1z M4 42h1v1h-1z M23 42h1v1h-1z M4 43h1v1h-1z M23 43h1v1h-1z M3 44h1v1h-1z M23 44h1v1h-1z M3 45h1v1h-1z M23 45h1v1h-1z M3 46h1v1h-1z M23 46h1v1h-1z M3 47h1v1h-1z M23 47h1v1h-1z M4 48h19v1h-19z"/> <path fill="#4a7a34" d=" M34 1h1v1h-1z M33 2h4v1h-4z M33 3h6v1h-6z M32 4h7v1h-7z M31 5h8v1h-8z M31 6h7v1h-7z M34 7h4v1h-4z M33 8h5v1h-5z M32 9h6v1h-6z M31 10h6v1h-6z M31 11h6v1h-6z M27 12h1v1h-1z M30 12h7v1h-7z M26 13h2v1h-2z M29 13h8v1h-8z M25 14h11v1h-11z M26 15h10v1h-10z M25 16h10v1h-10z M24 17h10v1h-10z M23 18h10v1h-10z M17 19h2v1h-2z M23 19h9v1h-9z M16 20h4v1h-4z M22 20h9v1h-9z M14 21h6v1h-6z M21 21h10v1h-10z M13 22h17v1h-17z M17 23h12v1h-12z M16 24h12v1h-12z M15 25h12v1h-12z M14 26h12v1h-12z M14 27h11v1h-11z M9 28h2v1h-2z M13 28h12v1h-12z M9 29h2v1h-2z M12 29h12v1h-12z M8 30h15v1h-15z M7 31h15v1h-15z M7 32h15v1h-15z M11 33h10v1h-10z M10 34h10v1h-10z M9 35h10v1h-10z M8 36h11v1h-11z M8 37h10v1h-10z M7 38h11v1h-11z M6 39h12v1h-12z M5 40h12v1h-12z M5 41h12v1h-12z M5 42h12v1h-12z M5 43h12v1h-12z M4 44h13v1h-13z M4 45h12v1h-12z M4 46h12v1h-12z M4 47h12v1h-12z"/> <path fill="#305828" d=" M39 3h1v1h-1z M39 4h1v1h-1z M24 5h1v1h-1z M39 5h1v1h-1z M25 6h4v1h-4z M38 6h2v1h-2z M25 7h9v1h-9z M38 7h2v1h-2z M26 8h7v1h-7z M38 8h2v1h-2z M26 9h6v1h-6z M38 9h2v1h-2z M27 10h4v1h-4z M37 10h2v1h-2z M27 11h4v1h-4z M37 11h2v1h-2z M28 12h2v1h-2z M37 12h2v1h-2z M16 13h1v1h-1z M28 13h1v1h-1z M37 13h2v1h-2z M17 14h4v1h-4z M36 14h3v1h-3z M17 15h9v1h-9z M36 15h3v1h-3z M18 16h7v1h-7z M35 16h4v1h-4z M18 17h6v1h-6z M34 17h5v1h-5z M19 18h4v1h-4z M33 18h5v1h-5z M19 19h4v1h-4z M32 19h5v1h-5z M20 20h2v1h-2z M31 20h5v1h-5z M7 21h1v1h-1z M20 21h1v1h-1z M31 21h5v1h-5z M8 22h4v1h-4z M30 22h5v1h-5z M8 23h9v1h-9z M29 23h5v1h-5z M9 24h7v1h-7z M28 24h5v1h-5z M9 25h6v1h-6z M27 25h5v1h-5z M10 26h4v1h-4z M26 26h5v1h-5z M10 27h4v1h-4z M25 27h6v1h-6z M11 28h2v1h-2z M25 28h5v1h-5z M11 29h1v1h-1z M24 29h5v1h-5z M23 30h5v1h-5z M1 31h1v1h-1z M22 31h6v1h-6z M2 32h4v1h-4z M22 32h5v1h-5z M2 33h9v1h-9z M21 33h6v1h-6z M3 34h7v1h-7z M20 34h6v1h-6z M3 35h6v1h-6z M19 35h6v1h-6z M4 36h4v1h-4z M19 36h6v1h-6z M4 37h4v1h-4z M18 37h6v1h-6z M5 38h2v1h-2z M18 38h6v1h-6z M5 39h1v1h-1z M18 39h5v1h-5z M17 40h6v1h-6z M17 41h6v1h-6z M17 42h6v1h-6z M17 43h6v1h-6z M17 44h6v1h-6z M16 45h7v1h-7z M16 46h7v1h-7z M16 47h7v1h-7z"/> </svg>',
     zenshin:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 88" width="170" height="88" shape-rendering="crispEdges"> <path fill="#18161c" d=" M5 0h1v1h-1z M4 1h1v1h-1z M6 1h5v1h-5z M3 2h1v1h-1z M11 2h5v1h-5z M2 3h1v1h-1z M6 3h3v1h-3z M16 3h2v1h-2z M2 4h1v1h-1z M6 4h3v1h-3z M18 4h2v1h-2z M1 5h1v1h-1z M20 5h1v1h-1z M42 5h1v1h-1z M0 6h1v1h-1z M21 6h2v1h-2z M41 6h5v1h-5z M48 6h5v1h-5z M0 7h1v1h-1z M23 7h2v1h-2z M41 7h14v1h-14z M1 8h1v1h-1z M25 8h2v1h-2z M42 8h7v1h-7z M53 8h3v1h-3z M66 8h1v1h-1z M1 9h1v1h-1z M27 9h1v1h-1z M44 9h2v1h-2z M49 9h4v1h-4z M55 9h2v1h-2z M63 9h5v1h-5z M1 10h1v1h-1z M28 10h2v1h-2z M43 10h2v1h-2z M52 10h6v1h-6z M59 10h9v1h-9z M2 11h1v1h-1z M30 11h2v1h-2z M43 11h2v1h-2z M55 11h12v1h-12z M2 12h1v1h-1z M32 12h2v1h-2z M42 12h2v1h-2z M45 12h4v1h-4z M57 12h4v1h-4z M63 12h3v1h-3z M3 13h2v1h-2z M34 13h3v1h-3z M42 13h2v1h-2z M45 13h4v1h-4z M56 13h2v1h-2z M65 13h2v1h-2z M5 14h1v1h-1z M37 14h2v1h-2z M42 14h2v1h-2z M45 14h4v1h-4z M56 14h1v1h-1z M65 14h2v1h-2z M161 14h1v1h-1z M6 15h1v1h-1z M39 15h5v1h-5z M45 15h4v1h-4z M55 15h1v1h-1z M66 15h2v1h-2z M160 15h1v1h-1z M162 15h3v1h-3z M7 16h1v1h-1z M42 16h2v1h-2z M55 16h1v1h-1z M66 16h2v1h-2z M158 16h1v1h-1z M160 16h1v1h-1z M165 16h3v1h-3z M7 17h1v1h-1z M44 17h1v1h-1z M55 17h1v1h-1z M61 17h3v1h-3z M66 17h2v1h-2z M157 17h1v1h-1z M159 17h2v1h-2z M168 17h1v1h-1z M7 18h1v1h-1z M44 18h1v1h-1z M55 18h1v1h-1z M61 18h3v1h-3z M66 18h2v1h-2z M156 18h1v1h-1z M159 18h1v1h-1z M168 18h1v1h-1z M7 19h1v1h-1z M45 19h1v1h-1z M55 19h1v1h-1z M61 19h3v1h-3z M66 19h2v1h-2z M156 19h1v1h-1z M168 19h1v1h-1z M8 20h1v1h-1z M10 20h1v1h-1z M46 20h2v1h-2z M53 20h4v1h-4z M61 20h3v1h-3z M65 20h2v1h-2z M79 20h1v1h-1z M89 20h1v1h-1z M155 20h1v1h-1z M168 20h1v1h-1z M8 21h1v1h-1z M10 21h2v1h-2z M48 21h5v1h-5z M54 21h3v1h-3z M65 21h2v1h-2z M69 21h1v1h-1z M78 21h1v1h-1z M80 21h1v1h-1z M88 21h1v1h-1z M90 21h1v1h-1z M155 21h1v1h-1z M168 21h1v1h-1z M9 22h1v1h-1z M12 22h1v1h-1z M55 22h4v1h-4z M63 22h3v1h-3z M68 22h1v1h-1z M70 22h1v1h-1z M77 22h1v1h-1z M80 22h1v1h-1z M87 22h1v1h-1z M90 22h1v1h-1z M99 22h1v1h-1z M154 22h1v1h-1z M168 22h1v1h-1z M13 23h1v1h-1z M56 23h9v1h-9z M67 23h1v1h-1z M70 23h1v1h-1z M77 23h1v1h-1z M81 23h1v1h-1z M87 23h1v1h-1z M91 23h1v1h-1z M98 23h1v1h-1z M100 23h1v1h-1z M154 23h1v1h-1z M168 23h1v1h-1z M14 24h1v1h-1z M56 24h1v1h-1z M59 24h4v1h-4z M67 24h1v1h-1z M71 24h1v1h-1z M76 24h1v1h-1z M81 24h1v1h-1z M86 24h1v1h-1z M91 24h1v1h-1z M97 24h1v1h-1z M100 24h1v1h-1z M153 24h1v1h-1z M168 24h1v1h-1z M14 25h1v1h-1z M57 25h2v1h-2z M60 25h1v1h-1z M66 25h1v1h-1z M71 25h1v1h-1z M76 25h1v1h-1z M82 25h1v1h-1z M86 25h1v1h-1z M92 25h1v1h-1z M97 25h1v1h-1z M101 25h1v1h-1z M153 25h1v1h-1z M168 25h1v1h-1z M15 26h1v1h-1z M18 26h1v1h-1z M60 26h1v1h-1z M66 26h1v1h-1z M72 26h1v1h-1z M75 26h1v1h-1z M82 26h1v1h-1z M85 26h1v1h-1z M92 26h1v1h-1z M96 26h1v1h-1z M101 26h1v1h-1z M109 26h1v1h-1z M152 26h1v1h-1z M154 26h4v1h-4z M169 26h1v1h-1z M15 27h1v1h-1z M17 27h1v1h-1z M19 27h1v1h-1z M61 27h1v1h-1z M65 27h1v1h-1z M72 27h1v1h-1z M75 27h1v1h-1z M83 27h1v1h-1z M85 27h1v1h-1z M93 27h1v1h-1z M96 27h1v1h-1z M102 27h1v1h-1z M108 27h1v1h-1z M110 27h1v1h-1z M153 27h1v1h-1z M155 27h1v1h-1z M157 27h1v1h-1z M169 27h1v1h-1z M15 28h1v1h-1z M17 28h1v1h-1z M20 28h1v1h-1z M61 28h1v1h-1z M65 28h1v1h-1z M73 28h2v1h-2z M83 28h2v1h-2z M93 28h1v1h-1z M95 28h1v1h-1z M102 28h1v1h-1z M107 28h1v1h-1z M110 28h1v1h-1z M152 28h1v1h-1z M155 28h1v1h-1z M157 28h1v1h-1z M169 28h1v1h-1z M16 29h1v1h-1z M21 29h1v1h-1z M62 29h3v1h-3z M73 29h1v1h-1z M94 29h2v1h-2z M103 29h1v1h-1z M107 29h1v1h-1z M111 29h1v1h-1z M152 29h1v1h-1z M156 29h2v1h-2z M169 29h1v1h-1z M22 30h1v1h-1z M62 30h1v1h-1z M103 30h1v1h-1z M106 30h1v1h-1z M111 30h1v1h-1z M151 30h1v1h-1z M156 30h1v1h-1z M169 30h1v1h-1z M22 31h1v1h-1z M25 31h1v1h-1z M104 31h3v1h-3z M112 31h1v1h-1z M117 31h1v1h-1z M151 31h1v1h-1z M169 31h1v1h-1z M22 32h1v1h-1z M24 32h1v1h-1z M26 32h1v1h-1z M112 32h1v1h-1z M116 32h1v1h-1z M118 32h1v1h-1z M150 32h1v1h-1z M169 32h1v1h-1z M23 33h1v1h-1z M27 33h1v1h-1z M113 33h1v1h-1z M115 33h1v1h-1z M118 33h1v1h-1z M150 33h1v1h-1z M169 33h1v1h-1z M28 34h1v1h-1z M113 34h1v1h-1z M115 34h1v1h-1z M119 34h1v1h-1z M147 34h1v1h-1z M149 34h1v1h-1z M169 34h1v1h-1z M29 35h1v1h-1z M93 35h2v1h-2z M114 35h1v1h-1z M119 35h1v1h-1z M146 35h1v1h-1z M148 35h2v1h-2z M168 35h1v1h-1z M29 36h1v1h-1z M114 36h1v1h-1z M120 36h1v1h-1z M145 36h1v1h-1z M148 36h1v1h-1z M150 36h3v1h-3z M168 36h1v1h-1z M29 37h1v1h-1z M93 37h2v1h-2z M120 37h1v1h-1z M145 37h1v1h-1z M149 37h1v1h-1z M151 37h1v1h-1z M167 37h1v1h-1z M30 38h1v1h-1z M93 38h2v1h-2z M121 38h1v1h-1z M128 38h1v1h-1z M138 38h1v1h-1z M144 38h1v1h-1z M149 38h2v1h-2z M167 38h1v1h-1z M30 39h1v1h-1z M32 39h2v1h-2z M121 39h1v1h-1z M127 39h1v1h-1z M129 39h1v1h-1z M137 39h1v1h-1z M139 39h1v1h-1z M144 39h1v1h-1z M166 39h1v1h-1z M31 40h1v1h-1z M34 40h1v1h-1z M93 40h2v1h-2z M122 40h1v1h-1z M126 40h1v1h-1z M129 40h1v1h-1z M136 40h1v1h-1z M139 40h1v1h-1z M143 40h1v1h-1z M166 40h1v1h-1z M35 41h1v1h-1z M93 41h2v1h-2z M122 41h1v1h-1z M126 41h1v1h-1z M130 41h1v1h-1z M136 41h1v1h-1z M140 41h1v1h-1z M143 41h1v1h-1z M165 41h1v1h-1z M36 42h1v1h-1z M121 42h1v1h-1z M123 42h1v1h-1z M125 42h1v1h-1z M130 42h1v1h-1z M135 42h1v1h-1z M140 42h1v1h-1z M142 42h1v1h-1z M165 42h1v1h-1z M35 43h1v1h-1z M93 43h2v1h-2z M122 43h1v1h-1z M125 43h1v1h-1z M131 43h1v1h-1z M135 43h1v1h-1z M141 43h2v1h-2z M164 43h1v1h-1z M34 44h1v1h-1z M93 44h2v1h-2z M122 44h1v1h-1z M124 44h1v1h-1z M131 44h1v1h-1z M134 44h1v1h-1z M141 44h1v1h-1z M164 44h1v1h-1z M26 45h1v1h-1z M34 45h1v1h-1z M122 45h3v1h-3z M132 45h1v1h-1z M134 45h1v1h-1z M164 45h1v1h-1z M6 46h1v1h-1z M25 46h1v1h-1z M27 46h1v1h-1z M33 46h1v1h-1z M93 46h2v1h-2z M132 46h2v1h-2z M163 46h1v1h-1z M5 47h1v1h-1z M7 47h1v1h-1z M25 47h1v1h-1z M27 47h1v1h-1z M31 47h2v1h-2z M93 47h2v1h-2z M163 47h1v1h-1z M5 48h1v1h-1z M7 48h1v1h-1z M17 48h1v1h-1z M25 48h1v1h-1z M28 48h3v1h-3z M162 48h1v1h-1z M5 49h1v1h-1z M8 49h1v1h-1z M16 49h1v1h-1z M18 49h1v1h-1z M23 49h3v1h-3z M28 49h1v1h-1z M93 49h2v1h-2z M162 49h1v1h-1z M5 50h1v1h-1z M8 50h1v1h-1z M16 50h1v1h-1z M18 50h1v1h-1z M20 50h3v1h-3z M93 50h2v1h-2z M161 50h1v1h-1z M5 51h1v1h-1z M8 51h1v1h-1z M15 51h1v1h-1z M19 51h1v1h-1z M161 51h1v1h-1z M5 52h1v1h-1z M9 52h1v1h-1z M14 52h2v1h-2z M93 52h2v1h-2z M160 52h1v1h-1z M4 53h1v1h-1z M9 53h1v1h-1z M11 53h3v1h-3z M93 53h2v1h-2z M160 53h1v1h-1z M4 54h1v1h-1z M10 54h1v1h-1z M159 54h1v1h-1z M4 55h1v1h-1z M10 55h2v1h-2z M93 55h2v1h-2z M157 55h2v1h-2z M4 56h1v1h-1z M10 56h2v1h-2z M33 56h2v1h-2z M93 56h2v1h-2z M156 56h1v1h-1z M4 57h1v1h-1z M32 57h1v1h-1z M154 57h2v1h-2z M4 58h1v1h-1z M21 58h4v1h-4z M93 58h2v1h-2z M153 58h1v1h-1z M2 59h2v1h-2z M93 59h2v1h-2z M151 59h2v1h-2z M1 60h1v1h-1z M150 60h1v1h-1z M2 61h1v1h-1z M148 61h2v1h-2z M1 62h1v1h-1z M147 62h1v1h-1z M2 63h1v1h-1z M145 63h2v1h-2z M3 64h1v1h-1z M53 64h2v1h-2z M144 64h1v1h-1z M4 65h1v1h-1z M50 65h3v1h-3z M55 65h3v1h-3z M135 65h9v1h-9z M5 66h4v1h-4z M48 66h2v1h-2z M57 66h1v1h-1z M132 66h3v1h-3z M9 67h4v1h-4z M45 67h3v1h-3z M57 67h1v1h-1z M132 67h1v1h-1z M13 68h4v1h-4z M42 68h3v1h-3z M57 68h1v1h-1z M132 68h1v1h-1z M17 69h4v1h-4z M22 69h20v1h-20z M57 69h1v1h-1z M93 69h15v1h-15z M132 69h1v1h-1z M21 70h1v1h-1z M58 70h1v1h-1z M81 70h12v1h-12z M107 70h1v1h-1z M132 70h1v1h-1z M58 71h1v1h-1z M81 71h1v1h-1z M107 71h1v1h-1z M132 71h1v1h-1z M58 72h1v1h-1z M81 72h1v1h-1z M108 72h1v1h-1z M132 72h1v1h-1z M58 73h1v1h-1z M80 73h1v1h-1z M103 73h6v1h-6z M132 73h1v1h-1z M56 74h3v1h-3z M80 74h1v1h-1z M102 74h1v1h-1z M132 74h1v1h-1z M54 75h2v1h-2z M80 75h1v1h-1z M102 75h1v1h-1z M131 75h1v1h-1z M51 76h3v1h-3z M80 76h1v1h-1z M102 76h1v1h-1z M131 76h1v1h-1z M50 77h1v1h-1z M80 77h1v1h-1z M102 77h1v1h-1z M130 77h1v1h-1z M50 78h1v1h-1z M71 78h9v1h-9z M103 78h6v1h-6z M130 78h1v1h-1z M50 79h1v1h-1z M71 79h1v1h-1z M108 79h1v1h-1z M129 79h1v1h-1z M50 80h1v1h-1z M70 80h1v1h-1z M108 80h1v1h-1z M129 80h1v1h-1z M49 81h1v1h-1z M70 81h1v1h-1z M108 81h1v1h-1z M128 81h1v1h-1z M49 82h1v1h-1z M54 82h2v1h-2z M60 82h2v1h-2z M66 82h4v1h-4z M107 82h1v1h-1z M128 82h1v1h-1z M48 83h1v1h-1z M67 83h1v1h-1z M107 83h1v1h-1z M112 83h2v1h-2z M118 83h2v1h-2z M124 83h4v1h-4z M48 84h1v1h-1z M52 84h3v1h-3z M58 84h3v1h-3z M64 84h3v1h-3z M106 84h1v1h-1z M125 84h1v1h-1z M47 85h1v1h-1z M49 85h3v1h-3z M53 85h1v1h-1z M55 85h3v1h-3z M59 85h1v1h-1z M61 85h3v1h-3z M106 85h1v1h-1z M110 85h3v1h-3z M116 85h3v1h-3z M122 85h3v1h-3z M48 86h1v1h-1z M54 86h1v1h-1z M60 86h1v1h-1z M105 86h1v1h-1z M107 86h3v1h-3z M111 86h1v1h-1z M113 86h3v1h-3z M117 86h1v1h-1z M119 86h3v1h-3z M106 87h1v1h-1z M112 87h1v1h-1z M118 87h1v1h-1z"/> <path fill="#709e46" d=" M5 1h1v1h-1z M4 2h7v1h-7z M3 3h3v1h-3z M9 3h7v1h-7z M3 4h3v1h-3z M9 4h9v1h-9z M2 5h18v1h-18z M1 6h1v1h-1z M10 6h11v1h-11z M12 7h11v1h-11z M15 8h10v1h-10z M17 9h10v1h-10z M19 10h9v1h-9z M21 11h9v1h-9z M22 12h10v1h-10z M24 13h10v1h-10z M26 14h11v1h-11z M28 15h11v1h-11z M29 16h13v1h-13z M31 17h13v1h-13z M33 18h11v1h-11z M36 19h8v1h-8z M38 20h6v1h-6z M41 21h3v1h-3z M43 22h1v1h-1z M76 37h1v1h-1z M99 38h1v1h-1z M64 41h1v1h-1z M88 42h1v1h-1z M108 47h1v1h-1z M68 50h1v1h-1z M82 50h1v1h-1z M148 52h1v1h-1z M134 54h1v1h-1z"/> <path fill="#4a7a34" d=" M2 6h8v1h-8z M1 7h11v1h-11z M2 8h13v1h-13z M2 9h15v1h-15z M2 10h17v1h-17z M3 11h3v1h-3z M7 11h14v1h-14z M3 12h2v1h-2z M9 12h13v1h-13z M5 13h1v1h-1z M11 13h13v1h-13z M6 14h1v1h-1z M13 14h13v1h-13z M13 15h15v1h-15z M161 15h1v1h-1z M14 16h15v1h-15z M161 16h4v1h-4z M16 17h15v1h-15z M161 17h7v1h-7z M17 18h16v1h-16z M160 18h8v1h-8z M19 19h17v1h-17z M44 19h1v1h-1z M160 19h8v1h-8z M21 20h17v1h-17z M44 20h2v1h-2z M160 20h8v1h-8z M20 21h21v1h-21z M44 21h4v1h-4z M53 21h1v1h-1z M161 21h7v1h-7z M22 22h21v1h-21z M44 22h11v1h-11z M161 22h7v1h-7z M23 23h33v1h-33z M162 23h6v1h-6z M25 24h31v1h-31z M162 24h6v1h-6z M26 25h31v1h-31z M163 25h5v1h-5z M28 26h30v1h-30z M158 26h11v1h-11z M29 27h30v1h-30z M158 27h11v1h-11z M31 28h29v1h-29z M158 28h11v1h-11z M32 29h28v1h-28z M74 29h1v1h-1z M84 29h1v1h-1z M158 29h11v1h-11z M33 30h28v1h-28z M63 30h2v1h-2z M94 30h1v1h-1z M157 30h12v1h-12z M34 31h28v1h-28z M63 31h1v1h-1z M74 31h10v1h-10z M85 31h9v1h-9z M157 31h8v1h-8z M166 31h3v1h-3z M35 32h27v1h-27z M63 32h11v1h-11z M75 32h17v1h-17z M104 32h2v1h-2z M157 32h8v1h-8z M167 32h2v1h-2z M36 33h25v1h-25z M64 33h28v1h-28z M96 33h8v1h-8z M105 33h1v1h-1z M158 33h6v1h-6z M37 34h24v1h-24z M64 34h28v1h-28z M96 34h9v1h-9z M158 34h6v1h-6z M39 35h25v1h-25z M65 35h28v1h-28z M96 35h9v1h-9z M159 35h4v1h-4z M40 36h64v1h-64z M153 36h10v1h-10z M41 37h35v1h-35z M77 37h15v1h-15z M95 37h19v1h-19z M152 37h10v1h-10z M42 38h33v1h-33z M79 38h14v1h-14z M96 38h3v1h-3z M100 38h14v1h-14z M151 38h11v1h-11z M43 39h32v1h-32z M79 39h19v1h-19z M102 39h11v1h-11z M150 39h11v1h-11z M44 40h31v1h-31z M79 40h13v1h-13z M95 40h3v1h-3z M102 40h11v1h-11z M150 40h11v1h-11z M46 41h18v1h-18z M65 41h28v1h-28z M96 41h2v1h-2z M102 41h10v1h-10z M151 41h9v1h-9z M48 42h15v1h-15z M67 42h21v1h-21z M89 42h32v1h-32z M151 42h9v1h-9z M50 43h13v1h-13z M67 43h20v1h-20z M91 43h1v1h-1z M95 43h27v1h-27z M152 43h7v1h-7z M52 44h11v1h-11z M67 44h20v1h-20z M91 44h2v1h-2z M96 44h26v1h-26z M143 44h16v1h-16z M54 45h33v1h-33z M91 45h31v1h-31z M142 45h16v1h-16z M53 46h39v1h-39z M95 46h29v1h-29z M142 46h16v1h-16z M52 47h41v1h-41z M96 47h12v1h-12z M109 47h15v1h-15z M133 47h1v1h-1z M143 47h14v1h-14z M51 48h56v1h-56z M111 48h12v1h-12z M124 48h9v1h-9z M134 48h22v1h-22z M49 49h43v1h-43z M95 49h12v1h-12z M111 49h44v1h-44z M48 50h20v1h-20z M69 50h13v1h-13z M83 50h10v1h-10z M96 50h11v1h-11z M111 50h43v1h-43z M47 51h20v1h-20z M71 51h10v1h-10z M85 51h9v1h-9z M98 51h54v1h-54z M46 52h21v1h-21z M71 52h10v1h-10z M85 52h7v1h-7z M98 52h50v1h-50z M149 52h2v1h-2z M43 53h24v1h-24z M71 53h10v1h-10z M85 53h8v1h-8z M98 53h49v1h-49z M42 54h92v1h-92z M135 54h12v1h-12z M42 55h50v1h-50z M95 55h38v1h-38z M137 55h10v1h-10z M39 56h54v1h-54z M96 56h37v1h-37z M137 56h10v1h-10z M33 57h2v1h-2z M36 57h97v1h-97z M137 57h8v1h-8z M11 58h3v1h-3z M32 58h21v1h-21z M54 58h38v1h-38z M95 58h17v1h-17z M115 58h29v1h-29z M4 59h10v1h-10z M21 59h4v1h-4z M26 59h25v1h-25z M54 59h39v1h-39z M96 59h13v1h-13z M116 59h27v1h-27z M2 60h46v1h-46z M55 60h38v1h-38z M116 60h20v1h-20z M3 61h43v1h-43z M55 61h1v1h-1z M57 61h16v1h-16z M116 61h16v1h-16z M3 62h40v1h-40z M58 62h15v1h-15z M116 62h16v1h-16z M9 63h32v1h-32z M58 63h15v1h-15z M116 63h16v1h-16z M16 64h15v1h-15z M58 64h15v1h-15z M116 64h16v1h-16z M58 65h15v1h-15z M116 65h16v1h-16z M58 66h15v1h-15z M116 66h16v1h-16z M58 67h15v1h-15z M116 67h16v1h-16z M58 68h16v1h-16z M116 68h16v1h-16z M58 69h16v1h-16z M117 69h15v1h-15z M59 70h15v1h-15z M117 70h15v1h-15z M59 71h15v1h-15z M117 71h15v1h-15z M59 72h15v1h-15z M117 72h15v1h-15z M59 73h14v1h-14z M117 73h15v1h-15z M59 74h14v1h-14z M117 74h15v1h-15z M56 75h16v1h-16z M115 75h16v1h-16z M54 76h18v1h-18z M113 76h18v1h-18z M51 77h21v1h-21z M111 77h19v1h-19z M51 78h20v1h-20z M109 78h21v1h-21z M51 79h20v1h-20z M109 79h20v1h-20z M52 80h5v1h-5z M58 80h5v1h-5z M64 80h6v1h-6z M109 80h20v1h-20z M53 81h3v1h-3z M59 81h3v1h-3z M65 81h5v1h-5z M110 81h5v1h-5z M116 81h5v1h-5z M122 81h6v1h-6z M111 82h3v1h-3z M117 82h3v1h-3z M123 82h5v1h-5z"/> <path fill="#f8f6e8" d=" M49 8h4v1h-4z M46 9h3v1h-3z M53 9h2v1h-2z M45 10h7v1h-7z M6 11h1v1h-1z M45 11h10v1h-10z M6 12h3v1h-3z M44 12h1v1h-1z M49 12h8v1h-8z M61 12h2v1h-2z M7 13h4v1h-4z M44 13h1v1h-1z M49 13h7v1h-7z M58 13h7v1h-7z M7 14h6v1h-6z M44 14h1v1h-1z M49 14h7v1h-7z M57 14h8v1h-8z M7 15h6v1h-6z M44 15h1v1h-1z M49 15h6v1h-6z M56 15h10v1h-10z M8 16h4v1h-4z M13 16h1v1h-1z M44 16h11v1h-11z M56 16h10v1h-10z M8 17h4v1h-4z M13 17h3v1h-3z M45 17h10v1h-10z M56 17h5v1h-5z M64 17h2v1h-2z M8 18h3v1h-3z M14 18h3v1h-3z M45 18h10v1h-10z M56 18h5v1h-5z M64 18h2v1h-2z M8 19h3v1h-3z M14 19h5v1h-5z M46 19h9v1h-9z M56 19h5v1h-5z M64 19h2v1h-2z M9 20h1v1h-1z M14 20h7v1h-7z M48 20h5v1h-5z M57 20h4v1h-4z M64 20h1v1h-1z M9 21h1v1h-1z M14 21h6v1h-6z M57 21h8v1h-8z M15 22h5v1h-5z M21 22h1v1h-1z M59 22h4v1h-4z M15 23h4v1h-4z M21 23h2v1h-2z M15 24h4v1h-4z M21 24h4v1h-4z M15 25h3v1h-3z M22 25h4v1h-4z M16 26h2v1h-2z M22 26h6v1h-6z M16 27h1v1h-1z M22 27h5v1h-5z M16 28h1v1h-1z M22 28h5v1h-5z M28 28h1v1h-1z M22 29h4v1h-4z M28 29h2v1h-2z M23 30h2v1h-2z M29 30h3v1h-3z M23 31h2v1h-2z M29 31h4v1h-4z M23 32h1v1h-1z M29 32h6v1h-6z M29 33h7v1h-7z M30 34h5v1h-5z M30 35h5v1h-5z M30 36h4v1h-4z M30 37h3v1h-3z M31 38h2v1h-2z M31 39h1v1h-1z M26 46h1v1h-1z M6 47h1v1h-1z M26 47h1v1h-1z M6 48h1v1h-1z M26 48h2v1h-2z M39 48h1v1h-1z M6 49h2v1h-2z M17 49h1v1h-1z M26 49h2v1h-2z M39 49h1v1h-1z M6 50h2v1h-2z M17 50h1v1h-1z M26 50h3v1h-3z M38 50h3v1h-3z M6 51h2v1h-2z M16 51h3v1h-3z M26 51h3v1h-3z M38 51h3v1h-3z M6 52h3v1h-3z M16 52h3v1h-3z M26 52h3v1h-3z M37 52h4v1h-4z M5 53h4v1h-4z M16 53h3v1h-3z M25 53h5v1h-5z M37 53h4v1h-4z M5 54h5v1h-5z M16 54h3v1h-3z M25 54h5v1h-5z M36 54h6v1h-6z M5 55h5v1h-5z M15 55h5v1h-5z M25 55h6v1h-6z M36 55h6v1h-6z M5 56h5v1h-5z M15 56h5v1h-5z M25 56h6v1h-6z M35 56h4v1h-4z M5 57h6v1h-6z M15 57h5v1h-5z M25 57h7v1h-7z M35 57h1v1h-1z M5 58h6v1h-6z M14 58h7v1h-7z M25 58h7v1h-7z M14 59h7v1h-7z M25 59h1v1h-1z M51 80h1v1h-1z M57 80h1v1h-1z M63 80h1v1h-1z M50 81h3v1h-3z M56 81h3v1h-3z M62 81h3v1h-3z M109 81h1v1h-1z M115 81h1v1h-1z M121 81h1v1h-1z M50 82h4v1h-4z M56 82h4v1h-4z M62 82h4v1h-4z M108 82h3v1h-3z M114 82h3v1h-3z M120 82h3v1h-3z M49 83h18v1h-18z M108 83h4v1h-4z M114 83h4v1h-4z M120 83h4v1h-4z M49 84h3v1h-3z M55 84h3v1h-3z M61 84h3v1h-3z M107 84h18v1h-18z M48 85h1v1h-1z M54 85h1v1h-1z M60 85h1v1h-1z M107 85h3v1h-3z M113 85h3v1h-3z M119 85h3v1h-3z M106 86h1v1h-1z M112 86h1v1h-1z M118 86h1v1h-1z"/> <path fill="#b0282c" d=" M5 12h1v1h-1z M6 13h1v1h-1z M12 16h1v1h-1z M12 17h1v1h-1z M11 18h3v1h-3z M11 19h3v1h-3z M11 20h3v1h-3z M12 21h2v1h-2z M13 22h2v1h-2z M20 22h1v1h-1z M14 23h1v1h-1z M19 23h2v1h-2z M19 24h2v1h-2z M18 25h4v1h-4z M19 26h3v1h-3z M20 27h2v1h-2z M27 27h2v1h-2z M21 28h1v1h-1z M27 28h1v1h-1z M29 28h2v1h-2z M26 29h2v1h-2z M30 29h2v1h-2z M25 30h4v1h-4z M32 30h1v1h-1z M26 31h3v1h-3z M33 31h1v1h-1z M27 32h2v1h-2z M28 33h1v1h-1z M29 34h1v1h-1z M36 34h1v1h-1z M37 35h2v1h-2z M34 36h1v1h-1z M39 36h1v1h-1z M33 37h2v1h-2z M40 37h1v1h-1z M33 38h3v1h-3z M41 38h1v1h-1z M34 39h3v1h-3z M35 40h2v1h-2z M36 41h2v1h-2z M37 42h2v1h-2z M36 43h4v1h-4z M35 44h5v1h-5z M35 45h6v1h-6z M34 46h6v1h-6z M33 47h7v1h-7z M31 48h8v1h-8z M29 49h6v1h-6z M36 49h2v1h-2z M42 52h3v1h-3z M41 53h2v1h-2z M34 55h2v1h-2z M31 56h2v1h-2z M11 57h2v1h-2z"/> <path fill="#305828" d=" M158 17h1v1h-1z M157 18h2v1h-2z M157 19h3v1h-3z M156 20h4v1h-4z M79 21h1v1h-1z M89 21h1v1h-1z M156 21h5v1h-5z M69 22h1v1h-1z M78 22h2v1h-2z M88 22h2v1h-2z M155 22h6v1h-6z M68 23h2v1h-2z M78 23h3v1h-3z M88 23h3v1h-3z M99 23h1v1h-1z M155 23h7v1h-7z M68 24h3v1h-3z M77 24h4v1h-4z M87 24h4v1h-4z M98 24h2v1h-2z M154 24h8v1h-8z M59 25h1v1h-1z M67 25h4v1h-4z M77 25h5v1h-5z M87 25h5v1h-5z M98 25h3v1h-3z M154 25h9v1h-9z M58 26h2v1h-2z M67 26h5v1h-5z M76 26h6v1h-6z M86 26h6v1h-6z M97 26h4v1h-4z M153 26h1v1h-1z M59 27h2v1h-2z M66 27h6v1h-6z M76 27h7v1h-7z M86 27h7v1h-7z M97 27h5v1h-5z M109 27h1v1h-1z M154 27h1v1h-1z M60 28h1v1h-1z M66 28h7v1h-7z M75 28h8v1h-8z M85 28h8v1h-8z M96 28h6v1h-6z M108 28h2v1h-2z M153 28h2v1h-2z M60 29h2v1h-2z M65 29h8v1h-8z M75 29h9v1h-9z M85 29h9v1h-9z M96 29h7v1h-7z M108 29h3v1h-3z M153 29h3v1h-3z M61 30h1v1h-1z M65 30h29v1h-29z M95 30h8v1h-8z M107 30h4v1h-4z M152 30h4v1h-4z M62 31h1v1h-1z M64 31h10v1h-10z M84 31h1v1h-1z M94 31h10v1h-10z M107 31h5v1h-5z M152 31h5v1h-5z M165 31h1v1h-1z M62 32h1v1h-1z M74 32h1v1h-1z M96 32h8v1h-8z M106 32h6v1h-6z M117 32h1v1h-1z M151 32h6v1h-6z M165 32h2v1h-2z M61 33h3v1h-3z M104 33h1v1h-1z M106 33h7v1h-7z M116 33h2v1h-2z M151 33h7v1h-7z M164 33h5v1h-5z M61 34h3v1h-3z M105 34h8v1h-8z M116 34h3v1h-3z M150 34h8v1h-8z M164 34h5v1h-5z M64 35h1v1h-1z M105 35h9v1h-9z M115 35h4v1h-4z M147 35h1v1h-1z M150 35h9v1h-9z M163 35h5v1h-5z M104 36h10v1h-10z M115 36h5v1h-5z M146 36h2v1h-2z M149 36h1v1h-1z M163 36h5v1h-5z M114 37h6v1h-6z M146 37h3v1h-3z M162 37h5v1h-5z M75 38h4v1h-4z M114 38h7v1h-7z M145 38h4v1h-4z M162 38h5v1h-5z M75 39h4v1h-4z M98 39h4v1h-4z M113 39h8v1h-8z M128 39h1v1h-1z M138 39h1v1h-1z M145 39h5v1h-5z M161 39h5v1h-5z M75 40h4v1h-4z M98 40h4v1h-4z M113 40h9v1h-9z M127 40h2v1h-2z M137 40h2v1h-2z M144 40h6v1h-6z M161 40h5v1h-5z M98 41h4v1h-4z M112 41h10v1h-10z M127 41h3v1h-3z M137 41h3v1h-3z M144 41h7v1h-7z M160 41h5v1h-5z M63 42h4v1h-4z M122 42h1v1h-1z M126 42h4v1h-4z M136 42h4v1h-4z M143 42h8v1h-8z M160 42h5v1h-5z M63 43h4v1h-4z M87 43h4v1h-4z M126 43h5v1h-5z M136 43h5v1h-5z M143 43h9v1h-9z M159 43h5v1h-5z M63 44h4v1h-4z M87 44h4v1h-4z M125 44h6v1h-6z M135 44h6v1h-6z M142 44h1v1h-1z M159 44h5v1h-5z M87 45h4v1h-4z M125 45h7v1h-7z M135 45h7v1h-7z M158 45h6v1h-6z M124 46h8v1h-8z M134 46h8v1h-8z M158 46h5v1h-5z M124 47h9v1h-9z M134 47h9v1h-9z M157 47h6v1h-6z M107 48h4v1h-4z M123 48h1v1h-1z M133 48h1v1h-1z M156 48h6v1h-6z M107 49h4v1h-4z M155 49h7v1h-7z M107 50h4v1h-4z M154 50h7v1h-7z M67 51h4v1h-4z M81 51h4v1h-4z M94 51h4v1h-4z M152 51h9v1h-9z M67 52h4v1h-4z M81 52h4v1h-4z M95 52h3v1h-3z M151 52h9v1h-9z M67 53h4v1h-4z M81 53h4v1h-4z M96 53h2v1h-2z M147 53h13v1h-13z M147 54h12v1h-12z M133 55h4v1h-4z M147 55h10v1h-10z M133 56h4v1h-4z M147 56h9v1h-9z M133 57h4v1h-4z M145 57h9v1h-9z M144 58h9v1h-9z M143 59h8v1h-8z M136 60h14v1h-14z M132 61h16v1h-16z M132 62h15v1h-15z M132 63h13v1h-13z M132 64h12v1h-12z M114 65h2v1h-2z M132 65h3v1h-3z M112 66h4v1h-4z M110 67h6v1h-6z M108 68h8v1h-8z M108 69h9v1h-9z M74 70h3v1h-3z M78 70h3v1h-3z M108 70h9v1h-9z M74 71h7v1h-7z M108 71h9v1h-9z M74 72h7v1h-7z M109 72h8v1h-8z M73 73h7v1h-7z M109 73h8v1h-8z M73 74h7v1h-7z M103 74h14v1h-14z M72 75h8v1h-8z M103 75h12v1h-12z M72 76h8v1h-8z M103 76h10v1h-10z M72 77h8v1h-8z M103 77h8v1h-8z"/> <path fill="#fad628" d=" M92 32h4v1h-4z M92 33h4v1h-4z M92 34h4v1h-4z"/> <path fill="#781622" d=" M35 34h1v1h-1z M35 35h2v1h-2z M35 36h4v1h-4z M35 37h5v1h-5z M36 38h5v1h-5z M37 39h6v1h-6z M37 40h7v1h-7z M38 41h8v1h-8z M39 42h9v1h-9z M40 43h10v1h-10z M40 44h12v1h-12z M41 45h13v1h-13z M40 46h13v1h-13z M40 47h12v1h-12z M40 48h11v1h-11z M38 49h1v1h-1z M40 49h9v1h-9z M41 50h7v1h-7z M41 51h6v1h-6z M45 52h1v1h-1z"/> <path fill="#b2a268" d=" M95 35h1v1h-1z M92 37h1v1h-1z M95 38h1v1h-1z M92 40h1v1h-1z M95 41h1v1h-1z M92 43h1v1h-1z M95 44h1v1h-1z M92 46h1v1h-1z M95 47h1v1h-1z M92 49h1v1h-1z M95 50h1v1h-1z M92 52h1v1h-1z M95 53h1v1h-1z M92 55h1v1h-1z M95 56h1v1h-1z M92 58h1v1h-1z M95 59h1v1h-1z M73 61h1v1h-1z M80 61h1v1h-1z M87 61h1v1h-1z M94 61h1v1h-1z M101 61h1v1h-1z M108 61h1v1h-1z M73 62h1v1h-1z M80 62h1v1h-1z M87 62h1v1h-1z M94 62h1v1h-1z M101 62h1v1h-1z M108 62h1v1h-1z M73 63h1v1h-1z M80 63h1v1h-1z M87 63h1v1h-1z M94 63h1v1h-1z M101 63h1v1h-1z M108 63h1v1h-1z M73 64h1v1h-1z M80 64h1v1h-1z M87 64h1v1h-1z M94 64h1v1h-1z M101 64h1v1h-1z M108 64h1v1h-1z M79 65h1v1h-1z M86 65h1v1h-1z M93 65h1v1h-1z M100 65h1v1h-1z M107 65h1v1h-1z M79 66h1v1h-1z M86 66h1v1h-1z M93 66h1v1h-1z M100 66h1v1h-1z M107 66h1v1h-1z M79 67h1v1h-1z M86 67h1v1h-1z M93 67h1v1h-1z M100 67h1v1h-1z M107 67h1v1h-1z M79 68h1v1h-1z M86 68h1v1h-1z M93 68h1v1h-1z M100 68h1v1h-1z M107 68h1v1h-1z"/> <path fill="#e2626e" d=" M35 49h1v1h-1z M23 50h3v1h-3z M29 50h9v1h-9z M20 51h6v1h-6z M29 51h9v1h-9z M19 52h7v1h-7z M29 52h8v1h-8z M41 52h1v1h-1z M14 53h2v1h-2z M19 53h6v1h-6z M30 53h7v1h-7z M11 54h5v1h-5z M19 54h6v1h-6z M30 54h6v1h-6z M12 55h3v1h-3z M20 55h5v1h-5z M31 55h3v1h-3z M12 56h3v1h-3z M20 56h5v1h-5z M13 57h2v1h-2z M20 57h5v1h-5z"/> <path fill="#d6cc8c" d=" M53 58h1v1h-1z M112 58h3v1h-3z M51 59h3v1h-3z M109 59h7v1h-7z M48 60h7v1h-7z M93 60h23v1h-23z M46 61h9v1h-9z M56 61h1v1h-1z M74 61h6v1h-6z M81 61h6v1h-6z M88 61h6v1h-6z M95 61h6v1h-6z M102 61h6v1h-6z M109 61h7v1h-7z M2 62h1v1h-1z M43 62h15v1h-15z M74 62h6v1h-6z M81 62h6v1h-6z M88 62h6v1h-6z M95 62h6v1h-6z M102 62h6v1h-6z M109 62h7v1h-7z M3 63h6v1h-6z M41 63h17v1h-17z M74 63h6v1h-6z M81 63h6v1h-6z M88 63h6v1h-6z M95 63h6v1h-6z M102 63h6v1h-6z M109 63h7v1h-7z M4 64h12v1h-12z M31 64h22v1h-22z M55 64h3v1h-3z M74 64h6v1h-6z M81 64h6v1h-6z M88 64h6v1h-6z M95 64h6v1h-6z M102 64h6v1h-6z M109 64h7v1h-7z M5 65h45v1h-45z M73 65h6v1h-6z M80 65h6v1h-6z M87 65h6v1h-6z M94 65h6v1h-6z M101 65h6v1h-6z M108 65h6v1h-6z M9 66h39v1h-39z M73 66h6v1h-6z M80 66h6v1h-6z M87 66h6v1h-6z M94 66h6v1h-6z M101 66h6v1h-6z M108 66h4v1h-4z M13 67h32v1h-32z M73 67h6v1h-6z M80 67h6v1h-6z M87 67h6v1h-6z M94 67h6v1h-6z M101 67h6v1h-6z M108 67h2v1h-2z M17 68h25v1h-25z M74 68h5v1h-5z M80 68h6v1h-6z M87 68h6v1h-6z M94 68h6v1h-6z M101 68h6v1h-6z M21 69h1v1h-1z M74 69h19v1h-19z M77 70h1v1h-1z"/> </svg>'
+  };
+  /* 枠 1083・1085・1086 の絵（センコの枝 senko の六枚・透明の地・1 升が 1）。升目を崩さないよう 1 倍のまま出す */
+  const ADV_SAME_SVG = {
+    sebire:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 36" width="84" height="36" shape-rendering="crispEdges"><rect x="48" y="0" width="2" height="2" fill="#1c222b"/><rect x="46" y="2" width="2" height="2" fill="#1c222b"/><rect x="48" y="2" width="2" height="2" fill="#5f7689"/><rect x="50" y="2" width="2" height="2" fill="#1c222b"/><rect x="44" y="4" width="2" height="2" fill="#1c222b"/><rect x="46" y="4" width="4" height="2" fill="#5f7689"/><rect x="50" y="4" width="2" height="2" fill="#475a6b"/><rect x="52" y="4" width="2" height="2" fill="#1c222b"/><rect x="42" y="6" width="2" height="2" fill="#1c222b"/><rect x="44" y="6" width="6" height="2" fill="#5f7689"/><rect x="50" y="6" width="2" height="2" fill="#475a6b"/><rect x="52" y="6" width="2" height="2" fill="#1c222b"/><rect x="40" y="8" width="2" height="2" fill="#1c222b"/><rect x="42" y="8" width="8" height="2" fill="#5f7689"/><rect x="50" y="8" width="2" height="2" fill="#475a6b"/><rect x="52" y="8" width="2" height="2" fill="#1c222b"/><rect x="40" y="10" width="2" height="2" fill="#1c222b"/><rect x="42" y="10" width="8" height="2" fill="#5f7689"/><rect x="50" y="10" width="2" height="2" fill="#475a6b"/><rect x="52" y="10" width="2" height="2" fill="#1c222b"/><rect x="38" y="12" width="2" height="2" fill="#1c222b"/><rect x="40" y="12" width="10" height="2" fill="#5f7689"/><rect x="50" y="12" width="4" height="2" fill="#475a6b"/><rect x="54" y="12" width="2" height="2" fill="#1c222b"/><rect x="36" y="14" width="2" height="2" fill="#1c222b"/><rect x="38" y="14" width="12" height="2" fill="#5f7689"/><rect x="50" y="14" width="4" height="2" fill="#475a6b"/><rect x="54" y="14" width="2" height="2" fill="#1c222b"/><rect x="36" y="16" width="2" height="2" fill="#1c222b"/><rect x="38" y="16" width="12" height="2" fill="#5f7689"/><rect x="50" y="16" width="4" height="2" fill="#475a6b"/><rect x="54" y="16" width="2" height="2" fill="#1c222b"/><rect x="34" y="18" width="2" height="2" fill="#1c222b"/><rect x="36" y="18" width="14" height="2" fill="#5f7689"/><rect x="50" y="18" width="4" height="2" fill="#475a6b"/><rect x="54" y="18" width="2" height="2" fill="#1c222b"/><rect x="32" y="20" width="20" height="2" fill="#3f7fa3"/><rect x="52" y="20" width="4" height="2" fill="#475a6b"/><rect x="56" y="20" width="2" height="2" fill="#1c222b"/><rect x="14" y="22" width="56" height="2" fill="#3f7fa3"/><rect x="6" y="24" width="10" height="2" fill="#3f7fa3"/><rect x="16" y="24" width="14" height="2" fill="#7fb8d1"/><rect x="30" y="24" width="26" height="2" fill="#3f7fa3"/><rect x="56" y="24" width="14" height="2" fill="#7fb8d1"/><rect x="70" y="24" width="8" height="2" fill="#3f7fa3"/><rect x="2" y="26" width="80" height="2" fill="#3f7fa3"/><rect x="2" y="28" width="80" height="2" fill="#3f7fa3"/><rect x="4" y="30" width="24" height="2" fill="#3f7fa3"/><rect x="28" y="30" width="8" height="2" fill="#7fb8d1"/><rect x="36" y="30" width="6" height="2" fill="#3f7fa3"/><rect x="42" y="30" width="8" height="2" fill="#7fb8d1"/><rect x="50" y="30" width="6" height="2" fill="#3f7fa3"/><rect x="56" y="30" width="6" height="2" fill="#7fb8d1"/><rect x="62" y="30" width="18" height="2" fill="#3f7fa3"/><rect x="10" y="32" width="64" height="2" fill="#3f7fa3"/><rect x="22" y="34" width="40" height="2" fill="#3f7fa3"/></svg>',
+    zenshin:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 88" width="170" height="88" shape-rendering="crispEdges"><rect x="86" y="0" width="2" height="2" fill="#1c222b"/><rect x="84" y="2" width="2" height="2" fill="#1c222b"/><rect x="86" y="2" width="2" height="2" fill="#475a6b"/><rect x="88" y="2" width="2" height="2" fill="#1c222b"/><rect x="82" y="4" width="2" height="2" fill="#1c222b"/><rect x="84" y="4" width="6" height="2" fill="#475a6b"/><rect x="90" y="4" width="2" height="2" fill="#1c222b"/><rect x="82" y="6" width="2" height="2" fill="#1c222b"/><rect x="84" y="6" width="8" height="2" fill="#475a6b"/><rect x="92" y="6" width="2" height="2" fill="#1c222b"/><rect x="80" y="8" width="2" height="2" fill="#1c222b"/><rect x="82" y="8" width="12" height="2" fill="#475a6b"/><rect x="94" y="8" width="2" height="2" fill="#1c222b"/><rect x="78" y="10" width="2" height="2" fill="#1c222b"/><rect x="80" y="10" width="16" height="2" fill="#475a6b"/><rect x="96" y="10" width="2" height="2" fill="#1c222b"/><rect x="78" y="12" width="2" height="2" fill="#1c222b"/><rect x="80" y="12" width="16" height="2" fill="#475a6b"/><rect x="96" y="12" width="2" height="2" fill="#1c222b"/><rect x="76" y="14" width="2" height="2" fill="#1c222b"/><rect x="78" y="14" width="18" height="2" fill="#475a6b"/><rect x="96" y="14" width="2" height="2" fill="#1c222b"/><rect x="146" y="14" width="24" height="2" fill="#1c222b"/><rect x="76" y="16" width="2" height="2" fill="#1c222b"/><rect x="78" y="16" width="18" height="2" fill="#475a6b"/><rect x="96" y="16" width="2" height="2" fill="#1c222b"/><rect x="144" y="16" width="2" height="2" fill="#1c222b"/><rect x="146" y="16" width="24" height="2" fill="#475a6b"/><rect x="74" y="18" width="2" height="2" fill="#1c222b"/><rect x="76" y="18" width="20" height="2" fill="#475a6b"/><rect x="96" y="18" width="2" height="2" fill="#1c222b"/><rect x="144" y="18" width="2" height="2" fill="#1c222b"/><rect x="146" y="18" width="22" height="2" fill="#475a6b"/><rect x="168" y="18" width="2" height="2" fill="#1c222b"/><rect x="38" y="20" width="36" height="2" fill="#1c222b"/><rect x="74" y="20" width="22" height="2" fill="#475a6b"/><rect x="96" y="20" width="2" height="2" fill="#1c222b"/><rect x="142" y="20" width="2" height="2" fill="#1c222b"/><rect x="144" y="20" width="22" height="2" fill="#475a6b"/><rect x="166" y="20" width="2" height="2" fill="#1c222b"/><rect x="32" y="22" width="6" height="2" fill="#1c222b"/><rect x="38" y="22" width="34" height="2" fill="#5f7689"/><rect x="72" y="22" width="2" height="2" fill="#1c222b"/><rect x="74" y="22" width="22" height="2" fill="#475a6b"/><rect x="96" y="22" width="2" height="2" fill="#1c222b"/><rect x="142" y="22" width="2" height="2" fill="#1c222b"/><rect x="144" y="22" width="20" height="2" fill="#475a6b"/><rect x="164" y="22" width="2" height="2" fill="#1c222b"/><rect x="18" y="24" width="2" height="2" fill="#1c222b"/><rect x="28" y="24" width="4" height="2" fill="#1c222b"/><rect x="32" y="24" width="48" height="2" fill="#5f7689"/><rect x="80" y="24" width="16" height="2" fill="#475a6b"/><rect x="96" y="24" width="2" height="2" fill="#1c222b"/><rect x="140" y="24" width="2" height="2" fill="#1c222b"/><rect x="142" y="24" width="20" height="2" fill="#475a6b"/><rect x="162" y="24" width="2" height="2" fill="#1c222b"/><rect x="10" y="26" width="8" height="2" fill="#1c222b"/><rect x="18" y="26" width="2" height="2" fill="#5f7689"/><rect x="20" y="26" width="8" height="2" fill="#1c222b"/><rect x="28" y="26" width="24" height="2" fill="#5f7689"/><rect x="52" y="26" width="4" height="2" fill="#ffffff"/><rect x="56" y="26" width="30" height="2" fill="#5f7689"/><rect x="86" y="26" width="10" height="2" fill="#475a6b"/><rect x="96" y="26" width="2" height="2" fill="#1c222b"/><rect x="140" y="26" width="2" height="2" fill="#1c222b"/><rect x="142" y="26" width="18" height="2" fill="#475a6b"/><rect x="160" y="26" width="2" height="2" fill="#1c222b"/><rect x="8" y="28" width="2" height="2" fill="#1c222b"/><rect x="10" y="28" width="6" height="2" fill="#5f7689"/><rect x="16" y="28" width="2" height="2" fill="#1c222b"/><rect x="18" y="28" width="34" height="2" fill="#5f7689"/><rect x="52" y="28" width="4" height="2" fill="#1c222b"/><rect x="56" y="28" width="36" height="2" fill="#5f7689"/><rect x="92" y="28" width="6" height="2" fill="#1c222b"/><rect x="138" y="28" width="2" height="2" fill="#1c222b"/><rect x="140" y="28" width="18" height="2" fill="#475a6b"/><rect x="158" y="28" width="2" height="2" fill="#1c222b"/><rect x="8" y="30" width="2" height="2" fill="#1c222b"/><rect x="10" y="30" width="42" height="2" fill="#5f7689"/><rect x="52" y="30" width="2" height="2" fill="#1c222b"/><rect x="54" y="30" width="44" height="2" fill="#5f7689"/><rect x="98" y="30" width="4" height="2" fill="#1c222b"/><rect x="138" y="30" width="2" height="2" fill="#1c222b"/><rect x="140" y="30" width="16" height="2" fill="#475a6b"/><rect x="156" y="30" width="2" height="2" fill="#1c222b"/><rect x="8" y="32" width="2" height="2" fill="#1c222b"/><rect x="10" y="32" width="92" height="2" fill="#5f7689"/><rect x="102" y="32" width="6" height="2" fill="#1c222b"/><rect x="136" y="32" width="2" height="2" fill="#1c222b"/><rect x="138" y="32" width="16" height="2" fill="#475a6b"/><rect x="154" y="32" width="2" height="2" fill="#1c222b"/><rect x="10" y="34" width="4" height="2" fill="#ffffff"/><rect x="14" y="34" width="2" height="2" fill="#a02c34"/><rect x="16" y="34" width="92" height="2" fill="#5f7689"/><rect x="108" y="34" width="4" height="2" fill="#1c222b"/><rect x="136" y="34" width="2" height="2" fill="#1c222b"/><rect x="138" y="34" width="14" height="2" fill="#475a6b"/><rect x="152" y="34" width="2" height="2" fill="#1c222b"/><rect x="10" y="36" width="4" height="2" fill="#ffffff"/><rect x="14" y="36" width="4" height="2" fill="#a02c34"/><rect x="18" y="36" width="2" height="2" fill="#ffffff"/><rect x="20" y="36" width="42" height="2" fill="#5f7689"/><rect x="62" y="36" width="2" height="2" fill="#475a6b"/><rect x="64" y="36" width="4" height="2" fill="#5f7689"/><rect x="68" y="36" width="2" height="2" fill="#475a6b"/><rect x="70" y="36" width="4" height="2" fill="#5f7689"/><rect x="74" y="36" width="2" height="2" fill="#475a6b"/><rect x="76" y="36" width="36" height="2" fill="#5f7689"/><rect x="112" y="36" width="6" height="2" fill="#1c222b"/><rect x="134" y="36" width="2" height="2" fill="#1c222b"/><rect x="136" y="36" width="14" height="2" fill="#475a6b"/><rect x="150" y="36" width="2" height="2" fill="#1c222b"/><rect x="10" y="38" width="2" height="2" fill="#ffffff"/><rect x="12" y="38" width="6" height="2" fill="#a02c34"/><rect x="18" y="38" width="4" height="2" fill="#ffffff"/><rect x="22" y="38" width="4" height="2" fill="#a02c34"/><rect x="26" y="38" width="36" height="2" fill="#5f7689"/><rect x="62" y="38" width="2" height="2" fill="#475a6b"/><rect x="64" y="38" width="4" height="2" fill="#5f7689"/><rect x="68" y="38" width="2" height="2" fill="#475a6b"/><rect x="70" y="38" width="4" height="2" fill="#5f7689"/><rect x="74" y="38" width="2" height="2" fill="#475a6b"/><rect x="76" y="38" width="42" height="2" fill="#5f7689"/><rect x="118" y="38" width="4" height="2" fill="#1c222b"/><rect x="134" y="38" width="2" height="2" fill="#1c222b"/><rect x="136" y="38" width="12" height="2" fill="#475a6b"/><rect x="148" y="38" width="2" height="2" fill="#1c222b"/><rect x="10" y="40" width="8" height="2" fill="#a02c34"/><rect x="18" y="40" width="4" height="2" fill="#ffffff"/><rect x="22" y="40" width="4" height="2" fill="#a02c34"/><rect x="26" y="40" width="4" height="2" fill="#ffffff"/><rect x="30" y="40" width="32" height="2" fill="#5f7689"/><rect x="62" y="40" width="2" height="2" fill="#475a6b"/><rect x="64" y="40" width="4" height="2" fill="#5f7689"/><rect x="68" y="40" width="2" height="2" fill="#475a6b"/><rect x="70" y="40" width="4" height="2" fill="#5f7689"/><rect x="74" y="40" width="2" height="2" fill="#475a6b"/><rect x="76" y="40" width="46" height="2" fill="#5f7689"/><rect x="122" y="40" width="6" height="2" fill="#1c222b"/><rect x="132" y="40" width="2" height="2" fill="#1c222b"/><rect x="134" y="40" width="12" height="2" fill="#475a6b"/><rect x="146" y="40" width="2" height="2" fill="#1c222b"/><rect x="10" y="42" width="16" height="2" fill="#a02c34"/><rect x="26" y="42" width="4" height="2" fill="#ffffff"/><rect x="30" y="42" width="4" height="2" fill="#a02c34"/><rect x="34" y="42" width="2" height="2" fill="#ffffff"/><rect x="36" y="42" width="26" height="2" fill="#5f7689"/><rect x="62" y="42" width="2" height="2" fill="#475a6b"/><rect x="64" y="42" width="4" height="2" fill="#5f7689"/><rect x="68" y="42" width="2" height="2" fill="#475a6b"/><rect x="70" y="42" width="4" height="2" fill="#5f7689"/><rect x="74" y="42" width="2" height="2" fill="#475a6b"/><rect x="76" y="42" width="52" height="2" fill="#5f7689"/><rect x="128" y="42" width="6" height="2" fill="#1c222b"/><rect x="134" y="42" width="10" height="2" fill="#475a6b"/><rect x="144" y="42" width="2" height="2" fill="#1c222b"/><rect x="10" y="44" width="12" height="2" fill="#5a1219"/><rect x="22" y="44" width="4" height="2" fill="#a02c34"/><rect x="26" y="44" width="2" height="2" fill="#ffffff"/><rect x="28" y="44" width="6" height="2" fill="#a02c34"/><rect x="34" y="44" width="4" height="2" fill="#ffffff"/><rect x="38" y="44" width="2" height="2" fill="#a02c34"/><rect x="40" y="44" width="22" height="2" fill="#5f7689"/><rect x="62" y="44" width="2" height="2" fill="#475a6b"/><rect x="64" y="44" width="4" height="2" fill="#5f7689"/><rect x="68" y="44" width="2" height="2" fill="#475a6b"/><rect x="70" y="44" width="4" height="2" fill="#5f7689"/><rect x="74" y="44" width="2" height="2" fill="#475a6b"/><rect x="76" y="44" width="56" height="2" fill="#5f7689"/><rect x="132" y="44" width="6" height="2" fill="#1c222b"/><rect x="138" y="44" width="4" height="2" fill="#5f7689"/><rect x="142" y="44" width="4" height="2" fill="#1c222b"/><rect x="10" y="46" width="22" height="2" fill="#5a1219"/><rect x="32" y="46" width="2" height="2" fill="#a02c34"/><rect x="34" y="46" width="4" height="2" fill="#ffffff"/><rect x="38" y="46" width="4" height="2" fill="#a02c34"/><rect x="42" y="46" width="4" height="2" fill="#ffffff"/><rect x="46" y="46" width="16" height="2" fill="#5f7689"/><rect x="62" y="46" width="2" height="2" fill="#475a6b"/><rect x="64" y="46" width="4" height="2" fill="#5f7689"/><rect x="68" y="46" width="2" height="2" fill="#475a6b"/><rect x="70" y="46" width="4" height="2" fill="#5f7689"/><rect x="74" y="46" width="2" height="2" fill="#475a6b"/><rect x="76" y="46" width="58" height="2" fill="#5f7689"/><rect x="134" y="46" width="12" height="2" fill="#475a6b"/><rect x="146" y="46" width="2" height="2" fill="#1c222b"/><rect x="10" y="48" width="32" height="2" fill="#5a1219"/><rect x="42" y="48" width="4" height="2" fill="#ffffff"/><rect x="46" y="48" width="4" height="2" fill="#a02c34"/><rect x="50" y="48" width="12" height="2" fill="#5f7689"/><rect x="62" y="48" width="2" height="2" fill="#475a6b"/><rect x="64" y="48" width="4" height="2" fill="#5f7689"/><rect x="68" y="48" width="2" height="2" fill="#475a6b"/><rect x="70" y="48" width="4" height="2" fill="#5f7689"/><rect x="74" y="48" width="2" height="2" fill="#475a6b"/><rect x="76" y="48" width="60" height="2" fill="#5f7689"/><rect x="136" y="48" width="12" height="2" fill="#475a6b"/><rect x="148" y="48" width="4" height="2" fill="#1c222b"/><rect x="10" y="50" width="32" height="2" fill="#5a1219"/><rect x="42" y="50" width="2" height="2" fill="#ffffff"/><rect x="44" y="50" width="10" height="2" fill="#5a1219"/><rect x="54" y="50" width="82" height="2" fill="#5f7689"/><rect x="136" y="50" width="16" height="2" fill="#475a6b"/><rect x="152" y="50" width="2" height="2" fill="#1c222b"/><rect x="10" y="52" width="32" height="2" fill="#5a1219"/><rect x="42" y="52" width="4" height="2" fill="#ffffff"/><rect x="46" y="52" width="4" height="2" fill="#a02c34"/><rect x="50" y="52" width="4" height="2" fill="#e9eef0"/><rect x="54" y="52" width="78" height="2" fill="#5f7689"/><rect x="132" y="52" width="6" height="2" fill="#1c222b"/><rect x="138" y="52" width="16" height="2" fill="#475a6b"/><rect x="154" y="52" width="4" height="2" fill="#1c222b"/><rect x="10" y="54" width="22" height="2" fill="#5a1219"/><rect x="32" y="54" width="2" height="2" fill="#a02c34"/><rect x="34" y="54" width="4" height="2" fill="#ffffff"/><rect x="38" y="54" width="4" height="2" fill="#a02c34"/><rect x="42" y="54" width="4" height="2" fill="#ffffff"/><rect x="46" y="54" width="80" height="2" fill="#e9eef0"/><rect x="126" y="54" width="6" height="2" fill="#1c222b"/><rect x="138" y="54" width="2" height="2" fill="#1c222b"/><rect x="140" y="54" width="18" height="2" fill="#475a6b"/><rect x="158" y="54" width="2" height="2" fill="#1c222b"/><rect x="10" y="56" width="12" height="2" fill="#5a1219"/><rect x="22" y="56" width="4" height="2" fill="#a02c34"/><rect x="26" y="56" width="2" height="2" fill="#ffffff"/><rect x="28" y="56" width="6" height="2" fill="#a02c34"/><rect x="34" y="56" width="4" height="2" fill="#ffffff"/><rect x="38" y="56" width="2" height="2" fill="#a02c34"/><rect x="40" y="56" width="80" height="2" fill="#e9eef0"/><rect x="120" y="56" width="6" height="2" fill="#1c222b"/><rect x="140" y="56" width="2" height="2" fill="#1c222b"/><rect x="142" y="56" width="18" height="2" fill="#475a6b"/><rect x="160" y="56" width="4" height="2" fill="#1c222b"/><rect x="10" y="58" width="16" height="2" fill="#a02c34"/><rect x="26" y="58" width="4" height="2" fill="#ffffff"/><rect x="30" y="58" width="4" height="2" fill="#a02c34"/><rect x="34" y="58" width="2" height="2" fill="#ffffff"/><rect x="36" y="58" width="78" height="2" fill="#e9eef0"/><rect x="114" y="58" width="6" height="2" fill="#1c222b"/><rect x="140" y="58" width="2" height="2" fill="#1c222b"/><rect x="142" y="58" width="22" height="2" fill="#475a6b"/><rect x="164" y="58" width="2" height="2" fill="#1c222b"/><rect x="10" y="60" width="8" height="2" fill="#a02c34"/><rect x="18" y="60" width="4" height="2" fill="#ffffff"/><rect x="22" y="60" width="4" height="2" fill="#a02c34"/><rect x="26" y="60" width="4" height="2" fill="#ffffff"/><rect x="30" y="60" width="78" height="2" fill="#e9eef0"/><rect x="108" y="60" width="6" height="2" fill="#1c222b"/><rect x="142" y="60" width="2" height="2" fill="#1c222b"/><rect x="144" y="60" width="22" height="2" fill="#475a6b"/><rect x="166" y="60" width="4" height="2" fill="#1c222b"/><rect x="10" y="62" width="2" height="2" fill="#ffffff"/><rect x="12" y="62" width="6" height="2" fill="#a02c34"/><rect x="18" y="62" width="4" height="2" fill="#ffffff"/><rect x="22" y="62" width="4" height="2" fill="#a02c34"/><rect x="26" y="62" width="76" height="2" fill="#e9eef0"/><rect x="102" y="62" width="6" height="2" fill="#1c222b"/><rect x="144" y="62" width="2" height="2" fill="#1c222b"/><rect x="146" y="62" width="24" height="2" fill="#475a6b"/><rect x="10" y="64" width="4" height="2" fill="#ffffff"/><rect x="14" y="64" width="4" height="2" fill="#a02c34"/><rect x="18" y="64" width="2" height="2" fill="#ffffff"/><rect x="20" y="64" width="76" height="2" fill="#e9eef0"/><rect x="96" y="64" width="6" height="2" fill="#1c222b"/><rect x="146" y="64" width="24" height="2" fill="#1c222b"/><rect x="10" y="66" width="4" height="2" fill="#ffffff"/><rect x="14" y="66" width="2" height="2" fill="#a02c34"/><rect x="16" y="66" width="52" height="2" fill="#e9eef0"/><rect x="68" y="66" width="16" height="2" fill="#475a6b"/><rect x="84" y="66" width="6" height="2" fill="#e9eef0"/><rect x="90" y="66" width="6" height="2" fill="#1c222b"/><rect x="8" y="68" width="2" height="2" fill="#1c222b"/><rect x="10" y="68" width="16" height="2" fill="#e9eef0"/><rect x="26" y="68" width="6" height="2" fill="#1c222b"/><rect x="32" y="68" width="38" height="2" fill="#e9eef0"/><rect x="70" y="68" width="16" height="2" fill="#475a6b"/><rect x="86" y="68" width="4" height="2" fill="#1c222b"/><rect x="8" y="70" width="2" height="2" fill="#1c222b"/><rect x="10" y="70" width="10" height="2" fill="#e9eef0"/><rect x="20" y="70" width="6" height="2" fill="#1c222b"/><rect x="32" y="70" width="6" height="2" fill="#1c222b"/><rect x="38" y="70" width="34" height="2" fill="#e9eef0"/><rect x="72" y="70" width="16" height="2" fill="#475a6b"/><rect x="88" y="70" width="2" height="2" fill="#1c222b"/><rect x="8" y="72" width="2" height="2" fill="#1c222b"/><rect x="10" y="72" width="6" height="2" fill="#e9eef0"/><rect x="16" y="72" width="4" height="2" fill="#1c222b"/><rect x="38" y="72" width="36" height="2" fill="#1c222b"/><rect x="74" y="72" width="16" height="2" fill="#475a6b"/><rect x="90" y="72" width="2" height="2" fill="#1c222b"/><rect x="10" y="74" width="6" height="2" fill="#1c222b"/><rect x="74" y="74" width="2" height="2" fill="#1c222b"/><rect x="76" y="74" width="16" height="2" fill="#475a6b"/><rect x="92" y="74" width="2" height="2" fill="#1c222b"/><rect x="76" y="76" width="2" height="2" fill="#1c222b"/><rect x="78" y="76" width="16" height="2" fill="#475a6b"/><rect x="94" y="76" width="2" height="2" fill="#1c222b"/><rect x="78" y="78" width="2" height="2" fill="#1c222b"/><rect x="80" y="78" width="16" height="2" fill="#475a6b"/><rect x="96" y="78" width="2" height="2" fill="#1c222b"/><rect x="80" y="80" width="2" height="2" fill="#1c222b"/><rect x="82" y="80" width="16" height="2" fill="#475a6b"/><rect x="98" y="80" width="2" height="2" fill="#1c222b"/><rect x="82" y="82" width="2" height="2" fill="#1c222b"/><rect x="84" y="82" width="16" height="2" fill="#475a6b"/><rect x="100" y="82" width="2" height="2" fill="#1c222b"/><rect x="84" y="84" width="16" height="2" fill="#1c222b"/></svg>',
+    ono:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 80" width="52" height="80" shape-rendering="crispEdges"><rect x="30" y="4" width="6" height="2" fill="#1c222b"/><rect x="28" y="6" width="2" height="2" fill="#1c222b"/><rect x="30" y="6" width="4" height="2" fill="#8a5a33"/><rect x="34" y="6" width="2" height="2" fill="#6b4326"/><rect x="36" y="6" width="2" height="2" fill="#1c222b"/><rect x="16" y="8" width="14" height="2" fill="#1c222b"/><rect x="30" y="8" width="4" height="2" fill="#8a5a33"/><rect x="34" y="8" width="2" height="2" fill="#6b4326"/><rect x="36" y="8" width="2" height="2" fill="#1c222b"/><rect x="14" y="10" width="2" height="2" fill="#1c222b"/><rect x="16" y="10" width="4" height="2" fill="#dfe6ea"/><rect x="20" y="10" width="18" height="2" fill="#aab4bb"/><rect x="38" y="10" width="2" height="2" fill="#1c222b"/><rect x="12" y="12" width="2" height="2" fill="#1c222b"/><rect x="14" y="12" width="4" height="2" fill="#dfe6ea"/><rect x="18" y="12" width="20" height="2" fill="#aab4bb"/><rect x="38" y="12" width="2" height="2" fill="#1c222b"/><rect x="10" y="14" width="2" height="2" fill="#1c222b"/><rect x="12" y="14" width="4" height="2" fill="#dfe6ea"/><rect x="16" y="14" width="22" height="2" fill="#aab4bb"/><rect x="38" y="14" width="6" height="2" fill="#1c222b"/><rect x="8" y="16" width="2" height="2" fill="#1c222b"/><rect x="10" y="16" width="4" height="2" fill="#dfe6ea"/><rect x="14" y="16" width="24" height="2" fill="#aab4bb"/><rect x="38" y="16" width="6" height="2" fill="#7d888f"/><rect x="44" y="16" width="2" height="2" fill="#1c222b"/><rect x="6" y="18" width="2" height="2" fill="#1c222b"/><rect x="8" y="18" width="4" height="2" fill="#dfe6ea"/><rect x="12" y="18" width="26" height="2" fill="#aab4bb"/><rect x="38" y="18" width="6" height="2" fill="#7d888f"/><rect x="44" y="18" width="2" height="2" fill="#1c222b"/><rect x="6" y="20" width="2" height="2" fill="#1c222b"/><rect x="8" y="20" width="4" height="2" fill="#dfe6ea"/><rect x="12" y="20" width="26" height="2" fill="#aab4bb"/><rect x="38" y="20" width="6" height="2" fill="#7d888f"/><rect x="44" y="20" width="2" height="2" fill="#1c222b"/><rect x="6" y="22" width="2" height="2" fill="#1c222b"/><rect x="8" y="22" width="4" height="2" fill="#dfe6ea"/><rect x="12" y="22" width="26" height="2" fill="#aab4bb"/><rect x="38" y="22" width="6" height="2" fill="#7d888f"/><rect x="44" y="22" width="2" height="2" fill="#1c222b"/><rect x="6" y="24" width="2" height="2" fill="#1c222b"/><rect x="8" y="24" width="4" height="2" fill="#dfe6ea"/><rect x="12" y="24" width="26" height="2" fill="#aab4bb"/><rect x="38" y="24" width="6" height="2" fill="#7d888f"/><rect x="44" y="24" width="2" height="2" fill="#1c222b"/><rect x="6" y="26" width="2" height="2" fill="#1c222b"/><rect x="8" y="26" width="4" height="2" fill="#dfe6ea"/><rect x="12" y="26" width="26" height="2" fill="#aab4bb"/><rect x="38" y="26" width="6" height="2" fill="#7d888f"/><rect x="44" y="26" width="2" height="2" fill="#1c222b"/><rect x="8" y="28" width="2" height="2" fill="#1c222b"/><rect x="10" y="28" width="4" height="2" fill="#dfe6ea"/><rect x="14" y="28" width="24" height="2" fill="#aab4bb"/><rect x="38" y="28" width="6" height="2" fill="#1c222b"/><rect x="10" y="30" width="2" height="2" fill="#1c222b"/><rect x="12" y="30" width="4" height="2" fill="#dfe6ea"/><rect x="16" y="30" width="22" height="2" fill="#7d888f"/><rect x="38" y="30" width="2" height="2" fill="#1c222b"/><rect x="12" y="32" width="2" height="2" fill="#1c222b"/><rect x="14" y="32" width="4" height="2" fill="#dfe6ea"/><rect x="18" y="32" width="20" height="2" fill="#7d888f"/><rect x="38" y="32" width="2" height="2" fill="#1c222b"/><rect x="14" y="34" width="2" height="2" fill="#1c222b"/><rect x="16" y="34" width="4" height="2" fill="#dfe6ea"/><rect x="20" y="34" width="18" height="2" fill="#7d888f"/><rect x="38" y="34" width="2" height="2" fill="#1c222b"/><rect x="16" y="36" width="14" height="2" fill="#1c222b"/><rect x="30" y="36" width="4" height="2" fill="#8a5a33"/><rect x="34" y="36" width="2" height="2" fill="#6b4326"/><rect x="36" y="36" width="2" height="2" fill="#1c222b"/><rect x="28" y="38" width="2" height="2" fill="#1c222b"/><rect x="30" y="38" width="4" height="2" fill="#8a5a33"/><rect x="34" y="38" width="2" height="2" fill="#6b4326"/><rect x="36" y="38" width="2" height="2" fill="#1c222b"/><rect x="28" y="40" width="2" height="2" fill="#1c222b"/><rect x="30" y="40" width="4" height="2" fill="#8a5a33"/><rect x="34" y="40" width="2" height="2" fill="#6b4326"/><rect x="36" y="40" width="2" height="2" fill="#1c222b"/><rect x="28" y="42" width="2" height="2" fill="#1c222b"/><rect x="30" y="42" width="4" height="2" fill="#8a5a33"/><rect x="34" y="42" width="2" height="2" fill="#6b4326"/><rect x="36" y="42" width="2" height="2" fill="#1c222b"/><rect x="28" y="44" width="2" height="2" fill="#1c222b"/><rect x="30" y="44" width="4" height="2" fill="#8a5a33"/><rect x="34" y="44" width="2" height="2" fill="#6b4326"/><rect x="36" y="44" width="2" height="2" fill="#1c222b"/><rect x="28" y="46" width="2" height="2" fill="#1c222b"/><rect x="30" y="46" width="4" height="2" fill="#8a5a33"/><rect x="34" y="46" width="2" height="2" fill="#6b4326"/><rect x="36" y="46" width="2" height="2" fill="#1c222b"/><rect x="28" y="48" width="2" height="2" fill="#1c222b"/><rect x="30" y="48" width="4" height="2" fill="#8a5a33"/><rect x="34" y="48" width="2" height="2" fill="#6b4326"/><rect x="36" y="48" width="2" height="2" fill="#1c222b"/><rect x="28" y="50" width="2" height="2" fill="#1c222b"/><rect x="30" y="50" width="4" height="2" fill="#8a5a33"/><rect x="34" y="50" width="2" height="2" fill="#6b4326"/><rect x="36" y="50" width="2" height="2" fill="#1c222b"/><rect x="28" y="52" width="2" height="2" fill="#1c222b"/><rect x="30" y="52" width="4" height="2" fill="#8a5a33"/><rect x="34" y="52" width="2" height="2" fill="#6b4326"/><rect x="36" y="52" width="2" height="2" fill="#1c222b"/><rect x="28" y="54" width="2" height="2" fill="#1c222b"/><rect x="30" y="54" width="4" height="2" fill="#8a5a33"/><rect x="34" y="54" width="2" height="2" fill="#6b4326"/><rect x="36" y="54" width="2" height="2" fill="#1c222b"/><rect x="28" y="56" width="2" height="2" fill="#1c222b"/><rect x="30" y="56" width="4" height="2" fill="#8a5a33"/><rect x="34" y="56" width="2" height="2" fill="#6b4326"/><rect x="36" y="56" width="2" height="2" fill="#1c222b"/><rect x="28" y="58" width="2" height="2" fill="#1c222b"/><rect x="30" y="58" width="4" height="2" fill="#8a5a33"/><rect x="34" y="58" width="2" height="2" fill="#6b4326"/><rect x="36" y="58" width="2" height="2" fill="#1c222b"/><rect x="28" y="60" width="2" height="2" fill="#1c222b"/><rect x="30" y="60" width="4" height="2" fill="#8a5a33"/><rect x="34" y="60" width="2" height="2" fill="#6b4326"/><rect x="36" y="60" width="2" height="2" fill="#1c222b"/><rect x="28" y="62" width="2" height="2" fill="#1c222b"/><rect x="30" y="62" width="4" height="2" fill="#8a5a33"/><rect x="34" y="62" width="2" height="2" fill="#6b4326"/><rect x="36" y="62" width="2" height="2" fill="#1c222b"/><rect x="28" y="64" width="2" height="2" fill="#1c222b"/><rect x="30" y="64" width="4" height="2" fill="#8a5a33"/><rect x="34" y="64" width="2" height="2" fill="#6b4326"/><rect x="36" y="64" width="2" height="2" fill="#1c222b"/><rect x="28" y="66" width="2" height="2" fill="#1c222b"/><rect x="30" y="66" width="4" height="2" fill="#8a5a33"/><rect x="34" y="66" width="2" height="2" fill="#6b4326"/><rect x="36" y="66" width="2" height="2" fill="#1c222b"/><rect x="28" y="68" width="2" height="2" fill="#1c222b"/><rect x="30" y="68" width="4" height="2" fill="#8a5a33"/><rect x="34" y="68" width="2" height="2" fill="#6b4326"/><rect x="36" y="68" width="2" height="2" fill="#1c222b"/><rect x="28" y="70" width="2" height="2" fill="#1c222b"/><rect x="30" y="70" width="4" height="2" fill="#8a5a33"/><rect x="34" y="70" width="2" height="2" fill="#6b4326"/><rect x="36" y="70" width="2" height="2" fill="#1c222b"/><rect x="28" y="72" width="2" height="2" fill="#1c222b"/><rect x="30" y="72" width="4" height="2" fill="#8a5a33"/><rect x="34" y="72" width="2" height="2" fill="#6b4326"/><rect x="36" y="72" width="2" height="2" fill="#1c222b"/><rect x="28" y="74" width="2" height="2" fill="#1c222b"/><rect x="30" y="74" width="4" height="2" fill="#8a5a33"/><rect x="34" y="74" width="2" height="2" fill="#6b4326"/><rect x="36" y="74" width="2" height="2" fill="#1c222b"/><rect x="30" y="76" width="6" height="2" fill="#1c222b"/></svg>',
+    helmet:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 36" width="52" height="36" shape-rendering="crispEdges"><rect x="24" y="2" width="4" height="2" fill="#1c222b"/><rect x="18" y="4" width="6" height="2" fill="#1c222b"/><rect x="24" y="4" width="4" height="2" fill="#c9971c"/><rect x="28" y="4" width="6" height="2" fill="#1c222b"/><rect x="14" y="6" width="4" height="2" fill="#1c222b"/><rect x="18" y="6" width="6" height="2" fill="#f2c230"/><rect x="24" y="6" width="4" height="2" fill="#c9971c"/><rect x="28" y="6" width="6" height="2" fill="#f2c230"/><rect x="34" y="6" width="4" height="2" fill="#1c222b"/><rect x="12" y="8" width="2" height="2" fill="#1c222b"/><rect x="14" y="8" width="10" height="2" fill="#f2c230"/><rect x="24" y="8" width="4" height="2" fill="#c9971c"/><rect x="28" y="8" width="8" height="2" fill="#f2c230"/><rect x="36" y="8" width="2" height="2" fill="#c9971c"/><rect x="38" y="8" width="2" height="2" fill="#1c222b"/><rect x="10" y="10" width="2" height="2" fill="#1c222b"/><rect x="12" y="10" width="12" height="2" fill="#f2c230"/><rect x="24" y="10" width="4" height="2" fill="#c9971c"/><rect x="28" y="10" width="8" height="2" fill="#f2c230"/><rect x="36" y="10" width="4" height="2" fill="#c9971c"/><rect x="40" y="10" width="2" height="2" fill="#1c222b"/><rect x="10" y="12" width="2" height="2" fill="#1c222b"/><rect x="12" y="12" width="12" height="2" fill="#f2c230"/><rect x="24" y="12" width="4" height="2" fill="#c9971c"/><rect x="28" y="12" width="8" height="2" fill="#f2c230"/><rect x="36" y="12" width="4" height="2" fill="#c9971c"/><rect x="40" y="12" width="2" height="2" fill="#1c222b"/><rect x="8" y="14" width="2" height="2" fill="#1c222b"/><rect x="10" y="14" width="6" height="2" fill="#f2c230"/><rect x="16" y="14" width="4" height="2" fill="#2f8f4e"/><rect x="20" y="14" width="4" height="2" fill="#f2c230"/><rect x="24" y="14" width="4" height="2" fill="#c9971c"/><rect x="28" y="14" width="8" height="2" fill="#f2c230"/><rect x="36" y="14" width="6" height="2" fill="#c9971c"/><rect x="42" y="14" width="2" height="2" fill="#1c222b"/><rect x="6" y="16" width="2" height="2" fill="#1c222b"/><rect x="8" y="16" width="6" height="2" fill="#f2c230"/><rect x="14" y="16" width="8" height="2" fill="#2f8f4e"/><rect x="22" y="16" width="2" height="2" fill="#f2c230"/><rect x="24" y="16" width="4" height="2" fill="#c9971c"/><rect x="28" y="16" width="8" height="2" fill="#f2c230"/><rect x="36" y="16" width="8" height="2" fill="#c9971c"/><rect x="44" y="16" width="2" height="2" fill="#1c222b"/><rect x="6" y="18" width="2" height="2" fill="#1c222b"/><rect x="8" y="18" width="8" height="2" fill="#f2c230"/><rect x="16" y="18" width="4" height="2" fill="#2f8f4e"/><rect x="20" y="18" width="4" height="2" fill="#f2c230"/><rect x="24" y="18" width="4" height="2" fill="#c9971c"/><rect x="28" y="18" width="8" height="2" fill="#f2c230"/><rect x="36" y="18" width="8" height="2" fill="#c9971c"/><rect x="44" y="18" width="2" height="2" fill="#1c222b"/><rect x="6" y="20" width="2" height="2" fill="#1c222b"/><rect x="8" y="20" width="16" height="2" fill="#f2c230"/><rect x="24" y="20" width="4" height="2" fill="#c9971c"/><rect x="28" y="20" width="8" height="2" fill="#f2c230"/><rect x="36" y="20" width="8" height="2" fill="#c9971c"/><rect x="44" y="20" width="2" height="2" fill="#1c222b"/><rect x="6" y="22" width="2" height="2" fill="#1c222b"/><rect x="8" y="22" width="16" height="2" fill="#f2c230"/><rect x="24" y="22" width="4" height="2" fill="#c9971c"/><rect x="28" y="22" width="8" height="2" fill="#f2c230"/><rect x="36" y="22" width="8" height="2" fill="#c9971c"/><rect x="44" y="22" width="2" height="2" fill="#1c222b"/><rect x="2" y="24" width="6" height="2" fill="#1c222b"/><rect x="8" y="24" width="16" height="2" fill="#f2c230"/><rect x="24" y="24" width="4" height="2" fill="#c9971c"/><rect x="28" y="24" width="8" height="2" fill="#f2c230"/><rect x="36" y="24" width="8" height="2" fill="#c9971c"/><rect x="44" y="24" width="6" height="2" fill="#1c222b"/><rect x="0" y="26" width="2" height="2" fill="#1c222b"/><rect x="2" y="26" width="48" height="2" fill="#f2c230"/><rect x="50" y="26" width="2" height="2" fill="#1c222b"/><rect x="0" y="28" width="2" height="2" fill="#1c222b"/><rect x="2" y="28" width="48" height="2" fill="#c9971c"/><rect x="50" y="28" width="2" height="2" fill="#1c222b"/><rect x="2" y="30" width="48" height="2" fill="#1c222b"/></svg>',
+    niku:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40" width="56" height="40" shape-rendering="crispEdges"><rect x="20" y="2" width="6" height="2" fill="#1c222b"/><rect x="14" y="4" width="6" height="2" fill="#1c222b"/><rect x="20" y="4" width="6" height="2" fill="#f0d9c8"/><rect x="26" y="4" width="6" height="2" fill="#1c222b"/><rect x="10" y="6" width="4" height="2" fill="#1c222b"/><rect x="14" y="6" width="18" height="2" fill="#f0d9c8"/><rect x="32" y="6" width="4" height="2" fill="#1c222b"/><rect x="8" y="8" width="2" height="2" fill="#1c222b"/><rect x="10" y="8" width="4" height="2" fill="#f0d9c8"/><rect x="14" y="8" width="18" height="2" fill="#b8433f"/><rect x="32" y="8" width="4" height="2" fill="#f0d9c8"/><rect x="36" y="8" width="2" height="2" fill="#1c222b"/><rect x="6" y="10" width="2" height="2" fill="#1c222b"/><rect x="8" y="10" width="4" height="2" fill="#f0d9c8"/><rect x="12" y="10" width="22" height="2" fill="#b8433f"/><rect x="34" y="10" width="4" height="2" fill="#f0d9c8"/><rect x="38" y="10" width="2" height="2" fill="#1c222b"/><rect x="4" y="12" width="2" height="2" fill="#1c222b"/><rect x="6" y="12" width="4" height="2" fill="#f0d9c8"/><rect x="10" y="12" width="26" height="2" fill="#b8433f"/><rect x="36" y="12" width="4" height="2" fill="#f0d9c8"/><rect x="40" y="12" width="2" height="2" fill="#1c222b"/><rect x="4" y="14" width="2" height="2" fill="#1c222b"/><rect x="6" y="14" width="2" height="2" fill="#f0d9c8"/><rect x="8" y="14" width="4" height="2" fill="#b8433f"/><rect x="12" y="14" width="2" height="2" fill="#f0d9c8"/><rect x="14" y="14" width="4" height="2" fill="#b8433f"/><rect x="18" y="14" width="2" height="2" fill="#f0d9c8"/><rect x="20" y="14" width="4" height="2" fill="#b8433f"/><rect x="24" y="14" width="2" height="2" fill="#f0d9c8"/><rect x="26" y="14" width="12" height="2" fill="#b8433f"/><rect x="38" y="14" width="2" height="2" fill="#f0d9c8"/><rect x="40" y="14" width="2" height="2" fill="#1c222b"/><rect x="48" y="14" width="4" height="2" fill="#1c222b"/><rect x="2" y="16" width="2" height="2" fill="#1c222b"/><rect x="4" y="16" width="4" height="2" fill="#f0d9c8"/><rect x="8" y="16" width="6" height="2" fill="#b8433f"/><rect x="14" y="16" width="2" height="2" fill="#f0d9c8"/><rect x="16" y="16" width="4" height="2" fill="#b8433f"/><rect x="20" y="16" width="2" height="2" fill="#f0d9c8"/><rect x="22" y="16" width="4" height="2" fill="#b8433f"/><rect x="26" y="16" width="2" height="2" fill="#f0d9c8"/><rect x="28" y="16" width="10" height="2" fill="#b8433f"/><rect x="38" y="16" width="4" height="2" fill="#f0d9c8"/><rect x="42" y="16" width="6" height="2" fill="#1c222b"/><rect x="48" y="16" width="4" height="2" fill="#efe6d2"/><rect x="52" y="16" width="2" height="2" fill="#1c222b"/><rect x="2" y="18" width="2" height="2" fill="#1c222b"/><rect x="4" y="18" width="2" height="2" fill="#f0d9c8"/><rect x="6" y="18" width="10" height="2" fill="#b8433f"/><rect x="16" y="18" width="2" height="2" fill="#f0d9c8"/><rect x="18" y="18" width="4" height="2" fill="#b8433f"/><rect x="22" y="18" width="2" height="2" fill="#f0d9c8"/><rect x="24" y="18" width="4" height="2" fill="#b8433f"/><rect x="28" y="18" width="2" height="2" fill="#f0d9c8"/><rect x="30" y="18" width="10" height="2" fill="#b8433f"/><rect x="40" y="18" width="12" height="2" fill="#efe6d2"/><rect x="52" y="18" width="2" height="2" fill="#1c222b"/><rect x="2" y="20" width="2" height="2" fill="#1c222b"/><rect x="4" y="20" width="2" height="2" fill="#f0d9c8"/><rect x="6" y="20" width="12" height="2" fill="#b8433f"/><rect x="18" y="20" width="2" height="2" fill="#f0d9c8"/><rect x="20" y="20" width="4" height="2" fill="#b8433f"/><rect x="24" y="20" width="2" height="2" fill="#f0d9c8"/><rect x="26" y="20" width="4" height="2" fill="#b8433f"/><rect x="30" y="20" width="2" height="2" fill="#f0d9c8"/><rect x="32" y="20" width="8" height="2" fill="#b8433f"/><rect x="40" y="20" width="12" height="2" fill="#efe6d2"/><rect x="52" y="20" width="2" height="2" fill="#1c222b"/><rect x="2" y="22" width="2" height="2" fill="#1c222b"/><rect x="4" y="22" width="4" height="2" fill="#f0d9c8"/><rect x="8" y="22" width="30" height="2" fill="#b8433f"/><rect x="38" y="22" width="4" height="2" fill="#f0d9c8"/><rect x="42" y="22" width="6" height="2" fill="#1c222b"/><rect x="48" y="22" width="4" height="2" fill="#efe6d2"/><rect x="52" y="22" width="2" height="2" fill="#1c222b"/><rect x="4" y="24" width="2" height="2" fill="#1c222b"/><rect x="6" y="24" width="2" height="2" fill="#f0d9c8"/><rect x="8" y="24" width="30" height="2" fill="#b8433f"/><rect x="38" y="24" width="2" height="2" fill="#f0d9c8"/><rect x="40" y="24" width="2" height="2" fill="#1c222b"/><rect x="48" y="24" width="4" height="2" fill="#1c222b"/><rect x="4" y="26" width="2" height="2" fill="#1c222b"/><rect x="6" y="26" width="4" height="2" fill="#f0d9c8"/><rect x="10" y="26" width="26" height="2" fill="#b8433f"/><rect x="36" y="26" width="4" height="2" fill="#f0d9c8"/><rect x="40" y="26" width="2" height="2" fill="#1c222b"/><rect x="6" y="28" width="2" height="2" fill="#1c222b"/><rect x="8" y="28" width="4" height="2" fill="#f0d9c8"/><rect x="12" y="28" width="22" height="2" fill="#b8433f"/><rect x="34" y="28" width="4" height="2" fill="#f0d9c8"/><rect x="38" y="28" width="2" height="2" fill="#1c222b"/><rect x="8" y="30" width="2" height="2" fill="#1c222b"/><rect x="10" y="30" width="4" height="2" fill="#f0d9c8"/><rect x="14" y="30" width="18" height="2" fill="#b8433f"/><rect x="32" y="30" width="4" height="2" fill="#f0d9c8"/><rect x="36" y="30" width="2" height="2" fill="#1c222b"/><rect x="10" y="32" width="4" height="2" fill="#1c222b"/><rect x="14" y="32" width="18" height="2" fill="#f0d9c8"/><rect x="32" y="32" width="4" height="2" fill="#1c222b"/><rect x="14" y="34" width="6" height="2" fill="#1c222b"/><rect x="20" y="34" width="6" height="2" fill="#f0d9c8"/><rect x="26" y="34" width="6" height="2" fill="#1c222b"/><rect x="20" y="36" width="6" height="2" fill="#1c222b"/></svg>',
+    niboshi:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 24" width="60" height="24" shape-rendering="crispEdges"><rect x="52" y="0" width="2" height="2" fill="#1c222b"/><rect x="20" y="2" width="6" height="2" fill="#1c222b"/><rect x="50" y="2" width="2" height="2" fill="#1c222b"/><rect x="52" y="2" width="2" height="2" fill="#6d7f8b"/><rect x="54" y="2" width="2" height="2" fill="#1c222b"/><rect x="10" y="4" width="10" height="2" fill="#1c222b"/><rect x="20" y="4" width="6" height="2" fill="#6d7f8b"/><rect x="26" y="4" width="10" height="2" fill="#1c222b"/><rect x="48" y="4" width="2" height="2" fill="#1c222b"/><rect x="50" y="4" width="4" height="2" fill="#6d7f8b"/><rect x="54" y="4" width="2" height="2" fill="#1c222b"/><rect x="6" y="6" width="4" height="2" fill="#1c222b"/><rect x="10" y="6" width="26" height="2" fill="#6d7f8b"/><rect x="36" y="6" width="4" height="2" fill="#1c222b"/><rect x="46" y="6" width="2" height="2" fill="#1c222b"/><rect x="48" y="6" width="6" height="2" fill="#6d7f8b"/><rect x="54" y="6" width="2" height="2" fill="#1c222b"/><rect x="4" y="8" width="2" height="2" fill="#1c222b"/><rect x="6" y="8" width="34" height="2" fill="#6d7f8b"/><rect x="40" y="8" width="6" height="2" fill="#1c222b"/><rect x="46" y="8" width="8" height="2" fill="#6d7f8b"/><rect x="54" y="8" width="2" height="2" fill="#1c222b"/><rect x="2" y="10" width="2" height="2" fill="#1c222b"/><rect x="4" y="10" width="6" height="2" fill="#9fb0ba"/><rect x="10" y="10" width="2" height="2" fill="#1c222b"/><rect x="12" y="10" width="32" height="2" fill="#9fb0ba"/><rect x="44" y="10" width="10" height="2" fill="#6d7f8b"/><rect x="54" y="10" width="2" height="2" fill="#1c222b"/><rect x="2" y="12" width="2" height="2" fill="#1c222b"/><rect x="4" y="12" width="40" height="2" fill="#9fb0ba"/><rect x="44" y="12" width="10" height="2" fill="#6d7f8b"/><rect x="54" y="12" width="2" height="2" fill="#1c222b"/><rect x="4" y="14" width="2" height="2" fill="#1c222b"/><rect x="6" y="14" width="34" height="2" fill="#dce5ea"/><rect x="40" y="14" width="6" height="2" fill="#1c222b"/><rect x="46" y="14" width="8" height="2" fill="#6d7f8b"/><rect x="54" y="14" width="2" height="2" fill="#1c222b"/><rect x="6" y="16" width="4" height="2" fill="#1c222b"/><rect x="10" y="16" width="26" height="2" fill="#dce5ea"/><rect x="36" y="16" width="4" height="2" fill="#1c222b"/><rect x="46" y="16" width="2" height="2" fill="#1c222b"/><rect x="48" y="16" width="6" height="2" fill="#6d7f8b"/><rect x="54" y="16" width="2" height="2" fill="#1c222b"/><rect x="10" y="18" width="10" height="2" fill="#1c222b"/><rect x="20" y="18" width="6" height="2" fill="#dce5ea"/><rect x="26" y="18" width="10" height="2" fill="#1c222b"/><rect x="48" y="18" width="2" height="2" fill="#1c222b"/><rect x="50" y="18" width="4" height="2" fill="#6d7f8b"/><rect x="54" y="18" width="2" height="2" fill="#1c222b"/><rect x="20" y="20" width="6" height="2" fill="#1c222b"/><rect x="50" y="20" width="2" height="2" fill="#1c222b"/><rect x="52" y="20" width="2" height="2" fill="#6d7f8b"/><rect x="54" y="20" width="2" height="2" fill="#1c222b"/><rect x="52" y="22" width="2" height="2" fill="#1c222b"/></svg>'
   };
   /* ---- 帳面の画面（枠 1051）。試作 shisaku.html の画面を本体の器へ移した物 ----
      廊下・部屋・帳面・突き合わせ・名指し・終局を一枚の覆い（#advTechoRoot）に出す。
@@ -11440,10 +11659,11 @@ function advDecodeWav(ab) {
   function adtSave(){
     try{
       if(!adtG || adtG.over){ localStorage.removeItem(ADV_TECHO_SAVE); return; }
-      localStorage.setItem(ADV_TECHO_SAVE, JSON.stringify({lv:adtG.R.lv, seed:adtG.R.seed, acts:adtG.acts}));
+      localStorage.setItem(ADV_TECHO_SAVE, JSON.stringify({v:2, lv:adtG.R.lv, seed:adtG.R.seed, acts:adtG.acts}));
     }catch(e){}
   }
-  function adtLoadSave(){ try{ const s = localStorage.getItem(ADV_TECHO_SAVE); const o = s ? JSON.parse(s) : null; return (o && ADV_KH.LV[o.lv] && Array.isArray(o.acts)) ? o : null; }catch(e){ return null; } }
+  // v:2（枠 1083・1085・1086）：廊下の箱の一枚が頭に入って紙の番号がずれるので、前の形の続きは読まない
+  function adtLoadSave(){ try{ const s = localStorage.getItem(ADV_TECHO_SAVE); const o = s ? JSON.parse(s) : null; return (o && o.v === 2 && ADV_KH.LV[o.lv] && Array.isArray(o.acts)) ? o : null; }catch(e){ return null; } }
   function adtReplay(sv){
     const KH = ADV_KH, R = KH.makeRound(sv.lv, null, sv.seed);
     adtG = KH.newGame(R); adtPar = KH.runPerfect(R).spent;
@@ -11454,6 +11674,7 @@ function advDecodeWav(ab) {
       else if(a[0] === 'search') KH.search(adtG, a[1]);
       else if(a[0] === 'yubi') KH.yubi(adtG, a[1]);
       else if(a[0] === 'conf') KH.confront(adtG, a[1], a[2]);
+      else if(a[0] === 'nadame') KH.nadame(adtG, a[1]);   // 枠 1085
     });
     if(adtG.over){ adtG = null; adtSave(); adtView = 'title'; return; }
     adtLogFrom = Math.max(0, adtG.log.length - 3);
@@ -11465,7 +11686,7 @@ function advDecodeWav(ab) {
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
     const R = KH.makeRound(lv, null, seed);
     adtG = KH.newGame(R); adtPar = KH.runPerfect(R).spent;
-    adtG.log.push({s:'船の部屋をまわり、七人の「あの晩、誰とどこにいたか」を帳面に集める。\n食い違った線は赤くなる。赤い線を突き合わせて嘘を崩し、最後の一人を名指しせよ。', cls:''});
+    adtG.log.unshift({s:'船の部屋をまわり、七人の「あの晩、誰とどこにいたか」を帳面に集める。\n食い違った線は赤くなる。赤い線を突き合わせて嘘を崩し、最後の一人を名指しせよ。', cls:''});   // 廊下の箱の一言（枠 1086）より先に
     adtLogFrom = 0; adtView = 'hall'; adtSave(); adtRender();
   }
   function adtAct(fn){
@@ -11474,6 +11695,7 @@ function advDecodeWav(ab) {
     if(adtG.log.length > from) adtLogFrom = from;
     adtSave();
     if(adtG.over) adtView = 'end';
+    else if(adtView === 'room' && adtG.room < 0) adtView = 'hall';   // 枠 1086：ヘルメット・生肉で助かった時は廊下へ戻る
     adtRender();
   }
 
@@ -11505,6 +11727,20 @@ function advDecodeWav(ab) {
     return '<div class="adt-wani-me" style="position:absolute; right:6%; bottom:8%; width:84px; height:28px;">' + ADV_WANI_SVG.me + '</div>'
       + '<div class="adt-wani-shippo" style="position:absolute; right:44%; bottom:6%; width:41px; height:49px;">' + ADV_WANI_SVG.shippo + '</div>';
   }
+  /* 枠 1083：サメの前触れ。初歩だけ、床の水たまりと背びれの絵を 1 倍で重ねる */
+  function adtSameOmenArt(){
+    const g = adtG;
+    if(!(g.sameHere && g.R.same && g.R.same.room === g.room) || g.L.clue !== 'both') return '';
+    return '<div class="adt-same-sebire" style="position:absolute; left:52%; bottom:4%; width:84px; height:36px;">' + ADV_SAME_SVG.sebire + '</div>';
+  }
+  /* 枠 1085：斧の客。今の人の絵（left:32%・高さ 36%）の手元に斧の絵を 1 倍で重ねる。なだめたら消す */
+  function adtAxeArt(){
+    const g = adtG, i = g.room;
+    if(!ADV_KH.axeLiveIn(g, i)) return '';
+    const k = ADV_TECHO_KEY[i];
+    const bt = (k === 'sensei') ? '8%' : ((k === 'butler' || k === 'strategist' || k === 'lady') ? '12%' : '19%');
+    return '<div class="adt-ono" style="position:absolute; left:calc(32% + 8px); bottom:' + bt + '; width:52px; height:80px;">' + ADV_SAME_SVG.ono + '</div>';
+  }
 
   /* ---- 表紙 ---- */
   function adtTitle(){
@@ -11530,7 +11766,8 @@ function advDecodeWav(ab) {
     '七　嘘が崩れて本当の相手を白状した者は、無実。崩れても相手の名が出てこない者が、犯人。\n' +
     '八　名指しは一度だけ。根拠の一枚を選んで名指しする。容疑者が残っていても、決まりから一人に絞れたなら名指ししてよい。\n' +
     '九　行動力は、きく・しらべる・突き合わせで減る。歩くだけなら減らない。残りが少なくなると、夜が来て客が襲われる。\n' +
-    '十　14号室と16号室には仕掛けがある。前触れを読んだら「指差し確認」。部屋で泡の気配がしたら、しらべずに廊下へ出る。';
+    '十　14号室と16号室には仕掛けがある。前触れを読んだら「指差し確認」。部屋で泡の気配がしたら、しらべずに廊下へ出る。床に水たまりがあっても、しらべずに廊下へ出る。\n' +
+    '十一　悲鳴が聞こえたあと、斧を握る客が出ることがある。その部屋で「きく」「しらべる」をせず、「なだめる」。廊下の消火用の箱も見ておく。';
   function adtRules(){
     const M = adtEl.main;
     M.appendChild(adtBox('<h2>帳面の決まり</h2>' + adtEsc(ADV_TECHO_RULES)));
@@ -11565,13 +11802,14 @@ function advDecodeWav(ab) {
     const lb = adtLogBox(); if(lb) right.push(lb);
     right.push(adtBox(adtEsc(who) + (om.length ? '\n<span class="adt-omen">' + adtEsc(om.join('\n')) + '</span>' : '')));
     const bs = [];
+    if(KH.axeLiveIn(G, i)) bs.push(adtBtn('なだめる（−' + (G.inv.niboshi ? 0 : 1) + '）', function(){ adtAct(function(){ KH.nadame(G, i); }); }, 'adt-half adt-go'));   // 枠 1085：斧の客の部屋でだけ
     if(!G.searched[i]) bs.push(adtBtn('しらべる（−1）', function(){ adtAct(function(){ KH.search(G, i); }); }, 'adt-half'));
     if(i < 7 && !G.heard[i] && !G.dead[i]) bs.push(adtBtn('きく（−1）', function(){ adtAct(function(){ KH.hear(G, i); }); }, 'adt-half'));
     if(i >= 7 && !G.disarmed[i] && !G.trapDone[i]) bs.push(adtBtn('指差し確認（−1）', function(){ adtAct(function(){ KH.yubi(G, i); }); }, 'adt-half adt-go'));
     bs.push(adtBtn('ろうかへ', function(){ adtAct(function(){ KH.enter(G, -1); }); adtView = 'hall'; adtRender(); }, 'adt-half'));
     bs.push(adtBtn('帳面', function(){ adtView = 'note'; adtRender(); }, 'adt-half'));
     const r = document.createElement('div'); r.className = 'adt-row'; bs.forEach(function(b){ r.appendChild(b); }); right.push(r);
-    const sc = document.createElement('div'); sc.innerHTML = adtScene(i, adtWaniOmenArt());
+    const sc = document.createElement('div'); sc.innerHTML = adtScene(i, adtWaniOmenArt() + adtSameOmenArt() + adtAxeArt());
     M.appendChild(adtCols(sc.firstChild, right));
   }
 
@@ -11607,6 +11845,8 @@ function advDecodeWav(ab) {
       s += sel + '<circle cx="' + p2[0].toFixed(1) + '" cy="' + p2[1].toFixed(1) + '" r="26" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"' + dash2 + '/>';
       s += '<text x="' + p2[0].toFixed(1) + '" y="' + (p2[1] + 5).toFixed(1) + '" font-size="14" text-anchor="middle" fill="' + txt + '"' + (cl[b] ? ' text-decoration="line-through"' : '') + '>' + N[b] + '</text>';
       if(sub) s += '<text x="' + p2[0].toFixed(1) + '" y="' + (p2[1] + 40).toFixed(1) + '" font-size="11" text-anchor="middle" fill="#7a3a2a">' + sub + '</text>';
+      // 枠 1085：斧の客の所に小さな印（会った後・なだめたら消す）
+      if(g.axe && g.axe.met && g.axe.who === b && !g.axe.calmed && !g.dead[b]) s += '<text x="' + (p2[0] + 22).toFixed(1) + '" y="' + (p2[1] - 18).toFixed(1) + '" font-size="12" text-anchor="middle" fill="#fffaf0" stroke="#c0392b" stroke-width="3" paint-order="stroke">斧</text>';
       // 押す的：見た目の円（半径 26）より一回り大きい透明の円（半径 29＝280px 幅で約 45px）を上に重ねる
       if(opts.onPick) s += '<circle class="adt-pick" cx="' + p2[0].toFixed(1) + '" cy="' + p2[1].toFixed(1) + '" r="29" fill="#000" fill-opacity="0" data-p="' + b + '" style="cursor:pointer;"/>';
     }
@@ -11624,7 +11864,10 @@ function advDecodeWav(ab) {
     const right = [];
     const lb = adtLogBox(); if(lb && G.log.length - adtLogFrom <= 2) right.push(lb);
     const reds = KH.redPairs(G);
-    right.push(adtBox('<b>帳面</b>　容疑者 ' + KH.suspects(G) + ' 人　赤い線 ' + reds.length + ' 本\n<span class="adt-dim">緑＝互いに指し合った（本当）　赤＝食い違い　点線＝相手の話はまだ　×＝崩れた嘘　顔を押すとその者の頁</span>'));
+    // 枠 1086：帳面の端に、持っている物の小さな絵（1 倍）
+    const inv = ['helmet','niku','niboshi'].filter(function(k){ return G.inv[k]; });
+    const invH = inv.length ? '<span style="float:right; display:flex; gap:4px; align-items:flex-end;">' + inv.map(function(k){ return '<span title="' + KH.ITEM_NAME[k] + '" style="display:inline-block; line-height:0;">' + ADV_SAME_SVG[k] + '</span>'; }).join('') + '</span>' : '';
+    right.push(adtBox(invH + '<b>帳面</b>　容疑者 ' + KH.suspects(G) + ' 人　赤い線 ' + reds.length + ' 本\n<span class="adt-dim">緑＝互いに指し合った（本当）　赤＝食い違い　点線＝相手の話はまだ　×＝崩れた嘘　顔を押すとその者の頁</span>'));
     if(adtFocus != null){
       const p = adtFocus, lines = [];
       const cl = G.K.claim[p];
@@ -11692,7 +11935,7 @@ function advDecodeWav(ab) {
   }
 
   /* ---- 終局：評しと振り返り。「次へ」で今の幕切れへつなぐ ---- */
-  const ADV_TECHO_END = {win:'勝ち', miss:'名指しの外れ', ap:'行動力切れ', alldead:'夜', floor:'罠（床）', knife:'罠（刃）', wani:'ワニ'};
+  const ADV_TECHO_END = {win:'勝ち', miss:'名指しの外れ', ap:'行動力切れ', alldead:'夜', floor:'罠（床）', knife:'罠（刃）', wani:'ワニ', same:'サメ', ono:'斧'};
   function adtWhy(g){
     const KH = ADV_KH, N = KH.NAME, RN = KH.RNAME, out = [], cl = KH.cleared(g);
     for(let a = 0; a < 7; a++){
@@ -11703,6 +11946,7 @@ function advDecodeWav(ab) {
         if(c.type === 'room' && c.g >= 0 && (c.g === a || c.room === a)) rs.push(c.text);
         if(c.type === 'sight' && (c.a === a || c.b === a)) rs.push(c.text);
         if(c.type === 'conf' && c.who === a && !KH.isMutual(g, a)) rs.push(c.text);
+        if(c.type === 'axeok' && c.who === a) rs.push(c.text);   // 枠 1086
       });
       out.push((cl[a] || g.K.conf[a] ? '<span class="adt-good">消えた</span> ' : '<span class="adt-dim">残った</span> ') + adtEsc(N[a]) + (rs.length ? '：' + adtEsc(rs[0]) : '：決め手の一枚は集まっていない'));
     }
@@ -11741,6 +11985,14 @@ function advDecodeWav(ab) {
       const sc = document.createElement('div');
       sc.innerHTML = adtScene(g.room, '<div class="adt-wani-zenshin" style="position:absolute; right:2%; bottom:10%; width:170px; height:88px;">' + ADV_WANI_SVG.zenshin + '</div>');
       left = sc.firstChild;
+    } else if(g.result === 'same' && g.room >= 0){   // 枠 1083：サメの全身（左向き）を、ワニと同じ速さで横から出す
+      const sc = document.createElement('div');
+      sc.innerHTML = adtScene(g.room, '<div class="adt-wani-zenshin" style="position:absolute; right:2%; bottom:10%; width:170px; height:88px;">' + ADV_SAME_SVG.zenshin + '</div>');
+      left = sc.firstChild;
+    } else if(g.result === 'ono' && g.room >= 0){   // 枠 1085：斧が落ちる所は、画面を暗くするだけ（血も傷も描かない）
+      const sc = document.createElement('div');
+      sc.innerHTML = adtScene(g.room, '<div style="position:absolute; inset:0; background:rgba(4,6,10,.82);"></div>');
+      left = sc.firstChild;
     } else left = adtGraph(g, {focus:R.c});
     M.appendChild(adtCols(left, right));
     // ワニは横から速く出す（光の点滅は使わない）
@@ -11759,6 +12011,7 @@ function advDecodeWav(ab) {
     t.culprit = ck; t.techo = true; t.ap = Math.max(0, g.ap);
     t.dead = {}; ADV_P.forEach(function(k, i){ if(g.dead[i]) t.dead[k] = true; }); t.deadCount = g.deadCount;
     t.waniSpot = (kind === 'wani' && g.waniHere) ? g.waniHere.spot : '';
+    t.techoKitten = (kind === 'same' || kind === 'ono') && !!g.kitten;   // 枠 1083・1085：帳面で連れていたワトソン猫を、サメ・斧の幕にだけ渡す（ほかの幕は今のまま）
     advQ = []; advSkip = null; advPausing = false; advDone = false;
     if(advOutTimer){ clearTimeout(advOutTimer); advOutTimer = null; }
     advEl.root.style.display = 'flex';
