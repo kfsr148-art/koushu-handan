@@ -2,8 +2,8 @@
  "kind": "fail",
  "ver": "1651",
  "brk": null,
- "at": "2026-12-26T04:36:39.636Z",
- "sec": 56,
+ "at": "2026-12-26T04:41:13.563Z",
+ "sec": 60,
  "flows": [
   {
    "name": "kantei",
@@ -24,13 +24,13 @@
   {
    "name": "tori",
    "ok": true,
-   "sec": 33,
+   "sec": 35,
    "bad": []
   },
   {
    "name": "settei",
    "ok": false,
-   "sec": 3,
+   "sec": 2,
    "bad": [
     "設定に効果音の釦が無い"
    ]

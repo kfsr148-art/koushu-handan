@@ -1,0 +1,17 @@
+{
+ "kind": "fail",
+ "ver": "1651",
+ "brk": "setting",
+ "at": "2026-12-26T04:41:47.681Z",
+ "sec": 2,
+ "flows": [
+  {
+   "name": "settei",
+   "ok": false,
+   "sec": 2,
+   "bad": [
+    "設定に効果音の釦が無い"
+   ]
+  }
+ ]
+}
