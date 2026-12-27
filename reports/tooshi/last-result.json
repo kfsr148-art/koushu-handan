@@ -1,17 +1,15 @@
 {
- "kind": "fail",
+ "kind": "ok",
  "ver": "1652",
  "brk": null,
- "at": "2026-12-27T01:41:00.924Z",
- "sec": 70,
+ "at": "2026-12-27T22:41:09.246Z",
+ "sec": 59,
  "flows": [
   {
    "name": "kantei",
-   "ok": false,
-   "sec": 26,
-   "bad": [
-    "locator.click: Timeout 15000ms exceeded. / -   waiting for element to be visible, enabled and stable / -   element is not visible / - retrying click action, attempt #33 / -   waiting 500ms"
-   ]
+   "ok": true,
+   "sec": 13,
+   "bad": []
   },
   {
    "name": "mihari",
@@ -28,7 +26,7 @@
   {
    "name": "settei",
    "ok": true,
-   "sec": 4,
+   "sec": 3,
    "bad": []
   }
  ]
