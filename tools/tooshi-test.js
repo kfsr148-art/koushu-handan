@@ -92,7 +92,8 @@ async function main() {
   }
   let chromium;
   try { ({ chromium } = require('playwright')); } catch (e) { put('INFRA', 'playwright が無い'); return finish(20); }
-  const browser = await chromium.launch().catch(e => null);
+  // 枠 1134：Playwright の同梱 Chromium は m4a（AAC）を解けず、声の取り寄せが .wav.wav の控えへ落ちて 404 になる。AAC を解ける Google Chrome を先に使う
+  const browser = await chromium.launch({ channel: 'chrome' }).catch(e => { put('INFO', 'Google Chrome が立たないので同梱の Chromium で回す（m4a が解けず声の 404 が出うる）'); return chromium.launch().catch(e2 => null); });
   if (!browser) { put('INFRA', 'ブラウザが立たない'); return finish(20); }
 
   async function openPage() {
