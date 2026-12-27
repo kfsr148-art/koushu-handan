@@ -243,9 +243,10 @@ const TAUNTS = { normal: 'ノーマル', dere: 'デレデレ', tsun: 'ツンツ�
 function headerWord(v) { let t = Buffer.from(String(v || ''), 'latin1').toString('utf8').trim(); try { t = decodeURIComponent(t); } catch (e) { } return t; }
 function pickKey(word, table) { if (!word) return null; const w = word.toLowerCase(); for (const k of Object.keys(table)) if (w === k || word === table[k] || word.indexOf(table[k]) === 0) return k; return undefined; }
 function voiceChoice(h) {
-  const out = { tone: 'random', dial: 'random', taunt: 'normal', bad: [] };
+  const out = { tone: 'random', dial: 'random', taunt: 'normal', simple: false, bad: [] };
   for (const [head, key, table] of [['x-tone', 'tone', TONES], ['x-dialect', 'dial', DIALS], ['x-taunt', 'taunt', TAUNTS]]) {
     const w = headerWord(h[head]); if (!w) continue;
+    if (key === 'tone' && /^(simple|シンプル)$/i.test(w)) { out.simple = true; out.tone = 'butler'; continue; }   // 枠 983（棚63）：シンプル（本体の人格の一番右と同じ一言・字と声。ランダムには入れない）
     if (key !== 'taunt' && /^(random|ランダム)$/i.test(w)) { out[key] = 'random'; continue; }
     if (key === 'dial' && /^(none|なし|無し)$/i.test(w)) { out.dial = ''; continue; }
     const k = pickKey(w, table); if (k) out[key] = k; else out.bad.push(head + '=' + w.slice(0, 20));
@@ -253,11 +254,11 @@ function voiceChoice(h) {
   return out;
 }
 const comboName = v => (TONES[v.t] || v.t || 'なし') + '・' + (v.d ? DIALS[v.d] || v.d : '方言なし') + (v.tn && v.tn !== 'normal' ? '・' + TAUNTS[v.tn] : '');
-async function setVoice(choice) {
+async function setVoice(choice, simple) {
   const c = choice || { tone: 'butler', dial: '', taunt: 'normal' };
-  await ev('(function(){ localStorage.setItem("koushu_rand_tone", "' + (c.tone === 'random' ? 1 : 0) + '"); localStorage.setItem("koushu_rand_dial", "' + (c.dial === 'random' ? 1 : 0) + '"); window.__setVoice(' + JSON.stringify(c.tone === 'random' ? 'butler' : c.tone) + ', ' + JSON.stringify(c.dial === 'random' ? '' : c.dial) + ', ' + JSON.stringify(c.taunt) + '); return 1 })()');
+  await ev('(function(){ localStorage.setItem("koushu_simple", "' + (simple ? 1 : 0) + '"); localStorage.setItem("koushu_rand_tone", "' + (c.tone === 'random' ? 1 : 0) + '"); localStorage.setItem("koushu_rand_dial", "' + (c.dial === 'random' ? 1 : 0) + '"); window.__setVoice(' + JSON.stringify(c.tone === 'random' ? 'butler' : c.tone) + ', ' + JSON.stringify(c.dial === 'random' ? '' : c.dial) + ', ' + JSON.stringify(c.taunt) + '); return 1 })()');
 }
-async function advise(buf, type, wantVoice, choice, silent, noState) {
+async function advise(buf, type, wantVoice, choice, silent, noState, simple) {
   const t0 = Date.now();
   const url = 'data:' + type + ';base64,' + buf.toString('base64');
   let c = JSON.parse(await ev('window.__crop(' + JSON.stringify(url) + ',1,' + JSON.stringify(SET.K) + ')'));
@@ -265,7 +266,7 @@ async function advise(buf, type, wantVoice, choice, silent, noState) {
   if (!c.hand) { const bx = await ev('window.__box(' + JSON.stringify(url) + ')'); if (bx) { for (const t of [1, -1]) { const d = JSON.parse(await ev('window.__crop(' + JSON.stringify(url) + ',' + t + ',' + JSON.stringify(SET.K) + ',' + bx + ')')); if (d.hand) { c = d; log('写真の帯を落として読んだ（' + bx + '）'); break; } } } }   // 枠 593：写真アプリで開いた画面（上下・左右の帯）は、帯を落とした四角で読み直す。前の読みは変えない
   if (!c.hand) { log('手牌の列が見えない（' + c.size + '・白 ' + c.white + '・13枚目 ' + c.pale + '）'); return { ok: false, text: '手牌が見つかりません。局の始まりの画面でもう一度叩いてください。' }; }
   if (c.above >= 0.4) { log('麻雀の局の画面でない（手牌の上の明るさ ' + c.above + '・' + c.size + '）'); return { ok: false, text: '麻雀の局の画面ではないようです。局の画面で押してください。' }; }   // 枠 597
-  await setVoice(wantVoice && !silent ? choice : null);   // 枠 625：マスコットだけの時は声を作らない
+  await setVoice(wantVoice && !silent ? choice : null, !!simple);   // 枠 625：マスコットだけの時は声を作らない。枠 983：シンプルかどうかは毎回 koushu_simple に書く（窓の記憶は頼みをまたいで残る）
   await ev('window.__ADVBLOB=null; window.__ADVFAIL=null; window.__ADVLACK=[]; window.__ADV=null; window._lastA=null; window._ssLastDora=null; var p=document.getElementById("ssDoraPick"); if(p) p.style.display="none"; window.ssTakeHandoff(' + JSON.stringify(c.strip) + ',' + JSON.stringify(c.dora) + '); 1');
   let judged = false, noDora = false;
   for (let k = 0; k < 48 && !judged; k++) {
@@ -275,11 +276,12 @@ async function advise(buf, type, wantVoice, choice, silent, noState) {
     else if (o.pick && !noDora) { noDora = true; await wait(800); await ev('(function(){var p=document.getElementById("ssDoraPick");if(p)p._guard=false;window._ssAutoVoice=true;try{window.ssDoraPicked(null)}finally{window._ssAutoVoice=false}return 1})()'); }
   }
   let adv = ''; for (let k = 0; judged && k < 20 && !adv; k++) { await wait(150); adv = await ev('window.__ADV||""'); }
+  if (simple && judged) { const sl = await ev('window._simpleLine||""'); if (sl) adv = sl; }   // 枠 983（棚63）：シンプルの字は本体の _simpleLine をそのまま返す
   const info = JSON.parse(await ev('JSON.stringify({v:window._lastA?window._lastA.verdict:null,tiles:(window.ssRecog||[]).map(function(r){return r.key}).join(" ")})') || '{}');
   if (judged && info.v && !noState) mascotLive.setState(mascot.verdictToState(info.v));   // 判定が出たら次の切れから替わる
   let voice = null, voiceMs = 0, combo = '';
   if (wantVoice && judged && !silent) {
-    try { combo = comboName(JSON.parse(await ev('window.__getVoice()'))); } catch (e) { }
+    try { combo = simple ? 'シンプル' : comboName(JSON.parse(await ev('window.__getVoice()'))); } catch (e) { }
     log('声の組：' + combo + (choice.bad.length ? '（読めない指定 ' + choice.bad.join(' ') + '）' : ''));
     const v0 = Date.now(); let st = '';
     for (let k = 0; k < 100 && !st; k++) { st = await ev('window.__ADVBLOB ? "ok" : window.__ADVFAIL ? "fail " + window.__ADVFAIL : ""'); if (!st) await wait(100); }
@@ -339,7 +341,7 @@ const api = http.createServer((q, res) => {
     try { if (!fs.existsSync(DONEF)) { fs.writeFileSync(DONEF, new Date().toISOString()); log('iPhone からの最初の頼みが届いた（設定済みにした）'); } } catch (e) { }
     if (busy) return fail(429, '前の判定の最中です。');
     busy = true;
-    try { log('受けた（' + from + '）'); const r = await Promise.race([advise(b, type, wantVoice, wantVoice ? voiceChoice(q.headers) : null, wantVoice && mascotRoute.mode() === 'mascot', noneMode), wait(25000).then(() => ({ ok: false, text: '時間がかかりすぎました。' }))]); if (wantVoice) { combo = r.combo || ''; if (!r.ok) mascotLive.setState('matsu'); if (r.voice) sound(r.voice); else if (r.ok && r.silent) { log('マスコットだけ：無音の m4a を返した'); sound(SILENT_M4A); } else fail(500, r.text || '声が作れませんでした。'); } else say(200, r.text || '助言の文が作れませんでした。局の始まりの画面でもう一度叩いてください。'); }
+    try { log('受けた（' + from + '）'); const vc = voiceChoice(q.headers); const r = await Promise.race([advise(b, type, wantVoice, wantVoice ? vc : null, wantVoice && mascotRoute.mode() === 'mascot', noneMode, vc.simple), wait(25000).then(() => ({ ok: false, text: '時間がかかりすぎました。' }))]); if (wantVoice) { combo = r.combo || ''; if (!r.ok) mascotLive.setState('matsu'); if (r.voice) sound(r.voice); else if (r.ok && r.silent) { log('マスコットだけ：無音の m4a を返した'); sound(SILENT_M4A); } else fail(500, r.text || '声が作れませんでした。'); } else say(200, r.text || '助言の文が作れませんでした。局の始まりの画面でもう一度叩いてください。'); }
     catch (e) { log('判定で誤り ' + (e && e.message)); fail(500, 'パソコンで誤りが出ました。'); }
     busy = false;
   });
