@@ -13,7 +13,7 @@ const FOOT = 180, HELP_STALE = 1800;
 function hm(t) { const d = new Date(t * 1000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 function readKv(p) { const o = {}; try { fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).forEach(l => { const i = l.indexOf('='); if (i > 0) { o[l.slice(0, i).trim()] = l.slice(i + 1).trim(); } }); } catch (e) { } return o; }
 function readSteps(txt) {
-  const rows = []; String(txt || '').split(/\r?\n/).forEach(l => { const z = l.trim(); const m = /^\[( |x|雲|決)\]\s*(.*)$/.exec(z); if (m) { rows.push({ k: m[1], t: m[2] }); } });
+  const rows = []; String(txt || '').split(/\r?\n/).forEach(l => { const z = l.trim(); const m = /^\[( |x|雲|決|下)\]\s*(.*)$/.exec(z);   /* 枠 1002：[下]＝下請けが作っている段 */ if (m) { rows.push({ k: m[1], t: m[2] }); } });
   return rows;
 }
 function cut(s, n) { s = String(s || '').trim(); return s.length > n ? s.slice(0, n) + '…' : s; }
