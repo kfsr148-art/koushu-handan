@@ -199,6 +199,13 @@ async function main() {
     const nd = await page.locator('.dialect-row .dialect-btn:visible').count();
     need(nd >= 2, '方言の釦が見えない（' + nd + '）');
     for (let i = 0; i < nd; i++) { await step('方言 ' + (i + 1) + ' 番目を押す', () => press(page, page.locator('.dialect-row .dialect-btn:visible').nth(i), null, 'kantei：方言 ' + (i + 1))); await wait(250); }
+    // 横持ちの判定の後は盤面（.panel）ごと畳まれ、トップは見えない（本体 1156 行 body.judged .panel { display: none; }・決めた作り）。
+    //   人と同じく、判定の札の末尾の「配牌攻守判定」（.next-hand-row .nh-btn → nextDeal）で盤面を戻してからトップを押す。
+    if (!(await page.locator('#topBtn:visible').count())) {
+      await step('判定の札の「配牌攻守判定」を押して盤面へ戻る', () => press(page, '.next-hand-row .nh-btn:visible', async () => (await page.locator('#topBtn:visible').count()) > 0, 'kantei：配牌攻守判定'));
+      await page.waitForSelector('#topBtn:visible', { timeout: 10000 }).catch(() => null);
+      need(await page.locator('#topBtn:visible').count(), '判定の後に「配牌攻守判定」を押しても盤面（トップ）が戻らない');
+    }
     await step('トップを押す', () => press(page, '#topBtn', () => titleShown(page), 'kantei：トップ'));
     await wait(600);
     need(await titleShown(page), 'トップを押してもタイトルへ戻らない');
