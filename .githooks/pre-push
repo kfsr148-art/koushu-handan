@@ -11,13 +11,41 @@
 
 cd "$(dirname "$0")/.." || exit 1
 
-if ! command -v node >/dev/null 2>&1; then
-  echo "pre-push: node が見つからないので構文検査を飛ばす" >&2
-  exit 0
-fi
-
 # 枠 954：押す範囲（標準入力の「<local ref> <sha> <remote ref> <sha>」）を先に受け取っておく（秘密の見張りが使う）
 refs=$(cat)
+
+# 枠 1090：押す中身で大量にファイルが消える時は止める（12-25 c4c690b で 65,969 ファイルが消えた）。外す旗は作らない。
+#   node が要らないので、node の有る無しより前に回す（node が無くても止める）。
+#   遠く・ローカルとも 0 でない行だけ見る（新しい枝・枝を消す押しは見ない）。消える数が 200 を超えるか、遠くの木の 5% を超えたら止める。
+#   遠くの commit が手元に無くて数えられない時（--force の押しなど）は、通さずに止める（fetch してから押す）。
+mass_bad=0
+while read -r lref lsha rref rsha; do
+  [ -n "$lsha" ] || continue
+  case "$lsha" in 0000000000000000000000000000000000000000) continue ;; esac
+  case "$rsha" in 0000000000000000000000000000000000000000) continue ;; esac
+  if ! git cat-file -e "$rsha^{commit}" 2>/dev/null || ! gone=$(git diff --no-renames --diff-filter=D --name-only "$rsha" "$lsha" 2>/dev/null); then
+    echo "pre-push: 遠くの commit（${rsha%"${rsha#???????}"}）が手元に無く、消える数を数えられないので止めた（$rref）。git fetch してから押すこと" >&2
+    mass_bad=1
+    continue
+  fi
+  n=$(printf '%s' "$gone" | grep -c .)
+  total=$(git ls-tree -r --name-only "$rsha" 2>/dev/null | grep -c .)
+  if [ "$n" -gt 200 ] || [ $((n * 20)) -gt "$total" ]; then
+    echo "pre-push: $rref への押しで $n ファイルが消える（遠くの木は $total ファイル）。頭の 10 件：" >&2
+    printf '%s\n' "$gone" | head -n 10 | sed 's/^/  /' >&2
+    mass_bad=1
+  fi
+done <<MASS_REFS
+$refs
+MASS_REFS
+if [ $mass_bad -ne 0 ]; then
+  echo "pre-push: 大量にファイルが消える押しか、消える数を数えられない押しなので止めた。木が正しいかを確かめること（枠 1090）。" >&2
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-push: node が見つからないので構文検査を飛ばす" >&2
+  exit $mass_bad
+fi
 
 node -e '
 const fs = require("fs"), os = require("os"), path = require("path"), cp = require("child_process");
@@ -146,5 +174,8 @@ elif [ $status -ne 0 ] || [ $secret -ne 0 ]; then
   echo "          どうしても通したいときは git push --no-verify" >&2
   status=1
 fi
+
+# 枠 1090：大量に消える押しの関門（上で数えた mass_bad）をまとめに入れる
+[ $mass_bad -ne 0 ] && status=1
 
 exit $status
