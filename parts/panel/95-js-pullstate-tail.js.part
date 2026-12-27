@@ -49,10 +49,8 @@
         var mkm = String(d.mikomi || '').match(/(\d+)/);
         lastMikomiMin = mkm ? parseInt(mkm[1], 10) : 0;
         lastMikomiRaw = String(d.mikomi || '').trim(); applySteps(d);   /* v180・v212：段の数・今の段は stepsOf（生の段から毎回数える） */
-        try { var hlEl = $('honLine'), hl = core().honLine(d, Math.floor(Date.now() / 1000)); if (hlEl) { hlEl.textContent = hl ? '一台目 ' + hl.t : ''; hlEl.hidden = !hl; hlEl.classList.toggle('old', !!(hl && hl.old)); } } catch (e) { }   /* 枠 996 の 1（v371）：頭の「手元 N本・雲 N本・空き N.NGB（HH:MM）」・5分を超えたら黄と「古い」 */
-        try { lastNidai = core().nidaiView((d.panelView && d.panelView.nidaime && typeof d.panelView.nidaime === 'object') ? d.panelView.nidaime : null, Math.floor(Date.now() / 1000)); var ndEl = $('nidaiLine'); if (ndEl) { ndEl.textContent = lastNidai.t; ndEl.hidden = false; ndEl.classList.toggle('old', !!lastNidai.old); } var ndA = $('nidaiLink'), ndR = lastNidai.rc || {}; if (ndA) { ndA.innerHTML = '<span class="rc-top">' + esc(ndR.top || '🔗 2台目 遠隔').replace('2台目', '<span class="rc-nw">2台目</span>').replace(/遠隔$/, '<span class="rc-nw">遠隔</span>') + '</span><span class="rc-sub">' + esc(ndR.sub || '') + '</span>'; if (ndR.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(ndR.href)) { ndA.href = ndR.href; ndA.classList.remove('rc-off'); } else { ndA.removeAttribute('href'); ndA.classList.add('rc-off'); } } } catch (e) { }   /* 枠 1041（v376）：二代目の一行・二代目の釦（つながっていない時は古い先を開かせない） */
-        try { var sdEl = $('sandaiLine'), sd = core().sandaiView((d.panelView && d.panelView.sandaime && typeof d.panelView.sandaime === 'object') ? d.panelView.sandaime : null, Math.floor(Date.now() / 1000)); if (sdEl) { sdEl.textContent = sd.t; sdEl.classList.toggle('stop', sd.c === 'stop'); } } catch (e) { }   /* 枠 1065（v379・v381）：三台目の一行（70 分より古ければ「便りが無い」の色・印がまだ無ければ灰の「最後の知らせ」） */
-        lastKanshiD = d; lastKanshiOne = { has: true, lost: !!lastLost, checking: !!lastChecking, rcOk: /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(String(d.rcUrl || '')) }; try { paintKanshi(); } catch (e) { }   /* 枠 1067・1068（v379）：監視の図の元 */
+        try { lastNidai = core().nidaiView((d.panelView && d.panelView.nidaime && typeof d.panelView.nidaime === 'object') ? d.panelView.nidaime : null, Math.floor(Date.now() / 1000)); } catch (e) { }   /* 枠 1041（v376）：二台目の詳しい行（くわしくの中）。上の行は下の paintDai */
+        lastKanshiD = d; lastKanshiOne = { has: true, lost: !!lastLost, checking: !!lastChecking, rcOk: /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(String(d.rcUrl || '')) }; try { paintDai(); } catch (e) { } try { paintKanshi(); } catch (e) { }   /* 枠 1118（v383）：上の三行と右の四角・監視の図は同じ daiView の結果から */
         try { paintQuiet(); } catch (e) { }   /* v313（枠 756）・v310（枠 748）：生存の途切れ（lastLost・lastChecking）を見た後で */
 
         paintBar();
@@ -71,24 +69,11 @@
           /* v173（2026-11-19 本人の枠）：「遠隔：名（pid）」の行は消し、名と pid は上の釦「🔗 遠隔（名・pid N）」へ一つにした */
           rcEl.textContent = ''; rcEl.hidden = true;
         }
-        /* いまの線（v144）。宛先が claude.ai/code の形のときだけ押せる形で出す。 */
-        var rcA = $('rcLink');
-        if (rcA) {
-          var rcU = String(d.rcUrl || '');
-          if (/^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(rcU)) {
-            rcA.href = rcU;
-            var rcBits = [String(d.rcName || ''), (typeof d.rcPid === 'number' && d.rcPid) ? ('pid ' + d.rcPid) : ''].filter(Boolean);
-            rcA.innerHTML = '<span class="rc-top">🔗 <span class="rc-nw">1台目</span> <span class="rc-nw">遠隔</span></span><span class="rc-sub">' + esc(rcBits.join('・')) + '</span>';   /* v175：二行（上＝遠隔・下＝名と pid） */
-            rcA.classList.remove('hide'); rcA.classList.remove('rc-off');
-            rcLastSave({ n: String(d.rcName || ''), p: (typeof d.rcPid === 'number') ? d.rcPid : 0, at: Date.now() });
-          } else {
-            /* v238（枠 二百三十七）：遠隔が解除された時も欄は消さず「解除中」と出し、最後の線と刻（この端末が最後に繋がりを見た刻）を下の行に */
-            var rcL = rcLastLoad(), rcT2 = '';
-            if (rcL && rcL.at) { var rcD = new Date(rcL.at); rcT2 = '最後 ' + ('0' + rcD.getHours()).slice(-2) + ':' + ('0' + rcD.getMinutes()).slice(-2) + (rcL.n ? '・' + rcL.n : ''); }
-            rcA.innerHTML = '<span class="rc-top">🔗 <span class="rc-nw">1台目</span> <span class="rc-nw">遠隔</span> <span class="rc-nw">解除中</span></span><span class="rc-sub">' + esc(rcT2) + '</span>';
-            rcA.removeAttribute('href');   /* 枠 1052（v380）：端末に残った前の番地は開かせない（押す先は state.json の今の rcUrl だけ） */
-            rcA.classList.remove('hide'); rcA.classList.add('rc-off');
-          }
+        /* いまの線（v144）。宛先が claude.ai/code の形のときだけ押せる形で出す。
+           枠 1118（v383）：押す所は見出しの帯の 1台目の行の右の四角（#daiBox1・paintDai が daiView の box.href で塗る）。ここは端末の控え（名・pid・見た刻）だけ */
+        var rcU = String(d.rcUrl || '');
+        if (/^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(rcU)) {
+          rcLastSave({ n: String(d.rcName || ''), p: (typeof d.rcPid === 'number') ? d.rcPid : 0, at: Date.now() });
         }
 
         /* 時間の段は「作業中」のときだけ。経過はここで数えるので、
@@ -349,10 +334,28 @@
     var b = $('btnKanshi'), box = $('kanshiBox'); if (b) { b.setAttribute('aria-expanded', kanshiOpen ? 'true' : 'false'); }
     if (!box) { return; } box.hidden = !kanshiOpen; if (!kanshiOpen) { return; }
     var K = core().kanshiView(lastKanshiD, Math.floor(Date.now() / 1000), lastKanshiOne || { has: false });
-    var sig = function (lab, x, sq) { return '<div class="ks-sig"><span class="ks-dot' + (sq ? ' ks-sq' : '') + ' ks-' + esc(x.c) + '"></span>' + lab + '<span class="ks-w ks-w-' + esc(x.c) + '">' + esc(x.w) + '</span></div>'; };
-    /* 枠 1067・1068（v381 の直し）：箱の下に矢印（誰が誰を見ているか）。線の色と字は様子・そばに最後に確かめた刻（まだの線は灰の点線で刻なし）。三台目の箱は電源だけ */
-    var line = function (l) { return '<div class="ks-ln"><span class="ks-ft">' + esc(l.from) + '</span><span class="ks-ar ks-ar-' + esc(l.c) + '"></span><span class="ks-ft">' + esc(l.to) + '</span><span class="ks-lw ks-w-' + esc(l.c) + '">' + esc(l.w) + (l.t ? ' ' + esc(l.t) : '') + '</span></div>'; };
-    box.innerHTML = '<div class="sh-h">監視</div><div class="ks-row">' + K.boxes.map(function (x) { return '<div class="ks-dai"><div class="ks-name">' + esc(x.name) + '</div>' + sig('電源', x.pw, false) + (x.cl ? sig('Claude', x.cl, true) : '') + '</div>'; }).join('') + '</div><div class="ks-lns">' + (K.lines || []).map(line).join('') + '</div>';
+    /* 枠 1118（v383・足し8）：箱の字は上の三行と同じ（1台目・2台目＝電源は色と刻・Claude は「接続中」「切断中」「まだ」／3台目＝電源だけ「監視中」「停止中」「まだ」）。字は箱の中で折り返し、隣の箱へ出さない */
+    var sig = function (lab, x, sq) { return '<div class="ks-sig"><span class="ks-dot' + (sq ? ' ks-sq' : '') + ' ks-' + esc(x.c) + '"></span>' + lab + ((x.w || x.t) ? '<span class="ks-w ks-w-' + esc(x.c) + '">' + esc([x.w, x.t].filter(Boolean).join(' ')) + '</span>' : '') + '</div>'; };
+    /* 枠 1118（v383・足し10）：箱の下に、縦＝見る側・横＝見られる側の罫線のあるます目。ますの中は色の丸と刻だけ（緑＝見ている・黄＝古い・赤＝止まっている・灰＝まだ）・自分自身は斜めの線・見張りの仕組みが無い所は横棒 */
+    var nm = { '1': '1台目', '2': '2台目', '3': '3台目' };
+    var cellH = function (g) { g = g || { c: 'mada', t: '' }; if (g.c === 'self') { return '<td class="ks-self"></td>'; } if (g.c === 'none') { return '<td class="ks-none">—</td>'; } return '<td><span class="ks-dot ks-' + esc(g.c) + '"></span>' + (g.t ? esc(g.t) : (g.c === 'mada' ? 'まだ' : '')) + '</td>'; };
+    var grid = '<table class="ks-grid"><thead><tr><th>見る＼見られる</th>' + (K.cols || []).map(function (c) { return '<th>' + esc(nm[c]) + '</th>'; }).join('') + '</tr></thead><tbody>' + (K.order || []).map(function (r) { return '<tr><th>' + esc(nm[r]) + '</th>' + (K.cols || []).map(function (c) { return cellH((K.grid || {})[r + '>' + c]); }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    box.innerHTML = '<div class="sh-h">監視</div><div class="ks-row">' + K.boxes.map(function (x) { return '<div class="ks-dai"><div class="ks-name">' + esc(x.name) + '</div>' + sig('電源', x.pw, false) + (x.cl ? sig('Claude', x.cl, true) : '') + '</div>'; }).join('') + '</div>' + grid;
+  }
+  /* 枠 1118（v383）：見出しの帯の三台の行と右の四角（panel-core.js の daiView・監視の図と同じ元）。行は数だけ（項の名は上の一行）・色は行と四角で同じ・色の説明の字は出さない。
+     四角は 1台目・2台目がつながっている時だけ押せて先を開く（claude.ai/code の形の時だけ・古い先を開かせない）。3台目は押す先が無い */
+  var lastDai = null;
+  function paintDai() {
+    var V = core().daiView(lastKanshiD, Math.floor(Date.now() / 1000), lastKanshiOne || { has: false }); lastDai = V;
+    var ids = [['honLine', 'daiBox1'], ['nidaiLine', 'daiBox2'], ['sandaiLine', 'daiBox3']], CS = ['dai-ok', 'dai-late', 'dai-stop', 'dai-mada'];
+    V.rows.forEach(function (r, i) {
+      var t = $(ids[i][0]), b = $(ids[i][1]); if (!t || !b) { return; }
+      var by = {}; (r.items || []).forEach(function (x) { by[x.k] = x.v; });
+      t.innerHTML = '<span class="dai-n">' + esc(r.name) + '</span>' + (i === 2 ? '' : ['手元', '雲', '待ち', '空き'].map(function (k) { return '<b class="dai-v">' + esc(by[k] || '') + '</b>'; }).join(''));
+      CS.forEach(function (c) { t.classList.remove(c); b.classList.remove(c); }); t.classList.add('dai-' + r.c); b.classList.add('dai-' + r.box.c);
+      b.innerHTML = '<span class="dai-top">' + esc(r.box.top) + '</span><span class="dai-sub">' + esc(r.box.sub || '') + '</span>';
+      if (b.tagName === 'A') { if (r.box.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(r.box.href)) { b.href = r.box.href; b.classList.add('dai-on'); } else { b.removeAttribute('href'); b.classList.remove('dai-on'); } }
+    });
   }
   function narashiSend(btn) {
     var no = String(btn.getAttribute('data-no') || ''), nowS = Math.floor(Date.now() / 1000), st = narashiSent[no];
@@ -645,8 +648,8 @@
   function paintIhen() {
     var b = $('btnIhen'), ul = $('ihenList'); if (!b || !ul) { return; }
     if (pasteHold > Date.now()) { return; }   /* 枠 833（v333）：要点の「ペースト」の吹き出しが出ている間は塗らない */
-    var V = ihenView(), it = V.box, bt = '異変 ' + it.length; ihLastBox = it;
-    if (b.textContent !== bt) { b.textContent = bt; } if (b.className !== 'ihen-neko') { b.className = 'ihen-neko'; }   /* 枠 833：同じ字なら書き替えない・枠 1096：数が増えても色は変えない（灰のまま） */ b.setAttribute('aria-expanded', ihenOpen ? 'true' : 'false');
+    var V = ihenView(), it = V.box, bt = '異変 ' + it.length + '件'; ihLastBox = it;
+    if (b.textContent !== bt) { b.textContent = bt; } if (b.className !== 'cpall') { b.className = 'cpall'; }   /* 枠 833：同じ字なら書き替えない・枠 1096：数が増えても色は変えない／枠 1118 の足し13（v383）：一段目のほかの釦と同じ形（.cpall）・赤くしない */ b.setAttribute('aria-expanded', ihenOpen ? 'true' : 'false');
     ul.hidden = !ihenOpen;
     /* 枠 875（v355・本人「本人がする事が無い異変は、出す意味がない」）：本人の手が要らない物（番の起こし直しの済んだ記録・番や窓が自分で直せる間の物＝panelView.calm）は異変の数に入れず、一覧の下に「様子」として薄く出す */
     var calm = []; try { calm = ((lastStateObj || {}).panelView || {}).calm || []; } catch (e) { calm = []; }

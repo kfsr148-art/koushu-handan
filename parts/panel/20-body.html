@@ -72,7 +72,7 @@
 
 <div id="main" class="hide">
   <header data-pname="見出しの帯">
-    <h1><span id="hTitle"></span><span id="headWait"></span><img id="runcat" src="cat-sleep-w.png" alt="" width="80" height="80"><button type="button" class="ihen-neko" id="btnIhen" aria-expanded="false" aria-label="異変の箱を開く">異変 0</button><span class="weekjob" id="weekJob"><b class="wj-est" id="wjEst"></b><span class="wj-now" id="wjNow"></span><span class="wj-cap" id="wjCap"></span><span class="wj-end" id="wjEnd"></span><span class="wj-remain" id="wjRemain"></span><span class="wj-loop" id="wjLoop"></span></span></h1>
+    <h1><span id="hTitle"></span><span id="headWait"></span><img id="runcat" src="cat-sleep-w.png" alt="" width="80" height="80"><span class="weekjob" id="weekJob"><b class="wj-est" id="wjEst"></b><span class="wj-now" id="wjNow"></span><span class="wj-cap" id="wjCap"></span><span class="wj-end" id="wjEnd"></span><span class="wj-remain" id="wjRemain"></span><span class="wj-loop" id="wjLoop"></span></span></h1>
     <div class="beat-line" id="beatLine" hidden></div>
     <button type="button" class="beat-ack" id="beatAck" hidden>試しの知らせが鳴ったら押す</button>
     <div class="state idle" id="state">
@@ -107,17 +107,22 @@
          このパネルは「見る」ためだけの道具になった。 -->
     <!-- 枠 846（v338・2026-12-17 本人「使用量の三つは画面を動かすと見えなくなる。上の段（枠の題・終了予定・猫）へ移して動かしても見えるように」）：使用量の三本を見出しの帯（position:sticky）の中、終了予定の行（#state）の下へ移した。見た目（.usage の CSS）と塗る所（paintUsage）は今のまま -->
     <!-- 枠 996 の 1・枠 1000（v371）：手元の下請けの本数・雲の本数・VAIO の空きメモリと測った刻（panel-core.js の honLine・state.json の ura と freeMem）。測って5分を超えたら黄の字と「古い」。使用量の三本のすぐ上（使用量と見出しの帯の閉じの間・使用量から釦までの器の並びは今のまま） -->
-    <p class="hon-line" id="honLine" hidden></p>
     <!-- 枠 1041 の一と足し6（v376）：一代目の行（頭に「一代目」）のすぐ下に二代目の一行「二代目 手元 N本・待ち N枚・空き …（HH:mm）」（panel-core.js の nidaiView・state.json の panelView.nidaime）。返りも印も 60 分無ければ「返事が無い・最後は HH:mm」。枝を読んで 15 分を超えたら黄と「古い」。くわしくの中に二代目の詳しい行 -->
     <!-- 枠 1058・1059・1060・1065（v379）：二台目の行の右に遠隔の釦（一台目の「🔗 遠隔」と同じ二行の形・つながっている時だけ開ける）。その下に三台目の一行（生きている印の刻と古さ・40 分より古ければ止まりの色・読めなければ「三台目 まだ」の灰） -->
     <!-- 枠 1104（v381）：二台目の行の右の遠隔の釦（#nidaiRc）は外し、二台目の行は一台目・三台目と同じ真ん中そろえの一行に戻した。二台目の遠隔は五段目の「🔗 2台目 遠隔」（#nidaiLink）が受け持つ -->
-    <p class="hon-line" id="nidaiLine" hidden></p>
-    <p class="hon-line" id="sandaiLine">三台目 まだ</p>
+    <!-- 枠 1118（v383）：三台の行を一つの表に。上に項の名（手元・雲・待ち・空き）を一度だけ、下に 1台目・2台目・3台目の行（数だけ・項は縦にそろう・数は項の名より濃い）。
+         行の右に同じ大きさの四角（上＝接続中／切断中／まだ・3台目は監視中／停止中／まだ、下＝小さく刻）。1台目・2台目の四角はつながっている時だけ押せて先を開く（3台目は押す先が無い）。
+         行と四角の色は panel-core.js の daiView（白＝新しい・黄＝古い・赤＝止まっているらしい・灰＝まだ。色の説明の字は出さない）。下の段の「🔗 遠隔」（#rcLink）と「🔗 2台目 遠隔」（#nidaiLink）はこの四角に替えて外した -->
+    <div class="dai-rows" id="daiRows">
+      <div class="dai-row dai-head" aria-hidden="true"><p class="dai-t"><span class="dai-n"></span><span class="dai-k">手元</span><span class="dai-k">雲</span><span class="dai-k">待ち</span><span class="dai-k">空き</span></p><span class="dai-box dai-sp"></span></div>
+      <div class="dai-row" id="daiRow1"><p class="dai-t dai-mada" id="honLine"><span class="dai-n">1台目</span></p><a class="dai-box dai-mada" id="daiBox1" target="_blank" rel="noopener"><span class="dai-top">まだ</span><span class="dai-sub"></span></a></div>
+      <div class="dai-row" id="daiRow2"><p class="dai-t dai-mada" id="nidaiLine"><span class="dai-n">2台目</span></p><a class="dai-box dai-mada" id="daiBox2" target="_blank" rel="noopener"><span class="dai-top">まだ</span><span class="dai-sub"></span></a></div>
+      <div class="dai-row" id="daiRow3"><p class="dai-t dai-mada" id="sandaiLine"><span class="dai-n">3台目</span></p><div class="dai-box dai-mada" id="daiBox3"><span class="dai-top">まだ</span><span class="dai-sub"></span></div></div>
+    </div>
     <div class="usage" id="usageTag" hidden></div>
     <p class="usage-msg" id="usageMsg" hidden></p>
   </header>
-  <!-- 枠 1094・1096（v381）：異変の箱は猫の横の「異変 N」を押すと見出しの帯のすぐ下に開く（前は四段目の下・釦の段の塊の外なのは今どおり） -->
-  <ul id="ihenList" class="todoList ihenlist" hidden></ul>
+  <!-- 枠 1094・1096（v381）：異変の箱は猫の横の「異変 N」を押すと見出しの帯のすぐ下に開いていた。枠 1118 の足し13（v383）：釦は一段目へ戻し、箱は釦の段の後ろ（#miwaList の前）へ移した -->
   <!-- v186（2026-11-20 本人の枠）：「終わる見込み HH:MM（あとN分）」と手順のゲージの二行を一つの箱にまとめ、見出しのすぐ下に置く。作業も待ちも無い時は箱ごと出さない（hide）。赤い未記入・過ぎた表示もこの箱の中。 -->
   <!-- v204（本人の枠 五十一）：箱の中は二つ——上「表の仕事」（段の台帳の済み/全体のゲージ＋全部終わる見込み）、下「裏方」（下請けと雲：直近に終わった分＝緑・動いている分＝青のゲージ＋全部終わる見込み）。元の数と訳は state.json の panelView にだけ残す。 -->
   <!-- v220（本人の枠 百四十三）：使用量（セッション・週・Fable）を、見出しのすぐ下＝一番上へ移した。並びは 見出し→使用量の三つ→表の仕事・裏方の箱→釦（v184・v207 で決めた位置はこれで改めた）。見た目と中身は同じ。 -->
@@ -179,13 +184,16 @@
        両方とも .btn4row の一つの決め（同じ幅・同じ高さ・同じ字の大きさ）。隠す物も場所を取るので、数や出し入れが変わっても八つの場所は動かない。
        まとめて写すは隠さない（0件＝「まとめて写す」の字だけ・普段の色／1件以上＝下に小さく「N件」・青）。開く物（目次・三行・終わりましたの一覧）は八つの下に開く。 -->
   <div class="halfrow btn4row" id="halfRow">
-    <a class="cpall rc hide" id="rcLink" href="#" target="_blank" rel="noopener"><span class="rc-top">🔗 遠隔</span><span class="rc-sub"></span></a>
+    <!-- 枠 1118（v383）：一つ目の「🔗 遠隔」（#rcLink）は見出しの帯の 1台目の行の右の四角（#daiBox1）に替えて外し、残りを左から詰めた（三つ目に「異変 N件」・四つ目の場所は #halfRowAki で空けておく・見えない・押せない）。
+         端末に残した並び（kh_btn_order）は名の組が今と違えば読まずに今の並びのまま（消えた名を見ても崩れない） -->
     <div class="done-box" id="doneBox"><button type="button" class="cpall" id="doneHead">👈 ヨシ待ち</button></div>
     <!-- 枠 781（v321）：「訳す」。ヨシ待ちが 0 件で上の釦が隠れている間だけ、その空きに出る（四つの場所は動かさない）。押すと写したリンク（X の投稿）を VAIO へ送り、VAIO が雲の x-honyaku を起こす。訳は知らせで届く -->
     <button type="button" class="cpall hide" id="btnYaku">訳す</button>
     <button class="cpall steps-t hide" id="btnSteps" type="button" aria-expanded="false">くわしく</button>
     <!-- 枠 1099（v381・2026-12-25 本人「じゃあそのボタンを削除しちゃっていい？」）：「まとめて写す N件」（#btnCopyBoard）は外した。済んだ札は数えない（中身は「終わりました」の釦から見られる）。
          センコへ札が渡る道（digest.md と読み印 senko-read-at.txt・センコの read.txt で進む）とヨシ待ちの答え方はこの釦に頼っていない。四つ目は空けておく（四つ等分の幅と隣同士の 8px は今のまま・見えない・押せない） -->
+    <!-- 枠 1118 の足し13（v383）：遠隔の二つが上の行へ移って空いた所へ「異変 N件」を戻した（ほかの釦と同じ大きさ・同じ色・赤くしない）。押すと開く箱（#ihenList）は釦の段の後ろ（枠 874 の決め）・中身は今のまま。空きは段の終わりの一つだけ -->
+    <button type="button" class="cpall" id="btnIhen" aria-expanded="false">異変 0件</button>
     <button type="button" class="cpall hide" id="halfRowAki" tabindex="-1" aria-hidden="true" disabled>　</button>
   </div>
   <!-- 写し取り一覧への口（v30 で足した・並びは v49 でいちばん下へ）。
@@ -235,7 +243,8 @@
     <!-- 枠 1041 の足し2（v376）：空けておいた四つ目に「二代目」。押すと二代目のつながり先（Claude アプリの Code の会話・claude.ai/code/session_ の形だけ）を開く。元は panelView.nidaime.iki.rc（枠 1038 の生きている印・まだ無い間は「まだ取れない」）。
          つながっていない・先が 10 分より古い時は「つながっていない・最後は HH:mm」で古い先を開かせない。halfRow（遠隔の段）は四つで埋まっていて、足すと遠隔の見た目と端末に残した並び（kh_btn_order）が崩れるので、五段目の空けておいた場所に置いた -->
     <!-- 枠 1104（v381）：この釦を二台目の遠隔の釦にした。上に「🔗 2台目 遠隔」・下に小さく繋がりの様子（名・pid／つながっていない・最後は HH:mm／まだ取れない）。繋がっている時だけ押せて、番号の無い会話の一覧（https://claude.ai/code）を開く（会話の番号は公開に出さない・枠 1052） -->
-    <a class="cpall rc rc-off" id="nidaiLink" target="_blank" rel="noopener"><span class="rc-top">🔗 2台目 遠隔</span><span class="rc-sub">まだ取れない</span></a>
+    <!-- 枠 1118（v383）：「🔗 2台目 遠隔」（#nidaiLink）は見出しの帯の 2台目の行の右の四角（#daiBox2）に替えて外した。四つ目は空けておく（四つ等分の幅のため・見えない・押せない） -->
+    <button type="button" class="cpall hide" id="horiRowAki" tabindex="-1" aria-hidden="true" disabled>　</button>
   </div>
   <!-- 枠 996（v378）：六段目（今の釦の後ろ）。「鳴らし直す」＝見込みの刻を過ぎて段が進んでいない枠（panelView.stall・元は ~/.claude/job-steps）を下に開き、一枠ずつ「鳴らす」で『narashi <枠>』を受け口の道で送る（どの枠か・何分進んでいないかを見てから押す）。
        止まった枠が無い時は「止まった枠は無い」。同じ枠は 30 分の間もう送らない（続けて押しても一度だけ）。残りの三つの場所は空けておく（ほかの段と同じ四つ等分の幅にするため・見えない・押せない） -->
@@ -253,6 +262,7 @@
        下の「掘るのを止める」は尽きるまで掘る走りの間だけ出る（panelView.horiTop.run の done が false で、刻が 20 分以内）。押すと『horistop』（受け口が止めの合図を書き、main へ押すのは窓）。今の釦の並びと働きは変えない -->
   <!-- 枠 997（v378）：止める釦の左に「今 N件貯まった（HH:MM）」（panelView.horiTop.run.n＝reports/horidashi/hori/state.json の total・刻は updatedAt） -->
   <div id="horiStopBox" class="horiask" hidden><span id="horiCount" class="hori-cnt"></span><button type="button" class="cpall" id="btnHoriStop">掘るのを止める</button></div>
+  <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <ul id="miwaList" class="todoList ihenlist" hidden></ul>
   <div id="okibaBox" class="shelfbox" hidden></div>
   <!-- 枠 998（v373）：「置き場 N件」を押すと開く上の 10 件（panelView.horiTop）。棚の一覧と同じ箱の形 -->
