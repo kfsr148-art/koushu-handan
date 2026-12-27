@@ -264,9 +264,20 @@
     try { mergedTodo().forEach(function (m) { if (m && m.kind === 'card' && m.card && kindMark(m.card.title) === '🙋') { var t = '答えが要る札：' + (String(m.card.title || '').replace(/^\s+|\s+$/g, '') || plain(headOf(m.card)) || '（件名なし）');   /* 枠 1104 の続き（v382）：一行は札の題（🙋 のまま）。前は本文の頭の行（headOf）で、本文が短いと「答えが要る札：答えが要る札」になった */ if (L.indexOf(t) < 0) { L.push(t); } } }); } catch (e) { }
     return L;
   }
+  /* 枠 1135 の足し1（v385）：くわしくの五行。字は panel-core.js の kw5Lines（今＝一代目・二代目＝panelView.nidaime・次＝frameList の今でない枠・答え待ち＝hitoLines と同じ数・困っている事＝異変の箱 ihLastBox）。閉じている間は CSS で隠し中身も空 */
+  function paintKw5(FR) {
+    var ul = document.getElementById('kwLines'); if (!ul) { return; }
+    if (!stepsOpen) { ul.hidden = true; if (ul.innerHTML) { ul.innerHTML = ''; } return; }
+    var d = lastStateObj || {}, pv = d.panelView || {}, now = Math.floor(Date.now() / 1000), ih = [];
+    try { ih = (typeof ihLastBox !== 'undefined' && Array.isArray(ihLastBox)) ? ihLastBox : []; } catch (e) { ih = []; }
+    var L = core().kw5Lines({ now: now, stat: lastStat, job: jobTitleText(), step: lastSNow, endSec: mkEndSec(), nid: (pv.nidaime && typeof pv.nidaime === 'object') ? pv.nidaime : null, frames: FR || [], hito: hitoLines(), ihen: ih });
+    var h = L.map(function (t, i) { return '<li class="kw5-l" data-kw="' + (i + 1) + '">' + esc(t) + '</li>'; }).join('');
+    if (ul.innerHTML !== h) { ul.innerHTML = h; } ul.hidden = false;
+  }
+  var HITO_FACE = false;
   function paintHito() {
     var row = $('halfRow'), box = document.getElementById('hitoBox'), L = hitoLines();
-    if (!L.length) { if (box && box.parentNode) { box.parentNode.removeChild(box); } return; }
+    if (HITO_FACE === false || !L.length) {   /* 枠 1135（v385・本人「表にはいらないこの情報」）：顔には黄色い行を出さない（箱ごと作らない・空いた所は詰まる）。件数と一つはくわしくの四行目（kw5Lines）。数え方（hitoLines）は今のまま */ if (box && box.parentNode) { box.parentNode.removeChild(box); } return; }
     if (!row || !row.parentNode) { return; }
     if (!box) { box = document.createElement('div'); box.id = 'hitoBox'; }
     if (box.nextSibling !== row) { row.parentNode.insertBefore(box, row); }   /* 白い太枠（#hopBox）が後から出来ても、黄色の行はいつも段のすぐ上 */
@@ -302,7 +313,7 @@
      ＊「ヨシを送る」＝今まで通り『yoshi <印>』／「直して」＝入れ口を出し『yoshi-fix <印> <一言>』（受け側が『<印>はこう直して：<一言>』として受信箱へ）／「後で」＝送らず次の待ちへ／「やめる」＝閉じる。宛先の名前は端末の中だけ。 */
   /* ---- 公開の大きさ（v251・枠 二百七十三）：配信のたびに pack-site.js が荷の中へ置く site-size.json（公開の荷 N本・MB・内訳・前の配信の MB）を読み、釦に『公開 NNNMB／1GB』（900MB からは赤）。押すと内訳の暗幕。新しく測る仕掛けは無く、配信の数をそのまま使う ---- */
   var SITE_SIZE_URL = 'https://kfsr148-art.github.io/koushu-handan/site-size.json', lastSite = null;
-  function sizeBtnText(s) { return (s && typeof s.mb === 'number') ? ('公開 ' + Math.round(s.mb) + 'MB／1GB') : '公開 —MB／1GB'; }
+  function sizeBtnText(s) { return (s && typeof s.mb === 'number') ? ('公開 ' + Math.round(s.mb) + 'MB') : '公開 —MB'; }   /* 枠 1135 の足し3（v385）：釦の縦を 48 にしたので「／1GB」は外した（上限は 1GB のまま・900MB からの赤も今のまま） */
   function paintSizeBtn() { var b = $('btnShots'); if (!b) { return; } b.textContent = sizeBtnText(lastSite); var red = !!(lastSite && typeof lastSite.mb === 'number' && lastSite.mb >= 900); if (b.classList) { b.classList.toggle('size-red', red); } }
   function sizeDetailHtml(s) {
     if (!s || typeof s.mb !== 'number') { return '<p>公開の大きさは、まだ読めていません（次の配信の後に出ます）。</p>'; }

@@ -260,6 +260,11 @@
   /* 枠 873（v350・2026-12-17 本人「まただが、釦の隙間が違う」）：下の余り 12px を名指しの段（前は .ihenrow）でなく「最後の釦の段」に付ける。段を足しても余りはいつも一番下へ移り、段の間はどこも 8px のまま。開く一覧（異変・見渡し）は釦の段の塊の後ろに置く（枠 874）。 */
   .btn4row:not(:has(~ .btn4row)){margin-bottom:12px;}
   @media (max-width: 359px) { .btn4row > .cpall, .btn4row > .done-box{min-height:88px; height:88px;} }
+  /* 枠 1135 の足し3（v385・2026-12-27 本人「縦幅を…3分の2くらい」）：下の釦の縦は 72（幅 393 で約 71）→48（44 より低くしない）。横幅・四つ並び・釦の間は今のまま。字は全部の釦で同じ 12px・二行まで（長い字は言葉を短くして収める：公開 NNMB・棚 N件）。どの幅でも同じ高さ（359 以下の 88 もやめた） */
+  .btn4row > .cpall, .btn4row > .done-box{min-height:48px; height:48px;}
+  @media (max-width: 359px) { .btn4row > .cpall, .btn4row > .done-box{min-height:48px; height:48px;} }
+  .btn4row > .cpall, .btn4row > .done-box > .cpall, .btn4row > .cpall.steps-t, .btn4row > a.cpall.rc, .btn4row > a.cpall.rc .rc-top{font-size:12px; line-height:1.2; padding:3px 2px; letter-spacing:-0.04em; word-break:keep-all; overflow-wrap:anywhere;}   /* 語の中では折らない（「置き場 31026件」は空きで二行に・「分かりやすく」は一行） */
+  .btn4row > a.cpall.rc .rc-top{padding:0;}
   /* まとめて写すの二行：上＝「まとめて写す」・下＝小さく「N件」。0件の時も下の行の高さと幅（二桁が入る3字分）を取っておく */
   #btnCopyBoard .cb-top{display:block;}
   #btnCopyBoard .cb-sub{display:block; font-size:11px; line-height:14px; min-height:14px; min-width:3em;}
@@ -419,6 +424,10 @@
   .kanshi-box .ks-lw{flex:0 0 auto; white-space:nowrap;}
   #nidaiLine.hon-line{white-space:normal; overflow:visible;}   /* 枠 1118（v383）：行は .dai-t の表の形になったので、この決めは前の一行の形（.hon-line）の時だけ */   /* 枠 1041（v376）：二代目の行は「空き まだ取れない」などで長くなるので、狭い幅（320）では「…」で切らず折り返す */
   html:not(.kw-open) #progBox{display:none !important;}   /* 枠 1041 の二・足し3・足し4（v376）：ゲージの箱（表の仕事・裏方・影・待ち・顔の nowBox）は表に出さず、くわしくを開いた時（html.kw-open）だけ出す。空いた所は詰まり、釦の並びが上がる */
+  html.kw-open #progBox, html.kw-open #stLine, #hitoBox{display:none !important;}   /* 枠 1135 と足し1（v385・2026-12-27 本人「詳しくを押した時だけ出るようにして、表にはいらないこの情報」「似た物は一行にまとめて5行くらいに」）：顔の答え待ちの黄色い行は出さない。くわしくを開いた時はゲージの箱と一覧の代わりに五行（#kw5）だけ */
+  .kw5{list-style:none; margin:8px 14px 0; padding:6px 12px; border:1px solid var(--line); border-radius:10px; box-sizing:border-box;}
+  .kw5 li{margin:0; padding:2px 0; background:none; border:0; border-radius:0; color:var(--fg); font-size:14px; line-height:1.55; white-space:nowrap; overflow:hidden;}
+  html:not(.kw-open) #kwLines{display:none !important;}
   .m.split.frun{color:var(--wait); font-weight:700;}   /* 枠 1000（v371）：今走っている枠の行は青の太字 */
   .m.split.fwait{opacity:.6;}   /* 並んで待っているだけの枠の行は薄く */
   /* ＊使用量の下の断り書きの飾り（.usage-note）は、行ごと **v71 で外した**。
@@ -499,7 +508,7 @@
      v310 の言葉の箱（#idleBox）と、箱を押して畳んだ物を開く切り替えはやめた。止まりや赤（#beatLine・#pipeWarn・#usageMsg）は今どおり畳まない */
   body.idle-clean #headWait, body.idle-clean .weekjob, body.idle-clean #usageTag, body.idle-clean #progBox,
   body.idle-clean .facts, body.idle-clean #verTag, body.idle-clean #footTag{display:none !important;}
-  html:not(.kw-open) #weekJob > b, html:not(.kw-open) #weekJob > span:not(#wjEnd):not(#wjRemain), html:not(.kw-open) #footTag{display:none !important;}   /* v363（枠 922・2026-12-19 本人「この赤い線で囲ったところもいらない」）：使用量の長文の帯は消した（使用量は顔の三本 #usageTag だけ）。v316（枠 765・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：見出しの小さい四つ（枠と予定の％・セッション％・棚・終了予定）と下の診断の三行（取得の刻・最後の合図・台帳）は「くわしく」を開いた時だけ（reports/w765.md） */
+  #weekJob > b, #weekJob > span:not(#wjEnd):not(#wjRemain), #footTag{display:none !important;}   /* 枠 1135 の足し1（v385）：くわしくを開いても出さない（くわしくは五行だけ） */   /* v363（枠 922・2026-12-19 本人「この赤い線で囲ったところもいらない」）：使用量の長文の帯は消した（使用量は顔の三本 #usageTag だけ）。v316（枠 765・本人「ごちゃごちゃしちゃってるのは片付けてよ」）：見出しの小さい四つ（枠と予定の％・セッション％・棚・終了予定）と下の診断の三行（取得の刻・最後の合図・台帳）は「くわしく」を開いた時だけ（reports/w765.md） */
   /* 枠 793（v324）：顔（くわしくを閉じた形）でも見出しの行の「終了予定 HH:MM」（#wjEnd・panelView.all＝表の仕事と雲の遅い方）だけは出す。仕事が無い時は刻が空で何も出ない（idle-clean も畳む） */
   /* 枠 792（v324）：くわしくを開いた時の下の重なった三行（本体と stable の版・最終確認・更新の行／panel の版／待ちと起こし直し）は出さない。顔の版の行は今どおり */
   html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}

@@ -131,6 +131,8 @@
   <div class="progbox hide" id="progBox" data-pname="表の仕事と裏方のゲージの箱"></div>
   <!-- v360（枠 913・2026-12-19 本人「詳しくを押した時に、真ん中で情報が分かれる。続けて出してほしい」）：くわしくで開く欄（枠の一覧。終わりました N件 は v362・枠 916 で消した）を、釦の並びの下からここ（記録の箱のすぐ下）へ移した。閉じている間は hidden なので顔は変わらない。 -->
   <ul id="stLine" hidden></ul>
+  <!-- 枠 1135 の足し1（v385）：くわしくを開いた時の五行（今・二代目・次・答え待ち・困っている事）。中の釦は無い。もう一度押すと閉じる -->
+  <ul class="kw5" id="kwLines" hidden data-pname="くわしくの五行"></ul>
   <!-- ＊区切り線の下の帯（`.bar`）は **v48 で外した**。中身は「HH:MM 更新」の一つだけで、
        それを版の行の右端へ移したので、空の帯だけが残る形になっていた。
        ＊「話題名を入れ直す」は v17 で撤去済み。話題名を使う先はもう無い。 -->
@@ -202,7 +204,7 @@
   <!-- 様子を写す小さな釦（v178・前は v64 の「URLを写す」）。写し取り一覧の隣に横並びで置く。
        ＊番地ではなく、パネルが今持つ様子を字で写す（statusText）。 -->
   <div class="shotsrow btn4row">
-    <button type="button" class="cpall" id="btnShots" aria-expanded="false">公開 —MB／1GB</button>
+    <button type="button" class="cpall" id="btnShots" aria-expanded="false">公開 —MB</button>
     <button type="button" class="cpall" id="btnRecent" aria-expanded="false">棚 0件</button>
     <button type="button" class="cpall url" id="btnCopyUrl">様子</button>
     <button type="button" class="cpall" id="btnPoint">👆 指さす</button>

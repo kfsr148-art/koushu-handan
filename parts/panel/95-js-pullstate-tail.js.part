@@ -328,6 +328,27 @@
         return '<div class="sh-i ht-i"><span class="ht-b"><span class="sh-t">枠 ' + esc(no) + '・' + (x.min | 0) + '分進んでいない</span><span class="sh-m">' + esc(String(x.name || '')) + ((x.over | 0) > 0 ? '・見込みを ' + (x.over | 0) + '分過ぎた' : '') + '</span></span><button type="button" class="cpall ht-go nr-go" data-no="' + esc(no) + '"' + (off ? ' disabled' : '') + '>' + esc(lab) + '</button></div>';
       }).join('') : '<p class="sh-i">' + (S ? '止まった枠は無い。' : '止まった枠の様子がまだ届いていない（VAIO の見張りが次に state.json を書くと出る）。') + '</p>');
   }
+  /* 枠 1135（v385）：休みの一行と釦の送り（yasumiSend・押しの受け）は、監視の図（paintKanshi）より前へ移した（図は見るだけ・枠 1118 の決め。中身は v384 のまま） */
+  /* 枠 1115 足し1 の 3・4（v384）：監視の箱の下に、一代目の休みの一行（見張り中／休み（手・HH:MM まで）／休み（自動））と、Claude を通さない手の入り切りの釦（休ませる／起こす）。
+     表の釦は増やさない。送りは今ある釦と同じ ntPub（受け口の道・押した人は鍵の字で分かる）。『yasumi on <秒>』『yasumi off <秒>』を VAIO の yoshi-btn-recv.js が受け、yasumi-ichi.ps1 が次の巡で入れる／外す。
+     ＊押し違いを避けて二度押し：一度目で「もう一度押すと休ませる」（5 秒）・二度目で送る。送った後は 60 秒押せない（state.json が書き直されるまでの間）。 */
+  var ysSent = null;
+  function yasumiHtml() {
+    var Y = core().yasumiView ? core().yasumiView(lastKanshiD, Math.floor(Date.now() / 1000)) : null; if (!Y) { return ''; }
+    var lab = ysSent ? ysSent.t : Y.btn, off = !!(ysSent && ysSent.busy);
+    return '<div class="sh-i ht-i ks-ys"><span class="ht-b"><span class="sh-t">' + esc(Y.t) + '</span></span>' + (Y.send ? '<button type="button" class="cpall ht-go ys-go" data-send="' + esc(Y.send) + '"' + (off ? ' disabled' : '') + '>' + esc(lab) + '</button>' : '') + '</div>';
+  }
+  function yasumiSend(btn) {
+    var send = String(btn.getAttribute('data-send') || '');
+    if (!/^yasumi (on|off)$/.test(send) || (ysSent && ysSent.busy)) { return; }
+    var set = function (t, busy, ms) { var mine = ysSent = { t: t, busy: busy, send: send }; try { paintKanshi(); } catch (e) { } if (ms) { setTimeout(function () { if (ysSent === mine) { ysSent = null; try { paintKanshi(); } catch (e) { } } }, ms); } };
+    if (!ysSent || ysSent.send !== send || !ysSent.arm) { set(send === 'yasumi on' ? 'もう一度押すと休ませる' : 'もう一度押すと起こす', false, 5000); ysSent.arm = true; return; }
+    if (!gateCfg()) { gateAsk(); set('鍵が無い', false, 4000); return; }
+    set('送っている…', true);
+    var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
+    ntPub(tp, send + ' ' + Math.floor(Date.now() / 1000)).then(function () { set('送った（次の見張りの巡で入る）', true, 60000); }, function () { set('送れない', false, 4000); });
+  }
+  (function () { var kx = $('kanshiBox'); if (kx) { kx.addEventListener('click', function (e) { var t = e.target; while (t && t !== kx && !(t.classList && t.classList.contains('ys-go'))) { t = t.parentNode; } if (t && t !== kx && !t.disabled) { yasumiSend(t); } }); } })();
   /* 枠 1067・1068（v379）：「監視」の図。三台の箱に電源（●）と Claude（■）。色は panel-core.js の kanshiView（緑＝動いている・黄＝遅れ・赤＝止まり・灰＝まだ）。押すと開き、もう一度で閉じる */
   var lastKanshiD = null, lastKanshiOne = null, kanshiOpen = false;
   function paintKanshi() {
@@ -340,7 +361,7 @@
     var nm = { '1': '1台目', '2': '2台目', '3': '3台目' };
     var cellH = function (g) { g = g || { c: 'mada', t: '' }; if (g.c === 'self') { return '<td class="ks-self"></td>'; } if (g.c === 'none') { return '<td class="ks-none">—</td>'; } return '<td><span class="ks-dot ks-' + esc(g.c) + '"></span>' + (g.t ? esc(g.t) : (g.c === 'mada' ? 'まだ' : '')) + '</td>'; };
     var grid = '<table class="ks-grid"><thead><tr><th>見る＼見られる</th>' + (K.cols || []).map(function (c) { return '<th>' + esc(nm[c]) + '</th>'; }).join('') + '</tr></thead><tbody>' + (K.order || []).map(function (r) { return '<tr><th>' + esc(nm[r]) + '</th>' + (K.cols || []).map(function (c) { return cellH((K.grid || {})[r + '>' + c]); }).join('') + '</tr>'; }).join('') + '</tbody></table>';
-    box.innerHTML = '<div class="sh-h">監視</div><div class="ks-row">' + K.boxes.map(function (x) { return '<div class="ks-dai"><div class="ks-name">' + esc(x.name) + '</div>' + sig('電源', x.pw, false) + (x.cl ? sig('Claude', x.cl, true) : '') + '</div>'; }).join('') + '</div>' + grid;
+    box.innerHTML = '<div class="sh-h">監視</div><div class="ks-row">' + K.boxes.map(function (x) { return '<div class="ks-dai"><div class="ks-name">' + esc(x.name) + '</div>' + sig('電源', x.pw, false) + (x.cl ? sig('Claude', x.cl, true) : '') + '</div>'; }).join('') + '</div>' + grid + yasumiHtml();
   }
   /* 枠 1118（v383）：見出しの帯の三台の行と右の四角（panel-core.js の daiView・監視の図と同じ元）。行は数だけ（項の名は上の一行）・色は行と四角で同じ・色の説明の字は出さない。
      四角は 1台目・2台目がつながっている時だけ押せて先を開く（claude.ai/code の形の時だけ・古い先を開かせない）。3台目は押す先が無い */

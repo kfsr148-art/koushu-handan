@@ -126,7 +126,8 @@
     var TA = (typeof lastTashi !== 'undefined' && lastTashi) ? lastTashi : [];   /* v368（枠 974）：枠ごとの刻の一枚の行（読めていない時・検査の作り値では空） */
     var ND = (typeof lastNidai !== 'undefined' && lastNidai && Array.isArray(lastNidai.rows)) ? lastNidai.rows : [];   /* 枠 1041（v376）：二代目の詳しい行（くわしくの中） */
     try { if (typeof lastDai !== 'undefined' && lastDai && Array.isArray(lastDai.rows)) { var DW = []; lastDai.rows.forEach(function (r) { (r.why || []).forEach(function (x) { DW.push(x); }); }); if (DW.length) { ND = DW.concat(ND); } } } catch (e) { }   /* 枠 1118（v383・足し3）：上の三行で取れなかった項と、その訳 */
-    if (stB) { stB.className = (rows.length || two5 || pbFull || FR.length || TA.length || ND.length) ? 'cpall steps-t' : 'cpall steps-t hide'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; try { document.documentElement.classList.toggle('kw-open', !!stepsOpen); } catch (e) { } stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
+    try { paintKw5(FR); } catch (e) { }   /* 枠 1135 の足し1（v385）：くわしくの五行（いつも中身があるので釦はいつも出す） */
+    if (stB) { stB.className = 'cpall steps-t'; stB.textContent = stepsOpen ? 'とじる' : 'くわしく'; try { document.documentElement.classList.toggle('kw-open', !!stepsOpen); } catch (e) { } stB.setAttribute('aria-expanded', stepsOpen ? 'true' : 'false'); }
     el.hidden = !(stepsOpen && (rows.length || FR.length));
     if (stepsOpen && ND.length) { el.hidden = false; }   /* 枠 1041（v376）：二代目の行だけの時も開く（上の一行は今までの字のまま） */
     if (stepsOpen && TA.length) { el.hidden = false; }   /* v368（枠 974）：刻の一枚だけがある時も開く（上の一行は今のまま） */

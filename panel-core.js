@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '383';
+  var VER = '385';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -336,6 +336,79 @@
      iki（枠 1038・1042 の生きている印 nidaime-iki.json）＝{ at: 最後に動いていた刻, runName: 今の紙の名（字）, freeMb, kuroimado: 真偽, skip: 取らなかった訳, rc: { name, pid, url, at } }。無い項は「まだ取れない」と出す（作り値で埋めない）。
      返りも印も 60 分来ない（待ちがある時）は「返事が無い・最後は HH:mm」。枝を取ってきた刻が 15 分より前なら古い（黄）。
      返す物：{ t: 頭の一行, old, rows: くわしくの行, rc: { href（つながっている時だけ）, top, sub, off } }。nowSec は呼ぶ側が渡す */
+  /* 枠 1135 の足し1（v385・2026-12-27 本人「詳しくに入ってる情報があまりにも多くて、見るのが大変」「要る行だけ残して似た物は一行にまとめて5行くらいに」）：
+     くわしくを開いた時に出すのは上から五行だけ（今・二代目・次・答え待ち・困っている事）。一行は幅 393 で折り返さない（字の幅の和を KW5_MAX 以下に）。
+     切れた字（…）・英語・番号だけの名・命令の字・刻の羅列は出さない（kw5Plain で落とす）。元の記録（state.json）は消さない・読むだけ。
+     o＝{ now（秒）, stat, job（今の仕事の名）, step（今の段の字）, endSec（終わる見込み）, nid（panelView.nidaime）, frames（frameList の返り）, hito（答え待ちの字の並び）, ihen（異変の箱の行 {t,n,at}）} */
+  var KW5_MAX = 21;
+  function kw5W(t) { var w = 0; String(t || '').split('').forEach(function (c) { w += (c.charCodeAt(0) < 0x80 || (c >= '｡' && c <= 'ﾟ')) ? 0.6 : 1; }); return w; }
+  function kw5Plain(t) {
+    var X = String.fromCharCode(1), s = wakuNum(String(t == null ? '' : t)).split(String.fromCharCode(10)).join(' ');
+    s = s.replace(/[\uD800-\uDFFF\uFE0F\u200D]/g, '').replace(/^\s*本人の一言が要る止まり[：:]/, '').replace(/^（橋）/, '');
+    for (var i = 0; i < 3; i++) { s = s.replace(/（[^（）]*）/g, ' ').replace(/\([^()]*\)/g, ' '); }   /* 括弧の中は言い換え・細目なので落とす */
+    s = s.replace(/[（(][^）)]*$/, '');   /* 閉じていない括弧の尻（切れた字）は落とす */
+    /* 英語・道・命令の字・番号だけの名・刻と日付は印（X）に替え、印で割れた切れのうち、頭が助詞でない最初の切れ（かな・漢字 3 字以上）だけを使う（抜いた穴の跨ぎで文が崩れない） */
+    s = s.replace(/`[^`]*`/g, X).replace(/"[^"]*"/g, X);
+    s = s.replace(/枠[ 　]*[0-9]{2,4}(?:[・、][0-9]{2,4})*/g, X).replace(/[0-9]{3,4}(?:[・、][0-9]{3,4})+/g, X);
+    s = s.replace(/[0-9]{1,2}[:：][0-9xX]{2}(?:[:：][0-9]{2})?/g, X).replace(/[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}/g, X).replace(/[0-9]{1,2}-[0-9]{1,2}(?![0-9])/g, X);
+    s = s.replace(/[!-~]*[A-Za-z][!-~]*/g, X).replace(/[A-Za-zＡ-Ｚａ-ｚ]+/g, X);
+    s = s.replace(/[…‥〜~]+/g, X);
+    var tidy = function (x) {
+      x = x.replace(/[ 　]+/g, '').replace(/([、。・：，／])[、。・：，／]+/g, '$1');
+      x = x.replace(/^今：/, '').replace(/^[、。・：:，／→\-]+|[、・：:，／→\-]+$/g, '').replace(/[／：]訳$/, '');
+      return x.replace(/[、・：:，／→\-]+$/g, '').trim();
+    };
+    var cjk = function (x) { return (x.match(/[\u3040-\u30FF\u4E00-\u9FFF]/g) || []).length; }, out = '';
+    s.split(X).some(function (p) { var q = tidy(p); if (cjk(q) >= 3 && !/^(?:を|[にがはでとのへもや](?![ぁ-ゖ]))/.test(q)) { out = q; return true; } return false; });
+    return out;
+  }
+  function kw5Fit(head, body, tail) {
+    head = String(head || ''); body = String(body || ''); tail = String(tail || '');
+    var room = KW5_MAX - kw5W(head) - kw5W(tail);
+    if (kw5W(body) <= room) { return head + body + tail; }
+    var sm = /^(.{3,}?)[：。]/.exec(body); if (sm && kw5W(sm[1]) <= room) { return head + sm[1] + tail; }   /* 収まらない時は、頭の言い切り（「：」「。」の前）が収まればそれだけ */
+    var cut = '', w = 0; body.split('').some(function (c) { var cw = kw5W(c); if (w + cw > room) { return true; } w += cw; cut += c; return false; });
+    var b = -1, hira = function (c) { return c >= 'ぁ' && c <= 'ゖ'; }, word = function (c) { return (c >= 'ァ' && c <= 'ヺ') || (c >= '一' && c <= '鿿') || c === '「'; };
+    var pb = -1; for (var i = cut.length - 1; i >= 1; i--) { var c0 = cut.charAt(i - 1), c1 = cut.charAt(i); if ('、。・：，／」'.indexOf(c1) >= 0) { if (pb < 0) { pb = i; } } else if (b < 0 && hira(c0) && word(c1)) { b = i; } }
+    if (pb >= 2 && (pb >= cut.length * 0.6 || b < 2)) { b = pb; }   /* 語の頭（かなの後の漢字・カナ）か区切りの前で切る。区切りの字が後ろの方（六割より先）にあればそこで */
+    if (b >= 2) { cut = cut.slice(0, b); }
+    cut = cut.replace(/[、。・：，／「]+$/, '').replace(/[をにがはのとでへ]$/, '');
+    if ((cut.split('「').length) !== (cut.split('」').length)) { cut = cut.replace(/「[^」]*$/, ''); }
+    return head + cut + tail;
+  }
+  function kw5Lines(o) {
+    o = o || {}; var now = Number(o.now) || 0, a = function (v) { return Array.isArray(v) ? v : []; }, n = function (v) { return Number(v) || 0; };
+    var L = [];
+    /* 1 今 */
+    if (String(o.stat || '') === '作業中') {
+      var nm = kw5Plain(headName(String(o.job || '') === IDLE_TITLE ? '' : o.job)) || kw5Plain(o.step) || '仕事を進めている';
+      var e = n(o.endSec), tail = e > 0 ? (e > now ? '・' + pad2s(e) + 'まで' : '・見込みを過ぎた') : '・終わりの刻はまだ';
+      L.push(kw5Fit('今：', nm, tail));
+    } else { L.push('今：手空き'); }
+    /* 2 二代目（紙の名は英字と番号なので出さない） */
+    var nv = (o.nid && typeof o.nid === 'object') ? o.nid : null;
+    if (!nv) { L.push('二代目：様子がまだ届かない'); }
+    else {
+      var W = (nv.wait && typeof nv.wait === 'object') ? nv.wait : {}, wn = n(W.n), I = (nv.iki && typeof nv.iki === 'object') ? nv.iki : null, Ln = (nv.last && typeof nv.last === 'object') ? nv.last : null;
+      var run = I ? !!(typeof I.runName === 'string' && I.runName) : !!(nv.now && nv.now.name);
+      var sig = Math.max(Ln ? n(Ln.at) : 0, I ? n(I.at) : 0), silent = wn > 0 && (!(sig > 0) || (now > 0 && now - sig > 3600));
+      var rest = '・残り ' + wn + '枚';
+      L.push(silent ? '二代目：返事が無い' + rest : (run ? '二代目：紙を一枚回している' + rest : (wn > 0 ? '二代目：次の紙を待つ' + rest : '二代目：手空き')));
+    }
+    /* 3 次 */
+    var fr = a(o.frames).filter(function (x) { return x && !x.now; });
+    if (!fr.length) { L.push('次：順番待ちは無し'); }
+    else { var h3 = '次：' + fr.length + '件待ち・', b3 = ''; fr.some(function (x) { b3 = kw5Plain(x.t); return !!b3; }); L.push(b3 ? kw5Fit(h3, b3, '') : '次：' + fr.length + '件待ち'); }
+    /* 4 答え待ち（数え方は顔の黄色い行と同じ hitoLines の数） */
+    var hi = a(o.hito).map(function (t) { return String(t || '').replace(/^(答え待ち|答えが要る札)：/, ''); }).filter(Boolean);
+    if (!hi.length) { L.push('答え待ち：無し'); }
+    else { var h4 = '答え待ち：' + hi.length + '件・', b4 = ''; hi.some(function (t) { b4 = kw5Plain(t); return !!b4; }); L.push(b4 ? kw5Fit(h4, b4, '') : '答え待ち：' + hi.length + '件'); }
+    /* 5 困っている事（異変の箱の中で回数の多い物・同じなら新しい物） */
+    var ih = a(o.ihen).filter(function (r) { return r && r.t; }).slice().sort(function (x, y) { return (n(y.n) - n(x.n)) || (n(y.at) - n(x.at)); });
+    if (!ih.length) { L.push('困っている事：無し'); }
+    else { var b5 = ''; ih.some(function (r) { b5 = kw5Plain(r.t); return !!b5; }); L.push(b5 ? kw5Fit('困っている事：', b5, '') : '困っている事：' + ih.length + '件'); }
+    return L;
+  }
   function nidaiView(nv, nowSec) {
     var now = Number(nowSec) || 0, n = function (v) { return Number(v) || 0; }, s = function (v) { return String(v == null ? '' : v); };
     var when = function (sec) { if (!(sec > 0)) { return '不明'; } var a = new Date((sec + 9 * 3600) * 1000), b = new Date((now + 9 * 3600) * 1000), hm = ('0' + a.getUTCHours()).slice(-2) + ':' + ('0' + a.getUTCMinutes()).slice(-2); return (now > 0 && a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth() && a.getUTCDate() === b.getUTCDate()) ? hm : mdhm(sec); };
@@ -451,6 +524,16 @@
   }
   /* 枠 1118（v383・足し8）：「監視」の図は daiView と同じ計算の結果・同じ字。1台目・2台目＝電源（行の色と刻）と Claude（右の四角の字「接続中」「切断中」「まだ」と色）・3台目＝電源だけ（「監視中」「停止中」「まだ」）。
      矢印の行（v381）は足し10 でます目（grid）に替えた。返す物：{ boxes: [{ name, pw: { c, w, t }, cl: { c, w }|null }], grid, order, cols } */
+  /* 枠 1115 足し1 の 3・4（v384）：「監視」の中の一代目の休みの一行と釦。材料は state.json の yasumiSt（te＝手・auto＝自動・休みの間だけ）と yasumiUntil（秒）。
+     返す物：{ on: true|false|null（null＝様子がまだ届いていない）, te, t: 一行の字, btn: 釦の字（休ませる／起こす）, send: 'yasumi on'|'yasumi off'|'' } */
+  function yasumiView(d, nowSec) {
+    if (!d || typeof d !== 'object') { return { on: null, te: false, t: '一代目：様子がまだ届いていない', btn: '', send: '' }; }
+    var st = String(d.yasumiSt || ''), un = Number(d.yasumiUntil) || 0;
+    var hm = function (s) { var x = new Date((s + 9 * 3600) * 1000); return ('0' + x.getUTCHours()).slice(-2) + ':' + ('0' + x.getUTCMinutes()).slice(-2); };
+    if (st === 'te') { return { on: true, te: true, t: '一代目：休み（手' + (un > nowSec ? '・' + hm(un) + ' まで' : '') + '）', btn: '起こす', send: 'yasumi off' }; }
+    if (st === 'auto') { return { on: true, te: false, t: '一代目：休み（自動・サインインし直すと戻る）', btn: '起こす', send: 'yasumi off' }; }
+    return { on: false, te: false, t: '一代目：見張り中', btn: '休ませる', send: 'yasumi on' };
+  }
   function kanshiView(d, nowSec, one) {
     var V = daiView(d, nowSec, one), R = V.rows;
     return {
@@ -767,7 +850,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, sandaiView: sandaiView, daiView: daiView, kanshiView: kanshiView, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, kanshiView: kanshiView, yasumiView: yasumiView, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });
