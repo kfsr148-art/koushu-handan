@@ -15,6 +15,32 @@ if [ "$VOICE_COMMIT_OK" != "1" ]; then
     exit 1
   fi
 fi
+# 枠 1168 エ（12-28・29 の過ち：頼みに無いファイルの改行の形まで変えた）：改行の形だけが変わったファイルは commit させない。
+#   HEAD の中身と入れる中身を、CR を除いて比べて同じなら「改行だけの変更」。字の変わった所が一つでもあるファイルは見ない。声の m4a と NUL を含む物（絵・音）は見ない。
+#   錠は二件止めたら自分で外れる（~/.claude/jou.js の錠 e・掛け直らない）。jou.js が無い時は止めるが数えない。戻し方：この塊を消す。
+if command -v node >/dev/null 2>&1; then
+  JOU_JS="${USERPROFILE:-$HOME}/.claude/jou.js"
+  JOU_JS="$JOU_JS" node -e '
+const cp=require("child_process"),fs=require("fs");
+const run=a=>cp.execFileSync("git",a,{maxBuffer:1<<28});
+let names=[];try{names=run(["diff","--cached","--name-only","--diff-filter=M","-z"]).toString("utf8").split("\0").filter(Boolean)}catch(e){process.exit(0)}
+const only=[];
+for(const f of names){
+  if(/^voice\//.test(f))continue;
+  let a,b;try{a=run(["cat-file","blob","HEAD:"+f]);b=run(["cat-file","blob",":"+f])}catch(e){continue}
+  if(a.equals(b)||a.indexOf(0)>=0||b.indexOf(0)>=0)continue;
+  const s=x=>x.toString("latin1").replace(/\r/g,"");
+  if(s(a)===s(b))only.push(f);
+}
+if(!only.length)process.exit(0);
+let J=null;try{if(fs.existsSync(process.env.JOU_JS))J=require(process.env.JOU_JS)}catch(e){J=null}
+if(J&&!J.isOn("e")){console.error("pre-commit: 知らせ：改行の形だけ変わったファイル "+only.length+" 本（錠エは外れているので止めない）："+only.slice(0,5).join(" "));process.exit(0)}
+const key=require("crypto").createHash("sha1").update(only.slice().sort().join("\n")).digest("hex").slice(0,12);
+const r=J?J.tomete("e",key,only.slice(0,3).join(" ")):null;
+console.error("pre-commit: 錠エ（枠 1168）：改行の形だけが変わったファイルが "+only.length+" 本、commit に入っている。commit を止めた："+only.slice(0,8).join(" ")+(only.length>8?" ほか":"")+"。頼みに無い改行の直しは入れない（commit から外すには git restore --staged <ファイル>）"+(J?J.shiri("e",r):"（jou.js が無いので数えていない）"));
+process.exit(1);
+' || exit 1
+fi
 [ -d parts ] && [ -f tools/split-build.js ] || exit 0
 command -v node >/dev/null 2>&1 || exit 0
 staged=$(git diff --cached --name-only)
