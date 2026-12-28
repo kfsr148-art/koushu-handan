@@ -1,5 +1,5 @@
 koushu-handan 全台詞
-版 v1655 / 本体から機械的に書き出したもの（レビュー用・本体は未変更）
+版 v1656 / 本体から機械的に書き出したもの（レビュー用・本体は未変更）
 各行は  行番号 ｜ 話者 ｜ 鍵の道筋 ｜ 本文
 行番号は台詞そのものが書かれている行。{n} は実行時に名前が入る。
 ==============================================================================
@@ -805,14 +805,14 @@ koushu-handan 全台詞
    6042 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいちょらんかったと？ わたくしがおらんと、どうなることやらっちゃ。
    6042 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / dr ｜ 国士無双っちゃ。么九を一種ずつ。それくらい、言われなくても分かるっちゃ。
    6042 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / v / taunt / dr ｜ ふん、夢のような配牌ですことっちゃ。……取りこぼしたら、セ・ラ・ヴィと笑って差し上げますわね。
-   6044 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしてくださるっちゃ? シル・ヴ・プレ
+   6044 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしてくださいっちゃ。シル・ヴ・プレ
    6044 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向き専用っちゃ
    6045 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 本文(main) ｜ オーララ、縦のまま？ わたし、横でないと困るとよ
    6045 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向きで、お待ちしているっちゃ
    6046 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 本文(main) ｜ お願いっちゃ。どうか横に
-   6046 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 添え(sub) ｜ ……ムッシュ、お願いねっちゃ
+   6046 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 添え(sub) ｜ ……ムッシュ、お願いっちゃ
    6047 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 本文(main) ｜ また縦ですっちゃ……ノン、ノン。わたくし、少々あきれておりますのよ。横に
-   6047 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向き専用と、何度も言っているでしょうっちゃ
+   6047 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向き専用と、何度も言っちょるっちゃ
    6048 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 本文(main) ｜ 画面を横に。そうしてこそ、エレガントな勝負が始まりますっちゃ、ウィ
    6048 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向きにて、トレビアンな一手をご覧に入れますっちゃ
    6050 ｜ マダム　　　 ｜ 宮崎(miyazaki) / byTone / マダム(french) / ae ｜ ふっ、これは際どいことっちゃ……。でも、わたくし前に出ますわ。攻めずして勝利はございませんもの。
@@ -920,7 +920,7 @@ koushu-handan 全台詞
    6061 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / ae ｜ ここが勝負にゃ！ おねがい、攻めさせてにゃ！ 引きたくないにゃー！
    6061 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / ae ｜ 迷わないにゃ！ 攻めるって決めたにゃ。一姫についてくるにゃ、ヨシ！
    6061 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / ae ｜ ふふん、際どいのは腕が鳴るにゃ。こういうの、速攻で決めるにゃ！
-   6061 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / ed ｜ あぶないっちゃがにゃ……。ここは引いとくにゃ。無理しても、ろくなことなかと。ごはん食べて次を待つにゃ。
+   6061 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / ed ｜ あぶないっちゃがにゃ……。ここは引いとくにゃ。無理しても、ろくなことないっちゃが。ごはん食べて次を待つにゃ。
    6061 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / ed ｜ 際どいけど、引くにゃ。無理して押すと損するにゃ、しっぽ巻くにゃ。
    6061 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / ed ｜ ここは我慢にゃ……。おねがい、引かせてにゃ。ケガしたくないにゃー。
    6061 ｜ 一姫　　　 ｜ 宮崎(miyazaki) / byTone / 一姫(ichihime) / ed ｜ 迷わないにゃ！ 引くって決めたにゃ。かしこく次を狙うにゃ、ヨシ！
@@ -1007,11 +1007,11 @@ koushu-handan 全台詞
    6064 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / v / taunt / dr ｜ 国士ぢゃす。完成させられたら、今回だけは満点をあげようかなせぇ。
    6066 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ まず画面を横にしましょうっちゃ。縦では表示が崩れます
    6066 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向き専用に作ってあるっちゃ
-   6067 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 縦のままだと、少し見づらいですねっちゃ。まず横にしてみましょう
+   6067 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 縦のままだと、少し見づらいですっちゃ。まず横にしてみましょう
    6067 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きで、きちんと表示されますとよ
    6068 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ お願いします、まず横にしてくださいっちゃ。縦だと先に進めませんとよ
    6068 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きにて、お待ちしておりますっちゃ
-   6069 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ また縦ですねっちゃ……。何度か申しました通り、まず横に、です
+   6069 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ また縦ですっちゃ……。何度か申しました通り、まず横に、です
    6069 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向き専用と、繰り返しお伝えしておりますっちゃ
    6070 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 画面を横に。そこから、期待値の高い一手が見えてきますっちゃ
    6070 ｜ 先生　　　 ｜ 宮崎(miyazaki) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きにて、最善手を落ち着いて考えましょうっちゃ
@@ -1088,7 +1088,7 @@ koushu-handan 全台詞
    6079 ｜ 七人共通・博多　 ｜ 博多(hakata) / v / taunt / ae ｜ 際どか橋ほど渡る価値があるったい。ふふん、わしについてくれば勝てるばい！
    6079 ｜ 七人共通・博多　 ｜ 博多(hakata) / v / taunt / ed ｜ 際どかとに押す気ね？ ふふん、正気やなかばい。ここは引くったい、わしが言うんやけん間違いなか！
    6079 ｜ 七人共通・博多　 ｜ 博多(hakata) / v / taunt / ed ｜ こげな際どか橋渡る奴は素人たい。引くばい、それが賢か選択たい！
-   6079 ｜ 七人共通・博多　 ｜ 博多(hakata) / v / taunt / ed ｜ 際どかてわかっとって押すとはアホのすることたい。わしは引くばい、従っとかんね！
+   6079 ｜ 七人共通・博多　 ｜ 博多(hakata) / v / taunt / ed ｜ 際どかてわかっとって押すとはバカのすることたい。わしは引くばい、従っとかんね！
    6079 ｜ 七人共通・博多　 ｜ 博多(hakata) / v / taunt / ed ｜ わしが引けて言うたら引くったい。際どか局面で欲かく奴が負けるとばい！
    6079 ｜ 七人共通・博多　 ｜ 博多(hakata) / v / taunt / ed ｜ 際どかけんこそ引くったい。ふふん、この見極めのできんうちは二流たいね！
    6079 ｜ 七人共通・博多　 ｜ 博多(hakata) / v / taunt / ph ｜ ふふん、役満たい。わしにかかればこれくらい見えて当然ばい、確実に決めちゃるったい！
@@ -1173,9 +1173,9 @@ koushu-handan 全台詞
    6083 ｜ 執事　　　 ｜ 博多(hakata) / byTone / 執事(butler) / v / taunt / dr ｜ ふん……国士でございますと。夢の手と浮かれる前に、手順でございます。執事の申す通りになさいませ。
    6083 ｜ 執事　　　 ｜ 博多(hakata) / byTone / 執事(butler) / v / taunt / dr ｜ 国士の道の見えとります。……おや、震えとられますと？ やれやれ、執事のついとります、ご安心なさいませ。
    6083 ｜ 執事　　　 ｜ 博多(hakata) / byTone / 執事(butler) / v / taunt / dr ｜ この配牌ば無駄になさったら、執事、しばらく口ば利きません。……本気でございます。一種ずつ、丁寧にでございますと。
-   6085 ｜ 執事　　　 ｜ 博多(hakata) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 画面を横にしてくださいませばい。縦のままやったっちゃお給仕ができません
+   6085 ｜ 執事　　　 ｜ 博多(hakata) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 画面を横にしてくださいませ。縦のままやったっちゃ、お給仕のできんとですばい
    6085 ｜ 執事　　　 ｜ 博多(hakata) / byTone / 執事(butler) / r / variants / 添え(sub) ｜ 横向き専用でございますばい
-   6086 ｜ 執事　　　 ｜ 博多(hakata) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 恐れながら、縦では何もお出しできんとよ……。どうか横に構えてくださいませばい
+   6086 ｜ 執事　　　 ｜ 博多(hakata) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 恐れながら、縦では何もお出しできんとよ……。どうか横に構えてくださいませ
    6086 ｜ 執事　　　 ｜ 博多(hakata) / byTone / 執事(butler) / r / variants / 添え(sub) ｜ 執事、横向きにてお待ち申し上げますばい
    6087 ｜ 執事　　　 ｜ 博多(hakata) / byTone / 執事(butler) / r / variants / 本文(main) ｜ お客様、後生ですばい。どうか、どうか横に……縦のままでは手も足も出らんと
    6087 ｜ 執事　　　 ｜ 博多(hakata) / byTone / 執事(butler) / r / variants / 添え(sub) ｜ 伏してお願い申し上げますばい
@@ -1282,7 +1282,7 @@ koushu-handan 全台詞
    6099 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ また縦ね……幾度言えば伝わると。横に構えんね
    6099 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働くと、繰り返し申しておるばい
    6100 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ 画面を横に。そこから、勝ち筋の見える戦が始まるばい
-   6100 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣せよ。勝機はそこにありばい
+   6100 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣せよ。勝機はそこにあるばい
    6102 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / ae ｜ 五分と五分の分かれ目ばい。されど我は攻めを採る。攻めて活路を開くが、兵法の常道よ。
    6102 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / ae ｜ 攻守伯仲の局面ばい。理を説けば、この釣り合いなら放銃の危うきより和了の利が勝る。ゆえに攻めよ。
    6102 ｜ 軍師　　　 ｜ 博多(hakata) / byTone / 軍師(strategist) / ae ｜ ここぞの勝機ばい。将たる者、迷うては勝てぬ。我とともに前へ討って出よ。
@@ -1473,15 +1473,15 @@ koushu-handan 全台詞
    6116 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもいらっしゃらんかったとね？ わたくしがおらんやったら、どげんなることやら。
    6116 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士無双ですばい。么九を一種ずつ。それくらい、言われずともお出来になるでしょう？
    6116 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / v / taunt / dr ｜ ふん、夢のごたる配牌ですこと。……取りこぼしんしゃったら、笑うて差し上げます。
-   6118 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横にしてくださいましばい。縦のままやったっちゃ、わたくし何もできませんの
+   6118 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横にしてくださいまし。縦のままやったっちゃ、わたくし何もできませんの
    6118 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 添え(sub) ｜ 横向き専用ですばい
-   6119 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ あら、縦のままですの……？ わたくし、横でないと困りますのばい
+   6119 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ あら、縦のままですの……？ わたくし、横でないと困りますばい
    6119 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 添え(sub) ｜ 横向きにて、お待ちしておりますばい
    6120 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ お願いですばい、どうか横に。縦のままでは、わたくし手も足も出ませんの
    6120 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 添え(sub) ｜ 伏してお願いいたしますばい
    6121 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ また縦ですばい……。わたくし、少々あきれておりますのよ。横に、なさって
    6121 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 添え(sub) ｜ 横向き専用と、幾度も申しておりますばい
-   6122 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横に。そうしてこそ、美しい勝負が始まりますのばい
+   6122 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横に。そうしてこそ、美しい勝負が始まりますの
    6122 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / r / variants / 添え(sub) ｜ 横向きにて、優雅な一手をご覧に入れますばい
    6124 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / ae ｜ あら、これは際どいことばい……。でも、わたくし前に出ますわ。引いていては、何も始まりませんもの。
    6124 ｜ お嬢様　　　 ｜ 博多(hakata) / byTone / お嬢様(lady) / ae ｜ きわどいことですばい……。けれど、この手なら攻めが利きますの。放銃より和了が勝りますもの。
@@ -1573,14 +1573,14 @@ koushu-handan 全台詞
    6127 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいとらんかったとね？ わたくしがおらんやったら、どげんなることやら。
    6127 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / dr ｜ 国士無双ばい。么九を一種ずつ。それくらい、言われんでも分かるばい。
    6127 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / v / taunt / dr ｜ ふん、夢のごたる配牌ですこと。……取りこぼしんしゃったら、セ・ラ・ヴィと笑うて差し上げますわね。
-   6129 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしてくださいましばい? シル・ヴ・プレ
+   6129 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしてくださいまし、シル・ヴ・プレ。
    6129 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向き専用ばい
    6130 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 本文(main) ｜ オーララ、縦のまま？ わたし、横でないと困ると
    6130 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向きで、お待ちしているばい
    6131 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 本文(main) ｜ お願いばい。どうか横に
-   6131 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 添え(sub) ｜ ……ムッシュ、お願いねばい
+   6131 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 添え(sub) ｜ ……ムッシュ、お願いね
    6132 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 本文(main) ｜ また縦ですばい……ノン、ノン。わたくし、少々あきれておりますのよ。横に
-   6132 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向き専用と、何度も言うとるでしょうばい
+   6132 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向き専用と、何度も言うとるでしょう
    6133 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 本文(main) ｜ 画面を横に。そうしてこそ、エレガントな勝負が始まりますばい、ウィ
    6133 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向きにて、トレビアンな一手をご覧に入れますばい
    6135 ｜ マダム　　　 ｜ 博多(hakata) / byTone / マダム(french) / ae ｜ ふっ、これは際どいこと……。でも、わたくし前に出ますわ。攻めずして勝利はございませんもの。
@@ -2046,11 +2046,11 @@ koushu-handan 全台詞
    6182 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ ふむ……縦では兵が動かせへんで。横に構えるが上策や
    6182 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣してこそ、我が策は活きるで
    6183 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ 頼むで、横に構えてえな。縦のままでは一手も打てへん
-   6183 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働く陣ぞ、なにとぞや
+   6183 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働く陣ぞ、なにとぞ頼むで
    6184 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ また縦かいな……幾度言うたら伝わるねん。横に構ええや
    6184 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働くと、繰り返し言うとるで
    6185 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ 画面を横に。そこから、勝ち筋の見える戦が始まるで
-   6185 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣せえ。勝機はそこにありや
+   6185 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣せえ。勝機はそこにあるで
    6187 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / ae ｜ 五分と五分の分かれ目やで。されど我は攻めを採る。攻めて活路を開くが、兵法の常道よ。
    6187 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / ae ｜ 攻守伯仲の局面やで。理を説けば、この釣り合いなら放銃の危うきより和了の利が勝る。ゆえに攻めよ。
    6187 ｜ 軍師　　　 ｜ 大阪(osaka) / byTone / 軍師(strategist) / ae ｜ ここぞの勝機やで。将たる者、迷うては勝てぬ。我とともに前へ討って出よ。
@@ -2346,7 +2346,7 @@ koushu-handan 全台詞
    6215 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / r / variants / 本文(main) ｜ オーララ、縦のまま？ わたし、横でないと困るのやで
    6215 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向きで、お待ちしてるわ
    6216 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / r / variants / 本文(main) ｜ お願いや。どうか横に
-   6216 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / r / variants / 添え(sub) ｜ ……ムッシュ、お願いなや
+   6216 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / r / variants / 添え(sub) ｜ ……ムッシュ、お願いや
    6217 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / r / variants / 本文(main) ｜ また縦ですの……ノン、ノン。わたくし、少々あきれておりますのよ。横に
    6217 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向き専用と、何度も言うてるやろ
    6218 ｜ マダム　　　 ｜ 大阪(osaka) / byTone / マダム(french) / r / variants / 本文(main) ｜ 画面を横に。そうしてこそ、エレガントな勝負が始まりますのやわ、ウィ
@@ -2447,7 +2447,7 @@ koushu-handan 全台詞
    6226 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるでにゃ
    6227 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ おねがいにゃー！ よこにしてや！ たてだと一姫、こまるにゃ
    6227 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむわ……よこむき、にゃ
-   6228 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ また たてかにゃ……。よこにするって、ゆうてるやにゃ。ごはんまえに、よこに
+   6228 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ また たてかにゃ……。よこにするって、ゆうてるやろにゃ。ごはんまえに、よこに
    6228 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーにゃ。なんべんもゆうにゃ
    6229 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいくでにゃ！
    6229 ｜ 一姫　　　 ｜ 大阪(osaka) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、指差し確認、ヨシやにゃ
@@ -2543,14 +2543,14 @@ koushu-handan 全台詞
    6234 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / v / taunt / dr ｜ 国士です。完成させなはったら、今回だけは満点をあげましょう。
    6236 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ まず画面を横にしましょうな。縦では表示が崩れます
    6236 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向き専用に作ってるで
-   6237 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 縦のままやと、少し見づらいですねな。まず横にしてみましょう
+   6237 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 縦のままやと、少し見づらいですね。まず横にしてみましょう
    6237 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きで、きちんと表示されますで
    6238 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ お願いします、まず横にしてくださいな。縦やと先に進めませんで
    6238 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きにて、お待ちしておりますで
-   6239 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ また縦ですねな……。何度か申しました通り、まず横に、です
+   6239 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ また縦ですね……。何度か申しました通り、まず横に、です
    6239 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向き専用と、繰り返しお伝えしてますで
    6240 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 画面を横に。そこから、期待値の高い一手が見えてきますで
-   6240 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きにて、最善手を落ち着いて考えましょうで
+   6240 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きにて、最善手を落ち着いて考えましょう
    6242 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / ae ｜ 攻守ちょうど五分の局面ですね。理由を説明しましょう。このバランスなら、放銃の危険より和了の取り分が勝ります。そやさかい攻めを選ぶ、というわけです。
    6242 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / ae ｜ 五分五分に見えますが、和了率がわずかに上回ります。期待値で攻めが勝つさかい、前へ出なはれ。
    6242 ｜ 先生　　　 ｜ 大阪(osaka) / byTone / 先生(sensei) / ae ｜ ここが分岐点です。攻めをお勧めします。数字は前を向いてますさかい。
@@ -2709,7 +2709,7 @@ koushu-handan 全台詞
    6253 ｜ 執事　　　 ｜ 京都(kyoto) / byTone / 執事(butler) / v / taunt / dr ｜ ふん……国士でございます。夢の手と浮かれる前に、手順でございます。執事の申す通りにしとくれやす。
    6253 ｜ 執事　　　 ｜ 京都(kyoto) / byTone / 執事(butler) / v / taunt / dr ｜ 国士の道が見えております。……おや、震えてはりますの？ やれやれ、執事がついております、ご安心しとくれやす。
    6253 ｜ 執事　　　 ｜ 京都(kyoto) / byTone / 執事(butler) / v / taunt / dr ｜ この配牌を無駄にしはったら、執事、しばらく口を利きまへん。……本気でございます。一種ずつ、丁寧にでございます。
-   6255 ｜ 執事　　　 ｜ 京都(kyoto) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 画面を横にしておくれやすませ。縦のままではお給仕ができませんえ
+   6255 ｜ 執事　　　 ｜ 京都(kyoto) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 画面を横にしておくれやす。縦のままではお給仕がでけしまへんえ
    6255 ｜ 執事　　　 ｜ 京都(kyoto) / byTone / 執事(butler) / r / variants / 添え(sub) ｜ 横向き専用でございますえ
    6256 ｜ 執事　　　 ｜ 京都(kyoto) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 恐れながら、縦では何もお出しできしまへんえ……。どうか横に構えておくれやす
    6256 ｜ 執事　　　 ｜ 京都(kyoto) / byTone / 執事(butler) / r / variants / 添え(sub) ｜ 執事、横向きにてお待ち申し上げますえ
@@ -2814,11 +2814,11 @@ koushu-handan 全台詞
    6267 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ ふむ……縦では兵が動かせまへんえ。横に構えるが上策どすえ
    6267 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣してこそ、我が策は活きるえ
    6268 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ 頼むえ、横に構えておくれやす。縦のままでは一手も打てまへん
-   6268 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働く陣ぞ、なにとぞえ
+   6268 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働く陣ぞ、なにとぞ頼むえ
    6269 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ また縦どすか……幾度言えば伝わるえ。横に構えよし
    6269 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働くと、繰り返し申しておるえ
    6270 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ 画面を横に。そこから、勝ち筋の見える戦が始まるえ
-   6270 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣せよ。勝機はそこにありえ
+   6270 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣せよ。勝機はそこにあるえ
    6272 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / ae ｜ 五分と五分の分かれ目どす。されど我は攻めを採る。攻めて活路を開くが、兵法の常道どすえ。
    6272 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / ae ｜ 攻守伯仲の局面どす。理を説けば、この釣り合いなら放銃の危うきより和了の利が勝る。ゆえに攻めよ。
    6272 ｜ 軍師　　　 ｜ 京都(kyoto) / byTone / 軍師(strategist) / ae ｜ ここぞの勝機どす。将たる者、迷うては勝てぬ。我とともに前へ討って出よ。
@@ -3009,7 +3009,7 @@ koushu-handan 全台詞
    6286 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づかはらへんかったんどすか？ わたくしがおらなんだら、どうなることやら。
    6286 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士無双ですえ。么九を一種ずつ。それくらい、言われずともお出来になるでしょう？
    6286 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / v / taunt / dr ｜ ふん、夢のような配牌どすなぁ。……取りこぼさはったら、笑って差し上げますえ。
-   6288 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横にしておくれやすませ。縦のままやと、わたくし何もできませんの
+   6288 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横にしておくれやす。縦のままやと、わたくし何もできませんの
    6288 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / r / variants / 添え(sub) ｜ 横向き専用ですえ
    6289 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ あら、縦のままですの……？ わたくし、横でないと困りますのえ
    6289 ｜ お嬢様　　　 ｜ 京都(kyoto) / byTone / お嬢様(lady) / r / variants / 添え(sub) ｜ 横向きにて、お待ちしておりますえ
@@ -3109,7 +3109,7 @@ koushu-handan 全台詞
    6297 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいてはらへんかったん？ わたくしがおらなんだら、どないなることやろなあ。
    6297 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / taunt / dr ｜ 国士無双どすえ。么九を一種ずつ。それくらい、言われんでも分かるわね。
    6297 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / v / taunt / dr ｜ ふん、夢のような配牌ですことえ。……取りこぼしたら、セ・ラ・ヴィと笑って差し上げますわね。
-   6299 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしておくれやす? シル・ヴ・プレ
+   6299 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしておくれやす。シル・ヴ・プレ
    6299 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向き専用どすえ
    6300 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / r / variants / 本文(main) ｜ オーララ、縦のまま？ わたし、横でないと困るのどすえ
    6300 ｜ マダム　　　 ｜ 京都(kyoto) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向きで、お待ちしているえ
@@ -3313,7 +3313,7 @@ koushu-handan 全台詞
    6321 ｜ 先生　　　 ｜ 京都(kyoto) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向き専用に作ってますえ
    6322 ｜ 先生　　　 ｜ 京都(kyoto) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 縦のままやと、少し見づらいですねえ。まず横にしてみましょう
    6322 ｜ 先生　　　 ｜ 京都(kyoto) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きで、きちんと表示されますえ
-   6323 ｜ 先生　　　 ｜ 京都(kyoto) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ お願いします、まず横にしておくれやすえ。縦やと先に進めませんえ
+   6323 ｜ 先生　　　 ｜ 京都(kyoto) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ お願いします、まず横にしておくれやす。縦やと先に進めませんえ
    6323 ｜ 先生　　　 ｜ 京都(kyoto) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きにて、お待ちしておりますえ
    6324 ｜ 先生　　　 ｜ 京都(kyoto) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ また縦どすねえ……。何度か申しました通り、まず横に、です
    6324 ｜ 先生　　　 ｜ 京都(kyoto) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向き専用と、繰り返しお伝えしてますえ
@@ -3586,7 +3586,7 @@ koushu-handan 全台詞
    6354 ｜ 軍師　　　 ｜ 青森(aomori) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ また縦か……幾度言えば伝わるびょん。横に構えるびょん
    6354 ｜ 軍師　　　 ｜ 青森(aomori) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横向きでのみ働ぐと、繰り返し申しておるびょん
    6355 ｜ 軍師　　　 ｜ 青森(aomori) / byTone / 軍師(strategist) / r / variants / 本文(main) ｜ 画面を横に。そこから、勝ち筋の見える戦が始まるびょん
-   6355 ｜ 軍師　　　 ｜ 青森(aomori) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣せよ。勝機はそこにありびょん
+   6355 ｜ 軍師　　　 ｜ 青森(aomori) / byTone / 軍師(strategist) / r / variants / 添え(sub) ｜ 横に布陣せよ。勝機はそこにあるびょん
    6357 ｜ 軍師　　　 ｜ 青森(aomori) / byTone / 軍師(strategist) / ae ｜ 五分と五分の分かれ目だびょん。されど我は攻めを採る。攻めて活路を開ぐが、兵法の常道だびょん。
    6357 ｜ 軍師　　　 ｜ 青森(aomori) / byTone / 軍師(strategist) / ae ｜ 攻守伯仲の局面だびょん。理を説けば、この釣り合いなら放銃の危うきより和了の利が勝る。ゆえに攻めよ。
    6357 ｜ 軍師　　　 ｜ 青森(aomori) / byTone / 軍師(strategist) / ae ｜ ここぞの勝機だびょん。将たる者、迷うては勝てぬ。我とともに前へ討って出よ。
@@ -3877,7 +3877,7 @@ koushu-handan 全台詞
    6382 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / dr ｜ オーララ、国士配牌に気づいでねがったの？ わたくしがいねば、どうなることやらびょん。
    6382 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / dr ｜ 国士無双だびょん。么九を一種ずつ。それくらい、言われなくても分かるびょん。
    6382 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / v / taunt / dr ｜ ふん、夢のような配牌でごす。……取りこぼしたら、セ・ラ・ヴィと笑って差し上げるねさ。
-   6384 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしてけへんか? シル・ヴ・プレ
+   6384 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / r / variants / 本文(main) ｜ ノン、縦はいけませんわ。画面を横にしてけねが？ シル・ヴ・プレ
    6384 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向き専用だびょん
    6385 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / r / variants / 本文(main) ｜ オーララ、縦のまま？ わたし、横でないと困るびょん
    6385 ｜ マダム　　　 ｜ 青森(aomori) / byTone / マダム(french) / r / variants / 添え(sub) ｜ 横向きで、お待ちしているびょん
@@ -3937,7 +3937,7 @@ koushu-handan 全台詞
    6393 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ 引くって決めたにゃ。ご主人を守れるなら、一姫それで満足だにゃ……ゴロゴロ。
    6393 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ あぶないにゃ……。まま食べて、ご主人と次のチャンスを待つべにゃ。
    6393 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ed ｜ しっぽ巻いて引ぐにゃ。したばって、ご主人のとなりなら悔しくないにゃ！
-   6393 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいびょんにゃ、だいすきだにゃ！ 一姫全力で応援するべにゃ！
+   6393 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満にゃー！ ご主人すごいにゃ、だいすきだにゃ！ 一姫全力で応援するべにゃ！
    6393 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ こんな手、夢みたいだにゃ……。ご主人と見られて幸せだにゃ。ゴロゴロ……。
    6393 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ 役満、ぜったい逃さねにゃ！ ご主人のために、一姫集中するべにゃ！
    6393 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / デレデレ(dere) / ph ｜ しっぽぶんぶん止まらねにゃ！ 役満だにゃ、ご主人いぐにゃー！
@@ -3978,17 +3978,17 @@ koushu-handan 全台詞
    6393 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / taunt / dr ｜ ふん、一本道だにゃ。迷ったら一姫に聞くにゃ、特別に許すにゃ。
    6393 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / v / taunt / dr ｜ 完成するばたて、なでるのは……い、一回だけ許してあげるにゃ。
    6395 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面、横にしてけにゃ。縦だと見えねにゃ！
-   6395 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ 横向き専用だびょんにゃ
+   6395 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ 横向き専用だにゃ
    6396 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ たてだと、なんにも見えねにゃ……。よこにしてほしいにゃ
-   6396 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるびょんにゃ
+   6396 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるにゃ
    6397 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ おねがいにゃー！ よこにしてけ！ たてだと一姫、こまるにゃ
    6397 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむびょん……よこむき、にゃ
    6398 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ また たてかにゃ……。よこにするって、へってらにゃ。ごはんまえに、よこに
    6398 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーにゃ。なんぼもいうにゃ
    6399 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ 画面を横に。よこにしたら、速攻でいぐべにゃ！
-   6399 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、指差し確認、ヨシだびょんにゃ
+   6399 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、指差し確認、ヨシだにゃ
    6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ae ｜ うーん、際どいなぁ……。でも、一姫は攻めるにゃ！テンパイ即リー、ご主人いぐにゃー！
-   6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ae ｜ 際どいばって、攻めるべにゃ！ 放銃よりアガりが勝つびょんにゃ、いっけーにゃ！
+   6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ae ｜ 際どいばって、攻めるべにゃ！ 放銃よりアガりが勝つにゃ、いっけーにゃ！
    6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ae ｜ ここが勝負にゃ！ おねがい、攻めさせてにゃ！ 引ぎたくないにゃー！
    6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ae ｜ 迷わねにゃ！ 攻めるって決めたにゃ。一姫についてくるにゃ、ヨシ！
    6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ae ｜ ふふん、際どいのは腕が鳴るにゃ。こういうの、速攻で決めるにゃ！
@@ -3997,7 +3997,7 @@ koushu-handan 全台詞
    6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ed ｜ ここは我慢にゃ……。おねがい、引がせてにゃ。ケガしたくねにゃー。
    6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ed ｜ 迷わねにゃ！ 引ぐって決めたにゃ。かしこく次を狙うにゃ、ヨシ！
    6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ed ｜ ふふん、危ねときは引ぐにゃ。ごはん食べて、次を待つのが賢いにゃ。
-   6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ph ｜ にゃ──！？ たげな手、見えでらにゃ、役満にゃ！ご主人すごいにゃ、こったら配牌めったにねにゃ！絶対あがるにゃ！
+   6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ph ｜ にゃ──！？ たげいい手、見えでらにゃ、役満にゃ！ご主人すごいにゃ、こったら配牌めったにねにゃ！絶対あがるにゃ！
    6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ph ｜ 役満にゃー！ ご主人すごいにゃ、こったら手めったにねにゃ！ ぜったいあがるにゃ、ヨシ！
    6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ph ｜ 役満、逃さねにゃ！ 一枚ずつ、慎重にいぐにゃ、集中にゃ！
    6401 ｜ 一姫　　　 ｜ 青森(aomori) / byTone / 一姫(ichihime) / ph ｜ にゃふ〜、役満なんて夢みたいだにゃ。腕が鳴るにゃ！
@@ -4079,11 +4079,11 @@ koushu-handan 全台詞
    6404 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / v / taunt / dr ｜ 国士でごす。完成させられたら、今回だけは満点をあげましょう。
    6406 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ まず画面を横にしましょうびょん。縦では表示が崩れます
    6406 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向き専用に作ってあるびょん
-   6407 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 縦のままだと、少し見づらいですねびょん。まず横にしてみましょう
+   6407 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 縦のままだと、少し見づらいでごすね。まず横にしてみましょう
    6407 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きで、きちんと表示されますびょん
    6408 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ お願いします、まず横にしてくださいびょん。縦だと先に進めませんびょん
    6408 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きにて、お待ちしておりますびょん
-   6409 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ また縦ですねびょん……。何度か申しました通り、まず横に、です
+   6409 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ また縦でごすね……。何度か申しました通り、まず横に、です
    6409 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向き専用と、繰り返しお伝えしておりますびょん
    6410 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 画面を横に。そこから、期待値の高い一手が見えてきますびょん
    6410 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きにて、最善手を落ち着いて考えましょうびょん
@@ -4109,10 +4109,10 @@ koushu-handan 全台詞
    6412 ｜ 先生　　　 ｜ 青森(aomori) / byTone / 先生(sensei) / dr ｜ ここは国士に懸けましょう。一本道を、順を追って完成させる一手でごす。
    6417 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / 攻め(a) ｜ 攻めるさー
    6417 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / 守り(d) ｜ 引くさー
-   6417 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / ae ｜ 際どいしが、やさか、ここは攻めるさー。引いてばかりやしでゃ、ぬぁんも始まらんさー。
-   6417 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / ed ｜ あきさみよー……。だからよ、ここは引くさー。無理しーしても、よくないさー。
-   6417 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / ph ｜ あきさみよー、てーげな手があるさー……役満やさ。こーる配牌、めったにないさー。逃さんよーに、うーまーくいくさー。
-   6417 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / dr ｜ 国士無双が見えてるさー。么九を一つずつ、ゆーたいよーに集めるさー。ゆめのある手やさやー。
+   6417 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / ae ｜ 際どいしが、ここは攻めるさー。引いてばかりやれー、ぬーんも始まらんさー。
+   6417 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / ed ｜ あきさみよー……。だからよ、ここは引くさー。無理しても、よくないさー。
+   6417 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / ph ｜ あきさみよー、でーじな手があるさー……役満やさ。くぬ配牌、めったにないさー。逃さんよーに、うまくいくさー。
+   6417 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / dr ｜ 国士無双が見えてるさー。么九を一つずつ、ゆっくり集めるさー。ゆめのある手やさやー。
    6418 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / デレデレ(dere) / 攻め(a) ｜ 攻めてさー……！ わん、あんたが勝つとこ見たいさー。だいすきな人が負けるとこなんか、見てられんどー……っ。攻めて、わんがついてるさー。
    6418 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / デレデレ(dere) / 攻め(a) ｜ 攻めるやさ……！ ねえ、わんの言うこと信じて……？ あんたのためなら、わん、なんぼでも読み切るさー……っ。
    6418 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / デレデレ(dere) / 攻め(a) ｜ ぜったい攻めるどー……。わん、あんたが勝つとこ見るのが、いちばん幸せやさ……っ。だからよ、前に出て、ね……？
@@ -4127,7 +4127,7 @@ koushu-handan 全台詞
    6418 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / デレデレ(dere) / ae ｜ こわいさー……っ。やしが、だいすきなあんたのためなら、わん、この橋渡れるやさ……！ 一緒に前へ出よ、ね……？ 手、離さんでね。
    6418 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / デレデレ(dere) / ae ｜ 危ないのはわかってるさー……。でもね、わん、あんたに勝ってほしくて……。おねがい、攻めさせて……っ！ わんを信じて、ね。
    6418 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / デレデレ(dere) / ae ｜ ふるえてるさー……わん。でも決めたやさ、攻めるって……！ あんたのためやさ、こわいことないどー……っ。ぜったい勝たせるさー。
-   6418 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / デレデレ(dere) / ae ｜ 際どいしが……わん、引きたくないやさ……！ あんたと勝ちたいさーに……っ。だからよ、おねがい、わんと一緒に攻めて……！
+   6418 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / デレデレ(dere) / ae ｜ 際どいしが……わん、引きたくないやさ……！ あんたと勝ちたいさー……っ。だからよ、おねがい、わんと一緒に攻めて……！
    6418 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / デレデレ(dere) / ed ｜ 危ないさー……！ 引いて、おねがい……っ。わん、あんたが傷つくの、耐えられんやさ……。だいすきだからよ、ね……。
    6418 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / デレデレ(dere) / ed ｜ ここは引くやさ……。ね、わんのおねがい聞いて……？ あんたを失うくらいなら、わん、勝ちなんかどうでもいいどー……っ。無理しないでね。
    6418 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / デレデレ(dere) / ed ｜ 引こ……？ わん、あんたが痛い思いするくらいなら、この局ぜんぶ捨ててもかまわんさー……。それくらい、だいすきやさ……っ。
@@ -4173,8 +4173,8 @@ koushu-handan 全台詞
    6419 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / taunt / dr ｜ これが国士の集め方やさ、目に焼き付けとけ。ふふん、わーは格が違うどー！
    6419 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / taunt / dr ｜ 国士無双、わーが完成させるさー。まあ見てればいいやさ！
    6419 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / v / taunt / dr ｜ 国士なんかわーにかかれば余裕やさ。么九を一本道で、確実に集めるどー！
-   6420 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / r / 本文(main) ｜ 画面、よーこーにしてくぃみそーれー。たてのままやしでゃ、ぬーんも見えんさー
-   6420 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / r / 添え(sub) ｜ これーよーこー向き専用やさ
+   6420 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / r / 本文(main) ｜ 画面、横にしてくぃみそーれー。たてのままやれー、ぬーんも見えんさー
+   6420 ｜ 七人共通・沖縄　 ｜ 沖縄(okinawa) / r / 添え(sub) ｜ これー横向き専用やさ
    6423 ｜ 執事　　　 ｜ 沖縄(okinawa) / byTone / 執事(butler) / v / 攻め(a) ｜ 攻めやびーん
    6423 ｜ 執事　　　 ｜ 沖縄(okinawa) / byTone / 執事(butler) / v / 攻め(a) ｜ 攻めどきやいびーん。そう存じます
    6423 ｜ 執事　　　 ｜ 沖縄(okinawa) / byTone / 執事(butler) / v / 攻め(a) ｜ ここは攻めるが上策やいびーん。ご進言申し上げます
@@ -4245,7 +4245,7 @@ koushu-handan 全台詞
    6423 ｜ 執事　　　 ｜ 沖縄(okinawa) / byTone / 執事(butler) / v / taunt / dr ｜ ふん……国士やいびーん。夢の手と浮かれる前に、手順やいびーん。執事の申す通りになさいませ。
    6423 ｜ 執事　　　 ｜ 沖縄(okinawa) / byTone / 執事(butler) / v / taunt / dr ｜ 国士の道やいびーん。……おや、震えておられますか？ やれやれ、執事がついております、ご安心なさいませ。
    6423 ｜ 執事　　　 ｜ 沖縄(okinawa) / byTone / 執事(butler) / v / taunt / dr ｜ この配牌を無駄になさったら、執事、しばらく口を利きません。……本気やいびーん。一種ずつ、丁寧にでございます。
-   6425 ｜ 執事　　　 ｜ 沖縄(okinawa) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 画面をよーこーにしてくぃみそーれーでございます。たてのままではお給仕ができませんさー
+   6425 ｜ 執事　　　 ｜ 沖縄(okinawa) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 画面を横にしてくぃみそーれー。たてのままではお給仕ができませんさー
    6425 ｜ 執事　　　 ｜ 沖縄(okinawa) / byTone / 執事(butler) / r / variants / 添え(sub) ｜ よーこー向き専用でございますさー
    6426 ｜ 執事　　　 ｜ 沖縄(okinawa) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 恐れながら、たてでは何もお出しできませんさー……。どうかよーこーに構えてくぃみそーれー
    6426 ｜ 執事　　　 ｜ 沖縄(okinawa) / byTone / 執事(butler) / r / variants / 添え(sub) ｜ 執事、よーこー向きにてお待ち申し上げますさー
@@ -4660,7 +4660,7 @@ koushu-handan 全台詞
    6475 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / ae ｜ ここが正念場ですさー。わたくし、攻めますの、ウィ。どうか一緒に、前へ。
    6475 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / ae ｜ 迷いませんさー、ノン。攻めるが最善、わたくしが決めましたの。エレガントに前へ。
    6475 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / ae ｜ ふふっ、際どいくらいがトレビアンですさー。こういう局面、嫌いではありませんの、ウィ。
-   6475 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / ed ｜ ノン、あきさみよことですわねぇ……。ここは退いておきますの。無理は禁物、セ・ラ・ヴィですわ。
+   6475 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / ed ｜ ノン、あきさみよー、危ういことですわねぇ……。ここは退いておきますの。無理は禁物、セ・ラ・ヴィですわ。
    6475 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / ed ｜ 危ういことですさー、ノン……。押せば損の勝る局面、ここは退きますの。引くもエレガンスですわ。
    6475 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / ed ｜ ここは堪えどきやいびーん。無理はなさらないで。
    6475 ｜ マダム　　　 ｜ 沖縄(okinawa) / byTone / マダム(french) / ed ｜ 迷いませんさー、ノン。退くが最善、わたくしが決めましたの。美しく引いてみせますわ、ウィ。
@@ -4765,7 +4765,7 @@ koushu-handan 全台詞
    6486 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / ed ｜ ここは我慢にゃ……。おねがい、引かせてにゃ。ケガしたくないにゃー。
    6486 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / ed ｜ 迷わないにゃ！ 引くって決めたにゃ。かしこく次を狙うにゃ、ヨシ！
    6486 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / ed ｜ ふふん、危ないときは引くにゃ。ごはん食べて、次を待つのが賢いにゃ。
-   6486 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / ph ｜ にゃ──！？ てーげな手があるにゃ、役満にゃ！ご主人すごいにゃ、こんな配牌めったにないにゃ！絶対あがるにゃ！
+   6486 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / ph ｜ にゃ──！？ でーじな手があるにゃ、役満にゃ！ご主人すごいにゃ、こんな配牌めったにないにゃ！絶対あがるにゃ！
    6486 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / ph ｜ 役満にゃー！ ご主人すごいにゃ、こんな手めったにないにゃ！ ぜったいあがるにゃ、ヨシ！
    6486 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / ph ｜ 役満、逃さないにゃ！ 一枚ずつ、慎重にいくにゃ、集中にゃ！
    6486 ｜ 一姫　　　 ｜ 沖縄(okinawa) / byTone / 一姫(ichihime) / ph ｜ にゃふ〜、役満なんて夢みたいやんにゃ。腕が鳴るにゃ！
@@ -4846,15 +4846,15 @@ koushu-handan 全台詞
    6489 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / v / taunt / dr ｜ 国士無双、狙いなさい。採点は先生の役目やいびーん。
    6489 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / v / taunt / dr ｜ 国士やいびーん。完成させられたら、今回だけは満点をあげましょう。
    6491 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ まず画面をよーこーにしましょうさー。たてでは表示が崩れます
-   6491 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ よーこー向き専用に作ってるさー
+   6491 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向き専用に作っておりますさー
    6492 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ たてのままだと、少し見づらいですねさー。まずよーこーにしてみましょう
    6492 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ よーこー向きで、きちんと表示されますさー
    6493 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ お願いします、まずよーこーにしてくださいさー。たてだと先に進めませんさー
    6493 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ よーこー向きにて、お待ちしておりますさー
    6494 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ またたてですねさー……。何度か申しました通り、まずよーこーに、です
    6494 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ よーこー向き専用と、繰り返しお伝えしておりますさー
-   6495 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 画面をよーこーに。そこから、期待値の高い一手が見えてきますさー
-   6495 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ よーこー向きにて、最善手を落ち着いて考えましょうさー
+   6495 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 本文(main) ｜ 画面を横に。そこから、期待値の高い一手が見えてきますさー
+   6495 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / r / variants / 添え(sub) ｜ 横向きにて、最善手を落ち着いて考えましょうさー
    6497 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / ae ｜ 攻守ちょうど五分の局面やいびーんやー。理由を説明しましょう。このバランスなら、放銃の危険より和了の取り分が勝ります。だから攻めを選ぶ、というわけです。
    6497 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / ae ｜ 見た目は五分五分やいびーん。けれど和了率がわずかに上回ります。期待値で攻めが勝つので、前へ出ましょう。
    6497 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / ae ｜ ここが分岐点やいびーん。攻めをお勧めします。数字は前を向いています。
@@ -4877,7 +4877,7 @@ koushu-handan 全台詞
    6497 ｜ 先生　　　 ｜ 沖縄(okinawa) / byTone / 先生(sensei) / dr ｜ ここは国士やいびーん。懸けましょう。一本道を、順を追って完成させる一手です。
    6502 ｜ 七人共通・武士　 ｜ 武士(bushi) / v / 攻め(a) ｜ 攻めるでござる
    6502 ｜ 七人共通・武士　 ｜ 武士(bushi) / v / 守り(d) ｜ 退くでござる
-   6502 ｜ 七人共通・武士　 ｜ 武士(bushi) / v / ae ｜ 際どき局面なり。されど、ここは攻めるべし。退いてばかりをるては、何事も始まらぬ。
+   6502 ｜ 七人共通・武士　 ｜ 武士(bushi) / v / ae ｜ 際どき局面なり。されど、ここは攻めるべし。退いてばかりおっては、何事も始まらぬ。
    6502 ｜ 七人共通・武士　 ｜ 武士(bushi) / v / ed ｜ うむ、危うき配牌よの。ここは退くのが得策。無理を押して、身を滅ぼすべからず。
    6502 ｜ 七人共通・武士　 ｜ 武士(bushi) / v / ph ｜ おお……てんかなる手が見えたり。役満なり！かような配牌、万に一つの僥倖。逃さず、確実に育てるべし。
    6502 ｜ 七人共通・武士　 ｜ 武士(bushi) / v / dr ｜ 国士無双の相、見えたり。么九を一つずつ、静かに集めるべし。夢のある手なり。
@@ -4941,7 +4941,7 @@ koushu-handan 全台詞
    6504 ｜ 七人共通・武士　 ｜ 武士(bushi) / v / taunt / dr ｜ これが国士の集め方でござる、目に焼き付けておかれよ。ふふん、拙者は格が違うぞ！
    6504 ｜ 七人共通・武士　 ｜ 武士(bushi) / v / taunt / dr ｜ 国士無双、拙者が成し遂げてみせるでござる。まあ見ておればよいわ！
    6504 ｜ 七人共通・武士　 ｜ 武士(bushi) / v / taunt / dr ｜ 国士など拙者にかかれば造作もないわ。么九を一本道で、確実に集めてみせるぞ！
-   6505 ｜ 七人共通・武士　 ｜ 武士(bushi) / r / 本文(main) ｜ 画面を横に構へよ。縦のままでは陣形が組めぬ
+   6505 ｜ 七人共通・武士　 ｜ 武士(bushi) / r / 本文(main) ｜ 画面を横に構えよ。縦のままでは陣形が組めぬ
    6505 ｜ 七人共通・武士　 ｜ 武士(bushi) / r / 添え(sub) ｜ これは横向き専用の陣立てなり
    6508 ｜ 執事　　　 ｜ 武士(bushi) / byTone / 執事(butler) / v / 攻め(a) ｜ 攻めにござる
    6508 ｜ 執事　　　 ｜ 武士(bushi) / byTone / 執事(butler) / v / 攻め(a) ｜ 攻めどきかと存じ申す
@@ -5013,7 +5013,7 @@ koushu-handan 全台詞
    6508 ｜ 執事　　　 ｜ 武士(bushi) / byTone / 執事(butler) / v / taunt / dr ｜ ふん……国士にござる。夢の手と浮かれる前に、手順にござる。執事の申す通りになされませ。
    6508 ｜ 執事　　　 ｜ 武士(bushi) / byTone / 執事(butler) / v / taunt / dr ｜ 国士の道が見えており申す。……おや、震えておられるか？ やれやれ、執事がついており申す、ご安心なされませ。
    6508 ｜ 執事　　　 ｜ 武士(bushi) / byTone / 執事(butler) / v / taunt / dr ｜ この配牌を無駄になされたら、執事、しばらく口を利き申さぬ。……本気にござる。一種ずつ、丁寧に、でござる。
-   6510 ｜ 執事　　　 ｜ 武士(bushi) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 画面を横に構えたまえよ。縦のままではお給仕叶わぬとお願い申し上げまする
+   6510 ｜ 執事　　　 ｜ 武士(bushi) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 画面を横に構えたまえよ。縦のままではお給仕叶いませぬゆえ、お願い申し上げまする
    6510 ｜ 執事　　　 ｜ 武士(bushi) / byTone / 執事(butler) / r / variants / 添え(sub) ｜ 横向き専用にござる
    6511 ｜ 執事　　　 ｜ 武士(bushi) / byTone / 執事(butler) / r / variants / 本文(main) ｜ 恐れながら、縦では何もお出し叶わぬ……。どうか横に構えたまえと申し上げまする
    6511 ｜ 執事　　　 ｜ 武士(bushi) / byTone / 執事(butler) / r / variants / 添え(sub) ｜ 執事、横向きにてお待ち申し上げまする
@@ -5219,7 +5219,7 @@ koushu-handan 全台詞
    6533 ｜ ずんだもん　　　 ｜ 武士(bushi) / byTone / ずんだもん(blunt) / r / variants / 添え(sub) ｜ よこむきで、まっておるなり。
    6534 ｜ ずんだもん　　　 ｜ 武士(bushi) / byTone / ずんだもん(blunt) / r / variants / 本文(main) ｜ お、おねがいなり、よこにしてほしいのだー！ たてだとボク、なにもできぬなり。
    6534 ｜ ずんだもん　　　 ｜ 武士(bushi) / byTone / ずんだもん(blunt) / r / variants / 添え(sub) ｜ たのむなり……よこむき、なり。
-   6535 ｜ ずんだもん　　　 ｜ 武士(bushi) / byTone / ずんだもん(blunt) / r / variants / 本文(main) ｜ ま、また たてなのだぞ……？ ボク、こまっておるなり。よこに、してほしいのだゆえ。
+   6535 ｜ ずんだもん　　　 ｜ 武士(bushi) / byTone / ずんだもん(blunt) / r / variants / 本文(main) ｜ ま、また たてなのだぞ……？ ボク、こまっておるなり。よこに、してほしいゆえ。
    6535 ｜ ずんだもん　　　 ｜ 武士(bushi) / byTone / ずんだもん(blunt) / r / variants / 添え(sub) ｜ よこむきせんよーって、いっておるなり。
    6536 ｜ ずんだもん　　　 ｜ 武士(bushi) / byTone / ずんだもん(blunt) / r / variants / 本文(main) ｜ た、たてじゃダメなのだ。くるっとよこに、してほしいなり。
    6536 ｜ ずんだもん　　　 ｜ 武士(bushi) / byTone / ずんだもん(blunt) / r / variants / 添え(sub) ｜ よこむき、それがてっそくなり。
@@ -5313,7 +5313,7 @@ koushu-handan 全台詞
    6541 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、国士配牌に気づいてもおられなんだの？ わたくしがおらねば、どうなることやら。
    6541 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / v / taunt / dr ｜ 国士無双でございまするわよ。么九を一種ずつ。それくらい、言われずともお出来になるでしょう？
    6541 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / v / taunt / dr ｜ ふん、夢のような配牌でございますること。……取りこぼしたら、笑って差し上げまするわね。
-   6543 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横に構えてくださいませる。縦のままでは、わたくし何もできませぬ
+   6543 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ 画面を横に構えてくださいませ。縦のままでは、わたくし何もできませぬ
    6543 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / r / variants / 添え(sub) ｜ 横向き専用にございまする
    6544 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ あら、縦のままですの……？ わたくし、横でないと困りまするの
    6544 ｜ お嬢様　　　 ｜ 武士(bushi) / byTone / お嬢様(lady) / r / variants / 添え(sub) ｜ 横向きにて、お待ちしておりまするわ
@@ -5533,7 +5533,7 @@ koushu-handan 全台詞
    6571 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / ed ｜ ここは我慢にゃ……。おねがい、退かせてにゃ。手傷を負いたくないにゃー。
    6571 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / ed ｜ 迷わぬにゃ！ 退くって決めたにゃ。かしこく次を狙うにゃ、ヨシ！
    6571 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / ed ｜ ふふん、危ういときは退くにゃ。ごはん食べて、次を待つのが賢いにゃ。
-   6571 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / ph ｜ にゃ──！？ てんかな手が見えたり、役満にゃ！ご主人すごいにゃ、かような配牌めったに見えぬにゃ！絶対あがるにゃ！
+   6571 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / ph ｜ にゃ──！？ 天下の手が見えたり、役満にゃ！ご主人すごいにゃ、かような配牌めったに見えぬにゃ！絶対あがるにゃ！
    6571 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / ph ｜ 役満にゃー！ ご主人すごいにゃ、かような手めったに見えぬにゃ！ ぜったいあがるにゃ、ヨシ！
    6571 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / ph ｜ 役満、逃さぬにゃ！ 一枚ずつ、慎重に征くにゃ、集中にゃ！
    6571 ｜ 一姫　　　 ｜ 武士(bushi) / byTone / 一姫(ichihime) / ph ｜ にゃふ〜、役満なんて夢みたいなりにゃ。腕が鳴るにゃ！
@@ -5648,7 +5648,7 @@ koushu-handan 全台詞
    6587 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / ae ｜ ちゃどいけど、ここはせめるよー。ひいてばっかりじゃ、なーんもはじまらないでちゅ。
    6587 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / ed ｜ うーん、あぶないでちゅ……。ここはひいとくよー。むりしたら、だめだめでちゅ。
    6587 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / ph ｜ わーい！すごいてがあるよー……やくまんでちゅ！こんなはいぱい、めったにないでちゅ。にがさないで、だいじにいくよー。
-   6587 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / dr ｜ こくしむそーがみえたよー。ちんちゅうぱいをひとーつずつ、ゆーっくりあつめるよー。ゆめのあるてでちゅ。
+   6587 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / dr ｜ こくしむそーがみえたよー。やおちゅーはいをひとーつずつ、ゆーっくりあつめるよー。ゆめのあるてでちゅ。
    6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / 攻め(a) ｜ せめてよー……！ あたち、あなたがかつとこみたいのでちゅ。だいすきなひとがまけるとこなんて、みてられないもん……っ。せめて、あたちがついてるよー。
    6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / 攻め(a) ｜ せめるでちゅ……！ ねえ、あたちのいうことしんじて……？ あなたのためなら、あたち、なんかいでもよみきっちゃうもん……っ。
    6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / 攻め(a) ｜ ぜったいせめるじょ……。あたち、あなたがかつとこみるのが、いちばんしあわせなんだもん……っ。だから、まえにでて、ね……？
@@ -5671,10 +5671,10 @@ koushu-handan 全台詞
    6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / ed ｜ ひくよー……。あなたがぶじなら、あたちはそれでいいんだもん……。まけたってへいき、あなたがいれば……っ。
    6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / ph ｜ や、やくまんがみえてるよー……！ あたち、あなたがこのてあがるとこそうぞうしたら、もうむねいっぱいで……っ。ていねいにあがろ、ね……？
    6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / ph ｜ やくまんでちゅ……！ あなたのこんなて、みられるなんて……あたち、しあわせすぎてなきそうだもん……っ。おちついて、いっしょにきめよ……？
-   6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / ph ｜ やくまん、ぜったいにがしちゃだめでちゅ……！ あなたのはればたいだもん、あたち、ずーっとみまもってるじょ……っ。
+   6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / ph ｜ やくまん、ぜったいにがしちゃだめでちゅ……！ あなたのはれぶたいだもん、あたち、ずーっとみまもってるじょ……っ。
    6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / ph ｜ こんなて、いっしょうにいっかいかもしれないよー……。あなたといっしょにこのしゅんかんいられるなんて、あたち、ゆめみたいでちゅ……っ。
    6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / ph ｜ きめよ、ね……？ やくまん、あなたならあがれるもん……！ あたち、あなたのことだけみてるでちゅ……っ。
-   6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / dr ｜ こくしがみえてるよー……！ ちんちゅうぱいあつめて、ゆめのいっぽんみちでちゅ……っ。あなたとなら、あたち、どこまでもいけるもん……。
+   6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / dr ｜ こくしがみえてるよー……！ やおちゅーはいあつめて、ゆめのいっぽんみちでちゅ……っ。あなたとなら、あたち、どこまでもいけるもん……。
    6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / dr ｜ こくしむそーでちゅ……！ あなたがこのてをかんせいさせるとこ、あたち、そばでみていたいじょ……っ。
    6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / dr ｜ こくしむそー、ぜったいあつめよ……！ ひとつずつ、あわてないで、ね……？ あたち、ずーっとついてるでちゅ……っ。
    6588 ｜ 七人共通・幼児　 ｜ 幼児(yoji) / v / デレデレ(dere) / dr ｜ こんなはいぱい、めったにこないよー……。あなたとみるこのけしき、あたち、いっしょうわすれないもん……っ。
@@ -6081,7 +6081,7 @@ koushu-handan 全台詞
    6626 ｜ お嬢様　　　 ｜ 幼児(yoji) / byTone / お嬢様(lady) / v / taunt / dr ｜ やれやれ、こくちはいぱいにきづいてなかったの？ わたくちがいないとだめでちゅわね。
    6626 ｜ お嬢様　　　 ｜ 幼児(yoji) / byTone / お嬢様(lady) / v / taunt / dr ｜ こくちむそうでちゅわよ。やおちゅうはいをひとちゅずつ。それくらいできるでちょ？
    6626 ｜ お嬢様　　　 ｜ 幼児(yoji) / byTone / お嬢様(lady) / v / taunt / dr ｜ ふん、ゆめみたいなはいぱいでちゅこと。……とりこぼちたら、わらってあげまちゅわね。
-   6628 ｜ お嬢様　　　 ｜ 幼児(yoji) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ がめんをよこにしてくださいまちゅ。たてだとなーんもできないもの
+   6628 ｜ お嬢様　　　 ｜ 幼児(yoji) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ がめんをよこにしてくだちゃいまち。たてだとなーんもできないもの
    6628 ｜ お嬢様　　　 ｜ 幼児(yoji) / byTone / お嬢様(lady) / r / variants / 添え(sub) ｜ よこむきせんよーでちゅわ
    6629 ｜ お嬢様　　　 ｜ 幼児(yoji) / byTone / お嬢様(lady) / r / variants / 本文(main) ｜ あら、たてのままでちゅの……？ わたくし、よこでないとこまるものでちゅ
    6629 ｜ お嬢様　　　 ｜ 幼児(yoji) / byTone / お嬢様(lady) / r / variants / 添え(sub) ｜ よこむきで、おまちしてまちゅわ
@@ -6285,7 +6285,7 @@ koushu-handan 全台詞
    6650 ｜ 一姫　　　 ｜ 幼児(yoji) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーだよにゃ
    6651 ｜ 一姫　　　 ｜ 幼児(yoji) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ たてだと、なんにもみえないにゃ……。よこにしてほしいにゃ
    6651 ｜ 一姫　　　 ｜ 幼児(yoji) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきで、まってるにゃ
-   6652 ｜ 一姫　　　 ｜ 幼児(yoji) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ おねがいにゃー！ よこにして！ たてだと一姫、こまるにゃ
+   6652 ｜ 一姫　　　 ｜ 幼児(yoji) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ おねがいにゃー！ よこにして！ たてだといちひめ、こまるにゃ
    6652 ｜ 一姫　　　 ｜ 幼児(yoji) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ たのむにゃ……よこむき、にゃ
    6653 ｜ 一姫　　　 ｜ 幼児(yoji) / byTone / 一姫(ichihime) / r / variants / 本文(main) ｜ また たてかにゃ……。よこにするって、いってるにゃ。ごはんまえに、よこに
    6653 ｜ 一姫　　　 ｜ 幼児(yoji) / byTone / 一姫(ichihime) / r / variants / 添え(sub) ｜ よこむきせんよーにゃ。なんかいもいうにゃ
@@ -6457,7 +6457,7 @@ koushu-handan 全台詞
    6690 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / variants / 本文(main) ｜ お、おねがいなのだ、よこにしてほしいのだー！ たてだとボク、なんにもできないのだ。
    6690 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / variants / 添え(sub) ｜ たのむのだ……よこむき、なのだ。
    6691 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / variants / 本文(main) ｜ ま、また たてなのだ……？ ボク、こまってるのだ。よこに、してほしいのだ。
-   6691 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / variants / 添え(sub) ｜ よこむきじゃないって、いってるのだ。
+   6691 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / variants / 添え(sub) ｜ よこむきじゃないとだめって、いってるのだ。
    6692 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / variants / 本文(main) ｜ た、たてじゃダメなのだ。くるっとよこに、してほしいのだ。
    6692 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / variants / 添え(sub) ｜ よこむき、それがてっそくなのだ。
    6695 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / デレデレ(dere) / variants / 本文(main) ｜ よ、よこにしてくれたら、ボクずっとあなたのそばにいられるのだ……っ。だ、だいすきなのだ……。
@@ -6475,7 +6475,7 @@ koushu-handan 全台詞
    6703 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / taunt / variants / 本文(main) ｜ た、たてのまま？ ボクにいわせれば正気じゃないのだ。はやくよこにするのだー。
    6703 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / taunt / variants / 添え(sub) ｜ よこにするくらい、朝飯前のはずなのだ。
    6704 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / taunt / variants / 本文(main) ｜ ふふん、よこにできてこそ一人前なのだ。たてで見えると思ってたなら、あまいのだ。
-   6704 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / taunt / variants / 添え(sub) ｜ たてのままいどむなんて、ボクにひゃくねんはやいのだ。
+   6704 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / taunt / variants / 添え(sub) ｜ たてのままボクにいどむなんて、ひゃくねんはやいのだ。
    6705 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / taunt / variants / 本文(main) ｜ た、たてで見てるひとって、センスがないのだ……。くるっとよこ、それくらいわかるのだ？
    6705 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / taunt / variants / 添え(sub) ｜ よこむき、それができない時点で格がちがうのだ。
    6706 ｜ ずんだもん　　　 ｜ ずんだもん(blunt) / taunt / variants / 本文(main) ｜ ふふん、まだたてなのだ？ ボクのじつりょくは、よこじゃないとみせられないのだ。
@@ -6939,7 +6939,7 @@ koushu-handan 全台詞
    12904 ｜ 現場猫　　　 ｜ 現場猫(cat) / 外し（守り）(loseD) ｜ ……外したな。数だけ見て中身を見ないと、こうなる
    12905 ｜ 現場猫　　　 ｜ 現場猫(cat) / 外し（守り）(loseD) ｜ ……猫牌${cat}枚で決めたオレが甘かった。ヨシとは言えん
    12906 ｜ 現場猫　　　 ｜ 現場猫(cat) / 沈黙(mute) ｜ ……猫牌${cat}枚じゃ、オレは何も言えん帯だ。ヨシとも逃げヨシとも出せん
-   12907 ｜ 現場猫　　　 ｜ 現場猫(cat) / 沈黙(mute) ｜ ……オレの物差しは黙りだ。猫牌${cat}枚は、どっちにも倒れん
+   12907 ｜ 現場猫　　　 ｜ 現場猫(cat) / 沈黙(mute) ｜ ……オレの物差しはだんまりだ。猫牌${cat}枚は、どっちにも倒れん
    12908 ｜ 現場猫　　　 ｜ 現場猫(cat) / 沈黙(mute) ｜ ……この帯ではオレは口を出さん。猫牌${cat}枚、それだけだ
    12912 ｜ 枝豆スイッチ　　 ｜ 枝豆スイッチ(eda) / 当たり（攻め）(winA) ｜ 枝豆の勝ちなのだ。枝豆の数だけで当てたのだ
    12913 ｜ 枝豆スイッチ　　 ｜ 枝豆スイッチ(eda) / 当たり（攻め）(winA) ｜ 当たったのだ。枝豆${eda}組は伊達じゃないのだ
@@ -7069,7 +7069,7 @@ koushu-handan 全台詞
    12815 ｜ 組なのだ。攻めと言えるのは4組からで、この手は届いてないのだ。
    12816 ｜ 組の数だけでは、どっちとも言えないのだ
    12819 ｜ 枝豆
-   12819 ｜ 組なのだ。同じ牌の組が4組もあるのだ。手の軸はできてるのだ。攻めなのだ
+   12819 ｜ 組なのだ。同じ牌の組が4組以上あるのだ。手の軸はできてるのだ。攻めなのだ
    12820 ｜ 枝豆
    12820 ｜ 組なのだ。同じ牌の組が1組以下では、手の軸が立たないのだ。
    12821 ｜ 枝豆が薄い、守りヨシなのだ
@@ -7108,7 +7108,7 @@ koushu-handan 全台詞
    12851 ｜ 向聴
    12851 ｜ シャンテン
    12852 ｜ 中身を見るぞ。
-   12853 ｜ 。オレの物差しは黙りだが、散らばり方だけは見ておけ
+   12853 ｜ 。オレの物差しはだんまりだが、散らばり方だけは見ておけ
    12854 ｜ 。数え方が割れたときは、牌の散らばりを見るしかない
    12855 ｜ 。二人とも黙っていても、牌の散らばりは残る
    12856 ｜ 。二人が同じ方を向いても、決めるのは牌の散らばりだ
@@ -7122,7 +7122,7 @@ koushu-handan 全台詞
    12862 ｜ シャンテン
    12862 ｜ なのだ
    12863 ｜ 中身を見るのだ。
-   12864 ｜ 。枝豆の物差しは黙りだけど、形の数は数えられるのだ
+   12864 ｜ 。枝豆の物差しはだんまりだけど、形の数は数えられるのだ
    12865 ｜ 。数え方が割れても、形の数を見れば分かるのだ
    12866 ｜ 。二人とも黙っていても、形の数は数えられるのだ
    12867 ｜ 。二人が揃っていても、形の数までは数えていないのだ
