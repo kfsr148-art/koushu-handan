@@ -1299,11 +1299,14 @@
   function advBuildEnding(kind){
     const t = advSt, d = t.deadCount, name = ADV_NAME[t.culprit];
     if(kind === 'win'){
+      // 枠 1133 足し4：帳面から来た勝ちの幕は畳む（_tt）。字は今の物を使い、同じ調子で続く頁だけ一枚に寄せるか数を減らす
+      const _tt = ADV_TECHO && ADV_END_TATAMI && !!t.techo;
       const p = [
         '「——ロン！」',
         '十三枚目の嘘、【中】。\n\n' + name + 'は、静かに項垂れた。',
         'その【中】は、猫室で茶色猫の手からこぼれ落ちた牌だった。'
       ];
+      if(_tt) p.splice(1, 2, p[1] + '\n\n' + p[2]);
       if(t.noteWit && t.noteAlly){
         var _wk = t.wits.filter(function(k){ return t.witTile[k]; })[0];
         p.push('「あの晩は自室から一歩も出ていない」——だが、その嘘はもう崩れている。\n\nアリバイは崩れた——' + ADV_NAME[_wk] + 'が、あの時間、' + name + 'を' + t.witSpot + 'で見ている。');
@@ -1312,7 +1315,7 @@
       p.push('観念したように、' + name + 'は語りはじめた。\n\n——なぜ、やったのかを。');
       ADV_CONFESS[t.culprit].forEach(function(pg){ p.push(pg); });
       p.push(name + 'は、ぽつりと動機を漏らした。\n\n' + ADV_MOTIVE[t.culprit]);
-      p.push(ADV_FEAR[t.culprit]);
+      if(!_tt) p.push(ADV_FEAR[t.culprit]);   // 足し4：身の上（ADV_CONFESS）と同じ話の言い直しなので、畳む時は出さない
       p.push(ADV_GENBA[t.culprit]);
       var _P7 = ['butler','strategist','blunt','lady','french','ichihime','sensei'];
       var _pk = _P7.filter(function(k){ return t.joined[k]; });
@@ -1321,11 +1324,18 @@
         p.push('廊下が、騒がしくなった。\n\n誰も呼んでいないのに、みんな集まってくる。');
         if(_pk.length >= 2 && ADV_PAIR[_pk[0] + '|' + _pk[1]]) p.push(ADV_PAIR[_pk[0] + '|' + _pk[1]]);
         p.push('……誰に頼まれたわけでもなく、\n客たちは真顔で、' + name + 'を庇いはじめた。');
-        _lv.slice().sort(function(a,b){ return (t.joined[b]?1:0) - (t.joined[a]?1:0); }).slice(0,3).forEach(function(k){ p.push(ADV_DEFEND[k]); });
+        _lv.slice().sort(function(a,b){ return (t.joined[b]?1:0) - (t.joined[a]?1:0); }).slice(0, _tt ? 2 : 3).forEach(function(k){ p.push(ADV_DEFEND[k]); });   // 足し4：庇いは二人まで
+        var _gr = _lv.slice().sort(function(a, b){ return (t.joined[b]?1:0) - (t.joined[a]?1:0); }).slice(0,3).map(function(k){ return ADV_GRUDGE[k]; });
+        if(_tt){
+          // 足し4：「あの方は」の後の悪事は一枚に並べる（長ければ advEndSplit が行の切れ目で分ける）。真顔と拍手も一枚に
+          p.push('……そういえば、と誰かが言った。\n\n「あの方は」\n\n' + _gr.join('\n'));
+          p.push('——誰も、笑わなかった。\n\n全員、真顔だった。\n\n' + '口々の庇いは、いつしか称賛に変わっていた。\n\n「見事なご判断」「よい手際だ」\n\n……拍手まで、起きた。');
+        } else {
         p.push('……そういえば、と誰かが言った。\n\n「あの方は」');
-        _lv.slice().sort(function(a, b){ return (t.joined[b]?1:0) - (t.joined[a]?1:0); }).slice(0,3).forEach(function(k){ p.push(ADV_GRUDGE[k]); });
+        _gr.forEach(function(s){ p.push(s); });
         p.push('——誰も、笑わなかった。\n\n全員、真顔だった。');
         p.push('口々の庇いは、いつしか称賛に変わっていた。\n\n「見事なご判断」「よい手際だ」\n\n……拍手まで、起きた。');
+        }
       } else {
         p.push('廊下は、静かなままだった。\n\n……庇いに来る者は、もういない。');
       }
@@ -1338,7 +1348,7 @@
                    .sort(function(a, b){ return (t.joined[b]?1:0) - (t.joined[a]?1:0); });
       if(_bl.length){
         p.push('……それで、と誰かが言った。\n\n「そもそも、この騒ぎを掘り返したのは、誰なんだ」\n\n視線が、いっせいに、こちらを向いた。');
-        _bl.slice(0,4).forEach(function(k){ p.push(ADV_BLAME[k]); });
+        _bl.slice(0, _tt ? 2 : 4).forEach(function(k){ p.push(ADV_BLAME[k]); });   // 足し4：責めは二人まで
         p.push('最後に、誰かが静かに言った。\n\n「——警察猫には、もう報せてある」');
       } else if(_lv.length){
         p.push('……それで、と誰かが言った。\n\n「そもそも、この騒ぎを掘り返したのは、誰なんだ」\n\n視線が、いっせいに、こちらを向いた。\n\n——けれど、誰も、続けなかった。');
@@ -1547,7 +1557,15 @@
       '容疑者は、七人。\n奇妙なことに、全員が茶色猫を憎んでいた——',
       '船の部屋をまわり、証拠の牌を13枚あつめよ。\nそろったら——犯人の嘘に「ロン」！'
     ];
-    if(ADV_TECHO) advEndPages = advEndPages.slice(0, 4);   // 帳面の形（枠 1051）：五枚目（牌13枚の言付け）の代わりに帳面の表紙の字を出す
+    if(ADV_TECHO) advEndPages = advEndPages.slice(0, 4);
+    // 枠 1133 足し1：始まりの場面。現場猫は悲鳴の前から猫室にいて、壁牌に「ヨシ」をした所で崩れる（五枚まで・試しの台本が「次へ」を五回押す）
+    if(ADV_TECHO && ADV_OPEN_V2) advEndPages = [
+      advEndPages[0],
+      '猫室。茶色猫が、壁牌にもたれて昼寝をしている。\n\nその前に、現場猫が立っていた。\n——いつから居たのかは、誰も知らない。',
+      '現場猫が、ぐらつく壁牌を指差す。\n\n現場猫「……壁牌、確認。寄りかかり、確認。\n——ヨシ！」',
+      'ガラガラガラ——\n……悲鳴。\n\n茶色猫が、崩れた壁牌の下敷きで悶絶していた。\n壁の向こうで、足音が一つ遠ざかる。\n\n現場猫「……ヨシ、だったはずだ」',
+      advEndPages[3]
+    ];   // 帳面の形（枠 1051）：五枚目（牌13枚の言付け）の代わりに帳面の表紙の字を出す
     advEndIdx = 0;
     advView = 'intro';
     advRender();
@@ -2357,8 +2375,16 @@
   //   行動力は ADV_TECHO_AP の一か所（初歩・中級・上級）。
   // ============================================================
   const ADV_TECHO = true;
+  /* 枠 1133 足し1：帳面の形の始まりの場面（悲鳴の前から、現場猫がそこにいる）。false にすると前の四枚へ戻る */
+  const ADV_OPEN_V2 = true;
+  /* 枠 1133 足し4：帳面から来た勝ちの幕切れを畳む（筋は残し、同じ調子の繰り返しだけ減らす）。false にすると前の幕切れへ戻る */
+  const ADV_END_TATAMI = true;
   /* 帳面の作り：始め */
-  const ADV_TECHO_AP = [14, 13, 12];   // 行動力（初歩・中級・上級）。数を替える時はここだけ
+  /* 枠 1133（三つ目の版）：犯人が置いた偽の物証。false にすると前の形（物証は全部本当・上級の行動力 12）へ戻る */
+  const ADV_FAKE = true;
+  /* 枠 1133 足し8：帳面の端のネルソン（呼ぶと舵が空き、6手で座礁）。false にすると前の形（帳面にネルソンは出ない）へ戻る */
+  const ADV_NELSON = true;
+  const ADV_TECHO_AP = [14, 13, ADV_FAKE ? 13 : 12];   // 行動力（初歩・中級・上級）。数を替える時はここだけ。枠 1133：上級は偽の物証が必ず一枚出るので 12 → 13（人に近い手の勝ち 46% → 53%・前は 62%）
   /* 遊びの作り（画面に触らない）。枠 1049 の試作 shisaku.html の作りをそのまま写した。周回の台本はこの間だけを切り出して回す。 */
   var ADV_KH = (function(){
     'use strict';
@@ -2384,6 +2410,9 @@
     /* 枠 1083・1085・1086 の出る割合（周回の台本で回して決めた。訳は w1083 の札）。same＝サメの居る周回／axe＝斧を握る者が出る周回／
        item1・item3＝拾える物が一つ・三つの周回（残りは二つ）／items＝拾える物を置くか */
     var EX = {same:[1, 0.7, 0.3], axe:[0.5, 0.5, 0.45], axeEarly:[7, 5, 4], item1:0.3, item3:0.15, items:true, dry0:0, dry:3};
+    /* 枠 1133：偽の物証の出る割合（初歩は無し・中級は半分の周回で一枚・上級は必ず一枚）。nel＝ネルソンを連れて座礁するまでの手数 */
+    EX.fake = ADV_FAKE ? [0, 0.5, 1] : [0, 0, 0];
+    EX.nel = 6;
     function exv(k, lv){ var v = EX[k]; return Array.isArray(v) ? v[lv] : v; }   // 段ごとに替えられる（[初歩, 中級, 上級]）
     function pick(a, r){ return a[Math.floor(r() * a.length)]; }
     function shuffle(a, r){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -2468,22 +2497,92 @@
         var ni = EX.items ? ((u[5] < EX.item1) ? 1 : (u[5] < EX.item1 + EX.item3 ? 3 : 2)) : 0;
         var ik = shuffle(['helmet','niku','niboshi'], r2), ir = shuffle([0,1,2,3,4,5,6], r2), items = [];
         for(var q3 = 0; q3 < ni; q3++) items.push({k:ik[q3], room:ir[q3]});
-        return {lv:lv, c:c, wi:wi, w:w, liars:liars, claim:claim, s14:s14, s16:s16, wani:wani,
-                killOrder:killOrder, seed:seed, X:X, same:same, axe:axe, items:items};
+        /* 枠 1133 足し8：ネルソンの見回り日誌（三組目の本当の組。14号室・16号室の紙とかぶらない） */
+        var sCap = {a:w.pairs[pi[2]][0], b:w.pairs[pi[2]][1], r:w.pairs[pi[2]][0]};
+        var RR = {lv:lv, c:c, wi:wi, w:w, liars:liars, claim:claim, s14:s14, s16:s16, wani:wani,
+                killOrder:killOrder, seed:seed, X:X, same:same, axe:axe, items:items, sCap:sCap, fake:null};
+        /* 枠 1133：偽の物証は、また別の種で引く（前からある周回の作りは一つも変わらない） */
+        RR.fake = pickFake(RR, mkRng((seed ^ 0x2C1B3C6D) >>> 0));
+        return RR;
       }
       throw new Error('round gen failed');
     }
+    /* ===== 枠 1133：犯人が置いた偽の物証 =====
+       犯人が、無実の客 X の物を、X がいなかった部屋 F に置く（拾った時の文も紙も本物と同じ「F：X の物。あの時刻、X はここにいた」）。
+       置き方の決まり：(1) 本当ではない (2) 見回りの走り書き・給仕の伝票・互いに指し合う本当の組（嘘をつかない二人）のどれかと必ず食い違う
+       (3) 偽に線を引けば、集められる紙だけで犯人が一人に絞れる。合う置き方が一つも無ければ、その周は偽なし。 */
+    function roomPred(F, X){ return function(w){ return hosted(w, F) === X; }; }
+    function sightPred(s){ return function(w){ return w.part[s.a] === s.b && w.host[s.a] === s.r; }; }
+    function disjoint(p, q){ for(var i = 0; i < W.length; i++){ var w = W[i]; if(p(w) && q(w)) return false; } return true; }
+    function fakeWits(R, F, X){
+      var out = [], p = roomPred(F, X), w = R.w;
+      if(disjoint(p, sightPred(R.s14))) out.push({k:'s14', a:R.s14.a, b:R.s14.b, r:R.s14.r});
+      if(disjoint(p, sightPred(R.s16))) out.push({k:'s16', a:R.s16.a, b:R.s16.b, r:R.s16.r});
+      w.pairs.forEach(function(pr){
+        var a = pr[0], b = pr[1];
+        if(R.liars.indexOf(a) >= 0 || R.liars.indexOf(b) >= 0) return;   // 嘘をつく者の組は、緑の線にならない
+        if(disjoint(p, sightPred({a:a, b:b, r:w.host[a]}))) out.push({k:'pair', a:a, b:b, r:w.host[a]});
+      });
+      return out;
+    }
+    /* 集められる紙を全部集め、崩せる嘘を全部崩した時に、犯人が一人に絞れるか（偽があれば線を引いた後で） */
+    function solveStatic(g){
+      var R = g.R, w = R.w, more = true;
+      while(more){
+        more = false;
+        if(g.K.culprits().length === 1) return true;
+        [R.c].concat(R.liars).forEach(function(a){
+          if(more || g.K.conf[a] || g.K.nalibi === a) return;
+          for(var i = 0; i < g.cards.length; i++){
+            var cd = g.cards[i];
+            if(trusted(g, cd) && contradicts(g, a, cd)){
+              if(a === R.c){ g.K.addNalibi(a); g.cards.push({type:'nalibi', who:a}); }
+              else { g.K.addConf(a, w.part[a], w.host[a]); g.cards.push({type:'conf', who:a, p:w.part[a], r:w.host[a]}); }
+              more = true; return;
+            }
+          }
+        });
+      }
+      return g.K.culprits().length === 1;
+    }
+    function staticRound(R, F, X){
+      var K = new Know(F >= 0 ? 1 : 0), cards = [], g = {R:R, K:K, cards:cards, axe:null};
+      for(var a = 0; a < 7; a++){ K.addClaim(a, R.claim[a]); cards.push({type:'claim', who:a}); }
+      for(var i = 0; i < 7; i++){
+        var gg = (i === F) ? X : hosted(R.w, i);
+        K.addRoom(i, gg); cards.push({type:'room', room:i, g:gg, struck:(i === F)});
+      }
+      if(F >= 0) K.strikeRoom(F, X);
+      [R.s14, R.s16].forEach(function(s){ K.addSight(s); cards.push({type:'sight', a:s.a, b:s.b, r:s.r}); });
+      return g;
+    }
+    function fakeSolvable(R, F, X){ return solveStatic(staticRound(R, F, X)); }
+    function pickFake(R, r){
+      if(!(r() < exv('fake', R.lv))) return null;
+      var opts = [];
+      for(var F = 0; F < 7; F++) for(var X = 0; X < 7; X++){ if(X !== R.c && X !== F && hosted(R.w, F) !== X) opts.push([F, X]); }
+      opts = shuffle(opts, r);
+      for(var i = 0; i < opts.length; i++){
+        var F2 = opts[i][0], X2 = opts[i][1], wt = fakeWits(R, F2, X2);
+        if(!wt.length || !fakeSolvable(R, F2, X2)) continue;
+        return {room:F2, g:X2, wit:wt[0]};
+      }
+      return null;
+    }
 
     /* 知っている事（遊ぶ人の帳面と同じ中身）。合う世の中だけを残していく。 */
-    function Know(){
+    /* fk（枠 1133）：部屋の物証のうち、偽かもしれない枚数（偽の出る段は 1・出ない段は 0）。lr＝世の中ごとの、物証と合わない枚数 */
+    function Know(fk){
       this.alive = new Int32Array(W.length); for(var i = 0; i < W.length; i++) this.alive[i] = i;
       this.n = W.length; this.lc = new Int8Array(W.length);
       this.claim = []; this.conf = []; this.nalibi = -1;
+      this.fk = fk || 0; this.lr = new Int8Array(W.length);
     }
     Know.prototype.clone = function(){
       var k = Object.create(Know.prototype);
       k.alive = this.alive.slice(0, this.n); k.n = this.n; k.lc = this.lc.slice();
-      k.claim = this.claim.slice(); k.conf = this.conf.slice(); k.nalibi = this.nalibi; return k;
+      k.claim = this.claim.slice(); k.conf = this.conf.slice(); k.nalibi = this.nalibi;
+      k.fk = this.fk; k.lr = this.lr.slice(); return k;
     };
     Know.prototype.filter = function(fn){
       var a = this.alive, m = 0;
@@ -2501,7 +2600,10 @@
       var b = cl.w, cb = this.claim[b];
       if(cb && cb.w === a) this.filter(function(w){ return cm(w, a, cl) && cm(w, b, cb); });
     };
-    Know.prototype.addRoom = function(i, g){ this.filter(function(w){ return hosted(w, i) === g; }); };
+    // 枠 1133：偽の出る段では、合わない物証が fk 枚までの世の中を残す（fk＝0 なら前と同じ）
+    Know.prototype.addRoom = function(i, g){ var lr = this.lr, fk = this.fk; this.filter(function(w, wi){ if(hosted(w, i) === g) return true; lr[wi]++; return lr[wi] <= fk; }); };
+    // 偽に線を引いた：その物証と合う世の中を外す（残りの物証は全部本当になる）
+    Know.prototype.strikeRoom = function(i, g){ this.filter(function(w){ return hosted(w, i) !== g; }); };
     Know.prototype.addSight = function(s){ this.filter(function(w){ return w.part[s.a] === s.b && w.host[s.a] === s.r; }); };
     Know.prototype.addConf = function(a, p, rr){ this.conf[a] = {w:p, r:rr}; this.filter(function(w){ return w.c !== a && w.part[a] === p && w.host[a] === rr; }); };
     Know.prototype.addNalibi = function(a){ this.nalibi = a; this.filter(function(w){ return w.c === a; }); };
@@ -2515,12 +2617,14 @@
       opt = opt || {};
       var L = LV[R.lv];
       var g = {R:R, L:L, ap:(opt.ap || L.ap), night:(opt.night != null ? opt.night : L.night), pen:(opt.pen || L.pen),
-        saves:(opt.saves != null ? opt.saves : L.saves), spent:0, K:new Know(), heard:[], searched:[], dead:[], deadCount:0,
+        saves:(opt.saves != null ? opt.saves : L.saves), spent:0, K:new Know(exv('fake', R.lv) > 0 ? 1 : 0), heard:[], searched:[], dead:[], deadCount:0,
         disarmed:[], trapDone:[], room:-1, waniHere:null, waniUsed:[], resolved:[], misses:0, broken:0, confronts:0,
         over:false, result:null, cards:[], log:[], acts:[], clearedBy:[], waniSeen:0,
         // 枠 1083・1085・1086
         kitten:(opt.kitten != null ? !!opt.kitten : true), sameHere:false, sameUsed:false, sameSeen:0,
-        axe:null, axeMet:0, screamed:false, boxCard:false, inv:{}, got:[], used:{helmet:0, niku:0, niboshi:0}, dry:0};
+        axe:null, axeMet:0, screamed:false, boxCard:false, inv:{}, got:[], used:{helmet:0, niku:0, niboshi:0}, dry:0,
+        // 枠 1133：fakeId＝拾った偽の物証の紙の番号（画面には出さない）／cap＝帳面の端のネルソン（足し8）
+        fakeId:null, fakeFound:false, pairs:0, cap:{called:false, with:false, away:0, auto:false}};
       lookBox(g);   // 遊びは廊下から始まる
       return g;
     }
@@ -2648,7 +2752,17 @@
     function spend(g, n){
       for(var i = 0; i < n && !g.over; i++){
         g.ap--; g.spent++;
+        // 枠 1133 足し8：ネルソンを連れている間は、使った行動力を数える。3・4・5 手目に前触れ、6 手目で座礁（行動力切れと同じ手なら座礁が先）
+        var CP = g.cap;
+        if(CP.with && !CP.auto){
+          CP.away++;
+          if(CP.away === EX.nel - 3){ say(g, '現場猫「……舵、だれも握っていないみたいです」', 'omen'); say(g, 'ネルソン「慌てない、慌てない、ひと休み、ひと休み」', 'omen'); }
+          else if(CP.away === EX.nel - 2){ say(g, '現場猫「……水の音が、さっきより近いような」', 'omen'); say(g, 'ネルソン「心配するな、大丈夫、なんとかなる」', 'omen'); }
+          else if(CP.away === EX.nel - 1){ say(g, '現場猫「……陸か⁈」', 'omen'); say(g, 'ネルソン「生まれては、死ぬるなり。釈迦も達磨も、猫も杓子も」', 'omen'); }
+          else if(CP.away >= EX.nel){ end(g, 'aground'); return false; }
+        }
         if(g.ap <= 0){ end(g, 'ap'); return false; }
+        if(CP.with) continue;   // 足し8：ネルソンが一緒にいる間は、客が襲われない
         // 枠 1085：斧の周回だけ、最初の悲鳴を EX.axeEarly 手ぶん早める（夜はその後もいつもの刻から）
         //   早めた悲鳴の分は、夜の初めの一手を空けて返す（一周に襲われる数は前と同じまま・夜で全員がやられて終わる事を増やさない）
         if(g.ap <= g.night && g.nightSkip){ g.nightSkip = false; continue; }
@@ -2689,6 +2803,7 @@
     function trusted(g, card){
       if(card.type === 'claim' || card.type === 'note') return isMutual(g, card.who) && !g.K.conf[card.who] && g.K.nalibi !== card.who;
       if(card.type === 'axe') return false;   // 枠 1086：斧の客の「悲鳴の後に取った」は言い分
+      if(card.struck) return false;   // 枠 1133：線を引いた偽の物証は、数えから外す
       return true;
     }
     function cardMatch(g, w, card){
@@ -2737,6 +2852,7 @@
       var cl = [];
       for(var a = 0; a < 7; a++) if(isMutual(g, a)) cl[a] = true;
       g.cards.forEach(function(c){
+        if(c.struck) return;   // 枠 1133：線を引いた偽の物証では消さない
         if(c.type === 'room' && c.g >= 0){ cl[c.room] = true; cl[c.g] = true; }
         if(c.type === 'sight'){ cl[c.a] = true; cl[c.b] = true; }
         if(c.type === 'axeok') cl[c.who] = true;
@@ -2825,10 +2941,13 @@
       g.searched[room] = true;
       var w = g.R.w;
       if(room < 7){
-        var gg = hosted(w, room);
+        // 枠 1133：犯人が偽を置いた部屋では、本当の跡の代わりに置かれた物が落ちている（文も紙も本物と同じ）
+        var FK = g.R.fake, isFake = !!FK && FK.room === room;
+        var gg = isFake ? FK.g : hosted(w, room);
         g.K.addRoom(room, gg);
         if(gg >= 0){
-          addCard(g, {type:'room', room:room, g:gg, text:RNAME[room] + '：' + NAME[gg] + 'の' + ITEM[gg] + '。あの時刻、' + NAME[gg] + 'はここにいた'});
+          var rc = addCard(g, {type:'room', room:room, g:gg, text:RNAME[room] + '：' + NAME[gg] + 'の' + ITEM[gg] + '。あの時刻、' + NAME[gg] + 'はここにいた'});
+          if(isFake) g.fakeId = rc.id;
           say(g, '「しらべる」…… ' + NAME[gg] + 'の' + ITEM[gg] + 'が落ちている。\nあの時刻、' + NAME[gg] + 'は、この部屋にいたらしい。');
         } else {
           addCard(g, {type:'room', room:room, g:-1, text:RNAME[room] + '：あの時刻、誰もいなかった跡'});
@@ -2917,6 +3036,85 @@
       }
       return ok;
     }
+    /* ===== 枠 1133：紙と紙の突き合わせ（偽の物証に線を引く） =====
+       二枚が同じ世の中では両方本当になれない時、片方が置かれた偽なら、その一枚に線を引いて数えから外す。
+       外れ（偽が入っていない・食い違っていない）は、突き合わせの外れと同じだけ行動力が減る。 */
+    function pairContra(g, A, B){
+      for(var i = 0; i < W.length; i++){ var w = W[i]; if(cardMatch(g, w, A) && cardMatch(g, w, B)) return false; }
+      return true;
+    }
+    function cardHas(c, p){ return c.who === p || c.g === p || c.a === p || c.b === p || c.room === p || c.p === p; }
+    function pairCheck(g, i, j){
+      if(g.over || i === j) return null;
+      var A = g.cards[i], B = g.cards[j]; if(!A || !B || A.struck || B.struck) return null;
+      g.acts.push(['pair', i, j]);
+      g.pairs++;
+      var fid = g.fakeId, F = (fid === i) ? A : ((fid === j) ? B : null), other = (F === A) ? B : A;
+      var ok = !!F && trusted(g, other) && pairContra(g, F, other);
+      say(g, '現場猫は、帳面の二枚を並べた。\n「' + A.text + '」\n「' + B.text + '」');
+      if(ok){
+        F.struck = true; g.fakeFound = true;
+        g.K.strikeRoom(F.room, F.g);
+        var dup = cardHas(other, F.g) ? F.g : F.room;   // 二か所にいる事になる者
+        say(g, '……' + NAME[dup] + 'が、同じ時刻に、二か所にいる事になる。\n現場猫「' + NAME[dup] + 'は、一人だ。……一人のはずだ」\n現場猫「' + ITEM[F.g] + '、落とし主、確認。落とした覚え、無し。\n——置かれた物だ。ヨシ！」\n（' + RNAME[F.room] + 'の紙に、線を引いた。数えから外す）', 'good');
+        spend(g, 1);
+      } else {
+        g.misses++;
+        say(g, '……どちらも、置かれた物ではなかった。\n現場猫「……並べただけだったな」\n（外れ。行動力が ' + g.pen + ' 減った）', 'bad');
+        spend(g, g.pen);
+      }
+      return ok;
+    }
+    /* 推理を外さない手の「紙と紙」：見回りの紙・給仕の伝票・緑の線（偽にならない紙）と食い違う物証は、偽と決まる */
+    function pairOption(g){
+      if(g.fakeFound || !g.K.fk) return null;
+      for(var i = 0; i < g.cards.length; i++){
+        var A = g.cards[i]; if(A.type !== 'room' || A.struck) continue;
+        for(var j = 0; j < g.cards.length; j++){
+          var B = g.cards[j]; if(j === i || B.type === 'room' || !trusted(g, B)) continue;
+          if(pairContra(g, A, B)) return {t:'pair', i:i, j:j, cost:1};
+        }
+      }
+      return null;
+    }
+    /* 物証が偽かもしれない間は、帳面の世の中の全部で合う物証だけを「確か」に使う（推理を外さない手の突きつけ） */
+    function sureCard(g, c){
+      if(c.type !== 'room' || !g.K.fk || g.fakeFound) return true;
+      var K = g.K; for(var i = 0; i < K.n; i++){ if(hosted(W[K.alive[i]], c.room) !== c.g) return false; }
+      return true;
+    }
+    /* ===== 枠 1133 足し8：帳面の端のネルソン ===== */
+    function capCall(g){
+      var C = g.cap;
+      if(g.over || C.called) return false;
+      g.acts.push(['capcall']);
+      C.called = true;
+      say(g, 'ネルソン「……よかろう。この船の舵、しばし預けるとしよう」', 'good');
+      var s = g.R.sCap;
+      g.K.addSight(s);
+      addCard(g, {type:'sight', a:s.a, b:s.b, r:s.r, text:'船長の見回り日誌：あの時刻、' + RNAME[s.r] + 'に' + NAME[s.a] + 'と' + NAME[s.b]});
+      say(g, 'ネルソン「舵を預ける代わりだ。わしの日誌を、一枚やろう」\n『あの時刻、' + RNAME[s.r] + 'に' + NAME[s.a] + 'と' + NAME[s.b] + '。見回り済み』');
+      spend(g, 1);   // 呼ぶ一手は、舵を離れた手に数えない
+      if(!g.over) C.with = true;
+      return true;
+    }
+    function capBack(g){
+      var C = g.cap;
+      if(g.over || !C.with) return false;
+      g.acts.push(['capback']);
+      C.with = false;
+      say(g, 'ネルソン「うむ。では、舵へ戻るとしよう」\n（ネルソンは、舵へ戻った）');
+      return true;
+    }
+    function capAuto(g){
+      var C = g.cap;
+      if(g.over || !C.with || C.auto) return false;
+      g.acts.push(['capauto']);
+      C.auto = true;   // 以後、舵を離れた手は数えない。座礁は起きない
+      say(g, '探偵猫「……自動操作スイッチ、オン」', 'good');
+      say(g, 'ネルソン「ほう、便利なものだな」');
+      return true;
+    }
     function name(g, a, cardId){
       if(g.over) return;
       g.acts.push(['name', a, cardId]);
@@ -2978,7 +3176,9 @@
       }
       for(var b = 0; b < 7; b++){
         if(!g.heard[b] || g.dead[b] || g.K.conf[b] || g.K.nalibi === b) continue;
-        var pc = proofCard(g, b); if(pc) out.push({t:'conf', a:b, card:pc.id, cost:1});
+        var pc = null;
+        for(var ci = 0; ci < g.cards.length && !pc; ci++){ var cc = g.cards[ci]; if(trusted(g, cc) && sureCard(g, cc) && contradicts(g, b, cc)) pc = cc; }   // 枠 1133：偽かもしれない物証では突きつけない
+        if(pc) out.push({t:'conf', a:b, card:pc.id, cost:1});
       }
       return out;
     }
@@ -3023,6 +3223,7 @@
       while(!g.over){
         var cs = g.K.culprits();
         if(cs.length === 1){ g.decidedAt = g.spent; name(g, cs[0], solverBasis(g, cs[0])); break; }
+        var pp = pairOption(g); if(pp){ pairCheck(g, pp.i, pp.j); continue; }   // 枠 1133
         var o = bestOption(g);
         if(!o){ g.guessed = true; name(g, cs[0], null); break; }
         doOption(g, o, true);
@@ -3038,6 +3239,7 @@
         if(cs.length === 1){ g.decidedAt = g.spent; name(g, cs[0], solverBasis(g, cs[0])); break; }
         if(g.ap <= H.guessAt || (cs.length <= 2 && r() < H.rush)){ g.guessed = true; name(g, pick(cs, r), null); break; }
         var miss = H.omenMiss[R.lv];
+        if(g.K.fk && !g.fakeFound && r() >= H.slip){ var pp = pairOption(g); if(pp){ pairCheck(g, pp.i, pp.j); continue; } }   // 枠 1133：偽の出る段だけ（ほかの段の手の並びは前と同じ）
         if(r() < H.badConf){
           var reds = redPairs(g);
           if(reds.length && g.cards.length){
@@ -3081,7 +3283,8 @@
         if(act[0] === 'h'){ s.heard[act[1]] = true; s.K.addClaim(act[1], R.claim[act[1]]); s.cards.push({type:'claim', who:act[1]}); }
         else if(act[0] === 's'){
           var i = act[1];
-          if(i < 7){ s.K.addRoom(i, hosted(w, i)); s.cards.push({type:'room', room:i, g:hosted(w, i)}); }
+          if(i < 7 && R.fake && R.fake.room === i){ s.K.strikeRoom(i, R.fake.g); s.cards.push({type:'room', room:i, g:R.fake.g, struck:true}); }   // 枠 1133：答えを知っていれば、置かれた物は偽と分かる
+          else if(i < 7){ s.K.addRoom(i, hosted(w, i)); s.cards.push({type:'room', room:i, g:hosted(w, i)}); }
           else { var sg = (i === 7) ? R.s14 : R.s16; s.K.addSight(sg); s.cards.push({type:'sight', a:sg.a, b:sg.b, r:sg.r}); }
         } else if(act[0] === 'c'){
           var a = act[1];
@@ -3123,7 +3326,9 @@
       omenText:omenText, lines:lines, cleared:cleared, suspects:suspects, redPairs:redPairs, trusted:trusted, contradicts:contradicts,
       proofCard:proofCard, basisOk:basisOk, grade:grade, RANKS:RANKS, runPerfect:runPerfect, runHuman:runHuman, runRandom:runRandom, oracleShortest:oracleShortest,
       hosted:hosted, isMutual:isMutual, effClaim:effClaim,
-      EX:EX, nadame:nadame, axeLiveIn:axeLiveIn, boxFull:boxFull, ITEM_NAME:ITEM_NAME};
+      EX:EX, nadame:nadame, axeLiveIn:axeLiveIn, boxFull:boxFull, ITEM_NAME:ITEM_NAME,
+      pairCheck:pairCheck, pairContra:pairContra, fakeSolvable:fakeSolvable, solveStatic:solveStatic, staticRound:staticRound, exv:exv,
+      capCall:capCall, capBack:capBack, capAuto:capAuto};
   })();
   /* 帳面の作り：終わり */
   /* ワニの絵（枠 1049 の足し 4・センコの三枚。透明の地・1 升が 1）。升目を崩さないよう 1 倍のまま出す */
@@ -3152,12 +3357,14 @@
   /* 枠 1133 足し2：帳面を真ん中に置く形（廊下の画面は出さない）。false にすると前の形（廊下から部屋へ）へ戻る */
   const ADV_TECHO_HUB = true;
   /* 枠 1133 足し5：控えの作りの番号。札の並びが変わる直しを入れたら上げる（前の番号の控えは「続けられない」と一行出して表紙へ） */
-  const ADV_TECHO_SAVE_V = 3;   // 本物の枠 1083・1085・1086 がもう v:2 を使っているので 3 から
+  const ADV_TECHO_SAVE_V = 4;   // 本物の枠 1083・1085・1086 がもう v:2 を使っているので 3 から。枠 1133 三つ目の版で 4（同じ種でも偽の物証の部屋で拾う紙が変わる）
+  const ADV_TECHO_END_V = 3;   // 幕切れの途中の控えの作り（頁の字をそのまま持つので、周回の作りが変わっても続けられる。上の番号とは別に持つ）
   const ADV_TECHO_END_SAVE = 'advTechoEndSave';   // 幕切れの途中（何の幕の何枚目か）。読み終えたら消す
   const ADV_TECHO_HELP_SEEN = 'advTechoHelpSeen';   // 手帳の説明を一度自分で開いたか（足し3）
   let adtNotice = '', adtStartOver = false, adtHelp = null;
   let adtEl = null, adtG = null, adtPar = 0, adtView = 'title', adtLogFrom = 0;
   let adtConf = {line:null, who:null}, adtName = {who:null, card:null}, adtFocus = null;
+  let adtPair = {a:null, b:null}, adtNel = false;   // 枠 1133：紙と紙の突き合わせで選んだ二枚／帳面の端のネルソンを押したか
   function adtEsc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function adtBtn(label, fn, cls, dis){
     const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
@@ -3264,6 +3471,7 @@
     if(adtView === 'conf' && adtConf.line) u.conf = {a:adtConf.line.a, b:adtConf.line.b, who:adtConf.who};
     if(adtView === 'name') u.name = {who:adtName.who, card:adtName.card};
     if(adtView === 'note' && adtFocus != null) u.focus = adtFocus;
+    if(adtView === 'pair') u.pair = {a:adtPair.a, b:adtPair.b};   // 枠 1133
     return u;
   }
   function adtSave(){
@@ -3304,13 +3512,17 @@
         else if(a[0] === 'conf') r = (KH.confront(adtG, a[1], a[2]) !== null);
         else if(a[0] === 'name') KH.name(adtG, a[1], (a[2] == null || !adtG.cards[a[2]]) ? null : a[2]);
         else if(a[0] === 'nadame') r = KH.nadame(adtG, a[1]);   // 枠 1085
+        else if(a[0] === 'pair') r = (KH.pairCheck(adtG, a[1], a[2]) !== null);   // 枠 1133
+        else if(a[0] === 'capcall') r = KH.capCall(adtG);   // 枠 1133 足し8
+        else if(a[0] === 'capback') r = KH.capBack(adtG);
+        else if(a[0] === 'capauto') r = KH.capAuto(adtG);
         else r = false;
         if(r === false) ok = false;
       });
     }catch(e){ ok = false; }
     if(!ok){ adtDropBad(); return; }
     const u = sv.ui || {};
-    adtConf = {line:null, who:null}; adtName = {who:null, card:null}; adtFocus = null;
+    adtConf = {line:null, who:null}; adtName = {who:null, card:null}; adtFocus = null; adtPair = {a:null, b:null}; adtNel = false;
     if(adtG.over){ adtView = 'end'; adtLogFrom = Math.max(0, Math.min(adtG.log.length, sv.logFrom != null ? sv.logFrom : adtG.log.length - 3)); return; }
     adtLogFrom = Math.max(0, Math.min(adtG.log.length, sv.logFrom != null ? sv.logFrom : adtG.log.length - 3));
     const hub = ADV_TECHO_HUB ? 'note' : 'hall';
@@ -3322,6 +3534,7 @@
     } else if(u.view === 'conf'){ v = 'conf'; }
     else if(u.view === 'name'){ adtName = {who:(u.name && u.name.who != null) ? u.name.who : null, card:(u.name && u.name.card != null) ? u.name.card : null}; v = 'name'; }
     else if(u.view === 'note'){ v = 'note'; if(u.focus != null) adtFocus = u.focus; }
+    else if(u.view === 'pair'){ v = 'pair'; if(u.pair){ adtPair = {a:(u.pair.a != null && adtG.cards[u.pair.a]) ? u.pair.a : null, b:(u.pair.b != null && adtG.cards[u.pair.b]) ? u.pair.b : null}; } }   // 枠 1133
     else if(u.view === 'hall' && ADV_TECHO_HUB){ v = (adtG.room >= 0) ? 'room' : hub; if(u.focus != null && adtG.room < 0) adtFocus = u.focus; }
     adtView = v;
     adtG.log.push({s:'（つづき）帳面を開き直した。', cls:'adt-dim'});
@@ -3343,7 +3556,9 @@
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
     const R = KH.makeRound(lv, null, seed);
     adtG = KH.newGame(R); adtPar = KH.runPerfect(R).spent;
-    adtG.log.unshift({s:'船の部屋をまわり、七人の「あの晩、誰とどこにいたか」を帳面に集める。\n食い違った線は赤くなる。赤い線を突き合わせて嘘を崩し、最後の一人を名指しせよ。', cls:''});   // 廊下の箱の一言（枠 1086）より先に
+    adtG.log.unshift({s:'船の部屋をまわり、七人の「あの晩、誰とどこにいたか」を帳面に集める。\n食い違った線は赤くなる。赤い線を突き合わせて嘘を崩し、最後の一人を名指しせよ。'
+      + (KH.exv('fake', lv) > 0 ? '\n——この段では、部屋の物証に、犯人が置いた偽が一枚まぎれている事がある。' : ''), cls:''});   // 廊下の箱の一言（枠 1086）より先に。偽の知らせ（枠 1133）
+    adtPair = {a:null, b:null}; adtNel = false;
     adtLogFrom = 0; adtView = ADV_TECHO_HUB ? 'note' : 'hall'; adtFocus = null; adtStartOver = false; adtSave(); adtRender();
     // 初めて遊ぶ人には、一周目の始まりに一度だけ手帳の説明を自分で開く（足し3）
     let seen = false; try{ seen = !!localStorage.getItem(ADV_TECHO_HELP_SEEN); }catch(e){ seen = true; }
@@ -3362,12 +3577,12 @@
   /* ---- 見出し ---- */
   function adtHead(){
     // 手帳の現場猫は、遊んでいる途中の画面（帳面・部屋・突き合わせ・名指し）にだけ出す
-    const play = !!adtG && !adtG.over && (adtView === 'note' || adtView === 'room' || adtView === 'conf' || adtView === 'name' || adtView === 'hall');
+    const play = !!adtG && !adtG.over && (adtView === 'note' || adtView === 'room' || adtView === 'conf' || adtView === 'name' || adtView === 'hall' || adtView === 'pair');
     adtEl.cat.style.display = play ? '' : 'none';
     if(play){ const im = adtEl.cat.querySelector('img'), src = (typeof advReachedThisSession !== 'undefined' && advReachedThisSession) ? CAT_TILE_DETECTIVE : CAT_TILE_GENBA; if(im.getAttribute('src') !== src) im.src = src; }
     if(!adtG || adtView === 'title' || adtView === 'rules'){ adtEl.t.textContent = 'デルタ・プリンセス号'; adtEl.ap.textContent = ''; adtEl.sus.textContent = ''; return; }
     const RN = ADV_KH.RNAME;
-    const place = (adtView === 'room') ? RN[adtG.room] : (adtView === 'note' ? '帳面' : (adtView === 'conf' ? '突き合わせ' : (adtView === 'name' ? '名指し' : (adtView === 'end' ? '終局' : (ADV_TECHO_HUB ? '帳面' : '廊下')))));
+    const place = (adtView === 'room') ? RN[adtG.room] : (adtView === 'note' ? '帳面' : (adtView === 'pair' ? '紙と紙' : adtView === 'conf' ? '突き合わせ' : (adtView === 'name' ? '名指し' : (adtView === 'end' ? '終局' : (ADV_TECHO_HUB ? '帳面' : '廊下')))));
     adtEl.t.textContent = adtG.L.name + '・' + place;
     adtEl.ap.textContent = '行動力 ' + Math.max(0, adtG.ap);
     adtEl.sus.textContent = '容疑者 ' + ADV_KH.suspects(adtG) + '人';
@@ -3427,7 +3642,8 @@
     '二　犯人は、誰かと一緒だったと嘘をつく。\n' +
     '三　無実の客にも、しょうもない隠し事で嘘をつく者がいる。多くて二人。誰が隠しているかは、周回ごとに変わる。\n' +
     '四　互いに相手を指し合った二人は、本当に一緒だった（帳面で緑の線。二人とも名前が消える）。\n' +
-    '五　部屋の物証・見回りの記録・白状は、本当の事。\n' +
+    (ADV_FAKE ? '五　見回りの記録と白状は、本当の事。部屋の物証には、犯人が置いた偽が混ざる事がある（中級・上級。多くて一枚）。偽の物証は、ほかの「確か」の紙と必ず食い違う。食い違う二枚を「紙と紙」で突き合わせると、偽に線が引かれて数えから外れる。外れると行動力が減る。\n'
+              : '五　部屋の物証・見回りの記録・白状は、本当の事。\n') +
     '六　食い違った線は赤くなる。赤い線の片方を問い詰め、その者の言い分が成り立たなくなる一枚を突きつけると、嘘が崩れる。外れると行動力が減る（一度では終わらない）。\n' +
     '七　嘘が崩れて本当の相手を白状した者は、無実。崩れても相手の名が出てこない者が、犯人。\n' +
     '八　名指しは一度だけ。根拠の一枚を選んで名指しする。容疑者が残っていても、決まりから一人に絞れたなら名指ししてよい。\n' +
@@ -3553,6 +3769,7 @@
     return el;
   }
   function adtCardHTML(c){
+    if(c.struck) return '<span class="adt-tag adt-unsure">偽</span><s>' + adtEsc(c.text) + '</s>';   // 枠 1133：線を引いた偽の物証
     const tr = ADV_KH.trusted(adtG, c);
     return '<span class="adt-tag ' + (tr ? 'adt-sure' : 'adt-unsure') + '">' + (tr ? '確か' : '言い分') + '</span>' + adtEsc(c.text);
   }
@@ -3593,6 +3810,8 @@
     right.push(adtBox('<b>集めた紙（' + G.cards.length + '枚）</b>' + cs));
     right.push(adtRow(adtBtn('突き合わせ', function(){ adtConf = {line:null, who:null}; adtView = 'conf'; adtRender(); }, 'adt-half adt-red', !reds.length),
       adtBtn('名指し', function(){ adtName = {who:null, card:null}; adtView = 'name'; adtRender(); }, 'adt-half adt-red')));
+    // 枠 1133：偽の物証の出る段だけ。食い違う二枚を選んで突き合わせる（偽があれば線が引かれる）
+    if(KH.exv('fake', G.R.lv) > 0) right.push(adtRow(adtBtn('紙と紙を突き合わせる', function(){ adtPair = {a:null, b:null}; adtStartOver = false; adtView = 'pair'; adtRender(); }, 'adt-wide', G.cards.length < 2)));
     if(!HUB || G.room >= 0) right.push(adtRow(adtBtn(G.room >= 0 ? 'へやへ戻る' : 'ろうかへ', function(){ adtView = G.room >= 0 ? 'room' : 'hall'; adtRender(); }, 'adt-wide')));
     if(HUB){
       // 「最初から」（足し5）：押し間違いで周回を失わないよう、二度押しで
@@ -3609,6 +3828,7 @@
       const rr2 = document.createElement('div'); rr2.className = 'adt-row';
       [7, 8].forEach(function(i){ rr2.appendChild(adtBtn(RN[i] + (G.searched[i] ? '・調' : '') + 'へ', function(){ adtGoRoom(i); }, 'adt-half')); });
       left.appendChild(rr2);
+      if(ADV_NELSON) left.appendChild(adtNelRow());   // 枠 1133 足し8
     }
     M.appendChild(adtCols(left, right));
   }
@@ -3619,6 +3839,42 @@
     adtView = 'room';
     if(G.room === i){ adtRender(); return; }   // 今いる部屋へは画面だけ戻す（enter を打ち直さない・前の形の「へやへ戻る」と同じ）
     adtAct(function(){ if(G.room >= 0) KH.enter(G, -1); KH.enter(G, i); });
+  }
+  /* 帳面の端のネルソン（枠 1133 足し8）。小さな絵を押すと「ネルソンを呼ぶ（−1）」が出る。一周に一度だけ。
+     連れている間は「舵へ戻す」（行動力なし）。前に一度座礁を見た後は、前触れが出てから「自動操作スイッチ」も出る。 */
+  function adtNelRow(){
+    const KH = ADV_KH, G = adtG, C = G.cap, r = document.createElement('div'); r.className = 'adt-row';
+    const pic = adtBtn('', function(){ adtNel = !adtNel; adtStartOver = false; adtRender(); }, 'adt-cat adt-nel', C.called && !C.with);
+    pic.setAttribute('aria-label', 'ネルソン');
+    pic.innerHTML = '<img alt="" src="' + ADV_CAPTAIN_IMG + '"><span>船長</span>';
+    r.appendChild(pic);
+    if(!C.called && adtNel) r.appendChild(adtBtn('ネルソンを呼ぶ（−1）', function(){ adtNel = false; adtAct(function(){ KH.capCall(G); }); }, 'adt-half adt-go'));
+    if(C.with){
+      r.appendChild(adtBtn('舵へ戻す', function(){ adtAct(function(){ KH.capBack(G); }); }, 'adt-half'));
+      if(agroundThisSession && !C.auto && C.away >= KH.EX.nel - 3) r.appendChild(adtBtn('自動操作スイッチ', function(){ adtAct(function(){ KH.capAuto(G); }); }, 'adt-half adt-go'));
+    }
+    return r;
+  }
+  /* ---- 紙と紙の突き合わせ（枠 1133）：二枚を選んで突き合わせる。片方が置かれた偽なら、線が引かれる ---- */
+  function adtPairView(){
+    const KH = ADV_KH, G = adtG, M = adtEl.main, right = [];
+    const P = adtPair;
+    right.push(adtBox('<b>紙と紙の突き合わせ</b>\n食い違う二枚を選ぶ。片方が犯人の置いた偽なら、その紙に線が引かれて、数えから外れる。\n<span class="adt-dim">外れると行動力 −' + G.pen + '</span>'));
+    if(P.a == null || P.b == null){
+      right.push(adtBox((P.a == null ? '一　一枚目は？' : '二　二枚目は？')));
+      G.cards.forEach(function(c){
+        if(c.struck || c.id === P.a) return;
+        const b = adtBtn('', function(){ if(P.a == null) P.a = c.id; else P.b = c.id; adtRender(); }, 'adt-wide adt-cardbtn');
+        b.innerHTML = adtCardHTML(c); right.push(adtRow(b));
+      });
+    } else {
+      const A = G.cards[P.a], B = G.cards[P.b];
+      right.push(adtBox('三　この二枚を突き合わせる？\n' + adtCardHTML(A) + '\n' + adtCardHTML(B)));
+      right.push(adtRow(adtBtn('突き合わせる', function(){ const i = P.a, j = P.b; adtPair = {a:null, b:null}; adtView = 'note'; adtAct(function(){ KH.pairCheck(G, i, j); }); }, 'adt-half adt-red'),
+        adtBtn('選び直す', function(){ adtPair = {a:null, b:null}; adtRender(); }, 'adt-half')));
+    }
+    right.push(adtRow(adtBtn('やめて帳面へ', function(){ adtPair = {a:null, b:null}; adtView = 'note'; adtRender(); }, 'adt-wide')));
+    M.appendChild(adtCols(adtGraph(G, {}), right));
   }
   /* 赤い線から突き合わせへ（足し2）。問い詰められるのが一人だけなら、人を選ぶ所は飛ばす */
   function adtOpenConf(l){
@@ -3676,7 +3932,7 @@
   }
 
   /* ---- 終局：評しと振り返り。「次へ」で今の幕切れへつなぐ ---- */
-  const ADV_TECHO_END = {win:'勝ち', miss:'名指しの外れ', ap:'行動力切れ', alldead:'夜', floor:'罠（床）', knife:'罠（刃）', wani:'ワニ', same:'サメ', ono:'斧'};
+  const ADV_TECHO_END = {win:'勝ち', miss:'名指しの外れ', ap:'行動力切れ', alldead:'夜', floor:'罠（床）', knife:'罠（刃）', wani:'ワニ', same:'サメ', ono:'斧', aground:'座礁'};
   function adtWhy(g){
     const KH = ADV_KH, N = KH.NAME, RN = KH.RNAME, out = [], cl = KH.cleared(g);
     for(let a = 0; a < 7; a++){
@@ -3684,6 +3940,7 @@
       const rs = [];
       if(KH.isMutual(g, a)){ const e = KH.effClaim(g, a); rs.push((g.K.conf[a] ? '白状して' : '') + N[a] + 'と' + N[e.w] + 'が互いに指し合った（' + RN[e.r] + '）'); }
       g.cards.forEach(function(c){
+        if(c.id === g.fakeId) return;   // 枠 1133：偽の物証は、消えた訳に数えない
         if(c.type === 'room' && c.g >= 0 && (c.g === a || c.room === a)) rs.push(c.text);
         if(c.type === 'sight' && (c.a === a || c.b === a)) rs.push(c.text);
         if(c.type === 'conf' && c.who === a && !KH.isMutual(g, a)) rs.push(c.text);
@@ -3692,6 +3949,22 @@
       out.push((cl[a] || g.K.conf[a] ? '<span class="adt-good">消えた</span> ' : '<span class="adt-dim">残った</span> ') + adtEsc(N[a]) + (rs.length ? '：' + adtEsc(rs[0]) : '：決め手の一枚は集まっていない'));
     }
     return out;
+  }
+  /* 枠 1133：名指しを外した周で、拾った偽の物証に線を引いていなかった時の一節（字は HTML に直して返す） */
+  function adtFakeWhy(g){
+    const KH = ADV_KH, N = KH.NAME, RN = KH.RNAME, R = g.R;
+    if(g.result !== 'miss' || g.fakeId == null || g.fakeFound) return '';
+    const F = g.cards[g.fakeId];
+    let wt = '';
+    for(let i = 0; i < g.cards.length && !wt; i++){ const c = g.cards[i]; if(i !== g.fakeId && !c.struck && KH.trusted(g, c) && KH.pairContra(g, F, c)) wt = '「' + c.text + '」'; }
+    if(!wt && R.fake && R.fake.wit){
+      const w = R.fake.wit;
+      wt = (w.k === 's14') ? '14号室の見回りの走り書き（' + RN[w.r] + 'に' + N[w.a] + 'と' + N[w.b] + '）'
+         : (w.k === 's16') ? '16号室の給仕の伝票（' + RN[w.r] + 'に' + N[w.a] + 'と' + N[w.b] + '）'
+         : N[w.a] + 'と' + N[w.b] + 'の、互いに指し合う話（' + RN[w.r] + '）';
+      wt += '——まだ帳面に無かった紙';
+    }
+    return '\n\n<b>置かれた偽</b>\n「' + adtEsc(F.text) + '」は、' + adtEsc(N[R.c]) + 'が置いた偽だった。\n' + adtEsc(wt) + 'と、食い違っていた。';
   }
   function adtEnd(){
     const KH = ADV_KH, g = adtG, R = g.R, N = KH.NAME, RN = KH.RNAME, M = adtEl.main, win = g.result === 'win';
@@ -3715,6 +3988,7 @@
     else if(pc) tail = adtEsc(N[R.c]) + 'の言い分は「' + adtEsc(pc.text) + '」と食い違い、白状する相手もいない。だから、この一人が残った。';
     else if(g.K.claim[R.c]) tail = adtEsc(N[R.c]) + 'の言い分を崩す一枚が、まだ帳面に無かった。';
     else tail = adtEsc(N[R.c]) + 'の話を、まだ聞いていなかった。';
+    tail += adtFakeWhy(g);   // 枠 1133：偽を見抜かずに名指しを外した時は、どの紙が偽で、何と食い違っていたか
     right.push(adtBox('<b>' + (win ? 'どの証言で誰が消え、なぜこの一人が残ったか' : 'どこで見落としたか') + '</b>\n' + w.join('\n') + '\n\n' + tail));
     if(!win){
       const o = KH.oracleShortest(R, 9);
@@ -3743,9 +4017,10 @@
   function advTechoFinish(){
     const g = adtG; if(!g || !g.over) return;
     const fin = {kind:g.result, c:g.R.c, ap:Math.max(0, g.ap), dead:ADV_P.map(function(k, i){ return !!g.dead[i]; }), deadCount:g.deadCount,
-      waniSpot:(g.result === 'wani' && g.waniHere) ? g.waniHere.spot : '', kitten:!!g.kitten};
+      waniSpot:(g.result === 'wani' && g.waniHere) ? g.waniHere.spot : '', kitten:!!g.kitten,
+      cap:{joined:!!(g.cap && g.cap.called), auto:!!(g.cap && g.cap.auto)}};   // 枠 1133 足し8：ネルソンを呼んだか・自動操作にしたか（船長猫牌の解禁へ）
     try{ localStorage.removeItem(ADV_TECHO_SAVE); }catch(e){}
-    advTechoEndKeep({v:ADV_TECHO_SAVE_V, fin:fin});   // 幕切れの控え（足し5）：まず「どの幕に入るか」だけ。頁が組まれたら頁と何枚目かも
+    advTechoEndKeep({v:ADV_TECHO_END_V, fin:fin});   // 幕切れの控え（足し5）：まず「どの幕に入るか」だけ。頁が組まれたら頁と何枚目かも
     adtEl.root.style.display = 'none';
     adtG = null;
     advTechoFinishFrom(fin);
@@ -3759,6 +4034,8 @@
     t.culprit = ck; t.techo = true; t.ap = fin.ap;
     t.dead = {}; ADV_P.forEach(function(k, i){ if(fin.dead[i]) t.dead[k] = true; }); t.deadCount = fin.deadCount;
     t.waniSpot = fin.waniSpot || '';
+    if(fin.cap && fin.cap.joined) t.joined['captain'] = true;   // 枠 1133 足し8：帳面で呼んだネルソンを幕へ渡す
+    if(fin.cap && fin.cap.auto) t.capAuto = true;   // 自動操作のまま勝てば、今の幕のとおり船長猫牌が開く
     t.techoKitten = (kind === 'same' || kind === 'ono') && !!fin.kitten;   // 枠 1083・1085：帳面で連れていたワトソン猫を、サメ・斧の幕にだけ渡す（ほかの幕は今のまま）
     advQ = []; advSkip = null; advPausing = false; advDone = false;
     if(advOutTimer){ clearTimeout(advOutTimer); advOutTimer = null; }
@@ -3794,7 +4071,7 @@
   }
   function advTechoEndResume(){
     const o = advTechoEndLoad(); if(!o) return false;
-    if(!o.fin || (o.v == null ? 1 : o.v) !== ADV_TECHO_SAVE_V || !ADV_P[o.fin.c] || !Array.isArray(o.fin.dead)){ advTechoEndDrop(); return false; }
+    if(!o.fin || (o.v == null ? 1 : o.v) !== ADV_TECHO_END_V || !ADV_P[o.fin.c] || !Array.isArray(o.fin.dead)){ advTechoEndDrop(); return false; }
     if(adtEl) adtEl.root.style.display = 'none';
     if(!Array.isArray(o.pages) || !o.pages.length){ advTechoFinishFrom(o.fin); return true; }   // 頁を組む前（勝った後のロンの前）なら、その幕の頭から
     advTechoFinishFrom(o.fin, o);
@@ -3826,6 +4103,7 @@
     else if(adtView === 'room') adtRoom();
     else if(adtView === 'note') adtNote();
     else if(adtView === 'conf') adtConfront();
+    else if(adtView === 'pair') adtPairView();   // 枠 1133
     else if(adtView === 'name') adtNaming();
     adtEl.root.scrollTop = 0;
     if(adtG) adtSave();   // いた画面も控える（読み込み直されても同じ所から・足し5）
@@ -3858,7 +4136,7 @@
     {k:'red', name:'赤い線', line:'話が食い違っている。どちらかが嘘をついている。', ex:'客Aは「客Bと一緒」と言うのに、客Bは「客Cと一緒」と言う。線を押して、合わない紙を一枚突きつける。'},
     {k:'open', name:'点線', line:'相手の話は、まだ聞いていない。', ex:'客Aが「客Bと一緒」と言ったが、客Bの話はまだ。客Bの部屋で「きく」と、線が緑か赤になる。顔のまわりの点線も「まだ話を聞いていない客」の印。'},
     {k:'broken', name:'×', line:'嘘が崩れた線。', ex:'突きつけた紙で、客Aの「客Bと一緒」が崩れた。本当の相手を白状すれば無実。名が出てこなければ、その客が犯人。'},
-    {k:'tag', name:'「確か」と「言い分」', line:'確か＝本当の事。言い分＝本人がそう言っているだけ（嘘かもしれない）。', ex:'部屋で拾った物・見回りの走り書き・給仕の伝票・白状は「確か」。客の話は「言い分」。突きつけるのは「確か」の紙。'},
+    {k:'tag', name:'「確か」と「言い分」', line:'確か＝本当の事。言い分＝本人がそう言っているだけ（嘘かもしれない）。', ex:'部屋で拾った物・見回りの走り書き・給仕の伝票・白状は「確か」。客の話は「言い分」。突きつけるのは「確か」の紙。' + (ADV_FAKE ? '\n中級・上級では、部屋で拾った物に、犯人の置いた偽が一枚まぎれる事がある。ほかの「確か」と食い違ったら「紙と紙を突き合わせる」。' : '')},
     {k:'mk', name:'調・聞・労', line:'調＝部屋をしらべた　聞＝話を聞いた　労＝襲われた', ex:'顔の上に「調聞」と出ていれば、その客の部屋はしらべ終わり、話も聞き終わり。襲われた客の話はもう聞けないが、部屋をしらべると書き置きが残っている事がある。'}
   ];
   // 「例で見る」：三人だけの小さな例（今の周回の客や答えは使わない）
