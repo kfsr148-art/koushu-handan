@@ -276,6 +276,68 @@ function w1135Checks(H, dir) {
   return R;
 }
 /* W1135-CHECKS-END */
+/* W1150-CHECKS-BEGIN 枠 1150（v387）：置いた物の一覧と「やって」の釦（新しい釦は同じ変更に検査を付ける）。ブラウザを使わない（字面と作り値の皿）。
+   一 パネル：paintOita が paintYoshiBtn から呼ばれ、#halfRow のすぐ上に箱・釦は 44px 以上・送るのは『oita <id> <字>』だけ・貼る字（text）を読まない。作り値で、釦の物は「やって」・送った物は「送った」・送る一行の無い物は釦なし。
+   二 panel-view.js の oitaView：貼る字を出さない・settings.json に当たる物は釦にしない・答え済みは sent。
+   三 受け口（yoshi-btn-recv.js・在れば作り値の皿 YB_HOME で）：今の一覧の物は一度だけ通る・字の違い・一覧に無い物・設定に当たる物・二度目は断って記録に残す。 */
+function w1150Checks(H, dir, recvFile) {
+  const R = [], add = (n, want, got, ok) => R.push({ n: n, want: String(want), got: String(got), ok: !!ok });
+  const fs = require('fs'), os = require('os'), path = require('path'), vm = require('vm');
+  const a = H.indexOf('  function oitaList(d)'), b = H.indexOf('  function paintYoshiBtn()');
+  const src = (a > 0 && b > a) ? H.slice(H.indexOf('  var OITA_BTN_STYLE'), b) : '';
+  const pyb = b > 0 ? H.slice(b, H.indexOf('\n  }\n', b)) : '';
+  add('一覧の器がある', 'paintOita を paintYoshiBtn から呼ぶ・箱は #halfRow の前', (src ? 'ある' : '無い') + '・' + (pyb.indexOf('paintOita()') >= 0 ? '呼ぶ' : '呼ばない'), src && pyb.indexOf('paintOita()') >= 0 && src.indexOf("row.parentNode.insertBefore(box, row)") >= 0);
+  add('釦は 44px 以上・字は「やって」', 'min-height:44px・>やって<', (/OITA_BTN_STYLE = '[^']*min-height:([0-9]+)px/.exec(src) || [0, '無い'])[1], /OITA_BTN_STYLE = '[^']*min-height:(4[4-9]|[5-9][0-9])px/.test(src) && src.indexOf('>やって</button>') >= 0);
+  add('送るのは id と字だけ・貼る字は読まない', "body: 'oita ' + x.id + ' ' + x.words・.text を使わない", (src.indexOf("body: 'oita ' + x.id + ' ' + x.words") >= 0 ? '形どおり' : '違う') + '・' + (/[.]text\b/.test(src) ? '.text あり' : '.text 無し'), src.indexOf("body: 'oita ' + x.id + ' ' + x.words") >= 0 && !/[.]text\b/.test(src));
+  try {
+    const store = {}, sent = [], box = { id: 'oitaBox', innerHTML: '', parentNode: null, setAttribute: function () { } };
+    const row = { parentNode: { insertBefore: function (x) { x.parentNode = this; }, removeChild: function (x) { x.parentNode = null; } } };
+    const pv = { oita: [{ id: 'o1', frame: '1', act: '返すだけ', words: '試しの一行', to: 'ichi', btn: true, sent: false, text: 'PASTE-SECRET' }, { id: 'o2', frame: '2', act: '押す', words: '送った物', to: 'ni', btn: true, sent: true }, { frame: '3', words: '枠 3：画面を見て一言' }] };
+    const ctx = { lastStateObj: { panelView: pv }, $: () => row, document: { getElementById: () => (box.parentNode ? box : null), createElement: () => box }, localStorage: { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } },
+      esc: s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), ybTopic: () => 'fake-topic', encodeURIComponent: encodeURIComponent, JSON: JSON, Object: Object, Date: Date, String: String, Array: Array,
+      fetch: (u, o) => { sent.push(o.body); return { then: function () { } }; } };
+    vm.createContext(ctx); vm.runInContext(src + ';this.f = paintOita; this.send = oitaSend;', ctx);
+    ctx.f();
+    const h = box.innerHTML, nb = (h.match(/>やって<\/button>/g) || []).length, ns = (h.match(/>送った</g) || []).length, nl = (h.match(/class="oita-(line|row)"/g) || []).length;
+    add('作り値の三件：釦 1・送った 1・行 3・貼る字は出ない', '釦 1・送った 1・行 3・字なし', '釦 ' + nb + '・送った ' + ns + '・行 ' + nl + '・' + (h.indexOf('PASTE-SECRET') >= 0 ? '字あり' : '字なし'), nb === 1 && ns === 1 && nl === 3 && h.indexOf('PASTE-SECRET') < 0);
+    ctx.send(pv.oita[0]); ctx.send(pv.oita[0]); ctx.f();
+    add('押すと一度だけ送り「送った」になる', "『oita o1 試しの一行』を 1 度・釦 0", sent.length + ' 度 ' + JSON.stringify(sent) + '・釦 ' + (box.innerHTML.match(/>やって<\/button>/g) || []).length, sent.length === 1 && sent[0] === 'oita o1 試しの一行' && (box.innerHTML.match(/>やって<\/button>/g) || []).length === 0);
+    pv.oita = []; ctx.f();
+    add('一覧が空なら箱を外す', '外した', box.parentNode ? '残った' : '外した', !box.parentNode);
+  } catch (e) { add('一覧の作り値の試し', '走る', '走らない ' + e.message, false); }
+  // 二 panel-view.js
+  let tmp = '';
+  try {
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-oita-'));
+    fs.writeFileSync(path.join(tmp, 'oita-ichiran.md'), '# 作り値\n\n- 枠 900｜画面の件｜VAIO の画面を見て一言\n- 枠 901｜設定の件（settings.json）｜一代目の窓で本人が足す\n- 枠 902｜試し｜やってを押す\n');
+    fs.writeFileSync(path.join(tmp, 'oita-okuri.json'), JSON.stringify({ items: [{ id: 'o901-s', frame: '901', act: '書き替える', words: '設定を足す', to: 'ichi', text: 'PASTE-A' }, { id: 'o902-t', frame: '902', act: '返すだけ', words: '一行だけ返す', to: 'ichi', text: 'PASTE-B' }] }));
+    fs.writeFileSync(path.join(tmp, 'oita-btn-answered.tsv'), '2026-12-28 00:00:00\to902-t\n');
+    delete require.cache[require.resolve(path.join(dir, 'panel-view.js'))];
+    const v = require(path.join(dir, 'panel-view.js')).oitaView(tmp), s = JSON.stringify(v);
+    add('panel-view の一覧：貼る字を出さない・設定の物は釦なし・答え済みは sent', '3 行・釦 1（o902-t・sent）・PASTE なし', v.length + ' 行・釦 ' + v.filter(x => x.btn).map(x => x.id + (x.sent ? '・sent' : '')).join(',') + '・' + (/PASTE|"text"/.test(s) ? 'PASTE あり' : 'PASTE なし'),
+      v.length === 3 && v.filter(x => x.btn).length === 1 && v.filter(x => x.btn)[0].id === 'o902-t' && v.filter(x => x.btn)[0].sent === true && !/PASTE|"text"/.test(s));
+  } catch (e) { add('panel-view の一覧の試し', '走る', '走らない ' + e.message, false); }
+  // 三 受け口
+  if (tmp && recvFile && fs.existsSync(recvFile)) {
+    const rs = fs.readFileSync(recvFile, 'utf8');
+    if (rs.indexOf("'oita-btn-answered.tsv'") < 0) { add('受け口に「やって」の受けがある', 'oita を受ける', '無い（~/.claude へ写していない）', false); }
+    else {
+      const old = process.env.YB_HOME; process.env.YB_HOME = tmp;
+      try {
+        fs.writeFileSync(path.join(tmp, 'oita-btn-answered.tsv'), '');
+        delete require.cache[require.resolve(recvFile)]; const Y = require(recvFile);
+        const r = ['oita o902-t 違う字', 'oita o902-t 一行だけ返す', 'oita o902-t 一行だけ返す', 'oita o999-x 無い物', 'oita o901-s 設定を足す', 'oita ../x y'].map(m => Y.handle(m, {}));
+        const inbox = fs.readFileSync(path.join(tmp, 'inbox.txt'), 'utf8'), lg = fs.readFileSync(path.join(tmp, 'oita-btn.log'), 'utf8');
+        add('受け口：今の一覧の物は一度だけ通し、ほかは断って記録', '捨通捨捨捨捨・受信箱 1 行・記録 6 行', r.map(x => /^捨てた/.test(x) ? '捨' : '通').join('') + '・受信箱 ' + inbox.split('\n').filter(Boolean).length + ' 行・記録 ' + lg.split('\n').filter(Boolean).length + ' 行',
+          r.map(x => /^捨てた/.test(x) ? '捨' : '通').join('') === '捨通捨捨捨捨' && inbox.split('\n').filter(Boolean).length === 1 && inbox.indexOf('PASTE-B') >= 0 && lg.split('\n').filter(Boolean).length === 6 && lg.indexOf('PASTE') < 0);
+      } catch (e) { add('受け口の試し', '走る', '走らない ' + e.message, false); }
+      if (old === undefined) { delete process.env.YB_HOME; } else { process.env.YB_HOME = old; }
+    }
+  }
+  try { if (tmp) { fs.rmSync(tmp, { recursive: true, force: true }); } } catch (e) { }
+  return R;
+}
+/* W1150-CHECKS-END */
 
 function findBrowser() {
   const c = [
@@ -1784,6 +1846,8 @@ function staticParts() {
       try { w1094Checks(H, __dirname, process.env.PC_RECV || path.join(os.homedir(), '.claude', 'yoshi-btn-recv.js')).forEach(function (x) { if (x.ok) { ok('枠 1094：' + x.n); } else { ng('枠 1094：' + x.n + '（期待 ' + x.want + '・実際 ' + x.got + '）'); } }); } catch (e) { ng('枠 1094：試しが走らない ' + e.message); }
       /* 枠 1135 と足し1・足し3（v385）：顔に答え待ちの黄色い行なし・くわしくは五行だけ・下の釦の縦 48（w1135Checks） */
       try { w1135Checks(H, __dirname).forEach(function (x) { if (x.ok) { ok('枠 1135：' + x.n); } else { ng('枠 1135：' + x.n + '（期待 ' + x.want + '・実際 ' + x.got + '）'); } }); } catch (e) { ng('枠 1135：試しが走らない ' + e.message); }
+      /* 枠 1150（v387）：置いた物の一覧と「やって」の釦（w1150Checks・受け口は ~/.claude の yoshi-btn-recv.js があれば作り値の皿で） */
+      try { w1150Checks(H, __dirname, process.env.PC_RECV || path.join(os.homedir(), '.claude', 'yoshi-btn-recv.js')).forEach(function (x) { if (x.ok) { ok('枠 1150：' + x.n); } else { ng('枠 1150：' + x.n + '（期待 ' + x.want + '・実際 ' + x.got + '）'); } }); } catch (e) { ng('枠 1150：試しが走らない ' + e.message); }
       /* 枠 886（v353）→ 枠 965（v367）：五段目の一つ目は「案 N件」（id は btnOkiba のまま・数と一覧は state.json の panelView.shelf.ideas／ideaList）。「一番上を当てる」と『ateru』の送りは無い。「掘り出し」は残る。
          棚の釦の数は採用でまだ済んでいない物の全部（panelView.shelf.nAll・一件ずつ様子つきの all） */
       { const PV965 = fs.readFileSync(path.join(__dirname, 'panel-view.js'), 'utf8');

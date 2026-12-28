@@ -285,9 +285,48 @@
     var h = L.map(function (t) { return '<p class="hito-line">' + esc(t) + '</p>'; }).join('');
     if (box.innerHTML !== h) { box.innerHTML = h; }
   }
+  /* 枠 1150（v387）：置いた物の一覧（state.json の panelView.oita・元は VAIO の oita-ichiran.md と oita-okuri.json・panel-view.js の oitaView）。ヨシ待ちの段（#halfRow）のすぐ上に一件一行。
+     窓へ送る一行がある物（btn）だけ右に「やって」。押すと郵便受け（ヨシの釦と同じ宛先）へ『oita <id> <字>』を一度だけ送る（字＝この行の words・受け口が今の一覧の字と一字も違わない時だけ通す）。
+     貼る字そのものは state.json に載らない（id と、何が起きるかの字と、送ったかだけ）。押した物は「送った」（端末の控え kh-oita-pend か、VAIO の答え済み sent）。済んで一覧から落ちれば行ごと消える。0件なら箱を作らない。 */
+  var OITA_BTN_STYLE = 'flex:0 0 auto;min-width:64px;min-height:44px;border-radius:8px;border:1px solid #1e6fd9;background:#1e6fd9;color:#fff;font-size:14px;font-weight:700;';
+  function oitaList(d) { var a = (d && d.panelView && Array.isArray(d.panelView.oita)) ? d.panelView.oita : []; return a.filter(function (x) { return x && typeof x.words === 'string' && x.words.trim(); }); }
+  function oitaPendRead() { try { var o = JSON.parse(localStorage.getItem('kh-oita-pend') || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+  function oitaPendWrite(p) { try { localStorage.setItem('kh-oita-pend', JSON.stringify(p)); } catch (e) { } }
+  function oitaHtml(L, pend) {
+    return L.map(function (x) {
+      var w = (x.act ? '【' + x.act + '】' : '') + x.words;
+      if (!x.btn || !x.id) { return '<p class="oita-line" style="margin:0 0 6px;font-size:13px;line-height:1.45;overflow-wrap:anywhere;">' + esc(w) + '</p>'; }
+      var p = pend[x.id], sent = !!x.sent || !!(p && p.st === 'sent');
+      return '<div class="oita-row" style="display:flex;gap:8px;align-items:center;margin:0 0 6px;"><span style="flex:1 1 auto;font-size:13px;line-height:1.45;overflow-wrap:anywhere;">' + esc(w) + (p && p.st === 'ng' ? '<span style="display:block;font-size:11px;opacity:.8">送れていない</span>' : '') + '</span>'
+        + (sent ? '<span class="oita-sent" style="flex:0 0 auto;min-width:64px;text-align:center;font-size:13px;opacity:.8">送った</span>' : '<button type="button" class="oita-go" data-oita="' + esc(x.id) + '" style="' + OITA_BTN_STYLE + '">やって</button>') + '</div>';
+    }).join('');
+  }
+  function oitaSend(x) {
+    var pend = oitaPendRead(); if (!x || !x.id || (pend[x.id] && pend[x.id].st === 'sent')) { return; }   /* 同じ物は二度送らない */
+    var ng = function () { var q = oitaPendRead(); q[x.id] = { at: Date.now(), st: 'ng' }; oitaPendWrite(q); paintOita(); };
+    var topic = ybTopic(); if (!topic) { ng(); return; }
+    pend[x.id] = { at: Date.now(), st: 'sent' }; oitaPendWrite(pend); paintOita();
+    try { fetch('https://ntfy.sh/' + encodeURIComponent(topic), { method: 'POST', body: 'oita ' + x.id + ' ' + x.words }).then(function (r) { if (!r || !r.ok) { ng(); } }, ng); } catch (e) { ng(); }
+  }
+  function paintOita() {
+    var row = $('halfRow'), box = document.getElementById('oitaBox'), L = oitaList(lastStateObj || {});
+    if (!L.length) { if (box && box.parentNode) { box.parentNode.removeChild(box); } return; }
+    if (!row || !row.parentNode) { return; }
+    if (!box) { box = document.createElement('div'); box.id = 'oitaBox'; box.setAttribute('style', 'margin:4px 14px 4px;'); }
+    if (!box.parentNode) { row.parentNode.insertBefore(box, row); }
+    var pend = oitaPendRead(), ids = {}; L.forEach(function (x) { if (x.id) { ids[x.id] = 1; } });
+    Object.keys(pend).forEach(function (k) { if (!ids[k]) { delete pend[k]; } }); oitaPendWrite(pend);   /* 一覧から落ちた物の控えは捨てる（済んだ物） */
+    var h = oitaHtml(L, pend); if (box.innerHTML !== h) { box.innerHTML = h; }
+    box.onclick = function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('button[data-oita]') : null; if (!b) { return; }
+      var id = b.getAttribute('data-oita'), x = null; oitaList(lastStateObj || {}).forEach(function (y) { if (y.id === id && y.btn) { x = y; } });
+      if (x) { oitaSend(x); }
+    };
+  }
   function paintYoshiBtn() {
     try { paintHumanOp(); } catch (e) { }
     try { paintHito(); } catch (e) { }
+    try { paintOita(); } catch (e) { }
     var h = $('doneHead'); if (!h) { return; }
     if (ybLastN >= 0 && lastYoshiOpen.length !== ybLastN && ybSent && lastYoshiOpen.indexOf(ybSent) < 0) { ybSent = ''; ybKind = ''; ybPassedAt = 0; }   /* v254（枠 二百七十八）：件数が変わった時も元の字へ */
     ybLastN = lastYoshiOpen.length;

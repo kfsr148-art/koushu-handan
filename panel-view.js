@@ -741,8 +741,37 @@ function sandaimeView() {
   return { iki: { at: at }, shiraseAt: num(L.shiraseAt) };
 }
 
+// 枠 1150（v387）：置いた物の一覧（panelView.oita）。元は ~/.claude/oita-ichiran.md（『- 枠 N｜止まっている事｜本人にしてもらう事』の行）と、
+//   ~/.claude/oita-okuri.json（{items:[{id, frame, act, words, to:'ichi'|'ni', text}]}・窓へ送る一行 text はこのファイルにだけ在り、ここから外へ出さない）。
+//   出す物：一覧の一行ずつ {frame, words}、送る一行がある物は {id, frame, act, words, to, btn:true, sent}。sent＝受け口の答え済み（oita-btn-answered.tsv）に id が在る。
+//   settings.json・関門・許しの表・ログインに当たる物は釦にしない（OITA_NG・受け口も同じ物差しで断る）。字は番地・会話の番号・鍵らしい形を伏せ、公開してよい形だけ（state.json は公開）。
+const OITA_NG = /settings[.]json|skillOverrides|permissions?|許し|関門|ゲート|gate|ログイン|サインイン|sign[ -]?in|login|auth|Defender|UAC/i;
+const OITA_ID = /^o[0-9]{1,5}(-[a-z0-9]{1,8})?$/;
+function oitaSafe(s, n) {
+  let t = String(s || '').split('').map(c => { const k = c.charCodeAt(0); return (k < 32 || k === 127) ? ' ' : c; }).join('').replace(/[ ]+/g, ' ').trim();
+  if (/(?:^|[^A-Za-z0-9])(sk-|ghp_|github_pat_|xox[a-z]-|AKIA|AIza)|eyJ[A-Za-z0-9_-]{10,}|[A-Za-z0-9+/_=-]{32,}|[0-9a-fA-F]{16,}/.test(t)) { return ''; }
+  return t.replace(/https?:[/][/][^ 　）)」]+/g, '（番地）').replace(/session_[A-Za-z0-9_-]+/g, '（会話）').slice(0, n || 120);
+}
+function oitaView(homeArg) {
+  const home = homeArg || process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude');
+  const rdt = f => { try { return fs.readFileSync(path.join(home, f), 'utf8').replace(/^\uFEFF/, ''); } catch (e) { return ''; } };
+  const md = rdt('oita-ichiran.md'); if (!md) { return []; }
+  let ok = []; try { const o = JSON.parse(rdt('oita-okuri.json') || '{}'); ok = (o && Array.isArray(o.items)) ? o.items : []; } catch (e) { ok = []; }
+  const ans = new Set(rdt('oita-btn-answered.tsv').split(/\r?\n/).filter(Boolean).map(l => l.split('\t')[1]));
+  const out = [];
+  md.split(/\r?\n/).forEach(l => {
+    const m = /^- 枠[ ]*([0-9]{1,5})｜([^｜]*)｜(.*)$/.exec(l.trim()); if (!m) { return; }
+    const fr = m[1], ngLine = OITA_NG.test(m[2] + m[3]);
+    const btns = ngLine ? [] : ok.filter(x => x && String(x.frame) === fr && OITA_ID.test(String(x.id || '')) && typeof x.text === 'string' && x.text.trim() && (x.to === 'ichi' || x.to === 'ni')
+      && oitaSafe(x.act, 12) && oitaSafe(x.words) && oitaSafe(x.words) === String(x.words).trim() && !OITA_NG.test(String(x.act) + x.words + x.text));
+    if (btns.length) { btns.forEach(x => out.push({ id: x.id, frame: fr, act: oitaSafe(x.act, 12), words: String(x.words).trim(), to: x.to, btn: true, sent: ans.has(x.id) })); return; }
+    const w = oitaSafe(m[3]); if (w) { out.push({ frame: fr, words: '枠 ' + fr + '：' + w }); }
+  });
+  return out.slice(0, 20);
+}
+
 // 字の組み立ては panel-core.js の物をそのまま出す（panel-check.js・endat の検査が読む口。写しではない）
-module.exports = { stallView, nidaimeView, sandaimeView,holdRed, ihenChou, ihenSafe, ihenKey, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
+module.exports = { oitaView, OITA_NG, stallView, nidaimeView, sandaimeView,holdRed, ihenChou, ihenSafe, ihenKey, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
 
 if (require.main === module) {
   // 使い方：node panel-view.js <state.json の道> [<出し先の道>]  出し先が無ければ標準出力（PowerShell の文字化けを避けるため、見張りは道を渡す）
@@ -752,7 +781,7 @@ if (require.main === module) {
   if (!d.ura) { try { d.ura = JSON.parse(fs.readFileSync(path.join(require('os').homedir(), '.claude', 'ura-out.json'), 'utf8').replace(/^﻿/, '')); } catch (e) { } }
   // v203（枠 五十）：表と裏方の全部終わる見込みは、隣の endat.js で組む（~/.claude の台帳・段の台帳・下請けと雲の控えを読む）。こけたら eta 無しで今までどおり
   if (!d.eta) { try { d.eta = require(path.join(ROOT, 'endat.js')).compute(d); } catch (e) { } }
-  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')), redRaw = (pvo.red || []).slice(); try { pvo.red = holdRed(pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 924 */   try { pvo.ihen = ihenChou(redRaw, pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 1094・1096：異変の帳面（関門の前の字を全部・関門を越えた物に出た印） */ try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   try { pvo.frameUse = frameUseUpdate(d); } catch (e) { pvo.frameUse = null; }   try { pvo.nidaime = nidaimeView(); } catch (e) { pvo.nidaime = null; }   try { const sv = sandaimeView(); if (sv) { pvo.sandaime = sv; } } catch (e) { }   /* 枠 1065（v381）：三台目の一行（~/.claude/sandaime-iki.json の刻だけ・読めなければ足さない） */   /* 枠 1041（v376）：二代目の様子（見張りの呼びの時だけ・3 分に一度） */   /* 枠 515（棚 45）：今の枠の5時間枠の使用量 */   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
+  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')), redRaw = (pvo.red || []).slice(); try { pvo.red = holdRed(pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 924 */   try { pvo.ihen = ihenChou(redRaw, pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 1094・1096：異変の帳面（関門の前の字を全部・関門を越えた物に出た印） */ try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   try { pvo.frameUse = frameUseUpdate(d); } catch (e) { pvo.frameUse = null; }   try { pvo.nidaime = nidaimeView(); } catch (e) { pvo.nidaime = null; }   try { const sv = sandaimeView(); if (sv) { pvo.sandaime = sv; } } catch (e) { }   try { pvo.oita = oitaView(); } catch (e) { pvo.oita = []; }   /* 枠 1150（v387）：置いた物の一覧（id と何が起きるかの字だけ・貼る字は載せない） */   /* 枠 1065（v381）：三台目の一行（~/.claude/sandaime-iki.json の刻だけ・読めなければ足さない） */   /* 枠 1041（v376）：二代目の様子（見張りの呼びの時だけ・3 分に一度） */   /* 枠 515（棚 45）：今の枠の5時間枠の使用量 */   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
   const out = JSON.stringify(pvo);
   if (process.argv[3]) { fs.writeFileSync(process.argv[3], out, 'utf8'); } else { process.stdout.write(out); }
 }
