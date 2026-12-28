@@ -218,66 +218,11 @@ function horiView() {
     return { n: wt.length, all: its.length, used: its.filter(x => x && (x.state === '使った' || x.state === '当て中')).length, at: String(o.at || ''), items: wt.map(x => ({ t: String(x.title || '').slice(0, 90), u: String(x.url || ''), why: String(x.why || '').slice(0, 160), st: String(x.state || ''), p: Number(x.prio) || 0, r: String(x.result || '').slice(0, 160) })) };
   } catch (e) { return null; }
 }
-// 枠 998（v373）：尽きるまで掘った置き場（reports/horidashi/okiba・tools/horidashi-okiba.js の merged）の「案」の上の 10 件と数。並べ方は horidashi-okiba.js の build と同じ
-//   （二段目の点の高い順 → 掘り出しの見立ての点 → 新しい順）。棚へ移した物・一段目で外した物は出さない（数だけ）。削除の口は無い。
-//   置き場の物と印のファイルの刻と大きさが変わらない間は読み直さない（検査の総当たりで毎回読まない）。置き場が無い・読めない時は null。
-let horiTopMemo = { key: '', v: null };
-// 裏取り 1 回目の直し：パネルの「棚へ」の返り。受け口（yoshi-btn-recv.js の『horitana』）が ~/.claude/horitana/<id>.txt に「一行目＝起こした刻の秒・後ろ＝tana の出力」を書く。
-//   一日より古い物は見ない。返りの JSON の ok が真なら ok[id]、偽・JSON が無いまま終わった（#終わり の行がある）・3 分たっても終わらないなら fail[id]（訳つき）。走り中（終わりの印も JSON も無い）で 3 分以内の物はどちらにも入れない（受け口の除けと同じ線）
-function horiTanaRes(nowS, sub) {   /* 枠 999：sub＝返りの置き場の名（既定 horitana・YouTube は yttana） */
-  const ok = {}, fail = {};
-  try {
-    const dir = path.join(process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), sub || 'horitana');
-    if (!fs.existsSync(dir)) { return { ok: ok, fail: fail }; }
-    fs.readdirSync(dir).filter(f => /^[0-9a-f]{12}[.]txt$/.test(f)).forEach(f => {
-      const id = f.slice(0, 12), ls = fs.readFileSync(path.join(dir, f), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/), at = Number(ls[0]) || 0;
-      if (!at || nowS - at > 86400) { return; }
-      const body = ls.slice(1).map(l => l.trim()).filter(l => l && l.charAt(0) !== '#'), js = body.filter(l => l.charAt(0) === '{').pop();
-      let j = null; try { j = js ? JSON.parse(js) : null; } catch (e) { j = null; }
-      if (j && j.ok === true) { ok[id] = { at: at, no: Number(j.no) || 0, how: String(j.how || '').slice(0, 40) }; return; }
-      if (j) { fail[id] = { at: at, why: String(j.why || '訳が無い').slice(0, 120) }; return; }
-      const end = ls.map(l => l.trim()).filter(l => /^#終わり/.test(l)).pop();   /* 裏取り 3 回目の直し：受け口の包みが子の終わりに書く印。JSON が無くても終わっていれば落ち（受け口の除けも同じ線で押し直しを通す） */
-      if (end) { fail[id] = { at: at, why: ('tana が落ちた（' + end.slice(1) + '）' + (body.length ? '：' + (body.filter(l => /^[A-Za-z]*Error\b/.test(l))[0] || body.join(' ')) : '')).slice(0, 120) }; return; }
-      if (nowS - at > 180) { fail[id] = { at: at, why: '3 分たっても tana の返りが無い' }; }
-    });
-  } catch (e) { }
-  return { ok: ok, fail: fail };
-}
-function horiTopView() {
-  const v = horiTopMain();
-  // 枠 997 の残り（枠 1041・v376）：尽きるまで掘る走りの様子（reports/horidashi/hori/state.json の done・updatedAt＝horidashi-okiba.js status の hori と同じ元）。パネルは done が false で updatedAt が 20 分以内の間だけ「掘るのを止める」を出す
-  let run = null; try { const st = JSON.parse(fs.readFileSync(path.join(process.env.HD_HORI_DIR || path.join(ROOT, 'reports', 'horidashi'), 'hori', 'state.json'), 'utf8').replace(/^\uFEFF/, '')); const ua = Date.parse(String(st.updatedAt || '')); run = { done: st.done === true, at: isNaN(ua) ? 0 : Math.floor(ua / 1000), n: (typeof st.total === 'number' && st.total >= 0) ? Math.floor(st.total) : null }; } catch (e) { run = null; }   /* 枠 997（v378）：n＝今まで貯まった数（state の total・パネルは掘っている間「今 N件貯まった」） */
-  return v ? Object.assign({}, v, horiTanaRes(Math.floor(Date.now() / 1000)), { run: run }) : null;
-}
-function horiTopMain() {
-  try {
-    const OK = require(path.join(ROOT, 'tools', 'horidashi-okiba.js'));
-    const oki = path.join(process.env.HD_HORI_DIR || path.join(ROOT, 'reports', 'horidashi'), 'okiba');
-    if (!fs.existsSync(oki)) { return null; }
-    const key = fs.readdirSync(oki).filter(f => /^items-[0-9]{4}[.]jsonl$|^marks[.]jsonl$/.test(f)).sort().map(f => { const s = fs.statSync(path.join(oki, f)); return f + ':' + s.size + ':' + s.mtimeMs; }).join('|');
-    if (!key) { return null; }
-    if (key === horiTopMemo.key) { return horiTopMemo.v; }
-    const items = OK.merged(), an = items.filter(x => x.state === '案');
-    an.sort((a, b) => ((b.ni ? b.ni.ten : -1) - (a.ni ? a.ni.ten : -1)) || (((b.hint && b.hint.score) || 0) - ((a.hint && a.hint.score) || 0)) || String(b.at).localeCompare(String(a.at)));   /* horidashi-okiba.js の build の sortAn と同じ */
-    const v = { n: an.length, tana: items.filter(x => x.state === '棚へ').length, soto: items.filter(x => x.state === '外した').length, noTen: an.filter(x => !x.ni).length,
-      items: an.slice(0, 10).map(x => ({ id: String(x.id || ''), t: String(x.title || '').replace(/\s+/g, ' ').slice(0, 90), u: String(x.url || '').replace(/^git\+/, ''), src: String(x.srcName || x.src || '').slice(0, 30), ten: x.ni ? Number(x.ni.ten) : null, line: String(x.ni ? [x.ni.nani, x.ni.komari].filter(Boolean).join('・') : ((x.hint && x.hint.line) || '')).slice(0, 120), why: String((x.ni && x.ni.wake) || '').slice(0, 160) })) };
-    horiTopMemo = { key: key, v: v };
-    return v;
-  } catch (e) { return null; }
-}
-// 枠 999：YouTube の要点の置き場（~/.claude/local-only/yt-okiba・tools/yt-okiba.js の view）。並べ方と作りは掘り出しの置き場と同じ okibaAt。
-//   上の 10 件は詳しく、残りの案は全部を短く（id・題・点）。URL・動画の番号は入れない（view の側で抜いてある）。置き場の物と印の刻と大きさが変わらない間は読み直さない
-let ytTopMemo = { key: '', v: null };
-function ytTopView() {
-  try {
-    const YT = require(path.join(ROOT, 'tools', 'yt-okiba.js'));
-    const oki = YT.Y.OKI;
-    if (!fs.existsSync(oki)) { return null; }
-    const key = fs.readdirSync(oki).filter(f => /^items-[0-9]{4}[.]jsonl$|^marks[.]jsonl$|^wake[.]json$/.test(f)).sort().map(f => { const s = fs.statSync(path.join(oki, f)); return f + ':' + s.size + ':' + s.mtimeMs; }).join('|');
-    if (!key) { return null; }
-    if (key !== ytTopMemo.key) { ytTopMemo = { key: key, v: YT.view() }; }
-    return Object.assign({}, ytTopMemo.v, horiTanaRes(Math.floor(Date.now() / 1000), 'yttana'));
-  } catch (e) { return null; }
+// 枠 1156（v388）：「置き場 N件」「YouTube N件」の釦を外したので、置き場（reports/horidashi/okiba）と YouTube の要点の置き場を毎回読んで並べる組み（horiTop・ytTop）はやめた。
+//   置き場そのもの・hiku.py・掘り出しの釦・YouTube の要点の釦は残す。残すのは、尽きるまで掘る走りの様子だけ（reports/horidashi/hori/state.json の done・updatedAt・total）。
+//   パネルは done が false で updatedAt が 20 分以内の間だけ「掘るのを止める」と「今 N件貯まった（HH:MM）」を出す（n＝state の total の数だけ）。読めない時は null。
+function horiRunView() {
+  try { const st = JSON.parse(fs.readFileSync(path.join(process.env.HD_HORI_DIR || path.join(ROOT, 'reports', 'horidashi'), 'hori', 'state.json'), 'utf8').replace(/^\uFEFF/, '')); const ua = Date.parse(String(st.updatedAt || '')); return { done: st.done === true, at: isNaN(ua) ? 0 : Math.floor(ua / 1000), n: (typeof st.total === 'number' && st.total >= 0) ? Math.floor(st.total) : null }; } catch (e) { return null; }
 }
 function shelfView() {
   const sh = shelfOnly(), cl = cloudQueueView();
@@ -518,9 +463,11 @@ function ihenChou(raw, shown, now, home) {
   try { fs.writeFileSync(f, JSON.stringify({ v: 1, qN: qN, at: now, rows: R, ext: X })); } catch (e) { }
   // 四 見せる形（公開に出る：id・種類・字・刻・回数・どうなったか だけ）
   const v = r => ({ id: r.id, k: r.k, t: r.t, at: Number(r.cur) || Number(r.first) || 0, last: Number(r.last) || 0, shimai: Number(r.shimai) || 0, n: Number(r.n) || 1, how: ihenHow(r) });
-  const all = Object.keys(R).map(k => R[k]), box = all.filter(r => ihenInBox(r, now)).sort((a, b) => b.last - a.last);
+  // 枠 1156：見せるのは直っていない物（how が「まだ」＝今も続く物）だけ。自分で直った・窓が直した物は box にも tamatta にも出さず数えない（帳面には残す）。
+  //   同じ物がまた出れば帳面の行が live に戻るので、また出る。hito（本人の手待ち）も済んでいない物だけ（止まりの帳面で done の物は除く）
+  const all = Object.keys(R).map(k => R[k]).filter(r => ihenHow(r) === 'まだ'), box = all.filter(r => ihenInBox(r, now)).sort((a, b) => b.last - a.last);
   const tam = all.filter(r => !ihenInBox(r, now) && !(r.live && IHEN_HITO[r.k]) && !(r.live && !r.shownCur && !(Number(r.shimai) >= Number(r.cur)))).sort((a, b) => Math.max(b.shimai || 0, b.end || 0, b.last || 0) - Math.max(a.shimai || 0, a.end || 0, a.last || 0));
-  const G = {}, hito = []; all.filter(r => r.live && r.k === 'tomari').sort((a, b) => a.first - b.first).forEach(function (r) {   // humanop は白い太枠（#hopBox）が今の場所で出す
+  const G = {}, hito = []; all.filter(r => r.live && r.k === 'tomari' && !ihenTomariDone(home, r.t)).sort((a, b) => a.first - b.first).forEach(function (r) {   // humanop は白い太枠（#hopBox）が今の場所で出す
     const g = ((/(?:^|[^0-9a-f])([0-9a-f]{7,40})(?![0-9a-f])/.exec(r.t) || [])[1]) || ((/止まり：([^（]+)（/.exec(r.t) || [])[1] || r.t).split('-').slice(0, 2).join('-');
     if (G[g]) { G[g].n++; G[g].ids.push(r.id); return; } G[g] = { t: String(r.t).replace(/^🙋[ ]*/, '').replace(/^本人の一言が要る止まり：/, ''), n: 1, at: Number(r.first) || 0, ids: [r.id] }; hito.push(G[g]); });
   // 五 枠 1099：窓を覗く帳面（~/.claude/ihen-nozoku.jsonl・nozoku.js が書く・形ごとに一行・同じ id の後の行が今）も同じ箱に出す。しまった刻は ext（id ごと・全部しまうは ext.all）。
@@ -528,10 +475,11 @@ function ihenChou(raw, shown, now, home) {
   let bx = box.map(v), tm = tam.map(v); const NZ = {}; try { fs.readFileSync(path.join(home, 'ihen-nozoku.jsonl'), 'utf8').split('\n').forEach(function (l) { if (!l.trim()) { return; } try { const z = JSON.parse(l); if (z && /^nozoku-[a-z-]{1,30}$/.test(String(z.id || ''))) { NZ[z.id] = z; } } catch (e) { } }); } catch (e) { }
   Object.keys(NZ).forEach(function (id) { const z = NZ[id], st = String(z.state || z.how || ''), lv = st === '止まっている', cur = Number(z.ep) || Number(z.first) || Number(z.at) || 0, last = Number(z.last) || cur;
     const sh = Math.max(Number(z.shimai) || 0, Number(X[id]) || 0, (Number(X.all) || 0) >= cur ? Number(X.all) : 0), row = { id: id, k: String(z.kind || 'nozoku'), t: ihenSafe(z.t || z.what || '', home), at: Number(z.first) || cur, last: last, shimai: sh >= cur ? sh : 0, n: Number(z.count) || Number(z.n) || 1, how: lv ? 'まだ' : st };
-    const inB = !(sh >= cur) && (lv || now - last < IHEN_BOX_DAY); if (inB) { bx.push(row); } else { tm.push(row); }
+    if (!lv) { return; }   // 枠 1156：止まっていない（直った）窓を覗く行は出さない・数えない
+    const inB = !(sh >= cur); if (inB) { bx.push(row); } else { tm.push(row); }
     const tb = String(z.tb || ''), fno = String(z.fno || ''); if (inB && tb) { bx = bx.filter(function (r) { return !((/^7[|]/.test(tb) && r.k === 'koe' && fno && r.t.indexOf('枠 ' + fno) >= 0) || (/^3[|]/.test(tb) && r.k === 'spin')); }); row.t += '（詰まり番の行と一つに）'; } });
   bx.sort((a, b) => b.last - a.last); tm.sort((a, b) => Math.max(b.shimai || 0, b.last || 0) - Math.max(a.shimai || 0, a.last || 0));
-  return { box: bx, tamatta: tm.slice(0, IHEN_SHOW), tamattaN: tm.length, hito: hito };
+  return { box: bx, tamatta: tm.slice(0, IHEN_SHOW), tamattaN: tm.length, hito: hito, mada: 1 };   // 枠 1156：mada＝まだの物だけに絞った印（パネルは tamattaN をそのまま数に使う）
 }
 // 枠 1037：溜める異変の表は詰まり番（~/.claude/tsumari-ban.js）の一か所、溜めの控えは詰まり番だけが書く tsumari-state.json の tame。ここは読むだけ（書かない）。
 //   表か控えが読めない所（雲・控えが無い・壊れた）は「表が無い＝全部すぐ直す」：list をそのまま返し、数の一行も出さない。
@@ -699,7 +647,7 @@ function panelView(d, notices, ntfySent, now) {
   return { stepLog: stepLogOf(d, now), ...(function () { const all0 = hops.map(x => ({ k: 'humanop', t: '🙋 オヌシが黒い窓に打つ一行：' + x.line })).concat(redAll0.map(x => Object.assign({}, x, { t: KAN(x.t) }))); const strip = x => ({ k: x.k, t: x.t });
     // 枠 1037：溜める物は異変にも様子にも出さず、件数だけの一行を様子の側に一つ（控えが読めない時は出さない）
     const all = all0.filter(x => !x.tame), tn = tameCount(now, all0);
-    return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip).concat(tn > 0 ? [{ k: 'tame', t: '溜めた異変 ' + tn + ' 件（一日一回まとめて直す）' }] : []), tameN: tn }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), horiTop: horiTopView(), ytTop: ytTopView(), stall: stallView(d, now), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst(), (function () { try { return PC.jobTitle({ eta: { omote: omoteView(d, now) }, stat: d.stat, subj: String(d.subj || '') }); } catch (e) { return ''; } })()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
+    return { red: all.filter(isRed).map(strip), calm: all.filter(x => !isRed(x)).map(strip).concat(tn > 0 ? [{ k: 'tame', t: '溜めた異変 ' + tn + ' 件（一日一回まとめて直す）' }] : []), tameN: tn }; })(), humanOp: hops, usageBand: usageBandOf(), title: (PC.jobTitle({ eta: d.eta, stat: d.stat, subj: d.subj })), model: modelView(), loopLine: PC.loopLine(loopData()), loopDetail: loopDetail(), nya: nyaLine(), shadowBox: shadowBox(now), shelf: shelfV, hori: horiView(), horiRun: horiRunView(), stall: stallView(d, now), sent: sentView(d, shelfV ? shelfV.cloud : null, (function () { const m = /([0-9]+(?:[.][0-9]+)?)%/.exec(String((shelfV && shelfV.capacity) || '')); return m ? Number(m[1]) : 16; })(), sentEst(), (function () { try { return PC.jobTitle({ eta: { omote: omoteView(d, now) }, stat: d.stat, subj: String(d.subj || '') }); } catch (e) { return ''; } })()), yoshiOpen: yoshiOpenList(), yubisashi: yubisashiView(), head: KAN(head), label: PC.todoLabel(left), left: left, look: look, quiet: !!idle, basis: 'センコの読み（senkoReadAt）だけで数えた。本人が端末で押した「写した」印は含まない', senkoReadAt: String(d.senkoReadAt || ''), coreVer: PC.VER, pub: { ver: String(d.pubVer || ''), at: Number(d.pubVerAt) || 0, line: PC.pubLine({ pubVer: d.pubVer, pubVerAt: d.pubVerAt, coreVer: PC.VER }) }, noEstimate: (String(d.stat || '') === '作業中' && !/[0-9]/.test(String(d.mikomi == null ? '' : d.mikomi))), jobEnd: jobEnd(d), omote: omoteView(d, now), ura: uraView(d, now), all: allView(d, now), at: now };
 }
 // v203（枠 五十）：omote／ura は {lines（様子を写すと同じ字。パネルの画面には出さない）, endAt（HH:MM・JST）, endSec, src（元の数の一言）, 元の数…}。E は d.eta（endat.js）。
 // v204（枠 五十一）：panel＝パネルの箱が今出している物だけ（gauge＝ゲージの横の小さい字・end＝「全部終わる見込み HH:MM」の一行。裏方は done／run も）。src・始まり・lines は state.json の中だけ。

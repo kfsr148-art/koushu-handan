@@ -237,11 +237,10 @@
   <div class="horirow btn4row" id="horiRow">
     <!-- 枠 965（v367）：「置き場 N件」は「案 N件」に替えた（押すと棚の案の一覧：何の物か・今はやらない訳）。置き場の待ちが 0 になった（枠 964）ので「一番上を当てる」は外し、場所は空けておく（四つ等分の幅のため・見えない・押せない）。id は並びの控えのため btnOkiba のまま -->
     <button type="button" class="cpall" id="btnOkiba" aria-expanded="false">案 0件</button>
-    <!-- 枠 998（v373）：二つ目に「置き場 N件」。尽きるまで掘った置き場の案の数。押すと上の 10 件（点の高い順）を下に開き、一件ずつ「棚へ」で棚（koushu-ops の『棚』『棚-案』）へ移す。削除の釦は無い -->
-    <button type="button" class="cpall" id="btnHoriTop" aria-expanded="false">置き場 0件</button>
-    <!-- 枠 999（v375）：三つ目に「YouTube N件」。YouTube の要点の置き場の案の数。押すと VAIO へ『ytokiba』を送り（まだ仕分けていない要点を一段目に通し、点の無い物は窓の二段目へ）、
-         点の高い 10 件と残りの全部を下に開く。一件ずつ「棚へ」で『yttana <id>』。動画の URL と番号は出さない。削除の釦は無い。空けておいた場所を使い、前の二つの並びと働きは変えない -->
-    <button type="button" class="cpall" id="btnYtTop" aria-expanded="false">YouTube 0件</button>
+    <!-- 枠 1156（v388）：二つ目の「置き場 N件」（枠 998）と三つ目の「YouTube N件」（枠 999）は外した（state.json を軽くするため・panelView.horiTop・ytTop を組むのもやめた）。
+         置き場そのもの・掘り出しの釦・YouTube の要点の釦（#btnYt）は残す。二つの場所は空けておく（四つ等分の幅のため・見えない・押せない） -->
+    <button type="button" class="cpall hide" tabindex="-1" aria-hidden="true" disabled>　</button>
+    <button type="button" class="cpall hide" tabindex="-1" aria-hidden="true" disabled>　</button>
     <!-- 枠 1041 の足し2（v376）：空けておいた四つ目に「二代目」。押すと二代目のつながり先（Claude アプリの Code の会話・claude.ai/code/session_ の形だけ）を開く。元は panelView.nidaime.iki.rc（枠 1038 の生きている印・まだ無い間は「まだ取れない」）。
          つながっていない・先が 10 分より古い時は「つながっていない・最後は HH:mm」で古い先を開かせない。halfRow（遠隔の段）は四つで埋まっていて、足すと遠隔の見た目と端末に残した並び（kh_btn_order）が崩れるので、五段目の空けておいた場所に置いた -->
     <!-- 枠 1104（v381）：この釦を二台目の遠隔の釦にした。上に「🔗 2台目 遠隔」・下に小さく繋がりの様子（名・pid／つながっていない・最後は HH:mm／まだ取れない）。繋がっている時だけ押せて、番号の無い会話の一覧（https://claude.ai/code）を開く（会話の番号は公開に出さない・枠 1052） -->
@@ -261,16 +260,12 @@
   <!-- 枠 887（v354）：「掘り出し」を押すと開く一言の欄。打った一言の物だけ掘る（例：止まり・使用量）。空のまま「掘る」で今まで通り。もう一度「掘り出し」で閉じる -->
   <div id="horiAsk" class="horiask" hidden><input type="text" id="horiWord" maxlength="20" placeholder="一言" autocomplete="off" enterkeyhint="go"><button type="button" class="cpall" id="btnHoriTsu" aria-pressed="false">尽きるまで</button><button type="button" class="cpall" id="btnHoriGo">掘る</button></div>
   <!-- 枠 997 の残り（枠 1041・v376）：一言の欄に「尽きるまで」の切り替え（入れると次の「掘る」が『horidashi! ［一言］』＝受け口が horidashi.yml を tsukusu=1 で起こす・送ったら切れる）。
-       下の「掘るのを止める」は尽きるまで掘る走りの間だけ出る（panelView.horiTop.run の done が false で、刻が 20 分以内）。押すと『horistop』（受け口が止めの合図を書き、main へ押すのは窓）。今の釦の並びと働きは変えない -->
-  <!-- 枠 997（v378）：止める釦の左に「今 N件貯まった（HH:MM）」（panelView.horiTop.run.n＝reports/horidashi/hori/state.json の total・刻は updatedAt） -->
+       下の「掘るのを止める」は尽きるまで掘る走りの間だけ出る（panelView.horiRun の done が false で、刻が 20 分以内・枠 1156 で horiTop.run から移した）。押すと『horistop』（受け口が止めの合図を書き、main へ押すのは窓）。今の釦の並びと働きは変えない -->
+  <!-- 枠 997（v378）：止める釦の左に「今 N件貯まった（HH:MM）」（panelView.horiRun.n＝reports/horidashi/hori/state.json の total・刻は updatedAt） -->
   <div id="horiStopBox" class="horiask" hidden><span id="horiCount" class="hori-cnt"></span><button type="button" class="cpall" id="btnHoriStop">掘るのを止める</button></div>
   <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <ul id="miwaList" class="todoList ihenlist" hidden></ul>
   <div id="okibaBox" class="shelfbox" hidden></div>
-  <!-- 枠 998（v373）：「置き場 N件」を押すと開く上の 10 件（panelView.horiTop）。棚の一覧と同じ箱の形 -->
-  <div id="horiTopBox" class="shelfbox" hidden></div>
-  <!-- 枠 999（v375）：「YouTube N件」を押すと開く一覧（panelView.ytTop）。掘り出しの置き場と同じ箱の形 -->
-  <div id="ytTopBox" class="shelfbox" hidden></div>
   <!-- 枠 996（v378）：「鳴らし直す」を押すと開く止まった枠の一覧（panelView.stall）。置き場と同じ箱の形 -->
   <div id="narashiBox" class="shelfbox" hidden></div>
   <!-- 枠 1067・1068（v379）：「監視」を押すと開く三台の箱（panel-core.js の kanshiView）。置き場と同じ箱の形 -->

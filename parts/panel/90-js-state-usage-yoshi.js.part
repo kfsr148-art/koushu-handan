@@ -81,10 +81,11 @@
     var rl = lastRl, rlAt = (rl && typeof rl.rlAt === 'number') ? rl.rlAt : 0;
     var rlAge = rlAt ? (Date.now() / 1000 - rlAt) : 1e9, rlFresh = (rlAge < 1800);
     var epochOf = function (iso) { var t = new Date(iso).getTime(); return isNaN(t) ? 0 : Math.floor(t / 1000); };
-    var resetText = function (sec) {
+    /* 枠 1156 の足し1（v388）：週と Fable（withDate）は今日のリセットでも「月/日 時:分にリセット」（短い ↻ の形も）。セッション（5時間枠）は今まで通り今日なら日付を省く */
+    var resetText = function (sec, withDate) {
       if (!sec) { return ''; }
       var d = new Date(sec * 1000), n = new Date();
-      return (d.toDateString() === n.toDateString() ? '' : ((d.getMonth() + 1) + '/' + d.getDate() + ' ')) + pad2s(sec) + 'にリセット';
+      return (!withDate && d.toDateString() === n.toDateString() ? '' : ((d.getMonth() + 1) + '/' + d.getDate() + ' ')) + pad2s(sec) + 'にリセット';
     };
     var usedRl = false;
     lim.forEach(function (L) {
@@ -104,7 +105,7 @@
            + '<span class="u-num ' + usageTone(p) + '">' + (dec ? p.toFixed(1) : p)
            + '<span class="u-pct">%</span></span>'
            + '<span class="u-bar"><i class="' + usageTone(p) + '" style="width:' + p + '%"></i></span>'
-           + '<span class="u-reset"><span class="rl">' + esc(resetText(rs)) + '</span><span class="rs">' + (rs ? '↻ ' + esc(resetText(rs).replace(/にリセット$/, '')) : '') + '</span></span></span>';
+           + '<span class="u-reset"><span class="rl">' + esc(resetText(rs, L.kind !== 'session')) + '</span><span class="rs">' + (rs ? '↻ ' + esc(resetText(rs, L.kind !== 'session').replace(/にリセット$/, '')) : '') + '</span></span></span>';
     });
     if (!html) {
       box.hidden = true;

@@ -99,15 +99,15 @@ function w1094Checks(H, dir, recvFile) {
       ntPub: (tp, m) => { sent.push(m); return Promise.resolve(); }, YB_KEY: 'k', esc: s => String(s), paintIhen: () => { } };
     vm.createContext(ctx); vm.runInContext(H.slice(a, b) + ';this.view = ihenView; this.shimau = ihenShimau; this.pick = imoPick; this.save = imoPickSave; this.line = imoLine;', ctx);
     const now = Math.floor(Date.now() / 1000);
-    box.pv = { box: [{ id: 'ia', k: 'ochita', t: '手元の走りが落ちた', at: now - 900, last: now, shimai: 0, n: 2, how: 'まだ' }, { id: 'ib', k: 'helper', t: '同じ手伝いが二度落ちた', at: now - 800, last: now - 60, shimai: 0, n: 1, how: '自分で直った' }], tamatta: [{ id: 'iz', k: 'watch', t: '古い物', at: now - 9000, last: now - 8000, shimai: now - 7000, n: 3, how: '自分で直った' }], tamattaN: 1, hito: [] };
+    box.pv = { box: [{ id: 'ia', k: 'ochita', t: '手元の走りが落ちた', at: now - 900, last: now, shimai: 0, n: 2, how: 'まだ' }, { id: 'ib', k: 'helper', t: '同じ手伝いが二度落ちた', at: now - 800, last: now - 60, shimai: 0, n: 1, how: 'まだ' }, { id: 'ic', k: 'helper', t: '自分で直った手伝い', at: now - 700, last: now - 100, shimai: 0, n: 1, how: '自分で直った' }], tamatta: [{ id: 'iz', k: 'watch', t: '古い物', at: now - 9000, last: now - 8000, shimai: now - 7000, n: 3, how: 'まだ' }, { id: 'iy', k: 'watch', t: '直った古い物', at: now - 9000, last: now - 8000, shimai: now - 7000, n: 1, how: '窓が直した' }], tamattaN: 1, hito: [], mada: 1 };   /* 枠 1156（v388）：箱と溜まった方に出て数えるのは「まだ」だけ（ic・iy は出ない・数えない） */
     box.local = ['見出しの帯の字'];
     const v0 = ctx.view();
-    add('箱の数＝帳面の新しい物＋パネルが見た物', '3', v0.box.length, v0.box.length === 3);
+    add('箱の数＝帳面の新しい「まだ」の物＋パネルが見た物（自分で直った ic は出ない）', '3・ic 無し', v0.box.length + '・' + v0.box.map(r => r.id).join(','), v0.box.length === 3 && !v0.box.some(r => r.id === 'ic'));
     ctx.shimau([v0.box[0]]); const v1 = ctx.view();
     add('しまうと箱から溜まった方へ移る', '箱 2・溜まった 2・送り ihenshimau ia', '箱 ' + v1.box.length + '・溜まった ' + v1.tamN + '・送り ' + sent.join('|'), v1.box.length === 2 && v1.tamN === 2 && v1.tam[0].id === 'ia' && v1.tam[0].shimai > 0 && sent[0] === 'ihenshimau ia');
-    box.pv = { box: [box.pv.box[1]], tamatta: [{ id: 'ia', k: 'ochita', t: '手元の走りが落ちた', at: now - 900, last: now, shimai: now, n: 2, how: 'まだ' }].concat(box.pv.tamatta), tamattaN: 2, hito: [] };
+    box.pv = { box: [box.pv.box[1], box.pv.box[2]], tamatta: [{ id: 'ia', k: 'ochita', t: '手元の走りが落ちた', at: now - 900, last: now, shimai: now, n: 2, how: 'まだ' }].concat(box.pv.tamatta), tamattaN: 2, hito: [], mada: 1 };
     const v2 = ctx.view();
-    add('帳面に移った後も溜まった一覧に残る', '溜まった 2（ia が頭）', '溜まった ' + v2.tamN + '（' + (v2.tam[0] || {}).id + '）', v2.tamN === 2 && v2.tam[0].id === 'ia' && v2.box.length === 2);
+    add('帳面に移った後も溜まった一覧に残る（直った iy は出ない）', '溜まった 2（ia が頭）', '溜まった ' + v2.tamN + '（' + (v2.tam[0] || {}).id + '）', v2.tamN === 2 && v2.tam[0].id === 'ia' && v2.box.length === 2 && !v2.tam.some(r => r.id === 'iy'));
     sent.length = 0; ctx.shimau(v2.box.slice()); const v3 = ctx.view();
     add('全部しまう', '箱 0・送り all と + の一つ', '箱 ' + v3.box.length + '・送り ' + sent.join('|'), v3.box.length === 0 && sent[0] === 'ihenshimau ib' && sent[1] === 'ihenshimau+ 見出しの帯の字');
     // 芋づるの選ぶ欄：初めの値と覚え
@@ -139,12 +139,19 @@ function w1094Checks(H, dir, recvFile) {
     v = PV.ihenChou([A2, T1, T2], [A2, T1, T2], t0 + 60, tmp);
     const rows0 = JSON.parse(fs.readFileSync(path.join(tmp, 'ihen-chou.json'), 'utf8')).rows;
     add('同じ種類（数字だけ違う）は一行', '帳面の ochita は 1 行', Object.keys(rows0).filter(k => /^ochita/.test(k)).length + ' 行', Object.keys(rows0).filter(k => /^ochita/.test(k)).length === 1);
-    add('自分で消えた物も帳面に残る（溜まった方へ）', 'B が溜まった・自分で直った', ((v.tamatta.filter(r => r.k === 'helper')[0]) || {}).how || '無い', v.tamatta.some(r => r.k === 'helper' && r.how === '自分で直った'));
+    /* 枠 1156（v388）：自分で消えた物は帳面には残るが、箱にも溜まった方にも出さない。また出れば箱へ戻る（別の皿で試す） */
+    const hB = Object.keys(rows0).some(k => /^helper/.test(k)), sB = v.box.concat(v.tamatta).some(r => r.k === 'helper');
+    add('自分で消えた物は帳面に残り、箱にも溜まった方にも出ない', '帳面に有る・見せる形に無い', (hB ? '帳面に有る' : '帳面に無い') + '・' + (sB ? '出る' : '出ない'), hB && !sB);
+    { const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), 'koushu-w1156-'));
+      try { PV.ihenChou([B], [B], t0, tmp2); const w1 = PV.ihenChou([], [], t0 + 60, tmp2), w2 = PV.ihenChou([B], [B], t0 + 600, tmp2);
+        add('直った物がまた出たら箱へ戻る（まだ・回数 2）', '直った間は 0・また出て箱 1', w1.box.length + w1.tamatta.length + '→' + w2.box.map(r => r.k + '・' + r.how + '・' + r.n).join(','), w1.box.length === 0 && w1.tamatta.length === 0 && w2.box.length === 1 && w2.box[0].k === 'helper' && w2.box[0].how === 'まだ' && w2.box[0].n === 2);
+      } finally { try { fs.rmSync(tmp2, { recursive: true, force: true }); } catch (e) { } } }
     PV.ihenChou([], [], t0 + 600, tmp); v = PV.ihenChou([A], [A], t0 + 900, tmp);
     add('また起きたら回数と最後の刻を増やす', 'n 2・last ' + (t0 + 900), 'n ' + v.box[0].n + '・last ' + v.box[0].last, v.box[0].n === 2 && v.box[0].last === t0 + 900);
     fs.appendFileSync(path.join(tmp, 'ihen-shimau.jsonl'), JSON.stringify({ op: 'shimau', id: v.box[0].id, at: t0 + 950 }) + '\n' + JSON.stringify({ op: 'shimau+', t: 'パネルの帯の字', at: t0 + 951 }) + '\n');
     v = PV.ihenChou([A], [A], t0 + 960, tmp);
-    add('しまうと溜まった方へ移る（一代目の帳面）', '箱 0・溜まった に ochita と panel', '箱 ' + v.box.length + '・' + v.tamatta.map(r => r.k).join(','), v.box.length === 0 && v.tamatta.some(r => r.k === 'ochita' && r.shimai === t0 + 950) && v.tamatta.some(r => r.k === 'panel'));
+    const pIn = Object.keys(JSON.parse(fs.readFileSync(path.join(tmp, 'ihen-chou.json'), 'utf8')).rows).some(k => /^panel[|]/.test(k));   /* 枠 1156（v388）：パネルが見てしまった行（panel）は続いていない＝「まだ」でないので帳面にだけ残り見せない */
+    add('しまうと溜まった方へ移る（一代目の帳面）', '箱 0・溜まった に ochita・panel は帳面だけ', '箱 ' + v.box.length + '・' + v.tamatta.map(r => r.k).join(',') + (pIn ? '・帳面に panel' : ''), v.box.length === 0 && v.tamatta.some(r => r.k === 'ochita' && r.shimai === t0 + 950) && !v.tamatta.some(r => r.k === 'panel') && pIn);
     v = PV.ihenChou([A], [A], t0 + 1020, tmp);
     add('しまった頼みは二度当てない', '箱 0（続いている同じ回）', '箱 ' + v.box.length, v.box.length === 0);
     const red = JSON.stringify(v).indexOf('"c":"bad"') < 0 && JSON.stringify(v).indexOf('red') < 0;
@@ -264,7 +271,8 @@ function w1135Checks(H, dir) {
   // 五 版の五箇所
   const v = [(/var PANEL_VER = '([0-9]+)'/.exec(H) || [])[1], (/id="verTag">panel v([0-9]+)/.exec(H) || [])[1], (/panel-core\.js\?_v=([0-9]+)/.exec(H) || [])[1], C.VER];
   try { v.push(require('fs').readFileSync(path.join(dir, 'panel-ver.txt'), 'utf8').trim()); } catch (e) { v.push('?'); }
-  add('版の五箇所', '386 が五つ', v.join(','), v.every(x => x === '386'));   /* 枠 1147（v386） */
+  const vw = v[4];   /* 枠 1156（v388）：期待の版は panel-ver.txt から読む（版を上げるたびにここを書き替えない） */
+  add('版の五箇所', vw + ' が五つ', v.join(','), /^[0-9]+$/.test(String(vw)) && v.every(x => x === vw));   /* 枠 1147（v386） */
   return R;
 }
 /* W1135-CHECKS-END */
@@ -642,6 +650,84 @@ head('① 構文');
 
 /* ブラウザを使わない部分（作り値と字面）。通常の回でも --static の回でも同じ物を回す。 */
 function staticParts() {
+  /* ---- 枠 1156 と足し1（v388）：置き場・YouTube の釦を外して horiTop・ytTop を組まない／異変は「まだ」だけ／週と Fable のリセットは今日でも月/日 ---- */
+  head('枠 1156 置き場・YouTube の釦を外す・異変は直っていない物だけ・週と Fable のリセットに日付');
+  {
+    const H = String(html), Hn = H.replace(/<!--[\s\S]*?-->/g, ''), DIR = path.dirname(SRC);
+    /* 一、釦と箱：「置き場 N件」「YouTube N件」とその箱・塗りが無い。掘り出し・要点・掘るのを止める・今の数は残る。段の場所は四つのまま（空けた場所は見えない釦） */
+    { const w = [];
+      if (/id="btnHoriTop"|id="btnYtTop"|id="horiTopBox"|id="ytTopBox"/.test(Hn)) { w.push('置き場・YouTube の釦か箱が残る'); }
+      if (/paintHoriTop|paintYtTop|lastHoriTop|lastYtTop|panelView\.horiTop|panelView\.ytTop|d\.panelView\.(horiTop|ytTop)/.test(Hn.replace(/\/\*[\s\S]*?\*\//g, ''))) { w.push('置き場・YouTube の塗りか読みが残る'); }
+      if (Hn.indexOf('<button type="button" class="cpall" id="btnHori">掘り出し</button>') < 0) { w.push('掘り出しの釦が無い'); }
+      if (Hn.indexOf('<button type="button" class="cpall" id="btnYt">要点</button>') < 0) { w.push('YouTube の要点の釦が無い'); }
+      if (Hn.indexOf('id="btnHoriStop"') < 0 || H.indexOf("d.panelView.horiRun") < 0 || H.indexOf("'今 ' + Math.floor(hR.n) + '件貯まった（'") < 0) { w.push('掘るのを止める・今の数（horiRun）が無い'); }
+      const iR = Hn.indexOf('<div class="horirow btn4row" id="horiRow">'), seg = iR >= 0 ? Hn.slice(iR, Hn.indexOf('</div>', iR)) : '';
+      if ((seg.match(/<button /g) || []).length !== 4) { w.push('掘り出しの段の場所が四つでない'); }
+      if (!w.length) { ok('枠 1156：「置き場 N件」「YouTube N件」の釦・箱・塗りは無い。掘り出し・要点・掘るのを止める・今の数（horiRun）は残る。段の場所は四つ'); } else { ng('枠 1156 の釦：' + w.join('／')); }
+    }
+    /* 二、panel-view.js：panelView に horiTop・ytTop が無く horiRun がある。horiRun は state.json の done・at・n だけ */
+    try {
+      const PVs = fs.readFileSync(path.join(DIR, 'panel-view.js'), 'utf8'), PV = require(path.join(DIR, 'panel-view.js')), w = [];
+      if (/horiTop:|ytTop:|horiTopMain|ytTopView|OK\.merged\(\)|YT\.view\(\)/.test(PVs)) { w.push('panel-view.js に horiTop・ytTop の組みが残る'); }
+      if (PVs.indexOf('horiRun: horiRunView()') < 0) { w.push('panelView に horiRun が無い'); }
+      const T = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-1156-')), keep = process.env.HD_HORI_DIR;
+      try { fs.mkdirSync(path.join(T, 'hori')); fs.writeFileSync(path.join(T, 'hori', 'state.json'), JSON.stringify({ done: false, updatedAt: '2026-12-28T03:00:00Z', total: 42, items: new Array(50).fill({ t: 'x' }) }));
+        process.env.HD_HORI_DIR = T; const src = PVs.slice(PVs.indexOf('function horiRunView()')); const fnS = cutFn(src, 'horiRunView', '');
+        const r = fnS ? new Function('fs', 'path', 'process', 'ROOT', fnS + '\nreturn horiRunView();')(fs, path, process, DIR) : null;
+        if (!(r && r.done === false && r.n === 42 && r.at === Math.floor(Date.parse('2026-12-28T03:00:00Z') / 1000) && Object.keys(r).sort().join(',') === 'at,done,n')) { w.push('horiRun の作り値が違う：' + JSON.stringify(r)); }
+      } finally { if (keep === undefined) { delete process.env.HD_HORI_DIR; } else { process.env.HD_HORI_DIR = keep; } try { fs.rmSync(T, { recursive: true, force: true }); } catch (e) { } }
+      if (typeof PV.ihenChou !== 'function') { w.push('ihenChou が無い'); }
+      if (!w.length) { ok('枠 1156：panelView に horiTop・ytTop を組まない（置き場を毎回読まない）。horiRun は done・at・n の三つだけ'); } else { ng('枠 1156 の panel-view：' + w.join('／')); }
+    } catch (e) { ng('枠 1156 の panel-view の作り値が回らない：' + e.message); }
+    /* 三、異変：box・tamatta に出るのは「まだ」だけ。自分で直った・窓が直した物は出さず数えない。直った物がまた出れば、また出る。hito は止まりの帳面で済んだ物を除く */
+    { const T = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-1156i-'));
+      try {
+        const PV = require(path.join(DIR, 'panel-view.js')), now = 1798000000, w = [];
+        const row = (id, k, t, o) => Object.assign({ id: id, k: k, t: t, first: now - 7200, cur: now - 7200, last: now - 60, n: 1, live: 1, end: 0, shownCur: 1, fixed: 0, shimai: 0 }, o || {});
+        const R = {};
+        [row('ia', 'koe', '止まった声 あ'), row('ib', 'koe', 'しまった声 い', { shimai: now - 100 }), row('ic', 'koe', '自分で直った声 う', { live: 0, end: now - 600, last: now - 600 }),
+          row('id', 'koe', '窓が直した声 え', { live: 0, end: now - 600, last: now - 600, fixed: now - 600 }), row('ie', 'tomari', '止まり：k-mada（続く）'), row('if', 'tomari', '止まり：k-done（済んだ）')]
+          .forEach(r => { R[PV.ihenKey(r)] = r; });
+        fs.writeFileSync(path.join(T, 'ihen-chou.json'), JSON.stringify({ v: 1, qN: 0, at: now - 60, rows: R, ext: {} }));
+        fs.writeFileSync(path.join(T, 'tomari.jsonl'), JSON.stringify({ key: 'k-done', t: 'done' }) + '\n');
+        fs.writeFileSync(path.join(T, 'ihen-nozoku.jsonl'), JSON.stringify({ id: 'nozoku-a', state: '止まっている', t: '覗く まだ', first: now - 300, last: now - 30 }) + '\n' + JSON.stringify({ id: 'nozoku-b', state: '直った', t: '覗く 直った', first: now - 300, last: now - 30 }) + '\n');
+        const raw = [{ k: 'koe', t: '止まった声 あ' }, { k: 'koe', t: 'しまった声 い' }, { k: 'tomari', t: '止まり：k-mada（続く）' }, { k: 'tomari', t: '止まり：k-done（済んだ）' }];
+        const v1 = PV.ihenChou(raw, [{ k: 'koe', t: '止まった声 あ' }], now, T);
+        const ids = a => a.map(r => r.id).sort().join(',');
+        if (ids(v1.box) !== 'ia,nozoku-a') { w.push('box が「まだ」だけでない：' + ids(v1.box)); }
+        if (ids(v1.tamatta) !== 'ib' || v1.tamattaN !== 1) { w.push('tamatta が「まだ」だけでない：' + ids(v1.tamatta) + '／' + v1.tamattaN); }
+        if (v1.box.concat(v1.tamatta).some(r => r.how !== 'まだ')) { w.push('「まだ」でない行が出る'); }
+        if (v1.hito.length !== 1 || !/k-mada/.test(v1.hito[0].t)) { w.push('hito が済んでいない物だけでない：' + JSON.stringify(v1.hito)); }
+        if (v1.mada !== 1) { w.push('mada の印が無い'); }
+        /* 自分で直った物（ic）がまた出た：帳面が「まだ」に戻し、関門を越えて出たら箱に出る */
+        const t2 = now + 600, raw2 = raw.concat([{ k: 'koe', t: '自分で直った声 う' }]);
+        const v2 = PV.ihenChou(raw2, [{ k: 'koe', t: '止まった声 あ' }, { k: 'koe', t: '自分で直った声 う' }], t2, T);
+        if (ids(v2.box).split(',').indexOf('ic') < 0 || v2.box.filter(r => r.id === 'ic')[0].how !== 'まだ') { w.push('直った物がまた出ても箱に出ない：' + ids(v2.box)); }
+        const C2 = JSON.parse(fs.readFileSync(path.join(T, 'ihen-chou.json'), 'utf8'));
+        if (Object.keys(C2.rows).length !== 6) { w.push('帳面の行が減った（帳面は丸ごと残す）'); }
+        if (!w.length) { ok('枠 1156：異変は「まだ」だけ box・tamatta に出して数える（自分で直った・窓が直した・覗くの直った行は出ない）。直った物がまた出れば箱に出る。hito は済んでいない止まりだけ。帳面は丸ごと残る'); } else { ng('枠 1156 の異変：' + w.join('／')); }
+      } catch (e) { ng('枠 1156 の異変の作り値が回らない：' + e.message); }
+      finally { try { fs.rmSync(T, { recursive: true, force: true }); } catch (e) { } }
+      const w = [];
+      if (H.indexOf("var mada = function (r) { return !r.how || String(r.how) === 'まだ'; };") < 0 || H.indexOf("pv.box.forEach(function (r) { if (!r || !r.t || !mada(r)) { return; }") < 0 || H.indexOf('tamN = tam.length + (pv.mada ? (Number(pv.tamattaN) || tv.length) : tv.length);') < 0) { w.push('パネルの側で「まだ」に絞る所が無い'); }
+      if (!w.length) { ok('枠 1156：パネルの側も「まだ」の行だけを箱と溜まった方に出す（前の形の state.json でも直った物を数えない）'); } else { ng('枠 1156 のパネルの異変：' + w.join('／')); }
+    }
+    /* 四、足し1：週と Fable は今日のリセットでも「月/日 時:分にリセット」（↻ の短い形も）。セッションは今日なら日付を省く */
+    try {
+      const PCd = require(path.join(DIR, 'panel-core.js')), w = [];
+      const m = /var resetText = function \(sec, withDate\) \{[\s\S]*?\n    \};/.exec(H);
+      if (!m) { w.push('resetText(sec, withDate) が無い'); }
+      else {
+        const rt = new Function('pad2s', m[0] + '\nreturn resetText;')(PCd.pad2s), d = new Date(); d.setHours(23, 30, 0, 0); const sec = Math.floor(d.getTime() / 1000), md = (d.getMonth() + 1) + '/' + d.getDate() + ' ';
+        const a = rt(sec, true), b = rt(sec, false), t2 = new Date(d.getTime() + 2 * 86400000), c = rt(Math.floor(t2.getTime() / 1000), false);
+        if (a !== md + PCd.pad2s(sec) + 'にリセット') { w.push('今日の週のリセットに日付が無い：' + a); }
+        if (b !== PCd.pad2s(sec) + 'にリセット') { w.push('今日のセッションのリセットが変わった：' + b); }
+        if (c.indexOf((t2.getMonth() + 1) + '/' + t2.getDate() + ' ') !== 0) { w.push('明後日のセッションのリセットに日付が無い：' + c); }
+      }
+      if (H.split("resetText(rs, L.kind !== 'session')").length !== 3) { w.push('長い形と ↻ の短い形の両方に週・Fable の日付の印が渡っていない'); }
+      if (!w.length) { ok('枠 1156 の足し1：週と Fable は今日のリセットでも「月/日 時:分にリセット」（↻ も）。セッションは今まで通り'); } else { ng('枠 1156 の足し1：' + w.join('／')); }
+    } catch (e) { ng('枠 1156 の足し1 の作り値が回らない：' + e.message); }
+  }
   /* ---- 枠 1058・1059・1060・1065・1067・1068（v379）：一台目・二台目・三台目の字／二台目の行の遠隔の釦／三台目の一行／監視の図 ---- */
   head('枠 1058〜1068・1118 三台の行と右の四角・監視の図とます目（呼び名に台・遠隔は行の右の四角・三台目の印）');
   {
@@ -853,7 +939,7 @@ function staticParts() {
     }
     if (sl('pointStart').indexOf('pointSetMark();') >= 0 && sl('pointEnd').indexOf('pointDropMark();') >= 0 && html.indexOf("window.addEventListener('pageshow', pointGameDone)") >= 0 && html.indexOf('POINT_KEY') < 0) { ok('pointStart が送り・pointEnd が終わりを送る・置き場（localStorage）の印は使わない'); } else { ng('印の呼び出しが足りないか、置き場の印が残っている'); }
     const game = fs.readFileSync(path.join(__dirname, 'koushu-handan.html'), 'utf8');
-    const net = (s) => { const i = s.indexOf("window.addEventListener('kh-point-net'"), j = s.indexOf(String.fromCharCode(10) + '})();', i); return (i > 0 && j > i) ? s.slice(i, j) : ''; };
+    const net = (s) => { s = s.replace(/\r\n/g, '\n'); const i = s.indexOf("window.addEventListener('kh-point-net'"), j = s.indexOf(String.fromCharCode(10) + '})();', i); return (i > 0 && j > i) ? s.slice(i, j) : ''; };
     if (net(game) && net(game) === net(html) && net(game).indexOf('/^point-(mark|end) [0-9]{13}$/') >= 0 && net(game).indexOf("location.protocol !== 'https:'") >= 0 && net(game).indexOf("'https://ntfy.sh/' + T") >= 0) { ok('送りと読みの口は本体とパネルで同じ字・宛先はエラー送りの T・https だけ・形の合う物だけ送る'); } else { ng('送りと読みの口が違う'); }
     if (game.indexOf('id="pointVeil"') < 0 && game.indexOf('id="pointBar"') < 0 && game.indexOf('veil.parentNode.removeChild(veil)') > 0) { ok('幕と帯は HTML に置かず、指さしの間だけ足して終われば外す'); } else { ng('幕が HTML に常に置かれている'); }
     const g0 = game.indexOf("const USED = 'koushu_point_used', LIFE = 5 * 60 * 1000;"), g1 = game.indexOf("veil.addEventListener('click'", g0), g2 = game.indexOf("stop.addEventListener('click'", g1);
