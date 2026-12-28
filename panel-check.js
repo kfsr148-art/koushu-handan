@@ -264,7 +264,7 @@ function w1135Checks(H, dir) {
   // 五 版の五箇所
   const v = [(/var PANEL_VER = '([0-9]+)'/.exec(H) || [])[1], (/id="verTag">panel v([0-9]+)/.exec(H) || [])[1], (/panel-core\.js\?_v=([0-9]+)/.exec(H) || [])[1], C.VER];
   try { v.push(require('fs').readFileSync(path.join(dir, 'panel-ver.txt'), 'utf8').trim()); } catch (e) { v.push('?'); }
-  add('版の五箇所', '385 が五つ', v.join(','), v.every(x => x === '385'));
+  add('版の五箇所', '386 が五つ', v.join(','), v.every(x => x === '386'));   /* 枠 1147（v386） */
   return R;
 }
 /* W1135-CHECKS-END */
@@ -388,6 +388,8 @@ function probeSource(scene) {
     (function () { var g = document.querySelector('#progBox .stg'); if (!g) { return; } var is = [].slice.call(g.querySelectorAll('.stg-bar i')); o.gSegs = is.length; o.gDone = is.filter(function (e) { return e.className === 'd'; }).length; o.gCur = is.map(function (e) { return e.className; }).indexOf('c'); o.gLabel = txt(g.querySelector('.stg-n')); var b = g.querySelector('.stg-bar').getBoundingClientRect(); o.gBarW = b.width; o.gBarH = b.height; o.gBg = is.map(function (e) { return getComputedStyle(e).backgroundColor; }); o.gRad = getComputedStyle(is[0]).borderTopLeftRadius; var ub = document.querySelector('.usage .u-bar'); o.uBarH = ub ? ub.getBoundingClientRect().height : -1; o.uRad = ub ? getComputedStyle(ub).borderTopLeftRadius : ''; o.gOver = g.scrollWidth > g.clientWidth + 1 || document.documentElement.scrollWidth > window.innerWidth + 1; })();
     /* v186：見込みとゲージの箱（#progBox）。見出しの直後・一つの箱・行の数・出る／出ない・iPhone の幅 */
     (function () { var b = document.getElementById('progBox'); o.pbExists = !!b; if (!b) { return; } var cs = getComputedStyle(b), r = b.getBoundingClientRect(); o.pbShown = cs.display !== 'none' && r.height > 0; o.pbPrev = (function () { var p = b.previousElementSibling; if (p && p.id === 'ihenList' && p.hidden) { p = p.previousElementSibling; } return (p && p.tagName) || ''; })();   /* 枠 1104 の続き（v382）：枠 1094・1096 で閉じた異変の箱（hidden の #ihenList）は見出しの帯のすぐ下に置く決めなので跨ぐ。開いた箱やほかの物が挟まれば今どおり落とす */ o.pbRows = b.querySelectorAll('.pb').length; o.pbEta = !!b.querySelector('.m.eta'); o.pbGauge = !!b.querySelector('.stg'); o.pbText = txt(b).slice(0, 600); o.pbHeadEta = (b.querySelector('.pg-eta') ? txt(b.querySelector('.pg-eta')) : ''); o.stepsText = txt(document.getElementById('btnSteps')); o.pbBorder = parseFloat(cs.borderTopWidth) || 0; o.pbW = r.width; o.pbLeft = r.left; o.pbRight = r.right; o.pbTop = r.top; var hd = document.querySelector('header'); o.pbHeadBottom = hd ? hd.getBoundingClientRect().bottom : -1; o.pbOver = document.documentElement.scrollWidth > window.innerWidth + 1 || b.scrollWidth > b.clientWidth + 1; })();
+    /* 枠 1147（v386）：くわしくの五行（#kwLines・v385）。出る／行の数・字・切れた行（li は nowrap・overflow:hidden なので scrollWidth で見る）・左右の端 */
+    (function () { var k = document.getElementById('kwLines'); o.kwExists = !!k; if (!k) { return; } var r = k.getBoundingClientRect(); o.kwShown = !k.hidden && getComputedStyle(k).display !== 'none' && r.height > 0; var li = [].slice.call(k.querySelectorAll('li')); o.kwN = li.length; o.kwText = li.map(function (e) { return txt(e); }); o.kwCut = li.filter(function (e) { return e.scrollWidth > e.clientWidth + 1; }).length; o.kwLeft = r.left; o.kwRight = r.right; })();
     /* v187：遠隔と終わりました N件 の二つ並び・写し取り一覧／直近に終わった仕事／様子を写す の三つ並び */
     (function () { function R(id) { var e = document.getElementById(id); if (!e) { return null; } var r = e.getBoundingClientRect(); var vis = getComputedStyle(e).display !== 'none' && r.width > 0 && r.height > 0; return vis ? { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height } : null; }
       o.rcR = R('doneHead') || R('btnYaku'); o.doneR = R('btnSteps');   /* 枠 781：ヨシ待ちの箱が譲った時は訳すが一つ目の場所／枠 1118（v383）：遠隔（#rcLink）は見出しの帯の四角へ移したので、一段目は 終わりました→くわしく→異変 N件 の三つ並び（rcR＝一つ目・doneR＝くわしく・stepsR＝異変 N件） */ o.stepsR = R('btnIhen'); o.stepsIn = !!document.querySelector('#halfRow > #btnIhen'); (function () { var e = document.getElementById('btnIhen'), d = document.getElementById('btnSteps'); o.stepsSpill = !!(e && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)); o.doneSpill = !!(d && d.scrollWidth > d.clientWidth + 1); })(); o.hTitleR = R('hTitle'); o.statR = R('stat'); o.seenR = R('fSeen'); o.statTxt = (document.getElementById('stat') || {}).textContent || ''; o.catR = R('runcat'); (function () { var hh = document.querySelector('header h1'), wj = document.getElementById('weekJob'), hw = document.getElementById('headWait'); if (!hh) { return; } var a = hh.getBoundingClientRect(), low = 0; [wj, hw].forEach(function (e) { if (!e) { return; } var r = e.getBoundingClientRect(); if (r.height > 0) { low = Math.max(low, r.bottom - a.top); } }); o.h1H = a.height; o.h1Need = Math.max(80, low); o.hwCut = !!(hw && hw.clientHeight > 0 && hw.scrollHeight > hw.clientHeight + 1); })(); o.hTitleSpill = (function () { var e = document.getElementById('hTitle'); var c = document.getElementById('runcat'); return !!(e && (e.scrollWidth > e.clientWidth + 1 || getComputedStyle(e).textOverflow === 'ellipsis' || (c && e.getBoundingClientRect().right > c.getBoundingClientRect().left + 1))); })();   /* v287（枠 四百三十九）：題は今の仕事の名。長い名は「…」で切る決め（横の溢れは数えない）。折り返す・「…」の指定が無い・右の猫に掛かる、を咎める */ o.shR = R('btnShots'); o.recR = R('btnRecent'); o.urlR = R('btnCopyUrl');
@@ -2251,9 +2253,10 @@ try {
       const bg = r.gBg || [];
       if (r.gSegs !== 4 || r.gDone !== 3 || r.gCur !== 3 || r.gLabel !== '済み 3/4') { ng(w + 'x' + h + '：区切り・済み・今・小さい N/M が違う（' + r.gSegs + '・' + r.gDone + '・' + r.gCur + '・「' + r.gLabel + '」）'); }
       else if (!(bg[0] === bg[1] && bg[1] === bg[2] && bg[2] !== bg[3])) { ng(w + 'x' + h + '：済みと今の色が分かれていない（' + bg.join(' / ') + '）'); }
-      else if (Math.abs(r.gBarH - r.uBarH) > 1 || r.gRad !== r.uRad) { ng(w + 'x' + h + '：使用量の三本と高さ・角丸が違う（ゲージ ' + r.gBarH + '/' + r.gRad + '・使用量 ' + r.uBarH + '/' + r.uRad + '）'); }
-      else if (r.gBarW < 100 || r.gOver) { ng(w + 'x' + h + '：ゲージが狭い／横に溢れる（幅 ' + r.gBarW + '）'); }
-      else { ok(w + 'x' + h + '：4/4 のゲージ（済み緑3・今の手順は別色・使用量と同じ高さ ' + r.gBarH + 'px・幅 ' + Math.round(r.gBarW) + 'px）'); }
+      else if (r.gRad !== r.uRad) { ng(w + 'x' + h + '：使用量の三本と角丸が違う（ゲージ ' + r.gRad + '・使用量 ' + r.uRad + '）'); }
+      /* 枠 1147（v386）：枠 1135 の足し1（v385）でくわしくを開いてもゲージの箱（#progBox）は出さない（五行だけ）。高さ・幅は測れない（0）ので、中身（区切り・色・角丸）と、開いた形で箱が隠れている事を見る */
+      else if (r.pbShown !== false || r.stepsText !== 'とじる') { ng(w + 'x' + h + '：くわしくを開いた形でゲージの箱が出ている／開けない（出る ' + r.pbShown + '・釦「' + r.stepsText + '」）'); }
+      else { ok(w + 'x' + h + '：4/4 のゲージの中身（済み緑3・今の手順は別色・角丸は使用量と同じ）・箱はくわしくを開いても出さない（v385）'); }
     }
     const r0 = run(tmp, { state: Object.assign({}, base, { sNow: '', sDone: '', sNext: '', stepDone: 0, stepTotal: 0 }), notices: MIX, usage: U_OK, settle: 1500 }, 390, 844);
     if (!r0) { ng('測れない（手順の一覧なし）'); }
@@ -2270,13 +2273,11 @@ try {
       if (!r) { ng(w + 'x' + h + '：測れない（箱）'); continue; }
       if (w === 390) { const rf = run(tmp, { state: work, notices: MIX, usage: U_OK, settle: 1500 }, w, h); if (rf && rf.pbExists && !rf.pbShown && r.stepsText === 'とじる') { ok('枠 1041：くわしくを閉じた表には箱（ゲージ）を出さない'); } else { ng('枠 1041：閉じた表に箱が出ている／測れない'); } }
       if (!r.pbExists) { ng(w + 'x' + h + '：箱（#progBox）が無い'); continue; }
-      if (!r.pbShown) { ng(w + 'x' + h + '：作業中なのに箱が出ない'); }
-      else if (r.pbPrev !== 'HEADER') { ng(w + 'x' + h + '：箱が見出しの帯（使用量の三つを中に持つ・枠 846）の直後にない（直前＝' + r.pbPrev + '）'); }   /* 枠 846（v338）：使用量の三つは見出しの帯の中へ移したので、箱の直前は見出しの帯（HEADER） */   /* v220（枠 百四十三）：見出し→使用量の三つ→箱。箱の直前は使用量の説明の行（#usageMsg の <p>） */
-      else if (r.pbTop < r.pbHeadBottom - 1 || r.pbTop - r.pbHeadBottom > 120) { ng(w + 'x' + h + '：箱が見出しと使用量のすぐ下でない（見出しの下端 ' + r.pbHeadBottom + '・箱の上端 ' + r.pbTop + '）'); }
-      else if (r.pbRows !== 2 || !r.pbEta || !r.pbGauge) { ng(w + 'x' + h + '：箱の中が「終わる見込み」と手順のゲージの二行でない（' + r.pbRows + '行・見込み' + r.pbEta + '・ゲージ' + r.pbGauge + '）'); }
-      else if (r.pbBorder < 1) { ng(w + 'x' + h + '：一つの箱に見えない（枠が無い）'); }
-      else if (r.pbOver || r.pbLeft < 0 || r.pbRight > r.w + 1) { ng(w + 'x' + h + '：箱が横に溢れる（' + Math.round(r.pbLeft) + '〜' + Math.round(r.pbRight) + '・実際の視野の幅 ' + r.w + '）'); }   /* 視野の幅は headless の窓の下限で指定より広い事がある（実際の幅 r.w と比べる） */
-      else { ok(w + 'x' + h + '：箱は見出しの直後・二行（見込み＋ゲージ）・枠あり・幅 ' + Math.round(r.pbW) + 'px（実際の視野 ' + r.w + 'px）で溢れない'); }
+      /* 枠 1147（v386）：枠 1135 の足し1（v385）でくわしくを開いた時はゲージの箱を出さず五行（#kwLines）だけ。前は開くと箱が出る形（v376）を見ていた */
+      if (r.pbShown) { ng(w + 'x' + h + '：くわしくを開いたのにゲージの箱が出ている（v385 は五行だけ）'); }
+      else if (r.stepsText !== 'とじる' || !r.kwShown || r.kwN !== 5) { ng(w + 'x' + h + '：くわしくを開いた五行が違う（釦「' + r.stepsText + '」・出る ' + r.kwShown + '・' + r.kwN + ' 行）'); }
+      else if (r.kwLeft < 0 || r.kwRight > r.w + 1 || (w >= 375 && r.kwCut)) { ng(w + 'x' + h + '：五行が溢れる／切れる（' + Math.round(r.kwLeft) + '〜' + Math.round(r.kwRight) + '・切れた行 ' + r.kwCut + '）'); }   /* 一行が収まる決めは幅 393 の物差し（KW5_MAX）。320 は切れても落とさない */
+      else { ok(w + 'x' + h + '：くわしくを開くとゲージの箱は出ず五行だけ（' + (r.kwText || []).map(t => String(t).split('：')[0]).join('・') + '）・溢れない'); }
     }
     {   /* 枠 1041（v376）：本人がくわしくを押して見る形（full5）。区切りと枠の行のある state で、幅ごとに溢れないか */
       const eS = nowE + 1500, ehm = (sec => { const d = new Date((sec + 9 * 3600) * 1000); return ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); })(eS);
@@ -2285,13 +2286,14 @@ try {
       for (const [w, h] of [[390, 844], [375, 667], [320, 568]]) {
         const rq = run(tmp, { state: full, notices: MIX, usage: U_OK, settle: 1500, openSteps: true }, w, h);
         if (!rq) { ng(w + 'x' + h + '：測れない（開いた箱）'); continue; }
-        if (rq.stepsText === 'とじる' && rq.pbShown && rq.pbGauge && /^あと [0-9]+分（[0-9]{1,2}月[0-9]{1,2}日 [0-9]{2}:[0-9]{2} ごろ）$/.test(String(rq.pbHeadEta || '')) && /枠 983/.test(String(rq.pbText || '')) && !rq.pbOver && rq.pbLeft >= 0 && rq.pbRight <= rq.w + 1) { ok(w + 'x' + h + '：くわしくを押して開いた箱（頭「' + rq.pbHeadEta + '」・ゲージ・枠の行）が幅 ' + Math.round(rq.pbW) + 'px で溢れない'); }
-        else { ng(w + 'x' + h + '：開いた箱が違う／溢れる（釦「' + rq.stepsText + '」・出る ' + rq.pbShown + '・頭「' + rq.pbHeadEta + '」・溢れ ' + rq.pbOver + '）'); }
+        /* 枠 1147（v386）：v385 からくわしくを開いた形はゲージの箱を出さず五行だけ。箱の中身（頭の見込み・ゲージ）は今まで通り組まれる（隠れているだけ） */
+        if (rq.stepsText === 'とじる' && !rq.pbShown && rq.pbGauge && /^あと [0-9]+分（[0-9]{1,2}月[0-9]{1,2}日 [0-9]{2}:[0-9]{2} ごろ）$/.test(String(rq.pbHeadEta || '')) && rq.kwShown && rq.kwN === 5 && /^次：/.test(String((rq.kwText || [])[2] || '')) && rq.kwLeft >= 0 && rq.kwRight <= rq.w + 1 && (w < 375 || !rq.kwCut)) { ok(w + 'x' + h + '：くわしくを押して開いた形は五行だけ（「' + (rq.kwText || []).join('｜') + '」）・箱は隠れ中身は組まれている（頭「' + rq.pbHeadEta + '」）・溢れない'); }
+        else { ng(w + 'x' + h + '：開いた形が違う／溢れる（釦「' + rq.stepsText + '」・箱が出る ' + rq.pbShown + '・頭「' + rq.pbHeadEta + '」・五行 ' + rq.kwShown + '/' + rq.kwN + '「' + (rq.kwText || []).join('｜') + '」・切れ ' + rq.kwCut + '）'); }
       }
     }
     let r2 = run(tmp, { state: Object.assign({}, ST['手待ち'], { kumo: '雲：パネル替え・見込み ' + hmm(nowE + 420), sNow: '', stepDone: 0, stepTotal: 0 }), notices: MIX, usage: U_OK, settle: 1500, openSteps: true }, 390, 844);   /* 枠 1041：くわしくを押して開いた形で測る */
     if (!r2) { ng('測れない（待ちの箱）'); }
-    else if (r2.pbShown && r2.pbEta && /終わる見込み/.test(String(r2.stText || ''))) { ok('雲待ちの間も箱が出て「終わる見込み」が入る'); } else { ng('雲待ちで箱が出ない／見込みが無い（箱 ' + r2.pbShown + '）'); }
+    else if (!r2.pbShown && r2.kwShown && r2.kwN === 5 && r2.pbEta && /終わる見込み/.test(String(r2.stText || ''))) { ok('雲待ちの間も箱の中に「終わる見込み」が組まれる（v385 から箱は隠れ、くわしくは五行だけ）'); } else { ng('雲待ちで見込みが無い／開いた形が違う（箱が出る ' + r2.pbShown + '・見込み ' + r2.pbEta + '・五行 ' + r2.kwShown + '/' + r2.kwN + '）'); }   /* 枠 1147（v386） */
     r2 = run(tmp, { state: ST['手待ち'], notices: MIX, usage: U_OK, settle: 1500 }, 390, 844);
     if (!r2) { ng('測れない（何も無い）'); }
     else if (!r2.pbShown && r2.pbRows === 0) { ok('作業も待ちも無い時は箱ごと出ない'); } else { ng('何も無いのに箱が出ている（行 ' + r2.pbRows + '）'); }
@@ -2365,7 +2367,7 @@ try {
         if (Math.abs(top[0].h - bot[0].h) > 1) { why.push(nm + '：上の段と下の段の高さが違う（' + top[0].h + '・' + bot[0].h + '）'); }
         if (Math.abs((top[0].t + top[0].h + 8) - bot[0].t) > 1) { why.push(nm + '：二つの段が続いていない（上の段の下 ' + (top[0].t + top[0].h) + '・下の段の上 ' + bot[0].t + '）'); }
         if (top[0].h < 44 || b.some(x => x.w < 44)) { why.push(nm + '：当たりが44px未満'); }
-        if (b.some(x => x.id !== 'doneBox' && x.fs !== '13px')) { why.push(nm + '：字の大きさが揃わない（' + b.map(x => x.fs).join('・') + '）'); }
+        if (b.some(x => x.id !== 'doneBox' && x.fs !== '12px')) {   /* 枠 1147（v386）：枠 1135 の足し3（v385）で下の釦の字は全部 12px（前は 13px） */ why.push(nm + '：字の大きさが揃わない（' + b.map(x => x.fs).join('・') + '）'); }
         if (r.btnOver) { why.push(nm + '：画面が横に溢れる'); }
         if (typeof r.h1H !== 'number') { why.push(nm + '：見出しの帯が測れない'); continue; }
         const word = String(r.hwAct || '');
