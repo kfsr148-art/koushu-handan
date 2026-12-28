@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1652">
+<html lang="ja" data-ver="1653">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1502,7 +1502,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1652</div>
+  <div id="verTag">v1653</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -9906,10 +9906,12 @@ function advDecodeWav(ab) {
     advEndIdx = 0;
     advView = 'end';
     advRender();
+    advTechoEndSync();   // 帳面から来た幕なら、頁の字と何枚目かを控える（足し5）
   }
   function advEndNext(){
     advEndMark(advEndPages[advEndIdx]);   // 読み終えた頁の字を控える（早送り・枠 1051）
     advEndIdx++;
+    advTechoEndSync();   // 読み終えたら消える（足し5）
     if(advEndIdx >= advEndPages.length){
       if(advStageMode === 'intro'){
         if(ADV_TECHO){ advTechoOpen(); return; }   // 帳面の形（枠 1051）：難易度は帳面の表紙で選ぶ
@@ -9955,6 +9957,8 @@ function advDecodeWav(ab) {
     advSkip = null;
     advPausing = false;
     advDone = false;
+    // 枠 1133 足し5：途中の周回か幕切れの途中が残っていれば、乗船の場面を飛ばして、直にそこを出す
+    if(ADV_TECHO && advTechoResume()) return;
     advView = 'hall';
     advNew('office');
     advEl.root.style.display = 'flex';
@@ -11569,6 +11573,13 @@ function advDecodeWav(ab) {
      終わった周は、終わったその手の中で消す（死んだ周には戻れない）。 */
   const ADV_TECHO_KEY = ['butler','strategist','blunt','lady','french','ichihime','sensei','room12','room16'];
   const ADV_TECHO_SAVE = 'advTechoSave';
+  /* 枠 1133 足し2：帳面を真ん中に置く形（廊下の画面は出さない）。false にすると前の形（廊下から部屋へ）へ戻る */
+  const ADV_TECHO_HUB = true;
+  /* 枠 1133 足し5：控えの作りの番号。札の並びが変わる直しを入れたら上げる（前の番号の控えは「続けられない」と一行出して表紙へ） */
+  const ADV_TECHO_SAVE_V = 3;   // 本物の枠 1083・1085・1086 がもう v:2 を使っているので 3 から
+  const ADV_TECHO_END_SAVE = 'advTechoEndSave';   // 幕切れの途中（何の幕の何枚目か）。読み終えたら消す
+  const ADV_TECHO_HELP_SEEN = 'advTechoHelpSeen';   // 手帳の説明を一度自分で開いたか（足し3）
+  let adtNotice = '', adtStartOver = false, adtHelp = null;
   let adtEl = null, adtG = null, adtPar = 0, adtView = 'title', adtLogFrom = 0;
   let adtConf = {line:null, who:null}, adtName = {who:null, card:null}, adtFocus = null;
   function adtEsc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -11617,6 +11628,14 @@ function advDecodeWav(ab) {
       '#advTechoRoot .adt-colR{flex:1 1 240px; min-width:0;}' +
       '#advTechoRoot .adt-scene{position:relative; width:100%; height:240px; border-radius:8px; overflow:hidden; background:#243040;}' +
       '#advTechoRoot .adt-scene svg{display:block;}' +
+      '#advTechoRoot .adt-graph .adt-redhit{cursor:pointer;}' +
+      '#advTechoRoot button.adt-cat{flex:none; width:44px; height:44px; padding:0; position:relative; background:#243040; border-color:#5a5340; overflow:hidden;}' +
+      '#advTechoRoot button.adt-cat img{position:absolute; left:2px; top:1px; width:34px; height:34px; object-fit:contain; pointer-events:none;}' +
+      '#advTechoRoot button.adt-cat span{position:absolute; right:1px; bottom:1px; font-size:10px; line-height:1; padding:2px 2px 1px; border-radius:3px; background:#e8e0c8; color:#3a3226; pointer-events:none;}' +
+      '#advTechoRoot .adt-help{position:fixed; inset:0; z-index:10; background:rgba(8,10,14,.82); overflow-y:auto; -webkit-overflow-scrolling:touch; padding:6px 8px;}' +
+      '#advTechoRoot .adt-help .adt-hin{max-width:640px; margin:0 auto;}' +
+      '#advTechoRoot .adt-help .adt-now{background:#2f3d26; border-color:#6a8a4a;}' +
+      '#advTechoRoot .adt-help .adt-mini svg{width:100%; max-width:300px; height:auto; display:block; background:#e8e0c8; border-radius:8px; margin:4px 0;}' +
       /* 低い横画面（高さ420px以下）では、表紙の間だけ詰めて一画面に収める（字・並びは同じ・釦は44px のまま）。 */
       '@media (max-height: 420px){' +
         '#advTechoRoot.adt-r-title .adt-head{padding:2px 10px;}' +
@@ -11641,11 +11660,16 @@ function advDecodeWav(ab) {
     const t = document.createElement('span'); t.className = 'adt-t';
     const ap = document.createElement('span'); ap.className = 'adt-ap';
     const sus = document.createElement('span'); sus.className = 'adt-sus';
-    head.appendChild(top); head.appendChild(t); head.appendChild(ap); head.appendChild(sus);
+    // 手帳を持った現場猫（足し3）：押すと遊び方の説明がその場に開く。絵は本体の現場猫（探偵猫になっていれば探偵猫）
+    const cat = document.createElement('button'); cat.type = 'button'; cat.className = 'adt-cat'; cat.setAttribute('aria-label', '現場猫の手帳（遊び方）');
+    cat.innerHTML = '<img alt=""><span>手帳</span>';
+    cat.onclick = function(e){ stopEv(e); adtHelpOpen(); };
+    head.appendChild(top); head.appendChild(t); head.appendChild(ap); head.appendChild(sus); head.appendChild(cat);
     const main = document.createElement('div'); main.className = 'adt-main';
-    root.appendChild(head); root.appendChild(main);
+    const help = document.createElement('div'); help.className = 'adt-help'; help.style.display = 'none';
+    root.appendChild(head); root.appendChild(main); root.appendChild(help);
     document.body.appendChild(root);
-    adtEl = {root:root, t:t, ap:ap, sus:sus, main:main};
+    adtEl = {root:root, t:t, ap:ap, sus:sus, main:main, cat:cat, help:help};
   }
   function advTechoOpen(){
     if(!adtEl) adtBuild();
@@ -11655,31 +11679,88 @@ function advDecodeWav(ab) {
     adtRender();
   }
 
-  /* ---- 続き（一周分だけ。終わった周は消す。死んだ周には戻れない） ---- */
+  /* ---- 続き（一周分だけ。死んだ周には戻れない） ----
+     枠 1133 足し5：打った手の並びに加えて、いた画面（帳面・部屋・突き合わせの途中・名指しの途中）も控える。
+     決着が付いた周は、終局の画面のところまでを控える（名指しの手まで打ち直して、同じ終局を出す。死ぬ前には戻らない）。
+     「次へ」で幕切れに入ったら、幕切れの控え（ADV_TECHO_END_SAVE）に移す。 */
+  function adtUiState(){
+    const u = {view:adtView};
+    if(adtView === 'conf' && adtConf.line) u.conf = {a:adtConf.line.a, b:adtConf.line.b, who:adtConf.who};
+    if(adtView === 'name') u.name = {who:adtName.who, card:adtName.card};
+    if(adtView === 'note' && adtFocus != null) u.focus = adtFocus;
+    return u;
+  }
   function adtSave(){
     try{
-      if(!adtG || adtG.over){ localStorage.removeItem(ADV_TECHO_SAVE); return; }
-      localStorage.setItem(ADV_TECHO_SAVE, JSON.stringify({v:2, lv:adtG.R.lv, seed:adtG.R.seed, acts:adtG.acts}));
+      if(!adtG){ localStorage.removeItem(ADV_TECHO_SAVE); return; }
+      localStorage.setItem(ADV_TECHO_SAVE, JSON.stringify({v:ADV_TECHO_SAVE_V, lv:adtG.R.lv, seed:adtG.R.seed, acts:adtG.acts, ui:adtUiState(), logFrom:adtLogFrom}));
     }catch(e){}
   }
-  // v:2（枠 1083・1085・1086）：廊下の箱の一枚が頭に入って紙の番号がずれるので、前の形の続きは読まない
-  function adtLoadSave(){ try{ const s = localStorage.getItem(ADV_TECHO_SAVE); const o = s ? JSON.parse(s) : null; return (o && o.v === 2 && ADV_KH.LV[o.lv] && Array.isArray(o.acts)) ? o : null; }catch(e){ return null; } }
+  // 控えを読む。無い時は null、作りが合わない時は {bad:true}
+  // v:3（枠 1133）：v:2（枠 1083・1085・1086 の廊下の箱で紙の番号がずれた形）までの控えは、作りが違うので続けない
+  function adtLoadSave(){
+    try{
+      const s = localStorage.getItem(ADV_TECHO_SAVE); if(!s) return null;
+      const o = JSON.parse(s);
+      if(!o || !ADV_KH.LV[o.lv] || !Array.isArray(o.acts) || ((o.v == null ? 1 : o.v) !== ADV_TECHO_SAVE_V)) return {bad:true};
+      return o;
+    }catch(e){ return {bad:true}; }
+  }
+  // 作りが変わって続けられない控えは、落ちずに消して表紙で一行知らせる
+  function adtDropBad(){
+    try{ localStorage.removeItem(ADV_TECHO_SAVE); }catch(e){}
+    adtG = null; adtView = 'title';
+    adtNotice = '前の周回は、作りが変わったので続けられない。';
+  }
   function adtReplay(sv){
-    const KH = ADV_KH, R = KH.makeRound(sv.lv, null, sv.seed);
-    adtG = KH.newGame(R); adtPar = KH.runPerfect(R).spent;
-    sv.acts.forEach(function(a){
-      if(adtG.over) return;
-      if(a[0] === 'enter') KH.enter(adtG, a[1]);
-      else if(a[0] === 'hear') KH.hear(adtG, a[1]);
-      else if(a[0] === 'search') KH.search(adtG, a[1]);
-      else if(a[0] === 'yubi') KH.yubi(adtG, a[1]);
-      else if(a[0] === 'conf') KH.confront(adtG, a[1], a[2]);
-      else if(a[0] === 'nadame') KH.nadame(adtG, a[1]);   // 枠 1085
-    });
-    if(adtG.over){ adtG = null; adtSave(); adtView = 'title'; return; }
-    adtLogFrom = Math.max(0, adtG.log.length - 3);
-    adtView = (adtG.room >= 0) ? 'room' : 'hall';
+    const KH = ADV_KH;
+    let ok = true;
+    try{
+      const R = KH.makeRound(sv.lv, null, sv.seed);
+      adtG = KH.newGame(R); adtPar = KH.runPerfect(R).spent;
+      sv.acts.forEach(function(a){
+        if(!ok || adtG.over) return;
+        let r = true;
+        if(a[0] === 'enter') KH.enter(adtG, a[1]);
+        else if(a[0] === 'hear') r = KH.hear(adtG, a[1]);
+        else if(a[0] === 'search') r = KH.search(adtG, a[1]);
+        else if(a[0] === 'yubi') r = KH.yubi(adtG, a[1]);
+        else if(a[0] === 'conf') r = (KH.confront(adtG, a[1], a[2]) !== null);
+        else if(a[0] === 'name') KH.name(adtG, a[1], (a[2] == null || !adtG.cards[a[2]]) ? null : a[2]);
+        else if(a[0] === 'nadame') r = KH.nadame(adtG, a[1]);   // 枠 1085
+        else r = false;
+        if(r === false) ok = false;
+      });
+    }catch(e){ ok = false; }
+    if(!ok){ adtDropBad(); return; }
+    const u = sv.ui || {};
+    adtConf = {line:null, who:null}; adtName = {who:null, card:null}; adtFocus = null;
+    if(adtG.over){ adtView = 'end'; adtLogFrom = Math.max(0, Math.min(adtG.log.length, sv.logFrom != null ? sv.logFrom : adtG.log.length - 3)); return; }
+    adtLogFrom = Math.max(0, Math.min(adtG.log.length, sv.logFrom != null ? sv.logFrom : adtG.log.length - 3));
+    const hub = ADV_TECHO_HUB ? 'note' : 'hall';
+    let v = (adtG.room >= 0) ? 'room' : hub;
+    // 部屋にいたまま帳面・突き合わせを開いていた時も、その画面へ戻す（裏取り 2 回目の直し：部屋を出ずに帳面を開ける）
+    if(u.view === 'conf' && u.conf){
+      const l = ADV_KH.redPairs(adtG).filter(function(x){ return x.a === u.conf.a && x.b === u.conf.b; })[0];
+      if(l){ adtConf = {line:l, who:(u.conf.who == null ? null : u.conf.who)}; v = 'conf'; }
+    } else if(u.view === 'conf'){ v = 'conf'; }
+    else if(u.view === 'name'){ adtName = {who:(u.name && u.name.who != null) ? u.name.who : null, card:(u.name && u.name.card != null) ? u.name.card : null}; v = 'name'; }
+    else if(u.view === 'note'){ v = 'note'; if(u.focus != null) adtFocus = u.focus; }
+    else if(u.view === 'hall' && ADV_TECHO_HUB){ v = (adtG.room >= 0) ? 'room' : hub; if(u.focus != null && adtG.room < 0) adtFocus = u.focus; }
+    adtView = v;
     adtG.log.push({s:'（つづき）帳面を開き直した。', cls:'adt-dim'});
+  }
+  /* 帳面の画面へ直に入る（足し5）。控えが無ければ false */
+  function advTechoResume(){
+    if(advTechoEndResume()) return true;
+    const sv = adtLoadSave(); if(!sv) return false;
+    if(!adtEl) adtBuild();
+    if(advEl) advEl.root.style.display = 'none';
+    adtEl.root.style.display = 'block';
+    adtStartOver = false;
+    if(sv.bad) adtDropBad(); else adtReplay(sv);
+    adtRender();
+    return true;
   }
   function adtStart(lv){
     const KH = ADV_KH;
@@ -11687,7 +11768,10 @@ function advDecodeWav(ab) {
     const R = KH.makeRound(lv, null, seed);
     adtG = KH.newGame(R); adtPar = KH.runPerfect(R).spent;
     adtG.log.unshift({s:'船の部屋をまわり、七人の「あの晩、誰とどこにいたか」を帳面に集める。\n食い違った線は赤くなる。赤い線を突き合わせて嘘を崩し、最後の一人を名指しせよ。', cls:''});   // 廊下の箱の一言（枠 1086）より先に
-    adtLogFrom = 0; adtView = 'hall'; adtSave(); adtRender();
+    adtLogFrom = 0; adtView = ADV_TECHO_HUB ? 'note' : 'hall'; adtFocus = null; adtStartOver = false; adtSave(); adtRender();
+    // 初めて遊ぶ人には、一周目の始まりに一度だけ手帳の説明を自分で開く（足し3）
+    let seen = false; try{ seen = !!localStorage.getItem(ADV_TECHO_HELP_SEEN); }catch(e){ seen = true; }
+    if(!seen){ try{ localStorage.setItem(ADV_TECHO_HELP_SEEN, '1'); }catch(e){} adtHelpOpen(); }
   }
   function adtAct(fn){
     const from = adtG.log.length;
@@ -11695,15 +11779,19 @@ function advDecodeWav(ab) {
     if(adtG.log.length > from) adtLogFrom = from;
     adtSave();
     if(adtG.over) adtView = 'end';
-    else if(adtView === 'room' && adtG.room < 0) adtView = 'hall';   // 枠 1086：ヘルメット・生肉で助かった時は廊下へ戻る
+    else if(adtView === 'room' && adtG.room < 0) adtView = ADV_TECHO_HUB ? 'note' : 'hall';   // 枠 1086：ヘルメット・生肉で助かった時は廊下へ戻る（帳面の形では帳面へ・枠 1133）
     adtRender();
   }
 
   /* ---- 見出し ---- */
   function adtHead(){
+    // 手帳の現場猫は、遊んでいる途中の画面（帳面・部屋・突き合わせ・名指し）にだけ出す
+    const play = !!adtG && !adtG.over && (adtView === 'note' || adtView === 'room' || adtView === 'conf' || adtView === 'name' || adtView === 'hall');
+    adtEl.cat.style.display = play ? '' : 'none';
+    if(play){ const im = adtEl.cat.querySelector('img'), src = (typeof advReachedThisSession !== 'undefined' && advReachedThisSession) ? CAT_TILE_DETECTIVE : CAT_TILE_GENBA; if(im.getAttribute('src') !== src) im.src = src; }
     if(!adtG || adtView === 'title' || adtView === 'rules'){ adtEl.t.textContent = 'デルタ・プリンセス号'; adtEl.ap.textContent = ''; adtEl.sus.textContent = ''; return; }
     const RN = ADV_KH.RNAME;
-    const place = (adtView === 'room') ? RN[adtG.room] : (adtView === 'note' ? '帳面' : (adtView === 'conf' ? '突き合わせ' : (adtView === 'name' ? '名指し' : (adtView === 'end' ? '終局' : '廊下'))));
+    const place = (adtView === 'room') ? RN[adtG.room] : (adtView === 'note' ? '帳面' : (adtView === 'conf' ? '突き合わせ' : (adtView === 'name' ? '名指し' : (adtView === 'end' ? '終局' : (ADV_TECHO_HUB ? '帳面' : '廊下')))));
     adtEl.t.textContent = adtG.L.name + '・' + place;
     adtEl.ap.textContent = '行動力 ' + Math.max(0, adtG.ap);
     adtEl.sus.textContent = '容疑者 ' + ADV_KH.suspects(adtG) + '人';
@@ -11748,7 +11836,9 @@ function advDecodeWav(ab) {
     M.className = 'adt-main adt-v-title';
     adtEl.root.className = 'adt-r-title';
     M.appendChild(adtBox('<h2>ミシシッピー現場猫事件</h2>七人の証言を帳面で突き合わせ、嘘を崩して、犯人を名指しする。'));
-    const sv = adtLoadSave();
+    if(adtNotice){ M.appendChild(adtBox('<span class="adt-bad">' + adtEsc(adtNotice) + '</span>', 'adt-msg')); adtNotice = ''; }
+    let sv = adtLoadSave();
+    if(sv && sv.bad){ adtDropBad(); adtNotice = ''; M.appendChild(adtBox('<span class="adt-bad">' + adtEsc('前の周回は、作りが変わったので続けられない。') + '</span>', 'adt-msg')); sv = null; }
     if(sv) M.appendChild(adtRow(adtBtn('続きから（' + KH.LV[sv.lv].name + '）', function(){ adtReplay(sv); adtRender(); }, 'adt-wide adt-go')));
     KH.LV.forEach(function(L, i){
       const d = ['嘘をつくのは犯人だけ。罠は二度まで味方が受け止める。', '無実の客にも、隠し事の嘘が一人。罠は一度だけ受け止める。', '無実の客の隠し事が二人。罠は一度目から終わる（前触れは必ず出る）。'][i];
@@ -11771,7 +11861,7 @@ function advDecodeWav(ab) {
   function adtRules(){
     const M = adtEl.main;
     M.appendChild(adtBox('<h2>帳面の決まり</h2>' + adtEsc(ADV_TECHO_RULES)));
-    M.appendChild(adtRow(adtBtn('もどる', function(){ adtView = (adtG && !adtG.over) ? 'hall' : 'title'; adtRender(); }, 'adt-wide')));
+    M.appendChild(adtRow(adtBtn('もどる', function(){ adtView = (adtG && !adtG.over) ? (ADV_TECHO_HUB ? 'note' : 'hall') : 'title'; adtRender(); }, 'adt-wide')));
   }
 
   /* ---- 廊下 ---- */
@@ -11806,9 +11896,32 @@ function advDecodeWav(ab) {
     if(!G.searched[i]) bs.push(adtBtn('しらべる（−1）', function(){ adtAct(function(){ KH.search(G, i); }); }, 'adt-half'));
     if(i < 7 && !G.heard[i] && !G.dead[i]) bs.push(adtBtn('きく（−1）', function(){ adtAct(function(){ KH.hear(G, i); }); }, 'adt-half'));
     if(i >= 7 && !G.disarmed[i] && !G.trapDone[i]) bs.push(adtBtn('指差し確認（−1）', function(){ adtAct(function(){ KH.yubi(G, i); }); }, 'adt-half adt-go'));
-    bs.push(adtBtn('ろうかへ', function(){ adtAct(function(){ KH.enter(G, -1); }); adtView = 'hall'; adtRender(); }, 'adt-half'));
-    bs.push(adtBtn('帳面', function(){ adtView = 'note'; adtRender(); }, 'adt-half'));
+    if(ADV_TECHO_HUB){
+      // 部屋を出たら帳面に戻る（歩くだけなので行動力は減らない）
+      bs.push(adtBtn('部屋を出て帳面へ', function(){ adtView = 'note'; adtFocus = null; adtAct(function(){ KH.enter(G, -1); }); }, 'adt-half adt-go'));
+      // 部屋にいたまま帳面を開く（前の形の「帳面」と同じ・enter を打たないので、ワニ・サメの前触れは残る。帳面からは「へやへ戻る」）
+      bs.push(adtBtn('帳面', function(){ adtView = 'note'; adtFocus = null; adtRender(); }, 'adt-half'));
+    } else {
+      bs.push(adtBtn('ろうかへ', function(){ adtAct(function(){ KH.enter(G, -1); }); adtView = 'hall'; adtRender(); }, 'adt-half'));
+      bs.push(adtBtn('帳面', function(){ adtView = 'note'; adtRender(); }, 'adt-half'));
+    }
     const r = document.createElement('div'); r.className = 'adt-row'; bs.forEach(function(b){ r.appendChild(b); }); right.push(r);
+    if(ADV_TECHO_HUB){
+      // 部屋から部屋へ直に（枠 1133 直し）：帳面を通らずに、ほかの客の部屋・14号室・16号室へ一押しで。
+      // 打つ手は帳面から行く時と同じ（出る→入る）なので、起きる事も行動力も変わらない。印は帳面の顔と同じ 調・聞・労
+      right.push(adtBox('<b>ほかの部屋へ</b>　<span class="adt-dim">歩くだけ（行動力は減らない）</span>'));
+      const r2 = document.createElement('div'); r2.className = 'adt-row';
+      for(let j = 0; j < 9; j++){
+        if(j === i) continue;
+        let mk = '';
+        if(G.searched[j]) mk += '調';
+        if(j < 7 && G.heard[j]) mk += '聞';
+        if(j < 7 && G.dead[j]) mk += '労';
+        const nm = (j < 7) ? N[j] : KH.RNAME[j];
+        r2.appendChild(adtBtn(nm + (mk ? '・' + mk : ''), function(){ adtGoRoom(j); }, 'adt-third adt-hop' + ((j < 7 && G.dead[j]) ? ' adt-red' : '')));
+      }
+      right.push(r2);
+    }
     const sc = document.createElement('div'); sc.innerHTML = adtScene(i, adtWaniOmenArt() + adtSameOmenArt() + adtAxeArt());
     M.appendChild(adtCols(sc.firstChild, right));
   }
@@ -11820,7 +11933,7 @@ function advDecodeWav(ab) {
     const cx = 180, cy = 150, R0 = 112, pos = [];
     for(let a = 0; a < 7; a++){ const th = -Math.PI / 2 + a * 2 * Math.PI / 7; pos.push([cx + R0 * Math.cos(th), cy + R0 * Math.sin(th)]); }
     const cl = KH.cleared(g), ls = KH.lines(g);
-    let s = '';
+    let s = '', hits = '';
     s += '<defs>' + ['g','r','o','b'].map(function(k){ const col = {g:'#2f7a3a', r:'#c0392b', o:'#6b6556', b:'#9a9384'}[k]; return '<marker id="adtM' + k + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="' + col + '"/></marker>'; }).join('') + '</defs>';
     ls.forEach(function(l){
       const p = pos[l.a], q = pos[l.b], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -11833,7 +11946,10 @@ function advDecodeWav(ab) {
       const hi = (opts.hl && opts.hl.a === l.a && opts.hl.b === l.b && !l.conf) ? ' stroke-width="5"' : ' stroke-width="' + wdt + '"';
       s += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '"' + hi + dash + ' marker-end="url(#adtM' + k + ')"/>';
       if(l.st === 'broken') s += '<text x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + ((y1 + y2) / 2 + 5).toFixed(1) + '" font-size="15" text-anchor="middle" fill="#c0392b">×</text>';
+      // 赤い線の押す的（足し2）：線は細いので、見えない太い帯を重ねる。幅 58（280px 幅の帳面で約 45px）。顔の的はこの後に描くので、顔が先に当たる
+      if(l.st === 'red' && opts.onLine && !l.conf) hits += '<line class="adt-redhit" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#000" stroke-opacity="0" stroke-width="58" stroke-linecap="round" data-la="' + l.a + '" data-lb="' + l.b + '"/>';
     });
+    s += hits;
     for(let b = 0; b < 7; b++){
       const p2 = pos[b];
       let fill = '#fffaf0', stroke = '#3a3226', sw = 2, dash2 = '', txt = '#3a3226', sub = '';
@@ -11845,6 +11961,8 @@ function advDecodeWav(ab) {
       s += sel + '<circle cx="' + p2[0].toFixed(1) + '" cy="' + p2[1].toFixed(1) + '" r="26" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"' + dash2 + '/>';
       s += '<text x="' + p2[0].toFixed(1) + '" y="' + (p2[1] + 5).toFixed(1) + '" font-size="14" text-anchor="middle" fill="' + txt + '"' + (cl[b] ? ' text-decoration="line-through"' : '') + '>' + N[b] + '</text>';
       if(sub) s += '<text x="' + p2[0].toFixed(1) + '" y="' + (p2[1] + 40).toFixed(1) + '" font-size="11" text-anchor="middle" fill="#7a3a2a">' + sub + '</text>';
+      // 調・聞・労の印を顔に出す（足し2。廊下の入り口に出ていた印）
+      if(opts.marks){ const mk = (g.searched[b] ? '調' : '') + (g.heard[b] ? '聞' : '') + (g.dead[b] ? '労' : ''); if(mk) s += '<text x="' + p2[0].toFixed(1) + '" y="' + (p2[1] - 29).toFixed(1) + '" font-size="11" text-anchor="middle" fill="#3a5a8a">' + mk + '</text>'; }
       // 枠 1085：斧の客の所に小さな印（会った後・なだめたら消す）
       if(g.axe && g.axe.met && g.axe.who === b && !g.axe.calmed && !g.dead[b]) s += '<text x="' + (p2[0] + 22).toFixed(1) + '" y="' + (p2[1] - 18).toFixed(1) + '" font-size="12" text-anchor="middle" fill="#fffaf0" stroke="#c0392b" stroke-width="3" paint-order="stroke">斧</text>';
       // 押す的：見た目の円（半径 26）より一回り大きい透明の円（半径 29＝280px 幅で約 45px）を上に重ねる
@@ -11852,7 +11970,10 @@ function advDecodeWav(ab) {
     }
     const el = document.createElement('div'); el.className = 'adt-graph';
     el.innerHTML = '<svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">' + s + '</svg>';
-    el.querySelector('svg').addEventListener('click', function(ev){ const p = ev.target.getAttribute('data-p'); if(p != null && opts.onPick){ ev.stopPropagation(); opts.onPick(+p); } });
+    el.querySelector('svg').addEventListener('click', function(ev){
+      const p = ev.target.getAttribute('data-p'); if(p != null && opts.onPick){ ev.stopPropagation(); opts.onPick(+p); return; }
+      const la = ev.target.getAttribute('data-la'); if(la != null && opts.onLine){ ev.stopPropagation(); opts.onLine(+la, +ev.target.getAttribute('data-lb')); }
+    });
     return el;
   }
   function adtCardHTML(c){
@@ -11861,13 +11982,14 @@ function advDecodeWav(ab) {
   }
   function adtNote(){
     const KH = ADV_KH, G = adtG, N = KH.NAME, RN = KH.RNAME, M = adtEl.main;
-    const right = [];
-    const lb = adtLogBox(); if(lb && G.log.length - adtLogFrom <= 2) right.push(lb);
+    const right = [], HUB = ADV_TECHO_HUB;
+    // 帳面へ戻った時は、部屋や廊下で起きていた事（悲鳴・受け止め・白状など）を同じ順で出す（足し2）
+    const lb = adtLogBox(); if(lb && (HUB || G.log.length - adtLogFrom <= 2)) right.push(lb);
     const reds = KH.redPairs(G);
     // 枠 1086：帳面の端に、持っている物の小さな絵（1 倍）
     const inv = ['helmet','niku','niboshi'].filter(function(k){ return G.inv[k]; });
     const invH = inv.length ? '<span style="float:right; display:flex; gap:4px; align-items:flex-end;">' + inv.map(function(k){ return '<span title="' + KH.ITEM_NAME[k] + '" style="display:inline-block; line-height:0;">' + ADV_SAME_SVG[k] + '</span>'; }).join('') + '</span>' : '';
-    right.push(adtBox(invH + '<b>帳面</b>　容疑者 ' + KH.suspects(G) + ' 人　赤い線 ' + reds.length + ' 本\n<span class="adt-dim">緑＝互いに指し合った（本当）　赤＝食い違い　点線＝相手の話はまだ　×＝崩れた嘘　顔を押すとその者の頁</span>'));
+    right.push(adtBox(invH + '<b>帳面</b>　容疑者 ' + KH.suspects(G) + ' 人　赤い線 ' + reds.length + ' 本\n<span class="adt-dim">緑＝互いに指し合った（本当）　赤＝食い違い　点線＝相手の話はまだ　×＝崩れた嘘　顔を押すとその者の頁' + (HUB ? '　赤い線を押すと突き合わせ' : '') + '</span>'));
     if(adtFocus != null){
       const p = adtFocus, lines = [];
       const cl = G.K.claim[p];
@@ -11877,16 +11999,58 @@ function advDecodeWav(ab) {
       if(G.K.nalibi === p) lines.push('<span class="adt-bad">嘘が崩れた。代わりの相手の名が出ない。</span>');
       G.cards.forEach(function(c){ if(c.who === p || c.g === p || c.a === p || c.b === p || c.room === p || c.p === p) lines.push('・' + adtEsc(c.text)); });
       right.push(adtBox(lines.join('\n')));
+      // その者の部屋へ（歩くだけなので減らない。きく・しらべるは部屋に入ってから）
+      if(HUB) right.push(adtRow(adtBtn('この客の部屋へ（' + RN[p] + '）', function(){ adtGoRoom(p); }, 'adt-wide adt-go')));
     }
     if(reds.length){
-      right.push(adtBox('<b>食い違い</b>\n' + reds.map(function(l){ return '<span class="adt-bad">' + adtEsc(N[l.a] + ' → ' + N[l.b]) + '</span>' + adtEsc('（' + RN[l.r] + '）'); }).join('\n')));
+      if(HUB){
+        // 下の「食い違い」の行を押しても、赤い線と同じ所へ飛ぶ
+        right.push(adtBox('<b>食い違い</b>　<span class="adt-dim">押すと突き合わせ</span>'));
+        const rr = document.createElement('div'); rr.className = 'adt-row';
+        reds.forEach(function(l){ rr.appendChild(adtBtn(N[l.a] + ' → ' + N[l.b] + '（' + RN[l.r] + '）', function(){ adtOpenConf(l); }, 'adt-wide adt-red')); });
+        right.push(rr);
+      } else {
+        right.push(adtBox('<b>食い違い</b>\n' + reds.map(function(l){ return '<span class="adt-bad">' + adtEsc(N[l.a] + ' → ' + N[l.b]) + '</span>' + adtEsc('（' + RN[l.r] + '）'); }).join('\n')));
+      }
     }
     const cs = G.cards.length ? G.cards.map(function(c){ return '<div class="adt-card">' + adtCardHTML(c) + '</div>'; }).join('') : '<span class="adt-dim">……まだ何も書かれていない。</span>';
     right.push(adtBox('<b>集めた紙（' + G.cards.length + '枚）</b>' + cs));
     right.push(adtRow(adtBtn('突き合わせ', function(){ adtConf = {line:null, who:null}; adtView = 'conf'; adtRender(); }, 'adt-half adt-red', !reds.length),
       adtBtn('名指し', function(){ adtName = {who:null, card:null}; adtView = 'name'; adtRender(); }, 'adt-half adt-red')));
-    right.push(adtRow(adtBtn(G.room >= 0 ? 'へやへ戻る' : 'ろうかへ', function(){ adtView = G.room >= 0 ? 'room' : 'hall'; adtRender(); }, 'adt-wide')));
-    M.appendChild(adtCols(adtGraph(G, {focus:adtFocus, onPick:function(p){ adtFocus = (adtFocus === p) ? null : p; adtRender(); }}), right));
+    if(!HUB || G.room >= 0) right.push(adtRow(adtBtn(G.room >= 0 ? 'へやへ戻る' : 'ろうかへ', function(){ adtView = G.room >= 0 ? 'room' : 'hall'; adtRender(); }, 'adt-wide')));
+    if(HUB){
+      // 「最初から」（足し5）：押し間違いで周回を失わないよう、二度押しで
+      right.push(adtRow(adtBtn(adtStartOver ? '本当に最初から？（もう一度押す）' : '最初から', function(){
+        if(!adtStartOver){ adtStartOver = true; adtRender(); return; }
+        adtStartOver = false; adtG = null; adtSave(); adtView = 'title'; adtRender();
+      }, 'adt-wide')));
+    }
+    const left = document.createElement('div');
+    left.appendChild(adtGraph(G, {focus:adtFocus, marks:HUB, onPick:function(p){ adtFocus = (adtFocus === p) ? null : p; adtStartOver = false; adtRender(); },
+      onLine:HUB ? function(a, b){ const l = reds.filter(function(x){ return x.a === a && x.b === b; })[0]; if(l) adtOpenConf(l); } : null}));
+    if(HUB){
+      // 客のいない二つの部屋（14号室・16号室）は帳面の端に置く
+      const rr2 = document.createElement('div'); rr2.className = 'adt-row';
+      [7, 8].forEach(function(i){ rr2.appendChild(adtBtn(RN[i] + (G.searched[i] ? '・調' : '') + 'へ', function(){ adtGoRoom(i); }, 'adt-half')); });
+      left.appendChild(rr2);
+    }
+    M.appendChild(adtCols(left, right));
+  }
+  /* 帳面から部屋へ（足し2）。前の形の「廊下 → 部屋」と同じ手（enter）だけを打つので、起きる事は変わらない */
+  function adtGoRoom(i){
+    const KH = ADV_KH, G = adtG;
+    adtFocus = null; adtStartOver = false;
+    adtView = 'room';
+    if(G.room === i){ adtRender(); return; }   // 今いる部屋へは画面だけ戻す（enter を打ち直さない・前の形の「へやへ戻る」と同じ）
+    adtAct(function(){ if(G.room >= 0) KH.enter(G, -1); KH.enter(G, i); });
+  }
+  /* 赤い線から突き合わせへ（足し2）。問い詰められるのが一人だけなら、人を選ぶ所は飛ばす */
+  function adtOpenConf(l){
+    const G = adtG;
+    const opts = [l.a, l.b].filter(function(x){ return G.heard[x] && !G.dead[x] && !G.K.conf[x] && G.K.nalibi !== x; });
+    adtConf = {line:l, who:(opts.length === 1 ? opts[0] : null)};
+    adtStartOver = false;
+    adtView = 'conf'; adtRender();
   }
   /* ---- 突き合わせ ---- */
   function adtConfront(){
@@ -11896,7 +12060,7 @@ function advDecodeWav(ab) {
     if(!reds.length && !adtConf.done) right.push(adtBox('赤い線が無い。'));
     if(!adtConf.line){
       right.push(adtBox('一　どの食い違いを突き合わせる？'));
-      reds.forEach(function(l){ right.push(adtRow(adtBtn(N[l.a] + ' → ' + N[l.b] + '（' + RN[l.r] + '）', function(){ adtConf = {line:l, who:null}; adtRender(); }, 'adt-wide adt-red'))); });
+      reds.forEach(function(l){ right.push(adtRow(adtBtn(N[l.a] + ' → ' + N[l.b] + '（' + RN[l.r] + '）', function(){ if(ADV_TECHO_HUB) adtOpenConf(l); else { adtConf = {line:l, who:null}; adtRender(); } }, 'adt-wide adt-red'))); });
     } else if(adtConf.who == null){
       const l = adtConf.line, opts = [l.a, l.b].filter(function(x){ return G.heard[x] && !G.dead[x] && !G.K.conf[x] && G.K.nalibi !== x; });
       right.push(adtBox('二　' + adtEsc(N[l.a] + 'は「' + N[l.b] + 'と一緒」と言う。') + 'どちらを問い詰める？' + (opts.length < 2 ? '\n<span class="adt-dim">（話を聞いていない者・襲われた者・もう崩れた者は問い詰められない）</span>' : '')));
@@ -11907,7 +12071,8 @@ function advDecodeWav(ab) {
       const w = adtConf.who;
       right.push(adtBox('三　' + adtEsc(N[w]) + 'の「' + adtEsc(N[G.K.claim[w].w] + 'と、' + RN[G.K.claim[w].r] + 'にいた') + '」に、どの一枚を突きつける？\n<span class="adt-dim">外れると行動力 −' + G.pen + '</span>'));
       G.cards.forEach(function(c){
-        const b = adtBtn('', function(){ adtAct(function(){ KH.confront(G, w, c.id); }); adtConf = {line:null, who:null, done:true}; adtView = G.over ? 'end' : 'conf'; adtRender(); }, 'adt-wide adt-cardbtn');
+        // 突きつけた後は、帳面の形なら帳面へ戻る（起きた事は帳面の頭に出る）
+        const b = adtBtn('', function(){ adtConf = ADV_TECHO_HUB ? {line:null, who:null} : {line:null, who:null, done:true}; adtView = ADV_TECHO_HUB ? 'note' : 'conf'; adtAct(function(){ KH.confront(G, w, c.id); }); if(G.over) adtView = 'end'; adtRender(); }, 'adt-wide adt-cardbtn');
         b.innerHTML = adtCardHTML(c); right.push(adtRow(b));
       });
     }
@@ -12001,23 +12166,63 @@ function advDecodeWav(ab) {
   }
   function advTechoFinish(){
     const g = adtG; if(!g || !g.over) return;
-    const kind = g.result;
+    const fin = {kind:g.result, c:g.R.c, ap:Math.max(0, g.ap), dead:ADV_P.map(function(k, i){ return !!g.dead[i]; }), deadCount:g.deadCount,
+      waniSpot:(g.result === 'wani' && g.waniHere) ? g.waniHere.spot : '', kitten:!!g.kitten};
     try{ localStorage.removeItem(ADV_TECHO_SAVE); }catch(e){}
+    advTechoEndKeep({v:ADV_TECHO_SAVE_V, fin:fin});   // 幕切れの控え（足し5）：まず「どの幕に入るか」だけ。頁が組まれたら頁と何枚目かも
     adtEl.root.style.display = 'none';
+    adtG = null;
+    advTechoFinishFrom(fin);
+  }
+  function advTechoFinishFrom(fin, rs){
+    const kind = fin.kind;
     if(!advEl) advBuild();
-    const ck = ADV_P[g.R.c];
+    const ck = ADV_P[fin.c];
     advNew(ck);
     const t = advSt;
-    t.culprit = ck; t.techo = true; t.ap = Math.max(0, g.ap);
-    t.dead = {}; ADV_P.forEach(function(k, i){ if(g.dead[i]) t.dead[k] = true; }); t.deadCount = g.deadCount;
-    t.waniSpot = (kind === 'wani' && g.waniHere) ? g.waniHere.spot : '';
-    t.techoKitten = (kind === 'same' || kind === 'ono') && !!g.kitten;   // 枠 1083・1085：帳面で連れていたワトソン猫を、サメ・斧の幕にだけ渡す（ほかの幕は今のまま）
+    t.culprit = ck; t.techo = true; t.ap = fin.ap;
+    t.dead = {}; ADV_P.forEach(function(k, i){ if(fin.dead[i]) t.dead[k] = true; }); t.deadCount = fin.deadCount;
+    t.waniSpot = fin.waniSpot || '';
+    t.techoKitten = (kind === 'same' || kind === 'ono') && !!fin.kitten;   // 枠 1083・1085：帳面で連れていたワトソン猫を、サメ・斧の幕にだけ渡す（ほかの幕は今のまま）
     advQ = []; advSkip = null; advPausing = false; advDone = false;
     if(advOutTimer){ clearTimeout(advOutTimer); advOutTimer = null; }
     advEl.root.style.display = 'flex';
-    adtG = null;
+    if(rs){
+      // 幕切れの途中から（足し5）：控えた頁の字と何枚目かを、そのまま出す（advEnd と同じ形に置く）
+      t.endKind = rs.endKind || (kind === 'miss' ? 'ap' : kind); t.over = true;
+      if(kind === 'win') t.room = ck;
+      advStageMode = 'end';
+      advEndPages = rs.pages.slice();
+      advEndIdx = Math.max(0, Math.min(advEndPages.length - 1, rs.idx | 0));
+      advView = 'end';
+      advRender();
+      return;
+    }
     if(kind === 'win'){ t.room = ck; advView = 'room'; advTechoRon(); return; }
     advEnd(kind === 'miss' ? 'ap' : kind);
+  }
+  /* ---- 幕切れの途中の控え（枠 1133 足し5）----
+     {v, fin, pages, idx}。fin＝帳面の決着（advTechoFinishFrom にそのまま渡せる形）。pages＝組み上がった幕の頁の字（幕の字には
+     周回ごとの選びが混ざるので、組み直さずに字のまま残す）。idx＝何枚目か。読み終えたら消す。 */
+  function advTechoEndKeep(o){ try{ localStorage.setItem(ADV_TECHO_END_SAVE, JSON.stringify(o)); }catch(e){} }
+  function advTechoEndDrop(){ try{ localStorage.removeItem(ADV_TECHO_END_SAVE); }catch(e){} }
+  function advTechoEndLoad(){ try{ const s = localStorage.getItem(ADV_TECHO_END_SAVE); return s ? JSON.parse(s) : null; }catch(e){ return null; } }
+  // advEnd・頁送りから呼ぶ。帳面から来た幕（advSt.techo）の時だけ控える
+  function advTechoEndSync(){
+    if(!advSt || !advSt.techo) return;
+    const o = advTechoEndLoad(); if(!o || !o.fin) return;
+    if(advStageMode !== 'end' || advView !== 'end') return;
+    if(advEndIdx >= advEndPages.length){ advTechoEndDrop(); return; }
+    o.pages = advEndPages.slice(); o.idx = advEndIdx; o.endKind = advSt.endKind;
+    advTechoEndKeep(o);
+  }
+  function advTechoEndResume(){
+    const o = advTechoEndLoad(); if(!o) return false;
+    if(!o.fin || (o.v == null ? 1 : o.v) !== ADV_TECHO_SAVE_V || !ADV_P[o.fin.c] || !Array.isArray(o.fin.dead)){ advTechoEndDrop(); return false; }
+    if(adtEl) adtEl.root.style.display = 'none';
+    if(!Array.isArray(o.pages) || !o.pages.length){ advTechoFinishFrom(o.fin); return true; }   // 頁を組む前（勝った後のロンの前）なら、その幕の頭から
+    advTechoFinishFrom(o.fin, o);
+    return true;
   }
   /* 名指しが当たった後：今の「手がかりは、すべて揃った。」の二段を、そのまま犯人の部屋で出す。読み終えたら「ロン！」 */
   function advTechoRon(){
@@ -12036,16 +12241,127 @@ function advDecodeWav(ab) {
     adtEl.main.innerHTML = '';
     adtEl.main.className = 'adt-main';
     adtEl.root.className = '';
+    if(adtHelp && !(adtG && !adtG.over && adtView !== 'title' && adtView !== 'rules' && adtView !== 'end')) adtHelpClose();
     adtHead();
     if(adtView === 'rules') adtRules();
     else if(!adtG || adtView === 'title') adtTitle();
     else if(adtG.over || adtView === 'end') adtEnd();
-    else if(adtView === 'hall') adtHall();
+    else if(adtView === 'hall'){ if(ADV_TECHO_HUB) adtNote(); else adtHall(); }
     else if(adtView === 'room') adtRoom();
     else if(adtView === 'note') adtNote();
     else if(adtView === 'conf') adtConfront();
     else if(adtView === 'name') adtNaming();
     adtEl.root.scrollTop = 0;
+    if(adtG) adtSave();   // いた画面も控える（読み込み直されても同じ所から・足し5）
+  }
+
+  /* ---- 現場猫の手帳：遊び方の説明（枠 1133 足し3） ----
+     その場に重ねて開く。行動力は減らない。閉じたら元の画面にそのまま戻る（下の画面は描き直さない）。
+     答えは言わない（誰が犯人か・どの紙が当たりか・どの部屋が危ないかは書かない）。 */
+  const ADV_HELP_NOW = {
+    omen:'待て。部屋の様子をよく読め。おかしいと思ったら、しらべずに出る',
+    nalibi:'嘘が崩れて、一緒にいた相手を言えない奴がいるな。……名指しは一度だけだぞ',
+    red:'赤い線は、話が食い違ってる印だ。線を押して、その話と合わない紙を一枚突きつける',
+    unheard:'まずは全員に話を聞くぞ。顔を押すと、その客の部屋へ行ける',
+    unsearched:'手がかりが足りないな。部屋をしらべて、紙を増やすぞ'
+  };
+  // 今できる事を一つだけ選ぶ。危ない前触れ → 名指しの時 → 赤い線 → 話を聞いていない客 → しらべていない部屋 の順
+  function adtHelpNowKey(){
+    const KH = ADV_KH, G = adtG;
+    if(!G) return '';
+    if(adtView === 'room' && G.room >= 0 && KH.omenText(G).length) return 'omen';
+    if(G.K.nalibi >= 0) return 'nalibi';
+    if(KH.redPairs(G).length) return 'red';
+    for(let a = 0; a < 7; a++) if(!G.heard[a] && !G.dead[a]) return 'unheard';
+    for(let i = 0; i < 9; i++) if(!G.searched[i]) return 'unsearched';
+    return '';
+  }
+  // 印の意味（絵と一行）。押すと例が一つ出る
+  const ADV_HELP_MARKS = [
+    {k:'green', name:'緑の線', line:'互いに相手を指し合った二人。本当に一緒だった。', ex:'客Aは「客Bと一緒」、客Bも「客Aと一緒」。二人とも疑いが晴れて、顔に「消」が付く（消＝もう疑わなくていい）。'},
+    {k:'red', name:'赤い線', line:'話が食い違っている。どちらかが嘘をついている。', ex:'客Aは「客Bと一緒」と言うのに、客Bは「客Cと一緒」と言う。線を押して、合わない紙を一枚突きつける。'},
+    {k:'open', name:'点線', line:'相手の話は、まだ聞いていない。', ex:'客Aが「客Bと一緒」と言ったが、客Bの話はまだ。客Bの部屋で「きく」と、線が緑か赤になる。顔のまわりの点線も「まだ話を聞いていない客」の印。'},
+    {k:'broken', name:'×', line:'嘘が崩れた線。', ex:'突きつけた紙で、客Aの「客Bと一緒」が崩れた。本当の相手を白状すれば無実。名が出てこなければ、その客が犯人。'},
+    {k:'tag', name:'「確か」と「言い分」', line:'確か＝本当の事。言い分＝本人がそう言っているだけ（嘘かもしれない）。', ex:'部屋で拾った物・見回りの走り書き・給仕の伝票・白状は「確か」。客の話は「言い分」。突きつけるのは「確か」の紙。'},
+    {k:'mk', name:'調・聞・労', line:'調＝部屋をしらべた　聞＝話を聞いた　労＝襲われた', ex:'顔の上に「調聞」と出ていれば、その客の部屋はしらべ終わり、話も聞き終わり。襲われた客の話はもう聞けないが、部屋をしらべると書き置きが残っている事がある。'}
+  ];
+  // 「例で見る」：三人だけの小さな例（今の周回の客や答えは使わない）
+  const ADV_HELP_EX = [
+    {t:'一　話を聞く', s:'皿洗い「楽士と、楽士の部屋で歌ってた」\n楽士「釣り人と、釣り人の部屋にいた」\n釣り人「楽士と、釣り人の部屋にいた」', ln:[['b','c','o'],['c','b','o'],['a','b','o']]},
+    {t:'二　線が赤くなる', s:'楽士と釣り人は、互いに指し合った（緑）。\n皿洗いの「楽士と一緒」は、楽士の話と合わない。\n——赤い線だ。', ln:[['b','c','g'],['c','b','g'],['a','b','r']]},
+    {t:'三　紙を突きつける', s:'赤い線を押して、皿洗いに一枚。\n［確か］楽士の部屋：あの時刻、誰もいなかった跡\n「楽士の部屋で歌ってた」は、成り立たない。', ln:[['b','c','g'],['c','b','g'],['a','b','r']]},
+    {t:'四　嘘が崩れる', s:'皿洗い「……一緒にいたのは、えーと……」\n嘘が崩れても、代わりの相手の名が出てこない。\n——名指しするのは、こういう奴だ。', ln:[['b','c','g'],['c','b','g'],['a','b','x']]}
+  ];
+  function adtMiniSvg(ln){
+    const P = {a:[50, 80], b:[150, 20], c:[250, 80]}, NM = {a:'皿洗い', b:'楽士', c:'釣り人'};
+    const COL = {g:'#2f7a3a', r:'#c0392b', o:'#6b6556', x:'#9a9384'};
+    let s = '';
+    ln.forEach(function(e){
+      const p = P[e[0]], q = P[e[1]], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.sqrt(dx * dx + dy * dy);
+      const ux = dx / d, uy = dy / d, ox = -uy * 4, oy = ux * 4;
+      const x1 = p[0] + ux * 26 + ox, y1 = p[1] + uy * 26 + oy, x2 = q[0] - ux * 26 + ox, y2 = q[1] - uy * 26 + oy;
+      const dash = (e[2] === 'o') ? ' stroke-dasharray="6 4"' : (e[2] === 'x' ? ' stroke-dasharray="2 4"' : '');
+      s += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + COL[e[2]] + '" stroke-width="3"' + dash + '/>';
+      if(e[2] === 'x') s += '<text x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + ((y1 + y2) / 2 + 5).toFixed(1) + '" font-size="15" text-anchor="middle" fill="#c0392b">×</text>';
+    });
+    ['a','b','c'].forEach(function(k){ s += '<circle cx="' + P[k][0] + '" cy="' + P[k][1] + '" r="22" fill="#fffaf0" stroke="#3a3226" stroke-width="2"/><text x="' + P[k][0] + '" y="' + (P[k][1] + 4) + '" font-size="11" text-anchor="middle" fill="#3a3226">' + NM[k] + '</text>'; });
+    return '<div class="adt-mini"><svg viewBox="0 0 300 104" xmlns="http://www.w3.org/2000/svg">' + s + '</svg></div>';
+  }
+  function adtMarkSvg(k){
+    if(k === 'green') return adtMiniSvg([['b','c','g'],['c','b','g']]);
+    if(k === 'red') return adtMiniSvg([['b','c','g'],['c','b','g'],['a','b','r']]);
+    if(k === 'open') return adtMiniSvg([['a','b','o']]);
+    if(k === 'broken') return adtMiniSvg([['b','c','g'],['c','b','g'],['a','b','x']]);
+    // 「確か」と「言い分」（枠 1133 直し）：帳面の「集めた紙」と同じ形の紙を二枚（例の三人だけ。今の周回の字は使わない）
+    if(k === 'tag') return '<div class="adt-card"><span class="adt-tag adt-sure">確か</span>' + adtEsc('楽士の部屋：あの時刻、誰もいなかった跡') + '</div>'
+      + '<div class="adt-card"><span class="adt-tag adt-unsure">言い分</span>' + adtEsc('皿洗い「楽士と、楽士の部屋で歌ってた」') + '</div>';
+    // 調・聞・労（枠 1133 直し）：帳面の顔と同じ丸と印（印は顔の上・襲われた客は暗い丸に「労災」）
+    if(k === 'mk'){
+      const F = [{x:50, n:'皿洗い', m:'調聞'}, {x:150, n:'楽士', m:'聞'}, {x:250, n:'釣り人', m:'調労', dead:true}];
+      let s = '';
+      F.forEach(function(f){
+        s += '<circle cx="' + f.x + '" cy="58" r="22" fill="' + (f.dead ? '#4a2b28' : '#fffaf0') + '" stroke="#3a3226" stroke-width="2"/>';
+        s += '<text x="' + f.x + '" y="62" font-size="11" text-anchor="middle" fill="' + (f.dead ? '#f2c9bd' : '#3a3226') + '">' + f.n + '</text>';
+        s += '<text x="' + f.x + '" y="30" font-size="11" text-anchor="middle" fill="#3a5a8a">' + f.m + '</text>';
+        if(f.dead) s += '<text x="' + f.x + '" y="96" font-size="11" text-anchor="middle" fill="#7a3a2a">労災</text>';
+      });
+      return '<div class="adt-mini"><svg viewBox="0 0 300 104" xmlns="http://www.w3.org/2000/svg">' + s + '</svg></div>';
+    }
+    return '';
+  }
+  function adtHelpOpen(){ if(!adtEl) return; adtHelp = {page:'top', mark:null, ex:0}; adtHelpRender(); }
+  function adtHelpClose(){ adtHelp = null; if(adtEl) adtEl.help.style.display = 'none'; }
+  function adtHelpRender(){
+    const H = adtEl.help; if(!adtHelp){ H.style.display = 'none'; return; }
+    H.innerHTML = ''; H.style.display = 'block';
+    const box = document.createElement('div'); box.className = 'adt-hin'; H.appendChild(box);
+    const close = adtBtn('閉じる', adtHelpClose, 'adt-wide adt-go');
+    if(adtHelp.page === 'top'){
+      const nk = adtHelpNowKey();
+      box.appendChild(adtBox('<b>現場猫の手帳</b>' + (nk ? '\n<b>今できる事</b>\n現場猫「' + adtEsc(ADV_HELP_NOW[nk]) + '」' : ''), nk ? 'adt-now' : ''));
+      const r = document.createElement('div'); r.className = 'adt-row';
+      ADV_HELP_MARKS.forEach(function(m, i){
+        const b = adtBtn('', function(){ adtHelp.mark = (adtHelp.mark === i) ? null : i; adtHelpRender(); }, 'adt-wide');
+        b.innerHTML = '<b>' + adtEsc(m.name) + '</b>　' + adtEsc(m.line);
+        r.appendChild(b);
+        if(adtHelp.mark === i){ const ex = document.createElement('div'); ex.style.flex = '1 1 100%'; ex.appendChild(adtBox(adtMarkSvg(m.k) + adtEsc('例：' + m.ex))); r.appendChild(ex); }
+      });
+      box.appendChild(r);
+      box.appendChild(adtRow(adtBtn('例で見る（四枚）', function(){ adtHelp.page = 'ex'; adtHelp.ex = 0; adtHelpRender(); }, 'adt-half'),
+        adtBtn('決まりを全部読む', function(){ adtHelp.page = 'rules'; adtHelpRender(); }, 'adt-half')));
+      box.appendChild(adtRow(close));
+    } else if(adtHelp.page === 'ex'){
+      const e = ADV_HELP_EX[adtHelp.ex];
+      box.appendChild(adtBox('<b>例で見る　' + adtEsc(e.t) + '</b>（' + (adtHelp.ex + 1) + ' / ' + ADV_HELP_EX.length + '）' + adtMiniSvg(e.ln) + adtEsc(e.s)));
+      box.appendChild(adtRow(adtBtn('◀ 前へ', function(){ adtHelp.ex--; adtHelpRender(); }, 'adt-third', adtHelp.ex <= 0),
+        adtBtn('次へ ▶', function(){ adtHelp.ex++; adtHelpRender(); }, 'adt-third', adtHelp.ex >= ADV_HELP_EX.length - 1),
+        adtBtn('手帳へ', function(){ adtHelp.page = 'top'; adtHelpRender(); }, 'adt-third')));
+      box.appendChild(adtRow(close));
+    } else {
+      box.appendChild(adtBox('<h2>帳面の決まり</h2>' + adtEsc(ADV_TECHO_RULES)));
+      box.appendChild(adtRow(adtBtn('手帳へ', function(){ adtHelp.page = 'top'; adtHelpRender(); }, 'adt-half'), close));
+    }
+    H.scrollTop = 0;
   }
 
   /* ---- 幕切れの早送り（枠 1051・足し 3 の 2）：一度読み終えた頁の字だけを控え、控えに在る頁でだけ「早送り」を出す ---- */
@@ -12071,6 +12387,7 @@ function advDecodeWav(ab) {
     while(i < advEndPages.length - 1 && advEndSeen(advEndPages[i])) i++;
     advEndIdx = i;
     advRender();
+    advTechoEndSync();
   }
 
   // ===== 誤診記録（標本箱）=====
