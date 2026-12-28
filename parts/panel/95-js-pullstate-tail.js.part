@@ -374,6 +374,7 @@
       t.innerHTML = '<span class="dai-n">' + esc(r.name) + '</span>' + (i === 2 ? '' : ['手元', '雲', '待ち', '空き'].map(function (k) { return '<b class="dai-v">' + esc(by[k] || '') + '</b>'; }).join(''));
       CS.forEach(function (c) { t.classList.remove(c); b.classList.remove(c); }); t.classList.add('dai-' + r.c); b.classList.add('dai-' + r.box.c);
       b.innerHTML = '<span class="dai-top">' + esc(r.box.top) + '</span><span class="dai-sub">' + esc(r.box.sub || '') + '</span>';
+      b.classList.toggle('dai-long', String(r.box.top || '').length > 5);   /* 枠 1154（v389）：「手動再起動中」（6 字）を 74px の四角に収める */
       if (b.tagName === 'A') { if (r.box.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(r.box.href)) { b.href = r.box.href; b.classList.add('dai-on'); } else { b.removeAttribute('href'); b.classList.remove('dai-on'); } }
     });
   }

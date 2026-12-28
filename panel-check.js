@@ -791,6 +791,62 @@ function staticParts() {
     } catch (x) { ng('三台の行と監視の図を確かめられない：' + x.message); }
   }
 
+  /* ---- 枠 1154（v389）：右の四角の「再起動中」（三台とも同じ形・作り値）。印は state.json の panelView.saiki[台]＝{ dai, at, min, why, backAt }・パネルは読むだけ ---- */
+  head('枠 1154 右の四角の再起動中（あと約N分・もうすぐ・二倍で今まで通り・戻った印で今まで通り・止まりは手動再起動中・印が無ければ今までと同じ）');
+  {
+    try {
+      const PCs = require(path.join(path.dirname(SRC), 'panel-core.js')), H = String(html), w = [], now = 1798000000, LST = 'https://claude.ai/code';
+      /* 生きている印はどれも落とした刻より前（落ちている最中の形）。1台目は rcUrl 無し（落ちている） */
+      const base = (o) => Object.assign({ foot: { wait: 0 }, freeMem: { at: now - 3600, mb: 2048 }, rcUrl: '',
+        panelView: { nidaime: { fetchedAt: now - 60, wait: { n: 0 }, iki: { at: now - 3600, rc: { url: LST, at: now - 3600 } } }, sandaime: { iki: { at: now - 3600 } } } }, o || {});
+      const withMk = (dai, mk, o) => { const d = base(o); d.panelView = Object.assign({}, d.panelView, { saiki: { [dai]: Object.assign({ dai: dai }, mk) } }); return d; };
+      const box = (d, dai) => PCs.daiView(d, now, { has: true }).rows[dai - 1].box;
+      const NORMAL = { 1: '切断中', 2: '切断中', 3: '監視中' };   /* 今まで通りの字（この作り値での・3台目はその台の今までの字） */
+      for (const dai of [1, 2, 3]) {
+        const at = now - 60;   /* 1 分前に落とした・いつもの 6 分 */
+        const a = box(withMk(dai, { at, min: 6, why: '定時' }), dai);
+        if (!(a.top === '再起動中' && a.sub === 'あと約5分' && !a.href && a.c === 'late')) { w.push(dai + '台目：落とした直後が「再起動中／あと約5分」・押せない・黄でない：' + JSON.stringify(a)); }
+        const b = box(withMk(dai, { at, min: 6, why: '止まり' }), dai);
+        if (!(b.top === '手動再起動中' && b.sub === 'あと約5分')) { w.push(dai + '台目：訳「止まり」で「手動再起動中」にならない：' + JSON.stringify(b)); }
+        const c = box(withMk(dai, { at: now - 7 * 60, min: 6 }), dai);
+        if (!(c.top === '再起動中' && c.sub === 'もうすぐ')) { w.push(dai + '台目：いつもの分を過ぎて「もうすぐ」にならない：' + JSON.stringify(c)); }
+        const e = box(withMk(dai, { at: now - 6 * 60, min: 6 }), dai);
+        if (!(e.sub === 'あと約1分')) { w.push(dai + '台目：ちょうどいつもの分で「あと約1分」でない：' + JSON.stringify(e)); }
+        const f = box(withMk(dai, { at: now - 12 * 60, min: 6 }), dai), g = box(withMk(dai, { at: now - 12 * 60 - 1, min: 6 }), dai);
+        if (!(f.top === '再起動中' && g.top === NORMAL[dai] && !g.saiki)) { w.push(dai + '台目：二倍ちょうどまでは再起動中・二倍を過ぎたら今まで通り（' + NORMAL[dai] + '）でない：' + JSON.stringify([f, g])); }
+        const h = box(withMk(dai, { at, min: 6, backAt: now - 10 }), dai);
+        if (!(h.top === NORMAL[dai] && !h.saiki)) { w.push(dai + '台目：戻った印（backAt）で今までの四角に戻らない：' + JSON.stringify(h)); }
+        const h2 = box(withMk(dai, { at, min: 6, backAt: now - 3600 }), dai);
+        if (!(h2.top === '再起動中')) { w.push(dai + '台目：前の回の backAt（落とした刻より前）で戻ったと見てしまう：' + JSON.stringify(h2)); }
+        for (const bad of [{ at: 0, min: 6 }, { at, min: 0 }, { at, min: 999 }, { at: 'x', min: 6 }, { at, min: 6, dai: dai === 1 ? 2 : 1 }]) {
+          const d = base(); d.panelView = Object.assign({}, d.panelView, { saiki: { [dai]: bad } });
+          if (box(d, dai).saiki) { w.push(dai + '台目：壊れた印で再起動中になる：' + JSON.stringify(bad)); }
+        }
+        const others = PCs.daiView(withMk(dai, { at, min: 6 }), now, { has: true }).rows.filter((r, i) => i !== dai - 1);
+        if (others.some(r => r.box.saiki)) { w.push(dai + '台目の印で他の台の四角が変わる'); }
+      }
+      /* 戻った印（backAt）が来たら接続中（1台目・2台目）／監視中（3台目）：生きている印も新しく、saiki は残ったまま */
+      const back = base({ rcUrl: LST, freeMem: { at: now - 30, mb: 2048 }, panelView: { nidaime: { fetchedAt: now - 60, wait: { n: 0 }, iki: { at: now - 30, rc: { url: LST, at: now - 30 } } }, sandaime: { iki: { at: now - 30 } },
+        saiki: { 1: { dai: 1, at: now - 600, min: 6, backAt: now - 40 }, 2: { dai: 2, at: now - 600, min: 6, backAt: now - 40 }, 3: { dai: 3, at: now - 600, min: 6, backAt: now - 40 } } } });
+      const BV = PCs.daiView(back, now, { has: true }).rows.map(r => r.box.top).join(',');
+      if (BV !== '接続中,接続中,監視中') { w.push('戻った印（backAt）が来たのに接続中・監視中に戻らない：' + BV); }
+      /* 印が無い間は今までと一字も変わらない（saiki が無い・空・null の三つで同じ） */
+      const plain = base({ rcUrl: LST }), J = (d) => JSON.stringify([PCs.daiView(d, now, { has: true }), PCs.kanshiView(d, now, { has: true })]);
+      const e0 = base({ rcUrl: LST }); e0.panelView = Object.assign({}, e0.panelView, { saiki: {} });
+      const e1 = base({ rcUrl: LST }); e1.panelView = Object.assign({}, e1.panelView, { saiki: null });
+      if (!(J(plain) === J(e0) && J(plain) === J(e1)) || /再起動/.test(J(plain))) { w.push('印が無い時の三行・四角・監視の図が今までと違う'); }
+      /* 三台とも同時に再起動中でも出る・監視の図も同じ字 */
+      const all = base(); all.panelView = Object.assign({}, all.panelView, { saiki: { 1: { dai: 1, at: now - 60, min: 6 }, 2: { dai: 2, at: now - 60, min: 6 }, 3: { dai: 3, at: now - 60, min: 6, why: '止まり' } } });
+      const AV = PCs.daiView(all, now, { has: true }), KV = PCs.kanshiView(all, now, { has: true });
+      if (AV.rows.map(r => r.box.top).join(',') !== '再起動中,再起動中,手動再起動中') { w.push('三台同時の再起動中が出ない：' + AV.rows.map(r => r.box.top)); }
+      if (!(KV.boxes[0].cl.w === '再起動中' && KV.boxes[1].cl.w === '再起動中' && KV.boxes[2].pw.w === '手動再起動中' && KV.boxes[2].pw.t === 'あと約5分')) { w.push('監視の図が右の四角と同じ字でない：' + JSON.stringify(KV.boxes)); }
+      if (!AV.rows.every(r => r.why.some(x => /再起動中（落とした刻/.test(x)) && !r.why.some(x => /切断中/.test(x)))) { w.push('くわしくの訳に再起動の行が無いか、再起動中なのに「切断中」の訳が残る'); }
+      /* 字面：長い字の縮め（paintDai と CSS） */
+      if (H.indexOf("b.classList.toggle('dai-long', String(r.box.top || '').length > 5);") < 0 || H.indexOf('.dai-box.dai-long .dai-top{font-size:11px;') < 0) { w.push('「手動再起動中」を四角に収める dai-long が無い'); }
+      if (!w.length) { ok('枠 1154（v389）：三台とも 再起動中／手動再起動中・あと約N分→もうすぐ→二倍で今まで通り・戻った印（backAt）で接続中／監視中・壊れた印は無視・印が無ければ今までと同じ・監視の図も同じ字'); } else { ng('枠 1154：' + w.join('／')); }
+    } catch (e) { ng('枠 1154：検査が落ちた：' + e.message); }
+  }
+
   /* ---- 枠 1052（v380）：遠隔の線が番号の無い会話の一覧の番地（https://claude.ai/code）でも「繋がっている」。押す先は state.json の今の rcUrl だけ（端末に残った前の番地を開かせない） ---- */
   head('枠 1052 遠隔の線は会話の一覧の番地でも繋がっている（前の番地は開かせない）');
   {

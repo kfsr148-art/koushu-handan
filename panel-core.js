@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '388';
+  var VER = '389';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -459,6 +459,28 @@
      三台目の電源＝sandaime.iki.at（印は 約 28.5〜36.6 分おき・一回落ちて最大 41.6 分なので 45 分まで正常・70 分まで遅れ＝三台目の一行の「便りが無い」と同じ 70 分）。
      矢印（lines）＝誰が誰を見ているか。一台目→二台目＝nidaime.fetchedAt（一台目が二台目の枝を読んだ刻・15 分まで正常・45 分まで遅れ）／一台目→三台目＝sandaime.iki.at（一台目の読み手が三台目の印を見た刻・三台目の電源と同じ 45・70 分）／
      二台目→一台目・三台目→一台目＝state.json に印が無いので「まだ」（確かめていない線を正常と出さない）。刻 t は最後に確かめた刻（日本の時計・今日なら HH:MM・ほかの日は「12月24日 21:05」） */
+  /* 枠 1154（v389）：再起動の印。state.json の panelView.saiki[台]＝{ dai, at（落とした刻・秒）, min（いつもの分）, why（訳）, backAt（戻った刻・無ければ 0） }。
+     パネルは読むだけ（印を書く側はこの枠の外）。壊れた印・台の合わない印は null（今までの四角のまま）。min は 0 より大きく 120 以下だけ */
+  var SAIKI_MIN_MAX = 120;
+  function saikiMark(d, dai) {
+    var pv = (d && d.panelView && typeof d.panelView === 'object') ? d.panelView : {}, S = (pv.saiki && typeof pv.saiki === 'object') ? pv.saiki : null;
+    var m = S ? S[String(dai)] : null; if (!m || typeof m !== 'object') { return null; }
+    var at = Math.floor(Number(m.at) || 0), min = Number(m.min) || 0;
+    if (!(at > 0) || !(min > 0) || min > SAIKI_MIN_MAX) { return null; }
+    if (m.dai != null && Number(m.dai) !== Number(dai)) { return null; }
+    return { at: at, min: min, why: String(m.why == null ? '' : m.why), backAt: Math.floor(Number(m.backAt) || 0) };
+  }
+  /* 返す物：null（印が無い・戻った印（backAt）が来た・いつもの分の二倍を過ぎた＝今まで通りの四角）／{ top, sub, href: '', c: 'late', saiki: true }。
+     上＝「再起動中」（訳が「止まり」の時は「手動再起動中」）・下＝「あと約N分」（いつもの分を過ぎたら「もうすぐ」）。色は黄に固定（三台とも同じ形） */
+  function saikiBox(m, nowSec) {
+    var now = Number(nowSec) || 0; if (!m || !(now > 0)) { return null; }
+    if (m.backAt > 0 && m.backAt >= m.at) { return null; }   /* 戻った印 */
+    var el = Math.max(0, now - m.at), us = Math.round(m.min * 60);
+    if (el > 2 * us) { return null; }                        /* 二倍を過ぎても戻らない＝今まで通り */
+    var top = m.why === '止まり' ? '手動再起動中' : '再起動中';
+    var sub = el > us ? 'もうすぐ' : 'あと約' + Math.max(1, Math.ceil((us - el) / 60)) + '分';
+    return { top: top, sub: sub, href: '', c: 'late', saiki: true };
+  }
   /* 枠 1118（v383）：上の三行（1台目・2台目・3台目）と右の四角・「監視」の図・ます目を一つの計算から出す（別々に決めない・足し8）。
      d＝state.json・one＝{ has（state.json を一度でも読めた）, lost（記録が LOST_SEC より古い）, checking（CHECK_SEC より古い） }・nowSec は呼ぶ側が渡す。
      行の項は「手元・雲・待ち・空き」の四つを同じ順で（足し4）。取れない項は入れず（「?」を出さない・足し3）、取れなかった訳を why（くわしくの行）へ。
@@ -487,7 +509,9 @@
     var c1 = !one.has ? 'mada' : (one.lost ? 'stop' : (one.checking ? 'late' : 'ok'));
     var rcU = String(d.rcUrl == null ? '' : d.rcUrl), on1 = RC.test(rcU);
     var b1 = !one.has ? { top: 'まだ', sub: '', href: '', c: 'mada' } : { top: on1 ? '接続中' : '切断中', sub: when(H.at > 0 ? H.at : n(d.at)), href: on1 ? rcU : '', c: c1 };
-    if (one.has && !on1) { why1.push('1台目 遠隔：切断中（state.json の rcUrl が claude.ai/code の形でない）'); }
+    var m1 = saikiMark(d, 1), s1 = one.has ? saikiBox(m1, now) : null;   /* 枠 1154（v389）：再起動の印がある間は四角をその形に */
+    if (s1) { b1 = s1; why1.push('1台目 遠隔：' + s1.top + '（落とした刻 ' + when(m1.at) + '・いつもの ' + m1.min + ' 分）'); }
+    else if (one.has && !on1) { why1.push('1台目 遠隔：切断中（state.json の rcUrl が claude.ai/code の形でない）'); }
     /* 2台目 */
     var nv = (pv.nidaime && typeof pv.nidaime === 'object') ? pv.nidaime : null, I2 = (nv && nv.iki && typeof nv.iki === 'object') ? nv.iki : null, R2 = (I2 && I2.rc && typeof I2.rc === 'object') ? I2.rc : null;
     var it2 = [], why2 = [], at2 = I2 ? n(I2.at) : 0, f2 = nv ? n(nv.fetchedAt) : 0;
@@ -499,13 +523,18 @@
     var c2 = I2 ? lampBy(at2, 600, 2400) : 'mada'; if (c2 === 'stop' && fStale) { c2 = 'late'; }   /* 一台目が枝を読みに行けていないだけの時は、二台目が止まったとは言わない */
     var on2 = !!(R2 && RC.test(String(R2.url == null ? '' : R2.url)) && n(R2.at) > 0 && now > 0 && now - n(R2.at) <= 600);
     var b2 = !I2 ? { top: 'まだ', sub: '', href: '', c: 'mada' } : { top: on2 ? '接続中' : '切断中', sub: when(at2), href: on2 ? String(R2.url) : '', c: c2 };
-    if (I2 && !on2) { why2.push('2台目 遠隔：切断中（印の rc が無いか、10 分より古い）'); }
+    var m2 = saikiMark(d, 2), s2 = saikiBox(m2, now);   /* 枠 1154（v389）：iki がまだ無くても印があれば出す */
+    if (s2) { b2 = s2; why2.push('2台目 遠隔：' + s2.top + '（落とした刻 ' + when(m2.at) + '・いつもの ' + m2.min + ' 分）'); }
+    else if (I2 && !on2) { why2.push('2台目 遠隔：切断中（印の rc が無いか、10 分より古い）'); }
     if (fStale) { why2.push('2台目 枝を読んだ刻：' + (f2 > 0 ? when(f2) + '（15 分より古い）' : 'まだ読んでいない')); }
     /* 3台目 */
     var sv = (pv.sandaime && typeof pv.sandaime === 'object') ? pv.sandaime : null, I3 = (sv && sv.iki && typeof sv.iki === 'object') ? sv.iki : null, at3 = I3 ? n(I3.at) : 0;
     var c3 = (!(at3 > 0) || !(now > 0)) ? 'mada' : (now - at3 > 4200 ? 'stop' : 'ok');
     var b3 = { top: c3 === 'mada' ? 'まだ' : (c3 === 'stop' ? '停止中' : '監視中'), sub: when(at3), href: '', c: c3 };
+    var m3 = saikiMark(d, 3), s3 = saikiBox(m3, now);   /* 枠 1154（v389） */
+    if (s3) { b3 = s3; }
     var why3 = c3 === 'mada' ? ['3台目：生きている印がまだ取れない（state.json の panelView.sandaime が無い）'] : [];
+    if (s3) { why3.push('3台目：' + s3.top + '（落とした刻 ' + when(m3.at) + '・いつもの ' + m3.min + ' 分）'); }
     /* ます目 */
     var cell = function (c, at) { return { c: c, t: (c === 'ok' || c === 'late' || c === 'stop') ? when(at) : '' }; };
     var grid = {
@@ -850,7 +879,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, kanshiView: kanshiView, yasumiView: yasumiView, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });
