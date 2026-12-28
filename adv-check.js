@@ -143,22 +143,14 @@ window.addEventListener('load', function(){
       click(nx, '帳面の終わり：次へ（' + res.endKind + '）');
       return;
     }
-    if(btn(M, '16号室')){   // 廊下
-      var nd = [].slice.call(M.querySelectorAll('button')).filter(function(b){ return /・[^・]*労/.test(b.textContent || ''); }).length;
-      if(nd > (res.night || 0)) res.night = nd;
-      if(route === 'knife'){
-        if(f.entered){ fail('16号室から廊下へ戻ってしまった'); return; }
-        f.entered = true;
-        click(btn(M, '16号室'), '帳面：16号室へ入る');
-        return;
-      }
-      var RN = ['執事の部屋','軍師の部屋','ずんだの部屋','お嬢様の部屋','マダムの部屋','一姫の部屋','先生の部屋','14号室','16号室'];
-      if(f.i >= RN.length){ fail('部屋を回り切っても行動力が尽きない（行動力 ' + tAp(t) + '）'); return; }
-      f.cur = RN[f.i++];
-      click(btn(M, f.cur), '帳面：' + f.cur + 'へ');
-      return;
-    }
-    if(btn(M, 'ろうかへ')){   // 部屋
+    /* 部屋を先に見分ける（枠 1133・帳面が真ん中の形 ADV_TECHO_HUB）：部屋の画面にも「ほかの部屋へ」の釦
+       （14号室・16号室・客の名）が並ぶので、「16号室」の釦の有無だけでは廊下・帳面と見分けられない。
+       部屋の印は「ろうかへ」（前の形）か「部屋を出て帳面へ」（帳面が真ん中の形）。 */
+    var out = btn(M, '部屋を出て帳面へ') || btn(M, 'ろうかへ');
+    if(out){   // 部屋
+      var nd2 = [].slice.call(M.querySelectorAll('button')).filter(function(b){ return /・[^・]*労/.test(b.textContent || ''); }).length;
+      if(nd2 > (res.night || 0)) res.night = nd2;
+      var outName = (out.textContent || '').indexOf('部屋を出て') === 0 ? '「部屋を出て帳面へ」' : '「ろうかへ」';
       if(route === 'knife'){
         if(f.searched){ fail('しらべても終わらない：' + txt.slice(0, 40)); return; }
         f.searched = true;
@@ -171,7 +163,47 @@ window.addEventListener('load', function(){
       // 枠 1085：斧の客の部屋では、先に「なだめる」（前触れのまま「きく」と斧が落ちて②の行動力切れに届かない）
       var b = btn(M, 'なだめる') || btn(M, 'きく') || btn(M, '指差し確認') || ((trap || !M.querySelector('.adt-omen')) ? btn(M, 'しらべる') : null);
       if(b){ click(b, '帳面：' + f.cur + 'で「' + (b.textContent || '').replace(/（.*$/, '') + '」'); return; }
-      click(btn(M, 'ろうかへ'), '帳面：「ろうかへ」');
+      click(out, '帳面：' + outName);
+      return;
+    }
+    /* 帳面が真ん中の形（枠 1133）：部屋を出ると帳面に戻る。14号室・16号室は帳面の端の釦、
+       客の部屋は顔（.adt-pick）を押して「この客の部屋へ」。打つ手は前の形の廊下と同じ（出る→入る）。
+       襲われた客は顔が暗い丸（#4a2b28）になる＝前の形の扉の「労」。 */
+    if(btn(M, '16号室') && !btn(M, 'ろうかへ') && M.querySelector('.adt-graph')){   // 帳面（真ん中）
+      var dead = M.querySelectorAll('.adt-graph circle[fill="#4a2b28"]').length;
+      if(dead > (res.night || 0)) res.night = dead;
+      if(route === 'knife'){
+        if(f.entered){ fail('16号室から帳面へ戻ってしまった'); return; }
+        f.entered = true;
+        click(btn(M, '16号室'), '帳面：16号室へ入る');
+        return;
+      }
+      var RH = ['執事','軍師','ずんだ','お嬢様','マダム','一姫','先生','14号室','16号室'];
+      var go = btn(M, 'この客の部屋へ');
+      if(go && f.pick != null){ f.cur = (f.pick < 7) ? RH[f.pick] + 'の部屋' : RH[f.pick]; f.pick = null; click(go, '帳面：' + f.cur + 'へ'); return; }
+      if(f.i >= RH.length){ fail('部屋を回り切っても行動力が尽きない（行動力 ' + tAp(t) + '）'); return; }
+      var k = f.i++;
+      if(k >= 7){ f.cur = RH[k]; click(btn(M, RH[k]), '帳面：' + f.cur + 'へ'); return; }
+      var face = M.querySelector('.adt-graph .adt-pick[data-p="' + k + '"]');
+      if(!face){ fail('押せない：' + RH[k] + 'の顔'); return; }
+      f.pick = k;
+      res.steps.push('帳面：' + RH[k] + 'の顔を押す');
+      face.dispatchEvent(new MouseEvent('click', { bubbles:true, cancelable:true }));
+      return;
+    }
+    if(btn(M, '16号室')){   // 廊下（前の形）
+      var nd = [].slice.call(M.querySelectorAll('button')).filter(function(b){ return /・[^・]*労/.test(b.textContent || ''); }).length;
+      if(nd > (res.night || 0)) res.night = nd;
+      if(route === 'knife'){
+        if(f.entered){ fail('16号室から廊下へ戻ってしまった'); return; }
+        f.entered = true;
+        click(btn(M, '16号室'), '帳面：16号室へ入る');
+        return;
+      }
+      var RN = ['執事の部屋','軍師の部屋','ずんだの部屋','お嬢様の部屋','マダムの部屋','一姫の部屋','先生の部屋','14号室','16号室'];
+      if(f.i >= RN.length){ fail('部屋を回り切っても行動力が尽きない（行動力 ' + tAp(t) + '）'); return; }
+      f.cur = RN[f.i++];
+      click(btn(M, f.cur), '帳面：' + f.cur + 'へ');
       return;
     }
     fail('帳面の見知らぬ画面：' + txt.slice(0, 40));
@@ -276,10 +308,14 @@ let probeOldPath = null;
 const TECHO_ON = 'const ADV_TECHO = true;';
 const TECHO = src.split(TECHO_ON).length === 2;
 
+/* 一回ごとに別の空の器で開く（枠 1133）。帳面の続きの控え（advTechoSave・幕切れの控え）は localStorage に残り、
+   file:// は同じ器の中で一つの置き場を分け合うので、前の回（①が途中で止まった時など）の控えから
+   次の回が「（つづき）」で始まってしまう（v1653 の雲で ② が 0 手で 16号室の部屋に出た）。 */
+let playNo = 0;
 function play(route, file) {
   const args = ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
     '--window-size=900,700', '--mute-audio',
-    '--user-data-dir=' + path.join(tmpDir, 'prof'),
+    '--user-data-dir=' + path.join(tmpDir, 'prof-' + (++playNo)),
     '--virtual-time-budget=60000', '--dump-dom',
     'file:///' + (file || probePath).replace(/\\/g, '/') + '#' + route];
   const r = spawnSync(browser, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true });
