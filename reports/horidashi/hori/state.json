@@ -11,7 +11,7 @@
   "watchdog",
   "flapping"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
  "total": 46529,
@@ -128,7 +128,7 @@
   },
   "d-devto|": {
    "top": 1798575640000,
-   "at": "2026-12-29T21:01:22.592Z"
+   "at": "2026-12-29T22:30:58.282Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -485,61 +485,62 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 136
+    "page": 141
    },
-   "pages": 135,
-   "got": 13500,
+   "pages": 141,
+   "got": 13976,
    "neu": 4,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798575640000,
-   "zeroRun": 22,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 28,
+   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-npm|claude watchdog": {
    "src": "d-npm",
    "q": "claude watchdog",
    "cur": {
-    "from": 9000
+    "from": 18250
    },
-   "pages": 36,
-   "got": 9000,
+   "pages": 73,
+   "got": 18250,
    "neu": 52,
    "dropped": 1,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798583172450,
-   "zeroRun": 16,
-   "waitUntil": 1798583364767,
-   "limits": 2,
+   "top": 1798583284290,
+   "zeroRun": 53,
+   "waitUntil": 1798583855211,
+   "limits": 8,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude flapping": {
    "src": "d-npm",
    "q": "claude flapping",
    "cur": {
-    "from": 9000
+    "from": 18250
    },
-   "pages": 36,
-   "got": 9000,
+   "pages": 73,
+   "got": 18250,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798583172450,
-   "zeroRun": 36,
-   "waitUntil": 1798583365466,
-   "limits": 2,
+   "top": 1798583698585,
+   "zeroRun": 73,
+   "waitUntil": 1798583855913,
+   "limits": 8,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T22:22:13.427Z",
+ "legAt": "2026-12-29T22:30:43.551Z",
  "press": "52626399293",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52626399293",
- "updatedAt": "2026-12-29T22:28:38.072Z"
+ "updatedAt": "2026-12-29T22:36:35.914Z"
 }
