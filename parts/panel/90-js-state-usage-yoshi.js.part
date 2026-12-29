@@ -308,12 +308,14 @@
     pend[x.id] = { at: Date.now(), st: 'sent' }; oitaPendWrite(pend); paintOita();
     try { fetch('https://ntfy.sh/' + encodeURIComponent(topic), { method: 'POST', body: 'oita ' + x.id + ' ' + x.words }).then(function (r) { if (!r || !r.ok) { ng(); } }, ng); } catch (e) { ng(); }
   }
+  /* 枠 1170（v391・本人「返事パネルのこれいらない」「詳しくを押した時に出るようにして」）：一覧は顔（#halfRow の上）に出さない。くわしくを開いた時だけ、くわしくの五行（#kwLines）のすぐ後に出す。
+     閉じている間（stepsOpen が偽）は箱ごと外す（空いた所は詰まる）。「とじる」で paintStateLine から呼ばれて消える。行の字・「やって」・送り方は今のまま */
   function paintOita() {
-    var row = $('halfRow'), box = document.getElementById('oitaBox'), L = oitaList(lastStateObj || {});
-    if (!L.length) { if (box && box.parentNode) { box.parentNode.removeChild(box); } return; }
-    if (!row || !row.parentNode) { return; }
+    var kw = document.getElementById('kwLines'), box = document.getElementById('oitaBox'), L = oitaList(lastStateObj || {});
+    if (!stepsOpen || !L.length) { if (box && box.parentNode) { box.parentNode.removeChild(box); } return; }
+    if (!kw || !kw.parentNode) { return; }
     if (!box) { box = document.createElement('div'); box.id = 'oitaBox'; box.setAttribute('style', 'margin:4px 14px 4px;'); }
-    if (!box.parentNode) { row.parentNode.insertBefore(box, row); }
+    if (kw.nextSibling !== box) { kw.parentNode.insertBefore(box, kw.nextSibling); }
     var pend = oitaPendRead(), ids = {}; L.forEach(function (x) { if (x.id) { ids[x.id] = 1; } });
     Object.keys(pend).forEach(function (k) { if (!ids[k]) { delete pend[k]; } }); oitaPendWrite(pend);   /* 一覧から落ちた物の控えは捨てる（済んだ物） */
     var h = oitaHtml(L, pend); if (box.innerHTML !== h) { box.innerHTML = h; }
