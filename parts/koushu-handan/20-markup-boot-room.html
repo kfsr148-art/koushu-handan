@@ -127,7 +127,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1661</div>
+  <div id="verTag">v1662</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -521,7 +521,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // 四つの物差し（現場猫＝猫牌・枝豆・AI・兎＝ブロック）は初期値ON。
   // 未設定のときだけ書き込むので、一度でも切った端末の '0' は残る（保存が常に優先）。
   try{
-    ['catSwitch', 'edamameSwitch', 'shinshiSwitch', 'usagiSwitch', 'bgmSwitch', 'seSwitch', 'countSwitch'].forEach(function(k){
+    ['catSwitch', 'edamameSwitch', 'shinshiSwitch', 'usagiSwitch', 'bgmSwitch', 'seSwitch', 'countSwitch', 'serifuSwitch'].forEach(function(k){   // 紙 1853：serifuSwitch（セリフの釦）は初め '1'＝短い
       if(localStorage.getItem(k) === null) localStorage.setItem(k, '1');
     });
   }catch(e){}

@@ -1305,6 +1305,16 @@
         });
       }catch(e){}
     };
+    /* 紙 1853（紙 1841 の 2〜3）：セリフの釦。押すたびに短い（耳打ち）と長い（元からある助言）を入れ替え、localStorage の serifuSwitch に控える（'1'＝短い・'0'＝長い・読めない時は短い）。組の外・ずんだもんと現場猫の隣 */
+    const serifuBtn = document.createElement('button');
+    serifuBtn.type = 'button';
+    function serifuSwitchLabel(){ let v = null; try { v = localStorage.getItem('serifuSwitch'); } catch(e){} return (v === '0') ? 'セリフ：長い' : 'セリフ：短い'; }
+    serifuBtn.textContent = serifuSwitchLabel();
+    serifuBtn.onclick = function(){
+      let v = null; try { v = localStorage.getItem('serifuSwitch'); } catch(e){}
+      try { localStorage.setItem('serifuSwitch', (v === '0') ? '1' : '0'); } catch(e){}
+      serifuBtn.textContent = serifuSwitchLabel();
+    };
     /* 枠 706（棚68）：設定は入り切りと画面を開く釦だけを、四つの組（表示・音・判定・記録）にまとめる。組の釦を押すと中の釦がすぐ下に出て、もう一度押すと閉じる（同時に開くのは一つ・開き閉じは覚えない）。
        釦の値（localStorage）と動きは前のまま。説明の釦（麻雀の助言の設定の仕方・マスコットの使い方）は説明欄の「このツール」の四枚目とセットアップの「詳しく」へ、言葉の一覧は説明欄の「たまに出る言葉」へ移した。組の外：ずんだもんと現場猫・セットアップ・閉じる。 */
     const catGroups = [['表示', [switchBtn, edamameBtn, shinshiBtn, usagiBtn]], ['音', [bgmBtn, seBtn]], ['判定', [weightBtn, ledgerBtn]], ['記録', [misdiagBtn]]];
@@ -1319,12 +1329,12 @@
       catGroupBox.style.display = 'grid';
     }
     catGroups.forEach(function(g, i){ const b = document.createElement('button'); b.type = 'button'; b.className = 'cat-group-btn'; b.onclick = function(){ catGroupOpen = (catGroupOpen === i) ? -1 : i; catGroupDraw(); }; catGroupBtns.push(b); buttonRow.appendChild(b); });
-    buttonRow.appendChild(catGroupBox); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(close);   // 枠 709：セットアップは設定から外し、タイトル画面の説明欄の隣へ
+    buttonRow.appendChild(catGroupBox); buttonRow.appendChild(jibakuBtn); buttonRow.appendChild(serifuBtn); buttonRow.appendChild(close);   // 枠 709：セットアップは設定から外し、タイトル画面の説明欄の隣へ
     // ── ボタンの整列：2列のグリッド。長いラベルの4つは横いっぱい、短い4つは2列に揃える ──
     // 列は minmax(0,1fr)。ただの 1fr だと、格子の項目が中身の min-content まで列を押し広げるので、
     // 狭い画面（568x320）で二列ぶんが器を超え、右端のボタンが枠の外へはみ出していた。
     buttonRow.style.cssText = 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; width:100%; max-width:340px; box-sizing:border-box;';
-    [switchBtn, edamameBtn, shinshiBtn, usagiBtn, ledgerBtn, weightBtn, phoneBtn, mascotUseBtn, misdiagBtn, kotobaBtn, jibakuBtn, setupBtn, close].forEach(function(b){
+    [switchBtn, edamameBtn, shinshiBtn, usagiBtn, ledgerBtn, weightBtn, phoneBtn, mascotUseBtn, misdiagBtn, kotobaBtn, jibakuBtn, serifuBtn, setupBtn, close].forEach(function(b){
       // 字は折り返させる。nowrap のままだと、いちばん長い札（▶ ずんだもんと現場猫）の min-content が
       // 列より広くなり、狭い画面で枠からはみ出す。折り返せば列の幅に収まり、字も削らずに済む。
       b.style.cssText = 'padding:7px 8px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:11px; line-height:1.25; text-align:center; width:100%; box-sizing:border-box;';
@@ -1334,18 +1344,18 @@
     jibakuBtn.style.borderColor = '#8a5c62';
     catGroupBtns.forEach(function(b){ b.style.cssText = 'padding:7px 8px; border-radius:8px; border:1px solid #8a7f5c; background:#2c3644; color:#e8e2d0; font-size:12px; line-height:1.25; text-align:center; width:100%; box-sizing:border-box; min-height:44px;'; });
     catGroupDraw();
-    jibakuBtn.style.minHeight = '44px'; setupBtn.style.minHeight = '44px';   // 枠 703：セットアップは押す的 44px（作法10）。同じ段のずんだもんと現場猫も揃える
+    jibakuBtn.style.minHeight = '44px'; serifuBtn.style.minHeight = '44px'; setupBtn.style.minHeight = '44px';   // 枠 703：セットアップは押す的 44px（作法10）。同じ段のずんだもんと現場猫も揃える
     weightBtn.style.minHeight = '44px'; phoneBtn.style.minHeight = '44px';   // v1577（枠 581）：説明書の釦を足して偶数に戻ったので、審判の重みと並べる（横いっぱいにすると狭い画面で一段はみ出す）
     /* v1600（枠 640）：声・マスコットで釦が8段になり、背の低い横長（900x300）で下が 8px はみ出した。
        高さが 340px 未満で幅が 700px 以上の時だけ3列にして6段に詰める（釦の大きさは削らない）。それ以外は今の2列。 */
     function catGridFit(){
       const wide3 = window.innerHeight < 340 && window.innerWidth >= 700;
-      buttonRow.style.gridTemplateColumns = wide3 ? 'minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)';
+      buttonRow.style.gridTemplateColumns = wide3 ? 'minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)';   // 紙 1853：セリフの釦で外が七つ。横長は四列にして二段のまま（段を増やさない）
       buttonRow.style.maxWidth = wide3 ? '480px' : '340px';
       rightCol.style.maxWidth = wide3 ? '480px' : '340px';
       rightCol.style.flexBasis = wide3 ? '480px' : '340px';
       close.style.gridColumn = wide3 ? 'auto' : 'span 2';
-      jibakuBtn.style.gridColumn = wide3 ? 'auto' : 'span 2';   // 枠 709：セットアップが抜けて一つになったので横いっぱい
+      jibakuBtn.style.gridColumn = 'auto';   // 紙 1853：二列ではセリフの釦と一段に並べる（枠 709 の横いっぱいをやめ、段を増やさない）
       catGroupBox.style.gridTemplateColumns = wide3 ? 'minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)';   // 枠 642：釦は15。2列では閉じるが横いっぱい、3列では最後の段の三つ目
     }
     catGridFit();

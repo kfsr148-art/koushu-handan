@@ -2663,12 +2663,14 @@ function advDecodeWav(ab) {
     window._advCtx = { mimi: m, attack: attack, vkey: key, scene: scene };
     return { key: key, text: o.text, audio: o.audio, scene: scene || undefined };
   }
+  /* 紙 1853：設定の「セリフ」の釦の控え（serifuSwitch '1'＝短い・'0'＝長い）。'0' の時だけ長い。無い・読めない時は短い */
+  function serifuShortOn(){ try { return localStorage.getItem('serifuSwitch') !== '0'; } catch(e){ return true; } }
   function adviceFor(a, tiles, attack){
     try {
       if(!a || a.tooMany) return null;
       const tone = advTone();
       const sc = (attack && a.judgeMode !== 'solo') ? sceneAdvice(a, tiles) : null;   // 一人だけの時は場面の審判を立てない（v1575）
-      if(ADV_MIMI_ON){ const mm = advMimi(a, tiles, attack, tone, sc); if(mm) return mm; }   // 紙 1832：六場面の手は耳打ち（外れの手は下の今の道）
+      if(ADV_MIMI_ON && serifuShortOn()){ const mm = advMimi(a, tiles, attack, tone, sc); if(mm) return mm; }   // 紙 1832：六場面の手は耳打ち（外れの手は下の今の道）。紙 1853：設定の「セリフ：長い」の時は旗 false と同じ下の道
       let key, lines, scene = '', wl = null, ol = null;
       if(ADV_W477_ON){   // 枠 四百七十七：書いた文の道（見方の審判と場面の声の名は今までどおり）
         const sorted = watchSortHand(tiles.slice());
