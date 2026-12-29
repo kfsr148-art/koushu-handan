@@ -11,9 +11,9 @@
   "evidence",
   "unverified"
  ],
- "legs": 4,
- "done": false,
- "notified": false,
+ "legs": 5,
+ "done": true,
+ "notified": true,
  "total": 45371,
  "newThisRun": 5623,
  "droppedThisRun": 33,
@@ -418,44 +418,57 @@
    "src": "d-npm",
    "q": "claude evidence",
    "cur": {
-    "from": 45250
+    "from": 51500
    },
-   "pages": 181,
-   "got": 45250,
+   "pages": 206,
+   "got": 51500,
    "neu": 478,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798565519159,
-   "zeroRun": 160,
-   "waitUntil": 1798565708293,
-   "limits": 16,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "top": 1798565881757,
+   "zeroRun": 185,
+   "waitUntil": 1798566056443,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   },
   "d-npm|claude unverified": {
    "src": "d-npm",
    "q": "claude unverified",
    "cur": {
-    "from": 44750
+    "from": 54500
    },
-   "pages": 179,
-   "got": 44750,
+   "pages": 218,
+   "got": 54500,
    "neu": 25,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798565519159,
-   "zeroRun": 160,
-   "waitUntil": 1798565706894,
-   "limits": 15,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "top": 1798565619243,
+   "zeroRun": 199,
+   "waitUntil": 1798566125399,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-29T17:28:14.023Z",
+ "legAt": "2026-12-29T17:36:18.287Z",
  "press": "52570481210",
- "pressLegs": 4,
+ "pressLegs": 5,
  "pressPress": "52570481210",
- "updatedAt": "2026-12-29T17:34:08.294Z"
+ "updatedAt": "2026-12-29T17:41:05.400Z",
+ "ends": {
+  "n": 14,
+  "tsukita": 10,
+  "kireta": 2,
+  "kotowari": 2,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 14 のうち尽きた 10・途中で切れた 2・断られた 2",
+ "noteAt": "2026-12-29T17:41:05.400Z"
 }
