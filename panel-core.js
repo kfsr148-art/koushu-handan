@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '408';
+  var VER = '409';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -548,10 +548,14 @@
     /* ます目 */
     var rtAt = (d.foot && typeof d.foot === 'object' && d.foot.retsu && typeof d.foot.retsu === 'object') ? n(d.foot.retsu.at) : 0;   /* 枠 1184（v397）：列の数を最後に数えた刻（パネルを開いた刻・state.json の at は使わない） */
     var cell = function (c, at) { return { c: c, t: (c === 'ok' || c === 'late' || c === 'stop') ? when(at) : '' }; };
+    /* 紙 1812（v409・本人 12-29 19:23）：2台目→1台目・2台目→3台目＝二代目が一代目と三代目を見た刻（印の iki.mita の ichi・san・秒）。境は 2台目→1台目が 2台目の行と同じ（NIDAI_OK_S・2400 秒）・2台目→3台目が 1台目→3台目と同じ（2700・4200 秒）。
+       mita が無い・数でない・0 以下・今より後の刻は「まだ」（灰）。横棒（none）の仕組みは cellH に残す */
+    var MI2 = (I2 && I2.mita && typeof I2.mita === 'object') ? I2.mita : null;
+    var mitaCell = function (v, okS, lateS) { if (typeof v !== 'number' || !isFinite(v) || !(v > 0) || !(now > 0) || v > now) { return cell('mada', 0); } return cell(lampBy(v, okS, lateS), v); };
     var grid = {
       '3>1': cell('mada', 0), '3>2': cell('mada', 0), '3>3': cell('self', 0),
       '1>1': cell('self', 0), '1>2': cell(I2 ? c2 : 'mada', at2), '1>3': cell(lampBy(at3, 2700, 4200), at3),
-      '2>1': cell('none', 0), '2>2': cell('self', 0), '2>3': cell('none', 0)
+      '2>1': mitaCell(MI2 ? MI2.ichi : null, NIDAI_OK_S, 2400), '2>2': cell('self', 0), '2>3': mitaCell(MI2 ? MI2.san : null, 2700, 4200)
     };
     return {
       rows: [
