@@ -346,6 +346,84 @@ function w1150Checks(H, dir, recvFile) {
 }
 /* W1150-CHECKS-END */
 
+/* 枠 1214・1197（v405）：「案」の箱の中の「控え N件」（panelView.shelf.hikaeList）と、「鳴らし直す」の各行の「消す」（二度押し・5 秒・『keshi <枠>』）。
+   paintOkiba・paintNarashi・narashiSend・keshiSend を写しで動かす（送りは偽の ntPub・刻は作り値・本物の ntfy は叩かない） */
+function w1214Checks(H) {
+  const R = [], add = (n, want, got, ok) => R.push({ n: n, want: String(want), got: String(got), ok: !!ok });
+  const vm = require('vm');
+  H = String(H).replace(/\r\n/g, '\n');
+  const cut = (a, b) => { const i = H.indexOf(a), j = i >= 0 ? H.indexOf(b, i) : -1; return (i >= 0 && j > i) ? H.slice(i, j) : ''; };
+  const okiSrc = cut('  var lastHori = null, okibaOpen = false', '  /* 枠 996（v378）：「鳴らし直す」'), nrSrc = cut('  var lastStall = null, narashiOpen = false', '  /* 枠 1135（v385）：休みの一行'), sendSrc = cut('  function narashiSend(', '  function sakiCell(');
+  add('台本が切り出せる', 'paintOkiba・paintNarashi・narashiSend・keshiSend', [okiSrc ? 'okiba' : '-', nrSrc ? 'narashi' : '-', sendSrc ? 'send' : '-'].join(','), okiSrc.indexOf('function paintOkiba()') >= 0 && okiSrc.indexOf('function hikaeOf(s)') >= 0 && nrSrc.indexOf('function paintNarashi()') >= 0 && sendSrc.indexOf('function keshiSend(btn)') >= 0);
+  if (!okiSrc || !nrSrc || !sendSrc) { return R; }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const mkBox = () => { let html = '', list = null; const b = { hidden: true, attrs: {}, textContent: '', setAttribute(k, v) { b.attrs[k] = String(v); },
+    querySelector(q) { return q === '.hk-list' ? list : null; } };
+    Object.defineProperty(b, 'innerHTML', { get: () => html, set: v => { html = String(v); list = html.indexOf('class="hk-list"') >= 0 ? { scrollTop: 0 } : null; } }); return b; };
+  const mk = () => {
+    const E = { btnOkiba: mkBox(), okibaBox: mkBox(), btnNarashi: mkBox(), narashiBox: mkBox() }, store = {}, sent = [], timers = [], M = { now: Date.UTC(2026, 11, 29, 12, 0, 0), pub: 'ok', key: true };
+    const ctx = { $: id => E[id] || null, esc: esc, YB_KEY: 'kh_yb', JSON: JSON, Object: Object, String: String, Number: Number, Array: Array, Math: Math,
+      Date: Object.assign(function (x) { return new Date(x); }, { now: () => M.now }), localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
+      setTimeout: (f, ms) => { timers.push({ f: f, at: M.now + ms }); return timers.length; }, gateCfg: () => (M.key ? { id: 'x', key: 'y' } : null), gateAsk: () => { },
+      ntPub: (tp, body) => { sent.push(body); return { then: (ok, ng) => { if (M.pub === 'ok') { ok(); } else { ng(new Error('x')); } } }; } };
+    vm.createContext(ctx); vm.runInContext('var lastShelf = null;\n' + okiSrc + nrSrc + sendSrc, ctx);
+    const tick = (ms) => { M.now += ms; timers.splice(0).forEach(t => { if (t.at <= M.now) { t.f(); } else { timers.push(t); } }); };
+    return { ctx, E, store, sent, M, tick };
+  };
+  /* 控え：無し・0件・1件・60件 */
+  { const T = mk(); T.ctx.okibaOpen = true; T.ctx.lastShelf = { ideas: 2, ideaList: [{ no: 1, what: '案の一', why: '訳一' }] }; T.ctx.paintOkiba();
+    const h0 = T.E.okibaBox.innerHTML;
+    add('控え：無い時（まだ書き出していない）は「控え 0件」・初めは閉じている', '控え 0件・一覧は出さない', (h0.match(/>控え [0-9]+件</) || ['無い'])[0], h0.indexOf('>控え 0件</button>') >= 0 && h0.indexOf('hk-list') < 0 && h0.indexOf('aria-expanded="false">控え 0件') >= 0);
+    add('控えの釦は頭の行の下・案の一覧の上', '頭の行 < 釦 < 案の一覧', [h0.indexOf('class="sh-h"'), h0.indexOf('hk-go'), h0.indexOf('#1 案の一')].join('<'), h0.indexOf('class="sh-h"') >= 0 && h0.indexOf('class="sh-h"') < h0.indexOf('hk-go') && h0.indexOf('hk-go') < h0.indexOf('#1 案の一'));
+    T.ctx.hikaeOpen = true; T.ctx.paintOkiba(); const h0o = T.E.okibaBox.innerHTML;
+    add('控え：無い時に開くと「控えはありません。」', '控えはありません。', h0o.indexOf('控えはありません。') >= 0 ? 'ある' : '無い', h0o.indexOf('控えはありません。') >= 0 && h0o.indexOf('aria-expanded="true">控え 0件') >= 0);
+    T.ctx.lastShelf = { ideas: 0, ideaList: [], hikaeList: [] }; T.ctx.paintOkiba(); const h00 = T.E.okibaBox.innerHTML;
+    add('控え：0件', '控え 0件・控えはありません。', (h00.match(/>控え [0-9]+件</) || ['無い'])[0], h00.indexOf('>控え 0件</button>') >= 0 && h00.indexOf('控えはありません。') >= 0);
+    T.ctx.lastShelf = { ideas: 1, ideaList: [{ no: 1, what: '案の一', why: '訳一' }], hikaeList: [{ no: 7, title: '題だけの控え', what: '', why: '同じ物がもうある', at: 100 }] }; T.ctx.paintOkiba(); const h1 = T.E.okibaBox.innerHTML;
+    const iIdea = h1.indexOf('#1 案の一'), iHk = h1.indexOf('#7 題だけの控え');
+    add('控え：1件（what が無ければ題・「使わなかった訳：」と why・案の一覧のすぐ下）', '#7 題だけの控え・使わなかった訳：同じ物がもうある', iHk >= 0 ? 'ある' : '無い', h1.indexOf('>控え 1件</button>') >= 0 && iHk > iIdea && iIdea >= 0 && h1.indexOf('使わなかった訳：同じ物がもうある') > iHk);
+    const L = []; for (let i = 0; i < 60; i++) { L.push({ no: 100 + i, title: '題' + i, what: '控え' + i, why: '訳' + i, at: 1000 + i }); }
+    T.ctx.lastShelf = { ideas: 0, ideaList: [], hikaeList: L.slice().reverse() }; T.ctx.paintOkiba(); const h60 = T.E.okibaBox.innerHTML, lst = h60.slice(h60.indexOf('class="hk-list"'));
+    add('控え：60件が新しい順で全部並ぶ', '60 行・#159 が先・#100 が後', (lst.match(/<p class="sh-i">/g) || []).length, (lst.match(/<p class="sh-i">/g) || []).length === 60 && h60.indexOf('>控え 60件</button>') >= 0 && lst.indexOf('#159 控え59') < lst.indexOf('#100 控え0') && lst.indexOf('#100 控え0') > 0);
+    T.ctx.lastShelf = { ideas: 0, ideaList: [], hikaeList: L.slice() }; T.ctx.paintOkiba(); const h60b = T.E.okibaBox.innerHTML;
+    add('控え：届いた順が古い順でも刻で新しい順にする', '#159 が先', h60b.indexOf('#159 控え59') < h60b.indexOf('#100 控え0') ? '新しい順' : '古い順', h60b.indexOf('#159 控え59') >= 0 && h60b.indexOf('#159 控え59') < h60b.indexOf('#100 控え0'));
+    T.E.okibaBox.querySelector('.hk-list').scrollTop = 777; T.ctx.paintOkiba(); T.ctx.paintOkiba();
+    add('控え：五秒ごとの描き直しで開け閉めと見ていた場所が戻らない', '開いたまま・scrollTop 777', (T.E.okibaBox.querySelector('.hk-list') || { scrollTop: '閉じた' }).scrollTop, T.ctx.hikaeOpen === true && (T.E.okibaBox.querySelector('.hk-list') || {}).scrollTop === 777);
+    T.ctx.okibaOpen = false; T.ctx.paintOkiba(); add('案の箱を閉じると何も塗らない', 'hidden', T.E.okibaBox.hidden, T.E.okibaBox.hidden === true); }
+  add('控えの一覧は箱の中で動かして読む（はみ出さない）', '.hk-list に max-height と overflow-y:auto', /\.shelfbox \.hk-list\{max-height:[0-9]+vh; overflow-y:auto;/.test(H) ? 'ある' : '無い', /\.shelfbox \.hk-list\{max-height:[0-9]+vh; overflow-y:auto;/.test(H));
+  add('控えの開け閉めは箱で一度受ける・移す／戻す釦は無い', "okibaBox の click で hk-go・hikaeOpen を返す", H.indexOf("t.classList.contains('hk-go')") >= 0 ? 'ある' : '無い', H.indexOf("t.classList.contains('hk-go'))) { t = t.parentNode; } if (t && t !== ox) { hikaeOpen = !hikaeOpen;") >= 0 && !/hikae(Move|Modosu|Send)|'hikae /.test(H));
+  /* 消す */
+  const ROWS = { at: 1797000000, rows: [{ no: '901', name: '止まった一', min: 40, over: 10 }, { no: '902', name: '止まった二', min: 50, over: 0 }] };
+  const btn = no => ({ getAttribute: () => no });
+  const prep = () => { const T = mk(); T.ctx.lastStall = JSON.parse(JSON.stringify(ROWS)); T.ctx.narashiOpen = true; T.ctx.paintNarashi(); return T; };
+  { const T = prep(), h = T.E.narashiBox.innerHTML;
+    const r1 = h.slice(h.indexOf('枠 901'), h.indexOf('枠 902'));
+    add('消す：「鳴らす」の横に同じ形の「消す」', 'cpall ht-go nr-go の後に cpall ht-go nr-ks', /class="cpall ht-go nr-go"[^>]*>鳴らす<\/button><button type="button" class="cpall ht-go nr-ks" data-no="901">消す<\/button>/.test(r1) ? 'ある' : '無い', /class="cpall ht-go nr-go"[^>]*>鳴らす<\/button><button type="button" class="cpall ht-go nr-ks" data-no="901">消す<\/button>/.test(r1) && T.E.btnNarashi.textContent === '鳴らし直す 2件');
+    T.ctx.keshiSend(btn('901'));
+    add('消す：一度だけ押す＝送り 0・字が「もう一度押すと消す」', '送り 0', T.sent.length, T.sent.length === 0 && T.E.narashiBox.innerHTML.indexOf('data-no="901">もう一度押すと消す</button>') >= 0);
+    T.tick(2000); T.ctx.paintNarashi();
+    add('消す：五秒ごとの描き直しでも待ちが消えない', 'もう一度押すと消す のまま', T.E.narashiBox.innerHTML.indexOf('data-no="901">もう一度押すと消す') >= 0 ? 'まま' : '消えた', T.E.narashiBox.innerHTML.indexOf('data-no="901">もう一度押すと消す') >= 0);
+    T.ctx.keshiSend(btn('901')); T.ctx.keshiSend(btn('901')); T.ctx.keshiSend(btn('901'));
+    const h2 = T.E.narashiBox.innerHTML;
+    add('消す：5 秒の中で二度＝一度だけ送る（続けて押しても増えない）', "['keshi 901']", JSON.stringify(T.sent), JSON.stringify(T.sent.slice(0, 1)) === '["keshi 901"]' && T.sent.filter(x => x === 'keshi 901').length === 1);
+    add('消す：送れたら行を隠し、釦の件数からも引く', '枠 901 が無い・鳴らし直す 1件', T.E.btnNarashi.textContent, h2.indexOf('枠 901') < 0 && h2.indexOf('枠 902') >= 0 && T.E.btnNarashi.textContent === '鳴らし直す 1件' && JSON.parse(T.store.kh_keshi || '{}')['901'] > 0);
+    T.ctx.paintNarashi(); add('消す：隠した行は同じ state.json のうちは隠れたまま', '枠 901 が無い', T.E.narashiBox.innerHTML.indexOf('枠 901') < 0 ? '無い' : '出た', T.E.narashiBox.innerHTML.indexOf('枠 901') < 0);
+    T.ctx.lastStall = { at: ROWS.at + 60, rows: [ROWS.rows[1]] }; T.ctx.paintNarashi();
+    add('消す：次の state.json で一覧から消えたら端末の刻も捨てる', 'kh_keshi が空', String(T.store.kh_keshi || '空'), !T.store.kh_keshi);
+    T.ctx.narashiSend({ getAttribute: () => '902' });
+    add('消す：「鳴らす」は今まで通り（narashi を送る・消すを送らない）', "['keshi 901','narashi 902']", JSON.stringify(T.sent), JSON.stringify(T.sent) === '["keshi 901","narashi 902"]'); }
+  { const T = prep(); T.ctx.keshiSend(btn('901')); T.tick(6000); T.ctx.keshiSend(btn('901'));
+    add('消す：6 秒後の二度目＝送り 0（元の字に戻ってからの一度目になる）', '送り 0', T.sent.length, T.sent.length === 0 && T.E.narashiBox.innerHTML.indexOf('data-no="901">もう一度押すと消す') >= 0);
+    T.tick(6000); add('消す：5 秒過ぎたら元の字', '消す', T.E.narashiBox.innerHTML.indexOf('data-no="901">消す</button>') >= 0 ? '消す' : '違う', T.E.narashiBox.innerHTML.indexOf('data-no="901">消す</button>') >= 0); }
+  { const T = prep(); T.M.pub = 'ng'; T.ctx.keshiSend(btn('901')); T.ctx.keshiSend(btn('901'));
+    const h = T.E.narashiBox.innerHTML;
+    add('消す：送れない時は行を残し、断りの字を出す', '枠 901 が残る・送れない（消していない）', T.E.btnNarashi.textContent, T.sent.length === 1 && h.indexOf('枠 901') >= 0 && h.indexOf('送れない（消していない）') >= 0 && T.E.btnNarashi.textContent === '鳴らし直す 2件' && !T.store.kh_keshi); }
+  { const T = prep(); T.M.key = false; T.ctx.keshiSend(btn('901')); T.ctx.keshiSend(btn('901'));
+    add('消す：鍵が無い時は送らない', '送り 0・鍵が無い', T.sent.length, T.sent.length === 0 && T.E.narashiBox.innerHTML.indexOf('鍵が無い') >= 0 && T.E.narashiBox.innerHTML.indexOf('枠 901') >= 0); }
+  add('消す：押しは箱で一度受け、nr-ks は keshiSend・nr-go は narashiSend', 'nr-ks → keshiSend', H.indexOf("if (t.classList.contains('nr-ks')) { keshiSend(t); } else { narashiSend(t); }") >= 0 ? 'ある' : '無い', H.indexOf("if (t.classList.contains('nr-ks')) { keshiSend(t); } else { narashiSend(t); }") >= 0);
+  return R;
+}
+
 function findBrowser() {
   const c = [
     process.env['ProgramFiles(x86)'] && process.env['ProgramFiles(x86)'] + '\\Microsoft\\Edge\\Application\\msedge.exe',
@@ -2130,6 +2208,8 @@ function staticParts() {
       try { w1135Checks(H, __dirname).forEach(function (x) { if (x.ok) { ok('枠 1135：' + x.n); } else { ng('枠 1135：' + x.n + '（期待 ' + x.want + '・実際 ' + x.got + '）'); } }); } catch (e) { ng('枠 1135：試しが走らない ' + e.message); }
       /* 枠 1150（v387）：置いた物の一覧と「やって」の釦（w1150Checks・受け口は ~/.claude の yoshi-btn-recv.js があれば作り値の皿で） */
       try { w1150Checks(H, __dirname, process.env.PC_RECV || path.join(os.homedir(), '.claude', 'yoshi-btn-recv.js')).forEach(function (x) { if (x.ok) { ok('枠 1150：' + x.n); } else { ng('枠 1150：' + x.n + '（期待 ' + x.want + '・実際 ' + x.got + '）'); } }); } catch (e) { ng('枠 1150：試しが走らない ' + e.message); }
+      /* 枠 1214・1197（v405）：案の箱の中の「控え N件」と、鳴らし直すの各行の「消す」（w1214Checks・写しで動かす） */
+      try { w1214Checks(H).forEach(function (x) { if (x.ok) { ok('枠 1214・1197：' + x.n); } else { ng('枠 1214・1197：' + x.n + '（期待 ' + x.want + '・実際 ' + x.got + '）'); } }); } catch (e) { ng('枠 1214・1197：試しが走らない ' + e.message); }
       /* 枠 886（v353）→ 枠 965（v367）：五段目の一つ目は「案 N件」（id は btnOkiba のまま・数と一覧は state.json の panelView.shelf.ideas／ideaList）。「一番上を当てる」と『ateru』の送りは無い。「掘り出し」は残る。
          棚の釦の数は採用でまだ済んでいない物の全部（panelView.shelf.nAll・一件ずつ様子つきの all） */
       { const PV965 = fs.readFileSync(path.join(__dirname, 'panel-view.js'), 'utf8');

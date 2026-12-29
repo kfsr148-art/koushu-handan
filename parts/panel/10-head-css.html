@@ -599,6 +599,11 @@
   .shelfbox .ht-go{flex:0 0 auto; width:auto; margin:0; min-height:44px; min-width:64px; box-sizing:border-box; font-size:13px;}   /* .cpall の width:calc(100% - 28px)・margin を打ち消す（.horiask .cpall と同じ形）。打ち消さないと釦が行をまるごと取り、題と訳が幅 0 に潰れる */
   .shelfbox .ht-ng{display:block; font-size:11px; color:#e0645a;}
   .shelfbox .ht-go[disabled]{opacity:0.5;}
+  .shelfbox .nr-bt{flex:0 0 auto; display:flex; gap:6px; align-items:center;}   /* 枠 1197（v405）：「鳴らす」と「消す」を横に並べる（どちらも .ht-go の同じ大きさ・形）。長い字は釦の中で折り返す */
+  .shelfbox .nr-bt .ht-go{max-width:88px; white-space:normal; line-height:1.25;}
+  .shelfbox .hk-go{display:block; margin:4px 0 2px;}   /* 枠 1214（v405）：案の箱の頭の行の下の「控え N件」 */
+  .shelfbox .hk-h{margin:10px 0 0;}
+  .shelfbox .hk-list{max-height:50vh; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;}   /* 60 件でも箱の中で動かして読む（画面からはみ出さない） */
   /* 枠 999（v375）：YouTube から来た物の印と、残りの一覧の見出し */
   .shelfbox .yt-mk{display:inline-block; margin-right:4px; padding:0 4px; border-radius:3px; background:#c4302b; color:#fff; font-size:11px; line-height:16px;}
   .shelfbox .yt-rest-h{margin:10px 0 0; font-size:12px; opacity:0.8;}
