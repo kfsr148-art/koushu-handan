@@ -1,0 +1,591 @@
+決め書き	行	種	名	今の木	在り処	無い物の分け
+CLAUDE.md	3	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+CLAUDE.md	6	path	~/.claude/oita-ichiran.md	missing	home	この台の ~/.claude に無い状態ファイル（台の違い）
+CLAUDE.md	10	branch	stable	ok	refs/tags/stable	
+CLAUDE.md	11	flag	--permission-mode	ok	docs/sahou-keii.md	
+CLAUDE.md	12	path	CLAUDE.md	ok	CLAUDE.md	
+CLAUDE.md	18	path	ver.txt	ok	ver.txt	
+CLAUDE.md	19	path	check.js	ok	check.js	
+CLAUDE.md	19	func	analyze	ok	check.js	
+CLAUDE.md	24	path	check.js	ok	check.js	
+CLAUDE.md	24	path	ver.txt	ok	ver.txt	
+CLAUDE.md	26	path	serifu-extract.js	ok	serifu-extract.js	
+CLAUDE.md	27	path	reports/cloud-check-fast-*.md	skip		
+CLAUDE.md	27	flag	--check	ok	.claude/settings.json	
+CLAUDE.md	28	branch	stable	ok	refs/tags/stable	
+CLAUDE.md	30	path	panel-ver.txt	ok	panel-ver.txt	
+CLAUDE.md	31	path	~/.claude/job-sync.js	ok	home	
+CLAUDE.md	31	path	job-steps.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+CLAUDE.md	31	path	work-note.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+CLAUDE.md	31	path	orders-open.tsv	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+CLAUDE.md	31	path	inbox.txt	ok	home:~/.claude/inbox.txt	
+CLAUDE.md	34	path	report-latest.md	ok	report-latest.md	
+CLAUDE.md	35	path	~/.claude/orders-open.tsv	missing	home	この台の ~/.claude に無い状態ファイル（台の違い）
+CLAUDE.md	36	path	report-latest.md	ok	report-latest.md	
+CLAUDE.md	36	path	>.md	skip		
+CLAUDE.md	36	dir	reports/	ok	reports/	
+CLAUDE.md	36	path	reports-index.js	ok	reports-index.js	
+CLAUDE.md	38	path	local-run.ps1	ok	home:~/.claude/local-run.ps1	
+CLAUDE.md	38	path	kumo-set.ps1	ok	home:~/.claude/kumo-set.ps1	
+CLAUDE.md	40	path	job.yml	ok	.github/workflows/job.yml	
+CLAUDE.md	40	flag	--workflow	ok	docs/sahou-keii.md	
+CLAUDE.md	40	flag	--limit	ok	docs/sahou-keii.md	
+CLAUDE.md	41	path	voice-used.txt	ok	voice-used.txt	
+CLAUDE.md	42	path	panel-check.js	ok	panel-check.js	
+CLAUDE.md	42	flag	--static	ok	panel-check.js	
+CLAUDE.md	43	hash	28483a62	missing		拾い違い（名でない）
+CLAUDE.md	43	path	senko/bell.txt	missing		koushu-state（main か枝 senko・senko-read）に在る
+CLAUDE.md	43	path	~/.claude/bridge-card.js	ok	home	
+CLAUDE.md	44	branch	stable	ok	refs/tags/stable	
+CLAUDE.md	44	hash	c53acc71e	ok		
+CLAUDE.md	44	path	koushu-handan.html	ok	koushu-handan.html	
+CLAUDE.md	44	path	ver.txt	ok	ver.txt	
+CLAUDE.md	44	ver	v1516	info		
+CLAUDE.md	46	flag	--split	ok	job-sync.js	
+CLAUDE.md	46	flag	--nosplit	ok	job-sync.js	
+CLAUDE.md	46	path	job-sync.js	ok	home:~/.claude/job-sync.js	
+CLAUDE.md	46	path	CLAUDE.md	ok	CLAUDE.md	
+CLAUDE.md	48	flag	--ask	ok	docs/sahou-keii.md	
+CLAUDE.md	48	path	~/.claude/git-heavy.sh	ok	home	
+CLAUDE.md	49	path	senko/bridge-archive/<YYYY-MM>.md	skip		
+CLAUDE.md	52	branch	backup-w<	skip		
+CLAUDE.md	53	path	reports/w758.md	ok	reports/w758.md	
+CLAUDE.md	54	path	reports/yarikata.md	ok	reports/yarikata.md	
+CLAUDE.md	55	path	~/.claude/tomari.js	ok	home	
+CLAUDE.md	55	path	tomari.js	ok	home:~/.claude/tomari.js	
+CLAUDE.md	58	path	tools/horidashi.js	ok	tools/horidashi.js	
+CLAUDE.md	58	flag	--plan	ok	okiba.js	
+CLAUDE.md	58	path	horidashi.yml	ok	.github/workflows/horidashi.yml	
+CLAUDE.md	58	path	okiba.js	ok	home:~/.claude/okiba.js	
+.claude/rules/hontai.md	3	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/rules/hontai.md	4	dir	parts/koushu-handan/	ok	parts/koushu-handan/	
+.claude/rules/hontai.md	5	path	ver.txt	ok	ver.txt	
+.claude/rules/hontai.md	9	path	.claude/skills/koushu-handan-dev/SKILL.md	ok	.claude/skills/koushu-handan-dev/SKILL.md	
+.claude/rules/hontai.md	9	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/rules/hontai.md	12	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/rules/hontai.md	12	path	ver.txt	ok	ver.txt	
+.claude/rules/hontai.md	12	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/hontai.md	14	func	analyze	ok	check.js	
+.claude/rules/hontai.md	15	func	analyze	ok	check.js	
+.claude/rules/hontai.md	15	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/rules/hontai.md	16	func	analyze	ok	check.js	
+.claude/rules/hontai.md	16	path	check.js	ok	check.js	
+.claude/rules/hontai.md	18	path	SKILL.md	ok	.claude/skills/hashi/SKILL.md	
+.claude/rules/hontai.md	19	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/rules/hontai.md	19	path	.claude/skills/koushu-handan-dev/SKILL.md	ok	.claude/skills/koushu-handan-dev/SKILL.md	
+.claude/rules/hontai.md	19	flag	--check	ok	.claude/settings.json	
+.claude/rules/hontai.md	19	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/hontai.md	23	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/hontai.md	26	path	check.js	ok	check.js	
+.claude/rules/hontai.md	27	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/hontai.md	32	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/hontai.md	35	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/hontai.md	38	func	analyze	ok	check.js	
+.claude/rules/hontai.md	38	path	adv-check.js	ok	adv-check.js	
+.claude/rules/hontai.md	38	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/hontai.md	41	path	check.js	ok	check.js	
+.claude/rules/hontai.md	42	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/hontai.md	45	path	ver.txt	ok	ver.txt	
+.claude/rules/hontai.md	45	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/kensa.md	3	path	check.js	ok	check.js	
+.claude/rules/kensa.md	4	path	adv-check.js	ok	adv-check.js	
+.claude/rules/kensa.md	5	path	check-all.js	ok	check-all.js	
+.claude/rules/kensa.md	6	path	core-probe.js	ok	core-probe.js	
+.claude/rules/kensa.md	7	path	*-probe.js	skip		
+.claude/rules/kensa.md	8	dir	.githooks/	ok	.githooks/	
+.claude/rules/kensa.md	12	path	.claude/skills/koushu-handan-dev/SKILL.md	ok	.claude/skills/koushu-handan-dev/SKILL.md	
+.claude/rules/kensa.md	12	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/rules/kensa.md	14	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/rules/kensa.md	17	path	check.js	ok	check.js	
+.claude/rules/kensa.md	17	path	adv-check.js	ok	adv-check.js	
+.claude/rules/kensa.md	17	flag	--fast	ok	check.js	
+.claude/rules/kensa.md	18	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/rules/kensa.md	18	path	check.js	ok	check.js	
+.claude/rules/kensa.md	18	path	adv-check.js	ok	adv-check.js	
+.claude/rules/kensa.md	18	path	check-all.js	ok	check-all.js	
+.claude/rules/kensa.md	18	path	job.yml	ok	.github/workflows/job.yml	
+.claude/rules/kensa.md	18	path	scratchpad/jobs/check-fast.js	ok	scratchpad/jobs/check-fast.js	
+.claude/rules/kensa.md	18	flag	--fast	ok	check.js	
+.claude/rules/kensa.md	18	path	>.md	skip		
+.claude/rules/kensa.md	18	path	~/.claude/kumo-run.ps1	ok	home	
+.claude/rules/kensa.md	18	path	check-fast.js	ok	scratchpad/jobs/check-fast.js	
+.claude/rules/kensa.md	18	path	check.yml	ok	.github/workflows/check.yml	
+.claude/rules/kensa.md	20	flag	--check	ok	.claude/settings.json	
+.claude/rules/kensa.md	20	path	reports/cloud-check-fast-*.md	skip		
+.claude/rules/kensa.md	21	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/koe.md	3	path	voice-*.txt	skip		
+.claude/rules/koe.md	4	path	voice-*.json	skip		
+.claude/rules/koe.md	5	path	voice-*.js	skip		
+.claude/rules/koe.md	6	dir	voice/	ok	voice/	
+.claude/rules/koe.md	7	path	pack-site.js	ok	pack-site.js	
+.claude/rules/koe.md	8	path	tools/voice-m4a.js	ok	tools/voice-m4a.js	
+.claude/rules/koe.md	9	path	.github/workflows/voice-m4a.yml	ok	.github/workflows/voice-m4a.yml	
+.claude/rules/koe.md	13	path	.claude/skills/koushu-handan-dev/SKILL.md	ok	.claude/skills/koushu-handan-dev/SKILL.md	
+.claude/rules/koe.md	13	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/rules/koe.md	16	path	voice-m4a.yml	ok	.github/workflows/voice-m4a.yml	
+.claude/rules/koe.md	16	path	tools/voice-m4a.js	ok	tools/voice-m4a.js	
+.claude/rules/koe.md	17	path	voice-used.txt	ok	voice-used.txt	
+.claude/rules/koe.md	17	path	pack-site.js	ok	pack-site.js	
+.claude/rules/koe.md	17	flag	--make-manifest	ok	pack-site.js	
+.claude/rules/koe.md	17	path	voice-advice-dial.json	ok	voice-advice-dial.json	
+.claude/rules/koe.md	18	dir	reports/voice-m4a-out/	ok	reports/voice-m4a-out/	
+.claude/rules/koe.md	18	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/panel.md	3	path	panel.html	ok	panel.html	
+.claude/rules/panel.md	4	path	panel-check.js	ok	panel-check.js	
+.claude/rules/panel.md	5	path	panel-core.js	ok	panel-core.js	
+.claude/rules/panel.md	6	path	panel-view.js	ok	panel-view.js	
+.claude/rules/panel.md	7	path	panel-ver.txt	ok	panel-ver.txt	
+.claude/rules/panel.md	8	dir	parts/panel/	ok	parts/panel/	
+.claude/rules/panel.md	12	path	.claude/skills/koushu-handan-dev/SKILL.md	ok	.claude/skills/koushu-handan-dev/SKILL.md	
+.claude/rules/panel.md	12	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/rules/panel.md	16	path	panel.html	ok	panel.html	
+.claude/rules/panel.md	16	path	panel-ver.txt	ok	panel-ver.txt	
+.claude/rules/panel.md	16	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/panel.md	19	path	panel.html	ok	panel.html	
+.claude/rules/panel.md	19	path	panel-check.js	ok	panel-check.js	
+.claude/rules/panel.md	19	flag	--static	ok	panel-check.js	
+.claude/rules/panel.md	19	func	staticParts	ok	.github/workflows/check.yml	
+.claude/rules/panel.md	20	path	panel-check.js	ok	panel-check.js	
+.claude/rules/panel.md	20	path	check.yml	ok	.github/workflows/check.yml	
+.claude/rules/panel.md	21	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/serifu.md	3	path	serifu.txt	ok	serifu.txt	
+.claude/rules/serifu.md	4	path	serifu-adv.txt	ok	serifu-adv.txt	
+.claude/rules/serifu.md	5	path	serifu-extract.js	ok	serifu-extract.js	
+.claude/rules/serifu.md	6	dir	parts/koushu-handan/	ok	parts/koushu-handan/	
+.claude/rules/serifu.md	10	path	.claude/skills/koushu-handan-dev/SKILL.md	ok	.claude/skills/koushu-handan-dev/SKILL.md	
+.claude/rules/serifu.md	10	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/rules/serifu.md	12	path	serifu.txt	ok	serifu.txt	
+.claude/rules/serifu.md	13	path	serifu.txt	ok	serifu.txt	
+.claude/rules/serifu.md	13	path	serifu-extract.js	ok	serifu-extract.js	
+.claude/rules/serifu.md	13	flag	--check	ok	serifu-extract.js	
+.claude/rules/serifu.md	14	flag	--check	ok	.claude/settings.json	
+.claude/rules/serifu.md	14	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/rules/sozai.md	6	path	char_export.js	ok	char_export.js	
+.claude/rules/sozai.md	7	path	asset-proof.js	ok	asset-proof.js	
+.claude/rules/sozai.md	8	path	head-proof.js	ok	head-proof.js	
+.claude/rules/sozai.md	12	path	.claude/skills/koushu-handan-dev/SKILL.md	ok	.claude/skills/koushu-handan-dev/SKILL.md	
+.claude/rules/sozai.md	12	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/rules/sozai.md	16	path	asset-proof.js	ok	asset-proof.js	
+.claude/rules/sozai.md	17	path	head-proof.js	ok	head-proof.js	
+.claude/rules/sozai.md	18	path	char_export.js	ok	char_export.js	
+.claude/rules/sozai.md	20	path	char_export.js	ok	char_export.js	
+.claude/rules/sozai.md	21	path	char_export.js	ok	char_export.js	
+.claude/rules/sozai.md	21	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/hashi/SKILL.md	6	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/hashi/SKILL.md	8	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/hashi/SKILL.md	8	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/hashi/SKILL.md	11	path	orders-open.tsv	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	13	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/hashi/SKILL.md	15	dir	reports/	ok	reports/	
+.claude/skills/hashi/SKILL.md	16	path	report-latest.md	ok	report-latest.md	
+.claude/skills/hashi/SKILL.md	16	path	>.md	skip		
+.claude/skills/hashi/SKILL.md	16	dir	reports/	ok	reports/	
+.claude/skills/hashi/SKILL.md	16	path	reports-index.js	ok	reports-index.js	
+.claude/skills/hashi/SKILL.md	17	path	report-latest.md	ok	report-latest.md	
+.claude/skills/hashi/SKILL.md	17	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/hashi/SKILL.md	20	hash	28483a62	missing		拾い違い（名でない）
+.claude/skills/hashi/SKILL.md	21	hash	28483a62	missing		拾い違い（名でない）
+.claude/skills/hashi/SKILL.md	21	path	~/.claude/bridge-pick.js	ok	home	
+.claude/skills/hashi/SKILL.md	21	path	~/.claude/bridge-ledger.js	ok	home	
+.claude/skills/hashi/SKILL.md	21	flag	--none	ok	~/.claude/bridge-pick.js	
+.claude/skills/hashi/SKILL.md	22	flag	--json	ok	.github/workflows/w729-push-fold.yml	
+.claude/skills/hashi/SKILL.md	22	path	frames-in.jsonl	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	23	path	frame-in.ps1	ok	home:~/.claude/frame-in.ps1	
+.claude/skills/hashi/SKILL.md	23	path	frame-work.ps1	ok	home:~/.claude/frame-work.ps1	
+.claude/skills/hashi/SKILL.md	26	path	senko/bell.txt	missing		koushu-state（main か枝 senko・senko-read）に在る
+.claude/skills/hashi/SKILL.md	26	path	inbox-watch.ps1	ok	home:~/.claude/inbox-watch.ps1	
+.claude/skills/hashi/SKILL.md	26	path	senko-head.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	26	path	frames-in.jsonl	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	27	path	~/.claude/watch-frame-read.js	ok	home	
+.claude/skills/hashi/SKILL.md	27	path	watch-frame.md	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	27	path	bell.txt	missing		koushu-state（main か枝 senko・senko-read）に在る
+.claude/skills/hashi/SKILL.md	27	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/hashi/SKILL.md	28	path	senko/read.txt	missing		koushu-state（main か枝 senko・senko-read）に在る
+.claude/skills/hashi/SKILL.md	28	flag	--depth	ok	.github/workflows/check.yml	
+.claude/skills/hashi/SKILL.md	28	path	senko-read-at.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	28	path	state.json	ok	state.json	
+.claude/skills/hashi/SKILL.md	28	ver	v200	info		
+.claude/skills/hashi/SKILL.md	29	path	>.md	skip		
+.claude/skills/hashi/SKILL.md	29	dir	reports/	ok	reports/	
+.claude/skills/hashi/SKILL.md	29	path	~/.claude/bridge-card.js	ok	home	
+.claude/skills/hashi/SKILL.md	29	flag	--ask	ok	~/.claude/bridge-card.js	
+.claude/skills/hashi/SKILL.md	30	path	bridge-pick.js	ok	home:~/.claude/bridge-pick.js	
+.claude/skills/hashi/SKILL.md	30	path	rewake.js	ok	home:~/.claude/rewake.js	
+.claude/skills/hashi/SKILL.md	30	path	rewake-woken.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	31	path	bridge-pick.js	ok	home:~/.claude/bridge-pick.js	
+.claude/skills/hashi/SKILL.md	31	path	~/.claude/yoshi-grant.js	ok	home	
+.claude/skills/hashi/SKILL.md	31	path	yoshi-open.tsv	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	32	path	ledger-close.js	ok	home:~/.claude/ledger-close.js	
+.claude/skills/hashi/SKILL.md	33	path	watch-notify.ps1	ok	home:~/.claude/watch-notify.ps1	
+.claude/skills/hashi/SKILL.md	33	path	ntfy-say.ps1	ok	home:~/.claude/ntfy-say.ps1	
+.claude/skills/hashi/SKILL.md	33	path	turn-mark.js	ok	home:~/.claude/turn-mark.js	
+.claude/skills/hashi/SKILL.md	33	path	note-stop-snap.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	33	path	note-shadow.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	34	path	state.json	ok	state.json	
+.claude/skills/hashi/SKILL.md	34	path	inbox-watch.ps1	ok	home:~/.claude/inbox-watch.ps1	
+.claude/skills/hashi/SKILL.md	34	path	panel-view.js	ok	panel-view.js	
+.claude/skills/hashi/SKILL.md	34	path	panel.html	ok	panel.html	
+.claude/skills/hashi/SKILL.md	34	path	panel-check.js	ok	panel-check.js	
+.claude/skills/hashi/SKILL.md	34	flag	--static	ok	panel-check.js	
+.claude/skills/hashi/SKILL.md	35	path	~/.claude/turn-mark.js	ok	home	
+.claude/skills/hashi/SKILL.md	35	path	last-reply.txt	missing		koushu-state（main か枝 senko・senko-read）に在る
+.claude/skills/hashi/SKILL.md	35	path	turn-push.ps1	ok	home:~/.claude/turn-push.ps1	
+.claude/skills/hashi/SKILL.md	35	path	state.json	ok	state.json	
+.claude/skills/hashi/SKILL.md	35	path	git-push.ps1	ok	home:~/.claude/git-push.ps1	
+.claude/skills/hashi/SKILL.md	36	path	~/.claude/note-baseline.ps1	ok	home	
+.claude/skills/hashi/SKILL.md	36	path	hook-notice.ps1	ok	home:~/.claude/hook-notice.ps1	
+.claude/skills/hashi/SKILL.md	36	path	notify-sent.tsv	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	36	path	note-at-start.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/hashi/SKILL.md	36	path	watch-notify.ps1	ok	home:~/.claude/watch-notify.ps1	
+.claude/skills/hashi/SKILL.md	36	path	turn-push.ps1	ok	home:~/.claude/turn-push.ps1	
+.claude/skills/hashi/SKILL.md	36	path	last-reply.txt	missing		koushu-state（main か枝 senko・senko-read）に在る
+.claude/skills/hashi/SKILL.md	36	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/hashi/SKILL.md	39	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/hashi/SKILL.md	40	branch	stable	ok	refs/tags/stable	
+.claude/skills/hashi/SKILL.md	40	flag	--hard	ok	docs/sahou-keii.md	
+.claude/skills/hashi/SKILL.md	41	path	yoshi-grant.js	ok	home:~/.claude/yoshi-grant.js	
+.claude/skills/hashi/SKILL.md	43	branch	stable	ok	refs/tags/stable	
+.claude/skills/hashi/SKILL.md	43	hash	c53acc71e	ok		
+.claude/skills/hashi/SKILL.md	43	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/skills/hashi/SKILL.md	43	path	ver.txt	ok	ver.txt	
+.claude/skills/hashi/SKILL.md	43	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/hashi/SKILL.md	43	ver	v1516	info		
+.claude/skills/hashi/SKILL.md	46	path	senko/bridge-archive/<YYYY-MM>.md	skip		
+.claude/skills/hashi/SKILL.md	47	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	3	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/skills/koushu-handan-dev/SKILL.md	3	dir	parts/koushu-handan/	ok	parts/koushu-handan/	
+.claude/skills/koushu-handan-dev/SKILL.md	3	flag	--check	ok	.claude/settings.json	
+.claude/skills/koushu-handan-dev/SKILL.md	8	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/skills/koushu-handan-dev/SKILL.md	9	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/koushu-handan-dev/SKILL.md	13	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/skills/koushu-handan-dev/SKILL.md	13	dir	parts/koushu-handan/	ok	parts/koushu-handan/	
+.claude/skills/koushu-handan-dev/SKILL.md	15	path	tools/split-build.js	ok	tools/split-build.js	
+.claude/skills/koushu-handan-dev/SKILL.md	16	path	tools/split-build.js	ok	tools/split-build.js	
+.claude/skills/koushu-handan-dev/SKILL.md	17	path	tools/split-build.js	ok	tools/split-build.js	
+.claude/skills/koushu-handan-dev/SKILL.md	21	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/koushu-handan-dev/SKILL.md	23	branch	stable	ok	refs/tags/stable	
+.claude/skills/koushu-handan-dev/SKILL.md	27	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/koushu-handan-dev/SKILL.md	31	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/koushu-handan-dev/SKILL.md	41	flag	--check	ok	.claude/settings.json	
+.claude/skills/koushu-handan-dev/SKILL.md	43	flag	--check	ok	.claude/settings.json	
+.claude/skills/koushu-handan-dev/SKILL.md	45	flag	--check	ok	.claude/settings.json	
+.claude/skills/koushu-handan-dev/SKILL.md	64	path	console.log	missing		拾い違い（名でない）
+.claude/skills/koushu-handan-dev/SKILL.md	72	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/koushu-handan-dev/SKILL.md	76	path	ver.txt	ok	ver.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	78	path	ver.txt	ok	ver.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	79	path	ver.txt	ok	ver.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	82	path	ver.txt	ok	ver.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	83	path	ver.txt	ok	ver.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	86	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/skills/koushu-handan-dev/SKILL.md	90	func	analyze	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	95	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/koushu-handan-dev/SKILL.md	101	flag	--check	ok	.claude/settings.json	
+.claude/skills/koushu-handan-dev/SKILL.md	104	path	ver.txt	ok	ver.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	105	func	analyze	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	106	path	tools/split-build.js	ok	tools/split-build.js	
+.claude/skills/koushu-handan-dev/SKILL.md	109	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/koushu-handan-dev/SKILL.md	111	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/koushu-handan-dev/SKILL.md	114	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/skills/koushu-handan-dev/SKILL.md	114	path	ver.txt	ok	ver.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	114	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	116	func	analyze	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	117	func	analyze	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	117	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/koushu-handan-dev/SKILL.md	118	func	analyze	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	118	path	check.js	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	121	branch	stable	ok	refs/tags/stable	
+.claude/skills/koushu-handan-dev/SKILL.md	121	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	123	path	SKILL.md	ok	.claude/skills/koushu-handan-dev/SKILL.md	
+.claude/skills/koushu-handan-dev/SKILL.md	124	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/skills/koushu-handan-dev/SKILL.md	124	path	.claude/skills/koushu-handan-dev/SKILL.md	ok	.claude/skills/koushu-handan-dev/SKILL.md	
+.claude/skills/koushu-handan-dev/SKILL.md	124	flag	--check	ok	.claude/settings.json	
+.claude/skills/koushu-handan-dev/SKILL.md	124	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	128	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	131	path	check.js	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	132	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	137	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	140	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	143	flag	--dump-dom	ok	adv-check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	145	path	pipe-warn.log	ok	home:~/.claude/pipe-warn.log	
+.claude/skills/koushu-handan-dev/SKILL.md	145	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	148	func	analyze	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	148	path	adv-check.js	ok	adv-check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	148	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	151	path	check.js	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	152	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	154	path	serifu.txt	ok	serifu.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	155	path	serifu.txt	ok	serifu.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	155	path	serifu-extract.js	ok	serifu-extract.js	
+.claude/skills/koushu-handan-dev/SKILL.md	155	flag	--check	ok	serifu-extract.js	
+.claude/skills/koushu-handan-dev/SKILL.md	156	flag	--check	ok	.claude/settings.json	
+.claude/skills/koushu-handan-dev/SKILL.md	156	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	159	path	check.js	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	159	path	adv-check.js	ok	adv-check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	159	flag	--fast	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	160	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/skills/koushu-handan-dev/SKILL.md	160	path	check.js	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	160	path	adv-check.js	ok	adv-check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	160	path	check-all.js	ok	check-all.js	
+.claude/skills/koushu-handan-dev/SKILL.md	160	path	job.yml	ok	.github/workflows/job.yml	
+.claude/skills/koushu-handan-dev/SKILL.md	160	path	scratchpad/jobs/check-fast.js	ok	scratchpad/jobs/check-fast.js	
+.claude/skills/koushu-handan-dev/SKILL.md	160	flag	--fast	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	160	path	>.md	skip		
+.claude/skills/koushu-handan-dev/SKILL.md	160	path	~/.claude/kumo-run.ps1	ok	home	
+.claude/skills/koushu-handan-dev/SKILL.md	160	path	check-fast.js	ok	scratchpad/jobs/check-fast.js	
+.claude/skills/koushu-handan-dev/SKILL.md	160	path	check.yml	ok	.github/workflows/check.yml	
+.claude/skills/koushu-handan-dev/SKILL.md	162	flag	--check	ok	.claude/settings.json	
+.claude/skills/koushu-handan-dev/SKILL.md	162	path	reports/cloud-check-fast-*.md	skip		
+.claude/skills/koushu-handan-dev/SKILL.md	163	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	165	branch	stable	ok	refs/tags/stable	
+.claude/skills/koushu-handan-dev/SKILL.md	166	branch	stable	ok	refs/tags/stable	
+.claude/skills/koushu-handan-dev/SKILL.md	167	branch	stable	ok	refs/tags/stable	
+.claude/skills/koushu-handan-dev/SKILL.md	167	flag	--format	ok	.github/workflows/history-rewrite.yml	
+.claude/skills/koushu-handan-dev/SKILL.md	167	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	171	func	toneFacts	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	171	func	toneAngleLine	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	172	flag	--jade	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	174	func	tenLeans	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	175	func	toneBlocksOneSuit	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	175	path	check.js	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	175	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	179	path	asset-proof.js	ok	asset-proof.js	
+.claude/skills/koushu-handan-dev/SKILL.md	180	path	head-proof.js	ok	head-proof.js	
+.claude/skills/koushu-handan-dev/SKILL.md	181	path	char_export.js	ok	char_export.js	
+.claude/skills/koushu-handan-dev/SKILL.md	183	path	char_export.js	ok	char_export.js	
+.claude/skills/koushu-handan-dev/SKILL.md	184	path	char_export.js	ok	char_export.js	
+.claude/skills/koushu-handan-dev/SKILL.md	184	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	187	path	ver.txt	ok	ver.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	187	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	191	path	panel.html	ok	panel.html	
+.claude/skills/koushu-handan-dev/SKILL.md	191	path	panel-ver.txt	ok	panel-ver.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	191	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	195	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	198	path	voice-m4a.yml	ok	.github/workflows/voice-m4a.yml	
+.claude/skills/koushu-handan-dev/SKILL.md	198	path	tools/voice-m4a.js	ok	tools/voice-m4a.js	
+.claude/skills/koushu-handan-dev/SKILL.md	199	path	voice-used.txt	ok	voice-used.txt	
+.claude/skills/koushu-handan-dev/SKILL.md	199	path	pack-site.js	ok	pack-site.js	
+.claude/skills/koushu-handan-dev/SKILL.md	199	flag	--make-manifest	ok	pack-site.js	
+.claude/skills/koushu-handan-dev/SKILL.md	199	path	voice-advice-dial.json	ok	voice-advice-dial.json	
+.claude/skills/koushu-handan-dev/SKILL.md	200	dir	reports/voice-m4a-out/	ok	reports/voice-m4a-out/	
+.claude/skills/koushu-handan-dev/SKILL.md	200	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	203	path	panel.html	ok	panel.html	
+.claude/skills/koushu-handan-dev/SKILL.md	203	path	panel-check.js	ok	panel-check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	203	flag	--static	ok	panel-check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	203	func	staticParts	ok	.github/workflows/check.yml	
+.claude/skills/koushu-handan-dev/SKILL.md	204	path	panel-check.js	ok	panel-check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	204	path	check.yml	ok	.github/workflows/check.yml	
+.claude/skills/koushu-handan-dev/SKILL.md	205	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/koushu-handan-dev/SKILL.md	208	dir	parts/koushu-handan/	ok	parts/koushu-handan/	
+.claude/skills/koushu-handan-dev/SKILL.md	208	dir	parts/panel/	ok	parts/panel/	
+.claude/skills/koushu-handan-dev/SKILL.md	208	path	30-ver.html	missing		拾い違い（名でない）
+.claude/skills/koushu-handan-dev/SKILL.md	208	path	tools/split-build.js	ok	tools/split-build.js	
+.claude/skills/koushu-handan-dev/SKILL.md	208	path	split-build.js	ok	tools/split-build.js	
+.claude/skills/koushu-handan-dev/SKILL.md	218	func	toneFacts	ok	check.js	
+.claude/skills/koushu-handan-dev/SKILL.md	223	path	asset-proof.js	ok	asset-proof.js	
+.claude/skills/koushu-handan-dev/SKILL.md	224	path	char_export.js	ok	char_export.js	
+.claude/skills/mawashi/SKILL.md	6	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	8	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	8	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	11	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/skills/mawashi/SKILL.md	12	path	job-steps.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	12	path	work-note.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	13	branch	stable	ok	refs/tags/stable	
+.claude/skills/mawashi/SKILL.md	13	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	13	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	16	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	16	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	19	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	19	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	22	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	22	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	25	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	25	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	28	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	28	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	33	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	35	path	work-note.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	38	path	job-steps.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	38	path	ledger-close.js	ok	home:~/.claude/ledger-close.js	
+.claude/skills/mawashi/SKILL.md	38	path	frame-in.ps1	ok	home:~/.claude/frame-in.ps1	
+.claude/skills/mawashi/SKILL.md	40	path	stop-guard.ps1	ok	home:~/.claude/stop-guard.ps1	
+.claude/skills/mawashi/SKILL.md	42	branch	stable	ok	refs/tags/stable	
+.claude/skills/mawashi/SKILL.md	43	path	work-started.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	43	path	inbox-watch.ps1	ok	home:~/.claude/inbox-watch.ps1	
+.claude/skills/mawashi/SKILL.md	43	path	state.json	ok	state.json	
+.claude/skills/mawashi/SKILL.md	43	path	brief.txt	missing		koushu-state（main か枝 senko・senko-read）に在る
+.claude/skills/mawashi/SKILL.md	44	path	~/.claude/mikomi-over.txt	missing	home	この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	44	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	47	path	~/.claude/yoshi-open.tsv	missing	home	この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	47	path	inbox-watch.ps1	ok	home:~/.claude/inbox-watch.ps1	
+.claude/skills/mawashi/SKILL.md	48	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	51	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	52	path	koushu-handan.html	ok	koushu-handan.html	
+.claude/skills/mawashi/SKILL.md	52	branch	stable	ok	refs/tags/stable	
+.claude/skills/mawashi/SKILL.md	52	path	panel.html	ok	panel.html	
+.claude/skills/mawashi/SKILL.md	52	dir	shots/	ok	shots/	
+.claude/skills/mawashi/SKILL.md	52	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	53	path	watch-notify.ps1	ok	home:~/.claude/watch-notify.ps1	
+.claude/skills/mawashi/SKILL.md	53	path	inbox-watch.ps1	ok	home:~/.claude/inbox-watch.ps1	
+.claude/skills/mawashi/SKILL.md	53	path	stop-guard.ps1	ok	home:~/.claude/stop-guard.ps1	
+.claude/skills/mawashi/SKILL.md	53	path	hook-notice.ps1	ok	home:~/.claude/hook-notice.ps1	
+.claude/skills/mawashi/SKILL.md	54	path	~/.claude/yurushi-hata.js	ok	home	
+.claude/skills/mawashi/SKILL.md	55	path	inbox-watch.ps1	ok	home:~/.claude/inbox-watch.ps1	
+.claude/skills/mawashi/SKILL.md	56	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	59	path	report-latest.md	ok	report-latest.md	
+.claude/skills/mawashi/SKILL.md	59	path	work-note.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	59	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	62	path	~/.claude/orders-open.tsv	missing	home	この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	62	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	64	path	orders-open.tsv	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	65	path	~/.claude/orders-open.tsv	missing	home	この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	65	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	71	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	75	path	inbox-watch.ps1	ok	home:~/.claude/inbox-watch.ps1	
+.claude/skills/mawashi/SKILL.md	75	flag	--user-data-dir	ok	inbox-watch.ps1	
+.claude/skills/mawashi/SKILL.md	75	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	78	path	check.yml	ok	.github/workflows/check.yml	
+.claude/skills/mawashi/SKILL.md	78	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	80	path	job.yml	ok	.github/workflows/job.yml	
+.claude/skills/mawashi/SKILL.md	81	path	job.yml	ok	.github/workflows/job.yml	
+.claude/skills/mawashi/SKILL.md	81	flag	--workflow	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	81	flag	--limit	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	82	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	85	path	kumo-set.ps1	ok	home:~/.claude/kumo-set.ps1	
+.claude/skills/mawashi/SKILL.md	85	path	job.yml	ok	.github/workflows/job.yml	
+.claude/skills/mawashi/SKILL.md	85	path	yt-yoyaku.yml	ok	.github/workflows/yt-yoyaku.yml	
+.claude/skills/mawashi/SKILL.md	85	path	voice-m4a.yml	ok	.github/workflows/voice-m4a.yml	
+.claude/skills/mawashi/SKILL.md	85	path	~/.claude/kumo-run.ps1	ok	home	
+.claude/skills/mawashi/SKILL.md	85	path	yt-list.js	ok	home:~/.claude/yt-list.js	
+.claude/skills/mawashi/SKILL.md	86	path	kumo-wait.ps1	ok	home:~/.claude/kumo-wait.ps1	
+.claude/skills/mawashi/SKILL.md	86	path	send-esc.ps1	ok	home:~/.claude/send-esc.ps1	
+.claude/skills/mawashi/SKILL.md	89	path	work-note.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	89	path	~/.claude/job-steps.txt	missing	home	この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	90	path	kumo-wait.ps1	ok	home:~/.claude/kumo-wait.ps1	
+.claude/skills/mawashi/SKILL.md	90	path	work-history.tsv	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	91	path	stuck-alert.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	91	path	last-order.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	92	path	voice-m4a.yml	ok	.github/workflows/voice-m4a.yml	
+.claude/skills/mawashi/SKILL.md	92	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	95	path	~/.claude/local-run.ps1	ok	home	
+.claude/skills/mawashi/SKILL.md	95	path	kumo-set.ps1	ok	home:~/.claude/kumo-set.ps1	
+.claude/skills/mawashi/SKILL.md	95	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	98	path	job.yml	ok	.github/workflows/job.yml	
+.claude/skills/mawashi/SKILL.md	98	path	voice-m4a.yml	ok	.github/workflows/voice-m4a.yml	
+.claude/skills/mawashi/SKILL.md	98	path	local-run.ps1	ok	home:~/.claude/local-run.ps1	
+.claude/skills/mawashi/SKILL.md	98	path	kumo-set.ps1	ok	home:~/.claude/kumo-set.ps1	
+.claude/skills/mawashi/SKILL.md	98	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	101	path	job-steps.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	101	path	work-note.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	103	path	~/.claude/job-sync.js	ok	home	
+.claude/skills/mawashi/SKILL.md	103	path	job-steps.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	103	path	work-note.txt	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	103	path	orders-open.tsv	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	103	path	inbox.txt	ok	home:~/.claude/inbox.txt	
+.claude/skills/mawashi/SKILL.md	104	flag	--steps	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	104	flag	--mikomi	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	104	flag	--merge	ok	.github/workflows/w729-push-fold.yml	
+.claude/skills/mawashi/SKILL.md	105	flag	--mikomi	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	105	flag	--swap	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	105	path	state-decide.js	ok	state-decide.js	
+.claude/skills/mawashi/SKILL.md	106	flag	--done	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	106	flag	--files	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	106	flag	--measure	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	106	flag	--jikki	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	106	flag	--dry	ok	.github/workflows/post-publish.yml	
+.claude/skills/mawashi/SKILL.md	107	flag	--ura	ok	reports/w947.md	
+.claude/skills/mawashi/SKILL.md	107	flag	--noura	ok	reports/w947.md	
+.claude/skills/mawashi/SKILL.md	107	path	~/.claude/ura-pick.js	ok	home	
+.claude/skills/mawashi/SKILL.md	107	flag	--files	ok	~/.claude/ura-pick.js	
+.claude/skills/mawashi/SKILL.md	108	dir	job-steps/done/	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	112	path	~/.claude/shelf-turned.txt	missing	home	この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	113	path	shelf-run.js	ok	home:~/.claude/shelf-run.js	
+.claude/skills/mawashi/SKILL.md	115	path	senko/shelf-in.md	missing		koushu-state（main か枝 senko・senko-read）に在る
+.claude/skills/mawashi/SKILL.md	115	path	senko-peek.js	ok	home:~/.claude/senko-peek.js	
+.claude/skills/mawashi/SKILL.md	115	flag	--add-label	ok	senko-peek.js	
+.claude/skills/mawashi/SKILL.md	116	path	~/.claude/shelf-measure.js	ok	home	
+.claude/skills/mawashi/SKILL.md	116	path	shelf-history.tsv	missing		この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	116	path	shelf-measure.js	ok	home:~/.claude/shelf-measure.js	
+.claude/skills/mawashi/SKILL.md	116	flag	--apply	ok	~/.claude/shelf-measure.js	
+.claude/skills/mawashi/SKILL.md	116	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	119	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	120	flag	--files	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	120	flag	--after	ok	reports/w983-91.md	
+.claude/skills/mawashi/SKILL.md	123	flag	--reason	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	123	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	126	flag	--ask	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	128	branch	stable	ok	refs/tags/stable	
+.claude/skills/mawashi/SKILL.md	128	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	129	flag	--permission-mode	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	129	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	130	path	~/.claude/git-heavy.sh	ok	home	
+.claude/skills/mawashi/SKILL.md	133	flag	--urgent	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	134	path	helper-watch.js	ok	home:~/.claude/helper-watch.js	
+.claude/skills/mawashi/SKILL.md	134	path	CLAUDE.md	ok	CLAUDE.md	
+.claude/skills/mawashi/SKILL.md	134	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	135	path	job-sync.js	ok	home:~/.claude/job-sync.js	
+.claude/skills/mawashi/SKILL.md	135	flag	--cancels	ok	job-sync.js	
+.claude/skills/mawashi/SKILL.md	135	flag	--merge	ok	job-sync.js	
+.claude/skills/mawashi/SKILL.md	135	path	reports/w760.md	ok	reports/w760.md	
+.claude/skills/mawashi/SKILL.md	135	path	w760-research.md	ok	reports/w760-research.md	
+.claude/skills/mawashi/SKILL.md	138	path	job-sync.js	ok	home:~/.claude/job-sync.js	
+.claude/skills/mawashi/SKILL.md	138	flag	--split	ok	job-sync.js	
+.claude/skills/mawashi/SKILL.md	138	flag	--nosplit	ok	job-sync.js	
+.claude/skills/mawashi/SKILL.md	139	path	bridge-card.js	ok	home:~/.claude/bridge-card.js	
+.claude/skills/mawashi/SKILL.md	140	path	turn-mark.js	ok	home:~/.claude/turn-mark.js	
+.claude/skills/mawashi/SKILL.md	140	path	job-sync.js	ok	home:~/.claude/job-sync.js	
+.claude/skills/mawashi/SKILL.md	140	flag	--nosplit	ok	turn-mark.js	
+.claude/skills/mawashi/SKILL.md	141	path	.claude/agents/shireitou.md	ok	.claude/agents/shireitou.md	
+.claude/skills/mawashi/SKILL.md	141	flag	--shirei	ok	job-sync.js	
+.claude/skills/mawashi/SKILL.md	141	path	job-sync.js	ok	home:~/.claude/job-sync.js	
+.claude/skills/mawashi/SKILL.md	141	flag	--noshirei	ok	job-sync.js	
+.claude/skills/mawashi/SKILL.md	141	flag	--mikomi	ok	job-sync.js	
+.claude/skills/mawashi/SKILL.md	141	flag	--merge	ok	job-sync.js	
+.claude/skills/mawashi/SKILL.md	142	path	turn-mark.js	ok	home:~/.claude/turn-mark.js	
+.claude/skills/mawashi/SKILL.md	142	path	reports/w950.md	ok	reports/w950.md	
+.claude/skills/mawashi/SKILL.md	143	path	job-sync.js	ok	home:~/.claude/job-sync.js	
+.claude/skills/mawashi/SKILL.md	143	flag	--est	ok	job-sync.js	
+.claude/skills/mawashi/SKILL.md	143	path	~/.claude/shirei-ledger.tsv	missing	home	この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	143	path	3.md	missing		拾い違い（名でない）
+.claude/skills/mawashi/SKILL.md	145	path	shireitou.md	ok	.claude/agents/shireitou.md	
+.claude/skills/mawashi/SKILL.md	146	path	~/.claude/use-snap.js	ok	home	
+.claude/skills/mawashi/SKILL.md	146	path	docs/sahou-keii.md	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	147	path	.claude/agents/shireitou.md	ok	.claude/agents/shireitou.md	
+.claude/skills/mawashi/SKILL.md	147	path	reports/w761.md	ok	reports/w761.md	
+.claude/skills/mawashi/SKILL.md	150	dir	~/.claude/skills/imozuru/	ok	home	
+.claude/skills/mawashi/SKILL.md	155	path	reports/w768-research.md	ok	reports/w768-research.md	
+.claude/skills/mawashi/SKILL.md	156	path	~/.claude/use-where.js	ok	home	
+.claude/skills/mawashi/SKILL.md	156	path	>.md	skip		
+.claude/skills/mawashi/SKILL.md	156	flag	--days	ok	~/.claude/use-where.js	
+.claude/skills/mawashi/SKILL.md	156	flag	--out	ok	~/.claude/use-where.js	
+.claude/skills/mawashi/SKILL.md	159	branch	backup-w<	skip		
+.claude/skills/mawashi/SKILL.md	162	path	reports/w758.md	ok	reports/w758.md	
+.claude/skills/mawashi/SKILL.md	165	flag	--split	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	165	flag	--shirei	ok	docs/sahou-keii.md	
+.claude/skills/mawashi/SKILL.md	165	path	reports/yarikata.md	ok	reports/yarikata.md	
+.claude/skills/mawashi/SKILL.md	168	path	~/.claude/tomari.js	ok	home	
+.claude/skills/mawashi/SKILL.md	168	flag	--key	ok	~/.claude/tomari.js	
+.claude/skills/mawashi/SKILL.md	168	flag	--step	ok	~/.claude/tomari.js	
+.claude/skills/mawashi/SKILL.md	168	flag	--what	ok	~/.claude/tomari.js	
+.claude/skills/mawashi/SKILL.md	168	flag	--got	ok	~/.claude/tomari.js	
+.claude/skills/mawashi/SKILL.md	168	flag	--kind	ok	~/.claude/tomari.js	
+.claude/skills/mawashi/SKILL.md	168	flag	--next	ok	~/.claude/tomari.js	
+.claude/skills/mawashi/SKILL.md	168	path	~/.claude/tomari.jsonl	missing	home	この台の ~/.claude に無い状態ファイル（台の違い）
+.claude/skills/mawashi/SKILL.md	169	path	~/.claude/tomari.js	ok	home	
+.claude/skills/mawashi/SKILL.md	170	path	tomari.js	ok	home:~/.claude/tomari.js	
+.claude/skills/mawashi/SKILL.md	171	flag	--proof	ok	tomari.js	
+.claude/skills/mawashi/SKILL.md	171	path	tomari.js	ok	home:~/.claude/tomari.js	
+.claude/skills/mawashi/SKILL.md	172	path	zan-pick.js	ok	home:~/.claude/zan-pick.js	
+.claude/skills/mawashi/SKILL.md	172	path	reports/w813.md	ok	reports/w813.md	
+.claude/skills/mawashi/SKILL.md	172	path	w813-research.md	ok	reports/w813-research.md	
+.claude/skills/mawashi/SKILL.md	173	path	tomari.js	ok	home:~/.claude/tomari.js	
+.claude/skills/mawashi/SKILL.md	173	path	hiku-log-1.tsv	missing		拾い違い（名でない）
+.claude/skills/mawashi/SKILL.md	173	path	~/.claude/local-only/hiku/hiku.js	missing	home	この台に無い台本
+.claude/skills/mawashi/SKILL.md	176	branch	stable	ok	refs/tags/stable	
+.claude/skills/mawashi/SKILL.md	186	path	tools/horidashi.js	ok	tools/horidashi.js	
+.claude/skills/mawashi/SKILL.md	186	flag	--plan	ok	okiba.js	
+.claude/skills/mawashi/SKILL.md	186	path	horidashi.yml	ok	.github/workflows/horidashi.yml	
+.claude/skills/mawashi/SKILL.md	186	path	okiba.js	ok	home:~/.claude/okiba.js	
+.claude/skills/mawashi/SKILL.md	189	path	bridge-card.js	ok	home:~/.claude/bridge-card.js	
+.claude/skills/mawashi/SKILL.md	192	path	turn-mark.js	ok	home:~/.claude/turn-mark.js	
+.claude/skills/mawashi/SKILL.md	192	path	bridge-card.js	ok	home:~/.claude/bridge-card.js	
+.claude/skills/mawashi/SKILL.md	193	path	reports/w983-84.md	ok	reports/w983-84.md	
