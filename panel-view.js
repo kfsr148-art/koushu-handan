@@ -771,7 +771,9 @@ function sandaimeView() {
   if (at > num(M.at)) { try { fs.writeFileSync(path.join(home, 'sandaime-view.json'), JSON.stringify({ at: at })); } catch (e) { } }
   /* 枠 1199：三代目が一代目・二代目を読めた最後の刻（組 9 の印の尾・sandaime-iki.js が控える）。0（まだ・古い印だけ）の時は載せない */
   const m1 = num(L.mita1), m2 = num(L.mita2);
-  return Object.assign({ iki: { at: at }, shiraseAt: num(L.shiraseAt) }, m1 ? { mita1: m1 } : {}, m2 ? { mita2: m2 } : {});
+  /* 枠 1229：三代目の休み（~/.claude/sandaime-yasumi.json {on, at}・受け口の yasumi3 が枝 sandaime-oki の iki/yasumi-san.json に押せた時に写す）。無ければ載せない */
+  const Y = rdj('sandaime-yasumi.json'), yasumi = (Y && typeof Y.on === 'boolean') ? { on: Y.on, at: Math.floor(Number(Y.at) || 0) } : null;
+  return Object.assign({ iki: { at: at }, shiraseAt: num(L.shiraseAt) }, m1 ? { mita1: m1 } : {}, m2 ? { mita2: m2 } : {}, yasumi ? { yasumi: yasumi } : {});
 }
 
 // 枠 1150（v387）：置いた物の一覧（panelView.oita）。元は ~/.claude/oita-ichiran.md（『- 枠 N｜止まっている事｜本人にしてもらう事』の行）と、
