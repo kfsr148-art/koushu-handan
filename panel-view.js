@@ -761,7 +761,9 @@ function sandaimeView() {
   const tk = /^[0-9]+$/.test(String(L.tomariKey || '')) ? num(L.tomariKey) : 0;   // 止まりの鍵＝止まる前の最後の印の刻
   const at = Math.max(num(L.sandaimeAt), tk, num(M.at));
   if (at > num(M.at)) { try { fs.writeFileSync(path.join(home, 'sandaime-view.json'), JSON.stringify({ at: at })); } catch (e) { } }
-  return { iki: { at: at }, shiraseAt: num(L.shiraseAt) };
+  /* 枠 1199：三代目が一代目・二代目を読めた最後の刻（組 9 の印の尾・sandaime-iki.js が控える）。0（まだ・古い印だけ）の時は載せない */
+  const m1 = num(L.mita1), m2 = num(L.mita2);
+  return Object.assign({ iki: { at: at }, shiraseAt: num(L.shiraseAt) }, m1 ? { mita1: m1 } : {}, m2 ? { mita2: m2 } : {});
 }
 
 // 枠 1150（v387）：置いた物の一覧（panelView.oita）。元は ~/.claude/oita-ichiran.md（『- 枠 N｜止まっている事｜本人にしてもらう事』の行）と、
