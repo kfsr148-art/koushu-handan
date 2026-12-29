@@ -1,66 +1,66 @@
 {
  "name": "panel",
  "target": "panel.html",
- "lines": 4884,
+ "lines": 4992,
  "parts": [
   {
    "file": "10-head-css.html",
    "start": 1,
-   "end": 689,
+   "end": 709,
    "role": "head（meta）と style（CSS 全部）。見た目の直しはここだけ"
   },
   {
    "file": "20-body.html",
-   "start": 690,
-   "end": 975,
+   "start": 710,
+   "end": 1018,
    "role": "khErr 診断スクリプトと body の骨組み（見出しの帯・各箱・8個の釦・棚箱・過去の札）。verTag の手前まで"
   },
   {
    "file": "30-ver.html.part",
-   "start": 976,
-   "end": 1029,
+   "start": 1019,
+   "end": 1073,
    "role": "版の三箇所（verTag の字・panel-core.js?_v=・PANEL_VER と巨大な版の履歴コメント）と、その間の足元の印・core()・honVer。版上げはここだけを触る"
   },
   {
    "file": "40-js-load-text.js.part",
-   "start": 1030,
-   "end": 1656,
+   "start": 1074,
+   "end": 1700,
    "role": "script 前半：版確認（checkPanelVer）・終了予定・写した印・見た印・拍・待ちの種類・状態行の字づくり・boardHtml・recentText・copyInto"
   },
   {
    "file": "50-js-progress.js.part",
-   "start": 1657,
-   "end": 1831,
+   "start": 1701,
+   "end": 1875,
    "role": "進み箱：omoteRows／uraLines／boxSpec／ゲージ／ETA 行／statusText／vaioSignal（secH 系）"
   },
   {
    "file": "60-js-point-copy-shelf.js.part",
-   "start": 1832,
-   "end": 2377,
+   "start": 1876,
+   "end": 2421,
    "role": "指さす（point*）・まとめて写す（copy*・boardLabel・bundleBoard・buildBundle・copyBundle）・棚と雲の箱（paintShelf・cloudBox）"
   },
   {
    "file": "70-js-stateline-head-tick.js.part",
-   "start": 2378,
-   "end": 3099,
+   "start": 2422,
+   "end": 3143,
    "role": "状態の一行（paintStateLine）・札の数え・頭の行・猫（runCatTick）・showMain・tick・pull（巡回と取り込み）"
   },
   {
    "file": "80-js-facts-nowline.js.part",
-   "start": 3100,
-   "end": 3541,
+   "start": 3144,
+   "end": 3585,
    "role": "畳んだ札の件名・paintFacts／paintBar・stateWord・findFiles・sixLines・nowLine・copyAll・copyOne（足元の事実欄と写しの本文）"
   },
   {
    "file": "90-js-state-usage-yoshi.js.part",
-   "start": 3542,
-   "end": 4131,
+   "start": 3586,
+   "end": 4175,
    "role": "paintState・使用量（paintUsage・pullUsage）・済み箱・過去の札・人手待ち・ヨシ釦（yb*）・サイズ釦・古い札の一覧・pipe 警告・tickSince"
   },
   {
    "file": "95-js-pullstate-tail.js.part",
-   "start": 4132,
-   "end": 4884,
+   "start": 4176,
+   "end": 4992,
    "role": "pullState（状態の読み込み）・押しの受け（イベント配線）・loadCopied／showMain 起動・IIFE と html の閉じ"
   }
  ]
