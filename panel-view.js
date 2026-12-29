@@ -735,7 +735,10 @@ function nidaimeView(nowArg) {
   else if (iki) { cur = null; }
   /* 枠 1154：二代目の再起動の印（枝の iki/saiki.json・二代目が落とす前に書いて押す・形は ~/.claude/saiki-mark.js の印と同じ）。載せるのは刻・分・訳だけ */
   let saiki = null; const skx = git(['show', 'origin/nidaime:iki/saiki.json']); if (skx) { try { const j = JSON.parse(skx.replace(/^\uFEFF/, '')); if (j && typeof j === 'object' && Number(j.at) > 0) { saiki = { dai: 2, at: Math.floor(Number(j.at)), min: Number(j.min) || 0, why: String(j.why == null ? '' : j.why).slice(0, 12), backAt: Math.floor(Number(j.backAt) || 0) }; } } catch (e) { saiki = null; } }
-  const view = { at: now, fetchedAt: fetchedAt, wait: { n: wait.length, names: wait.slice(0, 8) }, now: cur, last: last, iki: iki, ...(saiki ? { saiki: saiki } : {}) };
+  /* 枠 1198（12-29 センコ）：列（narabi.json）を通さず二代目に直に置いた紙のうち、まだ返っていない数（chokuN）。枝の shigoto/ にあって kekka/ に同じ名が無い紙から、
+     列の枠の紙（items の kami の名・名の頭が「w<枠の番号>-」の物）を除く（列の枠は foot.allSplit の数え方に入っているので二重に数えない）。列が読めない時は載せない（0 と書かない） */
+  let chokuN = null; { const nbx = git(['show', 'origin/nidaime:narabi/narabi.json']); if (nbx) { try { const nj = JSON.parse(nbx.replace(/^\uFEFF/, '')), its = (nj && Array.isArray(nj.items)) ? nj.items : null; if (its) { const kn = {}, wk = {}; its.forEach(x => { (x.kami || []).forEach(k => { kn[String(k)] = 1; }); if (x.waku != null) { wk[String(Number(x.waku))] = 1; } }); chokuN = S.filter(n => !K[n] && !kn[n] && !(/^w([0-9]+)-/.test(n) && wk[String(Number(/^w([0-9]+)-/.exec(n)[1]))])).length; } } catch (e) { chokuN = null; } } }
+  const view = { at: now, fetchedAt: fetchedAt, wait: { n: wait.length, names: wait.slice(0, 8) }, now: cur, last: last, iki: iki, ...(saiki ? { saiki: saiki } : {}), ...(chokuN !== null ? { chokuN: chokuN } : {}) };
   return keep(view, '');
 }
 
