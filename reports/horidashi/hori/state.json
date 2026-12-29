@@ -11,12 +11,12 @@
   "嘘",
   "hallucination"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
- "total": 39470,
- "newThisRun": 468,
- "droppedThisRun": 111,
+ "total": 39715,
+ "newThisRun": 710,
+ "droppedThisRun": 114,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
@@ -127,8 +127,8 @@
    "at": "2026-12-29T10:35:12.637Z"
   },
   "d-devto|": {
-   "top": 1798555062000,
-   "at": "2026-12-29T14:42:20.813Z"
+   "top": 1798556547000,
+   "at": "2026-12-29T15:37:46.053Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -181,6 +181,14 @@
   "d-qiita|tag:claudecode 嘘": {
    "top": 1798527940000,
    "at": "2026-12-29T15:33:06.333Z"
+  },
+  "d-gh-token|claude 嘘": {
+   "top": 0,
+   "at": "2026-12-29T15:36:07.843Z"
+  },
+  "d-gh-token|claude hallucination": {
+   "top": 1798552253000,
+   "at": "2026-12-29T15:36:18.863Z"
   }
  },
  "keys": {
@@ -188,37 +196,39 @@
    "src": "d-gh-token",
    "q": "claude 嘘",
    "cur": {
-    "to": "2025-11-05",
+    "to": "2023-03-21",
     "span": 60,
     "page": 1
    },
-   "pages": 7,
+   "pages": 24,
    "got": 0,
    "neu": 0,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 0,
-   "zeroRun": 7
+   "zeroRun": 24,
+   "end": "tsukita"
   },
   "d-gh-token|claude hallucination": {
    "src": "d-gh-token",
    "q": "claude hallucination",
    "cur": {
-    "to": "2026-05-04",
+    "to": "2023-03-21",
     "span": 60,
     "page": 1
    },
-   "pages": 7,
-   "got": 526,
-   "neu": 360,
-   "dropped": 109,
-   "done": false,
-   "why": "",
+   "pages": 28,
+   "got": 758,
+   "neu": 564,
+   "dropped": 111,
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 1798552253000,
-   "zeroRun": 0
+   "zeroRun": 10,
+   "end": "tsukita"
   },
   "d-gh-releases|": {
    "src": "d-gh-releases",
@@ -365,54 +375,61 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 7
+    "page": 141
    },
-   "pages": 6,
-   "got": 600,
-   "neu": 0,
+   "pages": 141,
+   "got": 13976,
+   "neu": 13,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798556547000,
-   "zeroRun": 6
+   "zeroRun": 15,
+   "end": "tsukita"
   },
   "d-npm|claude 嘘": {
    "src": "d-npm",
    "q": "claude 嘘",
    "cur": {
-    "from": 1500
+    "from": 13250
    },
-   "pages": 6,
-   "got": 1500,
-   "neu": 3,
+   "pages": 53,
+   "got": 13250,
+   "neu": 7,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798558306666,
-   "zeroRun": 0
+   "top": 1798558461738,
+   "zeroRun": 33,
+   "waitUntil": 1798558915480,
+   "limits": 5,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude hallucination": {
    "src": "d-npm",
    "q": "claude hallucination",
    "cur": {
-    "from": 1500
+    "from": 13500
    },
-   "pages": 6,
-   "got": 1500,
-   "neu": 35,
-   "dropped": 1,
+   "pages": 54,
+   "got": 13500,
+   "neu": 56,
+   "dropped": 2,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798557992887,
-   "zeroRun": 0
+   "top": 1798558461738,
+   "zeroRun": 33,
+   "waitUntil": 1798558916881,
+   "limits": 5,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T15:26:49.672Z",
+ "legAt": "2026-12-29T15:34:51.593Z",
  "press": "52552125601",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52552125601",
- "updatedAt": "2026-12-29T15:33:17.940Z"
+ "updatedAt": "2026-12-29T15:40:56.881Z"
 }
