@@ -11,9 +11,9 @@
   "見積",
   "estimation"
  ],
- "legs": 3,
- "done": false,
- "notified": false,
+ "legs": 4,
+ "done": true,
+ "notified": true,
  "total": 46762,
  "newThisRun": 231,
  "droppedThisRun": 2,
@@ -524,44 +524,57 @@
    "src": "d-npm",
    "q": "claude 見積",
    "cur": {
-    "from": 28000
+    "from": 37000
    },
-   "pages": 112,
-   "got": 28000,
+   "pages": 148,
+   "got": 37000,
    "neu": 3,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798587207224,
-   "zeroRun": 99,
-   "waitUntil": 1798587396741,
-   "limits": 14,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "top": 1798587487401,
+   "zeroRun": 135,
+   "waitUntil": 1798587815769,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   },
   "d-npm|claude estimation": {
    "src": "d-npm",
    "q": "claude estimation",
    "cur": {
-    "from": 27250
+    "from": 36750
    },
-   "pages": 109,
-   "got": 27250,
+   "pages": 147,
+   "got": 36750,
    "neu": 33,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798587207224,
-   "zeroRun": 90,
-   "waitUntil": 1798587394640,
-   "limits": 14,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "top": 1798587487401,
+   "zeroRun": 128,
+   "waitUntil": 1798587815070,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-29T23:29:37.762Z",
+ "legAt": "2026-12-29T23:36:41.341Z",
  "press": "52634234700",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52634234700",
- "updatedAt": "2026-12-29T23:35:36.742Z"
+ "updatedAt": "2026-12-29T23:42:35.770Z",
+ "ends": {
+  "n": 14,
+  "tsukita": 10,
+  "kireta": 2,
+  "kotowari": 2,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 14 のうち尽きた 10・途中で切れた 2・断られた 2",
+ "noteAt": "2026-12-29T23:42:35.770Z"
 }
