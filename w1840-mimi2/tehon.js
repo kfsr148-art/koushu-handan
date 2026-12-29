@@ -15,8 +15,11 @@ const old = read(path.join(ROOT, 'w1825-mimi', 'tooru.tsv'));
 const oldTatoe = new Set(read(path.join(__dirname, 'tatoe.tsv')).map(r => r.tatoe));
 /* 手本と、ほかの紙が返した表（kaeri/*.tsv）のたとえも「もう使った物」に入れる（調べている表そのものは除く） */
 const KD = path.join(__dirname, 'kaeri');
+/* 手本をそのまま写した行（人・方言・場面・番・字が同じ）は、写し元と重なっても「重なり」に数えない（std の表は手本 60 行を写す・紙 1843） */
+const rowKey = r => [r.persona, r.dial, r.scene, r.no, r.tmpl].join('|');
+const copied = new Set(rows.map(rowKey));
 [path.join(__dirname, 'tehon.tsv')].concat(fs.existsSync(KD) ? fs.readdirSync(KD).filter(f => /\.tsv$/.test(f)).map(f => path.join(KD, f)) : [])
-  .filter(f => path.resolve(f) !== F).forEach(f => read(f).forEach(r => { if (r.tmpl) oldTatoe.add(K.tatoe(r.tmpl)); }));
+  .filter(f => path.resolve(f) !== F).forEach(f => read(f).forEach(r => { if (r.tmpl && !copied.has(rowKey(r))) oldTatoe.add(K.tatoe(r.tmpl)); }));
 const YAKU = { キ: /平和/, ケ: /役牌|対子/, コ: /染め|混一色|一色/, サ: /七対子|チートイ/, シ: /チャンタ/, ス: /役が無|役なし|役無し/, ソ: /対々|トイトイ/, タ: /タンヤオ/, テ: /小三元/, ツ: /国士/, チ: /九種九牌/, ト: /一向聴|イーシャンテン/ };
 const SIDE_A = /攻め|攻め|押す|押し|押せ|押そ|行け|行く|いこう|進め|払|切れ|リーチ/;
 const SIDE_D = /守|降り|引け|引く|退|下が/;
