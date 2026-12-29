@@ -9,7 +9,7 @@
  "query": [
   "affected"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
  "total": 45860,
@@ -384,25 +384,25 @@
    "src": "d-npm",
    "q": "claude affected",
    "cur": {
-    "from": 32000
+    "from": 50250
    },
-   "pages": 128,
-   "got": 32000,
+   "pages": 201,
+   "got": 50250,
    "neu": 7,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798571230836,
-   "zeroRun": 116,
-   "waitUntil": 1798571485272,
-   "limits": 9,
+   "top": 1798571613720,
+   "zeroRun": 189,
+   "waitUntil": 1798572024921,
+   "limits": 15,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T19:04:40.511Z",
+ "legAt": "2026-12-29T19:13:29.540Z",
  "press": "52591063870",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "52591063870",
- "updatedAt": "2026-12-29T19:10:25.273Z"
+ "updatedAt": "2026-12-29T19:19:24.921Z"
 }
