@@ -94,9 +94,10 @@ function drive(probe, o) {
   ].filter(p => p && fs.existsSync(p))[0];
   if (!browser) { console.error('ブラウザが無い'); process.exit(2); }
   let html = fs.readFileSync(o.html || path.join(ROOT, 'koushu-handan.html'), 'utf8');
-  if (o.flagTrue) {
-    if (html.split(FLAG_F).length !== 2) { console.error('旗の行が一本でない'); process.exit(3); }
-    html = html.replace(FLAG_F, () => FLAG_T);
+  if (o.flagTrue) {   // 紙 1842：本体の旗が true になったので、旗の行は FLAG_T が一本在れば写しをそのまま使う（前の版の一枚だけ FLAG_F を true にする）
+    if (html.split(FLAG_T).length === 2 && html.split(FLAG_F).length === 1) { /* もう true */ }
+    else if (html.split(FLAG_F).length === 2 && html.split(FLAG_T).length === 1) html = html.replace(FLAG_F, () => FLAG_T);
+    else { console.error('旗の行が一本でない'); process.exit(3); }
   }
   const mark = 'window.shuffleHand = shuffleHand;';
   if (html.indexOf(mark) < 0) { console.error('probe の差し込み先が無い'); process.exit(3); }
@@ -146,16 +147,20 @@ if (MODE === 'onaji') {
 if (MODE === 'kurabe') {
   const load = side => { const m = new Map(); fs.readdirSync(OUTD).filter(f => f.startsWith('onaji-' + side + '-')).forEach(f => JSON.parse(fs.readFileSync(path.join(OUTD, f), 'utf8')).h.forEach(x => m.set(x.n, x.s))); return m; };
   const O = load('old'), N = load('new');
-  let hands = 0, calls = 0, diff = 0, miss = 0;
+  /* 紙 1842：旗が true になった後は「直す前」が旗 false の一枚なので、六場面の手は違ってよく、none の手（耳打ちを出さない手）の違いだけを 0 と見る。場面は bamen-*.json から */
+  const SC = new Map(); fs.readdirSync(OUTD).filter(f => /^bamen-\d+\.json$/.test(f)).forEach(f => JSON.parse(fs.readFileSync(path.join(OUTD, f), 'utf8')).rows.forEach(x => SC.set(x.n, x.sc)));
+  let hands = 0, calls = 0, diff = 0, miss = 0, noSc = 0, sixHands = 0, sixDiffHands = 0, sixDiff = 0, noneHands = 0, noneDiff = 0;
   for (let n = 1; n <= 3000; n++) {
     if (!O.has(n) || !N.has(n)) { miss++; continue; }
-    hands++; const a = O.get(n), b = N.get(n);
-    for (let i = 0; i < a.length; i += 8) { calls++; if (a.substr(i, 8) !== b.substr(i, 8)) diff++; }
+    if (!SC.has(n)) { noSc++; continue; }
+    hands++; const a = O.get(n), b = N.get(n), six = SC.get(n) !== 'none'; let d = 0;
+    for (let i = 0; i < a.length; i += 8) { calls++; if (a.substr(i, 8) !== b.substr(i, 8)) { diff++; d++; } }
+    if (six) { sixHands++; sixDiff += d; if (d) sixDiffHands++; } else { noneHands++; noneDiff += d; }
   }
-  const o = { hands, calls, diff, miss };
+  const o = { hands, calls, diff, miss, noSc, sixHands, sixDiffHands, sixDiff, noneHands, noneDiff };
   fs.writeFileSync(path.join(OUTD, 'kurabe.json'), JSON.stringify(o), 'utf8');
-  console.log('kurabe 手 ' + hands + '・返り ' + calls + '・違い ' + diff + '・欠けた手 ' + miss);
-  process.exit(diff || miss ? 1 : 0);
+  console.log('kurabe 手 ' + hands + '・返り ' + calls + '・違い ' + diff + '（六場面の手 ' + sixHands + ' のうち違う手 ' + sixDiffHands + '・違う返り ' + sixDiff + '／none の手 ' + noneHands + ' の違う返り ' + noneDiff + '）・欠けた手 ' + miss + '・場面の無い手 ' + noSc);
+  process.exit(noneDiff || miss || noSc ? 1 : 0);
 }
 
 if (MODE === 'bamen') {
@@ -198,12 +203,14 @@ if (MODE === 'bamen') {
 }
 
 if (MODE === 'gyou') {
-  const R = tsv(), V = require(path.join(ROOT, 'voice-advice-mimi.js'));
+  const HY = require(path.join(__dirname, 'hyou.js')), R0 = tsv(), V = require(path.join(ROOT, 'voice-advice-mimi.js'));
+  const R = R0.filter(r => !HY.hazusu.has(HY.rowKey(r))), HZ = R0.filter(r => HY.hazusu.has(HY.rowKey(r))).map(r => ({ d: r.dial, p: r.persona, s: r.scene, tmpl: r.tmpl }));   // 紙 1842：外した行は表に無いことを見る
   const CODE = { '東': 'E', '南': 'S', '西': 'W', '北': 'N', '白': 'P', '發': 'F', '中': 'C' }, KAN = '一二三四五六七八九', SUIT = { '萬': 'm', '筒': 'p', '索': 's' };
   const code = nm => CODE[nm] || (SUIT[nm.charAt(1)] + (KAN.indexOf(nm.charAt(0)) + 1));
   const want = R.map(r => { const nm = (r.text.match(/［([^］]*)］/) || [])[1], s = V.segs(r); return { d: r.dial, p: r.persona, s: r.scene, kae: r.kae, pai: r.pai, tmpl: r.tmpl, code: code(nm), text: r.text.replace(/［([^］]*)］/, '$1'), names: s ? s.map(x => x.v).filter(Boolean) : null }; });
   const res = drive(`
-    var W = ${JSON.stringify(want)}; res.bad = []; res.n = 0;
+    var W = ${JSON.stringify(want)}, HZ = ${JSON.stringify(HZ)}; res.bad = []; res.n = 0;
+    HZ.forEach(function(h){ var row = ((ADV_MIMI[h.d] || {})[h.p] || {})[h.s] || []; if(row.some(function(x){ return (Array.isArray(x) ? x[1] : x) === h.tmpl; })) res.bad.push('外した行が表に在る ' + h.d + '|' + h.p + '|' + h.s); });
     W.forEach(function(w, i){
       var row = ((ADV_MIMI[w.d] || {})[w.p] || {})[w.s] || [];
       var hit = row.some(function(x){ return (w.kae === '固') ? (Array.isArray(x) && x[0] === w.pai && x[1] === w.tmpl) : x === w.tmpl; });
@@ -221,6 +228,7 @@ if (MODE === 'gyou') {
     khFresh(0); Object.keys(ADV_MIMI).forEach(function(d){ Object.keys(ADV_MIMI[d]).forEach(function(p){ Object.keys(ADV_MIMI[d][p]).forEach(function(s){ var cd = s === 'エ' ? 'E' : (s === 'ア' ? 'S' : 'm1'), nc = ADV_MIMI[d][p][s].filter(function(x){ return typeof x === 'string'; }).length; if(nc < 2){ res.hitori++; return; } res.renKumi++; var prev = null; for(var k = 0; k < 20; k++){ var o = advMimiOut({ s: s, code: cd }, p, d); if(o.text === prev) res.ren++; prev = o.text; } }); }); });
     var tot = 0; Object.keys(ADV_MIMI).forEach(function(d){ Object.keys(ADV_MIMI[d]).forEach(function(p){ Object.keys(ADV_MIMI[d][p]).forEach(function(s){ tot += ADV_MIMI[d][p][s].length; }); }); }); res.tot = tot;`, { flagTrue: true });
   const all = new Set(); want.forEach(w => (w.names || []).forEach(n => all.add(n)));
+  console.log('外した行 ' + HZ.length);
   const vpath = nm => { const m = /^advy-([0-9a-f])/.exec(nm); if (m) return 'voice/advy/' + m[1] + '/' + nm; const k = /^([^-]+)-/.exec(nm); return k ? 'voice/' + k[1] + '/' + nm : 'voice/wav/' + nm; };
   const used = new Set(fs.readFileSync(path.join(ROOT, 'voice-used.txt'), 'utf8').split(/\r?\n/).map(s => s.trim()).filter(Boolean));
   const nofile = [...all].filter(n => !fs.existsSync(path.join(ROOT, vpath(n) + '.m4a'))).sort();
@@ -278,8 +286,8 @@ if (MODE === 'matome') {
   const hb = fs.existsSync(path.join(OUTD, 'haba.json')) ? JSON.parse(fs.readFileSync(path.join(OUTD, 'haba.json'), 'utf8')) : null;
   const WANT = { 'ア': 220, 'イ': 10, 'ウ': 7, 'エ': 1105, 'オ': 21, 'カ': 90 };
   const md = ['# 紙 1832 の試しの数（w1832-mimi/tameshi.js matome が書く）', ''];
-  md.push('## 旗 false：直す前と後', '');
-  md.push(kb ? '- 3,000 手×63 人：手 ' + kb.hands + '・adviceFor の返り ' + kb.calls + '・key／字／声の名と間／scene のどれかが違う返り **' + kb.diff + '**・欠けた手 ' + kb.miss : '- （まだ）', '');
+  md.push('## 旗を立てる前（旗 false の一枚）と立てた後（紙 1842）', '');
+  md.push(kb ? '- 3,000 手×63 人：手 ' + kb.hands + '・adviceFor の返り ' + kb.calls + '・key／字／声の名と間／scene のどれかが違う返り ' + kb.diff + '（六場面の手 ' + kb.sixHands + ' のうち違う手 ' + kb.sixDiffHands + '・違う返り ' + kb.sixDiff + '）・**none の手 ' + kb.noneHands + ' の違う返り ' + kb.noneDiff + '**・欠けた手 ' + kb.miss + '・場面の無い手 ' + kb.noSc : '- （まだ）', '');
   md.push('## 旗 true（写しの中だけ）：六場面の見分け', '');
   md.push('| 場面 | 本体の advMimiScene | bamen-kazoe.md の表 | bamen-kazoe-part（手ごと） |', '|---|---:|---:|---:|');
   ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'none'].forEach(s => md.push('| ' + s + ' | ' + (by[s] || 0) + ' | ' + (WANT[s] !== undefined ? WANT[s] : 1547) + ' | ' + (kby[s] || 0) + ' |'));
