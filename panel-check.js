@@ -812,12 +812,24 @@ function staticParts() {
       if (/\.dai-box[^{]*\{[^}]*(opacity|dashed)/.test(H)) { w.push('右の四角に押せない見た目（薄い・点線）がある'); }
       /* 足し1〜6・8：daiView（上の三行・右の四角・監視の図・ます目の一つの元） */
       const LST = 'https://claude.ai/code';
-      const DD = (o) => Object.assign({ ura: { sub: { running: 2 } }, kumoWait: { state: 'waiting', runid: '12345', subj: '枠 1', mark: 'w1' }, foot: { wait: 8 }, freeMem: { at: now - 60, mb: 2970 }, rcUrl: LST, panelView: { nidaime: { fetchedAt: now - 60, wait: { n: 9, names: [] }, iki: { at: now - 60, runName: '12-a', freeMb: 6967, rc: { url: LST, at: now - 60 } } }, sandaime: { iki: { at: now - 120 } } } }, o || {});
+      const DD = (o) => Object.assign({ ura: { sub: { running: 2 } }, kumoWait: { state: 'waiting', runid: '12345', subj: '枠 1', mark: 'w1' }, foot: { wait: 8, allList: [{ kind: '今', head: '枠 1：今の仕事' }].concat([2, 3, 4, 5, 6, 7, 8, 9].map(k => ({ kind: k % 2 ? '待ち' : '預け', head: '枠 ' + k + '：待つ仕事' }))) }, freeMem: { at: now - 60, mb: 2970 }, rcUrl: LST, panelView: { nidaime: { fetchedAt: now - 60, wait: { n: 9, names: [] }, iki: { at: now - 60, runName: '12-a', freeMb: 6967, rc: { url: LST, at: now - 60 } } }, sandaime: { iki: { at: now - 120 } } } }, o || {});
       const dv = (o, one) => PCd.daiView(DD(o), now, one || { has: true });
       const it = r => r.items.map(x => x.k + ' ' + x.v).join('・');
       const V0 = dv();
       if (!(it(V0.rows[0]) === '手元 2本・雲 1本・待ち 8件・空き 2.9GB' && it(V0.rows[1]) === '手元 1本・雲 0本・待ち 9件・空き 6.8GB' && V0.rows[2].items.length === 0 && V0.rows.map(r => r.name).join(',') === '1台目,2台目,3台目')) { w.push('三行の項が「手元・雲・待ち・空き」の同じ順でない：' + V0.rows.map(it).join(' ／ ')); }
       if (!(V0.rows[0].box.top === '接続中' && V0.rows[0].box.href === LST && V0.rows[1].box.top === '接続中' && V0.rows[1].box.href === LST && V0.rows[2].box.top === '監視中' && !V0.rows[2].box.href && /^[0-9]{2}:[0-9]{2}$/.test(V0.rows[2].box.sub) && V0.rows.every(r => r.c === 'ok' && r.box.c === r.c))) { w.push('つながっている時の四角（接続中・押す先・監視中・刻・行と同じ色）が違う：' + JSON.stringify(V0.rows.map(r => r.box))); }
+      /* 枠 1172（v392）：上の「残り N件」＝今＋待ち・1台目の「待ち」＝まだ始まっていない仕事（預けも入れる・見張りの知らせ「おかしい動き」「前の止まり」「合図」は入れない）・値が無い時は出さない。数え方は remainCount 一つ */
+      {
+        const F72 = { all: 7, allList: [{ kind: '今', head: '枠 101：今の仕事' }, { kind: '待ち', head: '枠 102：待つ仕事' }, { kind: '預け', head: '枠 103：預けた仕事' }, { kind: '待ち', head: '枠 105：合図の字を直す' }, { kind: '続き', head: '（枠）全文は orders-full.jsonl の 2026-12-29 12:00:00・頭：【型：急ぎ】おかしい動きを見張りが拾った' }, { kind: '待ち', head: '前の止まり：12:01 に止まった' }, { kind: '待ち', head: '橋（合図 12:05）' }] };
+        const R72 = PCd.remainCount(F72, ''), V72 = dv({ foot: F72 }), w72 = (V72.rows[0].items.find(x => x.k === '待ち') || {}).v;
+        if (!(R72 && R72.now === 1 && R72.wait === 3 && R72.all === R72.now + R72.wait && w72 === R72.wait + '件')) { w.push('残り＝今＋待ち・1台目の待ちと同じ数（知らせ三つを外し、預けと「枠 N：合図の…」は数える）でない：' + JSON.stringify(R72) + '・' + w72); }
+        if (!(PCd.frameList(F72, '').length === R72.all && PCd.frameList(F72, '').filter(x => !x.now).length === R72.wait)) { w.push('くわしくの枠の並び（次：N件待ち）と残り・待ちの数が合わない'); }
+        const RL = PCd.remainCount(F72, '枠 103：預けた仕事（今：段）');
+        if (!(RL && RL.now === 1 && RL.all === RL.now + RL.wait && RL.wait === 2)) { w.push('今の仕事の名が替わった時の残り＝今＋待ちが合わない：' + JSON.stringify(RL)); }
+        const N1 = PCd.remainCount({ wait: 4 }, ''), N2 = PCd.remainCount({ all: 41, allList: F72.allList.slice(0, 3) }, ''), N3 = PCd.remainCount(null, ''), VW = dv({ foot: { wait: 4 } });
+        if (!(N1 === null && N2 === null && N3 === null && !VW.rows[0].items.some(x => x.k === '待ち') && VW.rows[0].why.some(x => /^1台目 待ち：/.test(x)))) { w.push('値が無い時（一覧が無い・40 件で切れた・foot が無い）に数を出す：' + JSON.stringify([N1, N2, N3, it(VW.rows[0])])); }
+        if (!(H.indexOf("rcW = core().remainCount(d.foot, jobTitleText());") >= 0 && H.indexOf("rcT = core().remainCount(") >= 0 && H.indexOf("o1.live = jobTitleText();") >= 0)) { w.push('上の「残り」（二箇所）と 1台目の待ちが remainCount と同じ今の仕事の名を使わない'); }
+      }
       const VN = PCd.daiView(null, now, { has: false });
       if (!(VN.rows.every(r => r.c === 'mada' && r.box.top === 'まだ' && !r.box.href) && VN.rows.every(r => !r.items.some(x => /\?/.test(x.v))) && !/\?/.test(JSON.stringify(PCd.daiView({}, now, { has: true }).rows.map(r => r.items))))) { w.push('何も取れない時に「まだ」の灰にならないか、「?」が出る：' + JSON.stringify(VN.rows)); }
       const V1 = PCd.daiView({}, now, { has: true });
@@ -1024,9 +1036,10 @@ function staticParts() {
       if (wl({ wait: 1, waitList: [{ at: 'a', head: 'b' }], handedList: [{ at: 'c', head: 'd', by: '雲', no: 0 }] }) === '順番待ち：a　b' + NL + '手を付けた（雲）：c　d') { ok('順番待ちの行の後に「手を付けた（雲）」の行'); } else { ng('順番待ち＋手を付けた（雲）の形が違う'); }
       {
         const ls = html.split(String.fromCharCode(10)).find(l => l.indexOf("var ftEl = $('footTag')") < 0 && l.indexOf('if (ftEl) { var ft = d.foot') >= 0) || '';
-        const run = (foot) => { const el = { textContent: '', hidden: true }; new Function('ftEl', 'd', ls)(el, { foot: foot }); return el.textContent; };
-        const t1 = run({ wait: 0, handedList: HD }), t2 = run({ wait: 2, handedList: [{ by: '雲', no: 0 }] }), t3 = run({ wait: 2 });
-        if (t1 === '待ち 0件 ／ 手を付けた（下請け） 枠 395・396' && t2 === '待ち 2件 ／ 手を付けた（雲） 1件' && t3 === '待ち 2件') { ok('下の行：「' + t1 + '」・番号が読めない時は件数・無ければ今までどおり'); } else { ng('下の行が違う：' + [t1, t2, t3].join('｜')); }
+        const PCf = require(path.join(path.dirname(SRC), 'panel-core.js')), run = (foot) => { const el = { textContent: '', hidden: true }; new Function('ftEl', 'd', 'core', 'jobTitleText', ls)(el, { foot: foot }, () => PCf, () => ''); return el.textContent; };   /* 枠 1172（v392）：下の「待ち」は panel-core.js の remainCount（foot.allList の今でない仕事・知らせは入れない） */
+        const W2 = [{ kind: '待ち', head: '枠 11：一' }, { kind: '預け', head: '枠 12：二' }, { kind: '続き', head: '（枠）全文は orders-full.jsonl の 2026-12-29 12:00:00・頭：【型：急ぎ】おかしい動きを見張りが拾った' }];
+        const t1 = run({ wait: 0, allList: [], handedList: HD }), t2 = run({ wait: 5, allList: W2, handedList: [{ by: '雲', no: 0 }] }), t3 = run({ wait: 2, allList: W2 }), t4 = run({ wait: 2 });
+        if (t1 === '待ち 0件 ／ 手を付けた（下請け） 枠 395・396' && t2 === '待ち 2件 ／ 手を付けた（雲） 1件' && t3 === '待ち 2件' && t4 === '') { ok('下の行：「' + t1 + '」・番号が読めない時は件数・無ければ今までどおり'); } else { ng('下の行が違う：' + [t1, t2, t3, t4].join('｜')); }
       }
       if (wl({ wait: 0 }) === '順番待ち：なし') { ok('0件は「順番待ち：なし」'); } else { ng('0件の字が違う'); }
       if (/言い切れない/.test(wl({}))) { ok('数が無い（言い切れない）時はその旨'); } else { ng('言い切れない時の字が無い'); }
@@ -1580,7 +1593,7 @@ function staticParts() {
           const ihenRow = iR > iS2 && iS2 > 0 && html.indexOf('id="btnIhen"') > html.indexOf('id="halfRow"') && html.indexOf('id="btnIhen"') < html.indexOf('id="halfRowAki"') && html.indexOf('id="btnYt"') > iR && html.indexOf('<ul id="ihenList"') > html.indexOf('id="narashiRow"') && html.indexOf('<ul id="ihenList"') < html.indexOf('<ul id="miwaList"');   /* 枠 1094・1096（v381）：異変の釦は猫の横へ・箱は見出しの帯のすぐ下／枠 1118 の足し13（v383）：釦は一段目（#halfRow）へ戻し、箱は釦の段の後ろ（枠 874） */
           const ihenJs = html.indexOf('function ihenItems()') >= 0 && html.indexOf("R.key !== 'red' && R.key !== 'watchStop'") >= 0 && html.indexOf("$('beatLine'); if (bl && !bl.hidden") >= 0 && html.indexOf("bt = '異変 ' + it.length + '件';") >= 0 && html.indexOf('pasteHold > Date.now()') >= 0 && html.indexOf('var tX2 = ') >= 0 && html.indexOf('tDiag(t)') >= 0;   /* 枠 833・835（v333）：異変の釦は同じ字なら書き替えない・要点の吹き出しの間は塗らない・要点の X の見分けを広げ、見分けられない写しの形を受け口へ控える */
           const faceCss = html.indexOf('#beatLine, #pipeWarn{display:none !important;}') >= 0 && html.indexOf('html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}') >= 0 && html.indexOf('  #weekJob > b, #weekJob > span:not(#wjEnd):not(#wjRemain), #footTag{display:none !important;}') >= 0;   /* 枠 1135 の足し1（v385）：見出しの小さい字はくわしくを開いても出さない（前は閉じた時だけ隠した） */
-          const remain = html.indexOf('<p class="usage-when" id="remainTag" hidden></p>') > html.indexOf('id="footGroup"') && html.indexOf("wrEl.textContent = rmW > 0 ? ('残り ' + rmW + '件') : '';") >= 0 && html.indexOf("(d.foot && typeof d.foot.wait === 'number') ? d.foot.wait : -1") >= 0 && html.indexOf("typeof d.foot.all === 'number') ? d.foot.all") >= 0;   /* 枠 837（v334）：残りは foot.all（済んでいない枠の全部）を先に見る */
+          const remain = html.indexOf('<p class="usage-when" id="remainTag" hidden></p>') > html.indexOf('id="footGroup"') && html.indexOf("wrEl.textContent = rmW > 0 ? ('残り ' + rmW + '件') : '';") >= 0 && html.indexOf("rcW = core().remainCount(d.foot, jobTitleText());") >= 0 && html.indexOf("var rmW = rcW ? rcW.all : -1;") >= 0 && html.indexOf("(rcT && rcT.all > 0) ? '残り ' + rcT.all + '件' : ''") >= 0;   /* 枠 837（v334）→枠 1172（v392）：残りは remainCount（今＋待ち・知らせは入れない）。一番上と見出しの帯の二箇所とも同じ物 */
           const yt = html.indexOf("ntPost(tp, 'yoyaku ' + u, tSay, '要点');") >= 0 && html.indexOf("tb.textContent = '要点'") >= 0 && html.indexOf('<button type="button" class="cpall" id="btnYt">要点</button>') >= 0;
           if (ihenRow && ihenJs && faceCss && remain && yt) { ok('枠 790〜793・796：三段目に「異変 N件」と「YouTube 要点」（四つの幅は揃える）・異変は見出しの帯・赤い帯・赤い行・見張りの止まりを一覧に・顔から帯と赤を外す・一番下に「残り N件」（くわしくの順番待ちと同じ foot.wait）・くわしくを開いた時の三行（版と最終確認・panel の版・待ちと起こし直し）は出さない・顔にも終了予定'); }
           else { ng('枠 790〜793・796 の字面が違う：' + JSON.stringify({ ihenRow, ihenJs, faceCss, remain, yt })); }
@@ -2382,7 +2395,7 @@ try {
   head('⑤の三 最後の合図と刻・下の数（台帳・起こし直し）');
   {
     const nowE = Math.floor(Date.now() / 1000);
-    let r = run(tmp, { state: Object.assign({}, ST['手待ち'], { ev: 'Stop', evAt: nowE - 125, foot: { wait: 3, unlinked: 2, revive: '今日 3回（固まり 1・重さ 1・0本 1）', reviveLast: '04:12' } }), notices: MIX, settle: 1500 }, 390, 844);
+    let r = run(tmp, { state: Object.assign({}, ST['手待ち'], { ev: 'Stop', evAt: nowE - 125, foot: { wait: 3, allList: [{ kind: '待ち', head: '枠 1：一' }, { kind: '待ち', head: '枠 2：二' }, { kind: '預け', head: '枠 3：三' }], unlinked: 2, revive: '今日 3回（固まり 1・重さ 1・0本 1）', reviveLast: '04:12' } }), notices: MIX, settle: 1500 }, 390, 844);
     if (!r) { ng('測れない（合図・下の数）'); }
     else {
       if (!r.evTag && !r.uWhen) { ok('枠 917：最後の合図と取得の刻の行は無い'); } else { ng('消した行が出ている（' + (r.evTag || '') + '・' + (r.uWhen || '') + '）'); }
@@ -2424,7 +2437,7 @@ try {
   head('⑤の五 下の三行が一つのまとまりに詰まっている（iPhone の幅）');
   {
     const nowE = Math.floor(Date.now() / 1000);
-    const stt = Object.assign({}, ST['手待ち'], { ev: 'Stop', evAt: nowE - 30, foot: { wait: 3, unlinked: 2, revive: '今日 3回（固まり 1・重さ 1・0本 1）', reviveLast: '04:12' } });
+    const stt = Object.assign({}, ST['手待ち'], { ev: 'Stop', evAt: nowE - 30, foot: { wait: 3, allList: [{ kind: '待ち', head: '枠 1：一' }, { kind: '待ち', head: '枠 2：二' }, { kind: '預け', head: '枠 3：三' }], unlinked: 2, revive: '今日 3回（固まり 1・重さ 1・0本 1）', reviveLast: '04:12' } });
     { const rc = run(tmp, { state: stt, notices: MIX, usage: U_OK, settle: 1500 }, 390, 844); if (!rc) { ng('測れない（閉じた時の下の三行）'); } else if ((rc.footLines || []).length === 0) { ok('枠 765：くわしくを閉じている時は下の三行（取得の刻・最後の合図・台帳）を出さない'); } else { ng('枠 765：閉じているのに下の行が出ている（' + rc.footLines.map(x => x.id).join('・') + '）'); } }
     for (const [w, h] of [[390, 844], [375, 667], [320, 568]]) {
       const r = run(tmp, { state: stt, notices: MIX, usage: U_OK, settle: 1500, kwOpen: true }, w, h);   /* 枠 765（v316）：下の三行はくわしくを開いた時（kw-open）だけ出る。開いた形で詰まりを測る */
@@ -2440,7 +2453,7 @@ try {
   head('⑤の六 並び（HTML の順そのもの）：ゲージの箱 → 使用量 → くわしく → 一覧／様子を写す → 本体の版 → panel の版 → 下の三行');
   {
     const nowE = Math.floor(Date.now() / 1000);
-    const stt = Object.assign({}, ST['手待ち'], { ev: 'Stop', evAt: nowE - 30, foot: { wait: 3, unlinked: 2, revive: '今日 3回（固まり 1・重さ 1・0本 1）', reviveLast: '04:12' } });
+    const stt = Object.assign({}, ST['手待ち'], { ev: 'Stop', evAt: nowE - 30, foot: { wait: 3, allList: [{ kind: '待ち', head: '枠 1：一' }, { kind: '待ち', head: '枠 2：二' }, { kind: '預け', head: '枠 3：三' }], unlinked: 2, revive: '今日 3回（固まり 1・重さ 1・0本 1）', reviveLast: '04:12' } });
     const WANT = 'usageTag>progBox>btnSteps>btnShots>btnCopyUrl>fVer>verTag>footGroup';   /* v207（本人の枠 六十九）：使用量はゲージの箱のすぐ下・くわしくの上 */
     for (const [w, h] of [[390, 844], [375, 667], [320, 568]]) {
       const r = run(tmp, { state: stt, notices: MIX, usage: U_OK, settle: 1500 }, w, h);

@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '391';
+  var VER = '392';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -501,10 +501,10 @@
     var pv = (d.panelView && typeof d.panelView === 'object') ? d.panelView : {};
     /* 1台目 */
     var H = honLine(d, now), it1 = [], why1 = [];
-    var fw = (d.foot && typeof d.foot === 'object' && typeof d.foot.wait === 'number' && d.foot.wait >= 0) ? Math.floor(d.foot.wait) : null;   /* 待ち＝くわしくの「順番待ち」・下の「待ち N件」と同じ foot.wait（別の数え方を作らない） */
+    var RC1 = remainCount(d.foot, (typeof one.live === 'string') ? one.live : ''), fw = RC1 ? RC1.wait : null;   /* 枠 1172（v392）：待ち＝まだ始まっていない枠（預けも入れる・見張りの知らせは入れない）。上の「残り N件」（今＋待ち）・くわしくの「次：N件待ち」と同じ remainCount。前の foot.wait（知らせを入れ、預けを入れない）はやめた */
     if (H.local !== null) { it1.push({ k: '手元', v: H.local + '本' }); } else { why1.push('1台目 手元：state.json に下請けの控え（ura）も雲待ちの台帳も無い'); }
     if (H.cloud !== null) { it1.push({ k: '雲', v: H.cloud + '本' }); } else { why1.push('1台目 雲：state.json に下請けの控え（ura）も雲待ちの台帳も無い'); }
-    if (fw !== null) { it1.push({ k: '待ち', v: fw + '件' }); } else { why1.push('1台目 待ち：見張りが待ちの数を言い切れない回（foot.wait が無い）'); }
+    if (fw !== null) { it1.push({ k: '待ち', v: fw + '件' }); } else { why1.push('1台目 待ち：枠の一覧（foot.allList）が無いか、40 件で切れていて言い切れない'); }
     if (H.mb !== null) { it1.push({ k: '空き', v: gb(H.mb) }); } else { why1.push('1台目 空き：空きメモリの控え（freeMem）が無い'); }
     var c1 = !one.has ? 'mada' : (one.lost ? 'stop' : (one.checking ? 'late' : 'ok'));
     var rcU = String(d.rcUrl == null ? '' : d.rcUrl), on1 = RC.test(rcU);
@@ -785,12 +785,28 @@
       var rel = String(x.rel || '');
       if (live && ln && no === ln) { cur = { no: no, t: name(x.head), now: true, step: String(x.step || step), rel: rel }; return; }
       if (x.kind === '今' && nums.indexOf(no) < 0) { if (!live) { cur = { no: no, t: name(x.head), now: true, step: String(x.step || ''), rel: rel }; } return; }
+      if (isNotice(x.head)) { return; }   /* 枠 1172（v392）：見張りの知らせは仕事の並びに入れない（待ち・残りの数にも入らない） */
       rest.push({ no: no, t: name(x.head), now: false, rel: rel });
     });
     if (live && !cur) { cur = { no: ln, t: lm ? step : name(live), now: true, step: '' }; }
     if (cur) { out.push(cur); }
     out = out.concat(rest); out.forEach(function (x, i) { x.n = i + 1; });
     return out;
+  }
+  /* 枠 1172（v392）：見張りの知らせ（「おかしい動き」「前の止まり」「合図」）。台帳では仕事の行と並ぶが、枠の番号で始まらない（頭は「（枠）全文は…・頭：【型：急ぎ】おかしい動き…」「橋（合図 HH:MM）」の形）。
+     枠の番号で始まる行（「枠 N：…」）は件名にその字があっても仕事として数える */
+  function isNotice(head) {
+    var h = String(head == null ? '' : head).replace(/^（橋）/, '').replace(/^[ 　]+/, '');
+    return !/^枠 ?[0-9]{2,4}/.test(h) && /おかしい動き|前の止まり|合図/.test(h);
+  }
+  /* 枠 1172（v392・本人「パネルの数が分かりにくい」）：上の「残り N件」・1台目の「待ち」・くわしくの「次：N件待ち」を一つの数え方から出す（別の物を数えない）。
+     元は frameList（foot.allList）だけ：今＝今やっている枠・待ち＝まだ始まっていない枠（順番待ち・続き・下請け・預け・知らせは入れない）・残り＝今＋待ち。
+     foot.allList が無い時と、foot-stats.js が 40 件で切った時（foot.all が一覧より多く、切れた所に知らせがあるかを言い切れない）は null（数を出さない） */
+  function remainCount(foot, live) {
+    if (!foot || typeof foot !== 'object' || !Array.isArray(foot.allList)) { return null; }
+    if (typeof foot.all === 'number' && foot.all > foot.allList.length) { return null; }
+    var F = frameList(foot, live), now = F.filter(function (x) { return x.now; }).length;
+    return { now: now, wait: F.length - now, all: F.length };
   }
   /* v287（枠 四百三十九）：表の仕事の箱の頭に出す『モデル・エフォート』の短い字。m＝{ name（statusline-last.json の model.display_name）, effort（effort.level） }。
      モデルは名の頭の語（"Fable 5.2"→Fable）。エフォートは low→低・medium→中・high→高・xhigh→特高・max→最大（知らない値はそのままの字）。取れない方は『不明』（空にしない）。 */
@@ -880,6 +896,6 @@
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
     stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
-    endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
+    endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, isNotice: isNotice, remainCount: remainCount, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow
   };
 });
