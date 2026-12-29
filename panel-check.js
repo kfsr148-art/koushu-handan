@@ -679,6 +679,20 @@ function probeSource(scene) {
         setTimeout(step, 50);
         return;
       }
+      /* 紙 1810（v408）：監視を開き、休みの二行（1台目・2台目）の釦を一度ずつ押した形（字が一番長い「もう一度押すと休ませる」）で、行・釦が箱と画面の中か・字が溢れないか・誤りが 0 かを測る。
+         鍵は入れない（S.gate を付けない）・二度目は押さないので、ntPub（本物の受け口）へは届かない */
+      if (S.kanshi1810) {
+        var kb = document.getElementById('btnKanshi'); if (kb) { kb.click(); }
+        setTimeout(function () {
+          [].slice.call(document.querySelectorAll('#kanshiBox .ys-go')).forEach(function (b) { try { b.click(); } catch (x) { window.__w1219err.push('ys-go: ' + x.message); } });
+          setTimeout(function () {
+            var bx = document.getElementById('kanshiBox'), bb = bx ? bx.getBoundingClientRect() : null, rr = function (e) { var b = e.getBoundingClientRect(); return { l: Math.round(b.left * 10) / 10, r: Math.round(b.right * 10) / 10, w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10, sw: e.scrollWidth, cw: e.clientWidth, t: txt(e) }; };
+            o.k1810 = { open: !!(bx && !bx.hidden), box: bb ? { l: bb.left, r: bb.right } : null, rows: [].slice.call(document.querySelectorAll('#kanshiBox .ks-ys')).map(rr), btns: [].slice.call(document.querySelectorAll('#kanshiBox .ys-go')).map(rr), over: document.documentElement.scrollWidth > window.innerWidth + 1, err: window.__w1219err.slice(0, 10) };
+            out2(o);
+          }, 300);
+        }, 300);
+        return;
+      }
       /* 通知の本文を写す釦（v109・通知のコピー-1）。押してから写しを拾う。 */
       if (S.pressNtfy) {
         pressNtfy();
@@ -1265,6 +1279,29 @@ function staticParts() {
       /* 枠 1202（v401・本人 12-29 19:28）：監視の下の一行は「1台目：契約切り替えボタン」（前は「一代目：見張り中」）。休みの間・届いていない時も「1台目」。釦の字（休ませる／起こす）・二度押し・送る字は今のまま */
       { const now2 = now, Y0 = PCd.yasumiView({}, now2), Y1 = PCd.yasumiView({ yasumiSt: 'te', yasumiUntil: now2 + 3600 }, now2), Y2 = PCd.yasumiView({ yasumiSt: 'auto' }, now2), Y3 = PCd.yasumiView(null, now2);
         if (!(Y0.t === '1台目：契約切り替えボタン' && Y0.btn === '休ませる' && Y0.send === 'yasumi on' && /^1台目：休み（手・[0-9]{2}:[0-9]{2} まで）$/.test(Y1.t) && Y1.btn === '起こす' && Y1.send === 'yasumi off' && Y2.t === '1台目：休み（自動・サインインし直すと戻る）' && Y3.t === '1台目：様子がまだ届いていない' && ![Y0, Y1, Y2, Y3].some(y => /代目|見張り中/.test(y.t)) && H.indexOf("set(send === 'yasumi on' ? 'もう一度押すと休ませる' : 'もう一度押すと起こす', false, 5000);") >= 0 && H.indexOf("ntPub(tp, send + ' ' + Math.floor(Date.now() / 1000))") >= 0)) { w.push('監視の下の一行が「1台目：契約切り替えボタン」（休み・届いていない時も「1台目」）でないか、釦・二度押し・送る字が変わった：' + JSON.stringify([Y0, Y1, Y2, Y3])); } }
+      /* 紙 1810（v408・本人 12-29 19:21）：1台目の行のすぐ下に 2台目の行。印が無い・on が false＝「2台目：契約切り替えボタン」休ませる『yasumi2 on』／on＝「2台目：休み（HH:MM から）」（at は日本時間・無ければ「2台目：休み」）起こす『yasumi2 off』／panelView.nidaime が無い＝「2台目：様子がまだ届いていない」釦無し。
+         押した後の様子は台ごと：1台目の一度目の後に 2台目を一度押しても送らない・1台目の字も変えない。送る字は受け口の決まり（枠 1200）『yasumi2 on|off <秒>』。yasumiSend・yasumiHtml を写しで動かす（本物の受け口へは送らない） */
+      try {
+        const atJ = now - 1800, hmJ = new Date((atJ + 9 * 3600) * 1000).toISOString().slice(11, 16);
+        const Z0 = PCd.yasumi2View ? PCd.yasumi2View({ fetchedAt: now - 60 }) : null, Z1 = PCd.yasumi2View ? PCd.yasumi2View({ yasumi: { on: false, at: atJ } }) : null, Z2 = PCd.yasumi2View ? PCd.yasumi2View({ yasumi: { on: true, at: atJ } }) : null, Z3 = PCd.yasumi2View ? PCd.yasumi2View({ yasumi: { on: true, at: 0 } }) : null, Z4 = PCd.yasumi2View ? PCd.yasumi2View(null) : null;
+        if (!(Z0 && Z0.t === '2台目：契約切り替えボタン' && Z0.btn === '休ませる' && Z0.send === 'yasumi2 on' && Z1.t === '2台目：契約切り替えボタン' && Z1.btn === '休ませる' && Z1.send === 'yasumi2 on' && Z2.t === '2台目：休み（' + hmJ + ' から）' && Z2.btn === '起こす' && Z2.send === 'yasumi2 off' && Z3.t === '2台目：休み' && Z3.btn === '起こす' && Z3.send === 'yasumi2 off' && Z4.t === '2台目：様子がまだ届いていない' && Z4.btn === '' && Z4.send === '')) { w.push('監視の 2台目の休みの行（yasumi2View）の字・釦・送る字が紙 1810 と違う：' + JSON.stringify([Z0, Z1, Z2, Z3, Z4])); }
+        const aY = H.indexOf('  var ysSent = '), bY = H.indexOf('  /* 枠 1067・1068（v379）', aY);
+        const runY = (D, gate) => { const sent = [], ctx = { $: () => null, esc: s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), core: () => PCd, lastKanshiD: D, paintKanshi: () => {}, gateCfg: () => gate, gateAsk: () => {}, YB_KEY: 'k', localStorage: { getItem: () => 'tp' }, ntPub: (tp, s) => { sent.push(s); return { then: ok => ok() }; }, setTimeout: () => 0, Math: Math, Date: { now: () => now * 1000 }, String: String };
+          vm.createContext(ctx); vm.runInContext(H.slice(aY, bY), ctx); return { ctx: ctx, sent: sent, push: s => ctx.yasumiSend({ getAttribute: () => s }), html: () => ctx.yasumiHtml() }; };
+        const btns = h => (h.match(/<button[^>]*data-send="[^"]*"[^>]*>[^<]*<\/button>/g) || []);
+        const R1 = runY({ panelView: { nidaime: { fetchedAt: now - 60, yasumi: { on: false, at: atJ } } } }, true);
+        R1.push('yasumi on'); R1.push('yasumi2 on'); const h1 = R1.html(), s1 = R1.sent.length;
+        R1.push('yasumi2 on'); const h2 = R1.html(), s2 = R1.sent.slice();
+        R1.push('yasumi2 on'); R1.push('yasumi on'); const s3 = R1.sent.slice(), h3 = R1.html();
+        const b1 = btns(h1), b2 = btns(h2), i1 = h1.indexOf('1台目：契約切り替えボタン'), i2 = h1.indexOf('2台目：契約切り替えボタン');
+        if (!(aY >= 0 && bY > aY && s1 === 0 && b1.length === 2 && i1 >= 0 && i2 > i1 && b1[0] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi on">もう一度押すと休ませる</button>' && b1[1] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi2 on">もう一度押すと休ませる</button>'
+          && s2.length === 1 && /^yasumi2 (on|off) [0-9]+$/.test(s2[0]) && s2[0] === 'yasumi2 on ' + now && b2[0] === b1[0] && b2[1] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi2 on" disabled>送った（次の見張りの巡で入る）</button>'
+          && s3.length === 2 && s3[1] === 'yasumi on ' + now && /^yasumi (on|off) [0-9]+$/.test(s3[1]) && btns(h3)[0].indexOf(' disabled>送った（次の見張りの巡で入る）') >= 0)) { w.push('2台目の休みの釦の押し（台ごとの二度押し・1台目の一度目の後に 2台目を一度押しても送らない・送る字『yasumi2 on <秒>』・送った後は押せない）が違う：' + JSON.stringify({ aY: aY, bY: bY, s1: s1, s2: s2, s3: s3, b1: b1, b2: b2, h3: btns(h3) })); }
+        const R2 = runY({ panelView: { nidaime: { yasumi: { on: true, at: atJ } } } }, false); R2.push('yasumi2 off'); R2.push('yasumi2 off'); const h4 = R2.html();
+        const R3 = runY({ yasumiSt: '' }, true), h5 = R3.html();
+        if (!(R2.sent.length === 0 && h4.indexOf('2台目：休み（' + hmJ + ' から）') >= 0 && btns(h4)[0] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi on">休ませる</button>' && btns(h4)[1] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi2 off">鍵が無い</button>'
+          && h5.indexOf('2台目：様子がまだ届いていない') > h5.indexOf('1台目：契約切り替えボタン') && btns(h5).length === 1 && (h5.match(/class="sh-i ht-i ks-ys"/g) || []).length === 2 && !/3台目/.test(h1 + h4 + h5))) { w.push('2台目の休みの行（起こす・鍵が無い・届いていない時は釦無し・三台目の行は無い）が違う：' + JSON.stringify({ sent: R2.sent, h4: h4, h5: h5 })); }
+      } catch (e) { w.push('2台目の休みの行を写しで動かせない：' + e.message); }
       if (H.indexOf('<button type="button" class="cpall" id="btnKanshi" aria-expanded="false">監視</button>') < 0 || H.indexOf('<div id="kanshiBox" class="shelfbox kanshi-box" hidden><div id="kanshiBody"></div><button type="button" class="cpall" id="btnShots" aria-expanded="false">公開 —MB</button></div>') < 0 || H.indexOf("kanshiOpen = !kanshiOpen; paintKanshi();") < 0) { w.push('監視の釦か箱が無い（枠 1209：箱は中身 #kanshiBody と一番下の「公開 —MB」）'); }
       if (H.indexOf("var kbd = $('kanshiBody') || box;") < 0 || H.indexOf("kbd.innerHTML = '<div class=\"sh-h\">監視</div>") < 0 || /box\.innerHTML = '<div class="sh-h">監視/.test(H)) { w.push('監視の箱を塗り直すと「公開 —MB」が消える（中身 #kanshiBody だけを塗る形でない）'); }
       const s0 = PCd.sandaiView(null, now), s1 = PCd.sandaiView({ iki: { at: now - 4201 } }, now), s2 = PCd.sandaiView({ iki: { at: now - 120 } }, now), s3 = PCd.sandaiView({ iki: { at: now - 4200 } }, now), s4 = PCd.sandaiView({ iki: { at: 0 }, shiraseAt: now - 600 }, now), s5 = PCd.sandaiView({ iki: { at: now - 120 } }, 0);   /* 枠 1065（v381）：印が来ている・途切れた（70 分を 1 秒越え）・印がまだ無い（知らせの刻あり／無し）・今の刻が無い */
@@ -3163,6 +3200,27 @@ try {
       if (P.over) { why.push('画面が横に溢れる'); }
       if (P.focused) { why.push('欄を開いただけで欄に focus が入る'); }
       if (why.length) { ng(w + 'x' + h + '：' + why.join('／')); } else { ok(w + 'x' + h + '：五つの釦（' + P.kids.map(k => Math.round(k.r - k.l)).join('・') + 'px）・欄・貼る・カメラ・送るとも画面の中・横に溢れない・欄に focus しない'); }
+    }
+  }
+  /* ---- 紙 1810（v408）：監視を開いた形で、休みの二行（1台目・2台目）と釦が 320px でも 390px でも箱と画面の中・字が溢れない・誤り 0（鍵は入れず一度ずつ押すだけ＝本物の受け口へは送らない） ---- */
+  head('紙 1810 監視の休みの二行（1台目・2台目）が箱と画面からはみ出さない・誤り 0（390px・320px）');
+  {
+    const nK = Math.floor(Date.now() / 1000);
+    const CK = [['2台目 起きている', { fetchedAt: nK - 60, wait: { n: 0 }, yasumi: { on: false, at: nK - 600 } }, '2台目：契約切り替えボタン'], ['2台目 休み', { fetchedAt: nK - 60, wait: { n: 0 }, yasumi: { on: true, at: nK - 600 } }, '2台目：休み（']];
+    for (const [w, h] of [[390, 844], [320, 568]]) {
+      const why = [];
+      for (const [nm, nid, t2] of CK) {
+        const r = run(tmp, { state: Object.assign({}, ST['手待ち'], { panelView: { nidaime: nid } }), notices: [], usage: U_OK, settle: 1500, kanshi1810: true }, w, h), K = r && r.k1810;
+        if (!K) { why.push(nm + '：測れない'); continue; }
+        const inn = q => q && K.box && q.l >= K.box.l - 0.5 && q.r <= K.box.r + 0.5 && q.l >= -0.5 && q.r <= w + 0.5;
+        if (!K.open) { why.push(nm + '：監視の箱が開かない'); }
+        if (K.rows.length !== 2 || K.btns.length !== 2 || K.rows[0].t.indexOf('1台目：') !== 0 || K.rows[1].t.indexOf(t2) !== 0) { why.push(nm + '：休みの行が 1台目・2台目の二つでない（' + JSON.stringify(K.rows.map(x => x.t)) + '）'); }
+        if (K.rows.concat(K.btns).some(q => !inn(q) || q.sw > q.cw + 1)) { why.push(nm + '：行か釦が箱・画面からはみ出すか字が溢れる（' + JSON.stringify({ box: K.box, rows: K.rows, btns: K.btns }) + '）'); }
+        if (K.btns.some(b => b.t !== 'もう一度押すと休ませる' && b.t !== 'もう一度押すと起こす')) { why.push(nm + '：一度押した後の釦の字が違う（' + K.btns.map(b => b.t).join('｜') + '）'); }
+        if (K.over) { why.push(nm + '：画面が横に溢れる'); }
+        if ((K.err || []).length) { why.push(nm + '：誤り ' + K.err.length + '件（' + K.err.slice(0, 3).join('｜') + '）'); }
+      }
+      if (why.length) { ng(w + 'x' + h + '：紙 1810：' + why.join('／')); } else { ok(w + 'x' + h + '：紙 1810：' + CK.map(c => c[0]).join('・') + ' で、監視の休みの二行と釦は箱と画面の中・字は溢れない・横に溢れない・誤り 0'); }
     }
   }
   /* ---- ⑤の十 札まとめ中（v188・2026-11-20 本人の枠）：控えにあるがまだ公開に見えていない札の印（cardOwedAt）がある間は待機中でなく「札まとめ中、、、」・出たら「まとめて写すヨシ！」・3分で赤「札が遅れている」・印が無ければ待機中・10秒おきに読み直す ---- */

@@ -1015,7 +1015,7 @@
   <!-- 版の印。直すたびに数字を上げる。古い写しを見ていないかの目印。 -->
   <!-- 枠 841（v335・v337 で場所を移した）：「まとめ」を押した時の三行の箱（済んだ・止まった・手が要る）。押すと閉じる。position:fixed なので置き場所は見え方に響かない（釦の段の間に置くと八つの並びの決めを崩す） -->
   <div id="matomeBox" class="matome-box" role="status" hidden></div>
-  <p class="ver" id="verTag">panel v407（12月29日）</p>
+  <p class="ver" id="verTag">panel v408（12月30日）</p>
   <div class="foot-group" id="footGroup">
   <!-- 遠隔で繋がっている会話の名と pid（v127・落ちた後の起こし-2）。state.json の rcName / rcPid。
        取れていなければ何も出さない。 -->
@@ -1034,7 +1034,7 @@
 <div id="pointBanner" hidden>おかしい所を押して</div>
 <!-- v210（本人の枠 七十四）：数え方と字の組み立て（まとめて写すの残り・頭の字・三つの箱・見込みの字）は panel-core.js 一つ。VAIO の panelView（panel-view.js）も同じ物を require する。
      ?_v= はこのパネルの版（PANEL_VER と同じ数・panel-check.js の ⑰ が揃うかを見る）。版が変われば道が変わるので、古い取り置きを掴まない。読めない・古い時は下の checkCore が一度だけ読み直す -->
-<script src="panel-core.js?_v=407"></script>
+<script src="panel-core.js?_v=408"></script>
 
 <script>
 (function () {
@@ -1059,7 +1059,8 @@
   /* 終了予定が、いまからこの秒数より先なら数字を出さない（v107・走り出しの時刻ずれ-1）。
      押し送りの側（watch-notify.ps1 の $START_FAR_H）と同じ12時間。二箇所で違う物差しを使わない。 */
   var FAR_SEC = 12 * 3600;
-  var PANEL_VER = '407';  /* v407（枠 1221・本人 12-29 21:53）：「鳴らし直す」の一覧の各行の枠の名の下に、止まっている訳の一行（panelView.stall.rows の why を「訳：」で・te が真なら頭に「手が要る」）。why も te も無い行は今のまま。長い字は折り返して全部見せる。「鳴らす」「消す」の釦と件数の数え方は変えない */
+  var PANEL_VER = '408';  /* v408（紙 1810・本人 12-29 19:21）：監視の下の休みの一行を二台ぶんに。1台目の行のすぐ下に「2台目：契約切り替えボタン」（休み＝「2台目：休み（HH:MM から）」・届いていない＝「2台目：様子がまだ届いていない」）と釦（休ませる／起こす・送る字『yasumi2 on|off <秒>』）。二度押し・送った後の60秒・鍵が無い時は1台目と同じ・押した後の様子は台ごと。1台目の字と送る字は変えない */
+  /* v407（枠 1221・本人 12-29 21:53）：「鳴らし直す」の一覧の各行の枠の名の下に、止まっている訳の一行（panelView.stall.rows の why を「訳：」で・te が真なら頭に「手が要る」）。why も te も無い行は今のまま。長い字は折り返して全部見せる。「鳴らす」「消す」の釦と件数の数え方は変えない */
   /* v406（枠 1219・本人 12-29 21:30）：釦の並びを三つ直した。「要点」を一段目の一つ目（「ヨシ待ち」と場所を入れ替え・ヨシ待ちは三段目の一つ目）・「並べ直す」を二段目の一つ目・「掘り出し」を三段目の四つ目へ。四段目（#askRow）は空きだけになったので段ごと外し、#wakariIn は段の外へ。段は三つ（前の四つの段の並べ直しの控えは読まない） */
   /* v405（枠 1214・1197・本人 12-29 20:38・19:05・21:02）：「案」の箱の頭の行の下に「控え N件」（panelView.shelf.hikaeList・新しい順・押すと案の一覧の下に並ぶ・箱の中で動かして読む）。「鳴らし直す」の各行の「鳴らす」の横に「消す」（二度押し・5 秒・『keshi <枠>』・送れた行はこの端末で隠し件数からも引く）。 */ /* v403（枠 1207・1209・1211・1212・本人 12-29 19:42〜20:09）：訳す・要点・確かめる・返しを書く・分かりやすくは押しても送らず、欄に貼ってから「送る」（分かりやすくはカメラを分けた）。五つは表の「要点」の箱（#ytBox）の中へ・くわしく（#btnSteps）を外し監視を一段目へ・公開 —MB を監視の箱の一番下へ・青い終了予定を空きの真ん中へ。枠 1210 の試し（body の印の外に =>・||・一つだけの ' を出さない）を足した */ /* v402（枠 1210・本人 12-29 19:58「画面の下に漏れた字（矢印の関数と「または」の記号）を消す」）：版の行（#verTag）の前後に漏れていた字を外し、版の行を元の p だけに戻した。見え方・働きは v401 のまま */
   /* v401（枠 1198・1201〜1206・本人 12-29 19:17〜19:40）：二台目の待ちに直に置いた紙（chokuN）を足す・二台目の「新しい」の境を 1200 秒・監視の一行「1台目：契約切り替えボタン」・画面が足した異変を『ihengamen』で記録へ・棚の釦はまだ送っていない物（n）だけ・「見渡し」と五段目を外し「案」を三段目へ・使用量を猫の下（表の上）へ */
@@ -4528,17 +4529,26 @@
   /* 枠 1115 足し1 の 3・4（v384）：監視の箱の下に、一代目の休みの一行（見張り中／休み（手・HH:MM まで）／休み（自動））と、Claude を通さない手の入り切りの釦（休ませる／起こす）。
      表の釦は増やさない。送りは今ある釦と同じ ntPub（受け口の道・押した人は鍵の字で分かる）。『yasumi on <秒>』『yasumi off <秒>』を VAIO の yoshi-btn-recv.js が受け、yasumi-ichi.ps1 が次の巡で入れる／外す。
      ＊押し違いを避けて二度押し：一度目で「もう一度押すと休ませる」（5 秒）・二度目で送る。送った後は 60 秒押せない（state.json が書き直されるまでの間）。 */
-  var ysSent = null;
-  function yasumiHtml() {
-    var Y = core().yasumiView ? core().yasumiView(lastKanshiD, Math.floor(Date.now() / 1000)) : null; if (!Y) { return ''; }
-    var lab = ysSent ? ysSent.t : Y.btn, off = !!(ysSent && ysSent.busy);
+  /* 紙 1810（v408）：1台目の行のすぐ下に 2台目の行（panel-core.js の yasumi2View・送る字は『yasumi2 on|off <秒>』＝枠 1200 の受け口）。押した後の様子（ysSent）は台ごと（'1'・'2'）に分け、片方を押している間もう片方の釦の字も働きも変えない */
+  var ysSent = { '1': null, '2': null };
+  function yasumiRow(Y, S) {
+    var lab = S ? S.t : Y.btn, off = !!(S && S.busy);
     return '<div class="sh-i ht-i ks-ys"><span class="ht-b"><span class="sh-t">' + esc(Y.t) + '</span></span>' + (Y.send ? '<button type="button" class="cpall ht-go ys-go" data-send="' + esc(Y.send) + '"' + (off ? ' disabled' : '') + '>' + esc(lab) + '</button>' : '') + '</div>';
   }
+  function yasumiHtml() {
+    var Y = core().yasumiView ? core().yasumiView(lastKanshiD, Math.floor(Date.now() / 1000)) : null; if (!Y) { return ''; }
+    var pv = (lastKanshiD && lastKanshiD.panelView && typeof lastKanshiD.panelView === 'object') ? lastKanshiD.panelView : null;
+    var Y2 = core().yasumi2View ? core().yasumi2View((pv && pv.nidaime && typeof pv.nidaime === 'object') ? pv.nidaime : null) : null;
+    return yasumiRow(Y, ysSent['1']) + (Y2 ? yasumiRow(Y2, ysSent['2']) : '');
+  }
   function yasumiSend(btn) {
-    var send = String(btn.getAttribute('data-send') || '');
-    if (!/^yasumi (on|off)$/.test(send) || (ysSent && ysSent.busy)) { return; }
-    var set = function (t, busy, ms) { var mine = ysSent = { t: t, busy: busy, send: send }; try { paintKanshi(); } catch (e) { } if (ms) { setTimeout(function () { if (ysSent === mine) { ysSent = null; try { paintKanshi(); } catch (e) { } } }, ms); } };
-    if (!ysSent || ysSent.send !== send || !ysSent.arm) { set(send === 'yasumi on' ? 'もう一度押すと休ませる' : 'もう一度押すと起こす', false, 5000); ysSent.arm = true; return; }
+    var send = String(btn.getAttribute('data-send') || ''), m = /^yasumi(2?) (on|off)$/.exec(send); if (!m) { return; }
+    var dai = m[1] ? '2' : '1', S = ysSent[dai];
+    if (S && S.busy) { return; }
+    var set = function (t, busy, ms) { var mine = ysSent[dai] = { t: t, busy: busy, send: send }; try { paintKanshi(); } catch (e) { } if (ms) { setTimeout(function () { if (ysSent[dai] === mine) { ysSent[dai] = null; try { paintKanshi(); } catch (e) { } } }, ms); } };
+    if (!S || S.send !== send || !S.arm) {
+      if (dai === '2') { set(send === 'yasumi2 on' ? 'もう一度押すと休ませる' : 'もう一度押すと起こす', false, 5000); } else { set(send === 'yasumi on' ? 'もう一度押すと休ませる' : 'もう一度押すと起こす', false, 5000); }
+      ysSent[dai].arm = true; return; }
     if (!gateCfg()) { gateAsk(); set('鍵が無い', false, 4000); return; }
     set('送っている…', true);
     var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
