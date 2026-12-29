@@ -1,0 +1,9 @@
+# tameshi16-pool.ps1 の 8 件（2026-12-30 02:29〜02:33・同時に走らせた・moto/nidaime-shigoto.ps1 は床の止めを足した後の形 dd267316…）
+OK yomenai  始めの待ち 3（列が読めないので今まで通り 3 と数える）・none 0・回りの終わり ほか・109 秒  （109 秒）
+OK aki1400  一度に 2・出した 2・1400 で出した 0・切った 0・kekka 2  （132 秒）
+OK ochi  次の数 n=7 v=1814・died 1  （135 秒）
+OK toreru  回りの中で始まった後の紙 3/3・一代目だけの紙の kekka 0・none 0・回り 1  （171 秒）
+OK toreru-old  回りの中で始まった後の紙 0/3・一代目だけの紙の kekka 0・none 3・回り 1  （171 秒）
+OK seigen  出した 8・limit 8・kekka 0・done に残った名 0・枝の紙 8／二回目の kekka 8/8  （111 秒）
+OK juu  一度に 8・出した 10・kekka 10  （177 秒）
+OK aki2400  一度に 1・kekka 4・待ちの行 1  （218 秒）
