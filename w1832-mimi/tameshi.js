@@ -289,7 +289,7 @@ if (MODE === 'matome') {
   md.push('- 配っていない牌の名を言う文 **' + bad.length + '**' + (bad.length ? '（' + bad.slice(0, 10).join(' ') + '）' : ''));
   md.push('- 字と声の片の食い違い **' + sum(x => x.seg) + '**・言い直し（同じ判定で選び直さない）の食い違い ' + sum(x => x.ctxBad) + '・人格／方言の釦（advRefresh）で耳打ちでなくなった数 ' + sum(x => x.refreshBad) + '（' + six.length + ' 手×3 回）');
   md.push('', '## 1,089 行', '');
-  if (gy) { md.push('- 組んだ行 ' + gy.rows + '・表の文 ' + gy.tableRows + '・字か声の名が voice-advice-mimi.js と違う行 **' + gy.bad.length + '**'); md.push('- 同じ文が続けて出た回 **' + gy.ren + '**（替の文が二つ以上の組 ' + gy.renKumi + '・各 20 回続けて選んだ。替の文が一つだけの組 ' + gy.hitori + ' は数えない）'); md.push('- 声の名 ' + gy.names + ' 本・手元の voice/ に無い名 **' + gy.nofile.length + '**・voice-used.txt に無い名 ' + gy.nouse); if (gy.nofile.length) md.push('', '声の無い片（紙 1826 が終わるまでは在ってよい）：', '', '```', gy.nofile.join('\n'), '```'); }
+  if (gy) { md.push('- 組んだ行 ' + gy.rows + '・表の文 ' + gy.tableRows + '・字か声の名が voice-advice-mimi.js と違う行 **' + gy.bad.length + '**'); md.push('- 同じ文が続けて出た回 **' + gy.ren + '**（替の文が二つ以上の組 ' + gy.renKumi + '・各 20 回続けて選んだ。替の文が一つだけの組 ' + gy.hitori + ' は数えない）'); md.push('- 声の名 ' + gy.names + ' 本・手元の voice/ に無い名 **' + gy.nofile.length + '**・voice-used.txt（公開の荷）に無い advy- の名 ' + gy.nouse); if (gy.nofile.length) md.push('', '声の無い片（紙 1826 が終わるまでは在ってよい）：', '', '```', gy.nofile.join('\n'), '```'); }
   md.push('', '## 幅 375', '');
   if (hb) md.push('- 幅 ' + hb.vw + ' で 1,089 行の字を判定の札の .scene-line に入れた：はみ出し **' + hb.over.length + '**', '- 判定を押した時に出た字（代表の手・執事・標準）：', ...Object.keys(hb.judged).map(k => '  - ' + k + '：' + hb.judged[k]));
   fs.writeFileSync(path.join(__dirname, 'kekka.md'), md.join('\n') + '\n', 'utf8');
