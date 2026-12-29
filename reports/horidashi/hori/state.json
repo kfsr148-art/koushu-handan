@@ -13,9 +13,9 @@
   "enforce",
   "guardra"
  ],
- "legs": 7,
- "done": false,
- "notified": false,
+ "legs": 8,
+ "done": true,
+ "notified": true,
  "total": 36461,
  "newThisRun": 3523,
  "droppedThisRun": 46,
@@ -406,63 +406,77 @@
    "src": "d-npm",
    "q": "claude 守らない",
    "cur": {
-    "from": 33500
+    "from": 37750
    },
-   "pages": 134,
-   "got": 33500,
+   "pages": 151,
+   "got": 37750,
    "neu": 8,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798539930172,
-   "zeroRun": 120,
-   "waitUntil": 1798541747856,
-   "limits": 16,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "zeroRun": 137,
+   "waitUntil": 1798542116482,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   },
   "d-npm|claude enforce": {
    "src": "d-npm",
    "q": "claude enforce",
    "cur": {
-    "from": 32750
+    "from": 36000
    },
-   "pages": 131,
-   "got": 32750,
+   "pages": 144,
+   "got": 36000,
    "neu": 84,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798541080205,
-   "zeroRun": 110,
-   "waitUntil": 1798541745057,
-   "limits": 17,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "zeroRun": 123,
+   "waitUntil": 1798542046772,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   },
   "d-npm|claude guardra": {
    "src": "d-npm",
    "q": "claude guardra",
    "cur": {
-    "from": 32750
+    "from": 38000
    },
-   "pages": 131,
-   "got": 32750,
+   "pages": 152,
+   "got": 38000,
    "neu": 76,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798541484242,
-   "zeroRun": 110,
-   "waitUntil": 1798541745756,
-   "limits": 16,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "zeroRun": 131,
+   "waitUntil": 1798542117887,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-29T10:48:49.105Z",
+ "legAt": "2026-12-29T10:57:19.266Z",
  "press": "52495984866",
- "pressLegs": 7,
+ "pressLegs": 8,
  "pressPress": "52495984866",
- "updatedAt": "2026-12-29T10:54:47.857Z"
+ "updatedAt": "2026-12-29T11:00:57.888Z",
+ "ends": {
+  "n": 19,
+  "tsukita": 13,
+  "kireta": 3,
+  "kotowari": 3,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 19 のうち尽きた 13・途中で切れた 3・断られた 3",
+ "noteAt": "2026-12-29T11:00:57.888Z"
 }
