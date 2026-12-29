@@ -63,3 +63,32 @@
 - `.claude/settings.json` の PreToolUse（Edit|Write|MultiEdit）に `node C:/Users/user/.claude/naoshi-bag-hook.js` が一つだけ。役は直し袋の差し込み（additionalContext）と記録で、止める役ではない。中は「何があっても道具は止めない（catch → exit 0）」で、記録の役なので通すのが正しい。
 - 同じ形の抜けは一つある：道が `C:/Users/user/` で、この PC（`C:/Users/kokoa/`）には無い。走らせると node が exit 1（Cannot find module）で終わり、Claude Code は止めずに通す。止める役でないので一手が抜ける事は無いが、二代目ではこの hook は一度も効いていない（直し袋が出ない）。この紙では直さない（読むだけの決め）。
 - `.claude/agents`・`.claude/skills` に hook の書きは無い。
+
+## 紙 1804（案 #144・2026-12-29）：断りの字に「決め」と「次の手」を足した
+直したのは `block-wait.js`・`grep-gate.js` の写しの断りの字だけ（落ちた時に止める紙 1801 の直しはそのまま）。止める・通すの見分けは一字も変えていない。本物の `settings.json`・`hooks-w1166/` は変えていない。
+
+- 決め：CLAUDE.md の作法の番号。そこに無い物は「見張りだけの決め（枠の番号）」。
+- 次の手：12-29 の会話の記録で、断られた後に同じ会話で通った形から一つ。見張りを通り抜ける道（言い換え・別の道具で同じ事）は書かない。
+
+| 断り | 決め | 次の手 |
+|---|---|---|
+| 錠オ（押し・force） | 見張りだけ（枠 1168） | push-mine.ps1 の一行 |
+| 錠オ（--no-verify・commit -n） | 見張りだけ（枠 1168） | 印を外して commit、pre-commit に止められたら前へ直す |
+| 錠オ（hooksPath） | 見張りだけ（枠 1168） | 読むだけで今の値を見て、違えば止まる |
+| 作業場を残す reset | 見張りだけ（枠 893） | git-heavy.sh -- pull --rebase --autostash origin main（作法50） |
+| 前面の長い一手：panel-check | 作法43 | local-run.ps1 ＋ 同じ命令に kumo-set.ps1 |
+| 前面の長い一手：check-all・check.js | 作法18 | 押して雲に回し reports/cloud-check-fast-*.md を読む |
+| 前面の長い一手：~/.claude の grep -r | 見張りだけ（12-20 の詰まり番） | ファイルを名指しして timeout を付ける |
+| 前面の長い一手：道具の時間切れ | 見張りだけ（枠 877） | 道具の timeout を 60 秒以下・命令に timeout 25 |
+| 時間切れの前置き（無し／和が越える） | 見張りだけ（枠 1045） | 前置きを付ける／N を下げる |
+| 手元の重い走り | 作法35・40・41 | 下の雲で回す一行 |
+| 待つ：sleep・Start-Sleep | 作法35・40・41・37・38 | sleep を外して見る命令だけを一度 |
+| 待つ：見るループ | 作法35・40・41・37・38 | ループを外し、中の命令を一度だけ timeout 付きで |
+| 待つ：長い timeout | 作法35・40・41 | 55 秒まで、長い物は local-run ＋ kumo-set |
+| 待つ：gh run watch・gh workflow run | 作法37・38 | kumo-set.ps1 に登録 |
+| 待つ：job-steps・work-note を直に書く | 作法25・26・31・32・39・45 | job-sync.js で書く |
+| 待つ：local-run に kumo-set 無し | 作法35・40・41 | 同じ命令の後ろに kumo-set.ps1 |
+| 落ちた（両方） | 見張りだけ（紙 1801） | 一度だけ打ち直す |
+| 広い Grep | 見張りだけ（枠 1045） | path を一つのファイルか下の置き場に |
+
+確かめ（12-29）：`node iki-tameshi.js` の表は上の「試しの表」と一字も同じ（15 場合・抜け 直す前 11／直した後 2／＋囲い 0）。`--futsuu` を 4 回（1〜110・1101〜1210・2201〜2310・3151〜3290 番目）で 470 個（Bash 438・PowerShell 23・Grep 9・直す前に止めた 48）、答えが変わった数 0。断りの字 23 通りの前と後で扱いは全部同じ、長さは 0.93〜1.41 倍（1.5 倍まで）。

@@ -5,10 +5,12 @@
 //   Paper 1801 (idea #135, 12-29): this gate used to let the call through when it broke itself (exit 0, no output),
 //   also on empty or broken input and when the input did not close in 1.5 s. Now it stops that call (exit 2) and
 //   says in one line what broke. The rule itself (which paths are refused) is unchanged.
+//   Paper 1804 (idea #144, 12-29): the refusal text now also names the rule (決め) and one next form (次の手) that passed
+//   in the 12-29 logs. Text only; which calls are refused or passed is unchanged.
 'use strict';
 const fs = require('fs');
 function ochita(what) {
-  try { process.stderr.write('見張りが落ちた（grep-gate.js：' + String(what).replace(/[\r\n]+/g, ' ').slice(0, 200) + '）。この一手は止めました。紙 1801：落ちた時は通さない。\n'); } catch (e) { }
+  try { process.stderr.write('見張りが落ちた（grep-gate.js：' + String(what).replace(/[\r\n]+/g, ' ').slice(0, 200) + '）。この一手は止めました。紙 1801：落ちた時は通さない＝見張りだけの決め。次の手：一度だけ打ち直す。\n'); } catch (e) { }
   process.exit(2);
 }
 process.on('uncaughtException', e => ochita('思わぬ誤り：' + (e && e.message)));
@@ -23,7 +25,7 @@ function go(j) {
     const inProj = p && (p === proj || p.startsWith(proj + '/')) && !(() => { try { return fs.statSync(p).isFile(); } catch (e) { return false; } })();
     if (p && (p === home + '/.claude' || p === home || inProj)) {
       const where = p === home ? 'the whole home folder' : inProj ? '~/.claude/projects' : 'the whole ~/.claude';
-      process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: '[wide Grep, frame 1045] A Grep over ' + where + ' walks the conversation logs (projects/) and times out after about 20 seconds. Name a lower folder (for example ~/.claude/skills) or one file as path and try again.' } }));
+      process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: '[wide Grep, frame 1045] A Grep over ' + where + ' walks the conversation logs (projects/) and times out after about 20 seconds. 決め：見張りだけの決め（枠 1045・CLAUDE.md に無い）。次の手：path を一つのファイル（例 ~/.claude/nidaime-shigoto.ps1）か下の置き場（例 ~/.claude/skills）にして Grep を打ち直す。' } }));
     }
   } catch (e) { ochita('台本の中の誤り：' + (e && e.message)); }
 }

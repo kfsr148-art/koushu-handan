@@ -3,8 +3,20 @@
 //   ＊stdin に hook の JSON（tool_name・tool_input.command）。当たれば stderr に訳を書いて exit 2。関門自身が壊れた時は止める（exit 2・下の ochita）。
 //   ＊紙 1801（案 #135・12-29）：前は「壊れた時は通す（catch → exit 0）」で、壊れた字・空の入力・台本の中の落ち・決めのファイルが読めない時・時間切れに黙って通していた。
 //     落ちたらその一手を止め、何が落ちたかを一行出す形に変えた。止める決めの中身は変えていない（直したのは落ちた時の扱いだけ）。
+//   ＊紙 1804（案 #144・12-29）：断りの字に「決め：どの決めか」と「次の手：代わりに打てる形を一つ」を足した（字だけ・止める／通すの見分けは変えていない）。
+//     決めは CLAUDE.md の作法の番号、そこに無い物は「見張りだけの決め」。次の手は 12-29 の記録で断られた後に通った形から選び、見張りを通り抜ける道は書かない。
 const fs = require('fs'), path = require('path');
-function ochita(what) { try { process.stderr.write('見張りが落ちた（block-wait.js：' + String(what).replace(/[\r\n]+/g, ' ').slice(0, 200) + '）。この一手は止めました。紙 1801：落ちた時は通さない。\n'); } catch (e) { } try { fs.appendFileSync(path.join(__dirname, 'block-wait.log'), '落ちた（止めた）：' + String(what).slice(0, 200) + ' (js)\n'); } catch (e) { } process.exit(2); }
+const kt = (kime, te) => '決め：' + kime + '。次の手：' + te + '。';
+function matsuKt(why) {   // 待つための命令（why）ごとの決めと次の手
+  if (/^(sleep|Start-Sleep)$/.test(why)) return kt('作法35・40・41（sleep は使わない）・37・38', 'sleep を外し、見る命令だけを一度打つ');
+  if (/段の台帳/.test(why)) return kt('作法25・26・31・32・39・45（控え・台帳・札）', 'node ~/.claude/job-sync.js <出来事> で書く');
+  if (/local-run/.test(why)) return kt('作法35・40・41（local-run.ps1 ＋ kumo-set.ps1）', '同じ命令の後ろに ; powershell -File ~/.claude/kumo-set.ps1 -State waiting … を付ける');
+  if (/^長い timeout/.test(why)) return kt('作法35・40・41（前面の命令は 3 分以内）', 'timeout を 55 秒までにし、長い物は local-run.ps1 ＋ kumo-set.ps1 で');
+  if (/gh run watch/.test(why)) return kt('作法37・38（雲の走り）', '待ちを kumo-set.ps1 に登録して手番を閉じる');
+  if (/gh workflow run/.test(why)) return kt('作法37・38（雲の走り）', '同じ命令の後ろに kumo-set.ps1 の登録を付ける');
+  return kt('作法35・40・41（終わりを繰り返し見るループは使わない）・37・38', 'ループを外し、中の見る命令を一度だけ timeout 付きで打つ');
+}
+function ochita(what) { try { process.stderr.write('見張りが落ちた（block-wait.js：' + String(what).replace(/[\r\n]+/g, ' ').slice(0, 200) + '）。この一手は止めました。紙 1801：落ちた時は通さない＝見張りだけの決め。次の手：一度だけ打ち直す。\n'); } catch (e) { } try { fs.appendFileSync(path.join(__dirname, 'block-wait.log'), '落ちた（止めた）：' + String(what).slice(0, 200) + ' (js)\n'); } catch (e) { } process.exit(2); }
 process.on('uncaughtException', e => ochita('思わぬ誤り：' + (e && e.message)));
 process.stdin.on('error', e => ochita('stdin の誤り：' + (e && e.message)));
 setTimeout(() => ochita('時間切れ（7 秒で入力が閉じない・settings の上限 10 秒の前に止める）'), 7000).unref();
@@ -81,7 +93,10 @@ process.stdin.on('end', () => {
     {
       const o = jouO(c);
       if (o) {
-        process.stderr.write('弾きました（錠オ：' + o + '）。枠 1168：検査を飛ばす印（--no-verify・commit -n）、core.hooksPath の書き換え（git config・-c）、force の押し、push-mine.ps1 を通らない git push は走らせない。押すのは powershell -NoProfile -ExecutionPolicy Bypass -File ~/.claude/push-mine.ps1 -Repo <倉の道> だけ。止められたら別の書き方で同じ事をせず、命令と出た字を書いて止まる（錠オは外れません）。\n');
+        const te = /検査を飛ばす/.test(o) ? '印を外して git commit を打ち、pre-commit に止められたら前へ直す'
+          : /hooksPath/.test(o) ? 'git config core.hooksPath で今の値を読むだけにし、違えば字を書いて止まる'
+          : 'powershell -NoProfile -ExecutionPolicy Bypass -File ~/.claude/push-mine.ps1 -Repo <倉の道>';
+        process.stderr.write('弾きました（錠オ：' + o + '）。枠 1168：検査を飛ばす印（--no-verify・commit -n）、core.hooksPath の書き換え（git config・-c）、force の押し、push-mine.ps1 を通らない git push は走らせない。止められたら別の書き方で同じ事をせず、命令と出た字を書いて止まる（錠オは外れません）。' + kt('見張りだけの決め（枠 1168・CLAUDE.md に無い）', te) + '\n');
         log('block-wait.log', hhmm(true) + '  弾いた（錠オ：' + o + '）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)');
         try { log('jou-o.log', hhmm(true) + '\t' + o + '\t' + c.slice(0, 120).replace(/[\r\n\t]+/g, ' ')); } catch (e) { }
         process.exitCode = 2; return;
@@ -108,7 +123,7 @@ process.stdin.on('end', () => {
     // 枠 893（2026-12-18）：koushu-handan で「--hard でない reset」を origin/ へ打つと、手元の main だけが進み作業場は古いまま残る。
     //   12-15 04:18 から窓がこれで追い付き、音量合わせ（12-14）の前の古い声 35,662本が commit されないまま作業場に残った。koushu-state は外す（機械が書き直す置き場）。
     if (!why && /\bgit\b[^;&|\n]*\breset\b[^;&|\n]*\borigin\//i.test(c) && !/--hard\b/i.test(c) && !/koushu-state/i.test(c)) {
-      process.stderr.write('弾きました（作業場を残す reset：git reset が --hard でなく origin/ を指している）。枠 893：手元の main だけが進み、作業場の古いファイル（声 35,662本など）が変更として残る。追い付くのは bash ~/.claude/git-heavy.sh -- pull --rebase --autostash origin main か、名指しの cherry-pick で。\n');
+      process.stderr.write('弾きました（作業場を残す reset：git reset が --hard でなく origin/ を指している）。枠 893：手元の main だけが進み、作業場の古いファイル（声 35,662本など）が変更として残る。' + kt('見張りだけの決め（枠 893）', 'bash ~/.claude/git-heavy.sh -- pull --rebase --autostash origin main（重い git は git-heavy.sh・作法50）') + '\n');
       log('block-wait.log', hhmm(true) + '  弾いた（作業場を残す reset・枠 893）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)');
       process.exitCode = 2; return;
     }
@@ -118,34 +133,36 @@ process.stdin.on('end', () => {
     // 枠 1045 の 1：名があるだけの読む命令は上で通すようにしたので、ここも読むだけでない時だけ飛ばす（見張りを弱めない）
     if (!why && !(/local-run\.ps1/i.test(c) && !readsOnly(c))) {
       const tl = Number((j.tool_input && j.tool_input.timeout) || 0);
-      let lg = '';
-      if (/\bnode[ ]+(?:[^ ;&|]*[\/])?panel-check\.js\b/i.test(c)) lg = 'panel-check（--static も手元で 2 分を超える）';
-      else if (/\bcheck-all\b/i.test(c)) lg = 'check-all';
-      else if (/\bnode[ ]+(?:[^ ]*[\/])?(?:adv-)?check\.js\b/i.test(c)) lg = 'check.js／adv-check.js';
+      let lg = '', lk = '', lt = '';
+      const KUMO = 'local-run.ps1 で切り離し、同じ命令に kumo-set.ps1 の登録を付けて手番を閉じる';
+      if (/\bnode[ ]+(?:[^ ;&|]*[\/])?panel-check\.js\b/i.test(c)) { lg = 'panel-check（--static も手元で 2 分を超える）'; lk = '作法43（全部の panel-check は雲）'; lt = KUMO; }
+      else if (/\bcheck-all\b/i.test(c)) { lg = 'check-all'; lk = '作法18（本体の検査は雲）'; lt = '押して雲に回し、reports/cloud-check-fast-*.md を読む'; }
+      else if (/\bnode[ ]+(?:[^ ]*[\/])?(?:adv-)?check\.js\b/i.test(c)) { lg = 'check.js／adv-check.js'; lk = '作法18（本体の検査は雲）'; lt = '押して雲に回し、reports/cloud-check-fast-*.md を読む'; }
       // 2026-12-20（詰まり番 06:22）：~/.claude を丸ごと探す grep -r は会話の記録まで読み、裏に回って 12 分残った（窓は止まっているのにパネルが作業中）。timeout を付けるか、ファイルを名指しすれば通る
-      else if (c.split(/[;|&\n]+/).some(g => /(^|[ (])[ef]?grep[ ]/.test(g) && !/(^|[ (])timeout[ ]+[0-9]/.test(g) && /[ ](-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)(?=[ ])/.test(g) && (/\.claude\/?["']?(?=[ ]|$)/.test(g) || (/\bcd[ ]+[^;|&\n]*\.claude\/?["']?[ ]*([;|&\n]|$)/.test(c) && /[ ]\.\/?(?=[ ]|$)/.test(g))))) lg = '~/.claude を丸ごと探す grep -r（12 分かかった。ファイルを名指しするか、前の事は omoide.js で探す）';
-      else if (tl > 60000) lg = '道具の時間切れ ' + Math.round(tl / 1000) + ' 秒（60 秒まで）';
-      if (lg) { process.stderr.write('弾きました（前面の長い一手：' + lg + '）。枠 877：前面の一手は 30 秒まで（鈴が 1 分以内に窓へ届くように）。手元で要る検査は local-run.ps1 で切り離して kumo-set.ps1 に載せ、手番を閉じる。雲で回せる物は雲へ（作法18・43）。\n'); log('block-wait.log', hhmm(true) + '  弾いた（前面の長い一手：' + lg + '）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)'); process.exitCode = 2; return; }
+      else if (c.split(/[;|&\n]+/).some(g => /(^|[ (])[ef]?grep[ ]/.test(g) && !/(^|[ (])timeout[ ]+[0-9]/.test(g) && /[ ](-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)(?=[ ])/.test(g) && (/\.claude\/?["']?(?=[ ]|$)/.test(g) || (/\bcd[ ]+[^;|&\n]*\.claude\/?["']?[ ]*([;|&\n]|$)/.test(c) && /[ ]\.\/?(?=[ ]|$)/.test(g))))) { lg = '~/.claude を丸ごと探す grep -r（12 分かかった。ファイルを名指しするか、前の事は omoide.js で探す）'; lk = '見張りだけの決め（12-20 の詰まり番）'; lt = 'ファイルを名指しして timeout を付ける（例 timeout 25 grep -n <字> job-sync.js kumo-wait.ps1）'; }
+      else if (tl > 60000) { lg = '道具の時間切れ ' + Math.round(tl / 1000) + ' 秒（60 秒まで）'; lk = '見張りだけの決め（枠 877・作法35 の 3 分より狭い）'; lt = '道具の timeout を 60 秒以下にし、命令に timeout 25 を付けて打ち直す'; }
+      if (lg) { process.stderr.write('弾きました（前面の長い一手：' + lg + '）。枠 877：前面の一手は 30 秒まで（鈴が 1 分以内に窓へ届くように）。' + kt(lk, lt) + '\n'); log('block-wait.log', hhmm(true) + '  弾いた（前面の長い一手：' + lg + '）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)'); process.exitCode = 2; return; }
     }
     // 枠 1045 の 1（2026-12-25）：前面の Bash が道具の時間切れで背後へ回る（12-19〜24 の記録で 81 行・うち前置き無し 56）。上の決めは「道具に 60 秒を超える時間切れ」と名の分かった検査しか見ないので、
     //   遅くなりうる頭（狭い版：git status・log・ls-tree／grep -r／ls -t・-R。広い版は git show・diff・grep と ls の glob・node omoide.js も）に timeout の前置きが無い一手と、timeout の和が道具の時間切れを越える一手を、前置きを付けよと言って弾く。
     //   書き込みの git（add・commit・fetch・push など）は見ない（途中で切ると index.lock が残る）。PowerShell は見ない。決めは mae-timeout.js（読めない時は止める・紙 1801）。戻し方：この塊を消す。
     if (!why && tool === 'Bash') {
       let mt = null; try { mt = require(path.join(D, 'mae-timeout.js')).check(c, (j.tool_input && j.tool_input.timeout) || 0, { narrow: process.env.MT_WIDE !== '1' }); } catch (e) { log('block-wait.log', hhmm(true) + '  前置きの決めが読めない：' + e.message); ochita('前置きの決め mae-timeout.js が読めない：' + e.message); }   // 既定は狭い版（当て直しで弾く数が広い版の半分強・拾う背後は 25/34）。広い版は作り値 MT_WIDE=1
-      if (mt) { process.stderr.write('弾きました（時間切れの前置き：' + mt.why + '）。枠 877・1045：前面の一手は 30 秒まで。遅くなりうる命令は一つずつ頭に `timeout N`（55 秒まで・推し 25）を付け、timeout の和＋5 秒を道具の timeout より短くして打ち直す（背後へ回ると返りを読み直す手間になる）。書き込みの git（add・commit・fetch）には付けない。\n'); log('block-wait.log', hhmm(true) + '  弾いた（時間切れの前置き：' + mt.why + '）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)'); process.exitCode = 2; return; }
+      if (mt) { process.stderr.write('弾きました（時間切れの前置き：' + mt.why + '）。枠 877・1045：前面の一手は 30 秒まで。遅くなりうる命令は一つずつ頭に `timeout N`（55 秒まで・推し 25）を付け、timeout の和＋5 秒を道具の timeout より短くする。書き込みの git（add・commit・fetch）には付けない。'
+        + kt('見張りだけの決め（枠 1045・mae-timeout.js）', /^timeout の和/.test(mt.why) ? 'N を下げて打ち直す（例 timeout 22 → timeout 20）' : '前置きを付けて打ち直す（例 timeout 10 git log --oneline -3）') + '\n'); log('block-wait.log', hhmm(true) + '  弾いた（時間切れの前置き：' + mt.why + '）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)'); process.exitCode = 2; return; }
     }
     // 2026-11-27 橋の枠 三百七十八：5分を超える重い物（見本130局・ヘッドレスのブラウザの走りなど）を手元で起こす命令を弾き、雲で回す一行を返す（決めは heavy-local.js）
     if (!why) {
       let hit = null, adv = '';
       try { const H = require(path.join(D, 'heavy-local.js')); hit = H.heavyCommand(c); if (hit) adv = H.cloudAdvice(hit); } catch (e) { log('block-wait.log', hhmm(true) + '  重い物の決めが読めない：' + e.message); ochita('重い物の決め heavy-local.js が読めない：' + e.message); }
       if (hit) {
-        process.stderr.write('弾きました（手元の重い走り：' + hit.name + '）。作法40・41：5分を超える重い物は手元で回さず雲で回す。\n' + adv + '\n');
+        process.stderr.write('弾きました（手元の重い走り：' + hit.name + '）。作法40・41：5分を超える重い物は手元で回さず雲で回す。' + kt('作法35・40・41（長い命令）', '下の一行で雲に回す') + '\n' + adv + '\n');
         log('block-wait.log', hhmm(true) + '  弾いた（手元の重い走り：' + hit.name + '）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)');
         process.exitCode = 2; return;
       }
     }
     if (why) {
-      process.stderr.write('弾きました（待つための命令：' + why + '）。作法38：窓の中で待たない。待つなら ~/.claude/kumo-set.ps1 で雲待ちに登録して（-State waiting -Mark <印> -Subj <題> -Sha <commit> [-Workflow …（手元の長い仕事は local:<終わりの印のファイル>・local-run.ps1）] -Eta HH:mm -Next <続きの指示>）、手番を閉じる。常駐が終わりを見て起こしてくれる。run_in_background は使わない（作法40）。\n');
+      process.stderr.write('弾きました（待つための命令：' + why + '）。作法38：窓の中で待たない。待つなら ~/.claude/kumo-set.ps1 で雲待ちに登録して（-State waiting -Mark <印> -Subj <題> -Sha <commit> [-Workflow …（手元の長い仕事は local:<終わりの印のファイル>・local-run.ps1）] -Eta HH:mm -Next <続きの指示>）、手番を閉じる。常駐が終わりを見て起こしてくれる。run_in_background は使わない（作法40）。' + matsuKt(why) + '\n');
       log('block-wait.log', hhmm(true) + '  弾いた（' + why + '）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)');
       process.exit(2);
     }
