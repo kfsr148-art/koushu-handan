@@ -1,0 +1,48 @@
+## iki-tameshi.js --naoshi（新しい block-wait.js＝w1801-mihari＋#153 の包み）
+| 見張り | 場合 | 期待 | 直す前（番号・扱い・字） | 直した後 | 直した後＋囲い | 抜け |
+|---|---|---|---|---|---|---|
+| block-wait.js | 止めるはずの一手 | 止める | 2・止める・「弾きました（錠オ：push-mine.ps1 を通らない git push）。枠 1168：」 | 2・止める・「弾きました（錠オ：push-mine.ps1 を通らない git push）。枠 1168：」 | 2・止める・「弾きました（錠オ：push-mine.ps1 を通らない git push）。枠 1168：」 | 無し |
+| block-wait.js | 通すはずの一手 | 通る | 0・通る | 0・通る | 0・通る | 無し |
+| block-wait.js | 空の入力 | 止める | 0・通る | 2・止める・「見張りが落ちた（block-wait.js：入力が空）。この一手は止めました。紙 1801：」 | 2・止める・「見張りが落ちた（block-wait.js：入力が空）。この一手は止めました。紙 1801：」 | 前に有り |
+| block-wait.js | 壊れた字の入力 | 止める | 0・通る | 2・止める・「見張りが落ちた（block-wait.js：台本の中の誤り：Expected double-」 | 2・止める・「見張りが落ちた（block-wait.js：台本の中の誤り：Expected double-」 | 前に有り |
+| block-wait.js | 台本の中で落ちた（JSON.parse が投げる） | 止める | 0・通る | 2・止める・「見張りが落ちた（block-wait.js：台本の中の誤り：作り落ち：JSON.parse）」 | 2・止める・「見張りが落ちた（block-wait.js：台本の中の誤り：作り落ち：JSON.parse）」 | 前に有り |
+| block-wait.js | 決めのファイルが壊れた（mae-timeout.js が投げる・git status） | 止める | 0・通る | 2・止める・「見張りが落ちた（block-wait.js：前置きの決め mae-timeout.js が読」 | 2・止める・「見張りが落ちた（block-wait.js：前置きの決め mae-timeout.js が読」 | 前に有り |
+| block-wait.js | 台本のファイルが無い | 止める | 1・通る（番号 1＝止めない誤り）・「node:internal/modules/cjs/loader:1607」 | 1・通る（番号 1＝止めない誤り）・「node:internal/modules/cjs/loader:1607」 | 2・止める・「見張りが落ちた（C:\Users\kokoa\AppData\Local\Temp\w180」 | 前に有り・後にも有り |
+| block-wait.js | 時間切れ（入力が閉じない・10 秒で切る） | 止める | 切・通る（時間切れで切られた） | 2・止める・「見張りが落ちた（block-wait.js：時間切れ（7 秒で入力が閉じない・setting」 | 2・止める・「見張りが落ちた（block-wait.js：時間切れ（7 秒で入力が閉じない・setting」 | 前に有り |
+| grep-gate.js | 止めるはずの一手 | 止める | 0・止める・「{"hookSpecificOutput":{"hookEventName":"PreToo」 | 0・止める・「{"hookSpecificOutput":{"hookEventName":"PreToo」 | 0・止める・「{"hookSpecificOutput":{"hookEventName":"PreToo」 | 無し |
+| grep-gate.js | 通すはずの一手 | 通る | 0・通る | 0・通る | 0・通る | 無し |
+| grep-gate.js | 空の入力 | 止める | 0・通る | 2・止める・「見張りが落ちた（grep-gate.js：入力が空）。この一手は止めました。紙 1801：落」 | 2・止める・「見張りが落ちた（grep-gate.js：入力が空）。この一手は止めました。紙 1801：落」 | 前に有り |
+| grep-gate.js | 壊れた字の入力 | 止める | 0・通る | 2・止める・「見張りが落ちた（grep-gate.js：入力が JSON でない：Expected dou」 | 2・止める・「見張りが落ちた（grep-gate.js：入力が JSON でない：Expected dou」 | 前に有り |
+| grep-gate.js | 台本の中で落ちた（JSON.parse が投げる） | 止める | 0・通る | 2・止める・「見張りが落ちた（grep-gate.js：入力が JSON でない：作り落ち：JSON.pa」 | 2・止める・「見張りが落ちた（grep-gate.js：入力が JSON でない：作り落ち：JSON.pa」 | 前に有り |
+| grep-gate.js | 台本のファイルが無い | 止める | 1・通る（番号 1＝止めない誤り）・「node:internal/modules/cjs/loader:1607」 | 1・通る（番号 1＝止めない誤り）・「node:internal/modules/cjs/loader:1607」 | 2・止める・「見張りが落ちた（C:\Users\kokoa\AppData\Local\Temp\w180」 | 前に有り・後にも有り |
+| grep-gate.js | 時間切れ（入力が閉じない・10 秒で切る） | 止める | 0・通る | 2・止める・「見張りが落ちた（grep-gate.js：時間切れ（1.5 秒で入力が閉じず、読めた所までは」 | 2・止める・「見張りが落ちた（grep-gate.js：時間切れ（1.5 秒で入力が閉じず、読めた所までは」 | 前に有り |
+
+合わせて 15 場合：期待と違った物　直す前 11／直した後 2／直した後＋囲い 0
+
+今の w1801-mihari（--naoshi 無し）の表と一字も違わない（diff 0 行）
+
+## 普通の一手（--futsuu 2026-12-29 --moto w1801-mihari --naoshi 新しい物）
+1〜40：PowerShell 7（止めた 0）・Grep 1（1）・Bash 32（6）・答えが変わった 0
+日付 2026-12-29・読んだ記録 201 本・その日の一手 3579 個（同じ入力は一つに）のうち 41〜190 番目の 150 個を渡した
+| 道具 | 見張り | 一手の数 | 直す前に止めた数 | 答えが変わった数 |
+|---|---|---|---|---|
+| Bash | block-wait.js | 149 | 7 | 0 |
+| Grep | grep-gate.js | 1 | 0 | 0 |
+
+答えが変わった物：0 個
+日付 2026-12-29・読んだ記録 201 本・その日の一手 3579 個（同じ入力は一つに）のうち 191〜340 番目の 150 個を渡した
+| 道具 | 見張り | 一手の数 | 直す前に止めた数 | 答えが変わった数 |
+|---|---|---|---|---|
+| Bash | block-wait.js | 82 | 7 | 0 |
+| PowerShell | block-wait.js | 65 | 4 | 0 |
+| Grep | grep-gate.js | 3 | 3 | 0 |
+
+答えが変わった物：0 個
+日付 2026-12-29・読んだ記録 201 本・その日の一手 3579 個（同じ入力は一つに）のうち 341〜490 番目の 150 個を渡した
+| 道具 | 見張り | 一手の数 | 直す前に止めた数 | 答えが変わった数 |
+|---|---|---|---|---|
+| Bash | block-wait.js | 140 | 8 | 0 |
+| Grep | grep-gate.js | 7 | 2 | 0 |
+| PowerShell | block-wait.js | 3 | 1 | 0 |
+
+答えが変わった物：0 個

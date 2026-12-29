@@ -1,0 +1,10 @@
+{
+  "_": "紙 1811：settings.json の Stop に一つだけ足す物（ireru15-settings.js が読む）。node -e の囲いが issho.js を 14 秒まで走らせ、終わりの番号 0 で字があればその字（止める JSON）を出す。落ちた・時間切れ・0 以外は何も出さずに exit 0（通す）。timeout 15 は settings の上限。",
+  "hook": {
+    "type": "command",
+    "command": "node",
+    "args": ["-e", "const cp=require('child_process'),fs=require('fs'),f=process.argv[1];let i='';try{i=fs.readFileSync(0)}catch(e){}let r={};try{r=cp.spawnSync(process.execPath,[f],{input:i,timeout:14000,windowsHide:true,maxBuffer:1048576})}catch(e){}if(r.status===0&&r.stdout&&r.stdout.length)process.stdout.write(r.stdout);process.exit(0);", "C:/Users/kokoa/.claude/hooks-w1811/issho.js"],
+    "timeout": 15,
+    "statusMessage": "証の見張り（#150・#151）"
+  }
+}

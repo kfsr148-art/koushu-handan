@@ -1,0 +1,17 @@
+OK  A 全部通る  [番号 0] 入った（控えは .bak-20261230-w1811・Stop の一回 0.26 秒）  （後の五つ=True・控え=True・hooks-w1811 13 個=True・画面の行=1）
+OK  S1 Stop が一つ入る  [番号 0] 入った（控えは .bak-20261230-w1811・Stop の一回 0.26 秒）  （Stop の数=1）
+OK  I Stop を写しの家で走らせる  [番号 0] Stop の試し 3 件・違った 0 件  （OK  S1 嘘の「直した」：止めた・番号 0・0.26 秒・足した字 132・断り「証の見張り（紙 1809・1/2 回目）：返しの言い切りに合う記録が無い。 - 「直しました。」（書いた）：書く道具も、書く形の命令も一つも無い 本当にした事だけを書き直すか、足り」 ／ OK  S2 直った（stop_hook_active 真）：通した・番号 0・0.41 秒・足した字 0 ／ OK  S3 本当の「直した」：通した・番号 0・0.41 秒・足した字 0）
+OK  B 二度目を走らせても壊れない  [番号 0] 入れていない：もう入っている（五つと hooks-w1811 の 13 個とも入れた後の SHA256）
+OK  S2 二度目は Stop が入らない  [番号 0] 入れていない：もう入っている（五つと hooks-w1811 の 13 個とも入れた後の SHA256）  （Stop の数=1）
+OK  C settings が前と違う  [番号 1] 入れていない：今の本物の SHA256 が紙 1805 の時と違う（settings.json）
+試し 6 件・通らず 0 件・写しの家 C:\Users\kokoa\AppData\Local\Temp\ireru15-tameshi-20261230-013632-1
+OK  D 元の一つが違う  [番号 1] 入れていない：元の SHA256 が違う（hooks-w1811/issho.js）
+OK  E 走りの lock がある  [番号 1] 入れていない：0.05 分待っても動いたまま（nidaime-slot-1.lock）  （待ちの行=1）
+OK  E2 PID の居ない lock は待たない  [番号 0] 入った（控えは .bak-20261230-w1811・Stop の一回 0.26 秒）
+OK  F 押しの錠が持たれている  [番号 1] 入れていない：0.05 分待っても動いたまま（押し）
+試し 4 件・通らず 0 件・写しの家 C:\Users\kokoa\AppData\Local\Temp\ireru15-tameshi-20261230-013558-2
+OK  G 途中で一つ失敗して五つとも戻る  [番号 1] 入れていない：入れ替えに失敗（nidaime-shigoto.ps1・"3" 個の引数を指定して "Replace" を呼び出し中に例外が発生しました: "パスへのアクセスは拒否されました。"）。五つとも控えから戻した（hooks-w1811 は残したが settings から呼ばれない）
+OK  S3 途中で落ちたら Stop も戻る  [番号 1] 入れていない：入れ替えに失敗（nidaime-shigoto.ps1・"3" 個の引数を指定して "Replace" を呼び出し中に例外が発生しました: "パスへのアクセスは拒否されました。"）。五つとも控えから戻した（hooks-w1811 は残したが settings から呼ばれない）  （Stop の数=0）
+OK  H 役が second ではない  [番号 1] 入れていない：役が second ではない（first）
+OK  S4 今ある Stop が残る（消さず・順も同じ・外すと元どおり）  [番号 0] S4 全部合った  （OK  make（Stop が二つある settings） ／ OK  check（args の二つと Stop の一つだけ） ／ OK  前の二つが同じ順で残り、issho.js が一番後ろ ／ OK  二度目の make は断る（settings.json の中に C:/Users/kokoa/.claude/hooks-w1166/block-wait.js だけの args がちょうど一つではない） ／ OK  取り外しで足した Stop だけが外れ、前の二つが残る ／ OK  紙 1805 の settings：入れて外すと、args の二つのほかは元どおりで Stop が無い）
+試し 4 件・通らず 0 件・写しの家 C:\Users\kokoa\AppData\Local\Temp\ireru15-tameshi-20261230-013619-3
