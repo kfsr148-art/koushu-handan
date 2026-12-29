@@ -342,7 +342,10 @@
     box.innerHTML = '<div class="sh-h">止まった枠（見込みの刻を過ぎて段が進んでいない）' + (S && Number(S.at) > 0 ? '・' + hmJst(S.at) + ' に見た' : '') + '</div>'
       + (rows.length ? rows.map(function (x) {
         var no = String(x.no), st = narashiSent[no], at = narashiAt(no, nowS), lab = st ? st.t : (at ? '鳴らした ' + hmJst(at) : '鳴らす'), off = !!(st && st.busy) || !!at;
-        return '<div class="sh-i ht-i"><span class="ht-b"><span class="sh-t">枠 ' + esc(no) + '・' + (x.min | 0) + '分進んでいない</span><span class="sh-m">' + esc(String(x.name || '')) + ((x.over | 0) > 0 ? '・見込みを ' + (x.over | 0) + '分過ぎた' : '') + '</span></span><span class="nr-bt"><button type="button" class="cpall ht-go nr-go" data-no="' + esc(no) + '"' + (off ? ' disabled' : '') + '>' + esc(lab) + '</button>' + keshiCell(no) + '</span></div>';
+        /* 枠 1221（v407・本人 12-29 21:53）：一代目が足す why（訳の一行）と te（本人の手が要るか）を枠の名の下に一行。why も te も無い行は今のまま。長い字は .nr-why で折り返して全部見せる */
+        var why = (typeof x.why === 'string') ? x.why.trim() : '', te = x.te === true;
+        var whyL = (why || te) ? '<span class="sh-m nr-why">' + (te ? '<b class="nr-te">手が要る</b>' + (why ? '・' : '') : '') + (why ? '訳：' + esc(why) : '') + '</span>' : '';
+        return '<div class="sh-i ht-i"><span class="ht-b"><span class="sh-t">枠 ' + esc(no) + '・' + (x.min | 0) + '分進んでいない</span><span class="sh-m">' + esc(String(x.name || '')) + ((x.over | 0) > 0 ? '・見込みを ' + (x.over | 0) + '分過ぎた' : '') + '</span>' + whyL + '</span><span class="nr-bt"><button type="button" class="cpall ht-go nr-go" data-no="' + esc(no) + '"' + (off ? ' disabled' : '') + '>' + esc(lab) + '</button>' + keshiCell(no) + '</span></div>';
       }).join('') : '<p class="sh-i">' + (S ? '止まった枠は無い。' : '止まった枠の様子がまだ届いていない（VAIO の見張りが次に state.json を書くと出る）。') + '</p>');
   }
   /* 枠 1135（v385）：休みの一行と釦の送り（yasumiSend・押しの受け）は、監視の図（paintKanshi）より前へ移した（図は見るだけ・枠 1118 の決め。中身は v384 のまま） */

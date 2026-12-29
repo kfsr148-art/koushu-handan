@@ -601,6 +601,8 @@
   .shelfbox .ht-go[disabled]{opacity:0.5;}
   .shelfbox .nr-bt{flex:0 0 auto; display:flex; gap:6px; align-items:center;}   /* 枠 1197（v405）：「鳴らす」と「消す」を横に並べる（どちらも .ht-go の同じ大きさ・形）。長い字は釦の中で折り返す */
   .shelfbox .nr-bt .ht-go{max-width:88px; white-space:normal; line-height:1.25;}
+  .shelfbox .nr-why{white-space:normal; overflow-wrap:anywhere; word-break:break-word;}   /* 枠 1221（v407）：止まっている訳の一行（長い字も折り返して全部見せる・箱からはみ出さない） */
+  .shelfbox .nr-te{font-weight:700; color:#e0645a;}
   .shelfbox .hk-go{display:block; margin:4px 0 2px;}   /* 枠 1214（v405）：案の箱の頭の行の下の「控え N件」 */
   .shelfbox .hk-h{margin:10px 0 0;}
   .shelfbox .hk-list{max-height:50vh; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;}   /* 60 件でも箱の中で動かして読む（画面からはみ出さない） */

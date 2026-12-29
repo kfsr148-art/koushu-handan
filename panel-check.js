@@ -422,6 +422,21 @@ function w1214Checks(H) {
   { const T = prep(); T.M.key = false; T.ctx.keshiSend(btn('901')); T.ctx.keshiSend(btn('901'));
     add('消す：鍵が無い時は送らない', '送り 0・鍵が無い', T.sent.length, T.sent.length === 0 && T.E.narashiBox.innerHTML.indexOf('鍵が無い') >= 0 && T.E.narashiBox.innerHTML.indexOf('枠 901') >= 0); }
   add('消す：押しは箱で一度受け、nr-ks は keshiSend・nr-go は narashiSend', 'nr-ks → keshiSend', H.indexOf("if (t.classList.contains('nr-ks')) { keshiSend(t); } else { narashiSend(t); }") >= 0 ? 'ある' : '無い', H.indexOf("if (t.classList.contains('nr-ks')) { keshiSend(t); } else { narashiSend(t); }") >= 0);
+  /* 枠 1221（v407）：各行の枠の名の下に止まっている訳（rows の why・te）。無い時は今と同じ字・釦と件数は変えない */
+  const whyRow = (extra) => { const T = mk(); const S = JSON.parse(JSON.stringify(ROWS)); Object.assign(S.rows[0], extra); T.ctx.lastStall = S; T.ctx.narashiOpen = true; T.ctx.paintNarashi(); const h = T.E.narashiBox.innerHTML; return { T, h, r1: h.slice(h.indexOf('枠 901'), h.indexOf('枠 902')) }; };
+  const btnOk = (o) => /<span class="nr-bt"><button type="button" class="cpall ht-go nr-go" data-no="901">鳴らす<\/button><button type="button" class="cpall ht-go nr-ks" data-no="901">消す<\/button><\/span><\/div>/.test(o.r1) && o.T.E.btnNarashi.textContent === '鳴らし直す 2件';
+  { const o = whyRow({});
+    add('訳（枠 1221）：why 無し＝今と同じ字', '名の行の後すぐ釦・nr-why 無し', o.h.indexOf('nr-why') < 0 ? '無い' : 'ある', o.h.indexOf('nr-why') < 0 && o.h.indexOf('手が要る') < 0 && o.r1.indexOf('<span class="sh-m">止まった一・見込みを 10分過ぎた</span></span><span class="nr-bt">') >= 0 && btnOk(o)); }
+  { const o = whyRow({ why: '受け口が返事をしない' });
+    add('訳（枠 1221）：why あり＝枠の名の下に「訳：」と why・釦と件数は同じ', '名の行 < 訳：受け口が返事をしない < 釦', o.r1.indexOf('訳：') >= 0 ? 'ある' : '無い', o.r1.indexOf('<span class="sh-m">止まった一・見込みを 10分過ぎた</span><span class="sh-m nr-why">訳：受け口が返事をしない</span></span><span class="nr-bt">') >= 0 && o.h.indexOf('手が要る') < 0 && o.h.split('nr-why').length === 2 && btnOk(o)); }
+  { const o = whyRow({ why: 'ログインが切れた', te: true });
+    add('訳（枠 1221）：te が真＝訳の頭に「手が要る」', '手が要る・訳：ログインが切れた', (o.r1.match(/nr-why">(.*?)<\/span>/) || ['', '無い'])[1], o.r1.indexOf('<span class="sh-m nr-why"><b class="nr-te">手が要る</b>・訳：ログインが切れた</span></span><span class="nr-bt">') >= 0 && btnOk(o)); }
+  { const o = whyRow({ te: 'true' });
+    add('訳（枠 1221）：te が真偽でない（字の "true"）なら付けない', '手が要る 無し', o.h.indexOf('手が要る') < 0 ? '無し' : 'ある', o.h.indexOf('手が要る') < 0 && o.h.indexOf('nr-why') < 0 && btnOk(o)); }
+  { const long = '長い訳の字'.repeat(80) + 'ここで終わり', o = whyRow({ why: long });
+    add('訳（枠 1221）：長い why は切らずに全部・折り返しの決まりがある', long.length + ' 字が全部・.nr-why に overflow-wrap:anywhere', o.r1.indexOf('訳：' + long + '</span>') >= 0 ? '全部' : '切れた', o.r1.indexOf('訳：' + long + '</span>') >= 0 && /\.shelfbox \.nr-why\{white-space:normal; overflow-wrap:anywhere;/.test(H) && btnOk(o)); }
+  { const o = whyRow({ why: '<b>&amp; a<b & "c"' });
+    add('訳（枠 1221）：why の < や & は字のまま（タグにならない）', '&lt;b&gt;&amp;amp; a&lt;b &amp; &quot;c&quot;', (o.r1.match(/訳：(.*?)<\/span>/) || ['', '無い'])[1], o.r1.indexOf('訳：&lt;b&gt;&amp;amp; a&lt;b &amp; &quot;c&quot;</span>') >= 0 && o.r1.indexOf('<b>') < 0 && btnOk(o)); }
   return R;
 }
 
