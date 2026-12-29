@@ -513,7 +513,7 @@
   /* 枠 793（v324）：顔（くわしくを閉じた形）でも見出しの行の「終了予定 HH:MM」（#wjEnd・panelView.all＝表の仕事と雲の遅い方）だけは出す。仕事が無い時は刻が空で何も出ない（idle-clean も畳む） */
   /* 枠 792（v324）：くわしくを開いた時の下の重なった三行（本体と stable の版・最終確認・更新の行／panel の版／待ちと起こし直し）は出さない。顔の版の行は今どおり */
   html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}
-  /* 枠 790（v324）：異常の知らせは顔に出さず「異変」の釦の中へ（見出しの帯 #beatLine・赤い帯 #pipeWarn）。中身は #ihenList が写す。試しの知らせの釦（#beatAck）は本人の手が要るので顔に残す */
+  /* 枠 790（v324）：異常の知らせは顔に出さず「異変」の釦の中へ（見出しの帯 #beatLine・赤い帯 #pipeWarn）。中身は #ihenList が写す。試しの知らせの釦（#beatAck）は枠 1174（v393）で外した */
   #beatLine, #pipeWarn{display:none !important;}
   #btnIhen.on{color:var(--act); border-color:var(--act); font-weight:700;}
   .ihenlist li{color:var(--act);}
@@ -661,11 +661,8 @@
   .hide{display:none;}
   /* v268（枠 三百四十三）：脈（senko/beats.json）が遅れた仕組みを赤い一行で出す／月一の知らせの試しの『鳴った！』釦（外箱44px） */
   .beat-line { margin: 4px 0; padding: 6px 10px; border-radius: 8px; background: rgba(200,60,60,.18); color: #ff9a9a; border: 1px solid rgba(200,60,60,.5); font-size: 13px; line-height: 1.5; }
-  .beat-line[hidden], .beat-ack[hidden] { display: none; }
-  /* v283（枠 三百九十八の二）：黄色い帯の大きさ（幅・高さ・余白）を赤い帯（.beat-line の一行＝13px×1.5＋上下 6px＋線 1px＝33.5px・上下の余白 4px・角 8px・横いっぱい）に揃える。
-     指の的は 44px のまま（作法10：箱が当たり・中の ::before が見た目）。見た目は箱の上下 5.25px 内側で、箱の上下の余白はその分を引く。字の大きさ・色はそのまま。 */
-  .beat-ack { display: block; width: 100%; height: 44px; min-height: 44px; min-width: 44px; margin: -5.25px 0 -1.25px; padding: 0 10px; position: relative; z-index: 0; border: 0; background: transparent; color: #f4e4bf; font-size: 15px; }
-  .beat-ack::before { content: ''; position: absolute; left: 0; right: 0; top: 5.25px; bottom: 5.25px; z-index: -1; border-radius: 8px; border: 1px solid #c9a96a; background: rgba(201,169,106,.15); }
+  .beat-line[hidden] { display: none; }
+  /* 枠 1174（v393・本人 12-29 12:42）：試しの知らせの釦（.beat-ack・#beatAck）と飾りは外した（月一の知らせを送る側は一代目の台本のまま） */
   /* 枠 841（v335）：「まとめ」の三行の箱。底の釦の上に重ねて出し、押すと閉じる（44px 以上の押せる箱） */
   .matome-box{position:fixed; left:8px; right:8px; bottom:160px; z-index:50; background:#10324a; color:#fff; border:2px solid #4aa3df; border-radius:10px; padding:10px 12px; font-size:15px; line-height:1.5; min-height:44px; box-shadow:0 4px 16px rgba(0,0,0,.5);}
   .matome-box[hidden]{display:none;}
