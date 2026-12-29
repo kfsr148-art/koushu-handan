@@ -815,7 +815,8 @@
   })();
   /* 枠 853（v343）：釦の並べ直し。二つ続けて押すと場所を入れ替える（行をまたいでも一つと一つなので、各段の数は変わらない）。並びは kh_btn_order にこの端末だけ残す。 */
   (function () {
-    var KEY = 'kh_btn_order', ROWS = ['halfRow', 'shotsRow', 'ihenRow', 'askRow'], on = false, sel = null;
+    /* 枠 1219（v406）：四段目（askRow）を外したので段は三つ。前の並び（四つの段）の控えは段の数が違うので読まず、今の並びが出る（並べ直した後の三つの段の控えは今まで通り読む） */
+    var KEY = 'kh_btn_order', ROWS = ['halfRow', 'shotsRow', 'ihenRow'], on = false, sel = null;
     var rowEls = function () { return ROWS.map(function (id) { return id === 'shotsRow' ? document.querySelector('.shotsrow.btn4row') : document.getElementById(id); }); };
     var ids = function (r) { return Array.prototype.map.call(r.children, function (c) { return c.id || ''; }); };
     var save = function () { try { localStorage.setItem(KEY, JSON.stringify(rowEls().map(ids))); } catch (e) { } };
