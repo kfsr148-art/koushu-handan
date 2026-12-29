@@ -11,7 +11,7 @@
   "誤検知",
   "heartbeat"
  ],
- "legs": 3,
+ "legs": 4,
  "done": false,
  "notified": false,
  "total": 46116,
@@ -476,44 +476,44 @@
    "src": "d-npm",
    "q": "claude 誤検知",
    "cur": {
-    "from": 21750
+    "from": 32250
    },
-   "pages": 87,
-   "got": 21750,
+   "pages": 129,
+   "got": 32250,
    "neu": 3,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798578209838,
-   "zeroRun": 76,
-   "waitUntil": 1798578684610,
-   "limits": 10,
+   "top": 1798579008667,
+   "zeroRun": 118,
+   "waitUntil": 1798579134497,
+   "limits": 16,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude heartbeat": {
    "src": "d-npm",
    "q": "claude heartbeat",
    "cur": {
-    "from": 22250
+    "from": 32500
    },
-   "pages": 89,
-   "got": 22250,
+   "pages": 130,
+   "got": 32500,
    "neu": 56,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798578209957,
-   "zeroRun": 68,
-   "waitUntil": 1798578686709,
-   "limits": 10,
+   "top": 1798579008667,
+   "zeroRun": 109,
+   "waitUntil": 1798579135897,
+   "limits": 16,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T21:04:29.398Z",
+ "legAt": "2026-12-29T21:11:56.691Z",
  "press": "52609938462",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52609938462",
- "updatedAt": "2026-12-29T21:10:26.709Z"
+ "updatedAt": "2026-12-29T21:17:55.897Z"
 }
