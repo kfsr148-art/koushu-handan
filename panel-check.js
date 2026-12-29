@@ -607,6 +607,8 @@ function probeSource(scene) {
     /* 字そのものの幅（headless の窓はスマホの幅まで縮まないので、釦の実測ではなく字の幅と釦の内側の幅の計算で比べる） */
     /* v175：釦を各スマホの幅（外の余白28pxを引いた幅）に絞り、折り返し込みで字が釦から溢れないか・「…」で切っていないかを見る（字の幅は電話と雲で違うので測って比べない） */
     o.rcFit = []; if (rcA) { var cs0 = getComputedStyle(rcA); o.rcEllipsis = (cs0.textOverflow === 'ellipsis'); var w0 = rcA.style.width; [390, 375, 360, 320].forEach(function (W) { /* 枠 1118（v383）：四角は幅が決まっている（74px）ので絞らずに測る */ var top = rcA.querySelector('.dai-top'), sub = rcA.querySelector('.dai-sub'); var over = (rcA.scrollWidth > rcA.clientWidth + 1) || (rcA.scrollHeight > rcA.clientHeight + 1); [top, sub].forEach(function (e) { if (e && (e.scrollWidth > e.clientWidth + 1)) { over = true; } }); o.rcFit.push({ w: W, over: over, h: Math.round(rcA.getBoundingClientRect().height), subLines: sub ? Math.round(sub.getBoundingClientRect().height / 16) : 0 }); }); rcA.style.width = w0; o.rcTop = (rcA.querySelector('.dai-top') || {}).textContent || ''; o.rcSub = (rcA.querySelector('.dai-sub') || {}).textContent || ''; o.rcHref = rcA.getAttribute('href') || ''; }
+    /* 紙 1854（v413）：2台目の四角（#daiBox2）の字・色・押す先と、上の字が一行に収まるか（折れない）・四角から溢れないか */
+    var b2e = document.getElementById('daiBox2'); if (b2e) { var t2e = b2e.querySelector('.dai-top'), s2e = b2e.querySelector('.dai-sub'), ln2 = 0; if (t2e && t2e.firstChild) { var rg2 = document.createRange(); rg2.selectNodeContents(t2e); var tops2 = {}; Array.prototype.forEach.call(rg2.getClientRects(), function (q) { if (q.width > 0) { tops2[Math.round(q.top)] = 1; } }); ln2 = Object.keys(tops2).length; } var ov2 = (b2e.scrollWidth > b2e.clientWidth + 1) || (b2e.scrollHeight > b2e.clientHeight + 1); [t2e, s2e].forEach(function (e) { if (e && e.scrollWidth > e.clientWidth + 1) { ov2 = true; } }); var r2e = b2e.getBoundingClientRect(); o.box2 = { top: t2e ? String(t2e.textContent || '').trim() : '', sub: s2e ? String(s2e.textContent || '').trim() : '', cls: b2e.className, href: b2e.getAttribute('href') || '', lines: ln2, over: ov2, right: Math.round(r2e.right), vw: document.documentElement.clientWidth, docOver: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 }; }
     var hw = document.getElementById('headWait');
     o.headWait = hw ? String(hw.getAttribute('data-label') || hw.textContent || '').trim() : null;   /* v267：元の状態の字（data-label）で測る */
     o.headAct = hw ? String(hw.textContent || '').trim() : null; o.headActColor = hw ? hw.getAttribute('data-c') : null;
@@ -1347,6 +1349,43 @@ function staticParts() {
       { const ks = H.slice(H.indexOf('function paintKanshi()'), H.indexOf('function narashiSend(')); if (/ntPub|fetch\(|gateCfg/.test(ks)) { w.push('監視の図から送りが走る（見るだけでない）'); } }
       if (!w.length) { ok('枠 1118（v383）：三台の行（手元・雲・待ち・空きの表・「?」なし・白黄赤灰）と右の四角（接続中／切断中／まだ・3台目は監視中／停止中）・下の段の遠隔の釦なし・監視の図は同じ字と色・見る＼見られるのます目'); } else { ng('枠 1058〜1068・1118：' + w.join('／')); }
     } catch (x) { ng('三台の行と監視の図を確かめられない：' + x.message); }
+  }
+
+  /* ---- 紙 1854（v413・本人 12-30 08:01）：二代目の印が境（NIDAI_OK_S）より古くても、記録（state.json）を書いた刻 d.at から見て境の内か、一台目が枝を読んだ刻が古い時は「記録待ち」・黄・押せない（刻は最後の印）。
+     記録から見ても境より古い時だけ「切断中」。d.at が無い時は今まで通り。再起動の印が先。監視の図とます目の 1台目→2台目も同じ字と色。くわしくの訳に「2台目：一台目の記録が HH:MM のまま」 ---- */
+  head('紙 1854 2台目の「記録待ち」（記録が古いだけの時は切断中と言わない）');
+  {
+    try {
+      const PCs = require(path.join(path.dirname(SRC), 'panel-core.js')), w = [], now = 1798528000, LST = 'https://claude.ai/code';
+      const hm = s => { const x = new Date((s + 9 * 3600) * 1000); return ('0' + x.getUTCHours()).slice(-2) + ':' + ('0' + x.getUTCMinutes()).slice(-2); };
+      /* 印（iki.at・rc.at）と記録の刻（d.at）と枝を読んだ刻（fetchedAt）を分で言う。undefined の d.at は鍵ごと置かない */
+      const mk = (o) => { const ik = { at: now - o.iki * 60, freeMb: 2048, rc: { url: LST, at: now - o.iki * 60 } }; const d = { foot: { wait: 0 }, freeMem: { at: now - 60, mb: 2048 }, rcUrl: LST, panelView: { nidaime: { fetchedAt: now - (o.f === undefined ? 1 : o.f) * 60, wait: { n: 0 }, iki: ik }, sandaime: { iki: { at: now - 60 } } } }; if (o.d !== undefined) { d.at = o.d === null ? 'くずれ' : now - o.d * 60; } if (o.saiki) { d.panelView.saiki = { 2: { dai: 2, at: now - 60, min: 6, why: '定時' } }; } return d; };
+      const see = (o) => { const d = mk(o), V = PCs.daiView(d, now, { has: true }), r = V.rows[1], K = PCs.kanshiView(d, now, { has: true }).boxes[1]; return { top: r.box.top, c: r.c, bc: r.box.c, href: r.box.href, sub: r.box.sub, g: V.grid['1>2'].c, gt: V.grid['1>2'].t, kw: K.cl.w, kc: K.cl.c, pc: K.pw.c, why: r.why, d }; };
+      /* 記録が 17 分前・印がその 9 分前（26 分前）＝記録待ち・黄 */
+      const A = see({ d: 17, iki: 26 });
+      if (!(A.top === '記録待ち' && A.c === 'late' && A.bc === 'late' && !A.href && A.sub === hm(now - 26 * 60) && A.g === 'late' && A.gt === A.sub && A.kw === '記録待ち' && A.kc === 'late' && A.pc === 'late' && A.why.indexOf('2台目：一台目の記録が ' + hm(now - 17 * 60) + ' のまま') >= 0 && !A.why.some(x => /切断中/.test(x)))) { w.push('記録 17 分前・印 26 分前が「記録待ち」・黄・押せない・刻＝印・ます目と監視の図も同じ・訳「一台目の記録が HH:MM のまま」にならない：' + JSON.stringify(A)); }
+      /* 記録が 1 分前・印が 21 分前（記録から 20 分＝境の外）＝切断中・今の色 */
+      const B = see({ d: 1, iki: 21 });
+      if (!(B.top === '切断中' && B.c === 'late' && B.kw === '切断中' && !B.why.some(x => /記録が/.test(x)))) { w.push('記録 1 分前・印 21 分前が「切断中」のままでない：' + JSON.stringify(B)); }
+      const B2 = see({ d: 1, iki: 41 });
+      if (!(B2.top === '切断中' && B2.c === 'stop' && B2.g === 'stop')) { w.push('記録 1 分前・印 41 分前が「切断中」・赤でない：' + JSON.stringify(B2)); }
+      /* 枝を読んだ刻が 20 分前＝記録待ち（記録 1 分前・印 41 分前でも） */
+      const C = see({ d: 1, iki: 41, f: 20 });
+      if (!(C.top === '記録待ち' && C.c === 'late' && C.g === 'late' && C.kw === '記録待ち' && !C.href)) { w.push('枝を読んだ刻が 20 分前の時に「記録待ち」・黄にならない：' + JSON.stringify(C)); }
+      /* d.at が無い・崩れている・今より後＝今まで通り */
+      const D0 = see({ iki: 26 }), D1 = see({ d: null, iki: 26 }), D2 = see({ d: -30, iki: 26 }), D3 = see({ iki: 41, f: 20 });
+      if (!([D0, D1, D2].every(x => x.top === '切断中' && x.c === 'late') && D3.top === '切断中' && D3.c === 'late' && ![D0, D1, D2, D3].some(x => x.why.some(y => /記録が/.test(y))))) { w.push('d.at が無い・崩れた・今より後の時に今まで通りの「切断中」でない：' + JSON.stringify([D0, D1, D2, D3].map(x => [x.top, x.c]))); }
+      /* 印が新しい時は記録が古くても接続中（記録待ちにしない） */
+      const E = see({ d: 17, iki: 5 });
+      if (!(E.top === '接続中' && E.c === 'ok' && E.href === LST)) { w.push('印が 5 分前の時に接続中でない：' + JSON.stringify(E)); }
+      /* 再起動中の印が在れば再起動の字が先 */
+      const S = see({ d: 17, iki: 26, saiki: true });
+      if (!(S.top === '再起動中' && S.kw === '再起動中' && S.bc === 'late' && !S.why.some(x => /記録が/.test(x)))) { w.push('再起動中の印が在る時に再起動の字が先にならない：' + JSON.stringify(S)); }
+      /* 四角の字は 5 字以内（dai-long を付けない＝ふつうの字の大きさで 74px の四角に収める・320px／390px の実測は雲の「紙 1854 の四角」） */
+      if (!('記録待ち'.length <= 5)) { w.push('「記録待ち」が 5 字を越える'); }
+      if (!w.length) { ok('紙 1854（v413）：記録 17 分前・印 26 分前＝記録待ち・黄・押せない（ます目・監視の図も同じ）／記録 1 分前・印 21・41 分前＝切断中（黄・赤）／枝を読んだ刻 20 分前＝記録待ち／d.at 無し・崩れ・先＝今まで通り／印が新しい＝接続中／再起動の字が先'); }
+      else { w.forEach(ng); }
+    } catch (e) { ng('紙 1854：検査が落ちた：' + e.message); }
   }
 
   /* ---- 枠 1154（v389）：右の四角の「再起動中」（三台とも同じ形・作り値）。印は state.json の panelView.saiki[台]＝{ dai, at, min, why, backAt }・パネルは読むだけ ---- */
@@ -2942,6 +2981,17 @@ try {
         else { ok(x.w + 'px：折り返し込みで釦に収まる（高さ ' + x.h + 'px・下の行 ' + x.subLines + '行）'); }
       }
       if (!(r.rcFit || []).length) { ng('釦の幅を絞った測りができない'); }
+    }
+  }
+  /* ---- 紙 1854（v413）：2台目の四角の「記録待ち」が 320px と 390px で一行に収まり（折れない）、四角からも画面からも溢れない（溢れ 0）。作り値＝記録は今・二代目の印は 41 分前・一台目が枝を読んだ刻は 20 分前 ---- */
+  head('紙 1854 2台目の四角「記録待ち」（320・390px・折れない・溢れ 0）');
+  {
+    const LST4 = 'https://claude.ai/code', s54 = Object.assign({}, ST['作業中'], { rcUrl: LST4, panelView: { nidaime: { fetchedAt: now - 1200, wait: { n: 0 }, iki: { at: now - 2460, freeMb: 2048, rc: { url: LST4, at: now - 2460 } } } } });
+    for (const [vw, vh] of [[320, 640], [390, 844]]) {
+      const r = run(tmp, { state: s54, notices: MIX, settle: 1500 }, vw, vh), b = r && r.box2;
+      if (!b) { ng(vw + 'px：2台目の四角を測れない'); continue; }
+      if (b.top === '記録待ち' && /\bdai-late\b/.test(b.cls) && !b.href && /[0-9]{2}:[0-9]{2}$/.test(b.sub)) { ok(vw + 'px：上「記録待ち」・黄・押せない・下「' + b.sub + '」'); } else { ng(vw + 'px：2台目の四角が「記録待ち」・黄・押せないでない：' + JSON.stringify(b)); }
+      if (b.lines === 1 && !b.over && !b.docOver && b.right <= b.vw) { ok(vw + 'px：「記録待ち」が一行で折れず、四角・画面から溢れない（溢れ 0）'); } else { ng(vw + 'px：「記録待ち」が折れるか溢れる：' + JSON.stringify(b)); }
     }
   }
   /* ---- ⑤の三 最後の合図と刻をそのまま・パネルの下の数（v181・2026-11-20 本人の枠） ---- */
