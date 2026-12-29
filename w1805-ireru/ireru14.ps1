@@ -9,7 +9,7 @@
 #     今の本物の五つの SHA256／入れた後の五つの SHA256／settings.json が JSON として読め、変わったのが args の二つだけ／
 #     node --check（見張り二つ）／PowerShell の構文（push-mine.ps1・nidaime-shigoto.ps1）。
 #   画面には終わりに一行だけ（待つ間は 1 分に一行）。<Home>/ireru14.log に同じ字と五つの前と後の SHA256。kekka へは上げない。
-#   引数：-Commit <40 字>（moto を GitHub のその commit から取る）／-Moto <道>（試し：手元の moto を使う）／-Ie <道>（試し：写しの家・既定は ~/.claude）／
+#   引数：-Commit <7〜40 字>（moto を GitHub のその commit から取る）／-Moto <道>（試し：手元の moto を使う）／-Ie <道>（試し：写しの家・既定は ~/.claude）／
 #         -LockName・-WaitStepSec・-WaitMaxMin（試しで短くする）。許しの項目・Defender・予定の仕事は触らない。ファイルは消さない。
 param(
   [string]$Commit = '',
@@ -74,7 +74,7 @@ try {
   $work = Join-Path $env:TEMP ('ireru14-' + $stamp)
   [void](New-Item -ItemType Directory -Force -Path $work)
   if (-not $Moto) {
-    if ($Commit -notmatch '^[0-9a-f]{40}$') { Write-End '入れていない：-Commit（40 字）も -Moto も無い' 1 }
+    if ($Commit -notmatch '^[0-9a-f]{7,40}$') { Write-End '入れていない：-Commit（7〜40 字）も -Moto も無い' 1 }
     $Moto = Join-Path $work 'moto'; [void](New-Item -ItemType Directory -Force -Path $Moto)
     try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072 } catch { }
     foreach ($n in $MOTO_SHA.Keys) {
