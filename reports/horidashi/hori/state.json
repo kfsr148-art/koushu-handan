@@ -13,7 +13,7 @@
   "enforce",
   "guardra"
  ],
- "legs": 5,
+ "legs": 6,
  "done": false,
  "notified": false,
  "total": 36461,
@@ -406,63 +406,63 @@
    "src": "d-npm",
    "q": "claude 守らない",
    "cur": {
-    "from": 18250
+    "from": 26000
    },
-   "pages": 73,
-   "got": 18250,
+   "pages": 104,
+   "got": 26000,
    "neu": 8,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798539930172,
-   "zeroRun": 59,
-   "waitUntil": 1798540784285,
-   "limits": 4,
+   "zeroRun": 90,
+   "waitUntil": 1798541315296,
+   "limits": 10,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude enforce": {
    "src": "d-npm",
    "q": "claude enforce",
    "cur": {
-    "from": 20500
+    "from": 26000
    },
-   "pages": 82,
-   "got": 20500,
+   "pages": 104,
+   "got": 26000,
    "neu": 84,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798540649967,
-   "zeroRun": 61,
-   "waitUntil": 1798540815902,
-   "limits": 5,
+   "top": 1798541080205,
+   "zeroRun": 83,
+   "waitUntil": 1798541315997,
+   "limits": 11,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude guardra": {
    "src": "d-npm",
    "q": "claude guardra",
    "cur": {
-    "from": 18250
+    "from": 26500
    },
-   "pages": 73,
-   "got": 18250,
+   "pages": 106,
+   "got": 26500,
    "neu": 76,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798540649967,
-   "zeroRun": 52,
-   "waitUntil": 1798540784985,
-   "limits": 4,
+   "top": 1798541080205,
+   "zeroRun": 85,
+   "waitUntil": 1798541318096,
+   "limits": 10,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T10:33:07.730Z",
+ "legAt": "2026-12-29T10:41:37.147Z",
  "press": "52495984866",
- "pressLegs": 5,
+ "pressLegs": 6,
  "pressPress": "52495984866",
- "updatedAt": "2026-12-29T10:39:15.902Z"
+ "updatedAt": "2026-12-29T10:47:38.097Z"
 }
