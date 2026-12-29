@@ -1,0 +1,26 @@
+# tameshi17-nt17.js：Get-NoToru の nt17 と kakari.js w1226 の toru-na（who=nidaime・紙の名つき）を 24 の列の形で突き合わせた（2026-12-30 03:06）
+OK free  nt17=yes  kakari=yes {"kakanai":false,"akiMB":8343,"waku":"9100","kami":"w9100-a.md","hashiru":["w9100-a.md"]}
+OK sumi  nt17=no  kakari=no {"sunda":true,"kakanai":false,"akiMB":8338}
+OK temachi  nt17=no  kakari=no {"temachi":3,"kakanai":false,"akiMB":8331}
+OK ichidaiDake  nt17=no  kakari=no {"ichidaiDake":true,"kakanai":false,"akiMB":8315}
+OK taken ichidai  nt17=no  kakari=no {"hoka":"ichidai","kakanai":false,"akiMB":8382}
+OK taken ichidai, other paper running there  nt17=no  kakari=no {"hoka":"ichidai","kakanai":false,"akiMB":8375}
+OK taken ichidai, alive stamp 2 h old (rule 3)  nt17=yes  kakari=yes {"kakanai":false,"hazushita":[{"waku":"9100","kara":"ichidai","ikiMae":120}],"akiMB":8345,
+OK taken ichidai, saisaki tier 3, stamp old  nt17=no  kakari=no {"hoka":"ichidai","kakanai":false,"akiMB":8323}
+OK taken nidaime (no hashiru)  nt17=yes  kakari=yes {"kakanai":false,"akiMB":8307,"waku":"9100","tsuzuki":true,"kami":"w9100-a.md","hashiru":[
+OK taken nidaime, b running  nt17=yes  kakari=yes {"kakanai":false,"akiMB":8300,"waku":"9100","tsuzuki":true,"kami":"w9100-a.md","hashiru":[
+OK taken nidaime, a done  nt17=no  kakari=no {"kamiSunda":"w9100-a.md","kakanai":false,"akiMB":8295}
+OK taken nidaime, a running  nt17=yes  kakari=yes {"waku":"9100","tsuzuki":true,"kakanai":false,"akiMB":8292}
+OK taken nidaime, temachi  nt17=yes  kakari=yes {"kakanai":false,"akiMB":8269,"waku":"9100","tsuzuki":true,"kami":"w9100-a.md","hashiru":[
+OK free, a done  nt17=no  kakari=no {"kamiSunda":"w9100-a.md","kakanai":false,"akiMB":8252}
+OK free, b done  nt17=yes  kakari=yes {"kakanai":false,"akiMB":8251,"waku":"9100","kami":"w9100-a.md","hashiru":["w9100-a.md"]}
+OK saigo, nothing else  nt17=yes  kakari=yes {"kakanai":false,"akiMB":8247,"waku":"9100","kami":"w9100-a.md","hashiru":["w9100-a.md"]}
+OK saigo, other left  nt17=no  kakari=no {"saigoMatsu":true,"nokori":1,"kakanai":false,"akiMB":8274}
+OK saigo, other left is ichidaiDake (w1225)  nt17=yes  kakari=yes {"kakanai":false,"akiMB":8265,"waku":"9100","kami":"w9100-a.md","hashiru":["w9100-a.md"]}
+OK saigo dai nidaime, other ichidaiDake left  nt17=no  kakari=no {"saigoMatsu":true,"nokori":1,"kakanai":false,"akiMB":8255}
+OK saigo dai ichidai  nt17=no  kakari=no {"hokaDai":"ichidai","kakanai":false,"akiMB":8253}
+OK saigo dai nidaime  nt17=yes  kakari=yes {"kakanai":false,"akiMB":8253,"waku":"9100","kami":"w9100-a.md","hashiru":["w9100-a.md"]}
+OK saigo, other temachi  nt17=yes  kakari=yes {"kakanai":false,"akiMB":8306,"waku":"9100","kami":"w9100-a.md","hashiru":["w9100-a.md"]}
+OK saigo, other sumi  nt17=yes  kakari=yes {"kakanai":false,"akiMB":8286,"waku":"9100","kami":"w9100-a.md","hashiru":["w9100-a.md"]}
+OK not on the queue  nt17=yes  kakari=yes {"nashi":true,"kakanai":false,"akiMB":8283}
+cases 24, differ 0
