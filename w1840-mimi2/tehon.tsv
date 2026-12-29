@@ -1,0 +1,61 @@
+persona	dial	scene	no	tmpl
+strategist	std	キ	1	攻めよ。平和の陣に{cut}は要らぬ荷車、置いて進め。
+strategist	std	キ	2	平和の構えだ。{cut}を外して攻めれば、鶴翼が開くぞ。
+strategist	std	キ	3	{cut}から払って、平和で一気に攻め上がろう。
+strategist	std	キ	4	両面ふたつは鶴翼の両の翼。平和で攻める、{cut}は陣の外へ。
+strategist	std	キ	5	本丸はどこか？ 平和の両面だ。攻めよ、{cut}の札は返してしまえ。
+strategist	std	キ	6	押すぞ。平和ならリーチが勝ち筋、まず{cut}を切る。
+strategist	std	キ	7	勝負の形が見えたぞ。{cut}は捨て駒、平和でリーチと行け。
+strategist	std	キ	8	平和の陣立てだ。攻めの一手目は{cut}から。
+strategist	std	E1	1	守るぞ。{keep}の対子は城門の閂、最後まで抜かぬ。
+strategist	std	E1	2	籠城には二枚の盾が要る。{keep}は守りの要、手放すな。
+strategist	std	E1	3	{keep}を二枚抱えて退くのが、今日の兵法だ。
+strategist	std	E1	4	攻めて勝てる戦か？ 否だ。{keep}は二枚とも胸に、守りに回ろう。
+strategist	std	E1	5	引け、そなた。まず{keep}の対子を懐に。
+strategist	std	E1	6	守りに徹して{keep}は二枚とも最後まで握っておけ。
+strategist	std	ク	1	守り手だが、まだ降りるな。{cut}は道をふさぐ倒木、先に切れ。
+strategist	std	ク	2	臥薪嘗胆の配牌だ。守りでも初手は降りぬ、{cut}から捨てる。
+strategist	std	ク	3	{cut}を先に捨てて、降りるのはリーチの後でよかろう。
+strategist	std	ク	4	初手から城を捨てるか？ 否、守りは後だ。{cut}は今のうちに外へ。
+strategist	std	ク	5	守りだが焦るな。まず{cut}を切り、リーチが来たら城壁に退け。
+strategist	std	ク	6	守り手でも{cut}の一枚は今切って、降りはリーチ待ちだ。
+lady	std	キ	1	攻めますわ。平和に{cut}はお呼びでない方、お帰りいただきなさいな。
+lady	std	キ	2	平和ですわ。{cut}を外してリーチで攻めるのが、淑女の作法ですの。
+lady	std	キ	3	{cut}からお片づけして、平和のリーチで攻めましょう。
+lady	std	キ	4	観音開きの扉が二つ。平和で攻めますわ、{cut}はお下げに。
+lady	std	キ	5	平和に{cut}はご入用？ いいえ、外して攻めなさいな。
+lady	std	キ	6	押しますわ。平和はリーチが得、まず{cut}を切りますの。
+lady	std	キ	7	あら、素敵な平和。攻めますわ、{cut}のお相手はここまでに。
+lady	std	キ	8	攻めるなら平和らしく{cut}から手放してリーチなさいな。
+lady	std	E1	1	守りますわ。{keep}の対子は真珠の耳飾り、片方だって外しませんの。
+lady	std	E1	2	扇は最後まで閉じないもの。{keep}は二枚とも、守りの扇になさいな。
+lady	std	E1	3	{keep}をお手放しになるなんて論外ですわ、今は守りですの。
+lady	std	E1	4	今、前へ出るおつもり？ {keep}は二枚とも抱えて、守りましょう。
+lady	std	E1	5	下がりますわ。まず{keep}の対子を手元に。
+lady	std	E1	6	守りの日こそ{keep}は二枚、宝石箱にしまっておきなさいな。
+lady	std	ク	1	守り手でも降りませんわ。{cut}は枯れた一輪挿し、先に下げなさいな。
+lady	std	ク	2	不協和音の配牌ですわね。守りでも初手は降りず、{cut}から切りますの。
+lady	std	ク	3	{cut}を先に片づけて、守るのはリーチが来てからにしましょう。
+lady	std	ク	4	初手から守りに回りますの？ まだですわ。{cut}は今のうちにお外へ。
+lady	std	ク	5	守りですけれど、降りるのは早くてよ。まず{cut}をお切りあそばせ。
+lady	std	ク	6	守りでも{cut}の一枚は今のうちに切って、降りるのはリーチの後ですの。
+ichihime	std	キ	1	攻めるにゃ。平和に{cut}は邪魔なスリッパ、さっさとどかして。
+ichihime	std	キ	2	平和だにゃ。{cut}を外して、両手招きでリーチに行くにゃ。
+ichihime	std	キ	3	{cut}から捨てて、平和の忍び足でリーチといこうにゃ。
+ichihime	std	キ	4	日だまりが二つ並んだにゃ。平和で攻める、{cut}は窓の外へ。
+ichihime	std	キ	5	平和に{cut}はいるかにゃ？ いらないにゃ、捨てて攻めて。
+ichihime	std	キ	6	押すにゃ。平和はリーチで大化け、まず{cut}を前足ではたくにゃ。
+ichihime	std	キ	7	ごろごろ言っちゃう形にゃ！ 平和で攻めるから、{cut}の出番はここまで。
+ichihime	std	キ	8	平和の形だにゃ、ひげがぴくぴく。攻めの一手目は{cut}から。
+ichihime	std	E1	1	守るにゃ。{keep}の対子はこたつの真ん中、二枚とも譲らないにゃ。
+ichihime	std	E1	2	猫は隠れ家を二つ持つものにゃ。{keep}は二枚とも隠して、守って。
+ichihime	std	E1	3	{keep}を二枚、おなかの下に抱えて丸くなる守りにゃ。
+ichihime	std	E1	4	今は飛びかかる時かにゃ？ ちがう、{keep}は抱えて守ろうにゃ。
+ichihime	std	E1	5	引くにゃ。まず{keep}の対子を、段ボール箱の奥に。
+ichihime	std	E1	6	守るなら{keep}は肉球の下、ぎゅっと押さえてて。
+ichihime	std	ク	1	守り手でも、まだ降りないにゃ。{cut}は迷子のどんぐり、先に転がして。
+ichihime	std	ク	2	すみっこ好きだらけの配牌にゃ。守りでも初手は降りず{cut}から切る。
+ichihime	std	ク	3	{cut}を先に捨てて、守るのはリーチが来てからにしようにゃ。
+ichihime	std	ク	4	初手から守りで借りてきた猫かにゃ？ まだ早い、{cut}はお外へ。
+ichihime	std	ク	5	守りでも降りるのは後にゃ。まず{cut}を前足でちょいっと出して。
+ichihime	std	ク	6	守りでも{cut}の一枚は今切って、降りるのはリーチの後にゃ。
