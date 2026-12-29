@@ -686,4 +686,24 @@
 .gateask input{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;margin-bottom:8px;}
 .gateask .cpall{min-height:44px;min-width:88px;}
 .gateask-m{margin-top:6px;font-size:13px;}
+/* 枠 1207・1211（v403）：「要点」の箱（#ytBox）＝五つの釦の段（#ytRow）と、その下の欄（#paAsk）。釦の大きさ・字は下の四つ並び（.btn4row）と同じ 48px・12px。320px でも横にはみ出さない */
+.ytbox{margin:8px 14px 0;}
+.ytbox[hidden], .paask[hidden], .pa-photo[hidden], .pa-row > [hidden]{display:none;}
+.ytrow{display:flex; flex-wrap:nowrap; gap:6px; align-items:stretch;}
+.ytrow > .cpall{flex:1 1 20%; min-width:0; width:auto; margin:0; box-sizing:border-box; min-height:48px; height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:12px; line-height:1.2; padding:3px 2px; letter-spacing:-0.04em; word-break:keep-all; overflow-wrap:anywhere; white-space:normal;}
+.ytrow > .cpall[aria-expanded="true"]{border-color:#4aa3ff;}
+.paask{margin-top:8px; padding:8px 10px; border:1px solid rgba(138,127,92,0.35); border-radius:10px;}
+.paask .pa-h{margin:0 0 6px; font-size:13px; line-height:1.4; overflow-wrap:anywhere;}
+.paask .pa-h b{margin-right:8px;}
+.paask .pa-h span{color:var(--dim);}
+.paask textarea{display:block; width:100%; box-sizing:border-box; min-height:96px; max-height:40vh; overflow:auto; resize:none; padding:8px 10px; font-size:16px; line-height:1.4; border:1px solid rgba(138,127,92,0.55); border-radius:10px; background:rgba(255,255,255,0.06); color:inherit; font-family:inherit;}
+.paask .pa-photo{display:flex; gap:8px; align-items:center; margin-top:6px;}
+.paask .pa-photo[hidden]{display:none;}
+.paask .pa-photo img{display:block; max-width:96px; max-height:64px; border-radius:6px; object-fit:contain;}
+.paask .pa-photo .cpall{flex:0 0 auto; width:auto; margin:0; min-height:44px; padding:0 12px; font-size:13px;}
+.paask .pa-row{display:flex; gap:8px; margin-top:8px;}
+.paask .pa-row > .cpall{flex:1 1 0; min-width:0; width:auto; margin:0; min-height:48px; box-sizing:border-box; font-size:13px;}
+.paask #paSend[disabled]{opacity:0.45;}
+/* 枠 1209（v403）：「監視」の箱の一番下の「公開 —MB」（#btnShots）。大きさは四つ並びの一つと同じ（幅は箱の四分の一・高さ 48px・字 12px）・色は今のまま */
+#kanshiBox > #btnShots{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; width:calc((100vw - 52px) / 4); margin:8px 0 0; box-sizing:border-box; min-height:48px; height:48px; font-size:12px; line-height:1.2; padding:3px 2px; letter-spacing:-0.04em; word-break:keep-all; overflow-wrap:anywhere; white-space:normal;}
 </style>

@@ -12,6 +12,9 @@
 //     雲には本物の受け口も鍵も無いので、作り物の gist（番地を返す）と作り物の受け口（X-Key を確かめ、使い捨ての話題へ node から送り直す＝本物の受け口と同じ働き）を
 //     この試しの中に置く。前の試しは ntfy へ直に送る古い道を押していて、毎回落ちていた（落ちが当たり前になっていた）。
 //     ntfy へ直に publish したら、それ自体を落ちにする（古い道へ戻った印）。
+//   ＊枠 1207・1211（v403）：五つの釦は表の「要点」（#btnYoten）を押すと開く箱（#ytBox）の中。釦を押すと欄（#paAsk）が開くだけで、写しを読まず送らない。
+//     ここでは本人と同じく 要点の箱を開く → 釦を押す → 「貼る」（readText が写しを返す）→「送る」の順で押す。押しただけ・貼っただけでは読み・送りが増えない事も見る。
+//     前の「押すとすぐ写しを読んで送る」形の試しは、その形が無くなったので外した（三・四の送れない・その後に送れた時の試しは新しい押し方で同じ物を見る）。
 //   ＊どれか一つでも違えば終了コード 1（雲の走りが落ちる）。
 'use strict';
 const http = require('http');
@@ -60,10 +63,20 @@ async function waitFor(fn, ms) {
 
 async function press(page, id, clip, want) {
   await page.evaluate((c) => { window.__clip = c; }, clip);
-  const vis = await page.isVisible('#' + id);
-  if (vis) { await page.click('#' + id); } else { await page.evaluate((i) => document.getElementById(i).click(), id); }
+  const p0 = gatePosts, r0 = await page.evaluate(() => window.__reads | 0);
+  if (await page.evaluate(() => document.getElementById('ytBox').hidden)) { await page.click('#btnYoten'); }   /* 枠 1211：表の「要点」で五つの箱を開く */
+  if (await page.evaluate((i) => document.getElementById('paAsk').hidden || document.getElementById(i).getAttribute('aria-expanded') !== 'true', id)) { await page.click('#' + id); }   /* 枠 1207：釦を押すと欄が開く（読まない・送らない） */
+  const vis = await page.isVisible('#paSend');
+  const r1 = await page.evaluate(() => window.__reads | 0), p1 = gatePosts;
+  await page.evaluate(() => { const t = document.getElementById('paText'); t.value = ''; t.dispatchEvent(new Event('input')); });
+  await page.click('#paPaste');   /* 「貼る」＝写しを読んで欄に入れるだけ */
+  const pasted = await waitFor(async () => { const v = await page.evaluate(() => document.getElementById('paText').value); return v ? v : null; }, 5000);
+  await page.waitForTimeout(300);
+  const p2 = gatePosts, r2 = await page.evaluate(() => window.__reads | 0);
+  const quiet = r1 === r0 && p1 === p0 && p2 === p0 && r2 === r0 + 1 && pasted === clip;
+  await page.click('#paSend');   /* 「送る」の時だけ送る */
   const got = await waitFor(async () => { const t = await page.textContent('#' + id); return /送った|送れない|写し|宛先|でない|届かない/.test(t) ? t : null; }, 20000);
-  return { vis, got: got || '(字が変わらない)', want };
+  return { vis, got: got || '(字が変わらない)', want, quiet, why: '押した時の読み ' + (r1 - r0) + '・送り ' + (p1 - p0) + '／貼った時の読み ' + (r2 - r1) + '・送り ' + (p2 - p1) + '・欄「' + String(pasted || '').slice(0, 40) + '」' };
 }
 
 (async () => {
@@ -74,9 +87,9 @@ async function press(page, id, clip, want) {
   // リンクを写した形：readText は window.__clip を返す（iPhone で「ペースト」を押した後と同じ）
   await ctx.addInitScript(([topic, gate]) => {
     try { localStorage.setItem('kh-yoshi-topic', topic); localStorage.setItem('kh_gate', gate); localStorage.removeItem('kh_gate_addr'); } catch (e) { }
-    window.__clip = '';
+    window.__clip = ''; window.__reads = 0;
     const cb = navigator.clipboard || {};
-    try { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: Object.assign(Object.create(Object.getPrototypeOf(cb) || {}), { readText: () => Promise.resolve(window.__clip), writeText: () => Promise.resolve() }) }); } catch (e) { }
+    try { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: Object.assign(Object.create(Object.getPrototypeOf(cb) || {}), { readText: () => { window.__reads = (window.__reads | 0) + 1; return Promise.resolve(window.__clip); }, writeText: () => Promise.resolve() }) }); } catch (e) { }
   }, [TOPIC, G_ID + '.' + G_KEY]);
   // 作り物の gist と受け口（本物と同じ働き：X-Key が合えば、届いた字を使い捨ての話題へ送り直して 200 'ok'）
   const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'x-key, content-type, x-kind', 'access-control-allow-methods': 'POST, OPTIONS' };
@@ -108,10 +121,12 @@ async function press(page, id, clip, want) {
 
   // 一、訳す（X）
   const a = await press(page, 'btnYaku', 'ほら ' + X_URL + '?s=20 見て', '送った');
-  if (a.got === '送った') { ok('一、訳す：釦の字「送った」' + (a.vis ? '' : '（釦はこの画面の状態では隠れていたので、字だけ押した）')); } else { ng('一、訳す：釦の字「' + a.got + '」'); }
+  if (a.got === '送った' && a.quiet && a.vis) { ok('一、訳す：要点の箱 → 訳す で欄が開き、押しただけ・貼っただけでは読み・送りが増えず、「送る」で釦の字「送った」（' + a.why + '）'); } else { ng('一、訳す：釦の字「' + a.got + '」・' + a.why + '・送るが見える ' + a.vis); }
+  const closed = await page.evaluate(() => document.getElementById('paAsk').hidden && document.getElementById('paText').value === '');
+  if (closed) { ok('一、訳す：送れた後は欄が空になって閉じた'); } else { ng('一、訳す：送れた後に欄が閉じない／字が残る'); }
   // 二、要点（YouTube）
   const b = await press(page, 'btnYt', YT_URL, '送った');
-  if (b.got === '送った') { ok('二、要点：釦の字「送った」'); } else { ng('二、要点：釦の字「' + b.got + '」'); }
+  if (b.got === '送った' && b.quiet) { ok('二、要点：押しただけ・貼っただけでは送らず、「送る」で釦の字「送った」（' + b.why + '）'); } else { ng('二、要点：釦の字「' + b.got + '」・' + b.why); }
   const want1 = 'yaku ' + X_URL, want2 = 'yoyaku https://www.youtube.com/watch?v=' + YT_ID;
   const got12 = await waitFor(async () => { const m = await polled(); return (m.indexOf(want1) >= 0 && m.indexOf(want2) >= 0) ? m : null; }, 30000);
   if (got12) { ok('一・二：使い捨ての話題に yaku（X）と yoyaku（YouTube）が一通ずつ届いた'); } else { const m = await polled(); ng('一・二：知らせに届いていない（届いた本文の頭：' + m.map((x) => x.split(' ')[0]).join(',') + '）'); }
@@ -123,6 +138,8 @@ async function press(page, id, clip, want) {
   const c = await press(page, 'btnYaku', X_URL2, '送れない 受け口の先の知らせが断った');
   const c2 = await waitFor(async () => { const t = await page.textContent('#btnYaku'); return /送れない/.test(t) ? t : null; }, 15000);
   const posts = gatePosts - p0;
+  const keep = await page.evaluate((u) => !document.getElementById('paAsk').hidden && document.getElementById('paText').value === u, X_URL2);
+  if (!keep) { ng('三、送れない時に欄の字が残らない'); } else { ok('三、送れない時は欄の字を消さずに残す'); }
   if (c2 === '送れない 受け口の先の知らせが断った' && posts >= 2) { ok('三、受け口が落ちている時：送り直して（受け口への送り ' + posts + ' 回）、釦の字「送れない 受け口の先の知らせが断った」'); } else { ng('三、届かない：字「' + (c2 || c.got) + '」・受け口への送り ' + posts + ' 回'); }
   const ih = await waitFor(async () => { const t = await page.textContent('#btnIhen'); return /異変 [1-9]/.test(t) ? t : null; }, 7000);
   await page.evaluate(() => { const b = document.getElementById('btnIhen'); if (b && b.getAttribute('aria-expanded') !== 'true') { b.click(); } });

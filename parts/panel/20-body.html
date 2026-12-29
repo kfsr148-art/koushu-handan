@@ -196,9 +196,9 @@
     <!-- 枠 1118（v383）：一つ目の「🔗 遠隔」（#rcLink）は見出しの帯の 1台目の行の右の四角（#daiBox1）に替えて外し、残りを左から詰めた（三つ目に「異変 N件」・四つ目の場所は #halfRowAki で空けておく・見えない・押せない）。
          端末に残した並び（kh_btn_order）は名の組が今と違えば読まずに今の並びのまま（消えた名を見ても崩れない） -->
     <div class="done-box" id="doneBox"><button type="button" class="cpall" id="doneHead">👈 ヨシ待ち</button></div>
-    <!-- 枠 781（v321）：「訳す」。ヨシ待ちが 0 件で上の釦が隠れている間だけ、その空きに出る（四つの場所は動かさない）。押すと写したリンク（X の投稿）を VAIO へ送り、VAIO が雲の x-honyaku を起こす。訳は知らせで届く -->
-    <button type="button" class="cpall hide" id="btnYaku">訳す</button>
-    <button class="cpall steps-t hide" id="btnSteps" type="button" aria-expanded="false">くわしく</button>
+    <!-- 枠 781（v321）の「訳す」（#btnYaku）は、枠 1211（v403）で「要点」の箱（#ytBox）の中へ移した。ヨシ待ちが 0 件の間、一つ目はヨシ待ちの箱が隠れたまま場所を取る空き（見えない・押せない） -->
+    <!-- 枠 1209（v403・本人 12-29 19:56「くわしくは使っていないので消す」）：「くわしく」（#btnSteps）は外し、その場所へ「監視」（#btnKanshi）を三段目の四つ目から移した。大きさ・色・開く箱（#kanshiBox）は今のまま -->
+    <button type="button" class="cpall" id="btnKanshi" aria-expanded="false">監視</button>
     <!-- 枠 1099（v381・2026-12-25 本人「じゃあそのボタンを削除しちゃっていい？」）：「まとめて写す N件」（#btnCopyBoard）は外した。済んだ札は数えない（中身は「終わりました」の釦から見られる）。
          センコへ札が渡る道（digest.md と読み印 senko-read-at.txt・センコの read.txt で進む）とヨシ待ちの答え方はこの釦に頼っていない。四つ目は空けておく（四つ等分の幅と隣同士の 8px は今のまま・見えない・押せない） -->
     <!-- 枠 1118 の足し13（v383）：遠隔の二つが上の行へ移って空いた所へ「異変 N件」を戻した（ほかの釦と同じ大きさ・同じ色・赤くしない）。押すと開く箱（#ihenList）は釦の段の後ろ（枠 874 の決め）・中身は今のまま。空きは段の終わりの一つだけ -->
@@ -212,7 +212,8 @@
   <!-- 様子を写す小さな釦（v178・前は v64 の「URLを写す」）。写し取り一覧の隣に横並びで置く。
        ＊番地ではなく、パネルが今持つ様子を字で写す（statusText）。 -->
   <div class="shotsrow btn4row">
-    <button type="button" class="cpall" id="btnShots" aria-expanded="false">公開 —MB</button>
+    <!-- 枠 1209（v403・本人 12-29 20:01）：「公開 —MB」（#btnShots）は「監視」の箱（#kanshiBox）の一番下へ移した。ここは空き（見えない・押せない） -->
+    <span class="cpall hide aki" id="akiShots" aria-hidden="true"></span>
     <button type="button" class="cpall" id="btnRecent" aria-expanded="false">棚 0件</button>
     <button type="button" class="cpall url" id="btnCopyUrl">様子</button>
     <button type="button" class="cpall" id="btnPoint">👆 指さす</button>
@@ -222,20 +223,23 @@
   <!-- 枠 1094・1096（v381・2026-12-25 本人「赤く出てると気になるじゃん」「そういう感じでボタンを作って」）：「異変」の釦はこの段から外し、見出しの帯の猫の横（灰色の「異変 N」・#btnIhen）へ移した。
        空いた一つ目の場所には残りの三つを左から詰め、四つ目を空けておく（四つ等分の幅と隣同士の 8px の間は今のまま・見えない・押せない）。段の id（ihenRow）と並べ直しの控え（kh_btn_order）の名はそのまま -->
   <div class="ihenrow btn4row" id="ihenRow">
-    <button type="button" class="cpall" id="btnYt">要点</button>
+    <!-- 枠 1211（v403・本人 12-29 20:05）：「要点」は押すと 訳す・確かめる・返しを書く・分かりやすく・要点 の五つの釦の箱（#ytBox）を開くだけの釦（#btnYoten）。もともとの要点（#btnYt）は箱の中の五つ目 -->
+    <button type="button" class="cpall" id="btnYoten" aria-expanded="false">要点</button>
     <!-- 枠 853（v343）：「並べ直す」。押すと並べ直しの間になり、釦を二つ続けて押すとその二つの場所が入れ替わる（間の中は釦の働きは走らない）。もう一度押すと終わり、並びはこの端末に残る（kh_btn_order）。長押しや引きずりは使わない（iPhone の Safari で字の選びと重なるため・reports/w853-research.md）。 -->
     <button type="button" class="cpall" id="btnNarabe" aria-pressed="false">並べ直す</button>
     <!-- 枠 1205（v401・本人 12-29 19:38）：「見渡し」（#btnMiwa・枠 858）は外し、その場所へ「案」（#btnOkiba）を五段目から移した。大きさ・色・開く箱（#okibaBox）は今のまま。五段目（#horiRow）は空になったので段ごと外した -->
     <button type="button" class="cpall" id="btnOkiba" aria-expanded="false">案 0件</button>
-    <!-- 枠 1067・1068（v381）：「異変」を外して空けた四つ目（#ihenRowAki）に「監視」を移した（六段目の二つ目から）。見渡しの隣＝見張りの物を一つの段に寄せる。押すと三台の箱と矢印（誰が誰を見ているか）を下に開き、もう一度で閉じる。見るだけ（送りは無い） -->
-    <button type="button" class="cpall" id="btnKanshi" aria-expanded="false">監視</button>
+    <!-- 枠 1067・1068（v381）：「異変」を外して空けた四つ目（#ihenRowAki）に「監視」を移した（六段目の二つ目から）。押すと三台の箱と矢印（誰が誰を見ているか）を下に開き、もう一度で閉じる。見るだけ（送りは無い）
+         枠 1209（v403）：「監視」は一段目の二つ目へ移した。ここは空き（見えない・押せない） -->
+    <span class="cpall hide aki" id="akiKanshi" aria-hidden="true"></span>
   </div>
   <!-- 枠 863・865（v347）：四段目。「確かめる」＝写した記事（字かリンク）が正確かを調べて返す／「返しを書く」＝写した人の文への返事の下書き／「分かりやすく」＝固い文の写真を撮って送ると、ふだんの言葉に直して返す。
        答えはどれも知らせで届く。送りは VAIO の受け口へ直に（枠 870 の鍵の字）。VAIO の claude で答え、公開の雲には出さない。 -->
   <div class="askrow btn4row" id="askRow">
-    <button type="button" class="cpall" id="btnKaku">確かめる</button>
-    <button type="button" class="cpall" id="btnKaesu">返しを書く</button>
-    <button type="button" class="cpall" id="btnWakari">分かりやすく</button>
+    <!-- 枠 1211（v403）：確かめる・返しを書く・分かりやすくは「要点」の箱（#ytBox）の中へ移した。三つの場所は空き（見えない・押せない）。掘り出しの場所は動かさない -->
+    <span class="cpall hide aki" id="akiAsk1" aria-hidden="true"></span>
+    <span class="cpall hide aki" id="akiAsk2" aria-hidden="true"></span>
+    <span class="cpall hide aki" id="akiAsk3" aria-hidden="true"></span>
     <!-- 枠 882・883・884（v351）：空けておいた四つ目に「掘り出し」。押した時だけ雲が新しい道具・やり方を掘り、今の困り事に効きそうな物を知らせで返す（台本だけ・Claude の使用量は食わない・決まった刻には走らない） -->
     <button type="button" class="cpall" id="btnHori">掘り出し</button>
     <input type="file" id="wakariIn" accept="image/*" capture="environment" hidden>
@@ -249,12 +253,31 @@
        下の「掘るのを止める」は尽きるまで掘る走りの間だけ出る（panelView.horiRun の done が false で、刻が 20 分以内・枠 1156 で horiTop.run から移した）。押すと『horistop』（受け口が止めの合図を書き、main へ押すのは窓）。今の釦の並びと働きは変えない -->
   <!-- 枠 997（v378）：止める釦の左に「今 N件貯まった（HH:MM）」（panelView.horiRun.n＝reports/horidashi/hori/state.json の total・刻は updatedAt） -->
   <div id="horiStopBox" class="horiask" hidden><span id="horiCount" class="hori-cnt"></span><button type="button" class="cpall" id="btnHoriStop">掘るのを止める</button></div>
+  <!-- 枠 1207・1211（v403・本人 12-29 19:42・19:46・20:05）：「要点」（#btnYoten）を押すと開く箱。五つの釦は押しても写しを読まず何も送らず、すぐ下に欄（#paAsk）を開くだけ。
+       欄には「貼る」（写しを読んで欄に入れるだけ）と「送る」（欄の字を今までと同じ形で送る）。分かりやすくだけ「カメラ」（押した時だけ #wakariIn を開く）と撮った写真（「外す」で外す）。
+       欄に勝手に指を当てない（focus しない・枠 800 の iPhone の「ペースト」「読み上げ」の決め）。箱も欄も塗り直しの外（打ちかけの字・写真は閉じても残る） -->
+  <div id="ytBox" class="ytbox" hidden>
+    <div class="ytrow" id="ytRow">
+      <button type="button" class="cpall" id="btnYaku" aria-expanded="false">訳す</button>
+      <button type="button" class="cpall" id="btnKaku" aria-expanded="false">確かめる</button>
+      <button type="button" class="cpall" id="btnKaesu" aria-expanded="false">返しを書く</button>
+      <button type="button" class="cpall" id="btnWakari" aria-expanded="false">分かりやすく</button>
+      <button type="button" class="cpall" id="btnYt" aria-expanded="false">要点</button>
+    </div>
+    <div id="paAsk" class="paask" hidden>
+      <p class="pa-h"><b id="paName"></b><span id="paHint"></span></p>
+      <textarea id="paText" maxlength="20000" rows="4" autocomplete="off" aria-labelledby="paName"></textarea>
+      <div id="paPhoto" class="pa-photo" hidden><img id="paImg" alt="撮った写真"><button type="button" class="cpall" id="paPhotoOff">外す</button></div>
+      <div class="pa-row"><button type="button" class="cpall" id="paPaste">貼る</button><button type="button" class="cpall" id="paCam" hidden>カメラ</button><button type="button" class="cpall" id="paSend" disabled>送る</button></div>
+    </div>
+  </div>
   <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <div id="okibaBox" class="shelfbox" hidden></div>
   <!-- 枠 996（v378）：「鳴らし直す」を押すと開く止まった枠の一覧（panelView.stall）。置き場と同じ箱の形 -->
   <div id="narashiBox" class="shelfbox" hidden></div>
   <!-- 枠 1067・1068（v379）：「監視」を押すと開く三台の箱（panel-core.js の kanshiView）。置き場と同じ箱の形 -->
-  <div id="kanshiBox" class="shelfbox kanshi-box" hidden></div>
+  <!-- 枠 1209（v403）：箱の中身は #kanshiBody だけを塗り直す。「公開 —MB」（#btnShots）は箱の一番下に置いたまま（塗り直しで消えない・開いた内訳も閉じない・箱を閉じている間は出ない） -->
+  <div id="kanshiBox" class="shelfbox kanshi-box" hidden><div id="kanshiBody"></div><button type="button" class="cpall" id="btnShots" aria-expanded="false">公開 —MB</button></div>
   <!-- 写せる札の題を一行ずつ（v115・パネルの見え方-1）。v211：底の八つの下へ移した。押し通知（📣）の行は出さない（枠 七十九：押し通知が来てもパネルに行を足さない）。
        ＊器だけ置いて、中身は setCopyBoardLabel が塗る（数と同じ一回の走査から作る）。 -->
   <div id="shelfBox" class="shelfbox" hidden></div>

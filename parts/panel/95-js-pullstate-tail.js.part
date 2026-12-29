@@ -30,7 +30,7 @@
         lastNya = (d.panelView && typeof d.panelView.nya === 'string') ? d.panelView.nya : '';   /* 枠 三百七十五 */
         lastHori = (d.panelView && d.panelView.hori && typeof d.panelView.hori === 'object') ? d.panelView.hori : null; try { paintOkiba(); } catch (e) { }   /* 枠 886 */
         try { var hsB = $('horiStopBox'), hR = (d.panelView && d.panelView.horiRun && typeof d.panelView.horiRun === 'object') ? d.panelView.horiRun : null;   /* 枠 1156（v388）：掘っている間の数は horiRun（done・at・n だけ）から。horiTop は組まなくなった */ if (hsB) { hsB.hidden = !(hR && hR.done === false && Number(hR.at) > 0 && Math.floor(Date.now() / 1000) - Number(hR.at) <= 1200); var hcE = $('horiCount'); if (hcE) { hcE.textContent = (hR && typeof hR.n === 'number' && hR.n >= 0) ? '今 ' + Math.floor(hR.n) + '件貯まった（' + hmJst(hR.at) + '）' : '貯まった数はまだ取れない'; } } } catch (e) { }   /* 枠 997（v378）：掘っている間は今何件貯まったか */ try { lastStall = (d.panelView && d.panelView.stall && typeof d.panelView.stall === 'object') ? d.panelView.stall : null; paintNarashi(); } catch (e) { }   /* 枠 996（v378）：止まった枠と並びの待ち */   /* 枠 997 の残り（v376）：掘るのを止めるは尽きるまで掘る走りの間だけ（done が false・刻が 20 分以内） */
-        lastTemoto = (typeof d.temoto === 'string') ? d.temoto : ''; lastModel = (d.panelView && d.panelView.model && typeof d.panelView.model === 'object') ? d.panelView.model : null;   /* v287 */ lastYoshiOpen = (d.panelView && Array.isArray(d.panelView.yoshiOpen)) ? d.panelView.yoshiOpen.filter(function (m) { return typeof m === 'string' && /^y[0-9]{4}-[0-9]{4}/.test(m); }) : []; lastHumanOp = hopList(d); hopReady = true; try { paintYoshiBtn(); } catch (e) { } lastShadowBox = (d.panelView && d.panelView.shadowBox && typeof d.panelView.shadowBox === 'object') ? d.panelView.shadowBox : null; lastShelf = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf === 'object') ? d.panelView.shelf : null; try { var wj = (d.panelView && d.panelView.weekJob && typeof d.panelView.weekJob === 'object') ? d.panelView.weekJob : null, wjB = $('weekJob'), wjCapT = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf.capacity === 'string') ? d.panelView.shelf.capacity : ''; if (wjB) { var sn = (d.panelView && d.panelView.sent && typeof d.panelView.sent === 'object') ? d.panelView.sent : null; $('wjEst').textContent = (sn && (sn.n | 0) > 0) ? ('枠 ' + (sn.n | 0) + '件・予定 ' + (Math.round((Number(sn.pct) || 0) * 10) / 10).toFixed(1) + '%') : '';   /* v273（枠 三百五十六・本人の決め）：赤い行のカッコ（予定%の元の短い字）は頭の字と重なって読めないので消した。sent.src の値は残す（字には出さない） */ $('wjNow').textContent = (sn && (sn.n | 0) > 0 && typeof sn.sess === 'number') ? ('セッション ' + (Math.round((Number(sn.sess) || 0) * 10) / 10).toFixed(1) + '%') : ''; $('wjCap').textContent = wjCapT; var eAt = (d.panelView && d.panelView.all && typeof d.panelView.all.fullEndAt === 'string' && d.panelView.all.fullEndAt) ? d.panelView.all.fullEndAt : ((d.panelView && d.panelView.all && typeof d.panelView.all.endAt === 'string' && d.panelView.all.endAt) ? d.panelView.all.endAt : '');   /* 枠 810（v329）：終了予定は順番待ちを一件ずつ足した全部の終わり（endat.js の fullEndAt）。無い時は今の仕事の終わり */ wjDaySec = 0; try { var pvA = (d.panelView && d.panelView.all) || {}, eSec = (Number(pvA.fullEndSec) > 0 && pvA.fullEndAt) ? Number(pvA.fullEndSec) : ((Number(pvA.endSec) > 0 && pvA.endAt && !pvA.fullEndAt) ? Number(pvA.endSec) : 0); if (eAt && eSec > 0 && typeof window !== 'undefined' && window.PanelCore && window.PanelCore.endDayLabel) { eAt = window.PanelCore.endDayLabel(eSec, Date.now() / 1000); wjDaySec = eSec; } } catch (e) { }   /* 枠 1180（v394）：出す日が今日（日本の時計）なら頭に「今日 」（panel-core.js の endDayLabel）。日をまたいだら下の paintWjDay が付け外しする */   /* 枠 1041 の足し5（v376）：終了予定はいつも月日つき「12月24日 18:05」（日本の時計・endat.js の fullEndSec／endSec から。秒が無い古い state は今までの HH:MM） */ var wjE = $('wjEnd'); if (wjE) { var wjNo = !eAt && d.stat === '作業中'; wjE.textContent = eAt ? ('終了予定 ' + eAt) : (wjNo ? '終了予定 未記入' : ''); wjE.classList.toggle('wj-none', wjNo); }   /* 枠 797（v325）：作業中なのに刻が無い（窓が仕事の台帳を立てる前に動いた）時は黙って消さず赤で「終了予定 未記入」 */   /* v286（枠 四百三十）：刻が無い時は出さない（前は 0:00） */ var wl = $('wjLoop'); if (wl) { wl.textContent = (d.panelView && typeof d.panelView.loopLine === 'string') ? d.panelView.loopLine : ''; }   /* v278（枠 三百七十六）：直しの輪の一行（古い待ちの赤い行は外した） */
+        lastTemoto = (typeof d.temoto === 'string') ? d.temoto : ''; lastModel = (d.panelView && d.panelView.model && typeof d.panelView.model === 'object') ? d.panelView.model : null;   /* v287 */ lastYoshiOpen = (d.panelView && Array.isArray(d.panelView.yoshiOpen)) ? d.panelView.yoshiOpen.filter(function (m) { return typeof m === 'string' && /^y[0-9]{4}-[0-9]{4}/.test(m); }) : []; lastHumanOp = hopList(d); hopReady = true; try { paintYoshiBtn(); } catch (e) { } lastShadowBox = (d.panelView && d.panelView.shadowBox && typeof d.panelView.shadowBox === 'object') ? d.panelView.shadowBox : null; lastShelf = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf === 'object') ? d.panelView.shelf : null; try { var wj = (d.panelView && d.panelView.weekJob && typeof d.panelView.weekJob === 'object') ? d.panelView.weekJob : null, wjB = $('weekJob'), wjCapT = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf.capacity === 'string') ? d.panelView.shelf.capacity : ''; if (wjB) { var sn = (d.panelView && d.panelView.sent && typeof d.panelView.sent === 'object') ? d.panelView.sent : null; $('wjEst').textContent = (sn && (sn.n | 0) > 0) ? ('枠 ' + (sn.n | 0) + '件・予定 ' + (Math.round((Number(sn.pct) || 0) * 10) / 10).toFixed(1) + '%') : '';   /* v273（枠 三百五十六・本人の決め）：赤い行のカッコ（予定%の元の短い字）は頭の字と重なって読めないので消した。sent.src の値は残す（字には出さない） */ $('wjNow').textContent = (sn && (sn.n | 0) > 0 && typeof sn.sess === 'number') ? ('セッション ' + (Math.round((Number(sn.sess) || 0) * 10) / 10).toFixed(1) + '%') : ''; $('wjCap').textContent = wjCapT; var eAt = (d.panelView && d.panelView.all && typeof d.panelView.all.fullEndAt === 'string' && d.panelView.all.fullEndAt) ? d.panelView.all.fullEndAt : ((d.panelView && d.panelView.all && typeof d.panelView.all.endAt === 'string' && d.panelView.all.endAt) ? d.panelView.all.endAt : '');   /* 枠 810（v329）：終了予定は順番待ちを一件ずつ足した全部の終わり（endat.js の fullEndAt）。無い時は今の仕事の終わり */ wjDaySec = 0; try { var pvA = (d.panelView && d.panelView.all) || {}, eSec = (Number(pvA.fullEndSec) > 0 && pvA.fullEndAt) ? Number(pvA.fullEndSec) : ((Number(pvA.endSec) > 0 && pvA.endAt && !pvA.fullEndAt) ? Number(pvA.endSec) : 0); if (eAt && eSec > 0 && typeof window !== 'undefined' && window.PanelCore && window.PanelCore.endDayLabel) { eAt = window.PanelCore.endDayLabel(eSec, Date.now() / 1000); wjDaySec = eSec; } } catch (e) { }   /* 枠 1180（v394）：出す日が今日（日本の時計）なら頭に「今日 」（panel-core.js の endDayLabel）。日をまたいだら下の paintWjDay が付け外しする */   /* 枠 1041 の足し5（v376）：終了予定はいつも月日つき「12月24日 18:05」（日本の時計・endat.js の fullEndSec／endSec から。秒が無い古い state は今までの HH:MM） */ var wjE = $('wjEnd'); if (wjE) { var wjNo = !eAt && d.stat === '作業中'; wjE.textContent = eAt ? ('終了予定 ' + eAt) : (wjNo ? '終了予定 未記入' : ''); wjE.classList.toggle('wj-none', wjNo); } try { setTimeout(wjCenter, 0); } catch (e) { }   /* 枠 1212（v403）：字が替わったらすぐ真ん中へ */   /* 枠 797（v325）：作業中なのに刻が無い（窓が仕事の台帳を立てる前に動いた）時は黙って消さず赤で「終了予定 未記入」 */   /* v286（枠 四百三十）：刻が無い時は出さない（前は 0:00） */ var wl = $('wjLoop'); if (wl) { wl.textContent = (d.panelView && typeof d.panelView.loopLine === 'string') ? d.panelView.loopLine : ''; }   /* v278（枠 三百七十六）：直しの輪の一行（古い待ちの赤い行は外した） */
           wjB.hidden = false; }   /* v253（枠 二百七十六）：終了予定は常に出す（仕事が無い時・実測が無い時も 0:00） */   /* v237（枠 二百三十五）：下の『見込み』『今まで』は消し、送ってまだ終わっていない枠（窓も雲も合わせ）の件数と使用予定%。セッション（wjCap）は残す */ } catch (e) { }   /* v226（枠 百六十五）：今の仕事の週の使用量（state.json の panelView.weekJob・仕事が無い時は載らない） */ try { paintShelf(); } catch (e) { }   /* v225（枠 百六十二）：棚の釦と一覧の材料（state.json の panelView.shelf） */   /* v224（枠 百五十六）：影の仕事の箱（state.json の panelView.shadowBox・走っている間だけ載る） */
         lastKumo = ((typeof d.kumo === 'string') && d.kumo) ? d.kumo : lastTemoto;   /* v169：現場猫の一言と上の帯が雲の見込みを見る（v218：手元の待ちも同じに見る） */
         try { var kl = $('kumoLine'); if (kl) { var kt = [(typeof d.kumo === 'string') ? d.kumo : '', (typeof d.help === 'string' && /^手伝い 不明/.test(d.help)) ? d.help : ''].filter(Boolean).join('　');   /* v170：30分どの合図も無い手伝いは下の一行に「手伝い 不明 N本」 */ kl.textContent = kt; kl.className = kt ? 'kumo-line' : 'kumo-line hide'; } } catch (e) { }
@@ -207,7 +207,7 @@
   if ($('btnCopyBoard')) { $('btnCopyBoard').addEventListener('click', function () { copyBundle(this); try { yomuSend(); } catch (e) { } }); }   /* 枠 859（v348）：まとめを写したら、その刻までの札を読んだ印にする／枠 1099（v381）：釦は外した（無ければ掛けない）。読み印はセンコの read.txt で進む（パネルからは送らない＝センコが読む前の札を digest から落とさない） */
   (function () { var bx = $('matomeBox'); if (bx) { bx.addEventListener('click', function () { bx.hidden = true; }); } })();   /* 枠 841：三行の箱は押すと閉じる */
   $('btnCopyUrl').addEventListener('click', function () { copyUrl(this); });
-  $('btnSteps').addEventListener('click', function () { stepsOpen = !stepsOpen; paintStateLine(); });   /* v202 */
+  /* 枠 1209（v403）：「くわしく」（#btnSteps）は外した。stepsOpen はいつも偽のまま（開いた形のゲージの箱・枠の並び・五行・手待ちの一覧は出ない。閉じた時の顔は今のまま） */
   /* v219（枠 百四十）：v217 の分かれ目（fitGauges・目盛り一本が6px未満なら帯）はやめた。どの箱も常に一本の帯（上の .stg-bar の CSS）。 */
   $('btnRecent').addEventListener('click', function () { shelfOpen = !shelfOpen; paintShelf(); });   /* v225：棚の一覧を開閉（v187 の直近の写しは「くわしく」へ移した） */
   $('btnPoint').addEventListener('click', function () { pointToggle(); });   /* v191 */
@@ -360,7 +360,8 @@
     var nm = { '1': '1台目', '2': '2台目', '3': '3台目' };
     var cellH = function (g) { g = g || { c: 'mada', t: '' }; if (g.c === 'self') { return '<td class="ks-self"></td>'; } if (g.c === 'none') { return '<td class="ks-none">—</td>'; } return '<td><span class="ks-dot ks-' + esc(g.c) + '"></span>' + (g.t ? esc(g.t) : (g.c === 'mada' ? 'まだ' : '')) + '</td>'; };
     var grid = '<table class="ks-grid"><thead><tr><th>見る＼見られる</th>' + (K.cols || []).map(function (c) { return '<th>' + esc(nm[c]) + '</th>'; }).join('') + '</tr></thead><tbody>' + (K.order || []).map(function (r) { return '<tr><th>' + esc(nm[r]) + '</th>' + (K.cols || []).map(function (c) { return cellH((K.grid || {})[r + '>' + c]); }).join('') + '</tr>'; }).join('') + '</tbody></table>';
-    box.innerHTML = '<div class="sh-h">監視</div><div class="ks-row">' + K.boxes.map(function (x) { return '<div class="ks-dai"><div class="ks-name">' + esc(x.name) + '</div>' + sig('電源', x.pw, false) + (x.cl ? sig('Claude', x.cl, true) : '') + '</div>'; }).join('') + '</div>' + grid + yasumiHtml();
+    var kbd = $('kanshiBody') || box;   /* 枠 1209（v403）：塗り直すのは中身（#kanshiBody）だけ。箱の一番下の「公開 —MB」（#btnShots）は残す */
+    kbd.innerHTML = '<div class="sh-h">監視</div><div class="ks-row">' + K.boxes.map(function (x) { return '<div class="ks-dai"><div class="ks-name">' + esc(x.name) + '</div>' + sig('電源', x.pw, false) + (x.cl ? sig('Claude', x.cl, true) : '') + '</div>'; }).join('') + '</div>' + grid + yasumiHtml();
   }
   /* 枠 1118（v383）：見出しの帯の三台の行と右の四角（panel-core.js の daiView・監視の図と同じ元）。行は数だけ（項の名は上の一行）・色は行と四角で同じ・色の説明の字は出さない。
      四角は 1台目・2台目がつながっている時だけ押せて先を開く（claude.ai/code の形の時だけ・古い先を開かせない）。3台目は押す先が無い */
@@ -440,6 +441,59 @@
     go();
   }
   function sfAdd(what, st, why) { var a = sfList(); a.push({ at: Date.now(), what: what || '訳す', st: st || 0, why: String(why || '').slice(0, 40) }); sfSave(a); try { paintIhen(); } catch (e) { } }
+  /* 枠 1207・1211（v403・本人 12-29 19:42・19:46・20:05）：「要点」の箱（#ytBox）と、五つの釦の欄（#paAsk）。
+     表の「要点」（#btnYoten）は箱を開け閉めするだけ。中の五つは押すと自分の欄を開く（写しを読まない・何も送らない・欄に focus しない）。同じ釦でもう一度押すと閉じ、別の釦で替わる（打ちかけの字は釦ごとに残す）。
+     「貼る」＝写しを読んで（readText）欄に入れるだけ。「送る」＝欄が空でない時だけ押せ、送っている間は押せない（二度押しても一度だけ）。送れたら欄を空にして閉じ、送れない時は字を残す。
+     釦の字（送った・送れない…）は今までと同じく中の釦に出す。箱と欄は 5 秒ごとの塗り直しの外に置く（字と打つ場所が消えない） */
+  var PA = {}, paCur = '', paTxt = {}, paBusy = {}, paFile = null, paFileUrl = '', ytOpen = false;
+  function paMark() { ['btnYaku', 'btnKaku', 'btnKaesu', 'btnWakari', 'btnYt'].forEach(function (id) { var b = $(id); if (b) { b.setAttribute('aria-expanded', paCur === id ? 'true' : 'false'); } }); }
+  function paSync() { var sb = $('paSend'), ta = $('paText'); if (!sb || !ta) { return; } var has = !!String(ta.value || '').trim() || (paCur === 'btnWakari' && !!paFile); sb.disabled = !paCur || !has || !!paBusy[paCur]; }
+  function paPhotoPaint() { var ph = $('paPhoto'), im = $('paImg'), cam = $('paCam'); if (cam) { cam.hidden = paCur !== 'btnWakari'; } if (!ph) { return; } var on = paCur === 'btnWakari' && !!paFile; ph.hidden = !on; if (im) { if (on && im.getAttribute('src') !== paFileUrl) { im.src = paFileUrl; } if (!on && im.getAttribute('src')) { im.removeAttribute('src'); } } }
+  function paPhotoSet(f) { if (paFileUrl) { try { URL.revokeObjectURL(paFileUrl); } catch (e) { } } paFile = f; paFileUrl = ''; try { paFileUrl = URL.createObjectURL(f); } catch (e) { paFileUrl = ''; } paPhotoPaint(); paSync(); }
+  function paPhotoClear() { if (paFileUrl) { try { URL.revokeObjectURL(paFileUrl); } catch (e) { } } paFile = null; paFileUrl = ''; try { var wi = $('wakariIn'); if (wi) { wi.value = ''; } } catch (e) { } paPhotoPaint(); paSync(); }
+  function paClose() { var box = $('paAsk'), ta = $('paText'); if (paCur && ta) { paTxt[paCur] = ta.value; } paCur = ''; if (box) { box.hidden = true; } paMark(); paPhotoPaint(); paSync(); }
+  function paOpen(id) {
+    var box = $('paAsk'), ta = $('paText'), nm = $('paName'), hi = $('paHint'); if (!box || !ta || !PA[id]) { return; }
+    if (paCur === id && !box.hidden) { paClose(); return; }
+    if (paCur) { paTxt[paCur] = ta.value; }
+    paCur = id; ta.value = paTxt[id] || '';
+    if (nm) { nm.textContent = PA[id].name; } if (hi) { hi.textContent = PA[id].hint; }
+    box.hidden = false; paMark(); paPhotoPaint(); paSync();
+  }
+  function paDone(id, m) {
+    if (/^送っている/.test(String(m || ''))) { return; }
+    var B = paBusy[id]; if (!B) { return; } delete paBusy[id];
+    if (/^送った/.test(String(m || ''))) {
+      if (B.photo) { paPhotoClear(); } else { paTxt[id] = ''; if (paCur === id) { var ta = $('paText'); if (ta) { ta.value = ''; } } }
+      if (paCur === id && !String(paTxt[id] || (($('paText') || {}).value) || '').trim()) { paTxt[id] = ''; paClose(); }
+    }
+    paSync();
+  }
+  (function () {
+    var yt = $('btnYoten'), box = $('ytBox'), ta = $('paText'), pb = $('paPaste'), sb = $('paSend'), off = $('paPhotoOff');
+    if (yt && box) { yt.addEventListener('click', function () { ytOpen = !ytOpen; box.hidden = !ytOpen; yt.setAttribute('aria-expanded', ytOpen ? 'true' : 'false'); }); }   /* 開くだけ（写しを読まない・送らない）。閉じても欄の字と写真は残す */
+    if (ta) { ta.addEventListener('input', function () { if (paCur) { paTxt[paCur] = ta.value; } paSync(); }); }
+    if (off) { off.addEventListener('click', function () { paPhotoClear(); }); }
+    if (pb && ta) {
+      var pT = 0, psay = function (t) { clearTimeout(pT); pb.textContent = t; pT = setTimeout(function () { pb.textContent = '貼る'; }, 4000); };
+      pb.addEventListener('click', function () {
+        if (!paCur) { return; }
+        var id = paCur, done = false, fin = function () { done = true; pasteHold = 0; };
+        pasteHold = Date.now() + 15000; setTimeout(function () { if (!done) { fin(); psay('ペーストが届かない'); } }, 15000);   /* 枠 833（v333）と同じ：吹き出しの間は塗り直さない・15 秒で黙らない */
+        try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { if (done) { return; } fin(); var x = String(t || ''); if (!x.trim()) { psay('写しが空'); return; } var v = (paCur === id) ? ta.value : (paTxt[id] || ''); v = ((v && !/\n$/.test(v)) ? v + '\n' : v) + x; if (v.length > 20000) { v = v.slice(0, 20000); } paTxt[id] = v; if (paCur === id) { ta.value = v; } paSync(); }, function () { if (done) { return; } fin(); psay('写しが読めない'); }); return; } } catch (e) { }
+        fin(); psay('写しが読めない');
+      });
+    }
+    if (sb && ta) {
+      sb.addEventListener('click', function () {
+        var id = paCur, P = PA[id]; if (!id || !P || paBusy[id]) { return; }
+        var photo = (id === 'btnWakari' && paFile) ? paFile : null, t = String(ta.value || '');
+        if (!photo && !t.trim()) { paSync(); return; }
+        paBusy[id] = { photo: !!photo }; paSync();
+        try { P.send(photo || t, function (m) { try { P.say(m); } catch (e) { } paDone(id, m); }); } catch (e) { delete paBusy[id]; paSync(); }
+      });
+    }
+  })();
   (function () {
     var yb = $('btnYaku'); if (!yb) { return; }
     var yNorm = function (s) { var m = /https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,30})\/status\/([0-9]{5,25})/.exec(String(s || '')); return m ? 'https://x.com/' + m[1] + '/status/' + m[2] : ''; };
@@ -447,12 +501,10 @@
     /* 枠 787（v323）：YouTube のリンク（watch?v=・youtu.be/・shorts/）なら『yoyaku <www.youtube.com/watch?v=id>』を送る。VAIO が家の回線で字幕か音を取り、雲が要点 3〜4 行と声を知らせで返す */
     var ytNorm = function (s) { var m = /https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^ ]*&)?v=|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(String(s || '')); return m ? 'https://www.youtube.com/watch?v=' + m[1] : ''; };
     var yPick = function (s) { var x = yNorm(s); if (x) { return 'yaku ' + x; } var t = ytNorm(s); return t ? 'yaku ' + t : ''; };   /* 枠 801（v326）：YouTube も『yaku』＝日本語の全訳（要点は「要点」の釦だけ） */
-    var ySend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { ySay('宛先が無い'); return; } ntPost(tp, u, ySay, '訳す'); };
-    var yAsk = function () { ySay('写しが読めない'); };   /* 枠 800（v326）：入れ欄（prompt）は出さない。iPhone で入れ欄に触ると「ペースト」と「読み上げ」が並ぶため。写しを読む時の「ペースト」一つだけにし、貼ればすぐ送る */
-    yb.addEventListener('click', function () {
-      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { var u = yPick(t); if (u) { ySend(u); } else { ySay(String(t || '').trim() ? 'X・YouTube でない' : '写しが空'); } }, yAsk); return; } } catch (e) { }
-      yAsk();
-    });
+    var ySend = function (u, sy) { sy = sy || ySay; var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { sy('宛先が無い'); return; } ntPost(tp, u, sy, '訳す'); };
+    /* 枠 1207（v403・本人 12-29 19:42）：押した時は写しを読まず何も送らない。欄（#paAsk）を開き、「送る」で欄の字を今までと同じ見分け（yPick）と断りの字で送る */
+    PA.btnYaku = { name: '訳す', hint: 'X か YouTube のリンクを貼る', say: ySay, send: function (t, sy) { var u = yPick(t); if (u) { ySend(u, sy); } else { sy(String(t || '').trim() ? 'X・YouTube でない' : '写しが空'); } } };
+    yb.addEventListener('click', function () { paOpen('btnYaku'); });
   })();
   /* 枠 796（v324）：「YouTube 要点」の釦（訳すと兼ねない・いつも出す）。写したリンクが YouTube なら『yoyaku <www.youtube.com/watch?v=id>』をヨシの釦と同じ話題へ送る（787 と同じ道）。
      写しが YouTube でない時は入れ欄で訊く。送った後は字を 4 秒だけ「送った」に */
@@ -466,31 +518,22 @@
     var tAny = function (s) { return tNorm(s) || tX(s) || tX2(s); };
     /* 枠 835（v333）：通らなかった写しの形を受け口の記録（yoshi-btn.log）へ残す。番地らしい字（英数と . / _ : -）だけ・頭 40 字・? から後は落とす。番地らしくない写しは送らない */
     var tDiag = function (s) { var w = String(s || '').replace(/[?#][\s\S]*$/, '').replace(/^[\s\S]*?(https?:\/\/|[A-Za-z0-9-]+\.[A-Za-z]{2,}\/)/, '$1').replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9.\/_:-]/g, '').slice(0, 40); var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp || w.indexOf('/') < 0) { return; } try { fetch('https://ntfy.sh/' + encodeURIComponent(tp), { method: 'POST', body: 'ydiag ' + w }); } catch (e) { } };
-    var tSend = function (u) { var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { tSay('宛先が無い'); return; } ntPost(tp, 'yoyaku ' + u, tSay, '要点'); };
-    var tAsk = function () { tSay('写しが読めない'); };   /* 枠 800（v326）：入れ欄は出さない（訳すと同じ） */
-    /* 枠 833・834（v333）：「ペースト」の吹き出しが出ている間は、隣の「異変」の釦を 5 秒おきに塗り直さない（pasteHold）。訳すの並びには塗り直しが無く、要点の並びだけ吹き出しの下で釦が書き替わっていた。
-       15 秒たっても読めた・断られたのどちらも来ない時は「ペーストが届かない」に 4 秒だけ変える（黙って止まらない） */
-    tb.addEventListener('click', function () {
-      var done = false, fin = function () { done = true; pasteHold = 0; };
-      pasteHold = Date.now() + 15000; setTimeout(function () { if (!done) { fin(); tSay('ペーストが届かない'); } }, 15000);
-      try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { if (done) { return; } fin(); var u = tAny(t); if (u) { tSend(u); } else { var ga = /https?:[/][/][^ \s"'<>]+/.exec(String(t || '')); if (ga) { askSend('kiji', ga[0], tSay, '要点'); return; } if (String(t || '').trim()) { tDiag(t); } tSay(String(t || '').trim() ? 'リンクでない' : '写しが空'); }   /* 枠 864（v347）：X・YouTube でないリンクは、ふつうの記事として受け口へ（VAIO が読んで要点を返す） */ }, function () { if (done) { return; } fin(); tAsk(); }); return; } } catch (e) { }
-      fin(); tAsk();
-    });
+    var tSend = function (u, sy) { sy = sy || tSay; var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; } if (!tp) { sy('宛先が無い'); return; } ntPost(tp, 'yoyaku ' + u, sy, '要点'); };
+    /* 枠 1207（v403）：押した時は欄を開くだけ（写しを読まない・送らない）。「送る」で今までと同じ見分け（X・YouTube＝yoyaku／ほかのリンク＝記事の kiji／番地らしい字は ydiag）と断りの字 */
+    PA.btnYt = { name: '要点', hint: 'リンクを貼る', say: tSay, send: function (t, sy) { var u = tAny(t); if (u) { tSend(u, sy); } else { var ga = /https?:[/][/][^ \s"'<>]+/.exec(String(t || '')); if (ga) { askSend('kiji', ga[0], sy, '要点'); return; } if (String(t || '').trim()) { tDiag(t); } sy(String(t || '').trim() ? 'リンクでない' : '写しが空'); }   /* 枠 864（v347）：X・YouTube でないリンクは、ふつうの記事として受け口へ（VAIO が読んで要点を返す） */ } };
+    tb.addEventListener('click', function () { paOpen('btnYt'); });
   })();
   /* 枠 863・865（v347）：四段目の三つの釦。写しを読む所は訳す・要点と同じ（readText・15 秒で黙らない） */
   (function () {
-    var one = function (id, label, kind, need) {
+    var one = function (id, label, kind, need, hint) {
       var b = $(id); if (!b) { return; }
       var say = function (t) { b.textContent = t; setTimeout(function () { b.textContent = label; }, 4000); };
-      b.addEventListener('click', function () {
-        var done = false, fin = function () { done = true; pasteHold = 0; };
-        pasteHold = Date.now() + 15000; setTimeout(function () { if (!done) { fin(); say('ペーストが届かない'); } }, 15000);
-        try { if (navigator.clipboard && navigator.clipboard.readText) { navigator.clipboard.readText().then(function (t) { if (done) { return; } fin(); var x = String(t || '').trim(); if (!x) { say('写しが空'); return; } if (x.length > 20000) { x = x.slice(0, 20000); } askSend(kind, x, say, need); }, function () { if (done) { return; } fin(); say('写しが読めない'); }); return; } } catch (e) { }
-        fin(); say('写しが読めない');
-      });
+      /* 枠 1207（v403）：押した時は欄を開くだけ。「送る」で欄の字（20000 字まで）を今までと同じ askSend で送る */
+      PA[id] = { name: label, hint: hint, say: say, send: function (t, sy) { var x = String(t || '').trim(); if (!x) { sy('写しが空'); return; } if (x.length > 20000) { x = x.slice(0, 20000); } askSend(kind, x, sy, need); } };
+      b.addEventListener('click', function () { paOpen(id); });
     };
-    one('btnKaku', '確かめる', 'kakunin', '確かめる');
-    one('btnKaesu', '返しを書く', 'kaeshi', '返しを書く');
+    one('btnKaku', '確かめる', 'kakunin', '確かめる', '記事のリンクか言葉を貼る');
+    one('btnKaesu', '返しを書く', 'kaeshi', '返しを書く', '相手の文を貼る');
     /* 枠 886（v353）→ 枠 965（v367）：五段目の一つ目は「案 N件」（押すと棚の案の一覧を下に開く）。「一番上を当てる」（『ateru』の送り）は外した（置き場の待ちが 0 になった・枠 964） */
     (function () { var ob = $('btnOkiba'); if (ob) { ob.addEventListener('click', function () { okibaOpen = !okibaOpen; paintOkiba(); }); } })();
     /* 枠 998（v373）：「置き場 N件」は上の 10 件を開け閉めする。箱の中の「棚へ」は一件ずつ『horitana <id>』を送る（箱は塗り直すので、押しは箱で一度受ける） */
@@ -506,8 +549,12 @@
       go.addEventListener('click', send); wi.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } }); })();
     var wb = $('btnWakari'), wi = $('wakariIn'); if (!wb || !wi) { return; }
     var wsay = function (t) { wb.textContent = t; setTimeout(function () { wb.textContent = '分かりやすく'; }, 4000); };
-    wb.addEventListener('click', function () { if (!gateCfg()) { gateAsk(); wsay('鍵が無い（一番上の欄）'); return; } try { wi.value = ''; } catch (e) { } wi.click(); });
-    wi.addEventListener('change', function () { var f = wi.files && wi.files[0]; if (!f) { return; } if (!/^image[/](jpeg|png)$/.test(f.type)) { wsay('写真の形が違う'); return; } if (f.size > 12 * 1024 * 1024) { wsay('写真が大きすぎる'); return; } askSend('wakari', f, wsay, '分かりやすく'); });
+    /* 枠 1207（v403・本人 12-29 19:46）：押しただけではカメラを開かない。欄を開き、「カメラ」を押した時だけ今のカメラ（#wakariIn）を開く。撮れた写真は欄の下に小さく出し、「送る」で今と同じ askSend の wakari（写真）で送る。
+       文だけの時は wakari に文を送る。写真と文が両方ある時は写真を送り、文は欄に残す */
+    PA.btnWakari = { name: '分かりやすく', hint: '固い文を貼るか、カメラで撮る', say: wsay, send: function (b, sy) { if (typeof b === 'string') { var x = b.trim(); if (!x) { sy('写しが空'); return; } if (x.length > 20000) { x = x.slice(0, 20000); } askSend('wakari', x, sy, '分かりやすく'); return; } askSend('wakari', b, sy, '分かりやすく'); } };
+    wb.addEventListener('click', function () { paOpen('btnWakari'); });
+    var cam = $('paCam'); if (cam) { cam.addEventListener('click', function () { if (!gateCfg()) { gateAsk(); wsay('鍵が無い（一番上の欄）'); return; } try { wi.value = ''; } catch (e) { } wi.click(); }); }
+    wi.addEventListener('change', function () { var f = wi.files && wi.files[0]; if (!f) { return; } if (!/^image[/](jpeg|png)$/.test(f.type)) { wsay('写真の形が違う'); return; } if (f.size > 12 * 1024 * 1024) { wsay('写真が大きすぎる'); return; } paPhotoSet(f); });
   })();
   /* 枠 790（v324）：「異変」の釦。顔から外した異常の知らせを一か所に：見出しの帯（#beatLine）・赤い帯（#pipeWarn）・表の仕事の赤い行（panelView.red・オヌシの一手は除く）・見張りの止まり。
      数を釦に出し（1 件以上は赤）、押すと下に全部を一行ずつ開く。知らせは捨てない（くわしくの中の赤い行も今どおり） */
@@ -654,6 +701,23 @@
   var wjDaySec;   /* 0 で置き直さない（先に読めた pullState の値を消さないため） */
   function paintWjDay() { var el = $('wjEnd'); if (!el || !(wjDaySec > 0) || !window.PanelCore || !window.PanelCore.endDayLabel) { return; } var t = '終了予定 ' + window.PanelCore.endDayLabel(wjDaySec, Date.now() / 1000); if (el.textContent !== t) { el.textContent = t; } }
   setInterval(function () { try { paintWjDay(); } catch (e) { } }, 30000);
+  /* 枠 1212（v403・本人 12-29 20:09）：一番上の青い「終了予定 …」（#wjEnd・後ろに字が付く時は合わせた幅）を、空いている所の真ん中へ。
+     空き＝左は見出し（h1）の左の端（画面の左の余白の端）・右は猫（#runcat）の左の端・上は h1 の上の端・下は h1 のすぐ下に出ている物（v401 からは使用量）の上の端（頭の字 #headWait が出ている時はその上の端）。
+     置き場は transform だけで動かす（猫・使用量・表の場所と見出しの高さは変えない）。字の大きさ（18px・389px 以下の縮め）は今のまま。1 秒ごとと幅が替わった時に測り直す */
+  var wjDx = 0, wjDy = 0;
+  function wjCenter() {
+    var wj = $('weekJob'), h = document.querySelector('header h1'), cat = $('runcat'); if (!wj || !h || !cat) { return; }
+    var L = Infinity, R = -Infinity, T = Infinity, B = -Infinity;
+    Array.prototype.forEach.call(wj.children, function (k) { if (!String(k.textContent || '').trim()) { return; } Array.prototype.forEach.call(k.getClientRects(), function (r) { if (r.width > 0 && r.height > 0) { L = Math.min(L, r.left); R = Math.max(R, r.right); T = Math.min(T, r.top); B = Math.max(B, r.bottom); } }); });
+    if (!(R > L)) { if (wjDx || wjDy) { wjDx = 0; wjDy = 0; wj.style.transform = ''; } return; }
+    var hr = h.getBoundingClientRect(), cr = cat.getBoundingClientRect(), bot = hr.bottom, n = h.nextElementSibling;
+    while (n) { var nr = n.getBoundingClientRect(); if (nr.height > 0 && getComputedStyle(n).display !== 'none') { bot = nr.top; break; } n = n.nextElementSibling; }
+    var hw = $('headWait'); if (hw && String(hw.textContent || '').trim()) { var wr = hw.getBoundingClientRect(); if (wr.height > 0 && wr.top > hr.top) { bot = Math.min(bot, wr.top); } }
+    var dx = Math.round(((hr.left + cr.left) / 2 - ((L + R) / 2 - wjDx)) * 2) / 2, dy = Math.round(((hr.top + bot) / 2 - ((T + B) / 2 - wjDy)) * 2) / 2;
+    if (dx !== wjDx || dy !== wjDy) { wjDx = dx; wjDy = dy; wj.style.transform = (dx || dy) ? 'translate(' + dx + 'px, ' + dy + 'px)' : ''; }
+  }
+  setInterval(function () { try { wjCenter(); } catch (e) { } }, 1000);
+  try { window.addEventListener('resize', function () { try { wjCenter(); } catch (e) { } }); } catch (e) { }
   $('pointVeil').addEventListener('click', function (e) { pointTap(e); });   /* v191：幕が押しを受ける */
   window.addEventListener('pageshow', pointGameDone);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { pointGameDone(); } });
