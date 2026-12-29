@@ -58,7 +58,7 @@
         lastFoot = d.foot || {};   /* v192：様子を写すの「札の結び」が使う */ lastUra = (d.ura && typeof d.ura === 'object') ? d.ura : null;   /* v202：裏方 */ lastEta = (d.panelView && d.panelView.omote && typeof d.panelView.omote === 'object' && !Array.isArray(d.panelView.omote)) ? { omote: d.panelView.omote, ura: d.panelView.ura, all: d.panelView.all } : null;   /* v203：全部終わる見込み（v205：全部＝all と区切り seg も） */
         var rmEl = $('remainTag');   /* 枠 791（v324）：一番下の「残り N件」＝くわしくの「順番待ち N件」と同じ foot.wait */
         if (rmEl) { rmEl.textContent = ''; rmEl.hidden = true; }   /* 枠 808（v328）：一番下には出さず、見出しの行の終了予定の後ろ（#wjRemain）へ */
-        var wrEl = $('wjRemain'); if (wrEl) { var rcW = null; try { rcW = core().remainCount(d.foot, jobTitleText()); } catch (e) { rcW = null; } var rmW = rcW ? rcW.all : -1;   /* 枠 1172（v392）：残り＝今やっている枠＋待ち（panel-core.js の remainCount・1台目の「待ち」と同じ数え方・見張りの知らせは入れない）。前の foot.all（知らせも数えた）はやめた */ wrEl.textContent = rmW > 0 ? ('残り ' + rmW + '件') : ''; }   /* 0件・言い切れない時は出さない */
+        /* 枠 1183（v396・本人 12-29 17:46「上の残り何件は消す」）：終了予定の後ろの「・残り N件」（#wjRemain）は外した。件数は表の一番下の「全部」の行（daiView の zen） */
         try { paintIhen(); } catch (e) { }   /* 枠 790 */
         var ftEl = $('footTag');   /* v181 */
         if (ftEl) { var ft = d.foot || {}, fp = [], rcF = null; try { rcF = core().remainCount(d.foot, jobTitleText()); } catch (e) { rcF = null; } if (rcF) { fp.push('待ち ' + rcF.wait + '件'); }   /* 枠 1172（v392）：下の「待ち」も 1台目の待ちと同じ remainCount */   /* v192：届いてまだ着手していない枠の数。言い切れない時は見張りが wait を出さず、この行ごと出さない（古い未了は数えない） */ var hl = ft.handedList || [], hb = ['下請け', '雲'], hi, hj; for (hi = 0; hi < hb.length; hi++) { var hn = [], hc = 0; for (hj = hl.length - 1; hj >= 0; hj--) { if (hl[hj].by === hb[hi]) { hc++; if (hl[hj].no) { hn.push(hl[hj].no); } } } if (hc) { fp.push('手を付けた（' + hb[hi] + '） ' + (hn.length === hc ? '枠 ' + hn.join('・') : hc + '件')); } }   /* v284（枠 四百一）：手を付けた枠は順番待ちに数えず、ここに出す */ if (ft.revive) { fp.push('起こし直し ' + ft.revive + (ft.reviveLast ? '・最後 ' + ft.reviveLast : '')); } ftEl.textContent = fp.join(' ／ '); ftEl.hidden = !fp.length; }
@@ -379,7 +379,9 @@
       if (b.tagName === 'A') { if (r.box.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(r.box.href)) { b.href = r.box.href; b.classList.add('dai-on'); } else { b.removeAttribute('href'); b.classList.remove('dai-on'); } }
     });
     var kR = $('daiRowK'), kL = $('kyouLine');   /* 枠 1181（v395）：共通の行（待ちだけ・色は 1台目の行と同じ＝同じ foot から数える） */
-    if (kR && kL) { var kn = (V.kyou === null || V.kyou === undefined) ? null : V.kyou; kR.hidden = kn === null; kL.innerHTML = '<span class="dai-n">共通</span>' + (kn === null ? '' : ['', '', kn + '件', ''].map(function (v) { return '<b class="dai-v">' + esc(v) + '</b>'; }).join('')); CS.forEach(function (c) { kL.classList.remove(c); }); kL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }
+    if (kR && kL) { var kn = (V.kyou === null || V.kyou === undefined) ? null : V.kyou; kR.hidden = kn === null; kL.innerHTML = '<span class="dai-n">テーブル</span>' + (kn === null ? '' : ['', '', kn + '件', ''].map(function (v) { return '<b class="dai-v">' + esc(v) + '</b>'; }).join('')); CS.forEach(function (c) { kL.classList.remove(c); }); kL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }   /* 枠 1183（v396）：字は「テーブル」 */
+    var zR = $('daiRowZ'), zL = $('zenLine');   /* 枠 1183（v396）：表の一番下の「全部」の行（待ちだけ＝1台目＋2台目＋テーブル・今やっている仕事は混ぜない・色はテーブルの行と同じ） */
+    if (zR && zL) { var zn = (V.zen === null || V.zen === undefined) ? null : V.zen; zR.hidden = zn === null; zL.innerHTML = '<span class="dai-n">全部</span>' + (zn === null ? '' : ['', '', zn + '件', ''].map(function (v) { return '<b class="dai-v">' + esc(v) + '</b>'; }).join('')); CS.forEach(function (c) { zL.classList.remove(c); }); zL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }
   }
   function narashiSend(btn) {
     var no = String(btn.getAttribute('data-no') || ''), nowS = Math.floor(Date.now() / 1000), st = narashiSent[no];

@@ -862,7 +862,8 @@ function staticParts() {
         if (!(RL && RL.now === 1 && RL.all === RL.now + RL.wait && RL.wait === 2)) { w.push('今の仕事の名が替わった時の残り＝今＋待ちが合わない：' + JSON.stringify(RL)); }
         const N1 = PCd.remainCount({ wait: 4 }, ''), N2 = PCd.remainCount({ all: 41, allList: F72.allList.slice(0, 3) }, ''), N3 = PCd.remainCount(null, ''), VW = dv({ foot: { wait: 4 } });
         if (!(N1 === null && N2 === null && N3 === null && !VW.rows[0].items.some(x => x.k === '待ち') && VW.rows[0].why.some(x => /^1台目 待ち：/.test(x)))) { w.push('値が無い時（一覧が無い・40 件で切れた・foot が無い）に数を出す：' + JSON.stringify([N1, N2, N3, it(VW.rows[0])])); }
-        if (!(H.indexOf("rcW = core().remainCount(d.foot, jobTitleText());") >= 0 && H.indexOf("rcT = core().remainCount(") >= 0 && H.indexOf("o1.live = jobTitleText();") >= 0)) { w.push('上の「残り」（二箇所）と 1台目の待ちが remainCount と同じ今の仕事の名を使わない'); }
+        /* 枠 1183（v396）：上の「残り N件」（#wjRemain の二箇所）は外した。1台目の待ちは今の仕事の名で数えるまま */
+        if (!(H.indexOf("o1.live = jobTitleText();") >= 0 && H.indexOf('id="wjRemain"') < 0 && H.indexOf("$('wjRemain')") < 0 && !/'残り ' \+ (rcT|rmW|rcW)/.test(H))) { w.push('1台目の待ちが今の仕事の名で数えないか、外したはずの上の「残り N件」（#wjRemain）が残る'); }
       }
       /* 枠 1181（v395）：foot.allSplit が在る時は 1台目＝ichidai・2台目＝nidaime・共通＝kyoutsuu・残り＝ima＋三つ（表と必ず合う）。無い時・形が崩れた時は今までの出し方 */
       {
@@ -872,10 +873,19 @@ function staticParts() {
         if (!(wv(V81.rows[0]) === '7件' && wv(V81.rows[1]) === '1件' && V81.kyou === 3 && R81.all === R81.now + 7 + 1 + V81.kyou)) { w.push('待ちの表の三行（1台目・2台目・共通）が allSplit と合わない：' + JSON.stringify([wv(V81.rows[0]), wv(V81.rows[1]), V81.kyou])); }
         const V0k = dv(), RB = PCd.remainCount({ all: 3, allSplit: { ima: 0, ichidai: '2', nidaime: 1, kyoutsuu: 0 }, allList: F81.allList.slice(0, 3) }, '');
         if (!(V0k.kyou === null && wv(V0k.rows[1]) === '9件' && RB && !RB.split && RB.all === 3)) { w.push('allSplit が無い・崩れた時に今までの出し方に戻らない：' + JSON.stringify([V0k.kyou, wv(V0k.rows[1]), RB])); }
+        /* 枠 1183（v396）：表の一番下の「全部」＝1台目＋2台目＋テーブルの待ちの和（表の中で足し算が合う・今やっている仕事 ima は混ぜない）・分けた数が無い時は null（行を出さない） */
+        const F83 = { all: 9, allSplit: { ima: 1, ichidai: 6, nidaime: 1, kyoutsuu: 1 }, allList: F81.allList }, V83 = dv({ foot: F83 }), R83 = PCd.remainCount(F83, '');
+        if (!(V81.zen === 11 && V81.zen === parseInt(wv(V81.rows[0]), 10) + parseInt(wv(V81.rows[1]), 10) + V81.kyou && V81.zen === R81.wait && V81.zen === R81.all - R81.now)) { w.push('全部の行が 1台目＋2台目＋テーブルの和でないか、今やっている仕事を混ぜる：' + JSON.stringify([V81.zen, wv(V81.rows[0]), wv(V81.rows[1]), V81.kyou, R81])); }
+        if (!(V83.zen === 8 && wv(V83.rows[0]) === '6件' && wv(V83.rows[1]) === '1件' && V83.kyou === 1 && R83.now === 1)) { w.push('state.json と同じ形（今 1・1台目 6・2台目 1・テーブル 1）で全部が 8 にならない：' + JSON.stringify([V83.zen, wv(V83.rows[0]), wv(V83.rows[1]), V83.kyou])); }
+        if (!(V0k.zen === null && dv({ foot: { all: 3, allSplit: { ima: 0, ichidai: -1, nidaime: 1, kyoutsuu: 0 }, allList: F81.allList.slice(0, 3) } }).zen === null && PCd.daiView(null, now, { has: false }).zen === null)) { w.push('分けた数が無い・崩れた時に全部の数を出す：' + JSON.stringify(V0k.zen)); }
         const FL81 = PCd.frameList(F81, '');
         if (!(FL81.length === 4 && FL81.map(x => x.dai).join(',') === 'kyoutsuu,ichidai,nidaime,kyoutsuu')) { w.push('枠の並びに dai が載らない：' + JSON.stringify(FL81)); }
-        if (!(H.indexOf('id="daiRowK" hidden') >= 0 && H.indexOf('id="kyouLine"') >= 0 && H.indexOf("kR.hidden = kn === null;") >= 0 && H.indexOf(".dai-row[hidden]{display:none;}") >= 0)) { w.push('2台目の下の「共通」の行（無い時は出さない）が無い'); }
-        if (!(H.indexOf("DG = [['ichidai', '1台目'], ['nidaime', '2台目'], ['kyoutsuu', '共通']]") >= 0 && H.indexOf("core().allSplitOf(") >= 0 && H.indexOf("<li class=\"steps fr-dai\">") >= 0)) { w.push('くわしくの枠の一覧が dai で三つに分かれない'); }
+        if (!(H.indexOf('id="daiRowK" hidden') >= 0 && H.indexOf('id="kyouLine"') >= 0 && H.indexOf("kR.hidden = kn === null;") >= 0 && H.indexOf(".dai-row[hidden]{display:none;}") >= 0)) { w.push('2台目の下のテーブルの行（無い時は出さない）が無い'); }
+        /* 枠 1183（v396）：字は「テーブル」（共通の字は表にもくわしくの見出しにも出さない）・一番下に「全部」の行（無い時は出さない） */
+        if (!(Hn.indexOf('<p class="dai-t dai-mada" id="kyouLine"><span class="dai-n">テーブル</span></p>') >= 0 && H.indexOf("kL.innerHTML = '<span class=\"dai-n\">テーブル</span>'") >= 0 && H.indexOf('<span class="dai-n">共通</span>') < 0)) { w.push('表の行の字が「テーブル」でない（「共通」が残る）'); }
+        { const iR = Hn.indexOf('<div class="dai-rows" id="daiRows">'), seg = iR >= 0 ? Hn.slice(iR, Hn.indexOf('</header>', iR)) : '';
+          if (!(seg.indexOf('id="daiRowZ" hidden') >= 0 && seg.indexOf('<span class="dai-n">全部</span>') >= 0 && seg.indexOf('id="zenLine"') > seg.indexOf('id="sandaiLine"') && seg.indexOf('id="kyouLine"') > seg.indexOf('id="nidaiLine"') && H.indexOf("zR.hidden = zn === null;") >= 0 && H.indexOf("var zn = (V.zen === null || V.zen === undefined) ? null : V.zen;") >= 0)) { w.push('表の一番下の「全部」の行（無い時は出さない）が無いか、並びが違う'); } }
+        if (!(H.indexOf("DG = [['ichidai', '1台目'], ['nidaime', '2台目'], ['kyoutsuu', 'テーブル']]") >= 0 && H.indexOf("core().allSplitOf(") >= 0 && H.indexOf("<li class=\"steps fr-dai\">") >= 0 && H.indexOf("['kyoutsuu', '共通']") < 0)) { w.push('くわしくの枠の一覧が dai で三つに分かれないか、見出しが「テーブル N件」でない'); }
       }
       const VN = PCd.daiView(null, now, { has: false });
       if (!(VN.rows.every(r => r.c === 'mada' && r.box.top === 'まだ' && !r.box.href) && VN.rows.every(r => !r.items.some(x => /\?/.test(x.v))) && !/\?/.test(JSON.stringify(PCd.daiView({}, now, { has: true }).rows.map(r => r.items))))) { w.push('何も取れない時に「まだ」の灰にならないか、「?」が出る：' + JSON.stringify(VN.rows)); }
@@ -909,7 +919,7 @@ function staticParts() {
       if (!(KX.boxes[0].pw.c === 'late' && KX.boxes[0].cl.w === '切断中' && PCd.kanshiView(null, now, { has: false }).boxes.every(b => b.pw.c === 'mada' && (b.cl ? b.cl.w === 'まだ' : b.pw.w === 'まだ')))) { w.push('監視の図の切断中・まだが上の行と揃わない：' + JSON.stringify(KX.boxes)); }
       if (H.indexOf("(x.cl ? sig('Claude', x.cl, true) : '')") < 0 || H.indexOf('<table class="ks-grid"><thead><tr><th>見る＼見られる</th>') < 0 || H.indexOf("if (g.c === 'self') { return '<td class=\"ks-self\"></td>'; } if (g.c === 'none') { return '<td class=\"ks-none\">—</td>'; }") < 0) { w.push('監視の図に三台目の電源だけの形か、ます目（見る＼見られる・自分は斜めの線・仕組みの無い所は横棒）が無い'); }
       /* 幅 390・360 で崩れない（字面）：箱の字は箱の中で折り返す・ます目は幅いっぱいの固い割り付け（横に送らない）・字は上の三行と同じ 12px */
-      if (H.indexOf('.kanshi-box .ks-sig{white-space:normal; overflow-wrap:anywhere;}') < 0 || H.indexOf('.kanshi-box .ks-grid{width:100%; margin-top:8px; border-collapse:collapse; table-layout:fixed; font-size:12px;') < 0 || H.indexOf('.dai-t{flex:1 1 auto; min-width:0; margin:0; display:grid; grid-template-columns:3.4em repeat(4, minmax(0, 1fr)); align-items:baseline; font-size:12px;') < 0) { w.push('幅の決め（箱の字の折り返し・ます目の幅・字の大きさ）が無い'); }
+      if (H.indexOf('.kanshi-box .ks-sig{white-space:normal; overflow-wrap:anywhere;}') < 0 || H.indexOf('.kanshi-box .ks-grid{width:100%; margin-top:8px; border-collapse:collapse; table-layout:fixed; font-size:12px;') < 0 || H.indexOf('.dai-t{flex:1 1 auto; min-width:0; margin:0; display:grid; grid-template-columns:3.4em repeat(4, minmax(0, 1fr)); align-items:baseline; font-size:12px;') < 0 || H.indexOf('#kyouLine .dai-n{overflow:visible;}') < 0) { w.push('幅の決め（箱の字の折り返し・ます目の幅・字の大きさ・枠 1183 の「テーブル」を空いた手元の欄へはみ出して切らない）が無い'); }
       const iIr2 = H.indexOf('<div class="ihenrow btn4row" id="ihenRow">'), irow = iIr2 >= 0 ? H.slice(iIr2, H.indexOf('</div>', iIr2)) : '';   /* 枠 1174（v393）：六段目（#narashiRow）は外した。監視は三段目の四つ目のまま */
       if ((H.match(/id="btnKanshi"/g) || []).length !== 1 || irow.indexOf('id="btnKanshi"') < 0 || H.indexOf('id="narashiRow"') >= 0) { w.push('監視の釦が一つでないか、三段目に無いか、六段目が残っている'); }
       if (H.indexOf('var lastKanshiD = null, lastKanshiOne = null, kanshiOpen = false;') < 0 || H.indexOf('box.hidden = !kanshiOpen; if (!kanshiOpen) { return; }') < 0) { w.push('初めは閉じ・押して開く・もう一度で閉じるの形が無い'); }
@@ -1640,9 +1650,9 @@ function staticParts() {
           const ihenRow = iR > iS2 && iS2 > 0 && html.indexOf('id="btnIhen"') > html.indexOf('id="halfRow"') && html.indexOf('id="btnIhen"') < html.indexOf('id="btnNarashi"') && html.indexOf('id="btnYt"') > iR && html.indexOf('<ul id="ihenList"') > html.indexOf('id="horiRowAki"') && html.indexOf('id="horiRowAki"') > html.indexOf('id="horiRow"') && html.indexOf('<ul id="ihenList"') < html.indexOf('<ul id="miwaList"');   /* 枠 1094・1096（v381）：異変の釦は猫の横へ・箱は見出しの帯のすぐ下／枠 1118 の足し13（v383）：釦は一段目（#halfRow）へ戻し、箱は釦の段の後ろ（枠 874）／枠 1174（v393）：右隣は鳴らし直す・最後の段は掘り出しの次の段（#horiRow） */
           const ihenJs = html.indexOf('function ihenItems()') >= 0 && html.indexOf("R.key !== 'red' && R.key !== 'watchStop'") >= 0 && html.indexOf("$('beatLine'); if (bl && !bl.hidden") >= 0 && html.indexOf("bt = '異変 ' + it.length + '件';") >= 0 && html.indexOf('pasteHold > Date.now()') >= 0 && html.indexOf('var tX2 = ') >= 0 && html.indexOf('tDiag(t)') >= 0;   /* 枠 833・835（v333）：異変の釦は同じ字なら書き替えない・要点の吹き出しの間は塗らない・要点の X の見分けを広げ、見分けられない写しの形を受け口へ控える */
           const faceCss = html.indexOf('#beatLine, #pipeWarn{display:none !important;}') >= 0 && html.indexOf('html.kw-open .facts, html.kw-open #verTag, #footTag{display:none !important;}') >= 0 && html.indexOf('  #weekJob > b, #weekJob > span:not(#wjEnd):not(#wjRemain), #footTag{display:none !important;}') >= 0;   /* 枠 1135 の足し1（v385）：見出しの小さい字はくわしくを開いても出さない（前は閉じた時だけ隠した） */
-          const remain = html.indexOf('<p class="usage-when" id="remainTag" hidden></p>') > html.indexOf('id="footGroup"') && html.indexOf("wrEl.textContent = rmW > 0 ? ('残り ' + rmW + '件') : '';") >= 0 && html.indexOf("rcW = core().remainCount(d.foot, jobTitleText());") >= 0 && html.indexOf("var rmW = rcW ? rcW.all : -1;") >= 0 && html.indexOf("(rcT && rcT.all > 0) ? '残り ' + rcT.all + '件' : ''") >= 0;   /* 枠 837（v334）→枠 1172（v392）：残りは remainCount（今＋待ち・知らせは入れない）。一番上と見出しの帯の二箇所とも同じ物 */
+          const remain = html.indexOf('<p class="usage-when" id="remainTag" hidden></p>') > html.indexOf('id="footGroup"') && html.indexOf('id="wjRemain"') < 0 && html.indexOf("$('wjRemain')") < 0 && html.indexOf("wrEl.textContent") < 0 && !/'残り ' \+ (rcT|rmW|rcW)/.test(html) && html.indexOf("if (zR && zL) { var zn = (V.zen === null || V.zen === undefined) ? null : V.zen;") >= 0;   /* 枠 1183（v396）：上の「残り N件」（#wjRemain の二箇所）は外し、件数は表の一番下の「全部」の行（daiView の zen）へ */   /* 枠 837（v334）→枠 1172（v392）：残りは remainCount（今＋待ち・知らせは入れない）。一番上と見出しの帯の二箇所とも同じ物 */
           const yt = html.indexOf("ntPost(tp, 'yoyaku ' + u, tSay, '要点');") >= 0 && html.indexOf("tb.textContent = '要点'") >= 0 && html.indexOf('<button type="button" class="cpall" id="btnYt">要点</button>') >= 0;
-          if (ihenRow && ihenJs && faceCss && remain && yt) { ok('枠 790〜793・796：三段目に「異変 N件」と「YouTube 要点」（四つの幅は揃える）・異変は見出しの帯・赤い帯・赤い行・見張りの止まりを一覧に・顔から帯と赤を外す・一番下に「残り N件」（くわしくの順番待ちと同じ foot.wait）・くわしくを開いた時の三行（版と最終確認・panel の版・待ちと起こし直し）は出さない・顔にも終了予定'); }
+          if (ihenRow && ihenJs && faceCss && remain && yt) { ok('枠 790〜793・796：三段目に「異変 N件」と「YouTube 要点」（四つの幅は揃える）・異変は見出しの帯・赤い帯・赤い行・見張りの止まりを一覧に・顔から帯と赤を外す・上の「残り N件」は外し件数は表の「全部」の行（枠 1183）・くわしくを開いた時の三行（版と最終確認・panel の版・待ちと起こし直し）は出さない・顔にも終了予定'); }
           else { ng('枠 790〜793・796 の字面が違う：' + JSON.stringify({ ihenRow, ihenJs, faceCss, remain, yt })); }
         }
         /* 枠 797（v325）：panel の版の行と残り N件の間に空きを作らない（包みの下の余白は残り N件の下へ）・作業中で刻が無い時は赤で「終了予定 未記入」 */
@@ -1653,28 +1663,28 @@ function staticParts() {
           /* 枠 807・808（v328）：顔の一番上の仕事の名は最初の括弧の前（切らずに読める）・緑の文は出さない・残り N件は終了予定の後ろ（一番下には出さない） */
           const PCx = require('./panel-core.js'), jt = PCx.jobTitle({ eta: { omote: { cur: { job: '枠 798〜803：訳すと要点の釦を分ける（訳す＝X と YouTube の全訳・要点＝YouTube と X の動画の 3〜4 行と声・押したらペーストだけ）', left: 2 } } }, stat: '作業中' });
           const g807 = jt === '枠 798〜803：訳すと要点の釦を分ける' && PCx.jobTitle({ eta: { omote: { cur: { job: '短い（括弧）', left: 1 } } }, stat: '作業中' }) === '短い（括弧）'
-            && html.indexOf('<span class="wj-end" id="wjEnd"></span><span class="wj-remain" id="wjRemain"></span>') >= 0 && html.indexOf("var aT = a.c === 'g' ? '' : a.t;") >= 0 && html.indexOf('if (rmEl) { rmEl.textContent = \'\'; rmEl.hidden = true; }') >= 0;
+            && html.indexOf('<span class="wj-end" id="wjEnd"></span><span class="wj-loop" id="wjLoop"></span>') >= 0 && html.indexOf('wj-remain') < 0 && html.indexOf("var aT = a.c === 'g' ? '' : a.t;") >= 0 && html.indexOf('if (rmEl) { rmEl.textContent = \'\'; rmEl.hidden = true; }') >= 0;
           /* 枠 810（v329）：顔の終了予定は順番待ちを足した全部の終わり（fullEndAt）・順番待ちは一件ずつ（種類ごとの直近の平均×合計の当たりの比） */
           const E810 = require('./endat.js'), g810 = html.indexOf("typeof d.panelView.all.fullEndAt === 'string' && d.panelView.all.fullEndAt) ? d.panelView.all.fullEndAt") >= 0 && fs.readFileSync(path.join(__dirname, 'endat.js'), 'utf8').indexOf('function queueEst(items)') >= 0 && typeof E810.compute === 'function';
           if (g810) { ok('枠 810：顔の終了予定は順番待ちを一件ずつ足した全部の終わり（無い時は今の仕事の終わり）'); } else { ng('枠 810 の字面が違う'); }
           /* 枠 809（v330）：▶・つぎ・ほかの予定・済んだ N件・終わりました N件 は v362（枠 915・916）で外した */
           const g809 = html.indexOf('kw-now') < 0 && html.indexOf('kw-next') < 0 && html.indexOf('kw-wait') < 0 && html.indexOf('id="usageWhen"') < 0 && html.indexOf('id="evTag"') < 0 && html.indexOf('kw-done') < 0 && html.indexOf('kw-fold') < 0 && html.indexOf('id="doneFold"') < 0 && html.indexOf('id="doneList"') < 0 && html.indexOf("$('doneList')") < 0;
           if (g809) { ok('枠 809・915・916・917：くわしくに ▶・つぎ・ほかの予定・済んだ・終わりました の欄は無い'); } else { ng('枠 809 の字面が違う'); }
-          const g811 = html.indexOf('.weekjob .wj-end{display:inline;}') >= 0 && html.indexOf('.weekjob #wjRemain{display:inline; color:#4aa3ff; font-size:11px; font-weight:700; white-space:nowrap;}') >= 0;
+          const g811 = html.indexOf('.weekjob .wj-end{display:inline;}') >= 0 && html.indexOf('.weekjob #wjRemain') < 0;   /* 枠 1183（v396）：残り N件は外した（終了予定の行は残す） */
           /* 枠 912（v359）：枠の並び。1＝今の枠・残り全部・件数は残り N件と同じ・畳まない */
           const FL = PCx.frameList, a912 = { allList: [{ kind: '今', head: '枠 909：置き場を当てる' }, { kind: '預け', head: '枠 910：棚の #85' }, { kind: '待ち', head: '枠 911（12-19 19:2x センコ）掘り先を絞る' }, { kind: '待ち', head: '（橋）枠 912（12-19 19:4x センコ）枠を並べる' }, { kind: '待ち', head: '番号の無い仕事' }] };
           const f1 = FL(a912, '枠 909：置き場を当てる'), f2 = FL(a912, '枠 910：棚の #85'), f3 = FL(a912, '待機中'), f4 = FL(null, '待機中');
           const g912 = f1.map(x => x.n + '/' + x.no + '/' + x.t).join('|') === '1/909/置き場を当てる|2/910/棚の #85|3/911/掘り先を絞る|4/912/枠を並べる|5//番号の無い仕事' && f1[0].now && f2.length === 4 && f2[0].no === '910' && f2[0].now && f3.length === 5 && f4.length === 0
-            && html.indexOf("frNow.map(frH).join('') + frRest.map(frH).join('')") >= 0 && html.indexOf("$('wjRemain').textContent = (rcT && rcT.all > 0) ? '残り ' + rcT.all + '件' : '';") >= 0 && PCx.remainCount(a912, '枠 909：置き場を当てる').all === f1.length;   /* 枠 1174（v393）：v392（枠 1172）で上の残りは remainCount から出す形に替えた。字面をそれに合わせ、数が枠の並びと同じかを作り値で見る */
+            && html.indexOf("frNow.map(frH).join('') + frRest.map(frH).join('')") >= 0 && html.indexOf("$('wjRemain')") < 0 && PCx.remainCount(a912, '枠 909：置き場を当てる').all === f1.length;   /* 枠 1183（v396）：上の残りは外した。数え方（remainCount と枠の並びが同じ数）の試しは残す */   /* 枠 1174（v393）：v392（枠 1172）で上の残りは remainCount から出す形に替えた。字面をそれに合わせ、数が枠の並びと同じかを作り値で見る */
           /* 枠 922・923（v363）：頭の使用量の長文の帯と、くわしくの段の中の記録の箱は外した。大きな数字の三本と番号の一覧は残す */
           if (html.indexOf('usageBand') < 0 && html.indexOf('usage-band') < 0 && html.indexOf('stepLog') < 0 && html.indexOf("'段の中（'") < 0 && html.indexOf('<div class="usage" id="usageTag" hidden></div>') >= 0 && html.indexOf('fr-s') >= 0) { ok('枠 922・923：使用量の長文の帯と段の中の記録の箱が無い・大きな数字の三本と番号の一覧は残っている'); } else { ng('枠 922・923：消した欄が残っているか、残す欄が消えている'); }
           /* 枠 920（v362）：まとめた枠も一枠ずつ・今の枠に今の段 */
           const a920 = { allList: [{ kind: '続き', head: '（橋）枠 914：一の件名' }, { kind: '今', head: '（橋）枠 915：二の件名', step: '前と後を比べる' }, { kind: '待ち', head: '枠 919：三の件名' }, { kind: '待ち', head: '枠 921：届いたばかり（中身はこれから読む）' }] };
           const h1 = FL(a920, '枠 914・915：今：915 前と後を比べる'), h2 = FL(a920, '枠 914・915：今：検査を通す'), hs = a => a.map(x => x.n + '/' + x.no + '/' + x.t + (x.step ? '/' + x.step : '')).join('|');
           if (hs(h1) === '1/915/二の件名/前と後を比べる|2/914/一の件名|3/919/三の件名|4/921/届いたばかり（中身はこれから読む）' && hs(h2) === '1/914/一の件名/検査を通す|2/915/二の件名|3/919/三の件名|4/921/届いたばかり（中身はこれから読む）' && html.indexOf('<span class="fr-s">今：') >= 0 && html.indexOf('border:1px solid #4aa3ff; border-radius:50%; font-size:13px;') >= 0) { ok('枠 920・921：一枠ずつ一行・番号は全部丸・今の枠に今やっている段を添える'); } else { ng('枠 920 の並びが違う：' + hs(h1) + ' ｜｜ ' + hs(h2)); }
-          if (g912) { ok('枠 912：くわしくに枠の並び（1＝今の枠に丸・残り全部・畳まない・残り N件と同じ数）'); } else { ng('枠 912 の並びが違う：' + JSON.stringify(f1) + JSON.stringify(f2)); }
-          if (g811) { ok('枠 811：残り N件は終了予定と同じ行の後ろ・同じ青 11px 太字'); } else { ng('枠 811 の字面が違う'); }
-          if (g807) { ok('枠 807・808：仕事の名は括弧の前（「' + jt + '」）・緑の文は出さない・「終了予定 HH:MM　残り N件」'); } else { ng('枠 807・808 の字面が違う：' + jt); }
+          if (g912) { ok('枠 912：くわしくに枠の並び（1＝今の枠に丸・残り全部・畳まない・remainCount と同じ数）・上の「残り N件」は無い'); } else { ng('枠 912 の並びが違う：' + JSON.stringify(f1) + JSON.stringify(f2)); }
+          if (g811) { ok('枠 811：終了予定は同じ行のまま・後ろの「残り N件」は無い（枠 1183）'); } else { ng('枠 811 の字面が違う'); }
+          if (g807) { ok('枠 807・808：仕事の名は括弧の前（「' + jt + '」）・緑の文は出さない・「終了予定 HH:MM」（後ろの残り N件は枠 1183 で外した）'); } else { ng('枠 807・808 の字面が違う：' + jt); }
         }
         /* 枠 781（v321）：「訳す」釦は上の段（#halfRow）の二つ目の場所（ヨシ待ちの釦の後）で、ヨシ待ちが隠れている間だけ出る。送りは『yaku <x.com の投稿>』だけ */
         {

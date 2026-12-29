@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '395';
+  var VER = '396';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -552,7 +552,8 @@
         { name: '3台目', items: [], c: c3, box: b3, why: why3 }
       ],
       grid: grid, order: ['3', '1', '2'], cols: ['1', '2', '3'],
-      kyou: (RC1 && RC1.split) ? RC1.split.kyoutsuu : null   /* 枠 1181（v395）：共通の待ち（どちらの台でもよい枠）・分けた数が無い時は null＝行を出さない */
+      kyou: (RC1 && RC1.split) ? RC1.split.kyoutsuu : null,   /* 枠 1181（v395）：共通の待ち（どちらの台でもよい枠）・分けた数が無い時は null＝行を出さない（枠 1183（v396）から行の字は「テーブル」・鍵の名は kyoutsuu のまま） */
+      zen: (RC1 && RC1.split) ? RC1.split.ichidai + RC1.split.nidaime + RC1.split.kyoutsuu : null   /* 枠 1183（v396）：表の一番下の「全部」の待ち＝1台目＋2台目＋テーブル（表の中で足し算が合う・今やっている仕事 ima は混ぜない）・分けた数が無い時は null＝行を出さない */
     };
   }
   /* 枠 1118（v383・足し8）：「監視」の図は daiView と同じ計算の結果・同じ字。1台目・2台目＝電源（行の色と刻）と Claude（右の四角の字「接続中」「切断中」「まだ」と色）・3台目＝電源だけ（「監視中」「停止中」「まだ」）。

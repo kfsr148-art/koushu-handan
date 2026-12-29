@@ -383,11 +383,12 @@
      色：白＝新しい（dai-ok）／黄＝古い（dai-late）／赤＝止まっているらしい（dai-stop）／灰＝まだ（dai-mada）。四角も行と同じ色。3台目の四角も押せない見た目にしない（点線・薄い字にしない） */
   .dai-rows{margin:0 14px 4px;}
   .dai-row{display:flex; align-items:center; gap:6px; margin:0 0 3px;}
-  .dai-row[hidden]{display:none;}   /* 枠 1181（v395）：共通の行は分けた数が在る時だけ */
-  #stLine .fr-dai p.m{font-size:11px; font-weight:700; color:#4aa3ff;}   /* 枠 1181（v395）：一覧の台の見出し（1台目 N件・2台目 N件・共通 N件） */
+  .dai-row[hidden]{display:none;}   /* 枠 1181（v395）：共通（枠 1183 からテーブル）の行と全部の行は分けた数が在る時だけ */
+  #stLine .fr-dai p.m{font-size:11px; font-weight:700; color:#4aa3ff;}   /* 枠 1181（v395）：一覧の台の見出し（1台目 N件・2台目 N件・テーブル N件） */
   .dai-t{flex:1 1 auto; min-width:0; margin:0; display:grid; grid-template-columns:3.4em repeat(4, minmax(0, 1fr)); align-items:baseline; font-size:12px; line-height:1.3; white-space:nowrap;}
   .dai-t > span, .dai-t > b{overflow:hidden; text-overflow:clip; text-align:center;}
   .dai-t .dai-n{text-align:left; font-weight:700;}
+  #kyouLine .dai-n{overflow:visible;}   /* 枠 1183（v396）：「テーブル」（4 字）は名の欄（3.4em）より長いので、いつも空いている手元の欄へはみ出して出す（切らない・欄の幅は変えないので 320px でも空きの欄が切れない） */
   .dai-head .dai-t{font-size:11px; color:var(--dim);}
   .dai-t .dai-v{font-weight:700;}
   .dai-box{flex:0 0 74px; width:74px; height:34px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; align-items:center; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--fg); text-decoration:none; line-height:1.2; overflow:hidden;}
@@ -556,9 +557,7 @@
   li.steps.fr-row .fr-mati{flex:0 0 auto; align-self:center; max-width:40%; font-size:11px; color:#e0a84a; overflow-wrap:anywhere;}   /* 前へ出せない枠は、押す釦の代わりに何を待っているか */
   /* 枠 811（v331・本人「字の大きさが揃っていない・終了予定の後ろにと言った」）：元は .wj-end が display:block で残りが次の行へ落ち、残りは見出しの 18px を受けていた。終了予定と残りを同じ行に並べ、残りも終了予定と同じ青・11px・太字に。幅が足りない時だけ二つの間で折れる（字の途中では折らない） */
   .weekjob .wj-end{display:inline;}
-  .weekjob #wjRemain{display:inline; color:#4aa3ff; font-size:11px; font-weight:700; white-space:nowrap;}
-  .weekjob #wjRemain:not(:empty)::before{content:"・";}
-  .weekjob .wj-end:empty + #wjRemain:not(:empty)::before{content:none;}   /* 枠 808（v328）：「終了予定 HH:MM　残り N件」の形で一緒に出す（数はくわしくの順番待ちと同じ foot.wait） */
+  /* 枠 1183（v396・本人 12-29 17:46「上の残り何件は消す」）：終了予定の後ろの「・残り N件」（#wjRemain）は外した。件数は表の一番下の「全部」の行 */
   #remainTag{text-align:center; margin-bottom:calc(8px + env(safe-area-inset-bottom));}
   .foot-group:has(+ #remainTag:not([hidden])){margin-bottom:0;}
   .progbox .pb{margin:2px 0;}
