@@ -13,12 +13,12 @@
   "enforce",
   "guardra"
  ],
- "legs": 3,
+ "legs": 4,
  "done": false,
  "notified": false,
- "total": 35323,
- "newThisRun": 2399,
- "droppedThisRun": 32,
+ "total": 36030,
+ "newThisRun": 3099,
+ "droppedThisRun": 39,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
@@ -111,6 +111,14 @@
   "d-hn|claude guardra": {
    "top": 1798498388000,
    "at": "2026-12-29T10:05:10.327Z"
+  },
+  "d-gh-token|claude 守らない": {
+   "top": 0,
+   "at": "2026-12-29T10:29:43.834Z"
+  },
+  "d-gh-token|claude guardra": {
+   "top": 1798534079000,
+   "at": "2026-12-29T10:30:53.193Z"
   }
  },
  "keys": {
@@ -118,32 +126,33 @@
    "src": "d-gh-token",
    "q": "claude 守らない",
    "cur": {
-    "to": "2023-09-17",
+    "to": "2023-03-21",
     "span": 60,
     "page": 1
    },
-   "pages": 20,
+   "pages": 24,
    "got": 0,
    "neu": 0,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 0,
-   "zeroRun": 20
+   "zeroRun": 24,
+   "end": "tsukita"
   },
   "d-gh-token|claude enforce": {
    "src": "d-gh-token",
    "q": "claude enforce",
    "cur": {
-    "to": "2026-07-03",
+    "to": "2026-05-04",
     "span": 60,
-    "page": 3
+    "page": 6
    },
-   "pages": 20,
-   "got": 1761,
-   "neu": 1588,
-   "dropped": 26,
+   "pages": 28,
+   "got": 2517,
+   "neu": 2273,
+   "dropped": 33,
    "done": false,
    "why": "",
    "fails": 0,
@@ -154,19 +163,20 @@
    "src": "d-gh-token",
    "q": "claude guardra",
    "cur": {
-    "to": "2024-01-15",
+    "to": "2023-03-21",
     "span": 60,
     "page": 1
    },
-   "pages": 20,
+   "pages": 26,
    "got": 551,
    "neu": 534,
    "dropped": 6,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 1798534079000,
-   "zeroRun": 9
+   "zeroRun": 15,
+   "end": "tsukita"
   },
   "d-gh-releases|": {
    "src": "d-gh-releases",
@@ -298,18 +308,18 @@
    "src": "d-qiita",
    "q": "tag:claudecode 守らない",
    "cur": {
-    "page": 18
+    "page": 25
    },
-   "pages": 17,
-   "got": 1700,
-   "neu": 4,
+   "pages": 24,
+   "got": 2400,
+   "neu": 6,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798529549000,
-   "zeroRun": 0,
-   "lastErr": "間あけ 51 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 4,
+   "lastErr": "間あけ 52 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-qiita|tag:claudecode enforce": {
    "src": "d-qiita",
@@ -362,70 +372,70 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 20
+    "page": 28
    },
-   "pages": 19,
-   "got": 1900,
-   "neu": 10,
+   "pages": 27,
+   "got": 2700,
+   "neu": 12,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798538011000,
-   "zeroRun": 3
+   "zeroRun": 6
   },
   "d-npm|claude 守らない": {
    "src": "d-npm",
    "q": "claude 守らない",
    "cur": {
-    "from": 4750
+    "from": 6750
    },
-   "pages": 19,
-   "got": 4750,
+   "pages": 27,
+   "got": 6750,
    "neu": 8,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798539460934,
-   "zeroRun": 5
+   "top": 1798539930172,
+   "zeroRun": 13
   },
   "d-npm|claude enforce": {
    "src": "d-npm",
    "q": "claude enforce",
    "cur": {
-    "from": 4750
+    "from": 6750
    },
-   "pages": 19,
-   "got": 4750,
-   "neu": 80,
+   "pages": 27,
+   "got": 6750,
+   "neu": 84,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798539579828,
-   "zeroRun": 0
+   "zeroRun": 6
   },
   "d-npm|claude guardra": {
    "src": "d-npm",
    "q": "claude guardra",
    "cur": {
-    "from": 4750
+    "from": 6750
    },
-   "pages": 19,
-   "got": 4750,
-   "neu": 69,
+   "pages": 27,
+   "got": 6750,
+   "neu": 76,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798538702891,
-   "zeroRun": 0
+   "top": 1798539997458,
+   "zeroRun": 6
   }
  },
- "legAt": "2026-12-29T10:16:19.631Z",
+ "legAt": "2026-12-29T10:24:38.934Z",
  "press": "52495984866",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52495984866",
- "updatedAt": "2026-12-29T10:22:44.806Z"
+ "updatedAt": "2026-12-29T10:31:04.717Z"
 }
