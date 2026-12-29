@@ -13,12 +13,12 @@
   "enforce",
   "guardra"
  ],
- "legs": 4,
+ "legs": 5,
  "done": false,
  "notified": false,
- "total": 36030,
- "newThisRun": 3099,
- "droppedThisRun": 39,
+ "total": 36461,
+ "newThisRun": 3523,
+ "droppedThisRun": 46,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
@@ -119,6 +119,18 @@
   "d-gh-token|claude guardra": {
    "top": 1798534079000,
    "at": "2026-12-29T10:30:53.193Z"
+  },
+  "d-qiita|tag:claudecode 守らない": {
+   "top": 1798529549000,
+   "at": "2026-12-29T10:34:08.856Z"
+  },
+  "d-gh-token|claude enforce": {
+   "top": 1798482738000,
+   "at": "2026-12-29T10:35:12.637Z"
+  },
+  "d-devto|": {
+   "top": 1798538011000,
+   "at": "2026-12-29T10:37:00.667Z"
   }
  },
  "keys": {
@@ -145,19 +157,20 @@
    "src": "d-gh-token",
    "q": "claude enforce",
    "cur": {
-    "to": "2026-05-04",
+    "to": "2023-03-21",
     "span": 60,
-    "page": 6
+    "page": 1
    },
-   "pages": 28,
-   "got": 2517,
-   "neu": 2273,
-   "dropped": 33,
-   "done": false,
-   "why": "",
+   "pages": 51,
+   "got": 2935,
+   "neu": 2622,
+   "dropped": 40,
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 1798482738000,
-   "zeroRun": 0
+   "zeroRun": 2,
+   "end": "tsukita"
   },
   "d-gh-token|claude guardra": {
    "src": "d-gh-token",
@@ -308,18 +321,19 @@
    "src": "d-qiita",
    "q": "tag:claudecode 守らない",
    "cur": {
-    "page": 25
+    "page": 26
    },
-   "pages": 24,
-   "got": 2400,
+   "pages": 26,
+   "got": 2431,
    "neu": 6,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798529549000,
-   "zeroRun": 4,
-   "lastErr": "間あけ 52 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 6,
+   "lastErr": "間あけ 52 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-qiita|tag:claudecode enforce": {
    "src": "d-qiita",
@@ -372,70 +386,83 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 28
+    "page": 141
    },
-   "pages": 27,
-   "got": 2700,
-   "neu": 12,
+   "pages": 141,
+   "got": 13976,
+   "neu": 87,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798538011000,
-   "zeroRun": 6
+   "zeroRun": 2,
+   "waitUntil": 1798540560625,
+   "limits": 1,
+   "lastErr": "回数の制限（HTTP 429）・26 秒待つ",
+   "end": "tsukita"
   },
   "d-npm|claude 守らない": {
    "src": "d-npm",
    "q": "claude 守らない",
    "cur": {
-    "from": 6750
+    "from": 18250
    },
-   "pages": 27,
-   "got": 6750,
+   "pages": 73,
+   "got": 18250,
    "neu": 8,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798539930172,
-   "zeroRun": 13
+   "zeroRun": 59,
+   "waitUntil": 1798540784285,
+   "limits": 4,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude enforce": {
    "src": "d-npm",
    "q": "claude enforce",
    "cur": {
-    "from": 6750
+    "from": 20500
    },
-   "pages": 27,
-   "got": 6750,
+   "pages": 82,
+   "got": 20500,
    "neu": 84,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798539579828,
-   "zeroRun": 6
+   "top": 1798540649967,
+   "zeroRun": 61,
+   "waitUntil": 1798540815902,
+   "limits": 5,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude guardra": {
    "src": "d-npm",
    "q": "claude guardra",
    "cur": {
-    "from": 6750
+    "from": 18250
    },
-   "pages": 27,
-   "got": 6750,
+   "pages": 73,
+   "got": 18250,
    "neu": 76,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798539997458,
-   "zeroRun": 6
+   "top": 1798540649967,
+   "zeroRun": 52,
+   "waitUntil": 1798540784985,
+   "limits": 4,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T10:24:38.934Z",
+ "legAt": "2026-12-29T10:33:07.730Z",
  "press": "52495984866",
- "pressLegs": 4,
+ "pressLegs": 5,
  "pressPress": "52495984866",
- "updatedAt": "2026-12-29T10:31:04.717Z"
+ "updatedAt": "2026-12-29T10:39:15.902Z"
 }
