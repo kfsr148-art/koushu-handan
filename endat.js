@@ -227,10 +227,50 @@ function queueEst(items) {
   const one = (prior, t) => { const rm = avg(prior.slice(-10).map(p => p.min)); const kk = prior.slice(-15).filter(p => qKind(p.job) === qKind(t)); return kk.length >= 2 ? avg(kk.map(p => p.min)) : rm; };
   const ratios = []; for (let i = 4; i + 10 <= D.length; i++) { const pr = D.slice(0, i), w = D.slice(i, i + 10), p = w.reduce((x, j) => x + one(pr, j.job), 0); if (p > 0) { ratios.push(w.reduce((x, j) => x + j.min, 0) / p); } }
   const k = ratios.length >= 3 ? med(ratios) : 1;
-  if (D.length < 3) { return { min: 0, n: items.length, k: 1, done: D.length, kinds: {} }; }
-  const kinds = {}; let sum = 0;
-  items.forEach(x => { const t = String((x && x.head) || ''), m = one(D, t) * k; sum += m; const q = qKind(t); kinds[q] = (kinds[q] || 0) + 1; });
-  return { min: sum, n: items.length, k: Math.round(k * 100) / 100, done: D.length, kinds };
+  if (D.length < 3) { return { min: 0, n: items.length, k: 1, done: D.length, kinds: {}, each: items.map(() => 0) }; }
+  const kinds = {}, each = []; let sum = 0;   // 枠 1222：each＝一件ずつの分（共通の枠を早く空く台へ一件ずつ足すのに使う）
+  items.forEach(x => { const t = String((x && x.head) || ''), m = one(D, t) * k; sum += m; each.push(m); const q = qKind(t); kinds[q] = (kinds[q] || 0) + 1; });
+  return { min: sum, n: items.length, k: Math.round(k * 100) / 100, done: D.length, kinds, each };
+}
+// ---- 枠 1222（12-29 21:57 本人の声「11 件全部が終わる時刻を」）：全部の終わりを、残っている枠が全部終わる刻にする。
+//   ＊数える物：foot.allList が在れば、kind が「今」でない行と、二代目に直に置いた紙（panelView.nidaime.chokuN）。同じ番号の枠は一度だけ（今の枠の番号も外す）。
+//     知らせだけの行（番号の無い「合図」「おかしい動き」「前の止まり」・panel-core.js の isNotice と同じ）は数えない。allList が無い古い形は呼ばない（今まで通り waitList）。
+//   ＊台ごとに一件ずつ足す：1台目＝今の仕事の終わり（今の仕事が無ければ今の刻）から、1台目の枠を queueEst の実測で。2台目＝今の刻から、2台目の枠と紙を紙一枚の分で
+//     （紙一枚＝panelView.nidaime.kamiMin＝枝 nidaime の置いてから返るまでの直近の実測の中央値・panel-view.js の nidaimeView が数える。読めなければ 20 分）。
+//     共通の枠（dai＝kyoutsuu）は早く空く台へ一件ずつ。台の無い行は 1台目。全部の終わり＝二台・裏方・掘り出しの遅い方。
+//   ＊掘り出し：d.horiNokori＝{ n, min } が在れば n×min を今の刻から並んで走る物として遅い方に入れ、件名に「掘り出し」のある枠は足し算から外す。無ければ足し算で数え、src にそう書く。
+//   ＊今の刻は 5 分刻み（fl）にして使う（state.json が毎分変わらないように）。
+const NOTICE_RE = /おかしい動き|前の止まり|合図/;
+function isNoticeHead(h) { h = String(h == null ? '' : h).replace(/^（橋）/, '').replace(/^[ 　]+/, ''); return !/^枠 ?[0-9]{2,4}/.test(h) && NOTICE_RE.test(h); }
+function kamiOf(d) { const nv = (d && d.panelView && d.panelView.nidaime && typeof d.panelView.nidaime === 'object') ? d.panelView.nidaime : null; const c = nv ? nv.chokuN : null, km = nv ? Number(nv.kamiMin) : 0; return { choku: (typeof c === 'number' && isFinite(c) && c > 0) ? Math.floor(c) : 0, min: km > 0 ? km : 0, n: nv ? (Number(nv.kamiN) || 0) : 0 }; }
+function fullByDai(d, F, omEnd, uEnd, fl, hasJob) {
+  const noOf = t => { const m = /枠 ?([0-9]{2,4})/.exec(String(t || '')); return m ? m[1] : ''; };
+  const seen = {}; (F.allList || []).forEach(x => { if (x && x.kind === '今') { const n = noOf(x.head); if (n) { seen[n] = 1; } } });
+  const H = d.horiNokori, hori = (H && typeof H === 'object' && Number(H.n) >= 0 && Number(H.min) > 0) ? { n: Math.floor(Number(H.n)), min: Number(H.min) } : null;
+  const g = { ichidai: [], nidaime: [], kyoutsuu: [] }; let horiOut = 0;
+  (F.allList || []).forEach(x => {
+    if (!x || !x.head || x.kind === '今' || isNoticeHead(x.head)) { return; }
+    const n = noOf(x.head); if (n) { if (seen[n]) { return; } seen[n] = 1; }
+    if (hori && /掘り出し/.test(String(x.head))) { horiOut++; return; }
+    const dai = String(x.dai || ''); (g[dai] || g.ichidai).push(x);
+  });
+  const K = kamiOf(d), kMin = K.min > 0 ? K.min : 20;
+  const Q1 = queueEst(g.ichidai), QK = queueEst(g.kyoutsuu);
+  if (g.ichidai.length && !(Q1.min > 0)) { return { end: 0, src: '1台目の枠 ' + g.ichidai.length + '件の実測が足りない（済んだ仕事 ' + Q1.done + '件）ので全部の終わりは出さない', queue: { n: g.ichidai.length + g.nidaime.length + g.kyoutsuu.length + K.choku, min: 0, k: Q1.k, done: Q1.done, kinds: Q1.kinds } }; }
+  const s1 = hasJob ? omEnd : fl, s2 = fl;
+  let e1 = s1 + Math.round(Q1.min * 60), e2 = s2 + Math.round((g.nidaime.length + K.choku) * kMin * 60), k1 = 0, k2 = 0, m1 = Q1.min, m2 = (g.nidaime.length + K.choku) * kMin;
+  g.kyoutsuu.forEach((x, i) => { const a = QK.each[i] > 0 ? QK.each[i] : (Q1.min > 0 && g.ichidai.length ? Q1.min / g.ichidai.length : kMin); if (e1 <= e2) { e1 += Math.round(a * 60); m1 += a; k1++; } else { e2 += Math.round(kMin * 60); m2 += kMin; k2++; } });
+  const n1 = g.ichidai.length + k1, n2 = g.nidaime.length + K.choku + k2;
+  if (!n1) { e1 = hasJob ? s1 : 0; } if (!n2) { e2 = 0; }   // 何も残っていない台は終わりを持たない（手すきの間に今の刻を出さない）
+  const hEnd = (hori && hori.n > 0) ? fl + Math.round(hori.n * hori.min * 60) : 0;
+  const end = Math.max(e1, e2, uEnd, hEnd);
+  const kinds = Object.assign({}, Q1.kinds); Object.keys(QK.kinds || {}).forEach(k => { kinds[k] = (kinds[k] || 0) + QK.kinds[k]; });
+  const who = end === e1 ? '1台目' : (end === e2 ? '2台目' : (end === hEnd ? '掘り出し' : '裏方'));
+  const src = '1台目 ' + n1 + '件 計' + Math.round(m1) + '分（' + (hasJob ? '今の仕事の終わり ' + hm(s1) : '今 ' + hm(s1)) + ' から・枠は種類ごとの直近の平均' + (Q1.k !== 1 ? '×比 ' + Q1.k : '') + (k1 ? '・共通 ' + k1 + '件を含む' : '') + '）→ ' + hm(e1) +
+    '・2台目 ' + n2 + '件 計' + Math.round(m2) + '分（今 ' + hm(s2) + ' から・枠 ' + g.nidaime.length + '件＋直に置いた紙 ' + K.choku + '枚' + (k2 ? '＋共通 ' + k2 + '件' : '') + '・一枚 ' + r1(kMin) + '分＝' + (K.min > 0 ? '枝 nidaime の置いてから返るまでの直近 ' + K.n + '枚の中央値' : '実測が読めないので仮に20分') + '）' + (n2 ? '→ ' + hm(e2) : '') +
+    (hori ? '・掘り出し 残り' + hori.n + '本×' + r1(hori.min) + '分＝' + Math.round(hori.n * hori.min) + '分を並んで走る物として（' + hm(hEnd) + '・掘り出しの枠 ' + horiOut + '件は足し算から外した）' : '・掘り出しの残りの本数は読めない（掘り出しの枠も実測で数えた）') +
+    (uEnd > 0 ? '・裏方 ' + hm(uEnd) : '') + '・全部の終わり＝遅い方（' + who + '）';
+  return { end, src, queue: { n: n1 + n2, min: r1(m1 + m2), k: Q1.k, done: Q1.done, kinds, dai1: { n: n1, min: r1(m1), endSec: e1 }, dai2: { n: n2, min: r1(m2), endSec: e2, kami: K.choku, kamiMin: r1(kMin), kamiN: K.n }, kyoutsuu: { n: g.kyoutsuu.length, dai1: k1, dai2: k2 }, hori: hori ? { n: hori.n, min: hori.min, endSec: hEnd, out: horiOut } : null } };
 }
 
 // ---- 枠 782（2026-12-16）：段が済むたびに計り直す終わり（E）。reports/w782.md の後から当てた比べで、今の出し方（中央 22分・p90 44分の外れ）より当たった（中央 10分・p90 37分）。
@@ -373,10 +413,14 @@ function compute(d, now) {
   };
   // 全部（v205・本人の枠 五十六）：表と裏方を合わせる。終わり＝遅い方・区切り＝両方の区切りの和
   const QE = queueEst(wl.filter(x => !/^橋（合図/.test(String((x && x.head) || '')))), qBase = Math.max(omEnd, uEnd);   // 枠 810：順番待ちを足した全部の終わり（今の仕事の終わりが出ている時だけ）
-  const fEnd = (qBase > 0 && QE.min > 0) ? qBase + Math.round(QE.min * 60) : (qBase > 0 && !QE.n ? qBase : 0);
+  let fEnd = (qBase > 0 && QE.min > 0) ? qBase + Math.round(QE.min * 60) : (qBase > 0 && !QE.n ? qBase : 0);
+  let fQueue = { n: QE.n, min: r1(QE.min), k: QE.k, done: QE.done, kinds: QE.kinds };
+  let fSrc = QE.n ? ('順番待ち ' + QE.n + '件を一件ずつ足して 計' + Math.round(QE.min) + '分（種類ごとの直近の平均' + (QE.k !== 1 ? '×合計の当たりの比 ' + QE.k : '') + '・' + Object.keys(QE.kinds).map(k2 => k2 + QE.kinds[k2]).join('・') + '）') : '順番待ちなし';
+  // 枠 1222：foot.allList が在れば台ごとに足す（今の仕事が在るのに見込みが無い間は、今まで通り出さない＝「終了予定 未記入」の赤を変えない）
+  if (Array.isArray(F.allList)) { const jobOn = J.left > 0; if (!jobOn || omEnd > 0) { const FB = fullByDai(d, F, omEnd, uEnd, fl, jobOn && omEnd > 0); fEnd = FB.end; fQueue = FB.queue; fSrc = FB.src; } else { fEnd = 0; fSrc = '今の仕事の見込みが無いので全部の終わりは出さない'; } }
   const aEnd = Math.max(omEnd, uEnd), all = {
-    fullEndAt: fEnd ? hm(fEnd) : '', fullEndSec: fEnd, queue: { n: QE.n, min: r1(QE.min), k: QE.k, done: QE.done, kinds: QE.kinds },
-    fullSrc: QE.n ? ('順番待ち ' + QE.n + '件を一件ずつ足して 計' + Math.round(QE.min) + '分（種類ごとの直近の平均' + (QE.k !== 1 ? '×合計の当たりの比 ' + QE.k : '') + '・' + Object.keys(QE.kinds).map(k2 => k2 + QE.kinds[k2]).join('・') + '）') : '順番待ちなし',
+    fullEndAt: fEnd ? hm(fEnd) : '', fullEndSec: fEnd, queue: fQueue,
+    fullSrc: fSrc,
     endAt: aEnd ? hm(aEnd) : '', endSec: aEnd, over: aEnd > 0 && ((aEnd === omEnd && omOver) || (aEnd === uEnd && uOver)), unknown: (!aEnd && cUnk.length) ? cUnk.length : 0,
     seg: { done: SEG.o.done + SEG.u.done, total: SEG.o.total + SEG.u.total, run: SEG.o.run + SEG.u.run },
     src: '表の仕事 ' + (omote.endAt || 'なし') + '・裏方 ' + (ura.endAt || (cUnk.length ? '見込み不明' : 'なし')) + ' の遅い方'

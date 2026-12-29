@@ -2115,6 +2115,58 @@ function staticParts() {
           } catch (e) { ng('枠 782 の見込みが回らない：' + e.message); }
           finally { Object.keys(keepE).forEach(k => { if (keepE[k] === undefined) { delete process.env[k]; } else { process.env[k] = keepE[k]; } }); try { fsE.rmSync(dE, { recursive: true, force: true }); } catch (e) { } }
         }
+        /* 枠 1222（12-29 本人の声）：全部の終わり（fullEndSec）＝残っている枠が全部終わる刻。foot.allList の「今」でない行と直に置いた紙（chokuN）を台ごとに一件ずつ足す。
+           作り値：済んだ枠 4件×30分（一件 30分）・今の仕事 11:00 に見込み 30分（11:30 に終わる）・紙一枚 kamiMin。今の刻は 5 分刻み */
+        {
+          const fsQ = require('fs'), osQ = require('os'), pQ = require('path'), dQ = fsQ.mkdtempSync(pQ.join(osQ.tmpdir(), 'koushu-w1222-'));
+          const KQ = ['ENDAT_NOW', 'ENDAT_FLOW', 'ENDAT_BASE', 'ENDAT_LIVE', 'ENDAT_STEPS', 'ENDAT_OLD', 'ENDAT_EST', 'ENDAT_KLOG', 'ENDAT_KUMO', 'ENDAT_ORDERS', 'ENDAT_NOTES', 'ENDAT_SUBLOG', 'ENDAT_CLOUD', 'ENDAT_BUNDLE', 'ENDAT_FEST'], keepQ = {}; KQ.forEach(k => { keepQ[k] = process.env[k]; });
+          try {
+            const R = (l) => l.join('\t'), FQ = [R(['刻', '出来事', '枠の番号', '枠の印', '取りかかり', '段', '回し', '仕事'])];
+            ['801', '802', '803', '804'].forEach((f, i) => { const h = 10 + i; FQ.push(R(['2026-12-15 ' + h + ':00:00', 'frame-in', f, 'x', '', '', '', '枠 ' + f + '：試し'])); FQ.push(R(['2026-12-15 ' + h + ':30:00', 'card-out', f, 'x', '', '', '', '枠 ' + f + '：試し'])); });
+            fsQ.writeFileSync(pQ.join(dQ, 'flow.tsv'), FQ.join('\n') + '\n');
+            KQ.forEach(k => { delete process.env[k]; });
+            Object.assign(process.env, { ENDAT_FLOW: pQ.join(dQ, 'flow.tsv'), ENDAT_STEPS: pQ.join(dQ, 'none'), ENDAT_ORDERS: pQ.join(dQ, 'none'), ENDAT_NOTES: pQ.join(dQ, 'none'), ENDAT_SUBLOG: pQ.join(dQ, 'none'), ENDAT_CLOUD: pQ.join(dQ, 'none'), ENDAT_KLOG: pQ.join(dQ, 'none'), ENDAT_KUMO: pQ.join(dQ, 'none'), ENDAT_FEST: pQ.join(dQ, 'none'), ENDAT_EST: pQ.join(dQ, 'none') });
+            delete require.cache[require.resolve(pQ.join(path.dirname(SRC), 'endat.js'))];
+            const EQ = require(pQ.join(path.dirname(SRC), 'endat.js')), PCq = require(pQ.join(path.dirname(SRC), 'panel-core.js'));
+            const N = 1797386400; let ci = 0;
+            const job = (at) => ({ steps: { job: '枠 990：今の試し', rows: [{ k: ' ', t: 'a' }, { k: ' ', t: 'b' }] }, mikomi: '見込み: 30分', mikomiAt: at, startedAt: at });
+            const fr = (no, dai, kind) => ({ kind: kind || '列', head: '枠 ' + no + '（列）', at: '', dai: dai });
+            const run = (o) => { ci++; process.env.ENDAT_BASE = pQ.join(dQ, 'b' + ci + '.json'); process.env.ENDAT_BUNDLE = pQ.join(dQ, 'u' + ci + '.json'); process.env.ENDAT_LIVE = pQ.join(dQ, 'l' + ci + '.json'); const at = o.at || N; const d = Object.assign(o.noJob ? {} : job(at), { foot: o.foot }, o.nid ? { panelView: { nidaime: o.nid } } : {}, o.hori ? { horiNokori: o.hori } : {}); if (o.noMk) { delete d.mikomi; delete d.mikomiAt; } return EQ.compute(d, o.now || at).all; };
+            const ima = { kind: '今', head: '枠 990：今の試し', at: '', dai: 'ichidai' };
+            const ones = (dai, a, b) => { const r = []; for (let i = a; i <= b; i++) { r.push(fr(1100 + i, dai)); } return r; };
+            const T = [];
+            /* 1 今 1 件だけ＝今の仕事の終わりと同じ刻 */
+            { const A = run({ foot: { allList: [ima] } }); T.push(['今だけ', A.fullEndSec === N + 1800 && A.fullEndSec === A.endSec && A.queue.n === 0, A.fullEndSec]); }
+            /* 2 1台目 7・2台目 1・紙 3（一枚 15分）。今の枠と同じ番号の預け・同じ番号の二行・合図の行は数えない → 1台目 11:30＋7×30分＝15:00・2台目 11:00＋4×15分＝12:00 */
+            { const L = [ima, { kind: '預け', head: '枠 990：今の試し（預け）', at: '', dai: 'ichidai' }].concat(ones('ichidai', 1, 7), [fr(1101, 'ichidai'), { kind: '待ち', head: '橋（合図 21:18）', at: '12-29 21:18', dai: 'ichidai' }, fr(1150, 'nidaime')]);
+              const A = run({ foot: { allList: L }, nid: { chokuN: 3, kamiMin: 15, kamiN: 10 } });
+              T.push(['1台目7・2台目1・紙3', A.fullEndSec === N + 14400 && A.queue.n === 11 && A.queue.dai1.n === 7 && A.queue.dai2.n === 4 && A.queue.dai2.endSec === N + 3600 && A.fullSrc.indexOf('1台目 7件 計210分') >= 0 && A.fullSrc.indexOf('2台目 4件 計60分') >= 0 && A.fullSrc.indexOf('直に置いた紙 3枚') >= 0, A.fullEndSec + ' ' + A.fullSrc]); }
+            /* 3 1台目だけ（3件）→ 11:30＋90分＝13:00・2台目は終わりを持たない */
+            { const A = run({ foot: { allList: [ima].concat(ones('ichidai', 1, 3)) } }); T.push(['1台目だけ', A.fullEndSec === N + 7200 && A.queue.dai2.n === 0 && A.queue.dai2.endSec === 0, A.fullEndSec]); }
+            /* 4 2台目の方が遅い：1台目 1件（12:00）・2台目 枠 2件＋紙 4枚×20分（kamiMin が無い＝仮に 20分）＝13:00 */
+            { const A = run({ foot: { allList: [ima].concat(ones('ichidai', 1, 1), ones('nidaime', 2, 3)) }, nid: { chokuN: 4 } }); T.push(['2台目の方が遅い', A.fullEndSec === N + 7200 && A.fullSrc.indexOf('遅い方（2台目）') >= 0 && A.fullSrc.indexOf('仮に20分') >= 0, A.fullEndSec + ' ' + A.fullSrc]);
+              /* 7 今の刻は 5 分刻み：11:01 と 11:04 に数えても同じ刻（2台目は 11:05 から） */
+              const B1 = run({ foot: { allList: [ima].concat(ones('ichidai', 1, 1), ones('nidaime', 2, 3)) }, nid: { chokuN: 4 }, now: N + 60 }), B2 = run({ foot: { allList: [ima].concat(ones('ichidai', 1, 1), ones('nidaime', 2, 3)) }, nid: { chokuN: 4 }, now: N + 240 });
+              T.push(['5分刻み', B1.fullEndSec === N + 300 + 7200 && B2.fullEndSec === B1.fullEndSec, B1.fullEndSec + '/' + B2.fullEndSec]); }
+            /* 5 共通あり：1台目 1件（12:00）・2台目 紙 1枚（11:20）・共通 3件 → 2台目・2台目・1台目の順（早く空く台へ一件ずつ）→ 1台目 12:30・2台目 12:00 */
+            { const A = run({ foot: { allList: [ima].concat(ones('ichidai', 1, 1), ones('kyoutsuu', 2, 4)) }, nid: { chokuN: 1, kamiMin: 20, kamiN: 5 } }); T.push(['共通あり', A.fullEndSec === N + 5400 && A.queue.kyoutsuu.dai1 === 1 && A.queue.kyoutsuu.dai2 === 2 && A.queue.dai2.endSec === N + 3600 && A.queue.n === 5, A.fullEndSec + ' ' + JSON.stringify(A.queue.kyoutsuu)]); }
+            /* 6 掘り出しあり（残り 10本×12分＝11:00 から 13:00・掘り出しの枠は足し算から外す）・無し（実測で数え、読めないと書く） */
+            { const L = [ima, { kind: '預け', head: '枠 1192：掘り出しを尽きるまで', at: '', dai: 'ichidai' }].concat(ones('ichidai', 1, 1));
+              const A = run({ foot: { allList: L }, hori: { n: 10, min: 12 } }), B = run({ foot: { allList: L } });
+              T.push(['掘り出しあり', A.fullEndSec === N + 7200 && A.queue.hori && A.queue.hori.out === 1 && A.queue.dai1.n === 1 && A.fullSrc.indexOf('遅い方（掘り出し）') >= 0, A.fullEndSec + ' ' + A.fullSrc]);
+              T.push(['掘り出し無し', B.fullEndSec === N + 5400 && B.queue.dai1.n === 2 && B.queue.hori === null && B.fullSrc.indexOf('掘り出しの残りの本数は読めない') >= 0, B.fullEndSec + ' ' + B.fullSrc]); }
+            /* 8 日またぎ：23:00 に見込み 30分・1台目 3件 → 翌 01:00。画面は fullEndSec から月日つき（panel-core.js の endDayLabel）で「12月17日 01:00」 */
+            { const A = run({ foot: { allList: [ima].concat(ones('ichidai', 1, 3)) }, at: N + 43200 }); T.push(['日またぎ', A.fullEndSec === N + 43200 + 7200 && A.fullEndAt === '01:00' && PCq.endDayLabel(A.fullEndSec, N + 43200) === '12月17日 01:00', A.fullEndSec + ' ' + PCq.endDayLabel(A.fullEndSec, N + 43200)]); }
+            /* 9 allList が無い古い形＝今まで通り waitList（11:30＋2×30分＝12:30・字も今まで通り） */
+            { const A = run({ foot: { wait: 2, waitList: [{ at: '', head: '枠 1：a' }, { at: '', head: '枠 2：b' }, { at: '', head: '橋（合図 10:00）' }] } }); T.push(['古い形', A.fullEndSec === N + 5400 && /^順番待ち 2件を一件ずつ足して 計60分/.test(A.fullSrc) && A.queue.dai1 === undefined, A.fullEndSec + ' ' + A.fullSrc]); }
+            /* 10 手すき（今の仕事も枠も無い）は刻を出さない・今の仕事に見込みが無い間も出さない（「終了予定 未記入」の赤を変えない） */
+            { const A = run({ foot: { allList: [] }, noJob: true }), B = run({ foot: { allList: [ima].concat(ones('ichidai', 1, 2)) }, noMk: true }); T.push(['手すき・見込み無し', A.fullEndSec === 0 && B.fullEndSec === 0 && B.fullEndAt === '', A.fullEndSec + '/' + B.fullEndSec]); }
+            const bad = T.filter(x => !x[1]);
+            if (!bad.length) { ok('枠 1222：全部の終わりは残っている枠が全部終わる刻（今だけ・1台目7＋2台目1＋紙3・1台目だけ・2台目が遅い・共通・掘り出しあり／無し・日またぎ・古い形・5分刻み・手すき の ' + T.length + ' 通り）'); }
+            else { ng('枠 1222 の全部の終わりが違う：' + bad.map(x => x[0] + '＝' + x[2]).join(' ｜ ')); }
+          } catch (e) { ng('枠 1222 の全部の終わりが回らない：' + e.message); }
+          finally { KQ.forEach(k => { if (keepQ[k] === undefined) { delete process.env[k]; } else { process.env[k] = keepQ[k]; } }); try { fsQ.rmSync(dQ, { recursive: true, force: true }); } catch (e) { } delete require.cache[require.resolve(path.join(path.dirname(SRC), 'endat.js'))]; }
+        }
         /* 枠 771（v318・本人「仕事が終わるたびに毎回ひとりでに消える仕組みを」）：段が全部済み、今の仕事を始めた後に札が出たら（lastCardAt ≥ lastStartedAt）箱は出さない。札の前（n/n）と段が残る最中は今まで通りゲージを出す */
         {
           const ED = JSON.parse(JSON.stringify(E4)); ED.omote.seg.done = ED.omote.seg.total; ED.omote.seg.run = 0;
