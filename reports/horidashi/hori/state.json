@@ -11,7 +11,7 @@
   "evidence",
   "unverified"
  ],
- "legs": 3,
+ "legs": 4,
  "done": false,
  "notified": false,
  "total": 45371,
@@ -418,44 +418,44 @@
    "src": "d-npm",
    "q": "claude evidence",
    "cur": {
-    "from": 35750
+    "from": 45250
    },
-   "pages": 143,
-   "got": 35750,
+   "pages": 181,
+   "got": 45250,
    "neu": 478,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798564559080,
-   "zeroRun": 122,
-   "waitUntil": 1798565236541,
-   "limits": 10,
+   "top": 1798565519159,
+   "zeroRun": 160,
+   "waitUntil": 1798565708293,
+   "limits": 16,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude unverified": {
    "src": "d-npm",
    "q": "claude unverified",
    "cur": {
-    "from": 35500
+    "from": 44750
    },
-   "pages": 142,
-   "got": 35500,
+   "pages": 179,
+   "got": 44750,
    "neu": 25,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798565097967,
-   "zeroRun": 123,
-   "waitUntil": 1798565235841,
-   "limits": 9,
+   "top": 1798565519159,
+   "zeroRun": 160,
+   "waitUntil": 1798565706894,
+   "limits": 15,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T17:20:23.085Z",
+ "legAt": "2026-12-29T17:28:14.023Z",
  "press": "52570481210",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52570481210",
- "updatedAt": "2026-12-29T17:26:16.541Z"
+ "updatedAt": "2026-12-29T17:34:08.294Z"
 }
