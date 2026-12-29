@@ -11,12 +11,12 @@
   "evidence",
   "unverified"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
- "total": 42655,
- "newThisRun": 2929,
- "droppedThisRun": 11,
+ "total": 45371,
+ "newThisRun": 5623,
+ "droppedThisRun": 33,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
@@ -127,8 +127,8 @@
    "at": "2026-12-29T10:35:12.637Z"
   },
   "d-devto|": {
-   "top": 1798556547000,
-   "at": "2026-12-29T15:37:46.053Z"
+   "top": 1798563896000,
+   "at": "2026-12-29T17:16:50.618Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -209,6 +209,10 @@
   "d-gh-token|claude unverified": {
    "top": 1798421929000,
    "at": "2026-12-29T17:11:54.781Z"
+  },
+  "d-gh-token|claude evidence": {
+   "top": 1798562927000,
+   "at": "2026-12-29T17:15:57.120Z"
   }
  },
  "keys": {
@@ -216,19 +220,20 @@
    "src": "d-gh-token",
    "q": "claude evidence",
    "cur": {
-    "to": "2026-10-31",
-    "span": 30,
-    "page": 9
+    "to": "2023-04-20",
+    "span": 60,
+    "page": 1
    },
-   "pages": 25,
-   "got": 2444,
-   "neu": 2301,
-   "dropped": 10,
-   "done": false,
-   "why": "",
+   "pages": 74,
+   "got": 5339,
+   "neu": 4980,
+   "dropped": 32,
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 1798562927000,
-   "zeroRun": 0
+   "zeroRun": 1,
+   "end": "tsukita"
   },
   "d-gh-token|claude unverified": {
    "src": "d-gh-token",
@@ -396,54 +401,61 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 25
+    "page": 141
    },
-   "pages": 24,
-   "got": 2400,
-   "neu": 7,
+   "pages": 141,
+   "got": 13976,
+   "neu": 22,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798563896000,
-   "zeroRun": 1
+   "zeroRun": 2,
+   "end": "tsukita"
   },
   "d-npm|claude evidence": {
    "src": "d-npm",
    "q": "claude evidence",
    "cur": {
-    "from": 6000
+    "from": 23750
    },
-   "pages": 24,
-   "got": 6000,
+   "pages": 95,
+   "got": 23750,
    "neu": 478,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798564101015,
-   "zeroRun": 3
+   "top": 1798564559080,
+   "zeroRun": 74,
+   "waitUntil": 1798564795900,
+   "limits": 4,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude unverified": {
    "src": "d-npm",
    "q": "claude unverified",
    "cur": {
-    "from": 6000
+    "from": 29250
    },
-   "pages": 24,
-   "got": 6000,
+   "pages": 117,
+   "got": 29250,
    "neu": 25,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798564101015,
-   "zeroRun": 5
+   "top": 1798564479678,
+   "zeroRun": 98,
+   "waitUntil": 1798564762823,
+   "limits": 3,
+   "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   }
  },
- "legAt": "2026-12-29T17:05:33.166Z",
+ "legAt": "2026-12-29T17:13:04.555Z",
  "press": "52570481210",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52570481210",
- "updatedAt": "2026-12-29T17:12:00.250Z"
+ "updatedAt": "2026-12-29T17:19:29.260Z"
 }
