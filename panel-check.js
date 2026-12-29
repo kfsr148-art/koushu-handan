@@ -890,7 +890,7 @@ function staticParts() {
         /* 枠 1183（v396）：字は「テーブル」（共通の字は表にもくわしくの見出しにも出さない）・一番下に「全部」の行（無い時は出さない） */
         if (!(Hn.indexOf('<p class="dai-t dai-mada" id="kyouLine"><span class="dai-n">テーブル</span></p>') >= 0 && H.indexOf("kL.innerHTML = '<span class=\"dai-n\">テーブル</span>'") >= 0 && H.indexOf('<span class="dai-n">共通</span>') < 0)) { w.push('表の行の字が「テーブル」でない（「共通」が残る）'); }
         { const iR = Hn.indexOf('<div class="dai-rows" id="daiRows">'), seg = iR >= 0 ? Hn.slice(iR, Hn.indexOf('</header>', iR)) : '';
-          if (!(seg.indexOf('id="daiRowZ" hidden') >= 0 && seg.indexOf('<span class="dai-n">全部</span>') >= 0 && seg.indexOf('id="zenLine"') > seg.indexOf('id="sandaiLine"') && seg.indexOf('id="kyouLine"') > seg.indexOf('id="nidaiLine"') && H.indexOf("zR.hidden = zn === null;") >= 0 && H.indexOf("var zn = (V.zen === null || V.zen === undefined) ? null : V.zen;") >= 0)) { w.push('表の一番下の「全部」の行（無い時は出さない）が無いか、並びが違う'); } }
+          if (!(seg.indexOf('id="daiRowZ" hidden') >= 0 && seg.indexOf('<span class="dai-n">全部</span>') >= 0 && seg.indexOf('id="kyouLine"') > seg.indexOf('id="nidaiLine"') && seg.indexOf('id="zenLine"') > seg.indexOf('id="kyouLine"') && seg.indexOf('id="sandaiLine"') > seg.indexOf('id="zenLine"') && H.indexOf("zR.hidden = zn === null;") >= 0 && H.indexOf("var zn = (V.zen === null || V.zen === undefined) ? null : V.zen;") >= 0)) { w.push('表の一番下の「全部」の行（無い時は出さない）が無いか、並びが違う'); } }
         if (!(H.indexOf("DG = [['ichidai', '1台目'], ['nidaime', '2台目'], ['kyoutsuu', 'テーブル']]") >= 0 && H.indexOf("core().allSplitOf(") >= 0 && H.indexOf("<li class=\"steps fr-dai\">") >= 0 && H.indexOf("['kyoutsuu', '共通']") < 0)) { w.push('くわしくの枠の一覧が dai で三つに分かれないか、見出しが「テーブル N件」でない'); }
       }
       const VN = PCd.daiView(null, now, { has: false });
@@ -907,6 +907,16 @@ function staticParts() {
       if (!(T3[0].box.top === '監視中' && T3[0].c === 'ok' && T3[1].box.top === '停止中' && T3[1].c === 'stop' && /^[0-9]{2}:[0-9]{2}$/.test(T3[1].box.sub) && T3[2].box.top === 'まだ' && T3[2].c === 'mada')) { w.push('三台目の四角（70 分以内＝監視中・越えたら赤の停止中と刻・無ければまだ）が違う：' + JSON.stringify(T3.map(r => [r.box.top, r.c, r.box.sub]))); }
       const r2o = dv({ panelView: { nidaime: { fetchedAt: now - 60, wait: { n: 0 }, iki: { at: now - 60, rc: { url: LST, at: now - 1000 } } } } }).rows[1].box, r1o = dv({ rcUrl: '' }).rows[0].box;
       if (!(r2o.top === '切断中' && !r2o.href && r1o.top === '切断中' && !r1o.href)) { w.push('切れている・先が 10 分より古い時に「切断中」で押せない形にならない：' + JSON.stringify([r2o, r1o])); }
+      /* 枠 1187（v398・本人 12-29 18:28）：表の行の順は 1台目・2台目・テーブル・全部・3台目（枠 1183 の「全部が一番下」は改めた） */
+      { const iR = Hn.indexOf('<div class="dai-rows" id="daiRows">'), seg = iR >= 0 ? Hn.slice(iR, Hn.indexOf('</header>', iR)) : '', ord = (seg.match(/id="(honLine|nidaiLine|kyouLine|zenLine|sandaiLine)"/g) || []).join(',');
+        if (ord !== 'id="honLine",id="nidaiLine",id="kyouLine",id="zenLine",id="sandaiLine"') { w.push('表の行の順が 1台目・2台目・テーブル・全部・3台目でない：' + ord); } }
+      /* 枠 1186（v398・本人 12-29 18:03）：2台目は iki.at と hatarakiAt（列の iki.nidaime.at）の新しい方が 600 秒以内なら、色・四角の字と刻・監視の図をその方で。二つとも古い時と hatarakiAt が無い時は今まで通り */
+      { const n2 = (a, h, ra) => { const ik = { at: a, freeMb: 1024, rc: { url: LST, at: ra } }; if (h !== undefined) { ik.hatarakiAt = h; } const D = { panelView: { nidaime: { fetchedAt: now - 60, wait: { n: 0 }, iki: ik } } }; const V = dv(D); return { r: V.rows[1], g: V.grid['1>2'], k: PCd.kanshiView(DD(D), now, { has: true }).boxes[1] }; };
+        const HA = n2(now - 900, now - 180, now - 900), HB = n2(now - 900, now - 900, now - 900), HC = n2(now - 900, undefined, now - 900), HC0 = n2(now - 900, 0, now - 900), HD = n2(now - 3000, now - 900, now - 3000), REF3 = n2(now - 180, undefined, now - 180), REF15 = n2(now - 900, undefined, now - 900), REF50 = n2(now - 3000, undefined, now - 3000);
+        if (!(HA.r.box.top === '接続中' && HA.r.box.href === LST && HA.r.c === 'ok' && HA.r.box.c === 'ok' && HA.r.box.sub === REF3.r.box.sub && HA.g.c === 'ok' && HA.g.t === REF3.g.t && HA.k.cl.w === '接続中' && HA.k.pw.c === 'ok')) { w.push('iki 15 分前・hatarakiAt 3 分前で「接続中」・白・刻が 3 分前にならない：' + JSON.stringify([HA.r.box, HA.r.c, HA.g, HA.k])); }
+        if (!(HB.r.box.top === '切断中' && !HB.r.box.href && HB.r.c === 'late' && JSON.stringify(HB.r.box) === JSON.stringify(REF15.r.box) && JSON.stringify(HB.g) === JSON.stringify(REF15.g))) { w.push('両方 15 分前で「切断中」・黄（今まで通り）にならない：' + JSON.stringify([HB.r.box, HB.r.c])); }
+        if (!(JSON.stringify([HC.r, HC.g, HC.k]) === JSON.stringify([REF15.r, REF15.g, REF15.k]) && JSON.stringify([HC0.r, HC0.g]) === JSON.stringify([REF15.r, REF15.g]) && HC.r.box.top === '切断中')) { w.push('hatarakiAt が無い（0）時に今までと違う：' + JSON.stringify([HC.r.box, HC0.r.box])); }
+        if (!(HD.r.c === 'stop' && JSON.stringify([HD.r, HD.g]) === JSON.stringify([REF50.r, REF50.g]))) { w.push('両方 600 秒より古い時（iki 50 分・hatarakiAt 15 分）に赤・黄の決め方が今までと違う：' + JSON.stringify([HD.r.c, HD.r.box])); } }
       /* 足し10：ます目（確かめていないつながりを「見ている」にしない） */
       const G = V0.grid, gs = k => G[k] && G[k].c;
       if (!(gs('3>1') === 'mada' && gs('3>2') === 'mada' && gs('2>1') === 'none' && gs('2>3') === 'none' && gs('1>1') === 'self' && gs('2>2') === 'self' && gs('3>3') === 'self' && gs('1>2') === 'ok' && /^[0-9]{2}:[0-9]{2}$/.test(G['1>2'].t) && gs('1>3') === 'ok' && V0.order.join('') === '312' && V0.cols.join('') === '123')) { w.push('監視のます目が違う：' + JSON.stringify(G)); }
@@ -3513,6 +3523,20 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       const wiredT = html.indexOf('<h1><span id="hTitle"></span>') >= 0 && pa.indexOf("var ht = $('hTitle'), jt = jobTitleText(); if (ht && ht.textContent !== jt) { ht.textContent = jt; }") >= 0 && cutFn(html, 'jobTitleText').indexOf('core().jobTitle({ eta:') >= 0 && html.indexOf('h1 > #hTitle{position:absolute') < 0 && sh.indexOf("if (b.now) { r.push({ c: 'now', t: b.now }); }") >= 0;
       if (JSON.stringify(got) === JSON.stringify(want) && tl.length === 60 && tl.slice(-1) === '…' && tl.indexOf('枠 20：') === 0 && bx && bx.now === '' && pv1.title === want[0] && pv1.omote.panel.box.now === '' && pv0.title === '待機中' && wiredT) { ok('今の仕事の名は上の見出し：「' + want[0] + '」（枠の番号は普通の数字・60字で「…」）・仕事が無い時は「待機中」・表の仕事の箱の名の行は空・panelView.title も同じ字・panel.html は #hTitle に出す'); }
       else { ng('今の仕事の名（上の見出し）が違う：' + JSON.stringify([got, tl, bx && bx.now, pv1.title, pv0.title, wiredT])); }
+    }
+    /* 枠 1185（v398・本人 12-29 17:49）：作業中で名が在る＝名／作業中で名が無い（段が全部済みの前の仕事しか無い・名が空）＝「作業中」／待ち＝「待機中」。「作業中」は仕事の名に数えない */
+    {
+      const E1 = { omote: { seg: { done: 1, total: 3, run: 1 }, cur: { job: '枠 1185：猫と見出し', left: 2 }, wait: { n: 2 } } };
+      const E0 = { omote: { seg: { done: 3, total: 3, run: 0 }, cur: { job: '枠 1184：済んだ前の仕事', left: 0 }, wait: { n: 1 } } };
+      const g = [PCORE.jobTitle({ eta: E1, stat: '作業中' }), PCORE.jobTitle({ eta: E0, stat: '作業中' }), PCORE.jobTitle({ eta: { omote: { seg: { done: 0, total: 0 } } }, stat: '作業中' }), PCORE.jobTitle({ stat: '作業中' }), PCORE.jobTitle({ eta: E0, stat: '待ち' }), PCORE.jobTitle({ eta: E1, stat: '待ち' })];
+      const wt = ['枠 1185：猫と見出し', '作業中', '作業中', '作業中', '待機中', '枠 1185：猫と見出し'];
+      const F = { all: 4, allList: [{ kind: '今', head: '枠 301：今の仕事' }, { kind: '待ち', head: '枠 302：待つ仕事' }, { kind: '預け', head: '枠 303：預けた仕事' }, { kind: '待ち', head: '枠 304：もう一つ' }] };
+      const J = JSON.stringify, sameF = J(PCORE.frameList(F, '作業中')) === J(PCORE.frameList(F, '')) && J(PCORE.frameList(F, '作業中')) === J(PCORE.frameList(F, '待機中'));
+      const sameR = J(PCORE.remainCount(F, '作業中')) === J(PCORE.remainCount(F, '')) && PCORE.remainCount(F, '作業中').wait === 3;
+      const kn = 1798000000, kw = (job) => J(PCORE.kw5Lines({ now: kn, stat: '作業中', job: job, step: '段の字', nid: null, frames: [], hito: [], ihen: [] }));
+      const sameK = kw('作業中') === kw('') && kw('作業中') === kw('待機中') && PCORE.TEXT.BUSY_TITLE === '作業中';
+      if (J(g) === J(wt) && sameF && sameR && sameK) { ok('見出し：作業中で名が在る＝「' + g[0] + '」・作業中で名が無い（段が全部済みの前の仕事しか無い）＝「作業中」・待ち＝「待機中」／「作業中」は frameList・remainCount・kw5Lines で名に数えない'); }
+      else { ng('作業中の見出しが違う：' + J([g, sameF, sameR, sameK])); }
     }
     /* 二 */
     {

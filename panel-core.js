@@ -16,8 +16,8 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '397';
-  var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
+  var VER = '398';
+  var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
   /* センコが読んだ刻（state.json の senkoReadAt「YYYY-MM-DD HH:mm:ss」・日本の時計）を epoch 秒に。読めなければ 0（v200） */
@@ -383,7 +383,7 @@
     var L = [];
     /* 1 今 */
     if (String(o.stat || '') === '作業中') {
-      var nm = kw5Plain(headName(String(o.job || '') === IDLE_TITLE ? '' : o.job)) || kw5Plain(o.step) || '仕事を進めている';
+      var nm = kw5Plain(headName(noName(o.job) ? '' : o.job)) || kw5Plain(o.step) || '仕事を進めている';
       var e = n(o.endSec), tail = e > 0 ? (e > now ? '・' + pad2s(e) + 'まで' : '・見込みを過ぎた') : '・終わりの刻はまだ';
       L.push(kw5Fit('今：', nm, tail));
     } else { L.push('今：手空き'); }
@@ -522,9 +522,11 @@
     if (RC1 && RC1.split) { it2.push({ k: '待ち', v: RC1.split.nidaime + '件' }); }   /* 枠 1181（v395）：二代目の書き出しに同じ欄が無いので一代目の foot の nidaime（枝の紙の数 wait.n は別の物） */
     else if (nv && nv.wait && typeof nv.wait === 'object') { it2.push({ k: '待ち', v: Math.max(0, Math.floor(n(nv.wait.n))) + '件' }); } else { why2.push('2台目 待ち：枝の待ちの紙がまだ取れない'); }
     if (I2 && I2.freeMb != null && I2.freeMb !== '' && isFinite(Number(I2.freeMb))) { it2.push({ k: '空き', v: gb(I2.freeMb) }); } else { why2.push('2台目 空き：印に空きメモリが無い'); }
+    var ha2 = I2 ? n(I2.hatarakiAt) : 0, hNew = Math.max(at2, ha2), useHa = ha2 > 0 && now > 0 && now - hNew <= 600;   /* 枠 1186（v398・本人 12-29 18:03「切断されていないのに切断中」）：iki.at と hatarakiAt（列の iki.nidaime.at）の新しい方が 600 秒以内なら、色・四角の刻・監視の図の刻をその新しい方で決める。二つとも古い時と hatarakiAt が無い時は今まで通り iki.at */
+    if (useHa) { at2 = hNew; }
     var fStale = !(f2 > 0) || (now > 0 && now - f2 > 900);
     var c2 = I2 ? lampBy(at2, 600, 2400) : 'mada'; if (c2 === 'stop' && fStale) { c2 = 'late'; }   /* 一台目が枝を読みに行けていないだけの時は、二台目が止まったとは言わない */
-    var on2 = !!(R2 && RC.test(String(R2.url == null ? '' : R2.url)) && n(R2.at) > 0 && now > 0 && now - n(R2.at) <= 600);
+    var on2 = !!(R2 && RC.test(String(R2.url == null ? '' : R2.url)) && ((n(R2.at) > 0 && now > 0 && now - n(R2.at) <= 600) || useHa));   /* 枠 1186（v398）：遠隔の道が在って新しい方が 600 秒以内なら接続中 */
     var b2 = !I2 ? { top: 'まだ', sub: '', href: '', c: 'mada' } : { top: on2 ? '接続中' : '切断中', sub: when(at2), href: on2 ? String(R2.url) : '', c: c2 };
     var m2 = saikiMark(d, 2), s2 = saikiBox(m2, now);   /* 枠 1154（v389）：iki がまだ無くても印があれば出す */
     if (s2) { b2 = s2; why2.push('2台目 遠隔：' + s2.top + '（落とした刻 ' + when(m2.at) + '・いつもの ' + m2.min + ' 分）'); }
@@ -767,13 +769,15 @@
      今の仕事が無い時（名が無い／段が残っておらず作業中でもない）は『待機中』。区切りの無い古い state は、作業中の時だけ件名（subj）。o＝{ eta（state.json の eta）, stat, subj } */
   /* 枠 807（v328）：顔の一番上の仕事の名は、最初の括弧（「（」）の前の頭の名だけにする（括弧の中は言い換え・細目で、60 字で「…」に切れて読めなかった）。頭の名が短すぎる（8 字未満）時は元のまま */
   function headName(t) { t = String(t == null ? '' : t); var i = t.indexOf('（'); return (i >= 8) ? t.slice(0, i).trim() : t; }
+  /* 枠 1185（v398・本人 12-29 17:49「猫が走っているのに待機中」）：見出しの「待機中」「作業中」は名の無い印で、仕事の名として数えない（frameList・remainCount・くわしくの並び・kw5Lines） */
+  function noName(t) { t = String(t == null ? '' : t); return !t || t === IDLE_TITLE || t === BUSY_TITLE; }
   function jobTitle(o) {
     o = o || {}; var s = function (v) { return String(v == null ? '' : v); }, E = (o.eta && typeof o.eta === 'object') ? o.eta : null, x = (E && E.omote && typeof E.omote === 'object') ? E.omote : null, stat = s(o.stat);
     var cut = function (t, n) { t = s(t).split(String.fromCharCode(10)).join(' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
     var name = '';
-    if (x) { var c = x.cur || {}; if (c.job && (Number(c.left) > 0 || c.left === undefined || stat === '作業中')) { name = cut(headName(wakuNum(c.job)), 60); } }
+    if (x) { var c = x.cur || {}; if (c.job && (Number(c.left) > 0 || c.left === undefined)) { name = cut(headName(wakuNum(c.job)), 60); } }   /* 枠 1185（v398）：段が全部済み（left 0）の前の仕事の名は、作業中でも今の仕事として出さない */
     else if (stat === '作業中') { name = cut(headName(wakuNum(o.subj)), 60); }
-    return name || IDLE_TITLE;
+    return name || (stat === '作業中' ? BUSY_TITLE : IDLE_TITLE);   /* 枠 1185（v398）：猫は stat の「作業中」で走る。名が無くても作業中なら見出しは「作業中」 */
   }
   /* v359（枠 912）：枠の並び（1＝今の枠・2 から先＝やる順）。元は state.json の foot.allList（残り N件と同じ物）。
      live＝今の見出しの仕事の名。foot は5分おきなので、仕事が替わった直後はこちらを一番に置き、前の今の枠は外す。
@@ -783,7 +787,7 @@
     var L = (foot && Array.isArray(foot.allList)) ? foot.allList : [], out = [], cur = null, rest = [];
     var noOf = function (t) { var m = /枠 ?([0-9]{2,4})/.exec(String(t || '')); return m ? m[1] : ''; };
     var name = function (t) { return String(t || '').replace(/^（橋）/, '').replace(/^枠 ?[0-9]{2,4}/, '').replace(/^（[^（）]*センコ[^（）]*）/, '').replace(/^[：:、 　]+/, '').trim(); };
-    live = (live && live !== IDLE_TITLE) ? String(live) : '';
+    live = noName(live) ? '' : String(live);   /* 枠 1185（v398）：「作業中」も名でない */
     var nums = ((/^枠 ?([0-9]{2,4}(?:・[0-9]{2,4})*)/.exec(live) || [])[1] || '').split('・').filter(Boolean), lm = /今：(?:([0-9]{3,4}) )?(.*)$/.exec(live);
     var ln = (lm && lm[1] && nums.indexOf(lm[1]) >= 0) ? lm[1] : (nums[0] || noOf(live)), step = lm ? lm[2].trim() : '';
     L.forEach(function (x) {
@@ -908,7 +912,7 @@
   }
 
   return {
-    VER: VER, HOP_WAIT_MS: HOP_WAIT_MS, hopKeyOf: hopKeyOf, hopSettle: hopSettle, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT, ASK: ASK_TEXT, ASK_LATE: ASK_LATE_TEXT, IDLE_TITLE: IDLE_TITLE, CLOSED: CLOSED_TEXT },
+    VER: VER, HOP_WAIT_MS: HOP_WAIT_MS, hopKeyOf: hopKeyOf, hopSettle: hopSettle, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT, ASK: ASK_TEXT, ASK_LATE: ASK_LATE_TEXT, IDLE_TITLE: IDLE_TITLE, BUSY_TITLE: BUSY_TITLE, CLOSED: CLOSED_TEXT },
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
