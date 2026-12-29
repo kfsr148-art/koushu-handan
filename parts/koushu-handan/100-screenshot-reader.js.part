@@ -27,7 +27,7 @@ window.ssShow = function(){
   } else {
     var _sq = window.ssQuadLoad();
     if(_sq) window.ssWarp = window.ssMakeWarp(img, _sq.map(function(p){ return [p[0] * img.width, p[1] * img.height]; }), 'saved');
-    if(window.ssWarp) window.ssWarpNote = '自動では手牌の列が見つからず、前に押した四隅で直しました。違えば「四隅合わせ」で押し直せます';
+    if(window.ssWarp) window.ssWarpNote = '自動では手牌の列が見つからず、前に押した四隅で直しました';
     else _needQuad = true;
   }
   window.ssFitView(true);   /* 取込後は手牌の帯だけを映す（v1460） */
@@ -51,7 +51,7 @@ window.ssShow = function(){
   window.ssActiveCalib = null;
   window.ssDrawFrame(window.ssGetCalib());
   var info = document.getElementById('ssInfo');
-  if(info) info.textContent = '読み込み: ' + img.width + '×' + img.height + 'px。既定の枠を重ねました。ずれていれば「枠合わせ」でその写真だけ直せます';
+  if(info) info.textContent = '読み込み: ' + img.width + '×' + img.height + 'px。既定の枠を重ねました';
   var _tplMode = false;
   try{ _tplMode = localStorage.getItem('ssTplMode') === '1'; }catch(e){}
   if(_tplMode && window.ssTplOpen){ window.ssTplOpen(); }
@@ -760,7 +760,7 @@ window.ssAutoRun = function(){
   if(tplMode || !window.ssImg) return 'tpl';
   var tpl = window.ssTplLoad(), keys = Object.keys(tpl);
   if(!keys.length){
-    if(info) info.textContent = 'まだ見本が空なので、自動では判定へ進めません。「テンプレ登録」で牌を教えてください';
+    if(info) info.textContent = 'まだ見本が空なので、写真からは牌を読めません。「閉じる」を押し、盤面の牌を押して配牌を並べてください';
     return 'notpl';
   }
   if(window.ssQuadStep){
@@ -781,7 +781,7 @@ window.ssRecognize = function(){
   var keys = Object.keys(tpl);
   if(keys.length === 0){
     var info0 = document.getElementById('ssInfo');
-    if(info0) info0.textContent = 'まだ見本が空です。「テンプレ登録」で牌を教えてください';
+    if(info0) info0.textContent = 'まだ見本が空なので、写真からは牌を読めません。「閉じる」を押し、盤面の牌を押して配牌を並べてください';
     return;
   }
   var tiles = window.ssCutTiles(window.ssGetCalib());

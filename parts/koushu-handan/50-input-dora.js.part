@@ -205,7 +205,7 @@
     if(tileImg) tileImg.src = detectiveMode ? CAT_TILE_DETECTIVE : CAT_TILE_GENBA;
 
     const btn = document.getElementById('catBtn');
-    if(btn) btn.title = detectiveMode ? '探偵猫。押すとデルタ・プリンセス号へ。リセットで猫牌に戻ります。' : '猫牌。表示と枚数には乗りますが、判定では無視されます。';
+    if(btn) btn.title = detectiveMode ? '探偵猫。押すとデルタ・プリンセス号へ。リセットで猫牌に戻ります。' : '猫牌。表示と枚数に乗り、判定では数牌の孤立牌1枚として数えます。';
   }
   document.getElementById('catBtn')?.addEventListener('click', ()=> {
     if(detectiveMode){ advStart(); return; }   // 探偵猫：船へ出航

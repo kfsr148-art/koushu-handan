@@ -1567,8 +1567,7 @@
     const away = Math.atan2(best.y - py, best.x - px) * 180 / Math.PI;
     let pick = 0, diff = 999;
     TORI_DIRS.forEach(function(d, i){
-      let g = Math.abs(((d.deg - away + 540) % 360) - 180);
-      g = 180 - g;
+      const g = Math.abs(((d.deg - away + 540) % 360) - 180);
       if(g < diff){ diff = g; pick = i; }
     });
     best.dirIdx = pick;
@@ -1641,7 +1640,7 @@
     leftMs = Math.max(0, endAt - Date.now());
     bgmPause();   // 裏へ回ったら曲も止める（戻ったら続きから）
     panel('<h2>休止中</h2><div>画面に触れると続きから始まります。</div>' +
-      '<div>残り ' + (leftMs / 1000).toFixed(1) + ' 秒 ／ ' + caught + ' / ' + level.quota + ' 羽</div>');
+      '<div>' + (isEndless() ? (caught + ' 羽') : ('残り ' + (leftMs / 1000).toFixed(1) + ' 秒 ／ ' + caught + ' / ' + level.quota + ' 羽')) + '</div>');
   }
   function resume(){
     if(!paused) return;

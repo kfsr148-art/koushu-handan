@@ -902,9 +902,9 @@
     // ── グラフから読めることを文にする ──
     const say = document.createElement('div');
     say.style.cssText = 'font-size:10px; color:rgba(232,226,208,0.75); line-height:1.9; margin-top:6px; white-space:pre-line;';
-    const fixed = 'AIスイッチの線は0枚から6枚以上まで一貫して下がる。'
+    const fixed = 'AIスイッチの線は0枚から5枚まで下がり続ける。'
       + '猫牌の線は数えるほど下がり続け、4枚から先は一割を切る。'
-      + '枝豆だけが逆向きで、組が増えるほど攻め。3組でいったん凹み、4組で跳ね上がる。'
+      + '枝豆だけが逆向きで、組が増えるほど攻め。4組で跳ね上がる。'
       + '猫牌とAIスイッチは揃って下がり、枝豆だけが逆向きに上がる。三本は2のあたりで交わる。'
       + '同じ配牌を、AIスイッチがいちばん強く振り分けている。';
     const NAME = { cat:'猫牌', eda:'枝豆', om:'AIスイッチ' };
@@ -1563,7 +1563,6 @@
     engine: [
       { pic: function(){ return [helpPgRow([helpPgEmoji('🐅'), helpPgEmoji('🐑'), helpPgEmoji('🐭')]), setupPics([12])]; }, line: '丸い釦を一回押すと、攻めか守りかが声で返る。' },
       { pic: function(){ return [helpPgRow([helpPgTiles(['m1', 'm2', 'm3', 'p5', 'p6', 's7', 'E', 'E']), helpPgArrow(), helpPgFake('判定する')])]; }, line: '牌を並べて「判定する」を押す。' },
-      { pic: function(){ return [helpPgRow([helpPgTiles(['m1', 'm8'], '18m'), helpPgTiles(['E', 'S', 'W', 'N', 'P', 'F', 'C'], '1z〜7z'), helpPgTiles(['p5'], '0p', true)])]; }, line: '18m は一萬と八萬。字牌は z、赤五は 0。' },
       { pic: function(){ return [setupPics([12, 13]), helpPgRow([helpPgFake('🔰 セットアップ', function(){ helpPgEl.style.display = 'none'; setupOpen(); }), setupBtnEl('📘 設定の仕方', function(){ helpPgEl.style.display = 'none'; phoneAdviceOpen(); }), setupBtnEl('📘 マスコット', function(){ helpPgEl.style.display = 'none'; mascotUseOpen(); })])]; }, line: '用意はタイトル画面の「セットアップ」から。' },
       { pic: function(){ const t = ['m2', 'm3', 'm4', 'p6', 'p7', 's3', 's4', 's5', 'E']; return [helpPgTiles(t, '攻'), helpPgTiles(t, '攻')]; }, line: '同じ配牌なら、何度でも同じ答え。' },
       { pic: function(){ const f = (typeof ADV_FACE_IMG !== 'undefined') ? ADV_FACE_IMG : {}; return [helpPgRow(['butler', 'strategist', 'blunt', 'lady', 'french', 'ichihime', 'sensei'].map(function(k){ return helpPgImg(f[k], 40); })), helpPgRow([helpPgMark(helpPgTiles(['m5']), '2px solid #d9b45a', 1)])]; }, line: '人柄を押すと、見る牌が金の枠で光る。' },
@@ -2132,7 +2131,7 @@
       // 孤立ドラ一枚の手は打点の種が「ある」ので、字は出したまま印だけ × にする。
       title: a.valueSources.length ? `打点 ${a.doraValue} — ${a.valueSources.join('・')}` : '打点の種なし',
       detail: (a.valueSources.length
-        ? `打点 ${a.doraValue} 。手が高いほど、形が多少悪くても押す価値が出ます。`
+        ? `打点 ${a.doraValue}。手が高いほど、形が多少悪くても押す価値が出ます。`
         : `ドラ・赤・役牌対子なし。安手は良形でないと押す価値が出にくい。`)
         + (attack ? `役の芽は『見える手』欄に。` : ``)
     });
