@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '396';
+  var VER = '397';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -539,6 +539,7 @@
     var why3 = c3 === 'mada' ? ['3台目：生きている印がまだ取れない（state.json の panelView.sandaime が無い）'] : [];
     if (s3) { why3.push('3台目：' + s3.top + '（落とした刻 ' + when(m3.at) + '・いつもの ' + m3.min + ' 分）'); }
     /* ます目 */
+    var rtAt = (d.foot && typeof d.foot === 'object' && d.foot.retsu && typeof d.foot.retsu === 'object') ? n(d.foot.retsu.at) : 0;   /* 枠 1184（v397）：列の数を最後に数えた刻（パネルを開いた刻・state.json の at は使わない） */
     var cell = function (c, at) { return { c: c, t: (c === 'ok' || c === 'late' || c === 'stop') ? when(at) : '' }; };
     var grid = {
       '3>1': cell('mada', 0), '3>2': cell('mada', 0), '3>3': cell('self', 0),
@@ -553,7 +554,8 @@
       ],
       grid: grid, order: ['3', '1', '2'], cols: ['1', '2', '3'],
       kyou: (RC1 && RC1.split) ? RC1.split.kyoutsuu : null,   /* 枠 1181（v395）：共通の待ち（どちらの台でもよい枠）・分けた数が無い時は null＝行を出さない（枠 1183（v396）から行の字は「テーブル」・鍵の名は kyoutsuu のまま） */
-      zen: (RC1 && RC1.split) ? RC1.split.ichidai + RC1.split.nidaime + RC1.split.kyoutsuu : null   /* 枠 1183（v396）：表の一番下の「全部」の待ち＝1台目＋2台目＋テーブル（表の中で足し算が合う・今やっている仕事 ima は混ぜない）・分けた数が無い時は null＝行を出さない */
+      zen: (RC1 && RC1.split) ? RC1.split.ichidai + RC1.split.nidaime + RC1.split.kyoutsuu : null,   /* 枠 1183（v396）：表の一番下の「全部」の待ち＝1台目＋2台目＋テーブル（表の中で足し算が合う・今やっている仕事 ima は混ぜない）・分けた数が無い時は null＝行を出さない */
+      kyouBox: (RC1 && RC1.split && rtAt > 0) ? { top: '確認時間', sub: when(rtAt) } : null   /* 枠 1184（v397・本人 12-29 17:48）：テーブルの行の右の四角＝上「確認時間」・下＝列の数を最後に数えた刻（foot.retsu.at・1台目の四角と同じ when の形）。刻が無い時・分けた数が無い時は null（字を出さない） */
     };
   }
   /* 枠 1118（v383・足し8）：「監視」の図は daiView と同じ計算の結果・同じ字。1台目・2台目＝電源（行の色と刻）と Claude（右の四角の字「接続中」「切断中」「まだ」と色）・3台目＝電源だけ（「監視中」「停止中」「まだ」）。

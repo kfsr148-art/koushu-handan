@@ -380,6 +380,8 @@
     });
     var kR = $('daiRowK'), kL = $('kyouLine');   /* 枠 1181（v395）：共通の行（待ちだけ・色は 1台目の行と同じ＝同じ foot から数える） */
     if (kR && kL) { var kn = (V.kyou === null || V.kyou === undefined) ? null : V.kyou; kR.hidden = kn === null; kL.innerHTML = '<span class="dai-n">テーブル</span>' + (kn === null ? '' : ['', '', kn + '件', ''].map(function (v) { return '<b class="dai-v">' + esc(v) + '</b>'; }).join('')); CS.forEach(function (c) { kL.classList.remove(c); }); kL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }   /* 枠 1183（v396）：字は「テーブル」 */
+    var kB = $('daiBoxK');   /* 枠 1184（v397）：テーブルの行の右の四角＝上「確認時間」・下＝foot.retsu.at の刻（daiView の kyouBox）・色はテーブルの行の字と同じ・刻が無い時は字を出さない */
+    if (kB) { var KB = (kn === null || kn === undefined) ? null : (V.kyouBox || null); kB.innerHTML = KB ? '<span class="dai-top">' + esc(KB.top) + '</span><span class="dai-sub">' + esc(KB.sub || '') + '</span>' : ''; CS.forEach(function (c) { kB.classList.remove(c); }); if (KB) { kB.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); } }
     var zR = $('daiRowZ'), zL = $('zenLine');   /* 枠 1183（v396）：表の一番下の「全部」の行（待ちだけ＝1台目＋2台目＋テーブル・今やっている仕事は混ぜない・色はテーブルの行と同じ） */
     if (zR && zL) { var zn = (V.zen === null || V.zen === undefined) ? null : V.zen; zR.hidden = zn === null; zL.innerHTML = '<span class="dai-n">全部</span>' + (zn === null ? '' : ['', '', zn + '件', ''].map(function (v) { return '<b class="dai-v">' + esc(v) + '</b>'; }).join('')); CS.forEach(function (c) { zL.classList.remove(c); }); zL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }
   }
