@@ -349,6 +349,8 @@
   /* 枠 860（v342）：列の上を揃える（align-items:flex-start）。下揃え（flex-end）だと「…にリセット」が二行に折れた列だけ題・数・ゲージが一行ぶん上へずれた（iPhone の写し・週と Fable） */
   .usage{display:flex; gap:8px; justify-content:center; align-items:flex-start;
     margin:0 14px 4px;}
+  /* 枠 1206（v401）：使用量は表（#daiRows）のすぐ上。使用量と表の間は表の下と同じくらい（表の行の 3px＋表の 4px＝7px）。取れていない時（hidden）は場所を取らない（.usage の display:flex が hidden に勝たないように） */
+  #usageTag{margin-bottom:7px;} .usage[hidden]{display:none;}
   .usage .u{flex:1 1 0; min-width:0; text-align:center;}
   .usage .u-name{display:block; font-size:11px; color:var(--dim); line-height:1.4;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}

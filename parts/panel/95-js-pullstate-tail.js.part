@@ -61,7 +61,7 @@
         /* 枠 1183（v396・本人 12-29 17:46「上の残り何件は消す」）：終了予定の後ろの「・残り N件」（#wjRemain）は外した。件数は表の一番下の「全部」の行（daiView の zen） */
         try { paintIhen(); } catch (e) { }   /* 枠 790 */
         var ftEl = $('footTag');   /* v181 */
-        if (ftEl) { var ft = d.foot || {}, fp = [], rcF = null; try { rcF = core().remainCount(d.foot, jobTitleText()); } catch (e) { rcF = null; } if (rcF) { fp.push('待ち ' + rcF.wait + '件'); }   /* 枠 1172（v392）：下の「待ち」も 1台目の待ちと同じ remainCount */   /* v192：届いてまだ着手していない枠の数。言い切れない時は見張りが wait を出さず、この行ごと出さない（古い未了は数えない） */ var hl = ft.handedList || [], hb = ['下請け', '雲'], hi, hj; for (hi = 0; hi < hb.length; hi++) { var hn = [], hc = 0; for (hj = hl.length - 1; hj >= 0; hj--) { if (hl[hj].by === hb[hi]) { hc++; if (hl[hj].no) { hn.push(hl[hj].no); } } } if (hc) { fp.push('手を付けた（' + hb[hi] + '） ' + (hn.length === hc ? '枠 ' + hn.join('・') : hc + '件')); } }   /* v284（枠 四百一）：手を付けた枠は順番待ちに数えず、ここに出す */ if (ft.revive) { fp.push('起こし直し ' + ft.revive + (ft.reviveLast ? '・最後 ' + ft.reviveLast : '')); } ftEl.textContent = fp.join(' ／ '); ftEl.hidden = !fp.length; }
+        if (ftEl) { var ft = d.foot || {}, fp = [], rcF = null; try { rcF = core().remainCount(d.foot, jobTitleText(), core().chokuOf ? core().chokuOf(d) : null); } catch (e) { rcF = null; } if (rcF) { fp.push('待ち ' + rcF.wait + '件'); }   /* 枠 1172（v392）：下の「待ち」も 1台目の待ちと同じ remainCount */   /* v192：届いてまだ着手していない枠の数。言い切れない時は見張りが wait を出さず、この行ごと出さない（古い未了は数えない） */ var hl = ft.handedList || [], hb = ['下請け', '雲'], hi, hj; for (hi = 0; hi < hb.length; hi++) { var hn = [], hc = 0; for (hj = hl.length - 1; hj >= 0; hj--) { if (hl[hj].by === hb[hi]) { hc++; if (hl[hj].no) { hn.push(hl[hj].no); } } } if (hc) { fp.push('手を付けた（' + hb[hi] + '） ' + (hn.length === hc ? '枠 ' + hn.join('・') : hc + '件')); } }   /* v284（枠 四百一）：手を付けた枠は順番待ちに数えず、ここに出す */ if (ft.revive) { fp.push('起こし直し ' + ft.revive + (ft.reviveLast ? '・最後 ' + ft.reviveLast : '')); } ftEl.textContent = fp.join(' ／ '); ftEl.hidden = !fp.length; }
         var rcEl = $('rcTag');
         if (rcEl) {
           var rcN = String(d.rcName || ''), rcP = (typeof d.rcPid === 'number') ? d.rcPid : 0;
@@ -570,8 +570,21 @@
       tamN = tam.length + (pv.mada ? (Number(pv.tamattaN) || tv.length) : tv.length);
       tv.forEach(function (r) { if (r && r.t) { tam.push(ihCopy(r, { src: 'v' })); } });
     }
-    ihenStable().forEach(function (t) { var s0 = Number(ihSeen[ihKey(t)]) || now; box.push({ id: '', t: t, at: Math.floor(s0 / 1000), shimai: 0, n: 1, how: 'まだ', src: 'p' }); });
+    ihenStable().forEach(function (t) { var s0 = Number(ihSeen[ihKey(t)]) || now; box.push({ id: '', t: t, at: Math.floor(s0 / 1000), shimai: 0, n: 1, how: 'まだ', src: 'p' }); try { ihGamenSend(t); } catch (e) { } });
     return { box: box, tam: tam, tamN: tamN };
+  }
+  /* 枠 1203（v401・本人 12-29 19:35「止まっていないのに出る異変を減らす。画面の側が足す物は記録に残らず中身が見えない」）：画面が自分で見て足した行（src 'p'・60 秒続いて箱に入った物）の字を、
+     受け口の道（ntPub）で『ihengamen <字>』として一度だけ送る（改行とタブは空きに・100 字まで）。同じ物（数字を # にした字が同じ）は一時間送り直さない。鍵が無い時・送れない時は何もしない（新しい異変も作らない） */
+  var IHEN_GAMEN_MS = 3600000;
+  function ihGamenSend(t) {
+    var now = Date.now(), k = String(t).replace(/[0-9]+/g, '#'), g = {}; try { g = JSON.parse(localStorage.getItem('ihGamenSent') || '{}') || {}; } catch (e) { g = {}; }
+    if (typeof g !== 'object') { g = {}; }
+    Object.keys(g).forEach(function (x) { if (!(now - Number(g[x]) < IHEN_GAMEN_MS)) { delete g[x]; } });
+    if (g[k]) { return; }
+    var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
+    if (!gateCfg() && !tp) { return; }
+    g[k] = now; try { localStorage.setItem('ihGamenSent', JSON.stringify(g)); } catch (e) { }
+    try { var p = ntPub(tp, 'ihengamen ' + String(t).replace(/[\r\n\t]+/g, ' ').slice(0, 100)); if (p && p.then) { p.then(function () { }, function () { }); } } catch (e) { }
   }
   function ihHm(sec) { sec = Number(sec); if (!(sec > 0)) { return '—'; } var d = new Date(sec * 1000), n = new Date(), p = function (x) { return ('0' + x).slice(-2); }; return (d.toDateString() === n.toDateString() ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ') + p(d.getHours()) + ':' + p(d.getMinutes()); }
   function ihMeta(r) { return '出 ' + ihHm(r.at) + '・しまった ' + ihHm(r.shimai) + '・' + (Number(r.n) || 1) + '回・' + String(r.how || 'まだ'); }
@@ -636,20 +649,6 @@
     imoPickSave(o); ul0Reset(); paintIhen();
   });
   function ul0Reset() { var u = $('ihenList'); if (u) { u.removeAttribute('data-h'); } }
-  /* 枠 858（v344）：見渡し。一 動いているか（状態と、その様子が何分前か）二 止まり（異変の一覧と同じ物差し・枠 862 と揃える）三 手が要る物（ヨシ待ち・黒い窓に打つ一行・送れなかった釦）。 */
-  var miwaOpen = false;
-  function miwaLines() {
-    var d = lastStateObj || {}, now = Math.floor(Date.now() / 1000), age = d.at ? Math.max(0, Math.round((now - Number(d.at)) / 60)) : -1;
-    var run = (age < 0) ? '分からない（様子がまだ届いていない）' : (age > 5 ? '連絡なし（最後の様子は ' + age + '分前・' + String(d.stat || '') + '）' : String(d.stat || '不明') + (d.subj ? '：' + String(d.subj).slice(0, 40) : '') + (d.kumo ? '／' + String(d.kumo).slice(0, 30) : '') + '（' + age + '分前の様子）');
-    var st = []; try { st = ihenView().box.map(function (r) { return r.t; }); } catch (e) { }   /* 枠 1094：止まりは異変の箱と同じ数（帳面の箱＋パネルが見た物） */
-    var hd = [], yn = 0; try { yn = (lastYoshiOpen || []).length; } catch (e) { }
-    if (yn) { hd.push('ヨシ待ち ' + yn + '件（上の「👈 ヨシ待ち」から）'); }
-    try { hopList(d).forEach(function (x) { hd.push('黒い窓に打つ：' + String(x.line).slice(0, 40)); }); } catch (e) { }
-    try { if (sfList().length) { hd.push('送れなかった釦 ' + sfList().length + '件（訳は「異変」に）'); } } catch (e) { }
-    return ['一 動いているか：' + run, '二 止まり：' + (st.length ? st.length + '件 ／ ' + st.slice(0, 3).join(' ／ ') : '無し'), '三 手が要る物：' + (hd.length ? hd.join(' ／ ') : '無し')];
-  }
-  function paintMiwa() { var b = $('btnMiwa'), ul = $('miwaList'); if (!b || !ul) { return; } b.setAttribute('aria-expanded', miwaOpen ? 'true' : 'false'); ul.hidden = !miwaOpen; ul.innerHTML = miwaOpen ? miwaLines().map(function (t) { return '<li class="steps"><p class="m">' + esc(t) + '</p></li>'; }).join('') : ''; }
-  if ($('btnMiwa')) { $('btnMiwa').addEventListener('click', function () { miwaOpen = !miwaOpen; paintMiwa(); if (miwaOpen) { try { yomuSend(); } catch (e) { } } });   /* 枠 859（v348）：見渡しを開いたら読んだ印 */ setInterval(function () { try { if (miwaOpen) { paintMiwa(); } } catch (e) { } }, 5000); }
   setInterval(function () { try { paintIhen(); } catch (e) { } }, 5000);
   /* 枠 1180（v394）：開きっぱなしで日をまたいだ時も、顔の「終了予定」の頭の「今日 」を付け外しする（state が読めない間も。刻の元は最後に読めた fullEndSec／endSec） */
   var wjDaySec;   /* 0 で置き直さない（先に読めた pullState の値を消さないため） */
