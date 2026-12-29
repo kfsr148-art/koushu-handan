@@ -387,6 +387,8 @@
     if (kB) { var KB = (kn === null || kn === undefined) ? null : (V.kyouBox || null); kB.innerHTML = KB ? '<span class="dai-top">' + esc(KB.top) + '</span><span class="dai-sub">' + esc(KB.sub || '') + '</span>' : ''; CS.forEach(function (c) { kB.classList.remove(c); }); if (KB) { kB.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); } }
     var zR = $('daiRowZ'), zL = $('zenLine');   /* 枠 1183（v396）：表の一番下の「全部」の行（待ちだけ＝1台目＋2台目＋テーブル・今やっている仕事は混ぜない・色はテーブルの行と同じ） */
     if (zR && zL) { var zn = (V.zen === null || V.zen === undefined) ? null : V.zen; zR.hidden = zn === null; zL.innerHTML = '<span class="dai-n">全部</span>' + (zn === null ? '' : daiWaitOnly(zn)); CS.forEach(function (c) { zL.classList.remove(c); }); zL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }
+    var zB = $('daiBoxZ');   /* 枠 1195（v400・本人 12-29 19:01）：全部の行の右の四角＝テーブルの四角と同じ物（同じ kyouBox＝上「確認時間」・下＝foot.retsu.at の刻・色も同じ）。刻が無い時はテーブルの四角と同じく字を出さない */
+    if (zB) { var ZB = (zn === null || zn === undefined) ? null : (V.kyouBox || null); zB.innerHTML = ZB ? '<span class="dai-top">' + esc(ZB.top) + '</span><span class="dai-sub">' + esc(ZB.sub || '') + '</span>' : ''; CS.forEach(function (c) { zB.classList.remove(c); }); if (ZB) { zB.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); } }
   }
   function narashiSend(btn) {
     var no = String(btn.getAttribute('data-no') || ''), nowS = Math.floor(Date.now() / 1000), st = narashiSent[no];

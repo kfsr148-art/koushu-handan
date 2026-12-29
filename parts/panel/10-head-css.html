@@ -558,6 +558,14 @@
   li.steps.fr-row .fr-mati{flex:0 0 auto; align-self:center; max-width:40%; font-size:11px; color:#e0a84a; overflow-wrap:anywhere;}   /* 前へ出せない枠は、押す釦の代わりに何を待っているか */
   /* 枠 811（v331・本人「字の大きさが揃っていない・終了予定の後ろにと言った」）：元は .wj-end が display:block で残りが次の行へ落ち、残りは見出しの 18px を受けていた。終了予定と残りを同じ行に並べ、残りも終了予定と同じ青・11px・太字に。幅が足りない時だけ二つの間で折れる（字の途中では折らない） */
   .weekjob .wj-end{display:inline;}
+  /* 枠 1196（v400・本人 12-29 19:03「一番上の表示は必要ないので消す・その下の青い字をもう少し見やすく大きく」）：一番上の仕事の名（#hTitle・「作業中」「待機中」も）は出さない（名の数え方・くわしくの中の名は今のまま）。
+     終了予定の行（#wjEnd）を空いた一番上へ上げ（上の 4px も外す）、11px → 18px・太字・同じ青。無い時の「終了予定 未記入」も同じ大きさ（色は今のまま）。「今日」と日付と時刻は一行（nowrap のまま）。
+     一番長い字「終了予定 今日 12月29日 20:15」は Edge で約 13.75 字ぶん（18px で 247.5px）。左の欄は 100vw−118px（帯の左右 14px・猫 80px・間 10px）なので、390px（272px）は 18px のまま、
+     それより狭くて猫に当たる幅（320px は 202px）だけ、左の欄÷14.5（iPhone の字の幅の違いの分の余り）まで小さくして一行に収める。猫の大きさと場所・帯の高さ（最小 80px）は変えない */
+  h1 > #hTitle{display:none;}
+  .weekjob{padding-top:0;}
+  .weekjob .wj-end{font-size:18px; font-weight:700; color:#4aa3ff;}
+  @media (max-width:389px){ .weekjob .wj-end{font-size:min(18px, calc((100vw - 118px) / 14.5));} }
   /* 枠 1183（v396・本人 12-29 17:46「上の残り何件は消す」）：終了予定の後ろの「・残り N件」（#wjRemain）は外した。件数は表の一番下の「全部」の行 */
   #remainTag{text-align:center; margin-bottom:calc(8px + env(safe-area-inset-bottom));}
   .foot-group:has(+ #remainTag:not([hidden])){margin-bottom:0;}
