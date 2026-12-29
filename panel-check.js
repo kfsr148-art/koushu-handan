@@ -277,7 +277,7 @@ function w1135Checks(H, dir) {
 }
 /* W1135-CHECKS-END */
 /* W1150-CHECKS-BEGIN 枠 1150（v387）：置いた物の一覧と「やって」の釦（新しい釦は同じ変更に検査を付ける）。ブラウザを使わない（字面と作り値の皿）。
-   一 パネル：paintOita が paintYoshiBtn から呼ばれ、#halfRow のすぐ上に箱・釦は 44px 以上・送るのは『oita <id> <字>』だけ・貼る字（text）を読まない。作り値で、釦の物は「やって」・送った物は「送った」・送る一行の無い物は釦なし。
+   一 パネル：paintOita が paintYoshiBtn と paintStateLine（くわしくの開け閉め）から呼ばれ、箱はくわしくを開いた時だけ #kwLines のすぐ後（枠 1170・v391：閉じている間は箱ごと無い）・釦は 44px 以上・送るのは『oita <id> <字>』だけ・貼る字（text）を読まない。作り値で、釦の物は「やって」・送った物は「送った」・送る一行の無い物は釦なし。
    二 panel-view.js の oitaView：貼る字を出さない・settings.json に当たる物は釦にしない・答え済みは sent。
    三 受け口（yoshi-btn-recv.js・在れば作り値の皿 YB_HOME で）：今の一覧の物は一度だけ通る・字の違い・一覧に無い物・設定に当たる物・二度目は断って記録に残す。 */
 function w1150Checks(H, dir, recvFile) {
@@ -286,23 +286,29 @@ function w1150Checks(H, dir, recvFile) {
   const a = H.indexOf('  function oitaList(d)'), b = H.indexOf('  function paintYoshiBtn()');
   const src = (a > 0 && b > a) ? H.slice(H.indexOf('  var OITA_BTN_STYLE'), b) : '';
   const pyb = b > 0 ? H.slice(b, H.indexOf('\n  }\n', b)) : '';
-  add('一覧の器がある', 'paintOita を paintYoshiBtn から呼ぶ・箱は #halfRow の前', (src ? 'ある' : '無い') + '・' + (pyb.indexOf('paintOita()') >= 0 ? '呼ぶ' : '呼ばない'), src && pyb.indexOf('paintOita()') >= 0 && src.indexOf("row.parentNode.insertBefore(box, row)") >= 0);
+  const psl = H.indexOf('function paintStateLine'), pslSrc = psl > 0 ? H.slice(psl, H.indexOf('\n  }\n', psl)) : '';
+  add('一覧の器がある', 'paintOita を paintYoshiBtn と paintStateLine から呼ぶ・箱は #kwLines のすぐ後・#halfRow の前には置かない', (src ? 'ある' : '無い') + '・' + (pyb.indexOf('paintOita()') >= 0 ? '呼ぶ' : '呼ばない') + '・' + (pslSrc.indexOf('paintOita()') >= 0 ? '開け閉めで呼ぶ' : '開け閉めで呼ばない') + '・' + (src.indexOf("$('halfRow')") >= 0 ? '段の前' : '段の前でない'), src && pyb.indexOf('paintOita()') >= 0 && pslSrc.indexOf('paintOita()') >= 0 && src.indexOf('kw.parentNode.insertBefore(box, kw.nextSibling)') >= 0 && src.indexOf("$('halfRow')") < 0);
   add('釦は 44px 以上・字は「やって」', 'min-height:44px・>やって<', (/OITA_BTN_STYLE = '[^']*min-height:([0-9]+)px/.exec(src) || [0, '無い'])[1], /OITA_BTN_STYLE = '[^']*min-height:(4[4-9]|[5-9][0-9])px/.test(src) && src.indexOf('>やって</button>') >= 0);
   add('送るのは id と字だけ・貼る字は読まない', "body: 'oita ' + x.id + ' ' + x.words・.text を使わない", (src.indexOf("body: 'oita ' + x.id + ' ' + x.words") >= 0 ? '形どおり' : '違う') + '・' + (/[.]text\b/.test(src) ? '.text あり' : '.text 無し'), src.indexOf("body: 'oita ' + x.id + ' ' + x.words") >= 0 && !/[.]text\b/.test(src));
   try {
     const store = {}, sent = [], box = { id: 'oitaBox', innerHTML: '', parentNode: null, setAttribute: function () { } };
-    const row = { parentNode: { insertBefore: function (x) { x.parentNode = this; }, removeChild: function (x) { x.parentNode = null; } } };
+    const kw = { id: 'kwLines', nextSibling: null }; kw.parentNode = { insertBefore: function (x, ref) { x.parentNode = this; if (ref === kw.nextSibling) { kw.nextSibling = x; } }, removeChild: function (x) { if (kw.nextSibling === x) { kw.nextSibling = null; } x.parentNode = null; } };
     const pv = { oita: [{ id: 'o1', frame: '1', act: '返すだけ', words: '試しの一行', to: 'ichi', btn: true, sent: false, text: 'PASTE-SECRET' }, { id: 'o2', frame: '2', act: '押す', words: '送った物', to: 'ni', btn: true, sent: true }, { frame: '3', words: '枠 3：画面を見て一言' }] };
-    const ctx = { lastStateObj: { panelView: pv }, $: () => row, document: { getElementById: () => (box.parentNode ? box : null), createElement: () => box }, localStorage: { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } },
+    const ctx = { stepsOpen: false, lastStateObj: { panelView: pv }, $: () => null, document: { getElementById: id => (id === 'kwLines' ? kw : (box.parentNode ? box : null)), createElement: () => box }, localStorage: { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } },
       esc: s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), ybTopic: () => 'fake-topic', encodeURIComponent: encodeURIComponent, JSON: JSON, Object: Object, Date: Date, String: String, Array: Array,
       fetch: (u, o) => { sent.push(o.body); return { then: function () { } }; } };
     vm.createContext(ctx); vm.runInContext(src + ';this.f = paintOita; this.send = oitaSend;', ctx);
-    ctx.f();
+    ctx.f();   /* 枠 1170（v391）：くわしくが閉じている時は出さない */
+    add('くわしくが閉じている時は箱ごと出さない', '箱なし・中身なし', (box.parentNode ? '箱あり' : '箱なし') + '・' + (box.innerHTML ? '中身あり' : '中身なし'), !box.parentNode && !box.innerHTML);
+    ctx.stepsOpen = true; ctx.f();
+    add('くわしくを開くと #kwLines のすぐ後に出る', '出る・五行のすぐ後', (box.parentNode ? '出る' : '出ない') + '・' + (kw.nextSibling === box ? '五行のすぐ後' : '別の所'), !!box.parentNode && kw.nextSibling === box);
     const h = box.innerHTML, nb = (h.match(/>やって<\/button>/g) || []).length, ns = (h.match(/>送った</g) || []).length, nl = (h.match(/class="oita-(line|row)"/g) || []).length;
     add('作り値の三件：釦 1・送った 1・行 3・貼る字は出ない', '釦 1・送った 1・行 3・字なし', '釦 ' + nb + '・送った ' + ns + '・行 ' + nl + '・' + (h.indexOf('PASTE-SECRET') >= 0 ? '字あり' : '字なし'), nb === 1 && ns === 1 && nl === 3 && h.indexOf('PASTE-SECRET') < 0);
     ctx.send(pv.oita[0]); ctx.send(pv.oita[0]); ctx.f();
     add('押すと一度だけ送り「送った」になる', "『oita o1 試しの一行』を 1 度・釦 0", sent.length + ' 度 ' + JSON.stringify(sent) + '・釦 ' + (box.innerHTML.match(/>やって<\/button>/g) || []).length, sent.length === 1 && sent[0] === 'oita o1 試しの一行' && (box.innerHTML.match(/>やって<\/button>/g) || []).length === 0);
-    pv.oita = []; ctx.f();
+    ctx.stepsOpen = false; ctx.f();
+    add('「とじる」で消える', '外した', box.parentNode ? '残った' : '外した', !box.parentNode && kw.nextSibling === null);
+    ctx.stepsOpen = true; ctx.f(); pv.oita = []; ctx.f();
     add('一覧が空なら箱を外す', '外した', box.parentNode ? '残った' : '外した', !box.parentNode);
   } catch (e) { add('一覧の作り値の試し', '走る', '走らない ' + e.message, false); }
   // 二 panel-view.js
