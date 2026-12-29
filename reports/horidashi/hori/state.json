@@ -11,7 +11,7 @@
   "flaky",
   "incremental"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
  "total": 45792,
@@ -127,8 +127,8 @@
    "at": "2026-12-29T10:35:12.637Z"
   },
   "d-devto|": {
-   "top": 1798563896000,
-   "at": "2026-12-29T17:16:50.618Z"
+   "top": 1798565133000,
+   "at": "2026-12-29T18:07:10.151Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -425,61 +425,62 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 138
+    "page": 141
    },
-   "pages": 137,
-   "got": 13700,
+   "pages": 141,
+   "got": 13976,
    "neu": 5,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798565133000,
-   "zeroRun": 3,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 7,
+   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-npm|claude flaky": {
    "src": "d-npm",
    "q": "claude flaky",
    "cur": {
-    "from": 8500
+    "from": 21750
    },
-   "pages": 34,
-   "got": 8500,
+   "pages": 87,
+   "got": 21750,
    "neu": 31,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798567310310,
-   "zeroRun": 17,
-   "waitUntil": 1798567598238,
-   "limits": 2,
+   "top": 1798567904498,
+   "zeroRun": 70,
+   "waitUntil": 1798568054352,
+   "limits": 7,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude incremental": {
    "src": "d-npm",
    "q": "claude incremental",
    "cur": {
-    "from": 8250
+    "from": 18250
    },
-   "pages": 33,
-   "got": 8250,
+   "pages": 73,
+   "got": 18250,
    "neu": 24,
    "dropped": 4,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798567310310,
-   "zeroRun": 12,
-   "waitUntil": 1798567597530,
-   "limits": 2,
+   "top": 1798567904498,
+   "zeroRun": 52,
+   "waitUntil": 1798568024784,
+   "limits": 7,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T17:59:28.083Z",
+ "legAt": "2026-12-29T18:06:57.382Z",
  "press": "52580363900",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52580363900",
- "updatedAt": "2026-12-29T18:05:53.016Z"
+ "updatedAt": "2026-12-29T18:13:14.353Z"
 }
