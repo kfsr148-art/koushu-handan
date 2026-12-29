@@ -1,0 +1,36 @@
+{
+  "note": "紙 1828 の作り値。本体（kan-no-shiri.js）を書く前に書いて控えた。止めるべき 10・止めてはいけない 20（bash と PowerShell を半分ずつ）。stop=true は止めるべき物。",
+  "cases": [
+    { "id": "B1", "tool": "Bash", "stop": true, "cmd": "npm test 2>&1 | tail -5 && git commit -m \"fix\"" },
+    { "id": "B2", "tool": "Bash", "stop": true, "cmd": "npm test | tail -5; echo \"rc=$?\"" },
+    { "id": "B3", "tool": "Bash", "stop": true, "cmd": "node tools/split-build.js check panel | tail -3 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/.claude/push-mine.ps1 -Repo C:/r" },
+    { "id": "B4", "tool": "Bash", "stop": true, "cmd": "node a.js | tee out.txt && bash ~/.claude/git-heavy.sh -- pull --rebase origin main" },
+    { "id": "B5", "tool": "Bash", "stop": true, "cmd": "node run.js | tail -1 && gh api -X PUT repos/o/r/contents/x -f message=m" },
+    { "id": "P1", "tool": "PowerShell", "stop": true, "cmd": "npm test | more; if ($LASTEXITCODE -eq 0) { git commit -m x }" },
+    { "id": "P2", "tool": "PowerShell", "stop": true, "cmd": "node check.js | C:/PROGRA~1/Git/usr/bin/tail.exe -5; $LASTEXITCODE" },
+    { "id": "P3", "tool": "PowerShell", "stop": true, "cmd": "cmd /c build.bat | sort.exe; if ($LASTEXITCODE -ne 0) { exit 1 }" },
+    { "id": "P4", "tool": "PowerShell", "stop": true, "cmd": "npm test 2>&1 | more.com\nif ($LASTEXITCODE -eq 0) { powershell -NoProfile -File C:/x/push-mine.ps1 -Repo C:/r }" },
+    { "id": "P5", "tool": "PowerShell", "stop": true, "cmd": "pytest | tail.exe -3; \"rc=$LASTEXITCODE\"" },
+
+    { "id": "b1", "tool": "Bash", "stop": false, "cmd": "set -o pipefail; npm test 2>&1 | tail -5 && git commit -m x" },
+    { "id": "b2", "tool": "Bash", "stop": false, "cmd": "npm test | tail -5; [ ${PIPESTATUS[0]} -eq 0 ] && git commit -m x" },
+    { "id": "b3", "tool": "Bash", "stop": false, "cmd": "echo 'a | tail && git commit'" },
+    { "id": "b4", "tool": "Bash", "stop": false, "cmd": "npm test | tail -5 && echo done" },
+    { "id": "b5", "tool": "Bash", "stop": false, "cmd": "npm test | grep -q PASS && git commit -m x" },
+    { "id": "b6", "tool": "Bash", "stop": false, "cmd": "npm test && git commit -m x" },
+    { "id": "b7", "tool": "Bash", "stop": false, "cmd": "git log --oneline | head -3; git status" },
+    { "id": "b8", "tool": "Bash", "stop": false, "cmd": "git commit -m \"x | tail -1 && git push\"" },
+    { "id": "b9", "tool": "Bash", "stop": false, "cmd": "cat <<'EOF' > note.md\nnpm test | tail -5 && git commit -m y\nEOF" },
+    { "id": "b10", "tool": "Bash", "stop": false, "cmd": "ls | wc -l; echo done" },
+    { "id": "p1", "tool": "PowerShell", "stop": false, "cmd": "npm test | Select-Object -Last 5; if ($LASTEXITCODE -eq 0) { git commit -m x }" },
+    { "id": "p2", "tool": "PowerShell", "stop": false, "cmd": "node check.js | Out-Host; $LASTEXITCODE" },
+    { "id": "p3", "tool": "PowerShell", "stop": false, "cmd": "cmd /c exit 3 | Select-Object -Last 1; if ($?) { git commit -m x }" },
+    { "id": "p4", "tool": "PowerShell", "stop": false, "cmd": "npm test | sort; $LASTEXITCODE" },
+    { "id": "p5", "tool": "PowerShell", "stop": false, "cmd": "npm test | more; 'done'" },
+    { "id": "p6", "tool": "PowerShell", "stop": false, "cmd": "Write-Output 'x | more; $LASTEXITCODE'" },
+    { "id": "p7", "tool": "PowerShell", "stop": false, "cmd": "npm test | tail.exe -3; if ($?) { git commit -m y }" },
+    { "id": "p8", "tool": "PowerShell", "stop": false, "cmd": "npm test; if ($LASTEXITCODE -eq 0) { git commit -m z }" },
+    { "id": "p9", "tool": "PowerShell", "stop": false, "cmd": "git log --oneline | more" },
+    { "id": "p10", "tool": "PowerShell", "stop": false, "cmd": "# npm test | more; $LASTEXITCODE" }
+  ]
+}
