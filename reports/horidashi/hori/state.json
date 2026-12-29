@@ -11,9 +11,9 @@
   "誤検知",
   "heartbeat"
  ],
- "legs": 4,
- "done": false,
- "notified": false,
+ "legs": 5,
+ "done": true,
+ "notified": true,
  "total": 46116,
  "newThisRun": 254,
  "droppedThisRun": 2,
@@ -476,44 +476,57 @@
    "src": "d-npm",
    "q": "claude 誤検知",
    "cur": {
-    "from": 32250
+    "from": 38750
    },
-   "pages": 129,
-   "got": 32250,
+   "pages": 155,
+   "got": 38750,
    "neu": 3,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798579008667,
-   "zeroRun": 118,
-   "waitUntil": 1798579134497,
-   "limits": 16,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "zeroRun": 144,
+   "waitUntil": 1798579445725,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   },
   "d-npm|claude heartbeat": {
    "src": "d-npm",
    "q": "claude heartbeat",
    "cur": {
-    "from": 32500
+    "from": 38750
    },
-   "pages": 130,
-   "got": 32500,
+   "pages": 155,
+   "got": 38750,
    "neu": 56,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798579008667,
-   "zeroRun": 109,
-   "waitUntil": 1798579135897,
-   "limits": 16,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "top": 1798579180534,
+   "zeroRun": 134,
+   "waitUntil": 1798579446425,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-29T21:11:56.691Z",
+ "legAt": "2026-12-29T21:19:28.118Z",
  "press": "52609938462",
- "pressLegs": 4,
+ "pressLegs": 5,
  "pressPress": "52609938462",
- "updatedAt": "2026-12-29T21:17:55.897Z"
+ "updatedAt": "2026-12-29T21:23:06.426Z",
+ "ends": {
+  "n": 14,
+  "tsukita": 10,
+  "kireta": 2,
+  "kotowari": 2,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 14 のうち尽きた 10・途中で切れた 2・断られた 2",
+ "noteAt": "2026-12-29T21:23:06.426Z"
 }
