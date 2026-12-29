@@ -11,9 +11,9 @@
   "flaky",
   "incremental"
  ],
- "legs": 4,
- "done": false,
- "notified": false,
+ "legs": 5,
+ "done": true,
+ "notified": true,
  "total": 45792,
  "newThisRun": 415,
  "droppedThisRun": 6,
@@ -443,44 +443,57 @@
    "src": "d-npm",
    "q": "claude flaky",
    "cur": {
-    "from": 39250
+    "from": 40750
    },
-   "pages": 157,
-   "got": 39250,
+   "pages": 163,
+   "got": 40750,
    "neu": 31,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798568290232,
-   "zeroRun": 140,
-   "waitUntil": 1798568965711,
-   "limits": 19,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "top": 1798568864067,
+   "zeroRun": 146,
+   "waitUntil": 1798569046251,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   },
   "d-npm|claude incremental": {
    "src": "d-npm",
    "q": "claude incremental",
    "cur": {
-    "from": 39000
+    "from": 40750
    },
-   "pages": 156,
-   "got": 39000,
+   "pages": 163,
+   "got": 40750,
    "neu": 24,
    "dropped": 4,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798568290232,
-   "zeroRun": 135,
-   "waitUntil": 1798568965012,
-   "limits": 19,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "top": 1798568864067,
+   "zeroRun": 142,
+   "waitUntil": 1798569046951,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-29T18:22:31.178Z",
+ "legAt": "2026-12-29T18:29:36.413Z",
  "press": "52580363900",
- "pressLegs": 4,
+ "pressLegs": 5,
  "pressPress": "52580363900",
- "updatedAt": "2026-12-29T18:28:25.712Z"
+ "updatedAt": "2026-12-29T18:29:46.952Z",
+ "ends": {
+  "n": 14,
+  "tsukita": 10,
+  "kireta": 2,
+  "kotowari": 2,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 14 のうち尽きた 10・途中で切れた 2・断られた 2",
+ "noteAt": "2026-12-29T18:29:46.952Z"
 }
