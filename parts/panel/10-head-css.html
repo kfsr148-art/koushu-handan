@@ -383,6 +383,8 @@
      色：白＝新しい（dai-ok）／黄＝古い（dai-late）／赤＝止まっているらしい（dai-stop）／灰＝まだ（dai-mada）。四角も行と同じ色。3台目の四角も押せない見た目にしない（点線・薄い字にしない） */
   .dai-rows{margin:0 14px 4px;}
   .dai-row{display:flex; align-items:center; gap:6px; margin:0 0 3px;}
+  .dai-row[hidden]{display:none;}   /* 枠 1181（v395）：共通の行は分けた数が在る時だけ */
+  #stLine .fr-dai p.m{font-size:11px; font-weight:700; color:#4aa3ff;}   /* 枠 1181（v395）：一覧の台の見出し（1台目 N件・2台目 N件・共通 N件） */
   .dai-t{flex:1 1 auto; min-width:0; margin:0; display:grid; grid-template-columns:3.4em repeat(4, minmax(0, 1fr)); align-items:baseline; font-size:12px; line-height:1.3; white-space:nowrap;}
   .dai-t > span, .dai-t > b{overflow:hidden; text-overflow:clip; text-align:center;}
   .dai-t .dai-n{text-align:left; font-weight:700;}

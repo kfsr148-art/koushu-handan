@@ -864,6 +864,19 @@ function staticParts() {
         if (!(N1 === null && N2 === null && N3 === null && !VW.rows[0].items.some(x => x.k === '待ち') && VW.rows[0].why.some(x => /^1台目 待ち：/.test(x)))) { w.push('値が無い時（一覧が無い・40 件で切れた・foot が無い）に数を出す：' + JSON.stringify([N1, N2, N3, it(VW.rows[0])])); }
         if (!(H.indexOf("rcW = core().remainCount(d.foot, jobTitleText());") >= 0 && H.indexOf("rcT = core().remainCount(") >= 0 && H.indexOf("o1.live = jobTitleText();") >= 0)) { w.push('上の「残り」（二箇所）と 1台目の待ちが remainCount と同じ今の仕事の名を使わない'); }
       }
+      /* 枠 1181（v395）：foot.allSplit が在る時は 1台目＝ichidai・2台目＝nidaime・共通＝kyoutsuu・残り＝ima＋三つ（表と必ず合う）。無い時・形が崩れた時は今までの出し方 */
+      {
+        const F81 = { all: 12, allSplit: { ima: 1, ichidai: 7, nidaime: 1, kyoutsuu: 3 }, allList: [{ kind: '今', head: '枠 201：今の仕事', dai: 'kyoutsuu' }, { kind: '預け', head: '枠 202：一代目の仕事', dai: 'ichidai' }, { kind: '列', head: '枠 203：二代目の仕事', dai: 'nidaime' }, { kind: '列', head: '枠 204：共通の仕事', dai: 'kyoutsuu' }] };
+        const R81 = PCd.remainCount(F81, ''), V81 = dv({ foot: F81 }), wv = (r) => (r.items.find(x => x.k === '待ち') || {}).v;
+        if (!(R81 && R81.now === 1 && R81.wait === 11 && R81.all === 12 && R81.split && R81.split.kyoutsuu === 3)) { w.push('allSplit の時の残り（ima＋三つ）が違う：' + JSON.stringify(R81)); }
+        if (!(wv(V81.rows[0]) === '7件' && wv(V81.rows[1]) === '1件' && V81.kyou === 3 && R81.all === R81.now + 7 + 1 + V81.kyou)) { w.push('待ちの表の三行（1台目・2台目・共通）が allSplit と合わない：' + JSON.stringify([wv(V81.rows[0]), wv(V81.rows[1]), V81.kyou])); }
+        const V0k = dv(), RB = PCd.remainCount({ all: 3, allSplit: { ima: 0, ichidai: '2', nidaime: 1, kyoutsuu: 0 }, allList: F81.allList.slice(0, 3) }, '');
+        if (!(V0k.kyou === null && wv(V0k.rows[1]) === '9件' && RB && !RB.split && RB.all === 3)) { w.push('allSplit が無い・崩れた時に今までの出し方に戻らない：' + JSON.stringify([V0k.kyou, wv(V0k.rows[1]), RB])); }
+        const FL81 = PCd.frameList(F81, '');
+        if (!(FL81.length === 4 && FL81.map(x => x.dai).join(',') === 'kyoutsuu,ichidai,nidaime,kyoutsuu')) { w.push('枠の並びに dai が載らない：' + JSON.stringify(FL81)); }
+        if (!(H.indexOf('id="daiRowK" hidden') >= 0 && H.indexOf('id="kyouLine"') >= 0 && H.indexOf("kR.hidden = kn === null;") >= 0 && H.indexOf(".dai-row[hidden]{display:none;}") >= 0)) { w.push('2台目の下の「共通」の行（無い時は出さない）が無い'); }
+        if (!(H.indexOf("DG = [['ichidai', '1台目'], ['nidaime', '2台目'], ['kyoutsuu', '共通']]") >= 0 && H.indexOf("core().allSplitOf(") >= 0 && H.indexOf("<li class=\"steps fr-dai\">") >= 0)) { w.push('くわしくの枠の一覧が dai で三つに分かれない'); }
+      }
       const VN = PCd.daiView(null, now, { has: false });
       if (!(VN.rows.every(r => r.c === 'mada' && r.box.top === 'まだ' && !r.box.href) && VN.rows.every(r => !r.items.some(x => /\?/.test(x.v))) && !/\?/.test(JSON.stringify(PCd.daiView({}, now, { has: true }).rows.map(r => r.items))))) { w.push('何も取れない時に「まだ」の灰にならないか、「?」が出る：' + JSON.stringify(VN.rows)); }
       const V1 = PCd.daiView({}, now, { has: true });

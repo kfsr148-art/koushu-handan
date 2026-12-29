@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '394';
+  var VER = '395';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -503,7 +503,7 @@
     var pv = (d.panelView && typeof d.panelView === 'object') ? d.panelView : {};
     /* 1台目 */
     var H = honLine(d, now), it1 = [], why1 = [];
-    var RC1 = remainCount(d.foot, (typeof one.live === 'string') ? one.live : ''), fw = RC1 ? RC1.wait : null;   /* 枠 1172（v392）：待ち＝まだ始まっていない枠（預けも入れる・見張りの知らせは入れない）。上の「残り N件」（今＋待ち）・くわしくの「次：N件待ち」と同じ remainCount。前の foot.wait（知らせを入れ、預けを入れない）はやめた */
+    var RC1 = remainCount(d.foot, (typeof one.live === 'string') ? one.live : ''), fw = RC1 ? (RC1.split ? RC1.split.ichidai : RC1.wait) : null;   /* 枠 1181（v395）：分けた数が在れば 1台目の分だけ */   /* 枠 1172（v392）：待ち＝まだ始まっていない枠（預けも入れる・見張りの知らせは入れない）。上の「残り N件」（今＋待ち）・くわしくの「次：N件待ち」と同じ remainCount。前の foot.wait（知らせを入れ、預けを入れない）はやめた */
     if (H.local !== null) { it1.push({ k: '手元', v: H.local + '本' }); } else { why1.push('1台目 手元：state.json に下請けの控え（ura）も雲待ちの台帳も無い'); }
     if (H.cloud !== null) { it1.push({ k: '雲', v: H.cloud + '本' }); } else { why1.push('1台目 雲：state.json に下請けの控え（ura）も雲待ちの台帳も無い'); }
     if (fw !== null) { it1.push({ k: '待ち', v: fw + '件' }); } else { why1.push('1台目 待ち：枠の一覧（foot.allList）が無いか、40 件で切れていて言い切れない'); }
@@ -519,7 +519,8 @@
     var it2 = [], why2 = [], at2 = I2 ? n(I2.at) : 0, f2 = nv ? n(nv.fetchedAt) : 0;
     if (I2) { it2.push({ k: '手元', v: ((typeof I2.runName === 'string' && I2.runName) ? 1 : 0) + '本' }); } else { why2.push('2台目 手元：二台目の生きている印（iki）がまだ取れない' + (nv ? '' : '（VAIO がまだ枝を読んでいない）')); }
     it2.push({ k: '雲', v: '0本' });   /* 足し4：二台目は雲を使う仕組みが無いので 0 本（作り値ではない・使うようになったら本物の数に替える） */
-    if (nv && nv.wait && typeof nv.wait === 'object') { it2.push({ k: '待ち', v: Math.max(0, Math.floor(n(nv.wait.n))) + '件' }); } else { why2.push('2台目 待ち：枝の待ちの紙がまだ取れない'); }
+    if (RC1 && RC1.split) { it2.push({ k: '待ち', v: RC1.split.nidaime + '件' }); }   /* 枠 1181（v395）：二代目の書き出しに同じ欄が無いので一代目の foot の nidaime（枝の紙の数 wait.n は別の物） */
+    else if (nv && nv.wait && typeof nv.wait === 'object') { it2.push({ k: '待ち', v: Math.max(0, Math.floor(n(nv.wait.n))) + '件' }); } else { why2.push('2台目 待ち：枝の待ちの紙がまだ取れない'); }
     if (I2 && I2.freeMb != null && I2.freeMb !== '' && isFinite(Number(I2.freeMb))) { it2.push({ k: '空き', v: gb(I2.freeMb) }); } else { why2.push('2台目 空き：印に空きメモリが無い'); }
     var fStale = !(f2 > 0) || (now > 0 && now - f2 > 900);
     var c2 = I2 ? lampBy(at2, 600, 2400) : 'mada'; if (c2 === 'stop' && fStale) { c2 = 'late'; }   /* 一台目が枝を読みに行けていないだけの時は、二台目が止まったとは言わない */
@@ -550,7 +551,8 @@
         { name: '2台目', items: it2, c: c2, box: b2, why: why2 },
         { name: '3台目', items: [], c: c3, box: b3, why: why3 }
       ],
-      grid: grid, order: ['3', '1', '2'], cols: ['1', '2', '3']
+      grid: grid, order: ['3', '1', '2'], cols: ['1', '2', '3'],
+      kyou: (RC1 && RC1.split) ? RC1.split.kyoutsuu : null   /* 枠 1181（v395）：共通の待ち（どちらの台でもよい枠）・分けた数が無い時は null＝行を出さない */
     };
   }
   /* 枠 1118（v383・足し8）：「監視」の図は daiView と同じ計算の結果・同じ字。1台目・2台目＝電源（行の色と刻）と Claude（右の四角の字「接続中」「切断中」「まだ」と色）・3台目＝電源だけ（「監視中」「停止中」「まだ」）。
@@ -785,10 +787,11 @@
       if (!x || !x.head) { return; }
       var no = noOf(x.head);
       var rel = String(x.rel || '');
-      if (live && ln && no === ln) { cur = { no: no, t: name(x.head), now: true, step: String(x.step || step), rel: rel }; return; }
-      if (x.kind === '今' && nums.indexOf(no) < 0) { if (!live) { cur = { no: no, t: name(x.head), now: true, step: String(x.step || ''), rel: rel }; } return; }
+      var dai = String(x.dai || '');   /* 枠 1181（v395）：列で分けた台（ichidai／nidaime／kyoutsuu・無ければ空） */
+      if (live && ln && no === ln) { cur = { no: no, t: name(x.head), now: true, step: String(x.step || step), rel: rel, dai: dai }; return; }
+      if (x.kind === '今' && nums.indexOf(no) < 0) { if (!live) { cur = { no: no, t: name(x.head), now: true, step: String(x.step || ''), rel: rel, dai: dai }; } return; }
       if (isNotice(x.head)) { return; }   /* 枠 1172（v392）：見張りの知らせは仕事の並びに入れない（待ち・残りの数にも入らない） */
-      rest.push({ no: no, t: name(x.head), now: false, rel: rel });
+      rest.push({ no: no, t: name(x.head), now: false, rel: rel, dai: dai });
     });
     if (live && !cur) { cur = { no: ln, t: lm ? step : name(live), now: true, step: '' }; }
     if (cur) { out.push(cur); }
@@ -804,7 +807,16 @@
   /* 枠 1172（v392・本人「パネルの数が分かりにくい」）：上の「残り N件」・1台目の「待ち」・くわしくの「次：N件待ち」を一つの数え方から出す（別の物を数えない）。
      元は frameList（foot.allList）だけ：今＝今やっている枠・待ち＝まだ始まっていない枠（順番待ち・続き・下請け・預け・知らせは入れない）・残り＝今＋待ち。
      foot.allList が無い時と、foot-stats.js が 40 件で切った時（foot.all が一覧より多く、切れた所に知らせがあるかを言い切れない）は null（数を出さない） */
+  /* 枠 1181（v395・本人 12-29「1の方に16件で、2の方が0」）：一代目の foot-stats.js が列で済み・取りやめを外して台ごとに分けた数（foot.allSplit＝{ ima, ichidai, nidaime, kyoutsuu }・合計は foot.all）。
+     四つとも 0 以上の数の時だけ返す（列が読めない時は欄が無い→null＝今までの数え方） */
+  function allSplitOf(foot) {
+    var S = (foot && typeof foot === 'object' && foot.allSplit && typeof foot.allSplit === 'object') ? foot.allSplit : null; if (!S) { return null; }
+    var o = {}, ok = ['ima', 'ichidai', 'nidaime', 'kyoutsuu'].every(function (k) { var v = S[k]; if (typeof v !== 'number' || !isFinite(v) || v < 0) { return false; } o[k] = Math.floor(v); return true; });
+    return ok ? o : null;
+  }
   function remainCount(foot, live) {
+    var SP = allSplitOf(foot);   /* 枠 1181（v395）：分けた数が在れば、残り＝今＋1台目＋2台目＋共通（表の三行と必ず合う）・待ち＝三行の和 */
+    if (SP) { return { now: SP.ima, wait: SP.ichidai + SP.nidaime + SP.kyoutsuu, all: SP.ima + SP.ichidai + SP.nidaime + SP.kyoutsuu, split: SP }; }
     if (!foot || typeof foot !== 'object' || !Array.isArray(foot.allList)) { return null; }
     if (typeof foot.all === 'number' && foot.all > foot.allList.length) { return null; }
     var F = frameList(foot, live), now = F.filter(function (x) { return x.now; }).length;
@@ -898,6 +910,6 @@
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
     stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
-    endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, isNotice: isNotice, remainCount: remainCount, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow, endDayLabel: endDayLabel
+    endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, allSplitOf: allSplitOf, isNotice: isNotice, remainCount: remainCount, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow, endDayLabel: endDayLabel
   };
 });

@@ -116,6 +116,8 @@
       <div class="dai-row dai-head" aria-hidden="true"><p class="dai-t"><span class="dai-n"></span><span class="dai-k">手元</span><span class="dai-k">雲</span><span class="dai-k">待ち</span><span class="dai-k">空き</span></p><span class="dai-box dai-sp"></span></div>
       <div class="dai-row" id="daiRow1"><p class="dai-t dai-mada" id="honLine"><span class="dai-n">1台目</span></p><a class="dai-box dai-mada" id="daiBox1" target="_blank" rel="noopener"><span class="dai-top">まだ</span><span class="dai-sub"></span></a></div>
       <div class="dai-row" id="daiRow2"><p class="dai-t dai-mada" id="nidaiLine"><span class="dai-n">2台目</span></p><a class="dai-box dai-mada" id="daiBox2" target="_blank" rel="noopener"><span class="dai-top">まだ</span><span class="dai-sub"></span></a></div>
+      <!-- 枠 1181（v395）：2台目の下に「共通」の行（待ちだけ・どちらの台でもよい枠の数＝state.json の foot.allSplit.kyoutsuu）。分けた数が無い時（列が読めない時）は行ごと出さない -->
+      <div class="dai-row" id="daiRowK" hidden><p class="dai-t dai-mada" id="kyouLine"><span class="dai-n">共通</span></p><span class="dai-box dai-sp"></span></div>
       <div class="dai-row" id="daiRow3"><p class="dai-t dai-mada" id="sandaiLine"><span class="dai-n">3台目</span></p><div class="dai-box dai-mada" id="daiBox3"><span class="dai-top">まだ</span><span class="dai-sub"></span></div></div>
     </div>
     <div class="usage" id="usageTag" hidden></div>

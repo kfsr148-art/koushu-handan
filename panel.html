@@ -383,6 +383,8 @@
      色：白＝新しい（dai-ok）／黄＝古い（dai-late）／赤＝止まっているらしい（dai-stop）／灰＝まだ（dai-mada）。四角も行と同じ色。3台目の四角も押せない見た目にしない（点線・薄い字にしない） */
   .dai-rows{margin:0 14px 4px;}
   .dai-row{display:flex; align-items:center; gap:6px; margin:0 0 3px;}
+  .dai-row[hidden]{display:none;}   /* 枠 1181（v395）：共通の行は分けた数が在る時だけ */
+  #stLine .fr-dai p.m{font-size:11px; font-weight:700; color:#4aa3ff;}   /* 枠 1181（v395）：一覧の台の見出し（1台目 N件・2台目 N件・共通 N件） */
   .dai-t{flex:1 1 auto; min-width:0; margin:0; display:grid; grid-template-columns:3.4em repeat(4, minmax(0, 1fr)); align-items:baseline; font-size:12px; line-height:1.3; white-space:nowrap;}
   .dai-t > span, .dai-t > b{overflow:hidden; text-overflow:clip; text-align:center;}
   .dai-t .dai-n{text-align:left; font-weight:700;}
@@ -793,6 +795,8 @@
       <div class="dai-row dai-head" aria-hidden="true"><p class="dai-t"><span class="dai-n"></span><span class="dai-k">手元</span><span class="dai-k">雲</span><span class="dai-k">待ち</span><span class="dai-k">空き</span></p><span class="dai-box dai-sp"></span></div>
       <div class="dai-row" id="daiRow1"><p class="dai-t dai-mada" id="honLine"><span class="dai-n">1台目</span></p><a class="dai-box dai-mada" id="daiBox1" target="_blank" rel="noopener"><span class="dai-top">まだ</span><span class="dai-sub"></span></a></div>
       <div class="dai-row" id="daiRow2"><p class="dai-t dai-mada" id="nidaiLine"><span class="dai-n">2台目</span></p><a class="dai-box dai-mada" id="daiBox2" target="_blank" rel="noopener"><span class="dai-top">まだ</span><span class="dai-sub"></span></a></div>
+      <!-- 枠 1181（v395）：2台目の下に「共通」の行（待ちだけ・どちらの台でもよい枠の数＝state.json の foot.allSplit.kyoutsuu）。分けた数が無い時（列が読めない時）は行ごと出さない -->
+      <div class="dai-row" id="daiRowK" hidden><p class="dai-t dai-mada" id="kyouLine"><span class="dai-n">共通</span></p><span class="dai-box dai-sp"></span></div>
       <div class="dai-row" id="daiRow3"><p class="dai-t dai-mada" id="sandaiLine"><span class="dai-n">3台目</span></p><div class="dai-box dai-mada" id="daiBox3"><span class="dai-top">まだ</span><span class="dai-sub"></span></div></div>
     </div>
     <div class="usage" id="usageTag" hidden></div>
@@ -969,7 +973,7 @@
   <!-- 版の印。直すたびに数字を上げる。古い写しを見ていないかの目印。 -->
   <!-- 枠 841（v335・v337 で場所を移した）：「まとめ」を押した時の三行の箱（済んだ・止まった・手が要る）。押すと閉じる。position:fixed なので置き場所は見え方に響かない（釦の段の間に置くと八つの並びの決めを崩す） -->
   <div id="matomeBox" class="matome-box" role="status" hidden></div>
-  <p class="ver" id="verTag">panel v394（12月29日）</p>
+  <p class="ver" id="verTag">panel v395（12月29日）</p>
   <div class="foot-group" id="footGroup">
   <!-- 遠隔で繋がっている会話の名と pid（v127・落ちた後の起こし-2）。state.json の rcName / rcPid。
        取れていなければ何も出さない。 -->
@@ -988,7 +992,7 @@
 <div id="pointBanner" hidden>おかしい所を押して</div>
 <!-- v210（本人の枠 七十四）：数え方と字の組み立て（まとめて写すの残り・頭の字・三つの箱・見込みの字）は panel-core.js 一つ。VAIO の panelView（panel-view.js）も同じ物を require する。
      ?_v= はこのパネルの版（PANEL_VER と同じ数・panel-check.js の ⑰ が揃うかを見る）。版が変われば道が変わるので、古い取り置きを掴まない。読めない・古い時は下の checkCore が一度だけ読み直す -->
-<script src="panel-core.js?_v=394"></script>
+<script src="panel-core.js?_v=395"></script>
 
 <script>
 (function () {
@@ -1013,7 +1017,8 @@
   /* 終了予定が、いまからこの秒数より先なら数字を出さない（v107・走り出しの時刻ずれ-1）。
      押し送りの側（watch-notify.ps1 の $START_FAR_H）と同じ12時間。二箇所で違う物差しを使わない。 */
   var FAR_SEC = 12 * 3600;
-  var PANEL_VER = '394';  /* v394（枠 1180・本人 12-29 15:36）：顔の一番上の「終了予定」の日付が今日（日本の時計）の時だけ頭に「今日 」（例「終了予定 今日 12月29日 20:01・残り 17件」）。今日でない日・週のリセット・くわしくの中の日付は今のまま。開きっぱなしで日をまたいでも 30 秒おきに付け外しする（panel-core.js の endDayLabel） */
+  var PANEL_VER = '395';  /* v395（枠 1181・本人 12-29「1の方に16件で、2の方が0」）：待ちの表を 1台目＝foot.allSplit.ichidai・2台目＝nidaime・共通（2台目の下の新しい行）＝kyoutsuu に分け、上の「残り」＝ima＋三つの和（表と必ず合う）・くわしくの枠の一覧も dai で三つに分けて組ごとの見出し。allSplit が無い時は今までの出し方 */
+  /* v394（枠 1180・本人 12-29 15:36）：顔の一番上の「終了予定」の日付が今日（日本の時計）の時だけ頭に「今日 」（例「終了予定 今日 12月29日 20:01・残り 17件」）。今日でない日・週のリセット・くわしくの中の日付は今のまま。開きっぱなしで日をまたいでも 30 秒おきに付け外しする（panel-core.js の endDayLabel） */
   /* v393（枠 1174・本人 12-29 12:42）：「鳴らし直す」を一段目の「異変」の右の空き（前の #halfRowAki）へ移し、六段目（#narashiRow）を外した（段は五つ）・「試しの知らせが鳴ったら押す」（#beatAck）の釦と働き・飾りを外した。392 の雲の落ち（枠 912 の検査が v392 の残りの字面を古いまま見ていた）も直した */
   /* v392（枠 1172・本人「パネルの数が分かりにくい」）：上の「残り N件」＝今やっている仕事＋待ち・1台目の「待ち」＝まだ始まっていない仕事（預けた仕事も入れる・見張りの知らせ「おかしい動き」「前の止まり」「合図」は入れない）。数え方は panel-core.js の remainCount 一つ（くわしくの「次：N件待ち」と下の「待ち」も同じ）。値が無い時は出さない。欄と字は足さない。 */ /* v391（枠 1170・本人「返事パネルのこれいらない」「詳しくを押した時に出るようにして」）：置いた物の一覧（#oitaBox）は顔（ヨシ待ちの段の上）に出さない。くわしくを開いた時だけ五行のすぐ後に出し、「とじる」で消える（閉じている間は箱ごと無い・隙間も残さない）。行の字・「やって」の釦・送り方は v390 のまま。 */ /* v390（枠 1150）：ヨシ待ちの段のすぐ上に、置いた物の一覧（panelView.oita）を一件一行。窓へ送る一行がある物だけ「やって」の釦（押すと『oita <id> <字>』を受け口へ・押した物は「送った」・済めば消える・貼る字そのものは出さない）。ほかの釦の形と大きさは変えない。v389 の上に載せ直した（下書きは v387 の番で作った物）。 */ /* v389（枠 1154）：見出しの帯の右の四角（三台とも）に再起動の形。state.json の panelView.saiki[台]（dai・at・min・why・backAt）がある間は上「再起動中」（訳が「止まり」なら「手動再起動中」）・下「あと約N分」→いつもの分を過ぎたら「もうすぐ」・二倍を過ぎても戻らなければ、または戻った印（backAt）が来たら今まで通りの四角。四角の色は黄。監視の図も同じ字。印が無い間は今までと同じ。 */ /* v388（枠 1156 と足し1）：「置き場 N件」「YouTube N件」の釦を外し、state.json の panelView.horiTop・ytTop を組むのをやめた（掘っている間の数は horiRun）。異変は直っていない物（まだ）だけ出して数える。週と Fable のリセットは今日でも月/日を出す。v387 は枠 1150 の下書きが取ってある番なので飛ばした。 */ /* v386（枠 1147）：見た目は v385 のまま。雲の panel-check を v385 の形（下の釦の字は 12px・くわしくを開いてもゲージの箱は出さず五行だけ）に合わせ、五行の器を測る所を足した。 */ /* v385（枠 1135 と足し1）：顔の「答え待ち：…」の黄色い行（#hitoBox）は出さない（数え方は今のまま・くわしくの四行目に件数と一つ）。くわしくを開いた時は上から五行だけ（今・二代目・次・答え待ち・困っている事・panel-core.js の kw5Lines・幅 393 で折り返さない）。ゲージの箱・裏方の一本ずつ・枠の一覧・直近に終わった物・二代目の細かい行・見出しの小さい字は出さない（記録は消さない）。 */ /* v384（枠 1115 足し1 の 3・4）：「監視」の箱の下に一代目の休みの一行（見張り中／休み（手・HH:MM まで）／休み（自動））と、Claude を通さない手の入り切りの釦（休ませる／起こす・二度押し・送りは ntPub）。材料は state.json の yasumiSt・yasumiUntil（yasumi-ichi.ps1 が休みの間だけ足す）。 */ /* v383（枠 1118）：遠隔の釦を見出しの帯の 1台目・2台目の行の右の四角へ移し（押すとつながった先・下の段の「🔗 遠隔」「🔗 2台目 遠隔」は外して詰めた）、3台目の行にも同じ四角（監視中・停止中）。三行は「手元・雲・待ち・空き」の表の形（項の名は上に一度・「?」を出さない・取れない訳はくわしくへ）・色は白黄赤灰だけ（説明の字は出さない）・四角の字は接続中／切断中／まだ。「監視」の図は同じ計算（daiView）の字と色にそろえ、矢印の行を縦＝見る側・横＝見られる側のます目に替えた。 */ /* v382（枠 1104）：二台目の印の読み先を panel-view.js に入れた（v381 の注には「枝の iki/iki.json を読む」と書いたが、panel-view.js は前の nidaime-iki.json を読んだままで、二台目の行と「🔗 2台目 遠隔」がいつも「まだ」だった）。見た目は v381 のまま。 */ /* v381（枠 1104・1065〜1068・1094 と同じ版）：二台目の行の右の遠隔の釦を外し、五段目の釦を「🔗 2台目 遠隔」（下に繋がりの様子・繋がっている時だけ番号の無い会話の一覧を開く）に。一台目の遠隔の字を「🔗 1台目 遠隔」に。二台目の印は枝の iki/iki.json を読む（前は無い nidaime-iki.json を読んでいて、いつも「まだ」だった）。 */ /* v381（枠 1065・1066）：三台目の一行を三つの形に（70 分以内＝「三台目 正常監視中（HH:MM）」・70 分より古い＝「三台目 便りが無い・最後は HH:MM」（一台目の「古い」と同じ色）・印がまだ無い＝「三台目 最後の知らせ HH:MM」）。panelView.sandaime は ~/.claude/sandaime-iki.json の刻だけ（iki.at・shiraseAt）。監視の図の電源は 40 分のまま。v380（枠 1052）：遠隔の線は番号の無い会話の一覧の番地（https://claude.ai/code）でも「繋がっている」と見て、押す先は state.json の今の rcUrl だけ（端末に残った前の番地は読まずに捨てる）。v379（枠 1052・1058・1059・1060・1065・1067・1068）：機械の呼び名を一台目・二台目に（字だけ）・二台目の行の右に遠隔の釦（一台目の「🔗 遠隔」と同じ形）・行の形を一台目に揃える（空き ?・刻なし）・三台目の一行（生きている印と古さ・40 分で止まりの色・読めなければ灰）・六段目の二つ目に「監視」（三台の箱・電源 ● と Claude ■）。*/
   /* v378（枠 996・997）：六段目に「鳴らし直す」（止まった枠の一覧から一枠ずつ『narashi <枠>』・30 分は二度送らない）・くわしくの枠の並びの行ごとに「先に」（『sakini <枠>』・押した枠は「元へ」で『sakimodosu <枠>』・前へ出せない枠は待ちの字）・掘るのを止めるの左に「今 N件貯まった（HH:MM）」。 */  /* v377（枠 1041）：二代目の詳しい行は「くわしく」を開いた時だけ組む（閉じている間に #stLine へ隠れた字を残さない）。 */
@@ -2502,8 +2507,17 @@
       var tx = function (r) { return String((typeof r === 'string') ? r : (r && r.t) || ''); };
       var G = rows.filter(function (r) { return r && r.c === 'gauge'; }), O = [];
       rows.forEach(function (r) { if (r && r.c === 'gauge') { return; } var t = tx(r); if (!/^[▶⏳✅]/.test(t)) { O.push(r); } });
-      var frH = function (x) { return '<li class="steps fr-row' + (x.now ? ' fr-now' : '') + '"><p class="m"><span class="fr-n">' + x.n + '</span><span class="fr-t">' + esc((x.no ? '枠 ' + x.no + '　' : '') + x.t) + (x.step ? '<span class="fr-s">今：' + esc(x.step) + '</span>' : '') + (x.rel ? '<span class="fr-s fr-rel">' + esc(x.rel) + '</span>' : '') + '</span>' + sakiCell(x) + '</p></li>'; };   /* v359（枠 912） */   /* 枠 996（v378）：行の横に「先に」（今の枠には出さない・前へ出せない枠は待ちの字） */
+      var frH = function (x) { if (x && x.hd) { return '<li class="steps fr-dai"><p class="m">' + esc(x.hd) + '</p></li>'; } return '<li class="steps fr-row' + (x.now ? ' fr-now' : '') + '"><p class="m"><span class="fr-n">' + x.n + '</span><span class="fr-t">' + esc((x.no ? '枠 ' + x.no + '　' : '') + x.t) + (x.step ? '<span class="fr-s">今：' + esc(x.step) + '</span>' : '') + (x.rel ? '<span class="fr-s fr-rel">' + esc(x.rel) + '</span>' : '') + '</span>' + sakiCell(x) + '</p></li>'; };   /* v359（枠 912） */   /* 枠 996（v378）：行の横に「先に」（今の枠には出さない・前へ出せない枠は待ちの字） */
       var frNow = FR.filter(function (x) { return x.now; }), frRest = FR.filter(function (x) { return !x.now; });
+      /* 枠 1181（v395）：列で台が分かる時（foot.allSplit が在る時）は、待ちの行を dai で 1台目・2台目・共通の三つに分け、組ごとに見出し（組の件数）を付けて並べる（番号は並べた順に振り直す・台の無い行は最後） */
+      var SPl = null; try { SPl = core().allSplitOf((typeof lastFoot !== 'undefined') ? lastFoot : null); } catch (e) { SPl = null; }
+      if (SPl && frRest.length) {
+        var DG = [['ichidai', '1台目'], ['nidaime', '2台目'], ['kyoutsuu', '共通']], gR = [], nn = frNow.length;
+        var put = function (x) { var y = {}, k; for (k in x) { if (Object.prototype.hasOwnProperty.call(x, k)) { y[k] = x[k]; } } y.n = ++nn; gR.push(y); };
+        DG.forEach(function (g) { var a = frRest.filter(function (x) { return x.dai === g[0]; }); if (!a.length) { return; } gR.push({ hd: g[1] + ' ' + a.length + '件' }); a.forEach(put); });
+        frRest.filter(function (x) { return !DG.some(function (g) { return g[0] === x.dai; }); }).forEach(put);
+        frRest = gR;
+      }
       return G.map(function (r) { return gaugeHtml(r); }).join('') + frNow.map(frH).join('') + frRest.map(frH).join('')
         + O.map(function (r) { var isO = (typeof r !== 'string'); return '<li class="steps"><p class="m' + (isO ? ' ' + r.c : '') + '">' + esc(tx(r)) + '</p></li>'; }).join('')
         + TA.map(function (t) { return '<li class="steps tashi"><p class="m">' + esc(t) + '</p></li>'; }).join('')
@@ -4487,6 +4501,8 @@
       b.classList.toggle('dai-long', String(r.box.top || '').length > 5);   /* 枠 1154（v389）：「手動再起動中」（6 字）を 74px の四角に収める */
       if (b.tagName === 'A') { if (r.box.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(r.box.href)) { b.href = r.box.href; b.classList.add('dai-on'); } else { b.removeAttribute('href'); b.classList.remove('dai-on'); } }
     });
+    var kR = $('daiRowK'), kL = $('kyouLine');   /* 枠 1181（v395）：共通の行（待ちだけ・色は 1台目の行と同じ＝同じ foot から数える） */
+    if (kR && kL) { var kn = (V.kyou === null || V.kyou === undefined) ? null : V.kyou; kR.hidden = kn === null; kL.innerHTML = '<span class="dai-n">共通</span>' + (kn === null ? '' : ['', '', kn + '件', ''].map(function (v) { return '<b class="dai-v">' + esc(v) + '</b>'; }).join('')); CS.forEach(function (c) { kL.classList.remove(c); }); kL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }
   }
   function narashiSend(btn) {
     var no = String(btn.getAttribute('data-no') || ''), nowS = Math.floor(Date.now() / 1000), st = narashiSent[no];
