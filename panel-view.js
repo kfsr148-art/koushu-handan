@@ -772,7 +772,7 @@ function sandaimeView() {
   /* 枠 1199：三代目が一代目・二代目を読めた最後の刻（組 9 の印の尾・sandaime-iki.js が控える）。0（まだ・古い印だけ）の時は載せない */
   const m1 = num(L.mita1), m2 = num(L.mita2);
   /* 枠 1229：三代目の休み（~/.claude/sandaime-yasumi.json {on, at}・受け口の yasumi3 が枝 sandaime-oki の iki/yasumi-san.json に押せた時に写す）。無ければ載せない */
-  const Y = rdj('sandaime-yasumi.json'), yasumi = (Y && typeof Y.on === 'boolean') ? { on: Y.on, at: Math.floor(Number(Y.at) || 0) } : null;
+  const Y = rdj('sandaime-yasumi.json'), yasumi = (Y && typeof Y.on === 'boolean') ? { on: Y.on, at: Math.floor(Number(Y.at) || 0), kiku: !!(m1 || m2) } : null;   /* kiku＝三代目が組9 を走らせている印（mita1・mita2 は組9 の印の尾だけが持つ・無い間は休みを読まない） */
   return Object.assign({ iki: { at: at }, shiraseAt: num(L.shiraseAt) }, m1 ? { mita1: m1 } : {}, m2 ? { mita2: m2 } : {}, yasumi ? { yasumi: yasumi } : {});
 }
 
