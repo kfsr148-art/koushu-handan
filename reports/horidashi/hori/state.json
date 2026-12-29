@@ -11,7 +11,7 @@
   "guardrail",
   "adherence"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
  "total": 38891,
@@ -358,44 +358,44 @@
    "src": "d-npm",
    "q": "claude guardrail",
    "cur": {
-    "from": 21500
+    "from": 31500
    },
-   "pages": 86,
-   "got": 21500,
+   "pages": 126,
+   "got": 31500,
    "neu": 144,
    "dropped": 1,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798546224486,
-   "zeroRun": 65,
-   "waitUntil": 1798546496764,
-   "limits": 6,
+   "zeroRun": 105,
+   "waitUntil": 1798547004606,
+   "limits": 12,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude adherence": {
    "src": "d-npm",
    "q": "claude adherence",
    "cur": {
-    "from": 20750
+    "from": 31750
    },
-   "pages": 83,
-   "got": 20750,
+   "pages": 127,
+   "got": 31750,
    "neu": 11,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798546254085,
-   "zeroRun": 70,
-   "waitUntil": 1798546494625,
-   "limits": 6,
+   "zeroRun": 114,
+   "waitUntil": 1798547006003,
+   "limits": 12,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T12:07:52.970Z",
+ "legAt": "2026-12-29T12:16:24.142Z",
  "press": "52515522984",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "52515522984",
- "updatedAt": "2026-12-29T12:13:56.764Z"
+ "updatedAt": "2026-12-29T12:22:26.004Z"
 }
