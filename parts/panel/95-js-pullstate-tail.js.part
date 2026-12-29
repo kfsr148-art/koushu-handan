@@ -365,6 +365,9 @@
   /* 枠 1118（v383）：見出しの帯の三台の行と右の四角（panel-core.js の daiView・監視の図と同じ元）。行は数だけ（項の名は上の一行）・色は行と四角で同じ・色の説明の字は出さない。
      四角は 1台目・2台目がつながっている時だけ押せて先を開く（claude.ai/code の形の時だけ・古い先を開かせない）。3台目は押す先が無い */
   var lastDai = null;
+  /* 枠 1188（v399・本人 12-29 18:32）：表の中で数が入る事の無い所は「－」（薄い字＝欄の名と同じ色・数と同じ欄に置くので縦がそろう）。待ちの数が取れない時の空とは別 */
+  var DAI_X = '<b class="dai-v dai-x">－</b>', DAI_X4 = DAI_X + DAI_X + DAI_X + DAI_X;
+  var daiWaitOnly = function (n) { return DAI_X + DAI_X + '<b class="dai-v">' + esc(n + '件') + '</b>' + DAI_X; };
   function paintDai() {
     var o1 = {}, k1, s1 = lastKanshiOne || { has: false }; for (k1 in s1) { if (Object.prototype.hasOwnProperty.call(s1, k1)) { o1[k1] = s1[k1]; } } o1.live = jobTitleText();   /* 枠 1172（v392）：1台目の待ちを上の「残り」と同じ今の仕事の名で数える */
     var V = core().daiView(lastKanshiD, Math.floor(Date.now() / 1000), o1); lastDai = V;
@@ -372,18 +375,18 @@
     V.rows.forEach(function (r, i) {
       var t = $(ids[i][0]), b = $(ids[i][1]); if (!t || !b) { return; }
       var by = {}; (r.items || []).forEach(function (x) { by[x.k] = x.v; });
-      t.innerHTML = '<span class="dai-n">' + esc(r.name) + '</span>' + (i === 2 ? '' : ['手元', '雲', '待ち', '空き'].map(function (k) { return '<b class="dai-v">' + esc(by[k] || '') + '</b>'; }).join(''));
+      t.innerHTML = '<span class="dai-n">' + esc(r.name) + '</span>' + (i === 2 ? DAI_X4 : ['手元', '雲', '待ち', '空き'].map(function (k) { return '<b class="dai-v">' + esc(by[k] || '') + '</b>'; }).join(''));   /* 枠 1188（v399）：3台目は四つとも数が入る事が無いので「－」（1台目・2台目は取れない時は空のまま） */
       CS.forEach(function (c) { t.classList.remove(c); b.classList.remove(c); }); t.classList.add('dai-' + r.c); b.classList.add('dai-' + r.box.c);
       b.innerHTML = '<span class="dai-top">' + esc(r.box.top) + '</span><span class="dai-sub">' + esc(r.box.sub || '') + '</span>';
       b.classList.toggle('dai-long', String(r.box.top || '').length > 5);   /* 枠 1154（v389）：「手動再起動中」（6 字）を 74px の四角に収める */
       if (b.tagName === 'A') { if (r.box.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(r.box.href)) { b.href = r.box.href; b.classList.add('dai-on'); } else { b.removeAttribute('href'); b.classList.remove('dai-on'); } }
     });
     var kR = $('daiRowK'), kL = $('kyouLine');   /* 枠 1181（v395）：共通の行（待ちだけ・色は 1台目の行と同じ＝同じ foot から数える） */
-    if (kR && kL) { var kn = (V.kyou === null || V.kyou === undefined) ? null : V.kyou; kR.hidden = kn === null; kL.innerHTML = '<span class="dai-n">テーブル</span>' + (kn === null ? '' : ['', '', kn + '件', ''].map(function (v) { return '<b class="dai-v">' + esc(v) + '</b>'; }).join('')); CS.forEach(function (c) { kL.classList.remove(c); }); kL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }   /* 枠 1183（v396）：字は「テーブル」 */
+    if (kR && kL) { var kn = (V.kyou === null || V.kyou === undefined) ? null : V.kyou; kR.hidden = kn === null; kL.innerHTML = '<span class="dai-n">テーブル</span>' + (kn === null ? '' : daiWaitOnly(kn)); CS.forEach(function (c) { kL.classList.remove(c); }); kL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }   /* 枠 1183（v396）：字は「テーブル」 */
     var kB = $('daiBoxK');   /* 枠 1184（v397）：テーブルの行の右の四角＝上「確認時間」・下＝foot.retsu.at の刻（daiView の kyouBox）・色はテーブルの行の字と同じ・刻が無い時は字を出さない */
     if (kB) { var KB = (kn === null || kn === undefined) ? null : (V.kyouBox || null); kB.innerHTML = KB ? '<span class="dai-top">' + esc(KB.top) + '</span><span class="dai-sub">' + esc(KB.sub || '') + '</span>' : ''; CS.forEach(function (c) { kB.classList.remove(c); }); if (KB) { kB.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); } }
     var zR = $('daiRowZ'), zL = $('zenLine');   /* 枠 1183（v396）：表の一番下の「全部」の行（待ちだけ＝1台目＋2台目＋テーブル・今やっている仕事は混ぜない・色はテーブルの行と同じ） */
-    if (zR && zL) { var zn = (V.zen === null || V.zen === undefined) ? null : V.zen; zR.hidden = zn === null; zL.innerHTML = '<span class="dai-n">全部</span>' + (zn === null ? '' : ['', '', zn + '件', ''].map(function (v) { return '<b class="dai-v">' + esc(v) + '</b>'; }).join('')); CS.forEach(function (c) { zL.classList.remove(c); }); zL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }
+    if (zR && zL) { var zn = (V.zen === null || V.zen === undefined) ? null : V.zen; zR.hidden = zn === null; zL.innerHTML = '<span class="dai-n">全部</span>' + (zn === null ? '' : daiWaitOnly(zn)); CS.forEach(function (c) { zL.classList.remove(c); }); zL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }
   }
   function narashiSend(btn) {
     var no = String(btn.getAttribute('data-no') || ''), nowS = Math.floor(Date.now() / 1000), st = narashiSent[no];
