@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '409';
+  var VER = '410';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -590,6 +590,15 @@
     if (y && y.on === true) { return { on: true, te: false, t: '2台目：休み' + (at > 0 ? '（' + hm(at) + ' から）' : ''), btn: '起こす', send: 'yasumi2 off' }; }
     return { on: false, te: false, t: '2台目：契約切り替えボタン', btn: '休ませる', send: 'yasumi2 on' };
   }
+  /* 紙 1837（v410・本人 12-30 05:19）：「監視」の中の三台目の休みの一行と釦。材料は state.json の panelView.sandaime（無い＝様子がまだ届いていない）と、その yasumi（{ on, at }・受け口は枠 1229・無い＝押していない）。
+     返す物は yasumi2View と同じ形：{ on: true|false|null, te: false, t, btn, send: 'yasumi3 on'|'yasumi3 off'|'' } */
+  function yasumi3View(n) {
+    if (!n || typeof n !== 'object') { return { on: null, te: false, t: '3台目：様子がまだ届いていない', btn: '', send: '' }; }
+    var y = (n.yasumi && typeof n.yasumi === 'object') ? n.yasumi : null, at = y ? (Number(y.at) || 0) : 0;
+    var hm = function (s) { var x = new Date((s + 9 * 3600) * 1000); return ('0' + x.getUTCHours()).slice(-2) + ':' + ('0' + x.getUTCMinutes()).slice(-2); };
+    if (y && y.on === true) { return { on: true, te: false, t: '3台目：休ませ中' + (at > 0 ? '（' + hm(at) + ' から）' : ''), btn: '起こす', send: 'yasumi3 off' }; }
+    return { on: false, te: false, t: '3台目：見張り', btn: '休ませる', send: 'yasumi3 on' };
+  }
   function kanshiView(d, nowSec, one) {
     var V = daiView(d, nowSec, one), R = V.rows;
     return {
@@ -936,7 +945,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, yasumi2View: yasumi2View, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, yasumi2View: yasumi2View, yasumi3View: yasumi3View, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, allSplitOf: allSplitOf, isNotice: isNotice, remainCount: remainCount, chokuOf: chokuOf, NIDAI_OK_S: NIDAI_OK_S, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow, endDayLabel: endDayLabel
   };
 });

@@ -684,8 +684,8 @@ function probeSource(scene) {
       if (S.kanshi1810) {
         var kb = document.getElementById('btnKanshi'); if (kb) { kb.click(); }
         setTimeout(function () {
-          /* 紙 1812：一つ押すと paintKanshi が箱を描き直し、先に取った釦は画面から外れるので、押すたびに箱の中の釦を取り直す（一つ目＝data-send が「yasumi 」で始まる物・二つ目＝「yasumi2 」で始まる物） */
-          ['yasumi ', 'yasumi2 '].forEach(function (pf) { var b = [].slice.call(document.querySelectorAll('#kanshiBox .ys-go')).filter(function (e) { return String(e.getAttribute('data-send') || '').indexOf(pf) === 0; })[0]; if (!b) { window.__w1219err.push('ys-go: data-send が「' + pf + '」で始まる釦が無い'); return; } try { b.click(); } catch (x) { window.__w1219err.push('ys-go: ' + x.message); } });
+          /* 紙 1812：一つ押すと paintKanshi が箱を描き直し、先に取った釦は画面から外れるので、押すたびに箱の中の釦を取り直す（一つ目＝data-send が「yasumi 」で始まる物・二つ目＝「yasumi2 」で始まる物・紙 1837：三つ目＝「yasumi3 」で始まる物） */
+          ['yasumi ', 'yasumi2 ', 'yasumi3 '].forEach(function (pf) { var b = [].slice.call(document.querySelectorAll('#kanshiBox .ys-go')).filter(function (e) { return String(e.getAttribute('data-send') || '').indexOf(pf) === 0; })[0]; if (!b) { window.__w1219err.push('ys-go: data-send が「' + pf + '」で始まる釦が無い'); return; } try { b.click(); } catch (x) { window.__w1219err.push('ys-go: ' + x.message); } });
           setTimeout(function () {
             var bx = document.getElementById('kanshiBox'), bb = bx ? bx.getBoundingClientRect() : null, rr = function (e) { var b = e.getBoundingClientRect(); return { l: Math.round(b.left * 10) / 10, r: Math.round(b.right * 10) / 10, w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10, sw: e.scrollWidth, cw: e.clientWidth, t: txt(e) }; };
             o.k1810 = { open: !!(bx && !bx.hidden), box: bb ? { l: bb.left, r: bb.right } : null, rows: [].slice.call(document.querySelectorAll('#kanshiBox .ks-ys')).map(rr), btns: [].slice.call(document.querySelectorAll('#kanshiBox .ys-go')).map(rr), over: document.documentElement.scrollWidth > window.innerWidth + 1, err: window.__w1219err.slice(0, 10) };
@@ -1297,6 +1297,8 @@ function staticParts() {
         const runY = (D, gate) => { const sent = [], ctx = { $: () => null, esc: s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), core: () => PCd, lastKanshiD: D, paintKanshi: () => {}, gateCfg: () => gate, gateAsk: () => {}, YB_KEY: 'k', localStorage: { getItem: () => 'tp' }, ntPub: (tp, s) => { sent.push(s); return { then: ok => ok() }; }, setTimeout: () => 0, Math: Math, Date: { now: () => now * 1000 }, String: String };
           vm.createContext(ctx); vm.runInContext(H.slice(aY, bY), ctx); return { ctx: ctx, sent: sent, push: s => ctx.yasumiSend({ getAttribute: () => s }), html: () => ctx.yasumiHtml() }; };
         const btns = h => (h.match(/<button[^>]*data-send="[^"]*"[^>]*>[^<]*<\/button>/g) || []);
+        /* 紙 1837：panelView.sandaime を渡していない作り値では、3台目の行は 2台目の行のすぐ下に一つだけ・釦無し（行の数は 3） */
+        const rowsOf = h => h.split('<div class="sh-i ht-i ks-ys">').slice(1), row3 = h => { const q = rowsOf(h); return q.length === 3 && q[1].indexOf('2台目：') >= 0 && q[2] === '<span class="ht-b"><span class="sh-t">3台目：様子がまだ届いていない</span></span></div>' && (h.match(/3台目/g) || []).length === 1; };
         const R1 = runY({ panelView: { nidaime: { fetchedAt: now - 60, yasumi: { on: false, at: atJ } } } }, true);
         R1.push('yasumi on'); R1.push('yasumi2 on'); const h1 = R1.html(), s1 = R1.sent.length;
         R1.push('yasumi2 on'); const h2 = R1.html(), s2 = R1.sent.slice();
@@ -1308,7 +1310,19 @@ function staticParts() {
         const R2 = runY({ panelView: { nidaime: { yasumi: { on: true, at: atJ } } } }, false); R2.push('yasumi2 off'); R2.push('yasumi2 off'); const h4 = R2.html();
         const R3 = runY({ yasumiSt: '' }, true), h5 = R3.html();
         if (!(R2.sent.length === 0 && h4.indexOf('2台目：休み（' + hmJ + ' から）') >= 0 && btns(h4)[0] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi on">休ませる</button>' && btns(h4)[1] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi2 off">鍵が無い</button>'
-          && h5.indexOf('2台目：様子がまだ届いていない') > h5.indexOf('1台目：契約切り替えボタン') && btns(h5).length === 1 && (h5.match(/class="sh-i ht-i ks-ys"/g) || []).length === 2 && !/3台目/.test(h1 + h4 + h5))) { w.push('2台目の休みの行（起こす・鍵が無い・届いていない時は釦無し・三台目の行は無い）が違う：' + JSON.stringify({ sent: R2.sent, h4: h4, h5: h5 })); }
+          && h5.indexOf('2台目：様子がまだ届いていない') > h5.indexOf('1台目：契約切り替えボタン') && btns(h5).length === 1 && (h5.match(/class="sh-i ht-i ks-ys"/g) || []).length === 3 && [h1, h4, h5].every(row3))) { w.push('2台目の休みの行（起こす・鍵が無い・届いていない時は釦無し・3台目の行が2台目のすぐ下に一つ）が違う：' + JSON.stringify({ sent: R2.sent, h4: h4, h5: h5 })); }
+        /* 紙 1837（v410・本人 12-30 05:19）：2台目の行のすぐ下に 3台目の行。印（panelView.sandaime.yasumi）が無い・on が false＝「3台目：見張り」休ませる『yasumi3 on』／on＝「3台目：休ませ中（HH:MM から）」（at は日本時間・無ければ「3台目：休ませ中」）起こす『yasumi3 off』／panelView.sandaime が無い＝「3台目：様子がまだ届いていない」釦無し。
+           押した後の様子は台ごと：2台目の一度目の後に 3台目を一度押しても送らない・2台目の字も変えない。鍵が無い時は送らない。写しで動かす（本物の受け口へは送らない） */
+        const V0 = PCd.yasumi3View ? PCd.yasumi3View({ iki: { at: now - 120 } }) : null, V1 = PCd.yasumi3View ? PCd.yasumi3View({ yasumi: { on: false, at: atJ } }) : null, V2 = PCd.yasumi3View ? PCd.yasumi3View({ yasumi: { on: true, at: atJ } }) : null, V3 = PCd.yasumi3View ? PCd.yasumi3View({ yasumi: { on: true, at: 0 } }) : null, V4 = PCd.yasumi3View ? PCd.yasumi3View(null) : null;
+        if (!(V0 && V0.t === '3台目：見張り' && V0.btn === '休ませる' && V0.send === 'yasumi3 on' && V1.t === '3台目：見張り' && V1.btn === '休ませる' && V1.send === 'yasumi3 on' && V2.t === '3台目：休ませ中（' + hmJ + ' から）' && V2.btn === '起こす' && V2.send === 'yasumi3 off' && V3.t === '3台目：休ませ中' && V3.btn === '起こす' && V3.send === 'yasumi3 off' && V4.t === '3台目：様子がまだ届いていない' && V4.btn === '' && V4.send === '')) { w.push('監視の 3台目の休みの行（yasumi3View）の字・釦・送る字が紙 1837 と違う：' + JSON.stringify([V0, V1, V2, V3, V4])); }
+        const R4 = runY({ panelView: { nidaime: { yasumi: { on: false, at: atJ } }, sandaime: { iki: { at: now - 120 }, yasumi: { on: false, at: atJ } } } }, true);
+        R4.push('yasumi2 on'); R4.push('yasumi3 on'); const g1 = R4.html(), t1 = R4.sent.length;
+        R4.push('yasumi3 on'); const g2 = R4.html(), t2 = R4.sent.slice();
+        const c1 = btns(g1), c2 = btns(g2), q1 = rowsOf(g1);
+        if (!(t1 === 0 && c1.length === 3 && q1.length === 3 && q1[1].indexOf('2台目：契約切り替えボタン') >= 0 && q1[2].indexOf('3台目：見張り') >= 0 && c1[0] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi on">休ませる</button>' && c1[1] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi2 on">もう一度押すと休ませる</button>' && c1[2] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi3 on">もう一度押すと休ませる</button>'
+          && t2.length === 1 && t2[0] === 'yasumi3 on ' + now && c2[0] === c1[0] && c2[1] === c1[1] && c2[2] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi3 on" disabled>送った（次の見張りの巡で入る）</button>')) { w.push('3台目の休みの釦の押し（台ごとの二度押し・2台目の一度目の後に 3台目を一度押しても送らない・送る字『yasumi3 on <秒>』・送った後は押せない・ほかの台の釦は変わらない）が違う：' + JSON.stringify({ t1: t1, t2: t2, c1: c1, c2: c2 })); }
+        const R5 = runY({ panelView: { nidaime: { yasumi: { on: false } }, sandaime: { yasumi: { on: true, at: atJ } } } }, false); R5.push('yasumi3 off'); R5.push('yasumi3 off'); const g3 = R5.html();
+        if (!(R5.sent.length === 0 && g3.indexOf('3台目：休ませ中（' + hmJ + ' から）') > g3.indexOf('2台目：契約切り替えボタン') && btns(g3)[1] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi2 on">休ませる</button>' && btns(g3)[2] === '<button type="button" class="cpall ht-go ys-go" data-send="yasumi3 off">鍵が無い</button>')) { w.push('3台目の休みの行（休ませ中・起こす・鍵が無い時は送らない）が違う：' + JSON.stringify({ sent: R5.sent, g3: g3 })); }
       } catch (e) { w.push('2台目の休みの行を写しで動かせない：' + e.message); }
       if (H.indexOf('<button type="button" class="cpall" id="btnKanshi" aria-expanded="false">監視</button>') < 0 || H.indexOf('<div id="kanshiBox" class="shelfbox kanshi-box" hidden><div id="kanshiBody"></div><button type="button" class="cpall" id="btnShots" aria-expanded="false">公開 —MB</button></div>') < 0 || H.indexOf("kanshiOpen = !kanshiOpen; paintKanshi();") < 0) { w.push('監視の釦か箱が無い（枠 1209：箱は中身 #kanshiBody と一番下の「公開 —MB」）'); }
       if (H.indexOf("var kbd = $('kanshiBody') || box;") < 0 || H.indexOf("kbd.innerHTML = '<div class=\"sh-h\">監視</div>") < 0 || /box\.innerHTML = '<div class="sh-h">監視/.test(H)) { w.push('監視の箱を塗り直すと「公開 —MB」が消える（中身 #kanshiBody だけを塗る形でない）'); }
@@ -3211,24 +3225,25 @@ try {
     }
   }
   /* ---- 紙 1810（v408）：監視を開いた形で、休みの二行（1台目・2台目）と釦が 320px でも 390px でも箱と画面の中・字が溢れない・誤り 0（鍵は入れず一度ずつ押すだけ＝本物の受け口へは送らない） ---- */
-  head('紙 1810 監視の休みの二行（1台目・2台目）が箱と画面からはみ出さない・誤り 0（390px・320px）');
+  head('紙 1810・1837 監視の休みの三行（1台目・2台目・3台目）が箱と画面からはみ出さない・誤り 0（390px・320px）');
   {
     const nK = Math.floor(Date.now() / 1000);
-    const CK = [['2台目 起きている', { fetchedAt: nK - 60, wait: { n: 0 }, yasumi: { on: false, at: nK - 600 } }, '2台目：契約切り替えボタン'], ['2台目 休み', { fetchedAt: nK - 60, wait: { n: 0 }, yasumi: { on: true, at: nK - 600 } }, '2台目：休み（']];
+    /* 紙 1837（v410）：三行の形（1台目・2台目・3台目）で見る。3台目は休ませ中（HH:MM から）と見張りの両方 */
+    const CK = [['2台目 起きている', { fetchedAt: nK - 60, wait: { n: 0 }, yasumi: { on: false, at: nK - 600 } }, '2台目：契約切り替えボタン', { iki: { at: nK - 120 }, yasumi: { on: true, at: nK - 600 } }, '3台目：休ませ中（'], ['2台目 休み', { fetchedAt: nK - 60, wait: { n: 0 }, yasumi: { on: true, at: nK - 600 } }, '2台目：休み（', { iki: { at: nK - 120 } }, '3台目：見張り']];
     for (const [w, h] of [[390, 844], [320, 568]]) {
       const why = [];
-      for (const [nm, nid, t2] of CK) {
-        const r = run(tmp, { state: Object.assign({}, ST['手待ち'], { panelView: { nidaime: nid } }), notices: [], usage: U_OK, settle: 1500, kanshi1810: true }, w, h), K = r && r.k1810;
+      for (const [nm, nid, t2, sid, t3] of CK) {
+        const r = run(tmp, { state: Object.assign({}, ST['手待ち'], { panelView: { nidaime: nid, sandaime: sid } }), notices: [], usage: U_OK, settle: 1500, kanshi1810: true }, w, h), K = r && r.k1810;
         if (!K) { why.push(nm + '：測れない'); continue; }
         const inn = q => q && K.box && q.l >= K.box.l - 0.5 && q.r <= K.box.r + 0.5 && q.l >= -0.5 && q.r <= w + 0.5;
         if (!K.open) { why.push(nm + '：監視の箱が開かない'); }
-        if (K.rows.length !== 2 || K.btns.length !== 2 || K.rows[0].t.indexOf('1台目：') !== 0 || K.rows[1].t.indexOf(t2) !== 0) { why.push(nm + '：休みの行が 1台目・2台目の二つでない（' + JSON.stringify(K.rows.map(x => x.t)) + '）'); }
+        if (K.rows.length !== 3 || K.btns.length !== 3 || K.rows[0].t.indexOf('1台目：') !== 0 || K.rows[1].t.indexOf(t2) !== 0 || K.rows[2].t.indexOf(t3) !== 0) { why.push(nm + '：休みの行が 1台目・2台目・3台目の三つでない（' + JSON.stringify(K.rows.map(x => x.t)) + '）'); }
         if (K.rows.concat(K.btns).some(q => !inn(q) || q.sw > q.cw + 1)) { why.push(nm + '：行か釦が箱・画面からはみ出すか字が溢れる（' + JSON.stringify({ box: K.box, rows: K.rows, btns: K.btns }) + '）'); }
         if (K.btns.some(b => b.t !== 'もう一度押すと休ませる' && b.t !== 'もう一度押すと起こす')) { why.push(nm + '：一度押した後の釦の字が違う（' + K.btns.map(b => b.t).join('｜') + '）'); }
         if (K.over) { why.push(nm + '：画面が横に溢れる'); }
         if ((K.err || []).length) { why.push(nm + '：誤り ' + K.err.length + '件（' + K.err.slice(0, 3).join('｜') + '）'); }
       }
-      if (why.length) { ng(w + 'x' + h + '：紙 1810：' + why.join('／')); } else { ok(w + 'x' + h + '：紙 1810：' + CK.map(c => c[0]).join('・') + ' で、監視の休みの二行と釦は箱と画面の中・字は溢れない・横に溢れない・誤り 0'); }
+      if (why.length) { ng(w + 'x' + h + '：紙 1810：' + why.join('／')); } else { ok(w + 'x' + h + '：紙 1810：' + CK.map(c => c[0]).join('・') + ' で、監視の休みの三行と釦は箱と画面の中・字は溢れない・横に溢れない・誤り 0'); }
     }
   }
   /* ---- ⑤の十 札まとめ中（v188・2026-11-20 本人の枠）：控えにあるがまだ公開に見えていない札の印（cardOwedAt）がある間は待機中でなく「札まとめ中、、、」・出たら「まとめて写すヨシ！」・3分で赤「札が遅れている」・印が無ければ待機中・10秒おきに読み直す ---- */

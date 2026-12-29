@@ -353,7 +353,8 @@
      表の釦は増やさない。送りは今ある釦と同じ ntPub（受け口の道・押した人は鍵の字で分かる）。『yasumi on <秒>』『yasumi off <秒>』を VAIO の yoshi-btn-recv.js が受け、yasumi-ichi.ps1 が次の巡で入れる／外す。
      ＊押し違いを避けて二度押し：一度目で「もう一度押すと休ませる」（5 秒）・二度目で送る。送った後は 60 秒押せない（state.json が書き直されるまでの間）。 */
   /* 紙 1810（v408）：1台目の行のすぐ下に 2台目の行（panel-core.js の yasumi2View・送る字は『yasumi2 on|off <秒>』＝枠 1200 の受け口）。押した後の様子（ysSent）は台ごと（'1'・'2'）に分け、片方を押している間もう片方の釦の字も働きも変えない */
-  var ysSent = { '1': null, '2': null };
+  /* 紙 1837（v410・本人 12-30 05:19）：2台目の行のすぐ下に 3台目の行（panel-core.js の yasumi3View・送る字は『yasumi3 on|off <秒>』＝枠 1229 の受け口）。押した後の様子は '3' も台ごと（ほかの台の釦の字も働きも変えない） */
+  var ysSent = { '1': null, '2': null, '3': null };
   function yasumiRow(Y, S) {
     var lab = S ? S.t : Y.btn, off = !!(S && S.busy);
     return '<div class="sh-i ht-i ks-ys"><span class="ht-b"><span class="sh-t">' + esc(Y.t) + '</span></span>' + (Y.send ? '<button type="button" class="cpall ht-go ys-go" data-send="' + esc(Y.send) + '"' + (off ? ' disabled' : '') + '>' + esc(lab) + '</button>' : '') + '</div>';
@@ -362,15 +363,16 @@
     var Y = core().yasumiView ? core().yasumiView(lastKanshiD, Math.floor(Date.now() / 1000)) : null; if (!Y) { return ''; }
     var pv = (lastKanshiD && lastKanshiD.panelView && typeof lastKanshiD.panelView === 'object') ? lastKanshiD.panelView : null;
     var Y2 = core().yasumi2View ? core().yasumi2View((pv && pv.nidaime && typeof pv.nidaime === 'object') ? pv.nidaime : null) : null;
-    return yasumiRow(Y, ysSent['1']) + (Y2 ? yasumiRow(Y2, ysSent['2']) : '');
+    var Y3 = core().yasumi3View ? core().yasumi3View((pv && pv.sandaime && typeof pv.sandaime === 'object') ? pv.sandaime : null) : null;
+    return yasumiRow(Y, ysSent['1']) + (Y2 ? yasumiRow(Y2, ysSent['2']) : '') + (Y3 ? yasumiRow(Y3, ysSent['3']) : '');
   }
   function yasumiSend(btn) {
-    var send = String(btn.getAttribute('data-send') || ''), m = /^yasumi(2?) (on|off)$/.exec(send); if (!m) { return; }
-    var dai = m[1] ? '2' : '1', S = ysSent[dai];
+    var send = String(btn.getAttribute('data-send') || ''), m = /^yasumi([23]?) (on|off)$/.exec(send); if (!m) { return; }
+    var dai = m[1] || '1', S = ysSent[dai];
     if (S && S.busy) { return; }
     var set = function (t, busy, ms) { var mine = ysSent[dai] = { t: t, busy: busy, send: send }; try { paintKanshi(); } catch (e) { } if (ms) { setTimeout(function () { if (ysSent[dai] === mine) { ysSent[dai] = null; try { paintKanshi(); } catch (e) { } } }, ms); } };
     if (!S || S.send !== send || !S.arm) {
-      if (dai === '2') { set(send === 'yasumi2 on' ? 'もう一度押すと休ませる' : 'もう一度押すと起こす', false, 5000); } else { set(send === 'yasumi on' ? 'もう一度押すと休ませる' : 'もう一度押すと起こす', false, 5000); }
+      if (dai === '2') { set(send === 'yasumi2 on' ? 'もう一度押すと休ませる' : 'もう一度押すと起こす', false, 5000); } else if (dai === '3') { set(send === 'yasumi3 on' ? 'もう一度押すと休ませる' : 'もう一度押すと起こす', false, 5000); } else { set(send === 'yasumi on' ? 'もう一度押すと休ませる' : 'もう一度押すと起こす', false, 5000); }
       ysSent[dai].arm = true; return; }
     if (!gateCfg()) { gateAsk(); set('鍵が無い', false, 4000); return; }
     set('送っている…', true);
