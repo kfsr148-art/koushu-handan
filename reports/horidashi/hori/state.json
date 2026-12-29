@@ -11,9 +11,9 @@
   "嘘",
   "hallucination"
  ],
- "legs": 4,
- "done": false,
- "notified": false,
+ "legs": 5,
+ "done": true,
+ "notified": true,
  "total": 39715,
  "newThisRun": 710,
  "droppedThisRun": 114,
@@ -392,44 +392,57 @@
    "src": "d-npm",
    "q": "claude 嘘",
    "cur": {
-    "from": 32250
+    "from": 36500
    },
-   "pages": 129,
-   "got": 32250,
+   "pages": 146,
+   "got": 36500,
    "neu": 7,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798559368664,
-   "zeroRun": 109,
-   "waitUntil": 1798559796090,
-   "limits": 17,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "zeroRun": 126,
+   "waitUntil": 1798560027666,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   },
   "d-npm|claude hallucination": {
    "src": "d-npm",
    "q": "claude hallucination",
    "cur": {
-    "from": 32250
+    "from": 36250
    },
-   "pages": 129,
-   "got": 32250,
+   "pages": 145,
+   "got": 36250,
    "neu": 56,
    "dropped": 2,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798559274656,
-   "zeroRun": 108,
-   "waitUntil": 1798559796782,
-   "limits": 17,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "zeroRun": 124,
+   "waitUntil": 1798560026966,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-29T15:49:43.042Z",
+ "legAt": "2026-12-29T15:57:01.771Z",
  "press": "52552125601",
- "pressLegs": 4,
+ "pressLegs": 5,
  "pressPress": "52552125601",
- "updatedAt": "2026-12-29T15:55:36.783Z"
+ "updatedAt": "2026-12-29T15:59:27.667Z",
+ "ends": {
+  "n": 14,
+  "tsukita": 10,
+  "kireta": 2,
+  "kotowari": 2,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 14 のうち尽きた 10・途中で切れた 2・断られた 2",
+ "noteAt": "2026-12-29T15:59:27.667Z"
 }
