@@ -11,7 +11,7 @@
   "evidence",
   "unverified"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
  "total": 45371,
@@ -418,44 +418,44 @@
    "src": "d-npm",
    "q": "claude evidence",
    "cur": {
-    "from": 23750
+    "from": 35750
    },
-   "pages": 95,
-   "got": 23750,
+   "pages": 143,
+   "got": 35750,
    "neu": 478,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798564559080,
-   "zeroRun": 74,
-   "waitUntil": 1798564795900,
-   "limits": 4,
+   "zeroRun": 122,
+   "waitUntil": 1798565236541,
+   "limits": 10,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude unverified": {
    "src": "d-npm",
    "q": "claude unverified",
    "cur": {
-    "from": 29250
+    "from": 35500
    },
-   "pages": 117,
-   "got": 29250,
+   "pages": 142,
+   "got": 35500,
    "neu": 25,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798564479678,
-   "zeroRun": 98,
-   "waitUntil": 1798564762823,
-   "limits": 3,
-   "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "top": 1798565097967,
+   "zeroRun": 123,
+   "waitUntil": 1798565235841,
+   "limits": 9,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T17:13:04.555Z",
+ "legAt": "2026-12-29T17:20:23.085Z",
  "press": "52570481210",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "52570481210",
- "updatedAt": "2026-12-29T17:19:29.260Z"
+ "updatedAt": "2026-12-29T17:26:16.541Z"
 }
