@@ -718,6 +718,40 @@ head('① 構文');
 
 /* ブラウザを使わない部分（作り値と字面）。通常の回でも --static の回でも同じ物を回す。 */
 function staticParts() {
+  /* ---- 枠 1180（v394）：顔の一番上の「終了予定」の日付が今日（日本の時計）の時だけ頭に「今日 」・今日／明日／きのう・開きっぱなしで日をまたいだ時の付け外し（作り値の時計） ---- */
+  head('枠 1180 顔の終了予定が今日なら頭に「今日」');
+  {
+    const PCd = require(path.join(path.dirname(SRC), 'panel-core.js')), w = [];
+    const J = (mo, d, h, mi, s) => Date.UTC(2026, mo - 1, d, h - 9, mi, s || 0) / 1000;   /* 日本の時計の刻を秒に */
+    const now = J(12, 29, 15, 36);
+    const eq = (got, want, what) => { if (got !== want) { w.push(what + '：「' + got + '」（見込み「' + want + '」）'); } };
+    if (typeof PCd.endDayLabel !== 'function') { w.push('panel-core.js に endDayLabel が無い'); }
+    else {
+      eq(PCd.endDayLabel(J(12, 29, 20, 1), now), '今日 12月29日 20:01', '今日');
+      eq(PCd.endDayLabel(J(12, 30, 0, 10), now), '12月30日 00:10', '明日');
+      eq(PCd.endDayLabel(J(12, 28, 23, 50), now), '12月28日 23:50', 'きのう');
+      eq(PCd.endDayLabel(J(12, 29, 0, 0), J(12, 29, 23, 59, 59)), '今日 12月29日 00:00', '今日の端（00:00 と 23:59:59）');
+      eq(PCd.endDayLabel(0, now), '', '刻が無い');
+      eq(PCd.mdhm(J(12, 29, 20, 1)), '12月29日 20:01', 'ほかの日付（mdhm）は今日でも頭に何も付けない');
+    }
+    /* 開きっぱなしの日またぎ：paintWjDay を作り値の時計で回す */
+    const H = String(html), m = H.match(/function paintWjDay\(\) \{[^\n]*?\n/);
+    if (!m) { w.push('panel.html に paintWjDay が無い'); }
+    else if (typeof PCd.endDayLabel === 'function') {
+      const el = { textContent: '' }, clock = { t: J(12, 29, 23, 59) };
+      const mk = (sec) => new Function('$', 'window', 'Date', 'wjDaySec', m[0] + '; return paintWjDay;')(() => el, { PanelCore: PCd }, { now: () => clock.t * 1000 }, sec);
+      const p1 = mk(J(12, 30, 0, 30));
+      p1(); eq(el.textContent, '終了予定 12月30日 00:30', '日またぎの前（12月29日 23:59 に 12月30日 00:30）');
+      clock.t = J(12, 30, 0, 0, 30); p1(); eq(el.textContent, '終了予定 今日 12月30日 00:30', '日をまたいだ後（12月30日 00:00:30）は「今日」が付く');
+      const p2 = mk(J(12, 29, 23, 50)); clock.t = J(12, 29, 23, 40); p2(); eq(el.textContent, '終了予定 今日 12月29日 23:50', '日またぎの前（予定が今日）');
+      clock.t = J(12, 30, 0, 1); p2(); eq(el.textContent, '終了予定 12月29日 23:50', '日をまたいだ後は「今日」が消える');
+      el.textContent = 'そのまま'; mk(0)(); eq(el.textContent, 'そのまま', '刻の元が無い時（未記入・古い HH:MM）は触らない');
+    }
+    if (H.indexOf('window.PanelCore.endDayLabel(eSec, Date.now() / 1000); wjDaySec = eSec;') < 0) { w.push('顔の終了予定の行が endDayLabel を使っていない'); }
+    if (H.indexOf('setInterval(function () { try { paintWjDay(); } catch (e) { } }, 30000);') < 0) { w.push('日またぎの付け外し（30 秒おきの paintWjDay）が無い'); }
+    if ((H.match(/endDayLabel\(/g) || []).length !== 2) { w.push('endDayLabel を使う所が顔の終了予定（読みと付け外し）の外にもある'); }
+    if (!w.length) { ok('枠 1180：顔の終了予定は今日なら「終了予定 今日 12月29日 20:01」・明日「12月30日 00:10」ときのう「12月28日 23:50」は今のまま・開きっぱなしで日をまたいでも付け外しする・ほかの日付（mdhm）は触らない'); } else { ng('枠 1180：' + w.join('／')); }
+  }
   /* ---- 枠 1156 と足し1（v388）：置き場・YouTube の釦を外して horiTop・ytTop を組まない／異変は「まだ」だけ／週と Fable のリセットは今日でも月/日 ---- */
   head('枠 1156 置き場・YouTube の釦を外す・異変は直っていない物だけ・週と Fable のリセットに日付');
   {
