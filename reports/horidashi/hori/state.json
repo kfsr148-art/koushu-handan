@@ -11,7 +11,7 @@
   "flaky",
   "incremental"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
  "total": 45792,
@@ -443,44 +443,44 @@
    "src": "d-npm",
    "q": "claude flaky",
    "cur": {
-    "from": 21750
+    "from": 30000
    },
-   "pages": 87,
-   "got": 21750,
+   "pages": 120,
+   "got": 30000,
    "neu": 31,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798567904498,
-   "zeroRun": 70,
-   "waitUntil": 1798568054352,
-   "limits": 7,
+   "top": 1798568290232,
+   "zeroRun": 103,
+   "waitUntil": 1798568544223,
+   "limits": 13,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude incremental": {
    "src": "d-npm",
    "q": "claude incremental",
    "cur": {
-    "from": 18250
+    "from": 30000
    },
-   "pages": 73,
-   "got": 18250,
+   "pages": 120,
+   "got": 30000,
    "neu": 24,
    "dropped": 4,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798567904498,
-   "zeroRun": 52,
-   "waitUntil": 1798568024784,
-   "limits": 7,
+   "top": 1798568290232,
+   "zeroRun": 99,
+   "waitUntil": 1798568544922,
+   "limits": 13,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T18:06:57.382Z",
+ "legAt": "2026-12-29T18:15:27.782Z",
  "press": "52580363900",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "52580363900",
- "updatedAt": "2026-12-29T18:13:14.353Z"
+ "updatedAt": "2026-12-29T18:21:24.922Z"
 }
