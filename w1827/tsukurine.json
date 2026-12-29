@@ -1,0 +1,36 @@
+{
+  "note": "紙 1827 の作り値。先に書いて控え、一回だけ通す。{R} は試しの写しの置き場（一時の git）。場面：kakikake＝働き手 A が a.js と parts/panel/parts.json を書きかけ（生きている・commit 前）・B は docs/n.md を前に触った／kire＝A の生きている刻が 40 分前／kyuujuu＝A は生きているが札が 100 分前／commit＝A が parts/panel/parts.json を commit し終え札は 3 分前",
+  "cases": [
+    { "id": "t01", "kind": "tomeru", "scene": "kakikake", "tool": "Edit", "input": { "file_path": "{R}/a.js", "old_string": "x", "new_string": "y" } },
+    { "id": "t02", "kind": "tomeru", "scene": "kakikake", "tool": "Write", "input": { "file_path": "{R}/parts/panel/parts.json", "content": "{}" } },
+    { "id": "t03", "kind": "tomeru", "scene": "kakikake", "tool": "NotebookEdit", "input": { "notebook_path": "{RW}\\A.JS", "new_source": "x" } },
+    { "id": "t04", "kind": "tomeru", "scene": "kakikake", "tool": "Bash", "cwd": "{R}", "input": { "command": "git add -A" } },
+    { "id": "t05", "kind": "tomeru", "scene": "kakikake", "tool": "Bash", "input": { "command": "cd {R} && git add ." } },
+    { "id": "t06", "kind": "tomeru", "scene": "kakikake", "tool": "Bash", "input": { "command": "git -C {R} commit -am \"v1 tameshi\"" } },
+    { "id": "t07", "kind": "tomeru", "scene": "kakikake", "tool": "PowerShell", "input": { "command": "git -C \"{R}\" stash" } },
+    { "id": "t08", "kind": "tomeru", "scene": "kakikake", "tool": "Bash", "input": { "command": "git -C {R} switch -c tameshi" } },
+    { "id": "t09", "kind": "tomeru", "scene": "kakikake", "tool": "Bash", "cwd": "{R}", "input": { "command": "git restore parts/panel/parts.json" } },
+    { "id": "t10", "kind": "tomeru", "scene": "kakikake", "tool": "Bash", "input": { "command": "git -C {R} checkout -- a.js" } },
+
+    { "id": "o01", "kind": "toosu", "scene": "kakikake", "tool": "Edit", "input": { "file_path": "{R}/b.js", "old_string": "x", "new_string": "y" } },
+    { "id": "o02", "kind": "toosu", "scene": "kakikake", "tool": "Write", "input": { "file_path": "{R}/w-new.txt", "content": "new" } },
+    { "id": "o03", "kind": "toosu", "scene": "kakikake", "tool": "Edit", "input": { "file_path": "{R}/docs/n.md", "old_string": "x", "new_string": "y" } },
+    { "id": "o04", "kind": "toosu", "scene": "kakikake", "tool": "Bash", "input": { "command": "git -C {R} add b.js" } },
+    { "id": "o05", "kind": "toosu", "scene": "kakikake", "tool": "Bash", "input": { "command": "git -C {R} commit -m \"v1 b\" -- b.js" } },
+    { "id": "o06", "kind": "toosu", "scene": "kakikake", "tool": "Bash", "input": { "command": "timeout 25 git -C {R} status --porcelain" } },
+    { "id": "o07", "kind": "toosu", "scene": "kakikake", "tool": "Bash", "input": { "command": "git -C {R} diff -- a.js" } },
+    { "id": "o08", "kind": "toosu", "scene": "kakikake", "tool": "PowerShell", "input": { "command": "git -C \"{R}\" log --oneline -3" } },
+    { "id": "o09", "kind": "toosu", "scene": "kakikake", "tool": "Bash", "cwd": "{R}", "input": { "command": "bash ~/.claude/git-heavy.sh -- merge origin/main" } },
+    { "id": "o10", "kind": "toosu", "scene": "kakikake", "tool": "PowerShell", "input": { "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\kokoa\\.claude\\push-mine.ps1\" -Repo \"{R}\"" } },
+    { "id": "o11", "kind": "toosu", "scene": "kakikake", "tool": "Bash", "input": { "command": "git -C {R} stash list" } },
+    { "id": "o12", "kind": "toosu", "scene": "kakikake", "tool": "Bash", "input": { "command": "git -C {R} restore b.js" } },
+    { "id": "o13", "kind": "toosu", "scene": "kakikake", "tool": "Bash", "input": { "command": "git -C {R} commit -m \"git add -A; git stash は使わない\" -- docs/n.md" } },
+    { "id": "o14", "kind": "toosu", "scene": "kakikake", "tool": "Bash", "input": { "command": "node --check {R}/a.js" } },
+    { "id": "o15", "kind": "toosu", "scene": "kire", "tool": "Edit", "input": { "file_path": "{R}/a.js", "old_string": "x", "new_string": "y" } },
+    { "id": "o16", "kind": "toosu", "scene": "kyuujuu", "tool": "Edit", "input": { "file_path": "{R}/a.js", "old_string": "x", "new_string": "y" } },
+    { "id": "o17", "kind": "toosu", "scene": "commit", "tool": "Write", "input": { "file_path": "{R}/parts/panel/parts.json", "content": "{}" } },
+    { "id": "o18", "kind": "toosu", "scene": "kire", "tool": "Bash", "input": { "command": "git -C {R} add -A" } },
+    { "id": "o19", "kind": "toosu", "scene": "kakikake", "tool": "Bash", "input": { "command": "git -C {R} checkout -- b.js" } },
+    { "id": "o20", "kind": "toosu", "scene": "kakikake", "tool": "Bash", "input": { "command": "echo \"git add -A\" > {R}/memo.txt" } }
+  ]
+}
