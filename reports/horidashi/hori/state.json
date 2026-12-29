@@ -13,12 +13,12 @@
   "enforce",
   "guardra"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
- "total": 34374,
- "newThisRun": 1465,
- "droppedThisRun": 17,
+ "total": 34691,
+ "newThisRun": 1775,
+ "droppedThisRun": 24,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
@@ -118,11 +118,11 @@
    "src": "d-gh-token",
    "q": "claude 守らない",
    "cur": {
-    "to": "2025-07-08",
+    "to": "2024-11-10",
     "span": 60,
     "page": 1
    },
-   "pages": 9,
+   "pages": 13,
    "got": 0,
    "neu": 0,
    "dropped": 0,
@@ -130,20 +130,20 @@
    "why": "",
    "fails": 0,
    "top": 0,
-   "zeroRun": 9
+   "zeroRun": 13
   },
   "d-gh-token|claude enforce": {
    "src": "d-gh-token",
    "q": "claude enforce",
    "cur": {
-    "to": "2026-10-31",
+    "to": "2026-09-01",
     "span": 60,
-    "page": 4
+    "page": 2
    },
-   "pages": 9,
-   "got": 805,
-   "neu": 730,
-   "dropped": 11,
+   "pages": 13,
+   "got": 1121,
+   "neu": 1002,
+   "dropped": 18,
    "done": false,
    "why": "",
    "fails": 0,
@@ -154,19 +154,19 @@
    "src": "d-gh-token",
    "q": "claude guardra",
    "cur": {
-    "to": "2026-01-04",
+    "to": "2025-05-09",
     "span": 60,
     "page": 1
    },
-   "pages": 8,
-   "got": 545,
-   "neu": 528,
+   "pages": 12,
+   "got": 551,
+   "neu": 534,
    "dropped": 6,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798534079000,
-   "zeroRun": 0
+   "zeroRun": 1
   },
   "d-gh-releases|": {
    "src": "d-gh-releases",
@@ -298,18 +298,18 @@
    "src": "d-qiita",
    "q": "tag:claudecode 守らない",
    "cur": {
-    "page": 4
+    "page": 11
    },
-   "pages": 3,
-   "got": 300,
-   "neu": 1,
+   "pages": 10,
+   "got": 1000,
+   "neu": 3,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798529549000,
-   "zeroRun": 2,
-   "lastErr": "間あけ 44 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 6,
+   "lastErr": "間あけ 50 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-qiita|tag:claudecode enforce": {
    "src": "d-qiita",
@@ -362,59 +362,59 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 9
+    "page": 13
    },
-   "pages": 8,
-   "got": 800,
-   "neu": 2,
+   "pages": 12,
+   "got": 1200,
+   "neu": 8,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798538011000,
-   "zeroRun": 3
+   "zeroRun": 1
   },
   "d-npm|claude 守らない": {
    "src": "d-npm",
    "q": "claude 守らない",
    "cur": {
-    "from": 2000
+    "from": 3000
    },
-   "pages": 8,
-   "got": 2000,
-   "neu": 6,
+   "pages": 12,
+   "got": 3000,
+   "neu": 7,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798538010606,
-   "zeroRun": 1
+   "zeroRun": 3
   },
   "d-npm|claude enforce": {
    "src": "d-npm",
    "q": "claude enforce",
    "cur": {
-    "from": 2000
+    "from": 3000
    },
-   "pages": 8,
-   "got": 2000,
-   "neu": 58,
+   "pages": 12,
+   "got": 3000,
+   "neu": 67,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798538618216,
+   "top": 1798538937763,
    "zeroRun": 0
   },
   "d-npm|claude guardra": {
    "src": "d-npm",
    "q": "claude guardra",
    "cur": {
-    "from": 2000
+    "from": 3000
    },
-   "pages": 8,
-   "got": 2000,
-   "neu": 34,
+   "pages": 12,
+   "got": 3000,
+   "neu": 48,
    "dropped": 0,
    "done": false,
    "why": "",
@@ -423,9 +423,9 @@
    "zeroRun": 0
   }
  },
- "legAt": "2026-12-29T09:59:17.776Z",
+ "legAt": "2026-12-29T10:07:44.112Z",
  "press": "52495984866",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52495984866",
- "updatedAt": "2026-12-29T10:05:45.365Z"
+ "updatedAt": "2026-12-29T10:14:09.968Z"
 }
