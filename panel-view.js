@@ -444,12 +444,14 @@ function ihenChou(raw, shown, now, home) {
   // 一 しまう・直したの頼み（読んでいない行だけ・ファイルが縮んでいたら頭から）
   let Q = []; try { Q = fs.readFileSync(path.join(home, 'ihen-shimau.jsonl'), 'utf8').split('\n').filter(Boolean); } catch (e) { Q = []; }
   const X = (C.ext && typeof C.ext === 'object') ? C.ext : {}; let qN = Number(C.qN) || 0; if (qN > Q.length) { qN = 0; }
+  let GM = Array.isArray(C.gamen) ? C.gamen.slice() : [];   // 枠 1203：画面の異変（新しい 20 件・一日で落とす）
   Q.slice(qN).forEach(function (l) { let q = null; try { q = JSON.parse(l); } catch (e) { return; } if (!q) { return; } const at = Number(q.at) > 0 ? Number(q.at) : now;
     if (q.op === 'shimau' && q.id === 'all') { Object.keys(R).forEach(function (k) { if (ihenInBox(R[k], now)) { R[k].shimai = at; } }); X.all = at; }
     else if (q.op === 'shimau' && /^nozoku-[a-z-]{1,30}$/.test(String(q.id || ''))) { X[q.id] = at; }   // 枠 1099：窓を覗く帳面（ihen-nozoku.jsonl）の行は向こうの帳面を書かず、しまった刻だけここ（ext）に控える
     else if (q.op === 'shimau' && byId[q.id]) { R[byId[q.id]].shimai = at; }
     else if (q.op === 'shimau+' && q.t) { const x = { k: 'panel', t: ihenSafe(q.t, home) }, key = ihenKey(x); if (!R[key]) { R[key] = { id: ihenId(key), k: 'panel', t: x.t, first: at, cur: at, last: at, n: 1, live: 0, end: at, shownCur: 1, fixed: 0, shimai: 0 }; byId[R[key].id] = key; } R[key].shimai = at; }
-    else if (q.op === 'naoshita' && byId[q.id]) { R[byId[q.id]].fixed = at; } });
+    else if (q.op === 'naoshita' && byId[q.id]) { R[byId[q.id]].fixed = at; }
+    else if (q.op === 'gamen' && q.t) { GM.push({ at: at, t: ihenSafe(q.t, home) }); } });   // 枠 1203：画面が足した異変（受け口の『ihengamen <字>』）
   qN = Q.length;
   // 二 今の回の異変（関門の前の字）を帳面へ。続きなら last を、新しい回なら n を進める
   const live = {}; (raw || []).forEach(function (x) { if (!x || !x.t) { return; } const key = ihenKey(x), t = ihenSafe(x.t, home); live[key] = 1; let r = R[key];
@@ -460,7 +462,8 @@ function ihenChou(raw, shown, now, home) {
   Object.keys(R).forEach(function (k) { const r = R[k]; if (r.live && !live[k]) { r.live = 0; r.end = now; if (r.k === 'tomari' && ihenTomariDone(home, r.t)) { r.fixed = now; } } });
   // 三 行が多すぎたら、終わった物の古い方から帳面の外へ（500 行より上だけ）
   const ks = Object.keys(R); if (ks.length > IHEN_ROWS) { ks.filter(k => !R[k].live).sort((a, b) => Number(R[a].last) - Number(R[b].last)).slice(0, ks.length - IHEN_ROWS).forEach(k => { delete R[k]; }); }
-  try { fs.writeFileSync(f, JSON.stringify({ v: 1, qN: qN, at: now, rows: R, ext: X })); } catch (e) { }
+  GM = GM.filter(g => g && g.t && now - Number(g.at) < IHEN_BOX_DAY).slice(-20);
+  try { fs.writeFileSync(f, JSON.stringify({ v: 1, qN: qN, at: now, rows: R, ext: X, gamen: GM })); } catch (e) { }
   // 四 見せる形（公開に出る：id・種類・字・刻・回数・どうなったか だけ）
   const v = r => ({ id: r.id, k: r.k, t: r.t, at: Number(r.cur) || Number(r.first) || 0, last: Number(r.last) || 0, shimai: Number(r.shimai) || 0, n: Number(r.n) || 1, how: ihenHow(r) });
   // 枠 1156：見せるのは直っていない物（how が「まだ」＝今も続く物）だけ。自分で直った・窓が直した物は box にも tamatta にも出さず数えない（帳面には残す）。
@@ -479,7 +482,7 @@ function ihenChou(raw, shown, now, home) {
     const inB = !(sh >= cur); if (inB) { bx.push(row); } else { tm.push(row); }
     const tb = String(z.tb || ''), fno = String(z.fno || ''); if (inB && tb) { bx = bx.filter(function (r) { return !((/^7[|]/.test(tb) && r.k === 'koe' && fno && r.t.indexOf('枠 ' + fno) >= 0) || (/^3[|]/.test(tb) && r.k === 'spin')); }); row.t += '（詰まり番の行と一つに）'; } });
   bx.sort((a, b) => b.last - a.last); tm.sort((a, b) => Math.max(b.shimai || 0, b.last || 0) - Math.max(a.shimai || 0, a.last || 0));
-  return { box: bx, tamatta: tm.slice(0, IHEN_SHOW), tamattaN: tm.length, hito: hito, mada: 1 };   // 枠 1156：mada＝まだの物だけに絞った印（パネルは tamattaN をそのまま数に使う）
+  return { box: bx, tamatta: tm.slice(0, IHEN_SHOW), tamattaN: tm.length, hito: hito, mada: 1, gamen: GM.slice().reverse() };   // 枠 1203：gamen＝画面が足した異変（新しい順）   // 枠 1156：mada＝まだの物だけに絞った印（パネルは tamattaN をそのまま数に使う）
 }
 // 枠 1037：溜める異変の表は詰まり番（~/.claude/tsumari-ban.js）の一か所、溜めの控えは詰まり番だけが書く tsumari-state.json の tame。ここは読むだけ（書かない）。
 //   表か控えが読めない所（雲・控えが無い・壊れた）は「表が無い＝全部すぐ直す」：list をそのまま返し、数の一行も出さない。
