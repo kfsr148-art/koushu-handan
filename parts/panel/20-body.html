@@ -74,7 +74,6 @@
   <header data-pname="見出しの帯">
     <h1><span id="hTitle"></span><span id="headWait"></span><img id="runcat" src="cat-sleep-w.png" alt="" width="80" height="80"><span class="weekjob" id="weekJob"><b class="wj-est" id="wjEst"></b><span class="wj-now" id="wjNow"></span><span class="wj-cap" id="wjCap"></span><span class="wj-end" id="wjEnd"></span><span class="wj-remain" id="wjRemain"></span><span class="wj-loop" id="wjLoop"></span></span></h1>
     <div class="beat-line" id="beatLine" hidden></div>
-    <button type="button" class="beat-ack" id="beatAck" hidden>試しの知らせが鳴ったら押す</button>
     <div class="state idle" id="state">
       <span class="w" id="stWord">…</span>
       <span class="c">
@@ -196,7 +195,8 @@
          センコへ札が渡る道（digest.md と読み印 senko-read-at.txt・センコの read.txt で進む）とヨシ待ちの答え方はこの釦に頼っていない。四つ目は空けておく（四つ等分の幅と隣同士の 8px は今のまま・見えない・押せない） -->
     <!-- 枠 1118 の足し13（v383）：遠隔の二つが上の行へ移って空いた所へ「異変 N件」を戻した（ほかの釦と同じ大きさ・同じ色・赤くしない）。押すと開く箱（#ihenList）は釦の段の後ろ（枠 874 の決め）・中身は今のまま。空きは段の終わりの一つだけ -->
     <button type="button" class="cpall" id="btnIhen" aria-expanded="false">異変 0件</button>
-    <button type="button" class="cpall hide" id="halfRowAki" tabindex="-1" aria-hidden="true" disabled>　</button>
+    <!-- 枠 1174（v393・本人 12-29 12:42）：空けておいた四つ目（前の #halfRowAki）へ「鳴らし直す」を一番下の段（#narashiRow）から移し、その段は外した。大きさ・色・押した時の働き・開く箱（#narashiBox）は今のまま -->
+    <button type="button" class="cpall" id="btnNarashi" aria-expanded="false">鳴らし直す</button>
   </div>
   <!-- 写し取り一覧への口（v30 で足した・並びは v49 でいちばん下へ）。
        本体の全画面を撮った PNG を並べたシート。組み直すのは node shot-all.js。
@@ -247,15 +247,8 @@
     <!-- 枠 1118（v383）：「🔗 2台目 遠隔」（#nidaiLink）は見出しの帯の 2台目の行の右の四角（#daiBox2）に替えて外した。四つ目は空けておく（四つ等分の幅のため・見えない・押せない） -->
     <button type="button" class="cpall hide" id="horiRowAki" tabindex="-1" aria-hidden="true" disabled>　</button>
   </div>
-  <!-- 枠 996（v378）：六段目（今の釦の後ろ）。「鳴らし直す」＝見込みの刻を過ぎて段が進んでいない枠（panelView.stall・元は ~/.claude/job-steps）を下に開き、一枠ずつ「鳴らす」で『narashi <枠>』を受け口の道で送る（どの枠か・何分進んでいないかを見てから押す）。
-       止まった枠が無い時は「止まった枠は無い」。同じ枠は 30 分の間もう送らない（続けて押しても一度だけ）。残りの三つの場所は空けておく（ほかの段と同じ四つ等分の幅にするため・見えない・押せない） -->
-  <div class="narashirow btn4row" id="narashiRow">
-    <button type="button" class="cpall" id="btnNarashi" aria-expanded="false">鳴らし直す</button>
-    <!-- 枠 1067・1068（v379）：二つ目にあった「監視」は v381 で三段目の四つ目（前の #ihenRowAki）へ移した。ここは空けておく（四つ等分の幅のため・見えない・押せない） -->
-    <button type="button" class="cpall hide" tabindex="-1" aria-hidden="true" disabled>　</button>
-    <button type="button" class="cpall hide" tabindex="-1" aria-hidden="true" disabled>　</button>
-    <button type="button" class="cpall hide" tabindex="-1" aria-hidden="true" disabled>　</button>
-  </div>
+  <!-- 枠 996（v378）：「鳴らし直す」＝見込みの刻を過ぎて段が進んでいない枠（panelView.stall・元は ~/.claude/job-steps）を下に開き、一枠ずつ「鳴らす」で『narashi <枠>』を受け口の道で送る（同じ枠は 30 分の間もう送らない）。
+       枠 1174（v393）：釦は一段目の四つ目へ移し、六段目（#narashiRow）は外した。段は五つ -->
   <!-- 枠 874（v350）：異変の一覧も四段目の下に（前は三段目と四段目の間に割り込んでいた）。釦の段の塊の中には、釦の段のほかに何も置かない（check の決め・枠 873）。 -->
   <!-- 枠 887（v354）：「掘り出し」を押すと開く一言の欄。打った一言の物だけ掘る（例：止まり・使用量）。空のまま「掘る」で今まで通り。もう一度「掘り出し」で閉じる -->
   <div id="horiAsk" class="horiask" hidden><input type="text" id="horiWord" maxlength="20" placeholder="一言" autocomplete="off" enterkeyhint="go"><button type="button" class="cpall" id="btnHoriTsu" aria-pressed="false">尽きるまで</button><button type="button" class="cpall" id="btnHoriGo">掘る</button></div>

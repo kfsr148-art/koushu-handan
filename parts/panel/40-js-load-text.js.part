@@ -195,7 +195,7 @@
   var boardTaken = false, boardSig = '';
 
   /* v268（枠 三百四十三）：脈。senko/beats.json の各仕組みの『最後に動いた刻』を読み、見込み＋猶予を過ぎた物を赤い一行で出す（読むだけ・数えない）。
-     月一の知らせの試し（test.monthly）が押されていなければ釦（試しの知らせが鳴ったら押す）を出し、押すと ntfy の話題へ『beat-ack <id>』を送る（VAIO が押された刻を控える）。 */
+     枠 1174（v393）：月一の知らせの試し（test.monthly）の釦（試しの知らせが鳴ったら押す）と、その送りは外した。 */
   var BEATS_URL = 'https://kfsr148-art.github.io/koushu-state/senko/beats.json', beatTimer = null;
   function beatLateList(b, nowSec) {
     var out = [];
@@ -203,13 +203,11 @@
     return out;
   }
   function paintBeats(b) {
-    var el = document.getElementById('beatLine'), bt = document.getElementById('beatAck'); if (!el || !bt) { return; }
+    var el = document.getElementById('beatLine'); if (!el) { return; }
     var now = Math.floor(Date.now() / 1000), late = beatLateList(b, now);
     var rl = b && b.relay, rlTx = (rl && typeof rl.missing === 'number' && rl.missing > 0) ? ('橋の札 ' + rl.bridge + ' 通のうち、まとめて写すに入っていない物が ' + rl.missing + ' 通（VAIO が数分で足します）') : '';   /* v270（枠 三百五十三）：橋の札とまとめて写すの数が合わない時の一言 */
     if (late.length) { el.textContent = late.map(function (x) { var d = new Date(x.at * 1000); return '止まっとるかも：' + x.label + '（最後 ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + '・' + x.min + '分前）'; }).join(' ／ '); el.hidden = false; } else { el.hidden = true; el.textContent = ''; }
     if (rlTx) { el.textContent = (el.textContent ? el.textContent + ' ／ ' : '') + rlTx; el.hidden = false; }
-    var m = b && b.test && b.test.monthly;
-    if (m && m.id && !m.pressedAt && now - m.sentAt < 3 * 86400) { bt.hidden = false; bt.setAttribute('data-id', m.id); } else { bt.hidden = true; }
   }
   function pullBeats() {
     fetch(BEATS_URL + '?_t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); }).then(function (b) { paintBeats(b); }).catch(function () { });
@@ -223,15 +221,6 @@
       try { paintStateLine(); } catch (e) { }
     }).catch(function () { });
   }
-  (function () {
-    var bt = document.getElementById('beatAck'); if (!bt) { return; }
-    bt.onclick = function () {
-      var id = bt.getAttribute('data-id') || '', topic = ybTopic();
-      if (!id || !topic) { bt.textContent = '宛先が未設定（ヨシの釦の設定が要る）'; return; }
-      try { fetch('https://ntfy.sh/' + encodeURIComponent(topic), { method: 'POST', body: 'beat-ack ' + id }).catch(function () { }); } catch (e) { }
-      bt.textContent = '押しました（ありがとう）'; setTimeout(function () { bt.hidden = true; bt.textContent = '試しの知らせが鳴ったら押す'; }, 3000);
-    };
-  })();
   function pullBoard() {
     fetch(BOARD_URL + '?_t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
