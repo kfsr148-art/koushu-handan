@@ -11,7 +11,7 @@
   "嘘",
   "hallucination"
  ],
- "legs": 3,
+ "legs": 4,
  "done": false,
  "notified": false,
  "total": 39715,
@@ -392,44 +392,44 @@
    "src": "d-npm",
    "q": "claude 嘘",
    "cur": {
-    "from": 23000
+    "from": 32250
    },
-   "pages": 92,
-   "got": 23000,
+   "pages": 129,
+   "got": 32250,
    "neu": 7,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798559257907,
-   "zeroRun": 72,
-   "waitUntil": 1798559365340,
-   "limits": 11,
+   "top": 1798559368664,
+   "zeroRun": 109,
+   "waitUntil": 1798559796090,
+   "limits": 17,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude hallucination": {
    "src": "d-npm",
    "q": "claude hallucination",
    "cur": {
-    "from": 23250
+    "from": 32250
    },
-   "pages": 93,
-   "got": 23250,
+   "pages": 129,
+   "got": 32250,
    "neu": 56,
    "dropped": 2,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798559257907,
-   "zeroRun": 72,
-   "waitUntil": 1798559366738,
-   "limits": 11,
+   "top": 1798559274656,
+   "zeroRun": 108,
+   "waitUntil": 1798559796782,
+   "limits": 17,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T15:42:28.530Z",
+ "legAt": "2026-12-29T15:49:43.042Z",
  "press": "52552125601",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52552125601",
- "updatedAt": "2026-12-29T15:48:26.738Z"
+ "updatedAt": "2026-12-29T15:55:36.783Z"
 }
