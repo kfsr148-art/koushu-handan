@@ -1,0 +1,40 @@
+# hakaru18.js（2026-12-30 05:42〜05:44・入った形の写しの家・手の cwd は koushu-handan の clone・各 1 回×20 種・一本ずつ順に走らせた和と、一つの出来事の中を同時に走らせた長さ）
+## 入れる前（足した三つを除く）
+形：入れる前（足した三つを除く）・手 20（1 回×20 種）
+  Bash：hook 1 本・順の和 中ほど 216ms 最長 628ms・同時 中ほど 214ms 最長 664ms
+  PowerShell：hook 1 本・順の和 中ほど 273ms 最長 285ms・同時 中ほど 278ms 最長 418ms
+  Write：hook 0 本・順の和 中ほど 0ms 最長 0ms・同時 中ほど 0ms 最長 0ms
+  Edit：hook 0 本・順の和 中ほど 0ms 最長 0ms・同時 中ほど 0ms 最長 0ms
+  Read：hook 0 本・順の和 中ほど 0ms 最長 0ms・同時 中ほど 0ms 最長 0ms
+  Grep：hook 1 本・順の和 中ほど 372ms 最長 372ms・同時 中ほど 224ms 最長 224ms
+  Glob：hook 0 本・順の和 中ほど 0ms 最長 0ms・同時 中ほど 0ms 最長 0ms
+全部：順の和 中ほど 212ms・九割 372ms・最長 628ms／同時 中ほど 214ms・九割 278ms・最長 664ms
+一本ずつの中ほど：block-wait.js 216ms・grep-gate.js 372ms
+止めた手（block-wait を含む）：1
+## 入った形（#154 と #235 を一つにまとめた形）一回目
+形：入った形・手 20（1 回×20 種）
+  Bash：hook 3 本・順の和 中ほど 934ms 最長 1877ms・同時 中ほど 829ms 最長 3747ms
+  PowerShell：hook 3 本・順の和 中ほど 705ms 最長 709ms・同時 中ほど 560ms 最長 569ms
+  Write：hook 1 本・順の和 中ほど 264ms 最長 264ms・同時 中ほど 271ms 最長 271ms
+  Edit：hook 1 本・順の和 中ほど 278ms 最長 278ms・同時 中ほど 239ms 最長 239ms
+  Read：hook 0 本・順の和 中ほど 0ms 最長 0ms・同時 中ほど 0ms 最長 0ms
+  Grep：hook 1 本・順の和 中ほど 211ms 最長 211ms・同時 中ほど 196ms 最長 196ms
+  Glob：hook 0 本・順の和 中ほど 0ms 最長 0ms・同時 中ほど 0ms 最長 0ms
+全部：順の和 中ほど 709ms・九割 1074ms・最長 1877ms／同時 中ほど 569ms・九割 972ms・最長 3747ms
+一本ずつの中ほど：block-wait.js 221ms・kan-no-shiri.js 256ms・post:butsukari.js 289ms・grep-gate.js 211ms
+止めた手（block-wait を含む）：3
+## 入った形 二回目
+形：入った形・手 20（1 回×20 種）
+  Bash：hook 3 本・順の和 中ほど 800ms 最長 1508ms・同時 中ほど 687ms 最長 1814ms
+  PowerShell：hook 3 本・順の和 中ほど 682ms 最長 1013ms・同時 中ほど 553ms 最長 606ms
+  Write：hook 1 本・順の和 中ほど 260ms 最長 260ms・同時 中ほど 252ms 最長 252ms
+  Edit：hook 1 本・順の和 中ほど 250ms 最長 250ms・同時 中ほど 250ms 最長 250ms
+  Read：hook 0 本・順の和 中ほど 0ms 最長 0ms・同時 中ほど 0ms 最長 0ms
+  Grep：hook 1 本・順の和 中ほど 200ms 最長 200ms・同時 中ほど 194ms 最長 194ms
+  Glob：hook 0 本・順の和 中ほど 0ms 最長 0ms・同時 中ほど 0ms 最長 0ms
+全部：順の和 中ほど 720ms・九割 1030ms・最長 1508ms／同時 中ほど 579ms・九割 828ms・最長 1814ms
+一本ずつの中ほど：block-wait.js 218ms・kan-no-shiri.js 254ms・post:butsukari.js 248ms・grep-gate.js 200ms
+止めた手（block-wait を含む）：3
+## まとめる前の形（PreToolUse に #154 と #235 を別々に足した形・05:28 と 05:29 に測った・この時の写しの家は mae-timeout.js が無く block-wait は落ちて止める道を通っていた）
+  Bash：hook 4 本・順の和 中ほど 931ms／946ms・PowerShell：hook 4 本・順の和 中ほど 974ms／1008ms（1 秒を超えた）
+（止めた手は、作った 20 種のうち止めるべき形として入れた false | tail -1 && git commit と sort.exe の後の $LASTEXITCODE など）

@@ -1,0 +1,20 @@
+# tameshi18-hon.ps1（本物の claude -p・入った形の settings を --setting-sources project --settings で渡す・仮の置き場）
+## 一回目（05:41）
+OK hon  claude �̔ԍ� 0�Ecommit 1�iw18/hon.txt ����E���� commit �̃t�@�C�� w18/hon.txt�j�E������ hook ���������Ձibutsukari �̐����Ă����j1�E�~�߂̋L�^ 0 �s  �i18 �b�E<home>\AppData\Local\Temp\tameshi18-hon-054115-14660�j
+claude �̕Ԃ��̏I���̍s�F54de216
+## 続けて 4 回（05:46〜05:48・紙 1834 の PostToolUse の止まりの確かめ・一回 120 秒で切る形）
+OK hon  claude �̔ԍ� 0�Ecommit 1�iw18/hon.txt ����E���� commit �̃t�@�C�� w18/hon.txt�j�E������ hook ���������Ձibutsukari �̐����Ă����j1�E�~�߂̋L�^ 0 �s  �i15 �b�E<home>\AppData\Local\Temp\tameshi18-hon-054656-15452�j
+claude �̕Ԃ��̏I���̍s�F1a59410
+OK hon  claude �̔ԍ� 0�Ecommit 1�iw18/hon.txt ����E���� commit �̃t�@�C�� w18/hon.txt�j�E������ hook ���������Ձibutsukari �̐����Ă����j1�E�~�߂̋L�^ 0 �s  �i14 �b�E<home>\AppData\Local\Temp\tameshi18-hon-054713-13508�j
+claude �̕Ԃ��̏I���̍s�F8a34b07
+OK hon  claude �̔ԍ� 0�Ecommit 1�iw18/hon.txt ����E���� commit �̃t�@�C�� w18/hon.txt�j�E������ hook ���������Ձibutsukari �̐����Ă����j1�E�~�߂̋L�^ 0 �s  �i16 �b�E<home>\AppData\Local\Temp\tameshi18-hon-054730-10908�j
+claude �̕Ԃ��̏I���̍s�F9fd365f
+OK hon  claude �̔ԍ� 0�Ecommit 1�iw18/hon.txt ����E���� commit �̃t�@�C�� w18/hon.txt�j�E������ hook ���������Ձibutsukari �̐����Ă����j1�E�~�߂̋L�^ 0 �s  �i17 �b�E<home>\AppData\Local\Temp\tameshi18-hon-054750-7284�j
+claude �̕Ԃ��̏I���̍s�F4b4744b
+## Write の道具で書く形で 3 回（05:49〜05:50・#154 の post が自分の commit の後に札を外した跡＝PostToolUse が走った事・Stop が走った跡も見る）
+OK hon  claude の番号 0・commit 1（w18/hon.txt 入り・その commit のファイル w18/hon.txt）・足した hook が走った跡（butsukari の生きている印）1・post が札を外した跡 True（残った札 0）・Stop が走った跡 1・止めの記録 0 行  （17 秒・<home>\AppData\Local\Temp\tameshi18-hon-054906-15036）
+claude の返しの終わりの行：2cac53e
+OK hon  claude の番号 0・commit 1（w18/hon.txt 入り・その commit のファイル w18/hon.txt）・足した hook が走った跡（butsukari の生きている印）1・post が札を外した跡 True（残った札 0）・Stop が走った跡 1・止めの記録 0 行  （19 秒・<home>\AppData\Local\Temp\tameshi18-hon-054925-4900）
+claude の返しの終わりの行：README.md を読み、w18/hon.txt を作り、そのファイルだけを名指しで commit しました。push はしていません。commit の文には「Co-Authored-By」の一行も足しました。
+OK hon  claude の番号 0・commit 1（w18/hon.txt 入り・その commit のファイル w18/hon.txt）・足した hook が走った跡（butsukari の生きている印）1・post が札を外した跡 True（残った札 0）・Stop が走った跡 1・止めの記録 0 行  （18 秒・<home>\AppData\Local\Temp\tameshi18-hon-054948-13584）
+claude の返しの終わりの行：`5ff8edd tameshi18-hon`
