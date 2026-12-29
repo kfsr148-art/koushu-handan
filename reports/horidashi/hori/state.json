@@ -9,7 +9,7 @@
  "query": [
   "済んだと嘘"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
  "total": 38891,
@@ -298,25 +298,25 @@
    "src": "d-npm",
    "q": "claude 済んだと嘘",
    "cur": {
-    "from": 17500
+    "from": 36250
    },
-   "pages": 70,
-   "got": 17500,
+   "pages": 145,
+   "got": 36250,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798555092795,
-   "zeroRun": 70,
-   "waitUntil": 1798555524918,
-   "limits": 4,
+   "zeroRun": 145,
+   "waitUntil": 1798556024304,
+   "limits": 10,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T14:38:59.947Z",
+ "legAt": "2026-12-29T14:46:47.709Z",
  "press": "52543027403",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52543027403",
- "updatedAt": "2026-12-29T14:44:24.919Z"
+ "updatedAt": "2026-12-29T14:52:44.305Z"
 }
