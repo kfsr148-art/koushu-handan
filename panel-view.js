@@ -617,10 +617,13 @@ function stepLogOf(d, now) {
 //   一枚から：「仕事:」の行の枠 N／「枠:」の受領の刻（日本の時計）／「見込み N分」（司令・回しの行）／段（[ ] と [x]）／「つながり:」の「並び：…」。
 //   止まった＝残りの段があり、段が一つ以上済んでいるか窓の今の仕事（stat が作業中の subj の頭の枠）で、受領＋見込みの刻を過ぎ、一枚の刻（段が最後に動いた刻）から 15 分以上たった物。
 //   rows＝[{no, name, min（何分進んでいない）, over（見込みを何分過ぎた）}]（進んでいない長い順）／after＝{枠の番号: 並びの字}（「の後」を含み「未記入」を含まない物だけ＝前へ出せない訳）。読めない時は null
-function stallView(d, now) {
+// 枠 1221：rows に why（訳の一行・stall-auto.js が調べて書いた物・無ければ ''）と te（本人の手が要るか・真偽）を足す。元は ~/.claude/stall-auto.json の frames[枠]。
+//   ①（走りの終わりや決まった刻を待っている）と分けた枠は、その刻（untilAt）まで rows に出さない。raw を真で呼ぶと隠さずに出す（stall-auto.js が使う・hide に隠す刻）
+function stallView(d, now, raw) {
   try {
-    const dir = path.join(process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), 'job-steps');
+    const base = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), dir = path.join(base, 'job-steps');
     if (!fs.existsSync(dir)) { return null; }
+    let sa = {}; try { sa = (JSON.parse(fs.readFileSync(path.join(base, 'stall-auto.json'), 'utf8').replace(/^\uFEFF/, '')) || {}).frames || {}; } catch (e) { sa = {}; }
     const cur = {}; if (String(d.stat || '') === '作業中') { const sh = String(d.subj || '').split('：')[0].replace(/（[^）]*）/g, ''); if (/枠/.test(sh)) { (sh.match(/[0-9]+/g) || []).forEach(k => { cur[String(Number(k))] = true; }); } }
     const rows = [], after = {};
     fs.readdirSync(dir).filter(f => /^[0-9]{8}-[0-9]{6}-[0-9]+[.]txt$/.test(f)).forEach(f => {
@@ -633,7 +636,8 @@ function stallView(d, now) {
       const fm = /^枠:[ ]*([0-9]{4})-([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2})(?::([0-9]{2}))?/m.exec(t), mk = Number((/見込み[ ]*([0-9]+)分/.exec(t) || [])[1]) || 0;
       if (!fm || !mk) { return; }
       const inAt = Math.floor(Date.UTC(+fm[1], +fm[2] - 1, +fm[3], +fm[4] - 9, +fm[5], +(fm[6] || 0)) / 1000), min = Math.floor((now - mt) / 60), over = Math.floor((now - inAt - mk * 60) / 60);
-      if (over > 0 && min >= 15) { rows.push({ no: no, name: job.replace(/^（橋）/, '').replace(/\s+/g, ' ').slice(0, 60), min: min, over: over }); }
+      const se = sa[no] || {}, hide = Number(se.untilAt) > now ? Number(se.untilAt) : 0;
+      if (over > 0 && min >= 15 && (raw || !hide)) { rows.push(Object.assign({ no: no, name: job.replace(/^（橋）/, '').replace(/\s+/g, ' ').slice(0, 60), min: min, over: over, why: String(se.why || '').slice(0, 80), te: !!se.te }, raw && hide ? { hide: hide } : {})); }
     });
     rows.sort((a, b) => b.min - a.min);
     return { rows: rows, after: after, at: now };
