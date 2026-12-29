@@ -537,9 +537,13 @@ function redThree(d, now) {
     if (fs.existsSync(ws)) { const age = now - Math.floor(fs.statSync(ws).mtimeMs / 1000); if (age > 360) { o.push({ k: 'watch', t: '見張りが止まった：watch-notify の足跡が' + Math.floor(age / 60) + '分動かない' }); } }
   } catch (e) { }
   // 2026-12-17 枠 815・818：調べ直しても済まず本人の一言が要る止まり（tomari.jsonl の「本人へ上げる」・断られた命令は分け「権限」）を異変に。tomari.js done で消える・7日で出さない・inbox.txt が無くても出すので外に置く
-  try { const TL = fs.readFileSync(path.join(home, 'tomari.jsonl'), 'utf8').split('\n'), last = {}; TL.forEach(function (l) { if (!l) { return; } let r; try { r = JSON.parse(l); } catch (e) { return; } if (r && r.key) { last[r.key] = r; } });
-    Object.keys(last).map(function (k) { return last[k]; }).filter(function (r) { const at = Date.parse(String(r.at || '').replace(' ', 'T') + '+09:00') / 1000; const up = r.up !== undefined ? !!r.up : (r.kind === '本人の決め' || r.kind === '権限' || Number(r.sameKind) >= 3 || (r.kind === '不明' && Number(r.sameKind) >= 2)); return r.t === 'stop' && up && at > now - 7 * 86400; }).slice(-3)
-      .forEach(function (r) { o.push({ k: 'tomari', t: '🙋 本人の一言が要る止まり：' + String(r.key).slice(0, 30) + '（' + r.kind + '・' + String(r.step || '') + '）' + String(r.what || '').slice(0, 50) + (r.got ? '／訳：' + String(r.got).slice(0, 30) : '') }); }); } catch (e) { }
+  // 枠 1189（12-29 センコ「書いて残す形から、今の様子を毎回数え直す形に」）：止まりの控え（tomari.jsonl）は記録として残し、異変には入れない（上の 815・818 の口を外した）。本人の手待ちは手待ちの一覧（oitaView）に今まで通り出る。
+  //   代わりに今の様子を見る：git の錠（index.lock・HEAD.lock・refs の *.lock）が 30 分より古いまま在れば出す。錠が無くなれば次の回で出ない（消す仕組みは作らない）。見る repo は IHEN_LOCK_ROOTS（; 区切り・試しの作り値）か koushu-handan・koushu-state。
+  try {
+    const mj = path.join(require('os').homedir(), 'Desktop', 'mahjong'), roots = process.env.IHEN_LOCK_ROOTS ? String(process.env.IHEN_LOCK_ROOTS).split(';').filter(Boolean) : [path.join(mj, 'koushu-handan'), path.join(mj, 'koushu-state')], found = [];
+    const look = function (dir, rel, depth) { let es = []; try { es = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; } es.forEach(function (e) { const p = path.join(dir, e.name), r = rel ? rel + '/' + e.name : e.name; if (e.isDirectory()) { if (depth > 0 && (rel === '' ? e.name === 'refs' : true)) { look(p, r, depth - 1); } return; } if (!(rel === '' ? /^(index|HEAD|config|packed-refs|shallow)\.lock$/.test(e.name) : /\.lock$/.test(e.name))) { return; }   /* 見るのは本の .git の錠と refs の下だけ（置き去りの作業場 worktrees と git の作りかけ next-index-*.lock は押しを止めないので数えない） */ try { const age = now - Math.floor(fs.statSync(p).mtimeMs / 1000); if (age > 1800) { found.push({ r: r, age: age }); } } catch (x) { } }); };
+    roots.forEach(function (rt) { const g = path.join(rt, '.git'); look(g, '', 4); found.splice(0).forEach(function (x) { o.push({ k: 'lock', hand: true, t: '🔒 古い錠が残っている：' + path.basename(rt) + ' の .git/' + x.r + '（' + Math.floor(x.age / 60) + '分前から）' }); }); });
+  } catch (e) { }
   // 2026-12-19 枠 918：落ちたままの走り（手元の検査も雲も）・拾えない走りの番号。同じ種類が後で成功するか、24時間で消える
   try { const OC = require(path.join(home, 'ochita.js')); OC.rows(home, now).slice(-3).forEach(function (x) { o.push({ k: 'ochita', hand: true, t: OC.line(x).slice(0, 90) }); }); } catch (e) { }
   // 2026-12-19 枠 901：棚の素振りが材料を読めずに止まった時は、訳まで異変へ（shelf-run.js の stop:1・読めるようになれば次の回で消える・一時間で出さない）
