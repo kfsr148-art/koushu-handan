@@ -11,7 +11,7 @@
   "watchdog",
   "flapping"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
  "total": 46529,
@@ -503,44 +503,44 @@
    "src": "d-npm",
    "q": "claude watchdog",
    "cur": {
-    "from": 18250
+    "from": 27500
    },
-   "pages": 73,
-   "got": 18250,
+   "pages": 110,
+   "got": 27500,
    "neu": 52,
    "dropped": 1,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798583284290,
-   "zeroRun": 53,
-   "waitUntil": 1798583855211,
-   "limits": 8,
+   "top": 1798584098854,
+   "zeroRun": 90,
+   "waitUntil": 1798584275378,
+   "limits": 14,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude flapping": {
    "src": "d-npm",
    "q": "claude flapping",
    "cur": {
-    "from": 18250
+    "from": 27750
    },
-   "pages": 73,
-   "got": 18250,
+   "pages": 111,
+   "got": 27750,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798583698585,
-   "zeroRun": 73,
-   "waitUntil": 1798583855913,
-   "limits": 8,
+   "top": 1798584098854,
+   "zeroRun": 111,
+   "waitUntil": 1798584276779,
+   "limits": 14,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-29T22:30:43.551Z",
+ "legAt": "2026-12-29T22:37:40.603Z",
  "press": "52626399293",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "52626399293",
- "updatedAt": "2026-12-29T22:36:35.914Z"
+ "updatedAt": "2026-12-29T22:43:36.779Z"
 }
