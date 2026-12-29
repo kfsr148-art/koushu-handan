@@ -377,7 +377,10 @@
     if (!gateCfg()) { gateAsk(); set('鍵が無い', false, 4000); return; }
     set('送っている…', true);
     var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
-    ntPub(tp, send + ' ' + Math.floor(Date.now() / 1000)).then(function () { set('送った（次の見張りの巡で入る）', true, 60000); }, function () { set('送れない', false, 4000); });
+    /* 枠 1229（v412・裏取りの重い 1 件）：3台目は組9 の印（panelView.sandaime の mita1・mita2）が無い間、休ませの合図を読まない。その間は押した後も「次の巡で入る」と言わない */
+    var pv3 = (lastKanshiD && lastKanshiD.panelView && lastKanshiD.panelView.sandaime && typeof lastKanshiD.panelView.sandaime === 'object') ? lastKanshiD.panelView.sandaime : null;
+    var okuri = (dai === '3' && !(pv3 && (Number(pv3.mita1) > 0 || Number(pv3.mita2) > 0))) ? '送った（組9 が入るまで効かない）' : '送った（次の見張りの巡で入る）';
+    ntPub(tp, send + ' ' + Math.floor(Date.now() / 1000)).then(function () { set(okuri, true, 60000); }, function () { set('送れない', false, 4000); });
   }
   (function () { var kx = $('kanshiBox'); if (kx) { kx.addEventListener('click', function (e) { var t = e.target; while (t && t !== kx && !(t.classList && t.classList.contains('ys-go'))) { t = t.parentNode; } if (t && t !== kx && !t.disabled) { yasumiSend(t); } }); } })();
   /* 枠 1067・1068（v379）：「監視」の図。三台の箱に電源（●）と Claude（■）。色は panel-core.js の kanshiView（緑＝動いている・黄＝遅れ・赤＝止まり・灰＝まだ）。押すと開き、もう一度で閉じる */
