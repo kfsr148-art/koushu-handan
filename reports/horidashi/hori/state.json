@@ -11,7 +11,7 @@
   "見積",
   "estimation"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
  "total": 46762,
@@ -128,7 +128,7 @@
   },
   "d-devto|": {
    "top": 1798585644000,
-   "at": "2026-12-29T23:19:36.249Z"
+   "at": "2026-12-30T00:47:48.972Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -505,61 +505,62 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 140
+    "page": 141
    },
-   "pages": 139,
-   "got": 13900,
+   "pages": 141,
+   "got": 13976,
    "neu": 0,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798585644000,
-   "zeroRun": 139,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 141,
+   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-npm|claude 見積": {
    "src": "d-npm",
    "q": "claude 見積",
    "cur": {
-    "from": 9250
+    "from": 19500
    },
-   "pages": 37,
-   "got": 9250,
+   "pages": 78,
+   "got": 19500,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798591361637,
-   "zeroRun": 37,
-   "waitUntil": 1798591615395,
-   "limits": 2,
+   "top": 1798591814825,
+   "zeroRun": 78,
+   "waitUntil": 1798592076725,
+   "limits": 8,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude estimation": {
    "src": "d-npm",
    "q": "claude estimation",
    "cur": {
-    "from": 8750
+    "from": 18750
    },
-   "pages": 35,
-   "got": 8750,
+   "pages": 75,
+   "got": 18750,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798591361637,
-   "zeroRun": 35,
-   "waitUntil": 1798591613996,
-   "limits": 2,
+   "top": 1798591814825,
+   "zeroRun": 75,
+   "waitUntil": 1798592074625,
+   "limits": 8,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-30T00:39:46.352Z",
+ "legAt": "2026-12-30T00:47:38.477Z",
  "press": "52647499938",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52647499938",
- "updatedAt": "2026-12-30T00:46:10.804Z"
+ "updatedAt": "2026-12-30T00:53:36.725Z"
 }
