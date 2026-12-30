@@ -74,5 +74,22 @@
  {"surface": "ヘイガタリン", "pronunciation": "ヘイガタリン", "accent_type": 0, "priority": 10, "why": "紙 1944：兵が足りん。紙 1932 の 兵（ヘイ→エイ）と同じ形・前例 0"},
  {"surface": "セエヘン", "pronunciation": "セエヘン", "accent_type": 0, "priority": 10, "why": "紙 1944：せえへん。エヘンの前例 38本中 16本が外れていた（1本）"},
  {"surface": "オボエヘ", "pronunciation": "オボエヘ", "accent_type": 0, "priority": 10, "why": "紙 1944：覚えへ（字のとおりヘ・助詞でない）。前例 0（1本）"},
- {"surface": "ラレマヘン", "pronunciation": "ラレマヘン", "accent_type": 0, "priority": 10, "why": "紙 1944：見てられまへん。マヘンの前例に外れあり（1本）"}
+ {"surface": "ラレマヘン", "pronunciation": "ラレマヘン", "accent_type": 0, "priority": 10, "why": "紙 1944：見てられまへん。マヘンの前例に外れあり（1本）"},
+ {"surface": "ダキャ", "pronunciation": "ダキャ", "accent_type": 0, "priority": 10, "why": "紙 1954：長い助言の声（紙 1944 の 606 本・走り 52789853520）の読みの関門で 〜ンダキャ・〜イダキャ が「ダキヤ」（18本）。紙 1932 の ウキャ・タキャ と同じ直し"},
+ {"surface": "ナギャ", "pronunciation": "ナギャ", "accent_type": 0, "priority": 10, "why": "紙 1954：〜ジャナギャ が「ナギヤ」（3本）"},
+ {"surface": "オオイジョ", "pronunciation": "オオイジョ", "accent_type": 0, "priority": 10, "why": "紙 1954：勝ち目が多いじょ が「オオイジヨ」（1本）"},
+ {"surface": "サジョウ", "pronunciation": "サジョウ", "accent_type": 0, "priority": 10, "why": "紙 1954：砂上の楼閣 が「サジヨウ」（2本）"},
+ {"surface": "シュクジョ", "pronunciation": "シュクジョ", "accent_type": 0, "priority": 10, "why": "紙 1954：淑女 が「シュクジヨ」（1本）"},
+ {"surface": "マッシャロ", "pronunciation": "マッシャロ", "accent_type": 0, "priority": 10, "why": "紙 1954：良う言いまっしゃろ が「マッシヤロ」（1本）"},
+ {"surface": "イイマシュ", "pronunciation": "イイマシュ", "accent_type": 0, "priority": 10, "why": "紙 1954：幼児の 言いましゅ が「イイマシユ」（1本）"},
+ {"surface": "ホウジュウ", "pronunciation": "ホウジュウ", "accent_type": 0, "priority": 10, "why": "紙 1954：放銃 が「ホウジユウ」（6本）"},
+ {"surface": "マチュト", "pronunciation": "マチュト", "accent_type": 0, "priority": 10, "why": "紙 1954：幼児の 待ちゅと が「マチユト」（2本）"},
+ {"surface": "ドキョウ", "pronunciation": "ドキョウ", "accent_type": 0, "priority": 10, "why": "紙 1954：度胸 が「ドキ／ヨウ」（1本）"},
+ {"surface": "シュリョク", "pronunciation": "シュリョク", "accent_type": 0, "priority": 10, "why": "紙 1954：主力 が「シュリヨク」（1本）"},
+ {"surface": "キズツク", "pronunciation": "キズツク", "accent_type": 0, "priority": 10, "why": "紙 1954：傷つく の ツ が促音に寄って「キズック」（6本）。紙 1939 の ニツイ・バツク と同じ直し"},
+ {"surface": "マツト", "pronunciation": "マツト", "accent_type": 0, "priority": 10, "why": "紙 1954：待つと が「マット」（3本）"},
+ {"surface": "カツトコ", "pronunciation": "カツトコ", "accent_type": 0, "priority": 10, "why": "紙 1954：勝つとこ が「カットコ」（4本）"},
+ {"surface": "ハクハツ", "pronunciation": "ハクハツ", "accent_type": 0, "priority": 10, "why": "紙 1954：白發と が「ハクハット」（1本）"},
+ {"surface": "バツトメル", "pronunciation": "バツトメル", "accent_type": 0, "priority": 10, "why": "紙 1954：代わりば務める が「バットメル」（1本）"},
+ {"surface": "スツモリ", "pronunciation": "スツモリ", "accent_type": 0, "priority": 10, "why": "紙 1954：押すつもり が「スッモリ」（1本）"}
 ]
