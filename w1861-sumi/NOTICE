@@ -1,0 +1,14 @@
+w1861-sumi/ — 紙 1861（2026-12-30）
+
+sumi-gate.js の働き（Stop の hook で検査を回す・落ちたら終わらせない・同じ失敗が三回続いたら人へ渡す・
+検査が固まったら秒で切る・状態を書けなければ止めずに通す・hook 自身が壊れても exit 0）は、次の物を読んで node に写した物です。
+
+  getactuallydone (actually-done)
+  https://github.com/actually-done/getactuallydone
+  commit 3e9548f37e595b49cbd00900fc26d9d2f4ba8e9f（2026-10-20）
+  Licensed under the Apache License, Version 2.0（全文は同じ置き場の LICENSE-getactuallydone.txt）
+
+読んだ所：src/actually_done/cli.py（_hook_stop_body）・fast.py・state.py・changes.py・hookio.py・config.py・
+plugin/hooks/hooks.json・plugin/scripts/stop.sh・docs/DECISIONS.md（D2・D3・D4・D10）・README.md。
+元のコード（Python・bash）は写していません。働きを読んで、node で一から書き直しました。
+検査の中身（pytest・testmon）は使わず、この家の軽い検査（node --check・split-build check・serifu-extract --check）に替えています。

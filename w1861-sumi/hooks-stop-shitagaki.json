@@ -1,0 +1,16 @@
+{
+  "_": "紙 1861 の下書き。窓・働き手は入れていない。入れる時は本人が (1) w1861-sumi/sumi-gate.js を ~/.claude/hooks-w1166/sumi-gate.js へ写し、(2) 下の Stop の一組を ~/.claude/settings.json の hooks に足す（hooks-fragment.json にも同じ形で足すと merge-hooks.js で揃う）。外す時はこの一組を消すだけ。",
+  "Stop": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node",
+          "args": ["C:/Users/kokoa/.claude/hooks-w1166/sumi-gate.js"],
+          "timeout": 60,
+          "statusMessage": "sumi gate"
+        }
+      ]
+    }
+  ]
+}
