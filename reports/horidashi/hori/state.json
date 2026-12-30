@@ -11,9 +11,9 @@
   "guardrail",
   "adherence"
  ],
- "legs": 4,
- "done": false,
- "notified": false,
+ "legs": 5,
+ "done": true,
+ "notified": true,
  "total": 48913,
  "newThisRun": 35,
  "droppedThisRun": 6,
@@ -644,44 +644,57 @@
    "src": "d-npm",
    "q": "claude guardrail",
    "cur": {
-    "from": 41000
+    "from": 42500
    },
-   "pages": 164,
-   "got": 41000,
+   "pages": 170,
+   "got": 42500,
    "neu": 1,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798667306789,
-   "zeroRun": 143,
-   "waitUntil": 1798667554567,
-   "limits": 19,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "zeroRun": 149,
+   "waitUntil": 1798667691838,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   },
   "d-npm|claude adherence": {
    "src": "d-npm",
    "q": "claude adherence",
    "cur": {
-    "from": 41250
+    "from": 46000
    },
-   "pages": 165,
-   "got": 41250,
+   "pages": 184,
+   "got": 46000,
    "neu": 4,
    "dropped": 2,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798667306789,
-   "zeroRun": 144,
+   "zeroRun": 163,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798667555971,
-   "limits": 18
+   "waitUntil": 1798667762909,
+   "limits": 20,
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-30T21:45:36.853Z",
+ "legAt": "2026-12-30T21:53:43.202Z",
  "press": "52842146077",
- "pressLegs": 4,
+ "pressLegs": 5,
  "pressPress": "52842146077",
- "updatedAt": "2026-12-30T21:51:35.972Z"
+ "updatedAt": "2026-12-30T21:55:02.910Z",
+ "ends": {
+  "n": 14,
+  "tsukita": 10,
+  "kireta": 2,
+  "kotowari": 2,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 14 のうち尽きた 10・途中で切れた 2・断られた 2",
+ "noteAt": "2026-12-30T21:55:02.910Z"
 }
