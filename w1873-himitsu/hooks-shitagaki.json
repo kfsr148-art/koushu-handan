@@ -1,0 +1,25 @@
+{
+  "_": "紙 1873 の下書き。窓・働き手は入れていない（入れる手は別の紙）。入れる時は (1) w1873-himitsu/himitsu-henji.js を ~/.claude/hooks-w1166/himitsu-henji.js へ写し、(2) 下の三つを ~/.claude/settings.json の hooks の各並びの**一番後ろ**に足す（ireru18 で入った PreToolUse の tome-kiroku.js・Stop の tome-issho.js の一組は消さず、順も変えない。Stop・SubagentStop は別の一組として足す）。外す時はこの三つを消すだけ。紙 1801 の「落ちた時は通さない」囲いは、紙 1873 の 5（動かない時は通して一行記録）と逆なので被せない。",
+  "PreToolUse": [
+    {
+      "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+      "hooks": [
+        { "type": "command", "command": "node", "args": ["C:/Users/kokoa/.claude/hooks-w1166/himitsu-henji.js", "pre"], "timeout": 10, "statusMessage": "秘密の見張り・書く手（#1873）" }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "hooks": [
+        { "type": "command", "command": "node", "args": ["C:/Users/kokoa/.claude/hooks-w1166/himitsu-henji.js", "stop"], "timeout": 10, "statusMessage": "秘密の見張り・返事（#1873）" }
+      ]
+    }
+  ],
+  "SubagentStop": [
+    {
+      "hooks": [
+        { "type": "command", "command": "node", "args": ["C:/Users/kokoa/.claude/hooks-w1166/himitsu-henji.js", "stop"], "timeout": 10, "statusMessage": "秘密の見張り・下請けの返事（#1873）" }
+      ]
+    }
+  ]
+}
