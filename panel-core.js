@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '416';
+  var VER = '417';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -560,7 +560,8 @@
     var MI2 = (I2 && I2.mita && typeof I2.mita === 'object') ? I2.mita : null;
     var mitaCell = function (v, okS, lateS) { if (typeof v !== 'number' || !isFinite(v) || !(v > 0) || !(now > 0) || v > now) { return cell('mada', 0); } return cell(lampBy(v, okS, lateS), v); };
     var grid = {
-      '3>1': cell('mada', 0), '3>2': cell('mada', 0), '3>3': cell('self', 0),
+      /* 紙 1904（v417・本人 12-30 17:55）：3台目→1台目・3台目→2台目＝三代目が一代目と二代目を見た刻（panelView.sandaime の mita1・mita2・秒）。境は 3300・4800 秒（印は 30 分おき・見た刻はその 5 分前・読み手は 10 分おきで、正常でも 42 分古い所まで出る）。無い・数でない・0 以下・今より後は「まだ」 */
+      '3>1': mitaCell(sv ? sv.mita1 : null, 3300, 4800), '3>2': mitaCell(sv ? sv.mita2 : null, 3300, 4800), '3>3': cell('self', 0),
       '1>1': cell('self', 0), '1>2': cell(I2 ? c2 : 'mada', at2), '1>3': cell(lampBy(at3, 2700, 4200), at3),
       '2>1': mitaCell(MI2 ? MI2.ichi : null, NIDAI_OK_S, 2400), '2>2': cell('self', 0), '2>3': mitaCell(MI2 ? MI2.san : null, 2700, 4200)
     };
