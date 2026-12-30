@@ -13,11 +13,11 @@
   "false",
   "positive"
  ],
- "legs": 3,
+ "legs": 4,
  "done": false,
  "notified": false,
- "total": 48813,
- "newThisRun": 326,
+ "total": 48826,
+ "newThisRun": 339,
  "droppedThisRun": 5,
  "covered": {
   "d-hn|claude 止まり": {
@@ -415,6 +415,22 @@
   "d-qiita|tag:claudecode positive": {
    "top": 1798504451000,
    "at": "2026-12-30T18:55:37.179Z"
+  },
+  "d-qiita|tag:claudecode false": {
+   "top": 1798643332000,
+   "at": "2026-12-30T19:15:44.230Z"
+  },
+  "d-gh-token|claude 空振り": {
+   "top": 0,
+   "at": "2026-12-30T19:15:59.785Z"
+  },
+  "d-gh-token|claude false": {
+   "top": 1798508579000,
+   "at": "2026-12-30T19:16:02.071Z"
+  },
+  "d-gh-token|claude positive": {
+   "top": 1798237292000,
+   "at": "2026-12-30T19:16:04.214Z"
   }
  },
  "keys": {
@@ -422,57 +438,60 @@
    "src": "d-gh-token",
    "q": "claude 空振り",
    "cur": {
-    "to": "2023-11-17",
+    "to": "2023-03-22",
     "span": 60,
     "page": 1
    },
-   "pages": 19,
+   "pages": 24,
    "got": 0,
    "neu": 0,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 0,
-   "zeroRun": 19
+   "zeroRun": 24,
+   "end": "tsukita"
   },
   "d-gh-token|claude false": {
    "src": "d-gh-token",
    "q": "claude false",
    "cur": {
-    "to": "2024-01-16",
+    "to": "2023-03-22",
     "span": 60,
     "page": 1
    },
-   "pages": 18,
+   "pages": 24,
    "got": 257,
    "neu": 218,
    "dropped": 2,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 1798508579000,
-   "zeroRun": 8,
-   "lastErr": "間あけ 2 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 14,
+   "lastErr": "間あけ 2 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-gh-token|claude positive": {
    "src": "d-gh-token",
    "q": "claude positive",
    "cur": {
-    "to": "2024-01-16",
+    "to": "2023-03-22",
     "span": 60,
     "page": 1
    },
-   "pages": 18,
+   "pages": 24,
    "got": 176,
    "neu": 58,
    "dropped": 1,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 1798237292000,
-   "zeroRun": 6,
-   "lastErr": "間あけ 2 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 12,
+   "lastErr": "間あけ 2 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-gh-releases|": {
    "src": "d-gh-releases",
@@ -621,18 +640,19 @@
    "src": "d-qiita",
    "q": "tag:claudecode false",
    "cur": {
-    "page": 16
+    "page": 21
    },
-   "pages": 15,
-   "got": 1500,
+   "pages": 21,
+   "got": 1974,
    "neu": 2,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798643332000,
-   "zeroRun": 11,
-   "lastErr": "間あけ 51 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 17,
+   "lastErr": "間あけ 51 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-qiita|tag:claudecode positive": {
    "src": "d-qiita",
@@ -670,70 +690,80 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 20
+    "page": 105
    },
-   "pages": 19,
-   "got": 1900,
-   "neu": 1,
+   "pages": 104,
+   "got": 10400,
+   "neu": 14,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798655635000,
-   "zeroRun": 8
+   "zeroRun": 7,
+   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-npm|claude 空振り": {
    "src": "d-npm",
    "q": "claude 空振り",
    "cur": {
-    "from": 4750
+    "from": 6750
    },
-   "pages": 19,
-   "got": 4750,
+   "pages": 27,
+   "got": 6750,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798657664437,
-   "zeroRun": 19
+   "top": 1798658095742,
+   "zeroRun": 27,
+   "waitUntil": 1798658232724,
+   "limits": 1,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude false": {
    "src": "d-npm",
    "q": "claude false",
    "cur": {
-    "from": 4500
+    "from": 7000
    },
-   "pages": 18,
-   "got": 4500,
+   "pages": 28,
+   "got": 7000,
    "neu": 3,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798657291745,
-   "zeroRun": 7
+   "top": 1798658095742,
+   "zeroRun": 17,
+   "waitUntil": 1798658234824,
+   "limits": 1,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude positive": {
    "src": "d-npm",
    "q": "claude positive",
    "cur": {
-    "from": 4500
+    "from": 7500
    },
-   "pages": 18,
-   "got": 4500,
+   "pages": 30,
+   "got": 7500,
    "neu": 9,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798657558538,
-   "zeroRun": 8
+   "top": 1798658095742,
+   "zeroRun": 20,
+   "waitUntil": 1798658236923,
+   "limits": 1,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-30T19:02:23.495Z",
+ "legAt": "2026-12-30T19:10:42.934Z",
  "press": "52816091855",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52816091855",
- "updatedAt": "2026-12-30T19:08:48.977Z"
+ "updatedAt": "2026-12-30T19:17:07.499Z"
 }
