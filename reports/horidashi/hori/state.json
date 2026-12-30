@@ -11,11 +11,11 @@
   "guardrail",
   "adherence"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
- "total": 48910,
- "newThisRun": 32,
+ "total": 48913,
+ "newThisRun": 35,
  "droppedThisRun": 6,
  "covered": {
   "d-hn|claude 止まり": {
@@ -127,8 +127,8 @@
    "at": "2026-12-29T10:35:12.637Z"
   },
   "d-devto|": {
-   "top": 1798655635000,
-   "at": "2026-12-30T20:38:31.257Z"
+   "top": 1798661675000,
+   "at": "2026-12-30T21:31:51.121Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -151,8 +151,8 @@
    "at": "2026-12-30T21:27:32.340Z"
   },
   "d-gh-token|claude guardrail": {
-   "top": 1798541642000,
-   "at": "2026-12-29T12:08:06.282Z"
+   "top": 1798663030000,
+   "at": "2026-12-30T21:30:34.643Z"
   },
   "d-hn|claude 済んだと嘘": {
    "top": 0,
@@ -448,20 +448,21 @@
    "src": "d-gh-token",
    "q": "claude guardrail",
    "cur": {
-    "to": "2023-05-21",
+    "to": "2023-03-22",
     "span": 60,
     "page": 1
    },
-   "pages": 49,
-   "got": 3045,
+   "pages": 51,
+   "got": 3046,
    "neu": 22,
    "dropped": 4,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 1798663030000,
-   "zeroRun": 20,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 22,
+   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-gh-token|claude adherence": {
    "src": "d-gh-token",
@@ -625,59 +626,62 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 50
+    "page": 145
    },
-   "pages": 49,
-   "got": 4900,
-   "neu": 5,
+   "pages": 145,
+   "got": 14358,
+   "neu": 8,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798661675000,
-   "zeroRun": 5,
-   "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 49,
+   "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-npm|claude guardrail": {
    "src": "d-npm",
    "q": "claude guardrail",
    "cur": {
-    "from": 9500
+    "from": 22000
    },
-   "pages": 38,
-   "got": 9500,
+   "pages": 88,
+   "got": 22000,
    "neu": 1,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798665903832,
-   "zeroRun": 17,
-   "waitUntil": 1798666160888,
-   "limits": 1,
+   "top": 1798666263665,
+   "zeroRun": 67,
+   "waitUntil": 1798666645917,
+   "limits": 7,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude adherence": {
    "src": "d-npm",
    "q": "claude adherence",
    "cur": {
-    "from": 12250
+    "from": 21500
    },
-   "pages": 49,
-   "got": 12250,
+   "pages": 86,
+   "got": 21500,
    "neu": 4,
    "dropped": 2,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798665903832,
-   "zeroRun": 28,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "top": 1798666354073,
+   "zeroRun": 65,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "waitUntil": 1798666644518,
+   "limits": 6
   }
  },
- "legAt": "2026-12-30T21:22:18.863Z",
+ "legAt": "2026-12-30T21:30:24.047Z",
  "press": "52842146077",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52842146077",
- "updatedAt": "2026-12-30T21:28:43.466Z"
+ "updatedAt": "2026-12-30T21:36:25.918Z"
 }
