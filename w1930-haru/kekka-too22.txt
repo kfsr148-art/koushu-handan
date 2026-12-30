@@ -10,3 +10,8 @@ OK too  紙 12 枚（NEMURU 25 秒）・kekka 12・sumi の行 12・回りの頭
 NG too  入れた形ではない（nidaime-shigoto.ps1 4cfaa5b4）
 # ↑ 回し直しの 2 回目の NG の訳：回している間に NakaSec の行の空白を元に戻し（shigoto 4cfaa5b4 → fb4e8025）、tameshi22-too.ps1 の決めた字も替えたので、古い字の家を「入れた形ではない」と断った（試しの作りの側）。最後の字の二回は、貼る一行で GitHub から入れた写しの家で回した（下）。
 
+# ---- ここから最後の字（shigoto fb4e8025）：7 の貼る一行で GitHub（d7208afe8）から入れた写しの家（%TEMP%\w1930-ichigyou\ie）で二回 ----
+# tameshi22-too.ps1 -Ireta <ireru22 を入れた写しの家> -Kami 12 ・1 回目（23:06:47）
+OK too  紙 12 枚（NEMURU 25 秒）・kekka 12・sumi の行 12・回りの頭 12 paper(s) waiting, up to 12 at once (max 12, slot 1000 MB)・naka の段 10 回（一番長い 8.7 秒）・naka の切り 0・omosa の手 1 回（一番長い 3.4 秒）・omosa の手の切り 0・omosa.json の put：回りの途中 1／全部 1・枝の omosa.json v 1・dai 2・rows 0  （82.8 秒・<home>\AppData\Local\Temp\tameshi1930-too-230522-8164）
+# tameshi22-too.ps1 -Ireta <ireru22 を入れた写しの家> -Kami 12 ・2 回目（23:08:11）
+OK too  紙 12 枚（NEMURU 25 秒）・kekka 12・sumi の行 12・回りの頭 12 paper(s) waiting, up to 12 at once (max 12, slot 1000 MB)・naka の段 8 回（一番長い 9.5 秒）・naka の切り 0・omosa の手 1 回（一番長い 4.5 秒）・omosa の手の切り 0・omosa.json の put：回りの途中 1／全部 1・枝の omosa.json v 1・dai 2・rows 0  （81.1 秒・<home>\AppData\Local\Temp\tameshi1930-too-230648-4480）
