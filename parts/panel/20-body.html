@@ -226,8 +226,9 @@
   <div class="ihenrow btn4row" id="ihenRow">
     <!-- 枠 1219（v406）：「ヨシ待ち」（#doneBox）は一段目の一つ目から移した（「要点」と入れ替え）。0 件の間は隠れた箱が場所を取る空き（見えない・押せない）・1 件以上の時の出方・色・働きは今のまま -->
     <div class="done-box" id="doneBox"><button type="button" class="cpall" id="doneHead">👈 ヨシ待ち</button></div>
-    <!-- 枠 1219（v406）：「並べ直す」は二段目の一つ目へ移した。ここは空き（見えない・押せない） -->
-    <span class="cpall hide aki" id="akiNarabe" aria-hidden="true"></span>
+    <!-- 枠 1219（v406）：「並べ直す」は二段目の一つ目へ移した。ここは空き（見えない・押せない）だった
+         紙 1896（v416・本人 12-30 15:18〜15:20）：空き（前の #akiNarabe）を「見張りの重さ」に替えた。押すと #omosaBox が開く（見張りごと・日ごとの弾いた数のます目・中身は panelView.omosa から panel-core.js の omosaView が組む） -->
+    <button type="button" class="cpall" id="btnOmosa" aria-expanded="false">見張りの<wbr>重さ</button>
     <!-- 枠 1205（v401・本人 12-29 19:38）：「見渡し」（#btnMiwa・枠 858）は外し、その場所へ「案」（#btnOkiba）を五段目から移した。大きさ・色・開く箱（#okibaBox）は今のまま。五段目（#horiRow）は空になったので段ごと外した -->
     <button type="button" class="cpall" id="btnOkiba" aria-expanded="false">案 0件</button>
     <!-- 枠 882・883・884（v351）：「掘り出し」。押した時だけ雲が新しい道具・やり方を掘り、今の困り事に効きそうな物を知らせで返す（台本だけ・Claude の使用量は食わない・決まった刻には走らない）
@@ -265,6 +266,8 @@
   </div>
   <ul id="ihenList" class="todoList ihenlist" hidden></ul>
   <div id="okibaBox" class="shelfbox" hidden></div>
+  <!-- 紙 1896（v416）：「見張りの重さ」を押すと開く箱。1台目と2台目の表を上下に（panelView.omosa の ichi・ni）。置き場と同じ箱の形 -->
+  <div id="omosaBox" class="shelfbox omosa-box" hidden></div>
   <!-- 枠 996（v378）：「鳴らし直す」を押すと開く止まった枠の一覧（panelView.stall）。置き場と同じ箱の形 -->
   <div id="narashiBox" class="shelfbox" hidden></div>
   <!-- 枠 1067・1068（v379）：「監視」を押すと開く三台の箱（panel-core.js の kanshiView）。置き場と同じ箱の形 -->

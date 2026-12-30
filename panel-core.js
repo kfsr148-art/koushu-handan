@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '415';
+  var VER = '416';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -950,12 +950,52 @@
     return { rows: rows, pend: out, changed: changed };
   }
 
+  /* 紙 1896（v416・本人 12-30 15:18〜15:20）：「見張りの重さ」の箱の中身。材料は state.json の panelView.omosa = { ichi, ni }
+     （どちらも w1896-omosa/kazoe.js の { v:1, at, dai, rows:[{ na, hi:{ "MM-DD": 数 } }] }）。
+     縦＝見張りの名・横＝日（at の日から 7 日・新しい日が左）。hi に無い日＝記録が無い「－」・0 は「0」（分ける）。
+     普段＝その見張りの、今日（at の日）を除いた在る日の真ん中の数。普段の 2 倍を超え、かつ 10 回以上のますだけ赤（om-r）。
+     在る日（今日を除く）が 3 日に足りない間は色を付けない。1台目と2台目は別の表で上下に。ます目の上に書いた刻。欄が無い間は「まだ数えていない」。
+     日の数え方は日本の帯（at の +09:00）で、呼ぶ側の時計は使わない */
+  var OMOSA_DAYS = 7, OMOSA_MIN = 10, OMOSA_ARU = 3;
+  function omosaEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function omosaMed(a) { var b = a.slice().sort(function (x, y) { return x - y; }), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
+  function omosaGrid(o) {   /* 表一つ分（無い・読めない時は null）：{ at: 'MM-DD HH:MM', days: ['MM-DD'…新しい順], rows: [{ na, cells: [{ k, n（null＝－）, red }], fudan }] } */
+    if (!o || typeof o !== 'object' || !Array.isArray(o.rows)) { return null; }
+    var t = Date.parse(String(o.at || '')); if (!isFinite(t)) { return null; }
+    var p2 = function (n) { return ('0' + n).slice(-2); }, J = function (ms) { return new Date(ms + 9 * 3600 * 1000); };
+    var a = J(t), days = [];
+    for (var i = 0; i < OMOSA_DAYS; i++) { var d = J(t - i * 86400000); days.push(p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate())); }
+    var rows = o.rows.filter(function (r) { return r && typeof r === 'object' && String(r.na || '') !== ''; }).map(function (r) {
+      var hi = (r.hi && typeof r.hi === 'object') ? r.hi : {};
+      var val = function (k) { if (!Object.prototype.hasOwnProperty.call(hi, k)) { return null; } var v = Number(hi[k]); return (isFinite(v) && v >= 0) ? Math.floor(v) : null; };
+      var past = days.slice(1).map(val).filter(function (v) { return v !== null; });
+      var fudan = past.length >= OMOSA_ARU ? omosaMed(past) : null;
+      return { na: String(r.na), fudan: fudan, cells: days.map(function (k) { var n = val(k); return { k: k, n: n, red: fudan !== null && n !== null && n >= OMOSA_MIN && n > 2 * fudan }; }) };
+    });
+    return { at: p2(a.getUTCMonth() + 1) + '-' + p2(a.getUTCDate()) + ' ' + p2(a.getUTCHours()) + ':' + p2(a.getUTCMinutes()), days: days, rows: rows };
+  }
+  function omosaView(om) {
+    var head = '<div class="sh-h">見張りの重さ（弾いて打ち直しになった数・新しい日が左）</div>';
+    var o = (om && typeof om === 'object') ? om : null, g1 = omosaGrid(o && o.ichi), g2 = omosaGrid(o && o.ni);
+    if (!g1 && !g2) { return head + '<p class="sh-i om-mada">まだ数えていない</p>'; }
+    var one = function (g, lab, key) {
+      if (!g) { return '<div class="om-d" data-dai="' + key + '"><p class="om-at">' + lab + '：まだ数えていない</p></div>'; }
+      var th = g.days.map(function (k) { return '<th>' + Number(k.slice(3)) + '</th>'; }).join('');
+      var body = g.rows.length ? g.rows.map(function (r) {
+        return '<tr><th class="om-n">' + omosaEsc(r.na) + '</th>' + r.cells.map(function (c) { return c.n === null ? '<td class="om-x">－</td>' : '<td' + (c.red ? ' class="om-r"' : '') + '>' + c.n + '</td>'; }).join('') + '</tr>';
+      }).join('') : '<tr><td colspan="' + (g.days.length + 1) + '">弾いた見張りは無い</td></tr>';
+      return '<div class="om-d" data-dai="' + key + '"><p class="om-at">' + lab + '・書いた刻 ' + g.at + '（' + g.days[g.days.length - 1] + '〜' + g.days[0] + '）</p><table class="om-g"><thead><tr><th class="om-n">見張り</th>' + th + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+    };
+    return head + one(g1, '1台目', 'ichi') + one(g2, '2台目', 'ni');
+  }
+
   return {
     VER: VER, HOP_WAIT_MS: HOP_WAIT_MS, hopKeyOf: hopKeyOf, hopSettle: hopSettle, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT, ASK: ASK_TEXT, ASK_LATE: ASK_LATE_TEXT, IDLE_TITLE: IDLE_TITLE, BUSY_TITLE: BUSY_TITLE, CLOSED: CLOSED_TEXT },
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
     stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, yasumi2View: yasumi2View, yasumi3View: yasumi3View, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
-    endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, allSplitOf: allSplitOf, isNotice: isNotice, remainCount: remainCount, chokuOf: chokuOf, NIDAI_OK_S: NIDAI_OK_S, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow, endDayLabel: endDayLabel
+    endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, allSplitOf: allSplitOf, isNotice: isNotice, remainCount: remainCount, chokuOf: chokuOf, NIDAI_OK_S: NIDAI_OK_S, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow, endDayLabel: endDayLabel,
+    omosaGrid: omosaGrid, omosaView: omosaView
   };
 });
