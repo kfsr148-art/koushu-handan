@@ -65,6 +65,18 @@ function Invoke-GitLines([string[]]$GitArgs) {
   if ($oldEnc) { try { [Console]::OutputEncoding = $oldEnc } catch { } }
   return @{ Code = $rc; Lines = $got }
 }
+function Invoke-FetchRetry([string]$Repo) {
+  # 紙 1911：押しの錠の中の fetch。作業場は倉の refs/remotes/origin/main を皆で分けるので、錠の外で誰かが同じ ref を
+  #   書いていると「cannot lock ref」で落ちる。その字の時だけ 5 秒おいて 3 回まで取り直す（ほかの訳の落ちはそのまま返す）。
+  $f = Invoke-GitLines @('-C', $Repo, 'fetch', '-q', 'origin')
+  for ($i = 1; $i -le 3 -and $f.Code -ne 0 -and (($f.Lines -join "`n") -match 'cannot lock ref'); $i++) {
+    Write-Output ('w1911 fetch retry ' + $i + '/3（cannot lock ref・5 秒おいて取り直す）：' + (($f.Lines | Select-Object -Last 1) -join ''))
+    Start-Sleep -Seconds 5
+    $f = Invoke-GitLines @('-C', $Repo, 'fetch', '-q', 'origin')
+  }
+  if ($f.Code -ne 0) { foreach ($l in $f.Lines) { Write-Output $l } }
+  $global:LASTEXITCODE = $f.Code
+}
 function Restore-Dirty([string]$Repo, [hashtable]$Keep) {
   # 控えた作りかけと今の字を比べる。改行（CR）だけが違う時は控えの字に戻す。中身が違う・無い時は Bad
   $msgs = @(); $bad = $false
@@ -104,7 +116,7 @@ try {
   $repoF = $Repo -replace '\\', '/'
   if ($isWT) {
     Write-Output ('作業場（' + $Repo + '）から押す：fetch してから origin/main を取り込み、HEAD:main へ押す')
-    & git.exe -C $Repo fetch -q origin
+    Invoke-FetchRetry $Repo   # 紙 1911：錠の中・cannot lock ref は 5 秒おいて 3 回まで
     if ($LASTEXITCODE -ne 0) { Write-Output 'fetch が通らなかった。押していない'; exit 8 }
     & git.exe -C $Repo merge-base --is-ancestor origin/main HEAD
     if ($LASTEXITCODE -ne 0) {
@@ -178,7 +190,7 @@ try {
     }
     Write-Output ('先を越された。' + $RetryWaitSec + ' 秒待ってから取り込む')
     Start-Sleep -Seconds $RetryWaitSec
-    & git.exe -C $Repo fetch -q origin
+    Invoke-FetchRetry $Repo   # 紙 1911：同じ取り直し
     if ($LASTEXITCODE -ne 0) { Write-Output 'fetch が通らなかった。押し直さない'; exit $code }
     $new = @(& git.exe -C $Repo rev-list HEAD..origin/main)
     if ($new.Count -eq 0 -or -not $new[0]) { Write-Output '追い越しの字は出たが、origin/main に手元に無い commit が無い。押し直さない'; exit $code }

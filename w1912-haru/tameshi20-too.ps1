@@ -18,8 +18,8 @@ $U8 = New-Object System.Text.UTF8Encoding($false)
 $ATO = [ordered]@{
   'nidaime-shigoto.ps1' = '7d6120904c971e690a83629543cb098b93609fe70e4759af5bb083e49b9b1594'
   'nidaime-iki.ps1'     = 'ca917696ccf465a2ab094790d2332c238063859182eb4b23b9ee9fefa1c313d5'
-  'push-mine.ps1'       = '79b9a693c5de872da6043d5c5fd1568ec27922fab6628e81f10cd75d376bc158'
-  'sagyouba.ps1'        = 'b80aab68053532125e2b8246e8b4f28ecccb8df162e819901651c4a9425dd3f8'
+  'push-mine.ps1'       = 'd783397e507cb49f7a35a221fd9aa9136798b37443a6150e1b04d9f0db2eca4a'
+  'sagyouba.ps1'        = '37d2405b91a7b45cf105a9d308c0b9fad4efaaffd169055fad7c9f7a5f9bb8e2'
   'omosa-kazoe.js'      = '4aaf50b74d16e12a959be1c5c58f7dde181b6b805a03cebf4df7244f12b941c6'
 }
 $base = $(if ($Tsuzuki) { $Tsuzuki } else { Join-Path $env:TEMP ('tameshi1912-too-' + (Get-Date -Format 'HHmmss') + '-' + $PID) })

@@ -1,43 +1,45 @@
-# tameshi20.shï¼ˆ12-30 19:41ã€œ19:42ãƒ»å†™ã—ã®å®¶ï¼‰
+# tameshi20.shï¼ˆ12-30 19:47ã€œ19:48ãƒ»å†™ã—ã®å®¶ãƒ»ç´™ 1911 ã‚’é‡ã­ãŸå¾Œã®å­—ï¼‰
 å­—ã®ä¸¦ã³ï¼šnidaime-shigoto.ps1 nidaime-iki.ps1 push-mine.ps1 sagyouba.ps1 omosa-kazoe.js
 å†™ã—ã® Aï¼šef206a0f ce41cd69 c32870c2 (ç„¡ã„) (ç„¡ã„) ï¼ireru19 ã®å¾Œï¼š1844fac5 962854a4 c32870c2 (ç„¡ã„) (ç„¡ã„) 
 == hairu
-ireru20: “ü‚ê‚½iŒÜ‚Â‚Æ‚àŒã‚ÌšEps1 ‚Ì\•¶‚ÌŒë‚è 0EÊ‚µ <tmp>\hairu\backup-w1912-20261230-194101j
-  -> exit 0 ãƒ» 7 ç§’ ãƒ» å­— 7d612090 ca917696 79b9a693 b80aab68 4aaf50b7 
+ireru20: “ü‚ê‚½iŒÜ‚Â‚Æ‚àŒã‚ÌšEps1 ‚Ì\•¶‚ÌŒë‚è 0EÊ‚µ <tmp>\hairu\backup-w1912-20261230-194756j
+  -> exit 0 ãƒ» 3 ç§’ ãƒ» å­— 7d612090 ca917696 d783397e 37d2405b 4aaf50b7 
 == nidome
 ireru20: “ü‚ê‚Ä‚¢‚È‚¢F‚à‚¤“ü‚Á‚Ä‚¢‚éiŒÜ‚Â‚Æ‚àŒã‚ÌšjB‰½‚à•Ï‚¦‚Ä‚¢‚È‚¢
-  -> exit 0 ãƒ» 3 ç§’ ãƒ» å­— 7d612090 ca917696 79b9a693 b80aab68 4aaf50b7 
+  -> exit 0 ãƒ» 3 ç§’ ãƒ» å­— 7d612090 ca917696 d783397e 37d2405b 4aaf50b7 
 == b19
-ireru20: “ü‚ê‚½iŒÜ‚Â‚Æ‚àŒã‚ÌšEps1 ‚Ì\•¶‚ÌŒë‚è 0EÊ‚µ <tmp>\b19\backup-w1912-20261230-194115j
-  -> exit 0 ãƒ» 4 ç§’ ãƒ» å­— 7d612090 ca917696 79b9a693 b80aab68 4aaf50b7 
+ireru20: “ü‚ê‚½iŒÜ‚Â‚Æ‚àŒã‚ÌšEps1 ‚Ì\•¶‚ÌŒë‚è 0EÊ‚µ <tmp>\b19\backup-w1912-20261230-194803j
+  -> exit 0 ãƒ» 4 ç§’ ãƒ» å­— 7d612090 ca917696 d783397e 37d2405b 4aaf50b7 
 == chigau
 ireru20: “ü‚ê‚Ä‚¢‚È‚¢F‰Æ‚Ìw–ä‚ª‘O‚ÌŒ`‚Å‚àŒã‚ÌŒ`‚Å‚à‚È‚¢ipush-mine.ps1 8dc37939jB‰½‚à•Ï‚¦‚Ä‚¢‚È‚¢
-  -> exit 1 ãƒ» 3 ç§’ ãƒ» å­— ef206a0f ce41cd69 8dc37939 (ç„¡ã„) (ç„¡ã„) 
-ï¼ˆä»®ã®æ‰€ï¼š~/research/w1912/tï¼‰
+  -> exit 1 ãƒ» 2 ç§’ ãƒ» å­— ef206a0f ce41cd69 8dc37939 (ç„¡ã„) (ç„¡ã„) 
 == motochigau
 ireru20: “ü‚ê‚Ä‚¢‚È‚¢FŒ³‚Ì SHA256 ‚ªˆá‚¤iw1912-haru/ato/nidaime-iki.ps1Ea37bf0decjB‰½‚à•Ï‚¦‚Ä‚¢‚È‚¢
-  -> exit 1 ãƒ» 2 ç§’ ãƒ» å­— ef206a0f ce41cd69 c32870c2 (ç„¡ã„) (ç„¡ã„) 
+  -> exit 1 ãƒ» 1 ç§’ ãƒ» å­— ef206a0f ce41cd69 c32870c2 (ç„¡ã„) (ç„¡ã„) 
+ï¼ˆä»®ã®æ‰€ï¼š~/research/w1912/t2ï¼‰
 == matsu
 ireru20: ‘Ò‚Á‚Ä‚¢‚éinidaime-slot-3.lockE‚ ‚Æ 1 •ªj
-ireru20: “ü‚ê‚½iŒÜ‚Â‚Æ‚àŒã‚ÌšEps1 ‚Ì\•¶‚ÌŒë‚è 0EÊ‚µ <tmp>\matsu\backup-w1912-20261230-194141jE3 •b‘Ò‚Á‚½
-  -> exit 0 ãƒ» 7 ç§’ ãƒ» å­— 7d612090 ca917696 79b9a693 b80aab68 4aaf50b7 
+ireru20: “ü‚ê‚½iŒÜ‚Â‚Æ‚àŒã‚ÌšEps1 ‚Ì\•¶‚ÌŒë‚è 0EÊ‚µ <tmp>\matsu\backup-w1912-20261230-194820jE3 •b‘Ò‚Á‚½
+  -> exit 0 ãƒ» 6 ç§’ ãƒ» å­— 7d612090 ca917696 d783397e 37d2405b 4aaf50b7 
+== nijuppun
+ireru20: ‘Ò‚Á‚Ä‚¢‚éinidaime-shigoto.lockE‚ ‚Æ 1 •ªj
+ireru20: “ü‚ê‚Ä‚¢‚È‚¢F0.1 •ª‘Ò‚Á‚Ä‚à“®‚¢‚½‚Ü‚Üinidaime-shigoto.lockjB‰½‚à•Ï‚¦‚Ä‚¢‚È‚¢
+  -> exit 1 ãƒ» 8 ç§’ ãƒ» å­— ef206a0f ce41cd69 c32870c2 (ç„¡ã„) (ç„¡ã„) 
 == otosu
 ireru20: “ü‚ê‚Ä‚¢‚È‚¢F’u‚¢‚½Œã‚Ìš‚ªˆá‚¤Fnidaime-iki.ps1 š 42d7c2cbB‘O‚©‚çİ‚Á‚½O‚Â‚ğ“ü‚ê‚é‘O‚Ìš‚É–ß‚µ‚½i‘O‚É–³‚©‚Á‚½•¨‚ÍÁ‚³‚¸‚Éc‚µ‚½E–ß‚Á‚½Œ`‚Í“Ç‚Ü‚È‚¢j
-  -> exit 1 ãƒ» 4 ç§’ ãƒ» å­— ef206a0f ce41cd69 c32870c2 b80aab68 4aaf50b7 
+  -> exit 1 ãƒ» 3 ç§’ ãƒ» å­— ef206a0f ce41cd69 c32870c2 37d2405b 4aaf50b7 
 == naka
 ireru20: “ü‚ê‚Ä‚¢‚È‚¢F’u‚­“r’†‚Å—‚¿‚½F‚µFO‚Â–Ú‚Å—‚Æ‚·B‘O‚©‚çİ‚Á‚½O‚Â‚ğ“ü‚ê‚é‘O‚Ìš‚É–ß‚µ‚½i‘O‚É–³‚©‚Á‚½•¨‚ÍÁ‚³‚¸‚Éc‚µ‚½E–ß‚Á‚½Œ`‚Í“Ç‚Ü‚È‚¢j
   -> exit 1 ãƒ» 3 ç§’ ãƒ» å­— ef206a0f ce41cd69 c32870c2 (ç„¡ã„) (ç„¡ã„) 
 == modoshi2
-ireru20: “ü‚ê‚½iŒÜ‚Â‚Æ‚àŒã‚ÌšEps1 ‚Ì\•¶‚ÌŒë‚è 0EÊ‚µ <tmp>\otosu\backup-w1912-20261230-194157j
-  -> exit 0 ãƒ» 4 ç§’ ãƒ» å­— 7d612090 ca917696 79b9a693 b80aab68 4aaf50b7 
-ï¼ˆä»®ã®æ‰€ï¼š~/research/w1912/tï¼‰
-== nijuppun
-ireru20: ‘Ò‚Á‚Ä‚¢‚éinidaime-shigoto.lockE‚ ‚Æ 1 •ªj
-ireru20: “ü‚ê‚Ä‚¢‚È‚¢F0.1 •ª‘Ò‚Á‚Ä‚à“®‚¢‚½‚Ü‚Üinidaime-shigoto.lockjB‰½‚à•Ï‚¦‚Ä‚¢‚È‚¢
-  -> exit 1 ãƒ» 7 ç§’ ãƒ» å­— ef206a0f ce41cd69 c32870c2 (ç„¡ã„) (ç„¡ã„) 
-ï¼ˆä»®ã®æ‰€ï¼š~/research/w1912/tï¼‰
+ireru20: “ü‚ê‚½iŒÜ‚Â‚Æ‚àŒã‚ÌšEps1 ‚Ì\•¶‚ÌŒë‚è 0EÊ‚µ <tmp>\otosu\backup-w1912-20261230-194843j
+  -> exit 0 ãƒ» 3 ç§’ ãƒ» å­— 7d612090 ca917696 d783397e 37d2405b 4aaf50b7 
+ï¼ˆä»®ã®æ‰€ï¼š~/research/w1912/t2ï¼‰
 
-# tameshi20-too.ps1 -Ireta <hairu ã®å®¶>ï¼ˆ12-30 19:43ã€œ19:44ï¼‰
-1 å›ç›®ï¼ˆ-RunMax 45ï¼‰ï¼šNG too  ç´™ w9420-too.mdãƒ»kekka 0ãƒ»sumi ã®è¡Œ 0ï¼ˆå›ã‚Šã¯æ®‹ã‚Š 95 ç§’ã‚’åˆ‡ã‚‹ã¨äººã‚’å‡ºã•ãªã„ï¼špool: 1 paper(s) waiting â€¦ done, 0 worker(s)ï¼‰â†’ æ—¢å®šã‚’ -RunMax 130 ã«æ›¿ãˆãŸ
-2 å›ç›®ï¼šOK too  ç´™ w9420-too.mdãƒ»kekka 1ãƒ»sumi ã®è¡Œ 1ãƒ»ä½œæ¥­å ´ã®è¡Œ 1ï¼ˆw9420-too.md works in <base>\wt\1 on nidaime/ww9420-too at 9248a056â€¦ï¼‰ãƒ»æ + nidaime/ww9420-tooãƒ»worktree 2ãƒ»æ­¢ã¾ã‚Šã®å¾…ã¡ã®è¡Œ 1ãƒ»omosaï¼šå®¶ã® tmp Trueï¼å®¶ã® json Falseï¼æã® json ç„¡ã„ï¼put ã®è¡Œ 0ï¼ˆ18.1 ç§’ï¼‰
-ç¶šãã®å›ï¼šOK too  ç¶šãã®å›ãƒ»kekka 1ãƒ»sumi ã®è¡Œ 1ãƒ»omosaï¼šå®¶ã® tmp Falseï¼å®¶ã® json Trueï¼æã® json v 1ãƒ»dai 2ãƒ»rows 0ï¼put ã®è¡Œ 1ï¼ˆ4.6 ç§’ï¼‰
+# tameshi20-too.ps1 -Ireta <hairu ã®å®¶>ï¼ˆ12-30 19:48ã€œ19:49ï¼‰
+OK too  † w9420-too.mdEkekka 1Esumi ‚Ìs 1Eì‹Æê‚Ìs 1iw9420-too.md works in <base>\wt\1 on nidaime/ww9420-too at f371238f2fe26da858f1b6e82e68754a701ba571jE} + nidaime/ww9420-tooEworktree 2E~‚Ü‚è‚Ì‘Ò‚¿‚Ìs 1EomosaF‰Æ‚Ì tmp True^‰Æ‚Ì json False^}‚Ì json –³‚¢^put ‚Ìs 0  i17.8 •bE<home>\AppData\Local\Temp\tameshi1912-too-194854-13172j
+OK too  ‘±‚«‚Ì‰ñE† w9420-too.mdEkekka 1Esumi ‚Ìs 1Eì‹Æê‚Ìs 1iw9420-too.md works in <base>\wt\1 on nidaime/ww9420-too at f371238f2fe26da858f1b6e82e68754a701ba571jE} + nidaime/ww9420-tooEworktree 2E~‚Ü‚è‚Ì‘Ò‚¿‚Ìs 1EomosaF‰Æ‚Ì tmp False^‰Æ‚Ì json True^}‚Ì json v 1Edai 2Erows 0^put ‚Ìs 1  i3.6 •bE<home>\AppData\Local\Temp\tameshi1912-too-194854-13172j
+
+# å‰ã®å›ï¼ˆç´™ 1911 ã‚’é‡ã­ã‚‹å‰ã®å­—ãƒ»push-mine 79b9a693ãƒ»sagyouba b80aab68ãƒ»19:41ã€œ19:44ï¼‰
+tameshi20.sh ã® 10 é€šã‚Šã¯åŒã˜çµæœï¼ˆå…¥ã‚‹ãƒ»äºŒåº¦ç›®ãƒ»b19ãƒ»æŒ‡ç´‹é•ã„ãƒ»å…ƒé•ã„ãƒ»å¾…ã¡ãƒ»å¾…ã¡ã®ä¸Šé™ãƒ»ç½®ã„ãŸå¾Œã®å´©ã‚Œãƒ»é€”ä¸­ã®è½ã¡ãƒ»æˆ»ã£ãŸå¾Œã®å†å…¥ã‚Œï¼‰ã€‚
+tameshi20-too.ps1 ã® 1 å›ç›®ï¼ˆ-RunMax 45ï¼‰ï¼šNG too  ç´™ w9420-too.mdãƒ»kekka 0ãƒ»sumi ã®è¡Œ 0ï¼ˆå›ã‚Šã¯æ®‹ã‚Š 95 ç§’ã‚’åˆ‡ã‚‹ã¨äººã‚’å‡ºã•ãªã„ï¼špool: 1 paper(s) waiting â€¦ done, 0 worker(s)ï¼‰â†’ æ—¢å®šã‚’ -RunMax 130 ã«æ›¿ãˆãŸã€‚2 å›ç›®ãƒ»ç¶šãã®å›ã¨ã‚‚ OK tooï¼ˆä¸Šã¨åŒã˜å½¢ï¼‰ã€‚

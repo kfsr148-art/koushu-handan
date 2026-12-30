@@ -9,8 +9,8 @@
 #
 #   Get-Sagyouba      : under ONE lock for the machine (named mutex, never taken over), take a place that is
 #                       free and clean; make it when it is missing. Returns @{Ok; Dir; Mark; Slot; Seen; Why}.
-#   Start-SagyoubaEda : under the same lock, fetch origin again and cut branch nidaime/w<paper> from
-#                       origin/main in the place. Returns @{Ok; Branch; Head; Why}.
+#   Start-SagyoubaEda : fetch origin again (w1911: inside the push lock, before this lock), then under this
+#                       lock cut branch nidaime/w<paper> from origin/main in the place. Returns @{Ok; Branch; Head; Why; Note}.
 #   Exit-Sagyouba     : let the place go (only a mark that is still ours; the mark is overwritten, never removed).
 #
 #   A place is NOT used (left exactly as it is, the next one is looked at) when:
@@ -20,6 +20,12 @@
 #     - git status shows anything (half-written work, a new file).
 #   Nothing here ever removes, resets, cleans or forces anything.
 $script:SgbLockName = 'Local\NidaimeSagyouba'
+# w1911: every fetch of the clone (and of its places) writes the SAME refs/remotes/origin/main of the clone's
+#   git dir. w1907 hachi-a: a place fetched under this lock while push-mine fetched under the push lock, and
+#   the push-mine fetch fell with "cannot lock ref". So all those fetches now run inside the PUSH lock
+#   (the same name as push-mine.ps1; the proof copy renames both), and "cannot lock ref" is fetched again
+#   after 5 s, up to 3 times. Lock order is always: (this lock ->) push lock; push-mine never takes this lock.
+$script:SgbPushLockName = 'Local\ClaudeGitPushGate'
 $script:SgbCone = @('.githooks', '.claude', 'parts', 'tools')
 $script:SgbLeft = @('index.lock', 'HEAD.lock', 'rebase-merge', 'rebase-apply', 'MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'BISECT_LOG', 'sequencer')
 
@@ -53,6 +59,24 @@ function Enter-SgbLock([int]$waitSec) {
   return $mx
 }
 function Exit-SgbLock($mx) { if ($mx) { try { $mx.ReleaseMutex() } catch { }; try { $mx.Dispose() } catch { } } }
+function Invoke-SgbFetchLocked([string]$dir, [int]$waitSec) {
+  # w1911: fetch origin in $dir inside the push lock; "cannot lock ref" -> 5 s, again, up to 3 times.
+  #   Returns @{ Code; Out; Note }. Code -1 = the push lock was not got in $waitSec s (nothing fetched).
+  $pm = New-Object System.Threading.Mutex($false, $script:SgbPushLockName); $got = $false
+  $t0 = Get-Date
+  try { $got = $pm.WaitOne($waitSec * 1000) } catch [System.Threading.AbandonedMutexException] { $got = $true }
+  if (-not $got) { $pm.Dispose(); return @{ Code = -1; Out = @('the push lock was not got in ' + $waitSec + ' s'); Note = 'push lock not got' } }
+  $note = 'push lock waited ' + [Math]::Round(((Get-Date) - $t0).TotalSeconds, 1) + ' s'
+  try {
+    $f = Invoke-SgbGit @('-C', $dir, 'fetch', '-q', 'origin')
+    for ($i = 1; $i -le 3 -and $f.Code -ne 0 -and (($f.Out -join "`n") -match 'cannot lock ref'); $i++) {
+      $note += ('; w1911 fetch retry ' + $i + '/3: ' + (($f.Out | Select-Object -Last 1) -join ''))
+      Start-Sleep -Seconds 5
+      $f = Invoke-SgbGit @('-C', $dir, 'fetch', '-q', 'origin')
+    }
+    return @{ Code = $f.Code; Out = $f.Out; Note = $note }
+  } finally { try { $pm.ReleaseMutex() } catch { }; try { $pm.Dispose() } catch { } }
+}
 
 function Get-SgbWhy([string]$clone, [string]$dir) {
   # '' = a worktree of $clone that is clean and has nothing git left behind; else the reason it is not used
@@ -70,8 +94,10 @@ function Get-SgbWhy([string]$clone, [string]$dir) {
 }
 function New-SgbPlace([string]$clone, [string]$dir) {
   # '' = made (sparse minimum, detached at origin/main, clean); else why not. Called under the lock.
-  $f = Invoke-SgbGit @('-C', $clone, 'fetch', '-q', 'origin')
-  if ($f.Code -ne 0) { return ('fetch failed (' + $f.Code + ')') }
+  # w1911: inside the push lock (short wait: this lock is held meanwhile). Lock not got -> no fetch here
+  #   (origin/main is already in the clone; Start-SagyoubaEda fetches again before the branch is cut).
+  $f = Invoke-SgbFetchLocked $clone 30
+  if ($f.Code -ne 0 -and $f.Code -ne -1) { return ('fetch failed (' + $f.Code + '): ' + (($f.Out | Select-Object -Last 1) -join '')) }
   $dirF = $dir -replace '\\', '/'
   $a = Invoke-SgbGit @('-C', $clone, 'worktree', 'add', '--no-checkout', '--detach', $dirF, 'origin/main')
   if ($a.Code -ne 0) { return ('worktree add failed (' + $a.Code + '): ' + (($a.Out | Select-Object -Last 1) -join '')) }
@@ -108,13 +134,14 @@ function Get-Sagyouba([string]$Clone, [string]$Base, [int]$N = 8, [int]$WaitSec 
 
 function Start-SagyoubaEda($Sgb, [string]$Paper, [string]$Clone, [int]$WaitSec = 120) {
   $ErrorActionPreference = 'Continue'
+  $dir = $Sgb.Dir
+  # w1911: the fetch runs inside the push lock, BEFORE this lock is taken (pushes hold the push lock for long;
+  #   waiting for it here must not keep the other papers from taking a place). The place is already ours (mark).
+  $f = Invoke-SgbFetchLocked $dir 600
+  if ($f.Code -ne 0) { return @{ Ok = $false; Why = ('fetch failed (' + $f.Code + '): ' + (($f.Out | Select-Object -Last 1) -join '')); Note = $f.Note } }
   $mx = Enter-SgbLock $WaitSec
-  if (-not $mx) { return @{ Ok = $false; Why = ('the work place lock was not got in ' + $WaitSec + ' s') } }
+  if (-not $mx) { return @{ Ok = $false; Why = ('the work place lock was not got in ' + $WaitSec + ' s'); Note = $f.Note } }
   try {
-    $dir = $Sgb.Dir
-    $f = Invoke-SgbGit @('-C', $dir, 'fetch', '-q', 'origin')
-    if ($f.Code -ne 0) { Start-Sleep -Seconds 2; $f = Invoke-SgbGit @('-C', $dir, 'fetch', '-q', 'origin') }
-    if ($f.Code -ne 0) { return @{ Ok = $false; Why = ('fetch failed (' + $f.Code + '): ' + (($f.Out | Select-Object -Last 1) -join '')) } }
     $w = Get-SgbWhy $Clone $dir
     if ($w) { return @{ Ok = $false; Why = ('the place is no longer clean: ' + $w) } }
     $br = 'nidaime/w' + (($Paper -replace '\.md$', '') -replace '[^A-Za-z0-9._-]', '-')
@@ -123,7 +150,7 @@ function Start-SagyoubaEda($Sgb, [string]$Paper, [string]$Clone, [int]$WaitSec =
     $s = Invoke-SgbGit @('-C', $dir, 'switch', '-q', '--no-track', '-c', $br, 'origin/main')
     if ($s.Code -ne 0) { return @{ Ok = $false; Why = ('switch failed (' + $s.Code + '): ' + (($s.Out | Select-Object -Last 1) -join '')) } }
     $h = Invoke-SgbGit @('-C', $dir, 'rev-parse', 'HEAD')
-    return @{ Ok = $true; Branch = $br; Head = (($h.Out | Select-Object -First 1) -join ''); Why = '' }
+    return @{ Ok = $true; Branch = $br; Head = (($h.Out | Select-Object -First 1) -join ''); Why = ''; Note = $f.Note }
   } finally { Exit-SgbLock $mx }
 }
 

@@ -1,7 +1,7 @@
 ﻿# 紙 1912：ireru20.ps1 ＝ 二代目に入れる直しを一度に入れる一本（ireru19.ps1 と同じ作り）。
 #   入れる物（w1912-haru/ato/ の五つ・重ねた順は README）：
 #     紙 1855・1863（ireru19 の中身）＋ 紙 1906（作業場を分ける：nidaime-shigoto・push-mine・sagyouba）＋
-#     紙 1909（止まりを出しの増えで見る：nidaime-shigoto）＋ 紙 1896 の二（見張りの重さを iki/omosa.json に置く：nidaime-iki・nidaime-shigoto・omosa-kazoe.js）
+#     紙 1911（fetch を押しの錠の中へ・cannot lock ref は 5 秒おき 3 回まで：push-mine・sagyouba）＋ 紙 1909（止まりを出しの増えで見る：nidaime-shigoto）＋ 紙 1896 の二（見張りの重さを iki/omosa.json に置く：nidaime-iki・nidaime-shigoto・omosa-kazoe.js）
 #   中でやる事：
 #     1 -Commit の版から w1912-haru/ato/ の五つを取り、SHA256 を下の決めた字（$ATO）と比べる。一つでも違えば何も変えずに終わる。
 #     2 家の今の指紋を見る。五つとも「前の形」（$MAE）か、五つとも「後の形」でなければ何も変えずに終わる。五つとも後なら「もう入っている」。
@@ -37,8 +37,8 @@ $NAI = '(無い)'
 $ATO = [ordered]@{
   'nidaime-shigoto.ps1' = '7d6120904c971e690a83629543cb098b93609fe70e4759af5bb083e49b9b1594'
   'nidaime-iki.ps1'     = 'ca917696ccf465a2ab094790d2332c238063859182eb4b23b9ee9fefa1c313d5'
-  'push-mine.ps1'       = '79b9a693c5de872da6043d5c5fd1568ec27922fab6628e81f10cd75d376bc158'
-  'sagyouba.ps1'        = 'b80aab68053532125e2b8246e8b4f28ecccb8df162e819901651c4a9425dd3f8'
+  'push-mine.ps1'       = 'd783397e507cb49f7a35a221fd9aa9136798b37443a6150e1b04d9f0db2eca4a'
+  'sagyouba.ps1'        = '37d2405b91a7b45cf105a9d308c0b9fad4efaaffd169055fad7c9f7a5f9bb8e2'
   'omosa-kazoe.js'      = '4aaf50b74d16e12a959be1c5c58f7dde181b6b805a03cebf4df7244f12b941c6'
 }
 # 前の形として受ける字（ファイルごと）：A＝今の二代目（12-30 に読んだ）・ireru19 を貼った後・前に無かった物は「無い」か後の字（ireru20 が戻した後）
@@ -46,7 +46,7 @@ $MAE = @{
   'nidaime-shigoto.ps1' = @('ef206a0f3070083ad626e3f9570ccc13cfde220742570b95022681d3c114da63', '1844fac5865bb3d61d05858078f48ee336a5b7ad8cff724aebdf8f4b4f172c19')
   'nidaime-iki.ps1'     = @('ce41cd69a640bee15dc596285e6bb76d0b27f7d998b9a1302992812fab95d4b3', '962854a4a3c9b0d6b3a5941286b8994d2375586da279bf8c9e1369af49bed027')
   'push-mine.ps1'       = @('c32870c29bcdd12416ae39cf46c1ff6eecaadc83858783504996a151c689a85a')
-  'sagyouba.ps1'        = @($NAI, 'b80aab68053532125e2b8246e8b4f28ecccb8df162e819901651c4a9425dd3f8')
+  'sagyouba.ps1'        = @($NAI, '37d2405b91a7b45cf105a9d308c0b9fad4efaaffd169055fad7c9f7a5f9bb8e2')
   'omosa-kazoe.js'      = @($NAI, '4aaf50b74d16e12a959be1c5c58f7dde181b6b805a03cebf4df7244f12b941c6')
 }
 $Names = @($ATO.Keys)
