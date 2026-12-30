@@ -1,0 +1,42 @@
+# hi(UTC)	na	kai  — 紙 1888：日ごとの回数だけ（会話の中身は書かない）
+2026-12-23	(記録)	1
+2026-12-24	(記録)	1
+2026-12-24	agent:web-fetch	9
+2026-12-24	mcp:claude_ai_GitHub	8
+2026-12-25	(記録)	1
+2026-12-25	agent:web-fetch	111
+2026-12-26	(記録)	1
+2026-12-26	agent:general-purpose	1
+2026-12-26	agent:web-fetch	157
+2026-12-27	(記録)	1
+2026-12-28	(記録)	1
+2026-12-28	agent:general-purpose	10
+2026-12-28	hook:block-wait.js|止め	56
+2026-12-28	hook:wide Grep, frame 1045|止め	1
+2026-12-29	(記録)	1
+2026-12-29	agent:(無指定)	42
+2026-12-29	agent:Explore	20
+2026-12-29	agent:general-purpose	265
+2026-12-29	agent:web-fetch	26
+2026-12-29	hook:PostToolUse:Read|hook_additional_context	26
+2026-12-29	hook:PreToolUse:Bash|hook_cancelled	3
+2026-12-29	hook:block-wait.js|止め	727
+2026-12-29	hook:hikimodoshi.js|hook_non_blocking_error	7
+2026-12-29	hook:hikimodoshi.js|hook_success	26
+2026-12-29	hook:wide Grep, frame 1045|止め	18
+2026-12-29	skill:hashi	1
+2026-12-29	skill:mawashi	1
+2026-12-30	(記録)	1
+2026-12-30	agent:(無指定)	3
+2026-12-30	agent:general-purpose	46
+2026-12-30	agent:hataraki-1	20
+2026-12-30	agent:hataraki-2	17
+2026-12-30	agent:hataraki-3	2
+2026-12-30	agent:web-fetch	2
+2026-12-30	hook:-e const cp=require('child_process'),f=p|止め	37
+2026-12-30	hook:Stop|hook_blocking_error	6
+2026-12-30	hook:block-wait.js|止め	97
+2026-12-30	hook:tome-kiroku.js|止め	8
+2026-12-30	hook:wide Grep, frame 1045|止め	1
+2026-12-30	mcp:claude_ai_GitHub	3
+2026-12-30	skill:caveman	1

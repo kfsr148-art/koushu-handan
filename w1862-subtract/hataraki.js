@@ -22,7 +22,10 @@ function list(dir, out) {
   console.log(files.length + ' files');
 }
 
+// 紙 1888：日ごとの回数（R.D[日][名]＝回数・日は UTC の YYYY-MM-DD）。前からの出力（M・表）は変えない。
+let CUR_D = null;
 function bump(M, key, ts, sec) {
+  if (CUR_D && ts) { const d = ts.slice(0, 10), o = CUR_D[d] || (CUR_D[d] = {}); o[key] = (o[key] || 0) + 1; }
   const r = M[key] || (M[key] = { n: 0, last: '', secs: [] });
   r.n++;
   if (ts && ts > r.last) r.last = ts;
@@ -35,6 +38,7 @@ function scan(listFile, from, to, out, t1839) {
   const R = { files: 0, top: 0, sub: 0, lines: 0, bad: 0, tsMin: '', tsMax: '', M: {}, seen: { BashPS: 0, Grep: 0, EditHandan: 0 },
     k1839: { 記録: 0, K09_検査: 0, K09_破り: 0, K06_断り: 0 } };
   const T = +t1839 || 0;
+  R.D = {}; CUR_D = R.D; R.days = {};   // 紙 1888：days＝記録の行が在った日（0 回の日でも記録が在れば数える）
   for (const f of files) {
     R.files++;
     const rel = norm(f).split('/projects/')[1] || '';
@@ -51,7 +55,7 @@ function scan(listFile, from, to, out, t1839) {
       R.lines++;
       let j; try { j = JSON.parse(l); } catch (e) { R.bad++; continue; }
       const ts = j.timestamp || '';
-      if (ts) { if (!R.tsMin || ts < R.tsMin) R.tsMin = ts; if (ts > R.tsMax) R.tsMax = ts; }
+      if (ts) { if (!R.tsMin || ts < R.tsMin) R.tsMin = ts; if (ts > R.tsMax) R.tsMax = ts; R.days[ts.slice(0, 10)] = 1; }
       const old = in1839 && ts && Date.parse(ts) < T;
       const c = j.message && j.message.content;
       if (j.type === 'attachment' && j.attachment) {
