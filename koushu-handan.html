@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-ver="1663">
+<html lang="ja" data-ver="1664">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1502,7 +1502,7 @@ window._koushuAmbient();
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#39a35f"/><stop offset="55%" stop-color="#1f7a3d"/><stop offset="100%" stop-color="#14542a"/></linearGradient>
     <linearGradient id="bd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f9457"/><stop offset="100%" stop-color="#155a2c"/></linearGradient>
   </defs></svg>
-  <div id="verTag">v1663</div>
+  <div id="verTag">v1664</div>
   <div id="portraitWarn" aria-hidden="true">
     <div class="pw-icon">📱➡️🔄</div>
     <div class="pw-text">画面を横向きにしてください</div>
@@ -4812,6 +4812,8 @@ function advDecodeWav(ab) {
     segs.forEach(function(s){ if(s.v) audio.push({ name: s.v, opt: true, gap: audio.length ? 0.07 : 0 }); });
     return { text: segs.map(function(s){ return s.t; }).join(''), audio: audio, segs: segs };
   }
+  /* 紙 1853：設定の「セリフ」の釦の控え（serifuSwitch '1'＝短い・'0'＝長い）。'0' の時だけ長い。無い・読めない時は短い */
+  function serifuShortOn(){ try { return localStorage.getItem('serifuSwitch') !== '0'; } catch(e){ return true; } }
   function advMimi(a, tiles, attack, tone, sc){
     const m = advMimiScene(a, tiles, attack);
     if(!m || !/^([ESWNPFC]|[mps][1-9])$/.test(m.code)) return null;
@@ -4821,8 +4823,6 @@ function advDecodeWav(ab) {
     window._advCtx = { mimi: m, attack: attack, vkey: key, scene: scene };
     return { key: key, text: o.text, audio: o.audio, scene: scene || undefined };
   }
-  /* 紙 1853：設定の「セリフ」の釦の控え（serifuSwitch '1'＝短い・'0'＝長い）。'0' の時だけ長い。無い・読めない時は短い */
-  function serifuShortOn(){ try { return localStorage.getItem('serifuSwitch') !== '0'; } catch(e){ return true; } }
   function adviceFor(a, tiles, attack){
     try {
       if(!a || a.tooMany) return null;

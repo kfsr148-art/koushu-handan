@@ -2654,6 +2654,8 @@ function advDecodeWav(ab) {
     segs.forEach(function(s){ if(s.v) audio.push({ name: s.v, opt: true, gap: audio.length ? 0.07 : 0 }); });
     return { text: segs.map(function(s){ return s.t; }).join(''), audio: audio, segs: segs };
   }
+  /* 紙 1853：設定の「セリフ」の釦の控え（serifuSwitch '1'＝短い・'0'＝長い）。'0' の時だけ長い。無い・読めない時は短い */
+  function serifuShortOn(){ try { return localStorage.getItem('serifuSwitch') !== '0'; } catch(e){ return true; } }
   function advMimi(a, tiles, attack, tone, sc){
     const m = advMimiScene(a, tiles, attack);
     if(!m || !/^([ESWNPFC]|[mps][1-9])$/.test(m.code)) return null;
@@ -2663,8 +2665,6 @@ function advDecodeWav(ab) {
     window._advCtx = { mimi: m, attack: attack, vkey: key, scene: scene };
     return { key: key, text: o.text, audio: o.audio, scene: scene || undefined };
   }
-  /* 紙 1853：設定の「セリフ」の釦の控え（serifuSwitch '1'＝短い・'0'＝長い）。'0' の時だけ長い。無い・読めない時は短い */
-  function serifuShortOn(){ try { return localStorage.getItem('serifuSwitch') !== '0'; } catch(e){ return true; } }
   function adviceFor(a, tiles, attack){
     try {
       if(!a || a.tooMany) return null;
