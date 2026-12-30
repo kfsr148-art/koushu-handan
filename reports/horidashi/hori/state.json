@@ -13,11 +13,11 @@
   "false",
   "positive"
  ],
- "legs": 4,
+ "legs": 5,
  "done": false,
  "notified": false,
- "total": 48826,
- "newThisRun": 339,
+ "total": 48828,
+ "newThisRun": 341,
  "droppedThisRun": 5,
  "covered": {
   "d-hn|claude 止まり": {
@@ -129,8 +129,8 @@
    "at": "2026-12-29T10:35:12.637Z"
   },
   "d-devto|": {
-   "top": 1798650958000,
-   "at": "2026-12-30T18:05:23.160Z"
+   "top": 1798655635000,
+   "at": "2026-12-30T19:19:07.128Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -690,80 +690,81 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 105
+    "page": 145
    },
-   "pages": 104,
-   "got": 10400,
-   "neu": 14,
+   "pages": 145,
+   "got": 14358,
+   "neu": 16,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798655635000,
-   "zeroRun": 7,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 34,
+   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-npm|claude 空振り": {
    "src": "d-npm",
    "q": "claude 空振り",
    "cur": {
-    "from": 6750
+    "from": 14250
    },
-   "pages": 27,
-   "got": 6750,
+   "pages": 57,
+   "got": 14250,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798658095742,
-   "zeroRun": 27,
-   "waitUntil": 1798658232724,
-   "limits": 1,
+   "zeroRun": 57,
+   "waitUntil": 1798658727890,
+   "limits": 7,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude false": {
    "src": "d-npm",
    "q": "claude false",
    "cur": {
-    "from": 7000
+    "from": 14000
    },
-   "pages": 28,
-   "got": 7000,
+   "pages": 56,
+   "got": 14000,
    "neu": 3,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798658095742,
-   "zeroRun": 17,
-   "waitUntil": 1798658234824,
-   "limits": 1,
+   "top": 1798658177565,
+   "zeroRun": 45,
+   "waitUntil": 1798658727186,
+   "limits": 7,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude positive": {
    "src": "d-npm",
    "q": "claude positive",
    "cur": {
-    "from": 7500
+    "from": 13750
    },
-   "pages": 30,
-   "got": 7500,
+   "pages": 55,
+   "got": 13750,
    "neu": 9,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798658095742,
-   "zeroRun": 20,
-   "waitUntil": 1798658236923,
-   "limits": 1,
+   "top": 1798658177565,
+   "zeroRun": 45,
+   "waitUntil": 1798658725783,
+   "limits": 7,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-30T19:10:42.934Z",
+ "legAt": "2026-12-30T19:18:27.745Z",
  "press": "52816091855",
- "pressLegs": 4,
+ "pressLegs": 5,
  "pressPress": "52816091855",
- "updatedAt": "2026-12-30T19:17:07.499Z"
+ "updatedAt": "2026-12-30T19:24:27.891Z"
 }
