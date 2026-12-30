@@ -49,7 +49,7 @@ $OKI = [ordered]@{
 # 後の字（commit に入った LF の字）
 $ATO = @{
   'nidaime-shigoto.ps1'        = 'ecb19bb0b9b5786d83b8d3ad964862c8001c991ff5969c6e8f56ffeebd91a18f'
-  'sagyouba.ps1'               = '5596602f00b9d7ea8b2595ebd69dcd38ea020c0fd31532daa3c8fb3bbd3d3edb'
+  'sagyouba.ps1'               = 'f55bd16cc993ea5a9eae6f73699f304333246107f7dad54d195d0a92575fc351'
   'omosa-kazoe.js'             = '2f18de8351f87f2fe3452f208107957cbbe000e13257d5046188e36ae7df3454'
   'hooks-w1166\byou-tasu.js'   = 'ada39793dc6a3dc77425f7b2f0d01252d9435c531e4793611890f138d87f8b49'
   'hooks-w1166\block-wait.js'  = 'd0cf1563e5e6f873a2393c223fdc4aa90e61fafab939f41fe4ae0016bb313e68'

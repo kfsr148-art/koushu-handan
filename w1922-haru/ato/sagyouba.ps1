@@ -96,7 +96,10 @@ function New-SgbPlace([string]$clone, [string]$dir) {
   # '' = made (sparse minimum, detached at origin/main, clean); else why not. Called under the lock.
   # w1911: inside the push lock (short wait: this lock is held meanwhile). Lock not got -> no fetch here
   #   (origin/main is already in the clone; Start-SagyoubaEda fetches again before the branch is cut).
-  $f = Invoke-SgbFetchLocked $clone 30
+  # w1922: no wait at all (was 30 s). 12 at once: a push holds the push lock 30-60 s, and waiting for it HERE
+  #   held this lock too, so the papers behind could not take a place in their 60-120 s (w1922 juuni-2:
+  #   place 3 waited 36 s, 8 papers "the work place lock was not got in 60 s"). Free -> fetch; held -> make without it.
+  $f = Invoke-SgbFetchLocked $clone 0
   if ($f.Code -ne 0 -and $f.Code -ne -1) { return ('fetch failed (' + $f.Code + '): ' + (($f.Out | Select-Object -Last 1) -join '')) }
   $dirF = $dir -replace '\\', '/'
   $a = Invoke-SgbGit @('-C', $clone, 'worktree', 'add', '--no-checkout', '--detach', $dirF, 'origin/main')

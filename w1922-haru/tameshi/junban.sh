@@ -6,7 +6,8 @@
 #   (w1911 junban.sh with: 12 papers, w1922 paths and lock names. Copies are never removed by this script.)
 #   Resumable: a label that already has "## done <label>" in kekka.md is skipped, so a cut run goes on from there.
 D=$(cd "$(dirname "$0")" && pwd); K="$D/kekka.md"; [ -f "$K" ] || printf '# w1922 tameshi kekka\n\n' > "$K"
-for pair in juuni-1:juuni juuni-2:juuni; do
+PAIRS=${*:-juuni-1:juuni juuni-2:juuni}   # w1922: labels may be given (e.g. juuni-3:juuni juuni-4:juuni after the sagyouba fix)
+for pair in $PAIRS; do
   L=${pair%%:*}; G=${pair##*:}
   grep -q "^## done $L\$" "$K" && { echo "skip $L"; continue; }
   N="$L-$(date +%H%M%S)"; T="C:/Users/kokoa/research/w1922-utsushi/$N"
@@ -19,4 +20,4 @@ for pair in juuni-1:juuni juuni-2:juuni; do
     for f in "$T"/kekka/*.json; do printf '\n<details><summary>%s</summary>\n\n```\n%s\n```\n</details>\n' "$(basename "$f")" "$(cat "$f")"; done
     printf '\n'; } >> "$K"
 done
-echo "all groups done" >> "$K"
+echo "all groups done ($PAIRS)" >> "$K"

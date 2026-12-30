@@ -21,7 +21,7 @@ $ATO = [ordered]@{
   'nidaime-shigoto.ps1' = 'ecb19bb0b9b5786d83b8d3ad964862c8001c991ff5969c6e8f56ffeebd91a18f'
   'nidaime-iki.ps1'     = 'ca917696ccf465a2ab094790d2332c238063859182eb4b23b9ee9fefa1c313d5'
   'push-mine.ps1'       = 'd783397e507cb49f7a35a221fd9aa9136798b37443a6150e1b04d9f0db2eca4a'
-  'sagyouba.ps1'        = '5596602f00b9d7ea8b2595ebd69dcd38ea020c0fd31532daa3c8fb3bbd3d3edb'
+  'sagyouba.ps1'        = 'f55bd16cc993ea5a9eae6f73699f304333246107f7dad54d195d0a92575fc351'
   'omosa-kazoe.js'      = '2f18de8351f87f2fe3452f208107957cbbe000e13257d5046188e36ae7df3454'
 }
 $base = $(if ($Tsuzuki) { $Tsuzuki } else { Join-Path $env:TEMP ('tameshi1922-too-' + (Get-Date -Format 'HHmmss') + '-' + $PID) })
