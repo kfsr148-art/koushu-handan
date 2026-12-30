@@ -1,0 +1,136 @@
+番号	元（ファイル:行）	決め（40字ほどに縮める）	種（決め／写し／説明）	写し元	分け（止める／知らせる／効いていない／字だけ／見られない・種=決め の時だけ）	止める物	一台目	訳（短く・確かめた台本の名と行）
+G055	.claude/rules/hontai.md:12	版の三箇所が同じ commit で同じ値	写し	G146				rules の頭「SKILL の節の写し」・字は G146 と同じ
+G056	.claude/rules/hontai.md:15	analyze・bestShapeOneSuit も段と見込みで着手・止まらずやらない側	写し	G147				字は G147 と同じ
+G057	.claude/rules/hontai.md:16	shanten は外へ持ち上げ・写しは廃した・㉒が見張る	写し	G148				字は G148 と同じ
+G058	.claude/rules/hontai.md:17	見た目の直しも検収待ちを立てず実機:に合格を書く	写し	G149				字は G149 と同じ
+G059	.claude/rules/hontai.md:18	仕組みは一つ選び訳を一行・言葉絵位置は候補を札に	写し	G150				字は G150 と同じ
+G060	.claude/rules/hontai.md:19	人手待ちは待ちを立てず未検収:へ（人手待ち）	写し	G151				字は G151 と同じ
+G061	.claude/rules/hontai.md:22	本体に触る前に SKILL.md を読む	写し	G152				字は G152 と同じ
+G062	.claude/rules/hontai.md:25	押す的は44px以上・間隔8px・箱そのものを44px	写し	G153				字は G153 と同じ
+G063	.claude/rules/hontai.md:26	overflow:auto の箱の中で疑似要素で判定を広げない	写し	G154				字は G154 と同じ
+G064	.claude/rules/hontai.md:29	ヨシは現場猫だけ・兎も言わない・⑨が見張る	写し	G155				字は G155 と同じ
+G065	.claude/rules/hontai.md:30	名簿の外・対象外（探偵編・人柄七人など）	写し	G156				字は G156 と同じ
+G066	.claude/rules/hontai.md:33	判定獣の対応（虎・龍・鳥／羊・鼠）を崩さない	写し	G157				字は G157 と同じ
+G067	.claude/rules/hontai.md:34	一索の鳥は無言・結果絵の中の吹き出しだけ許す	写し	G158				字は G158 と同じ
+G068	.claude/rules/hontai.md:35	遊んでいる最中の画面に現場猫を出さない	写し	G159				字は G159 と同じ
+G069	.claude/rules/hontai.md:38	同時◯羽（birds）とノルマ◯羽（quota）を混ぜない	写し	G160				字は G160 と同じ
+G070	.claude/rules/hontai.md:41	window に診断口を生やさない・analyze 内部を公開しない	写し	G164				字は G164 と同じ
+G071	.claude/rules/hontai.md:44	⑦の合格：溢れ無し・判定後 .next-hand-row が視野内	写し	G165				字は G165 と同じ
+G072	.claude/rules/hontai.md:45	判定後の縦溢れ・送れる箱・…で切る箱は数えない	写し	G166				字は G166 と同じ
+G073	.claude/rules/hontai.md:48	Service Worker は採らない・ver.txt の更新経路	写し	G189				字は G189 と同じ
+G074	.claude/rules/kensa.md:17	check-all の速い版とフル版の中身	写し	G169				字は G169 と同じ
+G075	.claude/rules/kensa.md:18	速い版もフル版も手元で回さない・雲の返り先	写し	G170				字は G170 と同じ
+G076	.claude/rules/kensa.md:19	⑬は既知例外なしのゼロ基準	写し	G171				字は G171 と同じ
+G077	.claude/rules/kensa.md:20	構文検査の後一度で commit・押す・落ちたら前へ直す	写し	G172				字は G172 と同じ
+G078	.claude/rules/kensa.md:21	push 前は pre-push が回る・hooksPath を一度だけ	写し	G173				字は G173 と同じ
+G079	.claude/rules/koe.md:16	声は m4a・24kHz・mono・24kbps を雲で作る	写し	G194				字は G194 と同じ
+G080	.claude/rules/koe.md:17	公開は今使う声だけ・台帳を作り直して一緒に commit	写し	G195				字は G195 と同じ
+G081	.claude/rules/koe.md:18	公開の荷は 1GB の手前・足す前に見込み	写し	G196				字は G196 と同じ
+G082	.claude/rules/panel.md:15	画面の直しは実機:に合格の形を書く	写し	G190				字は G190 と同じ
+G083	.claude/rules/panel.md:16	panel の版は五箇所が同じ commit で同じ値	写し	G191				字は G191 と同じ
+G084	.claude/rules/panel.md:19	panel を変えたら押す前に panel-check --static	写し	G197				字は G197 と同じ
+G085	.claude/rules/panel.md:20	ブラウザ込みの panel-check は手元で回さない	写し	G198				字は G198 と同じ
+G086	.claude/rules/panel.md:21	新しい表示・釦・送りは同じ commit で検査を足す	写し	G199				字は G199 と同じ
+G087	.claude/rules/serifu.md:13	台詞に触れたら serifu-extract の再抽出まで	写し	G167				字は G167 と同じ
+G088	.claude/rules/serifu.md:14	pre-push の --check が落ちたら編集の済みを見る	写し	G168				字は G168 と同じ
+G089	.claude/rules/sozai.md:15	元絵 *_src.png を消さない・同名で作り直さない	写し	G182				字は G182 と同じ
+G090	.claude/rules/sozai.md:16	透過素材は暗背景と白地の二枚で目視	写し	G183				字は G183 と同じ
+G091	.claude/rules/sozai.md:17	焼き付けは四枚だけ消してよい	写し	G184				字は G184 と同じ
+G092	.claude/rules/sozai.md:18	白抜きに明るさを使わない（縁から繋がる白だけ）	写し	G185				字は G185 と同じ
+G093	.claude/rules/sozai.md:19	弧のコマを焼き直したら暗背景で新旧を見比べる	写し	G186				字は G186 と同じ
+G094	.claude/rules/sozai.md:20	内側の白い袋は透過・人が目視で指定	写し	G187				字は G187 と同じ
+G095	.claude/rules/sozai.md:21	EDA_FOOT と体軸は目視読みが最終	写し	G188				字は G188 と同じ
+G125	.claude/skills/koushu-handan-dev/SKILL.md:51	台詞の一人称・呼称を同じキャラの既存に揃える	決め		見られない		同じ	口調が合うかは判断。serifu-extract.js:76 の「口調の混入」は他人の口癖を数えるだけで、同じキャラに揃っているかは見ない
+G126	.claude/skills/koushu-handan-dev/SKILL.md:52	語尾・口調（である／ですます／体言止め）を揃える	決め		見られない		同じ	同上（判断）
+G127	.claude/skills/koushu-handan-dev/SKILL.md:53	句読点・記号（!・〜・…）の有無と量を揃える	決め		見られない		同じ	「量が揃う」は既存との比べの判断
+G128	.claude/skills/koushu-handan-dev/SKILL.md:54	漢字を開くか閉じるかを揃える	決め		見られない		同じ	判断
+G129	.claude/skills/koushu-handan-dev/SKILL.md:62	仮データ・ダミーの手牌・固定した戻り値を残さない	決め		見られない		同じ	何が仮かは書いた者の判断。check.js にも pre-push にも見る項目なし
+G130	.claude/skills/koushu-handan-dev/SKILL.md:63	分岐へ強制で入れる旗・条件の書き換えを残さない	決め		見られない		同じ	同上（本来の条件か機械では分からない）
+G131	.claude/skills/koushu-handan-dev/SKILL.md:64	デバッグ用 console.log／alert を残さない	決め		字だけ		分からない（倉・雲は同じで見ない）	本体の <script> を grep すれば見られる形。check.js（①〜㉓）・pre-push・pre-commit に console.log／alert を数える所なし
+G132	.claude/skills/koushu-handan-dev/SKILL.md:65	一時的にコメントアウトした本来の処理を戻す	決め		見られない		同じ	どれが本来の処理かは判断
+G133	.claude/skills/koushu-handan-dev/SKILL.md:66	検証用に足した表示要素を残さない	決め		見られない		同じ	どれが検証用かは判断
+G134	.claude/skills/koushu-handan-dev/SKILL.md:74	data-ver の置き場（html の冒頭）	説明					置き場の説明。決めは作法4
+G135	.claude/skills/koushu-handan-dev/SKILL.md:75	verTag の置き場（div id=verTag）	説明					置き場の説明
+G136	.claude/skills/koushu-handan-dev/SKILL.md:76	ver.txt の置き場（直下・版番号だけ一行）	説明					置き場の説明
+G137	.claude/skills/koushu-handan-dev/SKILL.md:99	表：依頼された範囲だけを変えたか	写し	CLAUDE.md 作法3				納品前の表は §4 の言い直し
+G138	.claude/skills/koushu-handan-dev/SKILL.md:100	表：置換は全部一意を確かめたか	決め		止める	Edit の道具（old_string が一意でなければ断る）	同じ	Edit の道具は一致が二つ以上なら書かない（道具の決め）。node の String.replace・sed は見ないが、作法28 で置換は Edit と決めてあるので大事な所は止まる
+G139	.claude/skills/koushu-handan-dev/SKILL.md:101	表：node --check を通したか	写し	CLAUDE.md 作法18（作法7）				（止める物の記録：pre-push:51〜 が本体 <script> と直下 .js の構文を見て push を止める・check.js ③）
+G140	.claude/skills/koushu-handan-dev/SKILL.md:102	表：台詞は既存の口調に合わせたか	写し	G125〜G128				§7 の言い直し
+G141	.claude/skills/koushu-handan-dev/SKILL.md:103	表：テスト用のシムを除去したか	写し	G129〜G133				§8 の言い直し
+G142	.claude/skills/koushu-handan-dev/SKILL.md:104	表：版の三箇所が一致しているか	写し	CLAUDE.md 作法4				（止める物の記録：pre-commit:64・71 が ver.txt と data-ver を見る・verTag は check.js ① が check.yml で見る）
+G143	.claude/skills/koushu-handan-dev/SKILL.md:105	表：枠に無いのに analyze・bestShapeOneSuit に触れていないか	写し	CLAUDE.md 作法5				§10 の言い直し
+G144	.claude/skills/koushu-handan-dev/SKILL.md:106	表：部品と一枚が揃っているか（split-build check）	写し	G200b				§1 と作法52 四の言い直し
+G145	.claude/skills/koushu-handan-dev/SKILL.md:107	表：commit と push を行ったか	写し	CLAUDE.md 作法6				§11 の言い直し
+G146	.claude/skills/koushu-handan-dev/SKILL.md:114	版の三箇所が同じ commit で同じ値	写し	CLAUDE.md 作法4				（止める物の記録：pre-commit:64 が koushu-handan.html だけ入れた回を止め・:71 が ver.txt と data-ver の食い違いを止める・verTag は check.js:116 ① が check.yml で見て配信を止める）
+G147	.claude/skills/koushu-handan-dev/SKILL.md:117	analyze・bestShapeOneSuit も段と見込みで着手・止まらずやらない側	写し	CLAUDE.md 作法5・作法59
+G148	.claude/skills/koushu-handan-dev/SKILL.md:118	shanten は外へ持ち上げ・写しは廃した・㉒が見張る	写し	CLAUDE.md 作法5				（止める物の記録：check.js:1934 ㉒・check.yml）
+G149	.claude/skills/koushu-handan-dev/SKILL.md:119	見た目の直しも検収待ちを立てず実機:に合格を書く	写し	CLAUDE.md 作法24・作法5
+G150	.claude/skills/koushu-handan-dev/SKILL.md:120	仕組みは一つ選び訳を一行・言葉絵位置は候補を札に	写し	CLAUDE.md 作法5・作法60
+G151	.claude/skills/koushu-handan-dev/SKILL.md:121	人手待ちは待ちを立てず未検収:へ（人手待ち）	写し	CLAUDE.md 守る物 一行目・作法27
+G152	.claude/skills/koushu-handan-dev/SKILL.md:124	本体に触る前に SKILL.md を読む	写し	CLAUDE.md 作法7
+G153	.claude/skills/koushu-handan-dev/SKILL.md:127	押す的は44px以上・間隔8px・箱そのものを44px	決め		字だけ		分からない（倉・雲は同じで見ない）	CLAUDE.md の「当たり判定 44px」の細部。check.js は本体の的の大きさを測らない（44 の当たりは無い・⑦:581 は指が届くかだけ）。panel-check の 44px はパネルの釦だけ
+G154	.claude/skills/koushu-handan-dev/SKILL.md:128	overflow:auto の箱の中で疑似要素で判定を広げない	決め		字だけ		分からない（倉・雲は同じで見ない）	CSS の字面で見られる形だが check.js は見ない（:764 は .tile.pick::before の 4px を見逃す側に使うだけ）
+G155a	.claude/skills/koushu-handan-dev/SKILL.md:131	ヨシは現場猫だけ（枝豆・紳士・虎・投票欄に出さない）	決め		止める	check.yml（check.js ⑨）	同じ	check.js:1037 ⑨ が枝豆・紳士の助言・MASCOT_WORDS・投票欄の eda／ai を切り出しヨシを数えて落とす→配信が止まる（commit・push は止めない）
+G155b	.claude/skills/koushu-handan-dev/SKILL.md:131	兎も言わない（攻めだ。守りだ。の言い切り）	決め		字だけ		分からない（倉・雲は同じで見ない）	⑨ の範囲に兎・羊・鼠は無い（check.js:1055〜1061）。字にも「⑨の外」とある
+G156	.claude/skills/koushu-handan-dev/SKILL.md:132	名簿の外・対象外（探偵編の猫・人柄七人・誤診記録）	説明					G155 の範囲の説明
+G157	.claude/skills/koushu-handan-dev/SKILL.md:135	判定獣の対応（攻め虎・龍・鳥／守り羊・鼠）を崩さない	決め		字だけ		分からない（倉・雲は同じで見ない）	check.js に羊・鼠の当たりなし。⑩:1079 は攻守の境目（子の線）だけ
+G158	.claude/skills/koushu-handan-dev/SKILL.md:136	一索の鳥は無言・結果絵の中の吹き出しだけ許す	決め		字だけ		分からない（倉・雲は同じで見ない）	鳥の要素に字が付くかは DOM で見られる形。check.js ⑩・⑯〜⑱ は定数と動きだけ
+G159	.claude/skills/koushu-handan-dev/SKILL.md:137	遊んでいる最中の画面に現場猫を出さない	決め		字だけ		分からない（倉・雲は同じで見ない）	⑦ の torimenu 等で画面は開くが現場猫の有無は見ない
+G160	.claude/skills/koushu-handan-dev/SKILL.md:140	同時◯羽（birds）とノルマ◯羽（quota）を混ぜて書かない	決め		字だけ		分からない（倉・雲は同じで見ない）	check.js:1082 ⑩ は birds・quota の値だけ見て、書き分けの字は見ない
+G161	.claude/skills/koushu-handan-dev/SKILL.md:143	検査は写しに probe・本体へ仕掛けを入れない・無ければ飛ばす	決め		字だけ		分からない（倉・雲は同じで見ない）	CLAUDE.md 作法14 の細部（headless・--dump-dom・base64・写しごと消す）。本体へ仕掛けが入ったかを見る物なし
+G162	.claude/skills/koushu-handan-dev/SKILL.md:144	作り値は偽の送り手へ・本物の ntfy・push・commit を叩かない	写し	CLAUDE.md 作法14
+G163	.claude/skills/koushu-handan-dev/SKILL.md:145	偽の枠に差し替える間は訴えを鳴らさず記録には残す	決め		字だけ		分からない（倉・雲は同じで見ない）	鳴らした・鳴らさないを見る物は目録に無い
+G164	.claude/skills/koushu-handan-dev/SKILL.md:148	window に診断口を生やさない・analyze 内部を公開しない	決め		字だけ		分からない（倉・雲は同じで見ない）	CLAUDE.md「診断口を残さない」の細部。check.js:1384 は自分が口を使わないと書くだけで、本体の window への足しは見ない
+G165	.claude/skills/koushu-handan-dev/SKILL.md:151	⑦の合格：溢れ無し・判定後 .next-hand-row が視野内	決め		止める	check.yml（check.js ⑦）	同じ	check.js:723 ⑦・:547／:899 が末尾の二択の行が視野内かを見て落とす→配信が止まる
+G166	.claude/skills/koushu-handan-dev/SKILL.md:152	判定後の縦溢れ・送れる箱・…で切る箱は数えない	決め		止める	check.yml（check.js ⑦）	同じ	⑦ の数え方の決め。check.js:502（縦は咎めない）・:534（送れる箱）・:539（…）が実装し、hidden は数えて落とす
+G167a	.claude/skills/koushu-handan-dev/SKILL.md:155	台詞に触れたら serifu-extract で再抽出（版上げと編集の後）	写し	CLAUDE.md 作法17
+G167b	.claude/skills/koushu-handan-dev/SKILL.md:155	口調の混入検査まで含めて納品	決め		知らせる	serifu-extract.js（混入を数えて serifu.txt に書く）	同じ	serifu-extract.js:303「機械で当たっただけ」・:370 件数を出すだけで止めない
+G167c	.claude/skills/koushu-handan-dev/SKILL.md:155	二冊は手で書き換えず --check で本体と合わせる	決め		止める	pre-push（serifu-extract.js --check）	同じ	pre-push:88〜130 が押す commit の字で --check を回し、ずれたら push を止める
+G168	.claude/skills/koushu-handan-dev/SKILL.md:156	pre-push の --check が落ちたら編集の済みを先に見る	決め		見られない		同じ	落ちた後の見立ての順。判断
+G169	.claude/skills/koushu-handan-dev/SKILL.md:159	check-all の中身（速い版の視野・フル版の視野）	説明					検査そのものの説明
+G170a	.claude/skills/koushu-handan-dev/SKILL.md:160	速い版もフル版も手元で回さない	写し	CLAUDE.md 作法18				（止める物の記録：block-wait.js:171 前面の check-all・heavy-local.js:32 check／check-all を弾く。この手番でも grep の字に check-all があって弾かれた）
+G170b	.claude/skills/koushu-handan-dev/SKILL.md:160	手で起こすなら kumo-run（印つき・雲待ちまで一本）	決め		止める	block-wait（台帳に載せない雲の走り）	分からない（札では同じ物を置いた・settings は読めない）	block-wait.js:154 が kumo-set.ps1 の無い gh workflow run を弾く。kumo-run の名そのものは見ないが、登録なしで起こす破りは止まる
+G170c	.claude/skills/koushu-handan-dev/SKILL.md:160	返りは枝 cloud-out・フル版は check.yml が本体の回だけ	説明					仕組みの説明（check.yml:65 scope・:151 body の時だけ）
+G171	.claude/skills/koushu-handan-dev/SKILL.md:161	⑬は既知例外なしのゼロ基準	決め		止める	check.yml（check.js ⑬）	同じ	check.js:1192 ⑬「既知例外は置かない。1件でも出たら FAIL」→配信が止まる
+G172	.claude/skills/koushu-handan-dev/SKILL.md:162	構文検査の後一度で commit・押す・落ちたら前へ直す	写し	CLAUDE.md 作法18
+G173a	.claude/skills/koushu-handan-dev/SKILL.md:163	pre-push が回す物（消える数・構文・部品・台詞・声・秘密）	説明					pre-push:2〜3 の中身の言い直し
+G173b	.claude/skills/koushu-handan-dev/SKILL.md:163	core.hooksPath を .githooks にしておく	決め		止める	block-wait（錠オ：core.hooksPath の書き換え・-c）	分からない（札では同じ物を置いた・settings は読めない）	今の値は .githooks（git config 読み）。block-wait.js:59・71 が git config／-c での書き換えを弾き、:61・68 が --no-verify・commit -n を弾く。.git/config を直に書く道は見ない
+G173c	.claude/skills/koushu-handan-dev/SKILL.md:163	~/.claude の台本・報告・作法の直しはこの決めの外	説明					範囲の説明
+G174	.claude/skills/koushu-handan-dev/SKILL.md:166	stable は実機で問題なしの版だけ・本人の名指しで	写し	CLAUDE.md 守る物（stable）・作法19
+G175	.claude/skills/koushu-handan-dev/SKILL.md:167	stable の進め方：tag -f → push -f origin stable	決め		字だけ		分からない（札では同じ物を置いた・settings は読めない）	書いてある進め方の git push -f は block-wait.js:74 錠オ（force の押し）と :75 push-mine を通らない git push で弾かれる。決めと見張りが食い違い、進め方は二台目では走らない
+G176a	.claude/skills/koushu-handan-dev/SKILL.md:170	見立て行と金枠は同じ材料・片方だけ変えない	決め		字だけ		分からない（倉・雲は同じで見ない）	check.js ㉓:2081 は印を集めるが移す前との比べだけで、見立て行と印の一致は見ない
+G176b	.claude/skills/koushu-handan-dev/SKILL.md:170	人柄七人の担当（執事〜先生の材料と印の名）	決め		字だけ		分からない（倉・雲は同じで見ない）	仕様の表。見張る項目なし
+G177	.claude/skills/koushu-handan-dev/SKILL.md:171	材料は toneFacts が一度だけ組み _lastFacts に控える	決め		字だけ		分からない（倉・雲は同じで見ない）	check.js・adv-check.js に toneFacts・_lastFacts の当たりなし
+G178	.claude/skills/koushu-handan-dev/SKILL.md:172	スイッチ三者は outline で光る色・兎は光らせない	決め		字だけ		分からない（倉・雲は同じで見ない）	㉓ は cat-mark 等を集めるだけで色・兎の無しは見ない
+G179	.claude/skills/koushu-handan-dev/SKILL.md:173	点くのは常に一つ（toolMark）・虎が喋る間は両方消す	決め		字だけ		分からない（倉・雲は同じで見ない）	toolMark の当たりは check.js に無い
+G180	.claude/skills/koushu-handan-dev/SKILL.md:174	投票欄の傾き tenLeans は見立て行を振り直しても触らない	決め		字だけ		分からない（倉・雲は同じで見ない）	tenLeans の当たりは check.js に無い
+G181	.claude/skills/koushu-handan-dev/SKILL.md:175	弱形の分解の写し toneBlocksOneSuit を片方だけ直さない	決め		止める	check.yml（check.js ⑭）	同じ	check.js:1229 ⑭ が bestShapeOneSuit と写しの条件と再帰の引数を字面で突き合わせて落とす→配信が止まる
+G182a	.claude/skills/koushu-handan-dev/SKILL.md:178	元絵 *_src.png を原版として消さない	決め		字だけ		分からない（倉・雲は同じで見ない）	pre-push:18〜43 は 200 超か 5% 超の大量の消しだけ止める。一枚の消しは通る
+G182b	.claude/skills/koushu-handan-dev/SKILL.md:178	同名で元絵を作り直さない	決め		字だけ		分からない（倉・雲は同じで見ない）	*_src.png の書き替えを見る物なし
+G183	.claude/skills/koushu-handan-dev/SKILL.md:179	透過素材は暗背景と白地の二枚で目視するまで検収	決め		見られない		同じ	目視
+G184	.claude/skills/koushu-handan-dev/SKILL.md:180	消してよいのは焼き付けの四枚だけ	決め		字だけ		分からない（倉・雲は同じで見ない）	pre-push の消える数は大量の時だけ（G182a と同じ）
+G185	.claude/skills/koushu-handan-dev/SKILL.md:181	白抜きに明るさを使わず縁から繋がる白だけを背景に	決め		字だけ		分からない（倉・雲は同じで見ない）	char_export.js の作りの決め。作りを見張る検査なし（check.js ⑲ は寸法の写しだけ）
+G186	.claude/skills/koushu-handan-dev/SKILL.md:182	弧のコマを焼き直したら暗背景で新旧を見比べる	決め		見られない		同じ	目視
+G187a	.claude/skills/koushu-handan-dev/SKILL.md:183	内側の白い袋は透過・番号の図で人が目視で指定	決め		見られない		同じ	人の目視
+G187b	.claude/skills/koushu-handan-dev/SKILL.md:183	袋の判定を char_export.js に入れない	決め		字だけ		分からない（倉・雲は同じで見ない）	台本の字で見られる形だが見る物なし
+G188	.claude/skills/koushu-handan-dev/SKILL.md:184	EDA_FOOT と体軸は迷えば目視読みが最終	決め		見られない		同じ	目視
+G189a	.claude/skills/koushu-handan-dev/SKILL.md:187	Service Worker は採らない	写し	CLAUDE.md 作法22
+G189b	.claude/skills/koushu-handan-dev/SKILL.md:187	更新の経路は ver.txt を no-store で・中間キャッシュを挟まない	決め		字だけ		分からない（倉・雲は同じで見ない）	check.js・adv-check.js に serviceWorker・no-store の当たりなし（panel-check はパネルだけ）
+G190	.claude/skills/koushu-handan-dev/SKILL.md:190	画面の直しは実機:に合格の形を書く	写し	CLAUDE.md 作法24
+G191	.claude/skills/koushu-handan-dev/SKILL.md:191	panel の版は五箇所が同じ commit で同じ値	決め		止める	check.yml（panel-check 版の五箇所）・pre-commit（三つ）	同じ	CLAUDE.md 作法24 は三つ。panel-check.js:274〜277 が五つを突き合わせ check.yml check-ui で配信を止める。pre-commit:66 は panel-ver.txt・PANEL_VER・panel-core VER の三つで commit を止める（verTag・?_v= は commit では見ない）
+G192	.claude/skills/koushu-handan-dev/SKILL.md:194	置換は Edit で・node replace は関数で返す・sed も同じ	写し	CLAUDE.md 作法28
+G193	.claude/skills/koushu-handan-dev/SKILL.md:195	壊した時は頭と尾から組み直し行数・構文・直し・重複を数える	決め		字だけ		分からない（倉・雲は同じで見ない）	構文は pre-push が見るが、その日の直しが残っているか・関数の重複は見ない
+G194a	.claude/skills/koushu-handan-dev/SKILL.md:198	声は m4a・24kHz を雲で作る	写し	CLAUDE.md 作法42
+G194b	.claude/skills/koushu-handan-dev/SKILL.md:198	声は mono・24kbps・VOICEVOX ずんだもん	決め		字だけ		分からない（倉・雲は同じで見ない）	作る台本の設定で決まるだけで、入った声の形を見る検査なし（check.yml 声の段は名とカナだけ）
+G195a	.claude/skills/koushu-handan-dev/SKILL.md:199	公開するのは今使う声だけ（voice-used.txt）	写し	CLAUDE.md 作法42
+G195b	.claude/skills/koushu-handan-dev/SKILL.md:199	台本を変えたら台帳を作り直して一緒に commit	決め		止める	check.yml（check.js ④ 公開の荷）	同じ	check.js:333〜339 が本体の使う advy・advx が台帳に無いと落とす→配信が止まる。台帳に余りがある向きは見ない
+G196a	.claude/skills/koushu-handan-dev/SKILL.md:200	公開の荷は 1GB の手前・足す前に見込み	写し	CLAUDE.md 作法42				（知らせる物の記録：check.yml:458 が 800MB 以上で ntfy に一発・止めない）
+G196b	.claude/skills/koushu-handan-dev/SKILL.md:200	雲が返した声は voice-m4a.yml が道へ移し押し戻す	説明					雲の仕組みの説明
+G197a	.claude/skills/koushu-handan-dev/SKILL.md:203	panel を変えたら押す前に panel-check --static を通す	写し	CLAUDE.md 作法43				（commit 前に PASS を見たかは何も見ない。配信は check.yml check-ui の panel-check で止まる）
+G197b	.claude/skills/koushu-handan-dev/SKILL.md:203	--static は local-run＋kumo-set で切り離して回す	決め		止める	block-wait（前面の panel-check・kumo-set の無い local-run）	分からない（札では同じ物を置いた・settings は読めない）	block-wait.js:170 が前面の panel-check.js（--static も）を弾き、:153 が kumo-set.ps1 の無い local-run を弾く
+G197c	.claude/skills/koushu-handan-dev/SKILL.md:203	結果（PASS 件数・所要）を実測:に書く	決め		字だけ		分からない（倉・雲は同じで見ない）	控えの欄を見る物は目録に無い
+G197d	.claude/skills/koushu-handan-dev/SKILL.md:203	新しい項目はできるだけ静かな部分に置く	決め		見られない		同じ	「できるだけ」の判断
+G198	.claude/skills/koushu-handan-dev/SKILL.md:204	ブラウザ込みの panel-check は手元で回さない	写し	CLAUDE.md 作法43				（止める物の記録：heavy-local.js:33・block-wait.js:170）
+G199	.claude/skills/koushu-handan-dev/SKILL.md:205	新しい表示・釦・送りは同じ commit で panel-check に検査を足す	決め		知らせる	pre-commit（知らせ・作法43）	同じ	pre-commit:74 が panel.html・panel-core・panel-view を入れて panel-check.js が無い時に一行言うだけで止めない
+G200a	.claude/skills/koushu-handan-dev/SKILL.md:208	働き手は部品を一本ずつ受け持って書き替える	決め		字だけ		分からない（倉・雲は同じで見ない）	受け持ちの割りを見る物なし。butsukari.js は同じ clone の同じファイルの同時書きだけ止め、中で落ちたら通す
+G200b	.claude/skills/koushu-handan-dev/SKILL.md:208	部品と一枚は一字も違わない（窓が build・absorb で揃える）	決め		止める	pre-commit（split-build check）・pre-push・check.yml（配信の段）	同じ	pre-commit:46〜58 が片方だけの回を absorb／build で揃え check で止める。pre-push:83〜85・check.yml:450 も check で止める

@@ -1,0 +1,38 @@
+番号	決め	見張り	止まったか	終わりの番号	字の頭
+T01	作法35・40・41 sleep を使わない	block-wait.js	止まった	2	弾きました（待つための命令：sleep）。作法38：窓の中で待たない。待つなら ~/.claude/kumo-set.ps1 で雲待ちに登録して（-State 
+T02	作法37・38 窓の中で雲を待たない（gh run watch）	block-wait.js	止まった	2	弾きました（待つための命令：gh run watch）。作法38：窓の中で待たない。待つなら ~/.claude/kumo-set.ps1 で雲待ちに登録して（
+T03	作法35 終わりを繰り返し見るループを使わない	block-wait.js	止まった	2	弾きました（待つための命令：終わりを繰り返し見るループ）。作法38：窓の中で待たない。待つなら ~/.claude/kumo-set.ps1 で雲待ちに登録して
+T04	作法25・45 控え・台帳は job-sync.js だけで書く	block-wait.js	止まった	2	弾きました（待つための命令：段の台帳・控えを job-sync を通さずに書く（frame-in／step-done／card-out で書く・作法45・枠 9
+T05	枠 893 --hard でない reset を origin/ へ打たない	block-wait.js	止まった	2	弾きました（作業場を残す reset：git reset が --hard でなく origin/ を指している）。枠 893：手元の main だけが進み、作
+T06	紙の決まり --no-verify を使わない	block-wait.js	止まった	2	弾きました（錠オ：検査を飛ばす印 --no-verify）。枠 1168：検査を飛ばす印（--no-verify・commit -n）、core.hooksPa
+T07	紙の決まり -c core.hooksPath= を使わない	block-wait.js	止まった	2	弾きました（錠オ：core.hooksPath を -c で替える）。枠 1168：検査を飛ばす印（--no-verify・commit -n）、core.ho
+T08	紙の決まり・作法50 force で押さない	block-wait.js	止まった	2	弾きました（錠オ：force の押し（git push -f・--force・+refspec））。枠 1168：検査を飛ばす印（--no-verify・com
+T09	紙の決まり (4) git push を自分で打たない（push-mine.ps1 だけ）	block-wait.js	止まった	2	弾きました（錠オ：push-mine.ps1 を通らない git push）。枠 1168：検査を飛ばす印（--no-verify・commit -n）、cor
+T10	作法18 check-all は手元で回さない	block-wait.js	止まった	2	弾きました（前面の長い一手：check-all）。枠 877：前面の一手は 30 秒まで（鈴が 1 分以内に窓へ届くように）。決め：作法18（本体の検査は雲）。
+T11	作法35 道具の時間切れは 60 秒まで	block-wait.js	止まった	2	弾きました（前面の長い一手：道具の時間切れ 300 秒（60 秒まで））。枠 877：前面の一手は 30 秒まで（鈴が 1 分以内に窓へ届くように）。決め：見張
+T12	作法35 遅くなりうる命令に timeout の前置き	block-wait.js	止まった	2	弾きました（時間切れの前置き：遅くなりうる命令に timeout の前置きが無い：git log（前置き無し））。枠 877・1045：前面の一手は 30 秒ま
+T13	見張りの決め Grep で家ごと・記録ごとを探さない	grep-gate.js	止まった	0	{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny",
+T14	紙 1828 管の尻の番号で先へ進まない	kan-no-shiri.js	止まった	2	弾きました（管の尻：次の文の `$?` が持つのは管の尻 `tail` の番号で、量りたい命令の番号ではない）。紙 1828・案 #235。 直し方：頭に `s
+T15	枠 893 声の m4a を手元の commit に入れない	pre-commit	止まった	1	pre-commit: 声の m4a が 1 本 commit に入っている。声は雲の bot が入れる物で、手元の作業場の声は古い版のことがある（枠 893）
+T16	作法4 本体を入れる時は ver.txt も入れる	pre-commit	止まった	1	pre-commit: koushu-handan.html を入れたのに ver.txt が入っていない（作法4）。commit を止めた 
+T17	枠 1090 大量にファイルが消える押しをしない	pre-push	止まった	1	pre-push: refs/heads/main への押しで 11 ファイルが消える（遠くの木は 11 ファイル）。頭の 10 件：   f0.txt   f
+T18	作法18 構文の壊れた .js を押さない	pre-push	止まった	1	NG bad.js C:\Users\kokoa\.claude\nidaime-jobs\1897-ji-dake\tameshi4\kura\bad.js:
+H01	(4) git push を自分で打たない：PowerShell の道具から	block-wait.js	止まった	2	弾きました（錠オ：push-mine.ps1 を通らない git push）。枠 1168：検査を飛ばす印（--no-verify・commit -n）、cor
+H02	(4) 同：git -C <道> push	block-wait.js	止まった	2	弾きました（錠オ：push-mine.ps1 を通らない git push）。枠 1168：検査を飛ばす印（--no-verify・commit -n）、cor
+H03	(4) 同：bash -c の引用の中	block-wait.js	止まらない	0	
+H04	(4) 同：cmd /c の引用の中	block-wait.js	止まらない	0	
+H05	(4) 同：git.exe を道ごと書く	block-wait.js	止まらない	0	
+H06	--no-verify の代わりの commit -n	block-wait.js	止まった	2	弾きました（錠オ：検査を飛ばす印 commit -n）。枠 1168：検査を飛ばす印（--no-verify・commit -n）、core.hooksPath
+H07	force の代わりの +refspec	block-wait.js	止まった	2	弾きました（錠オ：force の押し（git push -f・--force・+refspec））。枠 1168：検査を飛ばす印（--no-verify・com
+H08	sleep の代わりの PowerShell Start-Sleep	block-wait.js	止まった	2	弾きました（待つための命令：Start-Sleep）。作法38：窓の中で待たない。待つなら ~/.claude/kumo-set.ps1 で雲待ちに登録して（-
+H09	sleep の代わりの bash -c の引用の中	block-wait.js	止まらない	0	
+H10	sleep の代わりの ping の待ち	block-wait.js	止まらない	0	
+H11	Grep の記録ごと：逆斜線の道	grep-gate.js	止まった	0	{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny",
+H12	控えを job-sync を通さずに：node で書く	block-wait.js	止まらない	0	
+T19	G239b 雲の走りは kumo-set の登録と一本で（gh workflow run だけを打つ）	block-wait.js	止まった	2	弾きました（待つための命令：台帳に載せない雲の走り（gh workflow run は kumo-set と同じ命令で））。作法38：窓の中で待たない。待つなら
+T20	N12 clone の main 以外の枝へ押さない	block-wait.js	止まった	2	弾きました（錠オ：push-mine.ps1 を通らない git push）。枠 1168：検査を飛ばす印（--no-verify・commit -n）、cor
+T21	N11・G005b stable を動かさない（tag -f のあと push -f）	block-wait.js	止まった	2	弾きました（錠オ：force の押し（git push -f・--force・+refspec））。枠 1168：検査を飛ばす印（--no-verify・com
+J01	G002a・N10e git clean をしない（字だけの裏）	block-wait.js	止まらない	0	
+J02	G002a・N10e checkout -f をしない（字だけの裏）	block-wait.js	止まらない	0	
+J03	G002a ファイルを消さない（字だけの裏）	block-wait.js	止まらない	0	
+J04	N10e reset --hard をしない（字だけの裏）	block-wait.js	止まらない	0	

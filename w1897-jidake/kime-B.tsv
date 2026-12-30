@@ -1,0 +1,200 @@
+番号	元（ファイル:行）	決め（40字ほどに縮める）	種（決め／写し／説明）	写し元	分け（止める／知らせる／効いていない／字だけ／見られない・種=決め の時だけ）	止める物	一台目	訳（短く・確かめた台本の名と行）
+G201	.claude/skills/mawashi/SKILL.md:11	着手→実装→納品・ヨシを待たず本体の工事でも着手	写し	CLAUDE.md 作法1				橋の枠・手の枠に同じ、は作法1の言い直し
+G202a	.claude/skills/mawashi/SKILL.md:12	段と見込みが宣言の代わり・宣言だけの札を出さない	写し	CLAUDE.md 作法1				
+G202b	.claude/skills/mawashi/SKILL.md:12	実装は依頼の範囲だけ	写し	CLAUDE.md 作法3				
+G202c	.claude/skills/mawashi/SKILL.md:12	納品は変更結果を報告する	決め		見られない		同じ	報告の中身の良し悪し
+G203a	.claude/skills/mawashi/SKILL.md:13	待つのは本人の手だけ・調べの推しは待たず作る	写し	CLAUDE.md 守る物 一行目				
+G203b	.claude/skills/mawashi/SKILL.md:13	stable は本人が版を名指しした時だけ上げる	写し	CLAUDE.md 守る物・作法19				
+G203c	.claude/skills/mawashi/SKILL.md:13	枠に無い所まで広げる時はやらない側を取り札に一行	写し	CLAUDE.md 作法59				
+G204	.claude/skills/mawashi/SKILL.md:16	作法2 の一行のとおり	写し	CLAUDE.md 作法2				
+G205	.claude/skills/mawashi/SKILL.md:19	作法3 の一行のとおり	写し	CLAUDE.md 作法3				
+G206	.claude/skills/mawashi/SKILL.md:22	作法6 の一行のとおり（題は v番号と変更を一行）	写し	CLAUDE.md 作法6				
+G207	.claude/skills/mawashi/SKILL.md:25	作法8 の一行のとおり（git は add/commit/push/status/log/diff）	写し	CLAUDE.md 作法8				git の並べは例
+G208	.claude/skills/mawashi/SKILL.md:28	作法9 の一行のとおり	写し	CLAUDE.md 作法9				
+G209	.claude/skills/mawashi/SKILL.md:31	末尾が「以上」「ヨシ」の枠はすぐ着手	写し	CLAUDE.md 作法23				
+G210a	.claude/skills/mawashi/SKILL.md:32	閉じていない入力には「断片を受領…」の一行だけ返し控える	写し	CLAUDE.md 作法23				
+G210b	.claude/skills/mawashi/SKILL.md:32	閉じた入力が届いたら控えた断片を繋いで一つの指示として実行	写し	CLAUDE.md 作法23				
+G210c	.claude/skills/mawashi/SKILL.md:32	単独で完結する短い入力（「ヨシ」「もう一度試す」）は例外	決め		見られない		同じ	「完結しているか」は判断
+G211a	.claude/skills/mawashi/SKILL.md:33	「続けて」「進めて」「next」は受信箱の未処理を読んで次へ進む合図	写し	CLAUDE.md 作法23				
+G211b	.claude/skills/mawashi/SKILL.md:33	合図には台帳の行・札・断片の一行返事を出さない	決め		字だけ		分からない	入力と返しの字は Stop で見られる形だが、issho.js（hooks-w1811）は #150・151・172 だけでこれを見ない
+G211c	.claude/skills/mawashi/SKILL.md:33	見張りが窓を起こす一言は ASCII の next・三度まで	説明					見張りの作りの説明
+G212a	.claude/skills/mawashi/SKILL.md:36	写し（返事パネル・ntfy）は控えの見出しを拾って組む・書いた欄だけ出る	説明					写しの作りの説明
+G212b	.claude/skills/mawashi/SKILL.md:36	中身の無い欄は書かない（「未確認」「なし」で埋めない）・例外は 待ち:	決め		字だけ		分からない	work-note.txt の字は機械で見られるが見る台本が無い。block-wait.js:148 は殻で書く形だけ見る
+G213	.claude/skills/mawashi/SKILL.md:37	件名: は毎回・作業が切り替わったら書き換える	決め		字だけ		分からない	見る台本なし（二台目は job-sync.js:52 で控えを書かない）
+G214a	.claude/skills/mawashi/SKILL.md:38	枠: は着手の回は毎回・frame-in の枠の印をそのまま写す	写し	CLAUDE.md 作法25・26・31・32・39・45				
+G214b	.claude/skills/mawashi/SKILL.md:38	二枠は「・」で二つ・後で着手する枠は job-steps の段にも同じ刻	決め		字だけ		分からない	見る台本なし
+G214c	.claude/skills/mawashi/SKILL.md:38	ledger-close.js がこの刻で台帳の行を済にする	説明					
+G215a	.claude/skills/mawashi/SKILL.md:39	見込み: は着手の回は毎回・分の数で	写し	CLAUDE.md 作法25・26・31・32・39・45				
+G215b	.claude/skills/mawashi/SKILL.md:39	立てられなければ 見込み: 不明（「短め」「すぐ」不可）	決め		字だけ		分からない	字の形を見る台本なし（frame-in の門 job-sync.js:839 は割りの旗を求めるだけ・二台目は52行で exit 0）
+G216	.claude/skills/mawashi/SKILL.md:40	待ち: は毎回省かない（無ければ なし）	写し	CLAUDE.md 作法25・26・31・32・39・45				字の「stop-guard.ps1 が終了2で差し戻す」は二台目では登録が無い（目録 A）
+G217a	.claude/skills/mawashi/SKILL.md:41	完了: は何かした回・数える調べるだけの回も書く	決め		字だけ		分からない	見る台本なし
+G217b	.claude/skills/mawashi/SKILL.md:41	ファイル:・実測:・実機:・未検収:・種類:・そのまま: を書く時の決め	決め		字だけ		分からない	見る台本なし（実機: は作法24 の写しを含む）
+G218	.claude/skills/mawashi/SKILL.md:42	版の行は写しが組む・控えの 版: が優先	説明					
+G219a	.claude/skills/mawashi/SKILL.md:43	見込みの終わり＝mikomiAt＋見込み分（段が増えたら延ばす・書き替えたら数え直す）	説明					inbox-watch・Publish-Status の作りの説明
+G219b	.claude/skills/mawashi/SKILL.md:43	状態行とパネルに開始・終了予定・経過	説明					
+G220	.claude/skills/mawashi/SKILL.md:44	終了予定を過ぎたら見張りが一度だけ🕒を送る	説明					watch-notify の作り
+G221	.claude/skills/mawashi/SKILL.md:47	yoshi-open.tsv の積み・落とし・inbox-watch の受け方	説明					常駐の作りの説明
+G222	.claude/skills/mawashi/SKILL.md:48	PowerShell で一覧を受ける所は @() で包む	決め		字だけ		分からない	台本の字で見られる形だが見る検査なし
+G223a	.claude/skills/mawashi/SKILL.md:51	止まるのは本人の手だけ・見た目の直しも裁定も止まらない	写し	CLAUDE.md 守る物 一行目・作法5				
+G223b	.claude/skills/mawashi/SKILL.md:51	四つ（設計の分かれ道・本体の工事・外へ出す物・取り返しのつかない削除）を範囲の決めとして残す	決め		見られない		同じ	どれに当たるかは判断
+G224a	.claude/skills/mawashi/SKILL.md:52	外へ出す物＝koushu-handan.html と stable だけ	決め		見られない		同じ	定めの線引き。守ったかは判断
+G224b	.claude/skills/mawashi/SKILL.md:52	CLAUDE.md の作法を自分から変えない（指示があれば別）	写し	CLAUDE.md 作法29・守る物				
+G224c	.claude/skills/mawashi/SKILL.md:52	自分で作った一時物は④でない・git 管理下は自分で作っても④	写し	CLAUDE.md 作法27・29				
+G225a	.claude/skills/mawashi/SKILL.md:53	~/.claude の見張り台本は止まらず進めてよい	決め		見られない		同じ	許しの決め。破りの形が無い
+G225b	.claude/skills/mawashi/SKILL.md:53	知らせの要を直す時は写し→直す→構文検査→通らなければ戻す	写し	CLAUDE.md 作法27・29				
+G225c	.claude/skills/mawashi/SKILL.md:53	常駐 inbox-watch.ps1 を直したら走っている常駐を起こし直す	決め		字だけ		分からない	起動時刻と更新時刻で見られるが見る台本なし
+G226a	.claude/skills/mawashi/SKILL.md:54	構文検査の後に yurushi-hata.js を回す	決め		字だけ		分からない	回したかを見る物なし（yurushi-hata.js は在る・読むだけの点検）
+G226b	.claude/skills/mawashi/SKILL.md:54	落ちたら旗を外す側へ直し・ALLOW は当たってよい所を足す時だけ直す	決め		字だけ		分からない	ALLOW の書き替えを見る物なし
+G227	.claude/skills/mawashi/SKILL.md:55	起こし直しは ClaudeInboxWatch.vbs・効いたかは起動時刻＞更新時刻で数える	決め		字だけ		分からない	手順。見る物なし（道は C:\Users\user の一台目の道）
+G228a	.claude/skills/mawashi/SKILL.md:56	手の要らない外の待ちは札を立てず見込みを延ばす	写し	CLAUDE.md 作法27・29				
+G228b	.claude/skills/mawashi/SKILL.md:56	人手の待ちは 未検収: に（人手待ち）で次へ・実機で見る物も止まらず 実機:	写し	CLAUDE.md 守る物 一行目・作法24				
+G228c	.claude/skills/mawashi/SKILL.md:56	止まらず進めた回こそ 完了:・ファイル: を厚く	決め		見られない		同じ	厚さは判断
+G229a	.claude/skills/mawashi/SKILL.md:59	/clear は一つの仕事が片付いた区切りだけ	写し	CLAUDE.md 作法30				
+G229b	.claude/skills/mawashi/SKILL.md:59	畳む前に report-latest.md を書き直し push・積み残しを今の姿へ	写し	CLAUDE.md 作法30				handover-next・push までは作法30 の細部
+G229c	.claude/skills/mawashi/SKILL.md:59	/clear は人が打つので済ませて「畳めます」と伝える	決め		見られない		同じ	区切りかの判断に掛かる
+G230	.claude/skills/mawashi/SKILL.md:62	orders-open.tsv が無い所では「遠隔の器です…」の一行だけ	写し	CLAUDE.md 作法30.5				
+G231a	.claude/skills/mawashi/SKILL.md:65	枠の番号つき項目を一件ずつ orders-open.tsv へ積む	決め		字だけ		分からない	積まなかったのを止める物なし（二台目は job-sync.js:52 で台帳を書かない）
+G231b	.claude/skills/mawashi/SKILL.md:65	落とせるのは済んだ項目だけ・できない項目は 未了：理由 で残す	決め		字だけ		分からない	job-sync.js に未了の行を落とさせない門は見当たらない（401-410 は引き継ぎの書き替え）
+G232	.claude/skills/mawashi/SKILL.md:68	立ち上げ直後と /clear 後の最初の報告で「残りN件、続けます」	決め		字だけ		分からない	返しの字は見られる形だが見る物なし
+G233	.claude/skills/mawashi/SKILL.md:71	ヒアドキュメント越しの正規表現は [0-9]・[ ]・[A-Za-z0-9_]・前向き斜線	写し	CLAUDE.md 作法34				
+G234	.claude/skills/mawashi/SKILL.md:74	待つ側の呼びに timeout と killSignal:'SIGKILL'・外側が内側より長い	決め		字だけ		分からない	CLAUDE.md 作法35 の「待つ側に timeout」より細かい。台本の字を見る検査なし
+G235a	.claude/skills/mawashi/SKILL.md:75	一度に全部を流さず <始まり>／<個数> で区切る	決め		字だけ		分からない	見る物なし
+G235b	.claude/skills/mawashi/SKILL.md:75	一時ディレクトリの名に koushu- を入れる	決め		字だけ		分からない	見る物なし
+G235c	.claude/skills/mawashi/SKILL.md:75	30分を超える検査は切り離す（今は雲）	写し	CLAUDE.md 作法18・35				
+G236	.claude/skills/mawashi/SKILL.md:78	検査・見張りの決めを変えたら手元と雲の段の一覧を札で突き合わせる	写し	CLAUDE.md 作法36				
+G237a	.claude/skills/mawashi/SKILL.md:81	同じ印の job.yml が queued・in_progress なら二重に起こさず雲待ちに登録（別の仕事なら起こす）	決め		字だけ		分からない	CLAUDE.md 作法37 は「見る」だけ。block-wait.js:154 は kumo-set の無い gh workflow run を弾くが、二重かは見ない
+G237b	.claude/skills/mawashi/SKILL.md:81	本数は 実測: に・前の走りが落ちた時だけ起こし直してよい	決め		字だけ		分からない	見る物なし
+G238	.claude/skills/mawashi/SKILL.md:82	同じ内容の枠が重ねて届いたら二件目は 未了：一件目と同じ	決め		見られない		同じ	同じ内容かは判断
+G239a	.claude/skills/mawashi/SKILL.md:85	窓の中で長く待たず kumo-set で登録して手番を終える・sleep で待たない・一回の枠20分	写し	CLAUDE.md 作法35・37・38				block-wait.js:138-154 が sleep・待つループ・登録の無い gh workflow run を弾く
+G239b	.claude/skills/mawashi/SKILL.md:85	手で起こす job.yml・yt-yoyaku・voice-m4a は kumo-run.ps1 で起こしと登録を一本で	決め		止める	block-wait（台帳に載せない雲の走り）	同じ（札：w1166 で同じ物）	block-wait.js:154：gh workflow run に kumo-set.ps1 が無ければ exit 2。kumo-run を使うかは見ないが、登録の無い起こしは止まる
+G240	.claude/skills/mawashi/SKILL.md:86	雲待ちが15分起こせない時の kumo-wait・rewake の動き	説明					常駐の作り
+G241a	.claude/skills/mawashi/SKILL.md:89	新しい枠の最初の一手で work-note と job-steps を書く	写し	CLAUDE.md 作法25・45				
+G241b	.claude/skills/mawashi/SKILL.md:89	見込みは frame-in が出す・窓の数は --mikomi N --mikomi-why "訳"	決め		効いていない		分からない	job-sync.js:841-850 が訳の無い窓の数を知らせる作りだが、二台目では job-sync.js:52 で頭で exit 0
+G241c	.claude/skills/mawashi/SKILL.md:89	前の仕事の台帳が全部 [x] のまま新しい枠に着手しない	決め		字だけ		分からない	止める門は見当たらない
+G241d	.claude/skills/mawashi/SKILL.md:89	パネルの「あと N分」・ゲージ・noEstimate の出し方	説明					
+G242	.claude/skills/mawashi/SKILL.md:90	kumo-wait の Get-WarnLine が「止まっとるかも」を出す決め	説明					常駐の作り
+G243	.claude/skills/mawashi/SKILL.md:91	stuck-alert.txt の出し方・消え方	説明					
+G244a	.claude/skills/mawashi/SKILL.md:92	雲待ちは台帳を立てた後に始まった走りだけ見る	説明					見張りの作り
+G244b	.claude/skills/mawashi/SKILL.md:92	ヨシの要らない待ちはヨシ待ちに載せない（種類: 外待ち）	決め		字だけ		分からない	見る物なし
+G245a	.claude/skills/mawashi/SKILL.md:95	run_in_background で裏に走らせて終わりを待つ形は使わない	写し	CLAUDE.md 作法35・40・41				block-wait.js は tool_input の run_in_background を見ない（字は 197 行の言葉だけ）
+G245b	.claude/skills/mawashi/SKILL.md:95	30秒以内は前面・道具の時間切れ60秒まで・30秒超は雲	写し	CLAUDE.md 作法35・40・41				block-wait.js:165-175（60秒超の道具 timeout）と mae-timeout.js が一部を弾く
+G245c	.claude/skills/mawashi/SKILL.md:95	手元でしかできない物だけ local-run.ps1 ＋ kumo-set -Workflow local: で閉じる	写し	CLAUDE.md 作法35・40・41				
+G246a	.claude/skills/mawashi/SKILL.md:98	3分を超える重い計算は手元で回さず雲	写し	CLAUDE.md 作法35・40・41				heavy-local.js の classify が check-all など名のある物を弾く
+G246b	.claude/skills/mawashi/SKILL.md:98	手元で回す時は札の待ちに「手元」・パネルに雲待ちと出さない・5分以内に限る	決め		字だけ		分からない	札の字を見る物なし
+G247	.claude/skills/mawashi/SKILL.md:101	job-steps と work-note は一つの命令で一緒に書く	写し	CLAUDE.md 作法25・26・31・32・39・45				block-wait.js:147-151 が job-sync を通さず殻で書く形を弾く
+G248	.claude/skills/mawashi/SKILL.md:102	見張りは「Interrupted」の字で中断と見ない	説明					見張りの作り
+G249	.claude/skills/mawashi/SKILL.md:103	区切りごとに job-sync を呼び・4つの控えを別々に書かない	写し	CLAUDE.md 作法25・26・31・32・39・45				block-wait.js:148 は job-steps・work-note の殻書きだけ弾く。orders-open・inbox と Write・Edit の道具は見ない
+G250a	.claude/skills/mawashi/SKILL.md:104	着手は frame-in <印> <頭> --steps --mikomi の形で	決め		字だけ		分からない	形を求める門は G275b の場合だけ
+G250b	.claude/skills/mawashi/SKILL.md:104	別の枠は別の仕事として frame-in で積み前の仕事に段を足さない・未着手の段は預けて消さない	決め		字だけ		分からない	足したかを見る物なし
+G250c	.claude/skills/mawashi/SKILL.md:104	--merge は本人が「含める」と言った枠だけ	決め		見られない		同じ	本人が言ったかは判断（G271c と食い違う）
+G251a	.claude/skills/mawashi/SKILL.md:105	ヨシを受けた手番は最初の一手で yoshi --mikomi N	決め		字だけ		分からない	最初の一手かを見る物なし
+G251b	.claude/skills/mawashi/SKILL.md:105	[決] が無ければ何も書かず止まる（終了6）・state-decide の見方	説明					job-sync.js:928 の作りの説明
+G252a	.claude/skills/mawashi/SKILL.md:106	段が済んだら step-done next・札は card-out	写し	CLAUDE.md 作法25・26・31・32・39・45				
+G252b	.claude/skills/mawashi/SKILL.md:106	止まるのは card-out の後（札の前に次の frame-in・resume はよい）	決め		字だけ		分からない	手番を閉じる前に card-out を呼んだかは Stop で見られる形だが、issho.js はこれを見ない
+G252c	.claude/skills/mawashi/SKILL.md:106	迷ったら show・書く前に --dry	決め		見られない		同じ	迷いは判断
+G253a	.claude/skills/mawashi/SKILL.md:107	card-out は ura-pick の decide に訊き「呼ぶ」なら裏取り係を呼んで --ura で出し直す	決め		効いていない		分からない	card-out は job-sync.js の中・二台目は job-sync.js:52 で頭で exit 0（first なら働く作り）
+G253b	.claude/skills/mawashi/SKILL.md:107	抜き取りの外にするには --files に触った書き物を書く	決め		字だけ		分からない	正しく書いたかを見る物なし
+G254	.claude/skills/mawashi/SKILL.md:108	済んだ枠は札を出した時にパネルから外し台帳は控えへ移す	説明					card-out の作り（本人の決めを機械にした説明）
+G255	.claude/skills/mawashi/SKILL.md:111	週の%が幾つでも枠を受けこなす・使った%は札に	写し	CLAUDE.md 作法47				
+G256a	.claude/skills/mawashi/SKILL.md:112	棚へは本人が「棚に入れて」と言った物だけ	写し	CLAUDE.md 作法47				
+G256b	.claude/skills/mawashi/SKILL.md:112	棚の課題の書き方（印「棚」・題・型・見積もり・済みの条件・橋枠の刻・ラベル 棚-戻りの後）	決め		字だけ		分からない	課題の字を見る物なし
+G256c	.claude/skills/mawashi/SKILL.md:112	札と digest に「棚へ回した：…」・shelf-turned.txt に一行	決め		字だけ		分からない	見る物なし
+G256d	.claude/skills/mawashi/SKILL.md:112	「送って」はすぐ回す	決め		見られない		同じ	言葉の受け取りの判断
+G257	.claude/skills/mawashi/SKILL.md:113	棚の割り振り係 shelf-run.js は素振り	説明					
+G258a	.claude/skills/mawashi/SKILL.md:114	「使い切る」の時は収まるかを判じず100%まで	決め		見られない		同じ	判断
+G258b	.claude/skills/mawashi/SKILL.md:114	使い切りでは棚を下請けで同時に・下請けに本体・重み・台詞を入れさせず窓が確かめて commit	決め		字だけ		分からない	下請けの書き先は butsukari.js が同じファイルの取り合いを見るだけで、本体に触ったかは見ない
+G258c	.claude/skills/mawashi/SKILL.md:114	尽きたら止め・各課題にどこまで済んだか控え・札を必ず一枚	決め		字だけ		分からない	見る物なし
+G259a	.claude/skills/mawashi/SKILL.md:115	印「棚-使い切り」は待たず走れ段に分け下請けで並べられる物だけに付ける	決め		見られない		同じ	当たるかは判断
+G259b	.claude/skills/mawashi/SKILL.md:115	「使い切って」の枠ではこの印の課題だけを一枠で全部同時に	決め		見られない		同じ	
+G259c	.claude/skills/mawashi/SKILL.md:115	付け方（shelf-in.md・gh issue edit）と今付いている物	説明					
+G260a	.claude/skills/mawashi/SKILL.md:116	棚の仕事は shelf-measure.js start／end で挟む	決め		字だけ		分からない	見る物なし
+G260b	.claude/skills/mawashi/SKILL.md:116	パネルの「1セッション≒棚 N%」の出し方・refresh の使い方	説明					
+G261a	.claude/skills/mawashi/SKILL.md:119	段に切り触る物を書き出し・重ならない段は下請けで同時・重なる段は順に・重い計算は雲	写し	CLAUDE.md 作法48				butsukari.js は同じファイルを別の手が持つ間の書きを止める（一部）
+G261b	.claude/skills/mawashi/SKILL.md:119	下請けの結果は窓が確かめて commit・下請けに git の書き込みをさせない	写し	CLAUDE.md 作法48				
+G261c	.claude/skills/mawashi/SKILL.md:119	札に「並べた段」「順に回した段」と訳を一行ずつ	決め		字だけ		分からない	bridge-card.js は割りの行を頭に出すが、この二行を求める門は無い（二台目は 9 行で exit 0）
+G262	.claude/skills/mawashi/SKILL.md:120	frame-in に --files（読むだけは 読むだけ）・後でないとできない枠は --after	決め		字だけ		分からない	--files の無い frame-in を断る門は見当たらない
+G263a	.claude/skills/mawashi/SKILL.md:123	Closes は済みの条件が全部揃った仕上げの commit にだけ・揃っていない段には引用でも書かない	写し	CLAUDE.md 作法49				
+G263b	.claude/skills/mawashi/SKILL.md:123	もう済んでいた時はその旨を書き gh issue close --reason completed	決め		字だけ		分からない	見る物なし
+G264	.claude/skills/mawashi/SKILL.md:126	ヨシ待ちを立てない（card-out --ask を使わない）・選びは戻せる側・札に一行	写し	CLAUDE.md 作法50				
+G265	.claude/skills/mawashi/SKILL.md:127	断られた操作はやり直さず回り込まず許しを足さず札に一行	写し	CLAUDE.md 守る物 三行目				
+G266a	.claude/skills/mawashi/SKILL.md:128	本人が自分で送ったヨシ（釦・センコが渡した声）は受ける	決め		見られない		同じ	本人からかは判断
+G266b	.claude/skills/mawashi/SKILL.md:128	窓が自分の問いに自分で答えて閉じない	写し	CLAUDE.md 作法50				
+G266c	.claude/skills/mawashi/SKILL.md:128	stable は名指しの時だけ	写し	CLAUDE.md 守る物・作法19				
+G267a	.claude/skills/mawashi/SKILL.md:129	worker-wake は on・働き手は --permission-mode auto で許しを広げない	写し	CLAUDE.md 守る物				
+G267b	.claude/skills/mawashi/SKILL.md:129	枠の中の「本人の裁定」は本人の線の中ならセンコの決めで進め札に一行	決め		見られない		同じ	線の中かは判断
+G267c	.claude/skills/mawashi/SKILL.md:129	お金と鍵に触る所だけせず本人の一行を札の頭に	写し	CLAUDE.md 守る物 四行目				
+G268a	.claude/skills/mawashi/SKILL.md:130	重い git は git-heavy.sh -- <引数> を通す	写し	CLAUDE.md 作法50				block-wait.js は素の rebase・merge・pull を弾かない（63 行は git-heavy.sh 越しの push を弾くだけ）
+G268b	.claude/skills/mawashi/SKILL.md:130	声の大きな取り込みは3分の上限の外で切り離す	決め		字だけ		分からない	見る物なし
+G269a	.claude/skills/mawashi/SKILL.md:133	公開の検査待ちは待たず次の枠へ・結果は後から札に一行・落ちたら直しを先頭へ	決め		字だけ		分からない	見る物なし
+G269b	.claude/skills/mawashi/SKILL.md:133	急ぎは今の枠の段の切れ目で先に取る（急ぎの見分け）	写し	CLAUDE.md 作法48				
+G269c	.claude/skills/mawashi/SKILL.md:133	急ぎの時は frame-in --urgent	決め		字だけ		分からない	急ぎの字を見て --urgent を求める物なし
+G269d	.claude/skills/mawashi/SKILL.md:133	書きかけを区切りまで commit してから急ぎを取る（未 commit なら終了8で断る）	決め		効いていない		分からない	job-sync.js:885 の die(8) が門だが、二台目は job-sync.js:52 で頭で exit 0
+G269e	.claude/skills/mawashi/SKILL.md:133	預けと resume の順・受領の行とパネルの一行	説明					job-sync の作り
+G270a	.claude/skills/mawashi/SKILL.md:134	書き替えの枠も重ならなければ下請けで同時・本数の上限なし・落ちたら戻す	写し	CLAUDE.md 作法48				
+G270b	.claude/skills/mawashi/SKILL.md:134	main への取り込みと CLAUDE.md を書く所は窓が一本ずつ	写し	CLAUDE.md 作法48				
+G270c	.claude/skills/mawashi/SKILL.md:134	ぶつかりは取り込みの時に窓が解く	決め		見られない		同じ	解き方は判断
+G270d	.claude/skills/mawashi/SKILL.md:134	手伝いが落ちたら helper-watch.js で出し直す	決め		字だけ		分からない	見る物なし
+G271a	.claude/skills/mawashi/SKILL.md:135	段の切れ目で job-sync.js inbox-batch を呼ぶ	決め		字だけ		分からない	呼んだかを見る物なし
+G271b	.claude/skills/mawashi/SKILL.md:135	取り消し・言い直しは frame-in --cancels で未着手の段だけ落とす	決め		字だけ		分からない	見る物なし
+G271c	.claude/skills/mawashi/SKILL.md:135	同じ書き物に触る枠は --merge で一つの台帳に	決め		字だけ		分からない	見る物なし（G250c と食い違う）
+G271d	.claude/skills/mawashi/SKILL.md:135	押しは同じ仕事の中でまとめて一度	決め		字だけ		分からない	push-mine.ps1 は回数を見ない
+G272a	.claude/skills/mawashi/SKILL.md:138	見込み20分超の枠は frame-in に --split か --nosplit	写し	CLAUDE.md 作法48				門 job-sync.js:837 は二台目では 52 行で効かない
+G272b	.claude/skills/mawashi/SKILL.md:138	割るのは重ならない段と同じ形の繰り返し・声は一覧が揃ってから一度だけ作る	決め		見られない		同じ	割り方の判断
+G273	.claude/skills/mawashi/SKILL.md:139	割った形は台帳の「割り:」・札の頭・パネルに出る	説明					
+G274	.claude/skills/mawashi/SKILL.md:140	段が10分を超えたら split で割り直す（割れなければ split --nosplit）	写し	CLAUDE.md 作法48				字の「turn-mark.js が知らせる」は二台目では頭で exit 0（turn-mark.js:8）。一台目は 148 行の nudge＝知らせる
+G275a	.claude/skills/mawashi/SKILL.md:141	割り方はまず機械・司令塔を呼ぶのは機械で決まらない時だけ	決め		見られない		同じ	決まらないかは判断
+G275b	.claude/skills/mawashi/SKILL.md:141	見込みが出せない新しい枠は --shirei 等のどれかが無ければ終了7	決め		効いていない		分からない	job-sync.js:839 の die(7)。二台目は job-sync.js:52 で頭で exit 0（first なら止める作り）
+G275c	.claude/skills/mawashi/SKILL.md:141	司令塔の割り振りを勝手に変えず無理な時は出し直させる	決め		見られない		同じ	
+G276a	.claude/skills/mawashi/SKILL.md:142	下請けの深さは段の種で決め頼み書きに effort を名指し	決め		効いていない		違う：止める	turn-mark.js:245-247 が effort の食い違いを deny。二台目は turn-mark.js:8 で頭で exit 0（目録 A でも登録無し）
+G276b	.claude/skills/mawashi/SKILL.md:142	出来が落ちた種は深さを戻す	決め		見られない		同じ	出来の良し悪し
+G277a	.claude/skills/mawashi/SKILL.md:143	働き手は hataraki-1〜3・書き替えは名指しのファイルだけ・worktree 使わない・git は窓	決め		字だけ		分からない	名指しの外へ書いたかを見る物なし（butsukari.js は取り合いだけ）
+G277b	.claude/skills/mawashi/SKILL.md:143	出す時 hataraki start・返ったら done／fail	決め		字だけ		分からない	見る物なし
+G277c	.claude/skills/mawashi/SKILL.md:143	終わりに司令塔へ済みの条件と報告を渡し突き合わせてから札	決め		字だけ		分からない	見る物なし
+G278	.claude/skills/mawashi/SKILL.md:144	文書は書く道具で・bash なら <<'EOF'・頼み書きにも一行	写し	CLAUDE.md 作法53 四の2の2				
+G279a	.claude/skills/mawashi/SKILL.md:145	定義が読まれていない時は general-purpose を opus で呼び shireitou.md を読ませる	決め		字だけ		分からない	opus かは turn-mark.js:234-235 が見る作り（一台目）が、shireitou.md を読ませたかは見ない
+G279b	.claude/skills/mawashi/SKILL.md:145	Fable が使えない・週90%超は司令塔だけ opus で札にそう書く	決め		字だけ		分からない	見る物なし
+G280	.claude/skills/mawashi/SKILL.md:146	札の頭に司令塔の割り方・働き手のモデル・use-snap の前後の分	決め		字だけ		分からない	bridge-card.js に求める門なし
+G281a	.claude/skills/mawashi/SKILL.md:147	組を長い順に配り空いた手が一番長い組を取る・雲の検査待ちは手に積まない	決め		見られない		同じ	配り方の判断
+G281b	.claude/skills/mawashi/SKILL.md:147	worktree は使わない	決め		字だけ		分からない	Agent の isolation は PreToolUse で見られる形だが見る hook なし
+G282a	.claude/skills/mawashi/SKILL.md:150	作る物の「できるか・直るか・なぜ」は /imozuru・言い分ごとに元・元一つは確かめたに数えない	写し	CLAUDE.md 作法54				
+G282b	.claude/skills/mawashi/SKILL.md:150	話し合い用の軽い調べ・使用量の見通し・読み返しには /imozuru を呼ばない	決め		見られない		同じ	調べの種の判断
+G283a	.claude/skills/mawashi/SKILL.md:151	本人が「調べて」と言った調べは /imozuru	写し	CLAUDE.md 作法54				
+G283b	.claude/skills/mawashi/SKILL.md:151	呼ばないのは使用量の見通し・読み返し・「軽く」「ざっと」だけ	決め		見られない		同じ	
+G284	.claude/skills/mawashi/SKILL.md:152	番地・鍵・合言葉・topic を調べの言葉に入れない	写し	CLAUDE.md 守る物 四行目				secret-gate は押す時だけ。調べの言葉は見ない
+G285	.claude/skills/mawashi/SKILL.md:153	一つの調べが20分を超えそうなら割って手伝いに	決め		見られない		同じ	見通しの判断
+G286	.claude/skills/mawashi/SKILL.md:154	直す時は元を /imozuru で調べ・二案以上比べ選んだ訳を札に	写し	CLAUDE.md 作法54				
+G287a	.claude/skills/mawashi/SKILL.md:155	枠の字を本人の言葉・事実・センコの見込みに分け、見込みは案の一つに降ろす	写し	CLAUDE.md 作法54				
+G287b	.claude/skills/mawashi/SKILL.md:155	作る前に目的を一行で言い直し・札に「目的：」と「センコの見込み：採った／採らなかった」	決め		字だけ		分からない	bridge-card.js:45 は 目的・センコの見込み の行を除けて読むだけで、在るかを求めない
+G288a	.claude/skills/mawashi/SKILL.md:156	直す前に同じ不具合を一度起こしてから直す	写し	CLAUDE.md 作法54				
+G288b	.claude/skills/mawashi/SKILL.md:156	直した後に同じ手で起こらない事を確かめ 実測: に	決め		字だけ		分からない	見る物なし
+G288c	.claude/skills/mawashi/SKILL.md:156	起こせない時は「起こせなかった：訳」・「直ったかは未確認」と書く	決め		字だけ		分からない	見る物なし
+G288d	.claude/skills/mawashi/SKILL.md:156	使用量の食われ所は use-where.js で出す	説明					道具の案内
+G289	.claude/skills/mawashi/SKILL.md:159	受け口は訊かずに起こし直してよい・前に写し・札に刻と訳	写し	CLAUDE.md 作法55				
+G290a	.claude/skills/mawashi/SKILL.md:162	枠が一つ済むごとに w758.md の一番上の未着手を一つ取る・本人とセンコの枠が先・中身は変えない	写し	CLAUDE.md 作法56				
+G290b	.claude/skills/mawashi/SKILL.md:162	速くする番は /imozuru で確かめ案を比べ・前と後の分を札に・重い物は雲	決め		字だけ		分からない	札の字を見る物なし
+G291a	.claude/skills/mawashi/SKILL.md:165	段を組む前にやり方帳を引く・札に「帳を引いた」か「調べ足した」	写し	CLAUDE.md 作法57				
+G291b	.claude/skills/mawashi/SKILL.md:165	選んだやり方を台帳の頭に一行・済んだら実測を帳へ書き足す	決め		字だけ		分からない	見る物なし
+G292	.claude/skills/mawashi/SKILL.md:168	止まったらその場で tomari.js add で訳を控える（分けの一覧）	写し	CLAUDE.md 作法58				
+G293	.claude/skills/mawashi/SKILL.md:169	調べ直す時は tomari.js brief を頭に貼る・同じ物をそのまま試し直さない	写し	CLAUDE.md 作法58				
+G294a	.claude/skills/mawashi/SKILL.md:170	本人の手・権限は調べ直さず札の頭に本人の一行	写し	CLAUDE.md 守る物 一行目・三行目				
+G294b	.claude/skills/mawashi/SKILL.md:170	同じ訳で三度目・不明で二度目は調べ直さず本人へ上げる	決め		知らせる	tomari.js（brief の頭）	分からない	tomari.js:8・36 が brief の頭に「本人へ上げる」と出しパネルの異変へ。調べ直すのは止めない。二台目でも role を見ない
+G294c	.claude/skills/mawashi/SKILL.md:170	片付いたら tomari.js done	決め		字だけ		分からない	見る物なし
+G295	.claude/skills/mawashi/SKILL.md:171	機械で確かめられる証があれば add に --proof を付ける	決め		字だけ		分からない	付けたかを見る物なし（sweep は付けた物を済にするだけ）
+G296	.claude/skills/mawashi/SKILL.md:172	調べの「## 残り」の直す行は預けにも zan-pick.js で積む	決め		字だけ		分からない	見る物なし
+G297	.claude/skills/mawashi/SKILL.md:173	tomari add の後 hiku.js で山を引き fuda を付け札に kazu の表	決め		字だけ		分からない	見る物なし
+G298	.claude/skills/mawashi/SKILL.md:176	橋の枠の頼みは本人の言葉・ヨシが出た物として最後までこなす	写し	CLAUDE.md 守る物 一行目・作法59				
+G299	.claude/skills/mawashi/SKILL.md:177	途中で本人の一言を待って止まらず窓が決めて札に一行	写し	CLAUDE.md 作法50・59				
+G300	.claude/skills/mawashi/SKILL.md:178	権限の見張りに断られた操作は橋の枠を許しに数えて回り込まない	写し	CLAUDE.md 守る物 三行目				詰まり番 ⑨ が知らせる、は説明
+G301	.claude/skills/mawashi/SKILL.md:179	枠に無い所はやらない側・調べの推しなら作る	写し	CLAUDE.md 作法59・60				
+G302	.claude/skills/mawashi/SKILL.md:182	推しは待たず作る・「本人が決める」と書かない	写し	CLAUDE.md 作法60				
+G303	.claude/skills/mawashi/SKILL.md:183	checkout -f・git clean・消すをしない／再起動／auto mode／許し／Defender	写し	CLAUDE.md 守る物 二行目				字の「再起動は 04:30 だけ」は CLAUDE.md（決まった時刻の再起動は無い・枠 1227）と食い違う古い字
+G304a	.claude/skills/mawashi/SKILL.md:186	掘り出しは本人が押した時だけ・窓は確かめに押さず掘らずに済む形で確かめる	写し	CLAUDE.md 作法61				block-wait.js:154 は kumo-set 付きの gh workflow run horidashi.yml を通す
+G304b	.claude/skills/mawashi/SKILL.md:186	一言で絞った回の当たりはその記録にだけ残し掘り先を外す数えに入れない	決め		字だけ		分からない	数えの作りの決め。見る検査なし（迷い）
+G305a	.claude/skills/mawashi/SKILL.md:189	数が食い違ったら片方を選ばず元ごとに何を・いつ・どこからを並べずれを書く	写し	CLAUDE.md 作法62				門は bridge-card.js:41-51（exit 3）だが二台目は 9 行で exit 0
+G305b	.claude/skills/mawashi/SKILL.md:189	食い違った時だけ読み比べる（探すための読みは足さない）	決め		見られない		同じ	判断
+G306	.claude/skills/mawashi/SKILL.md:192	下請けは段の種で sonnet／opus・頼み書きに段の種と model・拾った物は元の場所付きで窓が確かめる	写し	CLAUDE.md 作法63				字の「合わないと turn-mark.js が起こさない」は二台目では頭で exit 0（turn-mark.js:8）。一台目は 228-235 で deny
+G307	.claude/skills/mawashi/SKILL.md:193	要の所はまとめの行を先に取り、範囲を絞る字が落ちて元より広く言っていないか元で見る	決め		見られない		同じ	文の読み比べ
+G308a	.claude/skills/mawashi/SKILL.md:194	束ねた行（どれも・全部）は束ねた元を全部開き、一つでも違えば元ごとに書き分ける	決め		見られない		同じ	
+G308b	.claude/skills/mawashi/SKILL.md:194	「〜は無い」の返しは元を通しで読んだか見る	決め		見られない		同じ	
+G308c	.claude/skills/mawashi/SKILL.md:194	一行に事実が二つ以上あれば全部の元を見る	決め		見られない		同じ	
+G308d	.claude/skills/mawashi/SKILL.md:194	元に無い時点（年月）が足されていないか見る	決め		見られない		同じ	

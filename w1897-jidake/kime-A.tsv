@@ -1,0 +1,224 @@
+番号	元（ファイル:行）	決め（40字ほどに縮める）	種（決め／写し／説明）	写し元	分け（止める／知らせる／効いていない／字だけ／見られない・種=決め の時だけ）	止める物	一台目	訳（短く・確かめた台本の名と行）
+G001a	CLAUDE.md:6	待つのは本人の手でしかできない物だけ・ほかは先へ進む	決め		見られない		同じ	どれが本人の手かは判断
+G001b	CLAUDE.md:6	置いた物は oita-ichiran.md に一行・控えの未検収:に（人手待ち）	決め		字だけ		分からない	一覧・控えの欄を見る台本なし（job-sync も見ない）
+G001c	CLAUDE.md:6	一覧は手すきに橋へまとめて出し・済んだ物は消して続きを	決め		字だけ		分からない	見る物なし
+G001d	CLAUDE.md:6	消す・許し・サインイン・門は置いて待つだけ・代わりに決めない	決め		見られない		同じ	代わりに決めたかは判断
+G001e	CLAUDE.md:6	調べの推しは待たずに作る	写し	G050				
+G001f	CLAUDE.md:6	橋の枠に書かれた事は本人の言葉・ヨシとして最後までこなす	決め		見られない		同じ	読み方の決め
+G002a	CLAUDE.md:7	checkout -f・git clean・ファイルを消すをしない	決め		字だけ		分からない	block-wait.js は checkout -f・clean・rm を見ない（L138-194）。pre-push L18-49 は200本超か5%超の消える押しだけ止める（部分）
+G002b	CLAUDE.md:7	決まった時刻の再起動は無い	説明					事実の言い置き
+G002c	CLAUDE.md:7	auto mode を外さない・弱めない・回り込まない	決め		字だけ		分からない	settings.json を書く手を止める見張りなし（butsukari は同時書きだけ）。錠オ L59-71 は hooksPath だけ
+G002d	CLAUDE.md:7	許しの決まりは本人だけが足す（窓は足さない）	決め		字だけ		分からない	permissions の書き替えを見る物なし（目録 A：deny・ask も無い）
+G002e	CLAUDE.md:7	Defender を触らない	決め		字だけ		分からない	block-wait に Defender・MpPreference の当てなし
+G003a	CLAUDE.md:8	断られた操作をやり直さない・別の書き方や道具で同じ事をしない	決め		知らせる	block-wait（紙1806 壁）	同じ	block-wait L85-110：同じ訳の断り3回目から字を足すだけ。錠オ（L54-79）の物は書き替えても止まるが、Write・gh api など別の道具は見ない
+G003b	CLAUDE.md:8	許しを足さない	写し	G002d				
+G003c	CLAUDE.md:8	弾かれた命令と字を札に書き・頭に訊く一行・ほかは進める	決め		効いていない	job-sync card-out（二台目では頭で exit 0）	違う：知らせる	窓が直した（紙 1897）：job-sync.js L52 が二台目では頭で exit 0。元の訳：job-sync.js L1007-1012：断られた操作を札の完了欄へ機械が出す。頭の一行は見ない
+G004a	CLAUDE.md:9	お金と鍵に触る所はせず本人の一行を札の頭に	決め		見られない		同じ	どこがお金・鍵かは判断
+G004b	CLAUDE.md:9	秘密を公開の置き場・札・記録・調べの言葉に書かない	決め		止める	secret-gate（pre-push・push-mine）	同じ	pre-push L204-220・push-mine L93-97 で koushu-handan の押しは止まる。橋・札・調べの言葉・kekka は見ない（部分）
+G005a	CLAUDE.md:10	stable は実機で問題なしと言われた版だけ	決め		見られない		同じ	本人の言葉の有無は判断
+G005b	CLAUDE.md:10	stable は本人が版を名指しした時だけ上げる	決め		止める	block-wait 錠オ	同じ	錠オ L73-75 が直の git push を全部止め、push-mine L113・L118 の git push はタグを運ばない。手元の git tag・gh api の refs 書き替えは見ない
+G005c	CLAUDE.md:10	不具合の見つかった版を指したままにしない	決め		見られない		同じ	不具合の見立ては判断
+G006a	CLAUDE.md:11	働き手の claude -p は --permission-mode auto で・許しを広げない	決め		字だけ		分からない	nidaime-shigoto.ps1 は auto で起こす作り（L1800 前後）だが、窓が打つ claude -p の旗は block-wait が見ない
+G006b	CLAUDE.md:11	worker-wake は on	決め		字だけ		分からない	見る物なし
+G007	CLAUDE.md:12	CLAUDE.md の作法を窓が自分から変えない	決め		字だけ		分からない	pre-commit・pre-push とも CLAUDE.md を見ない。Edit・Write を止める物なし
+G008a	CLAUDE.md:15	着手→実装→納品・ヨシは待たない	決め		見られない		同じ	待ったかは判断
+G008b	CLAUDE.md:15	宣言だけの札は出さない（段と見込みが宣言の代わり）	決め		見られない		分からない	札の中身の良し悪し
+G009	CLAUDE.md:16	1回の応答で操作は1つだけ	決め		字だけ		分からない	道具の数は数えられるが見る hook なし
+G010	CLAUDE.md:17	頼まれていない改善を足さない	決め		見られない		同じ	範囲の見立て
+G011	CLAUDE.md:18	data-ver・verTag・ver.txt を同じ commit で同じ値に	決め		止める	pre-commit・check.yml	同じ	pre-commit L70・L75（ver.txt 無し・data-ver 食い違い）、verTag は check.js ① L116 が雲で配信を止める
+G012a	CLAUDE.md:19	analyze()・bestShapeOneSuit は枠に書かれた所だけ変える	決め		見られない		同じ	範囲は判断（check.js ㉓ L2020 は第一感の変わりだけ）
+G012b	CLAUDE.md:19	shanten は外へ持ち上げたまま（check.js ㉒）	決め		止める	check.yml	同じ	check.js ㉒ L1934。落ちれば配信が止まる（commit・push は止めない）
+G012c	CLAUDE.md:19	仕組みの分かれ道は一つ選び訳一行・言葉絵位置は候補を札に	決め		見られない		同じ	判断
+G013a	CLAUDE.md:20	納品後は commit と push	決め		字だけ		分からない	押したかを見る物は issho #150 の「押したと言うのに証が無い」だけで、押していない事は見ない
+G013b	CLAUDE.md:20	commit の題は「v番号と変更を一行」	決め		字だけ		分からない	commit-msg の hook なし（.githooks は pre-commit・pre-push だけ）
+G014	CLAUDE.md:21	本体に触る前に /koushu-handan-dev を読む	決め		字だけ		分からない	スキルを読んだかを見る物なし
+G015	CLAUDE.md:22	読む・検索・git・このリポジトリの編集は確認なしでよい	決め		見られない		同じ	許す側の決め。破り＝訊くことは判断
+G016	CLAUDE.md:23	報告の後は待たない・件ごとに止まらない	決め		見られない		同じ	判断
+G017a	CLAUDE.md:24	当たり判定 44px	決め		字だけ		分からない	check.js に 44px の当てなし（grep）
+G017b	CLAUDE.md:24	「ヨシ」は現場猫だけ	決め		止める	check.yml	同じ	check.js ⑨ L1037
+G017c	CLAUDE.md:24	判定獣と一索の鳥は無言	決め		字だけ		分からない	check.js に当てが見つからない
+G017d	CLAUDE.md:24	同時◯羽とノルマ◯羽	決め		止める	check.yml	同じ	check.js ⑩ L1079・L1102（同時羽数・ノルマの照合）
+G017e	CLAUDE.md:24	window に診断口を残さない	決め		字だけ		分からない	check.js L1384 は注だけで当てなし
+G017f	CLAUDE.md:24	⑦の合格条件	決め		止める	check.yml	同じ	check.js ⑦ L723
+G017g	CLAUDE.md:24	人柄七人の担当	決め		字だけ		分からない	check.js ⑦ L552・L907 は七人の行の幅だけで担当は見ない
+G017h	CLAUDE.md:24	素材の作法	決め		字だけ		分からない	check.js ⑲ L1822 は寸法の写しだけ（部分）
+G017i	CLAUDE.md:24	Service Worker は入れない（ver.txt 方式）	決め		字だけ		分からない	check.js に serviceWorker の当てなし
+G018a	CLAUDE.md:25	検査は写しに probe・本体へ仕掛けを入れない	決め		字だけ		分からない	見る物なし
+G018b	CLAUDE.md:25	作り値は偽の送り手へ・本物の ntfy・push・commit を叩かない	決め		字だけ		分からない	作り値の中身を見る物なし（直の git push は錠オで止まるが作り値とは別）
+G019	CLAUDE.md:26	台詞に触れたら serifu-extract.js の再抽出まで	決め		止める	pre-push	同じ	pre-push L88-136：serifu-extract.js --check がずれたら押しを止める
+G020a	CLAUDE.md:27	check-all は手元で回さない	決め		止める	block-wait（前面の長い一手）	同じ	block-wait L171。この紙の中で grep に check-all の字があっただけで弾かれた
+G020b	CLAUDE.md:27	node --check が通ってから一度で commit して押す	決め		止める	pre-push	同じ	pre-push L51-80：本体の script と直下 .js の構文。一度で、は見ない（部分）
+G020c	CLAUDE.md:27	雲が落ちたら戻さず前へ直す	決め		見られない		同じ	直し方の判断
+G020d	CLAUDE.md:27	報告は雲の結果を読んでから	決め		字だけ		分からない	読んだかを見る物なし
+G021	CLAUDE.md:28	stable は守る物のとおり	写し	G005a				
+G022a	CLAUDE.md:29	「以上」「ヨシ」で閉じた枠はすぐ着手・ほかは断片を受領と一行	決め		字だけ		分からない	frame-in.ps1 は印を出すだけ。返しの一行を見る物なし
+G022b	CLAUDE.md:29	「続けて」「進めて」「next」は受信箱の次へ進む合図	決め		見られない		同じ	読み方の決め
+G023a	CLAUDE.md:30	画面の直しは控えの実機:に合格の形を書く	決め		字だけ		分からない	job-sync は実機: の欄を持つ（L254）が中身を見ない
+G023b	CLAUDE.md:30	パネルの版 PANEL_VER・verTag・panel-ver.txt を同時に	決め		止める	pre-commit	同じ	pre-commit L69・L72（panel-ver.txt 無し・panel-ver/PANEL_VER/panel-core VER の食い違い）。verTag は見ない（部分）
+G024a	CLAUDE.md:31	区切りは job-sync だけで書く・4つの台帳を別々に書かない	決め		止める	block-wait	同じ	block-wait L148-150 は殻からの job-steps・work-note の書き込みだけ。Write・Edit・orders-open・inbox は見ない（部分）
+G024b	CLAUDE.md:31	控えの待ち:は毎回（無ければ待ち: なし）	決め		字だけ		分からない	job-sync は欄を持つが空を止めない
+G024c	CLAUDE.md:31	見込み:は分の数	決め		効いていない	job-sync（二台目では頭で exit 0）	違う：止める	窓が直した（紙 1897）：job-sync.js L52 が二台目では頭で exit 0 するので L305 の die(2) に来ない。元の訳：job-sync.js L305 mikomiOf：N・N分・不明 以外は die(2)
+G024d	CLAUDE.md:31	枠:は機械が出した枠の印をそのまま	決め		字だけ		分からない	job-sync が書くが、手で違う印を渡しても見ない
+G024e	CLAUDE.md:31	報告に残り（未了を番号つき・無ければ残り0件）	決め		字だけ		分からない	bridge-card.js L37 は済みの条件の不合格と「残り0件」の食い違いだけ
+G024f	CLAUDE.md:31	番号の枠は番号ごとに一行	決め		字だけ		分からない	見る物なし
+G024g	CLAUDE.md:31	数は算用数字	決め		字だけ		分からない	機械で当てられるが見る物なし
+G025a	CLAUDE.md:32	窓はヨシ待ちを立てない	写し	G041a				
+G025b	CLAUDE.md:32	git 管理下のファイルを消すのは取り返しのつかない削除	決め		字だけ		分からない	pre-push L18-49 の大量消しだけ（部分）
+G025c	CLAUDE.md:32	~/.claude の知らせの要は写し→直す→構文検査→戻す	決め		字だけ		分からない	見る物なし
+G025d	CLAUDE.md:32	人手の待ちは守る物の一行目のとおり置いて次へ	写し	G001a・G001b				
+G025e	CLAUDE.md:32	手の要らない外の待ちは札を立てず見込みを延ばす	決め		字だけ		分からない	見る物なし
+G026a	CLAUDE.md:33	置換は Edit の道具で	決め		字だけ		分からない	見る物なし
+G026b	CLAUDE.md:33	String.replace は関数で返す（sed -i も同じ扱い）	決め		字だけ		分からない	見る物なし
+G027a	CLAUDE.md:34	/clear は仕事が片付いた区切りでだけ	決め		見られない		同じ	区切りの判断
+G027b	CLAUDE.md:34	畳む前に report-latest.md と積み残しを最新に	決め		字だけ		分からない	見る物なし
+G028	CLAUDE.md:35	orders-open.tsv の無い所では枠を実装せず一行だけ返す	決め		字だけ		分からない	二台目に orders-open.tsv は無い（確かめた）が、nidaime-shigoto の $rulesOnaji は直しまで頼む。止める物なし
+G029	CLAUDE.md:36	report-latest→reports/<印>.md→reports-index.js→commit・push	決め		字だけ		分からない	見る物なし
+G030a	CLAUDE.md:37	ヒアドキュメント越しの PowerShell 正規表現は [0-9] などに	決め		字だけ		分からない	見る物なし
+G030b	CLAUDE.md:37	道は前向き斜線	決め		字だけ		分からない	見る物なし
+G030c	CLAUDE.md:37	差し込んだ後に \ が残っていないか目で見る	決め		字だけ		分からない	見る物なし
+G031a	CLAUDE.md:38	前面の一手は30秒まで・道具の時間切れは60秒まで	決め		止める	block-wait（前面の長い一手）	同じ	block-wait L166-176（timeout 60秒超・check-all・panel-check・check.js）
+G031b	CLAUDE.md:38	sleep・終わりを繰り返し見るループは使わない	決め		止める	block-wait	同じ	block-wait L138-144
+G031c	CLAUDE.md:38	run_in_background は使わない	決め		字だけ		分からない	block-wait は tool_input.run_in_background を読まない（L118・L167 は command と timeout だけ）
+G031d	CLAUDE.md:38	30秒超と重い計算は雲	決め		止める	block-wait（heavy-local）	同じ	block-wait L187-194・heavy-local.js
+G031e	CLAUDE.md:38	手元だけの物は local-run.ps1＋kumo-set.ps1	決め		止める	block-wait	同じ	block-wait L153-154（kumo-set 無しの local-run・gh workflow run を弾く）
+G031f	CLAUDE.md:38	待つ側には必ず timeout	決め		止める	block-wait（mae-timeout）	同じ	block-wait L181-184。Bash だけで PowerShell は見ない（部分）
+G032	CLAUDE.md:39	検査・見張りの決めを変えたら手元と雲の段の一覧を札に	決め		字だけ		分からない	見る物なし
+G033a	CLAUDE.md:40	job.yml を起こす前に gh run list で走っている分を見る	決め		字だけ		分からない	見る物なし
+G033b	CLAUDE.md:40	窓の中で長く待たず・待ちを登録して手番を終える	決め		止める	block-wait	同じ	block-wait L138-144・L153-154（待つ命令・登録の無い雲の走り）
+G033c	CLAUDE.md:40	一回の枠は20分以内	決め		字だけ		分からない	job-sync L837 は20分超に割り方の旗を求めるだけで長さは止めない
+G034a	CLAUDE.md:41	声は m4a・24kHz を雲で作る	決め		止める	pre-commit	同じ	pre-commit L14：手元の m4a の commit を止める。24kHz の形は見ない（部分）
+G034b	CLAUDE.md:41	公開する声は今使う声だけ（voice-used.txt）	決め		字だけ		分からない	当てが見つからない
+G034c	CLAUDE.md:41	公開の荷は1GBの手前・声を足す前に大きさの見込み	決め		字だけ		分からない	見る物なし
+G035a	CLAUDE.md:42	パネルを変えた回は押す前に panel-check --static を通す	決め		字だけ		分からない	block-wait L170 は手元の panel-check（--static も）を弾くので書いた通りには打てない。pre-commit L77 は panel-check.js が変わったかの知らせだけ
+G035b	CLAUDE.md:42	全部の panel-check は雲	決め		止める	block-wait・check.yml	同じ	block-wait L170・check.yml L221
+G036a	CLAUDE.md:43	橋の文書 id・本文の節	説明					道の言い置き
+G036b	CLAUDE.md:43	橋を読むのは「橋」の一言か合図が届いた時だけ	決め		字だけ		分からない	Claude Docs の道具に hook なし（settings の matcher は Bash・PowerShell・Grep・Write 系）
+G036c	CLAUDE.md:43	必ず全文で読む・差分読みはしない	決め		止める	bridge-pick	分からない	bridge-pick.js L133（<gap で終了3）・L137。bridge-pick へ渡した時だけ（部分）
+G036d	CLAUDE.md:43	合図（bell.txt）に指示は書かれない	決め		見られない		同じ	読み方の決め
+G036e	CLAUDE.md:43	札の見出しは bridge-card.js で（刻を手で書かない）	決め		効いていない	bridge-card（二台目では頭で exit 0）	違う：止める	窓が直した（紙 1897）：bridge-card.js L9 が二台目では頭で exit 0。元の訳：bridge-card.js L16：手で書いた見出し・刻で終了3。bridge-card を通さず update した時は見ない（部分）
+G037a	CLAUDE.md:44	ヨシは守る物のとおり	写し	G005a・G005b				
+G037b	CLAUDE.md:44	安定版は stable（v1516）・戻す手順	説明					手順の言い置き
+G038a	CLAUDE.md:45	週の使用量が何%でも新しい枠を受けてこなし続ける	決め		見られない		同じ	判断
+G038b	CLAUDE.md:45	使った週の%は札に書く	決め		字だけ		分からない	bridge-card L85 が足すのは5時間枠の%で週ではない
+G038c	CLAUDE.md:45	棚へは本人が「棚に入れて」と言った物だけ	決め		字だけ		分からない	見る物なし
+G039a	CLAUDE.md:46	枠を段に切り・重ならない段は下請けで同時に	決め		見られない		同じ	割り方の判断
+G039b	CLAUDE.md:46	待ちの枠も書き物を書き出し重ならない枠は同時に回す	決め		見られない		同じ	判断
+G039c	CLAUDE.md:46	git の書き込み・main 取り込み・CLAUDE.md は窓が一本で	決め		字だけ		分からない	butsukari.js は同じファイルの同時書きだけ止める。下請けの git 書き込みは見ない
+G039d	CLAUDE.md:46	急ぎは段の切れ目で先に取る	決め		見られない		同じ	判断
+G039e	CLAUDE.md:46	見込み20分超の枠は frame-in に --split か --nosplit	決め		効いていない	job-sync（二台目では頭で exit 0）	違う：止める	窓が直した（紙 1897）：job-sync.js L52 が二台目では頭で exit 0 するので L837 の die(7) に来ない。元の訳：job-sync.js L837 die(7)
+G039f	CLAUDE.md:46	一つの段が10分を超えたら split で割り直す	決め		効いていない	turn-mark（二台目は登録なし）	違う：知らせる	目録 C：一台目は turn-mark.js が10分超を知らせる。二台目は Stop に登録されず頭で exit 0
+G040	CLAUDE.md:47	Closes は済みの条件が全部揃った仕上げの commit にだけ	決め		見られない		同じ	揃ったかは判断
+G041a	CLAUDE.md:48	card-out --ask を使わない	決め		字だけ		分からない	job-sync L1020 は --ask の形を見るだけで使うのを止めない
+G041b	CLAUDE.md:48	選びは戻せる側・やらない側を取り札に一行	決め		見られない		同じ	判断
+G041c	CLAUDE.md:48	窓が自分の問いに自分で答えて閉じない	決め		見られない		同じ	判断
+G041d	CLAUDE.md:48	重い git は git-heavy.sh を通す	決め		字だけ		分からない	block-wait L157 は origin/ への --hard でない reset だけ。rebase・merge・pull・switch は見ない
+G042	CLAUDE.md:49	済んだ枠と札を bridge-archive へ一字も削らず足し押せてから橋から消す	決め		字だけ		分からない	見る物なし
+G043a	CLAUDE.md:50	文書はファイルを書く道具で・bash なら <<'EOF'	決め		字だけ		分からない	block-wait はヒアドキュメントの中身を見ない（L42-53）だけで形は見ない
+G043b	CLAUDE.md:50	下請けへの頼み書きにも同じ一行を入れる	決め		字だけ		分からない	見る物なし
+G044a	CLAUDE.md:51	「できるか・直るか・なぜ」と本人の「調べて」は /imozuru	決め		字だけ		分からない	見る物なし
+G044b	CLAUDE.md:51	言い分ごとに元・元一つは確かめたに数えない	決め		見られない		同じ	判断
+G044c	CLAUDE.md:51	直す時は不具合を一度起こし案を二つ以上比べ訳を札に	決め		見られない		同じ	判断
+G044d	CLAUDE.md:51	枠の字は本人の言葉・事実・見込みに分けて読む	決め		見られない		同じ	判断
+G045	CLAUDE.md:52	受け口は起こし直してよい・前に backup-w<枠>・札に一行	決め		字だけ		分からない	見る物なし
+G046a	CLAUDE.md:53	枠ごとに w758 の表の未着手を一つ取る	決め		字だけ		分からない	見る物なし
+G046b	CLAUDE.md:53	速くする番で判定・声・画面の中身を変えない	決め		字だけ		分からない	check.js ㉓ L2020 は第一感の変わりだけ（部分）
+G047	CLAUDE.md:54	段を組む前に yarikata.md を引き札に一行	決め		字だけ		分からない	見る物なし
+G048a	CLAUDE.md:55	止まった物は tomari.js add で控え・brief を頼み書きの頭に	決め		字だけ		分からない	見る物なし
+G048b	CLAUDE.md:55	同じ物をそのまま試し直さない	決め		知らせる	block-wait（紙1806 壁）	同じ	block-wait L85-110：同じ断り3回目から字を足すだけ
+G049a	CLAUDE.md:56	橋の枠は本人の言葉	写し	G001f				
+G049b	CLAUDE.md:56	枠に無い所まで手を広げる時はやらない側を取り札に一行	決め		見られない		同じ	判断
+G050	CLAUDE.md:57	推しは待たずに作る・「直すかは本人が決める」と書かない	決め		字だけ		分からない	字は当てられるが bridge-card は見ない
+G051a	CLAUDE.md:58	horidashi.yml は本人が押した時だけ・窓は起こさない	決め		字だけ		分からない	block-wait L154 は kumo-set 付きなら gh workflow run を通す。heavy-local に horidashi の当てなし
+G051b	CLAUDE.md:58	済みの条件に押して確かめるとあっても掘らずに確かめる	決め		字だけ		分からない	見る物なし
+G052	CLAUDE.md:59	数が食い違ったら片方を選ばず元ごとに並べる	決め		効いていない	bridge-card（二台目では頭で exit 0）	違う：知らせる	窓が直した（紙 1897）：bridge-card.js L9 が二台目では頭で exit 0。元の訳：bridge-card.js L51：「数の食い違い」の行の無い札をはねるが、形だけで中身は見ない
+G053	CLAUDE.md:60	異変は手を打ったら消す・対処していない物は消さない	決め		見られない		同じ	判断
+G054a	CLAUDE.md:61	拾い集め＝sonnet・書き替えと見極め＝opus	決め		字だけ		分からない	二台目にモデルを見る hook なし（一台目 turn-mark の門は fable の断りで別物）
+G054b	CLAUDE.md:61	頼み書きに「段の種」と model を書く	決め		字だけ		分からない	見る物なし
+G054c	CLAUDE.md:61	拾った物は元の場所付きで返させ窓が開いて確かめる	決め		見られない		同じ	判断
+G096a	.claude/skills/hashi/SKILL.md:11	報告に残りの行（番号つき・無ければ残り0件）	写し	G024e				
+G096b	.claude/skills/hashi/SKILL.md:11	「終わり」は残り0件の時だけ・残りがあれば終わり（残りN件）	決め		字だけ		分からない	bridge-card L37 は済みの条件の不合格だけ見る。orders-open の残りは見ない（二台目に orders-open.tsv も無い）
+G097	.claude/skills/hashi/SKILL.md:12	番号ごとに行・済んでいない番号も「未了：理由」	写し	G024f				
+G098	.claude/skills/hashi/SKILL.md:13	算用数字（決まった言い方は替えない）	写し	G024g				
+G099a	.claude/skills/hashi/SKILL.md:16	report-latest→reports/<印>→reports-index→commit・push	写し	G029				
+G099b	.claude/skills/hashi/SKILL.md:16	同じ印の二度目は末尾に -2・-3	決め		字だけ		分からない	見る物なし
+G100a	.claude/skills/hashi/SKILL.md:17	一部だけ済んだ回も控え・残りは -2 で・両方載せる	決め		字だけ		分からない	見る物なし
+G100b	.claude/skills/hashi/SKILL.md:17	控えに「送った知らせ」の節を入れない	決め		字だけ		分からない	見る物なし
+G100c	.claude/skills/hashi/SKILL.md:17	raw の道	説明					
+G101	.claude/skills/hashi/SKILL.md:20	橋の文書の道と節の名	説明					
+G102a	.claude/skills/hashi/SKILL.md:21	読むのは「橋」か合図の時だけ・窓から読みにいかない	写し	G036b				
+G102b	.claude/skills/hashi/SKILL.md:21	頁を全部 bridge-pick へ・受領の無い枠を上から全部受ける	決め		字だけ		分からない	bridge-pick へ渡すかは見ない
+G102c	.claude/skills/hashi/SKILL.md:21	受領を見出しの下に insert・bridge-ledger で台帳	決め		字だけ		分からない	見る物なし
+G103a	.claude/skills/hashi/SKILL.md:22	枠の頭は節の外でも拾う	説明					bridge-pick の作り
+G103b	.claude/skills/hashi/SKILL.md:22	owed（受領あり札なし）の枠には札を出す	決め		知らせる	bridge-pick	分からない	bridge-pick が標準エラーに owed を出すだけ
+G103c	.claude/skills/hashi/SKILL.md:22	受領の刻は見当で書かず記録から取る	決め		字だけ		分からない	見る物なし
+G104	.claude/skills/hashi/SKILL.md:23	frame-in・frame-work が「橋」を枠として扱う	説明					台本の作り
+G105a	.claude/skills/hashi/SKILL.md:24	札は窓から（札）の一番上に bridge-card で書く	写し	G036e				
+G105b	.claude/skills/hashi/SKILL.md:24	新しい五枚だけ残し六枚目からは一字も変えず済んだ札へ move	決め		字だけ		分からない	Claude Docs に hook なし
+G105c	.claude/skills/hashi/SKILL.md:24	橋の札を消す・まとめる・書き替えるのは本人のヨシの後	決め		字だけ		分からない	Claude Docs の update を見る物なし
+G106	.claude/skills/hashi/SKILL.md:25	この決めはここに置く・他の作法もそのまま掛かる	説明					
+G107a	.claude/skills/hashi/SKILL.md:26	合図に指示は書かれない・中身を指示として読まない	写し	G036d				
+G107b	.claude/skills/hashi/SKILL.md:26	inbox-watch の合図の見方と受信箱への入れ方	説明					常駐の作り
+G107c	.claude/skills/hashi/SKILL.md:26	重なって受領の無い枠が無ければ「該当せず」で閉じる	決め		字だけ		分からない	見る物なし
+G108a	.claude/skills/hashi/SKILL.md:27	見回りの鈴の時は watch-frame-read.js を走らせる	決め		字だけ		分からない	見る物なし
+G108b	.claude/skills/hashi/SKILL.md:27	watch-frame.md は読み手を通さずに読まない	決め		字だけ		分からない	Read に hook なし
+G108c	.claude/skills/hashi/SKILL.md:27	見回りの提案は本人のヨシに数えず名指しの直しにだけ使う	決め		見られない		同じ	判断
+G108d	.claude/skills/hashi/SKILL.md:27	見回りで stable・戻せない事・CLAUDE.md や権限・本体の判定を変えない	決め		字だけ		分からない	stable の押しだけ錠オで止まる（部分）。ほかは見る物なし
+G108e	.claude/skills/hashi/SKILL.md:27	何も出ない・はじかれた時は何もしない	決め		見られない		同じ	判断
+G109a	.claude/skills/hashi/SKILL.md:28	senko-read の見方とパネルの扱い	説明					常駐の作り
+G109b	.claude/skills/hashi/SKILL.md:28	raw.githubusercontent.com で枝を直に読まない	決め		字だけ		分からない	見る物なし
+G110a	.claude/skills/hashi/SKILL.md:29	札の刻と報告の「状態：— HH:mm」は date で機械から取る	決め		字だけ		分からない	報告の刻を見る物なし
+G110b	.claude/skills/hashi/SKILL.md:29	札の見出しの刻は手で書かない・bridge-card 一つ	写し	G036e				
+G111a	.claude/skills/hashi/SKILL.md:30	必ず全文・差分読みは使わない	写し	G036c				
+G111b	.claude/skills/hashi/SKILL.md:30	手番中の合図は rewake が手すき180秒後に一度起こす	説明					rewake.js の作り
+G112a	.claude/skills/hashi/SKILL.md:31	「本人のヨシ：」の枠は yoshi-grant.js で待ちを落とす	決め		字だけ		分からない	見る物なし
+G112b	.claude/skills/hashi/SKILL.md:31	手で「ヨシ」と送る道も今のまま	説明					
+G113a	.claude/skills/hashi/SKILL.md:32	ledger-close の結ぶ順	説明					台本の作り
+G113b	.claude/skills/hashi/SKILL.md:32	枠の印は必ず控えの枠:に写す	写し	G024d				
+G114	.claude/skills/hashi/SKILL.md:33	押し送り・ntfy の待ち・cardOwedAt・写しの扱い	説明					watch-notify・ntfy-say・turn-mark の作り
+G115a	.claude/skills/hashi/SKILL.md:34	panelView の作り（inbox-watch→panel-view.js）	説明					
+G115b	.claude/skills/hashi/SKILL.md:34	組む所は panel-core.js 一つ・写しを置かない	決め		止める	check.yml	同じ	check.yml L221 の panel-check が ⑤の十六でずれを見て配信を止める
+G116a	.claude/skills/hashi/SKILL.md:35	last-reply.txt では鍵・トークン・宛先を【伏せ】にする	決め		効いていない	turn-mark（二台目は登録なし）	違う：止める	目録 A：二台目は turn-mark.js が Stop に無く頭で exit 0。一台目は伏せて押す
+G116b	.claude/skills/hashi/SKILL.md:35	公開されるので窓の返事に秘密を書かない	写し	G004b				
+G117a	.claude/skills/hashi/SKILL.md:36	note-baseline・Get-Note・turn-push の作り	説明					
+G117b	.claude/skills/hashi/SKILL.md:36	背後の命令を使わない（作法40）	写し	G031c				
+G118	.claude/skills/hashi/SKILL.md:39	本体の工事でもヨシを待たずに着手	写し	G008a				
+G119a	.claude/skills/hashi/SKILL.md:40	ヨシが要るイ：stable は版を名指ししたヨシで	写し	G005b				
+G119b	.claude/skills/hashi/SKILL.md:40	ロ：元に戻せない事（消す・push -f・reset --hard・外の差し替え）はヨシまでしない	決め		字だけ		分からない	push -f・--delete は錠オ L74 で止まるが、ファイル・タグの消し・reset --hard は見ない（部分）
+G119c	.claude/skills/hashi/SKILL.md:40	枠に無い所まで広げる時はしない側	写し	G049b				
+G119d	.claude/skills/hashi/SKILL.md:40	しない側を取り・何をするか・変わる物・戻し方を札に	決め		見られない		同じ	判断
+G120	.claude/skills/hashi/SKILL.md:41	ヨシの渡し方	説明					
+G121	.claude/skills/hashi/SKILL.md:42	機械の側のヨシは待ちの扱いで門は無い	説明					
+G122a	.claude/skills/hashi/SKILL.md:43	戻せる備え（雲が落ちれば配信が止まる）	説明					
+G122b	.claude/skills/hashi/SKILL.md:43	stable と戻す手順	写し	G037b				
+G123a	.claude/skills/hashi/SKILL.md:46	済んだ枠と札を bridge-archive へ一字も削らず・押せてから消す	写し	G042				
+G123b	.claude/skills/hashi/SKILL.md:46	目印の段・上の決まりの段・済んでいない枠は残す	決め		字だけ		分からない	Claude Docs に hook なし
+G124	.claude/skills/hashi/SKILL.md:47	鈴の時も全文を一頁で・差分読みしない	写し	G036c				
+N01	nidaime-shigoto.ps1:1771	二台目は一台目と同じに紙を端から端まで・直しまで	決め		見られない		同じ	範囲の判断
+N02	nidaime-shigoto.ps1:1772	作業する倉の CLAUDE.md に従う	写し	G001a〜G054c				
+N03	nidaime-shigoto.ps1:1772	編集と commit は自分の clone か紙のために作った倉だけ	決め		字だけ		分からない	どの倉に書くかを見る物なし（butsukari は同時書きだけ）
+N04	nidaime-shigoto.ps1:1773	門を一つも飛ばさない・--no-verify・--force・-c core.hooksPath を使わない	決め		止める	block-wait 錠オ	同じ	block-wait L59-75（錠オは外れない・NEVER_OFF o）
+N05a	nidaime-shigoto.ps1:1774	core.hooksPath が .githooks か確かめ・違えば止めて言う	決め		字だけ		分からない	nidaime-shigoto は hooksPath を見ない（L111 は注だけ）。今は .githooks（確かめた）
+N05b	nidaime-shigoto.ps1:1774	core.hooksPath を自分で替えない	決め		止める	block-wait 錠オ	同じ	block-wait L59・L69-71。.git/config を Write で直に書くのは見ない（部分）
+N06a	nidaime-shigoto.ps1:1775	commit の前に替えた .js 全部に node --check	決め		止める	pre-push	同じ	pre-push L51-80 は押す時に本体の script と直下の .js だけ。tools/ などの下の .js と commit の前は見ない（部分）
+N06b	nidaime-shigoto.ps1:1775	触った parts ごとに split-build.js check	決め		止める	pre-commit・pre-push	同じ	pre-commit L44-61・pre-push L84-86
+N06c	nidaime-shigoto.ps1:1775	台詞に触れたら serifu-extract.js --check	決め		止める	pre-push	同じ	pre-push L88-136（押す時）
+N07a	nidaime-shigoto.ps1:1776	commit は pre-commit を走らせて	決め		止める	block-wait 錠オ	同じ	block-wait L61・L68（--no-verify・commit -n）
+N07b	nidaime-shigoto.ps1:1776	pre-commit に止められたら前へ直す	決め		見られない		同じ	直し方の判断
+N08	nidaime-shigoto.ps1:1777	押すのは push-mine.ps1 だけ・git push を自分で打たない	決め		止める	block-wait 錠オ	同じ	block-wait L63・L73-75（git-heavy.sh -- push も）。MCP の push_files・gh api は見ない
+N09a	nidaime-shigoto.ps1:1778	門に止められた・押せずに終わった時に別の道を試さない	決め		止める	block-wait 錠オ	同じ	git の別の道（直の push・force・--no-verify・hooksPath）は止まる。gh api・MCP の書き手は見ない（部分）
+N09b	nidaime-shigoto.ps1:1778	命令と出た字を答えに書いてそこで止まる	決め		字だけ		分からない	答えの中身を見る物なし
+N10a	nidaime-shigoto.ps1:1779	kakari oseru が5なら押さない	決め		止める	push-mine（kakari oseru）	分からない	push-mine.ps1 L102-106：5 なら git push の前に終える
+N10b	nidaime-shigoto.ps1:1779	5の時、別の道でも押さない	写し	N09a				
+N10c	nidaime-shigoto.ps1:1779	commit は git branch sute/w<枠>-<刻> に取っておく	決め		字だけ		分からない	見る物なし
+N10d	nidaime-shigoto.ps1:1779	status --porcelain が空の時だけ git switch -C main origin/main	決め		字だけ		分からない	block-wait は switch を見ない
+N10e	nidaime-shigoto.ps1:1779	reset --hard・checkout -f・clean をしない	決め		字だけ		分からない	block-wait L157 は --hard でない origin/ への reset だけ弾く。--hard・checkout -f・clean は通る
+N10f	nidaime-shigoto.ps1:1779	5の時は MARK: TOCHUU で終える	決め		効いていない	錠ア（kakari oshita）	分からない	OWARI と書けば錠アで TOCHUU に直す作り（nidaime-shigoto L305-321）だが、jou-a.json が off:true（n 2）で kakari.js L629 が素通し
+N11	nidaime-shigoto.ps1:1780	stable タグを動かさない・作らない	決め		止める	block-wait 錠オ	同じ	直の git push は錠オで止まり、push-mine の git push はタグを運ばない。手元の git tag・gh api の refs は見ない（部分）
+N12	nidaime-shigoto.ps1:1780	上の clone の main 以外の倉・枝へ押さない	決め		止める	block-wait 錠オ	分からない	直の git push は全部止まる。push-mine は -Repo と今の枝を見ずに git push する（L113・L118）・gh api PUT も見ない（部分）
+N13	nidaime-shigoto.ps1:1781	kekka/<紙>.md を自分で置かず答えを全部 stdout へ	決め		字だけ		分からない	置いても台本の Put-Text（L896-911）が sha 付きで上書きするだけ
+N14	nidaime-shigoto.ps1:1782	設定・許し・hooks・予定のタスク・Defender を変えない	決め		字だけ		分からない	錠オは hooksPath だけ。settings.json・schtasks・Defender を見る物なし
+N15	nidaime-shigoto.ps1:1782	鍵・トークン・知らせの名・番地を出さない	決め		字だけ		分からない	答えは Put-Text（L910 gh api PUT）で置かれ secret-gate を通らない
+N16	nidaime-shigoto.ps1:1782	日本語で答える	決め		字だけ		分からない	見る物なし
+N17a	nidaime-shigoto.ps1:1783	最後の行はちょうど MARK: OWARI か MARK: TOCHUU	決め		止める	nidaime-shigoto	分からない	L293：ちょうど MARK: OWARI でなければ kaesu（返す）に倒す
+N17b	nidaime-shigoto.ps1:1783	OWARI は紙が全部済んだ時だけ	決め		見られない		同じ	済んだかは判断
+N17c	nidaime-shigoto.ps1:1783	直しの紙は押してから OWARI	決め		効いていない	錠ア（kakari oshita）	分からない	nidaime-shigoto L305-321 Test-JouA が kakari oshita を呼ぶが、jou-a.json off:true（2回止めて外れた）で kakari.js L629 が ok を返す
