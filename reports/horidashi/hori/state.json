@@ -11,11 +11,11 @@
   "聞き返",
   "clarify"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
- "total": 48471,
- "newThisRun": 213,
+ "total": 48476,
+ "newThisRun": 218,
  "droppedThisRun": 5,
  "covered": {
   "d-hn|claude 止まり": {
@@ -357,6 +357,10 @@
   "d-hn|claude clarify": {
    "top": 1797282255000,
    "at": "2026-12-30T07:58:17.273Z"
+  },
+  "d-qiita|tag:claudecode 聞き返": {
+   "top": 1798604378000,
+   "at": "2026-12-30T08:08:31.472Z"
   }
  },
  "keys": {
@@ -364,11 +368,11 @@
    "src": "d-gh-token",
    "q": "claude 聞き返",
    "cur": {
-    "to": "2025-11-06",
+    "to": "2024-11-11",
     "span": 60,
     "page": 1
    },
-   "pages": 7,
+   "pages": 13,
    "got": 0,
    "neu": 0,
    "dropped": 0,
@@ -376,26 +380,26 @@
    "why": "",
    "fails": 0,
    "top": 0,
-   "zeroRun": 7,
+   "zeroRun": 13,
    "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-gh-token|claude clarify": {
    "src": "d-gh-token",
    "q": "claude clarify",
    "cur": {
-    "to": "2026-01-05",
+    "to": "2024-11-11",
     "span": 60,
     "page": 1
    },
-   "pages": 6,
-   "got": 232,
-   "neu": 181,
+   "pages": 13,
+   "got": 236,
+   "neu": 184,
    "dropped": 3,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798415892000,
-   "zeroRun": 0,
+   "zeroRun": 1,
    "lastErr": "間あけ 2 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-gh-releases|": {
@@ -494,18 +498,19 @@
    "src": "d-qiita",
    "q": "tag:claudecode 聞き返",
    "cur": {
-    "page": 6
+    "page": 12
    },
-   "pages": 5,
-   "got": 500,
+   "pages": 12,
+   "got": 1042,
    "neu": 1,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798604378000,
-   "zeroRun": 2,
-   "lastErr": "間あけ 53 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 9,
+   "lastErr": "間あけ 53 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-qiita|tag:claudecode clarify": {
    "src": "d-qiita",
@@ -543,55 +548,55 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 10
+    "page": 14
    },
-   "pages": 9,
-   "got": 900,
+   "pages": 13,
+   "got": 1300,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798611123000,
-   "zeroRun": 9
+   "zeroRun": 13
   },
   "d-npm|claude 聞き返": {
    "src": "d-npm",
    "q": "claude 聞き返",
    "cur": {
-    "from": 2000
+    "from": 3000
    },
-   "pages": 8,
-   "got": 2000,
+   "pages": 12,
+   "got": 3000,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798617627132,
-   "zeroRun": 8
+   "top": 1798617882330,
+   "zeroRun": 12
   },
   "d-npm|claude clarify": {
    "src": "d-npm",
    "q": "claude clarify",
    "cur": {
-    "from": 1750
+    "from": 3000
    },
-   "pages": 7,
-   "got": 1750,
-   "neu": 15,
+   "pages": 12,
+   "got": 3000,
+   "neu": 17,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798617459823,
-   "zeroRun": 1,
+   "top": 1798617769519,
+   "zeroRun": 0,
    "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   }
  },
- "legAt": "2026-12-30T07:54:56.833Z",
+ "legAt": "2026-12-30T08:02:30.136Z",
  "press": "52706687375",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52706687375",
- "updatedAt": "2026-12-30T08:01:21.850Z"
+ "updatedAt": "2026-12-30T08:08:55.147Z"
 }
