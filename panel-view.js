@@ -805,8 +805,43 @@ function oitaView(homeArg) {
   return out.slice(0, 20);
 }
 
+// 枠 1234（紙 1896 の下書き「一」）：見張りの重さ（panelView.omosa = { ichi, ni }）。形は kazoe.js の { v:1, at, dai, rows:[{ na, hi:{ "MM-DD": 数 } }] }。
+//   1台目の数は ~/.claude/omosa-kazoe.js（kazoe.js の写し・Claude は使わない）が控え ~/.claude/omosa-ichi.json に書く。
+//   数えるのは重い（この機で 20〜29 秒）ので panelView() の中では走らせず、見張りの呼び（require.main の時）だけ omosaKick が切り離して起こす（detached・待たない）。
+//   10 分に一度まで：控えが 10 分より新しいか、起こした刻（~/.claude/omosa-ichi-oki.txt）が 10 分より新しければ起こさない（数えている間に二本目を起こさない）。
+//   2台目の分は nidaimeView が fetch 済みの手元の ref から git show origin/nidaime:iki/omosa.json で読むだけ（網には出ない・置く手は 2台目の側）。
+//   形が違う物は捨てる。両方とも無ければ欄を出さない（パネルは「まだ数えていない」）。
+function omosaOne(text) {
+  try {
+    const j = JSON.parse(String(text || '').replace(/^\uFEFF/, ''));
+    if (!j || j.v !== 1 || !Array.isArray(j.rows) || !isFinite(Date.parse(j.at))) return null;
+    const rows = j.rows.slice(0, 40).filter(r => r && typeof r.na === 'string' && r.na && r.hi && typeof r.hi === 'object')
+      .map(r => { const hi = {}; for (const k of Object.keys(r.hi)) { const n = Number(r.hi[k]); if (/^[0-9]{2}-[0-9]{2}$/.test(k) && Number.isInteger(n) && n >= 0) hi[k] = n; } return { na: r.na.slice(0, 12), hi }; });
+    return { v: 1, at: String(j.at), dai: j.dai === 2 ? 2 : 1, rows };
+  } catch (e) { return null; }
+}
+function omosaView(homeArg) {
+  const home = homeArg || process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude');
+  const ks = process.env.KS_HOME || path.join(require('os').homedir(), 'Desktop', 'mahjong', 'koushu-state');
+  let ichi = null, ni = null;
+  try { ichi = omosaOne(fs.readFileSync(path.join(home, 'omosa-ichi.json'), 'utf8')); } catch (e) { ichi = null; }
+  try { if (fs.existsSync(path.join(ks, '.git'))) { const r = require('child_process').spawnSync('git', ['-C', ks, 'show', 'origin/nidaime:iki/omosa.json'], { timeout: 10000, windowsHide: true, encoding: 'utf8' }); if (r.status === 0) { ni = omosaOne(r.stdout); } } } catch (e) { ni = null; }
+  return (ichi || ni) ? { ichi, ni } : null;
+}
+function omosaKick(homeArg, nowArg) {
+  if (process.env.OMOSA_NOKAZOE) { return false; }
+  const home = homeArg || process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude');
+  const now = nowArg || Math.floor(Date.now() / 1000), js = path.join(home, 'omosa-kazoe.js'), out = path.join(home, 'omosa-ichi.json'), oki = path.join(home, 'omosa-ichi-oki.txt');
+  if (!fs.existsSync(js)) { return false; }   /* 雲・よその機には無い */
+  try { if (now - Math.floor(fs.statSync(out).mtimeMs / 1000) < 600) { return false; } } catch (e) { }
+  try { const t = Number(String(fs.readFileSync(oki, 'utf8')).trim()) || 0; if (now - t >= 0 && now - t < 600) { return false; } } catch (e) { }
+  try { fs.writeFileSync(oki, String(now), 'utf8'); } catch (e) { return false; }   /* 刻が書けない時は起こさない（10 分に一度が守れない） */
+  try { require('child_process').spawn(process.execPath, [js, '--home', home, '--dai', '1', '--limit-ms', '20000', '--out', out], { detached: true, stdio: 'ignore', windowsHide: true }).unref(); } catch (e) { return false; }   /* 子は 30 秒で自分を切る */
+  return true;
+}
+
 // 字の組み立ては panel-core.js の物をそのまま出す（panel-check.js・endat の検査が読む口。写しではない）
-module.exports = { oitaView, OITA_NG, stallView, nidaimeView, sandaimeView,holdRed, ihenChou, ihenSafe, ihenKey, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
+module.exports = { omosaOne, omosaView, omosaKick, oitaView, OITA_NG, stallView, nidaimeView, sandaimeView,holdRed, ihenChou, ihenSafe, ihenKey, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
 
 if (require.main === module) {
   // 使い方：node panel-view.js <state.json の道> [<出し先の道>]  出し先が無ければ標準出力（PowerShell の文字化けを避けるため、見張りは道を渡す）
@@ -817,7 +852,7 @@ if (require.main === module) {
   // v203（枠 五十）：表と裏方の全部終わる見込みは、隣の endat.js で組む（~/.claude の台帳・段の台帳・下請けと雲の控えを読む）。こけたら eta 無しで今までどおり
   let nvPre = null; try { nvPre = nidaimeView(); } catch (e) { nvPre = null; }   /* 枠 1222：二代目の様子を先に読み、全部の終わり（endat.js）に直に置いた紙の数と一枚の分を渡す（下の pvo.nidaime も同じ物） */
   if (!d.eta) { try { d.eta = require(path.join(ROOT, 'endat.js')).compute(nvPre ? Object.assign({}, d, { panelView: Object.assign({}, d.panelView || {}, { nidaime: nvPre }) }) : d); } catch (e) { } }
-  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')), redRaw = (pvo.red || []).slice(); try { pvo.red = holdRed(pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 924 */   try { pvo.ihen = ihenChou(redRaw, pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 1094・1096：異変の帳面（関門の前の字を全部・関門を越えた物に出た印） */ try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   try { pvo.frameUse = frameUseUpdate(d); } catch (e) { pvo.frameUse = null; }   pvo.nidaime = nvPre;   try { const sv = sandaimeView(); if (sv) { pvo.sandaime = sv; } } catch (e) { }   try { pvo.oita = oitaView(); } catch (e) { pvo.oita = []; }   try { const SM = saikiMod(); if (SM) { SM.writeAite(null, pvo.saiki || null, Math.floor(Date.now() / 1000)); } } catch (e) { }   /* 枠 1154：よその台が再起動中なら jibun-saiki.ps1 が待つ（aite-saiki.txt） */   /* 枠 1150（v387）：置いた物の一覧（id と何が起きるかの字だけ・貼る字は載せない） */   /* 枠 1065（v381）：三台目の一行（~/.claude/sandaime-iki.json の刻だけ・読めなければ足さない） */   /* 枠 1041（v376）：二代目の様子（見張りの呼びの時だけ・3 分に一度） */   /* 枠 515（棚 45）：今の枠の5時間枠の使用量 */   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
+  const pvo = panelView(d, rd('notices.json'), rd('ntfy-sent.json')), redRaw = (pvo.red || []).slice(); try { pvo.red = holdRed(pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 924 */   try { pvo.ihen = ihenChou(redRaw, pvo.red, Math.floor(Date.now() / 1000), process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude')); } catch (e) { }   /* 枠 1094・1096：異変の帳面（関門の前の字を全部・関門を越えた物に出た印） */ try { pvo.weekJob = weekJobUpdate(d); } catch (e) { pvo.weekJob = null; }   try { pvo.frameUse = frameUseUpdate(d); } catch (e) { pvo.frameUse = null; }   pvo.nidaime = nvPre;   try { const sv = sandaimeView(); if (sv) { pvo.sandaime = sv; } } catch (e) { }   try { pvo.oita = oitaView(); } catch (e) { pvo.oita = []; }   try { omosaKick(); } catch (e) { }   try { const om = omosaView(); if (om) { pvo.omosa = om; } } catch (e) { }   /* 枠 1234：見張りの重さ（1台目の数は切り離して 10 分に一度・控えを読むだけ） */   try { const SM = saikiMod(); if (SM) { SM.writeAite(null, pvo.saiki || null, Math.floor(Date.now() / 1000)); } } catch (e) { }   /* 枠 1154：よその台が再起動中なら jibun-saiki.ps1 が待つ（aite-saiki.txt） */   /* 枠 1150（v387）：置いた物の一覧（id と何が起きるかの字だけ・貼る字は載せない） */   /* 枠 1065（v381）：三台目の一行（~/.claude/sandaime-iki.json の刻だけ・読めなければ足さない） */   /* 枠 1041（v376）：二代目の様子（見張りの呼びの時だけ・3 分に一度） */   /* 枠 515（棚 45）：今の枠の5時間枠の使用量 */   /* v226：見張りの呼びの時だけ週の使用量を控えて載せる */
   const out = JSON.stringify(pvo);
   if (process.argv[3]) { fs.writeFileSync(process.argv[3], out, 'utf8'); } else { process.stdout.write(out); }
 }
