@@ -1,0 +1,50 @@
+# bash tameshi23.sh <名…>（12-31 02:0x・最後の字 shigoto 19e90426 で 14 通り・三つに割って回した。家の道は <tmp>）
+字の並び：hataraki-dai.ps1 kami-in.js nidaime-iki.ps1 nidaime-shigoto.ps1 sagyouba.ps1 omosa-kazoe.js kumo-set.ps1 hooks-w1166/byou-tasu.js hooks-w1166/block-wait.js push-mine.ps1 hooks-w1166/mae-timeout.js hataraki-dai.json
+写しの A：(無い) (無い) ca917696 7d612090 37d2405b 4aaf50b7 75ec45ff (無い) 215c4ea5 d783397e 01441133 (無い) ／ireru21 の後 B：(無い) (無い) ca917696 ecb19bb0 f55bd16c 2f18de83 75ec45ff ada39793 d0cf1563 d783397e 01441133 (無い) ／ireru22 の後 C：(無い) (無い) 1d8c94a3 fb4e8025 f55bd16c 2f18de83 b10b0ac8 ada39793 d25228c2 d783397e 01441133 (無い) 
+== hairu
+ireru23: ꂽiƂ̎Eps1  js ̍\̌ 0Eʂ <tmp>\hairu\backup-w1945-20261231-020228j
+  -> exit 0 ・ 6 秒 ・ 字 0bed3128 29b3a627 2aefa3a7 19e90426 5d89ea48 2f18de83 b10b0ac8 ada39793 d25228c2 d783397e 01441133 (無い) 
+== nidome
+ireru23: ĂȂFĂiƂ̎jBςĂȂ
+  -> exit 0 ・ 1 秒 ・ 字 0bed3128 29b3a627 2aefa3a7 19e90426 5d89ea48 2f18de83 b10b0ac8 ada39793 d25228c2 d783397e 01441133 (無い) 
+== ato21
+ireru23: ꂽiƂ̎Eps1  js ̍\̌ 0Eʂ <tmp>\ato21\backup-w1945-20261231-020236j
+  -> exit 0 ・ 4 秒 ・ 字 0bed3128 29b3a627 2aefa3a7 19e90426 5d89ea48 2f18de83 b10b0ac8 ada39793 d25228c2 d783397e 01441133 (無い) 
+== ato22
+ireru23: ꂽiƂ̎Eps1  js ̍\̌ 0Eʂ <tmp>\ato22\backup-w1945-20261231-020242j
+  -> exit 0 ・ 8 秒 ・ 字 0bed3128 29b3a627 2aefa3a7 19e90426 5d89ea48 2f18de83 b10b0ac8 ada39793 d25228c2 d783397e 01441133 (無い) 
+== chigau
+ireru23: ĂȂFւȂO̎w䂪OƈႤipush-mine.ps1 be4305ebjBςĂȂ
+  -> exit 1 ・ 3 秒 ・ 字 (無い) (無い) ca917696 7d612090 37d2405b 4aaf50b7 75ec45ff (無い) 215c4ea5 be4305eb 01441133 (無い) 
+== chigau2
+ireru23: ĂȂFƂ̎w䂪Ǒ`ł̌`łȂisagyouba.ps1 37e94156jBςĂȂ
+  -> exit 1 ・ 2 秒 ・ 字 (無い) (無い) ca917696 7d612090 37e94156 4aaf50b7 75ec45ff (無い) 215c4ea5 d783397e 01441133 (無い) 
+（仮の所：/tmp/w1945-ie5）
+== motochigau
+ireru23: ĂȂF SHA256 Ⴄiw1945-haru/ato/kami-in.jsE93d2ed78cjBςĂȂ
+  -> exit 1 ・ 2 秒 ・ 字 (無い) (無い) ca917696 7d612090 37d2405b 4aaf50b7 75ec45ff (無い) 215c4ea5 d783397e 01441133 (無い) 
+== json
+ireru23: ĂȂFւȂO̎w䂪OƈႤihataraki-dai.json df391238jBςĂȂ
+  -> exit 1 ・ 2 秒 ・ 字 (無い) (無い) ca917696 7d612090 37d2405b 4aaf50b7 75ec45ff (無い) 215c4ea5 d783397e 01441133 df391238 
+== w1923
+ireru23: ĂȂFƂ̎w䂪Ǒ`ł̌`łȂihataraki-dai.ps1 dce87bd3jBςĂȂ
+  -> exit 1 ・ 2 秒 ・ 字 dce87bd3 29b3a627 ca917696 7d612090 37d2405b 4aaf50b7 75ec45ff (無い) 215c4ea5 d783397e 01441133 (無い) 
+== matsu
+ireru23: ҂Ăinidaime-slot-12.lockE 1 j
+ireru23: ꂽiƂ̎Eps1  js ̍\̌ 0Eʂ <tmp>\matsu\backup-w1945-20261231-020324jE1 b҂
+  -> exit 0 ・ 10 秒 ・ 字 0bed3128 29b3a627 2aefa3a7 19e90426 5d89ea48 2f18de83 b10b0ac8 ada39793 d25228c2 d783397e 01441133 (無い) 
+== rokujuppun
+ireru23: ҂Ăinidaime-shigoto.lockE 1 j
+ireru23: ĂȂF0.1 ҂Ă܂܁inidaime-shigoto.lockjBςĂȂ
+  -> exit 1 ・ 9 秒 ・ 字 (無い) (無い) ca917696 7d612090 37d2405b 4aaf50b7 75ec45ff (無い) 215c4ea5 d783397e 01441133 (無い) 
+（仮の所：/tmp/w1945-ie5）
+== otosu
+ireru23: ĂȂFu̎ႤFnidaime-shigoto.ps1  0b3729d9BO݂O̎ɖ߂iOɖ͏ɎcE߂`͓ǂ܂Ȃj
+  -> exit 1 ・ 9 秒 ・ 字 0bed3128 29b3a627 ca917696 7d612090 37d2405b 4aaf50b7 75ec45ff ada39793 215c4ea5 d783397e 01441133 (無い) 
+== naka
+ireru23: ĂȂFurŗFFOڂŗƂBO݂O̎ɖ߂iOɖ͏ɎcE߂`͓ǂ܂Ȃj
+  -> exit 1 ・ 6 秒 ・ 字 0bed3128 29b3a627 ca917696 7d612090 37d2405b 4aaf50b7 75ec45ff (無い) 215c4ea5 d783397e 01441133 (無い) 
+== modoshi2
+ireru23: ꂽiƂ̎Eps1  js ̍\̌ 0Eʂ <tmp>\otosu\backup-w1945-20261231-020419j
+  -> exit 0 ・ 7 秒 ・ 字 0bed3128 29b3a627 2aefa3a7 19e90426 5d89ea48 2f18de83 b10b0ac8 ada39793 d25228c2 d783397e 01441133 (無い) 
+（仮の所：/tmp/w1945-ie5）

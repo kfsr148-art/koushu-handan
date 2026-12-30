@@ -1,0 +1,30 @@
+# tameshi23-too.ps1 -Ireta <ireru23 を入れた写しの家> -Kami 16 -RunMax 420 ・1 回目（01:53:02）
+OK too16  紙 16 枚（NEMURU 20 秒）・済み 16・二重に取った紙 0・失った変更 0（main の kawari 16）・kekka 16（machine first 4・second 12）・枝 ichidai/w 4・nidaime/w 12｜nidaime：sumi 12・回りの頭 16 paper(s) waiting, up to 12 at once (max 12, slot 1000 MB)・作業場の行 14｜ichidai：sumi 4・回りの頭 16 paper(s) waiting, up to 4 at once (max 4, slot 1000 MB)・作業場の行 7  （233.1 秒・<home>\AppData\Local\Temp\tameshi1945-too-014906-16064）
+# tameshi23-too.ps1 -Ireta <ireru23 を入れた写しの家> -Kami 16 -RunMax 420 ・2 回目（01:56:47）
+null 値の式ではメソッドを呼び出せません。
+発生場所 C:\Users\kokoa\AppData\Local\Temp\tameshi1945-too-015302-5236\nidaime\root\nidaime-shigoto.ps1:366 文字:16
++   $cmd = $(if ($last.Trim() -ceq 'MARK: OWARI') { 'sumi' } else { 'ka ...
++                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) []、RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+null 値の式ではメソッドを呼び出せません。
+発生場所 C:\Users\kokoa\AppData\Local\Temp\tameshi1945-too-015302-5236\nidaime\root\nidaime-shigoto.ps1:366 文字:16
++   $cmd = $(if ($last.Trim() -ceq 'MARK: OWARI') { 'sumi' } else { 'ka ...
++                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) []、RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+null 値の式ではメソッドを呼び出せません。
+発生場所 C:\Users\kokoa\AppData\Local\Temp\tameshi1945-too-015302-5236\nidaime\root\nidaime-shigoto.ps1:366 文字:16
++   $cmd = $(if ($last.Trim() -ceq 'MARK: OWARI') { 'sumi' } else { 'ka ...
++                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) []、RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+NG too16  紙 16 枚（NEMURU 20 秒）・済み 13・二重に取った紙 0・失った変更 0（main の kawari 13）・kekka 16（machine first 4・second 12）・枝 ichidai/w 4・nidaime/w 12｜nidaime：sumi 9・回りの頭 16 paper(s) waiting, up to 12 at once (max 12, slot 1000 MB)・作業場の行 17｜ichidai：sumi 4・回りの頭 16 paper(s) waiting, up to 4 at once (max 4, slot 1000 MB)・作業場の行 6  （221.3 秒・<home>\AppData\Local\Temp\tameshi1945-too-015302-5236）
+END rc=1 01:56:47
+# （上の 2 回目の NG の訳：01:54 に同じ clone で push-mine.ps1 の取り込み（rebase）が走り、偽の claude の台本が一時消えた所で 3 枚が起こされた（「-File の引数 … tameshi23-claude.ps1 は存在しません」）。試しの台の重なりで、直しの物ではない。押しの無い時にもう一回まわした）
+# tameshi23-too.ps1 -Ireta <ireru23 を入れた写しの家> -Kami 16 -RunMax 420 ・1 回目（02:02:13）
+OK too16  紙 16 枚（NEMURU 20 秒）・済み 16・二重に取った紙 0・失った変更 0（main の kawari 16）・kekka 16（machine first 4・second 12）・枝 ichidai/w 4・nidaime/w 12｜nidaime：sumi 12・回りの頭 16 paper(s) waiting, up to 12 at once (max 12, slot 1000 MB)・作業場の行 16｜ichidai：sumi 4・回りの頭 16 paper(s) waiting, up to 4 at once (max 4, slot 1000 MB)・作業場の行 8  （233.9 秒・<home>\AppData\Local\Temp\tameshi1945-too-015817-3608）
+END rc=0 02:02:13
