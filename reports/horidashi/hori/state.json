@@ -11,7 +11,7 @@
   "取り違え",
   "misunderstand"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
  "total": 48482,
@@ -127,8 +127,8 @@
    "at": "2026-12-29T10:35:12.637Z"
   },
   "d-devto|": {
-   "top": 1798611123000,
-   "at": "2026-12-30T08:17:16.395Z"
+   "top": 1798650958000,
+   "at": "2026-12-30T18:05:23.160Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -577,63 +577,64 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 140
+    "page": 145
    },
-   "pages": 139,
-   "got": 13900,
+   "pages": 145,
+   "got": 14358,
    "neu": 1,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798650958000,
-   "zeroRun": 104,
+   "zeroRun": 110,
    "waitUntil": 1798653780050,
    "limits": 1,
-   "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-npm|claude 取り違え": {
    "src": "d-npm",
    "q": "claude 取り違え",
    "cur": {
-    "from": 8750
+    "from": 18000
    },
-   "pages": 35,
-   "got": 8750,
+   "pages": 72,
+   "got": 18000,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798653355214,
-   "zeroRun": 35,
-   "waitUntil": 1798653859339,
-   "limits": 2,
+   "zeroRun": 72,
+   "waitUntil": 1798654326566,
+   "limits": 8,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude misunderstand": {
    "src": "d-npm",
    "q": "claude misunderstand",
    "cur": {
-    "from": 8750
+    "from": 17750
    },
-   "pages": 35,
-   "got": 8750,
+   "pages": 71,
+   "got": 17750,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798653732135,
-   "zeroRun": 35,
-   "waitUntil": 1798653860037,
-   "limits": 2,
+   "top": 1798654092415,
+   "zeroRun": 71,
+   "waitUntil": 1798654325866,
+   "limits": 8,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-30T17:57:18.424Z",
+ "legAt": "2026-12-30T18:05:10.915Z",
  "press": "52807479550",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52807479550",
- "updatedAt": "2026-12-30T18:03:43.358Z"
+ "updatedAt": "2026-12-30T18:11:06.567Z"
 }
