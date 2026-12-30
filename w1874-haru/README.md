@@ -38,3 +38,15 @@ ireru-1863 は二つを順に置き替えるので、二つ目（nidaime-iki.ps1
 | `tameshi19.sh` | 写しの家の試し 8 通り |
 | `tameshi19-too.ps1` | 入れた形の写しの家で偽の紙 10 枚（`-Tsuzuki` で同じ家の続きの回） |
 | `kekka-tameshi19.txt` | 試しの出力 |
+
+## 貼る一行（紙 1902・本人が PowerShell の窓に貼る）
+GitHub の commit `09363de769d13b11d2382b22a9a24e9288a0acce` から `ireru19.ps1` を取り、SHA256 が `c49cdf6cf1f82dc61129be4c5b5e0883ca20fc12d159c9b19aaec75f45bad07c` の時だけ走らせる（違えば走らせない）。別の powershell で走るので、窓は閉じない。
+
+```powershell
+$c='09363de769d13b11d2382b22a9a24e9288a0acce';$f="$env:TEMP\ireru19.ps1";iwr -UseB "https://raw.githubusercontent.com/kfsr148-art/koushu-handan/$c/w1874-haru/ireru19.ps1" -OutF $f;if((Get-FileHash $f).Hash-eq'c49cdf6cf1f82dc61129be4c5b5e0883ca20fc12d159c9b19aaec75f45bad07c'){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA違い・走らせていない'}
+```
+
+### 紙 1902 で見た事（12-30 17:4x・本物の `~/.claude` は読んだだけ）
+- 本物の二つ：nidaime-shigoto.ps1 `ef206a0f…`・nidaime-iki.ps1 `ce41cd69…` ＝ ireru-1863 の A の形（ireru19 が待つ形）。settings.json は ireru19 も ireru-1863 も字を見ない・触らない（読んだ指紋 `3b2596a8…`・前後で同じ）。
+- GitHub から取り直した ireru19.ps1 の SHA256 は commit の字と同じ（`c49cdf6c…`）。
+- 上の一行の後ろに `-Ie <写しの家> -NoKekka -LockName 'Local\w1902-tameshi'` だけ足して、本物の二つを写した家に頭から終わりまで一回通した：`ireru19: 入れた（ireru-1863: 入れた（A → 1844fac5… / 962854a4…・構文の誤り 0））`・番号 0・家の二つは 1844fac5 / 962854a4 になった。
