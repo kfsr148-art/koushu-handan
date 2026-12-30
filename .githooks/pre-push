@@ -1,5 +1,6 @@
 #!/bin/sh
-# push の前は**構文検査だけ**（2026-09-12・検査を雲へ-1 ③）。
+# push の前に回す物：消える数（枠 1090）・構文（2026-09-12・検査を雲へ-1 ③）・部品（枠 750）・台詞（枠 983）・
+#   声の読み込みと呼びうる名（紙 1866：w507-enumh.js を読めるか＋w549-reach.js std butler --check）・秘密（枠 954）。
 #
 #   ＊画面の実測（check.js ⑦⑯⑰⑱・adv-check・panel-check）は **GitHub Actions へ移した**。
 #     VAIO は総物理メモリ 4GB で、headless の Edge を立てると検査そのものが重さでこける
@@ -134,6 +135,72 @@ const m = /<html[^>]*data-ver="([^"]*)"/.exec(fs.readFileSync(p.join(d, "koushu-
   d=""
 done
 
+# 紙 1866：公開の検査（check.yml の「呼びうる名−声のある名＝0」）で落ちる物を、押す前に軽く回して止める。
+#   12-30 09:09・10:16 に v1662 の一行の関数で tools/w507-enumh.js:12 が止まり、構文だけ見るこの hook は通してしまった。
+#   押す範囲に本体・w507-enumh.js・w549-reach.js・voice-path.js・声（voice/ と直下の .m4a・.wav.wav）のどれかが入っている時だけ回す
+#   （範囲が読めない時・新しい枝は回す）。作り値：VOICE_CHECK=1 で範囲に関係なく回す。
+#   見るのは押す commit の字（枠 983 の段と同じ形：git show で一時の置き場へ出す）。二段で見る：
+#     一段目：tools/w507-enumh.js を読み込めるか（約 0.4 秒）。
+#     二段目：tools/w549-reach.js std butler <出し先> --check（この機で約 38 秒）。
+#       声は「名が有るか」だけを、押す commit の木の名の並び（git ls-tree）で答える（中身は取らない・空のファイルも作らない）。
+#   落ちたら道具の出した字をそのまま出して止める。道具の無い commit は飛ばすと一行言う。置き場は trap で必ず消す。
+voice_shas=""
+while read -r lref lsha rref rsha; do
+  [ -n "$lsha" ] || continue
+  case "$lsha" in 0000000000000000000000000000000000000000) continue ;; esac
+  one=${VOICE_CHECK:-0}
+  case "$rsha" in 0000000000000000000000000000000000000000) one=1 ;; esac
+  if [ "$one" != "1" ]; then
+    if files=$(git diff --no-renames --name-only "$rsha" "$lsha" 2>/dev/null); then
+      if printf '%s\n' "$files" | grep -qE '^(koushu-handan\.html|tools/w507-enumh\.js|tools/w549-reach\.js|tools/voice-path\.js|voice/.*|[^/]+\.(m4a|wav\.wav))$'; then one=1; fi
+    else
+      one=1
+    fi
+  fi
+  [ "$one" = "1" ] && voice_shas="$voice_shas $lsha"
+done <<VOICE_REFS
+$refs
+VOICE_REFS
+voice_bad=0
+vd=""
+trap '[ -n "$d" ] && rm -rf "$d"; [ -n "$vd" ] && rm -rf "$vd"' EXIT
+for s in $voice_shas; do
+  short=${s%"${s#???????}"}
+  vd=$(mktemp -d 2>/dev/null) || vd="${TMPDIR:-/tmp}/koushu-voice-$$-$s"
+  mkdir -p "$vd/tools"
+  miss=""
+  for f in koushu-handan.html tools/w507-enumh.js tools/w549-reach.js tools/voice-path.js; do
+    git show "$s:$f" > "$vd/$f" 2>/dev/null || miss="$miss $f"
+  done
+  if [ -n "$miss" ]; then
+    echo "pre-push: 押す commit（$short）に${miss} が無いので、声の検査を飛ばす" >&2
+  else
+    git ls-tree -r --name-only "$s" | grep -E '^voice/|^[^/]+\.(m4a|wav\.wav)$' > "$vd/have.txt"
+    cat > "$vd/have.js" <<'HAVE_JS'
+// 紙 1866：声の「有るか」を、押す commit の木の名の並び（have.txt）で答える（声の中身は取らない）
+const fs = require("fs"), path = require("path");
+const root = process.cwd(), set = new Set(fs.readFileSync(path.join(root, "have.txt"), "utf8").split("\n").filter(Boolean));
+const ex = fs.existsSync;
+fs.existsSync = function (p) {
+  try {
+    const r = path.relative(root, path.resolve(String(p))).split(path.sep).join("/");
+    if (/^voice\//.test(r) || /^[^\/]+\.(m4a|wav\.wav)$/.test(r)) return set.has(r);
+  } catch (e) {}
+  return ex.apply(this, arguments);
+};
+HAVE_JS
+    if ! ( cd "$vd" && node -e 'require("./tools/w507-enumh.js")' ); then
+      echo "pre-push: 押す commit（$short）の本体を tools/w507-enumh.js が読み込めない（公開の「呼びうる名−声のある名＝0」の段がここで落ちる）" >&2
+      voice_bad=1
+    elif ! ( cd "$vd" && node -r ./have.js tools/w549-reach.js std butler "$vd/reach.json" --check ); then
+      echo "pre-push: 押す commit（$short）で、本体が呼びうるのに声の無い名がある（std butler・公開の「呼びうる名−声のある名＝0」の段がここで落ちる）" >&2
+      voice_bad=1
+    fi
+  fi
+  rm -rf "$vd"
+  vd=""
+done
+
 # 枠 954：GitHub が見分けない形の秘密（ntfy の話題名・受け口の番地と合言葉・再生リストのリンクなど）を押す前に止める。
 #   見るのは押す commit の足した行だけ。字は出さず、場所と種類だけを言う（~/.claude/secret-gate.js）。
 #   見つけた時（1）だけ止める。見張り自体が動かない時（2）は止めずに一行言う。
@@ -172,6 +239,13 @@ elif [ $status -ne 0 ] || [ $secret -ne 0 ]; then
     echo "pre-push: 構文が壊れているので push を止めた。直してから push すること。" >&2
   fi
   echo "          どうしても通したいときは git push --no-verify" >&2
+  status=1
+fi
+
+# 紙 1866：声の検査で止める時は、まとめの一行も声の訳で出す（「構文が壊れている」と取り違えさせない）
+if [ $voice_bad -ne 0 ]; then
+  echo "" >&2
+  echo "pre-push: 公開の検査（呼びうる名−声のある名＝0）で落ちる形なので push を止めた。上の道具の字を見て直してから push すること（紙 1866）。" >&2
   status=1
 fi
 
