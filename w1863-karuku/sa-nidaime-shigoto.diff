@@ -1,0 +1,44 @@
+--- moto/nidaime-shigoto.ps1	2026-12-30 12:24:40.317666200 +0900
++++ ato/nidaime-shigoto.ps1	2026-12-30 12:24:55.826025800 +0900
+@@ -1804,6 +1804,14 @@
+   #   The mark never skips the guard. Only the first machine writes this mark.
+   $firstLine = (($paper -split "`n")[0]).TrimStart([char]0xFEFF).Trim()
+   $yomuDake = ($firstLine -eq '<!-- yomu-dake -->')
++  # w1863: the MCP servers (claude.ai GitHub / Docs connectors) are loaded ONLY for a paper whose head (the lines
++  #   before the first '## ', at most 40) has the line "dougu: MCP" (Japanese words are \u escapes, either colon).
++  #   Any other paper: claude starts with --strict-mcp-config and ENABLE_CLAUDEAI_MCP_SERVERS=false (that claude only).
++  $mcpTsukau = $false
++  foreach ($hl in @(($paper -split "`n") | Select-Object -First 40)) {
++    if ($hl -match '^\s*##\s') { break }
++    if ($hl -match '(?i)^\s*(?:[-*]\s*)?\u9053\u5177\s*[:\uff1a]\s*MCP\b') { $mcpTsukau = $true; break }
++  }
+   $checkText = $paper
+   if ($yomuDake) {
+     $bq = [string][char]96
+@@ -1861,7 +1869,18 @@
+     $exe = 'powershell.exe'; $args0 = @('-NoProfile','-ExecutionPolicy','Bypass','-File',$FakeClaude)
+   } else {
+     $exe = $ClaudeExe; $args0 = @('-p','--permission-mode','auto','--output-format','text','--add-dir',$HandanDir)
++    # w1863: tools not used are not read. No MCP unless the paper's head asks for it (above). Every paper: the
++    #   skills synced from claude.ai (anthropic-skills:*, never called) are left out with a settings file of this
++    #   job only (syncClaudeAiSkills false, via --settings); own skills (~/.claude/skills, the clone's .claude/skills),
++    #   hooks and --permission-mode auto stay as they are. ~/.claude/settings.json and .claude.json are not touched.
++    if (-not $mcpTsukau) { $args0 += @('--strict-mcp-config') }
++    $karukuF = Join-Path $job 'karuku-settings.json'
++    try {
++      [IO.File]::WriteAllText($karukuF, '{"syncClaudeAiSkills":false}', $U8)
++      $args0 += @('--settings', $(if ($karukuF -match '\s') { '"' + $karukuF + '"' } else { $karukuF }))
++    } catch { Log ('karuku-settings.json could not be written (claude.ai skills stay listed): ' + $_.Exception.Message) }
+   }
++  Log ('claude tools: mcp ' + $(if ($mcpTsukau) { 'on (paper head asks)' } else { 'off' }) + ', claude.ai skills off')
+   $code = -1; $why = ''
+   # w1039b: load / build IkiPar BEFORE claude starts (building it can take ~10 s on a busy machine,
+   #   which must not eat the stall window)
+@@ -1869,6 +1888,7 @@
+   $since = (Get-Date).AddSeconds(-1)   # w1039c: children of claude are only processes started after this
+   try {
+     $env:CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD = '1'
++    if ($mcpTsukau) { $env:ENABLE_CLAUDEAI_MCP_SERVERS = $null } else { $env:ENABLE_CLAUDEAI_MCP_SERVERS = 'false' }   # w1863: this claude only
+     $p = Start-Process -FilePath $exe -ArgumentList $args0 -WorkingDirectory $job -NoNewWindow -PassThru `
+          -RedirectStandardInput $promptFile -RedirectStandardOutput $outFile -RedirectStandardError $errFile
+     $null = $p.Handle   # keep the handle, or ExitCode comes back empty (Start-Process -PassThru)

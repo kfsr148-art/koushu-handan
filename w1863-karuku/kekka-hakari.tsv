@@ -1,0 +1,13 @@
+f	mcp	skills	ai	req	cost	res
+hook-mae.jsonl	mcp=5	skills=43	ai=15	req=37747/41889	cost=0.1961	res="弾かれた\n\n`PreToolUse:Bash hook error: [node"
+hook-mae2.jsonl	mcp=5	skills=43	ai=15	req=37747/41889	cost=0.0277	res="弾かれた\n弾きました（時間切れの前置き：遅くなりうる命令に timeout の前"
+hook-mae3.jsonl	mcp=5	skills=43	ai=15	req=37747/41889	cost=0.0251	res="弾かれた\n\n弾きました（時間切れの前置き：遅くなりうる命令に timeout の"
+hook-ato.jsonl	mcp=0	skills=28	ai=0	req=33920/34266	cost=0.0825	res="弾かれた\n\nPreToolUse:Bash hook error: [node "
+hook-ato2.jsonl	mcp=0	skills=28	ai=0	req=33920/34266	cost=0.0220	res="弾かれた\nPreToolUse:Bash hook error: [node C"
+hook-ato3.jsonl	mcp=0	skills=28	ai=0	req=33920/34266	cost=0.0226	res="弾かれた\n\n`PreToolUse:Bash hook error: [node"
+skill-ato.jsonl	mcp=0	skills=28	ai=0	req=33859/34632	cost=0.1304	res="呼べた\n# caveman（作業中の字を短く）"
+mcp-mae.jsonl	mcp=5	skills=43	ai=15	req=37723/41837/42002	cost=0.2010	res="yt-in"
+mcp-ato.jsonl	mcp=0	skills=28	ai=0	req=33896/33980	cost=0.0734	res="使えない"
+iso-sync.jsonl	mcp=5	skills=28	ai=0	req=27765	cost=0.0674	res="OK"
+iso-strict.jsonl	mcp=0	skills=43	ai=15	req=31492	cost=0.0935	res="OK"
+iso-env.jsonl	mcp=0	skills=43	ai=15	req=31542	cost=0.0939	res="OK"

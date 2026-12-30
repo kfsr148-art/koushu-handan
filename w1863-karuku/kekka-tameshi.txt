@@ -1,0 +1,39 @@
+OK nashi  log: mcp off, claude.ai skills off  set={"syncClaudeAiSkills":false}  ARGS=-p --permission-mode auto --output-format text --add-dir <home>\Desktop\mahjong\koushu-handan --strict-mcp-config --settings <home>\AppData\Local\Temp\tameshi1863-nashi-123026-12016\root\nidaime-jobs\w9863-nashi\karuku-settings.json | ENV_MCP=[false]  (7.3 s, <home>\AppData\Local\Temp\tameshi1863-nashi-123026-12016)
+OK ari  log: mcp on (paper head asks), claude.ai skills off  set={"syncClaudeAiSkills":false}  ARGS=-p --permission-mode auto --output-format text --add-dir <home>\Desktop\mahjong\koushu-handan --settings <home>\AppData\Local\Temp\tameshi1863-ari-123034-3508\root\nidaime-jobs\w9863-ari\karuku-settings.json | ENV_MCP=[]  (6.8 s, <home>\AppData\Local\Temp\tameshi1863-ari-123034-3508)
+OK shita  log: mcp off, claude.ai skills off  set={"syncClaudeAiSkills":false}  ARGS=-p --permission-mode auto --output-format text --add-dir <home>\Desktop\mahjong\koushu-handan --strict-mcp-config --settings <home>\AppData\Local\Temp\tameshi1863-shita-123042-11340\root\nidaime-jobs\w9863-shita\karuku-settings.json | ENV_MCP=[false]  (7.8 s, <home>\AppData\Local\Temp\tameshi1863-shita-123042-11340)
+OK jitsu-ari  log: mcp on (paper head asks), claude.ai skills off  set={"syncClaudeAiSkills":false}  MCP=yes | AISKILL=no | OWNSKILL=yes | HOOK=blocked  (16.5 s, <home>\AppData\Local\Temp\tameshi1863-jitsu-ari-123100-8168)
+OK jitsu-nashi  log: mcp off, claude.ai skills off  set={"syncClaudeAiSkills":false}  MCP=no | AISKILL=no | OWNSKILL=yes | HOOK=blocked  (14.2 s, 12:30 „ÅÆËµ∞„Çä)
+
+----- tameshi-ireru.sh -----
+1 A „ÇíË¶ã„Çã
+ireru-1863: ì¸ÇÍÇÁÇÍÇÈÅiç°ÇÕ AÅEì¸ÇÍÇÈÇÃÇÕ nidaime-shigoto.ps1ÅEnidaime-iki.ps1ÅEâÒÇËÇÕé~Ç‹Ç¡ÇƒÇ¢ÇÈÅjÅB-Do Ç≈ì¸ÇÍÇÈ
+  -> exit 0
+2 A „Å´ÂÖ•„Çå„Çã
+ireru-1863: ì¸ÇÍÇΩÅiA Å® 1844fac5Åc / 962854a4ÅcÅEì¸ÇÍÇΩï® nidaime-shigoto.ps1ÅEnidaime-iki.ps1ÅEç\ï∂ÇÃåÎÇË 0ÅjÅBçTÇ¶ÅF~\AppData\Local\Temp\tmp.q5MxtUK0mq\A\backup-w1863-202612301231ÅBñﬂÇ∑ÇÃÇÕ -Modosu <ÇªÇÃèä>
+  -> exit 0
+962854a4
+1844fac5
+3 ‰∫åÂ∫¶ÁõÆ
+ireru-1863: Ç‡Ç§ì¸Ç¡ÇƒÇ¢ÇÈÅi1844fac5Åc / 962854a4ÅcÅjÅFâΩÇ‡ÇµÇ»Ç¢
+  -> exit 0
+4 Êàª„Åô
+ireru-1863: ìÒÇ¬Ç∆Ç‡çTÇ¶ÇÃéöÅiAÅjÇ…ñﬂÇµÇΩ
+  -> exit 0
+ce41cd69
+ef206a0f
+5 BÔºà1855 „Å†„ÅëÔºâ„Å´ÂÖ•„Çå„Çã
+ireru-1863: ì¸ÇÍÇΩÅiB Å® 1844fac5Åc / 962854a4ÅcÅEì¸ÇÍÇΩï® nidaime-shigoto.ps1ÅEç\ï∂ÇÃåÎÇË 0ÅjÅBçTÇ¶ÅF~\AppData\Local\Temp\tmp.q5MxtUK0mq\B\backup-w1863-202612301231ÅBñﬂÇ∑ÇÃÇÕ -Modosu <ÇªÇÃèä>
+  -> exit 0
+962854a4
+1844fac5
+6 ‰∏Ä„Å§ÈÅï„ÅÜÔºàiki „Å†„Åë 1855 ÂæåÔºâ
+ireru-1863: ç°ÇÃñ{ï®ÇÃéöÇ™ A Ç≈Ç‡ B Ç≈Ç‡Ç»Ç¢ÅFnidaime-shigoto.ps1=ef206a0fÅcÅEnidaime-iki.ps1=962854a4ÅcÅFâΩÇ‡ÇµÇ»Ç¢
+  -> exit 1
+962854a4
+ef206a0f
+7 Âõû„Çä„ÅåËµ∞„Å£„Å¶„ÅÑ„Çã
+ireru-1863: ìÒë„ñ⁄ÇÃâÒÇËÇ™ëñÇ¡ÇƒÇ¢ÇÈÅipid 4744ÅjÅFâΩÇ‡ÇµÇ»Ç¢ÅiâÒÇËÇ™èIÇÌÇ¡ÇƒÇ©ÇÁëñÇÁÇπíºÇ∑Åj
+  -> exit 2
+8 Êú¨Áâ©„ÅÆ ~/.claude „ÇíË¶ã„Çã„Å†„Åë
+ireru-1863: ç°ÇÃñ{ï®ÇÃéöÇ™ A Ç≈Ç‡ B Ç≈Ç‡Ç»Ç¢ÅFnidaime-shigoto.ps1=d03b0518ÅcÅEnidaime-iki.ps1=ce41cd69ÅcÅFâΩÇ‡ÇµÇ»Ç¢
+  -> exit 1

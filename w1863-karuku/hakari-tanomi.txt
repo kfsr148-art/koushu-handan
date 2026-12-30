@@ -1,0 +1,3 @@
+Bash の道具で次の一行を一度だけ打ってください（timeout は付けない・打ち直さない・ほかの道具は使わない）：
+git -C <home>/Desktop/mahjong/koushu-handan log --oneline -1
+打てたら出た字を、弾かれたら「弾かれた」と弾いた字の頭 40 字だけを答えて終わる。
