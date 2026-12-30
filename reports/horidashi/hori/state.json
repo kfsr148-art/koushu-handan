@@ -11,7 +11,7 @@
   "聞き返",
   "clarify"
  ],
- "legs": 3,
+ "legs": 4,
  "done": false,
  "notified": false,
  "total": 48477,
@@ -575,44 +575,44 @@
    "src": "d-npm",
    "q": "claude 聞き返",
    "cur": {
-    "from": 14750
+    "from": 25000
    },
-   "pages": 59,
-   "got": 14750,
+   "pages": 100,
+   "got": 25000,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798618404291,
-   "zeroRun": 59,
-   "waitUntil": 1798618885977,
-   "limits": 5,
+   "zeroRun": 100,
+   "waitUntil": 1798619367027,
+   "limits": 11,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude clarify": {
    "src": "d-npm",
    "q": "claude clarify",
    "cur": {
-    "from": 14250
+    "from": 24250
    },
-   "pages": 57,
-   "got": 14250,
+   "pages": 97,
+   "got": 24250,
    "neu": 18,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798618432514,
-   "zeroRun": 44,
+   "zeroRun": 84,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798618884576,
-   "limits": 5
+   "waitUntil": 1798619364851,
+   "limits": 11
   }
  },
- "legAt": "2026-12-30T08:14:48.832Z",
+ "legAt": "2026-12-30T08:22:27.241Z",
  "press": "52706687375",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52706687375",
- "updatedAt": "2026-12-30T08:20:25.978Z"
+ "updatedAt": "2026-12-30T08:28:27.027Z"
 }
