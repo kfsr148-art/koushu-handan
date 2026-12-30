@@ -1,0 +1,83 @@
+--- a/push-mine.ps1
++++ b/push-mine.ps1
+@@ -86,6 +86,43 @@
+ 
+ try {
+   $isKH = ((Split-Path -Leaf $Repo.TrimEnd('\', '/')) -ieq 'koushu-handan')
++  # 紙 1905：二代目の紙ごとの作業場（koushu-handan の worktree・枝 nidaime/w<紙>）を受ける。
++  #   見分け：git dir と共通の git dir が違い、共通の git dir の親の名が koushu-handan。
++  #   作業場では錠の中で fetch → origin/main が祖先でなければ取り込み（rebase）→ push origin HEAD:main。
++  #   先を越されたら今と同じく 5 回まで。ほかの紙の commit と同じファイルでも取り込みに行き（作業場は紙一枚の物）、
++  #   ぶつかれば rebase --abort で枝に残して 8。押せたら押した commit を一行出す（取り込みで名が変わるため）。
++  $isWT = $false
++  $rp = Invoke-GitLines @('-C', $Repo, 'rev-parse', '--path-format=absolute', '--git-common-dir', '--absolute-git-dir')
++  if ($rp.Code -eq 0 -and $rp.Lines.Count -ge 2) {
++    $cmn = ([string]$rp.Lines[0]).Trim() -replace '\\', '/'; $gdr = ([string]$rp.Lines[1]).Trim() -replace '\\', '/'
++    if ($cmn.TrimEnd('/') -ine $gdr.TrimEnd('/') -and ((Split-Path -Leaf (Split-Path -Parent $cmn.TrimEnd('/'))) -ieq 'koushu-handan')) { $isWT = $true; $isKH = $true }
++  }
++  $bash = $null
++  try { $bash = Join-Path (Split-Path (Split-Path (Get-Command git.exe -ErrorAction Stop).Source)) 'bin\bash.exe' } catch { $bash = $null }
++  if (-not $bash -or -not (Test-Path -LiteralPath $bash)) { $bash = 'C:\Program Files\Git\bin\bash.exe' }
++  $heavy = (Join-Path $PSScriptRoot 'git-heavy.sh') -replace '\\', '/'
++  $repoF = $Repo -replace '\\', '/'
++  if ($isWT) {
++    Write-Output ('作業場（' + $Repo + '）から押す：fetch してから origin/main を取り込み、HEAD:main へ押す')
++    & git.exe -C $Repo fetch -q origin
++    if ($LASTEXITCODE -ne 0) { Write-Output 'fetch が通らなかった。押していない'; exit 8 }
++    & git.exe -C $Repo merge-base --is-ancestor origin/main HEAD
++    if ($LASTEXITCODE -ne 0) {
++      if (-not (Test-Path -LiteralPath $bash) -or -not (Test-Path -LiteralPath $heavy)) { Write-Output 'git-heavy.sh か bash が無い。取り込まずに止めた。押していない'; exit 8 }
++      & $bash $heavy --repo $repoF -- rebase -q --autostash origin/main
++      $rb = $LASTEXITCODE
++      if ($rb -ne 0) {
++        $rm = (& git.exe -C $Repo rev-parse --git-path rebase-merge); $ra = (& git.exe -C $Repo rev-parse --git-path rebase-apply)
++        if ((Test-Path -LiteralPath (Join-Path $Repo $rm)) -or (Test-Path -LiteralPath (Join-Path $Repo $ra)) -or (Test-Path -LiteralPath $rm) -or (Test-Path -LiteralPath $ra)) {
++          & $bash $heavy --repo $repoF -- rebase --abort
++          Write-Output ('取り込みがぶつかった（' + $rb + '）。rebase --abort で元に戻して止めた。commit は枝 ' + ((& git.exe -C $Repo branch --show-current) -join '') + ' に残っている。押していない')
++        } else { Write-Output ('取り込みが始まらなかった（' + $rb + '）。押していない') }
++        exit 8
++      }
++      Write-Output 'origin/main を取り込んだ（rebase）'
++    }
++  }
++  $pushArgs = @('-C', $Repo, 'push'); if ($isWT) { $pushArgs = @('-C', $Repo, 'push', 'origin', 'HEAD:main') }
+   $n = 0
+   while ($true) {
+     # 枠 954：pre-push の無い置き場（koushu-state など）でも、秘密の字と形を押す前に見る（字は出さない・場所だけ）。
+@@ -115,11 +152,14 @@
+       Write-Output ('git push の終了コード ' + $code)
+       exit $code
+     }
+-    $r = Invoke-GitLines @('-C', $Repo, 'push')
++    $r = Invoke-GitLines $pushArgs
+     $r.Lines | ForEach-Object { Write-Output $_ }
+     $code = $r.Code
+     Write-Output ('git push の終了コード ' + $code)
+-    if ($code -eq 0) { exit 0 }
++    if ($code -eq 0) {
++      if ($isWT) { Write-Output ('押した commit ' + ((& git.exe -C $Repo rev-parse HEAD) -join '') + '（main へ）') }
++      exit 0
++    }
+     if ((Get-PushReason $r.Lines) -ne 'oikoshi') { exit $code }   # ほかの訳：今と同じにそこで止まる
+     if ($n -ge $MaxRetry) {
+       $msg = ($MaxRetry.ToString() + ' 回とも先を越された。押していない')
+@@ -145,6 +185,7 @@
+     $theirs = @(& git.exe -C $Repo -c core.quotepath=false diff --name-only 'HEAD...origin/main' | Where-Object { $_ })
+     $mine = @(& git.exe -C $Repo -c core.quotepath=false diff --name-only 'origin/main...HEAD' | Where-Object { $_ })
+     $same = @($mine | Where-Object { $theirs -contains $_ })
++    if ($isWT -and $same.Count -gt 0) { Write-Output ('先に入った commit と同じファイルに触っている（' + (($same | Select-Object -First 5) -join '・') + '）。作業場なので取り込みに行く（ぶつかれば 8）'); $same = @() }   # 紙 1905
+     if ($same.Count -gt 0) {
+       Write-Output ('先に入った commit と同じファイルに触っている（' + (($same | Select-Object -First 5) -join '・') + '）。取り込まずに止めた。押していない')
+       exit 7
+@@ -161,11 +202,6 @@
+     $keep = @{}
+     foreach ($f in $dirtyT) { $p = Join-Path $Repo $f; if (Test-Path -LiteralPath $p -PathType Leaf) { $keep[$f] = [System.IO.File]::ReadAllBytes($p) } }
+     $stash0 = @(& git.exe -C $Repo stash list).Count
+-    $bash = $null
+-    try { $bash = Join-Path (Split-Path (Split-Path (Get-Command git.exe -ErrorAction Stop).Source)) 'bin\bash.exe' } catch { $bash = $null }
+-    if (-not $bash -or -not (Test-Path -LiteralPath $bash)) { $bash = 'C:\Program Files\Git\bin\bash.exe' }
+-    $heavy = (Join-Path $PSScriptRoot 'git-heavy.sh') -replace '\\', '/'
+-    $repoF = $Repo -replace '\\', '/'
+     if (-not (Test-Path -LiteralPath $bash) -or -not (Test-Path -LiteralPath $heavy)) { Write-Output 'git-heavy.sh か bash が無い。取り込まずに止めた。押していない'; exit 8 }
+     & $bash $heavy --repo $repoF -- rebase -q --autostash origin/main
+     $rb = $LASTEXITCODE

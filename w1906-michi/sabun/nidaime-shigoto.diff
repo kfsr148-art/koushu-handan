@@ -1,0 +1,84 @@
+--- a/nidaime-shigoto.ps1
++++ b/nidaime-shigoto.ps1
+@@ -168,6 +168,23 @@
+ $Onaji = $true
+ # w1166 (L4): the second machine's own clone of koushu-handan (claude edits, commits and pushes there)
+ $HandanDir = Join-Path $env:USERPROFILE 'Desktop\mahjong\koushu-handan'
++# w1905: each paper works in its own place (a sparse git worktree of $HandanDir, one of wt\1..8, used again),
++#   on branch nidaime/w<paper> cut from a fresh origin/main; push-mine.ps1 pushes it with HEAD:main.
++#   A place with half-written work or a lock git left behind is not used (left as it is); all 8 taken or
++#   unclean -> no paper is taken this run (logged). $HandanDir is set to the place after the claim.
++#   Off (back to the one shared clone): first line of ~/.claude/sagyouba.txt is 'off', or sagyouba.ps1 is missing.
++if ($env:NIDAIME_SGB_CLONE) { $HandanDir = $env:NIDAIME_SGB_CLONE }   # proof runs only (a copy of the clone)
++$CloneDir = $HandanDir
++$SgbBase = Join-Path $env:USERPROFILE 'Desktop\mahjong\wt'
++if ($env:NIDAIME_SGB_BASE) { $SgbBase = $env:NIDAIME_SGB_BASE }        # proof runs only
++$script:sgb = $null
++$SgbOn = $false
++$sgbF = Join-Path $Root 'sagyouba.ps1'; $sgbOffF = Join-Path $Root 'sagyouba.txt'
++if (Test-Path -LiteralPath $sgbF) {
++  $sgbOff = $false
++  if (Test-Path -LiteralPath $sgbOffF) { try { $sgbOff = (([string](@(Get-Content -LiteralPath $sgbOffF -TotalCount 1 -Encoding UTF8))[0]).Trim() -ceq 'off') } catch { $sgbOff = $false } }
++  if (-not $sgbOff) { try { . $sgbF; $SgbOn = $true } catch { $SgbOn = $false } }
++}
+ # ==== w1166 HAND OTSU: CLAIM HELPER (wired, w1166 ichi) ====
+ #   Called once per paper, after this machine's own claim (mark + done line) and before claude starts.
+ #   Returns $true = this machine may take $name; $false = not now (the paper is given back).
+@@ -1609,6 +1626,13 @@
+   # w1042c fix 1a: the pick and the memory gate are one pass; a heavy pick with 250-600 MB free turns
+   #   the run to light and picks again (the heavy one waits in the list). Two passes at most.
+   $script:lost = @()   # w1111: papers another worker claimed first (this run looks past them)
++  # w1905: a work place first. None free and clean -> no paper is taken (nothing claimed, nothing to give back)
++  if ($SgbOn) {
++    $g = $null; try { $g = Get-Sagyouba -Clone $CloneDir -Base $SgbBase -N 8 } catch { $g = @{ Ok = $false; Why = ('threw: ' + $_.Exception.Message); Seen = @() } }
++    if (-not $g.Ok) { $script:outcome = 'none'; Log ('w1905: no work place, no paper taken: ' + $g.Why + ' | ' + (@($g.Seen) -join ' ; ')); exit 0 }
++    $script:sgb = $g
++    Log ('w1905: work place ' + $g.Dir + $(if (@($g.Seen).Count) { ' (looked past: ' + (@($g.Seen) -join ' ; ') + ')' } else { '' }))
++  }
+   for ($claimTry = 1; $claimTry -le 6; $claimTry++) {   # w1111: pick + claim, again when the claim was lost
+   for ($pass = 1; $pass -le 2; $pass++) {
+   $pick = $null; $isRetry = $false; $script:pre = $null; $heavyLater = 0
+@@ -1726,6 +1750,17 @@
+   Set-RestN 0
+   if ($isRetry) { Log ('retake ' + $pick + ' (in done, no result)') } else { Log ('take ' + $pick) }
+   $script:held = $pick   # w1039: from here a cut / outside fall takes the name out of done again
++  # w1905: branch nidaime/w<paper> from a fresh origin/main in the place; failing -> given back (like 'held')
++  if ($script:sgb) {
++    $e = $null; try { $e = Start-SagyoubaEda $script:sgb $pick $CloneDir } catch { $e = @{ Ok = $false; Why = ('threw: ' + $_.Exception.Message) } }
++    if (-not $e.Ok) {
++      Give-Back $pick $isRetry
++      $script:outcome = 'held'; Log ('w1905: branch not cut in ' + $script:sgb.Dir + ' for ' + $pick + ': ' + $e.Why + ' (given back for a later worker)')
++      exit 0
++    }
++    $HandanDir = $script:sgb.Dir
++    Log ('w1905: ' + $pick + ' works in ' + $HandanDir + ' on ' + $e.Branch + ' at ' + $e.Head)
++  }
+ 
+   # ---- w1039 (6): an answer from an earlier run of THIS paper is put without starting claude.
+   #      Only on a retake, or when this paper had an outside fall before ('#soto <name>' in retry):
+@@ -1854,6 +1889,17 @@
+     'Do NOT put kekka/' + $pick + ' yourself: write your whole answer to stdout and this script puts it there (say what you changed, the commit hash, the version, and which gates ran with their result). ' +
+     'Do not change settings, permissions, hooks, scheduled tasks or Defender. Never print keys, tokens, notice names or addresses. Answer in Japanese. ' +
+       'The LAST line of your answer is exactly MARK: OWARI only when the whole paper is finished (and pushed, when the paper asks for a fix); in every other case it is exactly MARK: TOCHUU.'
++  # w1905: in a work place the clone above is the place (a sparse worktree on its own branch). Two words change:
++  #   exit 5 does not switch to main (main is checked out in the shared clone; the place keeps its branch),
++  #   and a folder that is not in the place is added with sparse-checkout add (not taken from the shared clone).
++  if ($script:sgb) {
++    $swOld = 'then ONLY when git -C <clone> status --porcelain prints nothing run git -C <clone> switch -C main origin/main (never reset --hard, never checkout -f, never clean: the commits stay on the sute branch; if anything is uncommitted, do not switch: leave it and write it into your answer), '
++    $swNew = 'do NOT switch (this work place keeps its own branch; never reset --hard, never checkout -f, never clean; if anything is uncommitted, leave it and write it into your answer), '
++    $rulesOnaji = $rulesOnaji.Replace($swOld, $swNew)
++    $rulesOnaji = $rulesOnaji.Replace(('(or a repository you made for this paper). '),
++      ('(or a repository you made for this paper). This clone is this paper''s own work place: a sparse git worktree of ' + $CloneDir + ' on its own branch, cut from a fresh origin/main; push-mine.ps1 takes in origin/main (rebase) and pushes it to main, so in your answer name ONLY the commit hash it prints after the push (it can differ from the one you made); never write the hash you made before the push, because after the rebase that one is not in origin/main and the frame would be stopped as not pushed. ' +
++       'If a folder you need is not there (a new folder too, before you write in it), add it with git -C <clone> sparse-checkout add <folder> (never edit in ' + $CloneDir + ' itself). '))
++  }
+   if ($Onaji) { $rules = $rulesOnaji }
+   # w1166 (L2): the read-only line is added only when $Onaji is off (old line kept)
+   if ($yomuDake -and -not $Onaji) { $rules += ' This paper is read-only (yomu-dake): only read and look things up. Do not run any command that writes or changes anything (no git commit / push, no gh api PUT / POST, no file edits), and do not put any extra file.' }
+@@ -2007,6 +2053,7 @@
+   if ($mine -eq [string]$PID) { Remove-Item -LiteralPath $lock -ErrorAction SilentlyContinue }
+   elseif ($mine) { Log ('lock left as is (holds pid ' + $mine + ', not mine ' + $PID + ')') }
+   Remove-MyMark $script:held   # w1111: the paper's mark goes with this run (only while it holds this PID)
++  if ($script:sgb) { try { Exit-Sagyouba $script:sgb } catch { } }   # w1905: the place is free again (its mark only; files stay)
+   # w1042 tashi 3-2: how long this whole run took (wall clock and Stopwatch) -> iki/iki-omosa.tsv
+   End-Row   # w1042c: + first / smallest free memory, outcome, rests in a row
+ }
