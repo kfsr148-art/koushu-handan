@@ -89,3 +89,16 @@
 
 ### 数の帳面
 偽の記録（`弾いた` 前置き 1・`足した` 2・錠オ 1）で：前の kazoe は「秒の書き忘れ 1」だけ（足した行は数えない）、後の kazoe は「秒を足した 2」「秒の書き忘れ 1」を別の行で出した。
+
+## 6 一代目へ当てる手順（紙 1921）
+
+この倉の `w1914-byou/` を一代目の台に取り出してから、その台で打つ。`<置き場>` は一代目の settings.json の PreToolUse（Bash）が `node … block-wait.js` で指している置き場（読むだけで探す・settings は替えない）。
+
+1. 前の指紋を見る：`node -e "const c=require('crypto'),f=require('fs');for(const n of ['block-wait.js','mae-timeout.js'])console.log(n,c.createHash('sha256').update(f.readFileSync(process.argv[1]+'/'+n)).digest('hex').slice(0,12))" <置き場>`
+   - 当ててよいのは `block-wait.js` が `45ea54bea637`（一代目の形）か `215c4ea5e5e9`（二代目と同じ字）で、`mae-timeout.js` が `014411334d2d` の時だけ。
+   - **どれか一つでも違えば当てない**（ateru.js も `指紋が違うので当てない` と出して番号 1 で止まり、何も書かない）。改行が CRLF の字も違う指紋になるので当てない。違った指紋を書いて紙を返す。
+2. 試しに書くだけ：`node w1914-byou/ateru.js <置き場> --dai 1 --dry`（`<置き場>/block-wait.js.w1914-ato` だけが出来る・元は替えない）。二代目と同じ字だった時は `--dai 2`。
+3. 当てる：`node w1914-byou/ateru.js <置き場> --dai 1`（二代目と同じ字なら `--dai 2`）。`block-wait.js.backup-w1914-<刻>` に前の字が残り、隣へ `byou-tasu.js` が LF で写る。
+4. 後の指紋を見る（1 の命令に `byou-tasu.js` を足す）：`block-wait.js` が `398da1e6726d`（`--dai 2` なら `d0cf1563e5e6`）・`byou-tasu.js` が `ada39793dc6a`・`mae-timeout.js` が `014411334d2d` のまま。違えば 5 で戻す。
+5. 戻す：`node w1914-byou/ateru.js <置き場> --modosu`（一番新しい `backup-w1914-*` を戻す）。戻した後に 1 の命令で `45ea54bea637`（または `215c4ea5e5e9`）に戻ったのを見る。`byou-tasu.js` は引く者がいなくなるので残してよい（消さない）。
+6. 数の帳面も替える時だけ：`node w1914-byou/ateru.js --kazoe <kazoe.js の道>`（前 `4aaf50b74d16` → 後 `2f18de8351f8`・戻しは同じ命令に `--modosu`）。
