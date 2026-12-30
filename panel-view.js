@@ -624,6 +624,7 @@ function stallView(d, now, raw) {
     const base = process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude'), dir = path.join(base, 'job-steps');
     if (!fs.existsSync(dir)) { return null; }
     let sa = {}; try { sa = (JSON.parse(fs.readFileSync(path.join(base, 'stall-auto.json'), 'utf8').replace(/^\uFEFF/, '')) || {}).frames || {}; } catch (e) { sa = {}; }
+    let nlast = {}; try { nlast = JSON.parse(fs.readFileSync(path.join(base, 'narashi-last.json'), 'utf8').replace(/^\uFEFF/, '')) || {}; } catch (e) { nlast = {}; }
     const cur = {}; if (String(d.stat || '') === '作業中') { const sh = String(d.subj || '').split('：')[0].replace(/（[^）]*）/g, ''); if (/枠/.test(sh)) { (sh.match(/[0-9]+/g) || []).forEach(k => { cur[String(Number(k))] = true; }); } }
     const rows = [], after = {};
     fs.readdirSync(dir).filter(f => /^[0-9]{8}-[0-9]{6}-[0-9]+[.]txt$/.test(f)).forEach(f => {
@@ -637,7 +638,10 @@ function stallView(d, now, raw) {
       if (!fm || !mk) { return; }
       const inAt = Math.floor(Date.UTC(+fm[1], +fm[2] - 1, +fm[3], +fm[4] - 9, +fm[5], +(fm[6] || 0)) / 1000), min = Math.floor((now - mt) / 60), over = Math.floor((now - inAt - mk * 60) / 60);
       const se = sa[no] || {}, hide = Number(se.untilAt) > now ? Number(se.untilAt) : 0;
-      if (over > 0 && min >= 15 && (raw || !hide)) { rows.push(Object.assign({ no: no, name: job.replace(/^（橋）/, '').replace(/\s+/g, ' ').slice(0, 60), min: min, over: over, why: String(se.why || '').slice(0, 80), te: !!se.te }, raw && hide ? { hide: hide } : {})); }
+      // 枠 1238：鳴らした控え（stall-auto.json の rungAt と、釦の鳴らし直しの narashi-last.json の刻の新しい方）が無い枠と、鳴らして 30 分たっていない枠は出さない（件数にも入れない）。
+      //   ただし見込みを過ぎて 45 分たっても鳴らした控えが無い枠は出す（鳴らす側が止まった時に止まりが隠れないように）。raw の時は今まで通り全部出す（stall-auto.js が鳴らす元）
+      const rungAt = Math.max(Number(se.rungAt) || 0, Number(nlast[no]) || 0), early = rungAt ? (now - rungAt < 1800) : (over < 45);
+      if (over > 0 && min >= 15 && (raw || (!hide && !early))) { rows.push(Object.assign({ no: no, name: job.replace(/^（橋）/, '').replace(/\s+/g, ' ').slice(0, 60), min: min, over: over, why: String(se.why || (rungAt ? '調べ待ち（鳴らして ' + Math.floor((now - rungAt) / 60) + ' 分・まだ動かない）' : '鳴らした控えが無い（見込みを ' + over + ' 分過ぎた・鳴らす側が止まっているかもしれない）')).slice(0, 80), te: !!se.te }, raw && hide ? { hide: hide } : {})); }
     });
     rows.sort((a, b) => b.min - a.min);
     return { rows: rows, after: after, at: now };
@@ -811,21 +815,30 @@ function oitaView(homeArg) {
 //   10 分に一度まで：控えが 10 分より新しいか、起こした刻（~/.claude/omosa-ichi-oki.txt）が 10 分より新しければ起こさない（数えている間に二本目を起こさない）。
 //   2台目の分は nidaimeView が fetch 済みの手元の ref から git show origin/nidaime:iki/omosa.json で読むだけ（網には出ない・置く手は 2台目の側）。
 //   形が違う物は捨てる。両方とも無ければ欄を出さない（パネルは「まだ数えていない」）。
+//   裏取りの直し：数えを時間で切り上げた控え（kire:true）は kire を通し、表の一番上に「途中まで数えた」の行（数は無く全部「－」）を足す。
+//     画面（panel-core.js の omosaView）は変えない（見張りの名の欄にそのまま出る・パネルの版を上げずに済む）。
+//   omosaView の二つ目（gitShow）は試しの時だけ渡す（2台目の分を git を呼ばずに作り値で返す）。
+const OMOSA_KIRE_NA = '途中まで数えた';
 function omosaOne(text) {
   try {
     const j = JSON.parse(String(text || '').replace(/^\uFEFF/, ''));
     if (!j || j.v !== 1 || !Array.isArray(j.rows) || !isFinite(Date.parse(j.at))) return null;
     const rows = j.rows.slice(0, 40).filter(r => r && typeof r.na === 'string' && r.na && r.hi && typeof r.hi === 'object')
       .map(r => { const hi = {}; for (const k of Object.keys(r.hi)) { const n = Number(r.hi[k]); if (/^[0-9]{2}-[0-9]{2}$/.test(k) && Number.isInteger(n) && n >= 0) hi[k] = n; } return { na: r.na.slice(0, 12), hi }; });
-    return { v: 1, at: String(j.at), dai: j.dai === 2 ? 2 : 1, rows };
+    const o = { v: 1, at: String(j.at), dai: j.dai === 2 ? 2 : 1, rows };
+    if (j.kire === true) { o.kire = true; o.rows = [{ na: OMOSA_KIRE_NA, hi: {} }].concat(rows); }
+    return o;
   } catch (e) { return null; }
 }
-function omosaView(homeArg) {
+function omosaView(homeArg, gitShow) {
   const home = homeArg || process.env.SHADOW_HOME || path.join(require('os').homedir(), '.claude');
   const ks = process.env.KS_HOME || path.join(require('os').homedir(), 'Desktop', 'mahjong', 'koushu-state');
   let ichi = null, ni = null;
   try { ichi = omosaOne(fs.readFileSync(path.join(home, 'omosa-ichi.json'), 'utf8')); } catch (e) { ichi = null; }
-  try { if (fs.existsSync(path.join(ks, '.git'))) { const r = require('child_process').spawnSync('git', ['-C', ks, 'show', 'origin/nidaime:iki/omosa.json'], { timeout: 10000, windowsHide: true, encoding: 'utf8' }); if (r.status === 0) { ni = omosaOne(r.stdout); } } } catch (e) { ni = null; }
+  try {
+    if (typeof gitShow === 'function') { const t = gitShow(['show', 'origin/nidaime:iki/omosa.json']); if (typeof t === 'string') { ni = omosaOne(t); } }
+    else if (fs.existsSync(path.join(ks, '.git'))) { const r = require('child_process').spawnSync('git', ['-C', ks, 'show', 'origin/nidaime:iki/omosa.json'], { timeout: 10000, windowsHide: true, encoding: 'utf8' }); if (r.status === 0) { ni = omosaOne(r.stdout); } }
+  } catch (e) { ni = null; }
   return (ichi || ni) ? { ichi, ni } : null;
 }
 function omosaKick(homeArg, nowArg) {

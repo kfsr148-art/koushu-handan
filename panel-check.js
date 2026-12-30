@@ -1133,6 +1133,40 @@ function staticParts() {
     if (H.indexOf("mb.addEventListener('click', function () { omosaOpen = !omosaOpen; paintOmosa(); });") < 0 || H.indexOf('h = core().omosaView(lastOmosa);') < 0) { w.push('「見張りの重さ」の押しで開け閉めして omosaView で描く手が無い'); }
     if (!w.length) { ok('紙 1896：欄が無い（無い・空・形違い）は「まだ数えていない」・在る日が 3 日に足りない間は色無し・普段（今日を除いた在る日の真ん中）の 2 倍を超えた今日の一ますだけ赤・9 回は赤くない・10 回（普段 4）は赤・ちょうど 2 倍は赤くない・「－」と 0 は別・新しい日が左・上に書いた刻・1台目と2台目は別の表で上下・名は esc・箱は一つで押すと開け閉め'); } else { ng('紙 1896：' + w.join('／')); }
   }
+  /* ---- 枠 1234（紙 1896 の下書き 33 行目）：panel-view.js の omosaView を偽の置き場（作り値の SHADOW_HOME・KS_HOME・2台目は gitShow の作り値）で回す。
+     控えが無い／形違い／2台目だけ／両方の四つと、数えを切り上げた控え（kire:true）は「途中まで数えた」の行が表の一番上に出る。本物の ~/.claude と koushu-state は読まない ---- */
+  /* w1234-omosaView:start */
+  head('枠 1234 見張りの重さの欄（panel-view.js の omosaView）：控えが無い・形違い・2台目だけ・両方・途中まで数えた');
+  {
+    const w = [], PVo = require(path.join(path.dirname(SRC), 'panel-view.js')), os = require('os');
+    const keepSH = process.env.SHADOW_HOME, keepKS = process.env.KS_HOME, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'koushu-w1234-'));
+    process.env.SHADOW_HOME = dir; process.env.KS_HOME = dir;   /* 偽の置き場（.git が無いので gitShow を渡さない時は 2台目を読まない） */
+    const AT = '2026-12-30T20:21:04+09:00', ok1 = (dai, na, extra) => JSON.stringify(Object.assign({ v: 1, at: AT, dai: dai, rows: [{ na: na, hi: { '12-30': 3, '12-29': 4 } }] }, extra || {}));
+    let nb = 0; const put = (t) => { const d = path.join(dir, 'h' + (++nb)); fs.mkdirSync(d); if (t !== null) { fs.writeFileSync(path.join(d, 'omosa-ichi.json'), t, 'utf8'); } return d; };   /* 一つの試しに一つの家（消さずに作り直す） */
+    const none = () => null, niOk = () => ok1(2, '待ちの登録');
+    try {
+      if (typeof PVo.omosaView !== 'function' || typeof PVo.omosaOne !== 'function') { w.push('panel-view.js に omosaView・omosaOne が無い'); }
+      else {
+        /* 一、控えが無い（1台目の控えも 2台目の分も無い）＝欄を出さない（null）。gitShow を渡さず .git の無い KS_HOME でも null */
+        { const d = put(null); if (PVo.omosaView(d, none) !== null) { w.push('控えが無いのに欄が出る'); } if (PVo.omosaView(d) !== null) { w.push('偽の KS_HOME（.git 無し）で 2台目を読みに行く'); } }
+        /* 二、形違い（v が違う・rows が無い・at が読めない・JSON でない）＝捨てて欄を出さない */
+        for (const [nm, t] of [['v が 2', JSON.stringify({ v: 2, at: AT, rows: [] })], ['rows が無い', JSON.stringify({ v: 1, at: AT })], ['at が読めない', JSON.stringify({ v: 1, at: 'x', rows: [] })], ['JSON でない', '{v:1']]) { if (PVo.omosaView(put(t), () => t) !== null) { w.push('形違い（' + nm + '）を捨てない'); } }
+        /* 三、2台目だけ（1台目の控えが無い）＝{ ichi: null, ni }・画面は 1台目「まだ数えていない」と 2台目の表 */
+        { const v = PVo.omosaView(put(null), niOk); if (!v || v.ichi !== null || !v.ni || v.ni.dai !== 2 || v.ni.rows[0].na !== '待ちの登録') { w.push('2台目だけの時に { ichi: null, ni } にならない'); } else { const h = PCORE.omosaView(v); if (h.indexOf('1台目：まだ数えていない') < 0 || h.indexOf('2台目・書いた刻') < 0) { w.push('2台目だけの時の画面が違う'); } } }
+        /* 四、両方＝ichi と ni が揃い、画面に表が二つ */
+        { const v = PVo.omosaView(put(ok1(1, '長い命令')), niOk); if (!v || !v.ichi || !v.ni || v.ichi.rows[0].na !== '長い命令' || v.ni.rows[0].na !== '待ちの登録' || v.ichi.kire || v.ni.kire) { w.push('両方の時に ichi・ni が揃わない'); } else { const h = PCORE.omosaView(v); if ((h.match(/<table/g) || []).length !== 2 || h.indexOf('途中まで数えた') >= 0) { w.push('両方の時に表が二つでない（または切り上げていないのに「途中まで数えた」）'); } } }
+        /* 五、数えを切り上げた控え（kire:true）＝kire を通し、表の一番上に「途中まで数えた」の行（数は全部「－」・赤くない）。数えた行はその下にそのまま */
+        { const v = PVo.omosaView(put(ok1(1, '長い命令', { kire: true })), none); const r = v && v.ichi && v.ichi.rows;
+          if (!v || !v.ichi || v.ichi.kire !== true || !r || r.length !== 2 || r[0].na !== '途中まで数えた' || Object.keys(r[0].hi).length !== 0 || r[1].na !== '長い命令' || r[1].hi['12-30'] !== 3) { w.push('kire:true が通らない・「途中まで数えた」の行が一番上に無い'); }
+          else { const h = PCORE.omosaView(v), i0 = h.indexOf('途中まで数えた'), i1 = h.indexOf('長い命令'); const tr = (h.match(/<tr><th class="om-n">途中まで数えた<\/th>[\s\S]*?<\/tr>/) || [''])[0];
+            if (!(i0 > 0 && i1 > i0) || (tr.match(/<td class="om-x">－<\/td>/g) || []).length !== 7 || /om-r/.test(tr)) { w.push('画面で「途中まで数えた」の行が表の一番上に「－」七つで出ない'); } } }
+        /* kire が true でない（false・"true"・無い）時は行を足さない */
+        for (const k of [false, 'true', 1]) { const o = PVo.omosaOne(ok1(1, '長い命令', { kire: k })); if (!o || o.kire || o.rows.length !== 1) { w.push('kire が ' + JSON.stringify(k) + ' で「途中まで数えた」が足される'); } }
+      }
+    } finally { if (keepSH === undefined) { delete process.env.SHADOW_HOME; } else { process.env.SHADOW_HOME = keepSH; } if (keepKS === undefined) { delete process.env.KS_HOME; } else { process.env.KS_HOME = keepKS; } try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { } }
+    if (!w.length) { ok('枠 1234：控えが無い＝欄無し（偽の KS_HOME で 2台目を読まない）・形違い四つは捨てる・2台目だけ＝1台目「まだ数えていない」と 2台目の表・両方＝表二つ・kire:true＝表の一番上に「途中まで数えた」（「－」七つ・赤くない）・kire が true でない時は足さない'); } else { ng('枠 1234：' + w.join('／')); }
+  }
+  /* w1234-omosaView:end */
   /* ---- 枠 1180（v394）：顔の一番上の「終了予定」の日付が今日（日本の時計）の時だけ頭に「今日 」・今日／明日／きのう・開きっぱなしで日をまたいだ時の付け外し（作り値の時計） ---- */
   head('枠 1180 顔の終了予定が今日なら頭に「今日」');
   {
