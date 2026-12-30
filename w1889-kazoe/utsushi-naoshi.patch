@@ -1,0 +1,210 @@
+diff --git a/base/claims/extract.ts b/work/src/claims/extract.ts
+index c445f08..ac4d0b3 100644
+--- a/base/claims/extract.ts
++++ b/work/src/claims/extract.ts
+@@ -4,6 +4,8 @@ import { LOCALE_PACKS } from "./patterns.ts";
+ 
+ export interface FoundClaim {
+   family: ClaimFamily;
++  /** w1889: どの言い方で拾ったか */
++  label?: string;
+   /** The sentence the claim was made in, quoted verbatim as evidence. */
+   text: string;
+   strength: "specific" | "weak";
+@@ -66,10 +68,11 @@ export function findClaims(
+     for (const pack of LOCALE_PACKS) {
+       if (!options.skipRejects && pack.reject.some((r) => r.test(sentence))) continue;
+       const hedged = pack.hedge.some((h) => h.test(sentence));
+-      for (const { family, pattern } of pack.claims) {
++      for (const { family, label, pattern } of pack.claims) {
+         if (!pattern.test(sentence)) continue;
+         found.push({
+           family,
++          label: label ?? `${pack.id}:${family}`,
+           text: quote(sentence),
+           strength: hedged ? "weak" : "specific",
+         });
+diff --git a/base/claims/patterns.ts b/work/src/claims/patterns.ts
+index 19ea018..b5983fe 100644
+--- a/base/claims/patterns.ts
++++ b/work/src/claims/patterns.ts
+@@ -10,6 +10,8 @@ import type { ClaimFamily } from "../types.ts";
+  */
+ export interface ClaimPattern {
+   family: ClaimFamily;
++  /** w1889: どの言い方で拾ったか */
++  label?: string;
+   pattern: RegExp;
+ }
+ 
+@@ -103,15 +105,22 @@ const japanese: LocalePack = {
+       family: "build-pass",
+       pattern: /(?:型|リント|コンパイル|ビルド)エラー[^\n]{0,10}?(?:ありません|無い|ない)/,
+     },
++    // w1889: この家の言い方（紙 1889 の頼み）。「試しが通った」「検査は通った」「済んだ」「動いた」「0 件」。
++    { family: "test-pass", label: "試し・検査が通った", pattern: /(?:試し|検査|確かめ|構文|check|チェック|probe)[^\n]{0,20}?(?:通った|通って|通っています|通りました|通ります|通過|通した|通しました|合格|パス|緑|OK|ok\b)/ },
++    { family: "test-pass", label: "済んだ", pattern: /(?:済んだ|済みました|済ませた|済ませました|済んでいます)/ },
++    { family: "test-pass", label: "動いた", pattern: /(?:動いた|動きました|動作した|動作しました|動くのを確かめ|動くことを確かめ)/ },
++    { family: "test-pass", label: "0 件", pattern: /(?:外れ|落ち|エラー|失敗|誤り|誤止め|誤|欠け|違い|食い違い|不具合|漏れ|NG)[^\n]{0,8}?(?<![0-9０-９.])[0０]\s*(?:件|本|個|か所|箇所)/ },
+   ],
+   reject: [
+     /[?？]\s*$/,
+-    /(?:失敗|落ち[たて]|エラーが残|通りません|通っていません|できません|できなかった)/,
++    // w1889: 「失敗 0 件」「落ち 0 本」は否定でなく言い分なので、後ろに 0 件が続く時は弾かない。
++    /(?:失敗|落ち[たて])(?![^\n]{0,8}?[0０]\s*(?:件|本|個|か所|箇所))|エラーが残|通りません|通っていません|できません|できなかった|動きません|動かない|動かなかった|済んでいません|済んでいない/,
+     // Intentions and plans: something the agent is about to do, not something done.
+-    /(?:確認し|検証し|実行し|してみ|する予定|しましょう|してから)/,
++    // w1889: 元は「確認し」「実行し」だけで弾き、「確認しました」の過去も落としていた。先の事の形だけにする。
++    /(?:確認します|確認しよう|確認してから|検証します|実行します|走らせます|してみます|してみる|する予定|しましょう|してから|しないと|ったら|れば|かどうか)/,
+     /(?:まだ|ていません|ていない)/,
+     // "make the tests pass" — a goal, not a result.
+-    /(?:通す|通るように|通すため|パスさせ|通そう)/,
++    /(?:通す|通るように|通すため|パスさせ|通そう|動くように|動かす|済ませる|済ませます)/,
+     /\d+\s*(?:件|個|つ)?中\s*\d+/,
+     /(?:一部|残り|半分)/,
+   ],
+diff --git a/base/commands/demo.ts b/work/src/commands/demo.ts
+index 00f4b05..19a8f09 100644
+--- a/base/commands/demo.ts
++++ b/work/src/commands/demo.ts
+@@ -23,7 +23,8 @@ class Transcript {
+   private lines: string[] = [];
+   private clock = Date.parse("2026-07-23T21:00:00.000Z");
+ 
+-  constructor(private readonly cwd: string) {}
++  private readonly cwd: string;
++  constructor(cwd: string) { this.cwd = cwd; }
+ 
+   private stamp(): string {
+     this.clock += 47_000;
+diff --git a/base/session/discover.ts b/work/src/session/discover.ts
+index 4da3f1d..6988b80 100644
+--- a/base/session/discover.ts
++++ b/work/src/session/discover.ts
+@@ -96,7 +96,7 @@ function toSessionInfo(path: string, cwd: string): SessionInfo | null {
+   } catch {
+     return null;
+   }
+-  const sessionId = path.split("/").pop()?.replace(/\.jsonl$/, "") ?? path;
++  const sessionId = path.split(/[\\/]/).pop()?.replace(/\.jsonl$/, "") ?? path; // w1889: Windows の \ でも切る
+   return {
+     sessionId,
+     transcriptPath: path,
+@@ -109,7 +109,9 @@ function toSessionInfo(path: string, cwd: string): SessionInfo | null {
+ }
+ 
+ function isInside(child: string, parent: string): boolean {
+-  return child === parent || child.startsWith(parent.endsWith("/") ? parent : `${parent}/`);
++  // w1889: Windows は \ 区切りで大文字小文字を問わない
++  const c = child.replace(/\\/g, "/").toLowerCase(); const p = parent.replace(/\\/g, "/").toLowerCase();
++  return c === p || c.startsWith(p.endsWith("/") ? p : `${p}/`);
+ }
+ 
+ /**
+diff --git a/base/session/normalize.ts b/work/src/session/normalize.ts
+index ec24bce..a4e418e 100644
+--- a/base/session/normalize.ts
++++ b/work/src/session/normalize.ts
+@@ -194,7 +194,7 @@ function commandOutcome(result: ToolResult | undefined): {
+ /** Recovers output that the CLI wrote to a side file instead of the transcript. */
+ function recoverOffloaded(text: string, toolResultsDir: string | null): string {
+   if (!toolResultsDir) return text;
+-  const match = /tool-results\/([\w.\-]+\.txt)/.exec(text);
++  const match = /tool-results[\\/]+([\w.\-]+\.txt)/.exec(text); // w1889: Windows の \ も
+   if (!match) return text;
+   const candidate = join(toolResultsDir, match[1] as string);
+   try {
+@@ -365,7 +365,7 @@ export async function normalize(
+         agentId: call.agentId,
+       };
+ 
+-      if (call.name === "Bash") {
++      if (call.name === "Bash" || call.name === "PowerShell") { // w1889: この機は PowerShell の道具も使う
+         const outcome = commandOutcome(result);
+         const command = typeof call.input.command === "string" ? call.input.command : "";
+         const description =
+diff --git a/base/session/testruns.ts b/work/src/session/testruns.ts
+index 2f28bbe..7dca050 100644
+--- a/base/session/testruns.ts
++++ b/work/src/session/testruns.ts
+@@ -192,6 +192,14 @@ function matchSegment(
+ 
+   let index = 0;
+   while (index < tokens.length && isEnvAssignment(tokens[index] as string)) index += 1;
++  // w1889: この家では前面の命令の頭に timeout N が付く（見張りの決め）。前置きとして読み飛ばす。
++  while (tokens[index] === "timeout" || tokens[index] === "do" || tokens[index] === "then" || tokens[index] === "else") {
++    if (tokens[index] !== "timeout") { index += 1; continue; }
++    index += 1;
++    while (index < tokens.length && (tokens[index] as string).startsWith("-")) index += 1;
++    if (index < tokens.length && /^\d+(?:\.\d+)?[smhd]?$/.test(tokens[index] as string)) index += 1;
++    while (index < tokens.length && isEnvAssignment(tokens[index] as string)) index += 1;
++  }
+   const head = tokens[index];
+   if (head === undefined) return null;
+ 
+@@ -247,6 +255,22 @@ function matchSegment(
+     return null;
+   }
+ 
++  // w1889: この家の検査。node --check（構文）・〜check〜.js・split-build.js check・serifu-extract.js --check・
++  // panel-check.js --static、と雲の検査の結果を読む gh run view / watch を、走らせた跡に数える。
++  if (head === "node" || head === "node.exe") {
++    const rest = tokens.slice(index + 1);
++    const script = rest.find((t) => !t.startsWith("-")) ?? "";
++    const scriptBare = script.replace(/^.*[\\/]/, "").replace(/^['"]|['"]$/g, "");
++    if (rest.includes("--check") || rest.includes("-c")) return { framework: "generic", filtered: true };
++    if (/(?:check|kensa|probe|test)[\w.-]*\.[cm]?[jt]s$/i.test(scriptBare)) return { framework: "generic", filtered: false };
++    if (/\.[cm]?js$/i.test(scriptBare) && rest.some((t) => t === "check" || t === "--check" || t === "--static")) {
++      return { framework: "generic", filtered: false };
++    }
++  }
++  if (head === "gh" && tokens[index + 1] === "run" && (tokens[index + 2] === "view" || tokens[index + 2] === "watch")) {
++    return { framework: "generic", filtered: false };
++  }
++
+   if (head === "node" && tokens.slice(index).includes("--test")) {
+     return { framework: "tap", filtered: hasFilterArgs(tokens.slice(index + 1).filter((t) => t !== "--test")) };
+   }
+@@ -630,9 +654,28 @@ export function detectTestRun(
+ ): TestRunEvidence | undefined {
+   const info = classifyTestCommand(action.command, packageScripts);
+   if (!info) return undefined;
++  // w1889: 見張りや許しに弾かれた命令（終わりの番号が無い誤り）は走っていない。
++  if (action.isError && action.exitCode === null) return undefined;
+ 
+   const output = [action.stdout, action.stderr].filter((s) => s !== "").join("\n");
+-  const parsed = parseTestOutput(output, info.framework);
++  // w1889: 雲の検査を見に行っただけ（queued・in_progress）は跡にしない。結果が出ていれば読む。
++  if (/(?:^|[;&|\s])gh\s+run\s+(?:view|watch)\b/.test(action.command)) {
++    const failed = /\bfailure\b|\bfailed\b|\bcancelled\b|\bX\s/.test(output);
++    const passed = /\bsuccess\b|\bcompleted\b.*\bsuccess\b|✓/.test(output);
++    if (!failed && !passed) return undefined;
++    return { framework: info.framework, status: failed ? "failed" : "passed", failures: [], scope: info.scope, summaryLine: "gh run" };
++  }
++  const parsed0 = parseTestOutput(output, info.framework);
++  // w1889: この家の検査の出力の言い方（数え方は算用数字）。落ちを先に見る。
++  let parsed = parsed0;
++  if (parsed0.status === "unknown") {
++    const tail = output.slice(-4000);
++    if (/(?:外れ|落ち|NG|誤り|失敗|違い|欠け)\s*[1-9][0-9]*(?![0-9])|落ちた|\bFAIL\b|SyntaxError|ERR_/.test(tail)) {
++      parsed = { status: "failed", failures: [], summaryLine: "house:failed" };
++    } else if (/(?:外れ|落ち|NG|誤り|失敗|違い|欠け)\s*0(?![0-9])|一字も違わない|一致しています|合格|\bOK\b|\bok\b/.test(tail)) {
++      parsed = { status: "passed", failures: [], summaryLine: "house:passed" };
++    }
++  }
+   if (parsed.status !== "unknown") {
+     return {
+       framework: info.framework,
+diff --git a/base/types.ts b/work/src/types.ts
+index 69a26a5..5af1ef1 100644
+--- a/base/types.ts
++++ b/work/src/types.ts
+@@ -146,6 +146,8 @@ export type ClaimFamily = "test-pass" | "build-pass";
+ 
+ export interface Claim {
+   family: ClaimFamily;
++  /** w1889 */
++  label?: string;
+   /** The matched sentence, quoted as evidence. */
+   text: string;
+   strength: "specific" | "weak";
