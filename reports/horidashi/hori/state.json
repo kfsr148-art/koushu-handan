@@ -9,9 +9,9 @@
  "query": [
   "ambiguity"
  ],
- "legs": 3,
- "done": false,
- "notified": false,
+ "legs": 4,
+ "done": true,
+ "notified": true,
  "total": 48872,
  "newThisRun": 44,
  "droppedThisRun": 0,
@@ -576,25 +576,37 @@
    "src": "d-npm",
    "q": "claude ambiguity",
    "cur": {
-    "from": 53500
+    "from": 65250
    },
-   "pages": 214,
-   "got": 53500,
+   "pages": 261,
+   "got": 65250,
    "neu": 5,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798663809285,
-   "zeroRun": 200,
-   "waitUntil": 1798664175996,
-   "limits": 16,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "top": 1798664370210,
+   "zeroRun": 247,
+   "waitUntil": 1798664485518,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-30T20:49:22.742Z",
+ "legAt": "2026-12-30T20:56:50.128Z",
  "press": "52834615831",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52834615831",
- "updatedAt": "2026-12-30T20:55:15.997Z"
+ "updatedAt": "2026-12-30T21:00:25.519Z",
+ "ends": {
+  "n": 9,
+  "tsukita": 7,
+  "kireta": 1,
+  "kotowari": 1,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 9 のうち尽きた 7・途中で切れた 1・断られた 1",
+ "noteAt": "2026-12-30T21:00:25.519Z"
 }
