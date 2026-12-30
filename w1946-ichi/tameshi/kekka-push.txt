@@ -1,0 +1,9 @@
+# 紙 1946：tameshi-push.ps1 の出（12-31 00:48〜00:49・遅い pre-commit 4 秒の commit を上限 1 秒で）
+old	rc=-1	1.3 s	index.lock none	commits 0	時間切れで切った（1秒）: git -C %TEMP%\w1946-push-9373b6b3\old commit -q -m w1909
+new	rc=0	5.2 s	index.lock none	commits 1	時間を過ぎたが書き込みの途中なので切らずに待つ（1秒）: git -C %TEMP%\w1946-push-fa6fca24\new commit -q -m w1909
+# 紙 1909 の三つ目 tameshi-ps1.ps1（二代目の nidaime-shigoto.ps1 の写し・この紙では変えない）をそのまま流した出（12-31 00:50）
+PASS	A-osoi-fueru	not cut (ended by itself)	9 s	2x=2 s stall=3 s
+PASS	B-tomaru	cut	5.2 s	2x=2 s stall=3 s	timeout (past 2 x usual 2 s and the output did not grow for 3 s)
+PASS	C-torikomi	not cut (ended by itself)	8.4 s	2x=2 s stall=3 s	held: git rebase-merge
+PASS	D-usual	mimi3=720 s kotoba(1 row -> all)=660 s new kind=660 s (want 720 / 660 / 660)
+PASS	E-toru	mimi3 needs 1680 s left (want 1680); a 50-min kind needs 4140 s (want 4140 = 69 min cap)

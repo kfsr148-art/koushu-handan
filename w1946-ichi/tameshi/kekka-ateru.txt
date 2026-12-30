@@ -1,0 +1,52 @@
+# 紙 1946：ateru.js を偽の一代目の置き場（%TEMP%/w1946-nise・本物の ~/.claude ではない）で試した出（12-31 00:53〜00:56）
+#   hooks＝~/.claude/hooks-w1166/*.js の写しに block-wait.js だけ w1242-ichi の LF の字・ie＝w1242-ichi の git-heavy.sh・git-push.ps1 の LF の字
+
+## 1 git-push.ps1 を CRLF にして --mae → 当てない
+合う　block-wait.js：6d68c1fa7398（前は 6d68c1fa7398）
+合う　git-heavy.sh：69a8ba33fb5b（前は 69a8ba33fb5b）
+違う　git-push.ps1：86d134b6edd5（前は 99a56fa27c72）
+合う　mae-timeout.js：014411334d2d（変えない・014411334d2d）
+合う　byou-tasu.js：無い（無いか ada39793dc6a）
+指紋が違うので当てない（何も書かない）。違った指紋を書いて紙を返す。
+rc=1
+
+## 2 LF に戻して --dry → 写しにだけ当てて一度回した（本物の置き場の字は変わらない・byou-tasu.js も置かない）
+（前の指紋 5 つとも 合う）
+通った　秒の書き忘れ（git status）→ 頭に timeout 30 を足して通す
+通った　前置きの在る一手（timeout 10 git status）→ そのまま通す（書き替えない）
+通った　待つ命令（sleep 120）→ 今まで通り弾く（番号 2）
+通った　言い切れない形（$(…) の付いた git status）→ 足さずに弾く（番号 2）
+rc=0
+
+## 3 当てる（1 回目は ateru.js の ps1 構文の確かめが道を渡せず「構文の誤り」と出て rc=1。台本の誤りを直した＝-Command に道を作り値で渡す）
+## 4 直した ateru.js で、もう一度打つ → もう当たっている
+違う　block-wait.js：371ce025f7aa（前は 6d68c1fa7398）
+違う　git-heavy.sh：f50a6d1836c3（前は 69a8ba33fb5b）
+違う　git-push.ps1：8e033e1863fb（前は 99a56fa27c72）
+合う　mae-timeout.js：014411334d2d（変えない・014411334d2d）
+合う　byou-tasu.js：ada39793dc6a（無いか ada39793dc6a）
+もう当たっている（何も書かない）。
+rc=0
+
+## 5 --modosu → 前の指紋に戻った
+戻した：block-wait.js ← block-wait.js.backup-w1946-20261231005519
+戻した：git-heavy.sh ← git-heavy.sh.backup-w1946-20261231005519
+戻した：git-push.ps1 ← git-push.ps1.backup-w1946-20261231005519
+byou-tasu.js は引く者がいなくなるので動かない（消さない）。
+（5 つとも 合う）
+前の指紋に戻った。
+rc=0
+
+## 6 もう一度当てる → 全部通った
+写しを取った：block-wait.js.backup-w1946-20261231005636・git-heavy.sh.backup-w1946-20261231005636・git-push.ps1.backup-w1946-20261231005636
+合う　block-wait.js：371ce025f7aa（後は 371ce025f7aa）
+合う　git-heavy.sh：f50a6d1836c3（後は f50a6d1836c3）
+合う　git-push.ps1：8e033e1863fb（後は 8e033e1863fb）
+合う　mae-timeout.js：014411334d2d（変えない・014411334d2d）
+合う　byou-tasu.js：ada39793dc6a（後は ada39793dc6a）
+構文よし　block-wait.js
+構文よし　git-heavy.sh
+構文よし　git-push.ps1
+通った　（一度回して見る 4 つとも）
+当てた。
+rc=0

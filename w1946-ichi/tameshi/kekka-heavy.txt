@@ -1,0 +1,14 @@
+old：跡なし・HEAD の枝 master
+new：跡なし・HEAD の枝 master
+newfg：跡なし・HEAD の枝 master
+終わりの印 new：OK ・newfg：OK 
+== old.out
+== new.out
+git を切り離して起こした（pid 10460・記録 %TEMP%/w1946-heavy5/run/20261231-004624-1395.log）
+Terminated                 sleep 1
+外から止めの合図が来たが、取り込み・押しの途中なので受け流した（紙 1909）
+== newfg.out
+git を切り離して起こした（pid 15028・記録 %TEMP%/w1946-heavy5/runfg/20261231-004735-1581.log）
+git は 2 秒で終わらず、裏で続いている（切らない・pid 15028）。出し：%TEMP%/w1946-heavy5/runfg/20261231-004735-1581.log ／ 終わりの印：%TEMP%/w1946-heavy5/runfg/20261231-004735-1581.done
+続き：kumo-set.ps1 -State waiting … -Workflow local:%TEMP%/w1946-heavy5/runfg/20261231-004735-1581.done で待ちに載せて手番を閉じる（作法40）
+捨て場（消していない）：%TEMP%/w1946-heavy5

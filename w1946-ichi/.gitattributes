@@ -1,0 +1,2 @@
+# 紙 1946：この置き場の字は LF のまま取り出す（指紋は LF の字で書いてある。Windows の core.autocrlf=true でも CRLF にしない）
+* text eol=lf

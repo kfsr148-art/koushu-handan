@@ -1,0 +1,33 @@
+{
+ "block-wait.js": {
+  "mae": "6d68c1fa7398",
+  "ato": "371ce025f7aa",
+  "mae_full": "6d68c1fa7398107e000ca7cd70d6c0872c20560ca22f6d16689c3b9d9a0327d3",
+  "ato_full": "371ce025f7aa2e163f6edd144cf3ff899411dbde1a270b3fb69184042ae1e244",
+  "moto": "w1242-ichi/block-wait.js（一代目の今の字・紙 1934 で読んだ）"
+ },
+ "git-heavy.sh": {
+  "mae": "69a8ba33fb5b",
+  "ato": "f50a6d1836c3",
+  "mae_full": "69a8ba33fb5ba42a442e85039acaff5e9ad4ee3ba863397d050c44eab5f49ec6",
+  "ato_full": "f50a6d1836c3f9c4aec0bc50f7bd124f410d6670bf10a69ab3a3a62b453fee4d",
+  "moto": "w1242-ichi/git-heavy.sh（一代目の今の字・紙 1934 で読んだ）"
+ },
+ "git-push.ps1": {
+  "mae": "99a56fa27c72",
+  "ato": "8e033e1863fb",
+  "mae_full": "99a56fa27c725615c9a39f6e9b9a43ff178c59c50a5c9515e028db8bf63fea14",
+  "ato_full": "8e033e1863fbb0cb764d5f4d9286397762efb184cdb65ffbec788468f57e46bc",
+  "moto": "w1242-ichi/git-push.ps1（一代目の今の字・紙 1934 で読んだ）"
+ },
+ "byou-tasu.js": {
+  "ato": "ada39793dc6a",
+  "ato_full": "ada39793dc6a3dc77425f7b2f0d01252d9435c531e4793611890f138d87f8b49",
+  "moto": "w1914-byou/byou-tasu.js（字は同じ・新しく置く）"
+ },
+ "mae-timeout.js": {
+  "mae": "014411334d2d",
+  "moto": "変えない（一代目・二代目とも同じ字・w1914-byou/shimon.json）"
+ },
+ "note": "sha256 の頭 12 字。LF の字で取った（.gitattributes で取り出しも LF）。"
+}
