@@ -1,0 +1,196 @@
+﻿# push-mine.ps1 — **手で押すときも、常駐と同じ錠を通す**（2026-09-05・手押しの錠-1）。
+#
+# なぜ要るか
+#   ＊常駐の押し（Git-CommitPush）は 2026-09-04 から名前つきの錠で一人ずつになった。
+#     ところが**こちらが打つ `git push` は錠の外**で、しかも pre-push の検査が
+#     この機械でいちばん重い（Edge を何枚も起こす）。
+#     2026-09-04 12:24〜12:58、常駐の押しと重なって**24.7分の詰まり**を作った
+#     （撮れた現場：ディスク 482.7%／msedge 5本／git 3本）。
+#   ＊直しは「同じ錠を通す」だけ。**押しの中身は変えない**——`git push` をそのまま呼び、
+#     pre-push の検査も今までどおり走る（`--no-verify` は付けない）。
+#
+# 使い方
+#   powershell -NoProfile -ExecutionPolicy Bypass -File push-mine.ps1
+#     -Repo <道>   … 既定は koushu-handan
+#     -WaitSec <秒> … 錠を待つ上限（既定 600）。取れなければ押さずに終わる（次に押し直せばよい）
+#   枠 1797：koushu-handan で「先を越された」で弾かれた時だけ、待って取り込んで押し直す（5 回まで）。
+#     終わりの番号：6＝5 回とも先を越された／7＝先に入った commit と同じファイル（取り込まず）／8＝取り込みがぶつかった・戻せなかった
+param(
+  [string]$Repo = 'C:\Users\user\Desktop\mahjong\koushu-handan',
+  [int]$WaitSec = 600,
+  [int]$MaxRetry = 5,       # 枠 1797：追い越しで弾かれた時の押し直しの上限（koushu-handan の時だけ）
+  [int]$RetryWaitSec = 30   # 枠 1797：弾かれてから取り込むまで待つ秒
+)
+# 枠 1166：二代目でも ~/.claude/onaji.txt の一行目が on の時だけ、この止めを通り越して一代目と同じ道（錠・secret-gate・git push と pre-push）を走る。何も飛ばさない・緩めない。一代目は Test-SecondMachine が偽なので今のまま。
+#   元の行（枠 1008）：$__rp = Join-Path $PSScriptRoot 'role.ps1'; if (Test-Path -LiteralPath $__rp) { . $__rp; if (Test-SecondMachine) { exit 0 } }
+$__rp = Join-Path $PSScriptRoot 'role.ps1'; if (Test-Path -LiteralPath $__rp) { . $__rp; if ((Test-SecondMachine) -and -not ((Test-Path -LiteralPath (Join-Path $PSScriptRoot 'onaji.txt')) -and ([string](@(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'onaji.txt') -TotalCount 1 -Encoding UTF8 -ErrorAction SilentlyContinue))[0]).Trim() -ceq 'on')) { exit 0 } }   # 枠 1008：二台目はmain へ押さない（番号 0 で戻る）。role.ps1 が無い時は first（今のまま）
+$ErrorActionPreference = 'Continue'
+
+$gate = $null; $got = $false
+try {
+  $gate = New-Object System.Threading.Mutex($false, 'Local\ClaudeGitPushGate')
+  $t0 = Get-Date
+  try { $got = $gate.WaitOne($WaitSec * 1000) }
+  catch [System.Threading.AbandonedMutexException] { $got = $true }
+  $waited = [Math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
+} catch { $gate = $null; $got = $true; $waited = 0 }
+
+if (-not $got) {
+  Write-Output ('錠が取れなかった（' + $WaitSec + '秒待った）。押していない。あとで押し直してください')
+  exit 2
+}
+if ($waited -gt 1) { Write-Output ('錠を待った ' + $waited + '秒（常駐の押しが続いていた）') }
+
+# 枠 1797：押しが「先に別の記録が入った」（追い越し）で弾かれた時だけ、待って・取り込んで・押し直す（koushu-handan の時だけ・5 回まで）。
+#   錠は一度取ったまま。secret-gate・列の印（kakari oseru）・pre-push は押すたびに全部もう一度通す。
+#   追い越し＝出た字に「遠くの commit（…）が手元に無く」か「fetch first」「non-fast-forward」があり、ほかの訳の字が一つも無く、
+#   かつ fetch した後の origin/main に手元に無い commit が本当に在る時。ほかの訳が出た時は今と同じに git の番号で止まる。
+#   弾かれたら：待つ（$RetryWaitSec 秒・Start-Sleep）→ fetch → 先に入った commit と自分の commit が触ったファイルを比べる
+#   （一つでも同じなら取り込まずに 7 で止まる）→ git-heavy.sh で rebase -q --autostash origin/main（ぶつかれば rebase --abort で戻して 8）
+#   → すぐ押し直す。5 回とも追い越されたら 6 で止まる（一代目だけ ntfy-say.ps1 で一通）。
+function Get-PushReason([string[]]$Lines) {
+  $t = ($Lines -join "`n")
+  $oikoshi = ($t -match '遠くの commit（[0-9a-f]+）が手元に無く') -or ($t -match 'fetch first') -or ($t -match 'non-fast-forward')
+  if (-not $oikoshi) { return 'hoka' }
+  $hoka = @('(?m)^[ ]*NG ', 'NG [1-9][0-9]*件', 'ファイルが消える（', '台詞の二冊', '秘密の字か形', '構文が壊れている', '列の印', 'remote rejected', 'declined', 'Permission denied', 'Could not read from remote', '(?m)^fatal:')
+  foreach ($p in $hoka) { if ($t -match $p) { return 'hoka' } }
+  return 'oikoshi'
+}
+function Invoke-GitLines([string[]]$GitArgs) {
+  # git の字（UTF-8）を化けさせずに受ける。受ける間だけ OutputEncoding を UTF-8 にして、出す前に戻す
+  $oldEnc = $null
+  try { $oldEnc = [Console]::OutputEncoding; [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { $oldEnc = $null }
+  $got = @(& git.exe @GitArgs 2>&1 | ForEach-Object { if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { [string]$_ } })
+  $rc = $LASTEXITCODE
+  if ($oldEnc) { try { [Console]::OutputEncoding = $oldEnc } catch { } }
+  return @{ Code = $rc; Lines = $got }
+}
+function Restore-Dirty([string]$Repo, [hashtable]$Keep) {
+  # 控えた作りかけと今の字を比べる。改行（CR）だけが違う時は控えの字に戻す。中身が違う・無い時は Bad
+  $msgs = @(); $bad = $false
+  $l1 = [System.Text.Encoding]::GetEncoding(28591)
+  foreach ($f in @($Keep.Keys)) {
+    $p = Join-Path $Repo $f
+    if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { $msgs += ('作りかけのファイルが取り込みの後に無い（' + $f + '）'); $bad = $true; continue }
+    $b0 = $Keep[$f]; $b1 = [System.IO.File]::ReadAllBytes($p)
+    if ([System.Convert]::ToBase64String($b0) -ceq [System.Convert]::ToBase64String($b1)) { continue }
+    if (($l1.GetString($b0) -replace "`r", '') -ceq ($l1.GetString($b1) -replace "`r", '')) {
+      $tmp = $p + '.oshi1797.tmp'
+      [System.IO.File]::WriteAllBytes($tmp, $b0)
+      [System.IO.File]::Copy($tmp, $p, $true); Remove-Item -LiteralPath $tmp -ErrorAction SilentlyContinue
+      $msgs += ('作りかけの改行を元の字に戻した（' + $f + '）')
+    } else { $msgs += ('作りかけのファイルの字が取り込みで変わった（' + $f + '）'); $bad = $true }
+  }
+  return @{ Msgs = $msgs; Bad = $bad }
+}
+
+try {
+  $isKH = ((Split-Path -Leaf $Repo.TrimEnd('\', '/')) -ieq 'koushu-handan')
+  $n = 0
+  while ($true) {
+    # 枠 954：pre-push の無い置き場（koushu-state など）でも、秘密の字と形を押す前に見る（字は出さない・場所だけ）。
+    #   見つけた（1）時だけ押さずに終える。見張りが動かない（2）時は一行言って押す。
+    $sg = Join-Path $PSScriptRoot 'secret-gate.js'
+    if (Test-Path -LiteralPath $sg) {
+      & node.exe $sg --unpushed $Repo
+      $sgc = $LASTEXITCODE
+      if ($sgc -eq 1) { Write-Output '秘密の字か形が押す commit に入っている。押していない（場所は上・記録は secret-gate.log）'; exit 3 }
+      if ($sgc -ne 0) { Write-Output ('秘密の見張りが動かなかった（' + $sgc + '）。見ずに押す') }
+    }
+    # 枠 1173 ④：押す前に列で自分の印を見る（kakari.js oseru。見る枠＝KAKARI_WAKU と押す commit の題の「枠 N」「wN」）。
+    #   外れていた（5）時だけ押さずに終える＝押さずに捨てて列に戻る。kakari.js が無い・見られない（5 以外）時は一行言って今まで通り押す。
+    $kk = Join-Path $PSScriptRoot 'kakari.js'
+    if (Test-Path -LiteralPath $kk) {
+      & node.exe $kk oseru $Repo
+      $kkc = $LASTEXITCODE
+      if ($kkc -eq 5) { Write-Output '押す枠に自分の印が無い（もう一台が外した・取った）。押していない。押さずに捨てて列に戻る（kakari.js toru で取り直す）'; exit 5 }
+      if ($kkc -ne 0) { Write-Output ('列の印が見られなかった（' + $kkc + '）。見ずに押す') }
+    }
+    if ($n -eq 0) { Write-Output '押します（pre-push の検査は今までどおり走ります）' }
+    else { Write-Output ('押し直します（' + $n + '/' + $MaxRetry + '・pre-push の検査は今までどおり走ります）') }
+    if (-not $isKH) {
+      # koushu-handan でない置き場は今のまま一度だけ押す
+      & git.exe -C $Repo push
+      $code = $LASTEXITCODE
+      Write-Output ('git push の終了コード ' + $code)
+      exit $code
+    }
+    $r = Invoke-GitLines @('-C', $Repo, 'push')
+    $r.Lines | ForEach-Object { Write-Output $_ }
+    $code = $r.Code
+    Write-Output ('git push の終了コード ' + $code)
+    if ($code -eq 0) { exit 0 }
+    if ((Get-PushReason $r.Lines) -ne 'oikoshi') { exit $code }   # ほかの訳：今と同じにそこで止まる
+    if ($n -ge $MaxRetry) {
+      $msg = ($MaxRetry.ToString() + ' 回とも先を越された。押していない')
+      Write-Output $msg
+      $isSecond = $false; try { $isSecond = [bool](Test-SecondMachine) } catch { $isSecond = $false }
+      $ns = Join-Path $PSScriptRoot 'ntfy-say.ps1'
+      if ((-not $isSecond) -and (Test-Path -LiteralPath $ns)) {
+        try {
+          $bf = Join-Path ([System.IO.Path]::GetTempPath()) ('push-mine-1797-' + [guid]::NewGuid().ToString('N') + '.txt')
+          [System.IO.File]::WriteAllText($bf, $msg + "`n" + $Repo, (New-Object System.Text.UTF8Encoding($false)))
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ns -Title $msg -BodyFile $bf | Out-Null
+          Remove-Item -LiteralPath $bf -ErrorAction SilentlyContinue
+        } catch { }
+      }
+      exit 6
+    }
+    Write-Output ('先を越された。' + $RetryWaitSec + ' 秒待ってから取り込む')
+    Start-Sleep -Seconds $RetryWaitSec
+    & git.exe -C $Repo fetch -q origin
+    if ($LASTEXITCODE -ne 0) { Write-Output 'fetch が通らなかった。押し直さない'; exit $code }
+    $new = @(& git.exe -C $Repo rev-list HEAD..origin/main)
+    if ($new.Count -eq 0 -or -not $new[0]) { Write-Output '追い越しの字は出たが、origin/main に手元に無い commit が無い。押し直さない'; exit $code }
+    $theirs = @(& git.exe -C $Repo -c core.quotepath=false diff --name-only 'HEAD...origin/main' | Where-Object { $_ })
+    $mine = @(& git.exe -C $Repo -c core.quotepath=false diff --name-only 'origin/main...HEAD' | Where-Object { $_ })
+    $same = @($mine | Where-Object { $theirs -contains $_ })
+    if ($same.Count -gt 0) {
+      Write-Output ('先に入った commit と同じファイルに触っている（' + (($same | Select-Object -First 5) -join '・') + '）。取り込まずに止めた。押していない')
+      exit 7
+    }
+    # 作りかけ（まだ commit していない変更・新しいファイル）が先に入った commit と同じファイルなら、取り込まずに止める
+    $dirtyT = @(@(& git.exe -C $Repo -c core.quotepath=false diff --name-only HEAD) | Where-Object { $_ } | Sort-Object -Unique)
+    $dirtyU = @(@(& git.exe -C $Repo -c core.quotepath=false ls-files --others --exclude-standard) | Where-Object { $_ })
+    $sameD = @(@($dirtyT + $dirtyU) | Where-Object { $theirs -contains $_ })
+    if ($sameD.Count -gt 0) {
+      Write-Output ('作りかけの変更が先に入った commit と同じファイルに在る（' + (($sameD | Select-Object -First 5) -join '・') + '）。取り込まずに止めた。押していない')
+      exit 7
+    }
+    # 作りかけの字を控える（autostash を戻した時に core.autocrlf が改行だけ変える事がある。その時は元の字に戻す）
+    $keep = @{}
+    foreach ($f in $dirtyT) { $p = Join-Path $Repo $f; if (Test-Path -LiteralPath $p -PathType Leaf) { $keep[$f] = [System.IO.File]::ReadAllBytes($p) } }
+    $stash0 = @(& git.exe -C $Repo stash list).Count
+    $bash = $null
+    try { $bash = Join-Path (Split-Path (Split-Path (Get-Command git.exe -ErrorAction Stop).Source)) 'bin\bash.exe' } catch { $bash = $null }
+    if (-not $bash -or -not (Test-Path -LiteralPath $bash)) { $bash = 'C:\Program Files\Git\bin\bash.exe' }
+    $heavy = (Join-Path $PSScriptRoot 'git-heavy.sh') -replace '\\', '/'
+    $repoF = $Repo -replace '\\', '/'
+    if (-not (Test-Path -LiteralPath $bash) -or -not (Test-Path -LiteralPath $heavy)) { Write-Output 'git-heavy.sh か bash が無い。取り込まずに止めた。押していない'; exit 8 }
+    & $bash $heavy --repo $repoF -- rebase -q --autostash origin/main
+    $rb = $LASTEXITCODE
+    if ($rb -ne 0) {
+      $rm = (& git.exe -C $Repo rev-parse --git-path rebase-merge); $ra = (& git.exe -C $Repo rev-parse --git-path rebase-apply)
+      if ((Test-Path -LiteralPath (Join-Path $Repo $rm)) -or (Test-Path -LiteralPath (Join-Path $Repo $ra)) -or (Test-Path -LiteralPath $rm) -or (Test-Path -LiteralPath $ra)) {
+        & $bash $heavy --repo $repoF -- rebase --abort
+        $rd = Restore-Dirty $Repo $keep
+        $rd.Msgs | ForEach-Object { Write-Output $_ }
+        Write-Output ('取り込みがぶつかった（' + $rb + '）。rebase --abort で元に戻して止めた。押していない')
+      } else {
+        Write-Output ('取り込みが始まらなかった（' + $rb + '）。押していない')
+      }
+      exit 8
+    }
+    $stash1 = @(& git.exe -C $Repo stash list).Count
+    if ($stash1 -gt $stash0) { Write-Output 'autostash が戻せなかった（作りかけの変更は git stash に残っている）。押していない'; exit 8 }
+    $rd = Restore-Dirty $Repo $keep
+    $rd.Msgs | ForEach-Object { Write-Output $_ }
+    if ($rd.Bad) { Write-Output '押していない'; exit 8 }
+    $n++
+    $short = $new[0].Substring(0, 7); if ($new.Count -gt 1) { $short = $short + ' ほか' + ($new.Count - 1) + '件' }
+    Write-Output ('押し直し ' + $n + '/' + $MaxRetry + '・先に入った物 ' + $short)
+  }
+} finally {
+  if ($gate -and $got) { try { $gate.ReleaseMutex() } catch { } }
+  if ($gate) { try { $gate.Dispose() } catch { } }
+}

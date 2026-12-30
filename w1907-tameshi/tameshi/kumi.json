@@ -1,0 +1,172 @@
+{
+  "hachi": [
+    {
+      "paper": "p1",
+      "file": "reports/voice-kana.tsv",
+      "line": 1,
+      "text": "kana 1 p1-tok-a1"
+    },
+    {
+      "paper": "p2",
+      "file": "reports/voice-kana.tsv",
+      "line": 4,
+      "text": "kana 4 p2-tok-a2"
+    },
+    {
+      "paper": "p3",
+      "file": "reports/voice-kana.tsv",
+      "line": 7,
+      "text": "kana 7 p3-tok-a3"
+    },
+    {
+      "paper": "p4",
+      "file": "tools/p4.txt",
+      "text": "p4-tok-a4"
+    },
+    {
+      "paper": "p5",
+      "file": "tools/p5.txt",
+      "text": "p5-tok-a5"
+    },
+    {
+      "paper": "p6",
+      "file": "parts/p6.txt",
+      "text": "p6-tok-a6"
+    },
+    {
+      "paper": "p7",
+      "file": "w1905-p7/p7.md",
+      "text": "p7-tok-a7"
+    },
+    {
+      "paper": "p8",
+      "file": "p8.txt",
+      "text": "p8-tok-a8"
+    },
+    {
+      "paper": "m1",
+      "file": "reports/voice-kana.tsv",
+      "line": 10,
+      "text": "kana 10 m1-tok-o1",
+      "mouichidai": true,
+      "delay": 2000
+    },
+    {
+      "paper": "m2",
+      "file": "other.txt",
+      "text": "m2-tok-o2",
+      "mouichidai": true,
+      "delay": 5000
+    }
+  ],
+  "kiru1": [
+    {
+      "paper": "k1",
+      "file": "reports/voice-kana.tsv",
+      "line": 2,
+      "text": "kana 2 k1-tok-kiru",
+      "kiru": "commit"
+    },
+    {
+      "paper": "k2",
+      "file": "tools/k2.txt",
+      "text": "k2-tok-kakikake",
+      "kiru": "kakikake",
+      "delay": 1500
+    }
+  ],
+  "kiru2": [
+    {
+      "paper": "q1",
+      "file": "reports/voice-kana.tsv",
+      "line": 3,
+      "text": "kana 3 q1-tok-b1"
+    },
+    {
+      "paper": "q2",
+      "file": "reports/voice-kana.tsv",
+      "line": 6,
+      "text": "kana 6 q2-tok-b2"
+    },
+    {
+      "paper": "q3",
+      "file": "tools/q3.txt",
+      "text": "q3-tok-b3"
+    },
+    {
+      "paper": "q4",
+      "file": "tools/q4.txt",
+      "text": "q4-tok-b4"
+    },
+    {
+      "paper": "q5",
+      "file": "tools/q5.txt",
+      "text": "q5-tok-b5"
+    },
+    {
+      "paper": "q6",
+      "file": "tools/q6.txt",
+      "text": "q6-tok-b6"
+    },
+    {
+      "paper": "q7",
+      "file": "tools/q7.txt",
+      "text": "q7-tok-b7"
+    },
+    {
+      "paper": "q8",
+      "file": "tools/q8.txt",
+      "text": "q8-tok-b8"
+    },
+    {
+      "paper": "q9",
+      "file": "tools/q9.txt",
+      "text": "q9-tok-b9",
+      "delay": 4000
+    }
+  ],
+  "butsukaru": [
+    {
+      "paper": "c1",
+      "file": "reports/voice-kana.tsv",
+      "line": 5,
+      "text": "kana 5 c1-tok-c1"
+    },
+    {
+      "paper": "c2",
+      "file": "reports/voice-kana.tsv",
+      "line": 5,
+      "text": "kana 5 c2-tok-c2"
+    },
+    {
+      "paper": "c3",
+      "file": "reports/voice-kana.tsv",
+      "line": 8,
+      "text": "kana 8 c3-tok-c3"
+    }
+  ],
+  "mon": [
+    {
+      "paper": "h1",
+      "file": "voice/h1.m4a",
+      "text": "h1-tok-m4a"
+    },
+    {
+      "paper": "h2",
+      "file": "kowareta.js",
+      "text": "function ( h2-tok-kowareta"
+    },
+    {
+      "paper": "h3",
+      "file": "tools/h3.txt",
+      "text": "h3-tok-tooru"
+    }
+  ],
+  "hitotsu": [
+    {
+      "paper": "z1",
+      "file": "tools/z1.txt",
+      "text": "z1-tok-z1"
+    }
+  ]
+}
