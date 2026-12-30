@@ -1,0 +1,6 @@
+# node tameshi/toriai16.js <仮の所> <回> <遅らせ ms>（12-31 01:2x・二代目 12 人＋一代目 4 人・40 枚）
+{"kai":"a","slowMs":0,"ms":2301,"exits":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"totta":{"ichidai":34,"nidaime":6},"butsukatta":0,"nijuu":0,"nijuuNames":[],"daremoToranai":0,"inToTottaHitoGaAu":true}
+{"kai":"b","slowMs":80,"ms":1832,"exits":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"totta":{"ichidai":8,"nidaime":32},"butsukatta":6,"nijuu":0,"nijuuNames":[],"daremoToranai":0,"inToTottaHitoGaAu":true}
+exit 0
+{"kai":"c","slowMs":150,"ms":2002,"exits":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"totta":{"ichidai":8,"nidaime":32},"butsukatta":8,"nijuu":0,"nijuuNames":[],"daremoToranai":0,"inToTottaHitoGaAu":true}
+exit 0
