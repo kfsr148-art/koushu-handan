@@ -58,5 +58,21 @@
  {"surface": "ニツイタ", "pronunciation": "ニツイタ", "accent_type": 0, "priority": 10, "why": "紙 1939：耳打ちの続き片 1（走り 52767578077・紙 1932 の ニツイ を入れた後）でも ニツ の ツ が促音に寄って「ニッ／イタ」（2本・片 2〜4 に同じ形 6本）。辞書は 200 で入っていたので、優先の度（既定 5）で元の語に負けたと見て 10 で入れる（下の priority 10 の語も同じ訳）"},
  {"surface": "バツク", "pronunciation": "バツク", "accent_type": 0, "priority": 10, "why": "紙 1939：バツクル を入れた後も スバツクル が「スバックル」（1本）。片 3・4 の バツクッテ・バツクランネ も同じ形"},
  {"surface": "ジョウキャク", "pronunciation": "ジョウキャク", "accent_type": 0, "priority": 10, "why": "紙 1939：ウキャ を入れた後も ジョウキ＋ャク で「ジョオキヤク」（2本・片 4 に 1本）"},
- {"surface": "コクシエヘイノウエ", "pronunciation": "コクシエヘイノウエ", "accent_type": 0, "priority": 10, "why": "紙 1939：ヘイノウエ を入れた後も ヘ が助詞・イノウエ が人の名と切られて「コクシエエイノウエ」（1本）"}
+ {"surface": "コクシエヘイノウエ", "pronunciation": "コクシエヘイノウエ", "accent_type": 0, "priority": 10, "why": "紙 1939：ヘイノウエ を入れた後も ヘ が助詞・イノウエ が人の名と切られて「コクシエエイノウエ」（1本）"},
+ {"surface": "ヤオヘン", "pronunciation": "ヤオヘン", "accent_type": 0, "priority": 10, "why": "紙 1944：長い助言の声の台本（全部カタカナ）の語の中のヘ。紙 1932 で語の中のヘが助詞と見られ「エ」になった形と同じ。声のカナの台帳で前例が外れていた（オヘン 18本中 2本）"},
+ {"surface": "カヘイノテ", "pronunciation": "カヘイノテ", "accent_type": 0, "priority": 10, "why": "紙 1944：寡兵の手。紙 1932 の 兵（ヘイ→エイ）と同じ形で、台帳に前例が無い（2本）"},
+ {"surface": "ハグレヘイ", "pronunciation": "ハグレヘイ", "accent_type": 0, "priority": 10, "why": "紙 1944：はぐれ兵。紙 1932 の 兵（ヘイ→エイ）と同じ形・前例 0"},
+ {"surface": "ヘイワキドウ", "pronunciation": "ヘイワキドウ", "accent_type": 0, "priority": 10, "why": "紙 1944：兵は詭道。紙 1932 の 兵（ヘイ→エイ）と同じ形・前例 0"},
+ {"surface": "シマヘン", "pronunciation": "シマヘン", "accent_type": 0, "priority": 10, "why": "紙 1944：〜しまへん の語の中のヘ。台帳でマヘンの前例 301本中 14本が外れていた（8本）"},
+ {"surface": "ハラガヘッテ", "pronunciation": "ハラガヘッテ", "accent_type": 0, "priority": 10, "why": "紙 1944：腹が減って。語の中のヘ・前例 0（2本）"},
+ {"surface": "デキマヘン", "pronunciation": "デキマヘン", "accent_type": 0, "priority": 10, "why": "紙 1944：できまへん。マヘンの前例に外れあり（1本）"},
+ {"surface": "セメヘン", "pronunciation": "セメヘン", "accent_type": 0, "priority": 10, "why": "紙 1944：攻めへん。メヘンの前例 23本中 9本が外れていた（1本）"},
+ {"surface": "マヨイマヘン", "pronunciation": "マヨイマヘン", "accent_type": 0, "priority": 10, "why": "紙 1944：迷いまへん。マヘンの前例に外れあり（1本）"},
+ {"surface": "グットヘリ", "pronunciation": "グットヘリ", "accent_type": 0, "priority": 10, "why": "紙 1944：ぐっと減り。語の中のヘ・前例 0（1本）"},
+ {"surface": "モチマヘン", "pronunciation": "モチマヘン", "accent_type": 0, "priority": 10, "why": "紙 1944：持ちまへん。マヘンの前例に外れあり（1本）"},
+ {"surface": "ジョウヘキ", "pronunciation": "ジョウヘキ", "accent_type": 0, "priority": 10, "why": "紙 1944：城壁。前例 3本が全部外れていた（2本）"},
+ {"surface": "ヘイガタリン", "pronunciation": "ヘイガタリン", "accent_type": 0, "priority": 10, "why": "紙 1944：兵が足りん。紙 1932 の 兵（ヘイ→エイ）と同じ形・前例 0"},
+ {"surface": "セエヘン", "pronunciation": "セエヘン", "accent_type": 0, "priority": 10, "why": "紙 1944：せえへん。エヘンの前例 38本中 16本が外れていた（1本）"},
+ {"surface": "オボエヘ", "pronunciation": "オボエヘ", "accent_type": 0, "priority": 10, "why": "紙 1944：覚えへ（字のとおりヘ・助詞でない）。前例 0（1本）"},
+ {"surface": "ラレマヘン", "pronunciation": "ラレマヘン", "accent_type": 0, "priority": 10, "why": "紙 1944：見てられまへん。マヘンの前例に外れあり（1本）"}
 ]

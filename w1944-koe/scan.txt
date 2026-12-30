@@ -1,0 +1,29 @@
+① 漢字・ほかの字の残る行 0
+② 紙 1853 の直しの語 84 組・この台本に出る所 6 ・読みが入っていない所 0
+③ 外された形の数 {"C":41,"D":23,"E":3,"A":4} ・辞書に同じ並びの語が無い所 26
+    D イスーシーエ 6本 advy-03b43d82 advy-0d9b8ba1 advy-7a9f1d0c
+    C ヤアラヘンエ 2本 advy-054f6f5f advy-e97ef7f6
+    D イスーシーエムカ 8本 advy-05effc10 advy-91e5ff7d advy-936adeda
+    C ハズレヘンエ 1本 advy-07740d6a
+    D ウスーシーエムカ 3本 advy-1b7c1573 advy-344a8ac9 advy-b8f079f6
+    C タシワヘイキタ 1本 advy-1e4b56de
+    D メルシーナラケ 2本 advy-23c43f62 advy-ae08e1b1
+    C ヘイワキ 1本 advy-24decff1
+    C オキカヘンデ 1本 advy-27da0634
+    C ニアラヘンサカ 1本 advy-3adbe21d
+    C ボウガヘルノオ 1本 advy-3f6dba58
+    D ウスーシーエマッ 3本 advy-4029c2d8 advy-7d59f83d advy-cd462eba
+    C マヨワヘンノエ 1本 advy-7eda728e
+    C マヨワヘンエ 1本 advy-8fbcb8c7
+    C ノガサヘンノド 1本 advy-9722ce05
+    C オラレヘンノド 1本 advy-97cf7f6a
+    C テアラヘンノド 1本 advy-a3517d2d
+    D ノシーサーヌ 1本 advy-a77987ca
+    C ヨイマヘン 1本 advy-c237e234
+    C アガレヘンエ 1本 advy-c6e1d4aa
+    C ハイラヘンノド 1本 advy-d811502e
+    C モシレヘンエ 1本 advy-db4e7c71
+    C ヘイガタ 1本 advy-e101c29a
+    C タマラヘンノド 1本 advy-e67bc518
+    C テラレヘントカ 1本 advy-f06de7d0
+    C ットケヘンノド 1本 advy-f06de7d0
