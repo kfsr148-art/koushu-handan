@@ -1,0 +1,49 @@
+# ç´™ 1874ï¼šireru19.ps1 ã®å†™ã—ã®å®¶ã®è©¦ã—ï¼ˆ12-30 14:51ã€œ15:09ãƒ»æœ¬ç‰©ã® ~/.claude ã¯è§¦ã‚‰ãšï¼‰
+# tameshi19.sh <å> ã®å‡ºåŠ›ï¼ˆå®¶ã®é“ã¯ <home>ãƒ»ä»®ã®æ‰€ã¯ <tmp>ï¼‰ã¨ã€tameshi19-too.ps1 ã® 3 å›ã®å›ã‚Š
+--- tameshi19.sh (t19-1)
+å†™ã—ã® A ã®å­—ï¼šef206a0f ce41cd69 
+== hairu
+ireru19: “ü‚ê‚½iireru-1863: “ü‚ê‚½iA ¨ 1844fac5c / 962854a4cE“ü‚ê‚½•¨ nidaime-shigoto.ps1Enidaime-iki.ps1E\•¶‚ÌŒë‚è 0jBT‚¦F~\AppData\Local\Temp\tameshi19-a\hairu\backup-w1863-202612301451B–ß‚·‚Ì‚Í -Modosu <‚»‚ÌŠ>j
+  -> exit 0 ãƒ» 18 ç§’ ãƒ» å­— 1844fac5 962854a4 
+== nidome
+ireru19: “ü‚ê‚Ä‚¢‚È‚¢F‚à‚¤“ü‚Á‚Ä‚¢‚éiireru-1863: ‚à‚¤“ü‚Á‚Ä‚¢‚éi1844fac5c / 962854a4cjF‰½‚à‚µ‚È‚¢jB‰½‚à•Ï‚¦‚Ä‚¢‚È‚¢
+  -> exit 0 ãƒ» 8 ç§’ ãƒ» å­— 1844fac5 962854a4 
+== jigachigau
+ireru19: “ü‚ê‚Ä‚¢‚È‚¢FŒ³‚Ì SHA256 ‚ªˆá‚¤iw1863-karuku/ato/nidaime-iki.ps1E832191b8cjB‰½‚à•Ï‚¦‚Ä‚¢‚È‚¢
+--- tameshi19.sh (t19-2)
+å†™ã—ã® A ã®å­—ï¼šef206a0f ce41cd69 
+== jigachigau
+ireru19: “ü‚ê‚Ä‚¢‚È‚¢FŒ³‚Ì SHA256 ‚ªˆá‚¤iw1863-karuku/ato/nidaime-iki.ps1E832191b8cjB‰½‚à•Ï‚¦‚Ä‚¢‚È‚¢
+  -> exit 1 ãƒ» 3 ç§’ ãƒ» å­— ef206a0f ce41cd69 
+== otosu
+ireru19: “ü‚ê‚½Œã‚É—‚¿‚½iireru-1863 ‚Ì”Ô† 0Eireru-1863: “ü‚ê‚½iA ¨ 1844fac5c / 962854a4cE“ü‚ê‚½•¨ nidaime-shigoto.ps1Enidaime-iki.ps1E\•¶‚ÌŒë‚è 0jBT‚¦F~\AppData\Local\Temp\tameshi19-a\otosu\backup-w1863-202612301453B–ß‚·‚Ì‚Í -Modosu <‚»‚ÌŠ>jF“ñ‚Â‚Æ‚à“ü‚ê‚é‘O‚Ìš‚É–ß‚µ‚½
+  -> exit 1 ãƒ» 17 ç§’ ãƒ» å­— ef206a0f ce41cd69 
+ï¼ˆä»®ã®æ‰€ï¼š<tmp>/tameshi19-aï¼‰
+--- tameshi19.sh (t19-3)
+å†™ã—ã® A ã®å­—ï¼šef206a0f ce41cd69 
+== matsu
+ireru19: ‘Ò‚Á‚Ä‚¢‚éinidaime-slot-3.lockE‚ ‚Æ 1 •ªj
+ireru19: “ü‚ê‚½iireru-1863: “ü‚ê‚½iA ¨ 1844fac5c / 962854a4cE“ü‚ê‚½•¨ nidaime-shigoto.ps1Enidaime-iki.ps1E\•¶‚ÌŒë‚è 0jBT‚¦F~\AppData\Local\Temp\tameshi19-a\matsu\backup-w1863-202612301453B–ß‚·‚Ì‚Í -Modosu <‚»‚ÌŠ>jE3 •b‘Ò‚Á‚½
+  -> exit 0 ãƒ» 12 ç§’ ãƒ» å­— 1844fac5 962854a4 
+== nijuppun
+ireru19: ‘Ò‚Á‚Ä‚¢‚éinidaime-shigoto.lockE‚ ‚Æ 1 •ªj
+ireru19: “ü‚ê‚Ä‚¢‚È‚¢F0.1 •ª‘Ò‚Á‚Ä‚à“®‚¢‚½‚Ü‚Üinidaime-shigoto.lockjB‰½‚à•Ï‚¦‚Ä‚¢‚È‚¢
+  -> exit 1 ãƒ» 13 ç§’ ãƒ» å­— ef206a0f ce41cd69 
+ï¼ˆä»®ã®æ‰€ï¼š<tmp>/tameshi19-aï¼‰
+--- tameshi19.sh (t19-4)
+å†™ã—ã® A ã®å­—ï¼šef206a0f ce41cd69 
+== naka
+ireru19: “ü‚ê‚½Œã‚É—‚¿‚½iireru-1863 ‚Ì”Ô† 1ECopy-Item : •Ê‚ÌƒvƒƒZƒX‚Åg—p‚³‚ê‚Ä‚¢‚é‚½‚ßAƒvƒƒZƒX‚Íƒtƒ@ƒCƒ‹ '<tmp>\naka\nid / aime-iki.ps1' ‚ÉƒAƒNƒZƒX‚Å‚«‚Ü‚¹‚ñB / ”­¶êŠ <home>\AppData\Local\Temp\ireru19-20261230-145412\w1863-karuku\ireru-1863.ps1:64 •¶š:26 / + ... n $kaeru) { Copy-Item -LiteralPath (Join-Path $here ('ato\' + $n)) -D ... / +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ /     + CategoryInfo          : NotSpecified: (:) [Copy-Item], IOException /     + FullyQualifiedErrorId : System.IO.IOException,Microsoft.PowerShell.Commands.CopyItemCommand /  jF“ñ‚Â‚Æ‚à“ü‚ê‚é‘O‚Ìš‚É–ß‚µ‚½
+  -> exit 1 ãƒ» 8 ç§’ ãƒ» å­— ef206a0f ce41cd69 
+  æ§ãˆï¼ˆireru-1863 ã®ï¼‰ï¼š1 å€‹
+ï¼ˆä»®ã®æ‰€ï¼š<tmp>/tameshi19-aï¼‰
+--- tameshi19.sh (t19-5)
+å†™ã—ã® A ã®å­—ï¼šef206a0f ce41cd69 
+== kekka
+ireru19: “ü‚ê‚½iireru-1863: “ü‚ê‚½iA ¨ 1844fac5c / 962854a4cE“ü‚ê‚½•¨ nidaime-shigoto.ps1Enidaime-iki.ps1E\•¶‚ÌŒë‚è 0jBT‚¦F~\AppData\Local\Temp\tameshi19-b\kekka\backup-w1863-202612301455B–ß‚·‚Ì‚Í -Modosu <‚»‚ÌŠ>jikekka/w1874-ireru19.md ‚Éã‚°‚½j
+  -> exit 0 ãƒ» 27 ç§’ ãƒ» å­— 1844fac5 962854a4 
+  ï¼ˆkekka ã®è©¦ã—ã®ä¸Šã’ãŸå­—ï¼šå½ã® gh ã®å‘¼ã³ 2ãƒ»æ nidaimeãƒ»ä¸Šã’ãŸå­—ã§å®¶ã®é“ãŒæ®‹ã£ãŸè¡Œ 0ãƒ»~ ã®è¡Œ 2ï¼‰
+--- tameshi19-too.ps1ï¼ˆåŒã˜å†™ã—ã®å®¶ã§å›ã‚Šã‚’ 3 å›ãƒ»1 å›ç›® -RunMax 105ãƒ»2 å›ç›® 105ï¼ˆé ­ã®ç‰‡ä»˜ã‘ã§çª“ãŒé–‰ã˜ 0 äººï¼‰ãƒ»3 å›ç›® 115ï¼‰
+NG too  † 10Ei‹L˜^‚Ì‘S•”‚Åjo‚µ‚½ 5EI‚í‚Á‚½ 5EÏ‚İ(kekka) 5E“¹‹ï‚Ìs(mcp off, skills off) 5E}‚Ì iki.json ‚Ì”Å 4i‰ñ‚è‚Ì’† naka 3jEt ‚ÌŠÔ(•b) 16,9,9E‰ñ‚è‚Ì’†‚Ì mita.ichi 1798610849,1798610858,1798610867ii‚ñ‚¾jEi‚ñ‚¾‰ñ 1E‘‚«’¼‚µ‚Ì•b 8.8,7.3,6EØ‚Á‚½ 0  i40.8 •bE<home>\AppData\Local\Temp\tameshi1874-too-150707-5624j
+NG too  ‘±‚«‚Ì‰ñE† 10Ei‹L˜^‚Ì‘S•”‚Åjo‚µ‚½ 5EI‚í‚Á‚½ 5EÏ‚İ(kekka) 5E“¹‹ï‚Ìs(mcp off, skills off) 5E}‚Ì iki.json ‚Ì”Å 2i‰ñ‚è‚Ì’† naka 1jEt ‚ÌŠÔ(•b) 23E‰ñ‚è‚Ì’†‚Ì mita.ichi 1798610867i‚±‚Ì‰ñ‚Íi‚Ü‚È‚¢jEi‚ñ‚¾‰ñ 1E‘‚«’¼‚µ‚Ì•b 8.8,7.3,6EØ‚Á‚½ 0  i15.3 •bE<home>\AppData\Local\Temp\tameshi1874-too-150707-5624j
+OK too  ‘±‚«‚Ì‰ñE† 10Ei‹L˜^‚Ì‘S•”‚Åjo‚µ‚½ 10EI‚í‚Á‚½ 10EÏ‚İ(kekka) 10E“¹‹ï‚Ìs(mcp off, skills off) 10E}‚Ì iki.json ‚Ì”Å 4i‰ñ‚è‚Ì’† naka 2jEt ‚ÌŠÔ(•b) 33,26,15E‰ñ‚è‚Ì’†‚Ì mita.ichi 1798610949,1798610965ii‚ñ‚¾jEi‚ñ‚¾‰ñ 2E‘‚«’¼‚µ‚Ì•b 8.8,7.3,6,14.4,9.5EØ‚Á‚½ 0  i46.9 •bE<home>\AppData\Local\Temp\tameshi1874-too-150707-5624j
