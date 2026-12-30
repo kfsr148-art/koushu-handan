@@ -11,7 +11,7 @@
   "見積",
   "estimation"
  ],
- "legs": 3,
+ "legs": 4,
  "done": false,
  "notified": false,
  "total": 46762,
@@ -523,44 +523,44 @@
    "src": "d-npm",
    "q": "claude 見積",
    "cur": {
-    "from": 31000
+    "from": 40000
    },
-   "pages": 124,
-   "got": 31000,
+   "pages": 160,
+   "got": 40000,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798592380209,
-   "zeroRun": 124,
-   "waitUntil": 1798592525046,
-   "limits": 13,
+   "top": 1798592915831,
+   "zeroRun": 160,
+   "waitUntil": 1798593125732,
+   "limits": 19,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude estimation": {
    "src": "d-npm",
    "q": "claude estimation",
    "cur": {
-    "from": 27250
+    "from": 39500
    },
-   "pages": 109,
-   "got": 27250,
+   "pages": 158,
+   "got": 39500,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798592380209,
-   "zeroRun": 109,
-   "waitUntil": 1798592494863,
-   "limits": 13,
+   "top": 1798592915831,
+   "zeroRun": 158,
+   "waitUntil": 1798593124334,
+   "limits": 19,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-30T00:55:07.468Z",
+ "legAt": "2026-12-30T01:05:04.750Z",
  "press": "52647499938",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52647499938",
- "updatedAt": "2026-12-30T01:01:05.047Z"
+ "updatedAt": "2026-12-30T01:11:05.732Z"
 }
