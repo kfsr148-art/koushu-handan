@@ -1,0 +1,11 @@
+古い包み：rc=124・跡あり（rebase-merge が残った）・HEAD の枝 外れ
+捨て場（消していない）：/tmp/w1909-heavy-e
+新しい包み：rc=124（包みは外の timeout に切られた）・切られた直後 跡あり（rebase-merge が残った）
+捨て場（消していない）：/tmp/w1909-heavy-e
+old：跡あり（rebase-merge が残った）・HEAD の枝 外れ・終わりの印 
+new：跡あり（rebase-merge が残った）・HEAD の枝 外れ・終わりの印 
+== old.out
+== new.out
+git を切り離して起こした（pid 3792・記録 /tmp/w1909-heavy-e/run/20261230-191250-1823.log）
+== new の切り離した git の記録
+捨て場（消していない）：/tmp/w1909-heavy-e

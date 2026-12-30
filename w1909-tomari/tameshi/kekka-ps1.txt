@@ -1,0 +1,6 @@
+﻿PASS	A-osoi-fueru	not cut (ended by itself)	8.5 s	2x=2 s stall=3 s	
+PASS	B-tomaru	cut	5.1 s	2x=2 s stall=3 s	timeout (past 2 x usual 2 s and the output did not grow for 3 s)
+PASS	C-torikomi	not cut (ended by itself)	7.7 s	2x=2 s stall=3 s	held: git rebase-merge
+PASS	D-usual	mimi3=720 s kotoba(1 row -> all)=660 s new kind=660 s (want 720 / 660 / 660)
+PASS	E-toru	mimi3 needs 1680 s left (want 1680); a 50-min kind needs 4140 s (want 4140 = 69 min cap)
+(the try folder is left in place, nothing is deleted: C:\Users\kokoa\AppData\Local\Temp\w1909-tameshi-abb07ce3)

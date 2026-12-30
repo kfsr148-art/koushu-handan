@@ -1,0 +1,135 @@
+--- a/nidaime-shigoto.ps1
++++ b/nidaime-shigoto.ps1
+@@ -677,6 +677,68 @@
+   if (-not $p.HasExited) { try { $p.Kill() } catch {} }
+   Log ('cut claude pid ' + $p.Id + ' and ' + $procs.Count + ' child(ren) started after ' + $since.ToString('HH:mm:ss'))
+ }
++# ---- w1909 begin (an 362: cut by "is the output growing", only past 2 x the usual length) ----
++# The usual length (s) of a paper's kind = the middle value of this log's "pool: worker N ended: sumi
++#   <paper> (M min" rows (the last 4 MB). Kind = the first word after the number (1856-mimi2-yoji-2.md
++#   -> mimi2). Under 3 rows of the kind: the middle of all sumi rows. No rows: -1 (old numbers stay).
++#   Proof run only: env NIDAIME_USUAL_SEC gives the value.
++function Get-UsualSec([string]$name) {
++  if ($env:NIDAIME_USUAL_SEC) { return [double]$env:NIDAIME_USUAL_SEC }
++  $kindOf = { param($n) (($n -replace '\.md$', '') -replace '^[0-9]+-', '').Split('-')[0] }
++  $k = & $kindOf $name
++  $txt = ''
++  try {
++    $fs = [IO.File]::Open($log, 'Open', 'Read', 'ReadWrite')
++    try { if ($fs.Length -gt 4MB) { [void]$fs.Seek(-4MB, 'End') }; $sr = New-Object IO.StreamReader($fs, $U8); $txt = $sr.ReadToEnd() } finally { $fs.Dispose() }
++  } catch { return -1 }
++  $mine = New-Object System.Collections.ArrayList; $every = New-Object System.Collections.ArrayList
++  foreach ($m in [regex]::Matches($txt, 'pool: worker [0-9]+ ended: sumi (\S+\.md) \(([0-9.]+) min')) {
++    $v = 60 * [double]::Parse($m.Groups[2].Value, [Globalization.CultureInfo]::InvariantCulture)
++    [void]$every.Add($v); if ((& $kindOf $m.Groups[1].Value) -eq $k) { [void]$mine.Add($v) }
++  }
++  $use = $mine; if ($mine.Count -lt 3) { $use = $every }
++  if ($use.Count -lt 1) { return -1 }
++  $s = @($use | Sort-Object); $n = $s.Count; $h = [int][Math]::Floor($n / 2)
++  if ($n % 2) { return [double]$s[$h] }
++  return ([double]$s[$h - 1] + [double]$s[$h]) / 2
++}
++# The output of a claude -p run: out/err + every .jsonl of its session folder (Claude Code adds a row per
++#   message and tool result under projects\<the job folder, every non letter/digit as '-'>).
++function Get-DashiSize([string]$jobDir, [string[]]$files) {
++  $n = [long]0
++  foreach ($f in $files) { try { $n += (New-Object IO.FileInfo($f)).Length } catch {} }
++  $pd = Join-Path $Root ('projects\' + ($jobDir -replace '[^A-Za-z0-9]', '-'))
++  try { foreach ($j in [IO.Directory]::GetFiles($pd, '*.jsonl', 'AllDirectories')) { try { $n += (New-Object IO.FileInfo($j)).Length } catch {} } } catch {}
++  return $n
++}
++# The git folder of the clone (a worktree has a .git FILE: "gitdir: <path>").
++function Get-CloneGitDir([string]$dir) {
++  $g = Join-Path $dir '.git'
++  try { if (Test-Path -LiteralPath $g -PathType Leaf) { $l = [IO.File]::ReadAllText($g).Trim(); if ($l -match '^gitdir:\s*(.+)$') { return $Matches[1].Trim() } } } catch {}
++  return $g
++}
++# '' or what is under way: a push / an integration / a restart is never cut by the usual-length cut.
++#   The clone: rebase-merge, rebase-apply, MERGE_HEAD, CHERRY_PICK_HEAD, REVERT_HEAD, index.lock.
++#   claude's tree (children started after $since): git-remote-http(s), ssh, shutdown.
++function Test-Tochuu($p, [datetime]$since, [string]$gitDir) {
++  foreach ($m in @('rebase-merge', 'rebase-apply', 'MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'index.lock')) {
++    if ($gitDir -and (Test-Path -LiteralPath (Join-Path $gitDir $m))) { return ('git ' + $m) }
++  }
++  $hit = ''; $procs = @()
++  try { $procs = @((Get-Tree $p.Id $since -Keep).Procs) } catch {}
++  foreach ($q in $procs) { try { $nm = $q.ProcessName.ToLower(); if (-not $hit -and @('git-remote-https', 'git-remote-http', 'ssh', 'shutdown') -contains $nm) { $hit = $nm } } catch {} }
++  foreach ($q in $procs) { try { $q.Dispose() } catch {} }
++  return $hit
++}
++# The cut itself (no side effects, for the proof): '' = go on waiting.
++function Get-KiruWhy([long]$ms, [long]$limMs, [long]$hardMs, [long]$lastMove, [long]$stallMs, [string]$tochuu) {
++  if ($ms -ge $hardMs) { return ('timeout ' + [int]($hardMs / 1000) + ' s (the run ends)') }
++  if ($ms -lt $limMs) { return '' }
++  if (($ms - $lastMove) -lt $stallMs) { return '' }
++  if ($tochuu) { return '' }
++  return ('timeout (past 2 x usual ' + [int]($limMs / 1000) + ' s and the output did not grow for ' + [int]($stallMs / 1000) + ' s)')
++}
++# ---- w1909 end ----
+ function Get-HeldFile([string]$dir) {
+   # w1111 fix (die): the first of prompt.txt / out.txt / err.txt of a job that some process still holds
+   #   ('' = none held). A worker that fell can leave its claude (and the claude's children) running:
+@@ -1616,7 +1678,12 @@
+   # w1042c fix 3: with under MinLeftSec left before the run-cut, the paper is not taken (not marked
+   #   done, no retake used up); the next run takes it with a whole run in front of it
+   $leftMs = $runMaxMs - $armSw.ElapsedMilliseconds
+-  if ($leftMs -lt $MinLeftSec * 1000) { $script:outcome = 'no-time'; Log ('no time: ' + [int]($leftMs / 1000) + ' s left in this run (under ' + $MinLeftSec + ' s), ' + $pick + ' not taken'); exit 0 }
++  # w1909 (an 362): the paper is taken only when 2 x the usual length of its kind fits before the claude
++  #   wait ends (left - TailSec); else it would be cut before 2 x (12 of 23 cuts 12-26..12-30 were so).
++  #   At most 69 minutes (a whole run), so a long kind is still taken at the start of a run.
++  $needSec = $MinLeftSec; $usualSec = Get-UsualSec $pick
++  if ($usualSec -gt 0) { $needSec = [int][Math]::Max($MinLeftSec, [Math]::Min(69 * 60, 2 * $usualSec + $TailSec)) }
++  if ($leftMs -lt $needSec * 1000) { $script:outcome = 'no-time'; Log ('no time: ' + [int]($leftMs / 1000) + ' s left in this run (under ' + $needSec + ' s = max(' + $MinLeftSec + ', 2 x usual ' + [int]$usualSec + ' s + ' + $TailSec + ' s)), ' + $pick + ' not taken'); exit 0 }
+   # w1111: a retake reads kekka/<name> directly first (a list read a moment ago may miss a result)
+   if ($isRetry) {
+     $back = $null; try { $back = Get-Text ('kekka/' + $pick) } catch { $back = $null }
+@@ -1813,28 +1880,35 @@
+     if ($env:NIDAIME_FAKE_THROW_AFTER_START) { throw 'proof run: a throw after Start-Process' }   # proof run only
+     if ($env:NIDAIME_FAKE_DIE_PAPER -and $env:NIDAIME_FAKE_DIE_PAPER -eq $pick) { Log ('proof: this worker falls now (' + $pick + ')'); [Environment]::Exit(9) }   # w1111 proof run only: no clean-up at all
+     $waitWall0 = Get-Date
+-    $waitMs = $TimeoutMin * 60000; if ($TimeoutSec -gt 0) { $waitMs = $TimeoutSec * 1000 }
++    # w1909 (an 362): the usual-length cut. limMs = 2 x the usual length of this kind (Get-UsualSec;
++    #   no rows: TimeoutMin as before; proof run: TimeoutSec). Before limMs nothing is cut. After it,
++    #   claude is cut only when its output (Get-DashiSize: out/err + the session .jsonl) did not grow for
++    #   stallMs, and never while a push / an integration / a restart is under way (Test-Tochuu).
++    #   CPU is no longer a move (a live process is not a working one). hardMs = the run's end (the task
++    #   limit PT75M is outside this script and is not changed here).
++    $limMs = [long]$TimeoutMin * 60000; $uS = Get-UsualSec $pick
++    if ($uS -gt 0) { $limMs = [long](2000 * $uS) }
++    if ($TimeoutSec -gt 0) { $limMs = [long]$TimeoutSec * 1000 }
+     # w1042c fix 3: the claude wait ends TailSec before the run-cut (room for the kekka put)
+     $capMs = [long]$runMaxMs - $armSw.ElapsedMilliseconds - $TailSec * 1000
+-    if ($capMs -lt $waitMs) { $waitMs = [int][Math]::Max(1000, $capMs); Log ('claude wait ' + [int]($waitMs / 1000) + ' s (run-cut at ' + [int]($runMaxMs / 1000) + ' s, ' + $TailSec + ' s kept for the put)') }
+-    # w1039 (1042-2): wait in steps; cut when nothing moved (out/err size, CPU >= 2 s) for stallMs
++    $hardMs = [long][Math]::Max(1000, $capMs)
++    Log ('claude wait: cut after ' + [int]($limMs / 1000) + ' s (2 x usual ' + [int]$uS + ' s) only if the output stops, run end at ' + [int]($hardMs / 1000) + ' s')
+     $stallMs = $StallMin * 60000; if ($StallSec -gt 0) { $stallMs = $StallSec * 1000 }
+-    $stepMs = [Math]::Min(15000, [Math]::Max(500, [int]([Math]::Min($stallMs, $waitMs) / 4)))
++    $stepMs = [Math]::Min(15000, [Math]::Max(500, [int]([Math]::Min($stallMs, $limMs) / 4)))
++    $gitDir = Get-CloneGitDir $HandanDir
+     $sw = [Diagnostics.Stopwatch]::StartNew()
+-    $lastSize = -1; $lastCpu = 0.0; $lastMove = 0; $ended = $false
++    $lastSize = -1; $lastMove = 0; $ended = $false; $heldSaid = $false
+     while ($true) {
+       if ($p.WaitForExit($stepMs)) { $ended = $true; break }
+       $ms = $sw.ElapsedMilliseconds
+       [void](Get-FreeMb)   # w1042c: keeps the smallest free memory of the run (no WMI)
+-      $size = 0; foreach ($f in @($outFile, $errFile)) { try { $size += (Get-Item -LiteralPath $f -ErrorAction Stop).Length } catch {} }
+-      # w1039b: claude.exe AND its children (a tool command runs as a child)
+-      $cpu = $lastCpu; $cpuHow = 'tree'
+-      try { $cpu = Get-TreeCpu $p.Id $since } catch { $cpuHow = 'self (' + $_.Exception.Message + ')'; try { $p.Refresh(); $cpu = $p.TotalProcessorTime.TotalSeconds } catch {} }
+-      if ($StallSec -gt 0) { Log ('wait step ' + $ms + ' ms size ' + $size + ' cpu ' + [Math]::Round($cpu, 2) + ' ' + $cpuHow) }   # proof run only
+-      if ($cpu -lt $lastCpu) { $lastCpu = $cpu }   # a child ended and took its CPU time with it
+-      if ($size -ne $lastSize -or ($cpu - $lastCpu) -ge 2) { $lastSize = $size; $lastCpu = $cpu; $lastMove = $ms }
+-      if ($ms - $lastMove -ge $stallMs) { $why = 'timeout (stall: nothing moved for ' + [int]($stallMs / 1000) + ' s)'; break }
+-      if ($ms -ge $waitMs) { $why = 'timeout ' + [int]($waitMs / 1000) + ' s'; break }
++      $size = Get-DashiSize $job @($outFile, $errFile)
++      if ($size -ne $lastSize) { $lastSize = $size; $lastMove = $ms }
++      $toch = ''; if ($ms -ge $limMs -and ($ms - $lastMove) -ge $stallMs) { $toch = Test-Tochuu $p $since $gitDir }
++      if ($StallSec -gt 0) { Log ('wait step ' + $ms + ' ms output ' + $size + ' last move ' + $lastMove + ' ms tochuu ' + $toch) }   # proof run only
++      $why = Get-KiruWhy $ms $limMs $hardMs $lastMove $stallMs $toch
++      if ($why) { break }
++      if ($toch -and -not $heldSaid) { $heldSaid = $true; Log ('not cut: past 2 x usual with no output, but ' + $toch + ' is under way') }
+     }
+     if ($why) { $why += ' (wall ' + [int]((Get-Date) - $waitWall0).TotalSeconds + ' s)' }   # w1042 tashi 3-2: wall much over the cut = the machine stood still or slept
+     if (-not $ended) {
