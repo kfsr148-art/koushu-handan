@@ -1,0 +1,105 @@
+--- mae/nidaime-shigoto.ps1 (w1922-haru/ato)
++++ ato/nidaime-shigoto.ps1
+@@ -152,6 +152,10 @@
+   [int]$NakaMatsu = -1,        # w1855: papers waiting, counted by the pool the same way as at the head
+   [int]$NakaN = -1,            # w1855: workers running now (for null_why.paper)
+   [string]$NakaList = '',      # w1855: the pool's list state (ok / kept (...))
++  # w1930: with -IkiNaka, -IkiOmosa = the mid-round put of iki/omosa.json only (no sheet, one put, only when it is
++  #   newer than its last good put). The pool starts it right after a mid-round sheet ended well, as its own
++  #   process cut after $NakaSec s like the sheet (so the sheet's own 15 s are not shared with a second put).
++  [switch]$IkiOmosa,
+   [int]$NakaSec = 15           # w1855: the pool cuts the mid-round sheet after this many seconds (proof run only: other values)
+ )
+ # w1039 (7): words of an outside fall (usage limit / network). Case-insensitive regex. ONE place.
+@@ -1017,6 +1021,18 @@
+ #   w1042c (tashi 7-8): soft (a cut does not end the run). The rows stay in the local iki-log.tsv, so a
+ #   put that failed is carried by the next put that goes through (it sends the last 500 rows);
+ #   iki/iki-pending.txt counts the puts that did not go through since the last good one.
++# w1930: iki/omosa.json is newer than its last good put (iki/omosa-put.txt), or was never put
++function Test-OmosaNew {
++  $om = Join-Path $Root 'iki\omosa.json'; $omS = Join-Path $Root 'iki\omosa-put.txt'
++  try { return ((Test-Path -LiteralPath $om) -and ((-not (Test-Path -LiteralPath $omS)) -or ((Get-Item -LiteralPath $om).LastWriteTimeUtc -gt (Get-Item -LiteralPath $omS).LastWriteTimeUtc))) } catch { return $false }
++}
++# w1930: the omosa.json put (moved out of Push-Iki unchanged, so the mid-round -IkiOmosa process makes the same put)
++function Push-Omosa {
++  if (-not (Test-OmosaNew)) { return }
++  $om = Join-Path $Root 'iki\omosa.json'; $omS = Join-Path $Root 'iki\omosa-put.txt'
++  $ot = ''; try { $ot = [IO.File]::ReadAllText($om, $U8) } catch { $ot = '' }
++  if ($ot) { if (Put-Text 'iki/omosa.json' $ot 'iki') { Log 'put iki/omosa.json'; try { [IO.File]::WriteAllText($omS, (Get-Date).ToString('o'), $U8) } catch {} } else { Log 'put-failed iki/omosa.json' } }
++}
+ function Push-Iki([switch]$JsonOnly) {   # w1855: -JsonOnly = the mid-round put (iki.json only, one put)
+   if ($Slot -gt 0) { return }   # w1111: the pool puts the sheet, workers do not
+   $ij =Join-Path $Root 'iki\iki.json'; $il = Join-Path $Root 'iki\iki-log.tsv'; $pf = Join-Path $Root 'iki\iki-pending.txt'
+@@ -1039,11 +1055,8 @@
+     }
+     # w1912 (w1896 ni): iki/omosa.json (the watch weights, nidaime-iki.ps1 head stage) when it is newer than
+     #   its last good put (iki/omosa-put.txt). A failed put here does not count in iki-pending.txt (tried again next time).
+-    $om = Join-Path $Root 'iki\omosa.json'; $omS = Join-Path $Root 'iki\omosa-put.txt'
+-    if ($okAll -and -not $JsonOnly -and (Test-Path -LiteralPath $om) -and ((-not (Test-Path -LiteralPath $omS)) -or ((Get-Item -LiteralPath $om).LastWriteTimeUtc -gt (Get-Item -LiteralPath $omS).LastWriteTimeUtc))) {
+-      $ot = ''; try { $ot = [IO.File]::ReadAllText($om, $U8) } catch { $ot = '' }
+-      if ($ot) { if (Put-Text 'iki/omosa.json' $ot 'iki') { Log 'put iki/omosa.json'; try { [IO.File]::WriteAllText($omS, (Get-Date).ToString('o'), $U8) } catch {} } else { Log 'put-failed iki/omosa.json' } }
+-    }
++    #   w1930: the same put is also made mid-round by its own process (-IkiNaka -IkiOmosa, see Watch-IkiNaka).
++    if ($okAll -and -not $JsonOnly) { Push-Omosa }
+   } finally { $script:ghSoft = $false }
+   if ($JsonOnly -and $okAll) { return }   # w1855: a good iki.json-only put carries no log rows: the count stays
+   try { [IO.File]::WriteAllText($pf, [string]$(if ($okAll) { 0 } else { $pend + 1 }), $U8) } catch {}
+@@ -1057,6 +1070,14 @@
+ if ($IkiNaka) {
+   $script:ghSeen = $true   # no dns+tcp measure here (up to 45 s): this is not the run's first gh
+   $nsw = [Diagnostics.Stopwatch]::StartNew()
++  if ($IkiOmosa) {   # w1930: the mid-round omosa.json put only (no sheet); soft like Push-Iki (a cut does not end anything)
++    if ($Slot -gt 0) { exit 0 }
++    $wasNew = Test-OmosaNew
++    $script:ghSoft = $true
++    try { Push-Omosa } finally { $script:ghSoft = $false }
++    Log ('iki naka omosa: ' + $(if ($wasNew) { 'put tried' } else { 'not newer, no put' }) + ' in ' + $nsw.ElapsedMilliseconds + ' ms')
++    exit 0
++  }
+   try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -Stage naka -Matsu $NakaMatsu -ListState $NakaList -Hataraki $NakaN } catch {}
+   $sheetMs = $nsw.ElapsedMilliseconds
+   Push-Iki -JsonOnly
+@@ -1418,31 +1439,38 @@
+ #   logs the seconds it took, and cuts it (and the gh / powershell it started) after $NakaSec s. A cut or a
+ #   failed put leaves the sheet put before on the branch (the "previous values"); the next try is $IkiSec s later.
+ $script:naka = $null
+-function Start-IkiNaka([int]$m, [int]$n, [string]$ls) {
++function Start-IkiNaka([int]$m, [int]$n, [string]$ls, [switch]$Omosa) {   # w1930: -Omosa = the omosa.json-only put
+   if ($null -ne $script:naka) { Log ('pool: iki naka still running (pid ' + $script:naka.P.Id + '): not started again'); return }
+   $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $script:selfPath, '-IkiNaka', '-Root', $Root, '-GhSec', $NakaSec,
+          '-NakaMatsu', $m, '-NakaN', $n, '-NakaList', $ls)
++  if ($Omosa) { $a += '-IkiOmosa' }
+   if ($FakeBranch) { $a += @('-FakeBranch', $FakeBranch) }
+   if ($SkipRole) { $a += '-SkipRole' }
+   try {
+     $t0 = Get-Date
+     $p = Start-Process -FilePath 'powershell.exe' -ArgumentList (Quote-Args $a) -NoNewWindow -PassThru
+     $null = $p.Handle
+-    $script:naka = @{ P = $p; T0 = $t0; Sw = [Diagnostics.Stopwatch]::StartNew() }
++    $script:naka = @{ P = $p; T0 = $t0; Sw = [Diagnostics.Stopwatch]::StartNew(); Om = [bool]$Omosa; M = $m; N = $n; Ls = $ls }
+   } catch { Log ('pool: iki naka not started: ' + $_.Exception.GetType().Name) }
+ }
+ function Watch-IkiNaka([switch]$Last) {
+   $x = $script:naka; if ($null -eq $x) { return }
+   if ($Last -and -not $x.P.HasExited) { $r = [int]($NakaSec * 1000 - $x.Sw.ElapsedMilliseconds); if ($r -gt 0) { [void]$x.P.WaitForExit($r) } }
++  $kind = $(if ($x.Om) { 'iki naka omosa' } else { 'iki naka' })   # w1930
++  $c = -1
+   if ($x.P.HasExited) {
+-    $c = -1; try { $c = $x.P.ExitCode } catch {}
+-    Log ('pool: iki naka ended in ' + [Math]::Round($x.Sw.Elapsed.TotalSeconds, 1) + ' s (exit ' + $c + ')')
++    try { $c = $x.P.ExitCode } catch {}
++    Log ('pool: ' + $kind + ' ended in ' + [Math]::Round($x.Sw.Elapsed.TotalSeconds, 1) + ' s (exit ' + $c + ')')
+   } elseif ($x.Sw.Elapsed.TotalSeconds -ge $NakaSec) {
+     Stop-Tree $x.P $x.T0
+-    Log ('pool: iki naka CUT after ' + [Math]::Round($x.Sw.Elapsed.TotalSeconds, 1) + ' s (over ' + $NakaSec + ' s): the branch keeps the sheet put before')
++    Log ('pool: ' + $kind + ' CUT after ' + [Math]::Round($x.Sw.Elapsed.TotalSeconds, 1) + ' s (over ' + $NakaSec + ' s): the branch keeps the ' + $(if ($x.Om) { 'omosa.json' } else { 'sheet' }) + ' put before')
+   } else { return }
+   try { $x.P.Dispose() } catch {}
+   $script:naka = $null
++  # w1930: a mid-round sheet that ended well is followed (not at the last watch before the end put, so the two
++  #   puts do not meet) by ONE omosa.json-only process, only when iki/omosa.json is newer than its last good put
++  #   (the naka stage of nidaime-iki.ps1 now starts the count; its .tmp becomes omosa.json at a later stage).
++  if (-not $x.Om -and -not $Last -and $c -eq 0 -and (Test-OmosaNew)) { Start-IkiNaka $x.M $x.N $x.Ls -Omosa }
+ }
+ function Run-Pool($papers, $results, [bool]$fromKept) {
+   $N = Get-SlotN; $n0 = $N

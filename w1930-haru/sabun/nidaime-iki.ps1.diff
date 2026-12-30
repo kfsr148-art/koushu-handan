@@ -1,0 +1,30 @@
+--- mae/nidaime-iki.ps1
++++ ato/nidaime-iki.ps1
+@@ -510,7 +510,12 @@
+   #   node omosa-kazoe.js is started hidden with --out iki/omosa.json.tmp (it cuts itself at 25 s and writes once,
+   #   at its end). A later head stage moves a finished .tmp (JSON, v 1, rows) over iki/omosa.json; a bad .tmp is
+   #   left and the old omosa.json kept. The caller (Push-Iki) puts iki/omosa.json when it is newer than its last put.
+-  if ($Stage -eq 'head') {
++  #   w1930: the naka stage (the pool's mid-round sheet, every 5 min while workers run) does the same: a long
++  #   round has no head stage (12-30 21:32 -> 22:41), so the count stood still. Still never waited on, and a new
++  #   count starts at most once every 10 min (iki/omosa.pid under 10 min old = no new start, even when the last
++  #   count gave no good .tmp). omosa.json "old" is now over 9 min (see $omOld). A count started here is a child of the naka process: if the pool cuts that
++  #   process (15 s), the count is cut too, no .tmp is written and the old omosa.json is kept.
++  if ($Stage -eq 'head' -or $Stage -eq 'naka') {
+     try {
+       $kzF = Join-Path $Root 'omosa-kazoe.js'
+       $om = Join-Path $iki 'omosa.json'; $omT = $om + '.tmp'; $omP = Join-Path $iki 'omosa.pid'
+@@ -527,8 +532,11 @@
+         try { $jt = [IO.File]::ReadAllText($omT, $U8) | ConvertFrom-Json; if ($jt.v -eq 1 -and $null -ne $jt.rows) { $okT = $true } } catch { $okT = $false }
+         if ($okT) { Move-Item -LiteralPath $omT -Destination $om -Force }
+       }
+-      $omOld = (-not (Test-Path -LiteralPath $om)) -or (((Get-Date) - (Get-Item -LiteralPath $om).LastWriteTime).TotalMinutes -gt 10)
+-      if ($omOld -and -not $kzRun -and (Test-Path -LiteralPath $kzF)) {
++      # w1930: 9 min (was 10): omosa.json carries the time its count ENDED (up to 25 s after the start), so with steps
++      #   5 or 10 min apart "over 10" let only every other step start a count; the 10-min floor is the pid age below.
++      $omOld = (-not (Test-Path -LiteralPath $om)) -or (((Get-Date) - (Get-Item -LiteralPath $om).LastWriteTime).TotalMinutes -gt 9)
++      $kzNew = $false; try { $kzNew = (Test-Path -LiteralPath $omP) -and (((Get-Date) - (Get-Item -LiteralPath $omP).LastWriteTime).TotalMinutes -lt 10) } catch { $kzNew = $false }   # w1930
++      if ($omOld -and -not $kzRun -and -not $kzNew -and (Test-Path -LiteralPath $kzF)) {
+         $nd = Get-Command node.exe -ErrorAction SilentlyContinue
+         if ($nd) {
+           $kzP = Start-Process -FilePath $nd.Source -ArgumentList @(('"' + $kzF + '"'), '--home', ('"' + $Root + '"'), '--dai', '2', '--out', ('"' + $omT + '"')) -WindowStyle Hidden -PassThru
