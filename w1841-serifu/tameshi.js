@@ -137,7 +137,7 @@ if (MODE === 'onaji') {
         line.push(fnv(sig(x)));
       }); });
       res.h.push({ n: r.n, s: line.join('') });
-    });`, { html: S.old ? HTML_OPT : '' });
+    });`, { html: HTML_OPT });   // 紙 1853：nagai／mijikai も --html を渡せば、その一枚（釦を入れた v1662）で回す。無ければ今の koushu-handan.html
   fs.writeFileSync(path.join(OUTD, 'onaji-' + side + '-' + pad(from) + '.json'), JSON.stringify({ from, count: rows.length, h: res.h, nnull: res.nnull }), 'utf8');
   console.log('onaji ' + side + ' ' + from + '+' + rows.length + ' ' + res.sec.toFixed(0) + '秒');
 }

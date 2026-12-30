@@ -1,0 +1,53 @@
+{
+ "minutes": 364,
+ "before": {
+  "2>1": {
+   "ok": 117,
+   "late": 156,
+   "stop": 91,
+   "mada": 0
+  },
+  "2>3": {
+   "ok": 148,
+   "late": 154,
+   "stop": 62,
+   "mada": 0
+  }
+ },
+ "check_heads_only": {
+  "2>1": {
+   "ok": 98,
+   "late": 160,
+   "stop": 106,
+   "mada": 0
+  },
+  "2>3": {
+   "ok": 132,
+   "late": 160,
+   "stop": 72,
+   "mada": 0
+  }
+ },
+ "after": {
+  "2>1": {
+   "ok": 345,
+   "late": 19,
+   "stop": 0,
+   "mada": 0
+  },
+  "2>3": {
+   "ok": 298,
+   "late": 66,
+   "stop": 0,
+   "mada": 0
+  }
+ },
+ "writes_in_range": {
+  "heads": 11,
+  "all": 81
+ },
+ "longest_gap_s": {
+  "before": 3962,
+  "after": 642
+ }
+}

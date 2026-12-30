@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '412';
+  var VER = '414';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -532,9 +532,16 @@
     var fStale = !(f2 > 0) || (now > 0 && now - f2 > 900);
     var c2 = I2 ? lampBy(at2, NIDAI_OK_S, 2400) : 'mada'; if (c2 === 'stop' && fStale) { c2 = 'late'; }   /* 一台目が枝を読みに行けていないだけの時は、二台目が止まったとは言わない */
     var on2 = !!(R2 && RC.test(String(R2.url == null ? '' : R2.url)) && ((n(R2.at) > 0 && now > 0 && now - n(R2.at) <= NIDAI_OK_S) || useHa));   /* 枠 1186（v398）：遠隔の道が在って新しい方が 600 秒以内なら接続中 */
-    var b2 = !I2 ? { top: 'まだ', sub: '', href: '', c: 'mada' } : { top: on2 ? '接続中' : '切断中', sub: when(at2), href: on2 ? String(R2.url) : '', c: c2 };
+    /* 紙 1854（v413・本人 12-30 08:01）：二代目の新しい印（iki.at と hatarakiAt の新しい方）が境より古くても、記録（state.json）を書いた刻 d.at から見て境の内（d.at − 印 < NIDAI_OK_S）か、
+       一台目が枝を読んだ刻が古い（fStale）時は、二代目が切れたのでなく一台目の記録が古いだけ。四角は「記録待ち」・黄・押せない（刻は最後の印の刻）。行の色・ます目の 1台目→2台目・監視の図も同じ黄。
+       記録を書いた刻から見ても印が境より古い時は今まで通り「切断中」。d.at が無い・数でない・0 以下・今より後の時は今まで通り。再起動の印が在ればそちらが先 */
+    var dAt = (typeof d.at === 'number' && isFinite(d.at) && d.at > 0 && !(now > 0 && d.at > now)) ? d.at : 0;
+    var machi = !!(I2 && !on2 && now > 0 && now - Math.max(n(I2.at), ha2) > NIDAI_OK_S && dAt > 0 && (dAt - Math.max(n(I2.at), ha2) < NIDAI_OK_S || fStale));
+    if (machi) { c2 = 'late'; }
+    var b2 = !I2 ? { top: 'まだ', sub: '', href: '', c: 'mada' } : { top: machi ? '記録待ち' : (on2 ? '接続中' : '切断中'), sub: when(at2), href: on2 ? String(R2.url) : '', c: c2 };
     var m2 = saikiMark(d, 2), s2 = saikiBox(m2, now);   /* 枠 1154（v389）：iki がまだ無くても印があれば出す */
     if (s2) { b2 = s2; why2.push('2台目 遠隔：' + s2.top + '（落とした刻 ' + when(m2.at) + '・いつもの ' + m2.min + ' 分）'); }
+    else if (machi) { why2.push('2台目：一台目の記録が ' + when(dAt) + ' のまま'); }
     else if (I2 && !on2) { why2.push('2台目 遠隔：切断中（印の rc が無いか、' + (NIDAI_OK_S / 60) + ' 分より古い）'); }
     if (fStale) { why2.push('2台目 枝を読んだ刻：' + (f2 > 0 ? when(f2) + '（15 分より古い）' : 'まだ読んでいない')); }
     /* 3台目 */
@@ -599,7 +606,8 @@
     /* 枠 1229（v411・裏取りの重い 1 件）：三代目が組9 を走らせている印（panel-view.js の yasumi.kiku＝mita1・mita2 のどちらかが在る）が無い間は、受け口が印を置いても三代目は休みを読まず知らせを鳴らし続ける。その間は「休ませ中」と出さず「休ませを送った（組9 が入るまで効かない）」 */
     if (y && y.on === true && y.kiku === false) { return { on: true, te: false, t: '3台目：休ませを送った（組9 が入るまで効かない）', btn: '起こす', send: 'yasumi3 off' }; }
     if (y && y.on === true) { return { on: true, te: false, t: '3台目：休ませ中' + (at > 0 ? '（' + hm(at) + ' から）' : ''), btn: '起こす', send: 'yasumi3 off' }; }
-    return { on: false, te: false, t: '3台目：見張り', btn: '休ませる', send: 'yasumi3 on' };
+    /* 紙 1852（v412・本人 12-30 06:50）：押していない時の字は「3台目：契約切り替えボタン」（1台目・2台目と揃える・前は「3台目：見張り」）。休ませ中・届いていない時の字・釦・送る字は変えない */
+    return { on: false, te: false, t: '3台目：契約切り替えボタン', btn: '休ませる', send: 'yasumi3 on' };
   }
   function kanshiView(d, nowSec, one) {
     var V = daiView(d, nowSec, one), R = V.rows;

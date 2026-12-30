@@ -1,30 +1,30 @@
 {
  "v": 1,
- "runId": "2026-12-29T22:22:13.427Z",
- "startedAt": "2026-12-29T22:22:13.427Z",
- "word": "watchdog flapping",
+ "runId": "2026-12-29T23:13:13.105Z",
+ "startedAt": "2026-12-29T23:13:13.105Z",
+ "word": "見積 estimation",
  "terms": [
-  "watchdog",
-  "flapping"
+  "見積",
+  "estimation"
  ],
  "query": [
-  "watchdog",
-  "flapping"
+  "見積",
+  "estimation"
  ],
  "legs": 4,
  "done": true,
  "notified": true,
- "total": 46529,
- "newThisRun": 407,
- "droppedThisRun": 6,
+ "total": 46762,
+ "newThisRun": 231,
+ "droppedThisRun": 2,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
    "at": "2026-12-25T10:04:20.878Z"
   },
   "d-note|": {
-   "top": 1798582926000,
-   "at": "2026-12-29T22:23:27.507Z"
+   "top": 1798585662000,
+   "at": "2026-12-29T23:14:28.899Z"
   },
   "d-hn|claude mahjong": {
    "top": 1793883097000,
@@ -36,7 +36,7 @@
   },
   "d-gh-releases|": {
    "top": 1798084501000,
-   "at": "2026-12-29T22:22:18.325Z"
+   "at": "2026-12-29T23:13:18.648Z"
   },
   "d-qiita|tag:claudecode dashboard": {
    "top": 1798159706000,
@@ -59,8 +59,8 @@
    "at": "2026-12-25T08:48:42.418Z"
   },
   "d-zenn|": {
-   "top": 1798578804162,
-   "at": "2026-12-29T22:22:26.733Z"
+   "top": 1798585205693,
+   "at": "2026-12-29T23:13:27.064Z"
   },
   "d-gh-token|claude dashboard": {
    "top": 1798184729000,
@@ -127,8 +127,8 @@
    "at": "2026-12-29T10:35:12.637Z"
   },
   "d-devto|": {
-   "top": 1798575640000,
-   "at": "2026-12-29T22:30:58.282Z"
+   "top": 1798585644000,
+   "at": "2026-12-29T23:19:36.249Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -297,45 +297,69 @@
   "d-gh-token|claude watchdog": {
    "top": 1798530238000,
    "at": "2026-12-29T22:27:07.717Z"
+  },
+  "d-hn|claude 見積": {
+   "top": 0,
+   "at": "2026-12-29T23:13:19.009Z"
+  },
+  "d-hn|claude estimation": {
+   "top": 1797517876000,
+   "at": "2026-12-29T23:14:33.320Z"
+  },
+  "d-qiita|tag:claudecode 見積": {
+   "top": 1798512979000,
+   "at": "2026-12-29T23:15:27.409Z"
+  },
+  "d-qiita|tag:claudecode estimation": {
+   "top": 1796946141000,
+   "at": "2026-12-29T23:16:27.436Z"
+  },
+  "d-gh-token|claude 見積": {
+   "top": 1794983694000,
+   "at": "2026-12-29T23:18:01.610Z"
+  },
+  "d-gh-token|claude estimation": {
+   "top": 1798037414000,
+   "at": "2026-12-29T23:18:03.775Z"
   }
  },
  "keys": {
-  "d-gh-token|claude watchdog": {
+  "d-gh-token|claude 見積": {
    "src": "d-gh-token",
-   "q": "claude watchdog",
-   "cur": {
-    "to": "2023-03-21",
-    "span": 60,
-    "page": 1
-   },
-   "pages": 25,
-   "got": 403,
-   "neu": 349,
-   "dropped": 5,
-   "done": true,
-   "why": "底の日付（2023-03-01）まで来た",
-   "fails": 0,
-   "top": 1798530238000,
-   "zeroRun": 15,
-   "end": "tsukita"
-  },
-  "d-gh-token|claude flapping": {
-   "src": "d-gh-token",
-   "q": "claude flapping",
+   "q": "claude 見積",
    "cur": {
     "to": "2023-03-21",
     "span": 60,
     "page": 1
    },
    "pages": 24,
-   "got": 24,
-   "neu": 0,
+   "got": 14,
+   "neu": 13,
    "dropped": 0,
    "done": true,
    "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
-   "top": 1798105191000,
-   "zeroRun": 24,
+   "top": 1794983694000,
+   "zeroRun": 18,
+   "end": "tsukita"
+  },
+  "d-gh-token|claude estimation": {
+   "src": "d-gh-token",
+   "q": "claude estimation",
+   "cur": {
+    "to": "2023-03-21",
+    "span": 60,
+    "page": 1
+   },
+   "pages": 24,
+   "got": 190,
+   "neu": 168,
+   "dropped": 2,
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
+   "fails": 0,
+   "top": 1798037414000,
+   "zeroRun": 10,
    "end": "tsukita"
   },
   "d-gh-releases|": {
@@ -353,43 +377,41 @@
    "zeroRun": 1,
    "end": "tsukita"
   },
-  "d-hn|claude watchdog": {
+  "d-hn|claude 見積": {
    "src": "d-hn",
-   "q": "claude watchdog",
-   "cur": {
-    "before": 1724966202
-   },
-   "pages": 3,
-   "got": 108,
-   "neu": 1,
-   "dropped": 0,
-   "done": true,
-   "why": "頁が空（一番古い所まで来た）",
-   "fails": 0,
-   "top": 1798087372000,
-   "zeroRun": 2,
-   "end": "tsukita"
-  },
-  "d-hn|claude flapping": {
-   "src": "d-hn",
-   "q": "claude flapping",
-   "cur": {
-    "before": 1594882358
-   },
-   "pages": 2,
-   "got": 30,
+   "q": "claude 見積",
+   "cur": {},
+   "pages": 1,
+   "got": 0,
    "neu": 0,
    "dropped": 0,
    "done": true,
    "why": "頁が空（一番古い所まで来た）",
    "fails": 0,
-   "top": 1797876811000,
-   "zeroRun": 2,
+   "top": 0,
+   "zeroRun": 1,
    "end": "tsukita"
   },
-  "d-reddit|watchdog": {
+  "d-hn|claude estimation": {
+   "src": "d-hn",
+   "q": "claude estimation",
+   "cur": {
+    "before": 1740775028
+   },
+   "pages": 2,
+   "got": 28,
+   "neu": 1,
+   "dropped": 0,
+   "done": true,
+   "why": "頁が空（一番古い所まで来た）",
+   "fails": 0,
+   "top": 1797517876000,
+   "zeroRun": 1,
+   "end": "tsukita"
+  },
+  "d-reddit|見積": {
    "src": "d-reddit",
-   "q": "watchdog",
+   "q": "見積",
    "cur": {},
    "pages": 0,
    "got": 0,
@@ -402,9 +424,9 @@
    "lastErr": "HTTP 403",
    "end": "kotowari"
   },
-  "d-reddit|flapping": {
+  "d-reddit|estimation": {
    "src": "d-reddit",
-   "q": "flapping",
+   "q": "estimation",
    "cur": {},
    "pages": 0,
    "got": 0,
@@ -428,42 +450,42 @@
    "done": true,
    "why": "前に掘り尽くした所（2026-12-29 より古い）まで来て、新しい物が出なくなった",
    "fails": 0,
-   "top": 1798578804162,
+   "top": 1798585205693,
    "zeroRun": 1,
    "end": "tsukita"
   },
-  "d-qiita|tag:claudecode watchdog": {
+  "d-qiita|tag:claudecode 見積": {
    "src": "d-qiita",
-   "q": "tag:claudecode watchdog",
+   "q": "tag:claudecode 見積",
    "cur": {
     "page": 2
    },
    "pages": 2,
-   "got": 62,
+   "got": 84,
+   "neu": 11,
+   "dropped": 0,
+   "done": true,
+   "why": "頁が空",
+   "fails": 0,
+   "top": 1798512979000,
+   "zeroRun": 1,
+   "end": "tsukita"
+  },
+  "d-qiita|tag:claudecode estimation": {
+   "src": "d-qiita",
+   "q": "tag:claudecode estimation",
+   "cur": {
+    "page": 2
+   },
+   "pages": 2,
+   "got": 16,
    "neu": 1,
    "dropped": 0,
    "done": true,
    "why": "頁が空",
    "fails": 0,
-   "top": 1797664131000,
+   "top": 1796946141000,
    "zeroRun": 1,
-   "end": "tsukita"
-  },
-  "d-qiita|tag:claudecode flapping": {
-   "src": "d-qiita",
-   "q": "tag:claudecode flapping",
-   "cur": {
-    "page": 2
-   },
-   "pages": 2,
-   "got": 4,
-   "neu": 0,
-   "dropped": 0,
-   "done": true,
-   "why": "頁が空",
-   "fails": 0,
-   "top": 1794173618000,
-   "zeroRun": 2,
    "end": "tsukita"
   },
   "d-note|": {
@@ -477,7 +499,7 @@
    "done": true,
    "why": "RSS は新しい物だけ（遡れない）",
    "fails": 0,
-   "top": 1798582926000,
+   "top": 1798585662000,
    "zeroRun": 1,
    "end": "tsukita"
   },
@@ -489,62 +511,61 @@
    },
    "pages": 141,
    "got": 13976,
-   "neu": 4,
+   "neu": 1,
    "dropped": 0,
    "done": true,
    "why": "頁が空",
    "fails": 0,
-   "top": 1798575640000,
-   "zeroRun": 28,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "top": 1798585644000,
+   "zeroRun": 9,
    "end": "tsukita"
   },
-  "d-npm|claude watchdog": {
+  "d-npm|claude 見積": {
    "src": "d-npm",
-   "q": "claude watchdog",
+   "q": "claude 見積",
    "cur": {
-    "from": 38250
+    "from": 37000
    },
-   "pages": 153,
-   "got": 38250,
-   "neu": 52,
-   "dropped": 1,
-   "done": true,
-   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
-   "fails": 0,
-   "top": 1798584098854,
-   "zeroRun": 133,
-   "waitUntil": 1798584726831,
-   "limits": 20,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "end": "kireta"
-  },
-  "d-npm|claude flapping": {
-   "src": "d-npm",
-   "q": "claude flapping",
-   "cur": {
-    "from": 37500
-   },
-   "pages": 150,
-   "got": 37500,
-   "neu": 0,
+   "pages": 148,
+   "got": 37000,
+   "neu": 3,
    "dropped": 0,
    "done": true,
    "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798584098854,
-   "zeroRun": 150,
-   "waitUntil": 1798584724729,
+   "top": 1798587487401,
+   "zeroRun": 135,
+   "waitUntil": 1798587815769,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
+  },
+  "d-npm|claude estimation": {
+   "src": "d-npm",
+   "q": "claude estimation",
+   "cur": {
+    "from": 36750
+   },
+   "pages": 147,
+   "got": 36750,
+   "neu": 33,
+   "dropped": 0,
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
+   "fails": 0,
+   "top": 1798587487401,
+   "zeroRun": 128,
+   "waitUntil": 1798587815070,
    "limits": 20,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
    "end": "kireta"
   }
  },
- "legAt": "2026-12-29T22:45:06.373Z",
- "press": "52626399293",
+ "legAt": "2026-12-29T23:36:41.341Z",
+ "press": "52634234700",
  "pressLegs": 4,
- "pressPress": "52626399293",
- "updatedAt": "2026-12-29T22:51:06.831Z",
+ "pressPress": "52634234700",
+ "updatedAt": "2026-12-29T23:42:35.770Z",
  "ends": {
   "n": 14,
   "tsukita": 10,
@@ -555,5 +576,5 @@
   "all": false
  },
  "why": "掘り先 14 のうち尽きた 10・途中で切れた 2・断られた 2",
- "noteAt": "2026-12-29T22:51:06.831Z"
+ "noteAt": "2026-12-29T23:42:35.770Z"
 }
