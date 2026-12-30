@@ -130,7 +130,7 @@ jobs:
                 git add -f --sparse -- reports/voice-m4a-out/yomi-gate.tsv
                 if [ "$N" -eq 0 ]; then echo "押す声が残らなかった"; exit 1; fi
               fi
-              if [ "$GATE" -ne 0 ]; then echo "読みの関門が走れなかった（終了 ${GATE}）・押さない"; exit 1; fi
+              if [ "$GATE" -ne 0 ] && [ "$GATE" -ne 1 ]; then echo "読みの関門が走れなかった（終了 ${GATE}）・押さない"; exit 1; fi   # 紙 1932：終了 1（違いあり）は上で外し終えているので、ここで止めるのは 0・1 以外だけ（走り 52752687236 はここで 1 を「走れなかった」と見て 1,684 本を押さずに落ちた）
             else
               echo "読みの関門：カナの tsv が無いので飛ばす"
             fi
