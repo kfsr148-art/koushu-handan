@@ -11,7 +11,7 @@
   "取り違え",
   "misunderstand"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
  "total": 48482,
@@ -597,44 +597,44 @@
    "src": "d-npm",
    "q": "claude 取り違え",
    "cur": {
-    "from": 18000
+    "from": 28250
    },
-   "pages": 72,
-   "got": 18000,
+   "pages": 113,
+   "got": 28250,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798653355214,
-   "zeroRun": 72,
-   "waitUntil": 1798654326566,
-   "limits": 8,
+   "zeroRun": 113,
+   "waitUntil": 1798654796836,
+   "limits": 14,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude misunderstand": {
    "src": "d-npm",
    "q": "claude misunderstand",
    "cur": {
-    "from": 17750
+    "from": 27500
    },
-   "pages": 71,
-   "got": 17750,
+   "pages": 110,
+   "got": 27500,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798654092415,
-   "zeroRun": 71,
-   "waitUntil": 1798654325866,
-   "limits": 8,
+   "top": 1798654603039,
+   "zeroRun": 110,
+   "waitUntil": 1798654794733,
+   "limits": 14,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-30T18:05:10.915Z",
+ "legAt": "2026-12-30T18:12:57.118Z",
  "press": "52807479550",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "52807479550",
- "updatedAt": "2026-12-30T18:11:06.567Z"
+ "updatedAt": "2026-12-30T18:18:56.836Z"
 }
