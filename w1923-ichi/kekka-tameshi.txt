@@ -1,0 +1,134 @@
+# 紙 1923 の試しの出（2026-12-30 22:00・この台＝二代目の写しの家と写しの倉・家の道は <W>／~）
+
+## toriai.js（二台 × 4 人・20 枚・読んでから書くまでの間 0/0/30/80/150 ms）
+{"kai":"a","slowMs":0,"ms":1755,"exits":[0,0,0,0,0,0,0,0],"totta":{"ichidai":19,"nidaime":1},"butsukatta":0,"nijuu":0,"nijuuNames":[],"daremoToranai":0,"inToTottaHitoGaAu":true}
+rc=0
+{"kai":"b","slowMs":0,"ms":1309,"exits":[0,0,0,0,0,0,0,0],"totta":{"ichidai":16,"nidaime":4},"butsukatta":0,"nijuu":0,"nijuuNames":[],"daremoToranai":0,"inToTottaHitoGaAu":true}
+rc=0
+{"kai":"c","slowMs":30,"ms":2335,"exits":[0,0,0,0,0,0,0,0],"totta":{"ichidai":10,"nidaime":10},"butsukatta":5,"nijuu":0,"nijuuNames":[],"daremoToranai":0,"inToTottaHitoGaAu":true}
+rc=0
+{"kai":"d","slowMs":80,"ms":4067,"exits":[0,0,0,0,0,0,0,0],"totta":{"ichidai":18,"nidaime":2},"butsukatta":4,"nijuu":0,"nijuuNames":[],"daremoToranai":0,"inToTottaHitoGaAu":true}
+rc=0
+{"kai":"e","slowMs":150,"ms":5295,"exits":[0,0,0,0,0,0,0,0],"totta":{"ichidai":15,"nidaime":5},"butsukatta":4,"nijuu":0,"nijuuNames":[],"daremoToranai":0,"inToTottaHitoGaAu":true}
+rc=0
+
+## kire.js（戻る刻）
+OK ichidai toru at T -> {"ok":true,"dai":"ichidai","at":2000000000,"made":2000005400,"totta":"atarashii"}
+OK nidaime toru at T+5399 (ichidai stopped, not yet back) -> {"hoka":"ichidai","at":2000000000,"made":2000005400}
+OK ichidai toru again at T+600 (same machine, retake) -> {"ok":true,"dai":"ichidai","at":2000000600,"made":2000006000,"totta":"jibun"}
+OK nidaime toru at T+600+5399 -> {"hoka":"ichidai","at":2000000600,"made":2000006000}
+OK nidaime toru at T+600+5401 (back to the queue) -> {"ok":true,"dai":"nidaime","at":2000006001,"made":2000011401,"totta":"kireta"}
+OK ichidai toru right after -> {"hoka":"nidaime","at":2000006001,"made":2000011401}
+OK ichidai hanasu (not its mark) -> {"hoka":"nidaime","at":2000006001}
+OK nidaime hanasu (gives back) -> {"ok":true}
+OK ichidai toru after the give-back -> {"ok":true,"dai":"ichidai","at":2000006005,"made":2000011405,"totta":"free"}
+OK the mark file is still there (never removed) -> {"ari":true}
+kire OK all 10
+rc=0
+
+## tsunagi.ps1（直した nidaime-shigoto.ps1 の読み替え・台の止め・Invoke-KamiIn）
+OK no json = second machine as before -> {"dai":"nidaime","daiNo":2,"machine":"second","n":8,"yukaMB":1500,"sgbBase":"Desktop\\mahjong\\wt","edaMae":"nidaime/w","ikiOki":"iki","yotei":"ClaudeNidaime","kotoba":"this is the second machine, and it works the SAME as the first machine (w1166)","from":"default (no hataraki-dai.json)"}
+OK dai-ichidai.json -> {"dai":"ichidai","daiNo":1,"machine":"first","n":4,"yukaMB":1500,"sgbBase":"Desktop\\mahjong\\wt","edaMae":"ichidai/w","ikiOki":"iki-ichidai","yotei":"ClaudeIchidaiHataraki","kotoba":"this is the first machine, as one of its workers (w1923: the same shape as the second machine\u0027s workers)","from":"hataraki-dai.json"}
+OK bad values keep the default -> {"dai":"nidaime","daiNo":2,"machine":"second","n":8,"yukaMB":1500,"sgbBase":"Desktop\\mahjong\\wt","edaMae":"nidaime/w","ikiOki":"iki","yotei":"ClaudeNidaime","kotoba":"this is the second machine, and it works the SAME as the first machine (w1166)","from":"hataraki-dai.json (kept the default of: dai,n,edaMae)"}
+OK unreadable json = default -> {"dai":"nidaime","daiNo":2,"machine":"second","n":8,"yukaMB":1500,"sgbBase":"Desktop\\mahjong\\wt","edaMae":"nidaime/w","ikiOki":"iki","yotei":"ClaudeNidaime","kotoba":"this is the second machine, and it works the SAME as the first machine (w1166)","from":"default (hataraki-dai.json unreadable: Invalid object passed in, \u0027:\u0027 or \u0027}\u0027 expected. (7): { not json)"}
+OK the gate lines are in the script -> "two lines"
+OK gate: runs only on nidaime/second and ichidai/first|none -> {"nidaime/second":"run","nidaime/first":"exit","nidaime/none":"exit","ichidai/second":"exit","ichidai/first":"run","ichidai/none":"run"}
+OK three functions found -> ["Invoke-KamiIn","Stop-Tree","Quote-Args"]
+OK ichidai toru = yes, held -> true
+OK nidaime toru the same paper = no -> false
+OK ichidai hanasu = given back -> true
+OK nidaime toru after the give-back = yes -> true
+OK no kami-in.js = yes as before w1923 -> true
+log: kami-in toru tsunagi-1.md {"ok":true,"dai":"ichidai","at":1798635711,"made":1798641111,"totta":"atarashii"} | kami-in toru tsunagi-1.md {"hoka":"ichidai","at":1798635711,"made":1798641111} | kami-in hanasu tsunagi-1.md {"ok":true} | kami-in toru tsunagi-1.md {"ok":true,"dai":"nidaime","at":1798635720,"made":1798641120,"totta":"free"} | kami-in: kami-in.js not there, toru tsunagi-2.md let through (as before w1923)
+tsunagi OK all
+rc=0
+
+## jou.ps1（窓の git-push.ps1 と働き手の push-mine.ps1・一つの錠・4 回ずつ）
+copies: real home paths / the real lock name left in the copies = 0
+warning: in the working copy of 'a.txt', LF will be replaced by CRLF the next time Git touches it
+mado: mado 1 -> 0 / mado 2 -> 0 / mado 3 -> 0 / mado 4 -> 0
+hataraki: hataraki 1 -> 0 / hataraki 2 -> 0 / hataraki 3 -> 0 / hataraki 4 -> 0
+pushes in the hook: mado 4, hataraki 4 | at once (overlap) 0 | most inside at once 1 | one lock
+real ~/.claude/push-stuck.txt and git-push.log the same before and after: True
+work dir: <TEMP>\w1923-jou\jou-214541
+rc=0
+
+
+## jou.ps1 -Kagami -Kai 2（見比べ：錠の名から \ を落とした窓の写し＝二つの錠）
+copies: real home paths / the real lock name left in the copies = 0
+mado: mado 1 -> 0 / mado 2 -> 0
+hataraki: hataraki 1 -> 0 / hataraki 2 -> 0
+pushes in the hook: mado 2, hataraki 2 | at once (overlap) 1 | most inside at once 2 | mirror (two locks)
+real ~/.claude/push-stuck.txt and git-push.log the same before and after: True
+
+受け手の記録（一つの錠の回・入った／出た・ミリ秒）：
+in mado-1 1798634773920
+out mado-1 1798634775603
+in hataraki-1 1798634779964
+out hataraki-1 1798634781159
+in mado-2 1798634784966
+out mado-2 1798634786159
+in hataraki-2 1798634790088
+out hataraki-2 1798634791242
+in mado-3 1798634795655
+out mado-3 1798634797086
+in hataraki-3 1798634799484
+out hataraki-3 1798634800631
+in mado-4 1798634805840
+out mado-4 1798634807135
+in hataraki-4 1798634813237
+out hataraki-4 1798634814608
+
+受け手の記録（見比べの回）：
+in mado-1 1798634873829
+in hataraki-1 1798634875236
+out mado-1 1798634875494
+out hataraki-1 1798634876682
+in mado-2 1798634882492
+out mado-2 1798634884186
+in hataraki-2 1798634887431
+out hataraki-2 1798634888554
+
+## kawari.ps1 ＋ hito.ps1（1・2 回目 4 枚同時・3 回目 切る/押しの中で殺す/書きかけ/ふつう・4 回目 取り直し 3 ＋ 新しい 1）
+一人ずつの行（紙・様子・印・場所・枝・出来）：
+k1-b	futsuu	tok-k1-b-544d83bdc4	<W>\wt\1	ichidai/wk1-b	push-mine exit 0 | 押した commit 9da563816735b582a256bc4595073178164b9acf（main へ）
+k1-a	futsuu	tok-k1-a-c68d5c5b65	<W>\wt\2	ichidai/wk1-a	push-mine exit 0 | 押した commit 5cc090026515235c1d6ac8215afd3363fdec48a1（main へ）
+k1-d	futsuu	tok-k1-d-d2be333c9d	<W>\wt\4	ichidai/wk1-d	push-mine exit 2 | 
+k1-c	futsuu	tok-k1-c-dec7b66ce9	<W>\wt\3	ichidai/wk1-c	push-mine exit 0 | 押した commit e9a9b40dadf6dc73c9bc203720515ff795cdaf8b（main へ）
+k2-a	futsuu	tok-k2-a-e265c40fe8	<W>\wt\1	ichidai/wk2-a	push-mine exit 0 | 押した commit f9c69ce380a2d0bb0b323b03f7a7c858f7bd20db（main へ）
+k2-c	futsuu	tok-k2-c-a5d8591b7f	<W>\wt\2	ichidai/wk2-c	push-mine exit 0 | 押した commit e42dcd0a0cd56b01157cc9b51f62147746aa56d8（main へ）
+k2-b	futsuu	tok-k2-b-5665506689	<W>\wt\3	ichidai/wk2-b	push-mine exit 0 | 押した commit 55f0a64056ed82018ee0f84bd962dc82bfa883bb（main へ）
+k2-d	futsuu	tok-k2-d-0609021353	<W>\wt\4	ichidai/wk2-d	push-mine exit  | 
+k3-kiru	kiru	tok-k3-kiru-868b44d6f6	<W>\wt\1	ichidai/wk3-kiru	committed, process ends hard before the push
+k3-kake	kakikake	tok-k3-kake-7f16c86b18	<W>\wt\3	ichidai/wk3-kake	written, not committed, process ends hard
+k3-oshi	kiruOshi	tok-k3-oshi-a063879c69	<W>\wt\2	ichidai/wk3-oshi	push-mine killed after 1500 ms, process ends hard
+k3-d	futsuu	tok-k3-d-c43a74033f	<W>\wt\4	ichidai/wk3-d	push-mine exit 0 | 押した commit deae81bbb4c0e8f80fa05c38db14957957a3a3ac（main へ）
+k4-d	futsuu	tok-k4-d-1cf0abf7b2			no place: no place of 4 is free and clean
+k3-oshi	futsuu	tok-k3-oshi-637189e3ee	<W>\wt\1	ichidai/wk3-oshi-20261230215718	push-mine exit 0 | 押した commit 0e394a06ac8ff5b0c4e9afe2063fa5b7b2331626（main へ）
+k3-kake	futsuu	tok-k3-kake-9690541f5c	<W>\wt\2	ichidai/wk3-kake-20261230215719	push-mine exit 0 | 押した commit 28385e83fd6ec0c231fa209f3950aff4ba3f492a（main へ）
+k3-kiru	futsuu	tok-k3-kiru-2a519f5c01	<W>\wt\4	ichidai/wk3-kiru-20261230215721	push-mine exit 0 | 押した commit 7d3593fb378baef797417f1f62750b9f8ed25b63（main へ）
+
+数え（-Kai 9）：
+﻿  k1-b futsuu -> origin/main | push-mine exit 0 | 押した commit 9da563816735b582a256bc4595073178164b9acf（main へ）
+  k1-a futsuu -> origin/main | push-mine exit 0 | 押した commit 5cc090026515235c1d6ac8215afd3363fdec48a1（main へ）
+  k1-d futsuu -> a branch of the clone (not pushed) | push-mine exit 2 | 
+  k1-c futsuu -> origin/main | push-mine exit 0 | 押した commit e9a9b40dadf6dc73c9bc203720515ff795cdaf8b（main へ）
+  k2-a futsuu -> origin/main | push-mine exit 0 | 押した commit f9c69ce380a2d0bb0b323b03f7a7c858f7bd20db（main へ）
+  k2-c futsuu -> origin/main | push-mine exit 0 | 押した commit e42dcd0a0cd56b01157cc9b51f62147746aa56d8（main へ）
+  k2-b futsuu -> origin/main | push-mine exit 0 | 押した commit 55f0a64056ed82018ee0f84bd962dc82bfa883bb（main へ）
+  k2-d futsuu -> origin/main | push-mine exit  | 
+  k3-kiru kiru -> a branch of the clone (not pushed) | committed, process ends hard before the push
+  k3-kake kakikake -> the files of a place (half-written, left) | written, not committed, process ends hard
+  k3-oshi kiruOshi -> a branch of the clone (not pushed) | push-mine killed after 1500 ms, process ends hard
+  k3-d futsuu -> origin/main | push-mine exit 0 | 押した commit deae81bbb4c0e8f80fa05c38db14957957a3a3ac（main へ）
+  k4-d futsuu: nothing changed (no place: no place of 4 is free and clean)
+  k3-oshi futsuu -> origin/main | push-mine exit 0 | 押した commit 0e394a06ac8ff5b0c4e9afe2063fa5b7b2331626（main へ）
+  k3-kake futsuu -> origin/main | push-mine exit 0 | 押した commit 28385e83fd6ec0c231fa209f3950aff4ba3f492a（main へ）
+  k3-kiru futsuu -> origin/main | push-mine exit 0 | 押した commit 7d3593fb378baef797417f1f62750b9f8ed25b63（main へ）
+changes made 15: in origin/main 11, on a branch only 3, half-written in a place 1, LOST 0
+origin/main kami/ files: 11 | seed files still in main: 4/4
+  place 1: ichidai/wk3-oshi-20261230215718 | status lines 0 | mark free
+  place 2: ichidai/wk3-kake-20261230215719 | status lines 0 | mark free
+  place 3: ichidai/wk3-kake | status lines 1 | mark 13504
+  place 4: ichidai/wk3-kiru-20261230215721 | status lines 0 | mark free
+branches of the clone: ichidai/wk1-a ichidai/wk1-b ichidai/wk1-c ichidai/wk1-d ichidai/wk2-a ichidai/wk2-b ichidai/wk2-c ichidai/wk2-d ichidai/wk3-d ichidai/wk3-kake ichidai/wk3-kake-20261230215719 ichidai/wk3-kiru ichidai/wk3-kiru-20261230215721 ichidai/wk3-oshi ichidai/wk3-oshi-20261230215718
