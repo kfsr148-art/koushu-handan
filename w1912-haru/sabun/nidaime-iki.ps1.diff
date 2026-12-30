@@ -1,0 +1,78 @@
+--- a/nidaime-iki.ps1
++++ b/nidaime-iki.ps1
+@@ -14,6 +14,7 @@
+ #   * -Matsu <n>: waiting papers, if the caller knows it (it lists shigoto/ later); else null + why.
+ #   * w1794: "yasumi" (resting by the sign, from <Root>\nidaime-yasumi.json) and "mita" (first / third
+ #     machine last seen, from branch main state.json: the ONE gh read of this script, cut after 10 s).
++#   * w1855: -Stage naka -Hataraki <n>: the pool's mid-round sheet (see the param).
+ param(
+   [string]$Root = (Join-Path $env:USERPROFILE '.claude'),
+   [int]$Matsu = -1,
+@@ -40,7 +41,11 @@
+   #   state.json (ichi = its "at", san = panelView.sandaime.iki.at). The read is cut after -MitaSec s.
+   #   Proof run only: -MitaGh <ps1> (or env NIDAIME_FAKE_MITA_GH) stands for gh (it gets the same arguments).
+   [int]$MitaSec = 10,
+-  [string]$MitaGh = ''
++  [string]$MitaGh = '',
++  # w1855: -Stage naka = the pool's mid-round sheet (nidaime-shigoto.ps1 -IkiNaka, every 5 min while workers run):
++  #   the same sheet as the list stage (mita read too); the lock is the pool's, so paper stays null as at the head and
++  #   null_why.paper carries the number of workers running (-Hataraki); the third machine's watch is not started here.
++  [int]$Hataraki = -1
+ )
+ $ErrorActionPreference = 'Continue'
+ $U8 = New-Object System.Text.UTF8Encoding($false)
+@@ -222,7 +227,8 @@
+   if (Test-Path -LiteralPath $lockF) {
+     try { $lockPid = ([IO.File]::ReadAllText($lockF)).Trim() } catch {}
+     $alive = ($lockPid -match '^[0-9]+$' -and $ids.Contains([int]$lockPid))
+-    if ($alive -and [string]$lockPid -ne [string]$PID) {
++    if ($alive -and $Stage -eq 'naka') { $why.paper = 'lock is the pool (mid-round sheet, ' + $(if ($Hataraki -ge 0) { [string]$Hataraki } else { '?' }) + ' worker(s) running)' }   # w1855
++    elseif ($alive -and [string]$lockPid -ne [string]$PID) {
+       for ($i = $logLines.Count - 1; $i -ge 0; $i--) {
+         if ($logLines[$i] -match '^\S+ \S+ (re)?take (\S+\.md)') { $paper = $Matches[2]; break }
+       }
+@@ -498,8 +504,43 @@
+     rc = $rc2
+   }
+   [IO.File]::WriteAllText((Join-Path $Root 'nidaime-iki.json'), ($panel | ConvertTo-Json -Depth 4) + "`n", $U8)
++  # w1912 (w1896 ni): the watch weights (blocks per watch and day, <Root>\omosa-kazoe.js) for the panel = iki/omosa.json.
++  #   Head stage only, never waited on (a count takes about 14 s on this machine; this file aims at under 5 s):
++  #   when iki/omosa.json is missing or over 10 min old and no count runs (pid in iki/omosa.pid, under 2 min old),
++  #   node omosa-kazoe.js is started hidden with --out iki/omosa.json.tmp (it cuts itself at 25 s and writes once,
++  #   at its end). A later head stage moves a finished .tmp (JSON, v 1, rows) over iki/omosa.json; a bad .tmp is
++  #   left and the old omosa.json kept. The caller (Push-Iki) puts iki/omosa.json when it is newer than its last put.
++  if ($Stage -eq 'head') {
++    try {
++      $kzF = Join-Path $Root 'omosa-kazoe.js'
++      $om = Join-Path $iki 'omosa.json'; $omT = $om + '.tmp'; $omP = Join-Path $iki 'omosa.pid'
++      $kzRun = $false
++      if (Test-Path -LiteralPath $omP) {
++        $kp = ''; try { $kp = ([IO.File]::ReadAllText($omP)).Trim() } catch { $kp = '' }
++        if ($kp -match '^[0-9]+$' -and ((Get-Date) - (Get-Item -LiteralPath $omP).LastWriteTime).TotalMinutes -lt 2) {
++          $kq = Get-Process -Id ([int]$kp) -ErrorAction SilentlyContinue
++          if ($kq -and $kq.ProcessName -eq 'node') { $kzRun = $true }
++        }
++      }
++      if (-not $kzRun -and (Test-Path -LiteralPath $omT)) {
++        $okT = $false
++        try { $jt = [IO.File]::ReadAllText($omT, $U8) | ConvertFrom-Json; if ($jt.v -eq 1 -and $null -ne $jt.rows) { $okT = $true } } catch { $okT = $false }
++        if ($okT) { Move-Item -LiteralPath $omT -Destination $om -Force }
++      }
++      $omOld = (-not (Test-Path -LiteralPath $om)) -or (((Get-Date) - (Get-Item -LiteralPath $om).LastWriteTime).TotalMinutes -gt 10)
++      if ($omOld -and -not $kzRun -and (Test-Path -LiteralPath $kzF)) {
++        $nd = Get-Command node.exe -ErrorAction SilentlyContinue
++        if ($nd) {
++          $kzP = Start-Process -FilePath $nd.Source -ArgumentList @(('"' + $kzF + '"'), '--home', ('"' + $Root + '"'), '--dai', '2', '--out', ('"' + $omT + '"')) -WindowStyle Hidden -PassThru
++          [IO.File]::WriteAllText($omP, [string]$kzP.Id, $U8); $kzP.Dispose()
++        }
++      }
++    } catch {
++      try { $em = $_.Exception.Message -replace "[`r`n]", ' '; if (Get-Command Mask -CommandType Function -ErrorAction SilentlyContinue) { $em = Mask $em }; [IO.File]::AppendAllText($errF, ((Now-Jst) + ' omosa: ' + $em + "`n"), $U8) } catch {}
++    }
++  }
+   # w1796: the third machine's watch (nidaime-mihari.ps1, 10 min itself), after both sheets are written, cut after 15 s (never holds them)
+-  try { $mhF = Join-Path $Root 'nidaime-mihari.ps1'; if (Test-Path -LiteralPath $mhF) { $mhP = Start-Process -FilePath 'powershell.exe' -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "' + $mhF + '" -Root "' + $Root + '"') -NoNewWindow -PassThru -RedirectStandardOutput (Join-Path $iki 'mihari.out') -RedirectStandardError (Join-Path $iki 'mihari.err'); if (-not $mhP.WaitForExit(15000)) { try { $mhP.Kill() } catch {}; [IO.File]::AppendAllText($errF, ((Now-Jst) + ' nidaime-mihari cut after 15 s' + "`n"), $U8) }; $mhP.Dispose() } } catch {}
++  if ($Stage -ne 'naka') { try { $mhF = Join-Path $Root 'nidaime-mihari.ps1'; if (Test-Path -LiteralPath $mhF) { $mhP = Start-Process -FilePath 'powershell.exe' -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "' + $mhF + '" -Root "' + $Root + '"') -NoNewWindow -PassThru -RedirectStandardOutput (Join-Path $iki 'mihari.out') -RedirectStandardError (Join-Path $iki 'mihari.err'); if (-not $mhP.WaitForExit(15000)) { try { $mhP.Kill() } catch {}; [IO.File]::AppendAllText($errF, ((Now-Jst) + ' nidaime-mihari cut after 15 s' + "`n"), $U8) }; $mhP.Dispose() } } catch {} }   # w1855: not at the mid-round sheet (it must end in 15 s)
+ } catch {
+   try {
+     if (-not (Test-Path -LiteralPath $iki)) { New-Item -ItemType Directory -Force -Path $iki | Out-Null }
