@@ -32,7 +32,7 @@ const shimon = {
   dai2: { mae: sha(src.ni), ato: sha(ato.ni), moto: '~/.claude/hooks-w1166/block-wait.js（二代目・12-30 に読んだ字）' },
   kazoe: { mae: sha(src.kazoe), ato: sha(ato.kazoe), moto: 'w1896-omosa/kazoe.js（w1912-haru/ato/omosa-kazoe.js と同じ字）' },
   maeTimeout: mt2,
-  byouTasu: sha(fs.readFileSync(path.join(HERE, 'byou-tasu.js')))
+  byouTasu: sha(fs.readFileSync(path.join(HERE, 'byou-tasu.js'), 'utf8').replace(/\r\n/g, '\n'))
 };
 fs.writeFileSync(path.join(HERE, 'shimon.json'), JSON.stringify(shimon, null, 1) + '\n');
 console.log(JSON.stringify(shimon, null, 1));

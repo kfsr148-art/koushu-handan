@@ -57,7 +57,7 @@ if (opt('--kazoe')) {
     if (mt !== SHIMON.maeTimeout) die('mae-timeout.js の指紋が違うので当てない：' + mt.slice(0, 12));
     ateru(bw, [S.mae], [S.ato], require(path.join(HERE, 'naoshi.js')).naoshi, () => {
       if (has('--dry')) return;
-      fs.copyFileSync(path.join(HERE, 'byou-tasu.js'), path.join(dir, 'byou-tasu.js'));
+      fs.writeFileSync(path.join(dir, 'byou-tasu.js'), fs.readFileSync(path.join(HERE, 'byou-tasu.js'), 'utf8').replace(/\r\n/g, '\n'));   // 倉から CRLF で取り出された時も LF に揃える（指紋は LF の字）
       if (sha(fs.readFileSync(path.join(dir, 'byou-tasu.js'))) !== SHIMON.byouTasu) die('byou-tasu.js の写しの指紋が違う');
     });
   }
