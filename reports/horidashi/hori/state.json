@@ -13,7 +13,7 @@
   "false",
   "positive"
  ],
- "legs": 5,
+ "legs": 6,
  "done": false,
  "notified": false,
  "total": 48828,
@@ -708,63 +708,63 @@
    "src": "d-npm",
    "q": "claude 空振り",
    "cur": {
-    "from": 14250
+    "from": 20750
    },
-   "pages": 57,
-   "got": 14250,
+   "pages": 83,
+   "got": 20750,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798658095742,
-   "zeroRun": 57,
-   "waitUntil": 1798658727890,
-   "limits": 7,
+   "top": 1798658732379,
+   "zeroRun": 83,
+   "waitUntil": 1798659197809,
+   "limits": 13,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude false": {
    "src": "d-npm",
    "q": "claude false",
    "cur": {
-    "from": 14000
+    "from": 20250
    },
-   "pages": 56,
-   "got": 14000,
+   "pages": 81,
+   "got": 20250,
    "neu": 3,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798658177565,
-   "zeroRun": 45,
-   "waitUntil": 1798658727186,
-   "limits": 7,
+   "top": 1798658732379,
+   "zeroRun": 70,
+   "waitUntil": 1798659195710,
+   "limits": 13,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude positive": {
    "src": "d-npm",
    "q": "claude positive",
    "cur": {
-    "from": 13750
+    "from": 20250
    },
-   "pages": 55,
-   "got": 13750,
+   "pages": 81,
+   "got": 20250,
    "neu": 9,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798658177565,
-   "zeroRun": 45,
-   "waitUntil": 1798658725783,
-   "limits": 7,
+   "top": 1798658732379,
+   "zeroRun": 71,
+   "waitUntil": 1798659196409,
+   "limits": 13,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-30T19:18:27.745Z",
+ "legAt": "2026-12-30T19:26:20.155Z",
  "press": "52816091855",
- "pressLegs": 5,
+ "pressLegs": 6,
  "pressPress": "52816091855",
- "updatedAt": "2026-12-30T19:24:27.891Z"
+ "updatedAt": "2026-12-30T19:32:17.810Z"
 }
