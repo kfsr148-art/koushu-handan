@@ -1,0 +1,6 @@
+# 紙 1965：保管（voice-archived.txt・枝 voice-archive）から雲の声づくりで作り直して使う表へ戻す名（tools/voice-unarchive.js）。声が入れば collect がその commit で表を移す
+advy-0d18893e.wav.wav
+advy-50641b95.wav.wav
+advy-b8df5d29.wav.wav
+advy-bda7e9cc.wav.wav
+advy-c62ff6b2.wav.wav

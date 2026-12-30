@@ -150,6 +150,7 @@ async function synth(text) {
   _lastKana = q.kana || '';
   return Buffer.from(await r.arrayBuffer());
 }
+const unarcList = () => require(path.join(ROOT, 'tools', 'voice-unarchive.js')).unarcList(ROOT);   // 紙 1965：保管から戻す名の一覧（voice-plan/unarchive.txt）
 if (require.main === module) (async () => {
   let todo = [];   // [名, 字（作る時だけ）]
   if (KIND === 'dial') { todo = lines('voice-plan/dial.txt'); }
@@ -168,7 +169,9 @@ if (require.main === module) (async () => {
   todo = todo.filter(x => x[0]).sort((a, b) => a[0] < b[0] ? -1 : 1);
   /* 枠 507：voice-archived.txt（枝 voice-archive へ移した呼ばれない声）の名は作り直さない */
   const arcP = path.join(ROOT, 'voice-archived.txt'); const arc = new Set(fs.existsSync(arcP) ? fs.readFileSync(arcP, 'utf8').split(/\r?\n/).map(s => s.trim().replace(/[.]m4a$/, '')).filter(Boolean) : []);
-  todo = todo.filter(x => !arc.has(stem(x[0])));
+  /* 紙 1965：voice-plan/unarchive.txt（保管から戻す名）に在る名だけは、保管の表に在っても dial・parts の名簿に残して作る。表から外すのは collect（tools/voice-unarchive.js）が声の入った同じ commit で行う */
+  const UNARC = (KIND === 'dial' || KIND === 'parts') ? unarcList() : new Set(); if (UNARC.size) { console.log('保管から戻す名（voice-plan/unarchive.txt） ' + UNARC.size + '本'); }
+  todo = todo.filter(x => !arc.has(stem(x[0])) || UNARC.has(stem(x[0])));
   const mine = todo.filter((x, i) => i % SHARDS === SHARD && (KIND === 'kana' || KIND === 'level' || !exists(x[0])));
   console.log(KIND + ' 名簿 ' + todo.length + '本／この分担 ' + SHARD + '/' + SHARDS + ' のこり ' + mine.length + '本');
   PROG.mine = mine.length; if (!mine.length) { PROG.e = 1; } await progress(true);
