@@ -1,0 +1,41 @@
+diff --git a/a/butsukari.js b/b/butsukari.js
+index e83daf1..0242c27 100644
+--- a/a/butsukari.js
++++ b/b/butsukari.js
+@@ -54,6 +54,9 @@ function ikiTsukeru(me) {
+   const t = new Date(NOW());
+   try { fs.utimesSync(f, t, t); } catch (e) { fs.writeFileSync(f, JSON.stringify({ w: me.waku, s: me.s4 })); fs.utimesSync(f, t, t); }
+ }
++// 紙 1910 案 B：同じ持ち主か。会話が同じか、二代目の紙（枠の番号がある・窓 mado でない）で枠の番号が同じなら同じ持ち主。
++//   紙は一枚を一つの働き手だけが回す（nidaime-done に名を入れてから起こす）ので、同じ枠の別の会話は「時間切れの後の撮り直し」＝前の回の自分。
++function onaji(j, me) { return j.o === me.o || (me.waku !== 'mado' && j.w === me.waku); }
+ function ikiMs(o) { try { return fs.statSync(path.join(DIR, 'iki', o + '.json')).mtimeMs; } catch (e) { return 0; } }
+ 
+ // ---- 札 ----
+@@ -125,7 +128,7 @@ function kakikakeDake(list) {
+   return out;
+ }
+ function hokaNoKakikake(me, inTop) { // 別の生きている働き手の書きかけ（inTop の中だけ）
+-  const c = zenbu().filter(j => j.o !== me.o && ikiteru(j) && (!inTop || j.p === inTop || j.p.startsWith(inTop + '/')));
++  const c = zenbu().filter(j => !onaji(j, me) && ikiteru(j) && (!inTop || j.p === inTop || j.p.startsWith(inTop + '/')));
+   return c.length ? kakikakeDake(c) : [];
+ }
+ 
+@@ -156,7 +159,7 @@ function kakikomi(h, me) {
+     }
+     const j = yomuFuda(f);
+     if (!j) continue; // 間に外れた
+-    if (j.o === me.o) { const t = new Date(NOW()); try { fs.utimesSync(f, t, t); } catch (e) { } return; }
++    if (onaji(j, me)) { const t = new Date(NOW()); try { fs.utimesSync(f, t, t); } catch (e) { } return; }
+     if (ikiteru(j) && kakikakeDake([j]).length) {
+       kiroku(`tometa\tkakikomi\t${me.waku}\t<-${j.w}`);
+       deny(`止めました（紙 1827 ぶつかりの見張り）：${dareNo([j])}。このファイルへ書くと、相手の書きかけと混ざるか消えます。${TSUGI}`);
+@@ -315,7 +318,7 @@ function globRe(sp) { return new RegExp('^' + sp.replace(/[.+^${}()|\\]/g, '\\$&
+ function atoCommit(h, me) {
+   const cmd = String((h.tool_input || {}).command || '');
+   if (!/\bcommit\b/.test(cmd) && !/git-heavy|push-mine/.test(cmd)) return;
+-  const mine = zenbu().filter(j => j.o === me.o);
++  const mine = zenbu().filter(j => onaji(j, me));
+   if (!mine.length) return;
+   const save = process.env.BUTSUKARI_DIRTY; delete process.env.BUTSUKARI_DIRTY;
+   const keep = new Set(kakikakeDake(mine.map(j => Object.assign({}, j, { m: 0 }))).map(j => j.p));

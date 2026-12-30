@@ -1,0 +1,16 @@
+{
+ "blockWait": {
+  "mae": "215c4ea5e5e992476b9d288dc28ad2d8b68b737e0245fd7128e0edcdfa3d1386",
+  "byou": "d0cf1563e5e6f873a2393c223fdc4aa90e61fafab939f41fe4ae0016bb313e68",
+  "ato": "d25228c2e9f9833174d624e11b5ff61134047d36b632567207671e86fc0ae45e",
+  "moto": "~/.claude/hooks-w1166/block-wait.js（二代目・12-30 に読んだ字）→ w1914-byou の秒の直し → 紙 1910 の案 A"
+ },
+ "maeTimeout": "014411334d2d7f8bd8e8c1f8617cb958f9aa52df17e8a1e0414c43d69963e074",
+ "byouTasu": "ada39793dc6a3dc77425f7b2f0d01252d9435c531e4793611890f138d87f8b49",
+ "butsukari": {
+  "mae": "2d04e8482efd7e9fa475297808bc5cad53a21928bbd1c469737382020c678f74",
+  "anB": "260074428e98852a4ca4744fa1d98cfeb3c2de5891ba6f40384bef905c3725c6",
+  "ireru": false,
+  "wake": "案 B は外した（README の 3）"
+ }
+}
