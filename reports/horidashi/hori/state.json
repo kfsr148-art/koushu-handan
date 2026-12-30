@@ -11,7 +11,7 @@
   "estimate",
   "duration"
  ],
- "legs": 3,
+ "legs": 4,
  "done": false,
  "notified": false,
  "total": 48253,
@@ -553,44 +553,44 @@
    "src": "d-npm",
    "q": "claude estimate",
    "cur": {
-    "from": 25250
+    "from": 35750
    },
-   "pages": 101,
-   "got": 25250,
+   "pages": 143,
+   "got": 35750,
    "neu": 111,
    "dropped": 1,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798615164992,
-   "zeroRun": 80,
-   "waitUntil": 1798615404210,
-   "limits": 11,
+   "top": 1798615354023,
+   "zeroRun": 122,
+   "waitUntil": 1798615896986,
+   "limits": 17,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude duration": {
    "src": "d-npm",
    "q": "claude duration",
    "cur": {
-    "from": 25250
+    "from": 35000
    },
-   "pages": 101,
-   "got": 25250,
+   "pages": 140,
+   "got": 35000,
    "neu": 16,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798615164992,
-   "zeroRun": 82,
-   "waitUntil": 1798615404910,
-   "limits": 11,
+   "top": 1798615354023,
+   "zeroRun": 121,
+   "waitUntil": 1798615894883,
+   "limits": 17,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-30T07:16:25.970Z",
+ "legAt": "2026-12-30T07:24:37.276Z",
  "press": "52699161442",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52699161442",
- "updatedAt": "2026-12-30T07:22:24.911Z"
+ "updatedAt": "2026-12-30T07:30:36.986Z"
 }
