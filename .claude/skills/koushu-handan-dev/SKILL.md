@@ -75,7 +75,7 @@ CLAUDE.md 作法3 のとおり。
 - `verTag` — `<div id="verTag">v...</div>`
 - `ver.txt` — リポジトリ直下。版番号だけを書いた1行のファイル
 
-`ver.txt` は更新確認が最初に読みに行くファイル。HTML本体は8MB近くあるため、
+`ver.txt` は更新確認が最初に読みに行くファイル。HTML本体は13MBを超えるため、
 版を読むためだけに毎回それを取得しないようにしてある。`ver.txt` が古いままだと
 新版を置いても利用者に配信されないので、忘れると事故になる。
 
@@ -128,8 +128,8 @@ CLAUDE.md 作法6 のとおり（題は v番号と変更を一行）。
 - `::before` / `::after` で箱の外へ判定を広げる手は、**`overflow: auto` の箱の中では使わない**（切り取られて押せなくなる。投票欄 `.vz-chip` がこの形）。例外は `overflow` の箱に入っていない要素だけ（判定獣 `.verdict-mascot` は疑似要素で判定だけ広げている）。経緯：docs/sahou-keii.md#作法10
 
 ### 作法11. 「ヨシ」は専有語
-- 「ヨシ」「ダブルヨシ」は現場猫の言葉。マスコット六体（スイッチ四者＝現場猫・枝豆・紳士・兎／判定獣＝攻の虎・守の羊・鼠）のうち**言ってよいのは現場猫だけ**。**兎も言わない**（兎の台詞は「攻めだ。」「守りだ。」の言い切り）。`check.js` ⑨ が見張る。
-- 名簿の外：探偵編の猫たち（ワトソン猫・茶色猫・警察猫・電話猫・船長猫）。対象外：人柄七人・誤診記録・探偵編（一姫の台詞の6件など、「ヨシ」が出ても違反でない）。経緯：docs/sahou-keii.md#作法11
+- 「ヨシ」「ダブルヨシ」は現場猫の言葉。マスコット六体（スイッチ四者＝現場猫・枝豆・紳士・兎／判定獣＝攻の虎・守の羊・鼠）のうち**言ってよいのは現場猫だけ**。**兎も言わない**（兎の台詞は「攻めだ。」「守りだ。」の言い切り）。`check.js` ⑨ が見張る（枝豆・紳士・虎と投票欄。兎の台詞は⑨の外）。
+- 名簿の外：探偵編の猫たち（ワトソン猫・茶色猫・警察猫・電話猫・船長猫）。対象外：人柄七人・誤診記録・探偵編（一姫の台詞など、「ヨシ」が出ても違反でない）。経緯：docs/sahou-keii.md#作法11
 
 ### 作法12. マスコットの作法
 - 判定獣：攻め＝**虎** 🐅（国士が見えていれば龍 🐉、役満手前なら鳥 🐦‍🔥）／守り＝**羊** 🐑（字牌＋端牌が2枚以上）・**鼠** 🐭（それ未満）。この対応を崩さない。
@@ -148,7 +148,7 @@ CLAUDE.md 作法6 のとおり（題は v番号と変更を一行）。
 - 検査の都合でも `window` に診断用の口を生やさない。`analyze()` の内部も公開しない。画面の文字とボタンで辿るか、字面の照合で済ませる（`adv-check.js` はこの前提で書いてある）。経緯：docs/sahou-keii.md#作法15
 
 ### 作法16. 画面に収まっているかの合格条件
-- `check.js` ⑦ の合格：はみ出し・重なり・横溢れが無いこと／**判定後は末尾の二択（連チャン／親流れ）の bottom が視野の高さ以内**。
+- `check.js` ⑦ の合格：はみ出し・重なり・横溢れが無いこと／**判定後は末尾の釦の行（.next-hand-row）の bottom が視野の高さ以内**。
 - 判定後の縦の溢れは咎めない。送れる箱（`overflow-x: auto/scroll`。投票欄など）と「…」で切る箱（`text-overflow: ellipsis`）の横溢れは数えない。`overflow: hidden` は数える。経緯：docs/sahou-keii.md#作法16
 
 ### 作法17. 台詞に触れた納品は serifu.txt の再抽出まで
@@ -156,11 +156,11 @@ CLAUDE.md 作法6 のとおり（題は v番号と変更を一行）。
 - `pre-push` で `--check` が落ちたら、まず本体の編集が終わっているか（行がずれただけか）を見る。経緯：docs/sahou-keii.md#作法17
 
 ### 作法18. 納品前は `node check-all`（雲で回す）
-- `check-all` は `check.js` と `adv-check.js` を続けて回し、どちらか FAIL なら終了コード1。速い版 `node check-all --fast`（⑦は9画面×568x320のひと視野）／フル版 `node check-all`（9画面×21視野）。
-- **速い版もフル版も手元では回さない。**本体（`koushu-handan.html`・`check.js`・`adv-check.js`・`check-all.js`）を押せば、雲の `job.yml` が `scratchpad/jobs/check-fast.js`（＝`node check-all --fast`）を回し `reports/cloud-check-fast-<刻>.md` に返す。手で起こすなら `powershell -File ~/.claude/kumo-run.ps1 -Workflow job.yml -Mark <印> -Subj <件名> -Next <続き> -Field only=check-fast.js`（印つきで起こして雲待ちまで一本・枠 972）。フル版は雲（`check.yml` の check の段）が本体の回だけ回す（控えの押しは検査に掛けず配信）。
+- `check-all` は `check.js` と `adv-check.js` を続けて回し、どちらか FAIL なら終了コード1。速い版 `node check-all --fast`（⑦は10画面×568x320・900x381 の二視野＋judged だけ 844x390）／フル版 `node check-all`（10画面×21視野）。
+- **速い版もフル版も手元では回さない。**本体（`koushu-handan.html`・`check.js`・`adv-check.js`・`check-all.js`）を押せば、雲の `job.yml` が `scratchpad/jobs/check-fast.js`（＝`node check-all --fast`）を回し、専用の枝 `cloud-out` の `reports/cloud-check-fast-<刻>.md` に返す（main には書かない・読むのは `git show origin/cloud-out:reports/<名>`）。手で起こすなら `powershell -File ~/.claude/kumo-run.ps1 -Workflow job.yml -Mark <印> -Subj <件名> -Next <続き> -Field only=check-fast.js`（印つきで起こして雲待ちまで一本・枠 972）。フル版は雲（`check.yml` の check の段）が本体の回だけ回す（控えの押しは検査に掛けず配信）。
 - ⑬（非日本語文字の混入）は既知例外なしのゼロ基準。1件でも FAIL。
-- 本体の工事は、構文検査（`node --check`）が通ってから**一度で commit し、押す**。落ちれば配信が止まる（deploy は check の後段）。落ちたら**戻さず前へ直して**改めて一度で commit。納品の報告は `reports/cloud-check-fast-*.md` の結果を読んでから書く。
-- push の前は `.githooks/pre-push` が構文検査だけを回す（一度だけ `git config core.hooksPath .githooks`）。`~/.claude` の見張り台本・報告・作法の直しはこの決めの外。経緯：docs/sahou-keii.md#作法18
+- 本体の工事は、構文検査（`node --check`）が通ってから**一度で commit し、押す**。落ちれば配信が止まる（deploy は check の後段）。落ちたら**戻さず前へ直して**改めて一度で commit。納品の報告は枝 `cloud-out` の `reports/cloud-check-fast-*.md` の結果を読んでから書く。
+- push の前は `.githooks/pre-push` が消える数の関門・構文・部品（parts と一枚）・台詞の二冊・声の読み込みと呼びうる名・秘密の見張りを回す（一度だけ `git config core.hooksPath .githooks`）。`~/.claude` の見張り台本・報告・作法の直しはこの決めの外。経緯：docs/sahou-keii.md#作法18
 
 ### 作法19. 検収の済んだ版に `stable` を進める
 - `stable` は「実機で確かめて問題なしと言われた版」だけ。納品・検査を通しただけの版には付けない。どの版かはこちらで決めず、本人が版を名指ししてから進める（作法46 イ・50 四）。不具合の見つかった版を指したままにしない。
@@ -169,7 +169,7 @@ CLAUDE.md 作法6 のとおり（題は v番号と変更を一行）。
 ### 作法20. 人柄七人の担当
 - 見立て行（助言欄の一行）と金枠で光る牌は同じ材料を指す。片方だけ変えない。執事＝掛け持ち点検（盾・雀頭・攻めの種のうち二役以上を兼ねる牌・`multi-mark`）／軍師＝鳴きの適性（役牌の対子／染めに寄せる色／どちらも無ければ最も厚い色の数牌・`naki-mark`）／ずんだ＝待ちのかぶり（二度受け・筋被りの二つのまとまり・`dup-mark`）／お嬢様＝盾の寿命（盾のうち切る当てに入っている牌・`safe-mark`）／マダム＝浮き牌（どのまとまりにも入らない中張牌・`float-mark`）／一姫＝強形（五連形・四連形・中ぶくれ、無ければ端にかかるターツと字牌の対子・`edge-mark`）／先生＝雀頭（雀頭になれる牌・`head-mark`）。
 - 材料は `toneFacts()` が判定のたび一度だけ組み `window._lastFacts` に控える。チップを押すたびに数え直さない。台詞（`toneAngleLine()`）も印もここを見る。
-- スイッチの三者は金枠を使わず、見張り台の答え合わせと同じ色・`outline` ＋ぼかしで光らせる：現場猫＝猫牌（1〜9の孤立牌・実物の猫牌も一枚）青 `rgba(120,170,220)` `cat-mark`／枝豆＝二枚以上ある種類の牌 緑 `var(--jade)` `eda-mark`／紳士＝一枚きりの字牌 赤 `#c0392b` `om-mark`。**兎だけは光らせない**（材料は `totalBlocks`／`fillGood`／`fillWeak`）。投票欄には四人目として一票だけ立つ。
+- スイッチの三者は金枠を使わず、見張り台の答え合わせと同じ色・`outline` ＋ぼかしで光らせる：現場猫＝猫牌（1〜9の孤立牌・実物の猫牌も一枚）青 `rgba(120,170,220)` `cat-mark`／枝豆＝二枚以上ある種類の牌 緑 `var(--jade)` `eda-mark`／紳士＝一枚きりの字牌 赤 `#c0392b` `om-mark`。**兎だけは光らせない**（材料は `fillWeak`／`fillGood`／`goodShapes`）。投票欄には四人目として一票だけ立つ。
 - **点くのは常に一つだけ**（`toolMark` が持つ）。道具を点ければ金枠は消え、同じ印をもう一度押すか人柄を押せば戻る。虎（判定獣）が喋る間は両方消える。判定獣は対象外。
 - 投票欄の傾き（`tenLeans()`・実測50000回の物差し）は別物。見立て行を振り直しても触らない。
 - 弱形の分解は `toneBlocksOneSuit()` に写してある。**片方だけ直さない**（`check.js` ⑭ が条件と再帰の引数を字面で突き合わせる）。経緯：docs/sahou-keii.md#作法20
@@ -188,19 +188,19 @@ CLAUDE.md 作法6 のとおり（題は v番号と変更を一行）。
 
 ### 作法24. 画面に出るものを直した回は、実機で見る所を書く
 - 画面に出るもの（見た目・字・並び・押した時の動き）を直した回は、検査を通しただけで済ませず、控えの `実機:` に**どの画面のどこが、どう変わっていれば合格か**まで書く（止まりはしない・作法29）。
-- 版を上げる仕掛けも併せて確かめる。`panel.html` の版は三箇所（`PANEL_VER`／`verTag` の字／`panel-ver.txt`）が同じ commit の中で同じ値なら合格（なぜ：版の仕掛けが `panel-ver.txt` を `cache:'no-store'` ＋ `?_chk=<時刻>` で見て、違えば `?_v=<新版>` で読み直す）。経緯：docs/sahou-keii.md#作法24
+- 版を上げる仕掛けも併せて確かめる。`panel.html` の版は五箇所（`PANEL_VER`／`verTag` の字／`panel-core.js?_v=`／`panel-core.js` の `VER`／`panel-ver.txt`）が同じ commit の中で同じ値なら合格（なぜ：版の仕掛けが `panel-ver.txt` を `cache:'no-store'` ＋ `?_chk=<時刻>` で見て、違えば `?_v=<新版>` で読み直す）。経緯：docs/sahou-keii.md#作法24
 
 ### 作法28. ファイルの置換は Edit の道具で行う
 - 置換は Edit の道具で行う。`node` の `String.replace` を使う時は**置換文字列を直に渡さず関数で返す**（`s.replace(a, () => b)`。`$'`・`$&`・`$1` が展開されないように）。`sed -i` も同じ扱い（`&` が一致全体に展開される）。
 - 壊した時は膨らみ（`head + A + TAIL + … + TAIL`）を頭と尾から組み直し、行数・構文・その日の直しが全て残っているか・関数が重複していないかを数えて確かめる。経緯：docs/sahou-keii.md#作法28
 
 ### 作法42. 声は m4a・24kHz、公開するのは今使う声だけ、1GB の手前に保つ
-- 助言の声は AAC（m4a・24kHz・mono・48kbps）で、雲（`voice-m4a.yml`・`tools/voice-m4a.js`・VOICEVOX ずんだもん）で作る。
+- 助言の声は AAC（m4a・24kHz・mono・24kbps）で、雲（`voice-m4a.yml`・`tools/voice-m4a.js`・VOICEVOX ずんだもん）で作る。
 - **公開するのは今使う声だけ。**台帳 `voice-used.txt` を `node pack-site.js --make-manifest` で作り直す（`pack-site.js` が台帳に無い声を外す）。声の台本（voice-advice-dial.json など）を変えた回は台帳も作り直して一緒に commit。
-- 公開の荷は 1GB（目安 1,024MB）の手前に保つ。声を足す枠は足した後の大きさの見込みを先に出す。雲が返した声は `reports/voice-m4a-out/` から直下へ移して台帳と突き合わせる。経緯：docs/sahou-keii.md#作法42
+- 公開の荷は 1GB（目安 1,024MB）の手前に保つ。声を足す枠は足した後の大きさの見込みを先に出す。雲が返した声は、雲（`voice-m4a.yml`）が voicePath の道（`voice/` の下）へ移し、台帳と突き合わせて（台帳の欠け N本）押し戻す。経緯：docs/sahou-keii.md#作法42
 
 ### 作法43. パネルを変えた回は、押す前に手元で panel-check の静かな部分を通す
-- `panel.html`・`panel-check.js` を変えた回は、押す前に `node panel-check.js --static`（ブラウザを立てない・数秒）を回し、全て PASS を見てから commit。結果（PASS 件数・所要）を `実測:` に。新しい項目はできるだけ静かな部分（`staticParts()` か ⑰）に置く。
+- `panel.html`・`panel-check.js` を変えた回は、押す前に `node panel-check.js --static`（ブラウザを立てない・手元で 2 分を超えるので `local-run.ps1` ＋ `kumo-set.ps1` で切り離して回す）を回し、全て PASS を見てから commit。結果（PASS 件数・所要）を `実測:` に。新しい項目はできるだけ静かな部分（`staticParts()` か ⑰）に置く。
 - ブラウザ込みの全部（`node panel-check.js`）は手元で回さない（雲の `check.yml` が回す）。雲が落ちたら戻さず前へ直す。
 - panel に新しい表示・釦・送りを足す直しは、同じ commit で panel-check に検査を足す。経緯：docs/sahou-keii.md#作法43
 
