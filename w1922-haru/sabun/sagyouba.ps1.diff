@@ -1,5 +1,5 @@
---- a/sagyouba.ps1	2026-12-30 21:48:32.674119900 +0900
-+++ b/sagyouba.ps1	2026-12-30 21:48:32.787396500 +0900
+--- a/sagyouba.ps1	2026-12-30 22:25:07.845642800 +0900
++++ b/sagyouba.ps1	2026-12-30 22:25:08.350214000 +0900
 @@ -2,7 +2,7 @@
  #   Dot-sourced by nidaime-shigoto.ps1 (and by the proof runs). ASCII only: Windows PowerShell 5.1
  #   reads a file without a BOM in the ANSI code page.
@@ -9,7 +9,19 @@
  #   makes a new one of its own (one is 91-97 MB; 130 papers a day would be over 12 GB).
  #   Inside each: the "sparse minimum" of w1893-butsukari/README.md 5 (cone: root files + the folders
  #   in $SgbCone). A paper adds what it needs with: git -C <place> sparse-checkout add <folder>.
-@@ -108,7 +108,7 @@
+@@ -96,7 +96,10 @@
+   # '' = made (sparse minimum, detached at origin/main, clean); else why not. Called under the lock.
+   # w1911: inside the push lock (short wait: this lock is held meanwhile). Lock not got -> no fetch here
+   #   (origin/main is already in the clone; Start-SagyoubaEda fetches again before the branch is cut).
+-  $f = Invoke-SgbFetchLocked $clone 30
++  # w1922: no wait at all (was 30 s). 12 at once: a push holds the push lock 30-60 s, and waiting for it HERE
++  #   held this lock too, so the papers behind could not take a place in their 60-120 s (w1922 juuni-2:
++  #   place 3 waited 36 s, 8 papers "the work place lock was not got in 60 s"). Free -> fetch; held -> make without it.
++  $f = Invoke-SgbFetchLocked $clone 0
+   if ($f.Code -ne 0 -and $f.Code -ne -1) { return ('fetch failed (' + $f.Code + '): ' + (($f.Out | Select-Object -Last 1) -join '')) }
+   $dirF = $dir -replace '\\', '/'
+   $a = Invoke-SgbGit @('-C', $clone, 'worktree', 'add', '--no-checkout', '--detach', $dirF, 'origin/main')
+@@ -108,7 +111,7 @@
    return (Get-SgbWhy $clone $dir)
  }
  
