@@ -1,0 +1,90 @@
+{
+ "juuni": [
+  {
+   "paper": "p1",
+   "file": "reports/voice-kana.tsv",
+   "line": 1,
+   "text": "kana 1 p1-tok-j1"
+  },
+  {
+   "paper": "p2",
+   "file": "reports/voice-kana.tsv",
+   "line": 4,
+   "text": "kana 4 p2-tok-j2"
+  },
+  {
+   "paper": "p3",
+   "file": "reports/voice-kana.tsv",
+   "line": 7,
+   "text": "kana 7 p3-tok-j3"
+  },
+  {
+   "paper": "p4",
+   "file": "tools/p4.txt",
+   "text": "p4-tok-j4"
+  },
+  {
+   "paper": "p5",
+   "file": "tools/p5.txt",
+   "text": "p5-tok-j5"
+  },
+  {
+   "paper": "p6",
+   "file": "parts/p6.txt",
+   "text": "p6-tok-j6"
+  },
+  {
+   "paper": "p7",
+   "file": "w1922-p7/p7.md",
+   "text": "p7-tok-j7"
+  },
+  {
+   "paper": "p8",
+   "file": "p8.txt",
+   "text": "p8-tok-j8"
+  },
+  {
+   "paper": "p9",
+   "file": "reports/voice-kana.tsv",
+   "line": 12,
+   "text": "kana 12 p9-tok-j9"
+  },
+  {
+   "paper": "p10",
+   "file": "tools/p10.txt",
+   "text": "p10-tok-j10"
+  },
+  {
+   "paper": "p11",
+   "file": "w1922-p11/p11.md",
+   "text": "p11-tok-j11"
+  },
+  {
+   "paper": "p12",
+   "file": "p12.txt",
+   "text": "p12-tok-j12"
+  },
+  {
+   "paper": "m1",
+   "file": "reports/voice-kana.tsv",
+   "line": 10,
+   "text": "kana 10 m1-tok-o1",
+   "mouichidai": true,
+   "delay": 2000
+  },
+  {
+   "paper": "m2",
+   "file": "other.txt",
+   "text": "m2-tok-o2",
+   "mouichidai": true,
+   "delay": 5000
+  }
+ ],
+ "hitotsu": [
+  {
+   "paper": "s1",
+   "file": "tools/s1.txt",
+   "text": "s1-tok-smoke"
+  }
+ ]
+}

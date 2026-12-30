@@ -1,0 +1,4 @@
+# tameshi21-too.ps1 -Ireta <ireru21 を入れた写しの家>（21:48:54）
+OK too  紙 w9420-too.md・kekka 1・sumi の行 1・作業場の行 1（w9420-too.md works in <base>\wt\1 on nidaime/ww9420-too at 76d200bf573b040255b0ffafe7e908a0663041da）・枝 + nidaime/ww9420-too・worktree 2・止まりの待ちの行 1・omosa：家の tmp True／家の json False／枝の json 無い／put の行 0・回りの頭 1 paper(s) waiting, up to 12 at once (max 12, slot 1000 MB)・後の heiretsu.txt n=12 v=1922  （25.5 秒・<home>\AppData\Local\Temp\tameshi1922-too-214824-5736）
+# 続きの回 -Tsuzuki（21:49:03）
+OK too  続きの回・紙 w9420-too.md・kekka 1・sumi の行 1・作業場の行 1（w9420-too.md works in <base>\wt\1 on nidaime/ww9420-too at 76d200bf573b040255b0ffafe7e908a0663041da）・枝 + nidaime/ww9420-too・worktree 2・止まりの待ちの行 1・omosa：家の tmp False／家の json True／枝の json v 1・dai 2・rows 0／put の行 1・回りの頭 1 paper(s) waiting, up to 12 at once (max 12, slot 1000 MB)・後の heiretsu.txt n=12 v=1922  （7.1 秒・<home>\AppData\Local\Temp\tameshi1922-too-214824-5736）

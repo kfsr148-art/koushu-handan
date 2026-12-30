@@ -1,0 +1,20 @@
+--- a/sagyouba.ps1	2026-12-30 21:48:32.674119900 +0900
++++ b/sagyouba.ps1	2026-12-30 21:48:32.787396500 +0900
+@@ -2,7 +2,7 @@
+ #   Dot-sourced by nidaime-shigoto.ps1 (and by the proof runs). ASCII only: Windows PowerShell 5.1
+ #   reads a file without a BOM in the ANSI code page.
+ #
+-#   The places are fixed and used again: <Base>\1 .. <Base>\8 (Base = Desktop\mahjong\wt). A paper never
++#   The places are fixed and used again: <Base>\1 .. <Base>\<N> (w1922: N = MaxSlots of nidaime-shigoto.ps1 = 12; Base = Desktop\mahjong\wt). A paper never
+ #   makes a new one of its own (one is 91-97 MB; 130 papers a day would be over 12 GB).
+ #   Inside each: the "sparse minimum" of w1893-butsukari/README.md 5 (cone: root files + the folders
+ #   in $SgbCone). A paper adds what it needs with: git -C <place> sparse-checkout add <folder>.
+@@ -108,7 +108,7 @@
+   return (Get-SgbWhy $clone $dir)
+ }
+ 
+-function Get-Sagyouba([string]$Clone, [string]$Base, [int]$N = 8, [int]$WaitSec = 120) {
++function Get-Sagyouba([string]$Clone, [string]$Base, [int]$N = 12, [int]$WaitSec = 120) {   # w1922: 8 -> 12 (the caller gives its MaxSlots)
+   $ErrorActionPreference = 'Continue'
+   $mx = Enter-SgbLock $WaitSec
+   if (-not $mx) { return @{ Ok = $false; Why = ('the work place lock was not got in ' + $WaitSec + ' s'); Seen = @() } }
