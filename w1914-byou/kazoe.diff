@@ -1,0 +1,27 @@
+diff --git a/a/kazoe/kazoe.js b/b/kazoe/kazoe.js
+index 1818c72..3e5452c 100644
+--- a/a/kazoe/kazoe.js
++++ b/b/kazoe/kazoe.js
+@@ -81,11 +81,11 @@ try {
+ try {
+   const y = new Date(NOW + JST).getUTCFullYear();
+   for (const l of fs.readFileSync(path.join(HOME, 'hooks-w1166', 'block-wait.log'), 'utf8').split(/\r?\n/)) {
+-    const m = /^([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2}):([0-9]{2})  弾いた（([^）]*)/.exec(l); if (!m) continue;
++    const m = /^([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2}):([0-9]{2})  (弾いた|足した)（([^）]*)/.exec(l); if (!m) continue;   // 紙 1914：足した（秒の前置きを見張りが足して通した）は弾いたと別に数える
+     let t = Date.UTC(y, m[1] - 1, +m[2], +m[3], +m[4], +m[5]) - JST; if (t > NOW + 86400000) t = Date.UTC(y - 1, m[1] - 1, +m[2], +m[3], +m[4], +m[5]) - JST;
+     if (!(t >= FROM && t < TO)) continue;
+     alive.add(dayOf(t));
+-    ev.push({ na: naBW(m[6]), t, src: 'bw', shu: '' }); kiroku.bw++;
++    ev.push({ na: m[6] === '足した' ? '秒を足した' : naBW(m[7]), t, src: 'bw', shu: '' }); kiroku.bw++;
+   }
+ } catch (e) { }
+ // ③ 会話の記録
+@@ -148,7 +148,7 @@ for (const k of kaiwa.sort((a, b) => a.t - b.t)) {
+ // 数える
+ const by = {};
+ // 「－」の境：同じ台本の見張り（block-wait の名は一つの組）の、一番古い止めの日より前は記録が無い日
+-const BW_NA = new Set(['秒の書き忘れ', '長い命令', '待ちの登録', '窓の中で待つ', '錠オ', 'reset の止め', '重い物は雲へ', 'ほかの止め']), famOf = na => (BW_NA.has(na) ? 'block-wait' : na), famFirst = {};
++const BW_NA = new Set(['秒の書き忘れ', '長い命令', '待ちの登録', '窓の中で待つ', '錠オ', 'reset の止め', '重い物は雲へ', 'ほかの止め', '秒を足した']), famOf = na => (BW_NA.has(na) ? 'block-wait' : na), famFirst = {};
+ for (const e of ev) { const d = dayOf(e.t), f = famOf(e.na); famFirst[f] = Math.min(famFirst[f] == null ? Infinity : famFirst[f], e.t); (by[e.na] = by[e.na] || { hi: {} }); by[e.na].hi[d] = (by[e.na].hi[d] || 0) + 1; }
+ const rows = Object.keys(by).map(na => {
+   const first = dayOf(famFirst[famOf(na)]), hi = {};

@@ -1,0 +1,19 @@
+{
+ "dai1": {
+  "mae": "45ea54bea6370a5dd4e5a48d8964642883a0003590b858ee204ba1bdb70c016d",
+  "ato": "398da1e6726d289a570bd6a0d8ec7fa6109df48c430a5f4c4476ca87c105aa58",
+  "moto": "w1801-mihari/block-wait.js（一代目の元はこの台から読めないので、その後の形）"
+ },
+ "dai2": {
+  "mae": "215c4ea5e5e992476b9d288dc28ad2d8b68b737e0245fd7128e0edcdfa3d1386",
+  "ato": "d0cf1563e5e6f873a2393c223fdc4aa90e61fafab939f41fe4ae0016bb313e68",
+  "moto": "~/.claude/hooks-w1166/block-wait.js（二代目・12-30 に読んだ字）"
+ },
+ "kazoe": {
+  "mae": "4aaf50b74d16e12a959be1c5c58f7dde181b6b805a03cebf4df7244f12b941c6",
+  "ato": "2f18de8351f87f2fe3452f208107957cbbe000e13257d5046188e36ae7df3454",
+  "moto": "w1896-omosa/kazoe.js（w1912-haru/ato/omosa-kazoe.js と同じ字）"
+ },
+ "maeTimeout": "014411334d2d7f8bd8e8c1f8617cb958f9aa52df17e8a1e0414c43d69963e074",
+ "byouTasu": "ada39793dc6a3dc77425f7b2f0d01252d9435c531e4793611890f138d87f8b49"
+}
