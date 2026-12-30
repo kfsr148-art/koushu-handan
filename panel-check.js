@@ -429,14 +429,47 @@ function w1214Checks(H) {
     add('訳（枠 1221）：why 無し＝今と同じ字', '名の行の後すぐ釦・nr-why 無し', o.h.indexOf('nr-why') < 0 ? '無い' : 'ある', o.h.indexOf('nr-why') < 0 && o.h.indexOf('手が要る') < 0 && o.r1.indexOf('<span class="sh-m">止まった一・見込みを 10分過ぎた</span></span><span class="nr-bt">') >= 0 && btnOk(o)); }
   { const o = whyRow({ why: '受け口が返事をしない' });
     add('訳（枠 1221）：why あり＝枠の名の下に「訳：」と why・釦と件数は同じ', '名の行 < 訳：受け口が返事をしない < 釦', o.r1.indexOf('訳：') >= 0 ? 'ある' : '無い', o.r1.indexOf('<span class="sh-m">止まった一・見込みを 10分過ぎた</span><span class="sh-m nr-why">訳：受け口が返事をしない</span></span><span class="nr-bt">') >= 0 && o.h.indexOf('手が要る') < 0 && o.h.split('nr-why').length === 2 && btnOk(o)); }
-  { const o = whyRow({ why: 'ログインが切れた', te: true });
-    add('訳（枠 1221）：te が真＝訳の頭に「手が要る」', '手が要る・訳：ログインが切れた', (o.r1.match(/nr-why">(.*?)<\/span>/) || ['', '無い'])[1], o.r1.indexOf('<span class="sh-m nr-why"><b class="nr-te">手が要る</b>・訳：ログインが切れた</span></span><span class="nr-bt">') >= 0 && btnOk(o)); }
+  { const o = whyRow({ why: 'ログインが切れた', te: true }), rT = o.h.slice(o.h.indexOf('枠 901'));   /* 紙 1865（v415）：te が真の行は「貼り待ち」へ（「鳴らす」無し・「消す」は残る・釦の件数は鳴らし直すの行だけ） */
+    add('訳（枠 1221・紙 1865）：te が真＝訳の頭に「手が要る」・貼り待ちへ（鳴らす無し・釦 1件）', '手が要る・訳：ログインが切れた・鳴らし直す 1件・貼り待ち 1件', (rT.match(/nr-why">(.*?)<\/span>/) || ['', '無い'])[1] + '・' + o.T.E.btnNarashi.textContent, rT.indexOf('<span class="sh-m nr-why"><b class="nr-te">手が要る</b>・訳：ログインが切れた</span></span><span class="nr-bt"><button type="button" class="cpall ht-go nr-ks" data-no="901">消す</button></span></div>') >= 0 && o.h.indexOf('nr-go" data-no="901"') < 0 && o.T.E.btnNarashi.textContent === '鳴らし直す 1件' && o.h.indexOf('>貼り待ち 1件</div>') > o.h.indexOf('枠 902') && o.h.indexOf('>貼り待ち 1件</div>') < o.h.indexOf('枠 901')); }
   { const o = whyRow({ te: 'true' });
     add('訳（枠 1221）：te が真偽でない（字の "true"）なら付けない', '手が要る 無し', o.h.indexOf('手が要る') < 0 ? '無し' : 'ある', o.h.indexOf('手が要る') < 0 && o.h.indexOf('nr-why') < 0 && btnOk(o)); }
   { const long = '長い訳の字'.repeat(80) + 'ここで終わり', o = whyRow({ why: long });
     add('訳（枠 1221）：長い why は切らずに全部・折り返しの決まりがある', long.length + ' 字が全部・.nr-why に overflow-wrap:anywhere', o.r1.indexOf('訳：' + long + '</span>') >= 0 ? '全部' : '切れた', o.r1.indexOf('訳：' + long + '</span>') >= 0 && /\.shelfbox \.nr-why\{white-space:normal; overflow-wrap:anywhere;/.test(H) && btnOk(o)); }
   { const o = whyRow({ why: '<b>&amp; a<b & "c"' });
     add('訳（枠 1221）：why の < や & は字のまま（タグにならない）', '&lt;b&gt;&amp;amp; a&lt;b &amp; &quot;c&quot;', (o.r1.match(/訳：(.*?)<\/span>/) || ['', '無い'])[1], o.r1.indexOf('訳：&lt;b&gt;&amp;amp; a&lt;b &amp; &quot;c&quot;</span>') >= 0 && o.r1.indexOf('<b>') < 0 && btnOk(o)); }
+  /* 紙 1865（v415・本人 12-30 10:28）：鳴らし直すは鳴らせば動く行（te が真でない）だけ・te が真は「貼り待ち N件」へ・同じ仕事の行は一つにまとめる・te の欄が無い古い state.json は今まで通り */
+  const nrPaint = (rows, T0) => { const T = T0 || mk(); T.ctx.lastStall = { at: ROWS.at, rows: JSON.parse(JSON.stringify(rows)) }; T.ctx.narashiOpen = true; T.ctx.paintNarashi(); return { T, h: T.E.narashiBox.innerHTML, b: T.E.btnNarashi.textContent }; };
+  const cnt = (h, re) => (h.match(re) || []).length, hariN = h => ((h.match(/>貼り待ち ([0-9]+)件<\/div>/) || [])[1] || '無し');
+  { const o = nrPaint([{ no: '1216', name: '枠 1216：一', min: 518, over: 659, why: '本人の手が要る：一', te: true }, { no: '1226', name: '枠 1226：二', min: 344, over: 347, why: '本人の手が要る：二', te: true }, { no: '1229', name: '枠 1229：三', min: 30, over: 5, why: '本人の手が要る：三', te: true }]);
+    add('貼り待ち（紙 1865）：3 件とも te が真＝釦は「鳴らし直す」だけ・貼り待ち 3件・鳴らす 0・消す 3', '鳴らし直す・貼り待ち 3件・鳴らす 0・消す 3', o.b + '・貼り待ち ' + hariN(o.h) + '・鳴らす ' + cnt(o.h, /nr-go/g) + '・消す ' + cnt(o.h, /nr-ks/g),
+      o.b === '鳴らし直す' && hariN(o.h) === '3' && cnt(o.h, /nr-go/g) === 0 && cnt(o.h, /nr-ks/g) === 3 && cnt(o.h, /<b class="nr-te">手が要る<\/b>/g) === 3 && o.h.indexOf('鳴らせば動く枠は無い。') >= 0 && o.h.indexOf('鳴らせば動く枠は無い。') < o.h.indexOf('>貼り待ち 3件<')); }
+  { const o = nrPaint([{ no: '901', name: '枠 901：一', min: 40, over: 10, te: false }, { no: '902', name: '枠 902：二', min: 50, over: 0, why: 'ログイン', te: true }, { no: '903', name: '枠 903：三', min: 60, over: 0, why: '待ち' }]);
+    const iH = o.h.indexOf('>貼り待ち 1件<');
+    add('貼り待ち（紙 1865）：混ざり＝鳴らし直す 2件（te 偽と te 無しの行）・貼り待ち 1件は一覧の下', '鳴らし直す 2件・貼り待ち 1件・901 と 903 に鳴らす・902 は貼り待ちの下', o.b + '・貼り待ち ' + hariN(o.h),
+      o.b === '鳴らし直す 2件' && iH > o.h.indexOf('枠 903') && iH > o.h.indexOf('枠 901') && o.h.indexOf('枠 902') > iH && o.h.indexOf('nr-go" data-no="901"') >= 0 && o.h.indexOf('nr-go" data-no="903"') >= 0 && o.h.indexOf('nr-go" data-no="902"') < 0 && o.h.indexOf('nr-ks" data-no="902"') > iH); }
+  { const o = nrPaint([{ no: '1216', name: '枠 1216：控えの預けを直す', min: 518, over: 659, why: '本人の手が要る：門', te: true }, { no: '1216', name: '枠 1216：今：控えを打ち直す', min: 421, over: 392, why: '本人の手が要る：門', te: true }, { no: '1226', name: '枠 1226：今：札', min: 344, over: 347, why: '本人の手が要る：貼り', te: true }]);
+    add('まとめる（紙 1865）：同じ番号二つ＝一行（分と過ぎは長い方・名は先の行）・今の state.json の形で貼り待ち 2件', '貼り待ち 2件・枠 1216・518分・659分・消す 2', '貼り待ち ' + hariN(o.h) + '・枠 1216 の行 ' + cnt(o.h, /枠 1216・/g),
+      hariN(o.h) === '2' && cnt(o.h, /枠 1216・/g) === 1 && o.h.indexOf('枠 1216・518分進んでいない') >= 0 && o.h.indexOf('控えの預けを直す・見込みを 659分過ぎた') >= 0 && o.h.indexOf('打ち直す') < 0 && cnt(o.h, /nr-ks/g) === 2 && o.b === '鳴らし直す'); }
+  { const o = nrPaint([{ no: '901', name: '枠 901：一', min: 40, over: 0, te: false }, { no: '901', name: '枠 901：一の続き', min: 70, over: 20, why: '止まり', te: false }]), T = o.T;
+    add('まとめる（紙 1865）：同じ番号二つ（te 偽）＝鳴らし直す 1件・70分・訳は在る方', '鳴らし直す 1件・枠 901・70分・訳：止まり・鳴らす 1', o.b + '・鳴らす ' + cnt(o.h, /nr-go/g), o.b === '鳴らし直す 1件' && cnt(o.h, /nr-go/g) === 1 && o.h.indexOf('枠 901・70分進んでいない') >= 0 && o.h.indexOf('訳：止まり') >= 0 && o.h.indexOf('見込みを 20分過ぎた') >= 0);
+    T.ctx.narashiSend(btn('901')); T.ctx.narashiSend(btn('901'));
+    add('まとめる（紙 1865）：まとめた行の「鳴らす」は一回だけ送る', "['narashi 901']", JSON.stringify(T.sent), JSON.stringify(T.sent) === '["narashi 901"]'); }
+  { const o = nrPaint([{ no: '1224', name: '枠 1224：あと', min: 30, over: 0, te: false }, { no: '1223', name: '枠 1223・1224：まとめた仕事', min: 60, over: 15, why: 'ひとつの訳', te: false }, { no: '1225', name: '枠 1225・1299：片方だけ', min: 10, over: 0, te: false }, { no: '1230', name: '枠 1230：別', min: 20, over: 0, te: false }]), T = o.T;
+    add('まとめる（紙 1865）：「枠 1223・1224」と「1224」＝一行（番号を並べ・一番若い 1223 で送る）・番号が違うだけの別の仕事はまとめない', '鳴らし直す 3件・枠 1223・1224・60分・data-no 1223 だけ・1225・1230 は別', o.b + '・' + (o.h.match(/枠 1223[^<]*/) || ['無い'])[0],
+      o.b === '鳴らし直す 3件' && o.h.indexOf('枠 1223・1224・60分進んでいない') >= 0 && o.h.indexOf('data-no="1224"') < 0 && cnt(o.h, /data-no="1223"/g) === 2 && o.h.indexOf('訳：ひとつの訳') >= 0 && o.h.indexOf('枠 1225・10分進んでいない') >= 0 && o.h.indexOf('枠 1230・20分進んでいない') >= 0);
+    T.ctx.keshiSend(btn('1223')); T.ctx.keshiSend(btn('1223')); T.ctx.narashiSend(btn('1230'));
+    add('まとめる（紙 1865）：まとめた行の「消す」は 1223 で一回・行ごと隠れる', "['keshi 1223','narashi 1230']・鳴らし直す 2件・1224 も出ない", JSON.stringify(T.sent) + '・' + T.E.btnNarashi.textContent, JSON.stringify(T.sent) === '["keshi 1223","narashi 1230"]' && T.E.btnNarashi.textContent === '鳴らし直す 2件' && T.E.narashiBox.innerHTML.indexOf('枠 1224') < 0 && T.E.narashiBox.innerHTML.indexOf('枠 1223') < 0); }
+  { const old = [{ no: '901', name: '止まった一', min: 40, over: 10 }, { no: '901', name: '止まった一', min: 50, over: 0 }, { no: '902', name: '枠 902・903：二', min: 50, over: 0 }, { no: '903', name: '三', min: 5, over: 0 }];
+    const o = nrPaint(old);
+    add('古い state.json（紙 1865）：te の欄がどの行にも無い＝今までと同じ（まとめない・分けない）', '鳴らし直す 4件・貼り待ち 無し・鳴らす 4', o.b + '・貼り待ち ' + hariN(o.h) + '・鳴らす ' + cnt(o.h, /nr-go/g), o.b === '鳴らし直す 4件' && hariN(o.h) === '無し' && cnt(o.h, /nr-go/g) === 4 && cnt(o.h, /枠 901・/g) === 2 && o.h.indexOf('枠 902・50分進んでいない') >= 0 && o.h.indexOf('止まった枠は無い') < 0); }
+  { const o = nrPaint([]), o2 = nrPaint([{ no: '901', name: '一', min: 40, over: 0, te: false }]);
+    add('0 件（紙 1865）：鳴らし直すの字だけ・貼り待ちの見出しは出さない', '鳴らし直す・止まった枠は無い。・貼り待ち 無し', o.b + '・貼り待ち ' + hariN(o.h), o.b === '鳴らし直す' && o.h.indexOf('止まった枠は無い。') >= 0 && o.h.indexOf('貼り待ち') < 0 && o2.b === '鳴らし直す 1件' && o2.h.indexOf('貼り待ち') < 0); }
+  { const o = nrPaint([{ no: '901', name: '一', min: 40, over: 0, te: false }, { no: '902', name: '二', min: 50, over: 0, why: '貼る', te: true }, { no: '903', name: '三', min: 60, over: 0, why: '貼る', te: true }]), T = o.T;
+    T.ctx.keshiSend(btn('902')); T.ctx.keshiSend(btn('902'));
+    const h = T.E.narashiBox.innerHTML;
+    add('消すの後（紙 1865）：貼り待ちの行を消す＝貼り待ち 2件→1件・鳴らし直すの件数は 1件のまま', "貼り待ち 1件・鳴らし直す 1件・['keshi 902']", '貼り待ち ' + hariN(h) + '・' + T.E.btnNarashi.textContent + '・' + JSON.stringify(T.sent), hariN(o.h) === '2' && hariN(h) === '1' && T.E.btnNarashi.textContent === '鳴らし直す 1件' && JSON.stringify(T.sent) === '["keshi 902"]' && h.indexOf('枠 902') < 0 && h.indexOf('枠 903') >= 0);
+    T.ctx.keshiSend(btn('901')); T.ctx.keshiSend(btn('901')); const h2 = T.E.narashiBox.innerHTML;
+    add('消すの後（紙 1865）：鳴らし直すの行を消す＝釦は「鳴らし直す」・貼り待ち 1件のまま', '鳴らし直す・貼り待ち 1件', T.E.btnNarashi.textContent + '・貼り待ち ' + hariN(h2), T.E.btnNarashi.textContent === '鳴らし直す' && hariN(h2) === '1' && h2.indexOf('鳴らせば動く枠は無い。') >= 0); }
   return R;
 }
 
@@ -609,6 +642,8 @@ function probeSource(scene) {
     o.rcFit = []; if (rcA) { var cs0 = getComputedStyle(rcA); o.rcEllipsis = (cs0.textOverflow === 'ellipsis'); var w0 = rcA.style.width; [390, 375, 360, 320].forEach(function (W) { /* 枠 1118（v383）：四角は幅が決まっている（74px）ので絞らずに測る */ var top = rcA.querySelector('.dai-top'), sub = rcA.querySelector('.dai-sub'); var over = (rcA.scrollWidth > rcA.clientWidth + 1) || (rcA.scrollHeight > rcA.clientHeight + 1); [top, sub].forEach(function (e) { if (e && (e.scrollWidth > e.clientWidth + 1)) { over = true; } }); o.rcFit.push({ w: W, over: over, h: Math.round(rcA.getBoundingClientRect().height), subLines: sub ? Math.round(sub.getBoundingClientRect().height / 16) : 0 }); }); rcA.style.width = w0; o.rcTop = (rcA.querySelector('.dai-top') || {}).textContent || ''; o.rcSub = (rcA.querySelector('.dai-sub') || {}).textContent || ''; o.rcHref = rcA.getAttribute('href') || ''; }
     /* 紙 1854（v413）：2台目の四角（#daiBox2）の字・色・押す先と、上の字が一行に収まるか（折れない）・四角から溢れないか */
     var b2e = document.getElementById('daiBox2'); if (b2e) { var t2e = b2e.querySelector('.dai-top'), s2e = b2e.querySelector('.dai-sub'), ln2 = 0; if (t2e && t2e.firstChild) { var rg2 = document.createRange(); rg2.selectNodeContents(t2e); var tops2 = {}; Array.prototype.forEach.call(rg2.getClientRects(), function (q) { if (q.width > 0) { tops2[Math.round(q.top)] = 1; } }); ln2 = Object.keys(tops2).length; } var ov2 = (b2e.scrollWidth > b2e.clientWidth + 1) || (b2e.scrollHeight > b2e.clientHeight + 1); [t2e, s2e].forEach(function (e) { if (e && e.scrollWidth > e.clientWidth + 1) { ov2 = true; } }); var r2e = b2e.getBoundingClientRect(); o.box2 = { top: t2e ? String(t2e.textContent || '').trim() : '', sub: s2e ? String(s2e.textContent || '').trim() : '', cls: b2e.className, href: b2e.getAttribute('href') || '', lines: ln2, over: ov2, right: Math.round(r2e.right), vw: document.documentElement.clientWidth, docOver: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 }; }
+    /* 紙 1865（v415）：鳴らし直すの釦の字と、開いた箱（#narashiBox）の中の釦・見出し・行が箱から横に溢れないか・釦の字が折れないか */
+    var nrB = document.getElementById('narashiBox'), nrBt = document.getElementById('btnNarashi'); if (nrB && !nrB.hidden && nrBt) { var lnN = function (e) { if (!e.firstChild) { return 0; } var rg = document.createRange(); rg.selectNodeContents(e); var tp = {}; Array.prototype.forEach.call(rg.getClientRects(), function (q) { if (q.width > 0) { tp[Math.round(q.top)] = 1; } }); return Object.keys(tp).length; }; var bRn = nrB.getBoundingClientRect(), badN = [], foldN = []; Array.prototype.forEach.call(nrB.querySelectorAll('button, .sh-h, .sh-i, .sh-t, .sh-m, .nr-bt'), function (e) { var q = e.getBoundingClientRect(); if (q.left < bRn.left - 0.5 || q.right > bRn.right + 0.5 || (e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1)) { badN.push(String(e.className || e.tagName) + '：' + txt(e).slice(0, 16)); } if (e.tagName === 'BUTTON' && lnN(e) > 1) { foldN.push(txt(e)); } }); if (lnN(nrBt) > 1) { foldN.push(txt(nrBt)); } var hhN = [].slice.call(nrB.querySelectorAll('.sh-h')).map(txt); o.nr1865 = { btn: txt(nrBt), btnOver: nrBt.scrollWidth > nrBt.clientWidth + 1, heads: hhN, go: nrB.querySelectorAll('.nr-go').length, ks: nrB.querySelectorAll('.nr-ks').length, bad: badN, fold: foldN, right: Math.round(bRn.right), vw: document.documentElement.clientWidth, docOver: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 }; }
     var hw = document.getElementById('headWait');
     o.headWait = hw ? String(hw.getAttribute('data-label') || hw.textContent || '').trim() : null;   /* v267：元の状態の字（data-label）で測る */
     o.headAct = hw ? String(hw.textContent || '').trim() : null; o.headActColor = hw ? hw.getAttribute('data-c') : null;
@@ -658,6 +693,7 @@ function probeSource(scene) {
   window.addEventListener('load', function () {
     if (S.openPa) { setTimeout(function () { var y = document.getElementById('btnYoten'), p = document.getElementById(S.openPa); if (y) { y.click(); } if (p) { p.click(); } }, Math.max(300, (S.settle || 1200) - 600)); }   /* 枠 1207・1211（v403）：要点の箱を開き、その釦の欄を開いた形で測る */
     if (S.openSteps) { setTimeout(function () { var sb = document.getElementById('btnSteps'); if (sb) { sb.click(); } }, Math.max(300, (S.settle || 1200) - 600)); }   /* 枠 1041（v376）：くわしくを押して開いた形で測る */
+    if (S.openNarashi) { setTimeout(function () { var nb = document.getElementById('btnNarashi'); if (nb) { nb.click(); } }, Math.max(300, (S.settle || 1200) - 600)); }   /* 紙 1865（v415）：鳴らし直すを押して開いた形で測る */
     setTimeout(function () {
       var o = measure();
       if (S.rows1219) {   /* 枠 1219（v406）：三つの段の子の id・場所・大きさ・溢れ。続けて釦を一つずつ二度（開いて閉じる）押し、要点の箱の「分かりやすく」→「カメラ」で #wakariIn が開くか（選びの窓は止める）、並べ直して控えに残るかを見る */
@@ -2996,6 +3032,23 @@ try {
       if (!b) { ng(vw + 'px：2台目の四角を測れない'); continue; }
       if (b.top === '記録待ち' && /\bdai-late\b/.test(b.cls) && !b.href && /[0-9]{2}:[0-9]{2}$/.test(b.sub)) { ok(vw + 'px：上「記録待ち」・黄・押せない・下「' + b.sub + '」'); } else { ng(vw + 'px：2台目の四角が「記録待ち」・黄・押せないでない：' + JSON.stringify(b)); }
       if (b.lines === 1 && !b.over && !b.docOver && b.right <= b.vw) { ok(vw + 'px：「記録待ち」が一行で折れず、四角・画面から溢れない（溢れ 0）'); } else { ng(vw + 'px：「記録待ち」が折れるか溢れる：' + JSON.stringify(b)); }
+    }
+  }
+  /* ---- 紙 1865（v415）：鳴らし直すを開いた箱。3 件とも te が真（今の state.json の形）と、混ざり（長い名と訳）で、320px と 390px の折れ・溢れが 0 ---- */
+  head('紙 1865 鳴らし直すと貼り待ち（320・390px・折れ・溢れ 0）');
+  {
+    const longW = '本人の手が要る：' + '長い訳の字'.repeat(12);
+    const S65 = [['3 件とも te が真', [{ no: '1216', name: '枠 1216：控えの預けを直し、跡の無い枠を確かめる', min: 518, over: 659, why: '本人の手が要る：控えの押しにも門を掛けるか', te: true }, { no: '1216', name: '枠 1216：今：控えを打ち直して commit と押しを見る', min: 421, over: 392, why: '本人の手が要る：控えの押しにも門を掛けるか', te: true }, { no: '1226', name: '枠 1226：今：札', min: 344, over: 347, why: '本人の手が要る：10 時ごろの一回の貼りだけ', te: true }, { no: '1229', name: '枠 1229：今：裏取り', min: 120, over: 30, why: '本人の手が要る：実機で見る', te: true }], '鳴らし直す', ['貼り待ち 3件'], 0, 3],
+      ['混ざり', [{ no: '1223', name: '枠 1223・1224：' + '長い名の字'.repeat(10), min: 60, over: 15, why: longW, te: false }, { no: '1224', name: '枠 1224：あと', min: 30, over: 0, te: false }, { no: '1230', name: '枠 1230：貼る', min: 20, over: 0, why: longW, te: true }], '鳴らし直す 1件', ['貼り待ち 1件'], 1, 2]];
+    for (const [nm, rows, wantB, wantH, wantGo, wantKs] of S65) {
+      for (const [vw, vh] of [[320, 640], [390, 844]]) {
+        const st = Object.assign({}, ST['手待ち'], { panelView: { stall: { at: now - 60, rows: rows } } });
+        const r = run(tmp, { state: st, notices: MIX, settle: 1500, openNarashi: true }, vw, vh), n = r && r.nr1865;
+        if (!n) { ng(nm + '・' + vw + 'px：鳴らし直すの箱を測れない'); continue; }
+        const hh = n.heads.filter(x => /^貼り待ち/.test(x));
+        if (n.btn === wantB && JSON.stringify(hh) === JSON.stringify(wantH) && n.go === wantGo && n.ks === wantKs) { ok(nm + '・' + vw + 'px：釦「' + n.btn + '」・' + hh.join('') + '・鳴らす ' + n.go + '・消す ' + n.ks); } else { ng(nm + '・' + vw + 'px：釦・見出し・数が違う：' + JSON.stringify(n)); }
+        if (!n.bad.length && !n.fold.length && !n.btnOver && !n.docOver && n.right <= n.vw) { ok(nm + '・' + vw + 'px：折れ 0・溢れ 0（箱・画面）'); } else { ng(nm + '・' + vw + 'px：折れるか溢れる：' + JSON.stringify({ bad: n.bad, fold: n.fold, btnOver: n.btnOver, docOver: n.docOver, right: n.right, vw: n.vw })); }
+      }
     }
   }
   /* ---- ⑤の三 最後の合図と刻をそのまま・パネルの下の数（v181・2026-11-20 本人の枠） ---- */

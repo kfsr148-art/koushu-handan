@@ -336,17 +336,40 @@
     /* 枠 1197（v405・本人 12-29 19:05・21:02）：「消す」を送れた行はこの端末で隠す（kh_keshi に刻）。届いた state.json の一覧にもう無い枠の刻は捨てる（次に止まった時はまた出る）。隠した行は釦の件数からも引く */
     var kh = lsObj(KS_KEY) || {}, khAll = rows.map(function (x) { return String(x.no); }), khCut = Object.keys(kh).filter(function (k) { return S && khAll.indexOf(k) < 0; });
     if (khCut.length) { khCut.forEach(function (k) { delete kh[k]; }); lsPut(KS_KEY, Object.keys(kh).length ? kh : null); }
-    rows = rows.filter(function (x) { return !kh[String(x.no)]; });
+    /* 紙 1865（v415・本人 12-30 10:28）：te の欄が一つでも在る state.json では、①同じ枠の番号の行と、名の頭が「枠 1223・1224」の形でもう一方の番号の行も在る行を一つにまとめ（番号を並べる・分は長い方・訳は在る方・送るのは一番若い番号）、
+       ②te が真の行を「貼り待ち」に分ける（「鳴らす」は出さない・「消す」は残す・釦の件数は鳴らし直すの行だけ）。te の欄がどの行にも無い古い state.json は今までと同じ（まとめない・分けない） */
+    var hasTe = rows.some(function (x) { return Object.prototype.hasOwnProperty.call(x, 'te'); });
+    if (hasTe) {
+      var grp = [], byNo = {};
+      rows.forEach(function (x) {
+        var nos = [String(x.no)], mm = /^枠 ([0-9]{1,5}(?:・[0-9]{1,5})+)/.exec(String(x.name || ''));
+        if (mm) { mm[1].split('・').forEach(function (n) { if (nos.indexOf(n) < 0 && rows.some(function (y) { return String(y.no) === n; })) { nos.push(n); } }); }
+        var hit = []; nos.forEach(function (n) { var g = byNo[n]; if (g && hit.indexOf(g) < 0) { hit.push(g); } });
+        var g = hit[0] || { nos: [], rows: [] }; if (!hit.length) { grp.push(g); }
+        hit.slice(1).forEach(function (h) { h.nos.forEach(function (n) { if (g.nos.indexOf(n) < 0) { g.nos.push(n); } }); g.rows = g.rows.concat(h.rows); grp.splice(grp.indexOf(h), 1); });
+        nos.forEach(function (n) { if (g.nos.indexOf(n) < 0) { g.nos.push(n); } }); g.rows.push(x); g.nos.forEach(function (n) { byNo[n] = g; });
+      });
+      rows = grp.map(function (g) {
+        var nos = g.nos.slice().sort(function (p, q) { return Number(p) - Number(q); }), f = g.rows.filter(function (y) { return String(y.no) === nos[0]; })[0] || g.rows[0], why = '';
+        g.rows.forEach(function (y) { if (!why && typeof y.why === 'string' && y.why.trim()) { why = y.why; } });
+        return { no: nos[0], nos: nos, name: f.name, min: Math.max.apply(null, g.rows.map(function (y) { return y.min | 0; })), over: Math.max.apply(null, g.rows.map(function (y) { return y.over | 0; })), why: why, te: g.rows.some(function (y) { return y.te === true; }) };
+      });
+    }
+    rows = rows.filter(function (x) { return !(x.nos || [String(x.no)]).some(function (n) { return kh[n]; }); });
+    var hari = hasTe ? rows.filter(function (x) { return x.te === true; }) : [];
+    if (hasTe) { rows = rows.filter(function (x) { return x.te !== true; }); }
     if (b) { b.textContent = rows.length ? '鳴らし直す ' + rows.length + '件' : '鳴らし直す'; b.setAttribute('aria-expanded', narashiOpen ? 'true' : 'false'); }
     if (!box) { return; } box.hidden = !narashiOpen; if (!narashiOpen) { return; }
+    var rowH = function (x, go) {
+      var no = String(x.no), st = narashiSent[no], at = narashiAt(no, nowS), lab = st ? st.t : (at ? '鳴らした ' + hmJst(at) : '鳴らす'), off = !!(st && st.busy) || !!at;
+      /* 枠 1221（v407・本人 12-29 21:53）：一代目が足す why（訳の一行）と te（本人の手が要るか）を枠の名の下に一行。why も te も無い行は今のまま。長い字は .nr-why で折り返して全部見せる */
+      var why = (typeof x.why === 'string') ? x.why.trim() : '', te = x.te === true;
+      var whyL = (why || te) ? '<span class="sh-m nr-why">' + (te ? '<b class="nr-te">手が要る</b>' + (why ? '・' : '') : '') + (why ? '訳：' + esc(why) : '') + '</span>' : '';
+      return '<div class="sh-i ht-i"><span class="ht-b"><span class="sh-t">枠 ' + esc((x.nos || [no]).join('・')) + '・' + (x.min | 0) + '分進んでいない</span><span class="sh-m">' + esc(String(x.name || '')) + ((x.over | 0) > 0 ? '・見込みを ' + (x.over | 0) + '分過ぎた' : '') + '</span>' + whyL + '</span><span class="nr-bt">' + (go ? '<button type="button" class="cpall ht-go nr-go" data-no="' + esc(no) + '"' + (off ? ' disabled' : '') + '>' + esc(lab) + '</button>' : '') + keshiCell(no) + '</span></div>';
+    };
     box.innerHTML = '<div class="sh-h">止まった枠（見込みの刻を過ぎて段が進んでいない）' + (S && Number(S.at) > 0 ? '・' + hmJst(S.at) + ' に見た' : '') + '</div>'
-      + (rows.length ? rows.map(function (x) {
-        var no = String(x.no), st = narashiSent[no], at = narashiAt(no, nowS), lab = st ? st.t : (at ? '鳴らした ' + hmJst(at) : '鳴らす'), off = !!(st && st.busy) || !!at;
-        /* 枠 1221（v407・本人 12-29 21:53）：一代目が足す why（訳の一行）と te（本人の手が要るか）を枠の名の下に一行。why も te も無い行は今のまま。長い字は .nr-why で折り返して全部見せる */
-        var why = (typeof x.why === 'string') ? x.why.trim() : '', te = x.te === true;
-        var whyL = (why || te) ? '<span class="sh-m nr-why">' + (te ? '<b class="nr-te">手が要る</b>' + (why ? '・' : '') : '') + (why ? '訳：' + esc(why) : '') + '</span>' : '';
-        return '<div class="sh-i ht-i"><span class="ht-b"><span class="sh-t">枠 ' + esc(no) + '・' + (x.min | 0) + '分進んでいない</span><span class="sh-m">' + esc(String(x.name || '')) + ((x.over | 0) > 0 ? '・見込みを ' + (x.over | 0) + '分過ぎた' : '') + '</span>' + whyL + '</span><span class="nr-bt"><button type="button" class="cpall ht-go nr-go" data-no="' + esc(no) + '"' + (off ? ' disabled' : '') + '>' + esc(lab) + '</button>' + keshiCell(no) + '</span></div>';
-      }).join('') : '<p class="sh-i">' + (S ? '止まった枠は無い。' : '止まった枠の様子がまだ届いていない（VAIO の見張りが次に state.json を書くと出る）。') + '</p>');
+      + (rows.length ? rows.map(function (x) { return rowH(x, true); }).join('') : '<p class="sh-i">' + (S ? (hari.length ? '鳴らせば動く枠は無い。' : '止まった枠は無い。') : '止まった枠の様子がまだ届いていない（VAIO の見張りが次に state.json を書くと出る）。') + '</p>')
+      + (hari.length ? '<div class="sh-h">貼り待ち ' + hari.length + '件</div>' + hari.map(function (x) { return rowH(x, false); }).join('') : '');
   }
   /* 枠 1135（v385）：休みの一行と釦の送り（yasumiSend・押しの受け）は、監視の図（paintKanshi）より前へ移した（図は見るだけ・枠 1118 の決め。中身は v384 のまま） */
   /* 枠 1115 足し1 の 3・4（v384）：監視の箱の下に、一代目の休みの一行（見張り中／休み（手・HH:MM まで）／休み（自動））と、Claude を通さない手の入り切りの釦（休ませる／起こす）。
