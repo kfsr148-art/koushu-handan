@@ -107,6 +107,7 @@ jobs:
         run: |
           N=$(find collected -name '*.m4a' 2>/dev/null | wc -l)
           echo "出来た声 ${N}本"
+          OCHI=0   # 紙 1924：読みの関門で外した声の数
           if [ "$N" -eq 0 ]; then echo "新しい声は無かった"; exit 0; fi
           # 枠 555：読みの関門。作った声のカナ（kana-made-s*.tsv）をまとめて tools/voice-yomi-gate.js に掛け、終了1なら押さずに落とす。関門の台本かカナが無い時は飛ばす。kind=kana の時は呼ばない
           if [ "${{ github.event.inputs.kind }}" != "kana" ] && [ -f tools/voice-yomi-gate.js ]; then
@@ -120,7 +121,15 @@ jobs:
               GATE=$?
               set -e
               rm -f kana-made-all.tsv
-              if [ "$GATE" -eq 1 ]; then echo "押さない：読みの関門で読み違いが見つかった（reports/voice-m4a-out/yomi-gate.tsv）"; head -20 reports/voice-m4a-out/yomi-gate.tsv 2>/dev/null || true; exit 1; fi
+              # 紙 1924：関門で違いの出た声だけを外して（声とそのカナの行を collected から消す）、残りを押す。外した声は voice/ に入らないので、読みを直して同じ命令を起こせばその本だけ作り直す（1 本の落ちで全部を作り直さない）。関門そのものは変えない
+              if [ "$GATE" -eq 1 ]; then
+                echo "読みの関門で読み違いが見つかった（reports/voice-m4a-out/yomi-gate.tsv）：その声だけ外して残りを押す"; head -40 reports/voice-m4a-out/yomi-gate.tsv 2>/dev/null || true
+                OCHI=$(node -e "const fs=require('fs'),p=require('path');const bad=new Set(fs.readFileSync('reports/voice-m4a-out/yomi-gate.tsv','utf8').split(/\r?\n/).filter(l=>l&&l[0]!=='#').map(l=>l.split('\t')[0]).filter(Boolean));let n=0;const walk=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const q=p.join(d,e.name);if(e.isDirectory()){walk(q);}else if(/[.]m4a$/.test(e.name)&&bad.has(e.name.replace(/[.]m4a$/,'.wav.wav'))){fs.unlinkSync(q);n++;}else if(/^kana-made-s.*[.]tsv$/.test(e.name)){const L=fs.readFileSync(q,'utf8').split('\n');fs.writeFileSync(q,L.filter(l=>!bad.has(l.split('\t')[0])).join('\n'));}}};walk('collected');console.log(n);")
+                N=$(find collected -name '*.m4a' 2>/dev/null | wc -l)
+                echo "関門で外した声 ${OCHI}本／押す声 ${N}本"
+                git add -f --sparse -- reports/voice-m4a-out/yomi-gate.tsv
+                if [ "$N" -eq 0 ]; then echo "押す声が残らなかった"; exit 1; fi
+              fi
               if [ "$GATE" -ne 0 ]; then echo "読みの関門が走れなかった（終了 ${GATE}）・押さない"; exit 1; fi
             else
               echo "読みの関門：カナの tsv が無いので飛ばす"
@@ -151,7 +160,7 @@ jobs:
             for f in reports/w707-loud-after.md reports/w707-loud-after.tsv; do if [ -f "$f" ]; then git add -f --sparse -- "$f"; fi; done
           fi
           # 枠 三百五十八：押す前の見張り。足す物は直下の *.m4a だけ。ほかの物が混じっていたら押さず、ntfy で知らせて止まる（枝の作りかけが main へ運ばれて配信が止まった 11-25 の再発を防ぐ）
-          OTHER=$(git diff --cached --name-only | grep -v -E '^voice/.+[.]m4a$|^reports/voice-kana[.]tsv$|^reports/w707-loud-after[.](md|tsv)$' || true)   # 枠 586：足す物は voice/ の下の *.m4a だけ（枠 707：level の測りの二つも）
+          OTHER=$(git diff --cached --name-only | grep -v -E '^voice/.+[.]m4a$|^reports/voice-kana[.]tsv$|^reports/w707-loud-after[.](md|tsv)$|^reports/voice-m4a-out/yomi-gate[.]tsv$' || true)   # 枠 586：足す物は voice/ の下の *.m4a だけ（枠 707：level の測りの二つも・紙 1924：関門で外した声の表も）
           if [ -n "$OTHER" ]; then
             echo "押さない：voice/ の下の *.m4a 以外が混じっている：$OTHER"
             curl -s -H "Title: voice-m4a: stopped before push (non-m4a mixed)" -d "workflow=${{ github.workflow }} ref=${{ github.ref }} mixed: $(echo "$OTHER" | head -5 | tr '\n' ' ')" "https://ntfy.sh/${{ secrets.NTFY_TOPIC }}" > /dev/null || true
@@ -161,6 +170,7 @@ jobs:
           for i in 1 2 3 4 5; do
             if git push -q origin HEAD:main; then
               echo "押し戻した"
+              if [ "$OCHI" -ne 0 ]; then echo "読みの関門で外した声 ${OCHI}本は入れていない（reports/voice-m4a-out/yomi-gate.tsv）。読みを直して同じ命令をもう一度起こせば、その本だけ作る"; exit 1; fi   # 紙 1924
               if [ "$MISSING" -ne 0 ]; then echo "声が揃っていないので、配りは呼ばない（同じ命令をもう一度起こせば続きから作る）"; exit 1; fi
               # 枠 557 二：新しい名の声が公開の荷の台帳（voice-used.txt）にまだ無い時は、検査と配信を起こさない（12-08 13:29 の落ち＝台帳の作り直しより先に検査が走り ④ が11本で落ちた）。台帳を作り直した押しが check.yml を起こす
               NOTIN=$(for f in collected/*.m4a; do [ -e "$f" ] || continue; b=$(basename "$f"); grep -qxF "$b" voice-used.txt || echo "$b"; done | wc -l)   # 枠 707：level は collected の直下に声が無い（glob が残る）ので数えない
