@@ -1,0 +1,16 @@
+MODE=a 置き場=C:\Users\kokoa\research\w1893-utsushi\a-161749
+秒=37.6 分=0.63
+押せた紙=7/8 止まった=1（同じファイルの書きかけ 0・錠 0・取り込みのぶつかり 1・commit できず 0）
+待った・やり直した=2（先を越された 2・錠 0・後に回した 0）
+変更 13 件（紙 11・もう一台 2）：遠くに入った=11 手元に残った=2（木）+0（枝・stash） 失った=0
+巻き込み（ほかの紙の commit に混ざって入った）=0
+遠くの main：seed → tadai1 → p4 → tadai2 → p3 → p1 → p7 → p6 → p5 → p8
+p1: 押した 1 @26.8
+p2: 止まった 8 取り込みがぶつかった（枝 p2 に残る） @22.5
+p3: 先を越された 1 @16.0 / 押した 2 @20.0
+p4: 先を越された 1 @8.2 / 押した 2 @12.0
+p5: 押した 1 @35.6
+p6: 押した 1 @32.3
+p7: 押した 1 @29.5
+p8: 押した 1 @39.9
+一件ずつ：p1:note=toi p1:kana=toi p2:note=ki p2:kana=ki p3:note=toi p3:kana=toi p4:note=toi p5:note=toi p6:note=toi p7:note=toi p8:note=toi tadai1=toi tadai2=toi

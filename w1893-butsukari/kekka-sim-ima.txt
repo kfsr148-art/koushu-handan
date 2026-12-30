@@ -1,0 +1,16 @@
+MODE=ima 置き場=C:\Users\kokoa\research\w1893-utsushi\ima-161923
+秒=15.8 分=0.26
+押せた紙=2/8 止まった=6（同じファイルの書きかけ 1・錠 4・取り込みのぶつかり 1・commit できず 0）
+待った・やり直した=29（先を越された 4・錠 25・後に回した 0）
+変更 13 件（紙 11・もう一台 2）：遠くに入った=9 手元に残った=4（木）+0（枝・stash） 失った=0
+巻き込み（ほかの紙の commit に混ざって入った）=2（p1→p2(voice-kana.tsv) p3→p2(voice-kana.tsv)）
+遠くの main：seed → tadai1 → tadai2 → p4 → p6 → p2 → p7
+p1: 錠 add @9.9 / 錠 add @11.1 / 錠 add @12.3 / 錠 add @13.5 / 止まった 錠 add @14.5
+p2: 錠 add @8.9 / 錠 commit @10.9 / 錠 commit @12.2 / 先を越された 1 @14.9 / 先を越された 2 @18.2 / 押した 3 @20.7
+p3: 錠 add @8.3 / 錠 add @9.4 / 錠 add @10.5 / 錠 add @11.8 / 止まった 錠 add @12.8
+p4: 先を越された 1 @12.3 / 止まった 7 同じファイルの書きかけ reports/voice-kana.tsv @13.0
+p5: 錠 add @10.3 / 錠 add @11.4 / 錠 add @12.5 / 錠 add @13.7 / 止まった 錠 add @14.7
+p6: 錠 add @9.3 / 錠 add @10.4 / 先を越された 1 @13.5 / 止まった 8 取り込みがぶつかった fatal: Unexpected stash response: '' @14.6
+p7: 錠 add @8.4 / 錠 add @9.6 / 錠 commit @11.7 / 錠 commit @12.8 / 押した 1 @21.3
+p8: 錠 add @7.4 / 錠 add @8.5 / 錠 add @9.7 / 錠 add @10.9 / 止まった 錠 add @11.9
+一件ずつ：p1:note=ki p1:kana=toi p2:note=toi p2:kana=toi p3:note=ki p3:kana=toi p4:note=toi p5:note=ki p6:note=toi p7:note=toi p8:note=ki tadai1=toi tadai2=toi

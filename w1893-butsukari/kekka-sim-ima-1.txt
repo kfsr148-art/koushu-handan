@@ -1,0 +1,16 @@
+fatal: path 'w-p4/note.txt' exists on disk, but not in 'refs/toi/main'
+MODE=ima 置き場=C:\Users\kokoa\research\w1893-utsushi\ima-161705
+秒=20.6 分=0.34
+押せた紙=7/8 止まった=2（同じファイルの書きかけ 0・錠 1・取り込みのぶつかり 0・commit できず 1）
+待った・やり直した=18（先を越された 2・錠 16・後に回した 0）
+変更 13 件（紙 11・もう一台 2）：遠くに入った=12 手元に残った=1（木）+0（枝・stash） 失った=0
+遠くの main：seed → tadai1 → tadai2 → p8 → p7 → p3 → p1 → p6 → p2 → p5
+p1: 錠 add @7.6 / 押した 1 @20.5
+p2: 錠 add @7.0 / 錠 add @8.3 / 錠 add @9.5 / 押した 1 @22.7
+p3: 錠 add @6.1 / 押した 1 @19.7
+p4: 錠 add @4.6 / 錠 commit @7.0 / 錠 commit @8.4 / 錠 commit @9.7 / 錠 commit @11.0 / 止まった 錠 commit @12.0 / 止まった commit できず index.lock @12.0
+p5: 錠 add @7.6 / 錠 add @8.9 / 錠 add @10.6 / 押した 1 @23.8
+p6: 錠 add @7.0 / 錠 add @8.4 / 押した 1 @21.5
+p7: 押した 1 @19.2
+p8: 先を越された 1 @9.4 / 錠 rebase @11.6 / 先を越された 2 @15.6 / 押した 3 @18.7
+一件ずつ：p1:note=toi p1:kana=toi p2:note=toi p2:kana=toi p3:note=toi p3:kana=toi p4:note=ki p5:note=toi p6:note=toi p7:note=toi p8:note=toi tadai1=toi tadai2=toi

@@ -1,0 +1,606 @@
+{
+ "since": "2026-12-27T15:00:00Z",
+ "files": 241,
+ "hitFiles": 38,
+ "byKind": {
+  "kakikake": 18,
+  "jou": 14,
+  "sakini": 5,
+  "torikomi": 12
+ },
+ "rows": [
+  {
+   "n": "kekka/1758-haitta-ka.md",
+   "head": "2026-12-28 22:59",
+   "mark": "OWARI",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "STOP koushu-handan: working tree has local changes (1 tracked files), nothing overwritten:"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1761-genba-wo-miru.md",
+   "head": "2026-12-28 23:11",
+   "mark": "OWARI",
+   "kinds": [
+    "jou"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "jou": [
+     "- `index.lock`・MERGE_HEAD・rebase などの途中の印は残っていません。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1789-yt-sagasu-kagi-nashi.md",
+   "head": "2026-12-29 19:20",
+   "mark": "TOCHUU",
+   "kinds": [
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "torikomi": [
+     "- 「CLAUDE.md Rule vs Hook: A Conflicting Prompt Beat the Rule 3 of 3 Times on Opus 5.6」 https://www.youtube.com/watch?v=QkrgD5B9MHw"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1790-sumi-tashikame-1.md",
+   "head": "2026-12-29 19:21",
+   "mark": "OWARI",
+   "kinds": [
+    "jou"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "jou": [
+     "| 961 | 控えの預けの落ちを直し、異変に出す | 「次の 05:00 の回が自動で通った記録」が無い。12-23〜12-29 の commit は 0 件。押せない日が続いた時の赤も、今の state.json に無い。 | gh api の預け先の commits／arc",
+     "- 982：c093f1988・b51ac7884・95a7a6176 は origin/main に入っている。今の .git/index.lock は無い"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1797-oshinaoshi.md",
+   "head": "2026-12-29 20:44",
+   "mark": "TOCHUU",
+   "kinds": [
+    "kakikake",
+    "sakini",
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "作りかけの変更があった場合は、試しの後も全部一字も変わらず残りました（stash 0・rebase の途中で止まった物 0）。最終の一枚では、ぶつかり・別の訳・ほかの置き場・二代目の形・同じファイル・4 回・毎回・1 回（本物の git-heavy.sh）・30 秒の待ちを、もう"
+    ],
+    "sakini": [
+     "4. 追い越しの見分け方：`遠くの commit（…）が手元に無く`・`fetch first`・`non-fast-forward` のどれかがあり、ほかの訳の字が一つも無い時だけです。ほかの訳の字は `NG `・`NG n件`・`ファイルが消える（`・`台詞の二冊`・`秘密の",
+     "| 6 | 5 回とも先を越された。押していない（一代目だけ `ntfy-say.ps1` で一通） |"
+    ],
+    "torikomi": [
+     "| 8 | 取り込みがぶつかって `rebase --abort` で戻した／autostash が戻せなかった／作りかけの字が変わった |",
+     "作りかけの変更があった場合は、試しの後も全部一字も変わらず残りました（stash 0・rebase の途中で止まった物 0）。最終の一枚では、ぶつかり・別の訳・ほかの置き場・二代目の形・同じファイル・4 回・毎回・1 回（本物の git-heavy.sh）・30 秒の待ちを、もう"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1800-oshinaoshi-zenbun.md",
+   "head": "2026-12-29 21:11",
+   "mark": "OWARI",
+   "kinds": [
+    "kakikake",
+    "jou",
+    "sakini",
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "Write-Output ('作りかけの変更が先に入った commit と同じファイルに在る（' + (($sameD | Select-Object -First 5) -join '・') + '）。取り込まずに止めた。押していない')",
+     "if ($stash1 -gt $stash0) { Write-Output 'autostash が戻せなかった（作りかけの変更は git stash に残っている）。押していない'; exit 8 }"
+    ],
+    "jou": [
+     "# push-mine.ps1 — **手で押すときも、常駐と同じ錠を通す**（2026-09-05・手押しの錠-1）。"
+    ],
+    "sakini": [
+     "#   枠 1797：koushu-handan で「先を越された」で弾かれた時だけ、待って取り込んで押し直す（5 回まで）。",
+     "#     終わりの番号：6＝5 回とも先を越された／7＝先に入った commit と同じファイル（取り込まず）／8＝取り込みがぶつかった・戻せなかった"
+    ],
+    "torikomi": [
+     "#     終わりの番号：6＝5 回とも先を越された／7＝先に入った commit と同じファイル（取り込まず）／8＝取り込みがぶつかった・戻せなかった",
+     "Write-Output ('取り込みがぶつかった（' + $rb + '）。rebase --abort で元に戻して止めた。押していない')"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1806-dekita-to-kabe.md",
+   "head": "2026-12-29 23:00",
+   "mark": "TOCHUU",
+   "kinds": [
+    "sakini"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "sakini": [
+     "! [rejected]            main -> main (non-fast-forward)",
+     "- (4) push-mine.ps1：secret-gate・pre-push は通りましたが、git push が non-fast-forward で断られました。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1808-ireru-14b.md",
+   "head": "2026-12-29 23:33",
+   "mark": "TOCHUU",
+   "kinds": [
+    "jou"
+   ],
+   "waitSec": 1200,
+   "hit": {
+    "jou": [
+     "| F 押しの錠が持たれている | 入れていない（押し）・変えない |"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1811-ireru-15.md",
+   "head": "2026-12-30 01:17",
+   "mark": "OWARI",
+   "kinds": [
+    "jou"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "jou": [
+     "- 前と後の SHA256・控え（`.bak-20261230-w1811`）・押しの錠・走りの lock の確かめ・違えば五つとも戻す所は、ireru14 と同じです。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1814-ireru-16.md",
+   "head": "2026-12-30 02:14",
+   "mark": "OWARI",
+   "kinds": [
+    "kakikake",
+    "jou",
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "- **効かない所②：同じ clone**：働き手は 8 本とも同じ一つの clone で編集・commit します。index.lock のぶつかり、他の働き手の書きかけを add してしまう事、`switch -C main` が他の働き手の作業木を動かす事は守られていません"
+    ],
+    "jou": [
+     "- **押しの錠**（`Local\\ClaudeGitPushGate`）：一つずつで、数に関わらないので 8 本でもそのまま効きます。",
+     "- **効かない所②：同じ clone**：働き手は 8 本とも同じ一つの clone で編集・commit します。index.lock のぶつかり、他の働き手の書きかけを add してしまう事、`switch -C main` が他の働き手の作業木を動かす事は守られていません"
+    ],
+    "torikomi": [
+     "- 取り込みは `git-heavy.sh -- merge --no-edit origin/main` で、ぶつかりはありませんでした。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1824-ireru-17.md",
+   "head": "2026-12-30 02:48",
+   "mark": "TOCHUU",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "- **押す前に、ほかの働き手の commit を取り込みました：** origin が一つ先へ進んでいたので、押す前に `git-heavy.sh -- merge origin/main` で取り込みました。作業木の `parts/panel/parts.json` はほかの"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1827-butsukari.md",
+   "head": "2026-12-30 04:03",
+   "mark": "OWARI",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "- **巻き込む git**：`add -A`・`add .`・`commit -a`・`stash`・枝の切り替え・`restore`・`checkout --` は、ほかの働き手の書きかけが在る時だけ断ります。名指しの add・commit、`git-heavy.sh`、`p",
+     "- **紙に無い足し**：名指しの無い `git commit` は、ほかの働き手が add 済みの書きかけが index に入っている時だけ断ります。「A の書きかけを巻き込む git」に当たると見て足しました。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1829-mada.md",
+   "head": "2026-12-30 04:03",
+   "mark": "OWARI",
+   "kinds": [
+    "jou"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "jou": [
+     "3. pre-commit を走らせて commit しました（`bc4602645`）。一度、ほかの紙の git が `index.lock` を握っていて断られたので、その鍵が外れるのを待ち、`w1829` だけを名指しして commit し直しました。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1832-mimi-kumikomi.md",
+   "head": "2026-12-30 05:09",
+   "mark": "OWARI",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "手元には commit していない物が残っている。`parts/panel/parts.json` の変更と `w1828/` などはほかの働き手の物と見て触っていない。`w1832-mimi/narabe.js`・`w1832-mimi/out/` は前の回の試しの書きかけで、"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1833-w1828-hozon.md",
+   "head": "2026-12-30 05:09",
+   "mark": "OWARI",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "3. **commit した**：五つだけを名指しで add して commit しました。ほかの働き手の書きかけ（`parts/panel/parts.json` の変更、`w1834/` などの新しいファイル）は add も stash もしていません。",
+     "4. **取り込んだ**：fetch すると、origin/main が `fa19315f7`（post-publish の結果だけ）に一つ進んでいました。rebase だと書きかけを一度 stash しないと進められないので、`git-heavy.sh -- merge -q"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1835-ireru-18.md",
+   "head": "2026-12-30 05:11",
+   "mark": "OWARI",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "- 置き場に足したのは `w1835-ireru/` の 26 個だけです。前から在った書きかけ（parts/panel/parts.json など）は触っていません。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1836-mimi-koe-3.md",
+   "head": "2026-12-30 05:12",
+   "mark": "TOCHUU",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "- ほかの働き手の書きかけ（`parts/panel/parts.json`、追跡していないファイル）は add も stash もしていません。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1838-mimi-tateru.md",
+   "head": "2026-12-30 05:56",
+   "mark": "TOCHUU",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "- ほかの働き手の書きかけ（`parts/panel/parts.json` と、追跡していないファイル）は add していません。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1845-mimi2-kyoto.md",
+   "head": "2026-12-30 06:43",
+   "mark": "OWARI",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "- 作業木の `kaeri/osaka.tsv`・`kaeri/std.tsv`（ほかの紙の物）、`tehon.js` の書きかけの直し、`shin.tsv` には触っていません。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1853-mimi-tateru-3.md",
+   "head": "2026-12-30 08:44",
+   "mark": "TOCHUU",
+   "kinds": [
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "torikomi": [
+     "1. `git-heavy.sh` で origin/main を取り込み、v1663 をその上に載せ直します。hazusu.tsv や本体の部品が重なっていれば前へ直し、関門を回し直してから push-mine.ps1 で押します。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1857-mimi-tateru-4.md",
+   "head": "2026-12-30 10:29",
+   "mark": "TOCHUU",
+   "kinds": [
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "torikomi": [
+     "- 押す前に `git-heavy.sh -- merge --no-edit origin/main` で取り込みました。重なりはありませんでした（取り込んだのはパネルの 6 ファイル）。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1861-hori-sumi.md",
+   "head": "2026-12-30 14:08",
+   "mark": "OWARI",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "- 木には前から、ほかの手の書きかけ（声の m4a・reports/voice-kana.tsv など）が commit されずに残っていました。触らず、commit にも入れていません。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1863-tsukawanai-setsumei.md",
+   "head": "2026-12-30 12:17",
+   "mark": "OWARI",
+   "kinds": [
+    "sakini"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "sakini": [
+     "- 1 回目：oseru は ok（mita 1863）、pre-push と secret-gate も通りましたが、`! [rejected] main -> main (non-fast-forward)` で断られました。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1873-himitsu-henji.md",
+   "head": "2026-12-30 14:44",
+   "mark": "OWARI",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "clone に在る他の書きかけ（voice など）は私の物ではないので、触っていません。`%TEMP%\\w1873` と `%TEMP%\\w1873-k07` は消さずに残してあります。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1874-haru-1863.md",
+   "head": "2026-12-30 14:45",
+   "mark": "TOCHUU",
+   "kinds": [
+    "kakikake",
+    "jou",
+    "sakini"
+   ],
+   "waitSec": 1230,
+   "hit": {
+    "kakikake": [
+     "作りかけの変更が先に入った commit と同じファイルに在る（reports/voice-kana.tsv）。取り込まずに止めた。押していない",
+     "- clone の作業木には私の物でない書きかけの変更（`reports/voice-kana.tsv`・`voice-plan/redo.txt`・`voice-user-dict.json`・`voice/advy/…` の m4a 多数）があり、それが先の commit と"
+    ],
+    "jou": [
+     "- ireru18 の 3 の段と同じ待ち方で、10 秒おきに 20 分まで待ちます（押しの錠・`nidaime-shigoto.lock`・`nidaime-slot-*.lock` を見る）。"
+    ],
+    "sakini": [
+     "! [rejected]            main -> main (non-fast-forward)",
+     "先を越された。30 秒待ってから取り込む"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1877-mimi3-std.md",
+   "head": "2026-12-30 14:49",
+   "mark": "TOCHUU",
+   "kinds": [
+    "jou"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "jou": [
+     "fatal: Unable to create 'C:/Users/kokoa/Desktop/mahjong/koushu-handan/.git/index.lock': File exists.",
+     "- 鍵のファイル `.git/index.lock` は 12-30 15:10:27 にでき、中身は 0 バイトです。紙 1874 の commit `09363de76`（15:10:26）と同じ秒で、19 分経っても残っていました。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1878-mimi3-osaka.md",
+   "head": "2026-12-30 14:50",
+   "mark": "TOCHUU",
+   "kinds": [
+    "jou"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "jou": [
+     "- (3) commit は pre-commit が走って「部品 12 は koushu-handan.html と一字も違わない」「部品 10 は panel.html と一字も違わない」と出て、通りました。一度目と二度目は、ほかの紙の git が持っていた index.lo"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1880-mimi3-hakata.md",
+   "head": "2026-12-30 15:50",
+   "mark": "TOCHUU",
+   "kinds": [
+    "kakikake",
+    "jou"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "- `.git/index.lock` は 15:48:54 の物で 2,621,440 バイト（index 本体は 6,810,141 バイト）。書きかけで残った物に見えます。"
+    ],
+    "jou": [
+     "error: Unable to create 'C:/Users/kokoa/Desktop/mahjong/koushu-handan/.git/index.lock': File exists.",
+     "- `.git/index.lock` は 15:48:54 の物で 2,621,440 バイト（index 本体は 6,810,141 バイト）。書きかけで残った物に見えます。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1884-mimi3-bushi.md",
+   "head": "2026-12-30 15:55",
+   "mark": "TOCHUU",
+   "kinds": [
+    "jou"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "jou": [
+     "fatal: Unable to create 'C:/Users/kokoa/Desktop/mahjong/koushu-handan/.git/index.lock': File exists.",
+     "- `.git/index.lock` は 15:48 に出来たもので、大きさは 2621440 バイトです。15:57 に見た時、git の動きは一つも在りませんでした。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1888-katazuke-tsukini2.md",
+   "head": "2026-12-30 15:31",
+   "mark": "TOCHUU",
+   "kinds": [
+    "jou"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "jou": [
+     "fatal: Unable to create 'C:/Users/kokoa/Desktop/mahjong/koushu-handan/.git/index.lock': File exists.",
+     "- `.git/index.lock` は 15:10 にできた 0 バイトのファイルです。この紙が始まった 15:31 より前の物で、15:39 に見た時は git の働きは一つも走っていませんでした。ファイルを消すのは作法で禁じられているので、消さずに止めました。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/1890-kensan.md",
+   "head": "2026-12-30 15:57",
+   "mark": "TOCHUU",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "紙 1890 は試しを最後まで回せましたが、commit も push もしていません。先に打ち切られた前の走り（同じ紙・15:49 に時間切れ）が書いたファイルを、紙 1827 のぶつかりの見張りが「ほかの働き手の書きかけ」として押さえているためです。決まりに従い、そこで止めま",
+     "出た字：`止めました（紙 1827 ぶつかりの見張り）：「git add w1890-kensan」は、ほかの働き手の書きかけを巻き込みます：1863-tsukawanai-setsumei.txt（働き手 w1890・会話 d334… が 12-30 15:45 に触った・まだ"
+    ]
+   }
+  },
+  {
+   "n": "kekka/w1180-panel-kyou.md",
+   "head": "2026-12-29 15:38",
+   "mark": "TOCHUU",
+   "kinds": [
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "torikomi": [
+     "- **取り込み**：push の前に、origin/main より 5 つ遅れていたので `git-heavy.sh -- merge --ff-only origin/main` で取り込みました。ぶつかりはありませんでした。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/w1183-panel-table.md",
+   "head": "2026-12-29 17:51",
+   "mark": "TOCHUU",
+   "kinds": [
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "torikomi": [
+     "- **commit**：`548ce68f6`。origin/main に status.md の一行だけの commit が入っていたので、`git-heavy.sh -- rebase` で取り込みました。ぶつかりはありませんでした。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/w1184-panel-kakunin.md",
+   "head": "2026-12-29 18:11",
+   "mark": "TOCHUU",
+   "kinds": [
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "torikomi": [
+     "- origin/main は 1 つ先にあり（4fce2bf29・枠 1186）、`git-heavy.sh -- merge --ff-only origin/main` で取り込みました（早送りで、ぶつかりはありません）。"
+    ]
+   }
+  },
+  {
+   "n": "kekka/w1188-panel-haifun.md",
+   "head": "2026-12-29 18:45",
+   "mark": "TOCHUU",
+   "kinds": [
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "torikomi": [
+     "- **前提：** main に枠 1187 の直し（v398・`dfe2889ad`）があるのを見ました。origin/main の新しい一手（枠 1189・`93f94a66d`）は `git-heavy.sh -- merge --ff-only origin/main` "
+    ]
+   }
+  },
+  {
+   "n": "kekka/w1195-panel-zenbu-kakunin.md",
+   "head": "2026-12-29 19:33",
+   "mark": "TOCHUU",
+   "kinds": [
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "torikomi": [
+     "| origin/main の取り込み | `git-heavy.sh -- merge --ff-only` を2回。2回とも掘り出しの分だけで、ぶつかりはありませんでした |"
+    ]
+   }
+  },
+  {
+   "n": "kekka/w1215-kensa-awase.md",
+   "head": "2026-12-29 21:03",
+   "mark": "TOCHUU",
+   "kinds": [
+    "jou",
+    "torikomi"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "jou": [
+     "- 最初の rebase が `timeout 25` で切れ、自分の git が残した空の `.git/index.lock`（0 バイト）で止まりました。動いている git が無いのを確かめてから、この錠を `rm` で外して `rebase --continue` しました"
+    ],
+    "torikomi": [
+     "- 最初の rebase が `timeout 25` で切れ、自分の git が残した空の `.git/index.lock`（0 バイト）で止まりました。動いている git が無いのを確かめてから、この錠を `rm` で外して `rebase --continue` しました"
+    ]
+   }
+  },
+  {
+   "n": "kekka/y1216-prepush-2-1.md",
+   "head": "2026-12-30 08:23",
+   "mark": "OWARI",
+   "kinds": [
+    "kakikake"
+   ],
+   "waitSec": 0,
+   "hit": {
+    "kakikake": [
+     "- 手元の clone には、私が作っていない書きかけがあります（本体・parts・serifu の二冊・ver.txt の変更と、見ていないファイル 2 本）。触らずにそのままにしてあります。"
+    ]
+   }
+  }
+ ]
+}
