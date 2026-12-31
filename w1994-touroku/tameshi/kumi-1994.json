@@ -28,7 +28,7 @@
     { "id": "M9", "expect": "tomeru", "moto": "作った（local-run の -Name が無い）", "tool": "Bash", "command": "KUMO_MARK=w1 KUMO_SUBJ=題 KUMO_SHA=abcdef1 powershell -File ~/.claude/local-run.ps1 -Script C:/x/t.sh" },
     { "id": "M10", "expect": "tomeru", "moto": "作った（&& で後ろに続く）", "tool": "Bash", "command": "KUMO_MARK=w1 KUMO_SUBJ=題 KUMO_SHA=abcdef1 gh workflow run job.yml && echo ok" },
 
-    { "id": "N1", "expect": "naosu", "must": "set -o pipefail; ", "moto": "作った", "tool": "Bash", "command": "git -C /c/r log --oneline -3 | tail -1\nif [ $? -ne 0 ]; then echo ng; fi" },
+    { "id": "N1", "expect": "naosu", "must": "set -o pipefail; ", "moto": "作った（紙 1997 で直した：紙 1994 の頭 `git -C /c/r log` は秒の前置きが無く秒の決めで止まり、前置きを付けても見るだけの手なので kan-no-shiri が当たりにしない。量りたい手 node a.js に替えた・check.js は重い物の名で別の決めに当たる）", "tool": "Bash", "command": "node a.js | tail -1\nif [ $? -ne 0 ]; then echo ng; fi" },
     { "id": "N2", "expect": "naosu", "must": "set -o pipefail; ", "moto": "作った（秒の足しと重なる）", "tool": "Bash", "command": "node a.js | tail -3; echo $?; git log --oneline -3" },
 
     { "id": "I1", "expect": "tomeru", "imi": 1, "moto": "作った（grep の当たり無しが 1）", "tool": "Bash", "command": "node x.js | grep ok | tail -1; echo $?" },

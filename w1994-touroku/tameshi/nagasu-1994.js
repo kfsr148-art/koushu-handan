@@ -16,7 +16,7 @@ const BA = {};
 for (const k of ['mae', 'ato']) {
   const M = path.join(TMP, k); fs.mkdirSync(M);
   for (const n of fs.readdirSync(SRC)) if (/\.js$/.test(n)) fs.copyFileSync(path.join(SRC, n), path.join(M, n));
-  fs.copyFileSync(path.join(TOP, 'mae', 'kugiri.js'), path.join(M, 'kugiri.js'));   // 紙 1992 の区切り（前も後も同じ）
+  fs.copyFileSync(path.join(REPO, 'w1985-kugiri', 'ato', 'kugiri.js'), path.join(M, 'kugiri.js'));   // 紙 1997：紙 1996 が main に置いた一番新しい区切り（前も後も同じ・mae/kugiri.js はその写し）
   for (const n of ['block-wait.js', 'kan-no-shiri.js']) fs.copyFileSync(path.join(TOP, k, n), path.join(M, n));
   BA[k] = M;
 }
@@ -65,6 +65,7 @@ async function hantei(side, k) {
 function yomiKumi(na) {
   if (na === 'kumi-1994') return JSON.parse(fs.readFileSync(path.join(HERE, 'kumi-1994.json'), 'utf8')).kumi;
   if (na === '41') return JSON.parse(fs.readFileSync(path.join(REPO, 'w1985-kugiri', 'tameshi', 'kumi-41.json'), 'utf8')).kumi;
+  if (na === '1996') return JSON.parse(fs.readFileSync(path.join(REPO, 'w1985-kugiri', 'tameshi', 'kumi-1996.json'), 'utf8')).kumi;   // 紙 1997：紙 1996 の頭の代入の 6 組
   if (na === '1992') return JSON.parse(fs.readFileSync(path.join(REPO, 'w1985-kugiri', 'tameshi', 'kumi-1992.json'), 'utf8')).kumi;
   if (na === '1828') return JSON.parse(fs.readFileSync(path.join(REPO, 'w1828', 'tsukurine.json'), 'utf8')).cases.map(c => ({ id: c.id, tool: c.tool, command: c.cmd, expect: c.stop ? 'tomeru' : 'toosu' }));
   throw new Error('組の名が分からない：' + na);
@@ -108,7 +109,7 @@ function jikkou() {
   const bash = fs.existsSync('C:/Program Files/Git/bin/bash.exe') ? 'C:/Program Files/Git/bin/bash.exe' : 'bash';
   const rei = [
     { id: 'J1', naosu: true, c: 'false | tail -1; echo $?', omoi: '量りたい false の 1 を持つ' },
-    { id: 'J2', naosu: true, c: 'printf "a\\nb\\n" | tail -1 >/dev/null; echo $?', omoi: '落ちない時は 0 のまま' },
+    { id: 'J2', naosu: true, c: 'true | tail -1 >/dev/null; echo $?', omoi: '落ちない時は 0 のまま（紙 1997：頭の printf は見るだけの手で当たりにならないので true に替えた）' },
     { id: 'J3', naosu: true, c: 'false | head -n -1; echo $?', omoi: '読み切る head でも量りたい 1 を持つ' },
     { id: 'J4', naosu: false, c: 'printf "a\\n" | grep z | tail -1; echo $?', omoi: '足すと grep の当たり無し 1 に替わる（足さない）' },
     { id: 'J5', naosu: false, c: 'yes | head -1 >/dev/null; echo $?', omoi: '足すと 141 に替わる（足さない）' },

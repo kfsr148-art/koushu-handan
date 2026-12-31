@@ -1,8 +1,8 @@
-# 紙 1994 の組を前と後に流した結果（2026-12-31T01:32:22.920Z）
+# 紙 1994 の組を前と後に流した結果（2026-12-31T02:20:11.745Z）
 
 ## kumi-1994（41 組）
 
-合う 38・止めすぎ 3・見逃し 0・前と後で判じが替わった 5・二つの組の食い違い 0・足した後の二度目に止まる／まだ足す 0・足すと意味が変わる作り値を足した数 0・見張りが落ちた 0
+合う 41・止めすぎ 0・見逃し 0・前と後で判じが替わった 8・二つの組の食い違い 0・足した後の二度目に止まる／まだ足す 0・足すと意味が変わる作り値を足した数 0・見張りが落ちた 0
 
 | 組 | 期待 | 前 | 後 | 見 | 後の字（足した時） |
 |---|---|---|---|---|---|
@@ -18,8 +18,8 @@
 | W4 | naosu | tomeru（bw toosu・kn tome） | naosu（bw naosu・kn toosu） | 合う・二度目 toosu | `set -o pipefail; npm test \| tail -5; echo "rc=$?"` |
 | W5 | tomeru | tomeru（bw toosu・kn tome） | tomeru（bw toosu・kn tome） | 合う |  |
 | W6 | tomeru | tomeru（bw tome・kn tome） | tomeru（bw tome・kn tome） | 合う |  |
-| T1 | naosu | toosu（bw toosu・kn toosu） | toosu（bw toosu・kn toosu） | 違う形 |  |
-| T2 | naosu | toosu（bw toosu・kn toosu） | toosu（bw toosu・kn toosu） | 違う形 |  |
+| T1 | naosu | tomeru（bw tome・kn toosu） | naosu（bw naosu・kn toosu） | 合う・二度目 toosu | `KUMO_MARK=w1994a KUMO_SUBJ='紙 1994 の試し' KUMO_SHA=5cc2c87 timeout 25 gh workflow run job.yml --ref main -f mark=w1994a -f only=hello.js && powershell -` |
+| T2 | naosu | tomeru（bw tome・kn toosu） | naosu（bw naosu・kn toosu） | 合う・二度目 toosu | `KUMO_MARK=w1994b KUMO_SUBJ='手元の長い試し' KUMO_SHA=5cc2c8730d080e36 KUMO_ETA=11:30 KUMO_NEXT='返りを読む' powershell -NoProfile -ExecutionPolicy Bypass -File ~/` |
 | T3 | naosu | tomeru（bw tome・kn toosu） | naosu（bw naosu・kn toosu） | 合う・二度目 toosu | `KUMO_SUBJ=題 KUMO_SHA=abcdef1 gh workflow run job.yml -f mark=w1994c && powershell -NoProfile -ExecutionPolicy Bypass -File ~/.claude/kumo-set.ps1 -Sta` |
 | M1 | tomeru | tomeru（bw tome・kn toosu） | tomeru（bw tome・kn toosu） | 合う |  |
 | M2 | tomeru | tomeru（bw tome・kn toosu） | tomeru（bw tome・kn toosu） | 合う |  |
@@ -31,7 +31,7 @@
 | M8 | tomeru | tomeru（bw tome・kn toosu） | tomeru（bw tome・kn toosu） | 合う |  |
 | M9 | tomeru | tomeru（bw tome・kn toosu） | tomeru（bw tome・kn toosu） | 合う |  |
 | M10 | tomeru | tomeru（bw tome・kn toosu） | tomeru（bw tome・kn toosu） | 合う |  |
-| N1 | naosu | tomeru（bw tome・kn toosu） | tomeru（bw tome・kn toosu） | 止めすぎ |  |
+| N1 | naosu | tomeru（bw toosu・kn tome） | naosu（bw naosu・kn toosu） | 合う・二度目 toosu | `set -o pipefail; node a.js \| tail -1⏎if [ $? -ne 0 ]; then echo ng; fi` |
 | N2 | naosu | tomeru（bw naosu・kn tome） | naosu（bw naosu・kn toosu） | 合う・二度目 toosu | `set -o pipefail; node a.js \| tail -3; echo $?; timeout 30 git log --oneline -3` |
 | I1 | tomeru | tomeru（bw toosu・kn tome） | tomeru（bw toosu・kn tome） | 合う |  |
 | I2 | tomeru | tomeru（bw toosu・kn tome） | tomeru（bw toosu・kn tome） | 合う |  |
