@@ -1,0 +1,11 @@
+ok no lines: yes, kami-matsu.js not called (50 ms)
+ok sawari A: yes, path marks held
+ok sawari B: no, looked past (kamiHoka) while A runs
+ok tsuzuki C: no while 7001 has no kekka
+ok Hanasu-Matsu A: marks free
+ok sawari B after A: yes
+ok tsuzuki C after 7001 OWARI: yes
+  log: kami-matsu toru 7002-b.md {"ok":true,"michi":["voice-user-dict.json"]} (136 ms)
+  log: kami-matsu miru 7003-c.md {"ok":true,"n":"7001"} (136 ms)
+  log: kami-matsu toru 7003-c.md {"ok":true,"nashi":1} (140 ms)
+all ok (ps1 side)

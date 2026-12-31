@@ -1,0 +1,15 @@
+ç´™ 1991ï¼šREADME 6 ã®è²¼ã‚‹ä¸€è¡Œï¼ˆireru25ï¼‰ã‚’å†™ã—ã®å®¶ã§é€šã—ãŸï¼ˆ12-31 10:09ãƒ»äºŒä»£ç›®ã®å°ãƒ»tameshi/sumi-ichigyou.shï¼‰
+ä¸€è¡Œã®çµ‚ã‚ã‚Šã« -Ie <å†™ã—ã®å®¶> -NoKekka ã ã‘ã‚’è¶³ã—ã€ã»ã‹ã¯ä¸€å­—ã‚‚å¤‰ãˆãš GitHub ã® rawï¼ˆcommit 21c3e776â€¦ï¼‰ã‹ã‚‰å–ã£ã¦å›ã—ãŸã€‚
+å†™ã—ã®å®¶ï¼æœ¬ç‰©ã®ä»Šã®äºŒä»£ç›®ã® settings.json ã¨ hooks-w1166\*.js ã®å†™ã—ã€‚
+
+å‰ã®å®¶ï¼šsettings 3b2596a8ãƒ»Stop 667410bf çµ„1ãƒ»sumi-gate ç„¡ã„
+== 1 å›ç›®
+ireru25: “ü‚ê‚½isumi-gate.js ‚ğ’u‚«Asettings.json ‚Ì hooks.Stop ‚ÌŒã‚ë‚Éˆê‘g‘«‚µ‚½E‘O‚©‚ç‚Ì‘g‚Æ‚Ù‚©‚Ìš‚Í‚»‚Ì‚Ü‚ÜEjs ‚Ì\•¶‚ÌŒë‚è 0EÊ‚µ <IE>\backup-w1981-20261231-100955j
+exit 0
+å®¶ã®å­—ï¼šsettings ef4cdb2cãƒ»Stop 559e5d6c çµ„2ãƒ»sumi-gate 688e8c92
+== 2 å›ç›®
+ireru25: “ü‚ê‚Ä‚¢‚È‚¢F‚à‚¤“ü‚Á‚Ä‚¢‚éisumi-gate.js ‚Æ hooks.Stop ‚Ìˆê‘g‚Æ‚àŒã‚ÌšjB‰½‚à•Ï‚¦‚Ä‚¢‚È‚¢
+exit 0
+å®¶ã®å­—ï¼šsettings ef4cdb2cãƒ»Stop 559e5d6c çµ„2ãƒ»sumi-gate 688e8c92
+æœ¬ç‰©ã®å­—ï¼šsettings 3b2596a8ãƒ»Stop 667410bf çµ„1ãƒ»sumi-gate ç„¡ã„
+ireru25.log': No such file or directory

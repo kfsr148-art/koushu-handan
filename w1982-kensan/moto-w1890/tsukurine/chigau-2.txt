@@ -1,0 +1,3 @@
+言い切り：作り値
+確かめ：git ls-tree --name-only 09363de76 w1873-himitsu/
+出るはず：999

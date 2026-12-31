@@ -1,0 +1,19 @@
+# naka30.ps1（紙 1930 の 2）：head の段が来ない 30 分（naka 5 分おき 7 回）
+## 前の形（本物の今の nidaime-iki.ps1 ca917696 の写し）
+t=0分	naka	-	-	段 3784 ms	omosa.json 3.1分	tmp 無い	pid 3.1分
+t=5分	naka	-	-	段 1311 ms	omosa.json 8.1分	tmp 無い	pid 8.1分
+t=10分	naka	-	-	段 1060 ms	omosa.json 13.1分	tmp 無い	pid 13.1分
+t=15分	naka	-	-	段 744 ms	omosa.json 18.1分	tmp 無い	pid 18.1分
+t=20分	naka	-	-	段 1907 ms	omosa.json 23.3分	tmp 無い	pid 23.3分
+t=25分	naka	-	-	段 706 ms	omosa.json 28.3分	tmp 無い	pid 28.3分
+t=30分	naka	-	-	段 633 ms	omosa.json 33.3分	tmp 無い	pid 33.3分
+まとめ：30 分（naka 7 回・head 0 回）で 数えの始め 0 回・omosa.json が新しくなった 0 回
+## 後の形（w1930-haru/ato/nidaime-iki.ps1）
+t=0分	naka	-	-	段 1714 ms	omosa.json 3分	tmp 無い	pid 3分
+t=5分	naka	-	-	段 889 ms	omosa.json 8分	tmp 無い	pid 8分
+t=10分	naka	kazoe 始め	-	段 683 ms	omosa.json 13.1分	tmp 0分	pid 0分
+t=15分	naka	-	omosa.json 新しく	段 766 ms	omosa.json 5分	tmp 無い	pid 5分
+t=20分	naka	kazoe 始め	-	段 1594 ms	omosa.json 10.1分	tmp 0分	pid 0分
+t=25分	naka	-	omosa.json 新しく	段 900 ms	omosa.json 5分	tmp 無い	pid 5分
+t=30分	naka	kazoe 始め	-	段 1330 ms	omosa.json 10分	tmp 0分	pid 0分
+まとめ：30 分（naka 7 回・head 0 回）で 数えの始め 3 回・omosa.json が新しくなった 2 回

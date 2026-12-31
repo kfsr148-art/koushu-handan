@@ -1,0 +1,3 @@
+言い切り：作り値
+確かめ：node -e "require(\"fs\").unlinkSync(\"ver.txt\")"
+出るはず：通る

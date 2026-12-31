@@ -1,0 +1,19 @@
+  ireru26: 入れた（三つとも後の字・ps1 と js の構文の誤り 0・写し C:\Users\kokoa\AppData\Local\Temp\w1984-ireru-Q20U\ie-a\backup-w1984-20261231-101539）
+ok 1 enters: the three are the after text
+  ireru26: 入れていない：もう入っている（三つとも後の字）。何も変えていない
+ok 2 run again: already in, nothing changed
+  ireru26: 入れていない：置いた後の字が違う：nidaime-shigoto.ps1 字 3a229038。前から在った物を入れる前の字に戻した（前に無かった物は消さずに残した・戻った形は読まない）
+ok 3 broken after putting: back to the before text (shigoto 19e90426, iki 2aefa3a7)
+  ireru26: 入れていない：置く途中で落ちた：試し：二つ目で落とす。前から在った物を入れる前の字に戻した（前に無かった物は消さずに残した・戻った形は読まない）
+ok 4 falls at the 2nd: back to the before text
+  ireru26: 入れていない：家の指紋が前の形でも後の形でもない（nidaime-shigoto.ps1 73c79db8）。何も変えていない
+ok 5 fingerprint differs: nothing changed
+  ireru26: 入れていない：替えない五つの指紋が前提と違う（kami-in.js fffc614f）。何も変えていない
+ok 6 a kept file differs (kami-in.js): nothing changed
+  ireru26: 入れていない：元の SHA256 が違う（w1984-matsu/ato/kami-matsu.js・10942dd9…）。何も変えていない
+ok 7 source text differs: nothing changed
+  ireru26: 待っている（nidaime-slot-1.lock・あと 1 分）
+ireru26: 入れていない：0.05 分待っても動いたまま（nidaime-slot-1.lock）。何も変えていない
+ok 8 a paper runs (live slot lock): waits, then not put
+copy homes: /tmp/w1984-ireru-Q20U
+all ok (ireru26)

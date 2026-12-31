@@ -1,0 +1,13 @@
+{
+ "ni": {
+  "hooks-w1166/block-wait.js": { "mae": "d25228c2e9f9833174d624e11b5ff61134047d36b632567207671e86fc0ae45e", "ato": "5627ffe57928db83bb472083b03f080e42af3940ec9078f078b9f0e71a7d59c4" },
+  "hooks-w1166/byou-tasu.js": { "kaenai": "ada39793dc6a3dc77425f7b2f0d01252d9435c531e4793611890f138d87f8b49" },
+  "hooks-w1166/mae-timeout.js": { "kaenai": "014411334d2d7f8bd8e8c1f8617cb958f9aa52df17e8a1e0414c43d69963e074" },
+  "ireru24.ps1": "cedec810d24e47165b2b4060083695dde46f9d99d2bc95518ee68089aed3a8b9"
+ },
+ "ichi": {
+  "block-wait.js": { "mae": ["371ce025f7aa2e163f6edd144cf3ff899411dbde1a270b3fb69184042ae1e244", "6d68c1fa7398（w1242-ichi の字・CR を抜いた字）"], "ato": "04337f48ae8517607e4190e988ebc6cc0f9cb4c2c97e30e055727f7b363c71c5" },
+  "byou-tasu.js": { "nakereba_oku": "ada39793dc6a3dc77425f7b2f0d01252d9435c531e4793611890f138d87f8b49" },
+  "mae-timeout.js": { "kaenai": "014411334d2d7f8bd8e8c1f8617cb958f9aa52df17e8a1e0414c43d69963e074" }
+ }
+}

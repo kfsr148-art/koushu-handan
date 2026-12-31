@@ -1,0 +1,4 @@
+言い切り：w1945-haru に ireru23.ps1 が在る
+確かめ：git ls-tree --name-only origin/main w1945-haru/ireru23.ps1
+出るはず：w1945-haru/ireru23.ps1
+MARK: OWARI

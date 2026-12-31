@@ -1,0 +1,24 @@
+今の指紋：block-wait.js 371ce025f7aa・byou-tasu.js ada39793dc6a・mae-timeout.js 014411334d2d
+写しを取った：block-wait.js.backup-w1980-202612310939
+  node x.js（道具 120 秒） → 書き替えて通す（timeout 60000）
+  git commit -m x（道具 120 秒） → 弾く
+  git status → 書き替えて通す（timeout 60000・timeout 30 git status）
+  sleep 120 → 弾く
+当てた。block-wait.js 371ce025f7aa → 04337f48ae85
+== b（6d68c1fa・CRLF・byou-tasu 無し）
+今の指紋：block-wait.js 6d68c1fa7398・byou-tasu.js (無い)・mae-timeout.js 014411334d2d
+写しを取った：block-wait.js.backup-w1980-202612310940
+byou-tasu.js を置いた
+  node x.js（道具 120 秒） → 書き替えて通す（timeout 60000）
+  git commit -m x（道具 120 秒） → 弾く
+  git status → 書き替えて通す（timeout 60000・timeout 30 git status）
+  sleep 120 → 弾く
+当てた。block-wait.js 6d68c1fa7398 → 04337f48ae85
+exit 0
+== a にもう一度
+今の指紋：block-wait.js 04337f48ae85・byou-tasu.js ada39793dc6a・mae-timeout.js 014411334d2d
+もう入っている（block-wait.js 04337f48ae85）。何も書かない
+exit 0
+== a を戻す
+戻した：block-wait.js.backup-w1980-202612310939 → block-wait.js 371ce025f7aa（byou-tasu.js は残す・消さない）
+exit 0

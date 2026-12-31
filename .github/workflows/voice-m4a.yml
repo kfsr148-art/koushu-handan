@@ -92,7 +92,9 @@ jobs:
             /voice/
             /*.m4a
             /voice-advice-dial.json
-          sparse-checkout-cone-mode: false   # 枠 586：声は voice/…（tools/voice-path.js の道）。枠 707：voice-advice-dial.json は整えた後の測りの組分けに読む
+            /voice-archived.txt
+            /voice-plan/unarchive.txt
+          sparse-checkout-cone-mode: false   # 紙 1965：保管から戻す名（voice-plan/unarchive.txt）と保管の表（voice-archived.txt）は tools/voice-unarchive.js が読み書きする。枠 586：声は voice/…（tools/voice-path.js の道）。枠 707：voice-advice-dial.json は整えた後の測りの組分けに読む
       - name: ffmpeg を用意する（level の整えた後の測りに使う・枠 707）
         if: github.event.inputs.kind == 'level'
         run: |
@@ -130,7 +132,7 @@ jobs:
                 git add -f --sparse -- reports/voice-m4a-out/yomi-gate.tsv
                 if [ "$N" -eq 0 ]; then echo "押す声が残らなかった"; exit 1; fi
               fi
-              if [ "$GATE" -ne 0 ]; then echo "読みの関門が走れなかった（終了 ${GATE}）・押さない"; exit 1; fi
+              if [ "$GATE" -ne 0 ] && [ "$GATE" -ne 1 ]; then echo "読みの関門が走れなかった（終了 ${GATE}）・押さない"; exit 1; fi   # 紙 1932：終了 1（違いあり）は上で外し終えているので、ここで止めるのは 0・1 以外だけ（走り 52752687236 はここで 1 を「走れなかった」と見て 1,684 本を押さずに落ちた）
             else
               echo "読みの関門：カナの tsv が無いので飛ばす"
             fi
@@ -143,6 +145,14 @@ jobs:
             node -e "const fs=require('fs'),p=require('path');let n=0,skip=0;const walk=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const q=p.join(d,e.name);if(e.isDirectory())walk(q);else if(/[.]m4a$/.test(e.name)){const to=p.relative('collected',q).split(p.sep).join('/');if(/^voice[/]/.test(to)&&fs.existsSync(to)){fs.copyFileSync(q,to);n++;}else{skip++;}}}};if(fs.existsSync('collected/voice'))walk('collected/voice');console.log('同じ道へ書き戻し '+n+'本／置き場に無いので書かない '+skip+'本');"
           else
           node -e "const VR=require('./pack-site.js').voiceRel,fs=require('fs'),p=require('path');let n=0;for(const f of fs.readdirSync('collected'))if(/[.]m4a$/.test(f)){const to=VR(f);fs.mkdirSync(p.dirname(to),{recursive:true});fs.copyFileSync(p.join('collected',f),to);n++;}console.log('置き場へ '+n+'本');"
+          fi
+          # 紙 1965：保管から戻す名（voice-plan/unarchive.txt）のうち、この走りで声が出来て置き場へ入った名だけを、同じ commit で保管の表（voice-archived.txt）から外し使う表（voice-used.txt）へ足す。一覧が無いか、声の出来た名が無ければ表に触らない
+          UNARC=""
+          if [ "${{ github.event.inputs.kind }}" = "dial" ] || [ "${{ github.event.inputs.kind }}" = "parts" ]; then
+            if [ -f voice-plan/unarchive.txt ] && [ -f tools/voice-unarchive.js ]; then
+              UNARC=$(node tools/voice-unarchive.js collected)
+              if [ -n "$UNARC" ]; then echo "保管から戻した名 $(echo "$UNARC" | wc -l)本：$(echo "$UNARC" | tr '\n' ' ')"; git add -- voice-archived.txt voice-used.txt; else echo "保管から戻す名：この走りで声の出来た名は無い（表に触らない）"; fi
+            fi
           fi
           # 枠 555：作った声のカナを声のカナの台帳（reports/voice-kana.tsv）へ差し替え・書き足す。check.yml がこの台帳を読みの物差しに掛ける
           KM2=$(find collected -name 'kana-made-s*.tsv' 2>/dev/null | sort)
@@ -160,7 +170,8 @@ jobs:
             for f in reports/w707-loud-after.md reports/w707-loud-after.tsv; do if [ -f "$f" ]; then git add -f --sparse -- "$f"; fi; done
           fi
           # 枠 三百五十八：押す前の見張り。足す物は直下の *.m4a だけ。ほかの物が混じっていたら押さず、ntfy で知らせて止まる（枝の作りかけが main へ運ばれて配信が止まった 11-25 の再発を防ぐ）
-          OTHER=$(git diff --cached --name-only | grep -v -E '^voice/.+[.]m4a$|^reports/voice-kana[.]tsv$|^reports/w707-loud-after[.](md|tsv)$|^reports/voice-m4a-out/yomi-gate[.]tsv$' || true)   # 枠 586：足す物は voice/ の下の *.m4a だけ（枠 707：level の測りの二つも・紙 1924：関門で外した声の表も）
+          OK_TBL='^$'; if [ -n "$UNARC" ]; then OK_TBL='^voice-archived[.]txt$|^voice-used[.]txt$'; fi   # 紙 1965：保管から戻した名が在る時だけ、二つの表も押してよい
+          OTHER=$(git diff --cached --name-only | grep -v -E '^voice/.+[.]m4a$|^reports/voice-kana[.]tsv$|^reports/w707-loud-after[.](md|tsv)$|^reports/voice-m4a-out/yomi-gate[.]tsv$|'"$OK_TBL" || true)   # 紙 1965：OK_TBL。枠 586：足す物は voice/ の下の *.m4a だけ（枠 707：level の測りの二つも・紙 1924：関門で外した声の表も）
           if [ -n "$OTHER" ]; then
             echo "押さない：voice/ の下の *.m4a 以外が混じっている：$OTHER"
             curl -s -H "Title: voice-m4a: stopped before push (non-m4a mixed)" -d "workflow=${{ github.workflow }} ref=${{ github.ref }} mixed: $(echo "$OTHER" | head -5 | tr '\n' ' ')" "https://ntfy.sh/${{ secrets.NTFY_TOPIC }}" > /dev/null || true

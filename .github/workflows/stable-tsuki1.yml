@@ -1,0 +1,130 @@
+# 紙 1990（12-31 09:17 本人の頼み・声）：安定版の印 stable を、月に一回、機械の検査を全部通った一番新しい版（check-pass）へ自分で進める。
+#   ＊日：毎月 28 日の朝 07:00（日本）＝ 27 日 22:00 UTC。初めは 2027-01-28。
+#   ＊進める先：その時の check-pass。stable と同じか古ければ何もしない（緑で終わる）。
+#   ＊動かさずに赤で終わる時：check-pass が途中の版（data-ver・verTag・ver.txt の三箇所が揃わない）／その commit の検査（check.yml）が赤か見当たらない／印が読めない／
+#     stable と check-pass の並びが分かれている（どちらが新しいか決められない）。
+#   ＊進めた時は reports/stable.md に「前の commit と版 → 後の commit と版」を一行足す（戻す時に使う）。
+#   ＊手で起こす口：dry=1 で、動かさずに先だけを書く。
+#   ＊印の動かし方は check.yml の check-pass と同じ gh api の形（読んで・書く直前にもう一度読み・PATCH）。check-pass と検査そのものはここでは変えない。
+#   ＊窓が自分で stable を上げない決めはそのまま（これは本人の頼みの月一の自動だけ）。
+name: 安定版の印を月一で進める（紙 1990）
+on:
+  schedule:
+    - cron: '0 22 27 * *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: '1 なら動かさずに先だけを書く'
+        required: false
+        default: '1'
+permissions:
+  contents: write   # タグ stable を進める・reports/stable.md に一行足す
+  actions: read     # check.yml の走りと段の出来を読む
+concurrency:
+  group: koushu-stable-tsuki1
+  cancel-in-progress: false
+jobs:
+  susumeru:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: 先を決めて、通った版なら stable を進める
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry || '0' }}
+        run: |
+          set -u
+          S="$GITHUB_STEP_SUMMARY"
+          aka() { echo "赤：$1"; echo "- 赤：$1（動かさない）" >> "$S"; exit 1; }
+          echo "## 安定版の印（dry=$DRY）" >> "$S"
+
+          # 一：印を読む
+          CP=$(gh api "repos/$R/git/refs/tags/check-pass" --jq '.object.sha' 2>/dev/null) || CP=""
+          ST=$(gh api "repos/$R/git/refs/tags/stable" --jq '.object.sha' 2>/dev/null) || ST=""
+          [ -n "$CP" ] && [ "$(gh api "repos/$R/git/commits/$CP" --jq '.sha' 2>/dev/null)" = "$CP" ] || aka "check-pass が読めない"
+          [ -n "$ST" ] && [ "$(gh api "repos/$R/git/commits/$ST" --jq '.sha' 2>/dev/null)" = "$ST" ] || aka "stable が読めない"
+
+          # 二：版の三箇所（data-ver・verTag・ver.txt）を読む
+          ver3() {
+            local sha=$1 v h dv vt
+            v=$(gh api -H 'Accept: application/vnd.github.raw' "repos/$R/contents/ver.txt?ref=$sha" 2>/dev/null | tr -d ' \r\n') || v=""
+            h=$(gh api -H 'Accept: application/vnd.github.raw' "repos/$R/contents/koushu-handan.html?ref=$sha" 2>/dev/null) || h=""
+            dv=$(printf '%s' "$h" | grep -m1 -oE '<html[^>]* data-ver="[0-9]+"' | grep -oE '[0-9]+"$' | tr -d '"')
+            vt=$(printf '%s' "$h" | grep -m1 -oE 'id="verTag">v[0-9]+' | grep -oE '[0-9]+$')
+            echo "$v $dv $vt"
+          }
+          read -r CV CDV CVT <<< "$(ver3 "$CP")"
+          read -r SV SDV SVT <<< "$(ver3 "$ST")"
+          echo "check-pass $CP：ver.txt=$CV data-ver=$CDV verTag=$CVT"
+          echo "stable     $ST：ver.txt=$SV data-ver=$SDV verTag=$SVT"
+          case "$CV" in ''|*[!0-9]*) aka "check-pass の ver.txt が読めない（$CP）";; esac
+          case "$SV" in ''|*[!0-9]*) aka "stable の ver.txt が読めない（$ST）";; esac
+          [ "$CV" = "${CDV:-}" ] && [ "$CV" = "${CVT:-}" ] || aka "check-pass が途中の版（$CP：ver.txt=$CV data-ver=${CDV:-?} verTag=${CVT:-?}）"
+
+          echo "- check-pass：\`$CP\`（v$CV）" >> "$S"
+          echo "- stable：\`$ST\`（v$SV）" >> "$S"
+
+          # 三：並びを見る（stable と同じか古ければ何もしない）
+          if [ "$CP" = "$ST" ]; then echo "stable と同じ：何もしない"; echo "- stable と同じ：何もしない" >> "$S"; exit 0; fi
+          REL=$(gh api "repos/$R/compare/$ST...$CP" --jq '.status' 2>/dev/null) || REL=""
+          case "$REL" in
+            identical|behind) echo "check-pass は stable と同じか古い（$REL）：何もしない"; echo "- check-pass は stable と同じか古い（$REL）：何もしない" >> "$S"; exit 0;;
+            ahead) ;;
+            *) aka "stable と check-pass の並びが取れない（${REL:-読めない}）";;
+          esac
+          if [ "$CV" -le "$SV" ]; then echo "版が stable と同じか古い（v$CV ≦ v$SV）：何もしない"; echo "- 版が stable と同じか古い（v$CV ≦ v$SV）：何もしない" >> "$S"; exit 0; fi
+
+          # 四：その commit の検査（check.yml）が全部通ったか
+          RUNS=$(gh api "repos/$R/actions/workflows/check.yml/runs?head_sha=$CP&status=completed&per_page=20" --jq '.workflow_runs[].id' 2>/dev/null) || RUNS=""
+          [ -n "$RUNS" ] || aka "check-pass の commit に検査の走りが見当たらない（$CP）"
+          NEW=$(printf '%s\n' "$RUNS" | head -1)
+          BAD=$(gh api "repos/$R/actions/runs/$NEW/jobs?per_page=100" --jq '[.jobs[] | select((.name|startswith("deploy"))|not) | select(.conclusion=="failure" or .conclusion=="cancelled" or .conclusion=="timed_out") | .name] | join("・")' 2>/dev/null) || aka "検査の段が読めない（走り $NEW）"
+          [ -z "$BAD" ] || aka "検査が赤（走り $NEW：$BAD）"
+          OK=""
+          for id in $RUNS; do
+            c=$(gh api "repos/$R/actions/runs/$id/jobs?per_page=100" --jq '[.jobs[] | select(.name=="印（check-pass）を進める") | .conclusion] | first // ""' 2>/dev/null) || c=""
+            if [ "$c" = "success" ]; then OK=$id; break; fi
+          done
+          [ -n "$OK" ] || aka "check-pass の commit で検査を全部通った走りが見当たらない（$CP）"
+          echo "検査を全部通った走り：$OK"
+
+          echo "先：$CP（v$CV）← 今の stable $ST（v$SV）"
+          echo "- **先：\`$CP\`（v$CV）**（検査の走り $OK）" >> "$S"
+          if [ "$DRY" = "1" ]; then echo "dry=1：動かさない"; echo "- dry=1：動かさない" >> "$S"; exit 0; fi
+
+          # 五：書く直前にもう一度読み、読んだ後に動いていたら進めない（check.yml と同じ形）
+          ST2=$(gh api "repos/$R/git/refs/tags/stable" --jq '.object.sha' 2>/dev/null) || ST2=""
+          CP2=$(gh api "repos/$R/git/refs/tags/check-pass" --jq '.object.sha' 2>/dev/null) || CP2=""
+          [ "$ST2" = "$ST" ] || aka "stable が読んだ後に動いた（$ST → ${ST2:-読めない}）"
+          [ "$CP2" = "$CP" ] || aka "check-pass が読んだ後に動いた（$CP → ${CP2:-読めない}）：次の月に回す"
+          if ! gh api -X PATCH "repos/$R/git/refs/tags/stable" -f sha="$CP" -F force=true >/dev/null 2>"$RUNNER_TEMP/st-err.txt"; then
+            aka "stable を動かせなかった（$(head -c 200 "$RUNNER_TEMP/st-err.txt" | tr '\n' ' ')）"
+          fi
+          echo "stable を進めた：$ST（v$SV）→ $CP（v$CV）"
+          echo "- stable を進めた" >> "$S"
+
+          # 六：reports/stable.md に一行足す（戻す時に使う）
+          AT=$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')
+          LINE="- $AT（日本）：stable ${ST:0:9}（v$SV）→ ${CP:0:9}（v$CV）・月一の自動（stable-tsuki1.yml・走り $GITHUB_RUN_ID）・戻すなら git tag -f stable ${ST:0:9} を本人の名指しで"
+          for i in 1 2 3; do
+            FSHA=$(gh api "repos/$R/contents/reports/stable.md?ref=main" --jq '.sha' 2>/dev/null) || FSHA=""
+            if [ -n "$FSHA" ]; then
+              gh api -H 'Accept: application/vnd.github.raw' "repos/$R/contents/reports/stable.md?ref=main" > "$RUNNER_TEMP/stable.md" || continue
+            else
+              printf '%s\n\n' '# 安定版の印 stable の動き（前 → 後・戻す時に使う）' > "$RUNNER_TEMP/stable.md"
+            fi
+            [ -z "$(tail -c1 "$RUNNER_TEMP/stable.md")" ] || echo >> "$RUNNER_TEMP/stable.md"
+            echo "$LINE" >> "$RUNNER_TEMP/stable.md"
+            B64=$(base64 -w0 "$RUNNER_TEMP/stable.md")
+            if [ -n "$FSHA" ]; then
+              gh api -X PUT "repos/$R/contents/reports/stable.md" -f message="stable を v$SV → v$CV（月一の自動・紙 1990）" -f content="$B64" -f branch=main -f sha="$FSHA" >/dev/null 2>&1 && { echo "reports/stable.md に足した"; exit 0; }
+            else
+              gh api -X PUT "repos/$R/contents/reports/stable.md" -f message="stable を v$SV → v$CV（月一の自動・紙 1990）" -f content="$B64" -f branch=main >/dev/null 2>&1 && { echo "reports/stable.md に足した"; exit 0; }
+            fi
+            sleep 5
+          done
+          aka "stable は進めたが reports/stable.md に足せなかった。足す一行：$LINE"

@@ -1,0 +1,30 @@
+--- a/git-push.ps1
++++ b/git-push.ps1
+@@ -111,13 +111,24 @@
+     $psi.CreateNoWindow         = $true
+     $psi.RedirectStandardOutput = $true
+     $psi.RedirectStandardError  = $true
++    # 紙 1909（案 362）：押し・取り込み（push・pull・fetch）は、git 自身に「出し（送り受けの量）が 60 秒増えなければ止める」を渡す
++    #   （http.lowSpeedLimit／lowSpeedTime・git が自分で止めるので錠も跡も残らない）。
++    $vb = ''; for ($vi = 0; $vi -lt $argv.Count; $vi++) { if ($argv[$vi] -eq '-C') { $vi++; continue }; if ($argv[$vi] -notlike '-*') { $vb = $argv[$vi]; break } }
++    if (@('push', 'pull', 'fetch') -contains $vb) { $psi.Arguments = '-c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 ' + $psi.Arguments }
+     $p = [System.Diagnostics.Process]::Start($psi)
+     [void]$p.StandardOutput.ReadToEndAsync()
+     $errTask = $p.StandardError.ReadToEndAsync()
+     if (-not $p.WaitForExit($ms)) {
+-      try { $p.Kill() } catch { }
+-      Git-Note $who ('時間切れで切った（' + [int]($ms / 1000) + '秒）: git ' + ($argv -join ' '))
+-      return -1
++      # 紙 1909：書き込みの git（add・rm・commit・push・pull・rebase・fetch・reset）は時間で切らない（切ると index.lock・rebase-merge が残る。
++      #   09-24 の commit 20 秒切りは 426 回の落ちを生んだ）。時間を過ぎたら一行控えて、終わるまで待つ。読むだけの git は今までどおり切る。
++      if (@('add', 'rm', 'commit', 'push', 'pull', 'rebase', 'fetch', 'reset') -contains $vb) {
++        Git-Note $who ('時間を過ぎたが書き込みの途中なので切らずに待つ（' + [int]($ms / 1000) + '秒）: git ' + ($argv -join ' '))
++        $p.WaitForExit()
++      } else {
++        try { $p.Kill() } catch { }
++        Git-Note $who ('時間切れで切った（' + [int]($ms / 1000) + '秒）: git ' + ($argv -join ' '))
++        return -1
++      }
+     }
+     $c = [int]$p.ExitCode
+     if ($c -ne 0) {

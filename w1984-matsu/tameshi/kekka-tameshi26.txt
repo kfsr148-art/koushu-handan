@@ -1,0 +1,30 @@
+ok 1 same path: A takes both paths  {"ok":true,"michi":["parts/koushu-handan/x.js","voice-user-dict.json"],"_code":0,"_ms":135}
+ok 1 same path: B waits (held by A)  {"matsu":"sawari","michi":"voice-user-dict.json","mochi":{"kami":"2001-a.md","dai":"nidaime","made":1798684900},"_code":3,"_ms":88}
+ok 1 same path: B on the other machine waits too  {"matsu":"sawari","michi":"voice-user-dict.json","mochi":{"kami":"2001-a.md","dai":"nidaime","made":1798684900},"_code":3,"_ms":89}
+ok 1 A done: its marks go free  {"ok":true,"n":2,"_code":0,"_ms":105}
+ok 1 after A: B takes it  {"ok":true,"michi":["voice-user-dict.json"],"_code":0,"_ms":93}
+ok 1 same path written two ways (\ / case / ./) is one path  [{"ok":true,"michi":["parts/koushu-handan/x.js"],"_code":0,"_ms":96},{"matsu":"sawari","michi":"parts/koushu-handan/x.js","mochi":{"kami":"2003-c.md","dai":"nidaime","made":1798684901},"_code":3,"_ms":101}]
+ok 2 different paths: both are taken  [{"ok":true,"michi":["tools/a.js"],"_code":0,"_ms":107},{"ok":true,"michi":["tools/b.js"],"_code":0,"_ms":110}]
+ok 2 half held: B gives back z/1 it took, C takes z/1  [{"ok":true,"michi":["z/2.txt"],"_code":0,"_ms":122},{"matsu":"sawari","michi":"z/2.txt","mochi":{"kami":"2013-g.md","dai":"nidaime","made":1798684901},"_code":3,"_ms":119},{"ok":true,"michi":["z/1.txt"],"_code":0,"_ms":106}]
+ok 3 a worker falls (no hanasu): B waits at +60 s, takes at +5401 s (mark ran out)  [{"ok":true,"michi":["ochiru.txt"],"_code":0,"_ms":103},{"matsu":"sawari","michi":"ochiru.txt","mochi":{"kami":"2021-j.md","dai":"nidaime","made":1798684902},"_code":3,"_ms":101},{"ok":true,"michi":["ochiru.txt"],"_code":0,"_ms":108}]
+ok 3 the fallen paper, taken again later, now waits for B  {"matsu":"sawari","michi":"ochiru.txt","mochi":{"kami":"2022-k.md","dai":"nidaime","made":1798690303},"_code":3,"_ms":112}
+ok 3 hanasu of A does not free B's mark  [{"ok":true,"n":0,"_code":0,"_ms":109},{"v":1,"michi":"ochiru.txt","kami":"2022-k.md","dai":"nidaime","at":1798684903,"kire":5400,"nonce":"5b73d802a959"}]
+ok 4 chain: 3001 free, 3002 and 3003 wait  [{"ok":true,"nashi":1,"_code":0,"_ms":95},{"matsu":"tsuzuki","n":"3001","why":"mada","mada":["3001-ichi.md"],"tochuu":[],"_code":3,"_ms":108},{"matsu":"tsuzuki","n":"3002","why":"mada","mada":["3002-ni.md"],"tochuu":[],"_code":3,"_ms":99}]
+ok 4 chain: 3001 OWARI -> 3002 is taken, 3003 still waits  [{"ok":true,"n":"3001","_code":0,"_ms":103},{"matsu":"tsuzuki","n":"3002","why":"mada","mada":["3002-ni.md"],"tochuu":[],"_code":3,"_ms":108}]
+ok 4 chain: 3002 TOCHUU -> 3003 not taken, iki gets "tochuu"  [{"matsu":"tsuzuki","n":"3002","why":"tochuu","tochuu":["3002-ni.md"],"_code":3,"_ms":108},{"3003-san.md":{"why":"tochuu","n":"3002","at":1798679503,"tochuu":["3002-ni.md"]}}]
+ok 4 chain: the rest paper of 3002 waits in the list -> 3003 waits, iki still shows it  [{"matsu":"tsuzuki","n":"3002","why":"mada","mada":["3002-ni-tsuzuki-1.md"],"tochuu":["3002-ni.md"],"_code":3,"_ms":104},{"3003-san.md":{"why":"tochuu","n":"3002","at":1798679503,"tochuu":["3002-ni.md"]}}]
+ok 4 chain: the rest paper OWARI -> 3003 is taken, iki entry goes away  [{"ok":true,"n":"3002","_code":0,"_ms":109},{}]
+ok 4 w-number form (w3004 / w3001) reads the same  {"ok":true,"n":"3001","_code":0,"_ms":115}
+ok 5 loop A<->B: both named in iki (wa)  [{"matsu":"tsuzuki","why":"wa","n":"4002","wa":["4001","4002","4001"],"_code":3,"_ms":96},{"matsu":"tsuzuki","why":"wa","n":"4001","wa":["4002","4001","4002"],"_code":3,"_ms":110},{"4001-a.md":{"why":"wa","n":"4002","at":1798679503,"wa":["4001","4002","4001"]},"4002-b.md":{"why":"wa","n":"4001","at":1798679504,"wa":["4002","4001","4002"]}}]
+ok 5 a paper that waits on itself: wa  {"matsu":"tsuzuki","why":"wa","n":"4003","wa":["4003","4003"],"_code":3,"_ms":131}
+ok 5 a number that is nowhere: nai, named in iki  [{"matsu":"tsuzuki","n":"9999","why":"nai","_code":3,"_ms":104},{"4001-a.md":{"why":"wa","n":"4002","at":1798679503,"wa":["4001","4002","4001"]},"4002-b.md":{"why":"wa","n":"4001","at":1798679504,"wa":["4002","4001","4002"]},"4003-c.md":{"why":"wa","n":"4003","at":1798679504,"wa":["4003","4003"]},"4004-d.md":{"why":"nai","n":"9999","at":1798679504}}]
+ok 6 a paper without the two lines: taken as before  {"ok":true,"nashi":1,"_code":0,"_ms":149}
+ok 6 lists not readable: dame (not taken this run, nothing written)  {"dame":true,"why":"lists not read","_code":2,"_ms":132}
+ok dou round 1: 12 at once: same path ran together 0, taken twice 0, papers run 24/24 (each once: 24)  ["3/w3/1129ms","3/w13/790ms","2/w9/927ms","2/w12/762ms","1/w7/836ms","1/w4/869ms","1/w4/809ms","2/w2/926ms","2/w27/861ms","1/w4/906ms","1/w2/1106ms","5/w3/1260ms"]
+ok dou round 1: a 2nd taker stopped by the paper lock 210 (before the path mark, as in the real order)
+ok dou round 2: 12 at once: same path ran together 0, taken twice 0, papers run 24/24 (each once: 24)  ["2/w11/793ms","3/w22/767ms","3/w4/501ms","2/w9/440ms","0/w10/427ms","3/w8/541ms","2/w14/580ms","2/w11/415ms","0/w6/531ms","2/w0/892ms","2/w5/728ms","3/w10/740ms"]
+ok dou round 2: a 2nd taker stopped by the paper lock 262 (before the path mark, as in the real order)
+ok dou round 3: 16 at once (12 second + 4 first): same path ran together 0, taken twice 0, papers run 24/24 (each once: 24)  ["2/w6/1088ms","1/w8/1098ms","1/w3/622ms","4/w5/1244ms","0/w10/624ms","0/w8/208ms","1/w10/1013ms","3/w5/597ms","0/w6/785ms","1/w10/915ms","1/w10/856ms","3/w10/1219ms","2/w7/927ms","0/w10/802ms","2/w5/805ms","3/w8/1404ms"]
+ok dou round 3: a 2nd taker stopped by the paper lock 336 (before the path mark, as in the real order)
+ok muda: local store, node start included: toru median 158 ms, miru median 274 ms (gh store: one gh read + one put + one read per path; miru: one read per kekka of the number)
+all ok (29)

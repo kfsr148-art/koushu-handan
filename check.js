@@ -325,6 +325,7 @@ section('④', '音声ファイルの突き合わせ', () => {
     { const arcP = path.join(ROOT, 'voice-archived.txt'); if (fs.existsSync(arcP)) { const arc = new Set(fs.readFileSync(arcP, 'utf8').split(/\r?\n/).map(s => s.trim().replace(/[.]m4a$/, '')).filter(Boolean)); for (let i = dialNames.length - 1; i >= 0; i--) if (arc.has(dialNames[i])) dialNames.splice(i, 1); } }
     dialNames.forEach(n => advNames.push(n));   // v1498：方言の声（人物の語尾）6,291本が揃ったので、無ければNGに戻す
     try { require('./voice-advice-mimi.js').entries().m.forEach((v, k) => advNames.push(k)); } catch (e) { ng('耳打ちの声の台本が読めない: ' + e.message); }   // 紙 1842：耳打ちの旗を立てたので、耳打ちの声も「在る」「台帳に在る」を見る
+    try { const K = require('./w1974-mimi2/kazoe.js'), zk = new Set(); require('./w1832-mimi/hyou.js').zoku.forEach(r => K.names(r.tmpl).forEach(n => zk.add(n))); zk.forEach(n => advNames.push(n)); } catch (e) { ng('耳打ちの続きの声の名が読めない: ' + e.message); }   // 紙 1974：表に入れた続き（27 場面）の声も「在る」「台帳に在る」を見る
     const miss = [];
     const VR = require('./pack-site.js').voiceRel;   // 枠 586：声は voice/… へ分けた。道は voicePath（pack-site.js が tools/voice-path.js を通して出す）
     advNames.forEach(n => { const cands = []; dirs.forEach(d => seps.forEach(sep => exts.forEach(ext => cands.push(d + n + sep + ext)))); const hit = cands.find(c => fs.existsSync(path.join(ROOT, c))) || [VR(n + '.m4a'), VR(n + '.wav.wav')].find(c => fs.existsSync(path.join(ROOT, c))); if (hit) used.add(hit.replace(/\\/g, '/')); else miss.push(n); });

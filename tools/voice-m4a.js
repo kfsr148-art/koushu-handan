@@ -150,6 +150,7 @@ async function synth(text) {
   _lastKana = q.kana || '';
   return Buffer.from(await r.arrayBuffer());
 }
+const unarcList = () => require(path.join(ROOT, 'tools', 'voice-unarchive.js')).unarcList(ROOT);   // 紙 1965：保管から戻す名の一覧（voice-plan/unarchive.txt）
 if (require.main === module) (async () => {
   let todo = [];   // [名, 字（作る時だけ）]
   if (KIND === 'dial') { todo = lines('voice-plan/dial.txt'); }
@@ -168,7 +169,9 @@ if (require.main === module) (async () => {
   todo = todo.filter(x => x[0]).sort((a, b) => a[0] < b[0] ? -1 : 1);
   /* 枠 507：voice-archived.txt（枝 voice-archive へ移した呼ばれない声）の名は作り直さない */
   const arcP = path.join(ROOT, 'voice-archived.txt'); const arc = new Set(fs.existsSync(arcP) ? fs.readFileSync(arcP, 'utf8').split(/\r?\n/).map(s => s.trim().replace(/[.]m4a$/, '')).filter(Boolean) : []);
-  todo = todo.filter(x => !arc.has(stem(x[0])));
+  /* 紙 1965：voice-plan/unarchive.txt（保管から戻す名）に在る名だけは、保管の表に在っても dial・parts の名簿に残して作る。表から外すのは collect（tools/voice-unarchive.js）が声の入った同じ commit で行う */
+  const UNARC = (KIND === 'dial' || KIND === 'parts') ? unarcList() : new Set(); if (UNARC.size) { console.log('保管から戻す名（voice-plan/unarchive.txt） ' + UNARC.size + '本'); }
+  todo = todo.filter(x => !arc.has(stem(x[0])) || UNARC.has(stem(x[0])));
   const mine = todo.filter((x, i) => i % SHARDS === SHARD && (KIND === 'kana' || KIND === 'level' || !exists(x[0])));
   console.log(KIND + ' 名簿 ' + todo.length + '本／この分担 ' + SHARD + '/' + SHARDS + ' のこり ' + mine.length + '本');
   PROG.mine = mine.length; if (!mine.length) { PROG.e = 1; } await progress(true);
@@ -177,7 +180,7 @@ if (require.main === module) (async () => {
   if (synthMode) {
     sh('docker pull voicevox/voicevox_engine:cpu-latest'); sh('docker rm -f vv 2>/dev/null || true');
     sh('docker run -d --name vv -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest');
-    console.log('エンジンの版: ' + await waitUp()); try { const ud = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'voice-user-dict.json'), 'utf8')); for (const w of ud) { const r = await fetch(BASE + '/user_dict_word?surface=' + encodeURIComponent(w.surface) + '&pronunciation=' + encodeURIComponent(w.pronunciation) + '&accent_type=' + (w.accent_type || 0), { method: 'POST' }); console.log('ユーザー辞書：' + w.surface + '→' + w.pronunciation + '（' + r.status + '）'); } } catch (e) { console.log('ユーザー辞書を入れられなかった：' + e.message); }   // 2026-11-19：読み違いの言葉をユーザー辞書で直す（voice-user-dict.json）
+    console.log('エンジンの版: ' + await waitUp()); try { const ud = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'voice-user-dict.json'), 'utf8')); for (const w of ud) { const r = await fetch(BASE + '/user_dict_word?surface=' + encodeURIComponent(w.surface) + '&pronunciation=' + encodeURIComponent(w.pronunciation) + '&accent_type=' + (w.accent_type || 0) + (w.priority != null ? '&priority=' + w.priority : ''), { method: 'POST' }); console.log('ユーザー辞書：' + w.surface + '→' + w.pronunciation + (w.priority != null ? '・優先 ' + w.priority : '') + '（' + r.status + '）'); }   /* 紙 1939：priority（0〜10・既定 5）を持つ語はそれを渡す。200 で入っても元の辞書の語に負けて読み違いが残った語（ニツイ・ノツクエ 等）に付ける */ } catch (e) { console.log('ユーザー辞書を入れられなかった：' + e.message); }   // 2026-11-19：読み違いの言葉をユーザー辞書で直す（voice-user-dict.json）
   }
   const t0 = Date.now(); let ok = 0, bytes = 0, fail = 0;
   PROG.t0 = Math.round(t0 / 1000); await progress(true);

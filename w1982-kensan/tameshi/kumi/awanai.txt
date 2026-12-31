@@ -1,0 +1,4 @@
+言い切り：w1945-haru/ato は 99 個
+確かめ：git ls-tree --name-only origin/main w1945-haru/ato/
+出るはず：99
+MARK: OWARI

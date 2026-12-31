@@ -1,0 +1,12 @@
+--- mae/kumo-set.ps1
++++ ato/kumo-set.ps1
+@@ -15,7 +15,8 @@
+ . (Join-Path $Root 'kumo-wait.ps1')
+ # 枠 三百五十一：kumo-wait.ps1 の関数は、常駐（inbox-watch.ps1）が持つ Get-MailToken・Run-Quiet を前提にしている。窓から直に呼ぶこの台本には無いので、無い時だけ最小の物を置く。
+ if (-not (Get-Command Get-MailToken -ErrorAction SilentlyContinue)) {
+-  function Get-MailToken() { if ($env:GH_TOKEN) { return [string]$env:GH_TOKEN }; try { $o = @(& gh auth token 2>$null); if ($o.Count -gt 0) { return ([string]$o[0]).Trim() } } catch { }; return '' }
++  # 紙 1927：kumo-run.ps1 は $ErrorActionPreference='Stop' のままこの台本を呼ぶ。gh auth token は鍵と一緒に stderr へ「This token will expire…」を出し、PowerShell 5.1 は 2>$null の stderr も Stop で止めの誤りにするので、鍵が取れても空で返っていた（12-30 の「token が取れない」）。この関数の中だけ Continue にする
++  function Get-MailToken() { if ($env:GH_TOKEN) { return [string]$env:GH_TOKEN }; $ErrorActionPreference = 'Continue'; try { $o = @(& gh auth token 2>$null); if ($o.Count -gt 0) { return ([string]$o[0]).Trim() } } catch { }; return '' }
+ }
+ if (-not (Get-Command Run-Quiet -ErrorAction SilentlyContinue)) {
+   function Run-Quiet([string]$script, [string[]]$more) {

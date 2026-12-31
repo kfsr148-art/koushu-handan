@@ -1,0 +1,61 @@
+--- mae/block-wait.js (w1922-haru/ato)
++++ ato/block-wait.js
+@@ -35,6 +35,22 @@
+   if (/[$`()<>&;|\\\r\n{}@=]/.test(s)) return false;
+   return READ_ONLY.some(r => r.test(s));
+ }
++// 紙 1910 案 A：何も走らせない一手か。真になるのは、ヒアドキュメントの中身（殻へ流さない物）を外し、引用の中を消した後で、
++//   $( ・裏引用・<( ・>( が無く、; && || | 改行で割ったどの段も、頭（timeout N の後）が読む命令（cat head tail grep egrep fgrep rg wc ls cut sort uniq cd）か
++//   git の読む命令（log show diff grep status ls-files ls-tree）の時だけ。sleep・node・bash・powershell などが一つでも頭に来れば偽（元の通り見る）。
++//   真の時は「待つ命令」「local-run」「gh workflow run」「panel-check・check-all・check.js」の名前の決めを見ない（字の中に名前があるだけなので）。
++function hashiranai(c) {
++  const t = stripHeredoc(c);
++  if (/\$\(|`|<\(|>\(/.test(t)) return false;
++  const s = t.replace(/'[^'\n]*'/g, "''").replace(/"[^"\n]*"/g, '""');
++  const segs = s.split(/&&|\|\||[;|\r\n]/).map(x => x.trim()).filter(Boolean);
++  if (!segs.length) return false;
++  return segs.every(g => {
++    const w = g.replace(/^timeout[ ]+[0-9]+[smh]?[ ]+/, '').split(/[ \t]+/);
++    if (w[0] === 'git') return /^(log|show|diff|grep|status|ls-files|ls-tree)$/.test(w[1] || '');
++    return /^(cat|head|tail|grep|egrep|fgrep|rg|wc|ls|cut|sort|uniq|cd)$/.test(w[0]);
++  });
++}
+ // 枠 1168 オ：当たれば訳の字、当たらなければ ''。引用符の中（commit の文など）は字を消してから見る（「--no-verify は使わない」と書いた文で弾かない）。
+ //   -c core.hooksPath だけは引用符で包んでも効くので、元の字でも見る。
+ // 枠 1168 の穴の直し（12-29 07:52 センコの答え）：ヒアドキュメント・PowerShell のヒア文字列の中身は「書く字」なので見ない。
+@@ -134,8 +150,9 @@
+         process.exitCode = 2; return;
+       }
+     }
+-    let why = '';
+-    if (/(^|[;&|(`\s])sleep[ ]+[0-9.]/.test(c)) why = 'sleep';
++    let why = ''; const yomu = hashiranai(c);   // 紙 1910 案 A
++    if (yomu) why = '';
++    else if (/(^|[;&|(`\s])sleep[ ]+[0-9.]/.test(c)) why = 'sleep';
+     else if (/\bStart-Sleep\b/i.test(c)) why = 'Start-Sleep';
+     else if (/\bgh[ ]+run[ ]+watch\b/i.test(c)) why = 'gh run watch';
+     else if (/\b(until|while)\b[^\n]*\b(gh[ ]+run|git[ ]+(fetch|ls-remote|push)|Test-Path|curl|Get-Process)\b/i.test(c)) why = '終わりを繰り返し見るループ';
+@@ -150,8 +167,8 @@
+       if (W.test(c)) why = '段の台帳・控えを job-sync を通さずに書く（frame-in／step-done／card-out で書く・作法45・枠 946）';
+     }
+     // 枠 1045 の 1（8）：名があるだけの読む命令（grep・sed・cat・cp・node --check・ヒアドキュメントの中身）まで弾いていた（最多 36 回）。読むだけ（readsOnly の許す一覧）の時だけ通し、ほかは元の通り。kumo-set の要りは元のまま（命令全体に kumo-set.ps1 が無ければ弾く）
+-    if (!why && /local-run\.ps1/i.test(c) && !readsOnly(c) && !/kumo-set\.ps1/i.test(c)) why = '台帳に載せない手元の待ち（local-run は kumo-set と同じ命令で）';
+-    if (!why && /\bgh[ ]+workflow[ ]+run\b/i.test(c) && !/kumo-set\.ps1/i.test(c)) why = '台帳に載せない雲の走り（gh workflow run は kumo-set と同じ命令で）';
++    if (!why && !yomu && /local-run\.ps1/i.test(c) && !readsOnly(c) && !/kumo-set\.ps1/i.test(c)) why = '台帳に載せない手元の待ち（local-run は kumo-set と同じ命令で）';
++    if (!why && !yomu && /\bgh[ ]+workflow[ ]+run\b/i.test(c) && !/kumo-set\.ps1/i.test(c)) why = '台帳に載せない雲の走り（gh workflow run は kumo-set と同じ命令で）';
+     // 枠 893（2026-12-18）：koushu-handan で「--hard でない reset」を origin/ へ打つと、手元の main だけが進み作業場は古いまま残る。
+     //   12-15 04:18 から窓がこれで追い付き、音量合わせ（12-14）の前の古い声 35,662本が commit されないまま作業場に残った。koushu-state は外す（機械が書き直す置き場）。
+     if (!why && /\bgit\b[^;&|\n]*\breset\b[^;&|\n]*\borigin\//i.test(c) && !/--hard\b/i.test(c) && !/koushu-state/i.test(c)) {
+@@ -167,9 +184,9 @@
+       const tl = Number((j.tool_input && j.tool_input.timeout) || 0);
+       let lg = '', lk = '', lt = '';
+       const KUMO = 'local-run.ps1 で切り離し、同じ命令に kumo-set.ps1 の登録を付けて手番を閉じる';
+-      if (/\bnode[ ]+(?:[^ ;&|]*[\/])?panel-check\.js\b/i.test(c)) { lg = 'panel-check（--static も手元で 2 分を超える）'; lk = '作法43（全部の panel-check は雲）'; lt = KUMO; }
+-      else if (/\bcheck-all\b/i.test(c)) { lg = 'check-all'; lk = '作法18（本体の検査は雲）'; lt = '押して雲に回し、reports/cloud-check-fast-*.md を読む'; }
+-      else if (/\bnode[ ]+(?:[^ ]*[\/])?(?:adv-)?check\.js\b/i.test(c)) { lg = 'check.js／adv-check.js'; lk = '作法18（本体の検査は雲）'; lt = '押して雲に回し、reports/cloud-check-fast-*.md を読む'; }
++      if (!yomu && /\bnode[ ]+(?:[^ ;&|]*[\/])?panel-check\.js\b/i.test(c)) { lg = 'panel-check（--static も手元で 2 分を超える）'; lk = '作法43（全部の panel-check は雲）'; lt = KUMO; }
++      else if (!yomu && /\bcheck-all\b/i.test(c)) { lg = 'check-all'; lk = '作法18（本体の検査は雲）'; lt = '押して雲に回し、reports/cloud-check-fast-*.md を読む'; }
++      else if (!yomu && /\bnode[ ]+(?:[^ ]*[\/])?(?:adv-)?check\.js\b/i.test(c)) { lg = 'check.js／adv-check.js'; lk = '作法18（本体の検査は雲）'; lt = '押して雲に回し、reports/cloud-check-fast-*.md を読む'; }
+       // 2026-12-20（詰まり番 06:22）：~/.claude を丸ごと探す grep -r は会話の記録まで読み、裏に回って 12 分残った（窓は止まっているのにパネルが作業中）。timeout を付けるか、ファイルを名指しすれば通る
+       else if (c.split(/[;|&\n]+/).some(g => /(^|[ (])[ef]?grep[ ]/.test(g) && !/(^|[ (])timeout[ ]+[0-9]/.test(g) && /[ ](-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)(?=[ ])/.test(g) && (/\.claude\/?["']?(?=[ ]|$)/.test(g) || (/\bcd[ ]+[^;|&\n]*\.claude\/?["']?[ ]*([;|&\n]|$)/.test(c) && /[ ]\.\/?(?=[ ]|$)/.test(g))))) { lg = '~/.claude を丸ごと探す grep -r（12 分かかった。ファイルを名指しするか、前の事は omoide.js で探す）'; lk = '見張りだけの決め（12-20 の詰まり番）'; lt = 'ファイルを名指しして timeout を付ける（例 timeout 25 grep -n <字> job-sync.js kumo-wait.ps1）'; }
+       else if (tl > 60000) { lg = '道具の時間切れ ' + Math.round(tl / 1000) + ' 秒（60 秒まで）'; lk = '見張りだけの決め（枠 877・作法35 の 3 分より狭い）'; lt = '道具の timeout を 60 秒以下にし、命令に timeout 25 を付けて打ち直す'; }
