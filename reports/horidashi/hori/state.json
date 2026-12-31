@@ -9,7 +9,7 @@
  "query": [
   "deadlock"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
  "total": 57317,
@@ -624,25 +624,25 @@
    "src": "d-npm",
    "q": "claude deadlock",
    "cur": {
-    "from": 17750
+    "from": 37250
    },
-   "pages": 71,
-   "got": 17750,
+   "pages": 149,
+   "got": 37250,
    "neu": 5,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798687226506,
-   "zeroRun": 63,
-   "waitUntil": 1798687404520,
-   "limits": 4,
+   "top": 1798687609477,
+   "zeroRun": 141,
+   "waitUntil": 1798687854969,
+   "limits": 10,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-31T03:16:57.754Z",
+ "legAt": "2026-12-31T03:23:55.917Z",
  "press": "52892466167",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52892466167",
- "updatedAt": "2026-12-31T03:22:24.521Z"
+ "updatedAt": "2026-12-31T03:29:54.970Z"
 }
