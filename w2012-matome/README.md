@@ -15,6 +15,7 @@
 | `hayasa.js` | 一手番で増える秒を、入れる前と後で並べる |
 | `nagasu.sh` | 上の試しを打った順に回す |
 | `haru-ichigyou.txt` | 本人が二代目の PowerShell の窓に貼る一行 |
+| `github-tameshi.js` | 貼る一行をそのまま写しの家で打つ（GitHub から取る・入る・二度・戻す・SHA256 違い） |
 
 ## 1 どこから呼ぶか（今の二代目の settings.json と台本を読んで決めた）
 
@@ -46,6 +47,17 @@
 - `ireru.js`：三つとも「読んだ字（MAE）」か「入れた後の字（ATO＝MAE に決まった行を足した字）」の時だけ動く。前の字は `itsutsu/mae/<名>.<MAE の頭 12 字>` に wx で控える。一つずつ写しに書いてから名を替える。途中で止まっても一つずつ MAE か ATO なので、打ち直せば続きから。`-Modosu` は ATO の物だけを控えから戻す（入れた後にほかの手で変わった物があれば、何も戻さずに止まる）。itsutsu/ の台本と記録は残す（呼ぶ所が無いので動かない）。
 - 結果：`~/.claude/itsutsu/ireru-kekka-<刻>.md` に書き、`kekka/itsutsu-2012-ireta-<刻>.md` として枝 nidaime に上げる（`itsutsu.js put`＝gh api の PUT・今の Put-Text と同じ形）。名を数字で始めないのは、kami-matsu.js・nokori.js が `kekka/<番号>-*.md` を紙の返りと読むため。
 - 30 分目：入れてから 30 分を過ぎた最初の iki（30〜40 分目）で、五つそれぞれの知らせの数と空振りの数を数え、`kekka/itsutsu-2012-30fun-<刻>.md` に一度だけ上げる。空振りの見方：輪＝今の見でその輪が無い（解けたか空振り）／空回り＝記録を読み直すと同じ空回りが無い／崩れ＝今の main で覚え無しに流し直すと崩れでない／残り＝今数え直すと増えた分が無い／止まりの欄＝書き足しを頼んだ後も同じ欄が欠けたまま／決まりの変わり目＝同じ窓へ同じ行を二度渡した。
+
+### 貼る一行（`haru-ichigyou.txt`・二代目の PowerShell の窓に一回・18:30〜19:30 ごろの見込み）
+
+```
+$c='acf7c9e2d21ef63724f27346dbe0c80ba1808b1f';$h='1c3bd534ed8cde3c259052a2e64ca4a5a9b5b6be0b5419377468fe49c16eb741';$f=Join-Path $env:TEMP ('ireru31-'+$c+'.ps1');[Net.ServicePointManager]::SecurityProtocol=[Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12;Invoke-WebRequest -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/'+$c+'/w2012-matome/ireru31.ps1') -OutFile $f -UseBasicParsing;if((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash -eq $h){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA256 ga chigau: nanimo kaete imasen'}
+```
+
+- `$c` は main に入った commit（押した後の番号）。`$h` はその commit の `w2012-matome/ireru31.ps1` の SHA256（`git show` の字と GitHub が出す字の両方で同じ `1c3bd534ed8c…` を見た）。違えば何も走らせない。ireru31.ps1 の中で、九つのファイルの SHA256 も一つずつ比べる。
+- 戻す時：`powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\ireru31-acf7c9e2d21ef63724f27346dbe0c80ba1808b1f.ps1" -Modosu`（貼った後なら同じ台本が在る）。
+- **GitHub から取って写しの家で終わりまで**（`node w2012-matome/github-tameshi.js` → `nido <写し>` → `modosu <写し>`・一行の字は変えず、環境の `ITSUTSU_UTSUSHI` と `ITSUTSU_FAKE_PUT` だけで写しへ向けた）：合格 6／6。九つとも SHA256 が合う・終わりの番号 0・三つとも ato・結果を kekka/ に一枚（偽の送り手）／二度目は「もう入っている」で二枚目／`-Modosu` で三つとも前の字／`$h` を替えた一行は「SHA256 ga chigau」で何も走らない。上げた md に家の道は出ない（`~` に替える）。
+- 本物の三つの台本は、押した後（17:35）も読んだ時の字（`0a3ff4ce5605`・`6b275d9b6d2f`・`75fec3942c1d`）のまま。本物の `~/.claude/itsutsu/` はまだ無い（入れるのは本人の一行だけ）。
 
 ## 3 写しの家の試し（する事 5・`node w2012-matome/tameshi.js <組>`）
 
