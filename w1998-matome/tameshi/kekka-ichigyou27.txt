@@ -1,0 +1,9 @@
+12-31 12:23:32 hairu（commit b7a5e250a・SHA256 bcbaa724）
+  ireru27: 入れた（六つとも後の字・js の構文の誤り 0・置いた 6・settings.json は触っていない・写し ~\AppData\Local\Temp\w1998-ichigyou\ie-6iPq\backup-w1998-20261231-122322）
+  後の字： kugiri.js 43ec967b shouko.js 8eb4154d completion-hook.py 57895382 butsukari.js 891d008e block-wait.js 536954b5 kan-no-shiri.js a8ffea26 settings.json 5edd2afa（本物の settings.json 5edd2afa）
+12-31 12:23:52 nidome（commit b7a5e250a・SHA256 bcbaa724）
+  ireru27: 入れていない：もう入っている（六つとも後の字）。何も変えていない
+  後の字： kugiri.js 43ec967b shouko.js 8eb4154d completion-hook.py 57895382 butsukari.js 891d008e block-wait.js 536954b5 kan-no-shiri.js a8ffea26 settings.json 5edd2afa（本物の settings.json 5edd2afa）
+12-31 12:24:13 modosu（commit b7a5e250a・SHA256 bcbaa724）
+  ireru27: 戻した（5 のファイルを入れる前の字に戻した・前に無かった kugiri.js は消さずに残した・settings.json は触っていない・写し ~\AppData\Local\Temp\w1998-ichigyou\ie-6iPq\backup-w1998-modosu-20261231-122406）
+  後の字： kugiri.js 43ec967b shouko.js 97c9f714 completion-hook.py 46d8579e butsukari.js 2d04e848 block-wait.js 5627ffe5 kan-no-shiri.js 8e9932c6 settings.json 5edd2afa（本物の settings.json 5edd2afa）
