@@ -41,7 +41,7 @@
 一代目の窓が打つ一行（`<commit>` は `w2002-ichi/ireru29.ps1` が在る main の commit）：
 
 ```
-$f = Join-Path $env:TEMP 'ireru29.ps1'; Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/kfsr148-art/koushu-handan/<commit>/w2002-ichi/ireru29.ps1' -OutFile $f; powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit <commit>
+$f = Join-Path $env:TEMP 'ireru29.ps1'; Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/kfsr148-art/koushu-handan/80931bebdaf593a74ad12fb0c6401d6816ff82d2/w2002-ichi/ireru29.ps1' -OutFile $f; powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit 80931bebdaf593a74ad12fb0c6401d6816ff82d2
 ```
 
 ## 3 一代目が取りすぎない形（する事 3）
@@ -159,7 +159,7 @@ Disable-ScheduledTask -TaskName 'ClaudeIchidaiHataraki'
 一行の中で台本の SHA256（`a393c951…`）を比べ、合った時だけ走らせる。見込みは 12-31 17:00〜18:00 ごろ。
 
 ```
-[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $c = '<commit>'; $h = '9e46658cc457178c9d55fa82ddb794e7f42f4d4920ebbab9b05c46e417673934'; $f = Join-Path $env:TEMP 'ireru30.ps1'; Invoke-WebRequest -UseBasicParsing -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/' + $c + '/w2002-ichi/ireru30.ps1') -OutFile $f; if ((Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash -eq $h) { powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c } else { Write-Host 'ireru30: SHA256 mismatch - not run' }
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $c = '80931bebdaf593a74ad12fb0c6401d6816ff82d2'; $h = '9e46658cc457178c9d55fa82ddb794e7f42f4d4920ebbab9b05c46e417673934'; $f = Join-Path $env:TEMP 'ireru30.ps1'; Invoke-WebRequest -UseBasicParsing -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/' + $c + '/w2002-ichi/ireru30.ps1') -OutFile $f; if ((Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash -eq $h) { powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c } else { Write-Host 'ireru30: SHA256 mismatch - not run' }
 ```
 
 - `41fa8db8b` は `ireru30.ps1` が在る main の commit（ireru28・ireru29 とその元もこの commit から取る）。

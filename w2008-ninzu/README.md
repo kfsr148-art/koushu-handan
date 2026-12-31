@@ -49,7 +49,7 @@
 `<commit>` は `w2008-ninzu/ireru31.ps1` が在る main の commit（窓が取り込んだ後に差す）。`ireru31.ps1` の SHA256 は `cf39ffb1d81da3f596f3bb52880d7ec417549c61bc17a8c4bda2e36d8bc2a146`（LF の字のまま押した時の値）。
 
 ```
-$c='<commit>';$f="$env:TEMP\ireru31-ninzu.ps1";iwr -UseB "https://raw.githubusercontent.com/kfsr148-art/koushu-handan/$c/w2008-ninzu/ireru31.ps1" -OutF $f;if((Get-FileHash $f).Hash-eq'cf39ffb1d81da3f596f3bb52880d7ec417549c61bc17a8c4bda2e36d8bc2a146'){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA違い・走らせていない'}
+$c='80931bebdaf593a74ad12fb0c6401d6816ff82d2';$f="$env:TEMP\ireru31-ninzu.ps1";iwr -UseB "https://raw.githubusercontent.com/kfsr148-art/koushu-handan/$c/w2008-ninzu/ireru31.ps1" -OutF $f;if((Get-FileHash $f).Hash-eq'cf39ffb1d81da3f596f3bb52880d7ec417549c61bc17a8c4bda2e36d8bc2a146'){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA違い・走らせていない'}
 ```
 
 最後に `ireru31: 入った（nidaime-shigoto.ps1 は後の字・…）・30 分目の数えを切り離して起こした（pid …）` と出れば済み。`待っている（…）` の行が出ている間は紙の走りを待っている（60 分まで）。30 分後に koushu-state 枝 nidaime の `kekka/w2008-kazoe30.md` に数え、足りなければ `kekka/w2008-ninzu-ihen.md`。
