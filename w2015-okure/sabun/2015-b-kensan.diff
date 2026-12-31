@@ -1,0 +1,14 @@
+# 紙 2015-b：kensan.js（元 sha256 93f1d020f73ae40f6fe1d1c306d22576f4af63ada1625ff9c9f3cbc818b7b4b5・後 sha256 bf06d5b82d8e9b6216e9bdfd3e4c14a1a42289fd4ab6434420c8c4906a1197ff）
+--- a/kensan.js
++++ b/kensan.js
+@@ -90,7 +90,9 @@
+   if (code !== 0 && !emptyOk) return { kekka: '合わない', why: `命令が落ちた（番号 ${code}）：${(r.stderr || '').trim().slice(0, 160)}`, cmd, want };
+   if (/^\d+$/.test(want)) {
+     const lines = out ? out.split(/\r?\n/).map(s => s.trim()).filter(Boolean) : [];
+-    const n = lines.length === 1 && /^\d+$/.test(lines[0]) ? +lines[0] : lines.length;
++    // 紙 2015：git grep -c（--count）は「<木>:<道>:<数>」の行を出すので、行の終わりの数を足した物を出た数にする。
++    const cnt = args.includes('grep') && (args.includes('-c') || args.includes('--count')) && lines.length && lines.every(s => /:\d+$/.test(s));
++    const n = cnt ? lines.reduce((s, x) => s + +x.match(/:(\d+)$/)[1], 0) : lines.length === 1 && /^\d+$/.test(lines[0]) ? +lines[0] : lines.length;
+     return { kekka: n === +want ? '合う' : '合わない', why: `出た数 ${n}`, cmd, want, got: out.slice(0, 200) };
+   }
+   return { kekka: out.includes(want) ? '合う' : '合わない', why: out.includes(want) ? '字が在る' : '字が無い', cmd, want, got: out.slice(0, 200) };

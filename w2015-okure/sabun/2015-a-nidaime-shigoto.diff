@@ -1,0 +1,47 @@
+# 紙 2015-a：nidaime-shigoto.ps1（元 sha256 3fda1af592eb2ef0502b218013d2e9a9c262ec5f97f8b366ce450c249cba7498・後 sha256 97cd070ba23f898b9114add526678d848a6fa2b0723c09d29674be8a12056e67）
+--- a/nidaime-shigoto.ps1
++++ b/nidaime-shigoto.ps1
+@@ -461,6 +461,7 @@
+     if (-not (Test-Path -LiteralPath $kj)) { return }
+     $nd = Get-Command node -ErrorAction SilentlyContinue
+     if (-not $nd) { Log ('w1982 kensan ' + $name + ': no node'); return }
++    Test-Okure $name 'kensan'   # w2015: tell only, before the check runs in the place
+     $kf = Join-Path $Root ('nidaime-kensan-' + $Slot + '.txt')
+     [IO.File]::WriteAllText($kf, $answer, $U8)
+     $kd = Join-Path $Root 'iki'
+@@ -479,6 +480,27 @@
+     Log ('w1982 kensan ' + $name + ' exit ' + $pr.ExitCode + ' ' + $kk + ' (' + $sw.ElapsedMilliseconds + ' ms in all, record only)')
+   } catch { Log ('w1982 kensan ' + $name + ' threw: ' + $_.Exception.Message) }
+ }
++# w2015: how far origin/main of the place ($HandanDir) is behind the real main (okure.js: git ls-remote, gh compare
++#   only when the commits are not here). TELL ONLY: one log line when 1 commit or more; nothing is stopped, fetched
++#   or taken in. One row to <Root>\iki\okure.jsonl each time. No okure.js / no node -> nothing. Cut after 30 s.
++function Test-Okure([string]$name, [string]$toki) {
++  try {
++    $oj = Join-Path $Root 'okure.js'
++    if (-not (Test-Path -LiteralPath $oj)) { return }
++    $nd = Get-Command node -ErrorAction SilentlyContinue
++    if (-not $nd) { return }
++    $psi = New-Object System.Diagnostics.ProcessStartInfo
++    $psi.FileName = $nd.Source
++    $psi.Arguments = ('"' + $oj + '" --dir "' + $HandanDir + '" --kiroku "' + (Join-Path $Root 'iki') + '" --na "' + ($name -replace '"', '') + '" --toki ' + $toki)
++    $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true; $psi.CreateNoWindow = $true
++    $psi.StandardOutputEncoding = $U8
++    $pr = [Diagnostics.Process]::Start($psi)
++    $so = $pr.StandardOutput.ReadToEndAsync(); $null = $pr.StandardError.ReadToEndAsync()
++    if (-not $pr.WaitForExit(30000)) { try { $pr.Kill() } catch { }; Log ('w2015 okure ' + $name + ' ' + $toki + ': cut at 30 s'); return }
++    $o = ''; try { $o = ([string]$so.Result).Trim() } catch { $o = '' }
++    if ($o) { Log ('w2015 okure ' + $name + ' ' + $toki + ': ' + $o) }
++  } catch { Log ('w2015 okure ' + $name + ' threw: ' + $_.Exception.Message) }
++}
+ # ==== end of the claim helper ====
+ $U8     = New-Object System.Text.UTF8Encoding($false)
+ function J([string]$s) { return [regex]::Unescape($s) }
+@@ -2026,6 +2048,7 @@
+     }
+     $HandanDir = $script:sgb.Dir
+     Log ('w1905: ' + $pick + ' works in ' + $HandanDir + ' on ' + $e.Branch + ' at ' + $e.Head)
++    Test-Okure $pick 'hajime'   # w2015: tell only
+   }
+ 
+   # ---- w1039 (6): an answer from an earlier run of THIS paper is put without starting claude.
