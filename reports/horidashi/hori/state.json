@@ -9,7 +9,7 @@
  "query": [
   "handoff"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
  "total": 56427,
@@ -602,25 +602,25 @@
    "src": "d-npm",
    "q": "claude handoff",
    "cur": {
-    "from": 38250
+    "from": 56750
    },
-   "pages": 153,
-   "got": 38250,
+   "pages": 227,
+   "got": 56750,
    "neu": 434,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798680162664,
-   "zeroRun": 132,
-   "waitUntil": 1798680615235,
-   "limits": 8,
+   "top": 1798680606120,
+   "zeroRun": 206,
+   "waitUntil": 1798681075826,
+   "limits": 14,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-31T01:23:19.582Z",
+ "legAt": "2026-12-31T01:30:59.467Z",
  "press": "52876959957",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "52876959957",
- "updatedAt": "2026-12-31T01:29:15.236Z"
+ "updatedAt": "2026-12-31T01:36:55.827Z"
 }
