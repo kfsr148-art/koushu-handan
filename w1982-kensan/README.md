@@ -25,3 +25,22 @@
 - Test-Kensan を台本から取り出して写しの Root で（`tameshi/tameshi-shigoto.ps1`）：合う・合わない・形が無い を記録、kensan.js が無い Root では何もしない、Push-Kensan は新しい時の一回だけ。
 - ireru24 を写しの家で 8 通り（`tameshi/kekka-tameshi24-*.txt`）：入る／もう入っている／指紋違い 2 通り／置いた後に崩れる→戻る／途中で落ちる→戻る／紙が走っている→待って入れない／元が無い。
 - 無駄：一枚で増える秒は 0.2〜1.0 秒（node の起こし＋git 一つ）。書き方が悪くて合わなかった数は、紙 1890 の 30 枚で 3（場所を絞らない git grep 2・別のリポジトリの commit 1）、今回の 4 本で 0。
+
+## 貼る一行（本人が PowerShell の窓に貼る・紙 1991 で書いた）
+GitHub の commit `566da52a90870e152d3c169de3c18108ea14a596`（main に在る番号）から `ireru24.ps1` を取り、SHA256 が `c108f47d00158da5fb264454514a563e86487b62c2052317758e05e991f87003` の時だけ走らせる（違えば走らせない）。中で紙の走りが終わるまで 10 秒おきに 60 分まで待つ。
+
+```
+$c='566da52a90870e152d3c169de3c18108ea14a596';$f="$env:TEMP\ireru24-kensan.ps1";iwr -UseB "https://raw.githubusercontent.com/kfsr148-art/koushu-handan/$c/w1982-kensan/ireru24.ps1" -OutF $f;if((Get-FileHash $f).Hash-eq'c108f47d00158da5fb264454514a563e86487b62c2052317758e05e991f87003'){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA違い・走らせていない'}
+```
+
+入れる字の指紋：`nidaime-shigoto.ps1` 前 `19e9042605831fe5…`（本物の今の字と同じ）→ 後 `7dba2b465a025436…`／`kensan.js` 前 無い → 後 `93f1d020f73ae40f…`。
+
+### 写しの家で頭から終わりまで通した（12-31 10:09・`tameshi/kensan-ichigyou.sh`・`tameshi/kekka-kensan-ichigyou.txt`）
+上の一行の終わりに `-Ie <写しの家> -NoKekka` だけを足して（ほかは一字も変えず GitHub の raw から取って）回した。本物の `~/.claude` の字は回した後も前と同じ（shigoto `19e90426`・kensan.js 無い・`ireru24.log` 無いまま）。
+
+| 家 | 結果 |
+|---|---|
+| 本物の今の二代目の nidaime-shigoto.ps1 の写し | `ireru24: 入れた（二つとも後の字・ps1 と js の構文の誤り 0・…）`・番号 0・shigoto `7dba2b46`・kensan.js `93f1d020` |
+| 同じ家にもう一度 | `ireru24: 入れていない：もう入っている（二つとも後の字）。何も変えていない`・番号 0 |
+
+注：紙 1980 の `w1945-haru/w1980/ireru24.ps1` と同じ名で、家の記録 `ireru24.log` の名が重なる（結果の名は `w1982-ireru24.md` で別・入れる物も重ならない）。一行の取り置きの名は `ireru24-kensan.ps1` にして、紙 1980 の一行（`ireru24.ps1`）と重ならないようにした。

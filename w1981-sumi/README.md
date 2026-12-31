@@ -60,5 +60,29 @@ ireru23.ps1 と同じ作り：元を -Commit の版から取り SHA256 を見る
 | 置いた後に settings.json が崩れる | 前の字に戻した・番号 1 |
 | 紙が走っている（slot の錠・生きた pid） | 待ち切って何も変えていない・番号 1 |
 
-## 6 貼る一行
-（二度目の commit で書く：一度目の押しの後の commit の番号で一行を作る）
+## 6 貼る一行（本人が PowerShell の窓に貼る・紙 1991 で書いた）
+
+GitHub の commit `21c3e776cab50b52944e43f6f44f2d1c98935e5f`（一度目の押しの後に main に在る番号）から `ireru25.ps1` を取り、SHA256 が `406864c4065b8166c7995a999ebfb2a42ec6d69a0a1acbe81502bced1f0a1366` の時だけ走らせる（違えば走らせない）。中で紙の走りが終わるまで 10 秒おきに 60 分まで待つ。
+
+```
+$c='21c3e776cab50b52944e43f6f44f2d1c98935e5f';$f="$env:TEMP\ireru25-sumi.ps1";iwr -UseB "https://raw.githubusercontent.com/kfsr148-art/koushu-handan/$c/w1981-sumi/ireru25.ps1" -OutF $f;if((Get-FileHash $f).Hash-eq'406864c4065b8166c7995a999ebfb2a42ec6d69a0a1acbe81502bced1f0a1366'){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA違い・走らせていない'}
+```
+
+入れる字の指紋：
+| 物 | 前 | 後 |
+|---|---|---|
+| `hooks-w1166\sumi-gate.js` | 無い | `688e8c923c8c…` |
+| `settings.json`（ファイルの字） | `3b2596a8ee91…` | `5edd2afaa4d6…`（本物の家の道で `settings-tasu.js tasu` を写しに書いて出した字） |
+| `settings.json` の `hooks.Stop`（JSON.stringify の SHA256） | `667410bf5151…`（1 組） | `4e5464ec9057…`（2 組） |
+
+後の字は家の道（足す一組の `args` に入る）で変わる。写しの家では道が違うので後の字も違う（下の表）。
+
+### 6-1 貼る一行を写しの家で頭から終わりまで通した（12-31 10:09・`tameshi/sumi-ichigyou.sh`・`tameshi/kekka-sumi-ichigyou.txt`）
+上の一行の終わりに `-Ie <写しの家> -NoKekka` だけを足して（ほかは一字も変えず GitHub の raw から取って）回した。本物の `~/.claude` の字は回した後も前と同じ（settings `3b2596a8`・Stop `667410bf` 1 組・sumi-gate.js 無い・`ireru25.log` 無いまま）。
+
+| 家 | 結果 |
+|---|---|
+| 本物の今の二代目の字の写し（settings `3b2596a8`・Stop 1 組） | `ireru25: 入れた（sumi-gate.js を置き、settings.json の hooks.Stop の後ろに一組足した・前からの組とほかの字はそのまま・js の構文の誤り 0・…）`・番号 0・Stop 2 組・sumi-gate `688e8c92` |
+| 同じ家にもう一度 | `ireru25: 入れていない：もう入っている（sumi-gate.js と hooks.Stop の一組とも後の字）。何も変えていない`・番号 0 |
+
+注：紙 1983 の `w1983-asa/ireru25.ps1` も同じ名の一本で、家の記録 `ireru25.log` の名が重なる（結果の名は `w1981-ireru25.md` で別・入れる物も重ならない）。記録は書き足しなので壊れはしない。一行の取り置きの名は `ireru25-sumi.ps1` にして重ならないようにした。
