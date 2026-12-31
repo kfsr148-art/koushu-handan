@@ -1,0 +1,48 @@
+[1 入る] rc=0  2026-12-31 13:26:33 [人数 4] 入れた（五つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 5・settings.json は触っていない・写し <T>\ie-a\backup-w2001-20261231-132631）
+    前 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+    後 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n4
+[2 二度入れる] rc=0  2026-12-31 13:26:35 [人数 4] 入れていない：もう入っている（五つとも後の字・人数 4）。何も変えていない
+    前 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n4
+    後 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n4
+[3 人数を 3 に減らす] rc=0  2026-12-31 13:26:38 [人数 3] 入れた（五つとも後の字・人数 3・js と ps1 の構文の誤り 0・置いた 1・settings.json は触っていない・写し <T>\ie-a\backup-w2001-20261231-132635）
+    前 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n4
+    後 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n3
+[4 人数 5 は受けない] rc=1  2026-12-31 13:26:39 [人数 5] 入れていない：-Ninzuu は 1〜4（5）。何も変えていない
+    前 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n3
+    後 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n3
+[5 戻す（一つ前の 4 人へ）] rc=0  2026-12-31 13:26:52 [戻す] 戻した（1 のファイルを入れる前の字に戻した・前に無かった物は消さずに残した・settings.json は触っていない・写し <T>\ie-a\backup-w2001-modosu-20261231-132649）
+    前 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n3
+    後 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n4
+[6 二度戻す] rc=0  2026-12-31 13:26:53 [戻す] 戻していない：もう戻っている（写しの字）。何も変えていない
+    前 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n4
+    後 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n4
+[7 入る] rc=0  2026-12-31 13:26:56 [人数 4] 入れた（五つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 5・settings.json は触っていない・写し <T>\ie-b\backup-w2001-20261231-132654）
+    前 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+    後 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n4
+[8 戻す（一代目の今へ）] rc=0  2026-12-31 13:27:00 [戻す] 戻した（4 のファイルを入れる前の字に戻した・前に無かった物は消さずに残した・settings.json は触っていない・写し <T>\ie-b\backup-w2001-modosu-20261231-132657）
+    前 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n4
+    後 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=n4
+    四つが入れる前の字と一バイトも違わない：true
+[9 指紋違い（kumo-set.ps1 に一行）] rc=1  2026-12-31 13:27:04 [人数 4] 入れていない：家の指紋が前の形でも後の形でもない（kumo-set.ps1 8c07ebdd）。何も変えていない
+    前 push-mine=moto omosa-kazoe=moto kumo-set=8c07ebdd block-wait=moto hataraki-dai=(無い)
+    後 push-mine=moto omosa-kazoe=moto kumo-set=8c07ebdd block-wait=moto hataraki-dai=(無い)
+[10 替えない物の指紋違い（git-push.ps1）] rc=1  2026-12-31 13:27:06 [人数 4] 入れていない：前に見る物が違う（git-push.ps1 9f7084a9）。何も変えていない
+    前 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+    後 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+[11 二代目の台] rc=1  2026-12-31 13:27:08 [人数 4] 入れていない：前に見る物が違う（machine-role.txt が second（二代目の台））。何も変えていない
+    前 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+    後 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+[12 三つ目で落ちる] rc=1  2026-12-31 13:27:10 [人数 4] 入れていない：置く途中で落ちた：試し：三つ目で落とす。前から在った物を始める前の字に戻した（前に無かった物は消さずに残した）
+    前 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+    後 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+    四つが入れる前の字と一バイトも違わない：true
+[13 置いた後に字が崩れる] rc=1  2026-12-31 13:27:13 [人数 4] 入れていない：置いた後の字が違う：block-wait.js 字 d282c876。前から在った物を始める前の字に戻した（前に無かった物は消さずに残した）
+    前 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+    後 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+    四つが入れる前の字と一バイトも違わない：true
+[14 紙の走りが動いたまま（6 秒で切る）] rc=1  2026-12-31 13:27:23 [人数 4] 入れていない：0.1 分待っても動いたまま（nidaime-shigoto.lock）。何も変えていない
+    前 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+    後 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+[15 紙の走りが終わるのを待ってから入る] rc=0  2026-12-31 13:27:29 [人数 4] 入れた（五つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 5・settings.json は触っていない・写し <T>\ie-h\backup-w2001-20261231-132723）・3 秒待った
+    前 push-mine=moto omosa-kazoe=moto kumo-set=moto block-wait=moto hataraki-dai=(無い)
+    後 push-mine=ato omosa-kazoe=ato kumo-set=ato block-wait=ato hataraki-dai=n4

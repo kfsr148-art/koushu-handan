@@ -2,7 +2,7 @@
 
 本体・画面・パネルは変えていないので、版は上げていない。本物の二台の `~/.claude`・settings.json・hook・見張り・予定表には何も当てていない（二代目の `~/.claude/push-mine.ps1` は、前の字を取るために読んだだけ）。試しは全部、この紙の置き場の写し（仮の倉・仮の家）で回した。
 
-（置き場の訳：`git sparse-checkout add w1988-ichi` は、この作業場の `info/sparse-checkout.lock`（06:09 の古い錠・git は動いていない・紙 1980 と同じ）で断られた。錠は消さず、`git add --sparse` で `w1988-ichi/` に置いた。）
+（置き場の訳：`git sparse-checkout add w1988-ichi` は、この作業場の `info/sparse-checkout.lock`（06:09 の古い錠・git は動いていない・紙 1980 と同じ）で断られた。錠は消さず、`git add --sparse` で `w1988-ichi/` に置いた。紙 2001 も同じ錠で断られ、同じ道で置いた。二代目の `~/.claude/push-mine.ps1` と `git-heavy.sh` は、紙 2001 の 16 人の試しで二代目の家の写しを作るためにも読んだだけ。）
 
 ## 1 元の五つの指紋（する事 1）
 
@@ -42,21 +42,62 @@ ps1 二つは `ParseFile` で誤り 0、js 二つは `node --check` が通る。
 | 今（一代目は窓だけ・一人） | 0 秒 | 0 秒 |
 | 4 人が同時に押す（後の字） | 1.4・55.3・112.1・120 越え | 288.8 秒越え |
 
-## 4 一代目の窓が打つ手順（する事 5・README 2-2 と同じ形）
+## 4 一代目の窓が打つ手順（紙 2001：台本一つを呼ぶだけ）
 
-紙が走っていない時に、一代目の窓が打つ。
+一代目の窓は、次の一行を打つだけ（`<commit>` は `w1988-ichi/ireru28.ps1` が在る main の commit。四つと人数の元はその commit の GitHub の raw から取り、字は台本の中の決めた指紋と比べるので、どの commit でも同じ字なら同じに入る）。台本を手元へ取る所から、PowerShell で一行：
 
-1. **前に見る**（一つでも違えば入れない）
-   1. `~/.claude/machine-role.txt` の一語目が `second` でない（無くてよい）。
-   2. `~/.claude/git-push.ps1` に `'Local\ClaudeGitPushGate'` の行が 1 行以上、SHA256（CR を抜いた字）が `8e033e18…`。
-   3. `~/.claude/` の四つの SHA256（CR を抜いた字）が、上の表の「一代目の今（前）」か「入れた後」のどちらか（四つとも後なら、もう入っている）。block-wait.js は家の頭（`~/.claude/block-wait.js`）。
-   4. `~/.claude/git-heavy.sh` が `--repo` を受ける字（`f50a6d18…`）。
-   5. `~/Desktop/mahjong/koushu-handan` が clone で `core.hooksPath` が `.githooks`。
-2. **写し**：`~\.claude\backup-w1999-<yyyyMMddHHmm>\` に四つを写し、`shimon.tsv`（名と SHA256）を書く。
-3. **置く**：main に在るこの紙の commit の `w1988-ichi/ato/` の四つを GitHub の raw で取り、上の「入れた後」と全部合うのを見てから `~\.claude\` に置く（block-wait.js も家の頭）。一つでも合わなければ何も置かない。置いた後に四つの SHA256 をもう一度見る。ps1 は `[System.Management.Automation.Language.Parser]::ParseFile` で誤り 0、js は `node --check`。駄目なら 2 の写しから戻す。
-4. **戻し方**：`backup-w1999-<刻>\` の四つを `~\.claude\` へ写し戻す（消さない）。
+```
+$f = Join-Path $env:TEMP 'ireru28.ps1'; Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/kfsr148-art/koushu-handan/<commit>/w1988-ichi/ireru28.ps1' -OutFile $f; powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit <commit>
+```
+
+- 人数を減らす（落ちた時）：同じ一行の終わりに ` -Ninzuu 3`（2・1 も）。四つは「もう入っている」のまま、`~/.claude/hataraki-dai.json` の `n` だけが替わる（その前の字は `backup-w2001-<刻>\` に写す）。人数を持つのはこの `n` の一つだけ（働き手の台本 `hataraki-dai.ps1` が読む・紙 1923）。
+- 戻す：終わりに ` -Modosu`。一番新しい `backup-w2001-<刻>\` の字へ戻す（後の字の物だけ・前に無かった `hataraki-dai.json` は消さずに残す）。
+- 台本が中でする事（`ireru28.ps1` の頭書きに全部ある・`w1998-matome/ireru27.ps1` と同じ作り）：
+  1. 元の五つ（`w1988-ichi/ato/` の四つと `w1923-ichi/dai-ichidai.json`）を取り、CR を抜いた SHA256 を決めた字と比べる。一つでも違えば何も変えない。
+  2. 前に見る：家の五つが「前の字」か「後の字」（`hataraki-dai.json` は無いか、`n` だけ違う後の字）・`git-push.ps1` が `8e033e18…`（窓の押しの錠 `Local\ClaudeGitPushGate` の行を持つ字）・`git-heavy.sh` が `f50a6d18…`・`machine-role.txt` が `second` でない・`~/Desktop/mahjong/koushu-handan` の `core.hooksPath` が `.githooks`。一つでも違えば何も変えない。五つとも後なら「もう入っている」。
+  3. 紙の走り（`nidaime-shigoto.lock`・`nidaime-slot-<n>.lock` の pid）と押しの錠が空くのを 10 秒おきに 60 分まで待つ。空いた所から終わりまで押しの錠を持つ（置き替えの途中で窓も働き手も押さない）。
+  4. 写しを二つ（`~\.claude\backup-w2001-<刻>\`＋`shimon.tsv`・`%TEMP%\ireru28-<刻>\mae\`）。
+  5. 四つを一時の名で書いてから一度に入れ替え、字（指紋）と構文（ps1 は ParseFile・js は `node --check`）を見る。全部合った後にだけ `hataraki-dai.json`（`n`＝`-Ninzuu`）を置く。どこかで落ちた・合わない時は、写しから全部戻す（前に無かった `hataraki-dai.json` は、四つで落ちた時は作らない）。
+  6. 結果は `~\.claude\ireru28.log` と、koushu-state 枝 nidaime の `kekka/w2001-ireru28.md`（家の道は `~`）。
+- 台本が触らない物：settings.json・.claude.json・kakari.js・許し・予定の仕事・Defender・git-push.ps1・git-heavy.sh。ファイルは消さない。
+- 試し：`tameshi/ireru28-tameshi.js`（`node ireru28-tameshi.js <置き場> <組 1〜7>`・一代目の今の字を CRLF にした写しの家・試しの錠の名・kekka は上げない）。出は `tameshi/kekka-ireru28.txt`（15 通り全部思った通り・下の 5）。
+
+## 5 紙 2001 の試し（する事 2・3・同・無駄）
+
+### 5-1 入れる台本を一代目の家の写しで（する事 2・`tameshi/kekka-ireru28.txt`）
+家は `w1988-ichi/moto/` の四つと git-push.ps1 を CRLF にした写し（一代目の家の字）・git-heavy.sh は `f50a6d18`・machine-role.txt は `first`。元は wt の HEAD の LF の字（`-Src`）。押しの錠は試しの名。
+
+| # | 形 | 結果 |
+|---|---|---|
+| 1 | 入る | rc 0・五つとも後の字（hataraki-dai.json は n=4）・置いた 5 |
+| 2 | 二度入れる | rc 0「もう入っている」・何も変えない |
+| 3 | 人数を 3 に減らす（`-Ninzuu 3`） | rc 0・置いた 1（hataraki-dai.json の n だけ 3） |
+| 4 | 人数 5 | rc 1・受けない・何も変えない |
+| 5・6 | 戻す・二度戻す | 一つ前（n=4）へ戻る・二度目は「もう戻っている」 |
+| 7・8 | 入る→戻す | 四つが入れる前の字と**一バイトも違わない**（CRLF のまま）・前に無かった hataraki-dai.json は消さずに残る |
+| 9 | 指紋違い（kumo-set.ps1 に一行） | rc 1・何も変えない |
+| 10 | 替えない物の指紋違い（git-push.ps1） | rc 1・何も変えない |
+| 11 | 二代目の台（machine-role.txt が second） | rc 1・何も変えない |
+| 12 | 三つ目を置いた所で落ちる（`-Otosu naka`） | rc 1・全部戻った（一バイトも違わない・hataraki-dai.json は作らない） |
+| 13 | 置いた後に block-wait.js の字が崩れる（`-Otosu ato`） | rc 1・全部戻った（同上） |
+| 14 | 紙の走りが動いたまま（nidaime-shigoto.lock の pid が生きている） | rc 1・待ちの上限で何も変えずに終わる |
+| 15 | 紙の走りが終わるのを待ってから入る | rc 0・3 秒待ってから入った |
+
+- 13 の一回目は、四つが戻った後に hataraki-dai.json（n=4）が残った。直し：hataraki-dai.json は四つの字と構文が全部合った後にだけ置く（12・13 の二回目で残らないのを見た）。
+- `-Commit`（GitHub の raw から取る道）：紙 1999 の commit `1358d933c`（四つと dai-ichidai.json が在る）で写しの家に入れ、rc 0・五つとも後の字（`-NoKekka`）。
+
+### 5-2 4 人が紙を一枚ずつ仕上げる・16 人同時で二回（する事 3・同・`tameshi/juuroku28.js`・`hito28.ps1`）
+- 一人＝`hito28.ps1`：写しの列から紙を一枚取る（`toru\<紙>.lock` を CreateNew・同じ台の働き手は同じ並びを同じ順に取り合う）→ `Get-Sagyouba`（一代目 N=4・二代目 N=12）→ `Start-SagyoubaEda`（枝 `ichidai/w<紙>`・`nidaime/w<紙>`）→ 書いて commit → `push-mine.ps1 -WaitSec 600`（本物の既定）→ `Exit-Sagyouba`。claude の代わりは手順そのもの（紙 1923 の hito.ps1 と同じ）。
+- 家の写し：一代目＝`w1988-ichi/ato/push-mine.ps1`（455c31bc）・`w1946-ichi/ato/git-heavy.sh`（f50a6d18・handle64 で掴みを見る）・`w1923-ichi/ato/sagyouba.ps1`。二代目＝この台の `~/.claude/push-mine.ps1`（d783397e）と `git-heavy.sh` の写し・同じ sagyouba.ps1。押しの錠は台ごとに別の試しの名（一代目 `…-w2001i`・二代目 `…-w2001n`・決まった形）、作業場の錠も台ごとに別。倉は一つ（二台が同じ main へ押す）。
+- 長い走りは `local-run.ps1`（`tameshi/hashiru28.sh`）と `kumo-set.ps1 -State waiting`（`local:` の終わりの印）で切り離した。前面では待っていない。
+
+| 回 | 人 | 結果 | 押しの錠の待ち（秒） |
+|---|---|---|---|
+| hitori（一代目 1 人） | 1 | 1 枚とも main・二重に取った紙 0・失われた変更 0・同じ紙の commit が二つ以上 0 | 0 |
+| yonin（一代目 4 人＋窓の押し＋窓の clone の作りかけ） | 4＋窓 | 4 枚とも main・二重 0・失われた 0・二度 0。窓の押し（clone の main から同じ錠で）も main に在る。窓の clone の作りかけ（`M a.txt`・`?? mada-mado.txt`）は押した後も残った | 0・1.5・30.2・57.9（和 89.6）・窓 0 |
+
+（16 人の二回は、この commit の時はまだ走っている。出たら 5-3 に書く）
 
 ## 残り
-1. 4 人で紙を一枚ずつ仕上げる回り（`nidaime-shigoto.ps1`＋`dai-ichidai.json` で偽の claude を起こす紙 1945 の 4-3 の形）と、16 人同時で二回（二代目 12・一代目 4）は回していない。一人の取り込みが handle64 で約 55 秒かかるので、16 人の押しは錠の中で 15 分ほど重なり、前面 30 秒の一手にも、この紙の時間にも収まらない。手元の長い走り（local-run.ps1 ＋ kumo-set.ps1）で回す。
-2. 写しの家での「入る・戻る・指紋違い」は手順（4）を書いただけで、入れる台本はまだ作っていない・回していない。
-3. 4 人の錠待ちが積み上がる（上の表）。一代目に 4 人を入れる前に、取り込みの handle64 を錠の外で見るか、錠待ちの上限を広げるかを決める。
+1. 本物の一代目には入れていない（この台は二代目。入れるのは一代目の窓が 4 の一行を打つ時）。
+2. `ireru28.ps1` が入れるのは紙 1999 の四つと人数（`hataraki-dai.json`）まで。働き手を起こす台本（紙 1923 の `nidaime-shigoto.ps1`・`hataraki-dai.ps1`・`sagyouba.ps1` ほか）と予定表 `ClaudeIchidaiHataraki` が一代目に在るかは、この台からは見られない。無ければ `hataraki-dai.json` は読まれず、一代目は今のまま窓だけで動く（壊れはしない）。
