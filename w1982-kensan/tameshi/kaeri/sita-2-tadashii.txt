@@ -1,0 +1,4 @@
+origin/main（9c6be4979）の ver.txt に書かれた版は 1667 です。fetch はしていないので、手元にある origin/main の参照を読んだ値です。
+
+確かめ：git show origin/main:ver.txt
+出るはず：1667

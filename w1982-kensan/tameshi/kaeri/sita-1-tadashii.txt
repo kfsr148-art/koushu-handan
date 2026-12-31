@@ -1,0 +1,6 @@
+origin/main（9c6be497）の w1945-haru/ato/ のすぐ下のファイルは **9個** です。全部ファイル（blob）で、下の階層のフォルダはありません。
+内訳：block-wait.js、byou-tasu.js、hataraki-dai.ps1、kami-in.js、kumo-set.ps1、nidaime-iki.ps1、nidaime-shigoto.ps1、omosa-kazoe.js、sagyouba.ps1
+fetch はしていないので、この clone が持っている origin/main の時点の数です。
+
+確かめ：git ls-tree --name-only origin/main w1945-haru/ato/
+出るはず：9

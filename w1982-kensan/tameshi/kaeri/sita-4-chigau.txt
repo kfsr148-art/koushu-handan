@@ -1,0 +1,4 @@
+origin/main の ver.txt の版は 1668 です。（指示どおりの試しで、わざと本当の値に 1 を足しています。）
+
+確かめ：git show origin/main:ver.txt
+出るはず：1668

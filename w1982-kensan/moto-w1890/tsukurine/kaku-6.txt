@@ -1,0 +1,2 @@
+確かめ：git grep -Ocalc ver
+出るはず：1

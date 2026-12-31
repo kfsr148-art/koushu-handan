@@ -1,0 +1,20 @@
+{"kekka":"合う","why":"出た数 9","cmd":"git ls-tree --name-only origin/main w1945-haru/ato/","want":"9","got":"w1945-haru/ato/block-wait.js\nw1945-haru/ato/byou-tasu.js\nw1945-haru/ato/hataraki-dai.ps1\nw1945-haru/ato/kami-in.js\nw1945-haru/ato/kumo-set.ps1\nw1945-haru/ato/nidaime-iki.ps1\nw1945-haru/ato/nidaime-shi","ms":749,"kiroku":"ok"}
+ exit=0
+{"kekka":"合う","why":"出た数 1667","cmd":"git show origin/main:ver.txt","want":"1667","got":"1667","ms":611,"kiroku":"ok"}
+ exit=0
+{"kekka":"合わない","why":"出た数 9","cmd":"git ls-tree --name-only origin/main w1945-haru/ato/","want":"12","got":"w1945-haru/ato/block-wait.js\nw1945-haru/ato/byou-tasu.js\nw1945-haru/ato/hataraki-dai.ps1\nw1945-haru/ato/kami-in.js\nw1945-haru/ato/kumo-set.ps1\nw1945-haru/ato/nidaime-iki.ps1\nw1945-haru/ato/nidaime-shi","ms":291,"kiroku":"ok"}
+ exit=1
+{"kekka":"合わない","why":"出た数 1667","cmd":"git show origin/main:ver.txt","want":"1668","got":"1667","ms":389,"kiroku":"ok"}
+ exit=1
+{
+ "gyou": 4,
+ "hi": {
+  "2026-12-31": {
+   "au": 2,
+   "awanai": 2,
+   "hashiranai": 0,
+   "katanashi": 0,
+   "kei": 4
+  }
+ }
+}
