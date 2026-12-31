@@ -9,9 +9,9 @@
  "query": [
   "handoff"
  ],
- "legs": 3,
- "done": false,
- "notified": false,
+ "legs": 4,
+ "done": true,
+ "notified": true,
  "total": 56427,
  "newThisRun": 3823,
  "droppedThisRun": 43,
@@ -602,25 +602,37 @@
    "src": "d-npm",
    "q": "claude handoff",
    "cur": {
-    "from": 56750
+    "from": 74250
    },
-   "pages": 227,
-   "got": 56750,
+   "pages": 297,
+   "got": 74250,
    "neu": 434,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798680606120,
-   "zeroRun": 206,
-   "waitUntil": 1798681075826,
-   "limits": 14,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "zeroRun": 276,
+   "waitUntil": 1798681526976,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-31T01:30:59.467Z",
+ "legAt": "2026-12-31T01:38:33.823Z",
  "press": "52876959957",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52876959957",
- "updatedAt": "2026-12-31T01:36:55.827Z"
+ "updatedAt": "2026-12-31T01:44:26.977Z",
+ "ends": {
+  "n": 9,
+  "tsukita": 7,
+  "kireta": 1,
+  "kotowari": 1,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 9 のうち尽きた 7・途中で切れた 1・断られた 1",
+ "noteAt": "2026-12-31T01:44:26.977Z"
 }
