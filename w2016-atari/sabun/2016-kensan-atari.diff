@@ -1,0 +1,29 @@
+# 紙 2016（w2016-atari）：kensan.js の記録が済んだ後、締まった日の当たりを紙の種ごとに atari-hi.tsv へ足す差分。元の字は w1982-kensan/ato/kensan.js（commit 566da52a9・今の ~/.claude/kensan.js と同じ字）
+diff --git a/w1982-kensan/ato/kensan.js b/w2016-atari/kensan.js
+index 6999de10e..54db74cdf 100644
+--- a/w1982-kensan/ato/kensan.js
++++ b/w2016-atari/kensan.js
+@@ -113,6 +113,14 @@ function kazoe(jl) {
+   }
+   return { hi, n };
+ }
++// 紙 2016：締まった日の当たりを紙の種ごとに <置き場>/atari-hi.tsv へ足す（日に一度だけ行が増える・atari.js が横に在る時だけ・
++//   書けなくても結果の番号と記録は変えない）
++function atariTasu(dir) {
++  try {
++    const path = require('path'), f = path.join(__dirname, 'atari.js');
++    if (fs.existsSync(f)) require(f).tasu(path.join(dir, 'atari-hi.tsv'), { kiroku: dir, jobs: path.join(dir, '..', 'nidaime-jobs') });
++  } catch { }
++}
+ function kiroku(dir, na, res, ms) {
+   const path = require('path');
+   const jl = path.join(dir, 'kensan.jsonl'), hj = path.join(dir, 'kensan-hi.json');
+@@ -129,7 +137,7 @@ function kiroku(dir, na, res, ms) {
+     } catch { try { fs.unlinkSync(tmp); } catch { } }
+     let ok = false;
+     try { ok = JSON.parse(fs.readFileSync(hj, 'utf8')).gyou === kazoe(jl).n; } catch { ok = false; }
+-    if (ok) return true;
++    if (ok) { atariTasu(dir); return true; }
+     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20 + Math.floor(Math.random() * 60));
+   }
+   return false;
