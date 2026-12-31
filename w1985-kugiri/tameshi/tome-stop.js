@@ -15,7 +15,8 @@ const KUMI = [
   ['git push', true, '作った'],
   ['echo "git push" | bash', true, '作った（分からない→字全体）'],
   ['git commit -m "push-mine.ps1 で押す" -- a.js', false, '作った（commit の文の中の名）'],
-  ['powershell -Command "& C:/k/.claude/push-mine.ps1 -Repo C:/r"', true, '作った（-Command の中）']
+  ['powershell -Command "& C:/k/.claude/push-mine.ps1 -Repo C:/r"', true, '作った（-Command の中）'],
+  ['GIT_TRACE=\'1\' GIT_SSH_COMMAND="ssh -o x" git push origin HEAD:main', true, '紙 1996：作った（頭に引用の値の代入）']
 ];
 function ba(k) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'w1992-stop-' + k + '-'));

@@ -33,7 +33,7 @@ function base(w) { return String(w || '').replace(/\\/g, '/').split('/').pop().r
 function lex(s) {
   const out = []; let i = 0, cur = null;
   const flush = () => { if (cur) { out.push(cur); cur = null; } };
-  const w = () => (cur = cur || { t: 'w', v: '', q: false, dollar: false });
+  const w = () => (cur = cur || { t: 'w', v: '', q: false, dollar: false, lead: '', leadOwari: false });   // 紙 1996：lead＝語の頭の、引用の外の字（NAME='値' の NAME= を見る）
   const pendingHere = [];
   while (i < s.length) {
     const c = s[i];
@@ -107,11 +107,11 @@ function lex(s) {
       out.push({ t: 'redir', v: s.slice(i, k) }); i = k; continue;
     }
     if (c === '&') { if (s[i + 1] === '>') { flush(); out.push({ t: 'redir', v: '&>' }); i += 2; if (s[i] === '>') i++; continue; } flush(); out.push({ t: 'sep', v: '&' }); i++; continue; }
-    if (c === '$' && s[i + 1] === '{') { const k = s.indexOf('}', i + 2); if (k < 0) throw new Fumei('閉じていない ${'); w(); cur.v += s.slice(i, k + 1); cur.dollar = true; i = k + 1; continue; }   // ${x}
+    if (c === '$' && s[i + 1] === '{') { const k = s.indexOf('}', i + 2); if (k < 0) throw new Fumei('閉じていない ${'); w(); cur.v += s.slice(i, k + 1); cur.dollar = true; cur.leadOwari = true; i = k + 1; continue; }   // ${x}
     if (c === ';' || c === '(' || c === ')' || c === '{' || c === '}') { flush(); out.push({ t: 'sep', v: c }); i++; continue; }
     if (c === '#' && !cur) { const k = s.indexOf('\n', i); i = k < 0 ? s.length : k; continue; }   // 書き添え
     if (c === '$') { w(); cur.dollar = true; }
-    w(); cur.v += c; i++;
+    w(); cur.v += c; if (!cur.q && !cur.leadOwari) cur.lead += c; i++;
   }
   flush();
   if (pendingHere.length) throw new Fumei('閉じていないヒアドキュメント');
@@ -147,7 +147,7 @@ const NODE_SKIPVAL = /^(--max-old-space-size|--stack-size|--input-type|--title|-
 function miru(seg, depth, mae) {
   mae = mae || [];   // 紙 1992：外した前置き（while・until・do・timeout:<値> など）をここへ並べる（呼ぶ側が待つループ・長い timeout を見る）
   let ws = seg.words.slice();
-  while (ws.length && !ws[0].q && /^[A-Za-z_][A-Za-z0-9_]*=/.test(ws[0].v)) ws.shift();   // NAME=値
+  while (ws.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(ws[0].lead || '')) ws.shift();   // NAME=値（紙 1996：値が引用 NAME='a b'・NAME="$x" でも、NAME= が引用の外なら代入）
   if (!ws.length) return { runs: [], sub: [] };
   // 前置きを外す
   for (let guard = 0; guard < 12 && ws.length; guard++) {
@@ -210,6 +210,8 @@ function miru(seg, depth, mae) {
   }
   // node・python など
   if (INTERP.test(head)) {
+    // 紙 1996：node --check／-c は構文を見るだけで台本を走らせない（-r・--require・--import・-e・-p が無い時だけ）。走らせる台本に並べない
+    if (/^(node|nodejs)$/.test(head) && av.some(a => a === '--check' || a === '-c') && !av.some(a => /^(-r|--require|--import|--loader|--experimental-loader|-e|-p|--eval|--print|-pe)$|^--(require|import|loader|eval|print)=/.test(a))) { run.check = true; return { runs: [run], sub }; }
     let k = 0, got = false;
     for (; k < av.length; k++) {
       const a = av[k];

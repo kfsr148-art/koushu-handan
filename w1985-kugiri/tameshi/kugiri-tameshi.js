@@ -38,6 +38,17 @@ const KUMI = [
   ['python - <<\'PY\'' + NL + 'import subprocess; subprocess.run(["node","check-all.js"])' + NL + 'PY', 'python[code]'],
   ['find . -name "*.js" -exec node {} \\;', 'fumei'],
   ['ls `which node`', 'ls;which'],
+  // 紙 1996：頭に代入の付いた形（kumi-1996.json と同じ字）
+  ['X=1 gh workflow run job.yml', 'gh'],
+  ['KUMO_MARK=a KUMO_SUBJ=\'b c\' timeout 25 gh workflow run job.yml', 'gh'],
+  ['X=1 powershell -File ~/.claude/local-run.ps1 -Name t', 'powershell:~/.claude/local-run.ps1'],
+  ['cd r && A="x y" sleep 40', 'cd;sleep'],
+  ['N="$HOME/x" node ./tools/check-all.js --fast', 'node:./tools/check-all.js'],
+  ['B=\'1\' env C="2 3" node panel-check.js', 'node:panel-check.js'],
+  ['\'X=1\' gh workflow run job.yml', 'x=1'],
+  // 紙 1996：node --check は構文を見るだけ（台本に並べない）。-r が在れば今まで通り
+  ['node tools/split-build.js build panel && node --check panel-check.js && node --check panel-core.js', 'node:tools/split-build.js;node;node'],
+  ['node --check -r ./check-all.js a.js', 'node:./check-all.js,a.js'],
 ];
 let ng = 0;
 for (const [c, want] of KUMI) {

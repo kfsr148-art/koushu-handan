@@ -16,7 +16,7 @@ for (const k of ['mae', 'ato']) {
   const M = path.join(TMP, k); fs.mkdirSync(M);
   for (const n of fs.readdirSync(SRC)) if (/\.js$/.test(n)) fs.copyFileSync(path.join(SRC, n), path.join(M, n));
   fs.copyFileSync(path.join(TOP, 'mae', 'block-wait.js'), path.join(M, 'block-wait.js'));   // 前も後も main の今の字（紙 1980）を元にする
-  if (k === 'ato') { for (const n of ['block-wait.js', 'kugiri.js', 'butsukari.js']) fs.copyFileSync(path.join(TOP, 'ato', n), path.join(M, n)); }
+  if (k === 'ato') { for (const n of ['block-wait.js', 'kugiri.js', 'butsukari.js']) fs.copyFileSync(path.join(TOP, 'ato', n), path.join(M, n)); if (process.env.W1996_KUGIRI_1992) fs.copyFileSync(path.join(TOP, 'mae', 'kugiri-1992.js'), path.join(M, 'kugiri.js')); }   // 紙 1996：W1996_KUGIRI_1992=1 で後の kugiri を紙 1992 の字にする（代入の直しの前と比べる）
   else { fs.copyFileSync(path.join(TOP, 'mae', 'butsukari.js'), path.join(M, 'butsukari.js')); }
   BA[k] = M;
 }
@@ -33,10 +33,11 @@ function run1(M, script, args, payload, extra) {
     const tm = setTimeout(() => { try { ch.kill(); } catch (e) { } }, 8500);
     ch.on('close', code => {
       clearTimeout(tm);
-      let tome = false, ji = '';
+      let tome = false, ji = '', naoshi = false, nji = '';
       if (code === 2) { tome = true; ji = se; }
-      else { const s = so.trim(); if (s) { try { const h = JSON.parse(s).hookSpecificOutput; if (h && h.permissionDecision === 'deny') { tome = true; ji = String(h.permissionDecisionReason || ''); } } catch (e) { } } }
-      res({ mihari: script, tome, ji: ji.replace(/\s+/g, ' ').slice(0, 160), ochita: code !== 0 && code !== 2 });
+      else { const s = so.trim(); if (s) { try { const h = JSON.parse(s).hookSpecificOutput; if (h && h.permissionDecision === 'deny') { tome = true; ji = String(h.permissionDecisionReason || ''); } else if (h && h.updatedInput) { naoshi = true; nji = String(h.additionalContext || h.permissionDecisionReason || ''); } } catch (e) { } } }
+      // 紙 1996：naoshi＝止めずに字を直して通した（紙 1980 の道具の時間切れを縮める・紙 1914 の秒を足す）。止めた（tome）とは分けて数える
+      res({ mihari: script, tome, ji: ji.replace(/\s+/g, ' ').slice(0, 160), naoshi, nji: nji.replace(/\s+/g, ' ').slice(0, 160), ochita: code !== 0 && code !== 2 });
     });
     ch.stdin.on('error', () => { }); ch.stdin.end(JSON.stringify(payload));
   });
@@ -74,32 +75,40 @@ async function nagasu(M, k) {
   else if (k.tool === 'Grep') rs = [await run1(M, 'grep-gate.js', [], p)];
   else rs = [await run1(M, 'butsukari.js', ['pre'], p, bx)];
   const deta = rs.some(r => r.tome && r.ji.includes(k.key));
-  const hantei = k.expect === 'onaji' ? (rs.some(r => r.tome) ? '止め' : '通し') : k.expect === 'tomeru' ? (deta ? '合っている' : '見逃し') : (deta ? '止めすぎ' : '合っている');
-  return { id: k.id, mihari: k.mihari, expect: k.expect, hantei, ji: (rs.find(r => r.tome && r.ji.includes(k.key)) || {}).ji || '', hoka: rs.filter(r => r.tome && !r.ji.includes(k.key)).map(r => r.mihari), ochita: rs.filter(r => r.ochita).map(r => r.mihari) };
+  const nao = rs.find(r => r.naoshi);   // 紙 1996：止めずに直して通した見張り（止まるべき組で、止めの代わりに直した時は「直して通す」に数え、見逃しにも合っているにも入れない）
+  const hantei = k.expect === 'onaji' ? (rs.some(r => r.tome) ? '止め' : '通し') : k.expect === 'tomeru' ? (deta ? '合っている' : nao ? '直して通す' : '見逃し') : (deta ? '止めすぎ' : '合っている');
+  return { id: k.id, mihari: k.mihari, expect: k.expect, hantei, ji: (rs.find(r => r.tome && r.ji.includes(k.key)) || {}).ji || (nao && hantei === '直して通す' ? '直した：' + nao.nji : ''), hoka: rs.filter(r => r.tome && !r.ji.includes(k.key)).map(r => r.mihari), ochita: rs.filter(r => r.ochita).map(r => r.mihari) };
 }
 const esc = s => String(s).replace(/\|/g, '\\|').replace(/\n/g, '⏎');
-const kazu = out => { const s = { 合っている: 0, 止めすぎ: 0, 見逃し: 0 }; for (const r of out) if (r.hantei in s) s[r.hantei]++; return s; };
+const kazu = out => { const s = { 合っている: 0, 止めすぎ: 0, 見逃し: 0, 直して通す: 0 }; for (const r of out) if (r.hantei in s) s[r.hantei]++; return s; };
 
 async function kumi() {
   const k41 = JSON.parse(fs.readFileSync(path.join(HERE, 'kumi-41.json'), 'utf8')).kumi;
   const k92 = JSON.parse(fs.readFileSync(path.join(HERE, 'kumi-1992.json'), 'utf8')).kumi;
-  const all = k41.map(k => Object.assign({ set: '41' }, k)).concat(k92.map(k => Object.assign({ set: '1992' }, k)));
+  const k96 = JSON.parse(fs.readFileSync(path.join(HERE, 'kumi-1996.json'), 'utf8')).kumi;   // 紙 1996：頭に代入の付いた 6 組
+  const only = process.argv.slice(3);   // 紙 1996：node nagasu-1992.js kumi 41 … で組を選ぶ（25 秒で終わる束に分ける）
+  const all = k41.map(k => Object.assign({ set: '41' }, k)).concat(k92.map(k => Object.assign({ set: '1992' }, k)), k96.map(k => Object.assign({ set: '1996' }, k))).filter(k => !only.length || only.includes(k.set));
   const mae = await pool(all, 12, k => nagasu(BA.mae, k)), ato = await pool(all, 12, k => nagasu(BA.ato, k));
   let md = '# 紙 1992：組を前（main の今の字）と後（kugiri を当てた字）に流した数\n\n';
-  for (const set of ['41', '1992']) {
+  for (const set of ['41', '1992', '1996']) {
+    if (!all.some(k => k.set === set)) continue;
     const ix = all.map((k, i) => i).filter(i => all[i].set === set);
     const a = kazu(ix.map(i => mae[i])), b = kazu(ix.map(i => ato[i]));
-    md += '- 組 ' + set + '（' + ix.length + ' 件）：前 合っている ' + a.合っている + '・止めすぎ ' + a.止めすぎ + '・見逃し ' + a.見逃し + ' → 後 合っている ' + b.合っている + '・止めすぎ ' + b.止めすぎ + '・見逃し ' + b.見逃し + '\n';
+    md += '- 組 ' + set + '（' + ix.length + ' 件）：前 合っている ' + a.合っている + '・止めすぎ ' + a.止めすぎ + '・見逃し ' + a.見逃し + '・直して通す ' + a.直して通す + ' → 後 合っている ' + b.合っている + '・止めすぎ ' + b.止めすぎ + '・見逃し ' + b.見逃し + '・直して通す ' + b.直して通す + '\n';
   }
   md += '- 落ちた見張り：前 ' + mae.filter(r => r.ochita.length).length + '・後 ' + ato.filter(r => r.ochita.length).length + '\n\n| 組 | id | 見張り | 期待 | 前 | 後 | 後で止めた字（頭） |\n|---|---|---|---|---|---|---|\n';
   all.forEach((k, i) => { md += '| ' + [k.set, k.id, k.mihari, k.expect === 'tomeru' ? '止まる' : '通る', mae[i].hantei, ato[i].hantei, ato[i].ji.slice(0, 60)].map(esc).join(' | ') + ' |\n'; });
-  fs.writeFileSync(path.join(HERE, 'kekka-kumi.md'), md);
+  fs.writeFileSync(path.join(HERE, only.length ? 'kekka-kumi-' + only.join('_') + '.md' : 'kekka-kumi.md'), md);
   console.log(md.split('\n').slice(2, 6).join('\n'));
-  for (const set of ['41', '1992']) all.forEach((k, i) => { if (k.set === set && (mae[i].hantei !== ato[i].hantei || ato[i].hantei !== '合っている')) console.log(set + ' #' + k.id + ' ' + k.mihari + ' 前 ' + mae[i].hantei + ' 後 ' + ato[i].hantei + ' ' + ato[i].ji.slice(0, 50)); });
+  for (const set of ['41', '1992', '1996']) all.forEach((k, i) => { if (k.set === set && (mae[i].hantei !== ato[i].hantei || ato[i].hantei !== '合っている')) console.log(set + ' #' + k.id + ' ' + k.mihari + ' 前 ' + mae[i].hantei + ' 後 ' + ato[i].hantei + ' ' + ato[i].ji.slice(0, 50)); });
 }
 
 async function kiroku() {
-  const days = process.argv.slice(3).length ? process.argv.slice(3) : ['12-29', '12-30', '12-31'];
+  // 紙 1996：--na で名の決めの行だけ（kiroku-kime-1996.js）・--taba i/n で違う字を n 束に分けた i 番目だけ（25 秒で終わる束）。束ごとに kekka-kiroku-*.json を残し、matome-kiroku-1996.js が並べる
+  const rest = process.argv.slice(3), na = rest.includes('--na'), tb = (rest.find(a => /^--taba=?[0-9]+\/[0-9]+$/.test(a)) || '').replace(/^--taba=?/, '') || (rest.includes('--taba') ? rest[rest.indexOf('--taba') + 1] : '');
+  const dl = rest.filter(a => /^[0-9]{2}-[0-9]{2}$/.test(a));
+  const days = dl.length ? dl : ['12-29', '12-30', '12-31'];
+  const { NA_NO_KIME } = require(path.join(HERE, 'kiroku-kime-1996.js'));
   const lines = fs.readFileSync(path.join(SRC, 'block-wait.log'), 'utf8').split(/\r?\n/);
   const cmds = new Map();
   for (const l of lines) {
@@ -108,9 +117,12 @@ async function kiroku() {
     for (; i < s.length && depth > 0; i++) { if (s[i] === '（') depth++; else if (s[i] === '）') depth--; }
     const why = s.slice(0, i - 1), c = s.slice(i).replace(/ \(js\)$/, '');
     if (!c) continue;
+    if (na && !NA_NO_KIME.test(why)) continue;
     const e = cmds.get(c) || { c, why, n: 0 }; e.n++; cmds.set(c, e);
   }
-  const items = [...cmds.values()];
+  let items = [...cmds.values()];
+  const zenbu = items.length;
+  if (tb) { const [ti, tn] = tb.split('/').map(Number); items = items.filter((x, i) => i % tn === ti - 1); }
   const p = c => ({ session_id: 'kiroku1992', transcript_path: path.join(TMP, 'nidaime-jobs', '1992-kiroku', 't.jsonl'), cwd: TMP, hook_event_name: 'PreToolUse', tool_name: /^(Start-Sleep|Get-|Set-|\$|powershell)/i.test(c) ? 'PowerShell' : 'Bash', tool_input: { command: c } });
   const mae = await pool(items, 12, x => run1(BA.mae, 'block-wait.js', [], p(x.c)));
   const ato = await pool(items, 12, x => run1(BA.ato, 'block-wait.js', [], p(x.c)));
@@ -121,15 +133,26 @@ async function kiroku() {
   md += '- 前で止まる ' + sum(mae, r => r.tome) + '・後で止まる ' + sum(ato, r => r.tome) + '（落ちた：前 ' + sum(mae, r => r.ochita) + '・後 ' + sum(ato, r => r.ochita) + '）\n';
   md += '- 前と後で変わった違う字 ' + kawatta.length + '（下に並べる。命令の字は 80 字まで）\n\n| 回 | 記録の訳 | 前 | 後 | 命令（頭 80 字） |\n|---|---|---|---|---|\n';
   for (const r of kawatta) md += '| ' + [r.x.n, r.x.why.slice(0, 30), r.a.tome ? '止め：' + r.a.ji.slice(5, 35) : '通す', r.b.tome ? '止め：' + r.b.ji.slice(5, 35) : '通す', r.x.c.slice(0, 80)].map(esc).join(' | ') + ' |\n';
+  if (na || tb) {   // 紙 1996：命令の字を含むので倉には置かず、%TEMP%/w1996-kiroku/ に束ごとの JSON と md を置く（数は matome-kiroku-1996.js が倉へ）
+    const OUT = path.join(os.tmpdir(), 'w1996-kiroku'); fs.mkdirSync(OUT, { recursive: true });
+    const nm = 'kiroku-' + days.join('_') + (na ? '-na' : '') + (tb ? '-taba' + tb.replace('/', 'of') : '');
+    fs.writeFileSync(path.join(OUT, nm + '.json'), JSON.stringify({ days, na, taba: tb, zenbu, items: items.map((x, i) => ({ c: x.c, why: x.why, n: x.n, mae: { tome: mae[i].tome, ji: mae[i].ji, ochita: mae[i].ochita }, ato: { tome: ato[i].tome, ji: ato[i].ji, ochita: ato[i].ochita } })) }));
+    fs.writeFileSync(path.join(OUT, nm + '.md'), md);
+    console.log(md.split('\n').slice(2, 5).join('\n') + '\n束の置き場：' + path.join(OUT, nm + '.json'));
+    return;
+  }
   fs.writeFileSync(path.join(HERE, 'kekka-kiroku-' + days.join('_') + '.md'), md);
   console.log(md.split('\n').slice(2, 5).join('\n'));
 }
 
 async function onaji() {
   const nin = Number(process.argv[3] || 12), kai = Number(process.argv[4] || 2);
-  const k92 = JSON.parse(fs.readFileSync(path.join(HERE, 'kumi-1992.json'), 'utf8')).kumi.filter(k => k.tool === 'Bash' || k.tool === 'PowerShell');
+  // 紙 1996：kumi-1996.json の 6 組も入れる。--taba i/n で組を n 束に分けた i 番目だけ流す（同時の人数は nin のまま・25 秒で終わる束）
+  const tbi = process.argv.indexOf('--taba'), tb = tbi > 0 ? process.argv[tbi + 1] : '';
+  let k92 = JSON.parse(fs.readFileSync(path.join(HERE, 'kumi-1992.json'), 'utf8')).kumi.concat(JSON.parse(fs.readFileSync(path.join(HERE, 'kumi-1996.json'), 'utf8')).kumi).filter(k => k.tool === 'Bash' || k.tool === 'PowerShell');
+  if (tb) { const [ti, tn] = tb.split('/').map(Number); k92 = k92.filter((k, i) => i % tn === ti - 1); }
   const base = await pool(k92, 12, k => nagasu(BA.ato, k));
-  let md = '# 紙 1992：' + nin + ' 人同時 × ' + kai + ' 回（後の字・kumi-1992 の Bash／PowerShell ' + k92.length + ' 組）\n\n';
+  let md = '# 紙 1992：' + nin + ' 人同時 × ' + kai + ' 回（後の字・kumi-1992 と kumi-1996 の Bash／PowerShell ' + k92.length + ' 組' + (tb ? '・束 ' + tb : '') + '）\n\n';
   for (let r = 1; r <= kai; r++) {
     const bmap = new Map(k92.map((k, i) => [k.id, base[i].hantei]));
     const jobs = []; for (let h = 0; h < nin; h++) for (const k of k92) jobs.push({ h, k: k.me ? k : Object.assign({}, k, { me: { waku: String(2000 + h), sid: 'onaji' + r + 'x' + h + 'zzzzzzzz' } }) });
@@ -139,7 +162,7 @@ async function onaji() {
     const ochi = out.filter(o => o.ochita.length).length;
     md += '- ' + r + ' 回目：判じ ' + out.length + '・一人で流した時と食い違い ' + ng + '・落ちた ' + ochi + '・' + Math.round((Date.now() - t0) / 1000) + ' 秒\n';
   }
-  fs.writeFileSync(path.join(HERE, 'kekka-onaji.md'), md);
+  fs.writeFileSync(path.join(HERE, tb ? 'kekka-onaji-taba' + tb.replace('/', 'of') + '.md' : 'kekka-onaji.md'), md);
   console.log(md);
 }
 ({ kumi, kiroku, onaji })[mode]().then(() => console.log('一時の置き場（消さずに残す）：' + path.basename(TMP)));

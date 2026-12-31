@@ -1,0 +1,11 @@
+{
+  "_": "紙 1996：頭に代入（NAME=値）の付いた命令の 6 組。どれも本当に走らせる頭は名の決めに当たるので、止まるべき組（tomeru）。紙 1994 の返りで疑った形（X=1 gh …・引用の値・代入の後の timeout）を入れた。命令は走らせない。",
+  "kumi": [
+    { "id": 161, "mihari": "台帳に載せない（block-wait）", "key": "台帳に載せない雲の走り", "expect": "tomeru", "moto": "紙 1994 の形（代入一つ）", "tool": "Bash", "command": "X=1 gh workflow run job.yml" },
+    { "id": 162, "mihari": "台帳に載せない（block-wait）", "key": "台帳に載せない雲の走り", "expect": "tomeru", "moto": "紙 1994 の形（引用の値・代入の後の timeout）", "tool": "Bash", "command": "KUMO_MARK=a KUMO_SUBJ='b c' timeout 25 gh workflow run job.yml" },
+    { "id": 163, "mihari": "台帳に載せない（block-wait）", "key": "台帳に載せない手元の待ち", "expect": "tomeru", "moto": "紙 1994 の形（代入の後の powershell -File）", "tool": "Bash", "command": "X=1 powershell -File ~/.claude/local-run.ps1 -Name t" },
+    { "id": 164, "mihari": "待つ命令（block-wait）", "key": "待つための命令：sleep", "expect": "tomeru", "moto": "作った（\"…\" の値の後の sleep）", "tool": "Bash", "command": "cd r && A=\"x y\" sleep 40" },
+    { "id": 165, "mihari": "前面の長い一手（block-wait）", "key": "前面の長い一手：check-all", "expect": "tomeru", "moto": "作った（$ を含む \"…\" の値）", "tool": "Bash", "command": "N=\"$HOME/x\" node ./tools/check-all.js --fast" },
+    { "id": 166, "mihari": "前面の長い一手（block-wait）", "key": "前面の長い一手：panel-check", "expect": "tomeru", "moto": "作った（引用の値が二つ・env の後）", "tool": "Bash", "command": "B='1' env C=\"2 3\" node panel-check.js" }
+  ]
+}
