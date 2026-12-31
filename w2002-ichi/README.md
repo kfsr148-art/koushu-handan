@@ -125,7 +125,7 @@ Disable-ScheduledTask -TaskName 'ClaudeIchidaiHataraki'
 
 ## 7 まとめた台本 `ireru30.ps1`（する事 1・2）
 
-- 順：-Commit の版から `w1988-ichi/ireru28.ps1`（`f1bc11fc…`）と `w2002-ichi/ireru29.ps1`（`47fa59fb…`）を取って CR を抜いた SHA256 を比べる（違えば何も呼ばない）→ **ireru28** → **ireru29** → 二つとも「入れた」か「もう入っている」（終わりの番号 0）の時だけ **予定表 `ClaudeIchidaiHataraki`** を登録（5 の一行と同じ形・3 分おき・Interactive・IgnoreNew・1 時間 15 分）。**もう在れば触らない**（状態だけ書く。止まっていれば Enable の一行を出す）。
+- 順：-Commit の版から `w1988-ichi/ireru28.ps1`（`f1bc11fc…`）と `w2002-ichi/ireru29.ps1`（`dc08a867…`・紙 2008 で替えた字。紙 2003 の時は `47fa59fb…`）を取って CR を抜いた SHA256 を比べる（違えば何も呼ばない）→ **ireru28** → **ireru29** → 二つとも「入れた」か「もう入っている」（終わりの番号 0）の時だけ **予定表 `ClaudeIchidaiHataraki`** を登録（5 の一行と同じ形・3 分おき・Interactive・IgnoreNew・1 時間 15 分）。**もう在れば触らない**（状態だけ書く。止まっていれば Enable の一行を出す）。
 - どこかで止まればそこで終わり、終わりの一行の［…］に「ireru28：入った／入っていない・ireru29：…・予定表：…」を全部出す。前に入った物は戻さない（ireru28 だけ入った家は、働き手の台本が無いので今の窓のまま動く）。
 - 四つがもう ireru28 の後の字で hataraki-dai.json も在る家では ireru28 を呼ばない（ireru29 の後の json は ireru28 から見ると知らない字なので、呼ぶと二度目で止まる）。
 - `-Modosu`：逆の順。予定表を**止める**（Disable・消さない）→ ireru29 -Modosu → ireru28 -Modosu。入れた時の写しが無い方は飛ばす。予定表を止められなければ何も戻さない。
@@ -156,13 +156,13 @@ Disable-ScheduledTask -TaskName 'ClaudeIchidaiHataraki'
 
 ## 9 本人が一代目の PowerShell に貼る一行（する事 4）
 
-一行の中で台本の SHA256（`a393c951…`）を比べ、合った時だけ走らせる。見込みは 12-31 17:00〜18:00 ごろ。
+一行の中で台本の SHA256（`9e46658c…`・紙 2008 で替えた字。紙 2003 の時は `a393c951…`）を比べ、合った時だけ走らせる。見込みは 12-31 17:00〜18:00 ごろ。
 
 ```
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $c = '80931bebdaf593a74ad12fb0c6401d6816ff82d2'; $h = '9e46658cc457178c9d55fa82ddb794e7f42f4d4920ebbab9b05c46e417673934'; $f = Join-Path $env:TEMP 'ireru30.ps1'; Invoke-WebRequest -UseBasicParsing -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/' + $c + '/w2002-ichi/ireru30.ps1') -OutFile $f; if ((Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash -eq $h) { powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c } else { Write-Host 'ireru30: SHA256 mismatch - not run' }
 ```
 
-- `41fa8db8b` は `ireru30.ps1` が在る main の commit（ireru28・ireru29 とその元もこの commit から取る）。
+- `80931bebda`（`80931bebdaf593a74ad12fb0c6401d6816ff82d2`）は直した `ireru30.ps1` が在る main の commit（紙 2003 の時は `41fa8db8b`）（ireru28・ireru29 とその元もこの commit から取る）。
 - GitHub から取る通し（12-31 15:19）：この一行の `-Commit $c` の後ろに写しの家の引数（`-Ie`・`-Clone`・`-ClaudeExe`・`-LockName`・`-NoKekka`・`-YoteiMane`）だけ足して、ireru28 の前の家の写しで回した。rc 0・`ireru30: 入った（全部入った）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録した（3 分おき・Interactive）］`・十二とも後の字・控えは Interactive・PT3M・IgnoreNew。指紋をわざと違えた時は `ireru30: SHA256 mismatch - not run` で何も走らない（`tameshi/kekka-ireru30.txt` の終わり）。
 - 戻す時は、同じ一行の `-Commit $c` の後ろに ` -Modosu`。人数を減らす時は ` -Ninzuu 3`。
 - 見る所：終わりの一行が `ireru30: 入った（全部入った）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録した（3 分おき・Interactive）］`。結果は koushu-state 枝 nidaime の `kekka/w2003-ireru30.md`。
@@ -176,7 +176,7 @@ Disable-ScheduledTask -TaskName 'ClaudeIchidaiHataraki'
 
 ## 10 紙 2008（枠 1250 足し2）：二代目と同じ人数の直しを一代目の字にも当てた
 
-- 9 の一行の `$c` は `<commit>`（窓が取り込んだ後に差す）、`$h` は直した `ireru30.ps1` の SHA256（`9e46658c…`・LF の字のまま押した時の値。押す字が CRLF に替われば値も替わる）。
+- 9 の一行の `$c` は `80931bebdaf593a74ad12fb0c6401d6816ff82d2`（窓が取り込んで差した main の commit・GitHub の字の SHA256 が ireru30 `9e46658c`・ireru29 `dc08a867` で合うのを窓が見た）、`$h` は直した `ireru30.ps1` の SHA256（`9e46658c…`・LF の字のまま押した時の値。押す字が CRLF に替われば値も替わる）。
 - 直した物（CR を抜いた SHA256・前 → 後）：
   - `ato/nidaime-shigoto.ps1`：`aab9d16c` → `2bcd6d02`（`w2008-ninzu/sabun/nidaime-shigoto.diff` と同じ足しを当てた。Test-Yuzuri ほか一代目の 29 行の足しはそのまま。差分は `sabun/nidaime-shigoto-w2008.diff`・足した 28 行・替えた 8 行）
   - `ireru29.ps1`：`47fa59fb` → `dc08a867`（後の字の指紋の `nidaime-shigoto.ps1` だけ `2bcd6d02…` に替えた。前の字の指紋＝無い・6c14c521・19e90426・0cd24d69 は替えていない＝一代目の家の今の字は無いまま受ける）
@@ -184,4 +184,4 @@ Disable-ScheduledTask -TaskName 'ClaudeIchidaiHataraki'
 - 直した形（二代目と同じ）：働き手は起きた時から自分の一回り（70 分）を持つ（回し手の残りに縛られない）／no-time は回し手を止めない／回の初めは台の n（一代目は 4）から・落ちたらその時に一人減らし、うまく済むごとに一人ずつ戻す／空きが門の下に落ちたら、今走っている数まで下げる（切らない）。床 1,500MB・休みの印・二代目に譲る 600 秒は替えていない。
 - 30 分目の数え（足し1）：入った時だけ ireru30 が自分を `-Kazoe` で切り離して起こす（窓は待たない）。30 分目に一回だけ、待つ紙・働く人数・空きを数えて `kekka/w2008-kazoe30-ichidai.md` へ。紙が待ち、空きが起こす線（1,500＋1,000MB）より多いのに、働く人数が n（4）より少なければ `kekka/w2008-ninzu-ihen-ichidai.md` を一回だけ出す。二代目に譲っている間（初めて見てから 600 秒）の紙は待つ紙に数えない。
 - 試し（`tameshi/ireru30-ninzu.sh`・一代目の写しの家は %TEMP% の下・本物の一代目の家には入れていない）：入る（shigoto `2bcd6d02`・予定表は写しの控え）OK／二度入れる「もう入っている」OK／数え（30 分を 0 分に縮めた）：一人に絞った時は異変が一回出る OK・四人で働く時は出ない（数えの行は「異変 無し」・異変の kekka は書かれていない。初めに回した時に pid の取り違えで残った 16:01 の異変の kekka が同じ所に在ったので台本の判じは NG と出た・数えの字は 16:04 の物で無し）・待つ紙が全部譲っている間なら出ない OK。
-- 四人が続けて起きる回しは、一回り数分かかり前面の一手に収まらないので、窓が切り離して回す：`w2008-ninzu/tameshi/ninzu12-zenbu.ps1 -Dore I1,I2 -IchiIe <ireru30-ninzu.sh の「家：」>`（譲る秒は 5 に縮める）。数は `w2008-ninzu/tameshi/kekka-ninzu12.txt` に足される。
+- 四人が続けて起きる回し（I1・I2）：ireru30 で入れた写しの家の字のまま、窓が 16:32〜16:38 に切り離して回した（`w2008-ninzu/tameshi/ninzu12-zenbu.ps1 -IchiIe <ireru30-ninzu.sh の「家：」>`・紙 12・譲る秒は 5 に縮めた）。二回とも **12 / 12 済み・同時の一番 4・二重に取った紙 0・失われた変更 0**・4 人に届くまで 5 秒／18 秒（数は `w2008-ninzu/tameshi/kekka-ninzu12.txt`・結果の行は写しの家の記録から `ninzu12-miru.ps1` で拾った）。
