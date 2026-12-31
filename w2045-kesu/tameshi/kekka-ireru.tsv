@@ -1,0 +1,5 @@
+2027-01-01 03:19:57	ireru	ok	exit 0	AAAAAA
+2027-01-01 03:19:57	ireru again	ok	exit 0	AAAAAA
+2027-01-01 03:19:57	modosu	ok	exit 0	MMMMMM
+2027-01-01 03:19:57	one changed	ok	exit 4	MxMMMM
+2027-01-01 03:19:57	new text differs	ok	exit 5	MMMMMM

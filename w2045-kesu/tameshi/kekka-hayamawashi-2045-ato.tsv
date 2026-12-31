@@ -1,0 +1,5 @@
+N120	ok	restarts 1 (want 1) at min 30 (want 30)	script 0a706bb506fb	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi	saiki row: no work, still 30 min
+K120	ok	restarts 1 (want 1) at min 30 (want 30)	script 0a706bb506fb	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi	saiki row: matsu 3 (narabi yomenai), still 30 min
+Y120	ok	restarts 1 (want 1) at min 30 (want 30)	script 0a706bb506fb	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi	saiki row: no work (matsu 0, yasumi, 3 waiting not counted), still 30 min
+P120	NG	restarts 1 (want 2) at min 30 (want 30,100)	script 0a706bb506fb	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi / 01:10 ugoite-iru / 01:40 sumi	saiki row: no work, still 30 min
+P120	ok	restarts 1 (want 1) at min 30 (want 30)	script 0a706bb506fb	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi / 01:10 ugoite-iru / 01:40 sumi	saiki row: no work, still 30 min
