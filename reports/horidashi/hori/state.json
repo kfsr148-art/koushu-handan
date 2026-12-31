@@ -9,9 +9,9 @@
  "query": [
   "overconfident"
  ],
- "legs": 3,
- "done": false,
- "notified": false,
+ "legs": 4,
+ "done": true,
+ "notified": true,
  "total": 57861,
  "newThisRun": 1,
  "droppedThisRun": 0,
@@ -648,25 +648,37 @@
    "src": "d-npm",
    "q": "claude overconfident",
    "cur": {
-    "from": 54000
+    "from": 66250
    },
-   "pages": 216,
-   "got": 54000,
+   "pages": 265,
+   "got": 66250,
    "neu": 0,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798693364522,
-   "zeroRun": 216,
-   "waitUntil": 1798693574915,
-   "limits": 16,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "top": 1798693533992,
+   "zeroRun": 265,
+   "waitUntil": 1798693884532,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-31T04:59:20.558Z",
+ "legAt": "2026-12-31T05:06:47.746Z",
  "press": "52903304151",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52903304151",
- "updatedAt": "2026-12-31T05:05:14.916Z"
+ "updatedAt": "2026-12-31T05:10:24.533Z",
+ "ends": {
+  "n": 9,
+  "tsukita": 7,
+  "kireta": 1,
+  "kotowari": 1,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 9 のうち尽きた 7・途中で切れた 1・断られた 1",
+ "noteAt": "2026-12-31T05:10:24.533Z"
 }
