@@ -1,0 +1,124 @@
+--- mae/nidaime-jibun-saiki.ps1	2026-12-31 22:14:31.835244900 +0900
++++ nidaime-jibun-saiki.ps1	2026-12-31 22:18:40.611529200 +0900
+@@ -11,14 +11,21 @@
+ #     w1774: a live nidaime-shigoto.lock / nidaime-slot-*.lock alone is NOT work: the run that only
+ #       looks for papers every few minutes holds it too ("pool: no paper waiting"), and counting it
+ #       restarted the PC at 03:39 with nothing to do.
+-#   * Stopped = work left AND last move 30 min or more ago AND 30 min or more since Windows started.
+-#   * Once per stop: after a restart made here, no second restart until a .jsonl moves again (nidaime-jibun-saiki-done.txt).
+-#   * No work, or a mark that cannot be read = not stopped (nothing is done).
++#   * w2025: Stopped = last move 30 min or more ago. Nothing else (the two conditions "work left" and
++#     "30 min since Windows started" are taken out: the owner said 30 min stopped, no more conditions).
++#     Work left is still read, but only for the "maybe stopped" phone message and the row text.
++#     Last move also counts the time a paper was taken (newest LastWriteTime of nidaime-run\*.txt), so
++#     after a new paper the 30 min are counted again from that paper.
++#   * w2025 once per idle: the once mark (nidaime-jibun-saiki-done.txt = the epoch of the restart) is put
++#     when a restart is made, and removed ONLY when a paper is taken after it (a nidaime-run\*.txt written
++#     later than the mark). A window that starts and moves a .jsonl does not remove it. While it is there,
++#     no restart (an hour, two hours, any time) until the next paper. Only this script writes the mark.
++#   * A mark that cannot be read = nothing is done.
+ #   * Stopped -> shutdown.exe /g /t 60 and one row (w1774: /g = restart and sign in again by itself). After the restart Claude is stood up by what exists now.
+ #     Nothing else is stopped or started here. Usage-limit waits are not looked at (left as they are now).
+ #   * One row per run in <Root>\nidaime-jibun-saiki.log only when the answer changes or a restart is made.
+ #   * -Karauchi: dry run, never restarts (writes "karauchi" in the row).
+-#   * Fakes for the dry runs (never set in the task): -NowEpoch, -Root, env JIBUN_UPMIN (minutes since Windows started).
++#   * Fakes for the dry runs (never set in the task): -NowEpoch, -Root, -SdExe (w2025: a fake shutdown.exe).
+ #   * w1796: the phone is told (sender nidaime-mihari-okuri.ps1; no topic file -> nothing): work left and still
+ #     $TomariMin min -> one "maybe stopped" per stop (mark nidaime-jibun-tomari.txt = the last move it was sent for;
+ #     moved or no work -> the mark is removed), and one at the restart (after shutdown.exe took it). Not while resting
+@@ -29,7 +36,8 @@
+   [switch]$Karauchi,
+   [double]$NowEpoch = -1,
+   [int]$StillMin = 30,
+-  [int]$TomariMin = 20
++  [int]$TomariMin = 20,
++  [string]$SdExe = 'shutdown.exe'
+ )
+ $ErrorActionPreference = 'Continue'
+ $U8 = New-Object System.Text.UTF8Encoding($false)
+@@ -53,8 +61,9 @@
+ function Write-Row([string]$kind, [string]$why) {
+   $row = (Stamp) + "`t" + $kind + "`t" + $why
+   $prev = ''; try { $prev = [IO.File]::ReadAllText($lastF) } catch {}
+-  if ($kind -eq 'saiki' -or $kind -eq 'karauchi-saiki' -or $prev -ne $kind) {
+-    try { [IO.File]::AppendAllText($logF, $row + "`r`n", $U8) } catch {}
++  if ($kind -eq 'saiki' -or $kind -eq 'karauchi-saiki' -or $kind -eq 'kieta' -or $prev -ne $kind) {
++    # w2025: tried up to 5 times (another run may hold the log for a moment)
++    for ($i = 0; $i -lt 5; $i++) { try { [IO.File]::AppendAllText($logF, $row + "`r`n", $U8); break } catch { Start-Sleep -Milliseconds 30 } }
+   }
+   try { [IO.File]::WriteAllText($lastF, $kind, $U8) } catch {}
+   Write-Output $row
+@@ -68,6 +77,35 @@
+     $e = Ep $f.LastWriteTime; if ($e -gt $last) { $last = $e }
+   }
+   if ($last -le 0) { Write-Row 'yomenai' 'no jsonl under projects'; exit 0 }
++  # w2025: the time a paper was taken = newest LastWriteTime of a paper mark nidaime-run\*.txt
++  #   (nidaime-shigoto.ps1 writes it once, with CreateNew, when it takes a paper; removed at the end)
++  $takeAt = [long]0
++  foreach ($f in @(Get-ChildItem -LiteralPath (Join-Path $Root 'nidaime-run') -Filter '*.txt' -File -ErrorAction SilentlyContinue)) {
++    $e = Ep $f.LastWriteTime; if ($e -gt $takeAt) { $takeAt = $e }
++  }
++  if ($takeAt -gt $last) { $last = $takeAt }
++  # w2025: the once mark; removed only when a paper was taken after it
++  $doneAt = [long]0
++  if (Test-Path -LiteralPath $doneF) {
++    # w2025: a mark being removed at this moment by another run reads as gone (tried up to 5 times)
++    $dt = ''; $rdOk = $false
++    for ($i = 0; $i -lt 5 -and -not $rdOk; $i++) {
++      try { $dt = ([IO.File]::ReadAllText($doneF)).Trim(); $rdOk = $true }
++      catch { if (-not (Test-Path -LiteralPath $doneF)) { $dt = ''; $rdOk = $true } else { Start-Sleep -Milliseconds 50 } }
++    }
++    if (-not $rdOk) { Write-Row 'yomenai' 'done mark unreadable'; exit 0 }
++    if ($dt -match '^[0-9]+$') { $doneAt = [long]$dt } elseif ($dt) { Write-Row 'yomenai' 'done mark unreadable'; exit 0 }
++    if ($doneAt -gt 0 -and $takeAt -gt $doneAt) {
++      $gone = $false
++      for ($i = 0; $i -lt 5 -and -not $gone; $i++) {
++        try { Remove-Item -LiteralPath $doneF -Force -ErrorAction Stop; $gone = $true }
++        catch { if (-not (Test-Path -LiteralPath $doneF)) { $gone = $true } else { Start-Sleep -Milliseconds 50 } }
++      }
++      if (-not $gone) { Write-Row 'yomenai' 'cannot remove done mark'; exit 0 }
++      Write-Row 'kieta' ('a paper was taken at ' + $E0.AddSeconds($takeAt).AddHours(9).ToString('HH:mm:ss') + ', once mark of ' + $E0.AddSeconds($doneAt).AddHours(9).ToString('MM-dd HH:mm:ss') + ' removed')
++      $doneAt = [long]0
++    }
++  }
+   $still = [int][Math]::Floor(($NOW - $last) / 60)
+   # work left
+   $work = @()
+@@ -143,28 +181,20 @@
+       if ($tc -eq '200') { try { [IO.File]::WriteAllText($tmF, [string]$last, $U8) } catch {} }
+     }
+   }
+-  if (-not $work.Count) { Write-Row 'shigoto-nashi' ('no work' + $(if ($mWhy) { ' (matsu ' + $matsuN + ', ' + $mWhy + ')' } else { '' }) + ', still ' + $still + ' min'); exit 0 }
+-  if ($still -lt $StillMin) { Write-Row 'ugoite-iru' ('moved ' + $still + ' min ago, ' + ($work -join ', ')); exit 0 }
+-  # once per stop
+-  $doneAt = [long]0
+-  if (Test-Path -LiteralPath $doneF) {
+-    $dt = ''; try { $dt = ([IO.File]::ReadAllText($doneF)).Trim() } catch { Write-Row 'yomenai' 'done mark unreadable'; exit 0 }
+-    if ($dt -match '^[0-9]+$') { $doneAt = [long]$dt } elseif ($dt) { Write-Row 'yomenai' 'done mark unreadable'; exit 0 }
+-  }
+-  if ($doneAt -gt 0 -and $last -le $doneAt) { Write-Row 'sumi' ('restarted once for this stop, still ' + $still + ' min'); exit 0 }
+-  # up time
+-  $upMin = -1
+-  if ($env:JIBUN_UPMIN) { $upMin = [int]$env:JIBUN_UPMIN }
+-  else { try { $upMin = [int][Math]::Floor(([Environment]::TickCount -band 0x7fffffff) / 60000) } catch {} }
+-  if ($upMin -ge 0 -and $upMin -lt $StillMin) { Write-Row 'okitate' ('up ' + $upMin + ' min'); exit 0 }
+-  $why = ($work -join ', ') + ', still ' + $still + ' min'
++  # w2025: work left is not a condition any more (only shown in the row)
++  $wTxt = 'no work' + $(if ($mWhy) { ' (matsu ' + $matsuN + ', ' + $mWhy + ')' } else { '' })
++  if ($work.Count) { $wTxt = ($work -join ', ') }
++  if ($still -lt $StillMin) { Write-Row 'ugoite-iru' ('moved ' + $still + ' min ago, ' + $wTxt); exit 0 }
++  # w2025: once until the next paper (an hour, two hours, a window that moves: no second restart)
++  if ($doneAt -gt 0) { Write-Row 'sumi' ('restarted once at ' + $E0.AddSeconds($doneAt).AddHours(9).ToString('MM-dd HH:mm:ss') + ', no paper taken since, still ' + $still + ' min'); exit 0 }
++  $why = $wTxt + ', still ' + $still + ' min'
+   # w1774: one switch list for the real call and the dry-run row, so the row shows what would run
+   $sdA = @('/g', '/t', '60')
+   $T_SAIKI = [regex]::Unescape('\u4e8c\u4ee3\u76ee\u3092\u518d\u8d77\u52d5\u3059\u308b\uff08') + $still + [regex]::Unescape('\u5206\u6b62\u307e\u308a\uff09')   # w1796
+   if ($Karauchi) { Write-Row 'karauchi-saiki' ($why + ', would run shutdown.exe ' + ($sdA -join ' ')); if ($env:NIDAIME_MIHARI_FAKE -and -not $yasumi) { $null = Send-Tomari $T_SAIKI }; exit 0 }
+-  try { [IO.File]::WriteAllText($doneF, [string]$last, $U8) } catch { Write-Row 'yomenai' 'cannot write done mark'; exit 0 }
++  try { [IO.File]::WriteAllText($doneF, [string]$NOW, $U8) } catch { Write-Row 'yomenai' 'cannot write done mark'; exit 0 }
+   Write-Row 'saiki' $why
+-  & shutdown.exe @sdA /c "nidaime-jibun-saiki: Claude Code stopped 30 min" | Out-Null
++  & $SdExe @sdA /c "nidaime-jibun-saiki: Claude Code stopped 30 min" | Out-Null
+   if ($LASTEXITCODE -ne 0) {
+     $back = ''; if ($doneAt -gt 0) { $back = [string]$doneAt }
+     try { [IO.File]::WriteAllText($doneF, $back, $U8) } catch {}
