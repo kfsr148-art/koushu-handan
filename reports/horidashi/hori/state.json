@@ -9,7 +9,7 @@
  "query": [
   "overconfident"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
  "total": 57861,
@@ -648,25 +648,25 @@
    "src": "d-npm",
    "q": "claude overconfident",
    "cur": {
-    "from": 36250
+    "from": 54000
    },
-   "pages": 145,
-   "got": 36250,
+   "pages": 216,
+   "got": 54000,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798692878469,
-   "zeroRun": 145,
-   "waitUntil": 1798693125952,
-   "limits": 10,
+   "top": 1798693364522,
+   "zeroRun": 216,
+   "waitUntil": 1798693574915,
+   "limits": 16,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-31T04:51:50.834Z",
+ "legAt": "2026-12-31T04:59:20.558Z",
  "press": "52903304151",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "52903304151",
- "updatedAt": "2026-12-31T04:57:45.953Z"
+ "updatedAt": "2026-12-31T05:05:14.916Z"
 }
