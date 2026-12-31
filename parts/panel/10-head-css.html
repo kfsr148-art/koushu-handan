@@ -567,7 +567,7 @@
      一番長い字「終了予定 今日 12月29日 20:15」は Edge で約 13.75 字ぶん（18px で 247.5px）。左の欄は 100vw−118px（帯の左右 14px・猫 80px・間 10px）なので、390px（272px）は 18px のまま、
      それより狭くて猫に当たる幅（320px は 202px）だけ、左の欄÷14.5（iPhone の字の幅の違いの分の余り）まで小さくして一行に収める。猫の大きさと場所・帯の高さ（最小 80px）は変えない */
   h1 > #hTitle{display:none;}
-  .weekjob{padding-top:0;}
+  .weekjob{padding-top:0;} .weekjob{justify-self:start;}   /* 紙 2049（v422）：箱の幅を字の幅に。前は箱が左の欄いっぱい（390px で 272px）のまま wjCenter の translate で右へ寄せるので、v420 で 390px の字が 16px に縮んで字が短くなった形では空の箱の右が画面を 5px 越え、雲の panel-check（視野の幅 395・「記録待ち」の docOver）に落ちて公開が止まっていた。字の場所・大きさは変えない */
   .weekjob .wj-end{font-size:18px; font-weight:700; color:#4aa3ff;}
   /* 紙 2038（v420）：字が「予定 今日 12月29日 20:15（100%）」になり、Edge で約 16.31 字ぶん（前の 13.75 字＋括弧と%）。余りを前と同じ 0.75 字足して ÷17。390px（272px）も 18px では溢れるので、18×17＋118＝424px より狭い幅で縮める（390px は 16px・320px は 11.9px） */
   @media (max-width:423px){ .weekjob .wj-end{font-size:min(18px, calc((100vw - 118px) / 17));} }
