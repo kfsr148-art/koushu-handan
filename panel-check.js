@@ -2780,10 +2780,10 @@ function staticParts() {
       else if (fs.existsSync(oj)) {
         const OC = require(oj), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'koushu-ochita-')), t0 = 1797700000;
         OC.add(dir, 'local', 'local:w1', '枠 1：手元の検査', 'failed', t0); OC.add(dir, 'bango', '', '枠 2：番号', '', t0 + 1); const r1 = OC.rows(dir, t0 + 5); OC.ok(dir, 'local'); const r2 = OC.rows(dir, t0 + 6), r3 = OC.rows(dir, t0 + 90000);
-        if (r1.length !== 2 || OC.line(r1[0]).indexOf('手元の走りが落ちた') !== 0 || r2.length !== 1 || OC.line(r2[0]).indexOf('雲待ちの番号が拾えない') !== 0 || r3.length) { w918 = [r1.length, r2.length, r3.length].join('・') + ' ' + r1.map(OC.line).join('｜'); }
+        if (r1.length !== 2 || OC.line(r1[0]).indexOf('手元の走りが落ちた') !== 0 || r2.length !== 1 || OC.line(r2[0]).indexOf('雲待ちの番号が拾えない') !== 0 || r3.length !== 1) { /* 枠 1256（本人 1001「対処していない物は消さない」）：一日たっても成功していない番号の行は残る */ w918 = [r1.length, r2.length, r3.length].join('・') + ' ' + r1.map(OC.line).join('｜'); }
         fs.rmSync(dir, { recursive: true, force: true });
       }
-      if (!w918) { ok('枠 918：落ちた走りと拾えない番号は異変に出て、後で成功するか一日で消える'); } else { ng('枠 918：' + w918); }
+      if (!w918) { ok('枠 918：落ちた走りと拾えない番号は異変に出て、後で成功すると消え、成功しない間は一日たっても残る'); } else { ng('枠 918：' + w918); }
     }
     /* 枠 845（v338）：釦の段の間はどこも .btn4row の上の 8px だけ（二段目の下の余り 12px を外し、最後の段 #ihenRow の下へ） */
     {
@@ -4533,7 +4533,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       fsx.writeFileSync(pth.join(dir, 'bell-noframe.json'), JSON.stringify({ at: nowS - 21601, mark: '2026-12-08 21:46:10', hm: '21:46' }));
       const r2 = pvB();
       const css = /#omoteSec \.m\.bad\{font-size:14px; font-weight:400; line-height:1\.5;\}/.test(html) && html.indexOf("{ key: 'red', cls: 'bad', gauge: false,") >= 0;   /* 枠 566：赤い行は一覧（omoteRows）の red */
-      if (r0.length === 0 && r1.length === 1 && r1[0].t === '鈴だけで枠なし（03:46 の鈴・橋に新しい枠が無い）' && r2.length === 0 && css) { ok('鈴だけで枠なし：印なしは出ない・1分前の印で様子（番が鳴らす前は赤にしない・枠 875）「' + r1[0].t + '」・6時間を過ぎた印は出ない・パネルは表の仕事の箱の赤い行（14px・400・1.5）で出す（枠 556 五）'); }
+      if (r0.length === 0 && r1.length === 1 && r1[0].t === '鈴だけで枠なし（03:46 の鈴・橋に新しい枠が無い）' && r2.length === 1 && r2[0].t === '鈴だけで枠なし（21:46 の鈴・橋に新しい枠が無い）' && css) { ok('鈴だけで枠なし：印なしは出ない・1分前の印で様子（番が鳴らす前は赤にしない・枠 875）「' + r1[0].t + '」・6時間を過ぎた印も枠を受けるまで出る（枠 1256・本人 1001「対処していない物は消さない」）・パネルは表の仕事の箱の赤い行（14px・400・1.5）で出す（枠 556 五）'); }
       else { ng('鈴だけで枠なしの赤が違う：印なし ' + JSON.stringify(r0) + '／1分前 ' + JSON.stringify(r1) + '／6時間超 ' + JSON.stringify(r2) + (css ? '' : '（パネルの赤い行の字面・字の形が無い）')); }
     } finally { if (keepB === undefined) { delete process.env.SHADOW_HOME; } else { process.env.SHADOW_HOME = keepB; } try { fsx.rmSync(dirB, { recursive: true, force: true }); } catch (e) { } }
     if (html.indexOf("secH('shadowSec'") >= 0 && html.indexOf('lastShadowBox') >= 0 && html.indexOf('id="shadowLine"') < 0) { ok('パネルは三つ目の箱 shadowSec を出す字面がある（影の一行 #shadowLine は無い）'); }

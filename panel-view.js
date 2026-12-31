@@ -553,8 +553,8 @@ function redThree(d, now) {
   try { const OC = require(path.join(home, 'ochita.js')); OC.rows(home, now).slice(-3).forEach(function (x) { o.push({ k: 'ochita', hand: true, t: OC.line(x).slice(0, 90) }); }); } catch (e) { }
   // 2026-12-19 枠 901：棚の素振りが材料を読めずに止まった時は、訳まで異変へ（shelf-run.js の stop:1・読めるようになれば次の回で消える・一時間で出さない）
   try { const SR = JSON.parse(fs.readFileSync(path.join(home, 'shelf-run.json'), 'utf8')), sa = Date.parse(SR.at || '') / 1000; if (SR.stop && now - sa >= 0 && now - sa < 3600) { o.push({ k: 'shelf', hand: true, t: '棚の素振りが止まっている：' + String(SR.reason || '').slice(0, 90) }); } } catch (e) { }
-  // 2026-12-09 枠 556 五：鈴だけで枠なし（bridge-ledger.js --none が bell-noframe.json に {at, mark, hm} を書く・枠を受けた呼びで消す）。6時間で出さない。inbox.txt が無くても出すので外の try に置く。
-  if (!tb) try { const BN = JSON.parse(fs.readFileSync(path.join(home, 'bell-noframe.json'), 'utf8')), ba = Number(BN && BN.at); if (ba > 0 && now - ba >= 0 && now - ba < 21600) { o.push({ k: 'bellnoframe', t: '鈴だけで枠なし（' + (String(BN.hm || '') || '刻不明') + ' の鈴・橋に新しい枠が無い）' }); } } catch (e) { }
+  // 2026-12-09 枠 556 五：鈴だけで枠なし（bridge-ledger.js --none が bell-noframe.json に {at, mark, hm} を書く・枠を受けた呼びで消す）。inbox.txt が無くても出すので外の try に置く。
+  if (!tb) try { const BN = JSON.parse(fs.readFileSync(path.join(home, 'bell-noframe.json'), 'utf8')), ba = Number(BN && BN.at); if (ba > 0 && now - ba >= 0) { o.push({ k: 'bellnoframe', t: '鈴だけで枠なし（' + (String(BN.hm || '') || '刻不明') + ' の鈴・橋に新しい枠が無い）' }); } } catch (e) { }
   // 枠 953：見回り（~/.claude/mimawari-w953.js）が見つけた「異変に出ていない」ずれ（mimawari-red.json・3 時間で出さない）
   try { const MW = JSON.parse(fs.readFileSync(path.join(home, 'mimawari-red.json'), 'utf8')), ma = Number(MW && MW.at); if (ma > 0 && now - ma >= 0 && now - ma < 10800) { (MW.items || []).forEach(function (x) { if (x && x.t) { o.push({ k: 'mimawari', hand: true, t: String(x.t).slice(0, 90) }); } }); } } catch (e) { }
   return o;
