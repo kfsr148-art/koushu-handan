@@ -159,7 +159,7 @@ Disable-ScheduledTask -TaskName 'ClaudeIchidaiHataraki'
 一行の中で台本の SHA256（`a393c951…`）を比べ、合った時だけ走らせる。見込みは 12-31 17:00〜18:00 ごろ。
 
 ```
-[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $c = '41fa8db8b'; $h = 'a393c951289662a7742f3f87bd46b34fec610d91bfb18213f79c28b9be204957'; $f = Join-Path $env:TEMP 'ireru30.ps1'; Invoke-WebRequest -UseBasicParsing -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/' + $c + '/w2002-ichi/ireru30.ps1') -OutFile $f; if ((Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash -eq $h) { powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c } else { Write-Host 'ireru30: SHA256 mismatch - not run' }
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $c = '<commit>'; $h = '9e46658cc457178c9d55fa82ddb794e7f42f4d4920ebbab9b05c46e417673934'; $f = Join-Path $env:TEMP 'ireru30.ps1'; Invoke-WebRequest -UseBasicParsing -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/' + $c + '/w2002-ichi/ireru30.ps1') -OutFile $f; if ((Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash -eq $h) { powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c } else { Write-Host 'ireru30: SHA256 mismatch - not run' }
 ```
 
 - `41fa8db8b` は `ireru30.ps1` が在る main の commit（ireru28・ireru29 とその元もこの commit から取る）。
@@ -173,3 +173,15 @@ Disable-ScheduledTask -TaskName 'ClaudeIchidaiHataraki'
 |---|---|---|
 | 分けた形（紙 2001・2002 のまま） | ireru28 の一行（窓は block-wait.js を替える手で断られる・枠 1249）＋ ireru29 の一行＋予定表の一行（README 5） | 3 |
 | まとめた形（この紙） | 9 の一行 | 1 |
+
+## 10 紙 2008（枠 1250 足し2）：二代目と同じ人数の直しを一代目の字にも当てた
+
+- 9 の一行の `$c` は `<commit>`（窓が取り込んだ後に差す）、`$h` は直した `ireru30.ps1` の SHA256（`9e46658c…`・LF の字のまま押した時の値。押す字が CRLF に替われば値も替わる）。
+- 直した物（CR を抜いた SHA256・前 → 後）：
+  - `ato/nidaime-shigoto.ps1`：`aab9d16c` → `2bcd6d02`（`w2008-ninzu/sabun/nidaime-shigoto.diff` と同じ足しを当てた。Test-Yuzuri ほか一代目の 29 行の足しはそのまま。差分は `sabun/nidaime-shigoto-w2008.diff`・足した 28 行・替えた 8 行）
+  - `ireru29.ps1`：`47fa59fb` → `dc08a867`（後の字の指紋の `nidaime-shigoto.ps1` だけ `2bcd6d02…` に替えた。前の字の指紋＝無い・6c14c521・19e90426・0cd24d69 は替えていない＝一代目の家の今の字は無いまま受ける）
+  - `ireru30.ps1`：`a393c951` → `9e46658c`（ireru29 の指紋を `dc08a867…` に替えた。入れて 30 分目の数え（`-Kazoe`）を足した）
+- 直した形（二代目と同じ）：働き手は起きた時から自分の一回り（70 分）を持つ（回し手の残りに縛られない）／no-time は回し手を止めない／回の初めは台の n（一代目は 4）から・落ちたらその時に一人減らし、うまく済むごとに一人ずつ戻す／空きが門の下に落ちたら、今走っている数まで下げる（切らない）。床 1,500MB・休みの印・二代目に譲る 600 秒は替えていない。
+- 30 分目の数え（足し1）：入った時だけ ireru30 が自分を `-Kazoe` で切り離して起こす（窓は待たない）。30 分目に一回だけ、待つ紙・働く人数・空きを数えて `kekka/w2008-kazoe30-ichidai.md` へ。紙が待ち、空きが起こす線（1,500＋1,000MB）より多いのに、働く人数が n（4）より少なければ `kekka/w2008-ninzu-ihen-ichidai.md` を一回だけ出す。二代目に譲っている間（初めて見てから 600 秒）の紙は待つ紙に数えない。
+- 試し（`tameshi/ireru30-ninzu.sh`・一代目の写しの家は %TEMP% の下・本物の一代目の家には入れていない）：入る（shigoto `2bcd6d02`・予定表は写しの控え）OK／二度入れる「もう入っている」OK／数え（30 分を 0 分に縮めた）：一人に絞った時は異変が一回出る OK・四人で働く時は出ない（数えの行は「異変 無し」・異変の kekka は書かれていない。初めに回した時に pid の取り違えで残った 16:01 の異変の kekka が同じ所に在ったので台本の判じは NG と出た・数えの字は 16:04 の物で無し）・待つ紙が全部譲っている間なら出ない OK。
+- 四人が続けて起きる回しは、一回り数分かかり前面の一手に収まらないので、窓が切り離して回す：`w2008-ninzu/tameshi/ninzu12-zenbu.ps1 -Dore I1,I2 -IchiIe <ireru30-ninzu.sh の「家：」>`（譲る秒は 5 に縮める）。数は `w2008-ninzu/tameshi/kekka-ninzu12.txt` に足される。

@@ -1,0 +1,86 @@
+紙 2008（枠 1250）の試しの数。写しの家は全部 %TEMP% の下（消していない）。本物の ~/.claude・紙・枝・gh・ntfy は叩いていない。
+
+=== 1 一回目の回し（ato・12-31 15:43〜15:45・ninzu12.ps1 -Tag ato-1 -Nemuru 3 -RunMax 120・家 <home>\AppData\Local\Temp\w2008-ninzu12-ato-1-154330-11524）
+  この機は混んでいて、働き手一人が紙一枚を終えるまで（起きる・取る・偽の claude 3 秒・押す・kekka）に 0.6〜1.4 分かかった。
+  - 12 人に届くまで 54 秒（15:43:38 の頭 → 15:44:32 に「12 running」）。同時の一番 12。起こした 17。
+  - 済み 9 枚・kekka 9・仮の倉の main の kawari 9・二重に取った紙 0・失われた変更 0。
+  - no-time 7 回。どれも RunMax 120 秒の試しの短さのせい（いつもの長さが 54〜64 秒と測られ、要る秒 111〜132 秒が働き手の持ち時間 120 秒を超えた）。
+    直した字では no-time で止まらず、no-time の後も次の働き手を起こした（15:44:48・15:45:02・15:45:07・15:45:11・15:45:14）。
+    回りは、誰も走っていない所で三人続けて取れなかった（no-time を「取れなかった」と同じに数える）ので 15:45:18 に終わった（待つ紙 15）。
+  - 本物（70 分・いつもの 1,610 秒）では要る秒 3,460 秒＜持ち時間 4,200 秒なので、起きたばかりの働き手は no-time にならない。
+  - 前面の一手（timeout 55）に収まらず、回し手と働き手はその後も写しの家で自分の切り（120 秒）まで走って終わった（道具が背後へ回した：ID baipupunv・結果は上の数）。
+
+=== 2 24 枚を終わりまで（A1・A2＝12 人同時で二回／B＝途中で 3 人落とす／C＝回し手の残りが少ない／M1・MC＝直す前の元）
+  まだ回していない。この機では一回り 3〜5 分かかり、前面の一手 30 秒・timeout 50 に収まらないので、窓が切り離して回す：
+    powershell -NoProfile -ExecutionPolicy Bypass -File w2008-ninzu\tameshi\ninzu12-zenbu.ps1
+  （一代目の四人も：-IchiIe <w2002-ichi/tameshi/ireru30-ninzu.sh の「家：」> を足すと I1・I2 も回る）。数はこのファイルの終わりに足される。
+  → 窓が 16:10〜16:38 に切り離して回した。結果の行は ninzu12.ps1 の中で $kekka（kekka の一覧）が引数の $Kekka を上書きした（PowerShell は名の大小を分けない）ため
+    PathTooLongException で書けなかった。直した後、各回の写しの家の記録から ninzu12-miru.ps1（ninzu12.ps1 -Miru）で数を拾い、下に足した。
+    C の一回目に拾った行（済み 21）は、回し手が先に終わった後に働き手が済ませた三枚を数えていなかった。数え方を直して拾い直したのが二回目の行（24）。
+
+=== 3 ireru31.ps1（tameshi/ireru31-tameshi.ps1・12-31 15:54・11 / 11 ok・委細は kekka-ireru31.txt）
+  入る（CRLF の家）・二度入れる・戻す・二度戻す・指紋違い・置いた後に崩れる・置く前に落ちる・紙が走っている（待ち切る）・数え 2 つ・入れた後に数えを切り離す。
+
+=== 4 30 分目の数えと異変（枠 1250 足し1・30 分は試しでは 0 分〔切り離しの試しは 0.05 分＝3 秒〕に縮めた・空きは偽の 20,000MB・送り手は偽〔-FakeOut〕）
+  二代目（ireru31 -Kazoe）：
+    一人に絞った時（働く 1 人・待つ紙 22・決め 12）：異変 あり・異変の kekka 1 つ・ireru31.log の異変の行 1（1,170 ms）
+    12 人で働く時（働く 12 人・待つ紙 11・決め 12）：異変 無し・異変の kekka 0（1,011 ms）
+    入れた後：入れる一行は 2.4 秒で終わり、数えの kekka は 6.4 秒目に在った（窓をふさがない）
+  一代目（ireru30 -Kazoe・w2002-ichi/tameshi/ireru30-ninzu.sh）：
+    一人に絞った時（働く 1 人・待つ紙 11・決め 4）：異変 あり
+    四人で働く時（働く 4 人・待つ紙 8・決め 4）：数えの行は「異変 無し」（16:04:44）。異変の kekka は書かれていない（同じ所に在った異変の kekka は 16:01:30 の物＝初めに回した時に錠へ bash の pid を書いて働く人数 0 と数えた回の残り。判じの台本はそれを見て NG と出した）
+    一人でも待つ紙が全部二代目に譲っている間（600 秒の内）：待つ紙 0（譲っている間の 11 は除いた）・異変 無し
+--- A1 2026-12-31 16:10:34
+--- A2 2026-12-31 16:14:44
+--- B 2026-12-31 16:18:56
+--- C 2026-12-31 16:21:43
+--- M1 2026-12-31 16:25:55
+--- MC 2026-12-31 16:29:54
+--- I1 2026-12-31 16:32:21
+--- I2 2026-12-31 16:35:30
+--- owari 2026-12-31 16:38:29
+--- A1（記録から拾った・2026-12-31 16:47:25）
+OK A1｜紙 24（NEMURU 3・RunMax 600・落とす 0・usual 0）・済み 24・kekka 24・12 人に届くまで 44 秒・同時の一番 12・起こした 25・二重に取った紙 0・失われた変更 0（main の kawari 24）・no-time 0・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 238 秒・回し手 終わった・走っている働き手 0・0 秒
+  pool: done, 25 worker(s), 24 good, 0 bad, next run 12 at once (same (none 1, waits after a start 23))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-A1-161035-10196
+--- A2（記録から拾った・2026-12-31 16:47:28）
+OK A2｜紙 24（NEMURU 3・RunMax 600・落とす 0・usual 0）・済み 24・kekka 24・12 人に届くまで 21 秒・同時の一番 12・起こした 24・二重に取った紙 0・失われた変更 0（main の kawari 24）・no-time 0・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 235 秒・回し手 終わった・走っている働き手 0・0 秒
+  pool: done, 24 worker(s), 24 good, 0 bad, next run 12 at once (same (none 0, waits after a start 23))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-A2-161444-10028
+--- B（記録から拾った・2026-12-31 16:47:36）
+NG B｜紙 24（NEMURU 3・RunMax 600・落とす 3・usual 0）・済み 19・kekka 19・12 人に届くまで 19 秒・同時の一番 12・起こした 23・二重に取った紙 0・失われた変更 0（main の kawari 19）・no-time 0・died 3・減った 3・戻した 3・落ちた後の同時の一番 12・最後の sumi まで 145 秒・回し手 終わった・走っている働き手 0・0 秒
+  pool: done, 23 worker(s), 19 good, 3 bad, next run 11 at once (down: died,died,died (none 0, waits after a start 26) (mid-round down 3, up 3, lowest 11))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-B-161857-4856
+--- C（記録から拾った・2026-12-31 16:47:38）
+NG C｜紙 24（NEMURU 3・RunMax 240・落とす 0・usual 40）・済み 21・kekka 24・12 人に届くまで 21 秒・同時の一番 12・起こした 24・二重に取った紙 0・失われた変更 0（main の kawari 24）・no-time 0・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 234 秒・回し手 終わった・走っている働き手 0・0 秒
+  pool: done, 24 worker(s), 21 good, 0 bad, next run 12 at once (same (none 0, waits after a start 28))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-C-162144-11464
+--- B（記録から拾った・2026-12-31 16:49:14）
+NG B｜紙 24（NEMURU 3・RunMax 600・落とす 3・usual 0）・済み 19・kekka 19・12 人に届くまで 19 秒・同時の一番 12・起こした 23・二重に取った紙 0・失われた変更 0（main の kawari 19）・no-time 0・died 3・減った 3・戻した 3・落ちた後の同時の一番 12・最後の sumi まで 145 秒・回し手 終わった・走っている働き手 0・0 秒
+  pool: done, 23 worker(s), 19 good, 3 bad, next run 11 at once (down: died,died,died (none 0, waits after a start 26) (mid-round down 3, up 3, lowest 11))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-B-161857-4856
+--- C（記録から拾った・2026-12-31 16:49:16）
+OK C｜紙 24（NEMURU 3・RunMax 240・落とす 0・usual 40）・済み 24・kekka 24・12 人に届くまで 21 秒・同時の一番 12・起こした 24・二重に取った紙 0・失われた変更 0（main の kawari 24）・no-time 0・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 234 秒・回し手 終わった・走っている働き手 0・0 秒
+  pool: done, 24 worker(s), 21 good, 0 bad, next run 12 at once (same (none 0, waits after a start 28))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-C-162144-11464
+--- M1（記録から拾った・2026-12-31 16:49:18）
+OK M1｜紙 24（NEMURU 3・RunMax 600・落とす 0・usual 0）・済み 24・kekka 24・12 人に届くまで 22 秒・同時の一番 12・起こした 24・二重に取った紙 0・失われた変更 0（main の kawari 24）・no-time 0・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 222 秒・回し手 終わった・走っている働き手 0・0 秒
+  pool: done, 24 worker(s), 24 good, 0 bad, next run 12 at once (same (none 0, waits after a start 28))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-M1-162556-8056
+--- MC（記録から拾った・2026-12-31 16:49:19）
+NG MC｜紙 24（NEMURU 3・RunMax 240・落とす 0・usual 40）・済み 12・kekka 12・12 人に届くまで 21 秒・同時の一番 12・起こした 18・二重に取った紙 0・失われた変更 0（main の kawari 12）・no-time 6・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 133 秒・回し手 終わった・走っている働き手 0・0 秒
+  pool: done, 18 worker(s), 12 good, 0 bad, next run 12 at once (same: a worker ended with no-time (none 0, waits after a start 19))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-MC-162956-12228
+--- I1（記録から拾った・2026-12-31 16:49:40）
+OK I1｜紙 12（NEMURU 3・RunMax 600・落とす 0・usual 0）・済み 12・kekka 12・4 人に届くまで 5 秒・同時の一番 4・起こした 16・二重に取った紙 0・失われた変更 0（main の kawari 12）・no-time 0・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 179 秒・回し手 終わった・走っている働き手 0・0.3 秒
+  pool: done, 16 worker(s), 12 good, 0 bad, next run 4 at once (same (none 4, waits after a start 11))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-I1-163221-2552
+--- I2（記録から拾った・2026-12-31 16:49:43）
+OK I2｜紙 12（NEMURU 3・RunMax 600・落とす 0・usual 0）・済み 12・kekka 12・4 人に届くまで 18 秒・同時の一番 4・起こした 13・二重に取った紙 0・失われた変更 0（main の kawari 12）・no-time 0・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 154 秒・回し手 終わった・走っている働き手 0・0 秒
+  pool: done, 13 worker(s), 12 good, 0 bad, next run 4 at once (same (none 1, waits after a start 5))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-I2-163531-4228
+--- B 2026-12-31 16:54:32
+OK B｜紙 24（NEMURU 3・RunMax 600・落とす 3・usual 0）・済み 24・kekka 24・12 人に届くまで 28 秒・同時の一番 12・起こした 27・二重に取った紙 0・失われた変更 0（main の kawari 24）・no-time 0・died 3・減った 3・戻した 3・落ちた後の同時の一番 12・最後の sumi まで 282 秒・回し手 終わった・走っている働き手 0・287.5 秒
+  pool: done, 27 worker(s), 24 good, 3 bad, next run 11 at once (down: died,died,died (none 0, waits after a start 25) (mid-round down 3, up 3, lowest 9))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-B-165434-11208
+--- owari 2026-12-31 16:59:26

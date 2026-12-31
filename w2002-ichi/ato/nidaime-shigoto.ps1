@@ -1637,8 +1637,17 @@ function Watch-IkiNaka([switch]$Last) {
   #   (the naka stage of nidaime-iki.ps1 now starts the count; its .tmp becomes omosa.json at a later stage).
   if (-not $x.Om -and -not $Last -and $c -eq 0 -and (Test-OmosaNew)) { Start-IkiNaka $x.M $x.N $x.Ls -Omosa }
 }
+# w2008: workers of an earlier round that still run (their slot lock holds a live pid); $mine = the slots this pool started
+function Get-OtherLive($mine) {
+  $c = 0; for ($i = 1; $i -le $MaxSlots; $i++) { if (-not ($mine -and $mine.ContainsKey($i)) -and -not (Test-SlotFree $i)) { $c++ } }
+  return $c
+}
 function Run-Pool($papers, $results, [bool]$fromKept) {
-  $N = Get-SlotN; $n0 = $N
+  # w2008: every round starts at MaxSlots (12); the number goes down at once when a worker falls and back up one at a time in the round
+  $N = $MaxSlots; $n0 = $N
+  # w2008: workers of the last round may still run (they have their own 70 min): renew the alive stamp for their marks once here
+  $oth0 = Get-OtherLive $null
+  if ($oth0 -gt 0) { $nb0 = Invoke-Kakari @('nobasu'); Log ('pool: kakari nobasu at the head (' + $oth0 + ' worker(s) of an earlier round run) ' + $(if ($nb0) { 'iki ' + [string]$nb0.iki } else { 'no answer' })) }
   $wait = Count-Waiting $papers $results $fromKept
   if ($wait -eq 0) { Set-RestN 0; Log 'pool: no paper waiting'; return }
   if (Get-YasumiKept) { $script:outcome = 'yasumi'; Log ('pool: yasumi (iki/yasumi-ni.json on): ' + $wait + ' paper(s) waiting, none taken this run'); return }   # w1794
@@ -1649,11 +1658,13 @@ function Run-Pool($papers, $results, [bool]$fromKept) {
   $ikiLast = Get-Date   # w1173 rule 3: when the alive stamp was last renewed from this loop
   $lsNow = [string]$listState; $script:naka = $null   # w1855: the list state the mid-round sheet carries (ok after a good list again)
   $noneAt = $null; $noneN = 0; $noneRow = 0; $lastStart = [datetime]::MinValue; $yukaHeld = 0   # w1814
+  $nDown = 0; $nUp = 0; $nLow = $N   # w2008: the mid-round downs and ups, and the smallest number in this round
   while ($true) {
     Watch-IkiNaka   # w1855: the mid-round sheet: never waits; cuts it after $NakaSec s (before a new one may start below)
     # w1173 rule 3: while workers run (they hold marks), renew the alive stamp every $IkiSec s (kakari nobasu:
     #   the file marks and narabi.json iki.nidaime), so the first machine does not take the marks off mid-work
-    if ($ws.Count -gt 0 -and ((Get-Date) - $ikiLast).TotalSeconds -ge $IkiSec) {
+    # w2008: also while only workers of an earlier round run (they outlive their pool now)
+    if (((Get-Date) - $ikiLast).TotalSeconds -ge $IkiSec -and ($ws.Count -gt 0 -or (Get-OtherLive $ws) -gt 0)) {
       $ikiLast = Get-Date; $nb = Invoke-Kakari @('nobasu')
       Log ('pool: kakari nobasu (alive stamp, ' + $ws.Count + ' running) ' + $(if ($nb) { 'iki ' + [string]$nb.iki } else { 'no answer' }))
       # w1855: the alive sheet (t, mita, free_mb, ...) is written again at the same time and put once (own process)
@@ -1673,17 +1684,23 @@ function Run-Pool($papers, $results, [bool]$fromKept) {
       Log ('pool: worker ' + $k + ' ended: ' + $o + ' ' + $(if ($f.Count -ge 2) { $f[1] } else { '' }) + ' (' + $mn + ' min, exit ' + $code + ')')
       try { $w.P.Dispose() } catch {}
       $ws.Remove($k)
-      if (-not $stop -and @('limit', 'soto', 'list-failed', 'cim-cut', 'rest', 'no-time', 'yasumi') -contains $o) { $stop = $true; $stopWhy = 'a worker ended with ' + $o }
+      # w2008: no-time is no longer a stop (each worker has its own 70 min, so it only ends one worker)
+      if (-not $stop -and @('limit', 'soto', 'list-failed', 'cim-cut', 'rest', 'yasumi') -contains $o) { $stop = $true; $stopWhy = 'a worker ended with ' + $o }
+      # w2008: a worker that fell lowers the number at once; a worker that ended well gives one back (one at a time, up to MaxSlots)
+      if (@('timeout', 'run-cut', 'rest', 'died') -contains $o) { $N = [Math]::Max(1, $N - 1); $nDown++; if ($N -lt $nLow) { $nLow = $N }; Log ('pool: worker ' + $k + ' fell (' + $o + '): ' + $N + ' at once from now') }
+      elseif (@('sumi', 'refuse') -contains $o -and $N -lt $MaxSlots) { $N++; $nUp++; Log ('pool: worker ' + $k + ' ended well: one more, ' + $N + ' at once from now') }
       # w1814: "none" (no paper could be taken) ends only that worker; the round goes on. No new worker
       #   until a new list is read (at most every 2 minutes, below), so the same papers do not spin.
-      if ($o -eq 'none') { $noneAt = Get-Date; $noneN++; $noneRow++; Log ('pool: worker ' + $k + ' found no paper: no new worker until the lists are read again') } else { $noneRow = 0 }
+      # w2008: a no-time end waits for the next list the same way (so it can not spin)
+      if ($o -eq 'none' -or $o -eq 'no-time') { $noneAt = Get-Date; $noneN++; $noneRow++; Log ('pool: worker ' + $k + ' found no paper: no new worker until the lists are read again') } else { $noneRow = 0 }
     }
     $fm = Get-FreeMb
     if ($fm -ge 0 -and ($freeMinRun -lt 0 -or $fm -lt $freeMinRun)) { $freeMinRun = $fm }
-    if (-not $squeeze -and $fm -ge 0 -and $fm -lt $MEM_GATE_MB -and $ws.Count -ge 2) { $squeeze = $true; Log ('pool: free ' + $fm + ' MB under the gate ' + $MEM_GATE_MB + ' with ' + $ws.Count + ' running: no more workers in this run') }
+    # w2008: free under the gate no longer ends the starts for the whole round: the number goes down to the ones running (none is cut), and comes back one at a time (good ends, free over the start line)
+    if ($fm -ge 0 -and $fm -lt $MEM_GATE_MB -and $ws.Count -ge 2 -and $N -gt $ws.Count) { $squeeze = $true; $N = $ws.Count; $nDown++; if ($N -lt $nLow) { $nLow = $N }; Log ('pool: free ' + $fm + ' MB under the gate ' + $MEM_GATE_MB + ' with ' + $ws.Count + ' running: ' + $N + ' at once from now') }
     $left = $runMaxMs - $armSw.ElapsedMilliseconds
-    # w1111 fix: a worker is given left - 60 s, so it needs MinLeftSec + 60 s + 30 s here, or it falls under MinLeftSec and ends no-time
-    $canStart = (-not $stop) -and (-not $squeeze) -and ($left -ge ($MinLeftSec * 1000 + 60000 + 30000))
+    # w2008: a worker has its own run time (the length of one round, from its own start), so the time left in this pool no longer holds the starts
+    $canStart = (-not $stop)
     $wait = 0
     if ($canStart) {
       $wait = Count-Waiting $papers $results $fromKept
@@ -1719,9 +1736,10 @@ function Run-Pool($papers, $results, [bool]$fromKept) {
           if ($k -gt 0 -and (Read-Yasumi)) { $stop = $true; $stopWhy = 'yasumi'; Log ('pool: yasumi on: no more workers in this run (' + $ws.Count + ' running go to their end)'); $k = 0 }
           if ($k -gt 0) {
             try { [IO.File]::WriteAllText((Join-Path $Root ('nidaime-slot-' + $k + '.out')), 'started|', $U8) } catch {}
+            # w2008: -RunMaxSec = its own whole round (70 min) from its own start, not what is left of this pool
             $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $script:selfPath, '-Slot', $k, '-ListFile', '-Root', $Root,
                    '-ClaudeExe', $ClaudeExe, '-TimeoutMin', $TimeoutMin, '-TimeoutSec', $TimeoutSec, '-CutSec', $CutSec, '-GhSec', $GhSec,
-                   '-StallMin', $StallMin, '-StallSec', $StallSec, '-RunMaxSec', [Math]::Max(1, [int](($left - 60000) / 1000)), '-MemWaitSec', $MemWaitSec,
+                   '-StallMin', $StallMin, '-StallSec', $StallSec, '-RunMaxSec', [Math]::Max(1, [int]($runMaxMs / 1000)), '-MemWaitSec', $MemWaitSec,
                    '-MinLeftSec', $MinLeftSec, '-TailSec', $TailSec, '-MaxSlots', $MaxSlots)   # w1922: the worker takes a place of the same MaxSlots
             if ($FakeBranch) { $a += @('-FakeBranch', $FakeBranch) }
             if ($FakeClaude) { $a += @('-FakeClaude', $FakeClaude) }
@@ -1761,6 +1779,8 @@ function Run-Pool($papers, $results, [bool]$fromKept) {
     $N = [Math]::Min($MaxSlots, $N + 1); $why = 'up: papers waited with all ' + $n0 + ' busy, free min ' + $freeMinRun
   } elseif ($stop) { $why = 'same: ' + $stopWhy }
   if ($noneN -gt 0 -or $yukaHeld -gt 0) { $why += ' (none ' + $noneN + ', waits after a start ' + $yukaHeld + ')' }   # w1814
+  # w2008: the mid-round changes go into the same row (the next round starts at MaxSlots again; the n written below is a record only)
+  if ($nDown -gt 0 -or $nUp -gt 0) { $why += ' (mid-round down ' + $nDown + ', up ' + $nUp + ', lowest ' + $nLow + ')' }
   try { [IO.File]::WriteAllText($heiF, ('n=' + $N + "`r`nv=1922"), $U8) } catch {}   # w1922 (was v=1814)
   if (-not (Test-Path -LiteralPath $heiT)) { try { [IO.File]::WriteAllText($heiT, ("t`tn_before`tn_after`tlaunched`tmax_at_once`tgood`tbad`tfree_min`tmedian_min`tpool_s`twhy`n"), $U8) } catch {} }
   try { [IO.File]::AppendAllText($heiT, ((Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') + "`t" + $n0 + "`t" + $N + "`t" + $launched + "`t" + $maxAtOnce + "`t" + $good.Count + "`t" + $bad.Count + "`t" + $freeMinRun + "`t" + $med + "`t" + [int]$poolSw.Elapsed.TotalSeconds + "`t" + $why + "`n"), $U8) } catch {}

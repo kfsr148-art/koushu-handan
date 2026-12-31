@@ -69,7 +69,7 @@ $MOTO = @{
   'kami-matsu.js'       = 'eba81d5faa3fafcca0a5a037fd9139b391f2c7865e80c350cc8818080017a97e'
   'kensan.js'           = '93f1d020f73ae40f6fe1d1c306d22576f4af63ada1625ff9c9f3cbc818b7b4b5'
   'nidaime-iki.ps1'     = '0a3ff4ce5605c59cc250175e24969d41289692f00ad4bd958ec9bf60009233d8'
-  'nidaime-shigoto.ps1' = 'aab9d16c27ea801a55491a51bb781bd5df0a04e0c12510646277fa7de2b7301c'
+  'nidaime-shigoto.ps1' = '2bcd6d023f734c22f4e4ba7e2dbdd425c2382aa19ea0408c64df9165b6626e03'
   'hataraki-dai.json'   = 'e67ffa600495b1e7524fed964d9b61f0bd2cb7a92ea188de3dd9c390dc93a1a9'
 }
 # ireru28 が置いた hataraki-dai.json の元（n=4 の字）。家の json はこの字の n だけ違う物を「前」として受ける。

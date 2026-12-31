@@ -29,7 +29,14 @@ param(
   [string]$LockName = 'Local\ClaudeGitPushGate',
   [double]$WaitStepSec = 10,
   [double]$WaitMaxMin = 60,
-  [string]$YoteiMane = ''
+  [string]$YoteiMane = '',
+  # 紙 2008（枠 1250 足し1）：入れて 30 分目の数え。-NoKazoe（起こさない）／-Kazoe（数えだけを今ここで）／-KazoeMin（既定 30 分・試しでは縮める）／
+  #   -FakeOut <所>（kekka を gh で出さずにその所へ書く＝偽の送り手）／-FakeFreeMb（空きメモリの代わり）
+  [switch]$NoKazoe,
+  [switch]$Kazoe,
+  [double]$KazoeMin = 30,
+  [string]$FakeOut = '',
+  [int]$FakeFreeMb = -1
 )
 $ErrorActionPreference = 'Stop'
 $U8 = New-Object System.Text.UTF8Encoding($false)
@@ -40,7 +47,7 @@ $KekkaMei = 'w2003-ireru30.md'
 $TaskName = 'ClaudeIchidaiHataraki'
 $DAI = [ordered]@{
   'ireru28' = @('w1988-ichi/ireru28.ps1', 'f1bc11fcb13b9598ae2e9d7377aeba06f49e4a848339c7dffb8645948fcbb0ef')
-  'ireru29' = @('w2002-ichi/ireru29.ps1', '47fa59fb62480e14ba44d749a2a53448db9a34e2cd2abbf4fb2d5f8ef53c8395')
+  'ireru29' = @('w2002-ichi/ireru29.ps1', 'dc08a8677c5466fdedc4c04be73d7ede06b95c332d8af7984a1d2afd94e26999')
 }
 # ireru28 の後の四つ（ireru29 の $MIRU と同じ字）
 $ATO28 = [ordered]@{
@@ -154,6 +161,85 @@ function Stop-Yotei {
 }
 $PSBoundParameters_ClaudeExe = $PSBoundParameters.ContainsKey('ClaudeExe')
 
+# ---- 紙 2008（枠 1250 足し1）：入れて 30 分目の数え（一回きり・軽い読みだけ・人も紙も止めない）----
+#   待つ紙・働く人数・空きメモリを一度だけ数え、kekka/w2008-kazoe30-ichidai.md へ出す。紙が待ち、空きが起こす線（yukaMB＋slot・既定 1500＋1000 MB）
+#   より多いのに、働く人数が決め（hataraki-dai.json の n・一代目は 4）より少なければ、異変として kekka/w2008-ninzu-ihen-ichidai.md を一回だけ出す。
+#   一代目は紙を二代目に譲る（yuzuruSec・600 秒）ので、nidaime-yuzuri.tsv で初めて見てから yuzuruSec たっていない紙は「待つ紙」に数えない。
+function Put-KekkaMei([string]$mei, [string[]]$rows) {
+  try {
+    $txt = ($rows -join "`n")
+    foreach ($hd in @($env:USERPROFILE, (Split-Path -Parent $Ie))) { if ($hd) { $txt = $txt.Replace($hd, '~') } }
+    $txt = '# kekka ' + $mei + "`n`n" + 'ireru30.ps1 -Kazoe -Commit ' + $Commit + ' / machine: first' + "`n`n" + '```' + "`n" + $txt + "`n" + '```' + "`n"
+    if ($FakeOut) { [void](New-Item -ItemType Directory -Force -Path $FakeOut); [IO.File]::WriteAllText((Join-Path $FakeOut $mei), $txt, $U8); return ('（偽の送り手へ kekka/' + $mei + ' を書いた）') }
+    $p = ('repos/kfsr148-art/koushu-state/contents/kekka/' + $mei)
+    $old = $null
+    $g = Invoke-Gh60 @('api', ($p + '?ref=nidaime'), '--jq', '.sha')
+    if ($g.code -eq 0 -and $g.out.Trim() -match '^[0-9a-f]{40}$') { $old = $g.out.Trim() }
+    $body = @{ message = ('kekka ' + $mei); branch = 'nidaime'; content = [Convert]::ToBase64String($U8.GetBytes($txt)) }
+    if ($old) { $body.sha = $old }
+    $bf = Join-Path $env:TEMP ('ireru30-kazoe-' + $stamp + '-' + $PID + '.json')
+    [IO.File]::WriteAllText($bf, ($body | ConvertTo-Json -Compress), $U8)
+    $r = Invoke-Gh60 @('api', '-X', 'PUT', $p, '--input', $bf)
+    if ($r.code -eq 0) { return ('（kekka/' + $mei + ' に上げた）') }
+    return ('（kekka/' + $mei + ' に上げられなかった・gh ' + $r.code + '）')
+  } catch { return ('（kekka/' + $mei + ' に上げられなかった・' + $_.Exception.GetType().Name + '）') }
+}
+function Test-LivePid([string]$s) { return ($s -match '^[0-9]+$' -and [bool](Get-Process -Id ([int]$s) -ErrorAction SilentlyContinue)) }
+function Read-Lines([string]$f) { if (Test-Path -LiteralPath $f -PathType Leaf) { try { return @([IO.File]::ReadAllLines($f, $U8) | ForEach-Object { $_.Trim() } | Where-Object { $_ }) } catch { } }; return @() }
+function Invoke-Kazoe {
+  if ($KazoeMin -gt 0) { Start-Sleep -Milliseconds ([int]($KazoeMin * 60000)) }
+  $at = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
+  $nKime = 4; $yuka = 1500; $slot = 1000; $yuzuru = 0
+  try { $hj = Join-Path $Ie 'hataraki-dai.json'; if (Test-Path -LiteralPath $hj) { $j = [IO.File]::ReadAllText($hj, $U8) | ConvertFrom-Json; if ($j.n) { $nKime = [int]$j.n }; if ($j.yukaMB) { $yuka = [int]$j.yukaMB }; if ($j.yuzuruSec) { $yuzuru = [int]$j.yuzuruSec } } } catch { }
+  try { $mf = Join-Path $Ie 'nidaime-mem.txt'; if (Test-Path -LiteralPath $mf) { $ml = [IO.File]::ReadAllText($mf); if ($ml -match 'slot\s*=\s*([0-9]+)') { $slot = [int]$Matches[1] }; if ($ml -match 'yuka\s*=\s*([0-9]+)') { $yuka = [int]$Matches[1] } } } catch { }
+  $line = $yuka + $slot
+  $hito = 0
+  foreach ($l in @(Get-ChildItem -LiteralPath $Ie -Filter 'nidaime-slot-*.lock' -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^nidaime-slot-[0-9]+\.lock$' })) {
+    $o = ''; try { $o = ([IO.File]::ReadAllText($l.FullName)).Trim() } catch { continue }
+    if (((Get-Date) - $l.LastWriteTime).TotalMinutes -lt 80 -and (Test-LivePid $o)) { $hito++ }
+  }
+  $now = [long][Math]::Floor(([DateTime]::UtcNow - (New-Object DateTime 1970, 1, 1, 0, 0, 0, ([DateTimeKind]::Utc))).TotalSeconds)
+  $seen = @{}; foreach ($ln in @(Read-Lines (Join-Path $Ie 'nidaime-yuzuri.tsv'))) { $p = $ln.Split("`t"); if ($p.Count -ge 2 -and $p[1] -match '^[0-9]+$') { $v = [long]$p[1]; if (-not $seen.ContainsKey($p[0]) -or $v -lt $seen[$p[0]]) { $seen[$p[0]] = $v } } }
+  $ps = @(Read-Lines (Join-Path $Ie 'nidaime-list-shigoto.txt') | Where-Object { $_ -like '*.md' })
+  $ks = @(Read-Lines (Join-Path $Ie 'nidaime-list-kekka.txt')) + @(Read-Lines (Join-Path $Ie 'nidaime-fin.txt'))
+  $matsu = 0; $yuzN = 0
+  foreach ($n in $ps) {
+    if ($ks -contains $n) { continue }
+    $mk = Join-Path $Ie ('nidaime-run\' + $n + '.txt')
+    if (Test-Path -LiteralPath $mk) { $o = ''; try { $o = (([IO.File]::ReadAllText($mk)).Trim() -split '\|')[0] } catch { }; if (Test-LivePid $o) { continue } }
+    if ($yuzuru -gt 0 -and $seen.ContainsKey($n) -and ($now - $seen[$n]) -lt $yuzuru) { $yuzN++; continue }
+    $matsu++
+  }
+  $free = $FakeFreeMb
+  if ($free -lt 0) { try { Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction Stop; $free = [int]([double](New-Object Microsoft.VisualBasic.Devices.ComputerInfo).AvailablePhysicalMemory / 1MB) } catch { $free = -1 } }
+  $ihen = ($matsu -gt 0 -and $free -gt $line -and $hito -lt $nKime)
+  $row = $at + ' 入れて ' + $KazoeMin + ' 分目の数え：待つ紙 ' + $matsu + '（二代目に譲っている間の紙 ' + $yuzN + ' は除いた・譲る ' + $yuzuru + ' 秒）・働く人数 ' + $hito + '・決め ' + $nKime + '・空き ' + $free + ' MB・起こす線 ' + $line + ' MB・異変 ' + $(if ($ihen) { 'あり' } else { '無し' })
+  try { [IO.File]::AppendAllText($logF, ($row + "`n"), $U8) } catch { }
+  $r1 = ''; if ($Commit -or $FakeOut) { $r1 = Put-KekkaMei 'w2008-kazoe30-ichidai.md' @($row) }
+  $r2 = ''
+  if ($ihen) {
+    $ir = @($row, ('異変：紙が ' + $matsu + ' 枚待ち、空き ' + $free + ' MB が起こす線 ' + $line + ' MB より多いのに、働く人数 ' + $hito + ' が決め ' + $nKime + ' より少ない（一回だけ出す・人も紙も止めていない）'))
+    try { [IO.File]::AppendAllText($logF, ($ir[1] + "`n"), $U8) } catch { }
+    if ($Commit -or $FakeOut) { $r2 = Put-KekkaMei 'w2008-ninzu-ihen-ichidai.md' $ir }
+  }
+  Write-Host ('ireru30: ' + $row + $r1 + $r2)
+  exit 0
+}
+if ($Kazoe) { Invoke-Kazoe }
+# 入れた後に、この台本を -Kazoe で切り離して起こす（窓の一行は待たずに終わる）
+function Start-Kazoe {
+  if ($NoKazoe -or $Modosu) { return '' }
+  try {
+    $ka = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath, '-Kazoe', '-Ie', $Ie, '-KazoeMin', $KazoeMin)
+    if ($Commit) { $ka += @('-Commit', $Commit) }
+    if ($FakeOut) { $ka += @('-FakeOut', $FakeOut) }
+    if ($FakeFreeMb -ge 0) { $ka += @('-FakeFreeMb', $FakeFreeMb) }
+    $q = @($ka | ForEach-Object { $s = [string]$_; if ($s -match '[\s"]') { '"' + $s + '"' } else { $s } })
+    $kp = Start-Process -FilePath 'powershell.exe' -ArgumentList $q -WindowStyle Hidden -PassThru
+    return ('・' + $KazoeMin + ' 分目の数えを切り離して起こした（pid ' + $kp.Id + '）')
+  } catch { return ('・数えを起こせなかった（' + $_.Exception.GetType().Name + '）') }
+}
+
 try {
   if ($Ninzuu -lt 0 -or $Ninzuu -gt 4) { Write-End ('止まった：-Ninzuu は 1〜4（' + $Ninzuu + '）。何も入れていない') 1 }
   $ieMoto = Join-Path $env:USERPROFILE '.claude'
@@ -228,13 +314,13 @@ try {
   if ($null -ne $y) {
     $script:jou['yotei'] = ('もう在る（状態 ' + $y.State + '・触っていない）')
     if ($y.State -eq 'Disabled') { Write-End ('入った（予定表は止まったまま。動かすのは本人の Enable-ScheduledTask -TaskName ' + $TaskName + '）') 0 }
-    Write-End '入った（全部入っている）' 0
+    Write-End ('入った（全部入っている）' + (Start-Kazoe)) 0
   }
   try { New-Yotei } catch { $script:jou['yotei'] = ('登録できなかった（' + $_.Exception.Message + '）'); Write-End '止まった（予定表の登録で。ireru28・ireru29 は入ったまま＝働き手は起きない・今の窓は前のまま動く）' 2 }
   $y = Get-Yotei
   if ($null -eq $y) { $script:jou['yotei'] = '登録したが見えない'; Write-End '止まった（予定表に登録したが見えない）' 2 }
   $script:jou['yotei'] = '登録した（3 分おき・Interactive）'
-  Write-End '入った（全部入った）' 0
+  Write-End ('入った（全部入った）' + (Start-Kazoe)) 0
 } catch {
   Write-End ('止まった（' + $_.Exception.GetType().Name + '：' + $_.Exception.Message + '）') 1
 }
