@@ -12,9 +12,8 @@ CLAUDE.md の一行と食い違えば CLAUDE.md が勝つ。経緯は docs/sahou
 - 番号を振った枠の札は、番号の数だけ行を立てて番号ごとに結果を書く（「したこと二文以内」は番号ごと）。済んでいない番号も行を立てて「未了：理由」。
 - 札・digest・パネルに出す字では、番号と項目の頭と数えている数は算用数字で書く（「565 の 2」「残り3つ」「2本」）。「一人で」「一手」「一度」「一緒」のような決まった言い方は替えない（枠 570・571）。経緯：docs/sahou-keii.md#作法32
 
-### 作法33. 報告は印ごとに `reports/` へ控える
-- 毎回この順：1 `report-latest.md` を書く 2 同じ中身を `reports/<印>.md`（同じ印の二度目は末尾に `-2`・`-3` …）3 `node reports-index.js`（末尾の `<!-- 控えの一覧 ここから -->`／`<!-- ここまで -->` に新しい順20件）4 `reports/` ごと commit・push。
-- 一部だけ先に済ませた回も控え、残りが済んだら `-2` で残し、`report-latest.md` に両方載せる。控えには機械が書く「送った知らせ」の節を入れない。raw の道：`https://raw.githubusercontent.com/kfsr148-art/koushu-handan/main/reports/<印>.md`。経緯：docs/sahou-keii.md#作法33
+### 作法33.
+- 外した（1-1 本人）。経緯：docs/sahou-keii.md#作法33
 
 ### 作法44. 橋（チャット側と窓を、写して運ばずに結ぶ文書）
 - 橋の文書：https://claude.ai/artifact/G1W6g2cmXr3vZcYk2Xbr4V（文書 id `G1W6g2cmXr3vZcYk2Xbr4V`・本文の節 id `28483a62-dbd1`）。「窓へ（枠）」＝センコが書く枠（見出し level 3「枠 N（刻 センコ）」）／「窓から（札）」＝窓が書く札。
