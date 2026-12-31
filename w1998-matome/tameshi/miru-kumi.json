@@ -1,0 +1,5 @@
+[["node x.js", 120000], ["git commit -m x", 120000], ["git status", 0], ["sleep 120", 0],
+ ["KUMO_MARK=w1 KUMO_SUBJ='a b' KUMO_SHA=abc1234 gh workflow run job.yml", 0],
+ ["node --check panel-check.js", 0],
+ ["npm test | tail -5; echo \"rc=$?\"", 0],
+ ["A='x y' sleep 40", 0]]

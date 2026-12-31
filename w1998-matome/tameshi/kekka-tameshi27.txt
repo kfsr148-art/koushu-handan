@@ -1,0 +1,38 @@
+12-31 11:46:52
+  ireru27: 入れた（六つとも後の字・js の構文の誤り 0・置いた 6・settings.json は触っていない・写し ~\AppData\Local\Temp\w1998-tameshi\ie-a-2MAB\backup-w1998-20261231-114642）
+ok hairu 入る：六つとも後の字・settings.json は前と同じ字（5edd2afa）
+12-31 11:47:08
+  ireru27: 入れていない：もう入っている（六つとも後の字）。何も変えていない
+ok nidome 二度貼る：何も変えない
+12-31 11:47:16
+  ireru27: 戻した（5 のファイルを入れる前の字に戻した・前に無かった kugiri.js は消さずに残した・settings.json は触っていない・写し ~\AppData\Local\Temp\w1998-tameshi\ie-a-2MAB\backup-w1998-modosu-20261231-114711）
+ok modosu 戻る：五つと settings.json が前の字（shouko 97c9f714・block-wait 5627ffe5）・前に無かった kugiri.js は残る
+12-31 11:47:22
+  ireru27: 戻していない：もう戻っている（写しの字）。何も変えていない
+ok modosu2 戻るを二度：何も変えない
+12-31 11:47:36
+  ireru27: 入れた（六つとも後の字・js の構文の誤り 0・置いた 5・settings.json は触っていない・写し ~\AppData\Local\Temp\w1998-tameshi\ie-a-2MAB\backup-w1998-20261231-114730）
+ok hairu2 戻した後にまた入る
+12-31 11:47:41
+  ireru27: 入れていない：家の指紋が前の形でも後の形でもない（hooks-w1166\butsukari.js 56f195e8）。何も変えていない
+ok chigau 指紋違い（butsukari.js）：何も変えない
+12-31 11:47:48
+  ireru27: 入れていない：替えない五つの指紋が前提と違う（hooks-w1166\heavy-local.js ad08ae1e）。何も変えていない
+ok miru 替えない物の違い（heavy-local.js）：何も変えない
+12-31 11:48:02
+  ireru27: 入れていない：元の SHA256 が違う（w1998-matome/ato/hooks-w1166/kugiri.js・f8b5b9fa…）。何も変えていない
+ok motochigau 元の字違い：何も変えない
+12-31 11:48:13
+  ireru27: 入れていない：置いた後の字が違う：hooks-w1166\kan-no-shiri.js 字 c8011478。前から在った物を始める前の字に戻した（前に無かった物は消さずに残した・戻った字は引かない）
+ok otosu-ato 置いた後に崩れる：五つと settings.json を前の字に戻した（前に無かった kugiri.js は残る）
+12-31 11:48:22
+  ireru27: 入れていない：置く途中で落ちた：試し：三つ目で落とす。前から在った物を始める前の字に戻した（前に無かった物は消さずに残した・戻った字は引かない）
+ok otosu-naka 三つ目で落ちる：前の字に戻した
+12-31 11:48:44
+  ireru27: 待っている（nidaime-slot-1.lock・あと 1 分）
+ireru27: 入れていない：0.1 分待っても動いたまま（nidaime-slot-1.lock）。何も変えていない
+ok matsu-kiri 紙が走っている（slot の錠に生きた pid）：待ち切って何も変えない
+12-31 11:49:04
+  ireru27: 待っている（nidaime-shigoto.lock・あと 1 分）
+ireru27: 入れた（六つとも後の字・js の構文の誤り 0・置いた 6・settings.json は触っていない・写し ~\AppData\Local\Temp\w1998-tameshi\ie-ma-Eott\backup-w1998-20261231-114849）・4 秒待った
+ok matsu-aku 紙が走っている間は待ち、終わったら入る

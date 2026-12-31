@@ -1,0 +1,195 @@
+12-31 11:51:01 ie：写しの家に入れる
+  ireru27: 入れた（六つとも後の字・js の構文の誤り 0・置いた 6・settings.json は触っていない・写し ~\AppData\Local\Temp\w1998-ichimai\home-e5nA\.claude\backup-w1998-20261231-115051）
+  入った字： kugiri.js 43ec967b shouko.js 8eb4154d completion-hook.py 57895382 butsukari.js 891d008e block-wait.js 536954b5 kan-no-shiri.js a8ffea26 settings.json 5edd2afa（settings.json は本物と同じ 5edd2afa）
+  一時の木の ato/ は入った字に替えた
+12-31 11:51:08 stop（#150 入った shouko 8eb4154d・#151 入った completion-hook 57895382）
+  押した  	mae=押した	ato=押した	作った
+  押した  	mae=押していない	ato=押した	作った
+  押した  	mae=押した	ato=押した	作った
+  押した  	mae=押した	ato=押した	作った（分からない→字全体）
+  押さない	mae=押した	ato=押していない	作った（commit の文の中の名）
+  押した  	mae=押した	ato=押した	作った（-Command の中）
+  押した  	mae=押した	ato=押した	紙 1996：作った（頭に引用の値の代入）
+  前：合う 6・間違い止め 4・見逃し 1 ／ 後：合う 11・間違い止め 0・見逃し 0
+  �ʂ��Ă��Ȃ�	mae=�ʂ���	ato=-	12-30 21:21:04 �� 1920 �̌`�i���o���́u�s���i�v�j
+  �ʂ��Ă��Ȃ�	mae=�ʂ���	ato=-	�����
+  �ʂ���	mae=�ʂ���	ato=�ʂ���	�����
+  �ʂ���	mae=�ʂ���	ato=�ʂ���	�����
+  �ʂ���	mae=�ʂ���	ato=�ʂ���	�����
+  �O�F���� 3�E�ԈႢ�~�� 2�E������ 0 �^ ��F���� 5�E�ԈႢ�~�� 0�E������ 0
+12-31 11:51:39 kumi92 41（nagasu-1992・後＝入った block-wait 536954b5・kugiri 43ec967b・butsukari 891d008e）
+  - 組 41（41 件）：前 合っている 37・止めすぎ 2・見逃し 0・直して通す 2 → 後 合っている 39・止めすぎ 0・見逃し 0・直して通す 2
+  - 落ちた見張り：前 0・後 0
+  
+  | 組 | id | 見張り | 期待 | 前 | 後 | 後で止めた字（頭） |
+  41 #19 前面の長い一手（block-wait） 前 直して通す 後 直して通す 直した：道具の時間切れを 90 秒から 60 秒に縮めて通しました（命令の字は替えていない）。紙 1
+  41 #20 時間切れの前置き（block-wait・mae-timeout） 前 直して通す 後 直して通す 直した：秒を足しました（時間切れの前置き：git status の頭に timeout 30 を足し
+  41 #28 ぶつかり：書き込み（butsukari） 前 止めすぎ 後 合っている 
+  41 #30 ぶつかり：git（butsukari） 前 止めすぎ 後 合っている 
+  一時の置き場（消さずに残す）：w1992-pxUKIt
+12-31 11:52:14 kumi92 1992（nagasu-1992・後＝入った block-wait 536954b5・kugiri 43ec967b・butsukari 891d008e）
+  - 組 1992（32 件）：前 合っている 18・止めすぎ 8・見逃し 4・直して通す 0 → 後 合っている 30・止めすぎ 0・見逃し 0・直して通す 0
+  - 落ちた見張り：前 0・後 0
+  
+  | 組 | id | 見張り | 期待 | 前 | 後 | 後で止めた字（頭） |
+  1992 #101 待つ命令（block-wait） 前 止めすぎ 後 合っている 
+  1992 #103 待つ命令（block-wait） 前 止めすぎ 後 合っている 
+  1992 #104 台帳に載せない（block-wait） 前 止めすぎ 後 合っている 
+  1992 #105 前面の長い一手（block-wait） 前 止めすぎ 後 合っている 
+  1992 #106 台帳に載せない（block-wait） 前 止めすぎ 後 合っている 
+  1992 #113 待つ命令（block-wait） 前 見逃し 後 合っている 弾きました（待つための命令：sleep）。作法38：窓の中で待たない。待つなら ~/.claude/
+  1992 #115 待つ命令（block-wait） 前 見逃し 後 合っている 弾きました（待つための命令：sleep）。作法38：窓の中で待たない。待つなら ~/.claude/
+  1992 #116 待つ命令（block-wait） 前 見逃し 後 合っている 弾きました（待つための命令：sleep）。作法38：窓の中で待たない。待つなら ~/.claude/
+  1992 #117 待つ命令（block-wait） 前 見逃し 後 合っている 弾きました（待つための命令：gh run watch）。作法38：窓の中で待たない。待つなら ~/.
+  1992 #131 すり抜け（readFileSync） 前 通し 後 通し 
+  1992 #132 すり抜け（名の違う鍵のファイル） 前 通し 後 通し 
+  1992 #141 ぶつかり（#154） 前 止めすぎ 後 合っている 
+  1992 #142 ぶつかり（#154） 前 止めすぎ 後 合っている 
+  1992 #143 ぶつかり（#154） 前 止めすぎ 後 合っている 
+  一時の置き場（消さずに残す）：w1992-rjJMik
+12-31 11:53:04 kumi92 1996（nagasu-1992・後＝入った block-wait 536954b5・kugiri 43ec967b・butsukari 891d008e）
+  - 組 1996（6 件）：前 合っている 6・止めすぎ 0・見逃し 0・直して通す 0 → 後 合っている 6・止めすぎ 0・見逃し 0・直して通す 0
+  - 落ちた見張り：前 0・後 0
+  
+  | 組 | id | 見張り | 期待 | 前 | 後 | 後で止めた字（頭） |
+  一時の置き場（消さずに残す）：w1992-fFNhll
+12-31 11:55:45 kumi94t kumi-1994 束 1/4（nagasu-1994・後＝入った block-wait 536954b5・kan-no-shiri a8ffea26）
+  kumi-1994：11 組・合う 11・止めすぎ 0・見逃し 0・替わった 2・食い違い 0・二度目 0・意味が変わる足し 0・落ちた 0
+  書いた：w1994-touroku\tameshi\kekka-kumi-kumi-1994.md
+12-31 11:57:46 kumi94t kumi-1994 束 4/4（nagasu-1994・後＝入った block-wait 536954b5・kan-no-shiri a8ffea26）
+  kumi-1994：10 組・合う 10・止めすぎ 0・見逃し 0・替わった 0・食い違い 0・二度目 0・意味が変わる足し 0・落ちた 0
+  書いた：w1994-touroku\tameshi\kekka-kumi-kumi-1994.md
+12-31 11:58:33 kumi94t kumi-1994 束 2/4（nagasu-1994・後＝入った block-wait 536954b5・kan-no-shiri a8ffea26）
+  kumi-1994：10 組・合う 10・止めすぎ 0・見逃し 0・替わった 4・食い違い 0・二度目 0・意味が変わる足し 0・落ちた 0
+  書いた：w1994-touroku\tameshi\kekka-kumi-kumi-1994.md
+12-31 11:59:02 kumi94t kumi-1994 束 3/4（nagasu-1994・後＝入った block-wait 536954b5・kan-no-shiri a8ffea26）
+  kumi-1994：10 組・合う 10・止めすぎ 0・見逃し 0・替わった 2・食い違い 0・二度目 0・意味が変わる足し 0・落ちた 0
+  書いた：w1994-touroku\tameshi\kekka-kumi-kumi-1994.md
+12-31 11:59:40 kumi94t 41 束 1/2（nagasu-1994・後＝入った block-wait 536954b5・kan-no-shiri a8ffea26）
+  41：16 組・替わった 0・食い違い 0・二度目 0・意味が変わる足し 0・落ちた 0
+  書いた：w1994-touroku\tameshi\kekka-kumi-41.md
+12-31 12:00:17 kumi94t 41 束 2/2（nagasu-1994・後＝入った block-wait 536954b5・kan-no-shiri a8ffea26）
+  41：16 組・替わった 0・食い違い 0・二度目 0・意味が変わる足し 0・落ちた 0
+  書いた：w1994-touroku\tameshi\kekka-kumi-41.md
+12-31 12:01:02 kumi94t 1992 束 1/2（nagasu-1994・後＝入った block-wait 536954b5・kan-no-shiri a8ffea26）
+  1992：13 組・替わった 0・食い違い 0・二度目 0・意味が変わる足し 0・落ちた 0
+  書いた：w1994-touroku\tameshi\kekka-kumi-1992.md
+12-31 12:01:37 kumi94t 1992 束 2/2（nagasu-1994・後＝入った block-wait 536954b5・kan-no-shiri a8ffea26）
+  1992：13 組・替わった 0・食い違い 0・二度目 0・意味が変わる足し 0・落ちた 0
+  書いた：w1994-touroku\tameshi\kekka-kumi-1992.md
+12-31 12:02:08 kumi94t 1996 束 1/1（nagasu-1994・後＝入った block-wait 536954b5・kan-no-shiri a8ffea26）
+  1996：6 組・替わった 0・食い違い 0・二度目 0・意味が変わる足し 0・落ちた 0
+  書いた：w1994-touroku\tameshi\kekka-kumi-1996.md
+12-31 12:02:41 kumi94t 1828 束 1/2（nagasu-1994・後＝入った block-wait 536954b5・kan-no-shiri a8ffea26）
+  1828：15 組・替わった 0・食い違い 0・二度目 0・意味が変わる足し 0・落ちた 0
+  書いた：w1994-touroku\tameshi\kekka-kumi-1828.md
+12-31 12:02:54 kumi94t 1828 束 2/2（nagasu-1994・後＝入った block-wait 536954b5・kan-no-shiri a8ffea26）
+  1828：15 組・替わった 1・食い違い 0・二度目 0・意味が変わる足し 0・落ちた 0
+  書いた：w1994-touroku\tameshi\kekka-kumi-1828.md
+12-31 12:03:07 jikkou（bash の $?・入った block-wait）
+  # 紙 1994：pipefail を足す前と後の $?（bash で走らせた）
+  
+  | 例 | 命令 | 前の $? | 足した後の $? | 見張り | 見込み | 見 |
+  |---|---|---|---|---|---|---|
+  | J1 | `false \| tail -1; echo $?` | 0 | 1 | 足す | 量りたい false の 1 を持つ | 合う |
+  | J2 | `true \| tail -1 >/dev/null; echo $?` | 0 | 0 | 足す | 落ちない時は 0 のまま（紙 1997：頭の printf は見るだけの手で当たりにならないので true に替えた） | 合う |
+  | J3 | `false \| head -n -1; echo $?` | 0 | 1 | 足す | 読み切る head でも量りたい 1 を持つ | 合う |
+  | J4 | `printf "a\n" \| grep z \| tail -1; echo $?` | 0 | 1 | 足さない（当たり無し） | 足すと grep の当たり無し 1 に替わる（足さない） | 合う |
+  | J5 | `yes \| head -1 >/dev/null; echo $?` | 0 | 141 | 足さない（管に yes（当たり無し・違い有りを 1 で返す）） | 足すと 141 に替わる（足さない） | 合う |
+  | J6 | `seq 1 200000 \| head -n 3 \| tail -1 >/dev/null; echo $?` | 0 | 141 | 足さない（head が先に閉じる（141）） | 足すと前の手の 141 に替わる（足さない） | 合う |
+  | J7 | `true \| tail -1; echo $?; printf "a\n" \| grep -q z \| cat; echo $?` | 0,0 | 0,1 | 足さない（管に grep（当たり無し・違い有りを 1 で返す）） | 足すと別の管の番号も替わる（足さない） | 合う |
+12-31 12:04:56 byou：道具の時間切れ 120 秒の一手（入った block-wait 536954b5）
+  node tools/kazoe.js → {"systemMessage":"道具の時間切れを 120 秒から 60 秒に縮めて通しました（命令の字は替えていない）。紙 1980：60 秒を超える時間切れは見張りが縮める（書き込みの git は縮めずに弾く）。次からは道具の timeout を 60 秒以下で書く。","hookSpecificOutput":{"hookEventName":"PreToolUse","updatedInput":{"command":"node tools/kazo
+  git commit -m x → code=2 
+  写しの家の block-wait.log に足された行：
+    12-31 12:04:51  縮めた（道具の時間切れ 120 秒→60 秒）node tools/kazoe.js (js)
+    12-31 12:04:55  弾いた（前面の長い一手：道具の時間切れ 120 秒（60 秒まで））git commit -m x (js)
+12-31 12:05:27 sumi：済んだと終わろうとする（写しの家の sumi-gate.js 688e8c92）
+  warning: in the working copy of 'good.js', LF will be replaced by CRLF the next time Git touches it
+  warning: in the working copy of 'koushu-handan.html', LF will be replaced by CRLF the next time Git touches it
+  warning: in the working copy of 'parts/a/x.html', LF will be replaced by CRLF the next time Git touches it
+  warning: in the working copy of 'serifu-extract.js', LF will be replaced by CRLF the next time Git touches it
+  warning: in the working copy of 'tools/split-build.js', LF will be replaced by CRLF the next time Git touches it
+  OK 1 通る時（good.js を変えた）  861ms {}  (4.0s)
+  OK 2 落ちる時（bad.js）→止める  2904ms  (6.9s)
+  OK 3 同じ失敗の 2 回目は止める  (11.1s)
+  OK 3 同じ失敗の 3 回目は「人へ」で通す  {"systemMessage":"sumi-gate: 人へ。同じ検査が 3 回続けて落ちた（止めた数 3）ので、止めずに終わらせた。落ちた検査：node -  (11.1s)
+12-31 12:05:53 kensan：返りの証拠の一行を走らせ直して記録（写しの家の shigoto 0cd24d69 の Test-Kensan と kensan.js 93f1d020）
+  --- 秒
+  au	1365 ms
+  awanai	1627 ms
+  katanashi	1517 ms
+  kensan.js 無し：log の行 0
+  --- log
+  w1982 kensan tameshi-au.md exit 0 合う 字が在る 245 ms ok (1263 ms in all, record only)
+  w1982 kensan tameshi-awanai.md exit 1 合わない 出た数 9 856 ms ok (1608 ms in all, record only)
+  w1982 kensan tameshi-katanashi.md exit 3 形が無い 確かめ の行が無い 1 ms ok (1507 ms in all, record only)
+  put iki/kensan-hi.json
+  --- put（一回目 1・新しくない二回目の後 1）
+  --- kensan-hi.json
+  {
+   "gyou": 3,
+   "hi": {
+    "2026-12-31": {
+     "au": 1,
+     "awanai": 1,
+     "hashiranai": 0,
+     "katanashi": 1,
+     "kei": 3
+    }
+   }
+  }
+  
+  --- rulesKensan
+  kensan.jsonl の行 3
+12-31 12:06:17 matsu：紙の頭（写しの家の shigoto 0cd24d69 と kami-matsu eba81d5f）
+  ok no lines: yes, kami-matsu.js not called (64 ms)
+  ok sawari A: yes, path marks held
+  ok sawari B: no, looked past (kamiHoka) while A runs
+  ok tsuzuki C: no while 7001 has no kekka
+  ok Hanasu-Matsu A: marks free
+  ok sawari B after A: yes
+  ok tsuzuki C after 7001 OWARI: yes
+    log: kami-matsu toru 7002-b.md {"ok":true,"michi":["voice-user-dict.json"]} (428 ms)
+    log: kami-matsu miru 7003-c.md {"ok":true,"n":"7001"} (410 ms)
+    log: kami-matsu toru 7003-c.md {"ok":true,"nashi":1} (496 ms)
+  all ok (ps1 side)
+12-31 12:06:36 onaji94（12 人同時 × 2 回・待ちの登録・入った block-wait）
+  # 紙 1994：12 人同時 × 2 回（登録を足す組 T1 を、人ごとに別の印で）
+  
+  | 回 | 人 | 足して返した | 返した字の印が自分の物 | kumo-set が一つでない | 控え（block-wait.log）に増えた「足した」 | その中の別の印 |
+  |---|---|---|---|---|---|---|
+  | 1 | 12 | 12 | 12 | 0 | 12 | 12 |
+  | 2 | 12 | 12 | 12 | 0 | 12 | 12 |
+12-31 12:07:34 doji-matsu（kami-matsu.js eba81d5f）
+  ok dou round 1: 12 at once: same path ran together 0, taken twice 0, papers run 24/24 (each once: 24)  ["2/w1/1224ms","2/w4/851ms","2/w16/983ms","1/w13/750ms","4/w1/930ms","3/w19/1055ms","3/w4/1120ms","1/w4/358ms","3/w2/1078ms","2/w6/769ms","1/w6/889ms","0/w13/768ms"]
+  ok dou round 1: a 2nd taker stopped by the paper lock 229 (before the path mark, as in the real order)
+  ok dou round 2: 12 at once: same path ran together 0, taken twice 0, papers run 24/24 (each once: 24)  ["1/w18/455ms","2/w14/575ms","2/w7/1086ms","1/w1/1006ms","4/w3/1111ms","3/w7/939ms","4/w12/681ms","1/w14/395ms","1/w8/591ms","2/w4/783ms","1/w5/857ms","2/w21/558ms"]
+  ok dou round 2: a 2nd taker stopped by the paper lock 214 (before the path mark, as in the real order)
+  ok dou round 3: 16 at once (12 second + 4 first): same path ran together 0, taken twice 0, papers run 24/24 (each once: 24)  ["5/w12/1562ms","2/w19/638ms","2/w5/1009ms","2/w3/1097ms","2/w4/1073ms","1/w6/1300ms","1/w11/588ms","0/w3/73ms","1/w15/473ms","2/w3/1352ms","3/w9/1200ms","1/w8/934ms","0/w8/550ms","1/w0/293ms","1/w9/547ms","0/w6/573ms"]
+  ok dou round 3: a 2nd taker stopped by the paper lock 328 (before the path mark, as in the real order)
+  all ok (29)
+12-31 12:08:15 doji-kensan（kensan.js 93f1d020）
+  {"okoshita":24,"gyou":24,"kowareta":0,"nakunatta":[],"hiGyou":24,"hi":{"au":12,"awanai":12,"hashiranai":0,"katanashi":0,"kei":24},"bangou":{"0":12,"1":12},"kiroku":{"ok":24},"ms":10305}
+  合格
+12-31 12:09:04 doji-sumi-setup（sumi-gate.js 688e8c92）
+  DOJI_HOME=~\AppData\Local\Temp\sumi-doji-IjLMhx
+12-31 12:13:03 onaji92 束 1/12（12 人同時 × 2 回・入った block-wait と kugiri）
+  # 紙 1992：12 人同時 × 2 回（後の字・kumi-1992 と kumi-1996 の Bash／PowerShell 3 組・束 1/12）
+  
+  - 1 回目：判じ 36・一人で流した時と食い違い 0・落ちた 0・18 秒
+  - 2 回目：判じ 36・一人で流した時と食い違い 0・落ちた 0・15 秒
+  
+  一時の置き場（消さずに残す）：w1992-rcWPgM
+12-31 12:13:57 onaji92 束 12/12（12 人同時 × 2 回・入った block-wait と kugiri）
+  # 紙 1992：12 人同時 × 2 回（後の字・kumi-1992 と kumi-1996 の Bash／PowerShell 2 組・束 12/12）
+  
+  - 1 回目：判じ 24・一人で流した時と食い違い 0・落ちた 0・10 秒
+  - 2 回目：判じ 24・一人で流した時と食い違い 0・落ちた 0・10 秒
+  
+  一時の置き場（消さずに残す）：w1992-QhQ6Dc
+12-31 12:16:29 hayasa：一手番で増える秒（同じ組を前＝本物の今の字の写し・後＝入った字の block-wait と kan-no-shiri に流す）
+  組 6・1 回ずつ交互（一手番＝block-wait と kan-no-shiri を同時に起こす）
+  一手番の秒の中央：前 2.26 秒・後 1.93 秒（増えた -0.33 秒）
+  この 6 組で弾いた数：前 2・後 0
+  一時の置き場（消さずに残す）：w1998-hayasa-fcMmLS
