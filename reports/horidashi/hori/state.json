@@ -9,7 +9,7 @@
  "query": [
   "idle"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
  "total": 57264,
@@ -612,25 +612,25 @@
    "src": "d-npm",
    "q": "claude idle",
    "cur": {
-    "from": 13000
+    "from": 30250
    },
-   "pages": 52,
-   "got": 13000,
+   "pages": 121,
+   "got": 30250,
    "neu": 57,
    "dropped": 1,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798684153926,
-   "zeroRun": 31,
-   "waitUntil": 1798684494814,
-   "limits": 2,
+   "zeroRun": 100,
+   "waitUntil": 1798684955533,
+   "limits": 8,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-31T02:28:24.265Z",
+ "legAt": "2026-12-31T02:35:43.373Z",
  "press": "52886284656",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52886284656",
- "updatedAt": "2026-12-31T02:34:07.430Z"
+ "updatedAt": "2026-12-31T02:41:35.534Z"
 }
