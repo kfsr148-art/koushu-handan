@@ -364,6 +364,7 @@
   .usage .u-bar i.warm{background:#ffa63d;}
   .usage .u-bar i.cool{background:#5ad07a;}
   .usage .u-bar.u-wk{display:flex;} .usage .u-bar.u-wk i{flex:0 0 auto;} .usage .u-bar i.u-ahead{background:#4aa3ff; border-radius:0 4px 4px 0;}   /* 紙 2034（v418）：週の棒の今の色の先に、終了予定までに使う見込みの青（字・数は付けない） */
+  .usage .u-bar.u-wk i:not(:last-child){border-radius:4px 0 0 4px;}   /* 紙 2037（v419）：青が後ろに並ぶ時だけ、今の色の右の角を四角に（丸い角の外に下地の灰が見える隙間を今の色で埋める）。青が無い時は前のまま */
   .usage .u-reset{display:block; font-size:10px; color:var(--dim); line-height:1.4; white-space:nowrap; overflow:hidden;}   /* 枠 885（v352）：一行に収める（二行目に「ト」だけ落ちて列の下が一行高くなっていた）。大きさは fitUsage が 10→9px で三つ揃えて決め、溢れる幅では短い形に替える。overflow:hidden なので画面が横に広がる事は無い（v187 の訳） */
   .usage .u-reset .rs{display:none;} .usage.short .u-reset .rl{display:none;} .usage.short .u-reset .rs{display:inline;}   /* v187：nowrap だと 320px の幅で「11/21 10:00にリセット」が列からはみ出し、画面全体が10px横に広がった（本物の iPhone 幅で初めて検出） */
   .usage .hot{color:#ff5a4d;}
