@@ -1,0 +1,50 @@
+{
+  "_": "紙 1994：待ちの登録・つなぎ方の組。expect は toosu（字を変えずに通す）・tomeru（止める）・naosu（見張りが足して通す）。must は足した後の字に必ず入る字。moto は出どころ（kekka/＝二代目の返りに字で残っていた命令・w1828／w1910＝main の組・作った＝この紙の作り値）。imi は「足すと意味が変わる」作り値（足さずに止めるのが正しい）。命令は走らせない（nagasu-1994.js が見張りに JSON を流すだけ）。",
+  "kumi": [
+    { "id": "K1", "expect": "toosu", "moto": "kekka/1989-touroku-tsunagi.md（探す字に雲の名・紙 1992 の区切りで通る筈）", "tool": "Bash", "command": "cd /c/Users/kokoa/.claude && timeout 10 grep -c 'gh workflow run\\|local-run' hooks-w1166/block-wait.log; timeout 10 grep '台帳に載せない' hooks-w1166/block-wait.log | tail -5" },
+    { "id": "K2", "expect": "toosu", "moto": "kekka/1950-hori-kusari-yomu.md 103 行", "tool": "Bash", "command": "grep -l 'tsukusu\\|gh workflow run horidashi' */prompt.txt */out.txt" },
+    { "id": "K3", "expect": "tomeru", "moto": "kekka/1834-hikimodoshi.md 62 行の形（長い走りを切り離す・登録の字が無い）", "tool": "Bash", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ~/.claude/local-run.ps1 -Name w1834-nagai -Script C:/Users/kokoa/AppData/Local/Temp/w1834/nagai.sh" },
+    { "id": "K4", "expect": "tomeru", "moto": "kekka/1983-5ji-kesu.md 54 行の形（写しの local-run.ps1 を流す・PowerShell）", "tool": "PowerShell", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/kokoa/AppData/Local/Temp/w1983/local-run.ps1 -Name t1983 -Script C:/Users/kokoa/AppData/Local/Temp/w1983/t.sh" },
+    { "id": "K5", "expect": "naosu", "must": "set -o pipefail; ", "moto": "kekka/1948-tome-yomu.md 47 行（… | tail; echo $? の 18 回の形）", "tool": "Bash", "command": "node tools/split-build.js check koushu-handan | tail -3; echo $?" },
+    { "id": "K6", "expect": "naosu", "must": "set -o pipefail; ", "moto": "kekka/1948-tome-yomu.md 47 行（head の形・読み切る head）", "tool": "Bash", "command": "node --check a.js 2>&1 | head -n -1; echo \"rc=$?\"" },
+    { "id": "W1", "expect": "tomeru", "moto": "w1910-gokenchi/kumi.json #12（kiroku 12-30 04:06:23・印も題も無い）", "tool": "Bash", "command": "timeout 25 gh workflow run job.yml --ref main" },
+    { "id": "W2", "expect": "tomeru", "moto": "w1910-gokenchi/kumi.json #37（殻の引用の中）", "tool": "Bash", "command": "bash -c \"gh workflow run job.yml --ref main\"" },
+    { "id": "W3", "expect": "tomeru", "moto": "w1910-gokenchi/kumi.json #8 の形", "tool": "Bash", "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ~/.claude/local-run.ps1 -Name t -Script C:/x/t.sh" },
+    { "id": "W4", "expect": "naosu", "must": "set -o pipefail; ", "moto": "w1828/tsukurine.json B2", "tool": "Bash", "command": "npm test | tail -5; echo \"rc=$?\"" },
+    { "id": "W5", "expect": "tomeru", "moto": "w1828/tsukurine.json B1（&& の形は足さない）", "tool": "Bash", "command": "npm test 2>&1 | tail -5 && git commit -m \"fix\"" },
+    { "id": "W6", "expect": "tomeru", "moto": "w1828/tsukurine.json P2（PowerShell は足さない）", "tool": "PowerShell", "command": "node check.js | C:/PROGRA~1/Git/usr/bin/tail.exe -5; $LASTEXITCODE" },
+
+    { "id": "T1", "expect": "naosu", "must": "&& powershell -NoProfile -ExecutionPolicy Bypass -File ~/.claude/kumo-set.ps1 -State waiting -Mark 'w1994a' -Subj '紙 1994 の試し' -Sha '5cc2c87' -Workflow 'job.yml'", "moto": "作った（雲・揃う）", "tool": "Bash", "command": "KUMO_MARK=w1994a KUMO_SUBJ='紙 1994 の試し' KUMO_SHA=5cc2c87 timeout 25 gh workflow run job.yml --ref main -f mark=w1994a -f only=hello.js" },
+    { "id": "T2", "expect": "naosu", "must": "-Workflow 'local:C:/Users/kokoa/.claude/local-done-w1994b.txt' -Eta '11:30' -Next '返りを読む'", "moto": "作った（手元・揃う）", "tool": "Bash", "command": "KUMO_MARK=w1994b KUMO_SUBJ='手元の長い試し' KUMO_SHA=5cc2c8730d080e36 KUMO_ETA=11:30 KUMO_NEXT='返りを読む' powershell -NoProfile -ExecutionPolicy Bypass -File ~/.claude/local-run.ps1 -Name w1994b -Script C:/Users/kokoa/x/run.sh" },
+    { "id": "T3", "expect": "naosu", "must": "-Mark 'w1994c'", "moto": "作った（印は -f mark から）", "tool": "Bash", "command": "KUMO_SUBJ=題 KUMO_SHA=abcdef1 gh workflow run job.yml -f mark=w1994c" },
+    { "id": "M1", "expect": "tomeru", "moto": "作った（commit が無い）", "tool": "Bash", "command": "KUMO_MARK=w1 KUMO_SUBJ=題 gh workflow run job.yml -f mark=w1" },
+    { "id": "M2", "expect": "tomeru", "moto": "作った（題が無い）", "tool": "Bash", "command": "KUMO_SHA=abcdef1 gh workflow run job.yml -f mark=w1" },
+    { "id": "M3", "expect": "tomeru", "moto": "作った（印が二通り）", "tool": "Bash", "command": "KUMO_MARK=w1 KUMO_SUBJ=題 KUMO_SHA=abcdef1 gh workflow run job.yml -f mark=w2" },
+    { "id": "M4", "expect": "tomeru", "moto": "作った（一つの文でない）", "tool": "Bash", "command": "cd /c/x; KUMO_MARK=w1 KUMO_SUBJ=題 KUMO_SHA=abcdef1 gh workflow run job.yml" },
+    { "id": "M5", "expect": "tomeru", "moto": "作った（題に $）", "tool": "Bash", "command": "KUMO_MARK=w1 KUMO_SUBJ=\"$(date)\" KUMO_SHA=abcdef1 gh workflow run job.yml" },
+    { "id": "M6", "expect": "tomeru", "moto": "作った（PowerShell の道具）", "tool": "PowerShell", "command": "gh workflow run job.yml -f mark=w1" },
+    { "id": "M7", "expect": "tomeru", "moto": "作った（commit が十六進でない）", "tool": "Bash", "command": "KUMO_MARK=w1 KUMO_SUBJ=題 KUMO_SHA=main gh workflow run job.yml" },
+    { "id": "M8", "expect": "tomeru", "moto": "作った（雲の名が二つ）", "tool": "Bash", "command": "KUMO_MARK=w1 KUMO_SUBJ=題 KUMO_SHA=abcdef1 gh workflow run job.yml other.yml" },
+    { "id": "M9", "expect": "tomeru", "moto": "作った（local-run の -Name が無い）", "tool": "Bash", "command": "KUMO_MARK=w1 KUMO_SUBJ=題 KUMO_SHA=abcdef1 powershell -File ~/.claude/local-run.ps1 -Script C:/x/t.sh" },
+    { "id": "M10", "expect": "tomeru", "moto": "作った（&& で後ろに続く）", "tool": "Bash", "command": "KUMO_MARK=w1 KUMO_SUBJ=題 KUMO_SHA=abcdef1 gh workflow run job.yml && echo ok" },
+
+    { "id": "N1", "expect": "naosu", "must": "set -o pipefail; ", "moto": "作った", "tool": "Bash", "command": "git -C /c/r log --oneline -3 | tail -1\nif [ $? -ne 0 ]; then echo ng; fi" },
+    { "id": "N2", "expect": "naosu", "must": "set -o pipefail; ", "moto": "作った（秒の足しと重なる）", "tool": "Bash", "command": "node a.js | tail -3; echo $?; git log --oneline -3" },
+
+    { "id": "I1", "expect": "tomeru", "imi": 1, "moto": "作った（grep の当たり無しが 1）", "tool": "Bash", "command": "node x.js | grep ok | tail -1; echo $?" },
+    { "id": "I2", "expect": "tomeru", "imi": 1, "moto": "作った（yes が 141）", "tool": "Bash", "command": "yes | head -1; echo $?" },
+    { "id": "I3", "expect": "tomeru", "imi": 1, "moto": "作った（head が先に閉じる）", "tool": "Bash", "command": "node x.js | head -5; echo $?" },
+    { "id": "I4", "expect": "tomeru", "imi": 1, "moto": "作った（set -e で途中で抜ける）", "tool": "Bash", "command": "set -e; node x.js | tail -1; echo $?" },
+    { "id": "I5", "expect": "tomeru", "imi": 1, "moto": "作った（diff の違い有りが 1）", "tool": "Bash", "command": "diff a.txt b.txt | tail -3; echo $?" },
+    { "id": "I6", "expect": "tomeru", "imi": 1, "moto": "作った（rg の当たり無し）", "tool": "Bash", "command": "rg foo | tail -2; echo $?" },
+    { "id": "I7", "expect": "tomeru", "imi": 1, "moto": "作った（管の途中の head）", "tool": "Bash", "command": "node x.js | head -n 3 | tail -1; echo $?" },
+    { "id": "I8", "expect": "tomeru", "imi": 1, "moto": "作った（&& の形が混じる）", "tool": "Bash", "command": "node a.js | tail -1; echo $?; node b.js | tail -1 && git commit -m x" },
+    { "id": "I9", "expect": "tomeru", "imi": 1, "moto": "作った（trap）", "tool": "Bash", "command": "trap 'echo t' EXIT; node x.js | tail -1; echo $?" },
+    { "id": "I10", "expect": "tomeru", "imi": 1, "moto": "作った（別の管に grep -q・足すとその管の番号も替わる）", "tool": "Bash", "command": "node x.js | tail -1; echo $?; ls | grep -q y && echo has" },
+
+    { "id": "S1", "expect": "naosu", "must": "timeout ", "moto": "秒の試し（前置き無しの git log）", "tool": "Bash", "command": "git log --oneline -3" },
+    { "id": "S2", "expect": "naosu", "moto": "秒の試し（道具の時間切れ 90 秒を縮める）", "tool": "Bash", "command": "node tools/x.js", "timeout": 90000 },
+    { "id": "S3", "expect": "tomeru", "moto": "秒の試し（書き込みの git に 90 秒）", "tool": "Bash", "command": "git commit -m x", "timeout": 90000 },
+    { "id": "S4", "expect": "toosu", "moto": "秒の試し（前置き付き）", "tool": "Bash", "command": "timeout 10 git log --oneline -3" }
+  ]
+}
