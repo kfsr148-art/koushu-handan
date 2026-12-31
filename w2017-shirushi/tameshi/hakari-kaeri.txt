@@ -1,0 +1,3 @@
+確かめ：git grep -c kensan HEAD -- w2015-okure/README.md
+出るはず：w2015
+MARK: OWARI
