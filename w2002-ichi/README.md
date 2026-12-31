@@ -1,0 +1,118 @@
+# w2002-ichi：一代目で四人の働き手を起こす台本を、今の二代目と同じ字で入れる物（紙 2002）
+
+本体・画面・パネルは変えていないので、版は上げていない。本物の二台の `~/.claude`・settings.json・hook・見張り・予定表には何も当てていない（この台＝二代目の `~/.claude` の字は、今の二代目の字を知るためと、試しの写しの家を作るために読んだだけ）。試しは全部 `%TEMP%` の写しの家・写しの倉・写しの列で回した。
+
+（置き場の訳：`git sparse-checkout add` は、この作業場の `info/sparse-checkout.lock`（06:09 の古い錠・紙 1988・2001 と同じ）で断られた。錠は消さず、`git add --sparse` で `w2002-ichi/` に置いた。読むだけの `w1988-ichi`・`w1993-matome` は `git show HEAD:` で読んだ。）
+
+## 1 働き手が要る台本（する事 1・`nidaime-shigoto.ps1` から辿った物）
+
+二代目の今の字（この台の `~/.claude` の CR を抜いた SHA256）は、倉の `w1993-matome/ato`（shigoto `0cd24d69`・iki `0a3ff4ce`・kensan `93f1d020`・kami-matsu `eba81d5f`）と `w1945-haru/ato`（hataraki-dai.ps1 `0bed3128`・sagyouba `5d89ea48`・kami-in `29b3a627`・omosa-kazoe `2f18de83`）と一字も違わなかった。
+
+| 物 | 誰が呼ぶ | 一代目へ | 入れる字 |
+|---|---|---|---|
+| `nidaime-shigoto.ps1` | 予定表（回し手・働き手とも同じ台本） | **置く** | `w2002-ichi/ato`・`aab9d16c…`（二代目の `0cd24d69` に Test-Yuzuri の 30 行を足しただけ・下の 3） |
+| `hataraki-dai.ps1` | shigoto・iki（台の設定を読む一か所） | **置く** | `w2002-ichi/ato`・`67dd34c0…`（二代目の `0bed3128` に `yuzuruSec` の読み 3 行を足しただけ） |
+| `sagyouba.ps1` | shigoto（一枚ごとの作業場） | **置く** | 二代目と同じ `5d89ea48…`（`w1945-haru/ato`） |
+| `kami-in.js` | shigoto（番号の無い紙・列に無い紙の印） | **置く** | 二代目と同じ `29b3a627…`（`w1945-haru/ato`） |
+| `kami-matsu.js` | shigoto（紙の頭の「触」「続」） | **置く** | 二代目と同じ `eba81d5f…`（`w1993-matome/ato`） |
+| `kensan.js` | shigoto（返りの確かめの一行を走らせ直す） | **置く** | 二代目と同じ `93f1d020…`（`w1993-matome/ato`） |
+| `nidaime-iki.ps1` | shigoto（生きている札・omosa-kazoe を起こす） | **置く** | 二代目と同じ `0a3ff4ce…`（`w1993-matome/ato`） |
+| `hataraki-dai.json` | hataraki-dai.ps1 | **置く**（n は今の値のまま） | `w2002-ichi/dai-ichidai.json`・`e67ffa60…`（`w1923-ichi` の字に `"yuzuruSec": 600,` の一行を足した物）。**二台の違いはこの設定だけ**（二代目は置かない＝既定の 12 人・yuzuruSec 0） |
+| `push-mine.ps1`・`omosa-kazoe.js`・`kumo-set.ps1`・`block-wait.js` | shigoto の決まりの行・iki・窓 | 替えない（ireru28 の後の字か見る） | `455c31bc`・`97c697d1`・`534e34bc`・`176d35b9`（一代目だけの直しを持つ字・紙 1999） |
+| `git-push.ps1`・`git-heavy.sh` | 窓の押し・sagyouba と push-mine | 替えない（字を見る） | `8e033e18`・`f50a6d18` |
+| `kakari.js` | shigoto（ima・toru-na・toru-bubun）・push-mine（oseru） | 替えない（在るのと、`toru-na`・`oseru`・`ima`・`KAKARI_ME` の字を見る） | 一代目の今の字 |
+| `jou.js`・`secret-gate.js`・`run-hidden.vbs` | kakari の oshita・push-mine・予定表 | 替えない（在るのを見る） | 一代目の今の字 |
+| `claude.exe`・node・gh・git | shigoto | 在るのを見る（claude は `-ClaudeExe` で道を替えられる） | — |
+| `role.ps1`・`nidaime-mihari.ps1`・`sagyouba.txt`・`nidaime-heiretsu.txt`・`iki\IkiPar.dll` ほか | shigoto・iki | 要らない（無ければ一代目の形で動く・台本が作る） | — |
+
+紙の取り方と印の形が二台で合う所：番号の紙は kakari.js の列の印（`toru-na`）、番号の無い紙と列に無い紙は kami-in.js の印（枝 nidaime の `narabi/kami-in/`）、触・続は kami-matsu.js の印。三つとも二台で同じ字（kakari.js は一代目の今の字を使う・KAKARI_ME＝`ichidai` は hataraki-dai.json の `dai` から）。
+
+## 2 入れる台本 `ireru29.ps1`（する事 2・`w1988-ichi/ireru28.ps1` と同じ作り）
+
+- **受ける家**：ireru28 の後の家だけ。push-mine・omosa-kazoe・kumo-set・block-wait が ireru28 の後の字、`hataraki-dai.json` が ireru28 の字（n=1〜4）かこの台本の後の字。働き手の台本七つは「無い」か、紙 1923・1945・1993 の知っている字か、後の字。どれか一つでも知らない字なら**何も変えない**（指紋を書いて rc 1）。
+- 要る物（`kakari.js`・`jou.js`・`secret-gate.js`・`run-hidden.vbs`・claude・gh・git・node）が無ければ、**名を書いて止まる**。machine-role.txt が second・clone の hooksPath が .githooks でない時も止まる。
+- 紙の走り（`nidaime-shigoto.lock`・`nidaime-slot-<n>.lock` の生きた pid）と押しの錠が空くのを 10 秒おきに 60 分まで待ち、空いた所から終わりまで押しの錠を持つ。
+- 写し二つ（`~\.claude\backup-w2002-<刻>\`＋`shimon.tsv`・`%TEMP%\ireru29-<刻>\mae\`）を取ってから、一時の名で書いて一度に入れ替える。台本七つの字と構文（ps1 は ParseFile・js は `node --check`）が全部合った後にだけ `hataraki-dai.json` を置く。
+- **途中で落ちたら全部戻す**：前に在った物は写しの字へ、前に無かった物は**消さずに** `backup-w2002-<刻>\atokara\` へ移す（家の中に新しい回し手を残さない）。
+- `-Modosu`：一番新しい `backup-w2002-<刻>\` の形へ戻す（前に無かった物は `backup-w2002-modosu-<刻>\atokara\` へ移す）。知らない字が在れば何も変えない。
+- `-Ninzuu 1〜4`：渡さなければ今の json の n のまま（ireru28 で決めた人数を替えない）。
+- settings.json・.claude.json・kakari.js・許し・予定表・Defender は触らない。ファイルは消さない。結果は `~\.claude\ireru29.log` と、`-Commit` の時は koushu-state 枝 nidaime の `kekka/w2002-ireru29.md`。
+
+一代目の窓が打つ一行（`<commit>` は `w2002-ichi/ireru29.ps1` が在る main の commit）：
+
+```
+$f = Join-Path $env:TEMP 'ireru29.ps1'; Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/kfsr148-art/koushu-handan/<commit>/w2002-ichi/ireru29.ps1' -OutFile $f; powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit <commit>
+```
+
+## 3 一代目が取りすぎない形（する事 3）
+
+今の台本に「二代目に空きが在れば一代目は待つ」働きは**無かった**（kakari.js の `ichidaiDake` は逆向き＝一代目だけの枠、IKI_KIRE は止まった台の印を外す働き、kami-in の `hoka` は相手の印のある紙を飛ばすだけ）。なので足した。
+
+- 分かれ道：(ア) 二代目の生きている札（`iki/iki.json`）から空きの数を読む／(イ) 紙が列に出てから一代目が見た刻を数え、`yuzuruSec` の間は二代目に譲る。**(イ) を取った**：二代目は空きが在れば次の回り（数分）で取るので、一代目の所まで残った紙は「二代目が止まっているか埋まっている」紙だけになる。札の形や GitHub の読みを一つも増やさず、二代目が止まっている時も同じ一つの決めで取れる。(ア) は札が 30 分古いと読めず、札の形が変わると止まる。
+- 字（`nidaime-shigoto.ps1` の `Test-Yuzuri`・取りの手伝い `Invoke-Claim` の頭で呼ぶ）：`yuzuruSec`＞0 の台は、その紙を初めて見た刻を `~\.claude\nidaime-yuzuri.tsv` に一行書き、そこから `yuzuruSec` 秒たつまで取らない（`left to the other machine` の一行・取りの数は使わない＝相手の印の紙と同じ「見送り」）。過ぎたら取りに行く（その時はもう kakari・kami-in の印を通すので、二代目が先に取っていれば二重にはならない）。自分の取り直し（retake）は譲らない。刻が書けない時は取る（ずっと待たない）。
+- 一代目の設定は `"yuzuruSec": 600`（10 分＝二代目の回り 3 分の三つ分より長い）。二代目は鍵を持たない＝0＝**前と同じ働き**。
+
+## 4 試し（する事 4）
+
+### 4-1 入れる台本を一代目の家の写しで（`tameshi/ireru29-tameshi.sh`・出は `tameshi/kekka-ireru29.txt`・**17 通り全部 OK**）
+家の写し＝ireru28 の後の一代目の家（`w1988-ichi/ato` の四つ・`w1988-ichi/moto/git-push.ps1`・`w1923-ichi/dai-ichidai.json`（n=4）を CRLF にした字・`w1946-ichi/ato/git-heavy.sh`・kakari.js ほか四つは本物の字の写し・machine-role.txt は first）。働き手の台本が無い家（A）と、紙 1923 の五つが在る家（B）。元は倉の LF の字（`-Src`）・押しの錠は試しの名・kekka は上げない。
+
+| 形 | 結果 |
+|---|---|
+| 入る（A）／入る（B） | rc 0・八つとも後の字（人数は json の 4 のまま）・A と B は同じ字になる |
+| 二度入れる | rc 0「もう入っている」・家の頭のファイルが一バイトも変わらない |
+| 人数 3（`-Ninzuu 3`） | rc 0・置いた 1（json の n だけ 3） |
+| 入る→戻す・二度戻す | 家の頭のファイルが入れる前と一バイトも違わない（CRLF のまま）・前に無かった七つは `backup-w2002-modosu-<刻>\atokara\` へ移した（消していない）・二度目は「もう戻っている」 |
+| 指紋違い（替える物 sagyouba.ps1 に一字）／替えない物の指紋違い（push-mine.ps1 が ireru28 の前の字）／元の指紋違い（kensan.js） | rc 1・何も変えない |
+| 要る物が無い（kakari.js）／ireru28 の前の家（json が無い）／二代目の台（machine-role.txt が second） | rc 1・名を書いて止まる（「kakari.js が無い」ほか）・何も変えない |
+| 途中で落ちる（三つ目・`-Otosu naka`）／置いた後に shigoto の字が崩れる（`-Otosu ato`）／json を置く所で落ちる（`-Otosu json`） | rc 1・家の頭のファイルが一バイトも違わない（前に無かった物は家に残らない） |
+| 紙の走りが終わるのを待ってから入る | rc 0・2 秒待ってから入った |
+| 戻す時に知らない字が在る（kensan.js に一字） | rc 1・何も変えない |
+
+- 試しで見つけて直した物：PowerShell は名の大小を分けないので、台本の中の `$script:ninzuu` が引数の `-Ninzuu` を 4 で上書きしていた（人数 3 が「もう入っている」になった）。名を `$script:hitoN` に替えた。試しの台本の側の終わりの番号の読み違い（`$(…)` の中の PIPESTATUS）も直した。上の 17 通りは直した後の一回。
+
+### 4-2 一枚を取って仕上げる・16 人同時で二回・二代目に空きが在る／止まっている（`tameshi/tameshi29-too.ps1`・出は `tameshi/kekka-too29.txt`）
+- 形（`w1945-haru/tameshi/tameshi23-too.ps1` の形）：一代目の Root＝4-1 と同じ ireru28 の後の家に **ireru29.ps1 -Src で入れた家そのもの**（入った字 shigoto `aab9d16c`・hataraki-dai `67dd34c0`）。二代目の Root＝この台の `~/.claude` の今の字の写し（shigoto `0cd24d69`・hataraki-dai `0bed3128`・json 無し＝12 人）。同じ紙の列（写しの枝）・同じ係の置き場（kakari・kami-in の写しの置き場）・同じ仮の倉。回し手 `nidaime-shigoto.ps1` そのものを回し、偽の claude（`tameshi23-claude.ps1`）が眠ってから作業場に変更を一つ作って仮の倉の main へ押す。予定表の代わりに、回りが終わると 3 秒おいて同じ台の回りを起こし直す（本物は 3 分おき）。
+- 試しの間だけ一代目の `yuzuruSec` を 600 から 20 に縮めた（入った json の一行だけ）。錠の名は全部試しの名。長い走りは `local-run.ps1`（`tameshi/hashiru29-too.sh`）と `kumo-set.ps1 -State waiting`（`local:` の終わりの印）で切り離した。
+
+| 回 | 人 | 結果 |
+|---|---|---|
+| juuroku 一回目（紙 16 枚・NEMURU 90 秒） | 二代目 12＋一代目 4 | **OK**・16 枚とも済み・**二重に取った紙 0・失った変更 0**（仮の倉の main の kawari 16）・kekka の machine は first 4・second 12・枝 ichidai/w 4・nidaime/w 12・回りの頭は 12 人と 4 人・277 秒 |
+| juuroku 二回目（同じ形） | 二代目 12＋一代目 4 | **OK**・同上（二重 0・失った 0・main の kawari 16・first 4・second 12）・271 秒。取った順は二代目の 12 枚目（14:46:12）の後に一代目の 1 枚目（14:46:25） |
+| aki（紙 6 枚・NEMURU 30 秒・二代目に空きが在る） | 二代目 12＋一代目 4 | **OK**・6 枚とも二代目が取って済み・**一代目は 1 枚も取らずに待った**・二重 0・失った 0・137 秒 |
+| tomari（紙 4 枚・二代目は起こさない＝止まっている） | 一代目 4 | **OK**・一代目が待った後（初めの 1 枚は見てから 22 秒）に 4 枚とも取って済み・二重 0・失った 0（main の kawari 4）・kekka の machine は first 4 |
+
+- tomari・aki の一回目（14:36・14:39）は数が上と同じ形で合っていたのに NG と出た。訳は試しの台本の取り違え（$N と $n が同じ名＝PowerShell は名の大小を分けない・回りの頭の「max 12/4」を読めなかった）。名を替えて二回とも回し直した（上の表は回し直した方・一回目の出も kekka-too29.txt に残した）。
+
+### 4-3 無駄（同）
+| 回 | 一代目が待った回数（`left to the other machine` の行） | 一代目が初めに取るまで（その紙を初めに見てから） | 取り合いで書けなかった印 |
+|---|---|---|---|
+| juuroku 一回目 | 64 | 65 秒 | kami-in で相手（二代目）の印に当たって見送った 46・同じ台の中の CreateNew の取り合い（claim lost）2・書けなかった PUT（`"ok":false`）0・二代目は 0 |
+| juuroku 二回目 | 64 | 62 秒 | 見送った 47・claim lost 1・書けなかった PUT 0・二代目は 0 |
+| aki | 30（二代目が 6 枚とも持っていく間ずっと譲った） | 取らない | 見送った 59（譲りの 20 秒が過ぎた後、二代目が持っている紙に当たった）・claim lost 4・書けなかった PUT 0 |
+| tomari | 24 | 22 秒 | 0・0・0 |
+
+- 一代目が待った回数は、一代目の 4 人がそれぞれ紙を一枚ずつ見るたびの一行（4 人 × 紙の数 × 回り）なので多く見える。中身は「見送った」だけで、その紙では kakari・kami-in・claude を起こしていない（Test-Yuzuri は取りの手伝いの一番頭）。
+
+## 5 予定表の登録（する事 5・登録はしていない）
+
+本人が一代目の PowerShell に**一回だけ**貼る一行（`w1923-ichi/README.md` 5-4 と同じ形・Interactive＝窓と同じ席で押しの錠を分ける）。ireru29 が「入れた」か「もう入っている」と言った後に。見込みは 12-31 17:00〜18:00 ごろ。
+
+```
+$a = New-ScheduledTaskAction -Execute "$env:WINDIR\System32\wscript.exe" -Argument ('//B //Nologo "' + $env:USERPROFILE + '\.claude\run-hidden.vbs" "' + $env:WINDIR + '\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "' + $env:USERPROFILE + '\.claude\nidaime-shigoto.ps1"'); $t = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 3); $s = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 1 -Minutes 15) -StartWhenAvailable; $p = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive; Register-ScheduledTask -TaskName 'ClaudeIchidaiHataraki' -Action $a -Trigger $t -Settings $s -Principal $p
+```
+
+止める一行（新しい人を出さない・走っている回は終わりまで行く）：
+
+```
+Disable-ScheduledTask -TaskName 'ClaudeIchidaiHataraki'
+```
+
+- 見る所：`(Get-ScheduledTask ClaudeIchidaiHataraki).Principal.LogonType` が `Interactive`。数分後に `~\.claude\nidaime-shigoto.log` に `pool:` の行、紙があれば `w2002 yuzuri:` の行（二代目が動いていればほとんど `left to the other machine`）。
+- claude が `~\.local\bin\claude.exe` でない台は、`-File …nidaime-shigoto.ps1"` の後ろに ` -ClaudeExe "<道>"` を足す（ireru29 も同じ `-ClaudeExe`）。
+- 全部止めて戻す：止める一行 → `Unregister-ScheduledTask -TaskName ClaudeIchidaiHataraki -Confirm:$false` → ireru29 の一行の終わりに ` -Modosu`。
+
+## 残り
+1. 本物の一代目には入れていない（この台は二代目）。入れるのは一代目の窓が 2 の一行を打つ時、予定表は本人が 5 の一行を一回貼る時（17:00〜18:00 ごろの見込み）。
+2. 二代目の今の字（shigoto `0cd24d69`・hataraki-dai `0bed3128`）と、この紙の字（`aab9d16c`・`67dd34c0`）の違いは `sabun/` の 2 つの差分（足した行だけ・消した行 0）。二代目では `yuzuruSec` が 0 なので働きは変わらない。二代目の `~/.claude` にも同じ字を入れるのは別の紙（この紙は本物の二代目の家を触らない）。
+3. 本物の GitHub（枝 nidaime の kami-in・列）での取り合いと、`yuzuruSec` 600（10 分）のままの待ちは回していない（試しは写しの置き場・20 秒）。

@@ -1,0 +1,75 @@
+# bash ireru29-tameshi.sh <T> （12-31 14:32:08・置き場の道は <T>）
+字の並び：hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1 hataraki-dai.json push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js git-push.ps1 git-heavy.sh
+家 A（ireru28 の後・働き手の台本は無い）：- - - - - - - df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+家 B（ireru28 の後＋紙 1923 の五つ）：dce87bd3 4c0a778d 29b3a627 - - 4f23d275 6c14c521 df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+== hairu
+ireru29: 入れた（八つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 8・settings.json と予定表は触っていない・写し <T>\ie-hairu\backup-w2002-20261231-143219）
+  -> exit 0 ・ 4 秒 ・ 字 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c e67ffa60 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 入る（A・人数は json の 4 のまま）
+== nidome
+ireru29: 入れていない：もう入っている（八つとも後の字・人数 4）。何も変えていない
+  -> exit 0 ・ 4 秒 ・ 字 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c e67ffa60 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 二度入れる（何も変えない）
+== hairu-b
+ireru29: 入れた（八つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 7・settings.json と予定表は触っていない・写し <T>\ie-hb\backup-w2002-20261231-143233）
+  -> exit 0 ・ 5 秒 ・ 字 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c e67ffa60 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 入る（B・紙 1923 の字から・A と同じ字になる）
+== ninzuu3
+ireru29: 入れた（八つとも後の字・人数 3・js と ps1 の構文の誤り 0・置いた 1・settings.json と予定表は触っていない・写し <T>\ie-hairu\backup-w2002-20261231-143243）
+  -> exit 0 ・ 6 秒 ・ 字 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c d5de6418 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 人数 3（json の n だけ）
+== modosu
+ireru29: 戻した（8 のファイルを入れる前の形に戻した・前に無かった 7 は消さずに <T>\ie-md\backup-w2002-modosu-20261231-143303\atokara へ移した・settings.json は触っていない）
+  -> exit 0 ・ 10 秒 ・ 字 - - - - - - - df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 入る→戻す（家の頭のファイルがバイトまで前と同じ・前に無かった七つは atokara へ移した）
+== modosu2
+ireru29: 戻していない：もう戻っている（写しの字）。何も変えていない
+  -> exit 0 ・ 2 秒 ・ 字 - - - - - - - df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 二度戻す
+== chigau
+ireru29: 入れていない：家の指紋が前の形でも後の形でもない（sagyouba.ps1 fbd30a28）。何も変えていない
+  -> exit 1 ・ 2 秒 ・ 字 dce87bd3 fbd30a28 29b3a627 - - 4f23d275 6c14c521 df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 指紋違い（替える物 sagyouba.ps1 に一字・何も変えない）
+== miru
+ireru29: 入れていない：前に見る物が違う（push-mine.ps1 7979bf37（ireru28 の後の字でない））。何も変えていない
+  -> exit 1 ・ 2 秒 ・ 字 - - - - - - - df391238 7979bf37 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 替えない物の指紋違い（push-mine.ps1 が ireru28 の前の字）
+== nai
+ireru29: 入れていない：前に見る物が違う（kakari.js が無い）。何も変えていない
+  -> exit 1 ・ 4 秒 ・ 字 - - - - - - - df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 要る物が無い（kakari.js・名を書いて止まる）
+== jsonnai
+ireru29: 入れていない：家の指紋が前の形でも後の形でもない（hataraki-dai.json (無い)（ireru28 の後の家でない））。何も変えていない
+  -> exit 1 ・ 2 秒 ・ 字 - - - - - - - - 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK ireru28 の前の家（json が無い）
+== motochigau
+ireru29: 入れていない：元の SHA256 が違う（w1993-matome/ato/kensan.js・12050e46…）。何も変えていない
+  -> exit 1 ・ 1 秒 ・ 字 - - - - - - - df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 元の指紋違い（kensan.js）
+== naka
+ireru29: 入れていない：置く途中で落ちた：試し：三つ目で落とす。家を始める前の形に戻した（前に在った物は字ごと・前に無かった物は消さずに <T>\ie-naka\backup-w2002-20261231-143340\atokara へ移した）
+  -> exit 1 ・ 4 秒 ・ 字 dce87bd3 4c0a778d 29b3a627 - - 4f23d275 6c14c521 df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 三つ目で落ちる（全部戻る・バイトまで同じ）
+== ato
+ireru29: 入れていない：置いた後の字が違う：nidaime-shigoto.ps1 字 27e03c3f。家を始める前の形に戻した（前に在った物は字ごと・前に無かった物は消さずに <T>\ie-ato\backup-w2002-20261231-143347\atokara へ移した）
+  -> exit 1 ・ 7 秒 ・ 字 - - - - - - - df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 置いた後に shigoto の字が崩れる（全部戻る・前に無かった物は家に残らない）
+== jsonotosu
+ireru29: 入れていない：置く途中で落ちた：試し：json を置く所で落とす。家を始める前の形に戻した（前に在った物は字ごと・前に無かった物は消さずに <T>\ie-jo\backup-w2002-20261231-143355\atokara へ移した）
+  -> exit 1 ・ 6 秒 ・ 字 - - - - - - - df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK json を置く所で落ちる（七つを置いた後でも全部戻る）
+== matsu
+ireru29: 待っている（nidaime-slot-2.lock・あと 1 分）
+ireru29: 入れた（八つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 8・settings.json と予定表は触っていない・写し <T>\ie-matsu\backup-w2002-20261231-143405）・2 秒待った
+  -> exit 0 ・ 7 秒 ・ 字 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c e67ffa60 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 紙の走りが終わるのを待ってから入る
+== role
+ireru29: 入れていない：前に見る物が違う（machine-role.txt が second（二代目の台））。何も変えていない
+  -> exit 1 ・ 2 秒 ・ 字 - - - - - - - df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 二代目の台（machine-role.txt が second）
+== second-modosu
+ireru29: 戻していない：入れた時の写し（backup-w2002-<刻>）が無い。何も変えていない
+  -> exit 1 ・ 2 秒 ・ 字 dce87bd3 4c0a778d 29b3a627 - 334359b9 4f23d275 6c14c521 df391238 455c31bc 97c697d1 534e34bc 176d35b9 8e033e18 f50a6d18 
+  OK 戻す時に知らない字が在る（kensan.js に一字・何も変えない）
+計 OK 17・NG 0
+END rc=0 14:34:29

@@ -1,0 +1,23 @@
+--- hataraki-dai.ps1@0bed3128
++++ hataraki-dai.ps1@67dd34c0
+@@ -15,9 +15,11 @@
+ #     ikiOki   : the folder on branch nidaime the alive sheets go to ('iki' -> iki/iki.json)
+ #     yotei    : the name of the scheduled task (only written in the log; nothing registers it here)
+ #     kotoba   : the first words of the rules line given to claude ("this is the ... machine")
++#     yuzuruSec: 0..86400  w2002: a paper is left to the other machine for this many seconds after this
++#                machine first saw it waiting (nidaime-shigoto.ps1 Test-Yuzuri). 0 = take at once (the default)
+ function Get-HatarakiDai([string]$Root) {
+   $d = [ordered]@{
+-    dai = 'nidaime'; daiNo = 2; machine = 'second'; n = 12; yukaMB = 1500
++    dai = 'nidaime'; daiNo = 2; machine = 'second'; n = 12; yukaMB = 1500; yuzuruSec = 0
+     sgbBase = 'Desktop\mahjong\wt'; edaMae = 'nidaime/w'; ikiOki = 'iki'; yotei = 'ClaudeNidaime'
+     kotoba = 'this is the second machine, and it works the SAME as the first machine (w1166)'
+     from = 'default (no hataraki-dai.json)'
+@@ -38,6 +40,7 @@
+   if ($j.ikiOki) { if ([string]$j.ikiOki -match '^[A-Za-z0-9._-]+$') { $d.ikiOki = [string]$j.ikiOki } else { $bad += 'ikiOki' } }
+   if ($j.yotei) { $d.yotei = [string]$j.yotei }
+   if ($j.kotoba) { $d.kotoba = [string]$j.kotoba }
++  if ($null -ne $j.yuzuruSec) { if ([string]$j.yuzuruSec -match '^[0-9]{1,5}$' -and [int]$j.yuzuruSec -le 86400) { $d.yuzuruSec = [int]$j.yuzuruSec } else { $bad += 'yuzuruSec' } }
+   $d.from = 'hataraki-dai.json' + $(if ($bad.Count) { ' (kept the default of: ' + ($bad -join ',') + ')' } else { '' })
+   return $d
+ }

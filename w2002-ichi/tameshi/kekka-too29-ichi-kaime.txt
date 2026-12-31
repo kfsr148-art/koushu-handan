@@ -1,0 +1,9 @@
+# tameshi29-too.ps1 -Kai tomari（14:33:28）
+NG tomari  ireru29 で入らなかった（1）：ireru29: 入れていない：前に見る物が違う（push-mine.ps1 fe5edbf3（ireru28 の後の字でない）・kumo-set.ps1 08a65d64（ireru28 の後の字でない）・git-push.ps1 84a4461f（ireru28 の後の字でない））。何も変えていない
+# tameshi29-too.ps1 -Kai aki（14:33:45）
+NG aki  ireru29 で入らなかった（1）：ireru29: 入れていない：前に見る物が違う（push-mine.ps1 fe5edbf3（ireru28 の後の字でない）・kumo-set.ps1 08a65d64（ireru28 の後の字でない）・git-push.ps1 84a4461f（ireru28 の後の字でない））。何も変えていない
+# tameshi29-too.ps1 -Kai juuroku（14:34:05）
+NG juuroku  ireru29 で入らなかった（1）：ireru29: 入れていない：前に見る物が違う（push-mine.ps1 fe5edbf3（ireru28 の後の字でない）・kumo-set.ps1 08a65d64（ireru28 の後の字でない）・git-push.ps1 84a4461f（ireru28 の後の字でない））。何も変えていない
+# tameshi29-too.ps1 -Kai juuroku（14:34:21）
+NG juuroku  ireru29 で入らなかった（1）：ireru29: 入れていない：前に見る物が違う（push-mine.ps1 fe5edbf3（ireru28 の後の字でない）・kumo-set.ps1 08a65d64（ireru28 の後の字でない）・git-push.ps1 84a4461f（ireru28 の後の字でない））。何も変えていない
+END rc=1 14:34:21

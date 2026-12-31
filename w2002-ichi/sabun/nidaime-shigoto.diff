@@ -1,0 +1,40 @@
+--- nidaime-shigoto.ps1@0cd24d69
++++ nidaime-shigoto.ps1@aab9d16c
+@@ -246,8 +246,37 @@
+   if (-not $line) { Log ('kakari ' + ($a -join ' ') + ': no answer (exit ' + $p.ExitCode + ')'); return $null }
+   try { return ($line | ConvertFrom-Json) } catch { Log ('kakari ' + ($a -join ' ') + ': answer is not JSON (exit ' + $p.ExitCode + ')'); return $null }
+ }
++# w2002 (the person, 12-30: the first machine should take few papers): with yuzuruSec > 0 (hataraki-dai.json;
++#   the first machine 600, the second machine 0 = as before) a new paper is left to the other machine until
++#   yuzuruSec after this machine first saw it here. A second machine with a free worker takes it within its
++#   next run (minutes), so this machine never gets it; a second machine that is stopped or full leaves it
++#   waiting, and then this machine takes it. A retake of this machine's own paper is not left.
++#   First seen: <Root>\nidaime-yuzuri.tsv (name TAB epoch s). Not written -> taken (never left for ever).
++#   "looked past" (kamiHoka) like a paper the other machine holds: no try is used up. Test: env NIDAIME_FAKE_NOW.
++function Test-Yuzuri([string]$name, [bool]$retry) {
++  $sec = [int]$DAI.yuzuruSec
++  if ($sec -le 0 -or $retry) { return $true }
++  $f = Join-Path $Root 'nidaime-yuzuri.tsv'
++  $now = [long][Math]::Floor(([DateTime]::UtcNow - (New-Object DateTime 1970, 1, 1, 0, 0, 0, ([DateTimeKind]::Utc))).TotalSeconds)
++  if ($env:NIDAIME_FAKE_NOW) { $now = [long]$env:NIDAIME_FAKE_NOW }
++  $first = [long]0
++  try {
++    if (Test-Path -LiteralPath $f) {
++      foreach ($ln in [IO.File]::ReadAllLines($f, $U8)) { $p = $ln.Split("`t"); if ($p.Count -ge 2 -and $p[0] -eq $name -and $p[1] -match '^[0-9]+$') { $v = [long]$p[1]; if ($first -eq 0 -or $v -lt $first) { $first = $v } } }
++    }
++  } catch {}
++  if ($first -eq 0) {
++    try { [IO.File]::AppendAllText($f, ($name + "`t" + $now + "`r`n"), $U8) } catch { Log ('w2002 yuzuri: ' + $name + ' first-seen not written (' + $_.Exception.GetType().Name + '): taken'); return $true }
++    $first = $now
++  }
++  $age = $now - $first
++  if ($age -ge $sec) { Log ('w2002 yuzuri: ' + $name + ' waited ' + $age + ' s (>= ' + $sec + ' s): this machine may take it now'); return $true }
++  Log ('w2002 yuzuri: ' + $name + ' left to the other machine (' + $age + ' of ' + $sec + ' s)')
++  return $false
++}
+ function Invoke-Claim([string]$name) {
+   $env:KAKARI_WAKU = $null; $env:KAKARI_BUBUN = $null
++  if (-not (Test-Yuzuri $name ([bool]$isRetry))) { $script:kamiHoka = $true; return $false }   # w2002
+   if (-not (Invoke-Matsu $name)) { return $false }   # w1984: the "sawari" / "tsuzuki" lines of the paper head
+   $im = Invoke-Kakari @('ima')
+   if ($null -eq $im) { Log ('claim helper: kakari ima gave nothing, yes for ' + $name + ' (as before the helper)'); return $true }
