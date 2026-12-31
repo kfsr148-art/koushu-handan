@@ -656,7 +656,7 @@ function probeSource(scene) {
     o.uMsg  = txt(document.getElementById('usageMsg'));
     o.uWhen = txt(document.getElementById('usageWhen'));
     /* 紙 2034（v418）：週の棒（.u-bar.u-wk）の今の色と先の青を測る。セッションと Fable の棒は u-wk も青も持たない */
-    (function () { var bar = document.querySelector('#usageTag .u-bar.u-wk'), all = [].slice.call(document.querySelectorAll('#usageTag .u-bar')); var R = function (e) { var r = e.getBoundingClientRect(); return { l: Math.round(r.left * 10) / 10, r: Math.round(r.right * 10) / 10, w: Math.round(r.width * 10) / 10, t: Math.round(r.top * 10) / 10 }; }; o.wk2034 = { bars: all.length, wkBars: document.querySelectorAll('#usageTag .u-bar.u-wk').length, aheadAll: document.querySelectorAll('#usageTag .u-ahead').length, err: (window.__w1219err || []).slice(0, 10), vw: window.innerWidth, docOver: document.documentElement.scrollWidth > window.innerWidth }; if (!bar) { return; } var cur = bar.querySelector('i:not(.u-ahead)'), ah = bar.querySelector('i.u-ahead'); o.wk2034.bar = R(bar); o.wk2034.cur = cur ? R(cur) : null; o.wk2034.curRad = cur ? (function (s) { return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius]; })(getComputedStyle(cur)) : null; o.wk2034.curBg = cur ? getComputedStyle(cur).backgroundColor : ''; o.wk2034.edgeHit = (function () { if (!cur || !ah) { return null; } var sx = window.scrollX, sy = window.scrollY; bar.scrollIntoView({ block: 'center' }); var c = cur.getBoundingClientRect(), a2 = ah.getBoundingClientRect(), out = []; [c.top + 1, c.bottom - 1].forEach(function (y) { var e = document.elementFromPoint(Math.max(c.left, c.right - 1), y);   /* 点は角から 1px 内（Chrome は当たりの点を整数の px に丸めるので、右から 0.5px では青の側に入る・前の丸い角ならこの点は下地の灰） */ out.push(e === cur ? 'cur' : e === ah ? 'ahead' : (e && e.className) || '無し'); }); out.push(Math.round((a2.left - c.right) * 100) / 100); window.scrollTo(sx, sy); return out; })();   /* 点を取る間だけ棒を画面の中へ（画面の外の点は elementFromPoint が null）・測った後は元の位置へ戻す */   /* 紙 2037（v419）：今の色の四つの角・色・青との境の右上と右下の点に何が在るか・青の左と今の色の右の差 */ o.wk2034.ahead = ah ? R(ah) : null; o.wk2034.aheadText = ah ? String(ah.textContent || '') : ''; o.wk2034.aheadBg = ah ? getComputedStyle(ah).backgroundColor : ''; o.wk2034.barText = String(bar.textContent || ''); o.wk2034.aheadStyle = ah ? ah.getAttribute('style') : ''; o.wk2034.weekNum = ''; [].slice.call(document.querySelectorAll('#usageTag .u')).forEach(function (u) { if (u.querySelector('.u-wk')) { o.wk2034.weekNum = txt(u.querySelector('.u-num')); o.wk2034.weekNumCls = u.querySelector('.u-num').className; o.wk2034.weekReset = txt(u.querySelector('.u-reset')); } }); })();
+    (function () { var bar = document.querySelector('#usageTag .u-bar.u-wk'), all = [].slice.call(document.querySelectorAll('#usageTag .u-bar')); var R = function (e) { var r = e.getBoundingClientRect(); return { l: Math.round(r.left * 10) / 10, r: Math.round(r.right * 10) / 10, w: Math.round(r.width * 10) / 10, t: Math.round(r.top * 10) / 10 }; }; o.wk2034 = { bars: all.length, wkBars: document.querySelectorAll('#usageTag .u-bar.u-wk').length, aheadAll: document.querySelectorAll('#usageTag .u-ahead').length, err: (window.__w1219err || []).slice(0, 10), vw: window.innerWidth, docOver: document.documentElement.scrollWidth > window.innerWidth }; if (!bar) { return; } var cur = bar.querySelector('i:not(.u-ahead)'), ah = bar.querySelector('i.u-ahead'); o.wk2034.bar = R(bar); o.wk2034.cur = cur ? R(cur) : null; o.wk2034.curRad = cur ? (function (s) { return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius]; })(getComputedStyle(cur)) : null; o.wk2034.curBg = cur ? getComputedStyle(cur).backgroundColor : ''; o.wk2034.edgeHit = (function () { if (!cur || !ah) { return null; } var sx = window.scrollX, sy = window.scrollY; bar.scrollIntoView({ block: 'center' }); var c = cur.getBoundingClientRect(), a2 = ah.getBoundingClientRect(), out = []; [c.top + 1, c.bottom - 1].forEach(function (y) { var e = document.elementFromPoint(Math.max(c.left, c.right - 1), y);   /* 点は角から 1px 内（Chrome は当たりの点を整数の px に丸めるので、右から 0.5px では青の側に入る・前の丸い角ならこの点は下地の灰） */ out.push(e === cur ? 'cur' : e === ah ? 'ahead' : (e && e.className) || '無し'); }); out.push(Math.round((a2.left - c.right) * 100) / 100); window.scrollTo(sx, sy); return out; })();   /* 点を取る間だけ棒を画面の中へ（画面の外の点は elementFromPoint が null）・測った後は元の位置へ戻す */   /* 紙 2037（v419）：今の色の四つの角・色・青との境の右上と右下の点に何が在るか・青の左と今の色の右の差 */ o.wk2034.ahead = ah ? R(ah) : null; o.wk2034.aheadRad = ah ? (function (s) { return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius]; })(getComputedStyle(ah)) : null;   /* 紙 2038（v420）：青の四つの角 */ o.wk2034.aheadText = ah ? String(ah.textContent || '') : ''; o.wk2034.aheadBg = ah ? getComputedStyle(ah).backgroundColor : ''; o.wk2034.barText = String(bar.textContent || ''); o.wk2034.aheadStyle = ah ? ah.getAttribute('style') : ''; o.wk2034.weekNum = ''; [].slice.call(document.querySelectorAll('#usageTag .u')).forEach(function (u) { if (u.querySelector('.u-wk')) { o.wk2034.weekNum = txt(u.querySelector('.u-num')); o.wk2034.weekNumCls = u.querySelector('.u-num').className; o.wk2034.weekReset = txt(u.querySelector('.u-reset')); } }); })();
     /* 板に出ている札の題（異常の札などを見る） */
     var bd = document.getElementById('board');
     o.cards = [];
@@ -1190,12 +1190,13 @@ function staticParts() {
     if (!m) { w.push('panel.html に paintWjDay が無い'); }
     else if (typeof PCd.endDayLabel === 'function') {
       const el = { textContent: '' }, clock = { t: J(12, 29, 23, 59) };
-      const mk = (sec) => new Function('$', 'window', 'Date', 'wjDaySec', m[0] + '; return paintWjDay;')(() => el, { PanelCore: PCd }, { now: () => clock.t * 1000 }, sec);
+      const mk = (sec, pct) => new Function('$', 'window', 'Date', 'wjDaySec', 'wjPctT', 'wjCenter', m[0] + '; return paintWjDay;')(() => el, { PanelCore: PCd }, { now: () => clock.t * 1000 }, sec, pct || '', () => {});   /* 紙 2038（v420）：後ろの「（N%）」は wjPctT（週の棒を塗った時の見込み） */
       const p1 = mk(J(12, 30, 0, 30));
-      p1(); eq(el.textContent, '終了予定 12月30日 00:30', '日またぎの前（12月29日 23:59 に 12月30日 00:30）');
-      clock.t = J(12, 30, 0, 0, 30); p1(); eq(el.textContent, '終了予定 今日 12月30日 00:30', '日をまたいだ後（12月30日 00:00:30）は「今日」が付く');
-      const p2 = mk(J(12, 29, 23, 50)); clock.t = J(12, 29, 23, 40); p2(); eq(el.textContent, '終了予定 今日 12月29日 23:50', '日またぎの前（予定が今日）');
-      clock.t = J(12, 30, 0, 1); p2(); eq(el.textContent, '終了予定 12月29日 23:50', '日をまたいだ後は「今日」が消える');
+      p1(); eq(el.textContent, '予定 12月30日 00:30', '日またぎの前（12月29日 23:59 に 12月30日 00:30）');
+      clock.t = J(12, 30, 0, 0, 30); p1(); eq(el.textContent, '予定 今日 12月30日 00:30', '日をまたいだ後（12月30日 00:00:30）は「今日」が付く');
+      const p2 = mk(J(12, 29, 23, 50)); clock.t = J(12, 29, 23, 40); p2(); eq(el.textContent, '予定 今日 12月29日 23:50', '日またぎの前（予定が今日）');
+      clock.t = J(12, 30, 0, 1); p2(); eq(el.textContent, '予定 12月29日 23:50', '日をまたいだ後は「今日」が消える');
+      const p3 = mk(J(12, 29, 23, 50), '（75%）'); clock.t = J(12, 29, 23, 40); p3(); eq(el.textContent, '予定 今日 12月29日 23:50（75%）', '紙 2038：見込みがあれば刻の後ろに「（N%）」');
       el.textContent = 'そのまま'; mk(0)(); eq(el.textContent, 'そのまま', '刻の元が無い時（未記入・古い HH:MM）は触らない');
     }
     if (H.indexOf('window.PanelCore.endDayLabel(eSec, Date.now() / 1000); wjDaySec = eSec;') < 0) { w.push('顔の終了予定の行が endDayLabel を使っていない'); }
@@ -2260,7 +2261,7 @@ function staticParts() {
         /* 枠 797（v325）：panel の版の行と残り N件の間に空きを作らない（包みの下の余白は残り N件の下へ）・作業中で刻が無い時は赤で「終了予定 未記入」 */
         {
           const g797 = html.indexOf('#remainTag{text-align:center; margin-bottom:calc(8px + env(safe-area-inset-bottom));}') >= 0 && html.indexOf('.foot-group:has(+ #remainTag:not([hidden])){margin-bottom:0;}') >= 0
-            && html.indexOf("wjE.textContent = eAt ? ('終了予定 ' + eAt) : (wjNo ? '終了予定 未記入' : '');") >= 0 && html.indexOf("var wjNo = !eAt && d.stat === '作業中';") >= 0 && html.indexOf('#wjEnd.wj-none{color:var(--act);}') >= 0;
+            && html.indexOf("wjE.textContent = eAt ? ('予定 ' + eAt + wjPctT) : (wjNo ? '予定 未記入' : '');") >= 0 && html.indexOf("var wjNo = !eAt && d.stat === '作業中';") >= 0 && html.indexOf('#wjEnd.wj-none{color:var(--act);}') >= 0;
           if (g797) { ok('枠 797：残り N件の上に空きを作らない（下の余白は残り N件の下）・作業中で刻が無い時は赤で「終了予定 未記入」（黙って消さない）'); } else { ng('枠 797 の字面が違う'); }
           /* 枠 807・808（v328）：顔の一番上の仕事の名は最初の括弧の前（切らずに読める）・緑の文は出さない・残り N件は終了予定の後ろ（一番下には出さない） */
           const PCx = require('./panel-core.js'), jt = PCx.jobTitle({ eta: { omote: { cur: { job: '枠 798〜803：訳すと要点の釦を分ける（訳す＝X と YouTube の全訳・要点＝YouTube と X の動画の 3〜4 行と声・押したらペーストだけ）', left: 2 } } }, stat: '作業中' });
@@ -2502,7 +2503,7 @@ function staticParts() {
     const hOk = H.indexOf('<h1><span id="hTitle"></span><span id="headWait"></span><img id="runcat"') >= 0 && /#hTitle\{display:block; min-width:0; font-size:12px; font-weight:700;[^}]*white-space:normal; overflow-wrap:anywhere;\}/.test(H) && H.indexOf('h1 > #hTitle{grid-column:1; grid-row:1;}') >= 0 && /\.weekjob\{display:block; grid-column:1; grid-row:2;/.test(H) && /#headWait\{display:block; grid-column:1; grid-row:3;/.test(H) && H.indexOf('h1{height:auto; min-height:80px; align-items:flex-start;}') >= 0 && H.indexOf('h1{height:136px') < 0 && H.indexOf('h1{height:150px') < 0 && H.indexOf('grid-template-rows:auto auto 1fr; gap:0 10px;}') >= 0 && !/\.weekjob \.wj-loop\{[^}]*max-width/.test(H) && /#headWait{[^}]*align-self:start; font-size:11px; font-weight:400;/.test(H) && !/#headWait{[^}]*(max-height|overflow-y)/.test(H) && H.indexOf('.weekjob .wj-now{display:block; color:var(--dim); font-size:11px; white-space:nowrap;}') >= 0 && H.indexOf('#headWait.late{color:var(--act);}') >= 0 && H.indexOf('#headWait[data-c="r"]{color:var(--act);}') >= 0 && H.indexOf('h1 > #runcat{grid-column:2; grid-row:1 / span 3;') >= 0 && H.indexOf('<span class="weekjob" id="weekJob">') > H.indexOf('<h1><span id="hTitle">') && /#runcat\{width:80px; height:80px; flex:0 0 auto;/.test(H)
       && H.indexOf('  h1 > #hTitle{display:none;}') > H.indexOf('h1 > #hTitle{grid-column:1; grid-row:1;}') && H.indexOf('  .weekjob{padding-top:0;}') > H.indexOf('.weekjob{display:block; grid-column:1; grid-row:2;')
       && H.indexOf('  .weekjob .wj-end{font-size:18px; font-weight:700; color:#4aa3ff;}') > H.indexOf('.weekjob .wj-end{display:inline;}') && H.indexOf('.weekjob .wj-end{display:inline;}') > H.indexOf('.weekjob .wj-end{display:block; color:#4aa3ff; font-size:11px;')
-      && H.indexOf('  @media (max-width:389px){ .weekjob .wj-end{font-size:min(18px, calc((100vw - 118px) / 14.5));} }') > H.indexOf('  .weekjob .wj-end{font-size:18px; font-weight:700; color:#4aa3ff;}') && H.indexOf('.weekjob .wj-end{display:block; color:#4aa3ff; font-size:11px; font-weight:700; white-space:nowrap;}') >= 0;   /* 枠 1196（v400・本人 12-29 19:03）：一番上の名を消し、終了予定を一番上で 18px・太字・同じ青・一行（nowrap）。後ろに書いた方が勝つので並びも見る */
+      && H.indexOf('  @media (max-width:423px){ .weekjob .wj-end{font-size:min(18px, calc((100vw - 118px) / 17));} }') > H.indexOf('  .weekjob .wj-end{font-size:18px; font-weight:700; color:#4aa3ff;}') && H.indexOf('.weekjob .wj-end{display:block; color:#4aa3ff; font-size:11px; font-weight:700; white-space:nowrap;}') >= 0;   /* 枠 1196（v400・本人 12-29 19:03）：一番上の名を消し、終了予定を一番上で 18px・太字・同じ青・一行（nowrap）。後ろに書いた方が勝つので並びも見る */
     if (hOk) { ok('見出し：一番上の今の仕事の名（#hTitle・作業中・待機中）は出さない（v400・枠 1196）／一番上は終了予定の行（18px・太字・青・一行・390px より狭くて猫に当たる幅だけ左の欄に合わせて小さく）／猫は 80x80・縮まない／行の高さは決め打ちしない（v283：最小は猫の 80px・字の要る分だけ伸びる・直しの輪の行に幅の上限は無い・頭の字は左の欄の行の下・11px・400（セッションの行と同じ）・切らず中で送らない・猫は右の上）'); } else { ng('見出しの固定の指定が無い／違う'); }
     /* 頭の字は短い一言だけ：総当たりで出る字の種類を数え、括弧・次「・刻が一つも無いこと */
     {
@@ -3431,7 +3432,7 @@ try {
         words.push(String(r.headWait || ''));
         if (r.hTitleSpill) { why.push(nm + '：上の見出しの今の仕事の名が切れる／猫に掛かる'); }
         if (r.hTitleShown) { why.push(nm + '：上の見出しに今の仕事の名（作業中・待機中）が出る（枠 1196 で消した）'); }
-        if (r.wjEndM) { const m = r.wjEndM, fsW = w >= 390 ? 18 : Math.min(18, (w - 118) / 14.5); if (Math.abs(m.fs - fsW) > 0.2 || Number(m.fw) < 700 || m.lines !== 1 || m.r > m.catL - 0.5 || m.l < m.hl - 0.5 || Math.abs(m.cx - m.ax) > 2 || Math.abs(m.cy - m.ay) > 2) { why.push(nm + '：終了予定の行が ' + (Math.round(fsW * 10) / 10) + 'px・太字・一行・猫の手前・空きの真ん中（左右も上下も 2px 以内）でない（' + JSON.stringify(m) + '）'); } }   /* 枠 1196（v400）／枠 1212（v403）：一番上に寄せる（top ≦ 1）のをやめ、空きの真ん中 */   /* v289（枠 四百四十五）：折り返してよい。横に溢れる・「…」で切れる・猫に掛かるを咎める */
+        if (r.wjEndM) { const m = r.wjEndM, fsW = w >= 424 ? 18 : Math.min(18, (w - 118) / 17); if (Math.abs(m.fs - fsW) > 0.2 || Number(m.fw) < 700 || m.lines !== 1 || m.r > m.catL - 0.5 || m.l < m.hl - 0.5 || Math.abs(m.cx - m.ax) > 2 || Math.abs(m.cy - m.ay) > 2) { why.push(nm + '：終了予定の行が ' + (Math.round(fsW * 10) / 10) + 'px・太字・一行・猫の手前・空きの真ん中（左右も上下も 2px 以内）でない（' + JSON.stringify(m) + '）'); } }   /* 枠 1196（v400）／枠 1212（v403）：一番上に寄せる（top ≦ 1）のをやめ、空きの真ん中 */   /* v289（枠 四百四十五）：折り返してよい。横に溢れる・「…」で切れる・猫に掛かるを咎める */
         if (typeof r.h1H !== 'number' || Math.abs(r.h1H - r.h1Need) > 2) { why.push(nm + '：見出しの帯の高さが字の要る分でない（帯 ' + r.h1H + '・要る分 ' + r.h1Need + '）'); }   /* v283（枠 四百） */
         if (r.hwCut) { why.push(nm + '：頭の字が帯の中で切れる／送りになる'); }
         if (Math.round(r.catR.w) !== 80 || Math.round(r.catR.h) !== 80) { why.push(nm + '：猫が80x80でない（' + Math.round(r.catR.w) + 'x' + Math.round(r.catR.h) + '）'); }
@@ -3639,8 +3640,24 @@ try {
           if (Math.abs(k.ahead.l - k.cur.r) > 0.1) { why.push('紙 2037：今の色と青の間が空いた（色の右 ' + k.cur.r + '・青の左 ' + k.ahead.l + '）'); }
           if (!k.edgeHit || k.edgeHit[0] !== 'cur' || k.edgeHit[1] !== 'cur' || Math.abs(k.edgeHit[2]) > 0.05) { why.push('紙 2037：境の右上・右下に今の色が無い（' + JSON.stringify(k.edgeHit) + '）'); }
         } else if (rad !== '4px,4px,4px,4px') { why.push('紙 2037：今の色だけなのに角が前と違う（' + rad + '）'); }
+        /* 紙 2038（v420）：青の四つの角が 0／一番上の字は「予定 刻（N%）」で N は青の先（週の今の%＋青）と合う／見込みの元が欠けて青が出ない形では括弧が出ない／一行・猫に重ならない・左の欄に合わせた字の大きさ */
+        if (want > 0 && k.ahead && (k.aheadRad || []).join(',') !== '0px,0px,0px,0px') { why.push('紙 2038：青の角が四つとも 0 でない（' + (k.aheadRad || []).join(',') + '）'); }
+        {
+          const wm = r.wjEndM, wt = wm ? String(wm.t || '') : '', pm = /（([0-9]+)%）$/.exec(wt), hasEnd = nm !== '終了予定が無い';
+          if (!hasEnd) { if (/%|（/.test(wt)) { why.push('紙 2038：刻が無いのに括弧が出た（「' + wt + '」）'); } }
+          else if (!wm) { why.push('紙 2038：一番上の字が無い'); }
+          else {
+            if (!/^予定 (今日 )?[0-9]+月[0-9]+日 [0-9]{2}:[0-9]{2}/.test(wt) || /終了/.test(wt)) { why.push('紙 2038：一番上の字が「予定 刻」でない（「' + wt + '」）'); }
+            if (want > 0) {
+              const expN = Math.round(11 + want), barN = Math.round(parseFloat(k.weekNum) + k.ahead.w / k.bar.w * 100);
+              if (!pm || Number(pm[1]) !== expN || Number(pm[1]) !== barN) { why.push('紙 2038：括弧の%が青の先と合わない（「' + wt + '」・計算 ' + expN + '・棒から ' + barN + '）'); }
+            } else if (pm || /（|%/.test(wt)) { why.push('紙 2038：見込みの元が欠けた形なのに括弧が出た（「' + wt + '」）'); }
+            const fsW = vw >= 424 ? 18 : Math.min(18, (vw - 118) / 17);
+            if (wm.lines !== 1 || wm.r > wm.catL - 0.5 || wm.l < wm.hl - 0.5 || Math.abs(wm.fs - fsW) > 0.2) { why.push('紙 2038：一番上の字が一行に収まらないか猫に重なる（' + JSON.stringify({ t: wt, lines: wm.lines, r: wm.r, catL: wm.catL, l: wm.l, hl: wm.hl, fs: wm.fs, fsW: fsW }) + '）'); }
+          }
+        }
         if ((k.err || []).length) { why.push('コンソールの赤い字：' + k.err.join(' ／ ')); }
-        if (why.length) { ng(nm + '・' + vw + 'px：' + why.join('／')); } else { ok(nm + '・' + vw + 'px：' + (want > 0 ? '青 ' + k.ahead.w + 'px（棒 ' + k.bar.w + 'px の ' + want + '%）が今の色のすぐ先・字なし' : '青は出ない') + '・溢れ 0・赤い字 0'); }
+        if (why.length) { ng(nm + '・' + vw + 'px：' + why.join('／')); } else { ok(nm + '・' + vw + 'px：' + (want > 0 ? '青 ' + k.ahead.w + 'px（棒 ' + k.bar.w + 'px の ' + want + '%）が今の色のすぐ先・字なし・角は四つとも 0' : '青は出ない') + '・一番上「' + ((r.wjEndM && r.wjEndM.t) || '') + '」・溢れ 0・赤い字 0'); }
       }
     }
   }
@@ -4043,7 +4060,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       if (okc) { ok('週の使用量を小数で：換算 k が立てば「今まで 0.3%」「見込み 約0.2%」・点が1つなら k なし・k が立たない間は整数のまま・終わると額の差が実測に残る'); }
       else { ng('週の使用量の小数が違う：' + JSON.stringify([kk, k0, c1.view, c2.view, c3.finish, c4.view])); }
     }
-    if (html.indexOf('id="weekJob"') >= 0 && html.indexOf('id="wjEst"') >= 0 && html.indexOf('panelView.weekJob') >= 0 && html.indexOf('.weekjob[hidden]{display:none;}') >= 0 && html.indexOf('id="wjEnd"') >= 0 && html.indexOf("eAt ? ('終了予定 ' + eAt) : (wjNo ? '終了予定 未記入' : '')") >= 0 && html.indexOf('.weekjob .wj-end:empty{display:none;}') >= 0 && html.indexOf('.wj-end:empty{display:none;}') >= 0) { ok('パネル：「返事パネル」の字の下に #weekJob（見込み・今まで）を state.json の panelView.weekJob から出す字面がある'); }
+    if (html.indexOf('id="weekJob"') >= 0 && html.indexOf('id="wjEst"') >= 0 && html.indexOf('panelView.weekJob') >= 0 && html.indexOf('.weekjob[hidden]{display:none;}') >= 0 && html.indexOf('id="wjEnd"') >= 0 && html.indexOf("eAt ? ('予定 ' + eAt + wjPctT) : (wjNo ? '予定 未記入' : '')") >= 0 && html.indexOf('.weekjob .wj-end:empty{display:none;}') >= 0 && html.indexOf('.wj-end:empty{display:none;}') >= 0) { ok('パネル：「返事パネル」の字の下に #weekJob（見込み・今まで）を state.json の panelView.weekJob から出す字面がある'); }
     else { ng('パネルの週の使用量の字面が無い'); }
   }
   /* v295（枠 515・棚 45）：今の枠の5時間枠の使用量（fuseStep・fuseCalc は純粋）。作り値：リセット前の最後の値が分かる時（80→95→リセット→10＝25%）／分からない時（80→リセット→10＝(100-80)+10＝約30%・見当の印）／

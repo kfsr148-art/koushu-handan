@@ -66,6 +66,7 @@
   function weekBarHtml(p) {
     var a = 0, W = lastWeekAhead, C = window.PanelCore;
     try { if (W && C && C.weekAhead) { a = C.weekAhead(p, W.rate, W.end, Date.now() / 1000); } } catch (e) { a = 0; }
+    wjPctT = a > 0 ? '（' + Math.round(p + a) + '%）' : '';   /* 紙 2038（v420）：一番上の字の%は青の先と同じ見込み（今の%＋青）。元の値が欠けて青が出ない時は括弧も出さない */
     return '<span class="u-bar u-wk"><i class="' + usageTone(p) + '" style="width:' + p + '%"></i>' + (a > 0 ? '<i class="u-ahead" style="width:' + a + '%"></i>' : '') + '</span>';
   }
 
@@ -74,7 +75,8 @@
     var box = $('usageTag');
     var msg = $('usageMsg');   /* v362（枠 917・2026-12-19 本人「これも使ってないんで消しちゃって」）：取得の刻の行（#usageWhen）は消した。鍵切れ（HTTP 401・403）は鍵の見張りが知らせる */
     if (!box || !msg) { return; }
-    if (!u) { box.hidden = true; msg.hidden = true; return; }
+    wjPctT = '';   /* 紙 2038（v420）：週の棒を塗り直す時は一度空にして引き直す */
+    if (!u) { box.hidden = true; msg.hidden = true; try { paintWjDay(); } catch (e) { } return; }
     /* 値の入っていない本文を 0% として描かない（v107・使用量の空振り-1）。
        ＊2026-09-02 03:06〜、HTTP 200 のまま全枠が 0 ／ resets_at が null の本文が返り続けた。
          ウィジェットもここも「0%」と出していたが、読めていないだけで 0% ではない。
@@ -126,6 +128,7 @@
       msg.hidden = true;
     }
     fitUsage();
+    try { paintWjDay(); } catch (e) { }   /* 紙 2038（v420）：使用量が後から届いた時も一番上の「（N%）」を引き直す */
   }
 
   /* usage.json は state.json とは別の口。読めなければ黙って畳む。 */
