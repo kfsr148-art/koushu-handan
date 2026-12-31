@@ -160,5 +160,5 @@ async function main(argv) {
   process.stdout.write(json ? JSON.stringify(res) + '\n' : hyou(res) + '\n');
 }
 
-module.exports = { kazoe, hyou, hajimeLine, norm, markOf, locksIn };
+module.exports = { kazoe, hyou, hajimeLine, norm, markOf, locksIn, readProcs };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { process.stderr.write(String(e && e.stack || e) + '\n'); process.exit(1); });
