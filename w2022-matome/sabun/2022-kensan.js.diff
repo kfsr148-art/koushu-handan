@@ -1,0 +1,89 @@
+diff --git mae/kensan.js ato/kensan.js
+index 6999de10e..4469a70b5 100644
+--- mae/kensan.js
++++ ato/kensan.js
+@@ -90,7 +90,9 @@ function judge(text, dir) {
+   if (code !== 0 && !emptyOk) return { kekka: '合わない', why: `命令が落ちた（番号 ${code}）：${(r.stderr || '').trim().slice(0, 160)}`, cmd, want };
+   if (/^\d+$/.test(want)) {
+     const lines = out ? out.split(/\r?\n/).map(s => s.trim()).filter(Boolean) : [];
+-    const n = lines.length === 1 && /^\d+$/.test(lines[0]) ? +lines[0] : lines.length;
++    // 紙 2015：git grep -c（--count）は「<木>:<道>:<数>」の行を出すので、行の終わりの数を足した物を出た数にする。
++    const cnt = args.includes('grep') && (args.includes('-c') || args.includes('--count')) && lines.length && lines.every(s => /:\d+$/.test(s));
++    const n = cnt ? lines.reduce((s, x) => s + +x.match(/:(\d+)$/)[1], 0) : lines.length === 1 && /^\d+$/.test(lines[0]) ? +lines[0] : lines.length;
+     return { kekka: n === +want ? '合う' : '合わない', why: `出た数 ${n}`, cmd, want, got: out.slice(0, 200) };
+   }
+   return { kekka: out.includes(want) ? '合う' : '合わない', why: out.includes(want) ? '字が在る' : '字が無い', cmd, want, got: out.slice(0, 200) };
+@@ -113,11 +115,44 @@ function kazoe(jl) {
+   }
+   return { hi, n };
+ }
++// 紙 2017：確かめを走らせた所の版（head・om＝origin/main・kaki＝書きかけの行の数）。読めない欄は null。
++function g(dir, args) {
++  const r = cp.spawnSync('git', args, { cwd: dir, shell: false, timeout: 10000, encoding: 'utf8', windowsHide: true, env: Object.assign({}, process.env, { GIT_OPTIONAL_LOCKS: '0', GIT_TERMINAL_PROMPT: '0' }) });
++  return r.error ? { code: -1, out: '' } : { code: r.status, out: (r.stdout || '').trim() };
++}
++function ban(dir, kakimo) {
++  const t = g(dir, ['rev-parse', 'HEAD', 'refs/remotes/origin/main']), two = t.code === 0 ? t.out.split(/\r?\n/) : [];
++  const one = k => { const r = g(dir, ['rev-parse', '--verify', '-q', k]); return r.code === 0 ? r.out : null; };
++  const b = two.length === 2 ? { head: two[0], om: two[1] } : { head: one('HEAD'), om: one('refs/remotes/origin/main') };
++  if (kakimo) { const s = g(dir, ['status', '--porcelain', '--untracked-files=normal']); b.kaki = s.code === 0 ? (s.out ? s.out.split(/\r?\n/).length : 0) : null; }
++  return b;
++}
++// 紙 2017：確かめた後に版が main で替わっていれば訳を並べる（止めない・取り消さない・結果は変えない）。
++function maeOf(dir, b0, omAto, cmd) {
++  const mae = [], s = x => String(x).slice(0, 9);
++  if (b0.om && omAto && b0.om !== omAto) mae.push('om-susunda:' + s(b0.om) + '..' + s(omAto));
++  if (omAto && b0.head && b0.head !== omAto && g(dir, ['merge-base', '--is-ancestor', b0.head, omAto]).code === 1) mae.push('head-nashi:' + s(b0.head));
++  for (const t of (cmd && split(cmd)) || []) {
++    const m = t.match(/^([0-9a-f]{7,40})(?=$|[:^~])/); if (!m || !omAto) continue;
++    const c = g(dir, ['rev-parse', '--verify', '-q', m[1] + '^{commit}']);
++    if (c.code === 0 && g(dir, ['merge-base', '--is-ancestor', c.out, omAto]).code === 1) mae.push('mei-nashi:' + m[1]);
++  }
++  return mae;
++}
++// 紙 2016：締まった日の当たりを紙の種ごとに <置き場>/atari-hi.tsv へ足す（日に一度だけ行が増える・atari.js が横に在る時だけ・
++//   書けなくても結果の番号と記録は変えない）
++function atariTasu(dir) {
++  try {
++    const path = require('path'), f = path.join(__dirname, 'atari.js');
++    if (fs.existsSync(f)) require(f).tasu(path.join(dir, 'atari-hi.tsv'), { kiroku: dir, jobs: path.join(dir, '..', 'nidaime-jobs') });
++  } catch { }
++}
+ function kiroku(dir, na, res, ms) {
+   const path = require('path');
+   const jl = path.join(dir, 'kensan.jsonl'), hj = path.join(dir, 'kensan-hi.json');
+   const d = new Date();
+   const row = { hi: hiOf(d), toki: pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()), na: String(na || '').slice(0, 80), kekka: res.kekka, ms };
++  if (res.ban) { row.head = res.ban.head; row.om = res.ban.om; row.kaki = res.ban.kaki; if (res.mae && res.mae.length) row.mae = res.mae; }   // 紙 2017
+   fs.mkdirSync(dir, { recursive: true });
+   fs.appendFileSync(jl, JSON.stringify(row) + '\n', 'utf8');   // 一度の追い書き（O_APPEND）
+   for (let i = 0; i < 20; i++) {
+@@ -129,7 +164,7 @@ function kiroku(dir, na, res, ms) {
+     } catch { try { fs.unlinkSync(tmp); } catch { } }
+     let ok = false;
+     try { ok = JSON.parse(fs.readFileSync(hj, 'utf8')).gyou === kazoe(jl).n; } catch { ok = false; }
+-    if (ok) return true;
++    if (ok) { atariTasu(dir); return true; }
+     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20 + Math.floor(Math.random() * 60));
+   }
+   return false;
+@@ -143,14 +178,16 @@ if (require.main === module) {
+   const dir = opt('--dir') || process.cwd();
+   if (!file) { console.error('使い方：node kensan.js <返りのファイル> [--dir <所>] [--json] [--kiroku <置き場> --na <名>]'); process.exit(3); }
+   const t0 = Date.now();
+-  let res;
++  let res, b0 = null;
++  try { b0 = ban(dir, true); } catch { b0 = null; }   // 紙 2017：走らせる前の版
+   try { res = judge(fs.readFileSync(file, 'utf8'), dir); } catch (e) { res = { kekka: '形が無い', why: '返りが読めない：' + e.code }; }
++  if (b0) { try { res.ban = b0; const m = maeOf(dir, b0, ban(dir, false).om, res.cmd); if (m.length) res.mae = m; } catch { } }
+   const ms = Date.now() - t0;
+   res.ms = ms;
+   const kd = opt('--kiroku');
+   if (kd) { try { res.kiroku = kiroku(kd, opt('--na'), res, ms) ? 'ok' : 'kazu-zure'; } catch (e) { res.kiroku = 'kakenai:' + (e.code || e.message); } }
+   if (a.includes('--json')) console.log(JSON.stringify(res));
+-  else console.log(`${res.kekka}\t${res.why}\t${res.cmd || ''}`);
++  else console.log(`${res.kekka}\t${res.why}\t${res.cmd || ''}` + (res.mae ? `\t前の版で確かめた（${res.mae.join('・')}）` : ''));
+   process.exit({ '合う': 0, '合わない': 1, '走らせない': 2, '形が無い': 3 }[res.kekka]);
+ }
+-module.exports = { judge, allowed, extract, split, kiroku, kazoe };
++module.exports = { judge, allowed, extract, split, kiroku, kazoe, ban, maeOf };

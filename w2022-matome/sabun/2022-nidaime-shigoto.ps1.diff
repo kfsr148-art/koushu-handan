@@ -1,0 +1,70 @@
+diff --git mae/nidaime-shigoto.ps1 ato/nidaime-shigoto.ps1
+index cc8d237e8..77e3256ed 100644
+--- mae/nidaime-shigoto.ps1
++++ ato/nidaime-shigoto.ps1
+@@ -461,6 +461,7 @@ function Test-Kensan([string]$name, [string]$answer) {
+     if (-not (Test-Path -LiteralPath $kj)) { return }
+     $nd = Get-Command node -ErrorAction SilentlyContinue
+     if (-not $nd) { Log ('w1982 kensan ' + $name + ': no node'); return }
++    Test-Okure $name 'kensan'   # w2015: tell only, before the check runs in the place
+     $kf = Join-Path $Root ('nidaime-kensan-' + $Slot + '.txt')
+     [IO.File]::WriteAllText($kf, $answer, $U8)
+     $kd = Join-Path $Root 'iki'
+@@ -479,6 +480,48 @@ function Test-Kensan([string]$name, [string]$answer) {
+     Log ('w1982 kensan ' + $name + ' exit ' + $pr.ExitCode + ' ' + $kk + ' (' + $sw.ElapsedMilliseconds + ' ms in all, record only)')
+   } catch { Log ('w1982 kensan ' + $name + ' threw: ' + $_.Exception.Message) }
+ }
++# w2015: how far origin/main of the place ($HandanDir) is behind the real main (okure.js: git ls-remote, gh compare
++#   only when the commits are not here). TELL ONLY: one log line when 1 commit or more; nothing is stopped, fetched
++#   or taken in. One row to <Root>\iki\okure.jsonl each time. No okure.js / no node -> nothing. Cut after 30 s.
++function Test-Okure([string]$name, [string]$toki) {
++  try {
++    $oj = Join-Path $Root 'okure.js'
++    if (-not (Test-Path -LiteralPath $oj)) { return }
++    $nd = Get-Command node -ErrorAction SilentlyContinue
++    if (-not $nd) { return }
++    $psi = New-Object System.Diagnostics.ProcessStartInfo
++    $psi.FileName = $nd.Source
++    $psi.Arguments = ('"' + $oj + '" --dir "' + $HandanDir + '" --kiroku "' + (Join-Path $Root 'iki') + '" --na "' + ($name -replace '"', '') + '" --toki ' + $toki)
++    $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true; $psi.CreateNoWindow = $true
++    $psi.StandardOutputEncoding = $U8
++    $pr = [Diagnostics.Process]::Start($psi)
++    $so = $pr.StandardOutput.ReadToEndAsync(); $null = $pr.StandardError.ReadToEndAsync()
++    if (-not $pr.WaitForExit(30000)) { try { $pr.Kill() } catch { }; Log ('w2015 okure ' + $name + ' ' + $toki + ': cut at 30 s'); return }
++    $o = ''; try { $o = ([string]$so.Result).Trim() } catch { $o = '' }
++    if ($o) { Log ('w2015 okure ' + $name + ' ' + $toki + ': ' + $o) }
++  } catch { Log ('w2015 okure ' + $name + ' threw: ' + $_.Exception.Message) }
++}
++# w2022 (paper 2014): old locks at the start of a paper (rokutsu\jou.js --hajime). TELL ONLY: one log line when the
++#   place (or its common git dir) has a lock older than 2 minutes with no live owner; nothing is taken off, renamed
++#   or stopped. No rokutsu\jou.js / no node -> nothing. Cut after 30 s.
++function Test-JouHajime([string]$name) {
++  try {
++    $jj = Join-Path $Root 'rokutsu\jou.js'
++    if (-not (Test-Path -LiteralPath $jj)) { return }
++    $nd = Get-Command node -ErrorAction SilentlyContinue
++    if (-not $nd) { return }
++    $psi = New-Object System.Diagnostics.ProcessStartInfo
++    $psi.FileName = $nd.Source
++    $psi.Arguments = ('"' + $jj + '" --hajime "' + $HandanDir + '"')
++    $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true; $psi.CreateNoWindow = $true
++    $psi.StandardOutputEncoding = $U8
++    $pr = [Diagnostics.Process]::Start($psi)
++    $so = $pr.StandardOutput.ReadToEndAsync(); $null = $pr.StandardError.ReadToEndAsync()
++    if (-not $pr.WaitForExit(30000)) { try { $pr.Kill() } catch { }; Log ('w2014 jou ' + $name + ': cut at 30 s'); return }
++    $o = ''; try { $o = ([string]$so.Result).Trim() } catch { $o = '' }
++    if ($o) { Log ('w2014 jou ' + $name + ': ' + $o) }
++  } catch { Log ('w2014 jou ' + $name + ' threw: ' + $_.Exception.Message) }
++}
+ # ==== end of the claim helper ====
+ $U8     = New-Object System.Text.UTF8Encoding($false)
+ function J([string]$s) { return [regex]::Unescape($s) }
+@@ -2026,6 +2069,8 @@ try {
+     }
+     $HandanDir = $script:sgb.Dir
+     Log ('w1905: ' + $pick + ' works in ' + $HandanDir + ' on ' + $e.Branch + ' at ' + $e.Head)
++    Test-Okure $pick 'hajime'   # w2015: tell only
++    Test-JouHajime $pick   # w2022 (paper 2014): tell only
+   }
+ 
+   # ---- w1039 (6): an answer from an earlier run of THIS paper is put without starting claude.

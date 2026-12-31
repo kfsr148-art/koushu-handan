@@ -1,0 +1,14 @@
+diff --git mae/nokori.js ato/nokori.js
+index 65ff97db2..eba541b62 100644
+--- mae/nokori.js
++++ ato/nokori.js
+@@ -26,7 +26,8 @@ const fs = require('fs'), path = require('path'), os = require('os'), cp = requi
+ 
+ const HOME = os.homedir();
+ const MAHJONG = path.join(HOME, 'Desktop', 'mahjong');
+-const WT_LEFT = ['index.lock', 'HEAD.lock', 'ORIG_HEAD.lock', 'rebase-merge', 'rebase-apply', 'MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'BISECT_LOG', 'sequencer'];
++// 紙 2014：sparse-checkout の錠（作業場の git dir の info/sparse-checkout.lock）も数える（古いと sparse-checkout add が止まる）
++const WT_LEFT = ['index.lock', 'info/sparse-checkout.lock', 'HEAD.lock', 'ORIG_HEAD.lock', 'rebase-merge', 'rebase-apply', 'MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'BISECT_LOG', 'sequencer'];
+ const COMMON_LEFT = ['packed-refs.lock', 'config.lock', 'shallow.lock', 'FETCH_HEAD.lock'];
+ 
+ function norm(p) { return String(p || '').trim().replace(/\\/g, '/').replace(/^\/([a-zA-Z])\//, '$1:/').replace(/\/+$/, '').toLowerCase(); }

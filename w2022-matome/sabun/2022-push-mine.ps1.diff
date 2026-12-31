@@ -1,0 +1,43 @@
+diff --git mae/push-mine.ps1 ato/push-mine.ps1
+index e0e8717b9..79188d0d3 100644
+--- mae/push-mine.ps1
++++ ato/push-mine.ps1
+@@ -95,6 +95,22 @@ function Restore-Dirty([string]$Repo, [hashtable]$Keep) {
+   }
+   return @{ Msgs = $msgs; Bad = $bad }
+ }
++function Show-OshimaeYomi([string]$Repo) {
++  # 紙 2018：取り込みの前に HEAD と origin/main を git merge-tree --write-tree で合わせてみて、ぶつかるファイルの名を一行ずつ出す（知らせるだけ）。
++  #   merge-tree は木を倉に書くだけで、手元の木・索引・枝・HEAD は変えない。0＝ぶつかり無し・1＝在り。ほか（命令の無い古い git の 129 など）は黙って飛ばす。
++  $keepRc = $global:LASTEXITCODE
++  $t0 = Get-Date
++  $m = Invoke-GitLines @('-C', $Repo, '-c', 'core.quotepath=false', 'merge-tree', '--write-tree', '--name-only', '--no-messages', 'HEAD', 'origin/main')
++  $sec = [Math]::Round(((Get-Date) - $t0).TotalSeconds, 2)
++  if ($m.Lines.Count -lt 1 -or ([string]$m.Lines[0]).Trim() -notmatch '^[0-9a-f]{40,64}$') { $global:LASTEXITCODE = $keepRc; return }   # 一行目が木の名でない（名の無い ref など）も黙って飛ばす
++  if ($m.Code -eq 0) { Write-Output ('押す前の読み（紙 2018）：origin/main とのぶつかり無し（' + $sec + ' 秒）') }
++  elseif ($m.Code -eq 1) {
++    $names = @($m.Lines | Select-Object -Skip 1 | Where-Object { $_ } | Select-Object -Unique)
++    Write-Output ('押す前の読み（紙 2018）：origin/main とぶつかるファイル ' + $names.Count + ' 本（知らせるだけ・取り込みは今までどおり・' + $sec + ' 秒）')
++    foreach ($nm in $names) { Write-Output ('  ぶつかり：' + $nm) }
++  }
++  $global:LASTEXITCODE = $keepRc
++}
+ 
+ try {
+   $isKH = ((Split-Path -Leaf $Repo.TrimEnd('\', '/')) -ieq 'koushu-handan')
+@@ -120,6 +136,7 @@ try {
+     if ($LASTEXITCODE -ne 0) { Write-Output 'fetch が通らなかった。押していない'; exit 8 }
+     & git.exe -C $Repo merge-base --is-ancestor origin/main HEAD
+     if ($LASTEXITCODE -ne 0) {
++      Show-OshimaeYomi $Repo   # 紙 2018：知らせるだけ
+       if (-not (Test-Path -LiteralPath $bash) -or -not (Test-Path -LiteralPath $heavy)) { Write-Output 'git-heavy.sh か bash が無い。取り込まずに止めた。押していない'; exit 8 }
+       & $bash $heavy --repo $repoF -- rebase -q --autostash origin/main
+       $rb = $LASTEXITCODE
+@@ -194,6 +211,7 @@ try {
+     if ($LASTEXITCODE -ne 0) { Write-Output 'fetch が通らなかった。押し直さない'; exit $code }
+     $new = @(& git.exe -C $Repo rev-list HEAD..origin/main)
+     if ($new.Count -eq 0 -or -not $new[0]) { Write-Output '追い越しの字は出たが、origin/main に手元に無い commit が無い。押し直さない'; exit $code }
++    Show-OshimaeYomi $Repo   # 紙 2018：知らせるだけ
+     $theirs = @(& git.exe -C $Repo -c core.quotepath=false diff --name-only 'HEAD...origin/main' | Where-Object { $_ })
+     $mine = @(& git.exe -C $Repo -c core.quotepath=false diff --name-only 'origin/main...HEAD' | Where-Object { $_ })
+     $same = @($mine | Where-Object { $theirs -contains $_ })
