@@ -1,0 +1,9 @@
+12-31 10:44:35 hairu（commit b93c1f4af・SHA256 cc9d031c）
+  ireru26: 入れた（十九とも後の字・settings.json の hooks.Stop の後ろに一組・ps1 と js の構文の誤り 0・置いた 20・写し ~\AppData\Local\Temp\w1993-ichigyou\ie-24pp\backup-w1993-20261231-104418）
+  後の字： kensan.js 93f1d020 kami-matsu.js eba81d5f hooks-w1166/sumi-gate.js 688e8c92 hooks-w1166/block-wait.js 5627ffe5 nidaime-shigoto.ps1 0cd24d69 nidaime-iki.ps1 0a3ff4ce reboot-soon.js 789a2fc6 settings.json 0a46cc4f・settings の形 ato
+12-31 10:44:52 nidome（commit b93c1f4af・SHA256 cc9d031c）
+  ireru26: 入れていない：もう入っている（十九とも後の字・settings.json の一組も在る）。何も変えていない
+  後の字： kensan.js 93f1d020 kami-matsu.js eba81d5f hooks-w1166/sumi-gate.js 688e8c92 hooks-w1166/block-wait.js 5627ffe5 nidaime-shigoto.ps1 0cd24d69 nidaime-iki.ps1 0a3ff4ce reboot-soon.js 789a2fc6 settings.json 0a46cc4f・settings の形 ato
+12-31 10:45:20 modosu（commit b93c1f4af・SHA256 cc9d031c）
+  ireru26: 戻した（16 のファイルを入れる前の字に戻した・settings.json は sumi-gate の一組だけ抜いた・前に無かった物は消さずに残した・写し ~\AppData\Local\Temp\w1993-ichigyou\ie-24pp\backup-w1993-modosu-20261231-104509）
+  後の字： kensan.js 93f1d020 kami-matsu.js eba81d5f hooks-w1166/sumi-gate.js 688e8c92 hooks-w1166/block-wait.js d25228c2 nidaime-shigoto.ps1 19e90426 nidaime-iki.ps1 2aefa3a7 reboot-soon.js e01494bb settings.json 3b2596a8・settings の形 mae

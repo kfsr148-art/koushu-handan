@@ -111,7 +111,22 @@ ireru26 で入れた後の写しの家の字だけを使い、一枚の紙の流
 
 ## 7 貼る一行（本人が PowerShell の窓に貼る）
 
-（押した後の commit の印で、次の commit に書き足す）
+GitHub の commit `b93c1f4af43b46fb97ae6720b10165da42fddc49`（main に在る番号）から `ireru26.ps1` を取り、SHA256 が `cc9d031c1f93dcbe2381b0cbf77ea64597e1d31e121926c784d71cfe292deb7e` の時だけ走らせる（違えば走らせない）。中で紙の走りが終わるまで 10 秒おきに 60 分まで待つ。**紙 1980・1981・1982・1983・1984 の一行はどれも貼らず、これ一つだけを貼る**（どれかを先に貼ってあっても入る）。
+
+```
+$c='b93c1f4af43b46fb97ae6720b10165da42fddc49';$f="$env:TEMP\ireru26-matome.ps1";iwr -UseB "https://raw.githubusercontent.com/kfsr148-art/koushu-handan/$c/w1993-matome/ireru26.ps1" -OutF $f;if((Get-FileHash $f).Hash-eq'cc9d031c1f93dcbe2381b0cbf77ea64597e1d31e121926c784d71cfe292deb7e'){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA違い・走らせていない'}
+```
+
+最後に `ireru26: 入れた（十九とも後の字・…）` と出れば済み。`待っている（…）` の行が出ている間は紙の走りを待っている（60 分まで）。
+
+### 7-1 貼る一行を写しの家で頭から終わりまで通した（12-31 10:44・`tameshi/ichigyou.sh`・`tameshi/kekka-ichigyou.txt`）
+上の一行の終わりに `-Ie <写しの家> -NoKekka` だけを足して（ほかは一字も変えず GitHub の raw から取って）回した。本物の `~/.claude` の字は回した後も前と同じ（十九・settings `3b2596a8`・`ireru26.log` と `backup-w1993-*` は無いまま）。
+
+| 家 | 結果 |
+|---|---|
+| 本物の今の二代目の字の写し | `ireru26: 入れた（十九とも後の字・settings.json の hooks.Stop の後ろに一組・ps1 と js の構文の誤り 0・置いた 20・…）`・block-wait `5627ffe5`・shigoto `0cd24d69`・iki `0a3ff4ce`・reboot-soon `789a2fc6`・settings の形 `ato` |
+| 同じ家にもう一度 | `ireru26: 入れていない：もう入っている（十九とも後の字・settings.json の一組も在る）。何も変えていない` |
+| 同じ家で戻し方（`-Modosu` を足す） | `ireru26: 戻した（16 のファイルを入れる前の字に戻した・settings.json は sumi-gate の一組だけ抜いた・…）`・block-wait `d25228c2`・shigoto `19e90426`・settings `3b2596a8`（前と一字も違わない）・形 `mae` |
 
 ## 戻し方（二代目）
-上の一行の `-Commit $c` の後ろに ` -Modosu` を足して貼る（一番新しい `~\.claude\backup-w1993-<刻>\` の字へ戻す・settings.json は足した一組だけ抜く）。
+上の一行の `-Commit $c` の後ろに ` -Modosu` を足して貼る（一番新しい `~\.claude\backup-w1993-<刻>\` の字へ戻す・settings.json は足した一組だけ抜く・前に無かった kensan.js・kami-matsu.js・sumi-gate.js は消さずに残し、戻った字からは引かれない）。
