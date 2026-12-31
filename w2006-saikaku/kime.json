@@ -1,0 +1,13 @@
+{
+ "yomikae": {
+  "setsumei": "命令の中のこの名と、写しで commit に解ける 7〜40 字の番号を、見る main の commit に読み替える（commit そのものを見る命令は読み替えず、main に在るかを見る）",
+  "ugoku": ["HEAD", "@", "main", "origin/main", "origin/HEAD", "FETCH_HEAD"]
+ },
+ "atarimae": {
+  "setsumei": "前は合って今は合わない物のうち、これに当たる物は崩れと数えない（版が進んで当たり前に替わる字）",
+  "ban_no_file": ["ver.txt", "panel-ver.txt", "latest-name.txt"],
+  "ban_no_ji": ["data-ver", "verTag", "PANEL_VER"],
+  "ban_no_katachi": ["^v[0-9]{3,5}$"],
+  "kazu_ga_fueta": true
+ }
+}

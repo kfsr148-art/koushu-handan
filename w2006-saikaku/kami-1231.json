@@ -1,0 +1,494 @@
+[
+ {
+  "na": "1941-m4a-oshimodoshi-yomu.md",
+  "toki": "2026-12-31 00:15",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1942-check-yml-dan-yomu.md",
+  "toki": "2026-12-31 00:16",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1943-mimi3-yomi.md",
+  "toki": "2026-12-31 00:19",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1944-koe-606.md",
+  "toki": "2026-12-31 00:20",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1945-ireru23.md",
+  "toki": "2026-12-31 01:22",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1946-ichi-naoshi.md",
+  "toki": "2026-12-31 00:18",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1947-mimi2-tsukiawase.md",
+  "toki": "2026-12-31 00:22",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1948-tome-yomu.md",
+  "toki": "2026-12-31 00:23",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1949-hojuu-nagare-yomu.md",
+  "toki": "2026-12-31 01:34",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1950-hori-kusari-yomu.md",
+  "toki": "2026-12-31 01:34",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1951-hikae-ochi-yomu.md",
+  "toki": "2026-12-31 01:52",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1952-nokosu-bangou-yomu.md",
+  "toki": "2026-12-31 01:56",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1953-koe-7068.md",
+  "toki": "2026-12-31 02:03",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1954-hikae-at-kieru-yomu.md",
+  "toki": "2026-12-31 02:18",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1954-koe-606-2.md",
+  "toki": "2026-12-31 02:04",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1955-jouchuu-yomikomi-yomu.md",
+  "toki": "2026-12-31 02:19",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1956-hori-zero-kazoe-yomu.md",
+  "toki": "2026-12-31 02:35",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1957-hori-atarashii-kime-yomu.md",
+  "toki": "2026-12-31 02:37",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1958-tsukusu-kotoba-yomu.md",
+  "toki": "2026-12-31 02:56",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1959-kumo-check-yomu.md",
+  "toki": "2026-12-31 02:58",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1960-tsukusu-jikan-yomu.md",
+  "toki": "2026-12-31 03:14",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1961-tetsudai-saisoku-yomu.md",
+  "toki": "2026-12-31 03:16",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1962-haishin-ban-yomu.md",
+  "toki": "2026-12-31 03:35",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1963-tomari-nokori-yomu.md",
+  "toki": "2026-12-31 03:37",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1964-horisaki-kireta-yomu.md",
+  "toki": "2026-12-31 04:05",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1964-koe-oshi.md",
+  "toki": "2026-12-31 04:02",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1965-hokan-5.md",
+  "toki": "2026-12-31 04:04",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1965-horidashi-tore-daka-yomu.md",
+  "toki": "2026-12-31 04:06",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1966-an-yukue-yomu.md",
+  "toki": "2026-12-31 04:24",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1967-fuda-kazu-yomu.md",
+  "toki": "2026-12-31 04:25",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1968-tana-chakushu-yomu.md",
+  "toki": "2026-12-31 04:38",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1969-home-kawari-yomu.md",
+  "toki": "2026-12-31 04:40",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1970-kumo-check-ima-yomu.md",
+  "toki": "2026-12-31 04:58",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1971-koe-m4a-ochi-yomu.md",
+  "toki": "2026-12-31 05:11",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1972-haishin-torikeshi-yomu.md",
+  "toki": "2026-12-31 05:13",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1973-koe-3594.md",
+  "toki": "2026-12-31 05:17",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1974-mimi2-kumikomi.md",
+  "toki": "2026-12-31 05:18",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1975-koe-saisou-moto-yomu.md",
+  "toki": "2026-12-31 05:34",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1976-koe-31.md",
+  "toki": "2026-12-31 06:09",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1977-kotoba-526.md",
+  "toki": "2026-12-31 06:10",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1978-osu-1667.md",
+  "toki": "2026-12-31 07:05",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1979-mimi3-shitaku.md",
+  "toki": "2026-12-31 07:07",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1980-byou-60.md",
+  "toki": "2026-12-31 10:03",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1981-sumi-ireru.md",
+  "toki": "2026-12-31 08:55",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1982-kensan-ireru.md",
+  "toki": "2026-12-31 08:56",
+  "cmd": "git ls-tree --name-only HEAD w1982-kensan/ireru24.ps1",
+  "want": "w1982-kensan/ireru24.ps1"
+ },
+ {
+  "na": "1983-5ji-kesu.md",
+  "toki": "2026-12-31 08:58",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1984-matsu-tsugi.md",
+  "toki": "2026-12-31 10:04",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1985-kugiri.md",
+  "toki": "2026-12-31 09:08",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1986-nai-sagasu.md",
+  "toki": "2026-12-31 09:10",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1987-ochi-sudoori-yomu.md",
+  "toki": "2026-12-31 09:11",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1988-ichi-4nin.md",
+  "toki": "2026-12-31 09:22",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1989-touroku-tsunagi.md",
+  "toki": "2026-12-31 10:05",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1990-stable-tsuki1.md",
+  "toki": "2026-12-31 09:34",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1991-osu-futatsu.md",
+  "toki": "2026-12-31 10:06",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1992-kugiri-2.md",
+  "toki": "2026-12-31 10:07",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1993-matome-26.md",
+  "toki": "2026-12-31 10:22",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1994-touroku-2.md",
+  "toki": "2026-12-31 10:23",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1995-stable-osu.md",
+  "toki": "2026-12-31 10:24",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "1996-kugiri-3.md",
+  "toki": "2026-12-31 10:53",
+  "cmd": "git grep -n \"NAME= が引用の外なら代入\" 09281b9e5 -- w1985-kugiri/ato/kugiri.js",
+  "want": "引用の外なら代入"
+ },
+ {
+  "na": "1997-touroku-3.md",
+  "toki": "2026-12-31 11:16",
+  "cmd": "git grep -n \"合う 41・止めすぎ 0・見逃し 0\" abca59992 -- w1994-touroku/README.md",
+  "want": "合う 41・止めすぎ 0・見逃し 0"
+ },
+ {
+  "na": "1998-matome-27.md",
+  "toki": "2026-12-31 11:39",
+  "cmd": "git grep -n bcbaa724e57ab0391c9446e8b4af0e08ec85c11a2a13b5cc8c750b04f2ef875b a0a29509b -- w1998-matome/README.md",
+  "want": "b7a5e250a98a389208cc25dfb605916dc7c739f1"
+ },
+ {
+  "na": "1999-ichi-4nin-2.md",
+  "toki": "2026-12-31 12:46",
+  "cmd": "git grep 455c31bcf4152014c42483bac939a416d16bc2f9c2254e85d81fa693ad83084c 1358d933c -- w1988-ichi/README.md",
+  "want": "455c31bcf4152014c42483bac939a416d16bc2f9c2254e85d81fa693ad83084c"
+ },
+ {
+  "na": "2000-katazuke-oki.md",
+  "toki": "2026-12-31 11:41",
+  "cmd": "git ls-tree origin/main -- w1888-katazuke/katazuke-oki.yml",
+  "want": "86dbf126b36d8ff0c517078b4a1da27e4f6b8e96"
+ },
+ {
+  "na": "2001-ichi-4nin-3.md",
+  "toki": "2026-12-31 13:17",
+  "cmd": "git grep 失われた変更 00e571d5c -- w1988-ichi/tameshi/kekka-juuroku28.txt",
+  "want": "紙 16・main に入った 16・二重に取った紙 0・取られなかった紙 0・失われた変更 0"
+ },
+ {
+  "na": "2002-ichi-hatarakite.md",
+  "toki": "2026-12-31 14:18",
+  "cmd": "git grep -c Test-Yuzuri 5b1ee4230 -- w2002-ichi/ato/nidaime-shigoto.ps1",
+  "want": "5b1ee4230:w2002-ichi/ato/nidaime-shigoto.ps1:2"
+ },
+ {
+  "na": "2003-ichi-hitotsu.md",
+  "toki": "2026-12-31 15:00",
+  "cmd": "git grep -c a393c951289662a7742f3f87bd46b34fec610d91bfb18213f79c28b9be204957 07e69a32e -- w2002-ichi/README.md",
+  "want": "w2002-ichi/README.md:1"
+ },
+ {
+  "na": "2004-katazuke-oki-2.md",
+  "toki": "2026-12-31 15:01",
+  "cmd": "git rev-parse origin/main:w1888-katazuke/katazuke-oki.yml",
+  "want": "86dbf126b36d8ff0c517078b4a1da27e4f6b8e96"
+ },
+ {
+  "na": "2005-machi-wa.md",
+  "toki": "2026-12-31 15:19",
+  "cmd": "git ls-tree --name-only 66aaf9f78 w2005-wa/",
+  "want": "w2005-wa/machi-wa.js"
+ },
+ {
+  "na": "w1194-kami-1.md",
+  "toki": "2026-12-31 06:01",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "w1194-kami-3.md",
+  "toki": "2026-12-31 06:01",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "w1246-kami-deadlock-overconfident.md",
+  "toki": "2026-12-31 15:02",
+  "cmd": "git grep -c 3944e07fda22 origin/main -- reports/horidashi/okiba/items-0115.jsonl",
+  "want": "items-0115.jsonl:1"
+ },
+ {
+  "na": "w1246-kami-handoff-1.md",
+  "toki": "2026-12-31 15:03",
+  "cmd": "git grep -c 2026-12-31T01:15:38.799Z origin/main -- reports/horidashi/okiba/items-0106.jsonl",
+  "want": "439"
+ },
+ {
+  "na": "w1246-kami-handoff-2.md",
+  "toki": "2026-12-31 15:11",
+  "cmd": "git grep -c 2026-12-31T01:15:38.799Z origin/main -- reports/horidashi/okiba/items-0107.jsonl",
+  "want": "500"
+ },
+ {
+  "na": "w1246-kami-handoff-3.md",
+  "toki": "2026-12-31 15:13",
+  "cmd": "git grep -c 0f6d3a678771 origin/main -- reports/horidashi/okiba/items-0108.jsonl",
+  "want": "items-0108.jsonl:1"
+ },
+ {
+  "na": "w1945-ireru23.md",
+  "toki": null,
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "w1993-ireru26.md",
+  "toki": null,
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "w1998-ireru27.md",
+  "toki": null,
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "w9194-yomu-39.md",
+  "toki": "2026-12-31 02:42",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "w9194-yomu-40.md",
+  "toki": "2026-12-31 03:50",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "w9194-yomu-41.md",
+  "toki": "2026-12-31 04:56",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "w9194-yomu-42.md",
+  "toki": "2026-12-31 06:22",
+  "cmd": null,
+  "want": null
+ },
+ {
+  "na": "w9194-yomu-43.md",
+  "toki": "2026-12-31 07:14",
+  "cmd": null,
+  "want": null
+ }
+]
