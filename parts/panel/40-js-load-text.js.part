@@ -63,7 +63,7 @@
        v81 まで札の題から数え直していたので、ヨシ待ちの札が立っていても
        題から読めない札が一枚あれば「作業中」と出ていた。**状態は状態から読む**。 */
   var wjPctT = '';   /* 紙 2038（v420）：一番上の「予定 刻」の後ろの「（N%）」。週の棒を塗った時の今の%＋青の長さ（weekBarHtml）を整数に。青が出ない時は空 */
-  var lastRl = null, lastUsageObj = null, lastWeekAhead = null;   /* 紙 2034（v418）：週の棒の先の青（{ rate: 週の減りの速さ %/時, end: 終了予定の秒 }・state.json から） */   /* v163：状態表示の rate_limits（state.json の rl）と、直近に読めた usage.json */
+  var lastRl = null, lastUsageObj = null, lastWeekAhead = null, lastSessAhead = null;   /* 紙 2050（v423）：セッションの棒の先の青（{ rate: セッションの減りの速さ %/時, reset: セッションのリセットの秒 }・state.json から） */     /* 紙 2034（v418）：週の棒の先の青（{ rate: 週の減りの速さ %/時, end: 終了予定の秒 }・state.json から） */   /* v163：状態表示の rate_limits（state.json の rl）と、直近に読めた usage.json */
   var lastModel = null;   /* v287（枠 四百三十九）：panelView.model＝{name, effort, at}（今動いているモデルとエフォート） */
   var lastStat = '', lastStartedAt = 0, lastSubj = '', lastStatAt = 0, lastCloud = '', lastHelp = '', lastDetail = '', lastSDone = '', lastSNow = '', lastSNowAt = 0, lastSNext = '';   /* v172：lastDetail＝状態の中身（state.json の detail・state-decide.js が決める） */   /* v170：lastHelp＝裏の手伝い（「裏で手伝い N本」／「手伝い 不明 N本」・state.json の help） */
     /* lastCloud：雲の作業の進み（v154・「2回目・済み1,000/4,069本」など。作業中の字の横へ添える） */   /* lastStatAt：状態が今の字になった刻（v152・ヨシ待ちのあとに再開したかを見る） */

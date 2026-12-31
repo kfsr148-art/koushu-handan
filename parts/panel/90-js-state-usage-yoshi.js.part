@@ -70,6 +70,19 @@
     return '<span class="u-bar u-wk"><i class="' + usageTone(p) + '" style="width:' + p + '%"></i>' + (a > 0 ? '<i class="u-ahead" style="width:' + a + '%"></i>' : '') + '</span>';
   }
 
+  /* 紙 2050（v423・本人 1-1 03:59「で、セッションのゲージも同じようにして。」「そういうことで。」）：
+     セッションの棒にも週と同じ青を今の色のすぐ先に続ける。長さは週と同じ weekAhead で、速さは state.json のセッションの ratePerHour、
+     終わりは終了予定とセッションのリセット（棒に出すリセット・state.json のセッションの resetsAt）の早い方。リセットで 0 に戻る棒なので、その先は塗らない。
+     字も数も付けない。一番上の「（N%）」は週のままで、ここでは触らない。元が欠けた時（今の Ultra は session が null）は青を出さない */
+  function sessBarHtml(p, rs) {
+    var a = 0, S = lastSessAhead, W = lastWeekAhead, C = window.PanelCore, ends = [];
+    if (W && typeof W.end === 'number' && W.end > 0) { ends.push(W.end); }
+    if (typeof rs === 'number' && rs > 0) { ends.push(rs); }
+    if (S && typeof S.reset === 'number' && S.reset > 0) { ends.push(S.reset); }
+    try { if (S && C && C.weekAhead && W && typeof W.end === 'number' && W.end > 0 && ends.length >= 2) { a = C.weekAhead(p, S.rate, Math.min.apply(null, ends), Date.now() / 1000); } } catch (e) { a = 0; }
+    return '<span class="u-bar u-ss"><i class="' + usageTone(p) + '" style="width:' + p + '%"></i>' + (a > 0 ? '<i class="u-ahead" style="width:' + a + '%"></i>' : '') + '</span>';
+  }
+
   function paintUsage(u) {
     /* ＊断り書き（usageNote）は v71 で外した。数字と取得時刻の行だけを持つ。 */
     var box = $('usageTag');
@@ -115,7 +128,7 @@
       html += '<span class="u"><span class="u-name">' + esc(name) + '</span>'
            + '<span class="u-num ' + usageTone(p) + '">' + (dec ? p.toFixed(1) : p)
            + '<span class="u-pct">%</span></span>'
-           + (L.kind === 'weekly_all' ? weekBarHtml(p) : '<span class="u-bar"><i class="' + usageTone(p) + '" style="width:' + p + '%"></i></span>')
+           + (L.kind === 'weekly_all' ? weekBarHtml(p) : L.kind === 'session' ? sessBarHtml(p, rs) : '<span class="u-bar"><i class="' + usageTone(p) + '" style="width:' + p + '%"></i></span>')
            + '<span class="u-reset"><span class="rl">' + esc(resetText(rs, L.kind !== 'session')) + '</span><span class="rs">' + (rs ? '↻ ' + esc(resetText(rs, L.kind !== 'session').replace(/にリセット$/, '')) : '') + '</span></span></span>';
     });
     if (!html) {

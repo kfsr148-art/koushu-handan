@@ -25,6 +25,7 @@
         lastCloud = (typeof d.cloud === 'string') ? d.cloud : ''; lastHelp = (typeof d.help === 'string') ? d.help : ''; lastDetail = (typeof d.detail === 'string') ? d.detail.replace(/（なし）/g, '') : ''; lastSDone = String(d.sDone || ''); lastSNow = String(d.sNow || ''); lastSNowAt = Number(d.sNowAt) || 0; lastSNext = String(d.sNext || '');
         lastRl = (d.rl && typeof d.rl === 'object') ? d.rl : null;   /* v163 */
         try { var pvW = d.panelView || {}, wkB = (pvW.usageBand && pvW.usageBand.week) || null; lastWeekAhead = { rate: (wkB && typeof wkB.ratePerHour === 'number') ? wkB.ratePerHour : null, end: (pvW.all && typeof pvW.all.fullEndSec === 'number') ? pvW.all.fullEndSec : null }; } catch (e) { lastWeekAhead = null; }   /* 紙 2034（v418）：週の棒の先の青の元。塗り直すたびに今の刻から引き直す */
+        try { var pvS = d.panelView || {}, ssB = (pvS.usageBand && pvS.usageBand.session) || null; lastSessAhead = { rate: (ssB && typeof ssB.ratePerHour === 'number') ? ssB.ratePerHour : null, reset: (ssB && typeof ssB.resetsAt === 'number' && ssB.resetsAt > 0) ? ssB.resetsAt / 1000 : null }; } catch (e) { lastSessAhead = null; }   /* 紙 2050（v423）：セッションの棒の先の青の元（resetsAt はミリ秒）。塗り直すたびに今の刻から引き直す */
         try { if (lastUsageObj) { paintUsage(lastUsageObj); } } catch (e) { }
         /* 赤い行（v159）：雲待ちが起こせない／作業中が終了予定を1時間過ぎた。state.json の warn。 */
         /* v166：手番が閉じている間の雲待ちは、状態を作業中にせず、手待ちの下に一行（検査中：題・見込み HH:MM）。state.json の kumo。 */

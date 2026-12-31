@@ -655,6 +655,8 @@ function probeSource(scene) {
     o.uShown = vis(document.getElementById('usageTag'));
     o.uMsg  = txt(document.getElementById('usageMsg'));
     o.uWhen = txt(document.getElementById('usageWhen'));
+    /* 紙 2050（v423）：セッションの棒（.u-bar.u-ss）の今の色と先の青を測る。測った刻（nowSec）も返し、検査の側が同じ刻で weekAhead を引き直して長さを比べる */
+    (function () { var bar = document.querySelector('#usageTag .u-bar.u-ss'); var R = function (e) { var r = e.getBoundingClientRect(); return { l: Math.round(r.left * 10) / 10, r: Math.round(r.right * 10) / 10, w: Math.round(r.width * 10) / 10, t: Math.round(r.top * 10) / 10 }; }, RD = function (e) { var s = getComputedStyle(e); return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].join(','); }; o.ss2050 = { nowSec: Date.now() / 1000, ssBars: document.querySelectorAll('#usageTag .u-bar.u-ss').length, bars: document.querySelectorAll('#usageTag .u-bar').length, vw: window.innerWidth, docOver: document.documentElement.scrollWidth > window.innerWidth }; if (!bar) { return; } var u = bar.closest('.u'), cur = bar.querySelector('i:not(.u-ahead)'), ah = bar.querySelector('i.u-ahead'); o.ss2050.name = u ? txt(u.querySelector('.u-name')) : ''; o.ss2050.num = u ? txt(u.querySelector('.u-num')) : ''; o.ss2050.bar = R(bar); o.ss2050.barRad = RD(bar); o.ss2050.cur = cur ? R(cur) : null; o.ss2050.curRad = cur ? RD(cur) : ''; o.ss2050.ahead = ah ? R(ah) : null; o.ss2050.aheadRad = ah ? RD(ah) : ''; o.ss2050.aheadBg = ah ? getComputedStyle(ah).backgroundColor : ''; o.ss2050.barText = String(bar.textContent || ''); o.ss2050.ins = bar.querySelectorAll('i').length; })();
     /* 紙 2034（v418）：週の棒（.u-bar.u-wk）の今の色と先の青を測る。セッションと Fable の棒は u-wk も青も持たない */
     (function () { var bar = document.querySelector('#usageTag .u-bar.u-wk'), all = [].slice.call(document.querySelectorAll('#usageTag .u-bar')); var R = function (e) { var r = e.getBoundingClientRect(); return { l: Math.round(r.left * 10) / 10, r: Math.round(r.right * 10) / 10, w: Math.round(r.width * 10) / 10, t: Math.round(r.top * 10) / 10 }; }; o.wk2034 = { allRad: all.map(function (b) { var RD = function (s) { return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius]; }, u = b.closest('.u'), nmE = u && u.querySelector('.u-name'); return { name: nmE ? txt(nmE) : '', bar: RD(getComputedStyle(b)), ins: [].slice.call(b.querySelectorAll('i')).map(function (q) { return RD(getComputedStyle(q)); }) }; }),   /* 紙 2049（v421）：三本の棒それぞれの地と中の色の四つの角 */ bars: all.length, wkBars: document.querySelectorAll('#usageTag .u-bar.u-wk').length, aheadAll: document.querySelectorAll('#usageTag .u-ahead').length, err: (window.__w1219err || []).slice(0, 10), vw: window.innerWidth, docOver: document.documentElement.scrollWidth > window.innerWidth }; if (!bar) { return; } var cur = bar.querySelector('i:not(.u-ahead)'), ah = bar.querySelector('i.u-ahead'); o.wk2034.bar = R(bar); o.wk2034.cur = cur ? R(cur) : null; o.wk2034.curRad = cur ? (function (s) { return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius]; })(getComputedStyle(cur)) : null; o.wk2034.curBg = cur ? getComputedStyle(cur).backgroundColor : ''; o.wk2034.edgeHit = (function () { if (!cur || !ah) { return null; } var sx = window.scrollX, sy = window.scrollY; bar.scrollIntoView({ block: 'center' }); var c = cur.getBoundingClientRect(), a2 = ah.getBoundingClientRect(), out = []; [c.top + 1, c.bottom - 1].forEach(function (y) { var e = document.elementFromPoint(Math.max(c.left, c.right - 1), y);   /* 点は角から 1px 内（Chrome は当たりの点を整数の px に丸めるので、右から 0.5px では青の側に入る・前の丸い角ならこの点は下地の灰） */ out.push(e === cur ? 'cur' : e === ah ? 'ahead' : (e && e.className) || '無し'); }); out.push(Math.round((a2.left - c.right) * 100) / 100); window.scrollTo(sx, sy); return out; })();   /* 点を取る間だけ棒を画面の中へ（画面の外の点は elementFromPoint が null）・測った後は元の位置へ戻す */   /* 紙 2037（v419）：今の色の四つの角・色・青との境の右上と右下の点に何が在るか・青の左と今の色の右の差 */ o.wk2034.ahead = ah ? R(ah) : null; o.wk2034.aheadRad = ah ? (function (s) { return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius]; })(getComputedStyle(ah)) : null;   /* 紙 2038（v420）：青の四つの角 */ o.wk2034.aheadText = ah ? String(ah.textContent || '') : ''; o.wk2034.aheadBg = ah ? getComputedStyle(ah).backgroundColor : ''; o.wk2034.barText = String(bar.textContent || ''); o.wk2034.aheadStyle = ah ? ah.getAttribute('style') : ''; o.wk2034.weekNum = ''; [].slice.call(document.querySelectorAll('#usageTag .u')).forEach(function (u) { if (u.querySelector('.u-wk')) { o.wk2034.weekNum = txt(u.querySelector('.u-num')); o.wk2034.weekNumCls = u.querySelector('.u-num').className; o.wk2034.weekReset = txt(u.querySelector('.u-reset')); } }); })();
     /* 板に出ている札の題（異常の札などを見る） */
@@ -2280,7 +2282,7 @@ function staticParts() {
           const g912 = f1.map(x => x.n + '/' + x.no + '/' + x.t).join('|') === '1/909/置き場を当てる|2/910/棚の #85|3/911/掘り先を絞る|4/912/枠を並べる|5//番号の無い仕事' && f1[0].now && f2.length === 4 && f2[0].no === '910' && f2[0].now && f3.length === 5 && f4.length === 0
             && html.indexOf("frNow.map(frH).join('') + frRest.map(frH).join('')") >= 0 && html.indexOf("$('wjRemain')") < 0 && PCx.remainCount(a912, '枠 909：置き場を当てる').all === f1.length;   /* 枠 1183（v396）：上の残りは外した。数え方（remainCount と枠の並びが同じ数）の試しは残す */   /* 枠 1174（v393）：v392（枠 1172）で上の残りは remainCount から出す形に替えた。字面をそれに合わせ、数が枠の並びと同じかを作り値で見る */
           /* 枠 922・923（v363）：頭の使用量の長文の帯と、くわしくの段の中の記録の箱は外した。大きな数字の三本と番号の一覧は残す */
-          if (html.split('usageBand').length - 1 === 2 && html.indexOf('wkB = (pvW.usageBand && pvW.usageBand.week) || null;') >= 0 && html.indexOf('usage-band') < 0 && html.indexOf('stepLog') < 0 && html.indexOf("'段の中（'") < 0 && html.indexOf('<div class="usage" id="usageTag" hidden></div>') >= 0 && html.indexOf('fr-s') >= 0) { ok('枠 922・923：使用量の長文の帯と段の中の記録の箱が無い（usageBand の字は紙 2034 の週の棒の値を取る一か所だけ）・大きな数字の三本と番号の一覧は残っている'); } else { ng('枠 922・923：消した欄が残っているか、残す欄が消えている（usageBand の字は紙 2034 の一か所だけ）'); }
+          if (html.split('usageBand').length - 1 === 4 && html.indexOf('wkB = (pvW.usageBand && pvW.usageBand.week) || null;') >= 0 && html.indexOf('ssB = (pvS.usageBand && pvS.usageBand.session) || null;') >= 0 && html.indexOf('usage-band') < 0 && html.indexOf('stepLog') < 0 && html.indexOf("'段の中（'") < 0 && html.indexOf('<div class="usage" id="usageTag" hidden></div>') >= 0 && html.indexOf('fr-s') >= 0) { ok('枠 922・923：使用量の長文の帯と段の中の記録の箱が無い（usageBand の字は紙 2034 の週の棒と紙 2050 のセッションの棒の値を取る二か所だけ）・大きな数字の三本と番号の一覧は残っている'); } else { ng('枠 922・923：消した欄が残っているか、残す欄が消えている（usageBand の字は紙 2034・紙 2050 の二か所だけ）'); }
           /* 紙 2034（v418）：週の棒の先の青の長さ（panel-core.js の weekAhead）＝ratePerHour×（fullEndSec−今）の時間・棒の右の端で止める・片方が無い／過ぎた時は 0。字面：週の棒だけ weekBarHtml・青に字は付けない・青は終了予定と同じ #4aa3ff */
           { const PCw = require('./panel-core.js'), WA = PCw.weekAhead, n0 = 1798700000, T = [];
             T.push(['二つとも在る（68.2%・0.79%/時・8時間）', WA(68.2, 0.79, n0 + 8 * 3600, n0) === 6.3]);
@@ -2289,8 +2291,11 @@ function staticParts() {
             T.push(['終了予定が過ぎた', WA(68.2, 0.79, n0 - 60, n0) === 0 && WA(68.2, 0.79, n0, n0) === 0]);
             T.push(['先が100%を超える（端で止まる）', WA(90, 2, n0 + 10 * 3600, n0) === 10 && WA(100, 2, n0 + 3600, n0) === 0]);
             T.push(['30分・1時間・2時間たっても同じ引き方', WA(68.2, 0.79, n0 + 8 * 3600, n0 + 1800) === 5.9 && WA(68.2, 0.79, n0 + 8 * 3600, n0 + 3600) === 5.5 && WA(68.2, 0.79, n0 + 8 * 3600, n0 + 7200) === 4.7]);
-            const s2034 = html.indexOf("(L.kind === 'weekly_all' ? weekBarHtml(p) : '<span class=\"u-bar\"><i class=\"' + usageTone(p) + '\" style=\"width:' + p + '%\"></i></span>')") >= 0 && html.indexOf('.usage .u-bar i.u-ahead{background:#4aa3ff;') >= 0 && html.indexOf('.weekjob .wj-end{font-size:18px; font-weight:700; color:#4aa3ff;}') >= 0 && html.indexOf("'<i class=\"u-ahead\" style=\"width:' + a + '%\"></i>'") >= 0 && html.indexOf('C.weekAhead(p, W.rate, W.end, Date.now() / 1000)') >= 0;
-            T.push(['字面（週の棒だけ・青に字なし・終了予定と同じ青・塗るたびに今の刻）', s2034]);
+            const s2034 = html.indexOf("(L.kind === 'weekly_all' ? weekBarHtml(p) : L.kind === 'session' ? sessBarHtml(p, rs) : '<span class=\"u-bar\"><i class=\"' + usageTone(p) + '\" style=\"width:' + p + '%\"></i></span>')") >= 0 && html.indexOf('.usage .u-bar i.u-ahead{background:#4aa3ff;') >= 0 && html.indexOf('.weekjob .wj-end{font-size:18px; font-weight:700; color:#4aa3ff;}') >= 0 && html.indexOf("'<i class=\"u-ahead\" style=\"width:' + a + '%\"></i>'") >= 0 && html.indexOf('C.weekAhead(p, W.rate, W.end, Date.now() / 1000)') >= 0;
+            T.push(['字面（週の棒とセッションの棒〔紙 2050〕・Fable は青なし・青に字なし・終了予定と同じ青・塗るたびに今の刻）', s2034]);
+            /* 紙 2050（v423）：セッションの棒の青は週と同じ weekAhead・速さは usageBand.session.ratePerHour・終わりは終了予定とセッションのリセットの早い方（リセットの先は塗らない）・元が欠けたら出さない・一番上の（N%）は週のまま */
+            T.push(['紙 2050：セッションの青の字面（u-ss・weekAhead・終わりは早い方・resetsAt はミリ秒・（N%）に触らない）', html.indexOf('.usage .u-bar.u-ss{display:flex;} .usage .u-bar.u-ss i{flex:0 0 auto;}') >= 0 && html.indexOf('C.weekAhead(p, S.rate, Math.min.apply(null, ends), Date.now() / 1000)') >= 0 && html.indexOf("return '<span class=\"u-bar u-ss\"><i class=\"' + usageTone(p) + '\" style=\"width:' + p + '%\"></i>' + (a > 0 ? '<i class=\"u-ahead\" style=\"width:' + a + '%\"></i>' : '') + '</span>';") >= 0 && html.indexOf('ssB.resetsAt / 1000') >= 0 && !/function sessBarHtml[^]*?wjPctT[^]*?function paintUsage/.test(html)]);
+            T.push(['紙 2050：リセットの先は塗らない（重い 20%/時・リセット 1 時間先・終了予定 10 時間先＝20・終了予定 30 分先＝10）', WA(21, 20, Math.min(n0 + 10 * 3600, n0 + 3600), n0) === 20 && WA(21, 20, Math.min(n0 + 1800, n0 + 3600), n0) === 10 && WA(21, 100, Math.min(n0 + 10 * 3600, n0 + 3600), n0) === 79]);
             T.push(['紙 2037・2049：今の色の角は青が並ぶ時も並ばない時も四つとも 0（字面）', html.indexOf('.usage .u-bar.u-wk i:not(:last-child){border-radius:0;}') >= 0 && html.indexOf('.usage .u-bar i{display:block; height:100%; border-radius:0;}') >= 0]);
             T.push(['紙 2049：棒の地（セッション・週・Fable）の角も 0（字面）', html.indexOf('background:rgba(128,128,128,.25); border-radius:0; overflow:hidden;}') >= 0 && !/[.]usage [.]u-bar[^{]*[{][^}]*border-radius:[1-9]/.test(html)]);
             const bad = T.filter(x => !x[1]).map(x => x[0]); if (!bad.length) { ok('紙 2034：週の棒の先の青（' + T.map(x => x[0]).join('／') + '）'); } else { ng('紙 2034：週の棒の先の青が違う：' + bad.join('／')); } }
@@ -3666,6 +3671,51 @@ try {
     }
   }
 
+
+  /* ---- 紙 2050（v423・本人 1-1 03:59「で、セッションのゲージも同じようにして。」・決「測らないとダメだ」）：セッションの棒にも週と同じ青。
+     作り値の Max の形（三本・usageBand.session に数が入った形）と、今の Ultra の形（usageBand.session が null）。320px・390px で、
+     青の長さが計算（weekAhead・速さ×（終了予定とリセットの早い方−測った刻））と合う・リセットの先に青が無い・角は四つとも 0・字なし・溢れ 0・赤い字 0 ---- */
+  head('紙 2050 セッションの棒の先の青（Max の形・Ultra の形・320・390px・溢れ 0・赤い字 0）');
+  {
+    const PC50 = require('./panel-core.js');
+    for (const [nm, mk] of [
+      ['Max・リセットが先に来る（終了予定 10 時間先・リセット 1 時間先・20%/時）', n => ({ rate: 20, end: n + 10 * 3600, rs: n + 3600, rsMs: (n + 3600) * 1000 })],
+      ['Max・終了予定が先に来る（終了予定 30 分先・リセット 1 時間先・20%/時）', n => ({ rate: 20, end: n + 1800, rs: n + 3600, rsMs: (n + 3600) * 1000 })],
+      ['Max・usageBand のリセットの方が早い（棒のリセット 1 時間先・resetsAt 30 分先）', n => ({ rate: 20, end: n + 10 * 3600, rs: n + 3600, rsMs: (n + 1800) * 1000 })],
+      ['Max・先が 100% を超える（100%/時）', n => ({ rate: 100, end: n + 10 * 3600, rs: n + 3600, rsMs: (n + 3600) * 1000 })],
+      ['Ultra・session が null', n => ({ rate: null, end: n + 10 * 3600, rs: n + 3600, rsMs: null, ultra: true })]]) {
+      for (const [vw, vh] of [[320, 640], [390, 844]]) {
+        const n1 = Math.floor(Date.now() / 1000), c = mk(n1);
+        const lim = U_LIM([21, 11, 5]).map(L => L.kind === 'session' ? Object.assign({}, L, { resets_at: new Date(c.rs * 1000).toISOString() }) : L);
+        const body = Object.assign({}, U_BODY_OK, { limits: lim }), us = Object.assign({}, U_OK, { body: body, good: { at: U_OK.at, body: body } });
+        const pv = { usageBand: { text: 'x', week: { now: 11, ratePerHour: 0.79 }, session: c.ultra ? { now: null, hitAt: null, resetsAt: null, ratePerHour: null } : { now: 21, hitAt: null, resetsAt: c.rsMs, ratePerHour: c.rate } }, all: { fullEndSec: c.end, fullEndAt: '00:00' } };
+        const r = run(tmp, { state: Object.assign({}, ST['手待ち'], { panelView: pv }), notices: MIX, usage: us, settle: 1500 }, vw, vh), k = r && r.ss2050;
+        if (!k || !k.bar || !k.cur) { ng(nm + '・' + vw + 'px：セッションの棒を測れない：' + JSON.stringify(k)); continue; }
+        const why = [], endE = Math.min(c.end, c.rs, c.rsMs ? c.rsMs / 1000 : Infinity), want = c.ultra ? 0 : PC50.weekAhead(21, c.rate, endE, k.nowSec);
+        const atReset = c.ultra ? 0 : Math.min(79, c.rate * (Math.min(c.rs, c.rsMs ? c.rsMs / 1000 : Infinity) - k.nowSec) / 3600);   /* リセットの刻までに使う分（棒の右の端で止める）。青の右の端はここを越えない */
+        if (k.bars !== 3 || k.ssBars !== 1 || k.name !== 'セッション' || !/^21/.test(k.num)) { why.push('棒の数・セッションの棒・名・数が違う（' + k.bars + '・' + k.ssBars + '・' + k.name + '・' + k.num + '）'); }
+        if (k.barText !== '') { why.push('棒に字がある（「' + k.barText + '」）'); }
+        if (want > 0) {
+          const a = k.ahead, exp = k.bar.w * want / 100;
+          if (!a) { why.push('青が無い（計算 ' + want + '%）'); }
+          else {
+            if (Math.abs(a.l - k.cur.r) > 0.5 || Math.abs(a.t - k.cur.t) > 0.5) { why.push('青が今の色のすぐ先に無い（色の右 ' + k.cur.r + '・青の左 ' + a.l + '）'); }
+            if (Math.abs(a.w - exp) > 1.5) { why.push('青の長さが計算と合わない（測った ' + a.w + 'px・計算 ' + (Math.round(exp * 10) / 10) + 'px＝' + want + '%）'); }
+            const lim2 = k.bar.l + k.bar.w * (21 + atReset) / 100;
+            if (a.r > lim2 + 1.5) { why.push('リセットの先に青がある（青の右 ' + a.r + '＞リセットの所 ' + (Math.round(lim2 * 10) / 10) + '）'); }
+            if (a.r > k.bar.r + 0.5) { why.push('青が棒の右の端を越えた（' + a.r + '＞' + k.bar.r + '）'); }
+            if (k.aheadBg !== 'rgb(74, 163, 255)') { why.push('青の色が違う（' + k.aheadBg + '）'); }
+            if (k.aheadRad !== '0px,0px,0px,0px') { why.push('青の角が四つとも 0 でない（' + k.aheadRad + '）'); }
+          }
+        } else if (k.ahead || k.ins !== 1) { why.push('青が出てはいけないのに出た'); }
+        if (k.barRad !== '0px,0px,0px,0px' || k.curRad !== '0px,0px,0px,0px') { why.push('棒の地か今の色の角が四つとも 0 でない（' + k.barRad + '／' + k.curRad + '）'); }
+        if (k.docOver || k.bar.r > k.vw) { why.push('画面から溢れた'); }
+        const er = (r.wk2034 && r.wk2034.err) || [];
+        if (er.length) { why.push('コンソールの赤い字：' + er.join(' ／ ')); }
+        if (why.length) { ng('紙 2050：' + nm + '・' + vw + 'px：' + why.join('／')); } else { ok('紙 2050：' + nm + '・' + vw + 'px：' + (want > 0 ? '青 ' + k.ahead.w + 'px（棒 ' + k.bar.w + 'px の ' + want + '%）が今の色のすぐ先・リセットの先に無い・字なし・角は四つとも 0' : '青は出ない') + '・溢れ 0・赤い字 0'); }
+      }
+    }
+  }
 
   /* ---- ⑨ 終了予定の刻の色分け：v173（2026-11-19）で黄色い帯を外したので測る相手が無い。検査中の終了予定は state-decide-test.js が見る ---- */
   head('⑨ 終了予定の刻だけが別色（v173 で黄色い帯を外した）');
