@@ -1,0 +1,141 @@
+# bash ireru30-tameshi.sh <T> <名…>（12-31 15:10:26 から・同じ置き場で名を分けて続けて回した・置き場の道は <T>）
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== hairu
+ireru28: 入れた（五つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 5・settings.json は触っていない・写し <T>\ie-hairu\backup-w2001-20261231-151041）
+ireru29: 入れた（八つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 8・settings.json と予定表は触っていない・写し <T>\ie-hairu\backup-w2002-20261231-151047）
+ireru30: 入った（全部入った）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録した（3 分おき・Interactive）］
+  -> exit 0 ・ 16 秒 ・ 字 455c31bc 97c697d1 534e34bc 176d35b9 e67ffa60 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c ・ 予定表 Interval=PT3M MultipleInstances=IgnoreNew LogonType=Interactive State=Ready 
+  OK 入る（ireru28 → ireru29 → 予定表・十二とも後の字・人数 4・Interactive）
+== nidome
+ireru29: 入れていない：もう入っている（八つとも後の字・人数 4）。何も変えていない
+ireru30: 入った（全部入っている）［ireru28：もう入っている（四つが後の字・json が在るので呼んでいない）・ireru29：もう入っている・予定表 ClaudeIchidaiHataraki：もう在る（状態 Ready・触っていない）］
+END rc=124
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== nidome
+ireru29: 入れていない：もう入っている（八つとも後の字・人数 4）。何も変えていない
+ireru30: 入った（全部入っている）［ireru28：もう入っている（四つが後の字・json が在るので呼んでいない）・ireru29：もう入っている・予定表 ClaudeIchidaiHataraki：もう在る（状態 Ready・触っていない）］
+  -> exit 0 ・ 5 秒 ・ 字 455c31bc 97c697d1 534e34bc 176d35b9 e67ffa60 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c ・ 予定表 Interval=PT3M MultipleInstances=IgnoreNew LogonType=Interactive State=Ready 
+  OK 二度入れる（家の頭のファイルも予定表の控えも一バイトも変わらない）
+計 OK 1・NG 0
+END nidome rc=0
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== yotei-aru
+ireru28: 入れた（五つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 5・settings.json は触っていない・写し <T>\ie-ya\backup-w2001-20261231-151136）
+ireru29: 入れた（八つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 8・settings.json と予定表は触っていない・写し <T>\ie-ya\backup-w2002-20261231-151140）
+ireru30: 入った（全部入っている）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：もう在る（状態 Ready・触っていない）］
+  -> exit 0 ・ 10 秒 ・ 字 455c31bc 97c697d1 534e34bc 176d35b9 e67ffa60 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c ・ 予定表 State=Ready 
+  OK 予定表がもう在る（二つは入る・予定表は触らない）
+計 OK 1・NG 0
+END yotei-aru rc=0
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== tomaru28
+ireru28: 入れていない：家の指紋が前の形でも後の形でもない（kumo-set.ps1 a9b1d808）。何も変えていない
+ireru30: 止まった（ireru28 で・ireru28: 入れていない：家の指紋が前の形でも後の形でもない（kumo-set.ps1 a9b1d808）。何も変えていない）［ireru28：入っていない・ireru29：入っていない（呼んでいない）・予定表 ClaudeIchidaiHataraki：登録していない］
+  -> exit 1 ・ 6 秒 ・ 字 7979bf37 86f69e61 a9b1d808 371ce025 - - - - - - - - ・ 予定表 (予定表の控え無し)
+  OK ireru28 で止まる（kumo-set.ps1 に一字・何も変わらない・予定表に登録しない）
+計 OK 1・NG 0
+END tomaru28 rc=0
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== tomaru29
+ireru28: 入れた（五つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 5・settings.json は触っていない・写し <T>\ie-t29\backup-w2001-20261231-151214）
+ireru29: 入れていない：前に見る物が違う（run-hidden.vbs が無い）。何も変えていない
+ireru30: 止まった（ireru29 で・ireru29: 入れていない：前に見る物が違う（run-hidden.vbs が無い）。何も変えていない）［ireru28：入った・ireru29：入っていない・予定表 ClaudeIchidaiHataraki：登録していない］
+  -> exit 1 ・ 8 秒 ・ 字 455c31bc 97c697d1 534e34bc 176d35b9 df391238 - - - - - - - ・ 予定表 (予定表の控え無し)
+  OK ireru29 で止まる（run-hidden.vbs が無い・ireru28 は入ったまま・予定表に登録しない）
+計 OK 1・NG 0
+END tomaru29 rc=0
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== kotowaru
+END kotowaru rc=124
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== motochigau
+ireru30: 止まった：w2002-ichi/ireru29.ps1 の SHA256 が違う（a5e4a6c7…）。何も入れていない［ireru28：呼んでいない・ireru29：呼んでいない・予定表 ClaudeIchidaiHataraki：触っていない］
+  -> exit 1 ・ 2 秒 ・ 字 7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - ・ 予定表 (予定表の控え無し)
+  OK ireru29.ps1 の字が違う（何も呼ばない）
+計 OK 1・NG 0
+END motochigau rc=0
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== iemane
+ireru30: 止まった：-Ie を替えた時は -YoteiMane が要る（写しの家で本物の予定表に登録しない）。何も入れていない［ireru28：呼んでいない・ireru29：呼んでいない・予定表 ClaudeIchidaiHataraki：触っていない］
+  -> exit 1 ・ 2 秒 ・ 字 7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - ・ 予定表 (予定表の控え無し)
+  OK 写しの家で -YoteiMane が無い（本物の予定表へ行かずに止まる）
+計 OK 1・NG 0
+END iemane rc=0
+# kotowaru は 15 秒で切れたので、新しい置き場 <T2> で一つだけ回し直した
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== kotowaru
+ireru28: 入れた（五つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 5・settings.json は触っていない・写し <T>\ie-kt\backup-w2001-20261231-151328）
+ireru29: 入れた（八つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 8・settings.json と予定表は触っていない・写し <T>\ie-kt\backup-w2002-20261231-151334）
+ireru30: 止まった（予定表の登録で。ireru28・ireru29 は入ったまま＝働き手は起きない・今の窓は前のまま動く）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録できなかった（アクセスが拒否されました。（試しの断り））］
+  -> exit 2 ・ 17 秒 ・ 字 455c31bc 97c697d1 534e34bc 176d35b9 e67ffa60 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c ・ 予定表 (予定表の控え無し)
+  OK 登録が断られる（二つは入ったまま・終わりの番号 2）
+計 OK 1・NG 0
+END kotowaru rc=0
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== modosu
+ireru29: 戻した（8 のファイルを入れる前の形に戻した・前に無かった 7 は消さずに <T>\ie-hairu\backup-w2002-modosu-20261231-151355\atokara へ移した・settings.json は触っていない）
+ireru28: 戻した（4 のファイルを入れる前の字に戻した・前に無かった物は消さずに残した・settings.json は触っていない・写し <T>\ie-hairu\backup-w2001-modosu-20261231-151402）
+ireru30: 戻した（逆の順・ファイルは消していない）［ireru28：戻した・ireru29：戻した・予定表 ClaudeIchidaiHataraki：止めた（消していない）］
+  -> exit 0 ・ 17 秒 ・ 字 7979bf37 86f69e61 f779c5c2 371ce025 df391238 - - - - - - - ・ 予定表 Interval=PT3M MultipleInstances=IgnoreNew LogonType=Interactive State=Disabled 
+END modosu rc=124
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== modosu2
+ireru29: 戻していない：もう戻っている（写しの字）。何も変えていない
+ireru28: 戻していない：もう戻っている（写しの字）。何も変えていない
+ireru30: 戻した（逆の順・ファイルは消していない）［ireru28：もう戻っている・ireru29：もう戻っている・予定表 ClaudeIchidaiHataraki：もう止まっている（消していない）］
+  -> exit 0 ・ 9 秒 ・ 字 7979bf37 86f69e61 f779c5c2 371ce025 df391238 - - - - - - - ・ 予定表 Interval=PT3M MultipleInstances=IgnoreNew LogonType=Interactive State=Disabled 
+  OK 二度戻す（何も変わらない）
+計 OK 1・NG 0
+END modosu2 rc=0
+# modosu は 22 秒で切れた（切れた後も子の ireru29・ireru28 は終わりまで走った）。入る→戻す→二度戻す→もう一度入る を新しい置き場 <T3> で回し直した
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== hairu
+ireru28: 入れた（五つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 5・settings.json は触っていない・写し <T>\ie-hairu\backup-w2001-20261231-151455）
+ireru29: 入れた（八つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 8・settings.json と予定表は触っていない・写し <T>\ie-hairu\backup-w2002-20261231-151503）
+ireru30: 入った（全部入った）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録した（3 分おき・Interactive）］
+  -> exit 0 ・ 21 秒 ・ 字 455c31bc 97c697d1 534e34bc 176d35b9 e67ffa60 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c ・ 予定表 Interval=PT3M MultipleInstances=IgnoreNew LogonType=Interactive State=Ready 
+  OK 入る（ireru28 → ireru29 → 予定表・十二とも後の字・人数 4・Interactive）
+計 OK 1・NG 0
+END hairu rc=0
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== modosu
+ireru29: 戻した（8 のファイルを入れる前の形に戻した・前に無かった 7 は消さずに <T>\ie-hairu\backup-w2002-modosu-20261231-151534\atokara へ移した・settings.json は触っていない）
+ireru28: 戻した（4 のファイルを入れる前の字に戻した・前に無かった物は消さずに残した・settings.json は触っていない・写し <T>\ie-hairu\backup-w2001-modosu-20261231-151539）
+ireru30: 戻した（逆の順・ファイルは消していない）［ireru28：戻した・ireru29：戻した・予定表 ClaudeIchidaiHataraki：止めた（消していない）］
+  -> exit 0 ・ 11 秒 ・ 字 7979bf37 86f69e61 f779c5c2 371ce025 df391238 - - - - - - - ・ 予定表 Interval=PT3M MultipleInstances=IgnoreNew LogonType=Interactive State=Disabled 
+  OK 戻す（予定表を止める・消さない→ ireru29 → ireru28・四つは前の字・七つは atokara へ移した）
+計 OK 1・NG 0
+END modosu rc=0
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== modosu2
+ireru29: 戻していない：もう戻っている（写しの字）。何も変えていない
+ireru28: 戻していない：もう戻っている（写しの字）。何も変えていない
+ireru30: 戻した（逆の順・ファイルは消していない）［ireru28：もう戻っている・ireru29：もう戻っている・予定表 ClaudeIchidaiHataraki：もう止まっている（消していない）］
+  -> exit 0 ・ 7 秒 ・ 字 7979bf37 86f69e61 f779c5c2 371ce025 df391238 - - - - - - - ・ 予定表 Interval=PT3M MultipleInstances=IgnoreNew LogonType=Interactive State=Disabled 
+  OK 二度戻す（何も変わらない）
+計 OK 1・NG 0
+END modosu2 rc=0
+字の並び：push-mine.ps1 omosa-kazoe.js kumo-set.ps1 block-wait.js hataraki-dai.json hataraki-dai.ps1 sagyouba.ps1 kami-in.js kami-matsu.js kensan.js nidaime-iki.ps1 nidaime-shigoto.ps1
+家（ireru28 の前・一代目の今）：7979bf37 86f69e61 f779c5c2 371ce025 - - - - - - - - 
+== saihairu
+ireru28: 入れた（五つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 4・settings.json は触っていない・写し <T>\ie-hairu\backup-w2001-20261231-151610）
+ireru29: 入れた（八つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 8・settings.json と予定表は触っていない・写し <T>\ie-hairu\backup-w2002-20261231-151613）
+ireru30: 入った（予定表は止まったまま。動かすのは本人の Enable-ScheduledTask -TaskName ClaudeIchidaiHataraki）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：もう在る（状態 Disabled・触っていない）］
+  -> exit 0 ・ 10 秒 ・ 字 455c31bc 97c697d1 534e34bc 176d35b9 e67ffa60 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c ・ 予定表 Interval=PT3M MultipleInstances=IgnoreNew LogonType=Interactive State=Disabled 
+  OK 戻した後にもう一度入る（予定表は止まったまま触らない）
+計 OK 1・NG 0
+END saihairu rc=0

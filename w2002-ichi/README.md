@@ -116,3 +116,58 @@ Disable-ScheduledTask -TaskName 'ClaudeIchidaiHataraki'
 1. 本物の一代目には入れていない（この台は二代目）。入れるのは一代目の窓が 2 の一行を打つ時、予定表は本人が 5 の一行を一回貼る時（17:00〜18:00 ごろの見込み）。
 2. 二代目の今の字（shigoto `0cd24d69`・hataraki-dai `0bed3128`）と、この紙の字（`aab9d16c`・`67dd34c0`）の違いは `sabun/` の 2 つの差分（足した行だけ・消した行 0）。二代目では `yuzuruSec` が 0 なので働きは変わらない。二代目の `~/.claude` にも同じ字を入れるのは別の紙（この紙は本物の二代目の家を触らない）。
 3. 本物の GitHub（枝 nidaime の kami-in・列）での取り合いと、`yuzuruSec` 600（10 分）のままの待ちは回していない（試しは写しの置き場・20 秒）。
+
+---
+
+# 紙 2003：一代目を四人にする物を、本人が一回貼るだけで全部入る形にまとめる（`ireru30.ps1`）
+
+本体・画面・パネルは変えていないので、版は上げていない。本物の二台の `~/.claude`・settings.json・hook・見張り・予定表には何も当てていない（試しは全部 `%TEMP%` の写しの家と、予定表の代わりの控えの置き場）。
+
+## 7 まとめた台本 `ireru30.ps1`（する事 1・2）
+
+- 順：-Commit の版から `w1988-ichi/ireru28.ps1`（`f1bc11fc…`）と `w2002-ichi/ireru29.ps1`（`47fa59fb…`）を取って CR を抜いた SHA256 を比べる（違えば何も呼ばない）→ **ireru28** → **ireru29** → 二つとも「入れた」か「もう入っている」（終わりの番号 0）の時だけ **予定表 `ClaudeIchidaiHataraki`** を登録（5 の一行と同じ形・3 分おき・Interactive・IgnoreNew・1 時間 15 分）。**もう在れば触らない**（状態だけ書く。止まっていれば Enable の一行を出す）。
+- どこかで止まればそこで終わり、終わりの一行の［…］に「ireru28：入った／入っていない・ireru29：…・予定表：…」を全部出す。前に入った物は戻さない（ireru28 だけ入った家は、働き手の台本が無いので今の窓のまま動く）。
+- 四つがもう ireru28 の後の字で hataraki-dai.json も在る家では ireru28 を呼ばない（ireru29 の後の json は ireru28 から見ると知らない字なので、呼ぶと二度目で止まる）。
+- `-Modosu`：逆の順。予定表を**止める**（Disable・消さない）→ ireru29 -Modosu → ireru28 -Modosu。入れた時の写しが無い方は飛ばす。予定表を止められなければ何も戻さない。
+- 終わりの番号：0 全部入った／1 ireru28・ireru29 か前の確かめで止まった／2 二つは入ったが予定表に登録できなかった。
+- `-Ie` を既定の家から替えた時は `-YoteiMane`（予定表の代わりの控えの置き場）が無いと止まる（写しの試しで本物の予定表に登録しない）。
+- 結果は `~\.claude\ireru30.log` と koushu-state 枝 nidaime の `kekka/w2003-ireru30.md`（ireru28・29 もそれぞれ `w2001-ireru28.md`・`w2002-ireru29.md` を上げる）。
+
+## 8 試し（する事 3・`tameshi/ireru30-tameshi.sh`・出は `tameshi/kekka-ireru30.txt`・**11 通り全部 OK**）
+
+家の写し＝ireru28 の前の一代目の家（`w1988-ichi/moto` の四つと git-push.ps1 を CRLF・git-heavy.sh `f50a6d18`・kakari.js ほか四つは本物の字の写し・machine-role.txt first）。元は倉の HEAD の LF の字（`-Src`）。押しの錠は試しの名。予定表は `-YoteiMane` の控え（本物の `New-ScheduledTask*` で組んだ物の中身を書く）。
+
+| 形 | 結果 |
+|---|---|
+| 入る | rc 0・十二とも後の字（人数 4）・控えは LogonType Interactive・Interval PT3M・IgnoreNew |
+| 二度 | rc 0・ireru28 は呼ばない・ireru29「もう入っている」・予定表「もう在る（触っていない）」・家の頭のファイルも控えも一バイトも変わらない |
+| 予定表がもう在る | rc 0・二つは入る・控えは一バイトも変わらない |
+| ireru28 で止まる（kumo-set.ps1 に一字） | rc 1・何も変わらない・予定表に登録しない・［ireru28：入っていない・ireru29：入っていない（呼んでいない）・予定表：登録していない］ |
+| ireru29 で止まる（run-hidden.vbs が無い） | rc 1・ireru28 の五つは入ったまま・働き手の台本は無い・予定表に登録しない・［ireru28：入った・ireru29：入っていない・予定表：登録していない］ |
+| 登録が断られる | rc 2・二つは入ったまま・控えは無い・「登録できなかった（アクセスが拒否されました…）」 |
+| ireru29.ps1 の字が違う | rc 1・何も呼ばない |
+| 写しの家で -YoteiMane が無い | rc 1・何も呼ばない |
+| 戻す | rc 0・予定表 Disabled（消していない）・四つは前の字・前に無かった七つは `backup-w2002-modosu-<刻>\atokara\` へ移した（json は ireru28 の決めどおり残る） |
+| 二度戻す | rc 0・「もう止まっている」「もう戻っている」・何も変わらない |
+| 戻した後にもう一度入る | rc 0・十二とも後の字・予定表は止まったまま触らない（Enable の一行を出す） |
+
+- 試しで直した物：控えの行を作る `@('a=' + $x, …)` で `,` が `+` より先に結ばれ一行になっていた（括弧で囲んだ）。試しの側の並びの読み違い一つ。前面の時間切れで二つ（kotowaru・modosu）が途中で切れたので、新しい置き場で回し直した（出に両方残した）。
+- 16 人同時で二回は紙 2002 の数（4-2：二回とも 16 枚済み・二重 0・失った変更 0）を引く。ireru30 は ireru28・ireru29 の字を一字も替えず、決めた指紋の字をそのまま呼ぶだけなので、入る字は紙 2002 の試しの家と同じ（十二の指紋が 4-1 の「入る」と同じ）。
+
+## 9 本人が一代目の PowerShell に貼る一行（する事 4）
+
+一行の中で台本の SHA256（`a393c951…`）を比べ、合った時だけ走らせる。見込みは 12-31 17:00〜18:00 ごろ。
+
+```
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $c = '<commit>'; $h = 'a393c951289662a7742f3f87bd46b34fec610d91bfb18213f79c28b9be204957'; $f = Join-Path $env:TEMP 'ireru30.ps1'; Invoke-WebRequest -UseBasicParsing -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/' + $c + '/w2002-ichi/ireru30.ps1') -OutFile $f; if ((Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash -eq $h) { powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c } else { Write-Host 'ireru30: SHA256 mismatch - not run' }
+```
+
+- 戻す時は、同じ一行の `-Commit $c` の後ろに ` -Modosu`。人数を減らす時は ` -Ninzuu 3`。
+- 見る所：終わりの一行が `ireru30: 入った（全部入った）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録した（3 分おき・Interactive）］`。結果は koushu-state 枝 nidaime の `kekka/w2003-ireru30.md`。
+
+### 無駄：本人の貼る回数
+
+| 形 | 貼る物 | 回数 |
+|---|---|---|
+| 分けた形（紙 2001・2002 のまま） | ireru28 の一行（窓は block-wait.js を替える手で断られる・枠 1249）＋ ireru29 の一行＋予定表の一行（README 5） | 3 |
+| まとめた形（この紙） | 9 の一行 | 1 |
