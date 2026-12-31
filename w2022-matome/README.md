@@ -92,5 +92,22 @@
 
 一枚で、およそ +3〜9 秒。
 
-## 8. 貼る一行
-`ichigyou.txt`（押した後の commit と、その commit の `ireru33.ps1` の SHA256 を入れる）。
+## 8. 貼る一行（`ichigyou.txt`）
+`$c` の `2853bf7e8ca0a1036a5a14d7edd3f2985deb4af7` は `w2022-matome/ireru33.ps1` が在る main の commit（push-mine.ps1 が押した後に出した番号）。`$h` はその commit の `ireru33.ps1` の SHA256 `9f3d3184…a4b4`（`git show` の字と GitHub が出す字の両方で同じ）。違えば何も走らない。中で八つのファイルの SHA256 も一つずつ比べる。
+
+```
+$c='2853bf7e8ca0a1036a5a14d7edd3f2985deb4af7';$h='9f3d318429ab85d74a93abdea94187b673d53130ed8420b88938cee143e8a4b4';$f=Join-Path $env:TEMP ('ireru33-'+$c+'.ps1');[Net.ServicePointManager]::SecurityProtocol=[Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12;Invoke-WebRequest -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/'+$c+'/w2022-matome/ireru33.ps1') -OutFile $f -UseBasicParsing;if((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash -eq $h){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA256 ga chigau: nanimo kaete imasen'}
+```
+
+- 最後に `ireru33: exit 0 (done)` と出れば済み（30 秒ほど）。結果は枝 nidaime の `kekka/w2022-ireru33-<刻>.md`、30 分後に `kekka/w2022-kazoe30-<刻>.md`。
+- 戻す時：`powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\ireru33-2853bf7e8ca0a1036a5a14d7edd3f2985deb4af7.ps1" -Modosu`。
+- 本物の五つが今と違う字になっていれば（ほかの貼りで替わっていれば）、何も変えずに `exit 4` で止まる。
+
+### 一行を GitHub から写しの家で終わりまで通した（`tameshi/github-tameshi.js`・`kekka-github-g1.tsv`）
+一行の字は変えず、環境の `W2022_UTSUSHI`（家）と `W2022_FAKE_PUT`（上げる先）だけで写しへ向けた。
+- 入る：合格（SHA256 合う 8／8・五つとも後の字・上げた 1・30 分目の数えを切り離して起こした・本物は変わらない・27.0 秒）
+- 二度：合格（「もう入っている」・数えを二度起こさない）
+- SHA256 違い（`$h` を一字替えた一行）：合格（「SHA256 ga chigau」・家の字は同じ）
+- 戻す：合格（五つとも本物の今の字と同じ）
+
+**ただし 12 人同時の 2016〜2019 が済んでいないので、この紙は途中。**
