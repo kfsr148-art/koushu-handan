@@ -20,6 +20,14 @@
 #     when a restart is made, and removed ONLY when a paper is taken after it (a nidaime-run\*.txt written
 #     later than the mark). A window that starts and moves a .jsonl does not remove it. While it is there,
 #     no restart (an hour, two hours, any time) until the next paper. Only this script writes the mark.
+#   * w2031 a paper that COMES also removes it (taken or not): a paper "comes" when its name is first seen
+#     waiting (nidaime-list-shigoto.txt *.md not in nidaime-list-kekka.txt) and the second machine can take
+#     it (the same kakari.js rules as below; queue unreadable -> every waiting name counts). The first-seen
+#     time of each waiting name is kept in nidaime-jibun-saiki-kita.txt ("name<TAB>epoch", only names still
+#     waiting). Come after the mark -> the mark is removed ("kieta" row) and the 30 min are counted from the
+#     time it came. The same paper still waiting does not remove it again. Not while resting by the sign
+#     (iki.json "yasumi": true): a paper that waits through the rest comes when the rest ends.
+#     Lists unreadable or the kita file unreadable -> nothing about coming is done (as before w2031).
 #   * A mark that cannot be read = nothing is done.
 #   * Stopped -> shutdown.exe /g /t 60 and one row (w1774: /g = restart and sign in again by itself). After the restart Claude is stood up by what exists now.
 #     Nothing else is stopped or started here. Usage-limit waits are not looked at (left as they are now).
@@ -84,7 +92,95 @@ try {
     $e = Ep $f.LastWriteTime; if ($e -gt $takeAt) { $takeAt = $e }
   }
   if ($takeAt -gt $last) { $last = $takeAt }
+  # w2031: the time a paper came (first seen waiting and takeable); see the head
+  $kitaAt = [long]0
+  $kitaN = ''
+  $kitaF = Join-Path $Root 'nidaime-jibun-saiki-kita.txt'
+  $kYasumi = $false
+  try {
+    $ip0 = Join-Path $Root 'iki\iki.json'
+    if ([Math]::Floor(($NOW - (Ep (Get-Item -LiteralPath $ip0).LastWriteTime)) / 60) -le 60) {
+      $ij0 = (Get-Content -LiteralPath $ip0 -Raw -Encoding UTF8) | ConvertFrom-Json
+      if ($ij0.yasumi -eq $true) { $kYasumi = $true }
+    }
+  } catch {}
+  if (-not $kYasumi) {
+    $wn0 = $null
+    try {
+      $ls0 = @(Get-Content -LiteralPath (Join-Path $Root 'nidaime-list-shigoto.txt') -Encoding UTF8 -ErrorAction Stop | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+      $lk0 = @(Get-Content -LiteralPath (Join-Path $Root 'nidaime-list-kekka.txt') -Encoding UTF8 -ErrorAction Stop | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+      $wn0 = @($ls0 | Where-Object { $_ -like '*.md' -and ($lk0 -notcontains $_) })
+    } catch { $wn0 = $null }
+    $seen = @{}; $seenOk = $true
+    if ($null -ne $wn0 -and (Test-Path -LiteralPath $kitaF)) {
+      $st0 = $null
+      for ($i = 0; $i -lt 5 -and $null -eq $st0; $i++) {
+        try { $st0 = [IO.File]::ReadAllText($kitaF) }
+        catch { if (-not (Test-Path -LiteralPath $kitaF)) { $st0 = '' } else { Start-Sleep -Milliseconds 50 } }
+      }
+      if ($null -eq $st0) { $seenOk = $false }
+      else {
+        foreach ($ln in ($st0 -split "`r?`n")) {
+          if ($ln -match '^([^\t]+)\t([0-9]+)$') { $seen[$Matches[1]] = [long]$Matches[2] }
+          elseif ($ln.Trim()) { $seenOk = $false }
+        }
+      }
+    }
+    if ($null -ne $wn0 -and $seenOk) {
+      $newN = @($wn0 | Where-Object { -not $seen.ContainsKey($_) })
+      $okN = $newN
+      $kj0 = Join-Path $Root 'kakari.js'
+      if ($newN.Count -gt 0 -and (Test-Path -LiteralPath $kj0)) {
+        $js0 = @(
+          "const K=require(process.argv[1]);",
+          "const st=process.env.KAKARI_STORE?K.dirStore(process.env.KAKARI_STORE):K.ghStore();",
+          "const g=st.get('narabi/narabi.json');if(!g){process.stdout.write('yomenai');process.exit(0);}",
+          "const its=JSON.parse(g.text).items;if(!Array.isArray(its)){process.stdout.write('yomenai');process.exit(0);}",
+          "const t=x=>(x.tier!=null?Number(x.tier):(x.sys?1:0));",
+          "const mae=its.filter(x=>t(x)!==-1&&!x.sumi&&!x.temachi).length;",
+          "const nt=x=>!!x.sumi||!!x.temachi||!!x.ichidaiDake||(!!x.taken&&x.taken.by!=='nidaime')||(t(x)===-1&&((!!x.dai&&x.dai!=='nidaime')||mae>0));",
+          "const ok=[];for(const n of require('fs').readFileSync(0,'utf8').split(/\r?\n/).map(s=>s.trim()).filter(Boolean)){",
+          "const m=/^w([0-9]{4})-/.exec(n);const x=m?its.find(y=>String(y.waku)===m[1]):null;if(!(x&&nt(x)))ok.push(n);}",
+          "process.stdout.write(['TORERU'].concat(ok).join('\n'));"
+        ) -join ''
+        try {
+          $an0 = @((($newN -join "`n") | & node -e $js0 $kj0 2>$null | Out-String).Trim() -split "`r?`n")
+          if ($LASTEXITCODE -eq 0 -and $an0.Count -ge 1 -and $an0[0] -eq 'TORERU') { $okN = @($an0 | Select-Object -Skip 1 | Where-Object { $_ }) }
+        } catch {}
+      }
+      $kept = New-Object System.Collections.Generic.List[string]
+      $chg = ($newN.Count -gt 0 -and $okN.Count -gt 0)
+      $oldAt = [long]0; $oldN = ''; $newAt = [long]0; $newNm = ''
+      foreach ($n in $wn0) {
+        if ($seen.ContainsKey($n)) { $at0 = [long]$seen[$n]; if ($at0 -gt $oldAt) { $oldAt = $at0; $oldN = $n } }
+        elseif ($okN -contains $n) { $at0 = $NOW; if ($at0 -gt $newAt) { $newAt = $at0; $newNm = $n } }
+        else { continue }
+        $kept.Add($n + "`t" + $at0)
+      }
+      if ($kept.Count -ne $seen.Count) { $chg = $true }
+      $wOk = -not $chg
+      if ($chg) {
+        # w2031: written through a temp file and a replace (another run never reads half a file); 5 tries
+        #   ([NullString]::Value: a PowerShell $null would be passed as '' and the replace would throw)
+        $tk = $kitaF + '.' + $PID + '.tmp'
+        try {
+          [IO.File]::WriteAllText($tk, (($kept -join "`r`n") + $(if ($kept.Count) { "`r`n" } else { '' })), $U8)
+          for ($i = 0; $i -lt 5 -and -not $wOk; $i++) {
+            try { if (Test-Path -LiteralPath $kitaF) { [IO.File]::Replace($tk, $kitaF, [NullString]::Value) } else { [IO.File]::Move($tk, $kitaF) }; $wOk = $true }
+            catch { Start-Sleep -Milliseconds 30 }
+          }
+        } catch {}
+        if (Test-Path -LiteralPath $tk) { try { Remove-Item -LiteralPath $tk -Force } catch {} }
+      }
+      # w2031: a paper first seen now counts only when it was kept (else it would "come" again every minute
+      #   and the 30 min would never end); names seen before count as they were kept
+      $kitaAt = $oldAt; $kitaN = $oldN
+      if ($wOk -and $newAt -gt $kitaAt) { $kitaAt = $newAt; $kitaN = $newNm }
+    }
+  }
+  if ($kitaAt -gt $last) { $last = $kitaAt }
   # w2025: the once mark; removed only when a paper was taken after it
+  #   (w2031: or when a paper came after it)
   $doneAt = [long]0
   if (Test-Path -LiteralPath $doneF) {
     # w2025: a mark being removed at this moment by another run reads as gone (tried up to 5 times)
@@ -95,14 +191,16 @@ try {
     }
     if (-not $rdOk) { Write-Row 'yomenai' 'done mark unreadable'; exit 0 }
     if ($dt -match '^[0-9]+$') { $doneAt = [long]$dt } elseif ($dt) { Write-Row 'yomenai' 'done mark unreadable'; exit 0 }
-    if ($doneAt -gt 0 -and $takeAt -gt $doneAt) {
+    if ($doneAt -gt 0 -and ($takeAt -gt $doneAt -or $kitaAt -gt $doneAt)) {
       $gone = $false
       for ($i = 0; $i -lt 5 -and -not $gone; $i++) {
         try { Remove-Item -LiteralPath $doneF -Force -ErrorAction Stop; $gone = $true }
         catch { if (-not (Test-Path -LiteralPath $doneF)) { $gone = $true } else { Start-Sleep -Milliseconds 50 } }
       }
       if (-not $gone) { Write-Row 'yomenai' 'cannot remove done mark'; exit 0 }
-      Write-Row 'kieta' ('a paper was taken at ' + $E0.AddSeconds($takeAt).AddHours(9).ToString('HH:mm:ss') + ', once mark of ' + $E0.AddSeconds($doneAt).AddHours(9).ToString('MM-dd HH:mm:ss') + ' removed')
+      $kwhy = 'a paper was taken at ' + $E0.AddSeconds($takeAt).AddHours(9).ToString('HH:mm:ss')
+      if (-not ($takeAt -gt $doneAt)) { $kwhy = 'a paper came at ' + $E0.AddSeconds($kitaAt).AddHours(9).ToString('HH:mm:ss') + ' (' + $kitaN + ')' }
+      Write-Row 'kieta' ($kwhy + ', once mark of ' + $E0.AddSeconds($doneAt).AddHours(9).ToString('MM-dd HH:mm:ss') + ' removed')
       $doneAt = [long]0
     }
   }

@@ -1,0 +1,8 @@
+W	ok	restarts 3 (want 3) at min 30,130,170	kieta 2	kita 'w9001-kita.md	1798821605 ; w9002-kita.md	1798824005'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi / 01:40 kieta / 01:40 ugoite-iru / 02:10 saiki / 02:11 sumi / 02:20 kieta / 02:20 ugoite-iru / 02:50 saiki / 02:51 sumi
+C3	ok	restarts 1 (want 1) at min 30	kieta 0	kita ''	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi
+K	ok	restarts 2 (want 2) at min 30,130	kieta 1	kita 'w9001-kita.md	1798821605'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi / 01:40 kieta / 01:40 ugoite-iru / 02:10 saiki / 02:11 sumi
+K31	ok	restarts 2 (want 2) at min 30,130	kieta 1	kita 'w9001-kita.md	1798821605'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi / 01:40 kieta / 01:40 ugoite-iru / 02:10 saiki / 02:11 sumi
+K30	ok	restarts 1 (want 1) at min 30	kieta 1	kita 'w9001-kita.md	1798821605'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi / 01:40 kieta / 01:40 ugoite-iru
+Q	ok	restarts 2 (want 2) at min 30,130	kieta 1	kita 'w9001-kita.md	1798821605'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi / 01:40 kieta / 01:40 ugoite-iru / 02:10 saiki / 02:11 sumi
+N	ok	restarts 1 (want 1) at min 30	kieta 0	kita ''	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi
+Y	ok	restarts 2 (want 2) at min 30,180	kieta 1	kita 'w9001-kita.md	1798824605'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi / 02:30 kieta / 02:30 ugoite-iru / 03:00 saiki / 03:01 sumi
