@@ -1,0 +1,11 @@
+--- moto/issho.js
++++ hooks-w1811/issho.js
+@@ -64,7 +64,7 @@
+   if ((!out.dare || zenbu) && nokori() > 500) {
+     let m; try { m = mada.kimeru(input); } catch (e) { m = { action: 'allow' }; }
+     out.m172 = m.action === 'block';
+-    if (out.m172 && !out.dare) { out.dare = 'mada'; out.reason = m.reason; }
++    if (out.m172 && !out.dare) { out.dare = m.shu === 'shimasu' ? 'shimasu' : 'mada'; out.reason = m.reason; }   // 紙 2028：案 291 の「〜します」は shimasu
+   }
+   out.ms = Date.now() - t0;
+   return out;

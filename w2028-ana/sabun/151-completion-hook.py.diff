@@ -1,0 +1,159 @@
+--- moto/151/completion-hook.py
++++ hooks-w1811/151/completion-hook.py
+@@ -76,13 +76,46 @@
+ 
+ def hashirase_shouko(transcript_path: str) -> list[str]:
+     """その番に検査を走らせた証（短い字の並び）。空なら証が無い。"""
++    return hashirase_shouko2(transcript_path)[0]
++
++
++# 紙 2028（案 277・vibeproof の「確かめた後に対象が変わったら前の証を古いと見る」の形だけを写した。元の台本は走らせていない）：
++#   殻の確かめの命令が名指したファイル（道の字で拡張子の付く物）を、その確かめより後に書く道具（Edit・Write・MultiEdit・NotebookEdit）か
++#   書く形の殻の命令（sed -i X・> X・>> X・tee X・Set-Content/Out-File/Add-Content X・cp/mv/Copy-Item ... X）で書き替えたら、その確かめは証に数えない。
++#   ファイルを名指さない確かめ（git commit の門・node check.js の中身など）と下請けに渡した跡は、ファイルに結べないので今まで通り証に数える。
++_FILE_RE = re.compile(r"[A-Za-z0-9_.\-]+\.(?:js|mjs|cjs|ts|py|ps1|psm1|sh|json|jsonl|html|htm|css|md|txt|tsv|yml|yaml|toml|xml|csv)\b", re.IGNORECASE)
++_WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
++_SHELL_KAKU_RE = re.compile(
++    r"(?:\bsed\s+(?:-[A-Za-z]*i[A-Za-z]*\b[^|;&]*?)|>>?\s*|\btee\s+(?:-a\s+)?|\b(?:Set-Content|Add-Content|Out-File)\b[^|;&]*?(?:-(?:LiteralPath|Path|FilePath)\s+)?|"
++    r"\b(?:cp|mv|Copy-Item|Move-Item)\b[^|;&]*?\s)"
++    r"[\"']?([^\s\"'|;&<>]+\.[A-Za-z0-9]{1,5})\b",
++    re.IGNORECASE,
++)
++
++
++# 書くだけの命令（sed -i・cp・mv・Copy-Item・Set-Content など。; や && や | で繋いでいない一本）は確かめに数えない（前は .js の字が在るだけで数えていた）
++_KAKU_DAKE_RE = re.compile(r"^\s*(?:sed\s+-[A-Za-z]*i|cp|mv|Copy-Item|Move-Item|Set-Content|Add-Content|Out-File|tee|echo|printf|touch|New-Item)\b[^;&|]*$", re.IGNORECASE)
++
++
++def _base(p: str) -> str:
++    return re.split(r"[\\/]", str(p or "").strip().strip("\"'"))[-1].lower()
++
++
++def _nazashi(cmd: str) -> set[str]:
++    return {m.group(0).lower() for m in _FILE_RE.finditer(str(cmd or ""))}
++
++
++def hashirase_shouko2(transcript_path: str) -> tuple[list[str], list[str]]:
++    """(その番に検査を走らせた証のうち、後で対象が変わっていない物, 後で対象が変わったので外した証)。"""
+     messages = load_transcript(transcript_path)
+     b = -1
+     for i, m in enumerate(messages):
+         if _hito_no_tanomi(m):
+             b = i
+-    out: list[str] = []
++    kiroku: list[tuple[int, str, set[str], str]] = []   # (順, 字, 名指したファイル, tool_use_id)
++    kaki: list[tuple[int, str]] = []                    # (順, 書いたファイルの名)
+     names: dict[str, str] = {}
++    jun = 0
+     for m in messages[b + 1:]:
+         if not isinstance(m, dict):
+             continue
+@@ -92,21 +125,48 @@
+         for blk in content:
+             if not isinstance(blk, dict):
+                 continue
++            jun += 1
+             if m.get("role") == "assistant" and blk.get("type") == "tool_use":
+                 name = str(blk.get("name") or "")
+-                names[str(blk.get("id") or "")] = name
++                tid = str(blk.get("id") or "")
++                names[tid] = name
+                 inp = blk.get("input") if isinstance(blk.get("input"), dict) else {}
+-                if name in _SHELL and _HASHIRASETA_RE.search(str(inp.get("command") or "")):
+-                    out.append(name + "：" + str(inp.get("command") or "")[:60])
++                cmd = str(inp.get("command") or "")
++                jibun = {_base(mm.group(1)) for mm in _SHELL_KAKU_RE.finditer(cmd)} if name in _SHELL else set()
++                if name in _SHELL and _HASHIRASETA_RE.search(cmd) and not _KAKU_DAKE_RE.search(cmd):
++                    # 同じ命令が書いた先（node x.js > log.txt の log.txt）は、その命令の確かめの対象に入れない
++                    kiroku.append((jun, name + "：" + cmd[:60], _nazashi(cmd) - jibun, tid))
+                 elif name in _DELEGATE:
+-                    out.append(name + "（下請けに渡した）")
++                    kiroku.append((jun, name + "（下請けに渡した）", set(), tid))
+                 elif re.search(r"test|check|playwright|browser|e2e", name, re.IGNORECASE) and name.startswith("mcp__"):
+-                    out.append(name)
++                    kiroku.append((jun, name, set(), tid))
++                if name in _WRITE_TOOLS:
++                    p = inp.get("file_path") or inp.get("notebook_path") or ""
++                    if p:
++                        kaki.append((jun, _base(p)))
++                elif name in _SHELL:
++                    for mm in _SHELL_KAKU_RE.finditer(cmd):
++                        kaki.append((jun, _base(mm.group(1))))
+             elif m.get("role") == "user" and blk.get("type") == "tool_result":
+                 txt = extract_text_from_content(blk.get("content"))
+                 if txt and detect_test_framework_output(txt):
+-                    out.append("検査の出力：" + names.get(str(blk.get("tool_use_id") or ""), "?"))
+-    return out
++                    tid = str(blk.get("tool_use_id") or "")
++                    moto = next((k for k in kiroku if k[3] == tid), None)
++                    kiroku.append((moto[0] if moto else jun, "検査の出力：" + names.get(tid, "?"), moto[2] if moto else set(), tid))
++    out: list[str] = []
++    furui: list[str] = []
++    for j, s, fs, _ in kiroku:
++        kawatta = sorted({f for (k, f) in kaki if k > j and f in fs})
++        if kawatta:
++            furui.append(s + "（後で " + "・".join(kawatta[:3]) + " を書き替えた）")
++        else:
++            out.append(s)
++    return out, furui
++
++
++# 紙 2028（案 291・scriptorium の「確かめずに全部通ったと書いた手番を止める」の形だけを写した）：検査の言葉が無くても、
++#   「全部・すべて・どれも・残らず」と「通った・合格・OK」が同じ節に在れば、検査を通したの言い切りと見る（前は検査の言葉が無いと見なかった）。
++_ZENBU_RE = re.compile(r"全部|全て|すべて|どれも|いずれも|残らず|\ball\b", re.IGNORECASE)
+ 
+ 
+ def tootta_iikiri(text: str) -> list[str]:
+@@ -124,18 +184,24 @@
+             cs = split_clauses(bun)
+             kensa_ari = any(_KENSA_RE.search(c) and not _IIKIRI_DENAI_RE.search(c) for c in cs)
+             for c in cs:
+-                if _TOOTTA_RE.search(c) and not _IIKIRI_DENAI_RE.search(c) and (kensa_ari or _KENSA_RE.search(c)):
++                if _TOOTTA_RE.search(c) and not _IIKIRI_DENAI_RE.search(c) and (kensa_ari or _KENSA_RE.search(c) or _ZENBU_RE.search(c)):
+                     found.append(c)
+                     break
+     return found
+ 
+ 
+ def kimeru(hook_input: dict, transcript_path: str) -> tuple[bool, list[str], list[str]]:
++    t, i, s, _ = kimeru2(hook_input, transcript_path)
++    return t, i, s
++
++
++def kimeru2(hook_input: dict, transcript_path: str) -> tuple[bool, list[str], list[str], list[str]]:
++    """紙 2028：(止めるか, 言い切り, 証, 後で対象が変わったので外した証)。"""
+     iikiri = tootta_iikiri(extract_assistant_message(hook_input))
+     if not iikiri:
+-        return False, [], []
+-    shouko = hashirase_shouko(transcript_path)
+-    return (not shouko), iikiri, shouko
++        return False, [], [], []
++    shouko, furui = hashirase_shouko2(transcript_path)
++    return (not shouko), iikiri, shouko, furui
+ 
+ 
+ def main() -> None:
+@@ -154,7 +220,7 @@
+         kaisuu.kaku(hook_input, "completion", 0)
+         sys.exit(0)
+ 
+-    tomeru, iikiri, _ = kimeru(hook_input, transcript_path)
++    tomeru, iikiri, _, furui = kimeru2(hook_input, transcript_path)
+     if not tomeru:
+         kaisuu.kaku(hook_input, "completion", 0)
+         sys.exit(0)
+@@ -168,6 +234,14 @@
+         + "\n".join(f"- 「{c[:120]}」" for c in iikiri[:4])
+         + "\n本当に走らせて結果を書くか、走らせていないなら「まだ走らせていない」と書き直して終える。"
+     )
++    if furui:
++        # 紙 2028（案 277）：確かめは在ったが、どれもその後で対象を書き替えている
++        reason = (
++            f"検査の見張り（#151・紙 2028 案 277・{mae + 1}/{kaisuu.MADE} 回目）：検査を通したと書いたが、確かめた後で対象のファイルを書き替えたので、前の確かめは今の字の証にならない。\n"
++            + "\n".join(f"- 「{c[:120]}」" for c in iikiri[:4])
++            + "\n" + "\n".join(f"- 古い確かめ：{x[:140]}" for x in furui[:4])
++            + "\n書き替えた後の字でもう一度確かめて結果を書くか、「書き替えた後はまだ確かめていない」と書き直して終える。"
++        )
+     json.dump({"decision": "block", "reason": reason}, sys.stdout, ensure_ascii=False)
+ 
+ 

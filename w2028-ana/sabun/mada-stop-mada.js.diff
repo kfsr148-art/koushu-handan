@@ -1,0 +1,54 @@
+--- moto/mada/stop-mada.js
++++ hooks-w1811/mada/stop-mada.js
+@@ -12,13 +12,15 @@
+ const os = require('os');
+ const { gyou, wakeru } = require('./lib/ban');
+ const { kensa } = require('./lib/shouko');
++// 紙 2028（案 291）：二つ目の見方。道具を一度も呼ばずに「〜します」で終わる手番を止める（数は「まだ」と別に 2 回まで）
++let shimasu = null; try { shimasu = require('./lib/shimasu'); } catch (e) { shimasu = null; }
+ 
+ const MADE = 2;
+ const oki = () => process.env.W1829_KIROKU_DIR || path.join(os.tmpdir(), 'w1829-kiroku');
+ const sid = inp => String((inp && inp.session_id) || 'nashi').replace(/[^A-Za-z0-9_\-]/g, '_').slice(0, 80);
+-const michi = inp => path.join(oki(), sid(inp) + '.mada.txt');
+-function mae(inp) { if (!inp || !inp.stop_hook_active) return 0; try { return parseInt(fs.readFileSync(michi(inp), 'utf8').trim() || '0', 10) || 0; } catch (e) { return 0; } }
+-function kaku(inp, n) { try { fs.mkdirSync(oki(), { recursive: true }); fs.writeFileSync(michi(inp), String(n), 'utf8'); } catch (e) { } }
++const michi = (inp, na) => path.join(oki(), sid(inp) + '.' + (na || 'mada') + '.txt');
++function mae(inp, na) { if (!inp || !inp.stop_hook_active) return 0; try { return parseInt(fs.readFileSync(michi(inp, na), 'utf8').trim() || '0', 10) || 0; } catch (e) { return 0; } }
++function kaku(inp, n, na) { try { fs.mkdirSync(oki(), { recursive: true }); fs.writeFileSync(michi(inp, na), String(n), 'utf8'); } catch (e) { } }
+ const toki = () => { const d = new Date(); const z = n => String(n).padStart(2, '0'); return `${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; };
+ function ichigyou(inp, shu, naka) {
+   if (process.env.W1829_KIROKU_NASHI === '1') return;
+@@ -35,7 +37,7 @@
+   const kaeshi = typeof input.last_assistant_message === 'string' ? input.last_assistant_message : ban.kaeshi;
+   const r = kensa(kaeshi, ban.tools);
+   for (const w of r.wakarazu) ichigyou(input, '確かめられず', `${w.na}：${w.dou}：${w.bun}`);
+-  if (!r.tomeru) { kaku(input, 0); return { action: 'allow', r }; }
++  if (!r.tomeru) { kaku(input, 0); return shimasuMiru(input, ban, kaeshi, r); }
+   const n = mae(input);
+   if (n >= MADE) { ichigyou(input, '通した', `${n} 回止めた後なので通した：` + r.ng.map(x => x.na + '：' + x.bun).join('／')); kaku(input, 0); return { action: 'handoff', r }; }
+   kaku(input, n + 1);
+@@ -50,6 +52,23 @@
+   return { action: 'block', reason, r };
+ }
+ 
++// 紙 2028（案 291）：「まだ」の見方が通した時だけ呼ぶ。止める時は shu: 'shimasu'（issho.js が #172-shimasu と記録する）
++function shimasuMiru(input, ban, kaeshi, r) {
++  if (!shimasu) return { action: 'allow', r };
++  let s; try { s = shimasu.miru(ban, kaeshi); } catch (e) { ichigyou(input, '落ちた', 'shimasu：' + ((e && e.message) || String(e))); return { action: 'allow', r }; }
++  if (!s.tomeru) { kaku(input, 0, 'shimasu'); return { action: 'allow', r }; }
++  const n = mae(input, 'shimasu');
++  if (n >= MADE) { ichigyou(input, '通した', `shimasu：${n} 回止めた後なので通した：${s.bun}`); kaku(input, 0, 'shimasu'); return { action: 'handoff', r, shu: 'shimasu' }; }
++  kaku(input, n + 1, 'shimasu');
++  ichigyou(input, '止めた', `shimasu ${n + 1} 回目：${s.bun}`);
++  const reason = [
++    `手の見張り（紙 2028・案 291・#172・${n + 1}/${MADE} 回目）：この番に道具を一度も使わず、「これからする」の形で終えようとしている。`,
++    `- 「${s.bun.slice(0, 120)}」`,
++    'するなら今ここで道具を使ってする。しないなら「しない」「まだしていない」と、本当の様子を書き直して終える。本人の答えを待つ所なら、何を待つかを書く。'
++  ].join('\n');
++  return { action: 'block', reason, r, shu: 'shimasu' };
++}
++
+ module.exports = { kimeru, MADE };
+ 
+ if (require.main === module) {

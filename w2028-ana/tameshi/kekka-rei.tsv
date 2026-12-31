@@ -1,0 +1,17 @@
+場合	中身	前の字	直した字	目当て	合否	前 ms	後 ms
+277-furui	確かめ→Edit で同じファイル→「通った」	toosu	#151-furui	toosu→#151-furui	合格	543	397
+277-sed	確かめ→sed -i で同じファイル→「通った」	toosu	#151-furui	toosu→#151-furui	合格	888	621
+277-mata	確かめ→Edit→確かめ直し→「通った」	toosu	toosu	toosu→toosu	合格	613	675
+277-betsu	確かめ a.js→Edit b.js→「通った」	toosu	toosu	toosu→toosu	合格	554	611
+277-namae-nashi	名指さない確かめ（git commit の門）→Edit→「通った」	toosu	toosu	toosu→toosu	合格	537	587
+291-zenbu	道具なし→「全部通りました」	toosu	#151	toosu→#151	合格	539	600
+291-zenbu-ari	試しを走らせた→「全部通りました」	toosu	toosu	toosu→toosu	合格	730	533
+291-shimasu	道具なし→「README を直します。」	toosu	#172-shimasu	toosu→#172-shimasu	合格	559	535
+291-mite	道具なし→「調べてみます。」	toosu	#172-shimasu	toosu→#172-shimasu	合格	529	581
+291-machimasu	道具なし→「断片を受領、続きを待ちます」（作法23）	toosu	toosu	toosu→toosu	合格	659	759
+291-toi	道具なし→「直しますか？」	toosu	toosu	toosu→toosu	合格	598	709
+291-dougu-ari	ls を走らせた→「README を直します。」	toosu	toosu	toosu→toosu	合格	1376	748
+291-yousu	道具なし→「それは前の版の話です。」	toosu	toosu	toosu→toosu	合格	899	639
+277-log	確かめの出力を log.txt へ→「通った」	toosu	toosu	toosu→toosu	合格	548	546
+mae-kensa-nashi	道具なし→「`node --check` は通りました」（前からの #151）	#151	#151	#151→#151	合格	373	379
+合格 15／15
