@@ -9,9 +9,9 @@
  "query": [
   "deadlock"
  ],
- "legs": 3,
- "done": false,
- "notified": false,
+ "legs": 4,
+ "done": true,
+ "notified": true,
  "total": 57317,
  "newThisRun": 52,
  "droppedThisRun": 1,
@@ -624,25 +624,37 @@
    "src": "d-npm",
    "q": "claude deadlock",
    "cur": {
-    "from": 55500
+    "from": 68000
    },
-   "pages": 222,
-   "got": 55500,
+   "pages": 272,
+   "got": 68000,
    "neu": 5,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798688178550,
-   "zeroRun": 214,
-   "waitUntil": 1798688295418,
-   "limits": 16,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "top": 1798688465220,
+   "zeroRun": 264,
+   "waitUntil": 1798688597313,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-31T03:31:20.414Z",
+ "legAt": "2026-12-31T03:38:39.275Z",
  "press": "52892466167",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "52892466167",
- "updatedAt": "2026-12-31T03:37:15.418Z"
+ "updatedAt": "2026-12-31T03:42:17.314Z",
+ "ends": {
+  "n": 9,
+  "tsukita": 7,
+  "kireta": 1,
+  "kotowari": 1,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 9 のうち尽きた 7・途中で切れた 1・断られた 1",
+ "noteAt": "2026-12-31T03:42:17.314Z"
 }
