@@ -1,0 +1,139 @@
+# 紙 2020：~/.claude/sagyouba.ps1 の写しへの差分（前 sha256 5d89ea48732fb31480d3a67c8f11e266b0be657df4ddce209fcbd29fceab40e2・後 sha256 49ff0a78051d9657c70fed0cc8abbb30a3b54426bfad51409fb934a57f565ee5・CR を抜いた字）
+diff --git a/mae/sagyouba.ps1 b/ato/sagyouba.ps1
+index 9ae6ed31c..392d67f8c 100644
+--- a/mae/sagyouba.ps1
++++ b/ato/sagyouba.ps1
+@@ -19,6 +19,12 @@
+ #     - its own git dir holds index.lock / HEAD.lock / a rebase / merge / cherry-pick / revert / bisect / sequencer,
+ #     - git status shows anything (half-written work, a new file).
+ #   Nothing here ever removes, resets, cleans or forces anything.
++#   w2020: Exit-Sagyouba sets a place aside when the paper leaves it not clean (half-written work, a new file, a
++#     cache that is not work such as Microsoft/Windows/PowerShell/ModuleAnalysisCache, a lock git left): under the
++#     lock, "git worktree move" puts the whole place at <Base>-yoke\<n>-<stamp> (its files, branch and the locks
++#     in its git dir stay with it, nothing is lost), and a new place is made at the same number from origin/main.
++#     The fingerprint (branch, HEAD, git status, every file and its hash, what git left) is taken before and
++#     after the move; when they differ nothing more is done. Each move is one line in <Base>-yoke\yoke.log.
+ $script:SgbLockName = 'Local\NidaimeSagyouba'
+ # w1911: every fetch of the clone (and of its places) writes the SAME refs/remotes/origin/main of the clone's
+ #   git dir. w1907 hachi-a: a place fetched under this lock while push-mine fetched under the push lock, and
+@@ -132,7 +138,7 @@ function Get-Sagyouba([string]$Clone, [string]$Base, [int]$N = 12, [int]$WaitSec
+       else { $w = New-SgbPlace $Clone $dir; if ($w) { $w = 'could not be made: ' + $w } else { $seen += ([string]$i + ': made') } }
+       if ($w) { $seen += ([string]$i + ': ' + $w); continue }
+       [IO.File]::WriteAllText($mark, ($my + '|' + (Get-Date -Format 'yyyy-MM-ddTHH:mm:ss')), (New-Object System.Text.UTF8Encoding($false)))
+-      return @{ Ok = $true; Dir = $dir; Mark = $mark; Slot = $i; Seen = $seen; Why = '' }
++      return @{ Ok = $true; Dir = $dir; Mark = $mark; Slot = $i; Seen = $seen; Why = ''; Clone = $Clone; Base = $Base }   # w2020: Clone/Base for Exit-Sagyouba
+     }
+     return @{ Ok = $false; Why = ('no place of ' + $N + ' is free and clean'); Seen = $seen }
+   } finally { Exit-SgbLock $mx }
+@@ -162,8 +168,110 @@ function Start-SagyoubaEda($Sgb, [string]$Paper, [string]$Clone, [int]$WaitSec =
+ 
+ function Exit-Sagyouba($Sgb) {
+   if (-not $Sgb -or -not $Sgb.Mark) { return }
++  $mx = $null
+   try {
+     $t = ([IO.File]::ReadAllText($Sgb.Mark)).Trim()
+-    if ($t.StartsWith((Get-SgbMyMark) + '|')) { [IO.File]::WriteAllText($Sgb.Mark, ('free|' + (Get-Date -Format 'yyyy-MM-ddTHH:mm:ss')), (New-Object System.Text.UTF8Encoding($false))) }
++    if ($t.StartsWith((Get-SgbMyMark) + '|')) {
++      # w2020: left not clean -> set aside whole and a new place at the same number (under the lock, the mark still ours)
++      if ($Sgb.Clone -and $Sgb.Base -and $Sgb.Slot) {
++        $mx = Enter-SgbLock 120
++        if ($mx) { try { $script:SgbYokeLast = Move-SgbYoke $Sgb.Clone $Sgb.Base ([int]$Sgb.Slot) -Mine } catch { $script:SgbYokeLast = @{ Kind = 'skip'; Why = ('threw: ' + $_.Exception.Message) } } }
++      }
++      [IO.File]::WriteAllText($Sgb.Mark, ('free|' + (Get-Date -Format 'yyyy-MM-ddTHH:mm:ss')), (New-Object System.Text.UTF8Encoding($false)))
++    }
++  } catch { } finally { Exit-SgbLock $mx }
++}
++
++# ---- w2020: set a place aside (never removes, resets, cleans, unlocks or commits) ----
++$script:SgbYokeNeedMb = 1500   # free space that must be left on the drive before a new place is made (one is 91-145 MB)
++function Get-SgbYokeBase([string]$Base) { return (Join-Path (Split-Path -Parent $Base) ((Split-Path -Leaf $Base) + '-yoke')) }
++function Write-SgbYokeLog([string]$Base, [string]$line) {
++  try {
++    $yb = Get-SgbYokeBase $Base
++    if (-not (Test-Path -LiteralPath $yb)) { New-Item -ItemType Directory -Force -Path $yb | Out-Null }
++    [IO.File]::AppendAllText((Join-Path $yb 'yoke.log'), ((Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') + "`t" + $line + "`n"), (New-Object System.Text.UTF8Encoding($false)))
+   } catch { }
+ }
++function Get-SgbFp([string]$dir) {
++  # what must not be lost: branch, HEAD, git status, every file of the place with its SHA256, what git left in its git dir, its index.
++  #   Returns @{ Ok; Count (git status lines); Files; Sum (SHA256 of all of it); Gd; Why }
++  $r = Invoke-SgbGit @('-C', $dir, 'rev-parse', '--absolute-git-dir')
++  if ($r.Code -ne 0) { return @{ Ok = $false; Why = ('rev-parse failed (' + $r.Code + ')') } }
++  $gd = (($r.Out | Select-Object -First 1) -join '').Trim()
++  $b = Invoke-SgbGit @('-C', $dir, 'symbolic-ref', '-q', 'HEAD')
++  $h = Invoke-SgbGit @('-C', $dir, 'rev-parse', '-q', '--verify', 'HEAD')
++  $s = Invoke-SgbGit @('-C', $dir, '--no-optional-locks', 'status', '--porcelain', '--untracked-files=all')
++  if ($s.Code -ne 0) { return @{ Ok = $false; Why = ('git status failed (' + $s.Code + ')') } }
++  $st = @($s.Out | Where-Object { $_ })
++  $sha = [Security.Cryptography.SHA256]::Create()
++  $sb = New-Object System.Text.StringBuilder
++  [void]$sb.Append('branch ' + ($b.Out -join '') + "`n" + 'head ' + ($h.Out -join '') + "`n")
++  foreach ($l in $st) { [void]$sb.Append('status ' + $l + "`n") }
++  $root = ([IO.Path]::GetFullPath($dir)).TrimEnd('\')
++  $files = [string[]]@([IO.Directory]::GetFiles($root, '*', [IO.SearchOption]::AllDirectories) | ForEach-Object { $_.Substring($root.Length + 1) })
++  [Array]::Sort($files, [StringComparer]::Ordinal)
++  try {
++    foreach ($rel in $files) {
++      $fs = [IO.File]::Open((Join-Path $root $rel), [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
++      try { $hx = -join ($sha.ComputeHash($fs) | ForEach-Object { $_.ToString('x2') }) } finally { $fs.Dispose() }
++      [void]$sb.Append('file ' + $rel + ' ' + $hx + "`n")
++    }
++    foreach ($n in (@($script:SgbLeft) + @('index'))) {
++      $p = Join-Path $gd $n
++      if (Test-Path -LiteralPath $p -PathType Leaf) { $fs = [IO.File]::Open($p, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite); try { $hx = -join ($sha.ComputeHash($fs) | ForEach-Object { $_.ToString('x2') }) } finally { $fs.Dispose() }; [void]$sb.Append('gitdir ' + $n + ' ' + $hx + "`n") }
++      elseif (Test-Path -LiteralPath $p) { [void]$sb.Append('gitdir ' + $n + ' (folder ' + @([IO.Directory]::GetFiles($p, '*', [IO.SearchOption]::AllDirectories)).Count + ')' + "`n") }
++    }
++    $sum = -join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($sb.ToString())) | ForEach-Object { $_.ToString('x2') })
++  } catch { return @{ Ok = $false; Why = ('a file could not be read: ' + $_.Exception.Message) } } finally { $sha.Dispose() }
++  return @{ Ok = $true; Count = $st.Count; Files = $files.Count; Sum = $sum; Gd = $gd; Why = '' }
++}
++function Move-SgbYoke([string]$Clone, [string]$Base, [int]$Slot, [switch]$Mine) {
++  # Called under this lock. -Mine: the caller holds the mark (Exit-Sagyouba), so a live mark is not "running".
++  #   Returns @{ Kind = clean | made | moved | skip | stop; Why; From; To; Count; Files; Sum; MakeSec }
++  #   stop = the fingerprint after the move differs (or the move left something half way): do nothing more.
++  $dir = Join-Path $Base ([string]$Slot); $mark = $dir + '.tsukau'; $u8 = New-Object System.Text.UTF8Encoding($false)
++  if (-not $Mine -and (Test-SgbMarkLive $mark)) { $t = ''; try { $t = ([IO.File]::ReadAllText($mark)).Trim() } catch { }; return @{ Kind = 'skip'; Why = ('running (' + $t + ')'); From = $dir } }
++  if (-not (Test-Path -LiteralPath $dir)) {
++    $t0 = Get-Date; $w = New-SgbPlace $Clone $dir; $sec = [Math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
++    if ($w) { Write-SgbYokeLog $Base ([string]$Slot + "`tnot-made`t" + $w); return @{ Kind = 'skip'; Why = ('could not be made: ' + $w); From = $dir } }
++    if (-not $Mine) { [IO.File]::WriteAllText($mark, ('free|' + (Get-Date -Format 'yyyy-MM-ddTHH:mm:ss')), $u8) }
++    Write-SgbYokeLog $Base ([string]$Slot + "`tmade`t" + $sec + ' s')
++    return @{ Kind = 'made'; Why = ''; From = $dir; MakeSec = $sec }
++  }
++  $w = Get-SgbWhy $Clone $dir
++  if (-not $w) { return @{ Kind = 'clean'; Why = ''; From = $dir } }
++  if ($w -like 'not a git work place*' -or $w -like 'a work place of another*' -or $w -like 'the clone itself*') { return @{ Kind = 'skip'; Why = ('cannot be moved: ' + $w); From = $dir } }
++  if ($w -like 'git left *') {
++    $gd0 = (Invoke-SgbGit @('-C', $dir, 'rev-parse', '--absolute-git-dir')).Out | Select-Object -First 1
++    $new = $null; foreach ($n in $script:SgbLeft) { $p = Join-Path ([string]$gd0).Trim() $n; if (Test-Path -LiteralPath $p) { $a = ((Get-Date) - (Get-Item -LiteralPath $p -Force).LastWriteTime).TotalMinutes; if ($null -eq $new -or $a -lt $new) { $new = $a } } }
++    if ($null -ne $new -and $new -lt 10 -and @(Get-Process -Name git -ErrorAction SilentlyContinue).Count -gt 0) { return @{ Kind = 'skip'; Why = ('git may still be running (' + $w + ', ' + [Math]::Round($new, 1) + ' min old)'); From = $dir } }
++  }
++  $yb = Get-SgbYokeBase $Base
++  $q1 = [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($Base)); $q2 = [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($yb))
++  if ($q1 -ne $q2) { return @{ Kind = 'skip'; Why = ('the set-aside folder is on another drive (' + $q2 + ')'); From = $dir } }
++  $freeMb = -1; try { $freeMb = [int]((New-Object IO.DriveInfo($q1)).AvailableFreeSpace / 1MB) } catch { }
++  if ($freeMb -ge 0 -and $freeMb -lt $script:SgbYokeNeedMb) { return @{ Kind = 'skip'; Why = ('not enough free space (' + $freeMb + ' MB, need ' + $script:SgbYokeNeedMb + ' MB)'); From = $dir } }
++  $f0 = Get-SgbFp $dir
++  if (-not $f0.Ok) { return @{ Kind = 'skip'; Why = ('no fingerprint before: ' + $f0.Why); From = $dir } }
++  if (-not (Test-Path -LiteralPath $yb)) { New-Item -ItemType Directory -Force -Path $yb | Out-Null }
++  $to = Join-Path $yb ([string]$Slot + '-' + (Get-Date -Format 'yyyyMMddHHmmss'))
++  for ($k = 2; Test-Path -LiteralPath $to; $k++) { $to = Join-Path $yb ([string]$Slot + '-' + (Get-Date -Format 'yyyyMMddHHmmss') + '-' + $k) }
++  $m = Invoke-SgbGit @('-C', $Clone, 'worktree', 'move', ($dir -replace '\\', '/'), ($to -replace '\\', '/'))
++  if ($m.Code -ne 0) {
++    $wy = 'worktree move failed (' + $m.Code + '): ' + (($m.Out | Select-Object -Last 1) -join '')
++    if (Test-Path -LiteralPath $to) { Write-SgbYokeLog $Base ([string]$Slot + "`tstop`t" + $wy + ' and ' + $to + ' is there'); return @{ Kind = 'stop'; Why = ($wy + ', but ' + $to + ' is there'); From = $dir; To = $to } }
++    Write-SgbYokeLog $Base ([string]$Slot + "`tnot-moved`t" + $wy)
++    return @{ Kind = 'skip'; Why = $wy; From = $dir }
++  }
++  $f1 = Get-SgbFp $to
++  if (-not $f1.Ok -or $f1.Sum -ne $f0.Sum -or $f1.Count -ne $f0.Count -or $f1.Files -ne $f0.Files -or (Test-Path -LiteralPath $dir)) {
++    $wy = 'the fingerprint after the move differs (before ' + $f0.Count + ' / ' + $f0.Files + ' / ' + $f0.Sum.Substring(0, 12) + ', after ' + $f1.Count + ' / ' + $f1.Files + ' / ' + $(if ($f1.Ok) { $f1.Sum.Substring(0, 12) } else { $f1.Why }) + $(if (Test-Path -LiteralPath $dir) { ', and ' + $dir + ' is still there' } else { '' }) + ')'
++    Write-SgbYokeLog $Base ([string]$Slot + "`tstop`t" + $to + "`t" + $wy)
++    return @{ Kind = 'stop'; Why = $wy; From = $dir; To = $to }
++  }
++  $t0 = Get-Date; $nw = New-SgbPlace $Clone $dir; $sec = [Math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
++  if (-not $Mine) { [IO.File]::WriteAllText($mark, ('free|' + (Get-Date -Format 'yyyy-MM-ddTHH:mm:ss')), $u8) }
++  $br = ((Invoke-SgbGit @('-C', $to, 'symbolic-ref', '-q', '--short', 'HEAD')).Out -join '')
++  Write-SgbYokeLog $Base ([string]$Slot + "`tmoved`t" + $to + "`t" + 'branch ' + $br + "`t" + 'status ' + $f0.Count + "`t" + 'files ' + $f0.Files + "`t" + 'fp ' + $f0.Sum + "`t" + 'why ' + $w + "`t" + $(if ($nw) { 'new place not made: ' + $nw } else { 'new place made ' + $sec + ' s' }))
++  return @{ Kind = 'moved'; Why = $w; From = $dir; To = $to; Count = $f0.Count; Files = $f0.Files; Sum = $f0.Sum; MakeSec = $sec; Made = (-not $nw); MakeWhy = $nw; Branch = $br }
++}

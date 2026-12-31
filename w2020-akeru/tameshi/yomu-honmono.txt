@@ -1,0 +1,13 @@
+ireru32 読むだけ：2026-12-31 18:37:03・動いている git 0
+1：使えない・書きかけ 1（?? Microsoft/Windows/PowerShell/ModuleAnalysisCache）・枝 nidaime/w2012-matome-itsutsu（遠く 無い・main より先 0）・錠 無し・紙 2012・印 free|2026-12-31T17:35:59
+2：使えない・書きかけ 15（?? w1930-haru/.gitattributes / ?? w1930-haru/ato/block-wait.js / ?? w1930-haru/ato/byou-tasu.js …）・枝 nidaime/w1930-matome-ireru22（遠く 無い・main より先 0）・錠 無し・紙 1930・印 free|2026-12-30T22:39:34
+3：使えない・書きかけ 1（M w1945-haru/kekka-futadai.txt）・枝 nidaime/w1945-ireru23（遠く 無い・main より先 1）・錠 無し・紙 1945・印 free|2026-12-31T01:19:37
+4：使えない・書きかけ 1（?? w1974-mimi2/out/bamen-00000.json）・枝 nidaime/w1974-mimi2-kumikomi（遠く 無い・main より先 1）・錠 無し・紙 1974・印 free|2026-12-31T05:40:48
+5：使えない・書きかけ 18（?? w1988-ichi/.gitattributes / ?? w1988-ichi/README.md / ?? w1988-ichi/ato/kumo-set.ps1 …）・枝 nidaime/w1999-ichi-4nin-2（遠く 無い・main より先 0）・錠 無し・紙 1999・印 free|2026-12-31T12:43:40
+6：使えない・書きかけ 2（M reports/voice-m4a-out/advy-0c31816b.m4a / M voice-user-dict.json）・枝 nidaime/w1947-mimi2-tsukiawase（遠く 無い・main より先 0）・錠 index.lock 12-31 00:23:32・紙 1947・印 free|2026-12-31T00:36:05
+7：使える・書きかけ 0・枝 nidaime/w2018-oshi-mae-yomu（遠く 無い・main より先 0）・錠 無し・紙 2018・印 free|2026-12-31T18:28:50
+8：使えない・書きかけ 1（M w1983-asa/tameshi/kekka-tameshi25.txt）・枝 nidaime/w1983-5ji-kesu（遠く 無い・main より先 1）・錠 無し・紙 1983・印 free|2026-12-31T09:57:29
+9：使えない・書きかけ 20（?? w1984-matsu/.gitattributes / ?? w1984-matsu/README.md / ?? w1984-matsu/ato/kami-matsu.js …）・枝 nidaime/w1984-matsu-tsugi（遠く 無い・main より先 0）・錠 無し・紙 1984・印 free|2026-12-31T09:59:12
+10：使えない・書きかけ 4（?? w1985-kugiri/ato/kugiri.js / ?? w1985-kugiri/tameshi/hiku-stop.js / ?? w1985-kugiri/tameshi/kugiri-tameshi.js …）・枝 nidaime/w1985-kugiri（遠く 無い・main より先 0）・錠 無し・紙 1985・印 free|2026-12-31T09:24:07
+11：走っている・書きかけ 4（?? w2020-akeru/ato/sagyouba.ps1 / ?? w2020-akeru/ireru32.ps1 / ?? w2020-akeru/mae/sagyouba.ps1 …）・枝 nidaime/w2020-sagyouba-akeru（遠く 無い・main より先 0）・錠 無し・紙 2020・印 16220|639343060666108590|2026-12-31T18:27:52
+12：使えない・書きかけ 5（?? w1989-tsunagi/.gitattributes / ?? w1989-tsunagi/ato/block-wait.js / ?? w1989-tsunagi/ato/kan-no-shiri.js …）・枝 nidaime/w1989-touroku-tsunagi（遠く 無い・main より先 0）・錠 無し・紙 1989・印 free|2026-12-31T09:59:16
