@@ -1,0 +1,8 @@
+A	ok	restarts 1 (want 1) at min 30	kieta 0	sd '/g /t 60 /c "nidaime-jibun-saiki: Claude Code stopped 30 min"'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi
+B	ok	restarts 1 (want 1) at min 30	kieta 0	sd '/g /t 60 /c "nidaime-jibun-saiki: Claude Code stopped 30 min"'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi
+F	ok	restarts 0 (want 0) at min 	kieta 0	sd ''	00:00 ugoite-iru
+F2	ok	restarts 0 (want 0) at min 	kieta 0	sd ''	00:00 ugoite-iru
+G	ok	restarts 1 (want 1) at min 35	kieta 1	sd '/g /t 60 /c "nidaime-jibun-saiki: Claude Code stopped 30 min"'	00:00 ugoite-iru / 00:05 kieta / 00:05 ugoite-iru / 00:35 saiki / 00:36 sumi
+C	ok	restarts 1 (want 1) at min 30	kieta 0	sd '/g /t 60 /c "nidaime-jibun-saiki: Claude Code stopped 30 min"'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi
+D	ok	restarts 1 (want 1) at min 30	kieta 0	sd '/g /t 60 /c "nidaime-jibun-saiki: Claude Code stopped 30 min"'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi / 00:35 ugoite-iru / 01:15 sumi / 01:40 ugoite-iru / 02:10 sumi / 02:30 ugoite-iru / 03:00 sumi
+E	ok	restarts 2 (want 2) at min 30,104	kieta 1	sd '/g /t 60 /c "nidaime-jibun-saiki: Claude Code stopped 30 min"'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi / 01:00 kieta / 01:00 ugoite-iru / 01:44 saiki / 01:45 sumi

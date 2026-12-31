@@ -1,0 +1,5 @@
+S20	NG	restarts 1 (want 1) at min 50 (want 30)	kieta 0	kita 'w9001-kita.md	1798816805'	00:00 ugoite-iru / 00:50 saiki / 00:51 sumi
+J10	NG	restarts 0 (want 2) at min  (want 30,70)	kieta 0	kita 'w9101-kita.md	1798816205 ; w9102-kita.md	1798816805 ; w9103-kita.md	1798817405 ; w9104-kita.md	1798818005 ; w9105-kita.md	1798818605 ; w9106-kita.md	1798819205 ; w9107-kita.md	1798819805'	00:00 ugoite-iru
+YS20	ok	restarts 1 (want 1) at min 30 (want 30)	kieta 0	kita ''	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi
+YJ10	NG	restarts 1 (want 2) at min 30 (want 30,70)	kieta 0	kita ''	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi
+Y	NG	restarts 2 (want 2) at min 30,180 (want 30,130)	kieta 1	kita 'w9001-kita.md	1798824605'	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi / 02:30 kieta / 02:30 ugoite-iru / 03:00 saiki / 03:01 sumi

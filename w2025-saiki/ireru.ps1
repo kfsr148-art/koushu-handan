@@ -1,4 +1,4 @@
-# ireru.ps1 (w2025, w2031) -- put the new nidaime-jibun-saiki.ps1 into the second machine with ONE paste (KEEP ASCII).
+# ireru.ps1 (w2025, w2031, w2033) -- put the new nidaime-jibun-saiki.ps1 into the second machine with ONE paste (KEEP ASCII).
 #   What it does (nothing else):
 #     1. fetch nidaime-jibun-saiki.ps1 and kazoe.ps1 from GitHub at -Commit into <Root>\w2025-saiki\tmp (or copy them
 #        from -Src <dir>), compare each SHA256 with the list below; one differs -> stop (exit 5), NOTHING is changed.
@@ -23,9 +23,10 @@ $ErrorActionPreference = 'Stop'
 if ($env:W2025_UTSUSHI) { $Root = $env:W2025_UTSUSHI }
 $U8 = New-Object System.Text.UTF8Encoding($false)
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
-# w2031: MAE = the w2025 text (put in by paper 2029), NEW = the w2031 text (a paper that comes removes the once mark)
-$MAE = '713d8e2263aee86adc8363c6c1231b2b8faf06b1e61b18c6366758f06b8058e8'
-$NEW = '3e600020574977779ab4653b949f2091a3caab48c8bd99d7707a0f3b7dd89e78'
+# w2033: MAE = the w2031 text (put in by paper 2031), NEW = the w2033 text (no rest condition; a paper that comes
+#   pushes the 30 min only as the first one after a restart)
+$MAE = '3e600020574977779ab4653b949f2091a3caab48c8bd99d7707a0f3b7dd89e78'
+$NEW = 'eddc168a013777765c653914a6d04121757eaf45d3eb03e8132789da94441174'
 $FILES = @(
   @('nidaime-jibun-saiki.ps1', 'w2025-saiki/nidaime-jibun-saiki.ps1', $NEW),
   @('kazoe.ps1',               'w2025-saiki/kazoe.ps1',               '804fae00874eb3deb450ed9ad01353423f4dc2af9ac1f61b5243ba3c7557fa09')
