@@ -9,12 +9,12 @@
  "query": [
   "worktree"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
- "total": 50599,
- "newThisRun": 1604,
- "droppedThisRun": 82,
+ "total": 52561,
+ "newThisRun": 3509,
+ "droppedThisRun": 139,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
@@ -126,7 +126,7 @@
   },
   "d-devto|": {
    "top": 1798661675000,
-   "at": "2026-12-30T21:31:51.121Z"
+   "at": "2026-12-31T00:23:37.127Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -443,6 +443,14 @@
   "d-hn|claude worktree": {
    "top": 1798201832000,
    "at": "2026-12-31T00:12:41.275Z"
+  },
+  "d-qiita|tag:claudecode worktree": {
+   "top": 1798622058000,
+   "at": "2026-12-31T00:20:37.537Z"
+  },
+  "d-gh-token|claude worktree": {
+   "top": 1798668386000,
+   "at": "2026-12-31T00:22:32.025Z"
   }
  },
  "keys": {
@@ -450,19 +458,20 @@
    "src": "d-gh-token",
    "q": "claude worktree",
    "cur": {
-    "to": "2026-11-02",
+    "to": "2023-03-23",
     "span": 60,
-    "page": 4
+    "page": 1
    },
-   "pages": 12,
-   "got": 1199,
-   "neu": 1004,
-   "dropped": 57,
-   "done": false,
-   "why": "",
+   "pages": 52,
+   "got": 3195,
+   "neu": 2740,
+   "dropped": 112,
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 1798668386000,
-   "zeroRun": 0
+   "zeroRun": 12,
+   "end": "tsukita"
   },
   "d-gh-releases|": {
    "src": "d-gh-releases",
@@ -532,18 +541,19 @@
    "src": "d-qiita",
    "q": "tag:claudecode worktree",
    "cur": {
-    "page": 8
+    "page": 10
    },
-   "pages": 7,
-   "got": 700,
-   "neu": 64,
+   "pages": 10,
+   "got": 811,
+   "neu": 84,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798622058000,
-   "zeroRun": 0,
-   "lastErr": "間あけ 55 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 1,
+   "lastErr": "間あけ 55 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-note|": {
    "src": "d-note",
@@ -564,38 +574,42 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 12
+    "page": 145
    },
-   "pages": 11,
-   "got": 1100,
-   "neu": 23,
+   "pages": 145,
+   "got": 14358,
+   "neu": 64,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798661675000,
-   "zeroRun": 2
+   "zeroRun": 2,
+   "end": "tsukita"
   },
   "d-npm|claude worktree": {
    "src": "d-npm",
    "q": "claude worktree",
    "cur": {
-    "from": 2750
+    "from": 21250
    },
-   "pages": 11,
-   "got": 2750,
-   "neu": 433,
-   "dropped": 2,
+   "pages": 85,
+   "got": 21250,
+   "neu": 541,
+   "dropped": 4,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798676109215,
-   "zeroRun": 0
+   "zeroRun": 64,
+   "waitUntil": 1798676756834,
+   "limits": 3,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-31T00:10:28.923Z",
+ "legAt": "2026-12-31T00:18:36.271Z",
  "press": "52867919544",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52867919544",
- "updatedAt": "2026-12-31T00:16:54.535Z"
+ "updatedAt": "2026-12-31T00:24:56.835Z"
 }
