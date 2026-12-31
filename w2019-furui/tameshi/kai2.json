@@ -1,0 +1,32 @@
+{
+ "kai": 2,
+ "js": "job-sync.js",
+ "ni": 12,
+ "ichi": 0,
+ "tooshita": 12,
+ "tooranai": [],
+ "kieta_kakikomi": 0,
+ "kieta": [],
+ "kotowatta": 66,
+ "tadashii_wo_kotowatta": 0,
+ "furui_kaki_kotowatta": 66,
+ "furui_kaki_tooshita": 12,
+ "frame_in_gyou": 13,
+ "sonota": [],
+ "hito": [
+  "8300 二 通=true 回=6 断=5",
+  "8301 二 通=true 回=4 断=3",
+  "8302 二 通=true 回=1 断=0",
+  "8303 二 通=true 回=11 断=10",
+  "8304 二 通=true 回=7 断=6",
+  "8305 二 通=true 回=9 断=8",
+  "8306 二 通=true 回=3 断=2",
+  "8307 二 通=true 回=2 断=1",
+  "8308 二 通=true 回=8 断=7",
+  "8309 二 通=true 回=5 断=4",
+  "8310 二 通=true 回=10 断=9",
+  "8311 二 通=true 回=12 断=11"
+ ],
+ "byou": 22.3,
+ "okiba": "C:/Users/kokoa/AppData/Local/Temp/furui-doji2-z27TKo"
+}

@@ -1,0 +1,207 @@
+{
+ "ken": [
+  {
+   "na": "12-09 566→567",
+   "kata": "番号あり",
+   "moto": {
+    "A": 0,
+    "B_furui": 0,
+    "A_nokori": "預けに在る",
+    "B_nokori": "段に在る"
+   },
+   "shin": {
+    "A": 0,
+    "B_furui": 12,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い",
+    "B_yominaoshi": 0,
+    "A_nokori2": "預けに在る",
+    "B_nokori2": "段に在る"
+   }
+  },
+  {
+   "na": "12-09 566→567",
+   "kata": "番号なし",
+   "moto": {
+    "A": 0,
+    "B_furui": 11,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い"
+   },
+   "shin": {
+    "A": 0,
+    "B_furui": 12,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い",
+    "B_yominaoshi": 11,
+    "A_nokori2": "段に在る",
+    "B_nokori2": "無い"
+   }
+  },
+  {
+   "na": "12-10 591→590",
+   "kata": "番号あり",
+   "moto": {
+    "A": 0,
+    "B_furui": 0,
+    "A_nokori": "預けに在る",
+    "B_nokori": "段に在る"
+   },
+   "shin": {
+    "A": 0,
+    "B_furui": 12,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い",
+    "B_yominaoshi": 0,
+    "A_nokori2": "預けに在る",
+    "B_nokori2": "段に在る"
+   }
+  },
+  {
+   "na": "12-10 591→590",
+   "kata": "番号なし",
+   "moto": {
+    "A": 0,
+    "B_furui": 11,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い"
+   },
+   "shin": {
+    "A": 0,
+    "B_furui": 12,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い",
+    "B_yominaoshi": 11,
+    "A_nokori2": "段に在る",
+    "B_nokori2": "無い"
+   }
+  },
+  {
+   "na": "12-10 591・590→589",
+   "kata": "番号あり",
+   "moto": {
+    "A": 0,
+    "B_furui": 0,
+    "A_nokori": "預けに在る",
+    "B_nokori": "段に在る"
+   },
+   "shin": {
+    "A": 0,
+    "B_furui": 12,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い",
+    "B_yominaoshi": 0,
+    "A_nokori2": "預けに在る",
+    "B_nokori2": "段に在る"
+   }
+  },
+  {
+   "na": "12-10 591・590→589",
+   "kata": "番号なし",
+   "moto": {
+    "A": 11,
+    "B_furui": 11,
+    "A_nokori": "無い",
+    "B_nokori": "無い"
+   },
+   "shin": {
+    "A": 11,
+    "B_furui": 11,
+    "A_nokori": "無い",
+    "B_nokori": "無い",
+    "B_yominaoshi": 11,
+    "A_nokori2": "無い",
+    "B_nokori2": "無い"
+   }
+  },
+  {
+   "na": "12-11 635→634",
+   "kata": "番号あり",
+   "moto": {
+    "A": 0,
+    "B_furui": 0,
+    "A_nokori": "預けに在る",
+    "B_nokori": "段に在る"
+   },
+   "shin": {
+    "A": 0,
+    "B_furui": 12,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い",
+    "B_yominaoshi": 0,
+    "A_nokori2": "預けに在る",
+    "B_nokori2": "段に在る"
+   }
+  },
+  {
+   "na": "12-11 635→634",
+   "kata": "番号なし",
+   "moto": {
+    "A": 0,
+    "B_furui": 11,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い"
+   },
+   "shin": {
+    "A": 0,
+    "B_furui": 12,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い",
+    "B_yominaoshi": 11,
+    "A_nokori2": "段に在る",
+    "B_nokori2": "無い"
+   }
+  },
+  {
+   "na": "12-11 652→651",
+   "kata": "番号あり",
+   "moto": {
+    "A": 0,
+    "B_furui": 0,
+    "A_nokori": "預けに在る",
+    "B_nokori": "段に在る"
+   },
+   "shin": {
+    "A": 0,
+    "B_furui": 12,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い",
+    "B_yominaoshi": 0,
+    "A_nokori2": "預けに在る",
+    "B_nokori2": "段に在る"
+   }
+  },
+  {
+   "na": "12-11 652→651",
+   "kata": "番号なし",
+   "moto": {
+    "A": 0,
+    "B_furui": 11,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い"
+   },
+   "shin": {
+    "A": 0,
+    "B_furui": 12,
+    "A_nokori": "段に在る",
+    "B_nokori": "無い",
+    "B_yominaoshi": 11,
+    "A_nokori2": "段に在る",
+    "B_nokori2": "無い"
+   }
+  }
+ ],
+ "tsukuri": {
+  "na": "作り：読んだ後に別の枠が入ってからの --merge",
+  "moto": {
+   "merge": 0,
+   "ima_shigoto": "枠 701・700：今：x701",
+   "z700_ga_701_ni_mazatta": true
+  },
+  "shin": {
+   "merge": 12,
+   "ima_shigoto": "枠 701 の仕事",
+   "z700_ga_701_ni_mazatta": false
+  }
+ }
+}

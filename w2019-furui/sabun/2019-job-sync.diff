@@ -1,0 +1,29 @@
+# 紙 2019（w2019-furui）：job-sync.js の frame-in に --ban（読んだ版）を足し、今の版と違えば書かずに断る（終了 12）・ban で版を読む
+# 元 sha256 0fb81ac0eaec125a574f1bf9b956d4b2004a76a6ec080773a3e4634473bad5d1（~/.claude/job-sync.js 12-31 の写し）
+# 後 sha256 22a3c04e30e22100c35befa2d00e9d5c665698d221c3854d77c81c16c855e4f9
+diff --git a/job-sync.js b/job-sync.js
+index 48f6b4a02..5c04a0a39 100644
+--- a/job-sync.js
++++ b/job-sync.js
+@@ -476,4 +476,8 @@ const MUT = ['frame-in', 'yoshi', 'step-done', 'card-out', 'resume', 'park', 'in
+ // 枠 1002：hand-end は鉤から切り離して起こされ、出力を見る人がいない。錠は 3 回まで取り直し（10秒×3）、それでも落ちた時・途中で終了 0 と 7 以外で終わった時は job-sync.log へ一行残す
+ if (ev === 'hand-end' && !DRY) { process.on('exit', c => { if (c !== 0 && c !== 7) { try { fs.appendFileSync(F.log, NOW + '\thand-end\t' + (pos[0] || '') + '\t落ちた（終了 ' + c + '）・段は [下] のまま。窓が step-done か step-hand で次へ\n'); } catch (e) { } } }); }
++// 紙 2019：版＝段・控え・預けの中身の指紋。ban で読んだ版を、frame-in --ban <版> に渡すと、書く時の今の版と違えば書かずに断る（終了 12）
++const banOf = (s, n, k) => require('crypto').createHash('sha256').update(String(s || '') + '\0' + String(n || '') + '\0' + String(k || '')).digest('hex').slice(0, 16);
++const FURUI = ROOT + '/furui-kaki.jsonl';   // 断った行（両方の版と、書こうとした引数・今の段）と、--ban で通った行。7日後に kazoe-furui.js で数える
++if (ev === 'ban') { try { lockTake(F.steps); } catch (e) { die(5, e.message + '（版を読めなかった。もう一度呼ぶ）'); } const v = banOf(rd(F.steps), rd(F.note), rd(F.stack)); lockFree(F.steps); process.stdout.write(v + '\n'); process.exit(0); }
+ if (!DRY && MUT.indexOf(ev) >= 0) { let le = null; for (let t = 0; t < (ev === 'hand-end' ? 3 : 1); t++) { try { lockTake(F.steps); le = null; break; } catch (e) { le = e; } } if (le) { die(5, le.message + '（何も書いていない。もう一度呼ぶ）'); } }
+ const ledgerQ = new Map();   // 枠の台帳の道 → { orig, obj }（書くのは下の書き込みでまとめて）
+@@ -482,4 +486,12 @@ const snapSteps = o => { const c = parseSteps(fmtSteps(o)); if (!o.job) { c.job
+ const orig = { steps: rd(F.steps) || '', note: rd(F.note) || '', orders: rd(F.orders), inbox: rd(F.inbox), stack: rd(F.stack) };
+ const st = parseSteps(orig.steps), note = parseNote(orig.note);
++if (ev === 'frame-in' && opt.ban !== undefined) {   // 紙 2019：--ban を渡さない呼び方は今までどおり通す
++  const ima = banOf(orig.steps, orig.note, orig.stack), args = argv.filter((a, i) => a !== '--ban' && argv[i - 1] !== '--ban');
++  if (String(opt.ban).trim() !== ima) {
++    if (!DRY) { try { fs.appendFileSync(FURUI, JSON.stringify({ t: NOW, kekka: '断った', yonda: String(opt.ban).trim(), ima: ima, args: args, ima_job: st.job, ima_frames: st.frames, ima_steps: orig.steps, pid: process.pid }) + '\n'); } catch (e) { } }
++    die(12, '読んだ版 ' + String(opt.ban).trim() + ' と今の版 ' + ima + ' が違う（読んだ後に誰かが書いた）。書いていない（今の仕事「' + String(st.job).slice(0, 40) + '」・書こうとした引数は ' + path.basename(FURUI) + ' に残した）。job-sync.js ban で読み直し、決め直して --ban ' + ima + ' でもう一度（紙 2019）');
++  }
++  if (!DRY) { process.on('exit', c => { if (c === 0) { try { fs.appendFileSync(FURUI, JSON.stringify({ t: NOW, kekka: '通した', ban: ima, args: args, pid: process.pid }) + '\n'); } catch (e) { } } }); }
++}
+ const origAt0 = st.frames[0] || '', origJob0 = st.job; let swapped = false;   // 枠 728：写しの一枠の台帳を引く鍵（読んだ時の刻と仕事名）
+ let stack = []; try { stack = JSON.parse(orig.stack || '[]'); } catch (e) { stack = []; }
