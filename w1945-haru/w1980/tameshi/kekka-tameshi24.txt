@@ -1,0 +1,37 @@
+写しの A：d25228c2 ada39793 01441133 
+== hairu
+写しの A：d25228c2 ada39793 01441133 
+== nidome
+ireru24: ����Ă��Ȃ��F���������Ă���iblock-wait.js �͌�̎��j�B�����ς��Ă��Ȃ�
+  -> exit 0 ・ 字（block-wait・byou-tasu・mae-timeout）5627ffe5 ada39793 01441133 ・記録の行 0
+（仮の所：/tmp/tmp.8bHbITk0QT）
+写しの A：d25228c2 ada39793 01441133 
+== chigau
+ireru24: ����Ă��Ȃ��Fblock-wait.js ���O�̌`�iireru23 �̌�̎� d25228c2�j�łȂ��ia926eb31�j�B�����ς��Ă��Ȃ�
+  -> exit 1 ・ 字（block-wait・byou-tasu・mae-timeout）a926eb31 ada39793 01441133 ・記録の行 0
+（仮の所：/tmp/tmp.8bHbITk0QT）
+写しの A：d25228c2 ada39793 01441133 
+== miru
+ireru24: ����Ă��Ȃ��F�ւ��Ȃ���̎w�䂪�O��ƈႤ�ihooks-w1166\byou-tasu.js 7cf8d292�j�B�����ς��Ă��Ȃ�
+  -> exit 1 ・ 字（block-wait・byou-tasu・mae-timeout）d25228c2 7cf8d292 01441133 ・記録の行 0
+（仮の所：/tmp/tmp.8bHbITk0QT）
+写しの A：d25228c2 ada39793 01441133 
+== motochigau
+ireru24: ����Ă��Ȃ��F���� SHA256 ���Ⴄ�iw1945-haru/w1980/ato/block-wait.js�E86b6ee5d�c�j�B�����ς��Ă��Ȃ�
+  -> exit 1 ・ 字（block-wait・byou-tasu・mae-timeout）d25228c2 ada39793 01441133 ・記録の行 0
+（仮の所：/tmp/tmp.8bHbITk0QT）
+写しの A：d25228c2 ada39793 01441133 
+== otosu
+ireru24: ����Ă��Ȃ��F�u������̎����Ⴄ�id3238356�j�B�����O�̎��ɖ߂���
+  -> exit 1 ・ 字（block-wait・byou-tasu・mae-timeout）d25228c2 ada39793 01441133 ・記録の行 0
+（仮の所：/tmp/tmp.8bHbITk0QT）
+写しの A：d25228c2 ada39793 01441133 
+== modoshi2
+ireru24: ���ꂽ�iblock-wait.js �͌�̎��Enode --check �ʂ�E�ʂ��̌�����Ŏl�̈�肪�v�����ʂ�E�ʂ� <tmp>\otosu\backup-w1980-20261231-093826�j
+  -> exit 0 ・ 字（block-wait・byou-tasu・mae-timeout）5627ffe5 ada39793 01441133 ・記録の行 0
+（仮の所：/tmp/tmp.8bHbITk0QT）
+-- hairu の返り（台が重く、試しの包みが 28 秒で切れて出を写せなかったので、写しの家の ireru24.log から写した。前の二行は直す前の字の回＝四つの一手を一つの node にまとめる前・File.Replace の $null の誤りの前）
+2026-12-31 09:29:18 入れていない：写しの見張りで四つの一手が思った通りでない（sleep 120 0 秒 → 143・0）。何も変えていない   hooks-w1166\block-wait.js  前 d25228c2e9f9833174d624e11b5ff61134047d36b632567207671e86fc0ae45e  後 d25228c2e9f9833174d624e11b5ff61134047d36b632567207671e86fc0ae45e
+2026-12-31 09:34:12 入れていない：写しの見張りで四つの一手が思った通りでない（・143）。何も変えていない   hooks-w1166\block-wait.js  前 d25228c2e9f9833174d624e11b5ff61134047d36b632567207671e86fc0ae45e  後 d25228c2e9f9833174d624e11b5ff61134047d36b632567207671e86fc0ae45e
+2026-12-31 09:36:11 入れた（block-wait.js は後の字・node --check 通る・写しの見張りで四つの一手が思った通り・写し <tmp>\hairu\backup-w1980-20261231-093553）   hooks-w1166\block-wait.js  前 d25228c2e9f9833174d624e11b5ff61134047d36b632567207671e86fc0ae45e  後 5627ffe57928db83bb472083b03f080e42af3940ec9078f078b9f0e71a7d59c4
+2026-12-31 09:36:51 入れていない：もう入っている（block-wait.js は後の字）。何も変えていない   hooks-w1166\block-wait.js  前 5627ffe57928db83bb472083b03f080e42af3940ec9078f078b9f0e71a7d59c4  後 5627ffe57928db83bb472083b03f080e42af3940ec9078f078b9f0e71a7d59c4

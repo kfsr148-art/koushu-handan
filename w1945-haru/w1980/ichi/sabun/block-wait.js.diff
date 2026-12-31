@@ -1,0 +1,73 @@
+diff --git a/w1946-ichi/ato/block-wait.js b/w1945-haru/w1980/ichi/ato/block-wait.js
+index 02554d933..3f0e00422 100644
+--- a/w1946-ichi/ato/block-wait.js
++++ b/w1945-haru/w1980/ichi/ato/block-wait.js
+@@ -10,6 +10,17 @@ function hhmm(s) { const d = new Date(); const p = n => String(n).padStart(2, '0
+ //   1) 命令の字全体に $ ` ( ) < > & ; | \ 改行 のどれも無い（ヒアドキュメント・here-string・継ぎ・置き換え・繋ぎ・裏回しもこれで落ちる）。
+ //   2) 頭が cat・head・tail・grep・wc・od・sha1sum・ls・Get-Content・Select-String・node --check・git show／diff／log の一つだけ。
+ //   3) sed は sed -n '<数>,<数>p' の形だけ（e・w などの命令を持てない）。cp は外す（写した先を走らせる二段になる）。
++// 紙 1980（12-31 本人の頼み）：道具の時間切れが 60 秒を超える一手を、弾かずに 60 秒へ縮めて通す。縮めないのは書き込みの git（途中で切れると錠が残る）。
++//   書き込みの git ＝ 命令の字のどこか（引用の中も見る＝弾く側）に、読むだけの一覧（GIT_YOMU）に無い git の下位命令が在る、か git-heavy.sh・push-mine.ps1・git-push.ps1 の名が在る。
++//   git の頭の -C <道>・-c <値>・--<名>[=<値>] は飛ばして下位命令を見る（--git-dir <道> のように値を空けて書いた形は、値を下位命令と読む＝読む一覧に無いので弾く側）。
++const GIT_YOMU = /^(status|log|show|diff|grep|ls-files|ls-tree|ls-remote|rev-parse|rev-list|cat-file|describe|blame|shortlog|whatchanged|merge-base|name-rev|for-each-ref|show-ref|count-objects|check-ignore|version|help|var)$/;
++function kakikomiGit(c) {
++  const s = String(c);
++  if (/git-heavy\.sh|push-mine\.ps1|git-push\.ps1/i.test(s)) return true;
++  const re = /(^|[^A-Za-z0-9_.-])git(\.exe)?["']?((\s+-[Cc]\s+("[^"]*"|'[^']*'|\S+))|(\s+--?[A-Za-z][A-Za-z0-9-]*(=("[^"]*"|'[^']*'|\S+))?))*\s+([^\s;&|()'"]+)/gi;
++  let m; while ((m = re.exec(s))) { if (!GIT_YOMU.test(m[9])) return true; }
++  return false;
++}
+ const READ_ONLY = [/^(cat|head|tail|grep|wc|od|sha1sum|ls)\s/, /^(Get-Content|Select-String)\s/i, /^node\s+--check\s+[^\s'"-][^\s'"]*$/, /^git\s+(show|diff|log)\s/, /^sed\s+-n\s+(['"]?)[0-9]+,[0-9]+p\1\s+[^\s'"-][^\s'"]*$/];
+ // 裏取り 3 回目：{ } @ = も禁じる（Get-Content @{a=…} はハッシュ表の値を走らせる）。sed と node --check は後ろを「- で始まらない一つの道」だけに
+ function readsOnly(c) {
+@@ -110,6 +121,7 @@ process.stdin.on('end', () => {
+     //   30 秒を超えると分かっている検査（panel-check --static は手元で 2 分を超えた・check-all・check.js・adv-check.js）と、道具に 60 秒を超える時間切れを頼む一手は前面で走らせない。
+     //   手元で要る物は local-run.ps1 で切り離して kumo-set.ps1 に載せる（上の決め）。雲で回せる物は雲へ。
+     // 枠 1045 の 1：名があるだけの読む命令は上で通すようにしたので、ここも読むだけでない時だけ飛ばす（見張りを弱めない）
++    let chijime = 0;   // 紙 1980：縮めた時の元の道具の時間切れ（ミリ秒）。0 は縮めていない
+     if (!why && !(/local-run\.ps1/i.test(c) && !readsOnly(c))) {
+       const tl = Number((j.tool_input && j.tool_input.timeout) || 0);
+       let lg = '';
+@@ -118,7 +130,9 @@ process.stdin.on('end', () => {
+       else if (/\bnode[ ]+(?:[^ ]*[\/])?(?:adv-)?check\.js\b/i.test(c)) lg = 'check.js／adv-check.js';
+       // 2026-12-20（詰まり番 06:22）：~/.claude を丸ごと探す grep -r は会話の記録まで読み、裏に回って 12 分残った（窓は止まっているのにパネルが作業中）。timeout を付けるか、ファイルを名指しすれば通る
+       else if (c.split(/[;|&\n]+/).some(g => /(^|[ (])[ef]?grep[ ]/.test(g) && !/(^|[ (])timeout[ ]+[0-9]/.test(g) && /[ ](-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)(?=[ ])/.test(g) && (/\.claude\/?["']?(?=[ ]|$)/.test(g) || (/\bcd[ ]+[^;|&\n]*\.claude\/?["']?[ ]*([;|&\n]|$)/.test(c) && /[ ]\.\/?(?=[ ]|$)/.test(g))))) lg = '~/.claude を丸ごと探す grep -r（12 分かかった。ファイルを名指しするか、前の事は omoide.js で探す）';
+-      else if (tl > 60000) lg = '道具の時間切れ ' + Math.round(tl / 1000) + ' 秒（60 秒まで）';
++      // 紙 1980：60 秒を超える時間切れは、書き込みの git の時だけ今まで通り弾く。ほかは道具の timeout だけを 60000 に縮めて、下の残りの決めを全部通す（命令の字は替えない）
++      else if (tl > 60000 && kakikomiGit(c)) lg = '道具の時間切れ ' + Math.round(tl / 1000) + ' 秒（60 秒まで）';
++      else if (tl > 60000) chijime = tl;
+       if (lg) { process.stderr.write('弾きました（前面の長い一手：' + lg + '）。枠 877：前面の一手は 30 秒まで（鈴が 1 分以内に窓へ届くように）。手元で要る検査は local-run.ps1 で切り離して kumo-set.ps1 に載せ、手番を閉じる。雲で回せる物は雲へ（作法18・43）。\n'); log('block-wait.log', hhmm(true) + '  弾いた（前面の長い一手：' + lg + '）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)'); process.exitCode = 2; return; }
+     }
+     // 枠 1045 の 1（2026-12-25）：前面の Bash が道具の時間切れで背後へ回る（12-19〜24 の記録で 81 行・うち前置き無し 56）。上の決めは「道具に 60 秒を超える時間切れ」と名の分かった検査しか見ないので、
+@@ -128,9 +142,10 @@ process.stdin.on('end', () => {
+     //   足すのは mae-timeout の当たりが全部「前置き無し」で、byou-tasu.js が言い切れる形の時だけ。ほかは今まで通り弾く。返すのは updatedInput だけ（permissionDecision は返さない＝いつもの許しの判定とほかの見張りの止めはそのまま効く）。
+     //   byou-tasu.js が読めない・落ちた時は足さずに今まで通り弾く（止める側）。戻し方：w1946-ichi/README.md の「戻し方」（写しから戻す）。
+     let byouTasu = null;
++    const tlNow = chijime ? 60000 : ((j.tool_input && j.tool_input.timeout) || 0);   // 紙 1980：縮めた時は縮めた後の 60 秒で残りの決めを見る
+     if (!why && tool === 'Bash') {
+-      let mt = null; try { mt = require(path.join(D, 'mae-timeout.js')).check(c, (j.tool_input && j.tool_input.timeout) || 0, { narrow: process.env.MT_WIDE !== '1' }); } catch (e) { mt = null; log('block-wait.log', hhmm(true) + '  前置きの決めが読めない：' + e.message); }   // 既定は狭い版（当て直しで弾く数が広い版の半分強・拾う背後は 25/34）。広い版は作り値 MT_WIDE=1
+-      if (mt) { try { byouTasu = require(path.join(D, 'byou-tasu.js')).tasu(c, (j.tool_input && j.tool_input.timeout) || 0, mt, { narrow: process.env.MT_WIDE !== '1' }); } catch (e) { byouTasu = null; log('block-wait.log', hhmm(true) + '  秒を足す決めが読めない：' + String(e && e.message).slice(0, 120)); } if (byouTasu) mt = null; }
++      let mt = null; try { mt = require(path.join(D, 'mae-timeout.js')).check(c, tlNow, { narrow: process.env.MT_WIDE !== '1' }); } catch (e) { mt = null; log('block-wait.log', hhmm(true) + '  前置きの決めが読めない：' + e.message); }   // 既定は狭い版（当て直しで弾く数が広い版の半分強・拾う背後は 25/34）。広い版は作り値 MT_WIDE=1
++      if (mt) { try { byouTasu = require(path.join(D, 'byou-tasu.js')).tasu(c, tlNow, mt, { narrow: process.env.MT_WIDE !== '1' }); } catch (e) { byouTasu = null; log('block-wait.log', hhmm(true) + '  秒を足す決めが読めない：' + String(e && e.message).slice(0, 120)); } if (byouTasu) mt = null; }
+       if (mt) { process.stderr.write('弾きました（時間切れの前置き：' + mt.why + '）。枠 877・1045：前面の一手は 30 秒まで。遅くなりうる命令は一つずつ頭に `timeout N`（55 秒まで・推し 25）を付け、timeout の和＋5 秒を道具の timeout より短くして打ち直す（背後へ回ると返りを読み直す手間になる）。書き込みの git（add・commit・fetch）には付けない。\n'); log('block-wait.log', hhmm(true) + '  弾いた（時間切れの前置き：' + mt.why + '）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)'); process.exitCode = 2; return; }
+     }
+     // 2026-11-27 橋の枠 三百七十八：5分を超える重い物（見本130局・ヘッドレスのブラウザの走りなど）を手元で起こす命令を弾き、雲で回す一行を返す（決めは heavy-local.js）
+@@ -148,9 +163,17 @@ process.stdin.on('end', () => {
+       log('block-wait.log', hhmm(true) + '  弾いた（' + why + '）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)');
+       process.exit(2);
+     }
++    // 紙 1980：縮めただけの時は、命令の字はそのままで timeout だけを 60000 にして返す。秒を足す直しと両方の時は、下の一つの updatedInput に両方を入れる
++    const chijimeTe = chijime ? '道具の時間切れを ' + Math.round(chijime / 1000) + ' 秒から 60 秒に縮めて通しました（命令の字は替えていない）。紙 1980：60 秒を超える時間切れは見張りが縮める（書き込みの git は縮めずに弾く）。次からは道具の timeout を 60 秒以下で書く。' : '';
++    if (chijime) log('block-wait.log', hhmm(true) + '  縮めた（道具の時間切れ ' + Math.round(chijime / 1000) + ' 秒→60 秒）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)');
++    if (chijime && !byouTasu) {
++      const ti = Object.assign({}, j.tool_input || {}, { timeout: 60000 });
++      fs.writeSync(1, JSON.stringify({ systemMessage: chijimeTe, hookSpecificOutput: { hookEventName: 'PreToolUse', updatedInput: ti, additionalContext: chijimeTe } }) + '\n');
++      process.exit(0);
++    }
+     if (byouTasu) {
+       const ti = Object.assign({}, j.tool_input || {}, { command: byouTasu.command, timeout: byouTasu.timeout });
+-      const ichigyo = '秒を足しました（時間切れの前置き：' + byouTasu.names.join('・') + ' の頭に timeout ' + byouTasu.n + ' を足して通した・道具の時間切れ ' + Math.round(byouTasu.timeout / 1000) + ' 秒）。紙 1914：読むだけの遅い命令に前置きが無い時は見張りが足す。次からは頭に timeout N を自分で付ける。';
++      const ichigyo = '秒を足しました（時間切れの前置き：' + byouTasu.names.join('・') + ' の頭に timeout ' + byouTasu.n + ' を足して通した・道具の時間切れ ' + Math.round(byouTasu.timeout / 1000) + ' 秒）。紙 1914：読むだけの遅い命令に前置きが無い時は見張りが足す。次からは頭に timeout N を自分で付ける。' + chijimeTe;
+       log('block-wait.log', hhmm(true) + '  足した（時間切れの前置き：' + byouTasu.names.join('・') + '・timeout ' + byouTasu.n + '）' + c.slice(0, 120).replace(/[\r\n]+/g, ' ') + ' (js)');
+       fs.writeSync(1, JSON.stringify({ systemMessage: ichigyo, hookSpecificOutput: { hookEventName: 'PreToolUse', updatedInput: ti, additionalContext: ichigyo } }) + '\n');
+       process.exit(0);
