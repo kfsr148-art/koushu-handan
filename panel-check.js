@@ -655,6 +655,8 @@ function probeSource(scene) {
     o.uShown = vis(document.getElementById('usageTag'));
     o.uMsg  = txt(document.getElementById('usageMsg'));
     o.uWhen = txt(document.getElementById('usageWhen'));
+    /* 紙 2034（v418）：週の棒（.u-bar.u-wk）の今の色と先の青を測る。セッションと Fable の棒は u-wk も青も持たない */
+    (function () { var bar = document.querySelector('#usageTag .u-bar.u-wk'), all = [].slice.call(document.querySelectorAll('#usageTag .u-bar')); var R = function (e) { var r = e.getBoundingClientRect(); return { l: Math.round(r.left * 10) / 10, r: Math.round(r.right * 10) / 10, w: Math.round(r.width * 10) / 10, t: Math.round(r.top * 10) / 10 }; }; o.wk2034 = { bars: all.length, wkBars: document.querySelectorAll('#usageTag .u-bar.u-wk').length, aheadAll: document.querySelectorAll('#usageTag .u-ahead').length, err: (window.__w1219err || []).slice(0, 10), vw: window.innerWidth, docOver: document.documentElement.scrollWidth > window.innerWidth }; if (!bar) { return; } var cur = bar.querySelector('i:not(.u-ahead)'), ah = bar.querySelector('i.u-ahead'); o.wk2034.bar = R(bar); o.wk2034.cur = cur ? R(cur) : null; o.wk2034.ahead = ah ? R(ah) : null; o.wk2034.aheadText = ah ? String(ah.textContent || '') : ''; o.wk2034.aheadBg = ah ? getComputedStyle(ah).backgroundColor : ''; o.wk2034.barText = String(bar.textContent || ''); o.wk2034.aheadStyle = ah ? ah.getAttribute('style') : ''; o.wk2034.weekNum = ''; [].slice.call(document.querySelectorAll('#usageTag .u')).forEach(function (u) { if (u.querySelector('.u-wk')) { o.wk2034.weekNum = txt(u.querySelector('.u-num')); o.wk2034.weekNumCls = u.querySelector('.u-num').className; o.wk2034.weekReset = txt(u.querySelector('.u-reset')); } }); })();
     /* 板に出ている札の題（異常の札などを見る） */
     var bd = document.getElementById('board');
     o.cards = [];
@@ -2277,7 +2279,18 @@ function staticParts() {
           const g912 = f1.map(x => x.n + '/' + x.no + '/' + x.t).join('|') === '1/909/置き場を当てる|2/910/棚の #85|3/911/掘り先を絞る|4/912/枠を並べる|5//番号の無い仕事' && f1[0].now && f2.length === 4 && f2[0].no === '910' && f2[0].now && f3.length === 5 && f4.length === 0
             && html.indexOf("frNow.map(frH).join('') + frRest.map(frH).join('')") >= 0 && html.indexOf("$('wjRemain')") < 0 && PCx.remainCount(a912, '枠 909：置き場を当てる').all === f1.length;   /* 枠 1183（v396）：上の残りは外した。数え方（remainCount と枠の並びが同じ数）の試しは残す */   /* 枠 1174（v393）：v392（枠 1172）で上の残りは remainCount から出す形に替えた。字面をそれに合わせ、数が枠の並びと同じかを作り値で見る */
           /* 枠 922・923（v363）：頭の使用量の長文の帯と、くわしくの段の中の記録の箱は外した。大きな数字の三本と番号の一覧は残す */
-          if (html.indexOf('usageBand') < 0 && html.indexOf('usage-band') < 0 && html.indexOf('stepLog') < 0 && html.indexOf("'段の中（'") < 0 && html.indexOf('<div class="usage" id="usageTag" hidden></div>') >= 0 && html.indexOf('fr-s') >= 0) { ok('枠 922・923：使用量の長文の帯と段の中の記録の箱が無い・大きな数字の三本と番号の一覧は残っている'); } else { ng('枠 922・923：消した欄が残っているか、残す欄が消えている'); }
+          if (html.split('usageBand').length - 1 === 2 && html.indexOf('wkB = (pvW.usageBand && pvW.usageBand.week) || null;') >= 0 && html.indexOf('usage-band') < 0 && html.indexOf('stepLog') < 0 && html.indexOf("'段の中（'") < 0 && html.indexOf('<div class="usage" id="usageTag" hidden></div>') >= 0 && html.indexOf('fr-s') >= 0) { ok('枠 922・923：使用量の長文の帯と段の中の記録の箱が無い（usageBand の字は紙 2034 の週の棒の値を取る一か所だけ）・大きな数字の三本と番号の一覧は残っている'); } else { ng('枠 922・923：消した欄が残っているか、残す欄が消えている（usageBand の字は紙 2034 の一か所だけ）'); }
+          /* 紙 2034（v418）：週の棒の先の青の長さ（panel-core.js の weekAhead）＝ratePerHour×（fullEndSec−今）の時間・棒の右の端で止める・片方が無い／過ぎた時は 0。字面：週の棒だけ weekBarHtml・青に字は付けない・青は終了予定と同じ #4aa3ff */
+          { const PCw = require('./panel-core.js'), WA = PCw.weekAhead, n0 = 1798700000, T = [];
+            T.push(['二つとも在る（68.2%・0.79%/時・8時間）', WA(68.2, 0.79, n0 + 8 * 3600, n0) === 6.3]);
+            T.push(['速さが無い', WA(68.2, null, n0 + 3600, n0) === 0 && WA(68.2, undefined, n0 + 3600, n0) === 0]);
+            T.push(['終了予定が無い', WA(68.2, 0.79, null, n0) === 0 && WA(68.2, 0.79, undefined, n0) === 0 && WA(68.2, 0.79, 0, n0) === 0]);
+            T.push(['終了予定が過ぎた', WA(68.2, 0.79, n0 - 60, n0) === 0 && WA(68.2, 0.79, n0, n0) === 0]);
+            T.push(['先が100%を超える（端で止まる）', WA(90, 2, n0 + 10 * 3600, n0) === 10 && WA(100, 2, n0 + 3600, n0) === 0]);
+            T.push(['30分・1時間・2時間たっても同じ引き方', WA(68.2, 0.79, n0 + 8 * 3600, n0 + 1800) === 5.9 && WA(68.2, 0.79, n0 + 8 * 3600, n0 + 3600) === 5.5 && WA(68.2, 0.79, n0 + 8 * 3600, n0 + 7200) === 4.7]);
+            const s2034 = html.indexOf("(L.kind === 'weekly_all' ? weekBarHtml(p) : '<span class=\"u-bar\"><i class=\"' + usageTone(p) + '\" style=\"width:' + p + '%\"></i></span>')") >= 0 && html.indexOf('.usage .u-bar i.u-ahead{background:#4aa3ff;') >= 0 && html.indexOf('.weekjob .wj-end{font-size:18px; font-weight:700; color:#4aa3ff;}') >= 0 && html.indexOf("'<i class=\"u-ahead\" style=\"width:' + a + '%\"></i>'") >= 0 && html.indexOf('C.weekAhead(p, W.rate, W.end, Date.now() / 1000)') >= 0;
+            T.push(['字面（週の棒だけ・青に字なし・終了予定と同じ青・塗るたびに今の刻）', s2034]);
+            const bad = T.filter(x => !x[1]).map(x => x[0]); if (!bad.length) { ok('紙 2034：週の棒の先の青（' + T.map(x => x[0]).join('／') + '）'); } else { ng('紙 2034：週の棒の先の青が違う：' + bad.join('／')); } }
           /* 枠 920（v362）：まとめた枠も一枠ずつ・今の枠に今の段 */
           const a920 = { allList: [{ kind: '続き', head: '（橋）枠 914：一の件名' }, { kind: '今', head: '（橋）枠 915：二の件名', step: '前と後を比べる' }, { kind: '待ち', head: '枠 919：三の件名' }, { kind: '待ち', head: '枠 921：届いたばかり（中身はこれから読む）' }] };
           const h1 = FL(a920, '枠 914・915：今：915 前と後を比べる'), h2 = FL(a920, '枠 914・915：今：検査を通す'), hs = a => a.map(x => x.n + '/' + x.no + '/' + x.t + (x.step ? '/' + x.step : '')).join('|');
@@ -3594,6 +3607,34 @@ try {
     else if (c.uShown) { ng('空・控えなしで数字の箱が出た（' + String(c.uText).slice(0, 40) + '）'); }
     else if (/取れていません/.test(String(c.uMsg))) { ok('空・控えなし：数字を出さず「' + String(c.uMsg) + '」'); }
     else { ng('空・控えなしの断りが出ない（' + String(c.uMsg) + '）'); }
+  }
+  /* ---- 紙 2034（v418）：週の棒の今の色のすぐ先に青（字・数なし）。320px・390px で溢れない・コンソールの赤い字 0。作り値の週は 11%（U_OK） ---- */
+  head('紙 2034 週の棒の先の青（320・390px・溢れ 0・赤い字 0）');
+  {
+    const pvOf = (rate, endSec) => ({ usageBand: { text: 'x', week: rate === undefined ? null : { now: 11, ratePerHour: rate } }, all: endSec === undefined ? {} : { fullEndSec: endSec, fullEndAt: '00:00' } });
+    const SC = [['二つとも在る', pvOf(0.79, now + 10 * 3600), 7.9], ['速さが無い', pvOf(undefined, now + 10 * 3600), 0], ['終了予定が無い', pvOf(0.79, undefined), 0], ['終了予定が過ぎた', pvOf(0.79, now - 600), 0], ['先が100%を超える', pvOf(5, now + 40 * 3600), 89]];
+    for (const [nm, pv, want] of SC) {
+      for (const [vw, vh] of [[320, 640], [390, 844]]) {
+        const r = run(tmp, { state: Object.assign({}, ST['手待ち'], { panelView: pv }), notices: MIX, usage: U_OK, settle: 1500 }, vw, vh), k = r && r.wk2034;
+        if (!k || !k.bar || !k.cur) { ng(nm + '・' + vw + 'px：週の棒を測れない：' + JSON.stringify(k)); continue; }
+        const why = [];
+        if (k.bars !== 3 || k.wkBars !== 1 || k.aheadAll !== (want > 0 ? 1 : 0)) { why.push('棒の数・週の棒・青の数が違う（' + k.bars + '・' + k.wkBars + '・' + k.aheadAll + '）'); }
+        if (!/^11/.test(k.weekNum) || !/にリセット|↻/.test(k.weekReset) || k.barText !== '') { why.push('週の数・リセットの字・棒の字が違う（' + k.weekNum + '・' + k.weekReset + '・「' + k.barText + '」）'); }
+        if (want > 0) {
+          const a = k.ahead, exp = k.bar.w * want / 100;
+          if (!a) { why.push('青が無い'); }
+          else {
+            if (Math.abs(a.l - k.cur.r) > 1.5 || Math.abs(a.t - k.cur.t) > 0.5) { why.push('青が今の色のすぐ先に無い（色の右 ' + k.cur.r + '・青の左 ' + a.l + '）'); }
+            if (Math.abs(a.w - exp) > 1.5) { why.push('青の長さが計算と合わない（測った ' + a.w + 'px・計算 ' + (Math.round(exp * 10) / 10) + 'px）'); }
+            if (a.r > k.bar.r + 0.5) { why.push('青が棒の右の端を越えた（' + a.r + '＞' + k.bar.r + '）'); }
+            if (k.aheadText !== '' || k.aheadBg !== 'rgb(74, 163, 255)') { why.push('青に字があるか色が違う（「' + k.aheadText + '」・' + k.aheadBg + '）'); }
+          }
+        } else if (k.ahead) { why.push('青が出てはいけないのに出た'); }
+        if (k.docOver || k.bar.r > k.vw) { why.push('画面から溢れた'); }
+        if ((k.err || []).length) { why.push('コンソールの赤い字：' + k.err.join(' ／ ')); }
+        if (why.length) { ng(nm + '・' + vw + 'px：' + why.join('／')); } else { ok(nm + '・' + vw + 'px：' + (want > 0 ? '青 ' + k.ahead.w + 'px（棒 ' + k.bar.w + 'px の ' + want + '%）が今の色のすぐ先・字なし' : '青は出ない') + '・溢れ 0・赤い字 0'); }
+      }
+    }
   }
 
 

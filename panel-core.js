@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '417';
+  var VER = '418';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -31,6 +31,9 @@
   function mdhm(sec) { var d = new Date((Number(sec) + 9 * 3600) * 1000); return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日 ' + ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
   /* 枠 1180（v394）：顔の一番上の「終了予定」だけに使う。出す日が今日（日本の時計）と同じ時だけ頭に「今日 」を付ける。ほかの日付は mdhm のまま */
   function endDayLabel(sec, nowSec) { sec = Number(sec) || 0; nowSec = Number(nowSec) || 0; if (!(sec > 0)) { return ''; } var t = mdhm(sec); return (nowSec > 0 && Math.floor((sec + 9 * 3600) / 86400) === Math.floor((nowSec + 9 * 3600) / 86400)) ? ('今日 ' + t) : t; }
+  /* 紙 2034（v418・本人 12-31 23:59「終了予定…の予想される使用量をこのグラフの先に青でおおよそのメモリで」）：週の棒の今の色の先に足す青の長さ（%）。
+     ratePerHour（panelView.usageBand.week・1時間に何%）×（fullEndSec − 今）の時間。棒の右の端（100 − 今の%）で止める。値が片方でも無い・数でない時と、終了予定が過ぎた時は 0（青を出さない） */
+  function weekAhead(pNow, ratePerHour, fullEndSec, nowSec) { var p = Number(pNow), r = Number(ratePerHour), e = Number(fullEndSec), n = Number(nowSec); if (ratePerHour === null || ratePerHour === undefined || fullEndSec === null || fullEndSec === undefined || !isFinite(p) || !isFinite(r) || !isFinite(e) || !isFinite(n) || !(r > 0) || !(e > 0) || !(e > n)) { return 0; } var a = r * (e - n) / 3600, room = Math.max(0, 100 - Math.max(0, Math.min(100, p))); return Math.round(Math.min(a, room) * 10) / 10; }
   function mdJi(sec) { var d = new Date((Number(sec) + 9 * 3600) * 1000); return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日 ' + d.getUTCHours() + '時' + ('0' + d.getUTCMinutes()).slice(-2) + '分'; }
   function newestTime(arr) {
     var t = 0;
@@ -992,7 +995,7 @@
 
   return {
     VER: VER, HOP_WAIT_MS: HOP_WAIT_MS, hopKeyOf: hopKeyOf, hopSettle: hopSettle, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT, ASK: ASK_TEXT, ASK_LATE: ASK_LATE_TEXT, IDLE_TITLE: IDLE_TITLE, BUSY_TITLE: BUSY_TITLE, CLOSED: CLOSED_TEXT },
-    senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime,
+    senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime, weekAhead: weekAhead,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
     stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, yasumi2View: yasumi2View, yasumi3View: yasumi3View, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,

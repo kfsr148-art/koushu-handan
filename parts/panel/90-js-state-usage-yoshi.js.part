@@ -60,6 +60,15 @@
     if (over()) { box.classList.add('short'); putR(10); }
   }
 
+  /* 紙 2034（v418・本人 12-31 23:59〜1-1 00:00「終了予定…の予想される使用量っていうのをこのグラフの先に青でおおよそのメモリで」「数字は入れなくていいよ。その青いメモリだけで。」）：
+     週の棒だけ、今の色のすぐ先に青（終了予定の字と同じ #4aa3ff）を続ける。長さは panel-core.js の weekAhead（週の減りの速さ×終了予定までの時間・棒の右の端で止める）。
+     字も数も付けない。値が片方でも無い時・終了予定が過ぎた時は青を出さない（今までと同じ棒）。セッションと Fable の棒は変えない */
+  function weekBarHtml(p) {
+    var a = 0, W = lastWeekAhead, C = window.PanelCore;
+    try { if (W && C && C.weekAhead) { a = C.weekAhead(p, W.rate, W.end, Date.now() / 1000); } } catch (e) { a = 0; }
+    return '<span class="u-bar u-wk"><i class="' + usageTone(p) + '" style="width:' + p + '%"></i>' + (a > 0 ? '<i class="u-ahead" style="width:' + a + '%"></i>' : '') + '</span>';
+  }
+
   function paintUsage(u) {
     /* ＊断り書き（usageNote）は v71 で外した。数字と取得時刻の行だけを持つ。 */
     var box = $('usageTag');
@@ -104,7 +113,7 @@
       html += '<span class="u"><span class="u-name">' + esc(name) + '</span>'
            + '<span class="u-num ' + usageTone(p) + '">' + (dec ? p.toFixed(1) : p)
            + '<span class="u-pct">%</span></span>'
-           + '<span class="u-bar"><i class="' + usageTone(p) + '" style="width:' + p + '%"></i></span>'
+           + (L.kind === 'weekly_all' ? weekBarHtml(p) : '<span class="u-bar"><i class="' + usageTone(p) + '" style="width:' + p + '%"></i></span>')
            + '<span class="u-reset"><span class="rl">' + esc(resetText(rs, L.kind !== 'session')) + '</span><span class="rs">' + (rs ? '↻ ' + esc(resetText(rs, L.kind !== 'session').replace(/にリセット$/, '')) : '') + '</span></span></span>';
     });
     if (!html) {
