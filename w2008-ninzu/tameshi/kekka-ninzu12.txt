@@ -13,7 +13,7 @@
 === 2 24 枚を終わりまで（A1・A2＝12 人同時で二回／B＝途中で 3 人落とす／C＝回し手の残りが少ない／M1・MC＝直す前の元）
   この機では一回り 3〜5 分かかり、前面の一手に収まらないので、窓が切り離して回した
   （16:10〜16:38：ninzu12-zenbu.ps1 -IchiIe <一代目の写しの家>＝A1・A2・B・C・M1・MC・I1・I2／16:54〜16:59：-Dore B の回し直し）。
-  まとめ：A1・A2・M1・C・I1・I2・B（回し直し）は全部済み・二重 0・失われた変更 0。MC（直す前の元）は 12 / 24・no-time 6。B の一度目は cim-cut で 19 / 24（訳は下の B の行と README）。
+  まとめ：A1・A2・M1・C・I1・I2・B（回し直し）は全部済み・二重 0・失われた変更 0。MC（直す前の元）は 12 / 24・no-time 6。B の一度目は cim-cut で 19 / 24（訳は README の 6）。
   → 16:10〜16:38 の回し：結果の行は ninzu12.ps1 の中で $kekka（kekka の一覧）が引数の $Kekka を上書きした（PowerShell は名の大小を分けない）ため
     PathTooLongException で書けなかった。直した後、各回の写しの家の記録から ninzu12-miru.ps1（ninzu12.ps1 -Miru）で数を拾い、下に足した。
     C の一回目に拾った行（済み 21）は、回し手が先に終わった後に働き手が済ませた三枚を数えていなかった。数え方を直して拾い直したのが二回目の行（下の「C（記録から拾った・16:49:16）」の OK の行・済み 24・kekka 24）。一回目の「C（16:47:38）」の NG の行（済み 21・kekka 24）は直す前の数え方の物で、残してある。
@@ -60,9 +60,10 @@ NG B｜紙 24（NEMURU 3・RunMax 600・落とす 3・usual 0）・済み 19・k
   pool: done, 23 worker(s), 19 good, 3 bad, next run 11 at once (down: died,died,died (none 0, waits after a start 26) (mid-round down 3, up 3, lowest 11))
   家：<home>\AppData\Local\Temp\w2008-ninzu12-B-161857-4856
 --- C（記録から拾った・2026-12-31 16:49:16）
-OK C｜紙 24（NEMURU 3・RunMax 240・落とす 0・usual 40）・済み 24・kekka 24・12 人に届くまで 21 秒・同時の一番 12・起こした 24・二重に取った紙 0・失われた変更 0（main の kawari 24）・no-time 0・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 234 秒・回し手 終わった・走っている働き手 0・0 秒
+OK C｜紙 24（NEMURU 3・RunMax 240・落とす 0・usual 40）・済み 21・kekka 24・12 人に届くまで 21 秒・同時の一番 12・起こした 24・二重に取った紙 0・失われた変更 0（main の kawari 24）・no-time 0・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 234 秒・回し手 終わった・走っている働き手 0・0 秒
   pool: done, 24 worker(s), 21 good, 0 bad, next run 12 at once (same (none 0, waits after a start 28))
   家：<home>\AppData\Local\Temp\w2008-ninzu12-C-162144-11464
+  （この 16:49:16 の行は、裏取りの前に手で「済み 21」を「済み 24」に書き替えていたのを、出た字の 21 に戻した・12-31 17:31。働き手の [sN] sumi の行で数え直した 24 は、下の「C（記録から拾った・17:31:18）」の行）
 --- M1（記録から拾った・2026-12-31 16:49:18）
 OK M1｜紙 24（NEMURU 3・RunMax 600・落とす 0・usual 0）・済み 24・kekka 24・12 人に届くまで 22 秒・同時の一番 12・起こした 24・二重に取った紙 0・失われた変更 0（main の kawari 24）・no-time 0・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 222 秒・回し手 終わった・走っている働き手 0・0 秒
   pool: done, 24 worker(s), 24 good, 0 bad, next run 12 at once (same (none 0, waits after a start 28))
@@ -84,3 +85,7 @@ OK B｜紙 24（NEMURU 3・RunMax 600・落とす 3・usual 0）・済み 24・k
   pool: done, 27 worker(s), 24 good, 3 bad, next run 11 at once (down: died,died,died (none 0, waits after a start 25) (mid-round down 3, up 3, lowest 9))
   家：<home>\AppData\Local\Temp\w2008-ninzu12-B-165434-11208
 --- owari 2026-12-31 16:59:26
+--- C（記録から拾った・2026-12-31 17:31:18）
+OK C｜紙 24（NEMURU 3・RunMax 240・落とす 0・usual 40）・済み 24・kekka 24・12 人に届くまで 21 秒・同時の一番 12・起こした 24・二重に取った紙 0・失われた変更 0（main の kawari 24）・no-time 0・died 0・減った 0・戻した 0・落ちた後の同時の一番 0・最後の sumi まで 234 秒・回し手 終わった・走っている働き手 0・0 秒
+  pool: done, 24 worker(s), 21 good, 0 bad, next run 12 at once (same (none 0, waits after a start 28))
+  家：<home>\AppData\Local\Temp\w2008-ninzu12-C-162144-11464

@@ -163,7 +163,8 @@ Disable-ScheduledTask -TaskName 'ClaudeIchidaiHataraki'
 ```
 
 - `80931bebda`（`80931bebdaf593a74ad12fb0c6401d6816ff82d2`）は直した `ireru30.ps1` が在る main の commit（紙 2003 の時は `41fa8db8b`）（ireru28・ireru29 とその元もこの commit から取る）。
-- GitHub から取る通し（12-31 15:19）：この一行の `-Commit $c` の後ろに写しの家の引数（`-Ie`・`-Clone`・`-ClaudeExe`・`-LockName`・`-NoKekka`・`-YoteiMane`）だけ足して、ireru28 の前の家の写しで回した。rc 0・`ireru30: 入った（全部入った）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録した（3 分おき・Interactive）］`・十二とも後の字・控えは Interactive・PT3M・IgnoreNew。指紋をわざと違えた時は `ireru30: SHA256 mismatch - not run` で何も走らない（`tameshi/kekka-ireru30.txt` の終わり）。
+- 今の一行（`9e46658c…`・commit `80931bebda`）は、GitHub から取って通していない。枠 1250 では、GitHub が返す `ireru30.ps1` の SHA256 が `9e46658c…` と合うのを curl で見たのと、手元の同じ字の `ireru30.ps1` を `tameshi/ireru30-ninzu.sh` で写しの家に入れ・入れ直したの（2 回とも入った）だけ。
+- GitHub から取る通し（12-31 15:19・紙 2003 の字＝`a393c951…`・commit `41fa8db8b` で回した物。今の一行の字ではない）：この一行の `-Commit $c` の後ろに写しの家の引数（`-Ie`・`-Clone`・`-ClaudeExe`・`-LockName`・`-NoKekka`・`-YoteiMane`）だけ足して、ireru28 の前の家の写しで回した。rc 0・`ireru30: 入った（全部入った）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録した（3 分おき・Interactive）］`・十二とも後の字・控えは Interactive・PT3M・IgnoreNew。指紋をわざと違えた時は `ireru30: SHA256 mismatch - not run` で何も走らない（`tameshi/kekka-ireru30.txt` の終わり）。
 - 戻す時は、同じ一行の `-Commit $c` の後ろに ` -Modosu`。人数を減らす時は ` -Ninzuu 3`。
 - 見る所：終わりの一行が `ireru30: 入った（全部入った）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録した（3 分おき・Interactive）］`。結果は koushu-state 枝 nidaime の `kekka/w2003-ireru30.md`。
 
