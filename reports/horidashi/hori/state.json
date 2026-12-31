@@ -1,28 +1,28 @@
 {
  "v": 1,
- "runId": "2026-12-31T04:01:13.075Z",
- "startedAt": "2026-12-31T04:01:13.075Z",
- "word": "stale",
+ "runId": "2026-12-31T04:44:57.270Z",
+ "startedAt": "2026-12-31T04:44:57.270Z",
+ "word": "overconfident",
  "terms": [
-  "stale"
+  "overconfident"
  ],
  "query": [
-  "stale"
+  "overconfident"
  ],
- "legs": 4,
- "done": true,
- "notified": true,
- "total": 57860,
- "newThisRun": 538,
- "droppedThisRun": 5,
+ "legs": 1,
+ "done": false,
+ "notified": false,
+ "total": 57861,
+ "newThisRun": 1,
+ "droppedThisRun": 0,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
    "at": "2026-12-25T10:04:20.878Z"
   },
   "d-note|": {
-   "top": 1798689489000,
-   "at": "2026-12-31T04:01:27.789Z"
+   "top": 1798692288000,
+   "at": "2026-12-31T04:45:01.091Z"
   },
   "d-hn|claude mahjong": {
    "top": 1793883097000,
@@ -34,7 +34,7 @@
   },
   "d-gh-releases|": {
    "top": 1798084501000,
-   "at": "2026-12-31T04:01:18.550Z"
+   "at": "2026-12-31T04:44:59.410Z"
   },
   "d-qiita|tag:claudecode dashboard": {
    "top": 1798159706000,
@@ -58,7 +58,7 @@
   },
   "d-zenn|": {
    "top": 1798688302981,
-   "at": "2026-12-31T04:01:26.000Z"
+   "at": "2026-12-31T04:45:00.249Z"
   },
   "d-gh-token|claude dashboard": {
    "top": 1798184729000,
@@ -125,8 +125,8 @@
    "at": "2026-12-29T10:35:12.637Z"
   },
   "d-devto|": {
-   "top": 1798688322000,
-   "at": "2026-12-31T04:05:52.306Z"
+   "top": 1798692262000,
+   "at": "2026-12-31T04:48:21.096Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -499,26 +499,38 @@
   "d-gh-token|claude stale": {
    "top": 1798564175000,
    "at": "2026-12-31T04:04:22.538Z"
+  },
+  "d-hn|claude overconfident": {
+   "top": 1791059358000,
+   "at": "2026-12-31T04:45:02.765Z"
+  },
+  "d-qiita|tag:claudecode overconfident": {
+   "top": 1796538439000,
+   "at": "2026-12-31T04:46:00.513Z"
+  },
+  "d-gh-token|claude overconfident": {
+   "top": 1784067358000,
+   "at": "2026-12-31T04:46:47.584Z"
   }
  },
  "keys": {
-  "d-gh-token|claude stale": {
+  "d-gh-token|claude overconfident": {
    "src": "d-gh-token",
-   "q": "claude stale",
+   "q": "claude overconfident",
    "cur": {
     "to": "2023-03-23",
     "span": 60,
     "page": 1
    },
-   "pages": 27,
-   "got": 569,
-   "neu": 455,
-   "dropped": 5,
+   "pages": 24,
+   "got": 2,
+   "neu": 1,
+   "dropped": 0,
    "done": true,
    "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
-   "top": 1798564175000,
-   "zeroRun": 17,
+   "top": 1784067358000,
+   "zeroRun": 21,
    "end": "tsukita"
   },
   "d-gh-releases|": {
@@ -536,26 +548,26 @@
    "zeroRun": 1,
    "end": "tsukita"
   },
-  "d-hn|claude stale": {
+  "d-hn|claude overconfident": {
    "src": "d-hn",
-   "q": "claude stale",
+   "q": "claude overconfident",
    "cur": {
-    "before": 1207166836
+    "before": 1742959858
    },
-   "pages": 3,
-   "got": 162,
-   "neu": 19,
+   "pages": 2,
+   "got": 7,
+   "neu": 0,
    "dropped": 0,
    "done": true,
    "why": "頁が空（一番古い所まで来た）",
    "fails": 0,
-   "top": 1796726032000,
+   "top": 1791059358000,
    "zeroRun": 2,
    "end": "tsukita"
   },
-  "d-reddit|stale": {
+  "d-reddit|overconfident": {
    "src": "d-reddit",
-   "q": "stale",
+   "q": "overconfident",
    "cur": {},
    "pages": 0,
    "got": 0,
@@ -583,20 +595,20 @@
    "zeroRun": 1,
    "end": "tsukita"
   },
-  "d-qiita|tag:claudecode stale": {
+  "d-qiita|tag:claudecode overconfident": {
    "src": "d-qiita",
-   "q": "tag:claudecode stale",
+   "q": "tag:claudecode overconfident",
    "cur": {
-    "page": 3
+    "page": 2
    },
-   "pages": 3,
-   "got": 146,
-   "neu": 2,
+   "pages": 2,
+   "got": 1,
+   "neu": 0,
    "dropped": 0,
    "done": true,
    "why": "頁が空",
    "fails": 0,
-   "top": 1798381651000,
+   "top": 1796538439000,
    "zeroRun": 2,
    "end": "tsukita"
   },
@@ -611,7 +623,7 @@
    "done": true,
    "why": "RSS は新しい物だけ（遡れない）",
    "fails": 0,
-   "top": 1798689489000,
+   "top": 1798692288000,
    "zeroRun": 1,
    "end": "tsukita"
   },
@@ -623,50 +635,38 @@
    },
    "pages": 145,
    "got": 14358,
-   "neu": 24,
+   "neu": 0,
    "dropped": 0,
    "done": true,
    "why": "頁が空",
    "fails": 0,
-   "top": 1798688322000,
-   "zeroRun": 16,
+   "top": 1798692262000,
+   "zeroRun": 145,
    "end": "tsukita"
   },
-  "d-npm|claude stale": {
+  "d-npm|claude overconfident": {
    "src": "d-npm",
-   "q": "claude stale",
+   "q": "claude overconfident",
    "cur": {
-    "from": 66500
+    "from": 18250
    },
-   "pages": 266,
-   "got": 66500,
-   "neu": 38,
+   "pages": 73,
+   "got": 18250,
+   "neu": 0,
    "dropped": 0,
-   "done": true,
-   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
+   "done": false,
+   "why": "",
    "fails": 0,
-   "top": 1798690723725,
-   "zeroRun": 246,
-   "waitUntil": 1798691345238,
-   "limits": 20,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "end": "kireta"
+   "top": 1798692392855,
+   "zeroRun": 73,
+   "waitUntil": 1798692684582,
+   "limits": 4,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-31T04:23:17.951Z",
- "press": "52897667256",
- "pressLegs": 4,
- "pressPress": "52897667256",
- "updatedAt": "2026-12-31T04:28:05.239Z",
- "ends": {
-  "n": 9,
-  "tsukita": 7,
-  "kireta": 1,
-  "kotowari": 1,
-  "torenai": 0,
-  "kieta": 0,
-  "all": false
- },
- "why": "掘り先 9 のうち尽きた 7・途中で切れた 1・断られた 1",
- "noteAt": "2026-12-31T04:28:05.239Z"
+ "legAt": "2026-12-31T04:44:57.270Z",
+ "press": "52903304151",
+ "pressLegs": 1,
+ "pressPress": "52903304151",
+ "updatedAt": "2026-12-31T04:50:24.582Z"
 }
