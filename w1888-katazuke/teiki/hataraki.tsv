@@ -28,15 +28,42 @@
 2026-12-29	skill:mawashi	1
 2026-12-30	(記録)	1
 2026-12-30	agent:(無指定)	3
-2026-12-30	agent:general-purpose	46
-2026-12-30	agent:hataraki-1	20
-2026-12-30	agent:hataraki-2	17
-2026-12-30	agent:hataraki-3	2
-2026-12-30	agent:web-fetch	2
-2026-12-30	hook:-e const cp=require('child_process'),f=p|止め	37
-2026-12-30	hook:Stop|hook_blocking_error	6
+2026-12-30	agent:Explore	12
+2026-12-30	agent:general-purpose	111
+2026-12-30	agent:hataraki-1	34
+2026-12-30	agent:hataraki-2	29
+2026-12-30	agent:hataraki-3	13
+2026-12-30	agent:shireitou	1
+2026-12-30	agent:web-fetch	29
+2026-12-30	hook:-e const cp=require('child_process'),f=p|止め	353
+2026-12-30	hook:PostToolUse:Bash|hook_cancelled	18
+2026-12-30	hook:PostToolUse:PowerShell|hook_cancelled	1
+2026-12-30	hook:PreToolUse:Bash|hook_additional_context	7
+2026-12-30	hook:PreToolUse:Bash|hook_cancelled	5
+2026-12-30	hook:PreToolUse:Bash|hook_success	7
+2026-12-30	hook:PreToolUse:Bash|hook_system_message	7
+2026-12-30	hook:PreToolUse:Edit|hook_cancelled	1
+2026-12-30	hook:PreToolUse:PowerShell|hook_cancelled	1
+2026-12-30	hook:Stop|hook_blocking_error	14
 2026-12-30	hook:block-wait.js|止め	97
-2026-12-30	hook:tome-kiroku.js|止め	8
-2026-12-30	hook:wide Grep, frame 1045|止め	1
+2026-12-30	hook:tome-kiroku.js|止め	25
+2026-12-30	hook:wide Grep, frame 1045|止め	13
 2026-12-30	mcp:claude_ai_GitHub	3
 2026-12-30	skill:caveman	1
+2026-12-30	skill:koushu-handan-dev	2
+2026-12-31	(記録)	1
+2026-12-31	agent:general-purpose	5
+2026-12-31	agent:web-fetch	4
+2026-12-31	hook:-e const cp=require('child_process'),f=p|止め	69
+2026-12-31	hook:PostToolUse:Bash|hook_cancelled	19
+2026-12-31	hook:PostToolUse:PowerShell|hook_cancelled	4
+2026-12-31	hook:PreToolUse:Bash|hook_additional_context	76
+2026-12-31	hook:PreToolUse:Bash|hook_cancelled	6
+2026-12-31	hook:PreToolUse:Bash|hook_success	76
+2026-12-31	hook:PreToolUse:Bash|hook_system_message	76
+2026-12-31	hook:PreToolUse:Write|hook_cancelled	1
+2026-12-31	hook:Stop|hook_blocking_error	5
+2026-12-31	hook:Stop|hook_cancelled	2
+2026-12-31	hook:Stop|hook_success	15
+2026-12-31	hook:tome-kiroku.js|止め	1
+2026-12-31	hook:wide Grep, frame 1045|止め	2
