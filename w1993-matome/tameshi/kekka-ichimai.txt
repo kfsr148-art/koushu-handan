@@ -1,0 +1,63 @@
+12-31 10:37:57 ie：写しの家に入れる
+  ireru26: 入れた（十九とも後の字・settings.json の hooks.Stop の後ろに一組・ps1 と js の構文の誤り 0・置いた 20・写し ~\AppData\Local\Temp\w1993-ichimai\ie-q7LP\backup-w1993-20261231-103749）
+  settings.json の hooks.Stop：2 組・二つ目 ["C:/Users/kokoa/AppData/Local/Temp/w1993-ichimai/ie-q7LP/hooks-w1166/sumi-gate.js"]
+12-31 10:38:07 toru：紙の頭（触・続の行）・入った shigoto 0cd24d69 と kami-matsu eba81d5f
+  ok no lines: yes, kami-matsu.js not called (19 ms)
+  ok sawari A: yes, path marks held
+  ok sawari B: no, looked past (kamiHoka) while A runs
+  ok tsuzuki C: no while 7001 has no kekka
+  ok Hanasu-Matsu A: marks free
+  ok sawari B after A: yes
+  ok tsuzuki C after 7001 OWARI: yes
+    log: kami-matsu toru 7002-b.md {"ok":true,"michi":["voice-user-dict.json"]} (340 ms)
+    log: kami-matsu miru 7003-c.md {"ok":true,"n":"7001"} (136 ms)
+    log: kami-matsu toru 7003-c.md {"ok":true,"nashi":1} (130 ms)
+  all ok (ps1 side)
+12-31 10:38:17 hajime：朝の刻で仕事が始まる
+  05:35  入れた後の reboot-soon.js の答え 0（0＝始める）・前の字（本物の今の字を読んだだけ）の答え 3（3＝始めない）
+  06:22  入れた後の reboot-soon.js の答え 0（0＝始める）・前の字（本物の今の字を読んだだけ）の答え 3（3＝始めない）
+  require して check(30) を 05:35 に：""
+12-31 10:38:19 byou：道具の時間切れ 120 秒の一手
+  node tools/kazoe.js → {"systemMessage":"道具の時間切れを 120 秒から 60 秒に縮めて通しました（命令の字は替えていない）。紙 1980：60 秒を超える時間切れは見張りが縮める（書き込みの git は縮めずに弾く）。次からは道具の timeout を 60 秒以下で書く。","hookSpecificOutput":{"hookEventName":"PreToolUse","updatedInput":{"command":"node tools/kazo
+  git commit -m x → code=2 
+  写しの家の block-wait.log に足された行：
+    12-31 10:38:18  縮めた（道具の時間切れ 120 秒→60 秒）node tools/kazoe.js (js)
+    12-31 10:38:19  弾いた（前面の長い一手：道具の時間切れ 120 秒（60 秒まで））git commit -m x (js)
+12-31 10:38:31 kensan：返りの証拠の一行を走らせ直して記録（入った shigoto の Test-Kensan と入った kensan.js）
+  --- 秒
+  au	567 ms
+  awanai	260 ms
+  katanashi	351 ms
+  kensan.js 無し：log の行 0
+  --- log
+  w1982 kensan tameshi-au.md exit 0 合う 字が在る 104 ms ok (415 ms in all, record only)
+  w1982 kensan tameshi-awanai.md exit 1 合わない 出た数 9 103 ms ok (255 ms in all, record only)
+  w1982 kensan tameshi-katanashi.md exit 3 形が無い 確かめ の行が無い 1 ms ok (347 ms in all, record only)
+  put iki/kensan-hi.json
+  --- put（一回目 1・新しくない二回目の後 1）
+  --- kensan-hi.json
+  {
+   "gyou": 3,
+   "hi": {
+    "2026-12-31": {
+     "au": 1,
+     "awanai": 1,
+     "hashiranai": 0,
+     "katanashi": 1,
+     "kei": 3
+    }
+   }
+  }
+  
+  --- rulesKensan
+  kensan.jsonl の行 3
+12-31 10:38:43 sumi：済んだと終わろうとする（Stop の見張り＝写しの家の settings.json の二つ目の組が引く 688e8c92）
+  warning: in the working copy of 'good.js', LF will be replaced by CRLF the next time Git touches it
+  warning: in the working copy of 'koushu-handan.html', LF will be replaced by CRLF the next time Git touches it
+  warning: in the working copy of 'parts/a/x.html', LF will be replaced by CRLF the next time Git touches it
+  warning: in the working copy of 'serifu-extract.js', LF will be replaced by CRLF the next time Git touches it
+  warning: in the working copy of 'tools/split-build.js', LF will be replaced by CRLF the next time Git touches it
+  OK 1 通る時（good.js を変えた）  560ms {}  (2.3s)
+  OK 2 落ちる時（bad.js）→止める  879ms  (3.2s)
+  OK 3 同じ失敗の 2 回目は止める  (4.4s)
+  OK 3 同じ失敗の 3 回目は「人へ」で通す  {"systemMessage":"sumi-gate: 人へ。同じ検査が 3 回続けて落ちた（止めた数 3）ので、止めずに終わらせた。落ちた検査：node -  (4.4s)

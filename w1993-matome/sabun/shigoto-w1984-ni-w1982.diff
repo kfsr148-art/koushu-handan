@@ -1,0 +1,98 @@
+--- w1984 (7d8a5157)
++++ w1993 (0cd24d69)
+@@ -450,6 +450,35 @@
+   Log ('lock A: ' + $name + ' ok ' + ($r | ConvertTo-Json -Compress))
+   return ''
+ }
++# w1982 (w1890 shitagaki 2): once per answer that came back, kensan.js runs the answer's last check line again
++#   in the clone ($HandanDir) and compares it with the line after it. RECORD ONLY for now: whatever it says,
++#   the answer, its MARK and the frame are not changed and nothing is run again. kensan.js adds one row to
++#   <Root>\iki\kensan.jsonl and writes the counts per day to <Root>\iki\kensan-hi.json (put by Push-Kensan).
++#   No kensan.js / no node -> nothing (logged). Cut after 45 s (kensan.js cuts its own command at 20 s).
++function Test-Kensan([string]$name, [string]$answer) {
++  try {
++    $kj = Join-Path $Root 'kensan.js'
++    if (-not (Test-Path -LiteralPath $kj)) { return }
++    $nd = Get-Command node -ErrorAction SilentlyContinue
++    if (-not $nd) { Log ('w1982 kensan ' + $name + ': no node'); return }
++    $kf = Join-Path $Root ('nidaime-kensan-' + $Slot + '.txt')
++    [IO.File]::WriteAllText($kf, $answer, $U8)
++    $kd = Join-Path $Root 'iki'
++    $sw = [Diagnostics.Stopwatch]::StartNew()
++    $psi = New-Object System.Diagnostics.ProcessStartInfo
++    $psi.FileName = $nd.Source
++    $psi.Arguments = ('"' + $kj + '" "' + $kf + '" --dir "' + $HandanDir + '" --json --kiroku "' + $kd + '" --na "' + ($name -replace '"', '') + '"')
++    $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true; $psi.CreateNoWindow = $true
++    $psi.StandardOutputEncoding = $U8
++    $pr = [Diagnostics.Process]::Start($psi)
++    $so = $pr.StandardOutput.ReadToEndAsync(); $null = $pr.StandardError.ReadToEndAsync()
++    if (-not $pr.WaitForExit(45000)) { try { $pr.Kill() } catch { }; Log ('w1982 kensan ' + $name + ': cut at 45 s'); return }
++    $o = ''; try { $o = [string]$so.Result } catch { $o = '' }
++    $kk = ''; try { $j = $o | ConvertFrom-Json; $kk = ([string]$j.kekka + ' ' + [string]$j.why + ' ' + [string]$j.ms + ' ms ' + [string]$j.kiroku) } catch { $kk = $o.Trim() }
++    if ($kk.Length -gt 300) { $kk = $kk.Substring(0, 300) }
++    Log ('w1982 kensan ' + $name + ' exit ' + $pr.ExitCode + ' ' + $kk + ' (' + $sw.ElapsedMilliseconds + ' ms in all, record only)')
++  } catch { Log ('w1982 kensan ' + $name + ' threw: ' + $_.Exception.Message) }
++}
+ # ==== end of the claim helper ====
+ $U8     = New-Object System.Text.UTF8Encoding($false)
+ function J([string]$s) { return [regex]::Unescape($s) }
+@@ -1131,6 +1160,14 @@
+   $ot = ''; try { $ot = [IO.File]::ReadAllText($om, $U8) } catch { $ot = '' }
+   if ($ot) { if (Put-Text ($DAI.ikiOki + '/omosa.json') $ot 'iki') { Log 'put iki/omosa.json'; try { [IO.File]::WriteAllText($omS, (Get-Date).ToString('o'), $U8) } catch {} } else { Log 'put-failed iki/omosa.json' } }
+ }
++# w1982: iki/kensan-hi.json (the counts per day of Test-Kensan: au / awanai / hashiranai / katanashi) when it is
++#   newer than its last good put (iki/kensan-put.txt). Same as Push-Omosa: a failed put is tried again next time.
++function Push-Kensan {
++  $kh = Join-Path $Root 'iki\kensan-hi.json'; $khS = Join-Path $Root 'iki\kensan-put.txt'
++  try { if (-not (Test-Path -LiteralPath $kh)) { return }; if ((Test-Path -LiteralPath $khS) -and (Get-Item -LiteralPath $kh).LastWriteTimeUtc -le (Get-Item -LiteralPath $khS).LastWriteTimeUtc) { return } } catch { return }
++  $kt = ''; try { $kt = [IO.File]::ReadAllText($kh, $U8) } catch { $kt = '' }
++  if ($kt) { if (Put-Text ($DAI.ikiOki + '/kensan-hi.json') $kt 'iki') { Log 'put iki/kensan-hi.json'; try { [IO.File]::WriteAllText($khS, (Get-Date).ToString('o'), $U8) } catch {} } else { Log 'put-failed iki/kensan-hi.json' } }
++}
+ function Push-Iki([switch]$JsonOnly) {   # w1855: -JsonOnly = the mid-round put (iki.json only, one put)
+   if ($Slot -gt 0) { return }   # w1111: the pool puts the sheet, workers do not
+   $ij =Join-Path $Root 'iki\iki.json'; $il = Join-Path $Root 'iki\iki-log.tsv'; $pf = Join-Path $Root 'iki\iki-pending.txt'
+@@ -1155,6 +1192,7 @@
+     #   its last good put (iki/omosa-put.txt). A failed put here does not count in iki-pending.txt (tried again next time).
+     #   w1930: the same put is also made mid-round by its own process (-IkiNaka -IkiOmosa, see Watch-IkiNaka).
+     if ($okAll -and -not $JsonOnly) { Push-Omosa }
++    if ($okAll -and -not $JsonOnly) { Push-Kensan }   # w1982: iki/kensan-hi.json when newer
+   } finally { $script:ghSoft = $false }
+   if ($JsonOnly -and $okAll) { return }   # w1855: a good iki.json-only put carries no log rows: the count stays
+   try { [IO.File]::WriteAllText($pf, [string]$(if ($okAll) { 0 } else { $pend + 1 }), $U8) } catch {}
+@@ -2011,6 +2049,7 @@
+     if ($cut6) { Log ('out.txt not used (timeout.txt is newer) ' + $pick) }
+     if ($o6.Trim() -and -not $e6.Trim() -and -not $w6 -and -not $cut6) {
+       $st6 = Get-Date -Format 'yyyy-MM-dd HH:mm'
++      Test-Kensan $pick $o6           # w1982: record only (before lock A adds its words)
+       $ja6 = Test-JouA $pick $o6      # w1168 lock A (the same look for an answer taken from out.txt)
+       if ($ja6) { $o6 = $o6.TrimEnd() + "`n`n" + $ja6 + "`nMARK: TOCHUU" }
+       $t6 = '# kekka ' + $pick + "`n`n" + $st6 + (' / machine: ' + $DAI.machine) + "`n`n" + $W_SUMI + "`n`n" + $o6.TrimEnd() + "`n"
+@@ -2084,6 +2123,12 @@
+   # w1166 (L3 + L4): the old $rules above is kept for $Onaji = $false. With $Onaji the second machine fixes
+   #   end to end like the first machine, through the same gates. Paths are this machine's own (home).
+   $pushMine = Join-Path $Root 'push-mine.ps1'
++  # w1982 (w1890 shitagaki 1 + its three words): the two check lines at the end of the answer (read again by
++  #   kensan.js, see Test-Kensan), and the same two lines asked of a helper (the Agent tool) in its prompt.
++  $K1 = J '\u78ba\u304b\u3081\uff1a'; $K2 = J '\u51fa\u308b\u306f\u305a\uff1a'; $K3 = J '\u901a\u308b/\u843d\u3061\u308b'
++  $rulesKensan = 'Just before the MARK line, write two lines that let a machine check your main claim: "' + $K1 + '<one read-only command: git show/log/ls-tree/grep/rev-parse/cat-file/ls-files/diff/rev-list, or node --check <file>, run with no shell in the clone above; no ; && | > < $( ) or newline>" and "' + $K2 + '<text that appears in its output, or a number, or ' + $K3 + '>". ' +
++    'Check only what is in that clone (a commit or file of another repository is not found there); give git grep a path (git grep <word> <commit> -- <path>); never write a check that always matches (such as a count that is 0 whenever nothing is there). ' +
++    'When you hand work to a helper (the Agent tool), put this line into its prompt: "End your reply with two lines for your main claim: ' + $K1 + '<one read-only git command or node --check <file>, no shell signs> and ' + $K2 + '<text or number its output shows>"; run that check yourself before you use the reply. '
+   $rulesOnaji = 'Rules: ' + $DAI.kotoba + ': do the paper end to end, real fixes included. ' +
+     'Follow CLAUDE.md of the repository you work in. Edit and commit ONLY in your own clone of koushu-handan: ' + $HandanDir + ' (or a repository you made for this paper). ' +
+     'Gates, all of them, the same as the first machine (never skip one, never use --no-verify, --force or -c core.hooksPath=...): ' +
+@@ -2096,6 +2141,7 @@
+     'Do not move or make the stable tag. Do not push to any other repository or branch than the clone above (main). ' +
+     'Do NOT put kekka/' + $pick + ' yourself: write your whole answer to stdout and this script puts it there (say what you changed, the commit hash, the version, and which gates ran with their result). ' +
+     'Do not change settings, permissions, hooks, scheduled tasks or Defender. Never print keys, tokens, notice names or addresses. Answer in Japanese. ' +
++    $rulesKensan +
+       'The LAST line of your answer is exactly MARK: OWARI only when the whole paper is finished (and pushed, when the paper asks for a fix); in every other case it is exactly MARK: TOCHUU.'
+   # w1905: in a work place the clone above is the place (a sparse worktree on its own branch). Two words change:
+   #   exit 5 does not switch to main (main is checked out in the shared clone; the place keeps its branch),
+@@ -2254,6 +2300,7 @@
+     $text = $head + $W_OCHITA + ': ' + $why + "`n"
+     $script:outcome = 'ochita'; Log ('ochita ' + $pick + ' ' + $why)
+   } else {
++    Test-Kensan $pick $ans           # w1982: record only (before lock A adds its words)
+     $jaA = Test-JouA $pick $ans      # w1168 lock A: not pushed to main -> the answer ends in TOCHUU, not OWARI
+     if ($jaA) { $ans = $ans.TrimEnd() + "`n`n" + $jaA + "`nMARK: TOCHUU" }
+     $text = $head + $W_SUMI + "`n`n" + $ans.TrimEnd() + "`n"

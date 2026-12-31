@@ -1,0 +1,96 @@
+--- w1982 (7dba2b46)
++++ w1993 (0cd24d69)
+@@ -248,6 +248,7 @@
+ }
+ function Invoke-Claim([string]$name) {
+   $env:KAKARI_WAKU = $null; $env:KAKARI_BUBUN = $null
++  if (-not (Invoke-Matsu $name)) { return $false }   # w1984: the "sawari" / "tsuzuki" lines of the paper head
+   $im = Invoke-Kakari @('ima')
+   if ($null -eq $im) { Log ('claim helper: kakari ima gave nothing, yes for ' + $name + ' (as before the helper)'); return $true }
+   if ($im.hazushita) { Log ('claim helper: w1173 rule 3, took the stale marks of the other machine off: ' + ($im.hazushita | ConvertTo-Json -Compress)) }
+@@ -312,6 +313,59 @@
+   if ($script:kamiInHeld -eq $name) { $script:kamiInHeld = $null }
+   return $true
+ }
++# w1984: two lines at the head of a paper make it wait (kami-matsu.js, the same on both machines):
++#   "- <sawari>: <path>, <path>" -> not taken while a paper with a live mark on the same path runs on either
++#   machine (one mark per path on branch nidaime, taken like kami-in: only one writer wins; a fallen worker's
++#   mark runs out after 90 min, so the wait ends by itself); "- <tsuzuki>: <number>" -> not taken until every
++#   kekka/<number>-*.md ends in MARK: OWARI (TOCHUU / a loop / a number that is nowhere -> nidaime-kami-matsu.json,
++#   shown in iki.json kami_matsu). A paper that waits is looked past (not a lost try) and stays in the list.
++#   A paper without the two lines: kami-matsu.js is not called (nothing changes). No kami-matsu.js -> let through.
++#   Our path marks go free when the paper is given back or its kekka is put (Hanasu-Matsu).
++#   Test: env NIDAIME_FAKE_KAMIMATSU = a ps1 that stands for it.
++$MatsuRe = '(?m)^\s*-\s*[\u89e6\u7d9a]\s*[\uff1a:]'
++function Invoke-KamiMatsu([string]$cmd, [string]$name, [string]$text) {
++  $k = Join-Path $Root 'kami-matsu.js'
++  $tf = Join-Path $Root ('nidaime-kamimatsu-' + $Slot + '.md')
++  try { [IO.File]::WriteAllText($tf, $text, $U8) } catch { Log ('kami-matsu: paper text not written for ' + $name); return $null }
++  $lists = @((Join-Path $Root 'nidaime-list-shigoto.txt'), (Join-Path $Root 'nidaime-list-kekka.txt'))
++  if ($env:NIDAIME_FAKE_KAMIMATSU) { $file = 'powershell.exe'; $q = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $env:NIDAIME_FAKE_KAMIMATSU, $cmd, $name, $tf) + $lists }
++  else {
++    if (-not (Test-Path -LiteralPath $k)) { Log ('kami-matsu: kami-matsu.js not there, ' + $cmd + ' ' + $name + ' let through'); return @{ ok = $true; nashi = 1 } }
++    $nd = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
++    if (-not $nd) { Log 'kami-matsu: node not found'; return $null }
++    $file = $nd.Source; $q = @($k, $cmd, $name, $tf) + $lists
++  }
++  $oF = Join-Path $Root ('nidaime-kamimatsu-' + $Slot + '.out'); $eF = Join-Path $Root ('nidaime-kamimatsu-' + $Slot + '.err')
++  $t0 = Get-Date
++  $p = Start-Process -FilePath $file -ArgumentList (Quote-Args $q) -NoNewWindow -PassThru -RedirectStandardOutput $oF -RedirectStandardError $eF
++  $null = $p.Handle
++  if (-not $p.WaitForExit($KakariSec * 1000)) { Stop-Tree $p $t0; Log ('kami-matsu ' + $cmd + ' ' + $name + ' CUT after ' + $KakariSec + ' s'); return $null }
++  $p.WaitForExit()
++  $out = ''; try { $out = [IO.File]::ReadAllText($oF, $U8) } catch {}
++  $line = @($out -split "`r?`n" | Where-Object { $_.Trim() }) | Select-Object -Last 1
++  $r = $null; if ($line) { try { $r = $line | ConvertFrom-Json } catch { $r = $null } }
++  Log ('kami-matsu ' + $cmd + ' ' + $name + ' ' + $(if ($line) { $line.Trim() } else { 'no answer (exit ' + $p.ExitCode + ')' }) + ' (' + [int]((Get-Date) - $t0).TotalMilliseconds + ' ms)')
++  return $r
++}
++function Invoke-Matsu([string]$name) {
++  if ($null -eq $script:pre) { $script:pre = Get-Text ('shigoto/' + $name) }
++  $tx = [string]$script:pre
++  if ($null -eq $script:pre) { Log ('w1984: could not read ' + $name + ': no'); return $false }
++  if ($tx -notmatch $MatsuRe) { return $true }
++  $m = Invoke-KamiMatsu 'miru' $name $tx
++  if ($null -eq $m -or $m.dame) { Log ('w1984: tsuzuki not told for ' + $name + ': no (tried again next run)'); return $false }
++  if ($m.matsu) { $script:kamiHoka = $true; Log ('w1984: ' + $name + ' waits for paper ' + $m.n + ' (' + $m.why + '): looked past'); return $false }
++  $s = Invoke-KamiMatsu 'toru' $name $tx
++  if ($null -eq $s -or $s.dame) { Log ('w1984: path marks not told for ' + $name + ': no (tried again next run)'); return $false }
++  if ($s.matsu) { $script:kamiHoka = $true; Log ('w1984: ' + $name + ' waits, path ' + $s.michi + ' is held by ' + $s.mochi.kami + ' (' + $s.mochi.dai + '): looked past'); return $false }
++  if (-not $s.nashi) { $script:matsuHeld = $name; $script:matsuText = $tx }
++  return $true
++}
++function Hanasu-Matsu([string]$name) {
++  if (-not $script:matsuHeld -or $script:matsuHeld -ne $name) { return }
++  try { [void](Invoke-KamiMatsu 'hanasu' $name $script:matsuText) } catch { }
++  $script:matsuHeld = $null
++}
+ # w1166 ichi2: the frame of a paper = the number in a name like w1234-xxx.md (one paper per frame); else ''
+ function Get-WakuOf([string]$n) { if ($n -match '^w([0-9]{4})-') { return $Matches[1] }; return '' }
+ # w1166 ichi2: papers of queued frames first, in the order of the queue (asked once per run); then the
+@@ -861,6 +915,7 @@
+   # w1111 fix (die): undo this run's claim of $n (the retry line of a retake, else the done line), so
+   #   the paper is taken again by a later worker / run and is never lost or called "ochita twice"
+   if ($script:kamiInHeld -and $script:kamiInHeld -eq $n) { try { [void](Invoke-KamiIn 'hanasu' $n) } catch { } }   # w1923: our paper mark goes free too
++  Hanasu-Matsu $n   # w1984: our path marks go free too
+   [void](Enter-Book)
+   try {
+     $f = $(if ($wasRetry) { $retry } else { $done })
+@@ -1998,7 +2053,7 @@
+       $ja6 = Test-JouA $pick $o6      # w1168 lock A (the same look for an answer taken from out.txt)
+       if ($ja6) { $o6 = $o6.TrimEnd() + "`n`n" + $ja6 + "`nMARK: TOCHUU" }
+       $t6 = '# kekka ' + $pick + "`n`n" + $st6 + (' / machine: ' + $DAI.machine) + "`n`n" + $W_SUMI + "`n`n" + $o6.TrimEnd() + "`n"
+-      if (Put-Text ('kekka/' + $pick) $t6 ('kekka ' + $pick)) { $script:outcome = 'sumi'; Add-KeptKekka $pick; Close-Waku $pick $o6; Log ('sumi from out.txt, claude not started ' + $pick) }
++      if (Put-Text ('kekka/' + $pick) $t6 ('kekka ' + $pick)) { $script:outcome = 'sumi'; Add-KeptKekka $pick; Hanasu-Matsu $pick; Close-Waku $pick $o6; Log ('sumi from out.txt, claude not started ' + $pick) }
+       else { Soto-Ochi ('put failed (answer from out.txt) ' + $pick) }
+       exit 0
+     }
+@@ -2251,7 +2306,7 @@
+     $text = $head + $W_SUMI + "`n`n" + $ans.TrimEnd() + "`n"
+     $script:outcome = 'sumi'; Log ('sumi ' + $pick)
+   }
+-  if (-not (Put-Text ('kekka/' + $pick) $text ('kekka ' + $pick))) { Log ('put-failed ' + $pick) } else { Add-KeptKekka $pick; Close-Waku $pick $(if ($script:outcome -eq 'sumi') { $ans } else { '' }) }
++  if (-not (Put-Text ('kekka/' + $pick) $text ('kekka ' + $pick))) { Log ('put-failed ' + $pick) } else { Add-KeptKekka $pick; Hanasu-Matsu $pick; Close-Waku $pick $(if ($script:outcome -eq 'sumi') { $ans } else { '' }) }
+ } finally {
+   # w1039 (3): let go of the lock only while it still holds THIS run's PID (another run may
+   #   have taken it over as stale; its lock must stay).

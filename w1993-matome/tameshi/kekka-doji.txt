@@ -1,0 +1,23 @@
+12-31 10:39:25 matsu（入った kami-matsu.js eba81d5f）
+  ok dou round 1: 12 at once: same path ran together 0, taken twice 0, papers run 24/24 (each once: 24)  ["0/w2/389ms","4/w6/482ms","2/w11/389ms","1/w0/516ms","2/w16/377ms","1/w15/354ms","2/w14/406ms","1/w8/614ms","3/w3/735ms","4/w2/488ms","2/w12/336ms","2/w10/447ms"]
+  ok dou round 1: a 2nd taker stopped by the paper lock 228 (before the path mark, as in the real order)
+  ok dou round 2: 12 at once: same path ran together 0, taken twice 0, papers run 24/24 (each once: 24)  ["2/w4/505ms","1/w3/724ms","4/w3/574ms","1/w14/465ms","2/w9/559ms","2/w12/734ms","4/w12/617ms","1/w16/443ms","1/w15/540ms","3/w7/496ms","1/w17/449ms","2/w14/452ms"]
+  ok dou round 2: a 2nd taker stopped by the paper lock 210 (before the path mark, as in the real order)
+  ok dou round 3: 16 at once (12 second + 4 first): same path ran together 0, taken twice 0, papers run 24/24 (each once: 24)  ["2/w6/458ms","0/w2/416ms","1/w13/342ms","2/w9/574ms","1/w3/594ms","1/w13/404ms","2/w5/395ms","1/w0/812ms","1/w6/512ms","0/w8/445ms","1/w1/408ms","2/w6/475ms","2/w7/694ms","3/w6/539ms","3/w0/684ms","2/w3/432ms"]
+  ok dou round 3: a 2nd taker stopped by the paper lock 339 (before the path mark, as in the real order)
+  all ok (29)
+12-31 10:39:36 kensan（入った kensan.js 93f1d020）
+  {"okoshita":24,"gyou":24,"kowareta":0,"nakunatta":[],"hiGyou":24,"hi":{"au":12,"awanai":12,"hashiranai":0,"katanashi":0,"kei":24},"bangou":{"0":12,"1":12},"kiroku":{"ok":24},"ms":3367}
+  合格
+12-31 10:39:44 sumi-setup（入った sumi-gate.js 688e8c92）
+  DOJI_HOME=~\AppData\Local\Temp\sumi-doji-2p8FQQ
+12-31 10:40:07 sumi 回 1（入った sumi-gate.js）
+  回 1：12 人同時・全体 15071ms
+    間違って止めた 0・止まり切り 0・見落とし 0・奇数の人が 3 回目に「人へ」で通らなかった 0・hook が exit 0 でない／何も変えない手番で止めた 0
+    一手番の hook の秒（中央／最大）：何も変えていない 1713／2041ms・正しい手番 3692／3838ms・落ちる手番の一回目 5715／5895ms
+    人ごと：1:3回止 2:1回通 3:3回止 4:1回通 5:3回止 6:1回通 7:3回止 8:1回通 9:3回止 10:1回通 11:3回止 12:1回通
+12-31 10:40:25 sumi 回 2（入った sumi-gate.js）
+  回 2：12 人同時・全体 12756ms
+    間違って止めた 0・止まり切り 0・見落とし 0・奇数の人が 3 回目に「人へ」で通らなかった 0・hook が exit 0 でない／何も変えない手番で止めた 0
+    一手番の hook の秒（中央／最大）：何も変えていない 1571／1960ms・正しい手番 3770／3884ms・落ちる手番の一回目 5781／6150ms
+    人ごと：1:3回止 2:1回通 3:3回止 4:1回通 5:3回止 6:1回通 7:3回止 8:1回通 9:3回止 10:1回通 11:3回止 12:1回通
