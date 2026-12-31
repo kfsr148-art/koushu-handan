@@ -9,9 +9,9 @@
  "query": [
   "worktree"
  ],
- "legs": 4,
- "done": false,
- "notified": false,
+ "legs": 5,
+ "done": true,
+ "notified": true,
  "total": 52561,
  "newThisRun": 3509,
  "droppedThisRun": 139,
@@ -591,25 +591,37 @@
    "src": "d-npm",
    "q": "claude worktree",
    "cur": {
-    "from": 59000
+    "from": 74250
    },
-   "pages": 236,
-   "got": 59000,
+   "pages": 297,
+   "got": 74250,
    "neu": 541,
    "dropped": 4,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798676109215,
-   "zeroRun": 215,
-   "waitUntil": 1798677715605,
-   "limits": 15,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "zeroRun": 276,
+   "waitUntil": 1798678106700,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2026-12-31T00:34:59.352Z",
+ "legAt": "2026-12-31T00:42:40.902Z",
  "press": "52867919544",
- "pressLegs": 4,
+ "pressLegs": 5,
  "pressPress": "52867919544",
- "updatedAt": "2026-12-31T00:40:55.605Z"
+ "updatedAt": "2026-12-31T00:47:26.700Z",
+ "ends": {
+  "n": 9,
+  "tsukita": 7,
+  "kireta": 1,
+  "kotowari": 1,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 9 のうち尽きた 7・途中で切れた 1・断られた 1",
+ "noteAt": "2026-12-31T00:47:26.700Z"
 }
