@@ -9,7 +9,7 @@
  "query": [
   "worktree"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
  "total": 52561,
@@ -591,25 +591,25 @@
    "src": "d-npm",
    "q": "claude worktree",
    "cur": {
-    "from": 21250
+    "from": 41000
    },
-   "pages": 85,
-   "got": 21250,
+   "pages": 164,
+   "got": 41000,
    "neu": 541,
    "dropped": 4,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798676109215,
-   "zeroRun": 64,
-   "waitUntil": 1798676756834,
-   "limits": 3,
+   "zeroRun": 143,
+   "waitUntil": 1798677224744,
+   "limits": 9,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-31T00:18:36.271Z",
+ "legAt": "2026-12-31T00:26:44.405Z",
  "press": "52867919544",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "52867919544",
- "updatedAt": "2026-12-31T00:24:56.835Z"
+ "updatedAt": "2026-12-31T00:32:44.745Z"
 }
