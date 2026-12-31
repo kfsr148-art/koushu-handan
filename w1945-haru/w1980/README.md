@@ -100,7 +100,21 @@ ireru23.ps1 と同じ作り（元を GitHub の commit から取る・SHA256 を
 
 ## 6 貼る一行（本人が PowerShell の窓に貼る）
 
-（この commit の後の commit で、main に在る commit の番号と ireru24.ps1 の SHA256 を書く。）
+GitHub の commit `1ed90926740270200cdb3244a303b25de63be80e`（main に在る）から `ireru24.ps1` を取り、SHA256 が `cedec810d24e47165b2b4060083695dde46f9d99d2bc95518ee68089aed3a8b9` の時だけ走らせる（違えば走らせない）。紙の走りを待つ段は無い。ireru23 を入れた後（block-wait `d25228c2`）でだけ入る。
+
+```
+$c='1ed90926740270200cdb3244a303b25de63be80e';$f="$env:TEMP\ireru24.ps1";iwr -UseB "https://raw.githubusercontent.com/kfsr148-art/koushu-handan/$c/w1945-haru/w1980/ireru24.ps1" -OutF $f;if((Get-FileHash $f).Hash-eq'cedec810d24e47165b2b4060083695dde46f9d99d2bc95518ee68089aed3a8b9'){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA違い・走らせていない'}
+```
+
+### 6-1 貼る一行を写しの家で頭から終わりまで通した（12-31 10:05・`tameshi/haru-ichigyou.sh`・`tameshi/kekka-haru-ichigyou.txt`）
+上の一行の終わりに `-Ie <写しの家> -NoKekka` だけを足して（ほかは一字も変えず GitHub の raw から取って）回した。本物の `~/.claude` の字は回した後も前と同じ（block-wait `d25228c2`・byou-tasu `ada39793`・mae-timeout `01441133`・`ireru24.log` は無いまま）。
+
+| 家 | 結果 |
+|---|---|
+| 本物の今の二代目の字の写し | `ireru24: 入れた（block-wait.js は後の字・node --check 通る・写しの見張りで四つの一手が思った通り・…）`・番号 0・後の字 `5627ffe5` |
+| 同じ家にもう一度 | `ireru24: 入れていない：もう入っている（block-wait.js は後の字）。何も変えていない`・番号 0 |
+
+注：紙 1982 の `w1982-kensan/ireru24.ps1` も同じ名の一本で、家の記録 `ireru24.log` の名が重なる（結果の名は `w1980-ireru24.md` で別）。記録は書き足しなので壊れはしない。
 
 ## 7 一代目に入れる物（`ichi/`・w1946-ichi と同じ作り）
 

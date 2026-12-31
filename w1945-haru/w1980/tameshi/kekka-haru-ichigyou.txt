@@ -1,0 +1,14 @@
+紙 1980：README 6 の貼る一行を写しの家で通した（12-31 10:05・二代目の台・tameshi/haru-ichigyou.sh）
+一行の終わりに -Ie <写しの家> -NoKekka だけを足し、ほかは一字も変えず GitHub の raw（commit 1ed90926…）から取って回した。
+写しの家＝本物の今の二代目の hooks-w1166\*.js の写し（block-wait d25228c2・byou-tasu ada39793・mae-timeout 01441133）。
+
+== 1 回目
+ireru24: 入れた（block-wait.js は後の字・node --check 通る・写しの見張りで四つの一手が思った通り・写し <家>\backup-w1980-20261231-100500）
+exit 0
+家の字：5627ffe5 ada39793 01441133
+== 2 回目
+ireru24: 入れていない：もう入っている（block-wait.js は後の字）。何も変えていない
+exit 0
+家の字：5627ffe5 ada39793 01441133
+本物の字：d25228c2 ada39793 01441133（回した後も前と同じ）
+本物の ~/.claude/ireru24.log：無いまま
