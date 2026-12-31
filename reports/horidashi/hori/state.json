@@ -9,7 +9,7 @@
  "query": [
   "stale"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
  "total": 57860,
@@ -636,25 +636,25 @@
    "src": "d-npm",
    "q": "claude stale",
    "cur": {
-    "from": 14500
+    "from": 33250
    },
-   "pages": 58,
-   "got": 14500,
+   "pages": 133,
+   "got": 33250,
    "neu": 38,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798689777965,
-   "zeroRun": 38,
-   "waitUntil": 1798690067693,
-   "limits": 3,
+   "zeroRun": 113,
+   "waitUntil": 1798690525262,
+   "limits": 9,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2026-12-31T04:01:13.076Z",
+ "legAt": "2026-12-31T04:08:28.762Z",
  "press": "52897667256",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "52897667256",
- "updatedAt": "2026-12-31T04:06:47.694Z"
+ "updatedAt": "2026-12-31T04:14:25.263Z"
 }
