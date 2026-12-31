@@ -144,7 +144,8 @@ const NODE_VAL = /^(-r|--require|--import|--loader|--experimental-loader)$/;
 const NODE_SKIPVAL = /^(--max-old-space-size|--stack-size|--input-type|--title|--env-file|--inspect-port|-C|--conditions)$/;
 
 // 一つの段を見る。返り：{ runs:[{head, args, script:[], code:[]}], sub:[字…（分け直す字）] }
-function miru(seg, depth) {
+function miru(seg, depth, mae) {
+  mae = mae || [];   // 紙 1992：外した前置き（while・until・do・timeout:<値> など）をここへ並べる（呼ぶ側が待つループ・長い timeout を見る）
   let ws = seg.words.slice();
   while (ws.length && !ws[0].q && /^[A-Za-z_][A-Za-z0-9_]*=/.test(ws[0].v)) ws.shift();   // NAME=値
   if (!ws.length) return { runs: [], sub: [] };
@@ -154,7 +155,8 @@ function miru(seg, depth) {
     if (ws[0].dollar) throw new Fumei('頭が変数');
     if (!MAE.test(h)) break;
     ws.shift();
-    if (h === 'timeout') { while (ws.length && /^-/.test(ws[0].v)) { const f = ws.shift().v; if (/^(-s|-k|--signal|--kill-after)$/.test(f)) ws.shift(); } if (ws.length && /^[0-9.]+[smhd]?$/.test(ws[0].v)) ws.shift(); }
+    mae.push(h);
+    if (h === 'timeout') { while (ws.length && /^-/.test(ws[0].v)) { const f = ws.shift().v; if (/^(-s|-k|--signal|--kill-after)$/.test(f)) ws.shift(); } if (ws.length && /^[0-9.]+[smhd]?$/.test(ws[0].v)) mae.push('timeout:' + ws.shift().v); }
     else if (h === 'env') { while (ws.length && (/^-/.test(ws[0].v) || /^[A-Za-z_][A-Za-z0-9_]*=/.test(ws[0].v))) { const f = ws.shift().v; if (/^(-u|-C|--unset|--chdir)$/.test(f)) ws.shift(); } }
     else if (h === 'nice' || h === 'ionice' || h === 'stdbuf') { while (ws.length && /^-/.test(ws[0].v)) { const f = ws.shift().v; if (/^(-n|-c|-p|--adjustment)$/.test(f)) ws.shift(); } }
     else if (h === 'xargs') { while (ws.length && /^-/.test(ws[0].v)) { const f = ws.shift().v; if (/^(-I|-n|-P|-L|-d|-E|-s|-a)$/.test(f)) ws.shift(); } }
@@ -241,13 +243,13 @@ function kugiru(cmd, depth) {
   depth = depth || 0;
   if (depth > 6) return { fumei: true, why: '入れ子が深い' };
   try {
-    const runs = [];
+    const runs = [], mae = [];
     for (const seg of dan(lex(String(cmd || '')))) {
-      const r = miru(seg, depth);
+      const r = miru(seg, depth, mae);
       runs.push(...r.runs);
-      for (const s of r.sub) { const x = kugiru(s, depth + 1); if (x.fumei) return x; runs.push(...x.runs); }
+      for (const s of r.sub) { const x = kugiru(s, depth + 1); if (x.fumei) return x; runs.push(...x.runs); mae.push(...x.mae); }
     }
-    return { fumei: false, runs };
+    return { fumei: false, runs, mae };
   } catch (e) {
     return { fumei: true, why: e && e.fumei ? e.message : '台本の中の誤り：' + (e && e.message) };
   }
