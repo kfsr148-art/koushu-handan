@@ -139,3 +139,11 @@ ireru30: 入った（予定表は止まったまま。動かすのは本人の E
   OK 戻した後にもう一度入る（予定表は止まったまま触らない）
 計 OK 1・NG 0
 END saihairu rc=0
+
+# GitHub から取る通し（12-31 15:19・README 9 の一行に写しの家の引数だけ足した・commit 41fa8db8b・置き場の道は <T4>）
+2026-12-31 15:19:43 [入れる] 入った（全部入った）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録した（3 分おき・Interactive）］
+  ireru28: 入れた（五つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 5・settings.json は触っていない・写し <T4>\ie-gh\backup-w2001-20261231-151918）  (exit 0)
+  ireru29: 入れた（八つとも後の字・人数 4・js と ps1 の構文の誤り 0・置いた 8・settings.json と予定表は触っていない・写し <T4>\ie-gh\backup-w2002-20261231-151927）  (exit 0)
+  入った後の字：455c31bc 97c697d1 534e34bc 176d35b9 e67ffa60 67dd34c0 5d89ea48 29b3a627 eba81d5f 93f1d020 0a3ff4ce aab9d16c
+  予定表の控え：Interval=PT3M MultipleInstances=IgnoreNew LogonType=Interactive State=Ready
+# 指紋をわざと違えた一行：ireru30: SHA256 mismatch - not run

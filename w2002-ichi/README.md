@@ -159,9 +159,11 @@ Disable-ScheduledTask -TaskName 'ClaudeIchidaiHataraki'
 一行の中で台本の SHA256（`a393c951…`）を比べ、合った時だけ走らせる。見込みは 12-31 17:00〜18:00 ごろ。
 
 ```
-[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $c = '<commit>'; $h = 'a393c951289662a7742f3f87bd46b34fec610d91bfb18213f79c28b9be204957'; $f = Join-Path $env:TEMP 'ireru30.ps1'; Invoke-WebRequest -UseBasicParsing -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/' + $c + '/w2002-ichi/ireru30.ps1') -OutFile $f; if ((Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash -eq $h) { powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c } else { Write-Host 'ireru30: SHA256 mismatch - not run' }
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $c = '41fa8db8b'; $h = 'a393c951289662a7742f3f87bd46b34fec610d91bfb18213f79c28b9be204957'; $f = Join-Path $env:TEMP 'ireru30.ps1'; Invoke-WebRequest -UseBasicParsing -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/' + $c + '/w2002-ichi/ireru30.ps1') -OutFile $f; if ((Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash -eq $h) { powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c } else { Write-Host 'ireru30: SHA256 mismatch - not run' }
 ```
 
+- `41fa8db8b` は `ireru30.ps1` が在る main の commit（ireru28・ireru29 とその元もこの commit から取る）。
+- GitHub から取る通し（12-31 15:19）：この一行の `-Commit $c` の後ろに写しの家の引数（`-Ie`・`-Clone`・`-ClaudeExe`・`-LockName`・`-NoKekka`・`-YoteiMane`）だけ足して、ireru28 の前の家の写しで回した。rc 0・`ireru30: 入った（全部入った）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録した（3 分おき・Interactive）］`・十二とも後の字・控えは Interactive・PT3M・IgnoreNew。指紋をわざと違えた時は `ireru30: SHA256 mismatch - not run` で何も走らない（`tameshi/kekka-ireru30.txt` の終わり）。
 - 戻す時は、同じ一行の `-Commit $c` の後ろに ` -Modosu`。人数を減らす時は ` -Ninzuu 3`。
 - 見る所：終わりの一行が `ireru30: 入った（全部入った）［ireru28：入った・ireru29：入った・予定表 ClaudeIchidaiHataraki：登録した（3 分おき・Interactive）］`。結果は koushu-state 枝 nidaime の `kekka/w2003-ireru30.md`。
 
