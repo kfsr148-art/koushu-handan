@@ -1,0 +1,4 @@
+T29	ok	restarts 1 (want 1) at min 30 (want 30)	script 4c9080313a3b	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi
+T29U	ok	restarts 1 (want 1) at min 30 (want 30)	script 4c9080313a3b	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi
+L40	ok	restarts 0 (want 0) at min  (want )	script 4c9080313a3b	00:00 ugoite-iru
+BIG	ok	restarts 1 (want 1) at min 30 (want 30)	script 4c9080313a3b	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi

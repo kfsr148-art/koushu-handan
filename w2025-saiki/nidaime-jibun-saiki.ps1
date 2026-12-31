@@ -2,7 +2,8 @@
 #   has been stopped 30 minutes. Same shape as the first machine's jibun-saiki.ps1, on the second machine's own marks.
 #   * KEEP THIS FILE ASCII-ONLY, NO BOM. PowerShell 5.1. Run every minute by the task ClaudeNidaimeJibunSaiki.
 #   * Reads only marks that already exist on the second machine (no new detection):
-#       last move = newest LastWriteTime of any .jsonl under <Root>\projects (all levels, helpers too)
+#       last move = newest line time ("timestamp" in a line) of any .jsonl under <Root>\projects (all levels,
+#                   helpers too) (w2036: not the file time; a file rewritten with no new timed line is no move)
 #       work left = a paper is waiting (<Root>\iki\iki.json "matsu" > 0, only while iki.json is 60 min old or less)
 #                   (w1782: and at least one waiting paper the second machine can take now, see below)
 #                   OR a paper is in hand: nidaime-run\<name>.md.txt ("pid|start ticks") whose
@@ -83,13 +84,45 @@ function Write-Row([string]$kind, [string]$why) {
 }
 try {
   # last move
+  # w2036 (the owner: "a stop is a stop"): the newest time WRITTEN IN A LINE ("timestamp") of any .jsonl under
+  #   projects, not the file time. A window that rewrites its file without a new timed line is not a move.
+  #   The file time only chooses what is read: files newest first, and a file whose file time is earlier than
+  #   the newest line time found so far is not read (a line is written at or before its file time). Each file
+  #   is read from its end (256 KB, then 4 times more, up to the whole file) until a line time is found.
+  #   A file that cannot be read = nothing is done (yomenai).
   $last = [long]0
   $pj = Join-Path $Root 'projects'
   # every level (helpers write projects\<p>\<session>\subagents\*.jsonl while the main talk waits)
-  foreach ($f in @(Get-ChildItem -LiteralPath $pj -Filter '*.jsonl' -File -Recurse -ErrorAction Stop)) {
-    $e = Ep $f.LastWriteTime; if ($e -gt $last) { $last = $e }
+  $jf = @(Get-ChildItem -LiteralPath $pj -Filter '*.jsonl' -File -Recurse -ErrorAction Stop | Sort-Object LastWriteTimeUtc -Descending)
+  if (-not $jf.Count) { Write-Row 'yomenai' 'no jsonl under projects'; exit 0 }
+  $tsRe = New-Object System.Text.RegularExpressions.Regex '"timestamp"\s*:\s*"([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+(Z|[+-][0-9]{2}:?[0-9]{2})?)"'
+  $ci = [Globalization.CultureInfo]::InvariantCulture
+  $dsU = [Globalization.DateTimeStyles]::AdjustToUniversal -bor [Globalization.DateTimeStyles]::AssumeUniversal
+  foreach ($f in $jf) {
+    if ((Ep $f.LastWriteTime) -lt $last) { break }
+    $best = [long]0
+    try {
+      $fs = New-Object IO.FileStream($f.FullName, [IO.FileMode]::Open, [IO.FileAccess]::Read, ([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete))
+      try {
+        $len = [long]$fs.Length; $take = [long]262144
+        while ($len -gt 0) {
+          if ($take -gt $len) { $take = $len }
+          $buf = New-Object byte[] ([int]$take)
+          $null = $fs.Seek($len - $take, [IO.SeekOrigin]::Begin)
+          $got = 0
+          while ($got -lt $take) { $rn = $fs.Read($buf, $got, [int]($take - $got)); if ($rn -le 0) { break }; $got += $rn }
+          foreach ($mm in $tsRe.Matches([Text.Encoding]::UTF8.GetString($buf, 0, $got))) {
+            $td = [DateTime]::MinValue
+            if ([DateTime]::TryParse($mm.Groups[1].Value, $ci, $dsU, [ref]$td)) { $e = [long][Math]::Floor(($td - $E0).TotalSeconds); if ($e -gt $best) { $best = $e } }
+          }
+          if ($best -gt 0 -or $take -ge $len) { break }
+          $take = $take * 4
+        }
+      } finally { $fs.Dispose() }
+    } catch { Write-Row 'yomenai' ('jsonl unreadable: ' + $f.Name); exit 0 }
+    if ($best -gt $last) { $last = $best }
   }
-  if ($last -le 0) { Write-Row 'yomenai' 'no jsonl under projects'; exit 0 }
+  if ($last -le 0) { Write-Row 'yomenai' 'no timed line in any jsonl under projects'; exit 0 }
   # w2025: the time a paper was taken = newest LastWriteTime of a paper mark nidaime-run\*.txt
   #   (nidaime-shigoto.ps1 writes it once, with CreateNew, when it takes a paper; removed at the end)
   $takeAt = [long]0

@@ -1,0 +1,4 @@
+T29	NG	restarts 0 (want 1) at min  (want 30)	script eddc168a0137	00:00 ugoite-iru
+T29U	NG	restarts 0 (want 1) at min  (want 30)	script eddc168a0137	00:00 ugoite-iru
+L40	ok	restarts 0 (want 0) at min  (want )	script eddc168a0137	00:00 ugoite-iru
+BIG	ok	restarts 1 (want 1) at min 30 (want 30)	script eddc168a0137	00:00 ugoite-iru / 00:30 saiki / 00:31 sumi
