@@ -1,0 +1,53 @@
+== hitori（読み直し）
+  hitori-ichi-01  push-mine exit 0  押しの一手 2.2 秒・錠待ち 0 秒・main に在る  
+  紙 1・main に入った 1・二重に取った紙 0・取られなかった紙 0・失われた変更 0・同じ紙の commit が main に二つ以上 0
+  錠待ち（ichi）：0 秒・和 0 秒
+== yonin（読み直し）
+  yonin-ichi-01  push-mine exit 0  押しの一手 3.7 秒・錠待ち 0 秒・main に在る  
+  yonin-ichi-02  push-mine exit 0  押しの一手 32.2 秒・錠待ち 1.5 秒・main に在る  
+  yonin-ichi-03  push-mine exit 0  押しの一手 59.5 秒・錠待ち 30.2 秒・main に在る  
+  yonin-ichi-04  push-mine exit 0  押しの一手 87.5 秒・錠待ち 57.9 秒・main に在る  
+  紙 4・main に入った 4・二重に取った紙 0・取られなかった紙 0・失われた変更 0・同じ紙の commit が main に二つ以上 0
+  錠待ち（ichi）：0・1.5・30.2・57.9 秒・和 89.6 秒
+  窓の押し：main に在る・錠待ち 0 秒・窓の clone の作りかけ（押した後）：M a.txt・?? mada-mado.txt
+== juuroku1（読み直し）
+  juuroku1-ichi-01  push-mine exit 0  押しの一手 7.0 秒・錠待ち 0 秒・main に在る  
+  juuroku1-ichi-02  push-mine exit 0  押しの一手 144.1 秒・錠待ち 2.9 秒・main に在る  
+  juuroku1-ichi-03  push-mine exit 0  押しの一手 171.0 秒・錠待ち 140.4 秒・main に在る  
+  juuroku1-ichi-04  push-mine exit 0  押しの一手 198.7 秒・錠待ち 168.3 秒・main に在る  
+  juuroku1-ni-01  push-mine exit 0  押しの一手 12.7 秒・錠待ち 0 秒・main に在る  
+  juuroku1-ni-02  push-mine exit 0  押しの一手 64.6 秒・錠待ち 35.8 秒・main に在る  
+  juuroku1-ni-03  push-mine exit 0  押しの一手 92.5 秒・錠待ち 61.7 秒・main に在る  
+  juuroku1-ni-04  push-mine exit 0  押しの一手 38.7 秒・錠待ち 8.8 秒・main に在る  
+  juuroku1-ni-05  push-mine exit 0  押しの一手 232.4 秒・錠待ち 202.7 秒・main に在る  
+  juuroku1-ni-06  push-mine exit 0  押しの一手 209.4 秒・錠待ち 89.8 秒・main に在る  
+  juuroku1-ni-07  push-mine exit 0  押しの一手 256.1 秒・錠待ち 226.9 秒・main に在る  
+  juuroku1-ni-08  push-mine exit 0  押しの一手 284.2 秒・錠待ち 253.6 秒・main に在る  
+  juuroku1-ni-09  push-mine exit 0  押しの一手 311.5 秒・錠待ち 281.7 秒・main に在る  
+  juuroku1-ni-10  push-mine exit 0  押しの一手 340.0 秒・錠待ち 309.1 秒・main に在る  
+  juuroku1-ni-11  push-mine exit 0  押しの一手 367.2 秒・錠待ち 337.4 秒・main に在る  
+  juuroku1-ni-12  push-mine exit 0  押しの一手 394.2 秒・錠待ち 364.2 秒・main に在る  
+  紙 16・main に入った 16・二重に取った紙 0・取られなかった紙 0・失われた変更 0・同じ紙の commit が main に二つ以上 0
+  錠待ち（ichi）：0・2.9・140.4・168.3 秒・和 311.6 秒
+  錠待ち（ni）：0・35.8・61.7・8.8・202.7・89.8・226.9・253.6・281.7・309.1・337.4・364.2 秒・和 2171.7 秒
+== juuroku2（読み直し）
+  juuroku2-ichi-01  push-mine exit 0  押しの一手 6.3 秒・錠待ち 0 秒・main に在る  
+  juuroku2-ichi-02  push-mine exit 0  押しの一手 61.6 秒・錠待ち 17.3 秒・main に在る  
+  juuroku2-ichi-03  push-mine exit 0  押しの一手 20.4 秒・錠待ち 3.1 秒・main に在る  
+  juuroku2-ichi-04  push-mine exit 0  押しの一手 89.4 秒・錠待ち 59.3 秒・main に在る  
+  juuroku2-ni-01  push-mine exit 0  押しの一手 126.5 秒・錠待ち 0 秒・main に在る  
+  juuroku2-ni-02  push-mine exit 0  押しの一手 180.8 秒・錠待ち 151.6 秒・main に在る  
+  juuroku2-ni-03  push-mine exit 0  押しの一手 153.6 秒・錠待ち 124.1 秒・main に在る  
+  juuroku2-ni-04  push-mine exit 0  押しの一手 207.3 秒・錠待ち 177.8 秒・main に在る  
+  juuroku2-ni-05  push-mine exit 0  押しの一手 260.8 秒・錠待ち 230.9 秒・main に在る  
+  juuroku2-ni-06  push-mine exit 0  押しの一手 234.3 秒・錠待ち 203.9 秒・main に在る  
+  juuroku2-ni-07  push-mine exit 0  押しの一手 287.1 秒・錠待ち 256.1 秒・main に在る  
+  juuroku2-ni-08  push-mine exit 0  押しの一手 311.9 秒・錠待ち 282 秒・main に在る  
+  juuroku2-ni-09  push-mine exit 0  押しの一手 338.7 秒・錠待ち 309 秒・main に在る  
+  juuroku2-ni-10  push-mine exit 0  押しの一手 391.6 秒・錠待ち 362.2 秒・main に在る  
+  juuroku2-ni-11  push-mine exit 0  押しの一手 365.0 秒・錠待ち 334.9 秒・main に在る  
+  juuroku2-ni-12  push-mine exit 0  押しの一手 417.7 秒・錠待ち 389.1 秒・main に在る  
+  紙 16・main に入った 16・二重に取った紙 0・取られなかった紙 0・失われた変更 0・同じ紙の commit が main に二つ以上 0
+  錠待ち（ichi）：0・17.3・3.1・59.3 秒・和 79.7 秒
+  錠待ち（ni）：0・151.6・124.1・177.8・230.9・203.9・256.1・282・309・362.2・334.9・389.1 秒・和 2821.6 秒
+main の commit 数 39
