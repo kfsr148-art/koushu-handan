@@ -1,0 +1,15 @@
+  空き 849187 MB（C:\）・作り直す見込み 11 か所・要る見込み 3700 MB
+  sagyouba.ps1：入れた（写し %TEMP%\w2020-tameshi-b\ie\backup-w2020-20261231-184925）
+  1：よけた → %TEMP%\w2020-tameshi-b\wt-yoke\1-20261231184929（枝 nidaime/w2012-matome-itsutsu・書きかけ 1・ファイル 9・指紋 4841b26fcc68 は前と後で同じ・訳 half-written work, 1 path(s): ?? Microsoft/Windows/PowerShell/ModuleAnalysisCache）・新しい作業場を作った（0.7 秒）
+  2：よけた → %TEMP%\w2020-tameshi-b\wt-yoke\2-20261231184931（枝 nidaime/w1930-matome-ireru22・書きかけ 15・ファイル 23・指紋 65295fcc404f は前と後で同じ・訳 half-written work, 15 path(s): ?? w1930-haru/ato/f1.txt / ?? w1930-haru/ato/f10.txt / ?? w1930-haru/ato/f11.txt）・新しい作業場を作った（0.6 秒）
+  3：よけた → %TEMP%\w2020-tameshi-b\wt-yoke\3-20261231184932（枝 nidaime/w1945-ireru23・書きかけ 1・ファイル 8・指紋 1a8d65cb8fbd は前と後で同じ・訳 half-written work, 1 path(s):  M ver.txt）・新しい作業場を作った（0.6 秒）
+  4：よけた → %TEMP%\w2020-tameshi-b\wt-yoke\4-20261231184934（枝 nidaime/w1974-mimi2-kumikomi・書きかけ 1・ファイル 9・指紋 1b3885a03c36 は前と後で同じ・訳 half-written work, 1 path(s): ?? w1974-mimi2/out/bamen-00000.json）・新しい作業場を作った（0.6 秒）
+  5：よけた → %TEMP%\w2020-tameshi-b\wt-yoke\5-20261231184935（枝 nidaime/w1999-ichi-4nin-2・書きかけ 18・ファイル 26・指紋 a0af034fc0d2 は前と後で同じ・訳 half-written work, 18 path(s): ?? w1988-ichi/ato/f1.txt / ?? w1988-ichi/ato/f10.txt / ?? w1988-ichi/ato/f11.txt）・新しい作業場を作った（0.6 秒）
+  6：よけた → %TEMP%\w2020-tameshi-b\wt-yoke\6-20261231184937（枝 nidaime/w1947-mimi2-tsukiawase・書きかけ 2・ファイル 8・指紋 17bd12b92a30 は前と後で同じ・訳 git left index.lock in %TEMP%/w2020-tameshi-b/koushu/.git/worktrees/6）・新しい作業場を作った（0.7 秒）
+  7：使える（触らない）
+  8：よけた → %TEMP%\w2020-tameshi-b\wt-yoke\8-20261231184939（枝 nidaime/w1983-5ji-kesu・書きかけ 1・ファイル 8・指紋 fba7de97efcc は前と後で同じ・訳 half-written work, 1 path(s):  M voice-user-dict.json）・新しい作業場を作った（0.6 秒）
+  9：よけた → %TEMP%\w2020-tameshi-b\wt-yoke\9-20261231184940（枝 nidaime/w1984-matsu-tsugi・書きかけ 20・ファイル 28・指紋 bc1c4865a481 は前と後で同じ・訳 half-written work, 20 path(s): ?? w1984-matsu/ato/f1.txt / ?? w1984-matsu/ato/f10.txt / ?? w1984-matsu/ato/f11.txt）・新しい作業場を作った（0.7 秒）
+  10：よけた → %TEMP%\w2020-tameshi-b\wt-yoke\10-20261231184942（枝 nidaime/w1985-kugiri・書きかけ 4・ファイル 12・指紋 eb7630da2ac7 は前と後で同じ・訳 half-written work, 4 path(s): ?? w1985-kugiri/tameshi/f1.txt / ?? w1985-kugiri/tameshi/f2.txt / ?? w1985-kugiri/tameshi/f3.txt）・新しい作業場を作った（0.7 秒）
+  11：よけた → %TEMP%\w2020-tameshi-b\wt-yoke\11-20261231184943（枝 nidaime/w2020-sagyouba-akeru・書きかけ 4・ファイル 12・指紋 18d2b31f46a6 は前と後で同じ・訳 half-written work, 4 path(s): ?? w2020-akeru/f1.txt / ?? w2020-akeru/f2.txt / ?? w2020-akeru/f3.txt）・新しい作業場を作った（0.7 秒）
+  12：よけた → %TEMP%\w2020-tameshi-b\wt-yoke\12-20261231184945（枝 nidaime/w1989-touroku-tsunagi・書きかけ 5・ファイル 13・指紋 05da45174143 は前と後で同じ・訳 half-written work, 5 path(s): ?? w1989-tsunagi/ato/f1.txt / ?? w1989-tsunagi/ato/f2.txt / ?? w1989-tsunagi/ato/f3.txt）・新しい作業場を作った（0.9 秒）
+ireru32: sagyouba.ps1 入れた（写し %TEMP%\w2020-tameshi-b\ie\backup-w2020-20261231-184925）・よけた 11・作った 0・もとから使える 1・飛ばした 0・いま使える作業場 12／12（走っている 0・使えない 0）・消した物 0・作業場一つを作る秒 0.7（0.6-0.9）・0.3 分目の数えを切り離して起こした（pid 5056）（偽の送り手へ kekka/w2020-ireru32.md を書いた）

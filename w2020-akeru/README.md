@@ -73,5 +73,18 @@
 - なので本物の一行では、10 か所よけて作るのに 2〜3 分の見込み。紙の終わりに書きかけが残った時だけ、その紙の終わりが 15〜18 秒延びる（その間は作業場の錠を持つので、ほかの人が作業場を取るのも待つ・待ちは 120 秒まで）。
 - 入れた後の 30 分目の数え：`kekka/w2020-kazoe30.md` の「同時に働いた一番の人数」と「作業場が無くて帰った回数」。
 
-## 7. 貼る一行
-下の二度目の commit で足す（`ireru32.ps1` が main に入った commit と、その SHA256 を書く）。
+## 7. 貼る一行（本人が二代目の PowerShell の窓に貼る・19:00〜19:30 ごろの見込み）
+
+`$c` の `eec8a804883045747d6433dce0d5bb32a2608cd6` は `w2020-akeru/ireru32.ps1` が在る main の commit（push-mine.ps1 が押した後に出した番号）。`ireru32.ps1` の SHA256 は `9be8e5253d70641252ad9ce1b5e4285dfb44e66018938f6f8425793912f063b8`（GitHub の字で窓が見た）。ireru32 は中で `ato/sagyouba.ps1` を同じ commit から取り、その SHA256（CR を抜いた字で 49ff0a78…）も比べる。
+
+```
+$c='eec8a804883045747d6433dce0d5bb32a2608cd6';$f="$env:TEMP\ireru32-akeru.ps1";iwr -UseB "https://raw.githubusercontent.com/kfsr148-art/koushu-handan/$c/w2020-akeru/ireru32.ps1" -OutF $f;if((Get-FileHash $f).Hash-eq'9be8e5253d70641252ad9ce1b5e4285dfb44e66018938f6f8425793912f063b8'){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA違い・走らせていない'}
+```
+
+- 最後に `ireru32: sagyouba.ps1 入れた（写し …）・よけた N・…・いま使える作業場 M／12（走っている K・使えない 0）・消した物 0・…・30 分目の数えを切り離して起こした（pid …）` と出れば済み（10 か所で 2〜3 分の見込み）。
+- 結果は koushu-state 枝 nidaime の `kekka/w2020-ireru32.md`（一か所ずつの行つき）、30 分後に `kekka/w2020-kazoe30.md`（使える作業場・作業場が無くて帰った回数・同時に働いた一番の人数）。
+- よけた所は `Desktop\mahjong\wt-yoke\<番号>-<刻>\` に丸ごと在る（一か所ずつ `wt-yoke\yoke.log`）。中の書きかけを使う時はそこで `git status`。sagyouba.ps1 の前の字は `~\.claude\backup-w2020-<刻>\`。
+- 途中で止まった・飛ばした所が在れば、同じ一行をもう一度貼れば続きから（走っている所は、その紙が終わった後に打ち直すとよけられる）。
+
+### 一行を写しで終わりまで通した（`tameshi/kekka-ichigyou.txt`・`kekka-ichigyou-ato.txt`）
+上の一行に写しの道（`-Ie`・`-Clone`・`-Base`・試しの錠の名・`-FakeOut`・数えを 0.3 分）を足しただけの物を、新しい写し（tsukuru -Tag b・書きかけ 10 か所＋11 の書きかけ 4・眠りは止めた）で回した：GitHub から取った ireru32 と ato/sagyouba の SHA256 が合い、sagyouba.ps1 を入れ、11 か所よけ、1（7）は触らず、**いま使える作業場 12／12・消した物 0**。後で突き合わせて**よけた先に前と同じ形 11／11・失われた書きかけ 0・枝の先の commit が無い 0**。切り離した数えも `kekka/w2020-kazoe30.md` を（偽の送り手へ）書いた。
