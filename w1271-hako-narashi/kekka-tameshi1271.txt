@@ -1,0 +1,28 @@
+kakari.js: w1271-hako-narashi\ato\kakari.js
+OK   T ima of the second: its own stalled 1273 left the queue into the box (["1272","1273"])
+OK   T 1247 held by the first is left to the first
+OK   T ima of the first: 1247 let go and left the queue into the box
+OK   T the first does not hold 1247 any more (mochi [])
+OK   T oseru for 1247 from the first says no (push-mine exit 5)
+OK   T the box item of 1247 has hakoIri.tomari and no mark
+OK   T toru of the second takes 1274 (not the stalled ones): {"waku":"1274"}
+OK   T the free stalled 1272 went into the box, not taken
+OK   T tier 3 (1268) stays in the queue
+OK   T box = 3 (1247, 1272, 1273); 9999 not in the queue adds nothing
+OK   ATO 30 min: the box frames stay in the box, no machine takes them (took [])
+OK   ATO 1 h: the box frames stay in the box, no machine takes them (took ["1274"])
+OK   ATO 2 h: the box frames stay in the box, no machine takes them (took [])
+OK   ATO ireru of a box frame is refused (exit 7)
+OK   MODOSU modosu 1247 put it back ({"modoshita":"1247","tier":2,"dan":"優先","kami":["w1247-t.md"],"hako":2})
+OK   MODOSU not dropped again for the same stall; the second takes it (1247)
+OK   T count of the day hakoKazu: ochi 3 modoshi 1
+OK   NASHI no state.json: nothing dropped, toru takes 1281
+OK   DOUJI round 1: the 3 stalled frames are in the box once each, never taken
+OK   DOUJI round 1: every other frame taken exactly once (7 takes, torn reads 0)
+OK   DOUJI round 1: no frame lost (items + box = 10)
+OK   DOUJI round 1: hakoKazu ochi = 3
+OK   DOUJI round 2: the 3 stalled frames are in the box once each, never taken
+OK   DOUJI round 2: every other frame taken exactly once (7 takes, torn reads 1)
+OK   DOUJI round 2: no frame lost (items + box = 10)
+OK   DOUJI round 2: hakoKazu ochi = 3
+RESULT: ALL OK
