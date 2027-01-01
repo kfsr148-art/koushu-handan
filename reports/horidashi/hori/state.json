@@ -11,9 +11,9 @@
   "仕事の分担",
   "multi-agent"
  ],
- "legs": 6,
- "done": false,
- "notified": false,
+ "legs": 7,
+ "done": true,
+ "notified": true,
  "total": 72093,
  "newThisRun": 12957,
  "droppedThisRun": 344,
@@ -800,44 +800,57 @@
    "src": "d-npm",
    "q": "claude 仕事の分担",
    "cur": {
-    "from": 70250
+    "from": 76250
    },
-   "pages": 281,
-   "got": 70250,
+   "pages": 305,
+   "got": 76250,
    "neu": 49,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
-   "top": 1798799780992,
-   "zeroRun": 260,
-   "waitUntil": 1798802081986,
-   "limits": 16,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "top": 1798802238697,
+   "zeroRun": 284,
+   "waitUntil": 1798802386614,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   },
   "d-npm|claude multi-agent": {
    "src": "d-npm",
    "q": "claude multi-agent",
    "cur": {
-    "from": 69750
+    "from": 76000
    },
-   "pages": 279,
-   "got": 69750,
+   "pages": 304,
+   "got": 76000,
    "neu": 422,
    "dropped": 2,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798801639306,
-   "zeroRun": 258,
-   "waitUntil": 1798802080589,
-   "limits": 16,
-   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
+   "zeroRun": 283,
+   "waitUntil": 1798802385914,
+   "limits": 20,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
+   "end": "kireta"
   }
  },
- "legAt": "2027-01-01T11:07:43.962Z",
+ "legAt": "2027-01-01T11:15:09.723Z",
  "press": "53125516921",
- "pressLegs": 6,
+ "pressLegs": 7,
  "pressPress": "53125516921",
- "updatedAt": "2027-01-01T11:13:41.987Z"
+ "updatedAt": "2027-01-01T11:18:46.615Z",
+ "ends": {
+  "n": 14,
+  "tsukita": 10,
+  "kireta": 2,
+  "kotowari": 2,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 14 のうち尽きた 10・途中で切れた 2・断られた 2",
+ "noteAt": "2027-01-01T11:18:46.615Z"
 }
