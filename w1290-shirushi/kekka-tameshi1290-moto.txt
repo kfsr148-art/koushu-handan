@@ -1,0 +1,34 @@
+## part A / moto/kakari.js
+OK   A1 the first machine takes 1281 (taken ichidai)
+OK   A2 the stall list puts 1281 into the box (taken off)
+OK   A3 modosu puts 1281 back with taken empty (the shape of 21:35)
+FAIL A4 the job goes on (job-sync resume -> kakari shirushi): 1281 taken ichidai again {"nai":"no shirushi in this kakari.js"}
+FAIL A5 kiroku of 1281: toru hako modosu
+OK   A6 1282 of the second machine: box + modosu leave taken empty while its worker runs
+FAIL A7 the next nobasu of the second machine marks 1282 again, paper in hashiru null
+FAIL A8 a running helper row (1284) is marked; 4 hours old (1285) and done (1283) are not: ,,
+FAIL A9 tier 3 is not marked; 1282 of the other machine stays nidaime (hoka) - no second mark
+FAIL A10 after 30 min while working: 1281 ichidai, 1284 ichidai, 1282 nidaime: ,,
+FAIL A10 after 1 h while working: 1281 ichidai, 1284 ichidai, 1282 nidaime: ,,
+FAIL A10 after 2 h while working: 1281 ichidai, 1284 ichidai, 1282 nidaime: ,,
+FAIL A11 1281 done (sumi) and 1284 let go (kaesu)
+FAIL A12 30 min after done / let go: no mark comes back (1281 sumi, 1284 null, 1282 null)
+FAIL A12 1 h after done / let go: no mark comes back (1281 sumi, 1284 null, 1282 null)
+FAIL A12 2 h after done / let go: no mark comes back (1281 sumi, 1284 null, 1282 null)
+FAIL A13 1283 is marked while the window does it
+OK   A14 after the let-go (ledger moved away, kaesu) and 1 h: 1283 has no mark
+FAIL A15 silent 2 h -> taken off by the other (null); the window goes on -> marked again (null)
+FAIL A16 panel retsuOf: 1286:- 1281:- 1282:- 1283:- 1284:nidaime 1285:-
+RESULT: FAIL 15 (OK 5)
+## part C / moto/kakari.js
+     job-sync resume exit 0 in 370 ms: 預けた仕事「枠 1281：test」を戻した（段 1/2） / → 仕事「枠 1281：test」段 1/2・次 [ ] two／枠 19:48／順番待ち 数えられない／受信箱の未処理 0／預け 0
+FAIL C resume -> the mark of 1281 on the copy of the queue not there in 15 s
+OK   C the real ~/.claude/job-sync.log was not written
+RESULT: FAIL 1 (OK 1)
+## part B / moto/kakari.js
+FAIL B round 1: machine vs mark mismatches 9, marks left with no machine 0 [1702 done by ichidai mark none; 1703 done by ichidai mark none; 1707 done by ichidai mark none; 1701 done by nidaime mark none; 1705 done by ichidai mark none; 1705 done by nidaime mark none]
+FAIL B round 1: one frame done by both machines 1, mark overwritten in one write (taken twice) 0, forks 0, journal gaps 0 (34 writes)
+OK   B round 1: all 12 hands ended with 0 (000000000000)
+OK   B round 1: tier 3 never marked
+     round 1: 447 ms, kiroku toru+tsuzuki (kept 200) 0, box 0, done 0, dropped into the box (held) 11, modosu 11, marked again by the one doing it (shirushi) 0, modosu -> marked: 4 times, seconds max 4.21 / mean 1.77, marked at the settle (the next event) 0, back and not marked at the end 7, yielded to the other 0, dame 9, exit codes 000000000000
+RESULT: FAIL 2 (OK 2)

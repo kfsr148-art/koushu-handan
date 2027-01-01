@@ -1,0 +1,2 @@
+  const k = kawaru(st, P_NARABI, EMPTY_N, d => { const ik = ikiTsukeru(d, who), s = shirushiTsukeru(d, who, jibunNoShigoto()); return { kakanai: !(ik || s.kaku), iki: d.iki[who].at, tsuketa: s.tsuketa, hoka: s.hoka }; });   // w1290: the frames this machine is doing get their mark
+  return Object.assign({}, r, { kakanai: undefined, iki: k.dame ? null : k.iki }, k.tsuketa && k.tsuketa.length ? { tsuketa: k.tsuketa } : {}, k.hoka && k.hoka.length ? { hoka: k.hoka } : {});
