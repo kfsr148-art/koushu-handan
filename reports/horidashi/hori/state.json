@@ -13,9 +13,9 @@
   "連携",
   "multi-machine"
  ],
- "legs": 8,
- "done": false,
- "notified": false,
+ "legs": 9,
+ "done": true,
+ "notified": true,
  "total": 58240,
  "newThisRun": 377,
  "droppedThisRun": 2,
@@ -829,63 +829,77 @@
    "src": "d-npm",
    "q": "claude 複数台",
    "cur": {
-    "from": 27750
+    "from": 29250
    },
-   "pages": 111,
-   "got": 27750,
+   "pages": 117,
+   "got": 29250,
    "neu": 2,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798786369366,
-   "zeroRun": 90,
+   "zeroRun": 96,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798786629299,
-   "limits": 19
+   "waitUntil": 1798786728192,
+   "limits": 20,
+   "end": "kireta"
   },
   "d-npm|claude 連携": {
    "src": "d-npm",
    "q": "claude 連携",
    "cur": {
-    "from": 27500
+    "from": 28750
    },
-   "pages": 110,
-   "got": 27500,
+   "pages": 115,
+   "got": 28750,
    "neu": 9,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798786278526,
-   "zeroRun": 105,
+   "zeroRun": 110,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798786627899,
-   "limits": 19
+   "waitUntil": 1798786726792,
+   "limits": 20,
+   "end": "kireta"
   },
   "d-npm|claude multi-machine": {
    "src": "d-npm",
    "q": "claude multi-machine",
    "cur": {
-    "from": 27500
+    "from": 28500
    },
-   "pages": 110,
-   "got": 27500,
+   "pages": 114,
+   "got": 28500,
    "neu": 5,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "途中で切れた：回数の制限が 20 回続いた（尽きていない・次の掘りでまた試す）",
    "fails": 0,
    "top": 1798786339870,
-   "zeroRun": 91,
+   "zeroRun": 95,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798786628600,
-   "limits": 19
+   "waitUntil": 1798786725389,
+   "limits": 20,
+   "end": "kireta"
   }
  },
- "legAt": "2027-01-01T06:50:14.694Z",
+ "legAt": "2027-01-01T06:57:35.244Z",
  "press": "53097029849",
- "pressLegs": 8,
+ "pressLegs": 9,
  "pressPress": "53097029849",
- "updatedAt": "2027-01-01T06:56:09.300Z"
+ "updatedAt": "2027-01-01T06:57:48.193Z",
+ "ends": {
+  "n": 19,
+  "tsukita": 13,
+  "kireta": 3,
+  "kotowari": 3,
+  "torenai": 0,
+  "kieta": 0,
+  "all": false
+ },
+ "why": "掘り先 19 のうち尽きた 13・途中で切れた 3・断られた 3",
+ "noteAt": "2027-01-01T06:57:48.193Z"
 }
