@@ -31,7 +31,7 @@
 | 12-29（v403・枠 1207 ほか） | 崩れではない。押すと欄が開き「貼る」「送る」で送る形を新しく作った時にこの部品もできた | — | — |
 
 - **この部品は作ってから一度も直されていない**（git の探しで一件だけ・行の出どころも全部その一件）。
-- 「直しが三度目」の知らせは数え違い。直しの溜まり場（koushu-state の senko/hotspot-alerts.json）は、差分の見出しに出る「直前の function の名」で部分を決める。この部品の後ろには名の無い `(function () {…})` の塊（釦に押しを掛ける所）が続くので、そこを触った v405・v416・枠 1270・1271・1272 の直しが全部この名で数えられた。窓が同じ見出しの決まりで枠 1270 の差分を出し直し、「function paDone」の見出しが付くのを確かめた。
+- 「直しが三度目」の知らせは数え違い。直しの溜まり場（koushu-state の senko/hotspot-alerts.json）は、差分の見出しに出る「直前の function の名」で部分を決める。この部品の後ろには名の無い `(function () {…})` の塊（釦に押しを掛ける所）が続くので、そこを触った v405・v416・枠 1270・1271・1272 の 5 件（題の字で「直した」4 件・「足した」1 件＝v416）が全部この名で数えられた。窓が同じ見出しの決まりで枠 1270 の差分を出し直し、「function paDone」の見出しが付くのを確かめた。
 
 ## 次に崩れそうな所と見分け方
 
@@ -46,4 +46,4 @@
 - 受け口：~/.claude/yoshi-btn-recv.js（sendfail 90・ydiag 96・yaku/yoyaku 98-118）／~/.claude/panel-ask.js:7。
 - 読んで気づいた事（起こしていない）：sfFlush(4789) は確かめる等の失敗も `sendfail` で送るが、yoshi-btn-recv.js:90 は訳す・要点しか受けない。
 - 検査：panel-check.js:935-1003（978-998 が送れた・送れない・二度押し・写真）。
-- 数え違いの元：koushu-state/.github/workflows/hotspots.yml:40 の xfuncname・tools/hotspots.js:30 の「直し」の言葉（題の字だけで決める）。
+- 数え違いの元：koushu-state/.github/workflows/hotspots.yml:40 の xfuncname・tools/hotspots.js:21-22 の「直し」の言葉（FIX・kind・題の字だけで決める）。

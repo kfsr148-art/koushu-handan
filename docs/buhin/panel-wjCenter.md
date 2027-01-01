@@ -14,8 +14,8 @@
 
 ## どことつながっているか
 
-1. 字を書くのは別の所：state.json の終わりの刻（panelView.all の fullEndSec、無ければ endSec）と、使用量の週の伸び（N%）から「予定 …」を作る（pullState と paintWjDay）。
-2. 字を書いた後にこの部品を呼ぶ（pullState の後・paintWjDay が字を替えた時）。ほかに 1 秒ごとと幅が替わった時。
+1. 字を書くのは別の所：state.json に載った仕事の終わりの刻と、使用量の週の伸び（N%）から「予定 …」を作る（state.json を読んだ時と、30 秒ごとの日付の付け直し）。
+2. 字を書いた後にこの部品を呼ぶ（state.json を読んだ後・日付の付け直しで字が替わった時）。ほかに 1 秒ごとと幅が替わった時。
 3. 見た目の決まりは panel.html の CSS（18px・太字・青、幅 423px 以下で縮める、`justify-self:start`）。
 
 だから「字がはみ出す」「真ん中に来ない」時は、たいてい **字の長さか CSS の幅の決まり** が元で、この部品は測った通りにずらしているだけ。
@@ -44,6 +44,7 @@
 - 呼ぶ所：panel.html:4270（pullState の後の setTimeout）・5065（paintWjDay）・5082（1 秒ごと）・5083（resize）。
 - 要素：panel.html:811（h1 の中に #hTitle・#headWait・img#runcat・#weekJob）。#weekJob の子は #wjEst・#wjNow・#wjCap・#wjEnd・#wjLoop。
 - CSS：panel.html:79・99-100（#runcat）・107-114（#headWait）・520・522・555・564・571・572（justify-self）・573・575。
+- 字を書く所：pullState（4270 の手前）・paintWjDay（5065）。刻は panelView.all の fullEndSec（無ければ endSec）。
 - 値：wjPctT（宣言 1170・代入 3687・空へ 3709）。panel-core.js:33 endDayLabel・:36 weekAhead。
 - 検査：panel-check.js:1286-1302（paintWjDay・wjCenter は空の関数に差し替え）・3572・3587-3604（枠 1212）・2371・2376・4246（字面）。
 - 数え違いの元：koushu-state/.github/workflows/hotspots.yml:40 の xfuncname。数えられた commit は abb8b964df（v406）・9b383c27e7（枠 1270）・84492f6bf9（枠 1271）。4 回目は確かめていない。
