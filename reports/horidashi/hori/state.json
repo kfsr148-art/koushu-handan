@@ -11,7 +11,7 @@
   "自動再起動",
   "restart"
  ],
- "legs": 5,
+ "legs": 6,
  "done": false,
  "notified": false,
  "total": 58792,
@@ -779,44 +779,44 @@
    "src": "d-npm",
    "q": "claude 自動再起動",
    "cur": {
-    "from": 17250
+    "from": 27750
    },
-   "pages": 69,
-   "got": 17250,
+   "pages": 111,
+   "got": 27750,
    "neu": 5,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798788951808,
-   "zeroRun": 57,
-   "waitUntil": 1798789504452,
-   "limits": 7,
+   "zeroRun": 99,
+   "waitUntil": 1798789951815,
+   "limits": 13,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude restart": {
    "src": "d-npm",
    "q": "claude restart",
    "cur": {
-    "from": 17500
+    "from": 27250
    },
-   "pages": 70,
-   "got": 17500,
+   "pages": 109,
+   "got": 27250,
    "neu": 22,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798789030822,
-   "zeroRun": 49,
-   "waitUntil": 1798789505852,
-   "limits": 7,
+   "top": 1798789807421,
+   "zeroRun": 88,
+   "waitUntil": 1798789950416,
+   "limits": 13,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2027-01-01T07:38:07.657Z",
+ "legAt": "2027-01-01T07:45:34.410Z",
  "press": "53097061269",
- "pressLegs": 5,
+ "pressLegs": 6,
  "pressPress": "53097061269",
- "updatedAt": "2027-01-01T07:44:05.853Z"
+ "updatedAt": "2027-01-01T07:51:31.815Z"
 }
