@@ -115,8 +115,9 @@
     <!-- 枠 1206（v401・本人 12-29 19:40「表の下の週と Fable の使用量を猫のすぐ下へ」）：使用量（#usageTag・#usageMsg）を表（#daiRows）のすぐ上へ移した。上から 終了予定と猫 → 使用量 → 表 → 線 → 釦。数・棒・字・色は今のまま -->
     <div class="usage" id="usageTag" hidden></div>
     <p class="usage-msg" id="usageMsg" hidden></p>
+    <!-- 紙 w1301（v430・本人 1-2 07:54〜07:58「上の表のところで、分けた紙っていう項目を作って、そこに数字を書く」「町と雲の間に、分けでいいか。」）：項は 手元・雲・わけ・待ち・空き。わけ＝1台目・2台目が分けた紙を今やっている枚数（panel-core.js の wakeOf）。テーブル・箱・共通の列・3台目のわけは「－」 -->
     <div class="dai-rows" id="daiRows">
-      <div class="dai-row dai-head" aria-hidden="true"><p class="dai-t"><span class="dai-n"></span><span class="dai-k">手元</span><span class="dai-k">雲</span><span class="dai-k">待ち</span><span class="dai-k">空き</span></p><span class="dai-box dai-sp"></span></div>
+      <div class="dai-row dai-head" aria-hidden="true"><p class="dai-t"><span class="dai-n"></span><span class="dai-k">手元</span><span class="dai-k">雲</span><span class="dai-k">わけ</span><span class="dai-k">待ち</span><span class="dai-k">空き</span></p><span class="dai-box dai-sp"></span></div>
       <div class="dai-row" id="daiRow1"><p class="dai-t dai-mada" id="honLine"><span class="dai-n">1台目</span></p><a class="dai-box dai-mada" id="daiBox1" target="_blank" rel="noopener"><span class="dai-top">まだ</span><span class="dai-sub"></span></a></div>
       <div class="dai-row" id="daiRow2"><p class="dai-t dai-mada" id="nidaiLine"><span class="dai-n">2台目</span></p><a class="dai-box dai-mada" id="daiBox2" target="_blank" rel="noopener"><span class="dai-top">まだ</span><span class="dai-sub"></span></a></div>
       <!-- 枠 1181（v395）：2台目の下に「共通」の行（待ちだけ・どちらの台でもよい枠の数＝state.json の foot.allSplit.kyoutsuu）。分けた数が無い時（列が読めない時）は行ごと出さない -->

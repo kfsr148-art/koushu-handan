@@ -390,12 +390,13 @@
   .dai-row{display:flex; align-items:center; gap:6px; margin:0 0 3px;}
   .dai-row[hidden]{display:none;}   /* 枠 1181（v395）：共通（枠 1183 からテーブル）の行と全部の行は分けた数が在る時だけ */
   #stLine .fr-dai p.m{font-size:11px; font-weight:700; color:#4aa3ff;}   /* 枠 1181（v395）：一覧の台の見出し（1台目 N件・2台目 N件・テーブル N件） */
-  .dai-t{flex:1 1 auto; min-width:0; margin:0; display:grid; grid-template-columns:3.4em repeat(4, minmax(0, 1fr)); align-items:baseline; font-size:12px; line-height:1.3; white-space:nowrap;}
+  .dai-t{flex:1 1 auto; min-width:0; margin:0; display:grid; grid-template-columns:3.4em repeat(5, minmax(0, 1fr)); align-items:baseline; font-size:12px; line-height:1.3; white-space:nowrap;}
   .dai-t > span, .dai-t > b{overflow:hidden; text-overflow:clip; text-align:center;}
   .dai-t .dai-n{text-align:left; font-weight:700;}
   #zenLine .dai-n{overflow:visible;}   /* 紙 w1262（v424・本人 1-1 09:53〜09:54「共通の列だよ。」）：「共通の列」（4 字）もテーブルと同じく名の欄（3.4em）から手元の欄へはみ出して出す（切らない・手元の「－」と重ならない・320px と 390px の実測は雲の panel-check「紙 w1262」） */
   #kyouLine .dai-n{overflow:visible;}   /* 枠 1183（v396）：「テーブル」（4 字）は名の欄（3.4em）より長いので、いつも空いている手元の欄へはみ出して出す（切らない・欄の幅は変えないので 320px でも空きの欄が切れない） */
-  .dai-head .dai-t{font-size:11px; color:var(--dim);}
+  .dai-head .dai-t{color:var(--dim);}   /* 紙 w1301（v430・本人 1-2 07:58「幅がきつそうだったら文字を小さくしちゃって全体を均一にして」）：項の名も行と同じ大きさ（前は 11px） */
+  @media (max-width:389px){ .dai-t, .dai-head .dai-t{font-size:10px;} }   /* 紙 w1301（v430）：項が五つ（わけを足した）で 389px 以下は欄が狭いので、表の字を項の名も行も同じ 10px に（四角の大きさ・字は変えない） */
   .dai-t .dai-v{font-weight:700;}
   .dai-t .dai-x, .dai-box .dai-top.dai-x{color:var(--dim); font-weight:400;}   /* 枠 1188（v399）：数が入る事の無い所の「－」は欄の名と同じ薄い字（数と同じ欄・同じ大きさなので縦の位置がそろう） */
   .dai-box{flex:0 0 74px; width:74px; height:34px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; align-items:center; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--fg); text-decoration:none; line-height:1.2; overflow:hidden;}
