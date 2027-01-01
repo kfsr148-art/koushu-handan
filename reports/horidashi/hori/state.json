@@ -13,7 +13,7 @@
   "連携",
   "multi-machine"
  ],
- "legs": 7,
+ "legs": 8,
  "done": false,
  "notified": false,
  "total": 58240,
@@ -829,63 +829,63 @@
    "src": "d-npm",
    "q": "claude 複数台",
    "cur": {
-    "from": 20750
+    "from": 27750
    },
-   "pages": 83,
-   "got": 20750,
+   "pages": 111,
+   "got": 27750,
    "neu": 2,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798786023729,
-   "zeroRun": 62,
+   "top": 1798786369366,
+   "zeroRun": 90,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798786176832,
-   "limits": 13
+   "waitUntil": 1798786629299,
+   "limits": 19
   },
   "d-npm|claude 連携": {
    "src": "d-npm",
    "q": "claude 連携",
    "cur": {
-    "from": 20500
+    "from": 27500
    },
-   "pages": 82,
-   "got": 20500,
+   "pages": 110,
+   "got": 27500,
    "neu": 9,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798785519077,
-   "zeroRun": 77,
+   "top": 1798786278526,
+   "zeroRun": 105,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798786175433,
-   "limits": 13
+   "waitUntil": 1798786627899,
+   "limits": 19
   },
   "d-npm|claude multi-machine": {
    "src": "d-npm",
    "q": "claude multi-machine",
    "cur": {
-    "from": 21000
+    "from": 27500
    },
-   "pages": 84,
-   "got": 21000,
+   "pages": 110,
+   "got": 27500,
    "neu": 5,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798783637220,
-   "zeroRun": 65,
+   "top": 1798786339870,
+   "zeroRun": 91,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798786178230,
-   "limits": 13
+   "waitUntil": 1798786628600,
+   "limits": 19
   }
  },
- "legAt": "2027-01-01T06:42:42.649Z",
+ "legAt": "2027-01-01T06:50:14.694Z",
  "press": "53097029849",
- "pressLegs": 7,
+ "pressLegs": 8,
  "pressPress": "53097029849",
- "updatedAt": "2027-01-01T06:48:38.231Z"
+ "updatedAt": "2027-01-01T06:56:09.300Z"
 }
