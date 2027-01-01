@@ -11,12 +11,12 @@
   "仕事の分担",
   "multi-agent"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
- "total": 59433,
- "newThisRun": 629,
- "droppedThisRun": 12,
+ "total": 63833,
+ "newThisRun": 4923,
+ "droppedThisRun": 118,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
@@ -585,6 +585,14 @@
   "d-qiita|tag:claudecode multi-agent": {
    "top": 1798712886000,
    "at": "2027-01-01T10:33:32.430Z"
+  },
+  "d-qiita|tag:claudecode 仕事の分担": {
+   "top": 1798707252000,
+   "at": "2027-01-01T10:38:12.877Z"
+  },
+  "d-gh-token|claude 仕事の分担": {
+   "top": 0,
+   "at": "2027-01-01T10:40:08.960Z"
   }
  },
  "keys": {
@@ -592,32 +600,33 @@
    "src": "d-gh-token",
    "q": "claude 仕事の分担",
    "cur": {
-    "to": "2026-03-08",
+    "to": "2023-03-24",
     "span": 60,
     "page": 1
    },
-   "pages": 5,
+   "pages": 24,
    "got": 0,
    "neu": 0,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 0,
-   "zeroRun": 5
+   "zeroRun": 24,
+   "end": "tsukita"
   },
   "d-gh-token|claude multi-agent": {
    "src": "d-gh-token",
    "q": "claude multi-agent",
    "cur": {
-    "to": "2027-01-02",
-    "span": 15,
-    "page": 6
+    "to": "2026-10-03",
+    "span": 30,
+    "page": 2
    },
-   "pages": 5,
-   "got": 500,
-   "neu": 429,
-   "dropped": 11,
+   "pages": 58,
+   "got": 5501,
+   "neu": 4371,
+   "dropped": 116,
    "done": false,
    "why": "",
    "fails": 0,
@@ -720,17 +729,18 @@
    "src": "d-qiita",
    "q": "tag:claudecode 仕事の分担",
    "cur": {
-    "page": 5
+    "page": 7
    },
-   "pages": 4,
-   "got": 400,
+   "pages": 7,
+   "got": 513,
    "neu": 0,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798707252000,
-   "zeroRun": 4
+   "zeroRun": 7,
+   "end": "tsukita"
   },
   "d-qiita|tag:claudecode multi-agent": {
    "src": "d-qiita",
@@ -768,54 +778,54 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 5
+    "page": 58
    },
-   "pages": 4,
-   "got": 400,
-   "neu": 2,
+   "pages": 57,
+   "got": 5700,
+   "neu": 9,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798797910000,
-   "zeroRun": 1
+   "zeroRun": 32
   },
   "d-npm|claude 仕事の分担": {
    "src": "d-npm",
    "q": "claude 仕事の分担",
    "cur": {
-    "from": 1000
+    "from": 14250
    },
-   "pages": 4,
-   "got": 1000,
-   "neu": 12,
+   "pages": 57,
+   "got": 14250,
+   "neu": 49,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798794476278,
-   "zeroRun": 0
+   "top": 1798799780992,
+   "zeroRun": 36
   },
   "d-npm|claude multi-agent": {
    "src": "d-npm",
    "q": "claude multi-agent",
    "cur": {
-    "from": 1000
+    "from": 14250
    },
-   "pages": 4,
-   "got": 1000,
-   "neu": 114,
-   "dropped": 1,
+   "pages": 57,
+   "got": 14250,
+   "neu": 422,
+   "dropped": 2,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798799207282,
-   "zeroRun": 0
+   "top": 1798799779402,
+   "zeroRun": 36
   }
  },
- "legAt": "2027-01-01T10:28:13.200Z",
+ "legAt": "2027-01-01T10:36:11.611Z",
  "press": "53125516921",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "53125516921",
- "updatedAt": "2027-01-01T10:34:39.150Z"
+ "updatedAt": "2027-01-01T10:42:38.939Z"
 }
