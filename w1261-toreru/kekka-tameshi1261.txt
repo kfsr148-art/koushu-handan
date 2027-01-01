@@ -1,0 +1,24 @@
+kakari.js：ato\kakari.js
+  1 回目：枠 12・一人だけが取った 12・やれる台が取った 12・違う台が取った／残った 0・誰も取らなかった 0
+    取った台：3001(ichi)=ichidai 3002(ichi)=ichidai 3003(ichi)=ichidai 3004(ichi)=ichidai 3005(ni)=nidaime 3006(ni)=nidaime 3007(ni)=nidaime 3008(ni)=nidaime 3009(ryou)=ichidai 3010(ryou)=nidaime 3011(nashi)=nidaime 3012(atarashii)=ichidai
+合 A1 12 人同時：12 枠とも一人だけが取り、片方にしか無い台本の 8 枠はそれが在る台だけが取った
+  2 回目：枠 12・一人だけが取った 12・やれる台が取った 12・違う台が取った／残った 0・誰も取らなかった 0
+    取った台：3001(ichi)=ichidai 3002(ichi)=ichidai 3003(ichi)=ichidai 3004(ichi)=ichidai 3005(ni)=nidaime 3006(ni)=nidaime 3007(ni)=nidaime 3008(ni)=nidaime 3009(ryou)=nidaime 3010(ryou)=nidaime 3011(nashi)=nidaime 3012(atarashii)=ichidai
+合 A2 12 人同時：12 枠とも一人だけが取り、片方にしか無い台本の 8 枠はそれが在る台だけが取った
+合 B 0 分：二代目は取らず、列に残った（b の終了 0）
+合 B 30 分：二代目は取らず、列に残った（b の終了 0）
+合 B 60 分：二代目は取らず、列に残った（b の終了 0）
+合 B 120 分：二代目は取らず、列に残った（b の終了 0）
+    0分：toru=nashi・toru-na=yarenai ~/.claude/ichi-dake.js・印=なし／30分：toru=nashi・toru-na=yarenai ~/.claude/ichi-dake.js・印=なし／60分：toru=nashi・toru-na=yarenai ~/.claude/ichi-dake.js・印=なし／120分：toru=nashi・toru-na=yarenai ~/.claude/ichi-dake.js・印=なし
+合 B 2 時間の後：一代目（台本の在る台）が取った {"waku":"3001"}
+合 B 取った時に控え（yarenai）を消し、記録に道も家の名も載らない
+合 B 列の字に家の名（ユーザー名）が載らない
+合 C ireru --ichidai-dake --dai ichidai：項目に ichidaiDake・dai を書かない
+合 C 前から在る ichidaiDake の枠（両方に在る台本）を二代目が取った
+合 C 最後の段の dai:ichidai の枠も、ほかが済めば二代目が取った（sumi 0）
+合 C jun に ichidaiDake が出ない
+合 D 控えから 14 分は数えない・15 分で見直しに取りに来る
+合 D もう一台も同じ道が無いと残していれば数える（これから作る物）
+合 D 道の拾い方：形だけの道（<名>・*）と語の途中の ~ を拾わない ["~/.claude/x.js","~/.claude/y.ps1","~/.claude/z.js"]
+全部合格
+写しの家と置き場（消していない）：tameshi1261-IibZos

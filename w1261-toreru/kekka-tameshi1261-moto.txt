@@ -1,0 +1,24 @@
+kakari.js：moto\kakari.js
+落 働き手の答えが読めない：<anonymous_script>:1 /  / 
+  1 回目：枠 12・一人だけが取った 10・やれる台が取った 10・違う台が取った／残った 2・誰も取らなかった 2
+    取った台：3001(ichi)=ichidai 3002(ichi)=ichidai 3003(ichi)=nidaime 3004(ichi)=nidaime 3005(ni)=nidaime 3006(ni)=nidaime 3007(ni)=nidaime 3008(ni)=nidaime 3009(ryou)=- 3010(ryou)=- 3011(nashi)=ichidai 3012(atarashii)=ichidai
+落 A1 12 人同時：12 枠とも一人だけが取り、片方にしか無い台本の 8 枠はそれが在る台だけが取った
+落 働き手の答えが読めない：<anonymous_script>:1 /  / 
+  2 回目：枠 12・一人だけが取った 12・やれる台が取った 9・違う台が取った／残った 3・誰も取らなかった 0
+    取った台：3001(ichi)=ichidai 3002(ichi)=nidaime 3003(ichi)=nidaime 3004(ichi)=nidaime 3005(ni)=nidaime 3006(ni)=nidaime 3007(ni)=nidaime 3008(ni)=nidaime 3009(ryou)=nidaime 3010(ryou)=ichidai 3011(nashi)=ichidai 3012(atarashii)=nidaime
+落 A2 12 人同時：12 枠とも一人だけが取り、片方にしか無い台本の 8 枠はそれが在る台だけが取った
+落 B 0 分：二代目は取らず、列に残った（b の終了 0）
+落 B 30 分：二代目は取らず、列に残った（b の終了 0）
+落 B 60 分：二代目は取らず、列に残った（b の終了 0）
+落 B 120 分：二代目は取らず、列に残った（b の終了 0）
+    0分：toru={"waku":"3001","tier":0,"sys":false,"at":1800000000,"mochi":["3001"],"akiMB":4000}・toru-na={"kakanai":false,"akiMB":4000,"waku":"3001","tsuzuki":true,"kami":"w3001-ichi.md","hashiru":["w3001-ichi.md"]}・印=nidaime／30分：toru=nashi・toru-na={"waku":"3001","tsuzuki":true,"kakanai":true,"akiMB":4000}・印=nidaime／60分：toru=nashi・toru-na={"waku":"3001","tsuzuki":true,"kakanai":true,"akiMB":4000}・印=nidaime／120分：toru=nashi・toru-na={"waku":"3001","tsuzuki":true,"kakanai":true,"akiMB":4000}・印=nidaime
+落 B 2 時間の後：一代目（台本の在る台）が取った {}
+合 B 取った時に控え（yarenai）を消し、記録に道も家の名も載らない
+合 B 列の字に家の名（ユーザー名）が載らない
+落 C ireru --ichidai-dake --dai ichidai：項目に ichidaiDake・dai を書かない
+落 C 前から在る ichidaiDake の枠（両方に在る台本）を二代目が取った
+落 C 最後の段の dai:ichidai の枠も、ほかが済めば二代目が取った（sumi 0）
+落 C jun に ichidaiDake が出ない
+落 D この kakari.js に yarenaiIma・michiOfText が無い
+落ちた 14 件
+写しの家と置き場（消していない）：tameshi1261-meXwwq
