@@ -2,8 +2,8 @@
  "kind": "ok",
  "ver": "1668",
  "brk": null,
- "at": "2027-01-01T05:07:37.686Z",
- "sec": 54,
+ "at": "2027-01-01T05:13:43.355Z",
+ "sec": 52,
  "flows": [
   {
    "name": "kantei",
@@ -26,7 +26,7 @@
   {
    "name": "settei",
    "ok": true,
-   "sec": 4,
+   "sec": 3,
    "bad": []
   }
  ]
