@@ -1,0 +1,13 @@
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\1\w1299-606-ire\ato\kakari.js
+tebanasu.js: C:\Users\kokoa\Desktop\mahjong\wt\1\w1299-606-ire\ato\tebanasu.js
+  round 2 let go ichidai (saiki): TEBANASHITA 1706 1709 1714 1716
+  round 2 let go nidaime (boot): {"tebanashita":true,"dai":"nidaime","boot":1798841851,"bootAt":"2027-01-02 07:17:31","res":{"hon":{"
+  round 2: takes 45 (first 21 / second 24), refused 0 []
+OK   B round 2: papers that came back after their machine let go (the crossing of this paper) = 6 ["w1716-a-k1.md","w1714-k1.md","w1709-k0.md","w1711-k2-tsuzuki-1.md","w1716-b-k0.md","w1703-k2.md"]
+OK   B round 2: all 20 frames done (not done: [])
+OK   B round 2: MUDA (every paper answered, frame not done) = 0
+OK   B round 2: rest papers lost (TOCHUU refused, the paper not answered by another take) = 0 [] (refused in all: 0)
+OK   B round 2: double takes with no let-go between = 0 (taken again after their machine let go: 0)
+OK   B round 2: no frame lost (20)
+MUDA B round 2: 0
+RESULT: ALL OK (6)
