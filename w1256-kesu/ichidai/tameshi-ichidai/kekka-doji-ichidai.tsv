@@ -1,0 +1,17 @@
+kai t1	ok	12 本同時・0.6秒・走らせた card-gate.js,ochita.js,frame-owner.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai t4	ok	4 本同時・5.2秒・走らせた card-gate.js,ochita.js,frame-owner.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 1	ok	12 本同時・4.9秒・走らせた card-gate.js,ochita.js,frame-owner.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 1	ok	12 本同時・11.5秒・走らせた human-op.js,tashikame-make.js,helper-watch.js,tsumari-ban.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 1	ok	6 本同時・2.5秒・走らせた idle-wake.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 1	ok	12 本同時・6.8秒・走らせた idle-wake.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 2	ok	12 本同時・10秒・走らせた idle-wake.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 2	ok	12 本同時・7.8秒・走らせた card-gate.js,ochita.js,frame-owner.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 2	ok	12 本同時・20.3秒・走らせた human-op.js,tashikame-make.js,helper-watch.js,tsumari-ban.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 1s	ok	12 本同時・6.7秒・走らせた idle-wake.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 1s	ok	12 本同時・5.3秒・走らせた card-gate.js,ochita.js,frame-owner.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 2s	ok	12 本同時・3.8秒・走らせた idle-wake.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 2s	ok	12 本同時・5.2秒・走らせた card-gate.js,ochita.js,frame-owner.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 1s	ok	12 本同時・6.2秒・走らせた human-op.js,tashikame-make.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 1s	ok	12 本同時・9.9秒・走らせた helper-watch.js,tsumari-ban.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 2s	ok	12 本同時・16.8秒・走らせた human-op.js,tashikame-make.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
+kai 2s	ok	12 本同時・17.7秒・走らせた helper-watch.js,tsumari-ban.js・node --check 20 本（落ち 0）・時間切れ 0・落ち 0
