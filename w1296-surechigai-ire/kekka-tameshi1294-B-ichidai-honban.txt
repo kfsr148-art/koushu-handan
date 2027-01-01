@@ -1,0 +1,23 @@
+kakari.js: C:\Users\user\.claude\kakari.js
+tebanasu.js: C:\Users\user\AppData\Local\Temp\w1296\t\w1294-surechigai\moto\tebanasu.js
+  round 1 let go nidaime (saiki): TEBANASHITA 1716
+  round 1 let go ichidai (boot): {"tebanashita":true,"dai":"ichidai","boot":1798833708,"bootAt":"2027-01-02 05:01:48","res":{"hon":{"
+  round 1: takes 46 (first 19 / second 27), refused 1 ["tochuu w1716-a-k1.md 自分の取りかけではない"]
+OK   B round 1: papers that came back after their machine let go (the crossing of this paper) = 4 ["w1713-k0.md","w1707-k2.md","w1704-a-k1.md","w1716-a-k1.md"]
+OK   B round 1: all 20 frames done (not done: [])
+OK   B round 1: MUDA (every paper answered, frame not done) = 0
+OK   B round 1: rest papers lost (TOCHUU refused, the paper not answered by another take) = 0 [] (refused in all: 1)
+OK   B round 1: double takes with no let-go between = 0 (taken again after their machine let go: 1)
+OK   B round 1: no frame lost (20)
+MUDA B round 1: 0
+  round 2 let go ichidai (saiki): TEBANASHITA
+  round 2 let go nidaime (boot): {"tebanashita":true,"dai":"nidaime","boot":1798832721,"bootAt":"2027-01-02 04:45:21","res":{"hon":{"
+  round 2: takes 45 (first 20 / second 25), refused 0 []
+OK   B round 2: papers that came back after their machine let go (the crossing of this paper) = 7 ["w1708-a-k1.md","w1715-k2.md","w1705-k0.md","w1712-b-k0.md","w1702-k1.md","w1716-a-k1.md","w1717-k0.md"]
+OK   B round 2: all 20 frames done (not done: [])
+OK   B round 2: MUDA (every paper answered, frame not done) = 0
+OK   B round 2: rest papers lost (TOCHUU refused, the paper not answered by another take) = 0 [] (refused in all: 0)
+OK   B round 2: double takes with no let-go between = 0 (taken again after their machine let go: 0)
+OK   B round 2: no frame lost (20)
+MUDA B round 2: 0
+RESULT: ALL OK (12)
