@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '427';
+  var VER = '428';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -1011,6 +1011,7 @@
      一行に 枠の番号・段の名・今やっている台・待ち（at から今までの分）・簡単な説明と、段の釦四つ（RETSU_DAN の順・今の段の釦は押せない）。釦は data-retsu＝枠・data-dan＝段 */
   var RETSU_DAN = [[3, 'ニンニクマシマシ'], [2, 'ニンニクマシ'], [0, 'ニンニク'], [-1, 'ニンニク少なめ']];
   function retsuDanNa(t) { var i; for (i = 0; i < RETSU_DAN.length; i++) { if (RETSU_DAN[i][0] === t) { return RETSU_DAN[i][1]; } } return t === 1 ? '仕組み' : '段 ' + t; }
+  /* 紙 w1289（v428・本人 1-1 21:31「ニンニク少なめで、空白の次に1だとか、空白の次に2、そうすればどれがこなしてるかっていうのが一目でわかるじゃん。」）：段の名の後に空白と取った台の番号（taken.by＝ichidai→1・nidaime→2・まだ誰も取っていない時は付けない） */
   function retsuView(nv, nowS, sent) {
     var rt = (nv && nv.retsu && typeof nv.retsu === 'object') ? nv.retsu : null, S = (sent && typeof sent === 'object') ? sent : {};
     var its = (rt && Array.isArray(rt.items)) ? rt.items.filter(function (x) { return x && typeof x === 'object' && /^[0-9]{1,5}$/.test(String(x.waku)); }) : [];
@@ -1023,7 +1024,7 @@
         var cur = d[0] === t, lab = (S[w] && S[w].dan === d[0]) ? S[w].t : d[1];
         return '<button type="button" class="cpall rt-dan' + (cur ? ' rt-ima' : '') + '" data-retsu="' + w + '" data-dan="' + d[0] + '"' + (cur ? ' disabled aria-pressed="true"' : ' aria-pressed="false"') + '>' + omosaEsc(lab) + '</button>';
       }).join('');
-      return '<div class="sh-i rt-i"><span class="sh-t">枠 ' + w + '　' + omosaEsc(retsuDanNa(t)) + '</span><span class="sh-m">' + dai(String(x.by || '')) + '・待ち ' + (mati >= 0 ? mati + '分' : '不明') + '</span><span class="sh-m rt-setsu">' + (x.setsu ? omosaEsc(x.setsu) : '説明なし') + '</span><span class="rt-bt">' + bt + '</span></div>';
+      return '<div class="sh-i rt-i"><span class="sh-t">枠 ' + w + '　' + omosaEsc(retsuDanNa(t)) + (x.by === 'ichidai' ? ' 1' : (x.by === 'nidaime' ? ' 2' : '')) + '</span><span class="sh-m">' + dai(String(x.by || '')) + '・待ち ' + (mati >= 0 ? mati + '分' : '不明') + '</span><span class="sh-m rt-setsu">' + (x.setsu ? omosaEsc(x.setsu) : '説明なし') + '</span><span class="rt-bt">' + bt + '</span></div>';
     }).join('') : '<p class="sh-i">列は空です。</p>';
     return { n: n, html: head + body };
   }

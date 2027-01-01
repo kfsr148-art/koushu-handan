@@ -781,6 +781,7 @@ function probeSource(scene) {
         setTimeout(function () {
           o.rOpen = !!(bx && !bx.hidden); o.rText = bx ? txt(bx) : '';
           o.rRows = bx ? [].map.call(bx.querySelectorAll('.rt-i'), function (e) { var b = e.querySelector('.rt-dan'); return b ? b.getAttribute('data-retsu') : ''; }) : [];
+          o.rTitles = bx ? [].map.call(bx.querySelectorAll('.rt-i .sh-t'), function (e) { return txt(e); }) : [];   /* 紙 w1289（v428）：一行の頭（枠の番号・段の名・空白と取った台の番号） */
           o.rDan = bx ? [].map.call(bx.querySelectorAll('.rt-dan'), function (b) { var r = b.getBoundingClientRect(); return { h: r.height, l: r.left, r: r.right, d: !!b.disabled }; }) : [];
           o.rOver = document.documentElement.scrollWidth > window.innerWidth + 1;
           var tb = bx ? bx.querySelector('.rt-dan:not([disabled])') : null, tw = tb ? tb.getAttribute('data-retsu') : '', td = tb ? tb.getAttribute('data-dan') : '';
@@ -1230,7 +1231,7 @@ function staticParts() {
       for (const [nm, v] of [['items が無い', {}], ['null', null]]) { const r0 = PVr.retsuOf(v, () => ''); if (!(r0.n === 0 && r0.items.length === 0)) { w.push(nm + 'で 0件にならない'); } }
       { const b = PVr.retsuOf({ items: [{ waku: '12 <72>', tier: 9, kami: ['w1<i>.md'], taken: { by: 'ni daime<s>' } }] }, k => 'x'); const y = b.items[0] || {}; if (!(y.waku === '1272' && y.tier === 0 && y.by === 'nidaimes')) { w.push('番号・段・台の字を絞らない：' + JSON.stringify(y)); } }
       const V = PCORE.retsuView({ retsu: R }, 1798780000, { '1262': { dan: 3, t: '送っている…' } }), h = V.html;
-      const need = ['共通の列 5件（段の高い順）', '枠 1268　ニンニクマシマシ', '枠 1265　ニンニクマシ', '枠 1262　ニンニク', '枠 1177　ニンニク少なめ', '2台目がやっている・待ち 15分', '1台目がやっている', 'まだどの台も取っていない', '紙 w1272-retsu-botan：「指さす」を「共通の列」のボタンに替え', '説明なし', '紙 &lt;b&gt;w1262&lt;/b&gt;', 'data-retsu="1262" data-dan="3" aria-pressed="false">送っている…</button>', 'data-retsu="1268" data-dan="3" disabled aria-pressed="true">ニンニクマシマシ</button>', 'data-retsu="1177" data-dan="-1" disabled'];
+      const need = ['共通の列 5件（段の高い順）', '枠 1268　ニンニクマシマシ</span>', '枠 1265　ニンニクマシ 1</span>', '枠 1262　ニンニク</span>', '枠 1272　ニンニク 2</span>', '枠 1177　ニンニク少なめ</span>', '2台目がやっている・待ち 15分', '1台目がやっている', 'まだどの台も取っていない', '紙 w1272-retsu-botan：「指さす」を「共通の列」のボタンに替え', '説明なし', '紙 &lt;b&gt;w1262&lt;/b&gt;', 'data-retsu="1262" data-dan="3" aria-pressed="false">送っている…</button>', 'data-retsu="1268" data-dan="3" disabled aria-pressed="true">ニンニクマシマシ</button>', 'data-retsu="1177" data-dan="-1" disabled'];
       const miss = need.filter(x => h.indexOf(x) < 0);
       if (miss.length || (h.match(/class="cpall rt-dan/g) || []).length !== 20 || /<b>/.test(h)) { w.push('retsuView の字が違う（無い：' + miss.join(' ／ ') + '）'); }
       if (PCORE.retsuView(null, 1).html.indexOf('まだ読んでいない') < 0 || PCORE.retsuView({ retsu: { n: 0, items: [] } }, 1).html.indexOf('列は空です') < 0) { w.push('retsu が無い時・空の時の字が違う'); }
@@ -3685,7 +3686,7 @@ try {
   head('紙 w1272 共通の列（指さすの跡の場所・押すと段の高い順・一行の段の釦 44px・はみ出さない・鍵の無い時は送らない・iPhone の幅）');
   {
     const nowS = Math.floor(Date.now() / 1000);
-    const retsu = { n: 4, items: [{ waku: '1268', tier: 3, by: '', at: nowS - 3600, setsu: '紙 w1268-ni-naosu：一台目の再起動の繰り返しを直す' }, { waku: '1265', tier: 2, by: '', at: nowS - 7200, setsu: '紙 w1265-zenbu-miru：取る時に列を全部見る' }, { waku: '1272', tier: 0, by: 'nidaime', at: nowS - 600, setsu: '紙 w1272-retsu-botan：「指さす」を「共通の列」のボタンに替え' }, { waku: '1177', tier: -1, by: '', at: nowS - 86400, setsu: '' }] };
+    const retsu = { n: 4, items: [{ waku: '1268', tier: 3, by: '', at: nowS - 3600, setsu: '紙 w1268-ni-naosu：一台目の再起動の繰り返しを直す' }, { waku: '1265', tier: 2, by: 'ichidai', at: nowS - 7200, setsu: '紙 w1265-zenbu-miru：取る時に列を全部見る' }, { waku: '1272', tier: 0, by: 'nidaime', at: nowS - 600, setsu: '紙 w1272-retsu-botan：「指さす」を「共通の列」のボタンに替え' }, { waku: '1177', tier: -1, by: '', at: nowS - 86400, setsu: '' }] };
     const sc = { state: Object.assign({}, ST['手待ち'], { at: nowS, panelView: { nidaime: { fetchedAt: nowS - 60, wait: { n: 0 }, iki: { at: nowS - 60, freeMb: 1024 }, retsu: retsu } } }), notices: [], usage: U_OK, retsu: true, settle: 1500 };
     for (const [w, h] of [[390, 844], [375, 667], [320, 568]]) {
       const r = run(tmp, sc, w, h);
@@ -3703,6 +3704,7 @@ try {
       if ((r.rRows || []).join(',') !== '1268,1265,1272,1177') { why.push('並びが段の高い順でない（' + (r.rRows || []).join(',') + '）'); }
       const t = String(r.rText || '');
       if (!['枠 1268　ニンニクマシマシ', '枠 1265　ニンニクマシ', '枠 1272　ニンニク', '枠 1177　ニンニク少なめ', '2台目がやっている・待ち 10分', 'まだどの台も取っていない・待ち 60分', '紙 w1272-retsu-botan：「指さす」を「共通の列」のボタンに替え', '説明なし'].every(x => t.indexOf(x) >= 0)) { why.push('一行の字（番号・段の名・台・待ち・説明）が足りない：' + t.slice(0, 160)); }
+      if ((r.rTitles || []).join('／') !== '枠 1268　ニンニクマシマシ／枠 1265　ニンニクマシ 1／枠 1272　ニンニク 2／枠 1177　ニンニク少なめ') { why.push('紙 w1289：段の名の後の台の番号（1台目＝1・2台目＝2・取っていなければ無し）が違う（' + (r.rTitles || []).join('／') + '）'); }
       const D = r.rDan || [];
       if (D.length !== 16 || D.some(x => x.h < 44)) { why.push('段の釦が 4×4 でないか 44px 未満（' + D.length + '・' + D.map(x => Math.round(x.h)).join('・').slice(0, 60) + '）'); }
       if (D.some(x => x.r > w + 1 || x.l < -1)) { why.push('段の釦が横にはみ出す'); }
