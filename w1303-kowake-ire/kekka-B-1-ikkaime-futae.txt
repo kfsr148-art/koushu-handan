@@ -1,0 +1,21 @@
+letgo [ 'nidaime', '1798846491153', '1798846491919' ]
+A {"who":"nidaime","t":1798846491263,"ev":"take","waku":"9206","kami":"w9206-oki-wake-3.md","wk":"nidaime-5.log"} 
+END undefined 
+B {"who":"ichidai","t":1798846491909,"ev":"take","waku":"9206","kami":"w9206-oki-wake-3.md","wk":"ichidai-5.log"}
+1798846490982 ichidai-1.log take   
+1798846491013 ichidai-1.log wakeru w9206-oki-wake-1.md,w9206-oki-wake-2.md,w9206-oki-wake-3.md,w9206-oki-wake-4.md  true
+1798846491013 ichidai-1.log end  wakeru true
+1798846491094 nidaime-2.log take w9206-oki-wake-1.md  
+1798846491187 ichidai-3.log take w9206-oki-wake-2.md  
+1798846491219 nidaime-2.log touch w9206-oki-wake-1.md  
+1798846491226 nidaime-2.log end w9206-oki-wake-1.md sumi true
+1798846491263 nidaime-5.log take w9206-oki-wake-3.md  
+1798846491265 nidaime-5.log died w9206-oki-wake-3.md  
+1798846491277 ichidai-3.log touch w9206-oki-wake-2.md  
+1798846491284 ichidai-3.log end w9206-oki-wake-2.md sumi true
+1798846491291 ichidai-3.log take w9206-oki-wake-4.md  
+1798846491354 ichidai-3.log touch w9206-oki-wake-4.md  
+1798846491359 ichidai-3.log end w9206-oki-wake-4.md sumi true
+1798846491909 ichidai-5.log take w9206-oki-wake-3.md  
+1798846492062 ichidai-5.log touch w9206-oki-wake-3.md  
+1798846492498 ichidai-5.log end w9206-oki-wake-3.md sumi true

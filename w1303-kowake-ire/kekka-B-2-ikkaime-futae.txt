@@ -1,0 +1,20 @@
+letgo [ 'ichidai', '1798846546583', '1798846546958' ]
+A {"who":"ichidai","t":1798846546367,"ev":"take","waku":"9206","kami":"","wk":"ichidai-2.log"} 
+END undefined 
+B {"who":"nidaime","t":1798846546946,"ev":"take","waku":"9206","kami":"","wk":"nidaime-4.log"}
+1798846546367 ichidai-2.log take   
+1798846546946 nidaime-4.log take   
+1798846547066 nidaime-4.log wakeru w9206-oki-wake-1.md,w9206-oki-wake-2.md,w9206-oki-wake-3.md,w9206-oki-wake-4.md  true
+1798846547069 nidaime-4.log end  wakeru true
+1798846547167 nidaime-4.log take w9206-oki-wake-1.md  
+1798846547271 nidaime-4.log touch w9206-oki-wake-1.md  
+1798846547334 nidaime-4.log end w9206-oki-wake-1.md sumi true
+1798846547344 nidaime-4.log take w9206-oki-wake-2.md  
+1798846547381 nidaime-4.log touch w9206-oki-wake-2.md  
+1798846547394 nidaime-4.log end w9206-oki-wake-2.md sumi true
+1798846547423 nidaime-4.log take w9206-oki-wake-3.md  
+1798846547527 nidaime-4.log touch w9206-oki-wake-3.md  
+1798846547589 nidaime-2.log take w9206-oki-wake-4.md  
+1798846547696 nidaime-4.log end w9206-oki-wake-3.md sumi true
+1798846547702 nidaime-2.log touch w9206-oki-wake-4.md  
+1798846547765 nidaime-2.log end w9206-oki-wake-4.md sumi true

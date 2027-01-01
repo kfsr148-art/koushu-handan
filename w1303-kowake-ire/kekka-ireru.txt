@@ -1,0 +1,3 @@
+PUT: kakari.js (19 hunks, copy kakari.js.w1300-mae)
+PUT: tebanasu.js (1 hunks, copy tebanasu.js.w1300-mae)
+STOP: idle-wake.js 1 of 1 hunks not found exactly once (nothing changed)

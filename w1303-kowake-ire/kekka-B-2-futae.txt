@@ -1,0 +1,9 @@
+letgo [ 'ichidai', '1798846563461', '1798846564213' ]
+A {"who":"ichidai","t":1798846562965,"ev":"take","waku":"9201","kami":"","wk":"ichidai-3.log"} 
+END undefined 
+B {"who":"nidaime","t":1798846564201,"ev":"take","waku":"9201","kami":"","wk":"nidaime-4.log"}
+1798846562965 ichidai-3.log take   
+1798846563019 ichidai-3.log touch   
+1798846564201 nidaime-4.log take   
+1798846564249 nidaime-4.log touch   
+1798846564317 nidaime-4.log end  sumi true

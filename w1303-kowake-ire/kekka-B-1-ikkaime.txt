@@ -1,0 +1,12 @@
+--- B round 1
+OK   B every worker ended by itself (left 0)
+OK   B all 8 frames done as one job each: 8/8 (tebanasu {"hanashita":["9206"]})
+OK   B every big frame split once into 4
+OK   B no paper split again
+OK   B no split paper left (every paper of a done frame is done)
+NG   B double takes 0 (got 1)
+OK   B the same file by two workers at once 0 (got 0)
+INFO splits 4 / papers done by ichidai 16 nidaime 8 / taken again after the let-go 0 / killed nidaime
+NG (6/7)
+kakari.js: C:\Users\kokoa\.claude\kakari.js
+tmp: C:\Users\kokoa\AppData\Local\Temp\t1300-uZvSXv
