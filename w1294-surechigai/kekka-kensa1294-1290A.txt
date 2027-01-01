@@ -1,0 +1,23 @@
+OK   A1 the first machine takes 1281 (taken ichidai)
+OK   A2 the stall list puts 1281 into the box (taken off)
+OK   A3 modosu puts 1281 back with taken empty (the shape of 21:35)
+OK   A4 the job goes on (job-sync resume -> kakari shirushi): 1281 taken ichidai again {"kakanai":false,"yatteru":["1281"],"tsuketa":["1281"],"hoka":[],"nai":[]}
+OK   A5 kiroku of 1281: toru hako modosu toru+tsuzuki
+OK   A6 1282 of the second machine: box + modosu leave taken empty while its worker runs
+OK   A7 the next nobasu of the second machine marks 1282 again, paper in hashiru ["1282"]
+OK   A8 a running helper row (1284) is marked; 4 hours old (1285) and done (1283) are not: ichidai,,
+OK   A9 tier 3 is not marked; 1282 of the other machine stays nidaime (hoka) - no second mark
+OK   A10 after 30 min while working: 1281 ichidai, 1284 ichidai, 1282 nidaime: ichidai,ichidai,nidaime
+OK   A10 after 1 h while working: 1281 ichidai, 1284 ichidai, 1282 nidaime: ichidai,ichidai,nidaime
+OK   A10 after 2 h while working: 1281 ichidai, 1284 ichidai, 1282 nidaime: ichidai,ichidai,nidaime
+OK   A11 1281 done (sumi) and 1284 let go (kaesu)
+OK   A12 30 min after done / let go: no mark comes back (1281 sumi, 1284 null, 1282 null)
+OK   A12 1 h after done / let go: no mark comes back (1281 sumi, 1284 null, 1282 null)
+OK   A12 2 h after done / let go: no mark comes back (1281 sumi, 1284 null, 1282 null)
+OK   A13 1283 is marked while the window does it
+OK   A14 after the let-go (ledger moved away, kaesu) and 1 h: 1283 has no mark
+OK   A15 silent 2 h -> taken off by the other (null); the window goes on -> marked again (ichidai)
+FAIL A16 panel retsuOf not read: Cannot find module 'C:\Users\user\Desktop\mahjong\koushu-handan\panel-view.js'
+Require stack:
+- C:\Users\kokoa\Desktop\mahjong\wt\1\w1290-shirushi\tameshi1290.js
+RESULT: FAIL 1 (OK 19)

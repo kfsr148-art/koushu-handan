@@ -1,0 +1,11 @@
+OK   B1 all four tiers stalled and the frames nobody can do are in the box: 7/7 (box 3001,3002,3003,3004,3013,3012,3011)
+OK   B1 every other frame is done: 34/34
+OK   B1 no double take: mark switched in one write 0, frames taken by both 0
+OK   B1 all 12 hands ended (errors 0)
+     B1 seconds a machine was stopped (tomare / nashi while its work was open): {"ichidai":0,"nidaime":0}, wall 2.42 s
+OK   B2 all four tiers stalled and the frames nobody can do are in the box: 7/7 (box 3001,3002,3003,3004,3013,3012,3011)
+OK   B2 every other frame is done: 34/34
+OK   B2 no double take: mark switched in one write 0, frames taken by both 0
+OK   B2 all 12 hands ended (errors 0)
+     B2 seconds a machine was stopped (tomare / nashi while its work was open): {"ichidai":0,"nidaime":0}, wall 2.17 s
+ALL OK (8)

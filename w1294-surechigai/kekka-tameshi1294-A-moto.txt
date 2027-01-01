@@ -1,0 +1,67 @@
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\1\w1294-surechigai\moto\kakari.js
+tebanasu.js: C:\Users\kokoa\Desktop\mahjong\wt\1\w1294-surechigai\moto\tebanasu.js
+OK   A 30 min S1 let go by the restart path: TEBANASHITA 1601
+FAIL A 30 min TOCHUU after the let-go: the rest paper undefined is in the queue and shigoto/, w1601-a.md in kamiSumi ({"dame":true,"why":"自分の取りかけではない"})
+FAIL A 30 min 1601 is not a frame with every paper answered but not done
+FAIL A 30 min the next taker (ichidai) takes the rest paper none
+OK   A 30 min after done nothing of 1601 is left to take
+OK   A 30 min S2 let go by tebanasu.js: {"tebanashita":true,"dai":"nidaime","boot":1798820570,"bootAt":"2027-01-02 01:22
+FAIL A 30 min TOCHUU after the let-go: the rest paper undefined is in the queue and shigoto/, w1602-a.md in kamiSumi ({"dame":true,"why":"自分の取りかけではない"})
+FAIL A 30 min 1602 is not a frame with every paper answered but not done
+FAIL A 30 min the next taker (nidaime) takes the rest paper none
+OK   A 30 min after done nothing of 1602 is left to take
+OK   A 30 min S3 the first takes w1603-a.md again after the let-go
+OK   A 30 min S3 the late TOCHUU of the second is refused, nothing put, the mark stays on the first ({"dame":true,"why":"自分の取りかけではない"})
+OK   A 30 min S3 the first OWARI -> frame 1603 done
+FAIL A 30 min S4 a TOCHUU after the let-go -> rest undefined
+FAIL A 30 min S4 b OWARI after the let-go -> b in kamiSumi, frame not done yet ({"kakanai":true,"dame":true,"why":"自分の取った枠ではない"})
+FAIL A 30 min S4 the first takes the rest none
+FAIL A 30 min S4 -> frame 1604 done
+FAIL A 30 min S5 3rd TOCHUU after the let-go -> temachi, rest in temachi/ ({})
+OK   A 30 min S6 no let-go: TOCHUU, rest OWARI -> frame 1606 done
+FAIL A 30 min S7 let go on the first, then OWARI -> frame 1607 done ({"kakanai":true,"dame":true,"why":"自分の取った枠ではない"})
+FAIL A 30 min at the end no frame has every paper answered but is not done (["1601","1602","1604","1605","1607"])
+OK   A 1 h S1 let go by the restart path: TEBANASHITA 1601
+FAIL A 1 h TOCHUU after the let-go: the rest paper undefined is in the queue and shigoto/, w1601-a.md in kamiSumi ({"dame":true,"why":"自分の取りかけではない"})
+FAIL A 1 h 1601 is not a frame with every paper answered but not done
+FAIL A 1 h the next taker (ichidai) takes the rest paper none
+OK   A 1 h after done nothing of 1601 is left to take
+OK   A 1 h S2 let go by tebanasu.js: {"tebanashita":true,"dai":"nidaime","boot":1798831970,"bootAt":"2027-01-02 04:32
+FAIL A 1 h TOCHUU after the let-go: the rest paper undefined is in the queue and shigoto/, w1602-a.md in kamiSumi ({"dame":true,"why":"自分の取りかけではない"})
+FAIL A 1 h 1602 is not a frame with every paper answered but not done
+FAIL A 1 h the next taker (nidaime) takes the rest paper none
+OK   A 1 h after done nothing of 1602 is left to take
+OK   A 1 h S3 the first takes w1603-a.md again after the let-go
+OK   A 1 h S3 the late TOCHUU of the second is refused, nothing put, the mark stays on the first ({"dame":true,"why":"自分の取りかけではない"})
+OK   A 1 h S3 the first OWARI -> frame 1603 done
+FAIL A 1 h S4 a TOCHUU after the let-go -> rest undefined
+FAIL A 1 h S4 b OWARI after the let-go -> b in kamiSumi, frame not done yet ({"kakanai":true,"dame":true,"why":"自分の取った枠ではない"})
+FAIL A 1 h S4 the first takes the rest none
+FAIL A 1 h S4 -> frame 1604 done
+FAIL A 1 h S5 3rd TOCHUU after the let-go -> temachi, rest in temachi/ ({})
+OK   A 1 h S6 no let-go: TOCHUU, rest OWARI -> frame 1606 done
+FAIL A 1 h S7 let go on the first, then OWARI -> frame 1607 done ({"kakanai":true,"dame":true,"why":"自分の取った枠ではない"})
+FAIL A 1 h at the end no frame has every paper answered but is not done (["1601","1602","1604","1605","1607"])
+OK   A 2 h S1 let go by the restart path: TEBANASHITA 1601
+FAIL A 2 h TOCHUU after the let-go: the rest paper undefined is in the queue and shigoto/, w1601-a.md in kamiSumi ({"dame":true,"why":"自分の取りかけではない"})
+FAIL A 2 h 1601 is not a frame with every paper answered but not done
+FAIL A 2 h the next taker (ichidai) takes the rest paper none
+OK   A 2 h after done nothing of 1601 is left to take
+OK   A 2 h S2 let go by tebanasu.js: {"tebanashita":true,"dai":"nidaime","boot":1798857770,"bootAt":"2027-01-02 11:42
+FAIL A 2 h TOCHUU after the let-go: the rest paper undefined is in the queue and shigoto/, w1602-a.md in kamiSumi ({"dame":true,"why":"自分の取りかけではない"})
+FAIL A 2 h 1602 is not a frame with every paper answered but not done
+FAIL A 2 h the next taker (nidaime) takes the rest paper none
+OK   A 2 h after done nothing of 1602 is left to take
+OK   A 2 h S3 the first takes w1603-a.md again after the let-go
+OK   A 2 h S3 the late TOCHUU of the second is refused, nothing put, the mark stays on the first ({"dame":true,"why":"自分の取りかけではない"})
+OK   A 2 h S3 the first OWARI -> frame 1603 done
+FAIL A 2 h S4 a TOCHUU after the let-go -> rest undefined
+FAIL A 2 h S4 b OWARI after the let-go -> b in kamiSumi, frame not done yet ({"kakanai":true,"dame":true,"why":"自分の取った枠ではない"})
+FAIL A 2 h S4 the first takes the rest none
+FAIL A 2 h S4 -> frame 1604 done
+FAIL A 2 h S5 3rd TOCHUU after the let-go -> temachi, rest in temachi/ ({})
+OK   A 2 h S6 no let-go: TOCHUU, rest OWARI -> frame 1606 done
+FAIL A 2 h S7 let go on the first, then OWARI -> frame 1607 done ({"kakanai":true,"dame":true,"why":"自分の取った枠ではない"})
+FAIL A 2 h at the end no frame has every paper answered but is not done (["1601","1602","1604","1605","1607"])
+MUDA A (frames with every paper answered but not done, summed over the 3 steps): 15
+RESULT: FAIL 39 (24 OK)
