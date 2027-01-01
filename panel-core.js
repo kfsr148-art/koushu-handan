@@ -1014,11 +1014,11 @@
   function retsuView(nv, nowS, sent) {
     var rt = (nv && nv.retsu && typeof nv.retsu === 'object') ? nv.retsu : null, S = (sent && typeof sent === 'object') ? sent : {};
     var its = (rt && Array.isArray(rt.items)) ? rt.items.filter(function (x) { return x && typeof x === 'object' && /^[0-9]{1,5}$/.test(String(x.waku)); }) : [];
-    var now = Number(nowS) || Math.floor(Date.now() / 1000), n = rt ? (Number(rt.n) || 0) : 0, head = '<div class="sh-h">共通の列 ' + n + '件（段の高い順）</div>';
+    var now = Number(nowS) || 0, n = rt ? (Number(rt.n) || 0) : 0, head = '<div class="sh-h">共通の列 ' + n + '件（段の高い順）</div>';
     if (!rt) { return { n: 0, html: head + '<p class="sh-i retsu-mada">まだ読んでいない</p>' }; }
     var dai = function (b) { return b === 'ichidai' ? '1台目がやっている' : (b === 'nidaime' ? '2台目がやっている' : (b ? omosaEsc(b) + 'がやっている' : 'まだどの台も取っていない')); };
     var body = its.length ? its.map(function (x) {
-      var w = String(x.waku), t = Number(x.tier), at = Number(x.at) || 0, mati = at > 0 ? Math.max(0, Math.floor((now - at) / 60)) : -1;
+      var w = String(x.waku), t = Number(x.tier), at = Number(x.at) || 0, mati = (at > 0 && now > 0) ? Math.max(0, Math.floor((now - at) / 60)) : -1;
       var bt = RETSU_DAN.map(function (d) {
         var cur = d[0] === t, lab = (S[w] && S[w].dan === d[0]) ? S[w].t : d[1];
         return '<button type="button" class="cpall rt-dan' + (cur ? ' rt-ima' : '') + '" data-retsu="' + w + '" data-dan="' + d[0] + '"' + (cur ? ' disabled aria-pressed="true"' : ' aria-pressed="false"') + '>' + omosaEsc(lab) + '</button>';
