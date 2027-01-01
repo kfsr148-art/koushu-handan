@@ -1,7 +1,7 @@
 {
  "name": "panel",
  "target": "panel.html",
- "lines": 5182,
+ "lines": 5187,
  "parts": [
   {
    "file": "10-head-css.html",
@@ -60,7 +60,7 @@
   {
    "file": "95-js-pullstate-tail.js.part",
    "start": 4234,
-   "end": 5182,
+   "end": 5187,
    "role": "pullState（状態の読み込み）・押しの受け（イベント配線）・loadCopied／showMain 起動・IIFE と html の閉じ"
   }
  ]

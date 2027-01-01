@@ -331,10 +331,14 @@
      送れたら「送った」、送れない時は「送れない」を 4 秒出して元の字。段が本当に替わったかは次の state.json の retsu で見える */
   var lastNidaimeRetsu = null;   /* 紙 w1272（v427）：共通の列の材料（panelView.nidaime・枠 1271 で外した lastNidaimeHako の代わり） */
   var retsuOpen = false, retsuSent = {};
+  /* 紙 w1288（v429）：送れた段はこの端末に残し（kh_retsu_oshi・閉じて開き直しても残る）、材料が追い付くまでその行に当てる（panel-core.js の retsuOshi） */
+  var RETSU_OSHI_KEY = 'kh_retsu_oshi';
+  function retsuOshiGet() { try { var o = JSON.parse(localStorage.getItem(RETSU_OSHI_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+  function retsuOshiPut(o) { try { localStorage.setItem(RETSU_OSHI_KEY, JSON.stringify(o || {})); } catch (e) { } }
   function paintRetsu() {
     var b = $('btnRetsu'), box = $('retsuBox'); if (b) { b.setAttribute('aria-expanded', retsuOpen ? 'true' : 'false'); }
     if (!box) { return; } box.hidden = !retsuOpen; if (!retsuOpen) { return; }
-    var h = ''; try { h = core().retsuView(lastNidaimeRetsu, Math.floor(Date.now() / 1000), retsuSent).html; } catch (e) { h = '<div class="sh-h">共通の列</div><p class="sh-i retsu-mada">まだ読んでいない</p>'; }
+    var h = '', nowS = Math.floor(Date.now() / 1000); try { var o0 = retsuOshiGet(), os = core().retsuOshi(lastNidaimeRetsu, o0, nowS); if (JSON.stringify(os.oshi) !== JSON.stringify(o0)) { retsuOshiPut(os.oshi); } h = core().retsuView(os.nv, nowS, retsuSent).html; } catch (e) { h = '<div class="sh-h">共通の列</div><p class="sh-i retsu-mada">まだ読んでいない</p>'; }
     box.innerHTML = h;
   }
   function retsuSend(btn) {
@@ -345,7 +349,8 @@
     if (!gateCfg()) { gateAsk(); later(set('鍵が無い', false)); return; }
     set('送っている…', true);
     var tp = ''; try { tp = localStorage.getItem(YB_KEY) || ''; } catch (e) { tp = ''; }
-    ntPub(tp, 'dan ' + w + ' ' + dn).then(function () { later(set('送った', false)); }, function () { later(set('送れない', false)); });
+    var oshiAt = Math.floor(Date.now() / 1000);   /* 紙 w1288（v429）：押した刻（送る前・受け手が列に書く刻より前） */
+    ntPub(tp, 'dan ' + w + ' ' + dn).then(function () { var o = retsuOshiGet(); o[w] = { dan: Number(dn), at: oshiAt }; retsuOshiPut(o); later(set('送った', false)); }, function () { later(set('送れない', false)); });
   }
   function hikaeOf(s) {   /* 枠 1214：控えの材料（無い時＝まだ書き出していない時は 0 件）。新しい順（刻の大きい方が上・刻が同じか無い物は届いた順のまま） */
     var a = (s && Array.isArray(s.hikaeList)) ? s.hikaeList.filter(function (x) { return x && typeof x === 'object'; }) : [];

@@ -1244,21 +1244,48 @@ function staticParts() {
       else {
         const src = H.slice(a, b), E = { btnRetsu: { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }, retsuBox: { hidden: true, innerHTML: '' } }, sent = [], T = { pub: 'ok', key: true, timers: [] };
         const nv = { retsu: PVr.retsuOf({ items: [{ waku: '1268', tier: 3, seq: 1, at: 1 }, { waku: '1272', tier: 0, seq: 2, at: 1 }] }, () => '') };
+        const LSm = {}, LS = { getItem: k => (k in LSm ? LSm[k] : null), setItem: (k, v) => { LSm[k] = String(v); } };   /* 紙 w1288（v429）：送れた段を残す置き場（kh_retsu_oshi）も写しの端末で持つ */
         const ctx = new Function('$', 'core', 'gateCfg', 'gateAsk', 'ntPub', 'localStorage', 'YB_KEY', 'lastNidaimeRetsu', 'setTimeout', src + '\nreturn { paintRetsu: paintRetsu, retsuSend: retsuSend, open: function (v) { retsuOpen = v; }, sent: function () { return retsuSent; } };')(
           id => E[id] || null, () => PCORE, () => (T.key ? { id: 'x', key: 'y' } : null), () => { T.asked = (T.asked || 0) + 1; },
-          (tp, body) => { sent.push(body); return { then(ok, ng) { T.last = T.pub === 'ok' ? ok : ng; } }; }, { getItem: () => '' }, 'k', nv, (f, ms) => { T.timers.push(f); });
+          (tp, body) => { sent.push(body); return { then(ok, ng) { T.last = T.pub === 'ok' ? ok : ng; } }; }, LS, 'k', nv, (f, ms) => { T.timers.push(f); });
         const btn = (wk, dn, dis) => ({ disabled: !!dis, getAttribute: k => (k === 'data-retsu' ? wk : k === 'data-dan' ? dn : null) });
         ctx.open(true); ctx.paintRetsu();
         if (E.retsuBox.hidden !== false || E.retsuBox.innerHTML.indexOf('枠 1268') < 0 || E.btnRetsu.attrs['aria-expanded'] !== 'true') { w.push('開いた時に箱を描かない'); }
         ctx.retsuSend(btn('1268', '-1')); ctx.retsuSend(btn('1268', '-1'));
         if (JSON.stringify(sent) !== '["dan 1268 -1"]' || E.retsuBox.innerHTML.indexOf('送っている…') < 0) { w.push('送っている間にもう一度押すと二度送るか、字が「送っている…」にならない：' + JSON.stringify(sent)); }
-        T.last(); if (E.retsuBox.innerHTML.indexOf('data-dan="-1" aria-pressed="false">送った</button>') < 0) { w.push('送れた後に「送った」が出ない'); }
-        T.timers.forEach(f => f()); T.timers = []; if (E.retsuBox.innerHTML.indexOf('送った') >= 0) { w.push('4 秒の後に元の字に戻らない'); }
+        T.last(); if (E.retsuBox.innerHTML.indexOf('data-dan="-1" disabled aria-pressed="true">送った</button>') < 0 || E.retsuBox.innerHTML.indexOf('枠 1268　ニンニク少なめ') < 0) { w.push('送れた後に、その行の段の名と枠（今の段の釦）が押した段に変わって「送った」が出ない（紙 w1288）'); }
+        T.timers.forEach(f => f()); T.timers = []; if (E.retsuBox.innerHTML.indexOf('送った') >= 0 || E.retsuBox.innerHTML.indexOf('rt-dan rt-ima" data-retsu="1268" data-dan="-1"') < 0) { w.push('4 秒の後に元の字に戻らないか、押した段の枠が消える'); }
         ctx.retsuSend(btn('1272', '3')); T.last(); if (sent[1] !== 'dan 1272 3') { w.push('二つ目の行の段の釦で dan 1272 3 を送らない：' + JSON.stringify(sent)); }
         T.pub = 'ng'; ctx.retsuSend(btn('1268', '2')); T.last(); if (E.retsuBox.innerHTML.indexOf('>送れない</button>') < 0) { w.push('送れない時に「送れない」が出ない'); }
         T.key = false; const n0 = sent.length; ctx.retsuSend(btn('1272', '0')); if (sent.length !== n0 || !T.asked || E.retsuBox.innerHTML.indexOf('>鍵が無い</button>') < 0) { w.push('鍵が無い時に送るか、「鍵が無い」が出ない'); }
         T.key = true; const n1 = sent.length; ctx.retsuSend(btn('1268', '3', true)); ctx.retsuSend(btn('1268', '1')); ctx.retsuSend(btn('12a', '0')); if (sent.length !== n1) { w.push('押せない釦・段 1・番号でない物を送る'); }
         ctx.open(false); ctx.paintRetsu(); if (E.retsuBox.hidden !== true) { w.push('閉じない'); }
+        /* 紙 w1288（v429）：閉じて開き直す（同じ端末の置き場で paintRetsu を組み直す）と、材料が古いままでも押した段のまま。材料が追い付いたら置き場から外れる。送れない段は残さない */
+        const reopen = (nv2) => { const c2 = new Function('$', 'core', 'gateCfg', 'gateAsk', 'ntPub', 'localStorage', 'YB_KEY', 'lastNidaimeRetsu', 'setTimeout', src + '\nreturn { paintRetsu: paintRetsu, open: function (v) { retsuOpen = v; } };')(id => E[id] || null, () => PCORE, () => null, () => { }, () => ({ then() { } }), LS, 'k', nv2, () => { }); c2.open(true); c2.paintRetsu(); return E.retsuBox.innerHTML; };
+        const OS = () => { try { return JSON.parse(LSm.kh_retsu_oshi || '{}'); } catch (e) { return {}; } };
+        if (!(OS()['1268'] && OS()['1268'].dan === -1 && OS()['1272'] && OS()['1272'].dan === 3)) { w.push('送れた段を端末に残さないか、送れない段を残す：' + JSON.stringify(OS())); }
+        { const h2 = reopen(nv); if (h2.indexOf('枠 1268　ニンニク少なめ') < 0 || h2.indexOf('枠 1272　ニンニクマシマシ') < 0 || h2.indexOf('rt-dan rt-ima" data-retsu="1272" data-dan="3"') < 0) { w.push('閉じて開き直すと押した段のままでない（紙 w1288）'); } }
+        { const nv3 = { at: (Number((OS()['1268'] || {}).at) || Math.floor(Date.now() / 1000)) + 5, retsu: PVr.retsuOf({ items: [{ waku: '1268', tier: -1, seq: 1, at: 1 }, { waku: '1272', tier: 0, seq: 2, at: 1 }] }, () => '') }; const h3 = reopen(nv3); if (OS()['1268'] || !OS()['1272'] || h3.indexOf('枠 1268　ニンニク少なめ') < 0 || h3.indexOf('枠 1272　ニンニクマシマシ') < 0) { w.push('材料が押した段に追い付いた行を置き場から外さないか、追い付いていない行を外す：' + JSON.stringify(OS())); } }
+      }
+      /* 紙 w1288（v429）：retsuOshi（材料が押した段になる・材料を組んだ刻が送れた刻から 10 分を過ぎる・一日より古い・形の違う物は外す・材料そのものは書き替えない） */
+      if (typeof PCORE.retsuOshi !== 'function') { w.push('retsuOshi（panel-core.js）が無い（紙 w1288）'); }
+      else {
+        const base = { at: 1000, retsu: { n: 2, items: [{ waku: '1177', tier: -1 }, { waku: '1178', tier: -1 }] } };
+        const r1 = PCORE.retsuOshi(base, { 1177: { dan: 0, at: 990 }, 1178: { dan: -1, at: 990 }, 12: { dan: 1, at: 990 }, x: { dan: 0, at: 990 } }, 1000);
+        if (!(r1.nv.retsu.items[0].tier === 0 && r1.nv.retsu.items[1].tier === -1 && base.retsu.items[0].tier === -1 && JSON.stringify(r1.oshi) === '{"1177":{"dan":0,"at":990}}')) { w.push('retsuOshi が押した段を当てないか、追い付いた行・形の違う物を残すか、材料を書き替える：' + JSON.stringify(r1)); }
+        const r2 = PCORE.retsuOshi(Object.assign({}, base, { at: 990 + 600 }), { 1177: { dan: 0, at: 990 } }, 1600);
+        if (!(r2.nv.retsu.items[0].tier === -1 && JSON.stringify(r2.oshi) === '{}')) { w.push('材料が送れた刻から 10 分を過ぎても押した段を当てる'); }
+        const r3 = PCORE.retsuOshi(Object.assign({}, base, { at: 100 }), { 1177: { dan: 0, at: 90 } }, 90 + 86401);
+        if (JSON.stringify(r3.oshi) !== '{}' || PCORE.retsuOshi(null, { 1177: { dan: 0, at: 990 } }, 1000).nv !== null) { w.push('一日より古い押しを残すか、材料が無い時に形を作る'); }
+        /* danAt（列が段を最後に替えた刻・kiroku の dan と ageru）：押した後に組んだ材料で、押した刻より後に列が替わっていれば、押した段でなくても列のまま（ほかの押しが後から効いた）。押す前に組んだ材料・押す前の替えでは外さない */
+        const rk = PVr.retsuOf({ items: [{ waku: '1177', tier: 2, seq: 1 }, { waku: '1178', tier: -1, seq: 2 }], kiroku: [{ at: 980, ji: 'dan', waku: '1177', kara: -1, made: 0 }, { at: 996, ji: 'ageru', waku: '1177', kara: 0, made: 2 }, { at: 999, ji: 'toru', waku: '1178' }] }, () => '');
+        const x77 = rk.items.find(x => x.waku === '1177') || {}, x78 = rk.items.find(x => x.waku === '1178') || {};
+        if (!(x77.danAt === 996 && !('danAt' in x78))) { w.push('retsuOf が段を最後に替えた刻（danAt）を載せないか、段の替えでない記録を数える：' + JSON.stringify(rk.items)); }
+        const r4 = PCORE.retsuOshi({ at: 1000, retsu: rk }, { 1177: { dan: 0, at: 990 }, 1178: { dan: 3, at: 990 } }, 1000);
+        if (!(r4.nv.retsu.items.find(x => x.waku === '1177').tier === 2 && r4.nv.retsu.items.find(x => x.waku === '1178').tier === 3 && JSON.stringify(r4.oshi) === '{"1178":{"dan":3,"at":990}}')) { w.push('送れた後に列が段を替えたのに押した段を当てるか、替わっていない行の当てを外す：' + JSON.stringify(r4)); }
+        const r5 = PCORE.retsuOshi({ at: 1000, retsu: rk }, { 1177: { dan: 0, at: 1002 } }, 1003);
+        const r6 = PCORE.retsuOshi({ at: 1000, retsu: rk }, { 1177: { dan: 0, at: 997 } }, 1000);
+        if (r5.nv.retsu.items.find(x => x.waku === '1177').tier !== 0 || r6.nv.retsu.items.find(x => x.waku === '1177').tier !== 0) { w.push('押す前に組んだ材料か、押す前の列の段の替えで、押した段の当てを外す'); }
       }
       if (H.indexOf("rb.addEventListener('click', function () { retsuOpen = !retsuOpen; paintRetsu(); });") < 0 || H.indexOf('if (t && t !== rx) { retsuSend(t); }') < 0) { w.push('釦の開け閉めと箱の中の段の釦の押しが繋がっていない'); }
       if (H.indexOf('try { paintRetsu(); } catch (e) { }') < 0) { w.push('state.json を受けた時に列を描き直さない'); }

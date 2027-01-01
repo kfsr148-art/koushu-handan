@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '428';
+  var VER = '429';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -1028,6 +1028,28 @@
     }).join('') : '<p class="sh-i">列は空です。</p>';
     return { n: n, html: head + body };
   }
+  /* 紙 w1288（v429・本人 1-1 21:29「送った後に、その送ったニンニクに枠を変えるってくれないとさ、送ったのかどうかわかんないじゃん。」「いや、それとも閉じれば。いや、治んないぞ。」）：
+     押して送れた段（oshi＝{ 枠: { dan, at＝押した秒（送る前） } }・端末に残す）を、材料（panelView.nidaime.retsu・二代目の様子は 3 分に一度しか読み直さない）が追い付くまでその行に当てる。
+     外すのは、押した後に組んだ材料（nv.at が at より後）で、その行の段が押した段になった時（追い付いた）か、列が押した刻より後に段を替えていた時（danAt・ほかの押しが後から効いた時も列が正しい）と、
+     材料を組んだ刻（nv.at）が押した刻から 10 分を過ぎた時（その後は材料が正しい）。押す前に組んだ材料では外さない。返すのは当てた nv の写しと、残す oshi */
+  function retsuOshi(nv, oshi, nowS) {
+    var O = (oshi && typeof oshi === 'object') ? oshi : {}, keep = {}, rt = (nv && nv.retsu && typeof nv.retsu === 'object') ? nv.retsu : null;
+    var its = (rt && Array.isArray(rt.items)) ? rt.items : [], vAt = Number(nv && nv.at) || 0, now = Number(nowS) || 0;
+    var by = {}; its.forEach(function (x) { if (x && typeof x === 'object') { by[String(x.waku)] = x; } });
+    Object.keys(O).forEach(function (w) {
+      var o = O[w], d = o ? Number(o.dan) : NaN, at = o ? Number(o.at) || 0 : 0;
+      if (!/^[0-9]{1,5}$/.test(w) || [3, 2, 0, -1].indexOf(d) < 0 || at <= 0 || (now > 0 && now - at > 86400)) { return; }
+      if (vAt >= at + 600) { return; }
+      if (vAt > at && by[w] && (Number(by[w].tier) === d || Number(by[w].danAt) >= at)) { return; }
+      keep[w] = { dan: d, at: at };
+    });
+    if (!rt || !Object.keys(keep).length) { return { nv: nv, oshi: keep }; }
+    var nv2 = {}, k; for (k in nv) { if (Object.prototype.hasOwnProperty.call(nv, k)) { nv2[k] = nv[k]; } }
+    var rt2 = {}; for (k in rt) { if (Object.prototype.hasOwnProperty.call(rt, k)) { rt2[k] = rt[k]; } }
+    rt2.items = its.map(function (x) { if (!x || typeof x !== 'object' || !keep[String(x.waku)]) { return x; } var y = {}, j; for (j in x) { if (Object.prototype.hasOwnProperty.call(x, j)) { y[j] = x[j]; } } y.tier = keep[String(x.waku)].dan; return y; });
+    nv2.retsu = rt2;
+    return { nv: nv2, oshi: keep };
+  }
 
   return {
     VER: VER, HOP_WAIT_MS: HOP_WAIT_MS, hopKeyOf: hopKeyOf, hopSettle: hopSettle, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT, ASK: ASK_TEXT, ASK_LATE: ASK_LATE_TEXT, IDLE_TITLE: IDLE_TITLE, BUSY_TITLE: BUSY_TITLE, CLOSED: CLOSED_TEXT },
@@ -1036,6 +1058,6 @@
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
     stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, yasumi2View: yasumi2View, yasumi3View: yasumi3View, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, allSplitOf: allSplitOf, isNotice: isNotice, remainCount: remainCount, chokuOf: chokuOf, NIDAI_OK_S: NIDAI_OK_S, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow, endDayLabel: endDayLabel,
-    omosaGrid: omosaGrid, omosaView: omosaView, hakoView: hakoView, retsuView: retsuView, retsuDanNa: retsuDanNa, RETSU_DAN: RETSU_DAN
+    omosaGrid: omosaGrid, omosaView: omosaView, hakoView: hakoView, retsuView: retsuView, retsuOshi: retsuOshi, retsuDanNa: retsuDanNa, RETSU_DAN: RETSU_DAN
   };
 });

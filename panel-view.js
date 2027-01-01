@@ -722,6 +722,8 @@ function retsuOf(nj, setsuOf) {
   const A = (nj && Array.isArray(nj.items)) ? nj.items.filter(x => x && typeof x === 'object' && !x.sumi) : [];
   const safe = (s, n) => String(s == null ? '' : s).replace(/[^A-Za-z0-9._\/~-]/g, '').slice(0, n);
   const tierOf = x => (x.tier != null ? Number(x.tier) : (x.sys ? 1 : 0));
+  /* 紙 w1288（v429）：枠ごとに段を最後に替えた刻（kiroku の dan・ageru の at）＝danAt。パネルは押した刻より後に列が替わったのをこれで見て、押した段の当てを外す（panel-core.js の retsuOshi） */
+  const danAt = {}; (nj && Array.isArray(nj.kiroku) ? nj.kiroku : []).forEach(k => { if (k && (k.ji === 'dan' || k.ji === 'ageru') && Number(k.at) > 0) { const w = safe(k.waku, 8); danAt[w] = Math.max(danAt[w] || 0, Math.floor(Number(k.at))); } });
   const line = (tx) => {
     const l = String(tx == null ? '' : tx).replace(/^\uFEFF/, '').split(/\r?\n/).map(s => s.trim()).find(s => s.length > 0) || '';
     const s = l.replace(/^#+[ ]*/, '').split('').map(c => { const k = c.charCodeAt(0); return (k < 32 || k === 127) ? ' ' : c; }).join('').replace(/[ ]+/g, ' ').trim();
@@ -731,7 +733,8 @@ function retsuOf(nj, setsuOf) {
   const items = A.map((x, i) => ({ x, i })).sort((p, q) => (tierOf(q.x) - tierOf(p.x)) || ((Number(p.x.seq) || 0) - (Number(q.x.seq) || 0)) || (p.i - q.i)).slice(0, 30).map(({ x }) => {
     const t = tierOf(x), km = (Array.isArray(x.kami) ? x.kami : []).map(k => safe(k, 80)).filter(Boolean);
     let setsu = ''; if (km.length && typeof setsuOf === 'function') { try { setsu = line(setsuOf(km[0])); } catch (e) { setsu = ''; } }
-    return { waku: safe(x.waku, 8), tier: (Number.isInteger(t) && t >= -1 && t <= 3) ? t : 0, by: (x.taken && typeof x.taken === 'object') ? safe(x.taken.by, 12) : '', at: Math.floor(Number(x.at) || 0), setsu: setsu };
+    const w = safe(x.waku, 8);
+    return Object.assign({ waku: w, tier: (Number.isInteger(t) && t >= -1 && t <= 3) ? t : 0, by: (x.taken && typeof x.taken === 'object') ? safe(x.taken.by, 12) : '', at: Math.floor(Number(x.at) || 0), setsu: setsu }, danAt[w] ? { danAt: danAt[w] } : {});
   });
   return { n: A.length, items: items };
 }

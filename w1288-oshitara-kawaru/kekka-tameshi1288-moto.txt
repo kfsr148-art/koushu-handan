@@ -1,0 +1,3 @@
+kakari.js copied from: ~/.claude/kakari.js (sha256 a2580c9c...)  panel files: the copy of HEAD 222562bd4 (before)
+FAIL panel-core.js has retsuOshi
+RESULT: FAIL 1

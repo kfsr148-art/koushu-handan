@@ -1,0 +1,16 @@
+kakari.js copied from: C:\Users\kokoa\.claude\kakari.js  panel files: C:\Users\kokoa\Desktop\mahjong\wt\3
+OK   panel-core.js has retsuOshi
+OK   S after the send, with the old view: 1177 0, 1178 0 (the outline on ニンニク)
+OK   S closed and opened again, the view still old: 1177 0, 1178 0
+OK   S the new view (after): rows = queue ({"1177":0,"1178":0,"1268":3} / {"1177":0,"1178":0,"1268":3}), device store {}
+OK   A round 1: 12 at once (6 take, 6 panels): every press shows its tier on its row at once: 65/65 (presses ok 120, taken 11, twice none)
+OK   A round 1 at the end (view made then, each panel its own device store): rows different from the queue 0/30
+OK   A round 1 30 min later (view made then, each panel its own device store): rows different from the queue 0/30
+OK   A round 1 1 hour later (view made then, each panel its own device store): rows different from the queue 0/30
+OK   A round 1 2 hours later (view made then, each panel its own device store): rows different from the queue 0/30
+OK   A round 2: 12 at once (6 take, 6 panels): every press shows its tier on its row at once: 46/46 (presses ok 120, taken 12, twice none)
+OK   A round 2 at the end (view made then, each panel its own device store): rows different from the queue 0/24
+OK   A round 2 30 min later (view made then, each panel its own device store): rows different from the queue 0/24
+OK   A round 2 1 hour later (view made then, each panel its own device store): rows different from the queue 0/24
+OK   A round 2 2 hours later (view made then, each panel its own device store): rows different from the queue 0/24
+RESULT: ALL OK
