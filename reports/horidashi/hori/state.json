@@ -11,7 +11,7 @@
   "仕事の分担",
   "multi-agent"
  ],
- "legs": 4,
+ "legs": 5,
  "done": false,
  "notified": false,
  "total": 72093,
@@ -800,44 +800,44 @@
    "src": "d-npm",
    "q": "claude 仕事の分担",
    "cur": {
-    "from": 50500
+    "from": 60000
    },
-   "pages": 202,
-   "got": 50500,
+   "pages": 240,
+   "got": 60000,
    "neu": 49,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798799780992,
-   "zeroRun": 181,
-   "waitUntil": 1798801096778,
-   "limits": 4,
-   "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 219,
+   "waitUntil": 1798801604951,
+   "limits": 10,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude multi-agent": {
    "src": "d-npm",
    "q": "claude multi-agent",
    "cur": {
-    "from": 50500
+    "from": 60000
    },
-   "pages": 202,
-   "got": 50500,
+   "pages": 240,
+   "got": 60000,
    "neu": 422,
    "dropped": 2,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798800691705,
-   "zeroRun": 181,
-   "waitUntil": 1798801094679,
-   "limits": 4,
-   "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "top": 1798801409061,
+   "zeroRun": 219,
+   "waitUntil": 1798801605651,
+   "limits": 10,
+   "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2027-01-01T10:51:53.485Z",
+ "legAt": "2027-01-01T10:59:50.047Z",
  "press": "53125516921",
- "pressLegs": 4,
+ "pressLegs": 5,
  "pressPress": "53125516921",
- "updatedAt": "2027-01-01T10:58:18.251Z"
+ "updatedAt": "2027-01-01T11:05:45.652Z"
 }
