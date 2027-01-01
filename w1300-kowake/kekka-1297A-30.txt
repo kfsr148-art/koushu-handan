@@ -1,0 +1,27 @@
+kakari.js: C:\Users\user\Desktop\mahjong\koushu-handan\w1300-kowake\ato\kakari.js
+tebanasu.js: C:\Users\user\Desktop\mahjong\koushu-handan\w1300-kowake\ato\tebanasu.js
+OK   A 30 min S1 let go by the restart path: TEBANASHITA 1601
+OK   A 30 min TOCHUU after the let-go: the rest paper w1601-a-tsuzuki-1.md is in the queue and shigoto/, w1601-a.md in kamiSumi ({"tochuu":"1601","n":1,"kaeshita":"1601","kami":"w1601-a-tsuzuki-1.md","dir":"shigoto"})
+OK   A 30 min 1601 is not a frame with every paper answered but not done
+OK   A 30 min the next taker (ichidai) takes the rest paper w1601-a-tsuzuki-1.md
+OK   A 30 min rest paper OWARI -> frame 1601 done
+OK   A 30 min after done nothing of 1601 is left to take
+OK   A 30 min S2 let go by tebanasu.js: {"tebanashita":true,"dai":"nidaime","boot":1798822370,"bootAt":"2027-01-02 01:52
+OK   A 30 min TOCHUU after the let-go: the rest paper w1602-a-tsuzuki-1.md is in the queue and shigoto/, w1602-a.md in kamiSumi ({"tochuu":"1602","n":1,"kaeshita":"1602","kami":"w1602-a-tsuzuki-1.md","dir":"shigoto"})
+OK   A 30 min 1602 is not a frame with every paper answered but not done
+OK   A 30 min the next taker (nidaime) takes the rest paper w1602-a-tsuzuki-1.md
+OK   A 30 min rest paper OWARI -> frame 1602 done
+OK   A 30 min after done nothing of 1602 is left to take
+OK   A 30 min S3 the first takes w1603-a.md again after the let-go
+OK   A 30 min S3 the late TOCHUU of the second is refused, nothing put, the mark stays on the first ({"dame":true,"why":"自分の取りかけではない"})
+OK   A 30 min S3 the first OWARI -> frame 1603 done
+OK   A 30 min S4 a TOCHUU after the let-go -> rest w1604-a-tsuzuki-1.md
+OK   A 30 min S4 b OWARI after the let-go -> b in kamiSumi, frame not done yet ({"kamiSumi":"w1604-b.md","nokori":["w1604-a-tsuzuki-1.md"],"hashiru":[],"sumi":false})
+OK   A 30 min S4 the first takes the rest w1604-a-tsuzuki-1.md
+OK   A 30 min S4 -> frame 1604 done
+OK   A 30 min S5 3rd TOCHUU after the let-go -> temachi, rest in temachi/ ({"n":3,"kami":"w1605-a-tsuzuki-3.md","dir":"temachi"})
+OK   A 30 min S6 no let-go: TOCHUU, rest OWARI -> frame 1606 done
+OK   A 30 min S7 let go on the first, then OWARI -> frame 1607 done ({"sumi":true})
+OK   A 30 min at the end no frame has every paper answered but is not done ([])
+MUDA A (frames with every paper answered but not done, summed over the 3 steps): 0
+RESULT: ALL OK (23)

@@ -1,0 +1,33 @@
+--- A step 60 min
+OK   A1 ireru 9101
+OK   A1 ichidai toru 9101 (the split hint is in the answer)
+OK   A1 wakeru -> 4 small papers in the queue: w9101-oki-wake-1.md,w9101-oki-wake-2.md,w9101-oki-wake-3.md,w9101-oki-wake-4.md
+OK   A1 the mark is let go, the big paper stands done (kamiSumi), the frame is not done
+OK   A2 a second split is refused (mouWaketa)
+OK   A2 nidaime toru-na w9101-oki-wake-1.md
+OK   A2 ichidai toru-na the same paper -> hoka (no double take)
+OK   A2 ichidai toru -> the next free paper w9101-oki-wake-2.md
+OK   A2 nidaime toru -> w9101-oki-wake-3.md
+OK   A3 nidaime sumi w9101-oki-wake-1.md -> the frame not done yet
+OK   A3 nidaime sumi a paper ichidai runs -> refused
+OK   A3 ichidai tochuu w9101-oki-wake-2.md -> rest w9101-oki-wake-2-tsuzuki-1.md in the queue
+OK   A3 the rest paper is not a new split
+OK   A3 every paper done -> frame 9101 done as one job (papers 6)
+OK   A3 no paper was split again (4 small + 1 rest)
+OK   A4 the restart path (jibun-saiki.ps1 lines) does not touch the split frame (the other machine keeps its paper)
+OK   A4 tebanasu.js ichidai lets go only its own paper ({"hanashita":["9102"]})
+OK   A4 nidaime takes the let-go paper w9102-oki-wake-2.md
+OK   A4 the late answer of ichidai is refused (the paper is nidaime's now)
+OK   A5 nidaime lets go the dead paper of ichidai and takes it
+OK   A5 frame 9102 done
+OK   A6 優先 first
+OK   A6 the split papers of 優先 are taken before the ふつう frame
+OK   A6 stalled but nidaime runs a paper: ichidai does not drop it into the box
+OK   A6 both done
+OK   A7 three papers half done once each -> not temachi
+OK   A7 one paper half done three times -> temachi (as w1175)
+OK   A8 split a frame of the other machine -> refused
+OK   A8 split into one paper -> refused
+ALL OK (29/29)
+kakari.js: C:\Users\user\Desktop\mahjong\koushu-handan\w1300-kowake\ato\kakari.js
+tmp: C:\Users\user\AppData\Local\Temp\claude\s\992819907822\scratchpad\w1300\t1300-BmLhxz

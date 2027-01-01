@@ -1,0 +1,13 @@
+kakari.js: C:\Users\user\Desktop\mahjong\koushu-handan\w1300-kowake\ato\kakari.js
+tebanasu.js: C:\Users\user\Desktop\mahjong\koushu-handan\w1300-kowake\ato\tebanasu.js
+  round 1 let go nidaime (saiki): TEBANASHITA
+  round 1 let go ichidai (boot): {"tebanashita":true,"dai":"ichidai","boot":1798843900,"bootAt":"2027-01-02 07:51:40","res":{"hon":{"
+  round 1: takes 45 (first 24 / second 21), refused 0 []
+OK   B round 1: papers that came back after their machine let go (the crossing of this paper) = 4 ["w1716-a-k1.md","w1717-k0.md","w1706-k1.md","w1708-b-k0.md"]
+OK   B round 1: all 20 frames done (not done: [])
+OK   B round 1: MUDA (every paper answered, frame not done) = 0
+OK   B round 1: rest papers lost (TOCHUU refused, the paper not answered by another take) = 0 [] (refused in all: 0)
+OK   B round 1: double takes with no let-go between = 0 (taken again after their machine let go: 0)
+OK   B round 1: no frame lost (20)
+MUDA B round 1: 0
+RESULT: ALL OK (6)

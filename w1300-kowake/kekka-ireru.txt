@@ -1,0 +1,39 @@
+== ~/.claude --dry
+ALREADY: kakari.js
+ALREADY: tebanasu.js
+ALREADY: idle-wake.js
+rc=0
+== mae --dry
+DRY: kakari.js 19 hunks found once each (the before text as built)
+DRY: tebanasu.js 1 hunks found once each (the before text as built)
+DRY: idle-wake.js 1 hunks found once each (the before text as built)
+rc=0
+== mae put
+PUT: kakari.js (19 hunks, copy kakari.js.w1300-mae)
+PUT: tebanasu.js (1 hunks, copy tebanasu.js.w1300-mae)
+PUT: idle-wake.js (1 hunks, copy idle-wake.js.w1300-mae)
+rc=0
+same as ato: kakari.js
+copy = mae: kakari.js
+same as ato: tebanasu.js
+copy = mae: tebanasu.js
+same as ato: idle-wake.js
+copy = mae: idle-wake.js
+== again
+ALREADY: kakari.js
+ALREADY: tebanasu.js
+ALREADY: idle-wake.js
+rc=0
+== CRLF put
+PUT: kakari.js (19 hunks, copy kakari.js.w1300-mae)
+PUT: tebanasu.js (1 hunks, copy tebanasu.js.w1300-mae)
+PUT: idle-wake.js (1 hunks, copy idle-wake.js.w1300-mae)
+rc=0
+CR off = ato: kakari.js
+CR off = ato: tebanasu.js
+CR off = ato: idle-wake.js
+== old kakari (w1294 ichidai-ato) --dry
+DRY: kakari.js 19 hunks found once each (not the before text as built, the hunks fit)
+DRY: tebanasu.js 1 hunks found once each (the before text as built)
+DRY: idle-wake.js 1 hunks found once each (the before text as built)
+rc=0
