@@ -11,12 +11,12 @@
   "自動再起動",
   "restart"
  ],
- "legs": 4,
+ "legs": 5,
  "done": false,
  "notified": false,
- "total": 58783,
- "newThisRun": 524,
- "droppedThisRun": 19,
+ "total": 58792,
+ "newThisRun": 532,
+ "droppedThisRun": 20,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
@@ -128,7 +128,7 @@
   },
   "d-devto|": {
    "top": 1798784026000,
-   "at": "2027-01-01T06:37:04.679Z"
+   "at": "2027-01-01T07:39:33.692Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -569,6 +569,10 @@
   "d-gh-token|claude restart": {
    "top": 1798767949000,
    "at": "2027-01-01T07:36:13.439Z"
+  },
+  "d-qiita|tag:claudecode 自動再起動": {
+   "top": 1798786546000,
+   "at": "2027-01-01T07:38:08.677Z"
   }
  },
  "keys": {
@@ -710,16 +714,17 @@
    "cur": {
     "page": 26
    },
-   "pages": 25,
+   "pages": 26,
    "got": 2425,
    "neu": 0,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798786546000,
-   "zeroRun": 25,
-   "lastErr": "間あけ 57 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 26,
+   "lastErr": "間あけ 57 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-qiita|tag:claudecode restart": {
    "src": "d-qiita",
@@ -757,60 +762,61 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 53
+    "page": 148
    },
-   "pages": 52,
-   "got": 5200,
-   "neu": 6,
-   "dropped": 0,
-   "done": false,
-   "why": "",
+   "pages": 148,
+   "got": 14604,
+   "neu": 14,
+   "dropped": 1,
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798784026000,
-   "zeroRun": 3
+   "zeroRun": 13,
+   "end": "tsukita"
   },
   "d-npm|claude 自動再起動": {
    "src": "d-npm",
    "q": "claude 自動再起動",
    "cur": {
-    "from": 7250
+    "from": 17250
    },
-   "pages": 29,
-   "got": 7250,
+   "pages": 69,
+   "got": 17250,
    "neu": 5,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798788719646,
-   "zeroRun": 17,
-   "waitUntil": 1798789039108,
-   "limits": 1,
+   "top": 1798788951808,
+   "zeroRun": 57,
+   "waitUntil": 1798789504452,
+   "limits": 7,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude restart": {
    "src": "d-npm",
    "q": "claude restart",
    "cur": {
-    "from": 7250
+    "from": 17500
    },
-   "pages": 29,
-   "got": 7250,
+   "pages": 70,
+   "got": 17500,
    "neu": 22,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798788906200,
-   "zeroRun": 8,
-   "waitUntil": 1798789039808,
-   "limits": 1,
+   "top": 1798789030822,
+   "zeroRun": 49,
+   "waitUntil": 1798789505852,
+   "limits": 7,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2027-01-01T07:30:09.566Z",
+ "legAt": "2027-01-01T07:38:07.657Z",
  "press": "53097061269",
- "pressLegs": 4,
+ "pressLegs": 5,
  "pressPress": "53097061269",
- "updatedAt": "2027-01-01T07:36:34.751Z"
+ "updatedAt": "2027-01-01T07:44:05.853Z"
 }
