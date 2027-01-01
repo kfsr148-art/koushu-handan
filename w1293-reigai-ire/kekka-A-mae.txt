@@ -1,0 +1,18 @@
+OK   A1 stalled tier 0 (2001) goes into the box: hako
+OK   A1 stalled tier 1 (2002) goes into the box: hako
+OK   A1 stalled tier 2 (2003) goes into the box: hako
+FAIL A1 stalled tier 3 (2004) goes into the box: null
+FAIL A2 the top-tier flag does not stay on 2004 in the box (saisaki {"waku":"2004","at":1798790000})
+FAIL A3 tier 0 2011 (a path neither machine has): not taken, in the box: null toru=
+FAIL A3 tier 1 2012 (a path neither machine has): not taken, in the box: null toru=
+FAIL A3 tier 2 2013 (a path neither machine has): not taken, in the box: null toru=
+FAIL A4 a path only one machine has: that machine takes it (2031 , 2032 )
+FAIL A5 every other frame is done (0 done, open: 2004,2011,2012,2013,2021,2022,2023,2024,2025,2026,2031,2032)
+FAIL A6 after 30 min: the box still holds 3/3, the new frame 2101 is done ()
+FAIL A6 after 1 h: the box still holds 3/3, the new frame 2102 is done ()
+FAIL A6 after 2 h: the box still holds 3/3, the new frame 2104 is done ()
+FAIL A7 tier 3, the other machine lacks the same path (hakoE): into the box {"nidaime":["~/.claude/dochira-mo-nai/x.js"],"ichidai":["~/.claude/dochira-mo-nai/x.js","~/.claude/ni-only/x.js"]}
+FAIL A8 tier 3, a path neither machine has (was "a thing to make"): not taken, into the box {"ichidai":"toru 2042"}
+FAIL A9 yarenaiIma: both machines lack the path -> true (not counted as work)
+FAIL A10 modosu 2004 (tier 3): back on the queue with the flag up: {"waku":"2004","at":1798790000}
+FAIL 14 (3)
