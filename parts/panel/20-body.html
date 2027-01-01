@@ -123,6 +123,8 @@
       <!-- 枠 1183（v396・本人 12-29 17:46「真ん中のテーブルから取っていく絵」）：行の字は「テーブル」（鍵の名は kyoutsuu のまま） -->
       <div class="dai-row" id="daiRowK" hidden><p class="dai-t dai-mada" id="kyouLine"><span class="dai-n">テーブル</span></p><span class="dai-box dai-sp" id="daiBoxK"></span></div>
       <!-- 枠 1184（v397・本人 12-29 17:48）：テーブルの行の右の四角（#daiBoxK）に上「確認時間」・下＝列の数を最後に数えた刻（foot.retsu.at）。大きさ・枠線・字の大きさは 1台目の四角と同じ .dai-box・色はテーブルの行の字と同じ・押しても何も起きない（a でない）。刻が無い時は字を出さない -->
+      <!-- 紙 w1271（v425・本人 1-1 13:30〜13:35「その新しく表に入れる箱の場所はテーブルと共通の列の間でできる。」「箱の方も一応確認時間っていうのも入れることできる。」）：テーブルと共通の列の間に「箱」の行（待ちの欄に箱の件数＝釦「箱 N件」と同じ数・色はテーブルの行と同じ）。右の四角は上「確認時間」・下＝箱の中身を見た刻。様子が届くまでは行ごと出さない -->
+      <div class="dai-row" id="daiRowH" hidden><p class="dai-t dai-mada" id="hakoLine"><span class="dai-n">箱</span></p><span class="dai-box dai-sp" id="daiBoxH"></span></div>
       <!-- 枠 1183（v396）：表の一番下に「全部」の行（待ちだけ・1台目＋2台目＋テーブルの待ちの和・今やっている仕事は混ぜない）。分けた数が無い時は行ごと出さない。枠 1187（v398・本人 12-29 18:28）：「全部」と「3台目」を入れ替え、並びは 1台目・2台目・テーブル・全部・3台目（行の中身・四角・字は同じ） -->
       <!-- 枠 1195（v400・本人 12-29 19:01）：全部の行の右の四角（#daiBoxZ）もテーブルの四角と同じ物＝上「確認時間」・下＝foot.retsu.at の刻（同じ kyouBox・同じ .dai-box・色も同じ・押しても何も起きない）。刻が無い時はテーブルの四角と同じく字を出さない（枠 1188 の「－」はここだけ外した） -->
       <div class="dai-row" id="daiRowZ" hidden><p class="dai-t dai-mada" id="zenLine"><span class="dai-n">共通の列</span></p><span class="dai-box dai-sp" id="daiBoxZ"></span></div>
@@ -205,7 +207,8 @@
     <!-- 枠 1118 の足し13（v383）：遠隔の二つが上の行へ移って空いた所へ「異変 N件」を戻した（ほかの釦と同じ大きさ・同じ色・赤くしない）。押すと開く箱（#ihenList）は釦の段の後ろ（枠 874 の決め）・中身は今のまま -->
     <button type="button" class="cpall" id="btnIhen" aria-expanded="false">異変 0件</button>
     <!-- 枠 1174（v393・本人 12-29 12:42）：空けておいた四つ目（前の #halfRowAki）へ「鳴らし直す」を一番下の段（#narashiRow）から移し、その段は外した。大きさ・色・押した時の働き・開く箱（#narashiBox）は今のまま -->
-    <button type="button" class="cpall" id="btnNarashi" aria-expanded="false">鳴らし直す</button>
+    <!-- 紙 w1271（v425・本人 1-1 13:30〜13:35「で、鳴らし直すってボタンを箱っていう」）：釦の字を「箱」に（件数は「箱 N件」）。大きさ・色・押した時の働き・開く箱（#narashiBox）・「消す」は今のまま。枠 1270 のどの台も取れない仕事もこの箱に出す（別の箱の釦は置かない） -->
+    <button type="button" class="cpall" id="btnNarashi" aria-expanded="false">箱</button>
   </div>
   <!-- 写し取り一覧への口（v30 で足した・並びは v49 でいちばん下へ）。
        本体の全画面を撮った PNG を並べたシート。組み直すのは node shot-all.js。
@@ -234,14 +237,6 @@
     <!-- 枠 882・883・884（v351）：「掘り出し」。押した時だけ雲が新しい道具・やり方を掘り、今の困り事に効きそうな物を知らせで返す（台本だけ・Claude の使用量は食わない・決まった刻には走らない）
          枠 1219（v406）：四段目の四つ目から、ここ（三段目の四つ目・前は空きの #akiKanshi）へ移した -->
     <button type="button" class="cpall" id="btnHori">掘り出し</button>
-  </div>
-  <!-- 紙 w1270（v425・本人 1-1 13:26〜13:28「返事パネルに箱を置いて」）：四段目。一つ目に「箱 N件」（#btnHako・列からこぼれた枠の数・0件の時も出す）。押すと #hakoBox が開く（一件ごとに 枠の番号・紙の名・取れなかった訳・中身は panelView.nidaime.hako から panel-core.js の hakoView が組む）。
-       残り三つは場所を取る空き（見えない・押せない）。並べ直す（kh_btn_order）の段は四つ -->
-  <div class="hakorow btn4row" id="hakoRow">
-    <button type="button" class="cpall" id="btnHako" aria-expanded="false">箱 0件</button>
-    <span class="cpall hide aki" id="akiHako1" aria-hidden="true"></span>
-    <span class="cpall hide aki" id="akiHako2" aria-hidden="true"></span>
-    <span class="cpall hide aki" id="akiHako3" aria-hidden="true"></span>
   </div>
   <!-- 枠 863・865（v347）：「分かりやすく」の写真の入れ口。枠 1219（v406）：四段目（#askRow）を外したので段の外へ出した（釦の段の塊の外・見えない）。「要点」の箱の「カメラ」を押した時だけ開く（今まで通り） -->
   <input type="file" id="wakariIn" accept="image/*" capture="environment" hidden>
@@ -276,8 +271,6 @@
   <div id="okibaBox" class="shelfbox" hidden></div>
   <!-- 紙 1896（v416）：「見張りの重さ」を押すと開く箱。1台目と2台目の表を上下に（panelView.omosa の ichi・ni）。置き場と同じ箱の形 -->
   <div id="omosaBox" class="shelfbox omosa-box" hidden></div>
-  <!-- 紙 w1270（v425）：「箱 N件」を押すと開く箱（列からこぼれた枠・panelView.nidaime.hako）。置き場と同じ箱の形 -->
-  <div id="hakoBox" class="shelfbox" hidden></div>
   <!-- 枠 996（v378）：「鳴らし直す」を押すと開く止まった枠の一覧（panelView.stall）。置き場と同じ箱の形 -->
   <div id="narashiBox" class="shelfbox" hidden></div>
   <!-- 枠 1067・1068（v379）：「監視」を押すと開く三台の箱（panel-core.js の kanshiView）。置き場と同じ箱の形 -->

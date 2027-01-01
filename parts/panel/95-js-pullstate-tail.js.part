@@ -32,7 +32,6 @@
         lastNya = (d.panelView && typeof d.panelView.nya === 'string') ? d.panelView.nya : '';   /* 枠 三百七十五 */
         lastHori = (d.panelView && d.panelView.hori && typeof d.panelView.hori === 'object') ? d.panelView.hori : null; try { paintOkiba(); } catch (e) { }   /* 枠 886 */
         lastOmosa = (d.panelView && d.panelView.omosa && typeof d.panelView.omosa === 'object') ? d.panelView.omosa : null; try { paintOmosa(); } catch (e) { }   /* 紙 1896（v416）：見張りの重さ */
-        lastNidaimeHako = (d.panelView && d.panelView.nidaime && typeof d.panelView.nidaime === 'object') ? d.panelView.nidaime : null; try { paintHako(); } catch (e) { }   /* 紙 w1270（v425）：箱 */
         try { var hsB = $('horiStopBox'), hR = (d.panelView && d.panelView.horiRun && typeof d.panelView.horiRun === 'object') ? d.panelView.horiRun : null;   /* 枠 1156（v388）：掘っている間の数は horiRun（done・at・n だけ）から。horiTop は組まなくなった */ if (hsB) { hsB.hidden = !(hR && hR.done === false && Number(hR.at) > 0 && Math.floor(Date.now() / 1000) - Number(hR.at) <= 1200); var hcE = $('horiCount'); if (hcE) { hcE.textContent = (hR && typeof hR.n === 'number' && hR.n >= 0) ? '今 ' + Math.floor(hR.n) + '件貯まった（' + hmJst(hR.at) + '）' : '貯まった数はまだ取れない'; } } } catch (e) { }   /* 枠 997（v378）：掘っている間は今何件貯まったか */ try { lastStall = (d.panelView && d.panelView.stall && typeof d.panelView.stall === 'object') ? d.panelView.stall : null; paintNarashi(); } catch (e) { }   /* 枠 996（v378）：止まった枠と並びの待ち */   /* 枠 997 の残り（v376）：掘るのを止めるは尽きるまで掘る走りの間だけ（done が false・刻が 20 分以内） */
         lastTemoto = (typeof d.temoto === 'string') ? d.temoto : ''; lastModel = (d.panelView && d.panelView.model && typeof d.panelView.model === 'object') ? d.panelView.model : null;   /* v287 */ lastYoshiOpen = (d.panelView && Array.isArray(d.panelView.yoshiOpen)) ? d.panelView.yoshiOpen.filter(function (m) { return typeof m === 'string' && /^y[0-9]{4}-[0-9]{4}/.test(m); }) : []; lastHumanOp = hopList(d); hopReady = true; try { paintYoshiBtn(); } catch (e) { } lastShadowBox = (d.panelView && d.panelView.shadowBox && typeof d.panelView.shadowBox === 'object') ? d.panelView.shadowBox : null; lastShelf = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf === 'object') ? d.panelView.shelf : null; try { var wj = (d.panelView && d.panelView.weekJob && typeof d.panelView.weekJob === 'object') ? d.panelView.weekJob : null, wjB = $('weekJob'), wjCapT = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf.capacity === 'string') ? d.panelView.shelf.capacity : ''; if (wjB) { var sn = (d.panelView && d.panelView.sent && typeof d.panelView.sent === 'object') ? d.panelView.sent : null; $('wjEst').textContent = (sn && (sn.n | 0) > 0) ? ('枠 ' + (sn.n | 0) + '件・予定 ' + (Math.round((Number(sn.pct) || 0) * 10) / 10).toFixed(1) + '%') : '';   /* v273（枠 三百五十六・本人の決め）：赤い行のカッコ（予定%の元の短い字）は頭の字と重なって読めないので消した。sent.src の値は残す（字には出さない） */ $('wjNow').textContent = (sn && (sn.n | 0) > 0 && typeof sn.sess === 'number') ? ('セッション ' + (Math.round((Number(sn.sess) || 0) * 10) / 10).toFixed(1) + '%') : ''; $('wjCap').textContent = wjCapT; var eAt = (d.panelView && d.panelView.all && typeof d.panelView.all.fullEndAt === 'string' && d.panelView.all.fullEndAt) ? d.panelView.all.fullEndAt : ((d.panelView && d.panelView.all && typeof d.panelView.all.endAt === 'string' && d.panelView.all.endAt) ? d.panelView.all.endAt : '');   /* 枠 810（v329）：終了予定は順番待ちを一件ずつ足した全部の終わり（endat.js の fullEndAt）。無い時は今の仕事の終わり */ wjDaySec = 0; try { var pvA = (d.panelView && d.panelView.all) || {}, eSec = (Number(pvA.fullEndSec) > 0 && pvA.fullEndAt) ? Number(pvA.fullEndSec) : ((Number(pvA.endSec) > 0 && pvA.endAt && !pvA.fullEndAt) ? Number(pvA.endSec) : 0); if (eAt && eSec > 0 && typeof window !== 'undefined' && window.PanelCore && window.PanelCore.endDayLabel) { eAt = window.PanelCore.endDayLabel(eSec, Date.now() / 1000); wjDaySec = eSec; } } catch (e) { }   /* 枠 1180（v394）：出す日が今日（日本の時計）なら頭に「今日 」（panel-core.js の endDayLabel）。日をまたいだら下の paintWjDay が付け外しする */   /* 枠 1041 の足し5（v376）：終了予定はいつも月日つき「12月24日 18:05」（日本の時計・endat.js の fullEndSec／endSec から。秒が無い古い state は今までの HH:MM） */ var wjE = $('wjEnd'); if (wjE) { var wjNo = !eAt && d.stat === '作業中'; wjE.textContent = eAt ? ('予定 ' + eAt + wjPctT) : (wjNo ? '予定 未記入' : ''); wjE.classList.toggle('wj-none', wjNo); } try { setTimeout(wjCenter, 0); } catch (e) { }   /* 枠 1212（v403）：字が替わったらすぐ真ん中へ */   /* 枠 797（v325）：作業中なのに刻が無い（窓が仕事の台帳を立てる前に動いた）時は黙って消さず赤で「終了予定 未記入」 */   /* v286（枠 四百三十）：刻が無い時は出さない（前は 0:00） */ var wl = $('wjLoop'); if (wl) { wl.textContent = (d.panelView && typeof d.panelView.loopLine === 'string') ? d.panelView.loopLine : ''; }   /* v278（枠 三百七十六）：直しの輪の一行（古い待ちの赤い行は外した） */
           wjB.hidden = false; }   /* v253（枠 二百七十六）：終了予定は常に出す（仕事が無い時・実測が無い時も 0:00） */   /* v237（枠 二百三十五）：下の『見込み』『今まで』は消し、送ってまだ終わっていない枠（窓も雲も合わせ）の件数と使用予定%。セッション（wjCap）は残す */ } catch (e) { }   /* v226（枠 百六十五）：今の仕事の週の使用量（state.json の panelView.weekJob・仕事が無い時は載らない） */ try { paintShelf(); } catch (e) { }   /* v225（枠 百六十二）：棚の釦と一覧の材料（state.json の panelView.shelf） */   /* v224（枠 百五十六）：影の仕事の箱（state.json の panelView.shadowBox・走っている間だけ載る） */
@@ -326,16 +325,6 @@
     var h = ''; try { h = core().omosaView(lastOmosa); } catch (e) { h = '<div class="sh-h">見張りの重さ</div><p class="sh-i om-mada">まだ数えていない</p>'; }
     box.innerHTML = h;
   }
-  /* 紙 w1270（v425・本人 1-1 13:26〜13:28）：「箱 N件」。材料は panelView.nidaime（hako＝列からこぼれた枠）・字と中身は panel-core.js の hakoView。押すと箱が開き、もう一度で閉じる。
-     0件の時も釦は「箱 0件」で出す。五秒ごとの描き直しでも開け閉めは戻さない */
-  var lastNidaimeHako = null, hakoOpen = false;
-  function paintHako() {
-    var b = $('btnHako'), box = $('hakoBox'), v = null;
-    try { v = core().hakoView(lastNidaimeHako); } catch (e) { v = { n: 0, t: '箱 0件', html: '<div class="sh-h">箱 0件</div><p class="sh-i hako-mada">まだ数えていない</p>' }; }
-    if (b) { if (b.textContent !== v.t) { b.textContent = v.t; } b.setAttribute('aria-expanded', hakoOpen ? 'true' : 'false'); }
-    if (!box) { return; } box.hidden = !hakoOpen; if (!hakoOpen) { return; }
-    box.innerHTML = v.html;
-  }
   function hikaeOf(s) {   /* 枠 1214：控えの材料（無い時＝まだ書き出していない時は 0 件）。新しい順（刻の大きい方が上・刻が同じか無い物は届いた順のまま） */
     var a = (s && Array.isArray(s.hikaeList)) ? s.hikaeList.filter(function (x) { return x && typeof x === 'object'; }) : [];
     return a.map(function (x, i) { return { x: x, i: i }; }).sort(function (p, q) { return ((Number(q.x.at) || 0) - (Number(p.x.at) || 0)) || (p.i - q.i); }).map(function (p) { return p.x; });
@@ -354,8 +343,11 @@
   function lsPut(k, v) { try { if (v == null) { localStorage.removeItem(k); } else { localStorage.setItem(k, JSON.stringify(v)); } } catch (e) { } }
   function hmJst(sec) { var t = new Date((Number(sec) + 9 * 3600) * 1000); return ('0' + t.getUTCHours()).slice(-2) + ':' + ('0' + t.getUTCMinutes()).slice(-2); }
   function narashiAt(no, nowS) { var m = lsObj(NR_KEY) || {}, at = Number(m[no]) || 0; return (at > 0 && nowS - at < NR_HOLD) ? at : 0; }
-  function paintNarashi() {
-    var b = $('btnNarashi'), box = $('narashiBox'), S = (lastStall && typeof lastStall === 'object') ? lastStall : null, nowS = Math.floor(Date.now() / 1000);
+  /* 紙 w1271（v425・本人 1-1 13:30〜13:35）：箱の中身を組む所を paintNarashi から出した（表の「箱」の行と「共通の列」も同じ数を使う）。
+     中身＝止まった枠（rows）＋貼り待ち（hari）＋枠 1270 のどの台も取れない仕事（hako＝panelView.nidaime.hako.items・{waku, kami, why, at}・止まった枠と同じ番号の物は二重に出さない）。n＝三つの和＝釦「箱 N件」の数。
+     at＝箱の中身を見た刻（止まった枠を見た刻と、列を読んだ刻の新しい方）・known＝どちらかの様子が届いているか */
+  function hakoNaka() {
+    var S = (lastStall && typeof lastStall === 'object') ? lastStall : null, nowS = Math.floor(Date.now() / 1000);
     var rows = (S && Array.isArray(S.rows)) ? S.rows.filter(function (x) { return x && /^[0-9]{1,5}$/.test(String(x.no)); }) : [];
     /* 枠 1197（v405・本人 12-29 19:05・21:02）：「消す」を送れた行はこの端末で隠す（kh_keshi に刻）。届いた state.json の一覧にもう無い枠の刻は捨てる（次に止まった時はまた出る）。隠した行は釦の件数からも引く */
     var kh = lsObj(KS_KEY) || {}, khAll = rows.map(function (x) { return String(x.no); }), khCut = Object.keys(kh).filter(function (k) { return S && khAll.indexOf(k) < 0; });
@@ -382,7 +374,17 @@
     rows = rows.filter(function (x) { return !(x.nos || [String(x.no)]).some(function (n) { return kh[n]; }); });
     var hari = hasTe ? rows.filter(function (x) { return x.te === true; }) : [];
     if (hasTe) { rows = rows.filter(function (x) { return x.te !== true; }); }
-    if (b) { b.textContent = rows.length ? '鳴らし直す ' + rows.length + '件' : '鳴らし直す'; b.setAttribute('aria-expanded', narashiOpen ? 'true' : 'false'); }
+    var KD = (typeof lastKanshiD !== 'undefined') ? lastKanshiD : null, nv = (KD && KD.panelView && KD.panelView.nidaime && typeof KD.panelView.nidaime === 'object') ? KD.panelView.nidaime : null;
+    var HK = (nv && nv.hako && typeof nv.hako === 'object' && Array.isArray(nv.hako.items)) ? nv.hako : null, mine = {};
+    rows.concat(hari).forEach(function (x) { (x.nos || [String(x.no)]).forEach(function (n) { mine[String(Number(n))] = 1; }); });
+    var hako = HK ? HK.items.filter(function (x) { return x && /^[0-9]{1,5}$/.test(String(x.waku)) && !mine[String(Number(x.waku))]; }) : [];
+    var at = Math.max((S && Number(S.at) > 0) ? Number(S.at) : 0, (HK && nv && Number(nv.fetchedAt || nv.at) > 0) ? Number(nv.fetchedAt || nv.at) : 0);
+    return { S: S, nowS: nowS, rows: rows, hari: hari, hako: hako, n: rows.length + hari.length + hako.length, at: at, known: !!(S || HK) };
+  }
+  function paintNarashi() {
+    var b = $('btnNarashi'), box = $('narashiBox'), H = hakoNaka(), S = H.S, nowS = H.nowS, rows = H.rows, hari = H.hari, hako = H.hako;
+    if (b) { b.textContent = H.n ? '箱 ' + H.n + '件' : '箱'; b.setAttribute('aria-expanded', narashiOpen ? 'true' : 'false'); }
+    if (typeof lastKanshiD !== 'undefined' && lastKanshiD) { try { paintDai(); } catch (e) { } }   /* 表の「箱」の行と「共通の列」を釦の数と同じにそろえる（「消す」で隠した行も同じ時に引く） */
     if (!box) { return; } box.hidden = !narashiOpen; if (!narashiOpen) { return; }
     var rowH = function (x, go) {
       var no = String(x.no), st = narashiSent[no], at = narashiAt(no, nowS), lab = st ? st.t : (at ? '鳴らした ' + hmJst(at) : '鳴らす'), off = !!(st && st.busy) || !!at;
@@ -393,7 +395,9 @@
     };
     box.innerHTML = '<div class="sh-h">止まった枠（見込みの刻を過ぎて段が進んでいない）' + (S && Number(S.at) > 0 ? '・' + hmJst(S.at) + ' に見た' : '') + '</div>'
       + (rows.length ? rows.map(function (x) { return rowH(x, true); }).join('') : '<p class="sh-i">' + (S ? (hari.length ? '鳴らせば動く枠は無い。' : '止まった枠は無い。') : '止まった枠の様子がまだ届いていない（VAIO の見張りが次に state.json を書くと出る）。') + '</p>')
-      + (hari.length ? '<div class="sh-h">貼り待ち ' + hari.length + '件</div>' + hari.map(function (x) { return rowH(x, false); }).join('') : '');
+      + (hari.length ? '<div class="sh-h">貼り待ち ' + hari.length + '件</div>' + hari.map(function (x) { return rowH(x, false); }).join('') : '')
+      /* 紙 w1271（v425）：枠 1270 のどの台も取れない仕事（列から外れて箱に在る物・どの台も取らない）。枠の番号・紙の名・取れなかった訳・箱に入った刻 */
+      + (hako.length ? '<div class="sh-h">どの台も取れない仕事 ' + hako.length + '件</div>' + hako.map(function (x) { var kami = Array.isArray(x.kami) ? x.kami.join('・') : ''; return '<div class="sh-i ht-i"><span class="ht-b"><span class="sh-t">枠 ' + esc(String(x.waku)) + (Number(x.at) > 0 ? '・' + hmJst(x.at) + ' に箱へ' : '') + '</span>' + (kami ? '<span class="sh-m nr-why">' + esc(kami) + '</span>' : '') + (x.why ? '<span class="sh-m nr-why">訳：' + esc(String(x.why)) + '</span>' : '') + '</span></div>'; }).join('') : '');
   }
   /* 枠 1135（v385）：休みの一行と釦の送り（yasumiSend・押しの受け）は、監視の図（paintKanshi）より前へ移した（図は見るだけ・枠 1118 の決め。中身は v384 のまま） */
   /* 枠 1115 足し1 の 3・4（v384）：監視の箱の下に、一代目の休みの一行（見張り中／休み（手・HH:MM まで）／休み（自動））と、Claude を通さない手の入り切りの釦（休ませる／起こす）。
@@ -469,7 +473,12 @@
     var kB = $('daiBoxK');   /* 枠 1184（v397）：テーブルの行の右の四角＝上「確認時間」・下＝foot.retsu.at の刻（daiView の kyouBox）・色はテーブルの行の字と同じ・刻が無い時は字を出さない */
     if (kB) { var KB = (kn === null || kn === undefined) ? null : (V.kyouBox || null); kB.innerHTML = KB ? '<span class="dai-top">' + esc(KB.top) + '</span><span class="dai-sub">' + esc(KB.sub || '') + '</span>' : ''; CS.forEach(function (c) { kB.classList.remove(c); }); if (KB) { kB.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); } }
     var zR = $('daiRowZ'), zL = $('zenLine');   /* 枠 1183（v396）：表の一番下の「全部」の行（待ちだけ＝1台目＋2台目＋テーブル・今やっている仕事は混ぜない・色はテーブルの行と同じ）。紙 w1262（v424・本人 1-1 09:53〜09:54）：字を「全部」から「共通の列」に（数・色・右の四角はそのまま） */
-    if (zR && zL) { var zn = (V.zen === null || V.zen === undefined) ? null : V.zen; zR.hidden = zn === null; zL.innerHTML = '<span class="dai-n">共通の列</span>' + (zn === null ? '' : daiWaitOnly(zn)); CS.forEach(function (c) { zL.classList.remove(c); }); zL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }
+    /* 紙 w1271（v425・本人 1-1 13:30〜13:35）：テーブルと共通の列の間の「箱」の行（待ちの欄に箱の件数＝釦「箱 N件」と同じ hakoNaka の n・色はテーブルの行と同じ）と右の四角（上「確認時間」・下＝箱の中身を見た刻・今日なら HH:MM）。
+       箱の様子が一つも届いていない時は行ごと出さない。「共通の列」は箱に落ちて列から外れた分も足す（1台目＋2台目＋テーブル＋箱） */
+    var HN = hakoNaka(), hR = $('daiRowH'), hL = $('hakoLine'), hB = $('daiBoxH'), hc = 'dai-' + ((V.rows[0] && V.rows[0].c) || 'mada');
+    if (hR && hL) { hR.hidden = !HN.known; hL.innerHTML = '<span class="dai-n">箱</span>' + (HN.known ? daiWaitOnly(HN.n) : ''); CS.forEach(function (c) { hL.classList.remove(c); }); hL.classList.add(hc); }
+    if (hB) { var hnow = Math.floor(Date.now() / 1000), hsub = HN.at > 0 ? (new Date((HN.at + 9 * 3600) * 1000).getUTCDate() === new Date((hnow + 9 * 3600) * 1000).getUTCDate() && hnow - HN.at < 86400 ? hmJst(HN.at) : core().mdhm(HN.at)) : ''; hB.innerHTML = (HN.known && hsub) ? '<span class="dai-top">確認時間</span><span class="dai-sub">' + esc(hsub) + '</span>' : ''; CS.forEach(function (c) { hB.classList.remove(c); }); if (HN.known && hsub) { hB.classList.add(hc); } }
+    if (zR && zL) { var zn = (V.zen === null || V.zen === undefined) ? null : V.zen + HN.n; zR.hidden = zn === null; zL.innerHTML = '<span class="dai-n">共通の列</span>' + (zn === null ? '' : daiWaitOnly(zn)); CS.forEach(function (c) { zL.classList.remove(c); }); zL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }
     var zB = $('daiBoxZ');   /* 枠 1195（v400・本人 12-29 19:01）：全部の行の右の四角＝テーブルの四角と同じ物（同じ kyouBox＝上「確認時間」・下＝foot.retsu.at の刻・色も同じ）。刻が無い時はテーブルの四角と同じく字を出さない */
     if (zB) { var ZB = (zn === null || zn === undefined) ? null : (V.kyouBox || null); zB.innerHTML = ZB ? '<span class="dai-top">' + esc(ZB.top) + '</span><span class="dai-sub">' + esc(ZB.sub || '') + '</span>' : ''; CS.forEach(function (c) { zB.classList.remove(c); }); if (ZB) { zB.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); } }
   }
@@ -633,7 +642,6 @@
     /* 枠 886（v353）→ 枠 965（v367）：五段目の一つ目は「案 N件」（押すと棚の案の一覧を下に開く）。「一番上を当てる」（『ateru』の送り）は外した（置き場の待ちが 0 になった・枠 964） */
     (function () { var ob = $('btnOkiba'); if (ob) { ob.addEventListener('click', function () { okibaOpen = !okibaOpen; paintOkiba(); }); } })();
     (function () { var mb = $('btnOmosa'); if (mb) { mb.addEventListener('click', function () { omosaOpen = !omosaOpen; paintOmosa(); }); } })();   /* 紙 1896（v416） */
-    (function () { var hb = $('btnHako'); if (hb) { hb.addEventListener('click', function () { hakoOpen = !hakoOpen; paintHako(); }); } })();   /* 紙 w1270（v425） */
     (function () { var ox = $('okibaBox'); if (ox) { ox.addEventListener('click', function (e) { var t = e.target; while (t && t !== ox && !(t.classList && t.classList.contains('hk-go'))) { t = t.parentNode; } if (t && t !== ox) { hikaeOpen = !hikaeOpen; hikaeTop = 0; paintOkiba(); } }); } })();   /* 枠 1214（v405）：箱の中の「控え N件」の開け閉め（箱は塗り直すので押しは箱で一度受ける） */
     /* 枠 998（v373）：「置き場 N件」は上の 10 件を開け閉めする。箱の中の「棚へ」は一件ずつ『horitana <id>』を送る（箱は塗り直すので、押しは箱で一度受ける） */
     (function () { var kb = $('btnKanshi'); if (kb) { kb.addEventListener('click', function () { kanshiOpen = !kanshiOpen; paintKanshi(); }); } })();   /* 枠 1067・1068（v379）：監視の釦 */
@@ -882,8 +890,7 @@
   /* 枠 853（v343）：釦の並べ直し。二つ続けて押すと場所を入れ替える（行をまたいでも一つと一つなので、各段の数は変わらない）。並びは kh_btn_order にこの端末だけ残す。 */
   (function () {
     /* 枠 1219（v406）：四段目（askRow）を外したので段は三つ。前の並び（四つの段）の控えは段の数が違うので読まず、今の並びが出る（並べ直した後の三つの段の控えは今まで通り読む） */
-    /* 紙 w1270（v425）：四段目（hakoRow・箱と空き三つ）を足したので段は四つ。前の三つの段の控えは段の数が違うので読まず、今の並びが出る */
-    var KEY = 'kh_btn_order', ROWS = ['halfRow', 'shotsRow', 'ihenRow', 'hakoRow'], on = false, sel = null;
+    var KEY = 'kh_btn_order', ROWS = ['halfRow', 'shotsRow', 'ihenRow'], on = false, sel = null;
     var rowEls = function () { return ROWS.map(function (id) { return id === 'shotsRow' ? document.querySelector('.shotsrow.btn4row') : document.getElementById(id); }); };
     var ids = function (r) { return Array.prototype.map.call(r.children, function (c) { return c.id || ''; }); };
     var save = function () { try { localStorage.setItem(KEY, JSON.stringify(rowEls().map(ids))); } catch (e) { } };
