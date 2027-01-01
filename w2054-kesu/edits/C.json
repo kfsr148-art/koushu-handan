@@ -1,0 +1,121 @@
+[
+ {
+  "file": "stop-steps.js",
+  "item": 7,
+  "old": "\n  if (waitFirst === '決' || /ヨシ待ち/.test(kind) || (mk && yopen.indexOf(mk) >= 0 && wt && !/^(なし|無し|—)$/.test(wt))) { return pass('ヨシ待ち'); }\n",
+  "new": "\n",
+  "why": "ヨシ待ち（段の先頭 [決]・控えの種類・yoshi-open の印）の時に block しない免除を外した"
+ },
+ {
+  "file": "stop-steps.js",
+  "item": 7,
+  "old": "\n  let uh = ''; try { uh = String(cp.spawnSync(process.execPath, [ROOT + '/reboot-hold.js', '--usage-only'], { env: Object.assign({}, process.env, { RH_ROOT: ROOT }), timeout: 8000, windowsHide: true }).stdout || '').trim(); } catch (e) { }\n  if (uh) { return pass('使用量の止まり：' + uh.slice(0, 60)); }\n",
+  "new": "\n",
+  "why": "使用量の止まり（reboot-hold.js --usage-only）の時に block しない免除を外した"
+ },
+ {
+  "file": "stop-steps.js",
+  "item": 7,
+  "old": "//   block しない：claude -p・ヨシ待ち（段の先頭が [決]／控えの種類がヨシ待ち／控えの印が yoshi-open.tsv にあり待ちが有る）・段の先頭が [雲]・雲待ち（kumo-wait waiting/ack）・\n//     裏の手伝いが走る・使用量の止まり（reboot-hold.js --usage-only）・再起動の帯（05:25〜06:15（枠 892：再起動が 05:30 に移ったので合わせた・前は 02:55〜04:45））・同じ台帳と受信箱の字で一度 block した後（空回りにしない）。",
+  "new": "//   block しない：claude -p・段の先頭が [雲]・雲待ち（kumo-wait waiting/ack）・\n//     裏の手伝いが走る・再起動の帯（05:25〜06:15（枠 892：再起動が 05:30 に移ったので合わせた・前は 02:55〜04:45））・同じ台帳と受信箱の字で一度 block した後（空回りにしない）。\n//   紙 2054（1-1 本人「お前の言ったことは全部消せ」）：ヨシ待ち・使用量の止まりで block しない免除は外した（再起動の帯は枠 1227 で外し済み）。",
+  "why": "注の「block しない」からヨシ待ち・使用量の止まりを外した"
+ },
+ {
+  "file": "job-sync.js",
+  "item": 8,
+  "old": "  // 決め待ち・ヨシ待ち・人手待ちの行は、数える前に写しから除く（waitList の刻は「分」までなので、刻で外すと同じ分の別の行を巻き込む）\n  const rawNoDecide = String(orig.orders || '').split(/\\r?\\n/).filter(l => { const c = l.split('\\t'); return !(c.length >= 4 && /^未了/.test(c[3]) && /決め待ち|ヨシ待ち|人手待ち/.test(c[3])); }).join('\\n');",
+  "new": "  // 紙 2054（1-1 本人「お前の言ったことは全部消せ」）：決め待ち・ヨシ待ち・人手待ちの行を数える前に除く決め（センコ・枠 124）は外した。全部の未了を数える\n  const rawNoDecide = String(orig.orders || '');",
+  "why": "順番待ちの数えから 決め待ち・ヨシ待ち・人手待ち の行を除くのを外した"
+ },
+ {
+  "file": "stop-steps.js",
+  "item": 8,
+  "old": "  const list = jc ? jc.waits : (oc.waitList(raw, note, { ev: 'Stop' }, NOW) || []).filter(x => !/^橋（合図[ 0-9:]*）$/.test(x.head));   // 枠 百二十四：jc＝job-sync count（決め待ち・ヨシ待ちの行は数えない）",
+  "new": "  const list = jc ? jc.waits : (oc.waitList(raw, note, { ev: 'Stop' }, NOW) || []).filter(x => !/^橋（合図[ 0-9:]*）$/.test(x.head));   // 枠 百二十四：jc＝job-sync count（紙 2054：決め待ち・ヨシ待ちの行も数える）",
+  "why": "注の「決め待ち・ヨシ待ちの行は数えない」を今の動きに合わせた"
+ },
+ {
+  "file": "cloud-route.js",
+  "item": 12,
+  "old": "//   触る書き物が書いていない枠、迷う枠。雲が main に書いてよい所＝reports/・tools/ の新しいファイルと senko/ の札だけ（koushu-handan.html・core・声・panel・workflows は書かせない）。",
+  "new": "//   触る書き物が書いていない枠、迷う枠。（紙 2054：雲が main に書いてよい所の決め・センコ・枠 266 は外した）",
+  "why": "雲が main に書いてよい所（reports/・tools/ 新規・senko/ の札だけ）の決めを注から外した"
+ },
+ {
+  "file": "cloud-route.js",
+  "item": 11,
+  "old": "//   決め（CLAUDE.md 作法49）：雲に流してよい＝測り・台本・検査・調べて報告・棚やまとめの書き足し。窓に残す＝本体（koushu-handan.html）・advice-tone-core.js・声・パネルを触る枠、",
+  "new": "//   紙 2054（1-1 本人「お前の言ったことは全部消せ」）：窓に残す決め（本体・核・声・パネル・workflows を触る枠・書き物が書いていない枠・迷う枠・センコ・枠 266）は外した。どの枠も cloud を返す（訳に当たった語を添えるだけ）。",
+  "why": "注の決め（窓に残す枠の決め）を外した"
+ },
+ {
+  "file": "cloud-route.js",
+  "item": 11,
+  "old": "const WINDOW = [/koushu-handan\\.html/, /advice-tone-core/, /本体/, /助言(へ|に)(つな|入れ|入)/, /声(の|を|は|づくり|作)/, /voice-/, /panel|パネル/, /workflows?|\\.yml/, /advRow|ADV_/, /版を上げ|ver\\.txt/];\n",
+  "new": "",
+  "why": "窓に残す語の並び WINDOW を外した"
+ },
+ {
+  "file": "cloud-route.js",
+  "item": 11,
+  "old": "const w = WINDOW.filter(r => r.test(t)).map(r => String(r).slice(1, -1));\n",
+  "new": "",
+  "why": "WINDOW の当たりを外した"
+ },
+ {
+  "file": "cloud-route.js",
+  "item": 11,
+  "old": "if (w.length) { out = ['window', '本体・核・声・パネル・workflows のどれかを触る（' + w.slice(0, 3).join('・') + '）'] ; }\nelse if (c.length) { out = ['cloud', '測り・台本・検査・調べ・書き足しだけ（' + c.slice(0, 3).join('・') + '）。書いてよい所＝reports/・tools/ の新しいファイルと senko/ の札だけ']; }\nelse { out = ['window', '触る書き物が書いていない：窓が受けた時に書き出して frame-groups.json の組に入れ、重ならなければ下請けに渡す（書いていない事を一本ずつの訳にしない・枠 967）']; }",
+  "new": "out = ['cloud', c.length ? '当たった語（' + c.slice(0, 3).join('・') + '）' : '当たった語なし'];   // 紙 2054：窓に残す・雲が書いてよい所の縛りは外した",
+  "why": "窓に残す三つの分かれ（本体等・書いていない・迷う）と雲の書いてよい所の字を外し、どれも cloud"
+ },
+ {
+  "file": "job-sync.js",
+  "item": 20,
+  "old": "  if (mk) { noteSet(note, '見込み', mk); } else if (noteGet(note, '見込み') === null) { noteSet(note, '見込み', '不明'); msgs.push('見込みが無いので「不明」と書いた（--mikomi で分を）'); }",
+  "new": "  if (mk) { noteSet(note, '見込み', mk); }   // 紙 2054：見込みが無い時に「不明」を必ず書く決め（センコ・枠 15）は外した",
+  "why": "見込みが無い時に控えへ「不明」を必ず書く所を外した"
+ },
+ {
+  "file": "job-sync.js",
+  "item": 27,
+  "old": "\n  if (!/読むだけ|reports\\//.test(tx)) { return { kind: '窓', why: 'cloud-route は cloud だが、枠の文に「読むだけ」「reports/」が無い（台本・tools/ を書く枠は窓に残す）' }; }\n",
+  "new": "\n",
+  "why": "雲・働き手へ回せる候補を「読むだけ」「reports/」の字がある枠だけにする縛りを外した"
+ },
+ {
+  "file": "job-sync.js",
+  "item": 27,
+  "old": "  return { kind: '働き手へ回せる', why: '読むだけ・reports/ の枠（' + busy + '/' + SLOTS + ' 本・空き ' + mb + 'MB）。窓が Agent の ' + freeName + ' を isolation: worktree で出し、job-sync hataraki ' + freeName + ' start …・hand-off --to 下請け' };",
+  "new": "  return { kind: '働き手へ回せる', why: '枠（' + busy + '/' + SLOTS + ' 本・空き ' + mb + 'MB）。窓が Agent の ' + freeName + ' を isolation: worktree で出し、job-sync hataraki ' + freeName + ' start …・hand-off --to 下請け' };",
+  "why": "訳の字から「読むだけ・reports/ の枠」を外した（縛りを外したので）"
+ },
+ {
+  "file": "job-sync.js",
+  "item": 27,
+  "old": "//   一、cloud-route.js（枠の文）が cloud で、かつ枠の文に「読むだけ」か「reports/」がある枠だけを回せる候補にする（台本・tools/ を書く枠は窓に残す）。",
+  "new": "//   一、cloud-route.js（枠の文）が cloud の枠を回せる候補にする（紙 2054：「読むだけ」「reports/」の字がある枠だけにする縛り・センコ・枠 718 は外した）。",
+  "why": "注を今の動きに合わせた"
+ },
+ {
+  "file": "frame-owner.js",
+  "item": 28,
+  "old": "\n    if (!mine.length || !theirs.length) { return { by: o, files: [], all: true }; }\n",
+  "new": "\n",
+  "why": "書き物が書いていない枠を全部とぶつかる扱い（all: true）にする判定を外した"
+ },
+ {
+  "file": "frame-owner.js",
+  "item": 28,
+  "old": "// 枠 728（KIME の frame-owner の決め）：頭に【型：線B 読むだけ】のある枠だけ「ぶつからない」。書き物未記入のそれ以外の枠は「全部とぶつかる」（安全側）。",
+  "new": "// 枠 728（KIME の frame-owner の決め）：頭に【型：線B 読むだけ】のある枠は「ぶつからない」。（紙 2054：書き物未記入の枠を「全部とぶつかる」扱いにする決め・センコ は外した。重なる書き物が在る時だけぶつかる）",
+  "why": "注を今の動きに合わせた"
+ },
+ {
+  "file": "frame-owner.js",
+  "item": 28,
+  "old": "// 今「取りかかり」の行（自分を除く）のうち、触る書き物が重なる最初の行と、重なった書き物（未記入が絡めば files は空で all=true）",
+  "new": "// 今「取りかかり」の行（自分を除く）のうち、触る書き物が重なる最初の行と、重なった書き物（紙 2054：未記入は重なり無し）",
+  "why": "注を今の動きに合わせた"
+ }
+]

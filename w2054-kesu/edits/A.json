@@ -1,0 +1,14 @@
+[
+  {"file":"turn-mark.js","item":3,"old":"function isWake(p) { return /^(続けて|進めて|next)","new":"function isWake(p) { return false && /^(続けて|進めて|next)","why":"起こしの一言（next・続けて・進めて）を指示と数えない決め（枠75）を外した：isWake はいつも偽（紙 2054）"},
+  {"file":"hook-notice.ps1","item":3,"old":"if ($pw -match '^(続けて|進めて|next)","new":"if ($false -and $pw -match '^(続けて|進めて|next)","why":"起こしの一言を指示と数えない決め（枠75）を外した：$isWake を立てない（紙 2054）"},
+  {"file":"push-plan.ps1","item":4,"old":"$PUSH_QUIET_RE = @(","new":"$PUSH_QUIET_RE = @(); $PUSH_QUIET_RE_W2054 = @(","why":"quiet の見分け（手が要らない知らせを押さない・数えない・枠79）を空にした。前の並びは $PUSH_QUIET_RE_W2054 に残し、どこからも読まない"},
+  {"file":"push-plan.ps1","item":5,"old":"  if (-not $yo -and $n -ge $PUSH_DAILY_MAX) {","new":"  if ($false -and -not $yo -and $n -ge $PUSH_DAILY_MAX) {","why":"Send-PushNtfy の一日20件で止める判定を外した"},
+  {"file":"notify-record.ps1","item":5,"old":"        if ($cn -ge 20) {","new":"        if ($false -and $cn -ge 20) {   # 紙 2054：一日20件の上限（枠96）を外した","why":"status.md の「上限に達したので止めています」の字を出さない（上限は無い）"},
+  {"file":"notify-record.ps1","item":5,"old":"件（上限20件）。","new":"件。","why":"status.md の件数の行から「上限20件」を外した"},
+  {"file":"push-plan.ps1","item":6,"old":"  '延びています',","new":"  # 紙 2054：延びを押さない決め（枠96）を外した（前の字：'延びています'）","why":"延びを札だけにして押さない決め（枠96）を外した"},
+  {"file":"push-plan.ps1","item":6,"old":"  '^✅ 再起動の後の点検',","new":"  # 紙 2054：点検を押さない決め（枠96）を外した（前の字：'^✅ 再起動の後の点検'）","why":"再起動の後の点検を押さない決め（枠96）を外した"},
+  {"file":"push-plan.ps1","item":6,"old":"  '点検（返事不要）',","new":"  # 紙 2054：点検を押さない決め（枠96）を外した（前の字：'点検（返事不要）'）","why":"点検（返事不要）を押さない決め（枠96）を外した（使用量は件4 で外した）"},
+  {"file":"push-plan.ps1","item":22,"old":"  return ((Get-PushCount) -ge $PUSH_DAILY_MAX)","new":"  return $false   # 紙 2054：一日20件の上限（枠96）を外した（前の字：return ((Get-PushCount) -ge $PUSH_DAILY_MAX)）","why":"Test-PushCapped の上限の見分けを外した（いつも止まらない）"},
+  {"file":"turn-mark.js","item":50,"old":"(c0.nudged || !(now - Number(c0.since || now) > 600))","new":"!(now - Number(c0.since || now) > 600)","why":"段が10分超の促しの「一度だけ」（枠551）を外した：促した印で読み飛ばさない"},
+  {"file":"turn-mark.js","item":50,"old":"!c.nudged && now - Number(c.since || now) > 600)","new":"now - Number(c.since || now) > 600)","why":"段が10分超の促しの「一度だけ」（枠551）を外した：10分を超えた後は道具ごとに促す"}
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "file": "ura-sub.js",
+    "item": 1,
+    "old": "last: head(hb || j.last_assistant_message || '', 80), via:",
+    "new": "last: redact(String(hb || j.last_assistant_message || '').replace(/[\\r\\n\\t]+/g, ' ').replace(/[ ]{2,}/g, ' ').trim()), via:",
+    "why": "下請けの終わりの言葉を頭80字で切るのを外し、全文（伏せと空白の詰めだけ）を控える"
+  },
+  {
+    "file": "compare-dest.js",
+    "item": 2,
+    "old": "if (age >= TH[j.k] && !m.alerted) { say(j.k, j.word, age);",
+    "new": "{ say(j.k, j.word, age);",
+    "why": "食い違いが閾値の分だけ続くのを待つのと、一度だけ鳴らす（alerted）を外し、食い違いを見た回ごとに鳴らす"
+  },
+  {
+    "file": "beats-check.js",
+    "item": 13,
+    "old": "at: s.since, every: 30, grace: 0 };",
+    "new": "at: s.since, every: 1e-9, grace: 0 };",
+    "why": "版違いが30分続くのを待つのを外す（beats.js の late は every が無い行を飛ばすので、待ちの無い最小の値で繋ぐ）。版違いを見た次の回から赤と知らせ"
+  },
+  {
+    "file": "pages-watch.js",
+    "item": 21,
+    "old": "    if (sz.mb >= WARN_MB) {\n      const step = Math.floor((sz.mb - WARN_MB) / STEP_MB);\n      if (st.warnStep === undefined || step > st.warnStep) {\n        st.warnStep = step;\n        say('📦 公開の大きさが ' + sz.mb + 'MB（上限 1024MB）', '公開（GitHub Pages）の荷が ' + sz.mb + 'MB になりました（' + WARN_MB + 'MB を越えたので知らせます・上限は 1024MB で、越えると配りは何も言わずに落ちます）。\\n内訳：' + kinds + '\\n前の配りから太った物：' + (g.join('／') || '（取れない）') + '\\n消す・縮めるのは、本人が決めます（この見張りは知らせるだけ）。');\n      }\n    } else if (st.warnStep !== undefined) { st.warnStep = undefined; }\n",
+    "new": "    say('📦 公開の大きさが ' + sz.mb + 'MB（上限 1024MB）', '公開（GitHub Pages）の荷が ' + sz.mb + 'MB になりました（上限は 1024MB で、越えると配りは何も言わずに落ちます）。\\n内訳：' + kinds + '\\n前の配りから太った物：' + (g.join('／') || '（取れない）') + '\\n消す・縮めるのは、本人が決めます（この見張りは知らせるだけ）。');\n",
+    "why": "900MB を越えたら・50MB ごとに一枚の縛りを外し、配りが替わって大きさを読むたびに札を出す"
+  },
+  {
+    "file": "vaio-look.js",
+    "item": 23,
+    "old": "  if (NOW - last < 60 && !process.env.VL_NOW && !process.env.VL_RING) { return '1分以内に写したので何もしない'; }\n",
+    "new": "",
+    "why": "写しは1分に1度（vaio-look-last.txt の刻が60秒以内なら何もしない）の判定を外す"
+  },
+  {
+    "file": "digest-make.js",
+    "item": 25,
+    "old": "    if (lines.length >= 10) break;\n    const t = run(['show', 'FETCH_HEAD:' + n]);",
+    "new": "    const t = run(['show', 'FETCH_HEAD:' + n]);",
+    "why": "むだ帳の学んだ事を取る時の10行の上限（ファイルの回し）を外す"
+  },
+  {
+    "file": "digest-make.js",
+    "item": 25,
+    "old": "lines.push(l.trim()); if (lines.length >= 10) break;",
+    "new": "lines.push(l.trim());",
+    "why": "むだ帳の学んだ事を取る時の10行の上限（行の回し）を外す"
+  },
+  {
+    "file": "digest-make.js",
+    "item": 25,
+    "old": "c.lines.slice(0, 10).forEach(l => L.push(l));",
+    "new": "c.lines.forEach(l => L.push(l));",
+    "why": "むだ帳の学んだ事を一枚に写す時の10行の上限を外す"
+  },
+  {
+    "file": "denial-scan.js",
+    "item": 31,
+    "old": "if (sinceMs && (!ts || ts < sinceMs)) { return; }",
+    "new": "if (sinceMs && ts && ts < sinceMs) { return; }",
+    "why": "刻の無い断りの行を札に付けない判定を外す（刻の在る古い行だけ since で落とす）"
+  },
+  {
+    "file": "yt-shinchaku.js",
+    "item": 32,
+    "old": "  const room = Math.max(0, MAX - d.kicked);\n  const take = st.queue.splice(0, room);",
+    "new": "  const take = st.queue.splice(0);",
+    "why": "一日に起こす本数の上限（YT_DAILY_MAX・残りは次の日）を外し、待ち行列を全部その回に起こす"
+  }
+]

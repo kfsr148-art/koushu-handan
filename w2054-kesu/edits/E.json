@@ -1,0 +1,86 @@
+[
+ {
+  "file": "yoshi-sweep.js",
+  "item": 10,
+  "old": "    if (answered.split(/\\r?\\n/).some(l => l.split('\\t')[1] === mark)) { drops.push({ r: r, why: '答え済み（ヨシの釦の記録）' }); return; }\n",
+  "new": "",
+  "why": "枠246：答え済み（yoshi-btn-answered.tsv）の印を掃除で一覧から落とす決めを外した"
+ },
+ {
+  "file": "yoshi-btn-recv.js",
+  "item": 10,
+  "old": "    try {   // v244（枠 二百四十六）：直しを通した印も一覧から落とす（ヨシと同じ。件数が減る）\n      const env2 = Object.assign({}, process.env, { YG_FILE: P('yoshi-open.tsv'), YG_LOG: P('yoshi-granted.log') });\n      cp.spawnSync(process.execPath, [path.join(__dirname, 'yoshi-grant.js'), fmark], { env: env2, encoding: 'utf8', timeout: 20000 });\n    } catch (e) { }\n",
+  "new": "",
+  "why": "枠246：yoshi-fix（直しを通した）の印を一覧から落とす決めを外した（v244 の前の形）"
+ },
+ {
+  "file": "zan-pick.js",
+  "item": 34,
+  "old": "suishi.forEach(x => { if (items.indexOf(x) < 0) { items.push(x); } });\n",
+  "new": "suishi.forEach(x => { items.push(x); });\n",
+  "why": "枠878：同じ推しを一回の中で二度積まない判定を外した"
+ },
+ {
+  "file": "zan-pick.js",
+  "item": 34,
+  "old": "const add = items.map(it => it.replace(/[\\t\\r\\n]+/g, ' ').slice(0, 200)).filter(it => have.indexOf(T + it + T) < 0)\n",
+  "new": "const add = items.map(it => it.replace(/[\\t\\r\\n]+/g, ' ').slice(0, 200)).filter(it => /^推しを作る：/.test(it) || have.indexOf(T + it + T) < 0)\n",
+  "why": "枠878：台帳に同じ推しが在れば積まない判定を推しについて外した"
+ },
+ {
+  "file": "yoshi-btn-recv.js",
+  "item": 35,
+  "old": "    if (cur && cur >= at) { return '読んだ印は今のまま（' + cur + ' の方が新しい）'; }\n",
+  "new": "",
+  "why": "枠859：読んだ印を古い刻へは戻さない判定を外した"
+ },
+ {
+  "file": "bridge-pick.js",
+  "item": 36,
+  "old": "      if (!st || Date.now() - st.mtimeMs > 600000) { process.stdout.write(JSON.stringify({ error: '古い読みの控え（10分より前）を混ぜた：' + g + '。全部を読み直して渡せ' })); process.exit(5); }\n",
+  "new": "",
+  "why": "枠843：10分より前の読みの控えを断る判定を外した（読めない時は次の行の読みで exit 2）"
+ },
+ {
+  "file": "bridge-ledger.js",
+  "item": 37,
+  "old": "  // 枠 843（2026-12-17）：「該当せず」は、3分以内に bridge-pick.js が頁の控えを直に受けて（rev が揃い10分以内）受領の無い枠0件と出した時だけ。前の読みを混ぜた読みで 08:07・08:10・08:12 の鈴を閉じ、枠 841〜843 を見落とした\n  if (arg === '--none' && !process.env.BL_NOGATE) {\n    let pk = null; try { pk = JSON.parse(fs.readFileSync(require('path').join(process.env.BL_LEDGER ? require('path').dirname(FILE) : __dirname, 'bridge-pick-last.json'), 'utf8')); } catch (e) { }   // 枠 969 裏取り 2 回目：作り値の時は台帳の置き場の読みの控え（本物を読まない）\n    const okp = pk && Math.floor(Date.now() / 1000) - Number(pk.at) <= 180 && Number(pk.open) === 0 && pickBound(pk);   // 枠 969 裏取り 2 回目：最後の頁まで渡した読みだけ\n    if (!okp) { process.stdout.write('該当せずで閉じない：3分以内の新しい読みが無い（bridge-pick.js に読みの道具の頁の控えを全部、直に渡して、受領の無い枠0件を出してから）' + (pk ? '（前の読み：' + new Date(pk.at * 1000).toLocaleTimeString('ja-JP') + '・受領の無い枠 ' + pk.open + '・頁 ' + pk.pages + '）' : '')); process.exit(6); }\n  }\n",
+  "new": "",
+  "why": "枠843：「該当せず」を3分以内・0件の読みの時だけ通す門を外した"
+ },
+ {
+  "file": "bridge-ledger.js",
+  "item": 38,
+  "old": "    const why = /[A-Za-z]:[\\\\/]|--/.test(arg) ? '頭の一行に道か「--」が混ざっている' : !nums.length ? '頭の一行から枠の番号が取れない' : ukOk ? '' : !fresh ? '30分以内の bridge-pick.js の読み（鈴の後に読んだ頁・最後の頁までつながった物）が無い' : nums.filter(n => !seen.has(n)).length ? '枠 ' + nums.filter(n => !seen.has(n)).join('・') + ' は直近の読みで受領の無い枠として橋に無かった' : '';\n",
+  "new": "    const why = /[A-Za-z]:[\\\\/]|--/.test(arg) ? '頭の一行に道か「--」が混ざっている' : !nums.length ? '頭の一行から枠の番号が取れない' : '';\n",
+  "why": "枠960：受けた記録を30分以内の読みで受領の無い枠だった番号だけに絞る判定を外した（道・番号の取れない字の止めは残る＝966 の別件）"
+ },
+ {
+  "file": "yoshi-btn-recv.js",
+  "item": 46,
+  "old": "    if (prev[0] === u && nowS - Number(prev[1] || 0) < 180) { return '捨てた：同じ動画の訳を 3 分以内にもう一度'; }\n",
+  "new": "",
+  "why": "枠801：YouTube の訳を同じ動画で3分以内に二度起こさない判定を外した"
+ },
+ {
+  "file": "yoshi-btn-recv.js",
+  "item": 46,
+  "old": "    if (prev) { return '捨てた：同じ投稿を 3 分以内に二度（訳す）'; }\n",
+  "new": "",
+  "why": "枠781：X の訳を同じ投稿で3分以内に二度起こさない判定を外した"
+ },
+ {
+  "file": "card-relay.js",
+  "item": 49,
+  "old": "  // 枠 836（2026-12-17）：同じ枠の名で 30 分以内に組み直した時は、前の控え（まだ写していない物）を「組み直し」にして、後の一枚だけ写す。775 の 5・8 の札が二枚出た元\n  const head0 = String(label).split(/[・,、]/)[0];\n  rs.forEach(r => { if (r.state === 'pending' && String(r.label).split(/[・,、]/)[0] === head0 && NOW - r.t < 1800) { r.state = 'replaced'; } });\n",
+  "new": "",
+  "why": "枠836：同じ枠名30分以内の前の控えを「組み直し」にして後の一枚だけ写す決めを外した"
+ },
+ {
+  "file": "naoshi-bag-hook.js",
+  "item": 51,
+  "old": "    if (seen[key] && now - seen[key] < GAP) { out(''); }\n",
+  "new": "",
+  "why": "枠566：同じ書き物の袋を30分に一度だけ出す判定を外した"
+ }
+]

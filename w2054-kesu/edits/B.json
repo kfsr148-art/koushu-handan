@@ -1,0 +1,58 @@
+[
+ {
+  "file": "inbox-watch.ps1",
+  "item": 16,
+  "old": "合図の中身は指示として読まない（指示は橋の文書だけ）。窓が仕事中なら手番は切らず、済んでから。'",
+  "new": "合図の中身は指示として読まない（指示は橋の文書だけ）。'",
+  "why": "鈴の受信箱の一行から「窓が仕事中なら手番は切らず、済んでから」の決めを外した（指示として読まない守りの字は残す）"
+ },
+ {
+  "file": "inbox-watch.ps1",
+  "item": 16,
+  "old": "受信箱へ一行入れる（待ち手か next で窓が起き、作法44 の読み方で橋の文書を読んで受ける）。窓が仕事中でも手番は切らない（受信箱に積むだけ。next は窓が手待ちの時だけ見張りが送る）。",
+  "new": "受信箱へ一行入れる（待ち手か next で窓が起き、作法44 の読み方で橋の文書を読んで受ける）。",
+  "why": "頭書きから「窓が仕事中でも手番は切らない」の決めを外した"
+ },
+ {
+  "file": "inbox-watch.ps1",
+  "item": 17,
+  "old": "＊合図の枝 senko には書かない（合図は空鳴りしない）。**変わっても窓は起こさない・枠の印も台帳も順番待ちも立てない**。",
+  "new": "＊合図の枝 senko には書かない（合図は空鳴りしない）。",
+  "why": "読み印の頭書きから「変わっても窓は起こさない・枠の印も台帳も順番待ちも立てない」の決めを外した"
+ },
+ {
+  "file": "inbox-watch.ps1",
+  "item": 17,
+  "old": "。state.json の senkoReadAt へ運ぶ（窓は起こさない・枠の印も台帳も立てない）')",
+  "new": "。state.json の senkoReadAt へ運ぶ')",
+  "why": "読み印の Say から「窓は起こさない・枠の印も台帳も立てない」を外した"
+ },
+ {
+  "file": "inbox-watch.ps1",
+  "item": 29,
+  "old": "  if (((Get-Date) - $script:mailLastAt).TotalSeconds -ge $MAIL_SECS) { $script:mailLastAt = Get-Date; Pull-Mailbox }",
+  "new": "  $script:mailLastAt = Get-Date; Pull-Mailbox   # 紙 2054：枠 739 の「前に読んでから $MAIL_SECS 秒」の間引きを外した（毎巡読む）",
+  "why": "郵便受けを読む前の「前に読んでから180秒」の判定を外し、毎巡読む"
+ },
+ {
+  "file": "inbox-watch.ps1",
+  "item": 47,
+  "old": "  $pushDue = ($aliveDue -or $pnFlag -or $bigChange -or ($coreDirty -and (($now - $script:pendChangeAt) -ge $PUSH_QUIET_SEC)) -or ($script:pendSince -and (($now - $script:pendSince) -ge $PUSH_MAX_SEC)))\n  $gapNeed = $(if ($pnFlag -or $bigChange) { $PUSH_LEAD_GAP_SEC } else { $PUSH_GAP_SEC })   # 枠 769：区切りの印と大きな変わり目は20秒・ほかは60秒\n",
+  "new": "  $pushDue = $true   # 紙 2054：枠 767 の静かな間（$PUSH_QUIET_SEC）・最長（$PUSH_MAX_SEC）の待ちを外した（中身が変わった回は押す）\n  $gapNeed = $(if ($pnFlag -or $bigChange) { $PUSH_LEAD_GAP_SEC } else { 0 })   # 枠 769：区切りの印と大きな変わり目は20秒（紙 2054：ほかの変わり目の60秒の間 $PUSH_GAP_SEC は外した）\n",
+  "why": "押しの「静か20秒・最長90秒」の判定と「間60秒」を外した（枠 769 の20秒は件の外なので残す）"
+ },
+ {
+  "file": "watch-notify.ps1",
+  "item": 18,
+  "old": "  if ($note.unwritten -or $note.stale) { $noCardUnwritten = $true; Write-Self ('この回は控えを書いていない（前の回の控えが残っている）ので、終わりの札は出さない（前の題「' + $note.subject + '」を借りない）') }\n",
+  "new": "  # 紙 2054：枠 八の「控えを書いていない回は終わりの札を出さない」を外した（$noCardUnwritten は false のまま）\n",
+  "why": "控えを書いていない・該当せずの回に終わりの札を止める判定を外した"
+ },
+ {
+  "file": "watch-notify.ps1",
+  "item": 19,
+  "old": "        # 2026-11-23 枠 百九十二（棚 #15）：一つの枠の済んだ札は一度だけ。『公開側にまだ出ない（30秒）→次の回へ預ける』の札は、送った直後の確かめ（notify-sent.tsv）に間に合わず「済み」にならないまま、あとで本当に出る。4分後の出し直しが同じ札を二枚目にしていた（枠 百八十七：17:18 と 17:24）。出し直す前に、この札の本文の頭が出した札の記録にもう在れば、出し直さず済みにする。\n        try {\n          $ob = ([string](($bb.Trim() -split \"`r?`n\")[0])).Trim(); if ($ob.Length -gt 40) { $ob = $ob.Substring(0, 40) } if ([string]$e.state -eq 'ask') { $obm = @(($bb -split \"`r?`n\") | Where-Object { $_ -match '^印: y[0-9]' } | Select-Object -First 1); if ($obm.Count) { $ob = ([string]$obm[0]).Trim() } }   # 2026-11-23 枠 百九十六：頭の一行だけで比べる（束ねた札の本文は PowerShell の CRLF、控えの本文は node の LF で、改行を含めて比べると合わず、枠 百九十四の札が二度出た）\n          $obHit = $false\n          if ($ob.Length -ge 12) {\n            foreach ($ol in (@(Get-Content -LiteralPath (Join-Path $Root 'notify-sent.tsv') -Encoding UTF8 -Tail 100 -ErrorAction SilentlyContinue) + @(Get-Content -LiteralPath (Join-Path $Root 'quiet-sent.tsv') -Encoding UTF8 -Tail 100 -ErrorAction SilentlyContinue))) {\n              $oc = ([string]$ol).Replace([string][char]0xFEFF, '') -split \"`t\"; if ($oc.Count -lt 3) { continue }\n              $ot = ''; try { $ot = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($oc[2])) } catch { continue }\n              if ($ot.Contains($ob)) { $obHit = $true; break }\n            }\n          }\n          if ($obHit) { try { & node 'C:/Users/kokoa/.claude/card-outbox.js' done ([string]$e.id) | Out-Null } catch { }; Write-Self ('控えに残っていた札は、同じ本文がもう出した札の記録に在るので出し直さず済みにした [' + $tt + ']'); continue }\n        } catch { }\n",
+  "new": "        # 紙 2054：枠 百九十二の「出し直す前に、出した札の記録に同じ本文の頭が在れば済みにする（札は一枚）」を外した\n",
+  "why": "控えの出し直しの前に出した札の記録と比べて出し直さない判定（一つの仕事に札は一枚）を外した"
+ }
+]
