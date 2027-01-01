@@ -29,13 +29,15 @@
 
 | ファイル | 中身 |
 |---|---|
-| `moto/kakari.js` | 前の字（二代目の本物＝w1270 の後・SHA256 `0da3e441…`） |
-| `ato/kakari.js` | 後の字（SHA256 `2eba2c7e…`）＝ `node ireru1271.js --file moto/kakari.js --out-dir ato` の出力 |
+| `moto/kakari.js` | 前の字（二代目の本物＝w1270 と w1272 の後・SHA256 `ba0e69a3…`） |
+| `ato/kakari.js` | 後の字（SHA256 `cf87928d…`）＝ `node ireru1271.js --file moto/kakari.js --out-dir ato` の出力 |
 | `ireru1271.js` | 入れる台本（英字だけ）。目印がそれぞれ一度だけ在る時だけ置き替える（9 か所）。写し `kakari.js.w1271-mae`・node --check が落ちれば戻す・もう入っていれば `ALREADY:`・w1270 が無ければ `STOP:` |
 | `kekka-tameshi1271.txt` | 後の字の出力（RESULT: ALL OK） |
 | `kekka-tameshi1271-moto.txt` | 前の字で同じ試し（RESULT: FAIL 21：止まった枠は列に残り、取られ、oseru も通した） |
 
-本物の `~/.claude/kakari.js`（二代目）へは `--dry` だけ回した（1-1・9 か所とも一度だけ在り node --check 通る・何も書いていない）。本物の `state.json` を `tomariNo` で読めるのも見た（読むだけ・その時の止まった枠は 1247 の一件で、列には無い）。
+本物の `~/.claude/kakari.js`（二代目）へは `--dry` だけ回した（1-1・9 か所とも一度だけ在り node --check 通る・何も書いていない）。
+
+続き2（1-1 14:10）：二代目の本物に枠 1272 が `dan` を足し、`module.exports = { dan, ageru, …` になったので、9 か所目の目印を `module.exports = { ` だけにした。`moto/` を今の本物（w1272 の後）の写しに替え、`ato/` を作り直して試しを回し直した（後の字 ALL OK・前の字 FAIL 21）。本物へは `--dry` だけ（9 か所とも一度・node --check 通る）。本物の `state.json` を `tomariNo` で読めるのも見た（読むだけ・その時の止まった枠は 1247 の一件で、列には無い）。
 
 ## 入れる（二代目・一代目とも同じ一行）
 この紙の作業場の決まりでは `~/.claude` を書けないので、まだ入れていない。

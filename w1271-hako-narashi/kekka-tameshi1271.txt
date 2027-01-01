@@ -1,4 +1,4 @@
-kakari.js: w1271-hako-narashi\ato\kakari.js
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\1\w1271-hako-narashi\ato\kakari.js
 OK   T ima of the second: its own stalled 1273 left the queue into the box (["1272","1273"])
 OK   T 1247 held by the first is left to the first
 OK   T ima of the first: 1247 let go and left the queue into the box
@@ -22,7 +22,7 @@ OK   DOUJI round 1: every other frame taken exactly once (7 takes, torn reads 0)
 OK   DOUJI round 1: no frame lost (items + box = 10)
 OK   DOUJI round 1: hakoKazu ochi = 3
 OK   DOUJI round 2: the 3 stalled frames are in the box once each, never taken
-OK   DOUJI round 2: every other frame taken exactly once (7 takes, torn reads 1)
+OK   DOUJI round 2: every other frame taken exactly once (7 takes, torn reads 0)
 OK   DOUJI round 2: no frame lost (items + box = 10)
 OK   DOUJI round 2: hakoKazu ochi = 3
 RESULT: ALL OK

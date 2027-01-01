@@ -847,7 +847,29 @@ function ageru(st, waku, tier) {
     return { waku: x.waku, kara: danNa(mae), tier: t, dan: danNa(t) };
   });
 }
-module.exports = { tomariNo, tomariOtosu, ageru, saigoMae, saigoMaeMiru, modosu, hakoIreru, hakoOf, kamiMiru, ireruKami, tochuu, wakuOfKami, michiOfText, yareruOf, yareruMiru, yarenaiIma, TOCHUU_MAX, jouA, oshitaMiru, ireru, toru, toruNa, kaesu, sumi, ima, saisaki, bubunIreru, toruBubun, bubunSumi, saisakiOwari, tierOfHead, fuda, nobasu, hanasu, dare, mieru, oseru, wakuOfText, juni, dirStore, ghStore, SYS_HEAD, MEM_MIN, IKI_KIRE };
+// w1272 (paper w1272-retsu-botan): dan <frame> --tier N, from the panel's button (3 / 2 / 0 / -1 only). The tier changes like ageru,
+//   but the top flag (saisaki) is raised only when the frame has an unfinished part (bubun): a flag over a frame with no part stops
+//   both machines and nobody can take it (1268, 1-1 12:53-13:01). A tier-3 frame with no part just stays; the others go on.
+//   When the flagged frame leaves tier 3, the flag goes to the next tier-3 frame that has an unfinished part, or is lowered.
+function dan(st, waku, tier) {
+  const t = Number(tier);
+  if (String(tier == null ? '' : tier).trim() === '' || !(t === 3 || t === 2 || t === 0 || t === SAIGO)) return { dame: true, why: '--tier は 3・2・0・-1' };
+  const aki = y => (y.bubun || []).some(b => b && !b.sumi);
+  return kawaru(st, P_NARABI, EMPTY_N, d => {
+    const x = d.items.find(y => y.waku === String(waku));
+    if (!x) return { kakanai: true, nashi: true };
+    const mae = tierOf(x), hata = hataOf(d);
+    let ato = hata;
+    if (t === 3 && !hata && !x.sumi && aki(x)) ato = x.waku;
+    if (hata === x.waku && t !== 3) { const n = juni(d.items).find(y => y !== x && tierOf(y) === 3 && !y.sumi && aki(y)); ato = n ? n.waku : null; }
+    if (mae === t && ato === hata) return { kakanai: true, waku: x.waku, tier: t, dan: danNa(t), onaji: true };
+    if (mae !== t) { x.tier = t; x.sys = 0; }
+    if (ato !== hata) d.saisaki = ato ? { waku: ato, at: nowS() } : null;
+    kirokuKaku(d, { ji: 'dan', waku: x.waku, kara: mae, made: t });
+    return { waku: x.waku, kara: danNa(mae), tier: t, dan: danNa(t), hata: ato };
+  });
+}
+module.exports = { tomariNo, tomariOtosu, dan, ageru, saigoMae, saigoMaeMiru, modosu, hakoIreru, hakoOf, kamiMiru, ireruKami, tochuu, wakuOfKami, michiOfText, yareruOf, yareruMiru, yarenaiIma, TOCHUU_MAX, jouA, oshitaMiru, ireru, toru, toruNa, kaesu, sumi, ima, saisaki, bubunIreru, toruBubun, bubunSumi, saisakiOwari, tierOfHead, fuda, nobasu, hanasu, dare, mieru, oseru, wakuOfText, juni, dirStore, ghStore, SYS_HEAD, MEM_MIN, IKI_KIRE };
 
 if (require.main === module) {
   const a = process.argv.slice(2), st = store(), who = me(), out = o => console.log(JSON.stringify(o));
@@ -861,6 +883,7 @@ if (require.main === module) {
     else if (a[0] === 'tochuu') { const k = argOf('--kami'); const r = k ? tochuu(st, who, a[1], k, argOf('--moto') || '') : { dame: true, why: '--kami <残りの紙の道> が無い' }; out(r); if (r.dame) process.exitCode = 2; }
     else if (a[0] === 'modosu') { const r = modosu(st, who, a[1], kamiOpt()); out(r); if (r.dame) process.exitCode = 2; else if (r.nashi || r.nai) { console.error('kakari: ' + r.why); process.exitCode = 6; } }   // w1270: out of the box, back to the queue
     else if (a[0] === 'hako') { const g = st.get(P_NARABI), d = g ? JSON.parse(g.text) : EMPTY_N; out({ hako: hakoOf(d), kazu: d.hakoKazu || {} }); }   // w1270: what is in the box
+    else if (a[0] === 'dan') { const r = dan(st, a[1], argOf('--tier')); out(r); if (r.dame) process.exitCode = 2; else if (r.nashi) process.exitCode = 6; }   // w1272
     else if (a[0] === 'ageru') { const tv = argOf('--tier'); const r = ageru(st, a[1], tv == null ? 0 : tv); out(r); if (r.dame) process.exitCode = 2; else if (r.nashi) process.exitCode = 6; }   // 枠 1225
     else if (a[0] === 'toru') { const r = toru(st, who); out(r); if (r.dame) process.exitCode = 2; }
     else if (a[0] === 'toru-na') { const r = toruNa(st, who, a[1], argOf('--kami') || ''); out(r); if (r.dame) process.exitCode = 2; }   // 枠 1226：[--kami <紙の名>]

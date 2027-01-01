@@ -1,4 +1,4 @@
-kakari.js: w1271-hako-narashi\moto\kakari.js
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\1\w1271-hako-narashi\moto\kakari.js
 FAIL T ima of the second: its own stalled 1273 left the queue into the box (null)
 OK   T 1247 held by the first is left to the first
 FAIL T ima of the first: 1247 let go and left the queue into the box
@@ -18,11 +18,11 @@ FAIL MODOSU not dropped again for the same stall; the second takes it (undefined
 FAIL T count of the day hakoKazu: ochi undefined modoshi undefined
 OK   NASHI no state.json: nothing dropped, toru takes 1281
 FAIL DOUJI round 1: the 3 stalled frames are in the box once each, never taken
-FAIL DOUJI round 1: every other frame taken exactly once (10 takes, torn reads 2)
+FAIL DOUJI round 1: every other frame taken exactly once (10 takes, torn reads 0)
 OK   DOUJI round 1: no frame lost (items + box = 10)
 FAIL DOUJI round 1: hakoKazu ochi = undefined
 FAIL DOUJI round 2: the 3 stalled frames are in the box once each, never taken
-FAIL DOUJI round 2: every other frame taken exactly once (10 takes, torn reads 1)
+FAIL DOUJI round 2: every other frame taken exactly once (10 takes, torn reads 0)
 OK   DOUJI round 2: no frame lost (items + box = 10)
 FAIL DOUJI round 2: hakoKazu ochi = undefined
 RESULT: FAIL 21

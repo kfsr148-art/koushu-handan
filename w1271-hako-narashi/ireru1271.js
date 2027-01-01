@@ -105,8 +105,8 @@ const EDITS = [
          "    if (!x || tierOf(x) >= 3) continue;\n    if (x.taken && x.taken.by === who) { tooru.push({ waku: w }); continue; }",
   },
   {
-    old: "module.exports = { ageru, ",
-    neu: "module.exports = { tomariNo, tomariOtosu, ageru, ",
+    old: "module.exports = { ",   // w1272 put dan in front of ageru: only the head of the line
+    neu: "module.exports = { tomariNo, tomariOtosu, ",
   },
 ];
 
