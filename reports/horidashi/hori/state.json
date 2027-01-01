@@ -13,7 +13,7 @@
   "連携",
   "multi-machine"
  ],
- "legs": 5,
+ "legs": 6,
  "done": false,
  "notified": false,
  "total": 58240,
@@ -129,8 +129,8 @@
    "at": "2026-12-29T10:35:12.637Z"
   },
   "d-devto|": {
-   "top": 1798692262000,
-   "at": "2026-12-31T04:48:21.096Z"
+   "top": 1798784026000,
+   "at": "2027-01-01T06:37:04.679Z"
   },
   "d-hn|claude adherence": {
    "top": 1788959430000,
@@ -809,80 +809,83 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 54
+    "page": 148
    },
-   "pages": 53,
-   "got": 5300,
+   "pages": 148,
+   "got": 14604,
    "neu": 1,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798784026000,
-   "zeroRun": 11,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 106,
+   "lastErr": "回数の制限（HTTP 429）・23 秒待つ",
+   "waitUntil": 1798785420454,
+   "limits": 2,
+   "end": "tsukita"
   },
   "d-npm|claude 複数台": {
    "src": "d-npm",
    "q": "claude 複数台",
    "cur": {
-    "from": 7750
+    "from": 14250
    },
-   "pages": 31,
-   "got": 7750,
+   "pages": 57,
+   "got": 14250,
    "neu": 2,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798783574753,
-   "zeroRun": 10,
+   "top": 1798785257661,
+   "zeroRun": 36,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798785250746,
-   "limits": 1
+   "waitUntil": 1798785726569,
+   "limits": 7
   },
   "d-npm|claude 連携": {
    "src": "d-npm",
    "q": "claude 連携",
    "cur": {
-    "from": 7500
+    "from": 14500
    },
-   "pages": 30,
-   "got": 7500,
+   "pages": 58,
+   "got": 14500,
    "neu": 9,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798784685830,
-   "zeroRun": 25,
+   "top": 1798785519077,
+   "zeroRun": 53,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798785249347,
-   "limits": 1
+   "waitUntil": 1798785727970,
+   "limits": 7
   },
   "d-npm|claude multi-machine": {
    "src": "d-npm",
    "q": "claude multi-machine",
    "cur": {
-    "from": 7500
+    "from": 14000
    },
-   "pages": 30,
-   "got": 7500,
+   "pages": 56,
+   "got": 14000,
    "neu": 5,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798783637220,
-   "zeroRun": 11,
+   "zeroRun": 37,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ",
-   "waitUntil": 1798785250045,
-   "limits": 1
+   "waitUntil": 1798785725869,
+   "limits": 7
   }
  },
- "legAt": "2027-01-01T06:27:00.095Z",
+ "legAt": "2027-01-01T06:35:09.328Z",
  "press": "53097029849",
- "pressLegs": 5,
+ "pressLegs": 6,
  "pressPress": "53097029849",
- "updatedAt": "2027-01-01T06:33:24.904Z"
+ "updatedAt": "2027-01-01T06:41:07.971Z"
 }
