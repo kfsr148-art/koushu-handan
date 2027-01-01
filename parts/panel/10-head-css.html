@@ -393,6 +393,7 @@
   .dai-t{flex:1 1 auto; min-width:0; margin:0; display:grid; grid-template-columns:3.4em repeat(4, minmax(0, 1fr)); align-items:baseline; font-size:12px; line-height:1.3; white-space:nowrap;}
   .dai-t > span, .dai-t > b{overflow:hidden; text-overflow:clip; text-align:center;}
   .dai-t .dai-n{text-align:left; font-weight:700;}
+  #zenLine .dai-n{overflow:visible;}   /* 紙 w1262（v424・本人 1-1 09:53〜09:54「共通の列だよ。」）：「共通の列」（4 字）もテーブルと同じく名の欄（3.4em）から手元の欄へはみ出して出す（切らない・手元の「－」と重ならない・320px と 390px の実測は雲の panel-check「紙 w1262」） */
   #kyouLine .dai-n{overflow:visible;}   /* 枠 1183（v396）：「テーブル」（4 字）は名の欄（3.4em）より長いので、いつも空いている手元の欄へはみ出して出す（切らない・欄の幅は変えないので 320px でも空きの欄が切れない） */
   .dai-head .dai-t{font-size:11px; color:var(--dim);}
   .dai-t .dai-v{font-weight:700;}
