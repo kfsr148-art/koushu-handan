@@ -1,0 +1,6 @@
+1 ireru	ok	exit 0, kept 1, done mark moved 1
+2 again	ok	exit 0, kept 1
+3 modosu	ok	exit 0
+4 differs	ok	exit 5
+5 not there	ok	exit 4
+6 second name	ok	exit 0

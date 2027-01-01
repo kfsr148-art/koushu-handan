@@ -1,0 +1,16 @@
+S120	jibun-saiki.ps1	ok	restarts 1 (want 1) at min 30 (want 30)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi
+M120	jibun-saiki.ps1	ok	restarts 0 (want 0) at min  (want )	script ebaf1fa882d6	00:00 ugoite-iru
+G120	jibun-saiki.ps1	ok	restarts 0 (want 0) at min  (want )	script ebaf1fa882d6	00:00 ugoite-iru
+P120	jibun-saiki.ps1	ok	restarts 1 (want 1) at min 30 (want 30)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi / 01:10 ugoite-iru / 01:40 sumi
+K120	jibun-saiki.ps1	ok	restarts 2 (want 2) at min 30,90 (want 30,90)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi / 01:00 kieta / 01:00 ugoite-iru / 01:30 saiki / 01:30 tebanasu-dekinai / 01:31 sumi
+T120	jibun-saiki.ps1	ok	restarts 2 (want 2) at min 30,110 (want 30,110)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi / 01:00 kieta / 01:00 ugoite-iru / 01:50 saiki / 01:50 tebanasu-dekinai / 01:51 sumi
+I120	jibun-saiki.ps1	ok	restarts 2 (want 2) at min 30,90 (want 30,90)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi / 01:00 kieta / 01:00 ugoite-iru / 01:30 saiki / 01:30 tebanasu-dekinai / 01:31 sumi
+W120	jibun-saiki.ps1	ok	restarts 1 (want 1) at min 30 (want 30)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi
+S120	nidaime-jibun-saiki.ps1	ok	restarts 1 (want 1) at min 30 (want 30)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi
+M120	nidaime-jibun-saiki.ps1	ok	restarts 0 (want 0) at min  (want )	script ebaf1fa882d6	00:00 ugoite-iru
+G120	nidaime-jibun-saiki.ps1	ok	restarts 0 (want 0) at min  (want )	script ebaf1fa882d6	00:00 ugoite-iru
+P120	nidaime-jibun-saiki.ps1	ok	restarts 1 (want 1) at min 30 (want 30)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi / 01:10 ugoite-iru / 01:40 sumi
+K120	nidaime-jibun-saiki.ps1	ok	restarts 2 (want 2) at min 30,90 (want 30,90)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi / 01:00 kieta / 01:00 ugoite-iru / 01:30 saiki / 01:30 tebanasu-dekinai / 01:31 sumi
+T120	nidaime-jibun-saiki.ps1	ok	restarts 2 (want 2) at min 30,110 (want 30,110)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi / 01:00 kieta / 01:00 ugoite-iru / 01:50 saiki / 01:50 tebanasu-dekinai / 01:51 sumi
+I120	nidaime-jibun-saiki.ps1	ok	restarts 2 (want 2) at min 30,90 (want 30,90)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi / 01:00 kieta / 01:00 ugoite-iru / 01:30 saiki / 01:30 tebanasu-dekinai / 01:31 sumi
+W120	nidaime-jibun-saiki.ps1	ok	restarts 1 (want 1) at min 30 (want 30)	script ebaf1fa882d6	00:00 ugoite-iru / 00:30 saiki / 00:30 tebanasu-dekinai / 00:31 sumi
