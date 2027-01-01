@@ -1,0 +1,10 @@
+kakari.js: C:\Users\user\Desktop\mahjong\koushu-handan\w1297-sukunaku-nokori\ima\kakari.js
+NOFLAG 30 min: parts given 6 / 6, MUDA (free parts left, no flag) 0
+NOFLAG 30 min: parts given after all done (must be 0) 0
+FLAG 9002 30 min: parts given 2, 9002 parts done 2 / 2, other frames refused (owner: not while the flag) 4
+NOFLAG 1 h: parts given 6 / 6, MUDA (free parts left, no flag) 0
+NOFLAG 1 h: parts given after all done (must be 0) 0
+FLAG 9002 1 h: parts given 2, 9002 parts done 2 / 2, other frames refused (owner: not while the flag) 4
+NOFLAG 2 h: parts given 6 / 6, MUDA (free parts left, no flag) 0
+NOFLAG 2 h: parts given after all done (must be 0) 0
+FLAG 9002 2 h: parts given 2, 9002 parts done 2 / 2, other frames refused (owner: not while the flag) 4
