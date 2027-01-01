@@ -1,0 +1,8 @@
+OK   P1 wait-only answer -> ends MARK: OWARI (lock A looks next)
+OK   P2 hand needed (with the line) -> unchanged, TOCHUU
+OK   P3 no wait-only line -> unchanged, TOCHUU
+OK   P4 already OWARI -> unchanged
+OK   P5 the clone has an uncommitted file -> unchanged, TOCHUU
+OK   P6 Onaji off -> unchanged
+LOG: w1284: w1601-matsu.md rest is only to wait / count later: returned as done (MARK: OWARI, lock A still looks) | w1284: w1602-hito.md wrote the wait-only line but stays TOCHUU: まだ手の要る字が残りに在る：人手待ち | w1284: w1605.md wrote the wait-only line but stays TOCHUU: 作業場に commit していない物が在る：1 件
+RESULT: ALL OK
