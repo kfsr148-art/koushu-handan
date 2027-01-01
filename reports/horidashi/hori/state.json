@@ -11,12 +11,12 @@
   "仕事の分担",
   "multi-agent"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
- "total": 63833,
- "newThisRun": 4923,
- "droppedThisRun": 118,
+ "total": 70549,
+ "newThisRun": 11494,
+ "droppedThisRun": 263,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
@@ -619,14 +619,14 @@
    "src": "d-gh-token",
    "q": "claude multi-agent",
    "cur": {
-    "to": "2026-10-03",
-    "span": 30,
-    "page": 2
+    "to": "2026-03-07",
+    "span": 60,
+    "page": 1
    },
-   "pages": 58,
-   "got": 5501,
-   "neu": 4371,
-   "dropped": 116,
+   "pages": 143,
+   "got": 13377,
+   "neu": 10869,
+   "dropped": 260,
    "done": false,
    "why": "",
    "fails": 0,
@@ -778,54 +778,54 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 58
+    "page": 143
    },
-   "pages": 57,
-   "got": 5700,
-   "neu": 9,
-   "dropped": 0,
+   "pages": 142,
+   "got": 14200,
+   "neu": 82,
+   "dropped": 1,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798797910000,
-   "zeroRun": 32
+   "zeroRun": 1
   },
   "d-npm|claude 仕事の分担": {
    "src": "d-npm",
    "q": "claude 仕事の分担",
    "cur": {
-    "from": 14250
+    "from": 35500
    },
-   "pages": 57,
-   "got": 14250,
+   "pages": 142,
+   "got": 35500,
    "neu": 49,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798799780992,
-   "zeroRun": 36
+   "zeroRun": 121
   },
   "d-npm|claude multi-agent": {
    "src": "d-npm",
    "q": "claude multi-agent",
    "cur": {
-    "from": 14250
+    "from": 35500
    },
-   "pages": 57,
-   "got": 14250,
+   "pages": 142,
+   "got": 35500,
    "neu": 422,
    "dropped": 2,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798799779402,
-   "zeroRun": 36
+   "top": 1798800577386,
+   "zeroRun": 121
   }
  },
- "legAt": "2027-01-01T10:36:11.611Z",
+ "legAt": "2027-01-01T10:44:01.486Z",
  "press": "53125516921",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "53125516921",
- "updatedAt": "2027-01-01T10:42:38.939Z"
+ "updatedAt": "2027-01-01T10:50:26.716Z"
 }
