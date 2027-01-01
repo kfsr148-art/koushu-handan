@@ -1,0 +1,7 @@
+ba	nani	deta	hazu	goukaku
+shigoto	tebanasu exit 0	True	True	ok
+shigoto	tebanasu exit 2	False	False	ok
+shigoto	tebanasu exit 3	False	False	ok
+shigoto	no tebanasu.js	True	True	ok
+pick-resume	conversation before the boot			ok
+pick-resume	conversation after the boot	--resume abc123	--resume abc123	ok

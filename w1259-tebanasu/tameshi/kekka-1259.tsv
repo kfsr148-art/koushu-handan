@@ -1,0 +1,40 @@
+ba	nani	deta	hazu	goukaku
+S120	手放しの回数（30分で再起動）	1	1	ok
+S120	30分の印	nidaime	nidaime	ok
+S120	31分（立ち上がり）の印	retsu	retsu	ok
+S120	1時間の印	retsu	retsu	ok
+S120	2時間の印	retsu	retsu	ok
+K120	手放しの回数	1	1	ok
+K120	手放した後に取られた回数	1	1	ok
+K120	1時間の印	ichidai	ichidai	ok
+K120	2時間の印	ichidai	ichidai	ok
+N120	手放しの回数（再起動なし）	0	0	ok
+N120	2時間の印	nidaime	nidaime	ok
+R2	手放しの回数（再起動2回）	2	2	ok
+R2	1時間の印	nidaime	nidaime	ok
+R2	2時間の印	retsu	retsu	ok
+naka	終わりの数	0	0	ok
+naka	done に残った	w9003-c.md,w8000-old.md	w9003-c.md,w8000-old.md	ok
+naka	retry に残った	w8000-old.md	w8000-old.md	ok
+naka	9001 の控えが移った先の数	3	3	ok
+naka	消えた控え（前の数−（後の数−写した帳2・紙の字2））	0	0	ok
+naka	job-steps.txt が在る	false	false	ok
+naka	今の枠の台帳が在る	false	false	ok
+naka	別の枠の台帳は残る	true	true	ok
+naka	9001（自分の印）	retsu/0	retsu/0	ok
+naka	9002（もう一台の印は触らない）	ichidai	ichidai	ok
+naka	9003（済みは触らない）	sumi	sumi	ok
+naka	書き物の札が外れた	true	true	ok
+naka	紙の印が free	1	1	ok
+naka	手放した後の job-sync show の終わりの数	0	0	ok
+naka	同じ立ち上がりの二回目	true	true	ok
+doji1	12本の終わりの数が全部0	true	true	ok
+doji1	手放した本数	1	1	ok
+doji1	列の手放し行（持っていた枠の数）	1	1	ok
+doji1	手放した後に取った行（12本同時）	1	1	ok
+doji1	取った台の印	toreta	toreta	ok
+doji2	12本の終わりの数が全部0	true	true	ok
+doji2	手放した本数	1	1	ok
+doji2	列の手放し行（持っていた枠の数）	1	1	ok
+doji2	手放した後に取った行（12本同時）	1	1	ok
+doji2	取った台の印	toreta	toreta	ok
