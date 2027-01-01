@@ -1,0 +1,47 @@
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\2\w1270-hako\moto\kakari.js
+ps1: C:\Users\kokoa\Desktop\mahjong\wt\2\w1270-hako\moto\nidaime-shigoto.ps1
+OK   F 10:49 before: panel box count 0 (must be 0)
+OK   F 10:49 the second looks: takes 3111, 1263 stays in the queue with its note (nidaime), box 0
+FAIL F 10:50 the first looks: 1263 falls into the box (box 0, queue 1)
+OK   F 10:50 the first then takes 3121 (the last tier no longer waits for 1263; must be 3121)
+FAIL F the box item keeps tier 2 and says who put it in (undefined)
+FAIL F panel: box count 0 (must be 1), frame / paper name / both reasons shown: {"n":0,"t":"箱 0件","html":"<div class=\"sh-h\">箱 0件（列からこぼれた枠・どちらの台にも道が無くて取れない）</div><p class=\"sh-i\">箱は空です。</p>"}
+FAIL F hakoKazu ochi = 1: undefined
+FAIL F 30 min: nobody takes 1263 (took - - - -; toru-na 1263 says {}), it stays in the box
+FAIL F 1 h: nobody takes 1263 (took - - - -; toru-na 1263 says {}), it stays in the box
+FAIL F 2 h: nobody takes 1263 (took - - - -; toru-na 1263 says {}), it stays in the box
+FAIL F Get-NoToru (ps1 letters): the paper of the box counts as not takeable: "ok"
+FAIL F ireru of a frame in the box: exit 0 {"kakanai":true,"ari":true,"kami":["w1263-t.md"]} (must be 7, not added)
+FAIL F kakari.js hako: null
+FAIL F modosu 1263: exit 2 null -> back on tier 2 with seq 1, notes cleared, box 0
+OK   F panel after modosu: box count 0 (must be 0) {"n":0,"t":"箱 0件","html":"<div class=\"sh-h\">箱 0件（列からこぼれた枠・どちらの台にも道が無くて取れない）</div><p class=\"sh-i\">箱は空です。</p>"}
+OK   F then the second machine takes 1263 (must be 1263)
+FAIL F hakoKazu: undefined (ochi 1, modoshi 1)
+OK   G 1266 shape (only one machine left a note): the first never takes it, it stays in the queue, box 0 (took 3111 - - -)
+OK   G the second machine (which has the path) takes 1266
+OK   H both lack the same path (a thing to make): not boxed, taken by the one that looks second (- / 3201)
+     A1: torn reads of the local store tried again: 1
+OK   A1: 12 workers answered 12/12
+OK   A1: frames taken exactly once 12/12
+OK   A1: frames of one machine only taken by the other machine: 0
+OK   A1: frames of the 1263 shape taken: 0 (must be 0)
+FAIL A1: the box holds nothing once each (must be 3003 3004) and the queue does not
+OK   A1: no frame lost or doubled (queue + box = 14/14)
+OK   A1: both machines took work (first 2, second 10)
+FAIL A1: panel box count 0 (must be 2)
+     A2: torn reads of the local store tried again: 1
+OK   A2: 12 workers answered 12/12
+OK   A2: frames taken exactly once 12/12
+OK   A2: frames of one machine only taken by the other machine: 0
+OK   A2: frames of the 1263 shape taken: 0 (must be 0)
+FAIL A2: the box holds nothing once each (must be 3003 3004) and the queue does not
+OK   A2: no frame lost or doubled (queue + box = 14/14)
+OK   A2: both machines took work (first 10, second 2)
+FAIL A2: panel box count 0 (must be 2)
+FAIL M modosu of a frame not in the box: exit 2 null
+FAIL M 3301 in the box
+FAIL M modosu --kami with a paper not in shigoto/: exit 2 (stays in the box)
+FAIL M modosu --kami w3301-naoshita.md: exit 2, papers w3301-t.md
+FAIL M then the first machine takes nothing
+OK   no home name in the queue
+RESULT: FAIL 21

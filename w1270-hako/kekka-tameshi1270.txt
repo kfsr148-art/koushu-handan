@@ -1,0 +1,47 @@
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\2\w1270-hako\ato\kakari.js
+ps1: C:\Users\kokoa\Desktop\mahjong\wt\2\w1270-hako\ato\nidaime-shigoto.ps1
+OK   F 10:49 before: panel box count 0 (must be 0)
+OK   F 10:49 the second looks: takes 3111, 1263 stays in the queue with its note (nidaime), box 0
+OK   F 10:50 the first looks: 1263 falls into the box (box 1, queue 0)
+OK   F 10:50 the first then takes 3121 (the last tier no longer waits for 1263; must be 3121)
+OK   F the box item keeps tier 2 and says who put it in ({"at":1798768200,"by":"ichidai"})
+OK   F panel: box count 1 (must be 1), frame / paper name / both reasons shown: {"n":1,"t":"箱 1件","html":"<div class=\"sh-h\">箱 1件（列からこぼれた枠・どちらの台にも道が無くて取れない）</div><p class=\"sh-i hako-i\"><span class=\"sh-t\">枠 1263　w1263-t.md</span><span class=\"sh-m\">取れなかった訳：1台目に無い：~/.claude/only-nidaime.ps1 ／ 2台目に無い：~/.claude/only-ichidai.ps1</span></p>"}
+OK   F hakoKazu ochi = 1: {"2027-01-01":{"ochi":1,"modoshi":0}}
+OK   F 30 min: nobody takes 1263 (took - - - -; toru-na 1263 says {"hako":true}), it stays in the box
+OK   F 1 h: nobody takes 1263 (took - - - -; toru-na 1263 says {"hako":true}), it stays in the box
+OK   F 2 h: nobody takes 1263 (took - - - -; toru-na 1263 says {"hako":true}), it stays in the box
+OK   F Get-NoToru (ps1 letters): the paper of the box counts as not takeable: "no w1263-t.md\nok"
+OK   F ireru of a frame in the box: exit 7 {"kakanai":true,"hako":true,"ireta":null,"why":"frame 1263 is in the box (hako): fix the paper and run kakari.js modosu 1263"} (must be 7, not added)
+OK   F kakari.js hako: {"hako":[{"waku":"1263","tier":2,"dan":"優先","kami":["w1263-t.md"],"nai":{"ichidai":["~/.claude/only-nidaime.ps1"],"nidaime":["~/.claude/only-ichidai.ps1"]},"at":1798768200,"by":"ichidai"}],"kazu":{"2027-01-01":{"ochi":1,"modoshi":0}}}
+OK   F modosu 1263: exit 0 {"modoshita":"1263","tier":2,"dan":"優先","kami":["w1263-t.md"],"hako":0} -> back on tier 2 with seq 1, notes cleared, box 0
+OK   F panel after modosu: box count 0 (must be 0) {"n":0,"t":"箱 0件","html":"<div class=\"sh-h\">箱 0件（列からこぼれた枠・どちらの台にも道が無くて取れない）</div><p class=\"sh-i\">箱は空です。</p>"}
+OK   F then the second machine takes 1263 (must be 1263)
+OK   F hakoKazu: {"2027-01-01":{"ochi":1,"modoshi":1}} (ochi 1, modoshi 1)
+OK   G 1266 shape (only one machine left a note): the first never takes it, it stays in the queue, box 0 (took 3111 - - -)
+OK   G the second machine (which has the path) takes 1266
+OK   H both lack the same path (a thing to make): not boxed, taken by the one that looks second (- / 3201)
+     A1: torn reads of the local store tried again: 2
+OK   A1: 12 workers answered 12/12
+OK   A1: frames taken exactly once 12/12
+OK   A1: frames of one machine only taken by the other machine: 0
+OK   A1: frames of the 1263 shape taken: 0 (must be 0)
+OK   A1: the box holds 3003 3004 once each (must be 3003 3004) and the queue does not
+OK   A1: no frame lost or doubled (queue + box = 14/14)
+OK   A1: both machines took work (first 8, second 4)
+OK   A1: panel box count 2 (must be 2)
+     A2: torn reads of the local store tried again: 2
+OK   A2: 12 workers answered 12/12
+OK   A2: frames taken exactly once 12/12
+OK   A2: frames of one machine only taken by the other machine: 0
+OK   A2: frames of the 1263 shape taken: 0 (must be 0)
+OK   A2: the box holds 3003 3004 once each (must be 3003 3004) and the queue does not
+OK   A2: no frame lost or doubled (queue + box = 14/14)
+OK   A2: both machines took work (first 6, second 6)
+OK   A2: panel box count 2 (must be 2)
+OK   M modosu of a frame not in the box: exit 6 {"kakanai":true,"nashi":true,"why":"frame 3301 is not in the box (hako)"}
+OK   M 3301 in the box
+OK   M modosu --kami with a paper not in shigoto/: exit 6 (stays in the box)
+OK   M modosu --kami w3301-naoshita.md: exit 0, papers w3301-naoshita.md
+OK   M then the first machine takes 3301
+OK   no home name in the queue
+RESULT: ALL OK

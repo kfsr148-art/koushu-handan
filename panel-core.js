@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '424';
+  var VER = '425';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -992,6 +992,19 @@
     };
     return head + one(g1, '1台目', 'ichi') + one(g2, '2台目', 'ni');
   }
+  /* 紙 w1270（v425・本人 1-1 13:26〜13:28「返事パネルに箱を置いて」）：列からこぼれた枠の箱。nv＝panelView.nidaime（hako＝panel-view.js の hakoOf・{ n, items: [{ waku, kami, why, at }] }）。
+     返す物：{ n, t（釦の字「箱 N件」）, html（開いた箱の中身・一件ごとに 枠の番号・紙の名・取れなかった訳） }。hako が無い時は 0 件で「まだ数えていない」 */
+  function hakoView(nv) {
+    var hk = (nv && nv.hako && typeof nv.hako === 'object') ? nv.hako : null;
+    var its = (hk && Array.isArray(hk.items)) ? hk.items.filter(function (x) { return x && typeof x === 'object'; }) : [];
+    var n = hk ? (Number(hk.n) || 0) : 0, head = '<div class="sh-h">箱 ' + n + '件（列からこぼれた枠・どちらの台にも道が無くて取れない）</div>';
+    if (!hk) { return { n: 0, t: '箱 0件', html: head + '<p class="sh-i hako-mada">まだ数えていない</p>' }; }
+    var body = its.length ? its.map(function (x) {
+      var km = Array.isArray(x.kami) ? x.kami : [];
+      return '<p class="sh-i hako-i"><span class="sh-t">枠 ' + omosaEsc(x.waku) + '　' + (km.length ? km.map(omosaEsc).join('・') : '紙の名なし') + '</span><span class="sh-m">取れなかった訳：' + omosaEsc(x.why || '不明') + '</span></p>';
+    }).join('') : '<p class="sh-i">箱は空です。</p>';
+    return { n: n, t: '箱 ' + n + '件', html: head + body };
+  }
 
   return {
     VER: VER, HOP_WAIT_MS: HOP_WAIT_MS, hopKeyOf: hopKeyOf, hopSettle: hopSettle, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT, ASK: ASK_TEXT, ASK_LATE: ASK_LATE_TEXT, IDLE_TITLE: IDLE_TITLE, BUSY_TITLE: BUSY_TITLE, CLOSED: CLOSED_TEXT },
@@ -1000,6 +1013,6 @@
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
     stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, yasumi2View: yasumi2View, yasumi3View: yasumi3View, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, allSplitOf: allSplitOf, isNotice: isNotice, remainCount: remainCount, chokuOf: chokuOf, NIDAI_OK_S: NIDAI_OK_S, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow, endDayLabel: endDayLabel,
-    omosaGrid: omosaGrid, omosaView: omosaView
+    omosaGrid: omosaGrid, omosaView: omosaView, hakoView: hakoView
   };
 });

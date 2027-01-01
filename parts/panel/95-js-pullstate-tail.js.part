@@ -32,6 +32,7 @@
         lastNya = (d.panelView && typeof d.panelView.nya === 'string') ? d.panelView.nya : '';   /* 枠 三百七十五 */
         lastHori = (d.panelView && d.panelView.hori && typeof d.panelView.hori === 'object') ? d.panelView.hori : null; try { paintOkiba(); } catch (e) { }   /* 枠 886 */
         lastOmosa = (d.panelView && d.panelView.omosa && typeof d.panelView.omosa === 'object') ? d.panelView.omosa : null; try { paintOmosa(); } catch (e) { }   /* 紙 1896（v416）：見張りの重さ */
+        lastNidaimeHako = (d.panelView && d.panelView.nidaime && typeof d.panelView.nidaime === 'object') ? d.panelView.nidaime : null; try { paintHako(); } catch (e) { }   /* 紙 w1270（v425）：箱 */
         try { var hsB = $('horiStopBox'), hR = (d.panelView && d.panelView.horiRun && typeof d.panelView.horiRun === 'object') ? d.panelView.horiRun : null;   /* 枠 1156（v388）：掘っている間の数は horiRun（done・at・n だけ）から。horiTop は組まなくなった */ if (hsB) { hsB.hidden = !(hR && hR.done === false && Number(hR.at) > 0 && Math.floor(Date.now() / 1000) - Number(hR.at) <= 1200); var hcE = $('horiCount'); if (hcE) { hcE.textContent = (hR && typeof hR.n === 'number' && hR.n >= 0) ? '今 ' + Math.floor(hR.n) + '件貯まった（' + hmJst(hR.at) + '）' : '貯まった数はまだ取れない'; } } } catch (e) { }   /* 枠 997（v378）：掘っている間は今何件貯まったか */ try { lastStall = (d.panelView && d.panelView.stall && typeof d.panelView.stall === 'object') ? d.panelView.stall : null; paintNarashi(); } catch (e) { }   /* 枠 996（v378）：止まった枠と並びの待ち */   /* 枠 997 の残り（v376）：掘るのを止めるは尽きるまで掘る走りの間だけ（done が false・刻が 20 分以内） */
         lastTemoto = (typeof d.temoto === 'string') ? d.temoto : ''; lastModel = (d.panelView && d.panelView.model && typeof d.panelView.model === 'object') ? d.panelView.model : null;   /* v287 */ lastYoshiOpen = (d.panelView && Array.isArray(d.panelView.yoshiOpen)) ? d.panelView.yoshiOpen.filter(function (m) { return typeof m === 'string' && /^y[0-9]{4}-[0-9]{4}/.test(m); }) : []; lastHumanOp = hopList(d); hopReady = true; try { paintYoshiBtn(); } catch (e) { } lastShadowBox = (d.panelView && d.panelView.shadowBox && typeof d.panelView.shadowBox === 'object') ? d.panelView.shadowBox : null; lastShelf = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf === 'object') ? d.panelView.shelf : null; try { var wj = (d.panelView && d.panelView.weekJob && typeof d.panelView.weekJob === 'object') ? d.panelView.weekJob : null, wjB = $('weekJob'), wjCapT = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf.capacity === 'string') ? d.panelView.shelf.capacity : ''; if (wjB) { var sn = (d.panelView && d.panelView.sent && typeof d.panelView.sent === 'object') ? d.panelView.sent : null; $('wjEst').textContent = (sn && (sn.n | 0) > 0) ? ('枠 ' + (sn.n | 0) + '件・予定 ' + (Math.round((Number(sn.pct) || 0) * 10) / 10).toFixed(1) + '%') : '';   /* v273（枠 三百五十六・本人の決め）：赤い行のカッコ（予定%の元の短い字）は頭の字と重なって読めないので消した。sent.src の値は残す（字には出さない） */ $('wjNow').textContent = (sn && (sn.n | 0) > 0 && typeof sn.sess === 'number') ? ('セッション ' + (Math.round((Number(sn.sess) || 0) * 10) / 10).toFixed(1) + '%') : ''; $('wjCap').textContent = wjCapT; var eAt = (d.panelView && d.panelView.all && typeof d.panelView.all.fullEndAt === 'string' && d.panelView.all.fullEndAt) ? d.panelView.all.fullEndAt : ((d.panelView && d.panelView.all && typeof d.panelView.all.endAt === 'string' && d.panelView.all.endAt) ? d.panelView.all.endAt : '');   /* 枠 810（v329）：終了予定は順番待ちを一件ずつ足した全部の終わり（endat.js の fullEndAt）。無い時は今の仕事の終わり */ wjDaySec = 0; try { var pvA = (d.panelView && d.panelView.all) || {}, eSec = (Number(pvA.fullEndSec) > 0 && pvA.fullEndAt) ? Number(pvA.fullEndSec) : ((Number(pvA.endSec) > 0 && pvA.endAt && !pvA.fullEndAt) ? Number(pvA.endSec) : 0); if (eAt && eSec > 0 && typeof window !== 'undefined' && window.PanelCore && window.PanelCore.endDayLabel) { eAt = window.PanelCore.endDayLabel(eSec, Date.now() / 1000); wjDaySec = eSec; } } catch (e) { }   /* 枠 1180（v394）：出す日が今日（日本の時計）なら頭に「今日 」（panel-core.js の endDayLabel）。日をまたいだら下の paintWjDay が付け外しする */   /* 枠 1041 の足し5（v376）：終了予定はいつも月日つき「12月24日 18:05」（日本の時計・endat.js の fullEndSec／endSec から。秒が無い古い state は今までの HH:MM） */ var wjE = $('wjEnd'); if (wjE) { var wjNo = !eAt && d.stat === '作業中'; wjE.textContent = eAt ? ('予定 ' + eAt + wjPctT) : (wjNo ? '予定 未記入' : ''); wjE.classList.toggle('wj-none', wjNo); } try { setTimeout(wjCenter, 0); } catch (e) { }   /* 枠 1212（v403）：字が替わったらすぐ真ん中へ */   /* 枠 797（v325）：作業中なのに刻が無い（窓が仕事の台帳を立てる前に動いた）時は黙って消さず赤で「終了予定 未記入」 */   /* v286（枠 四百三十）：刻が無い時は出さない（前は 0:00） */ var wl = $('wjLoop'); if (wl) { wl.textContent = (d.panelView && typeof d.panelView.loopLine === 'string') ? d.panelView.loopLine : ''; }   /* v278（枠 三百七十六）：直しの輪の一行（古い待ちの赤い行は外した） */
           wjB.hidden = false; }   /* v253（枠 二百七十六）：終了予定は常に出す（仕事が無い時・実測が無い時も 0:00） */   /* v237（枠 二百三十五）：下の『見込み』『今まで』は消し、送ってまだ終わっていない枠（窓も雲も合わせ）の件数と使用予定%。セッション（wjCap）は残す */ } catch (e) { }   /* v226（枠 百六十五）：今の仕事の週の使用量（state.json の panelView.weekJob・仕事が無い時は載らない） */ try { paintShelf(); } catch (e) { }   /* v225（枠 百六十二）：棚の釦と一覧の材料（state.json の panelView.shelf） */   /* v224（枠 百五十六）：影の仕事の箱（state.json の panelView.shadowBox・走っている間だけ載る） */
@@ -324,6 +325,16 @@
     if (!box) { return; } box.hidden = !omosaOpen; if (!omosaOpen) { return; }
     var h = ''; try { h = core().omosaView(lastOmosa); } catch (e) { h = '<div class="sh-h">見張りの重さ</div><p class="sh-i om-mada">まだ数えていない</p>'; }
     box.innerHTML = h;
+  }
+  /* 紙 w1270（v425・本人 1-1 13:26〜13:28）：「箱 N件」。材料は panelView.nidaime（hako＝列からこぼれた枠）・字と中身は panel-core.js の hakoView。押すと箱が開き、もう一度で閉じる。
+     0件の時も釦は「箱 0件」で出す。五秒ごとの描き直しでも開け閉めは戻さない */
+  var lastNidaimeHako = null, hakoOpen = false;
+  function paintHako() {
+    var b = $('btnHako'), box = $('hakoBox'), v = null;
+    try { v = core().hakoView(lastNidaimeHako); } catch (e) { v = { n: 0, t: '箱 0件', html: '<div class="sh-h">箱 0件</div><p class="sh-i hako-mada">まだ数えていない</p>' }; }
+    if (b) { if (b.textContent !== v.t) { b.textContent = v.t; } b.setAttribute('aria-expanded', hakoOpen ? 'true' : 'false'); }
+    if (!box) { return; } box.hidden = !hakoOpen; if (!hakoOpen) { return; }
+    box.innerHTML = v.html;
   }
   function hikaeOf(s) {   /* 枠 1214：控えの材料（無い時＝まだ書き出していない時は 0 件）。新しい順（刻の大きい方が上・刻が同じか無い物は届いた順のまま） */
     var a = (s && Array.isArray(s.hikaeList)) ? s.hikaeList.filter(function (x) { return x && typeof x === 'object'; }) : [];
@@ -622,6 +633,7 @@
     /* 枠 886（v353）→ 枠 965（v367）：五段目の一つ目は「案 N件」（押すと棚の案の一覧を下に開く）。「一番上を当てる」（『ateru』の送り）は外した（置き場の待ちが 0 になった・枠 964） */
     (function () { var ob = $('btnOkiba'); if (ob) { ob.addEventListener('click', function () { okibaOpen = !okibaOpen; paintOkiba(); }); } })();
     (function () { var mb = $('btnOmosa'); if (mb) { mb.addEventListener('click', function () { omosaOpen = !omosaOpen; paintOmosa(); }); } })();   /* 紙 1896（v416） */
+    (function () { var hb = $('btnHako'); if (hb) { hb.addEventListener('click', function () { hakoOpen = !hakoOpen; paintHako(); }); } })();   /* 紙 w1270（v425） */
     (function () { var ox = $('okibaBox'); if (ox) { ox.addEventListener('click', function (e) { var t = e.target; while (t && t !== ox && !(t.classList && t.classList.contains('hk-go'))) { t = t.parentNode; } if (t && t !== ox) { hikaeOpen = !hikaeOpen; hikaeTop = 0; paintOkiba(); } }); } })();   /* 枠 1214（v405）：箱の中の「控え N件」の開け閉め（箱は塗り直すので押しは箱で一度受ける） */
     /* 枠 998（v373）：「置き場 N件」は上の 10 件を開け閉めする。箱の中の「棚へ」は一件ずつ『horitana <id>』を送る（箱は塗り直すので、押しは箱で一度受ける） */
     (function () { var kb = $('btnKanshi'); if (kb) { kb.addEventListener('click', function () { kanshiOpen = !kanshiOpen; paintKanshi(); }); } })();   /* 枠 1067・1068（v379）：監視の釦 */
@@ -870,7 +882,8 @@
   /* 枠 853（v343）：釦の並べ直し。二つ続けて押すと場所を入れ替える（行をまたいでも一つと一つなので、各段の数は変わらない）。並びは kh_btn_order にこの端末だけ残す。 */
   (function () {
     /* 枠 1219（v406）：四段目（askRow）を外したので段は三つ。前の並び（四つの段）の控えは段の数が違うので読まず、今の並びが出る（並べ直した後の三つの段の控えは今まで通り読む） */
-    var KEY = 'kh_btn_order', ROWS = ['halfRow', 'shotsRow', 'ihenRow'], on = false, sel = null;
+    /* 紙 w1270（v425）：四段目（hakoRow・箱と空き三つ）を足したので段は四つ。前の三つの段の控えは段の数が違うので読まず、今の並びが出る */
+    var KEY = 'kh_btn_order', ROWS = ['halfRow', 'shotsRow', 'ihenRow', 'hakoRow'], on = false, sel = null;
     var rowEls = function () { return ROWS.map(function (id) { return id === 'shotsRow' ? document.querySelector('.shotsrow.btn4row') : document.getElementById(id); }); };
     var ids = function (r) { return Array.prototype.map.call(r.children, function (c) { return c.id || ''; }); };
     var save = function () { try { localStorage.setItem(KEY, JSON.stringify(rowEls().map(ids))); } catch (e) { } };

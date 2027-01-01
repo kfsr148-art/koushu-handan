@@ -235,6 +235,14 @@
          枠 1219（v406）：四段目の四つ目から、ここ（三段目の四つ目・前は空きの #akiKanshi）へ移した -->
     <button type="button" class="cpall" id="btnHori">掘り出し</button>
   </div>
+  <!-- 紙 w1270（v425・本人 1-1 13:26〜13:28「返事パネルに箱を置いて」）：四段目。一つ目に「箱 N件」（#btnHako・列からこぼれた枠の数・0件の時も出す）。押すと #hakoBox が開く（一件ごとに 枠の番号・紙の名・取れなかった訳・中身は panelView.nidaime.hako から panel-core.js の hakoView が組む）。
+       残り三つは場所を取る空き（見えない・押せない）。並べ直す（kh_btn_order）の段は四つ -->
+  <div class="hakorow btn4row" id="hakoRow">
+    <button type="button" class="cpall" id="btnHako" aria-expanded="false">箱 0件</button>
+    <span class="cpall hide aki" id="akiHako1" aria-hidden="true"></span>
+    <span class="cpall hide aki" id="akiHako2" aria-hidden="true"></span>
+    <span class="cpall hide aki" id="akiHako3" aria-hidden="true"></span>
+  </div>
   <!-- 枠 863・865（v347）：「分かりやすく」の写真の入れ口。枠 1219（v406）：四段目（#askRow）を外したので段の外へ出した（釦の段の塊の外・見えない）。「要点」の箱の「カメラ」を押した時だけ開く（今まで通り） -->
   <input type="file" id="wakariIn" accept="image/*" capture="environment" hidden>
   <!-- 枠 996（v378）：「鳴らし直す」＝見込みの刻を過ぎて段が進んでいない枠（panelView.stall・元は ~/.claude/job-steps）を下に開き、一枠ずつ「鳴らす」で『narashi <枠>』を受け口の道で送る（同じ枠は 30 分の間もう送らない）。
@@ -268,6 +276,8 @@
   <div id="okibaBox" class="shelfbox" hidden></div>
   <!-- 紙 1896（v416）：「見張りの重さ」を押すと開く箱。1台目と2台目の表を上下に（panelView.omosa の ichi・ni）。置き場と同じ箱の形 -->
   <div id="omosaBox" class="shelfbox omosa-box" hidden></div>
+  <!-- 紙 w1270（v425）：「箱 N件」を押すと開く箱（列からこぼれた枠・panelView.nidaime.hako）。置き場と同じ箱の形 -->
+  <div id="hakoBox" class="shelfbox" hidden></div>
   <!-- 枠 996（v378）：「鳴らし直す」を押すと開く止まった枠の一覧（panelView.stall）。置き場と同じ箱の形 -->
   <div id="narashiBox" class="shelfbox" hidden></div>
   <!-- 枠 1067・1068（v379）：「監視」を押すと開く三台の箱（panel-core.js の kanshiView）。置き場と同じ箱の形 -->
