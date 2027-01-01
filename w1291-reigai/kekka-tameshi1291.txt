@@ -1,0 +1,67 @@
+# tameshi1291.js の後の字（二代目 ato/kakari.js・一代目は w1290-shirushi/ato/kakari.js に ireru1291.js を --out-dir で当てた字）
+== ato-nidaime/kakari.js
+OK   A1 stalled tier 0 (2001) goes into the box: hako
+OK   A1 stalled tier 1 (2002) goes into the box: hako
+OK   A1 stalled tier 2 (2003) goes into the box: hako
+OK   A1 stalled tier 3 (2004) goes into the box: hako
+OK   A2 the top-tier flag does not stay on 2004 in the box (saisaki null)
+OK   A3 tier 0 2011 (a path neither machine has): not taken, in the box: hako toru=
+OK   A3 tier 1 2012 (a path neither machine has): not taken, in the box: hako toru=
+OK   A3 tier 2 2013 (a path neither machine has): not taken, in the box: hako toru=
+OK   A4 a path only one machine has: that machine takes it (2031 ichidai, 2032 nidaime)
+OK   A5 every other frame is done (8 done, open: )
+OK   A6 after 30 min: the box still holds 7/7, the new frame 2101 is done (nidaime:2101)
+OK   A6 after 1 h: the box still holds 7/7, the new frame 2102 is done (nidaime:2102)
+OK   A6 after 2 h: the box still holds 7/7, the new frame 2104 is done (nidaime:2104)
+OK   A7 tier 3, the other machine lacks the same path (hakoE): into the box {"nidaime":["~/.claude/dochira-mo-nai/x.js"],"ichidai":true}
+OK   A8 tier 3, a path neither machine has (was "a thing to make"): not taken, into the box {"ichidai":"hako"}
+OK   A9 yarenaiIma: both machines lack the path -> true (not counted as work)
+OK   A10 modosu 2004 (tier 3): back on the queue with the flag up: {"waku":"2004","at":1798807260}
+ALL OK (17)
+exit 0
+== ato-ichidai/kakari.js
+OK   A1 stalled tier 0 (2001) goes into the box: hako
+OK   A1 stalled tier 1 (2002) goes into the box: hako
+OK   A1 stalled tier 2 (2003) goes into the box: hako
+OK   A1 stalled tier 3 (2004) goes into the box: hako
+OK   A2 the top-tier flag does not stay on 2004 in the box (saisaki null)
+OK   A3 tier 0 2011 (a path neither machine has): not taken, in the box: hako toru=
+OK   A3 tier 1 2012 (a path neither machine has): not taken, in the box: hako toru=
+OK   A3 tier 2 2013 (a path neither machine has): not taken, in the box: hako toru=
+OK   A4 a path only one machine has: that machine takes it (2031 ichidai, 2032 nidaime)
+OK   A5 every other frame is done (8 done, open: )
+OK   A6 after 30 min: the box still holds 7/7, the new frame 2101 is done (nidaime:2101)
+OK   A6 after 1 h: the box still holds 7/7, the new frame 2102 is done (nidaime:2102)
+OK   A6 after 2 h: the box still holds 7/7, the new frame 2104 is done (nidaime:2104)
+OK   A7 tier 3, the other machine lacks the same path (hakoE): into the box {"nidaime":["~/.claude/dochira-mo-nai/x.js"],"ichidai":true}
+OK   A8 tier 3, a path neither machine has (was "a thing to make"): not taken, into the box {"ichidai":"hako"}
+OK   A9 yarenaiIma: both machines lack the path -> true (not counted as work)
+OK   A10 modosu 2004 (tier 3): back on the queue with the flag up: {"waku":"2004","at":1798807260}
+ALL OK (17)
+exit 0
+== ato-nidaime/kakari.js --kaisu 2 --byou 10
+OK   B1 all four tiers stalled and the frames nobody can do are in the box: 7/7 (box 3001,3002,3003,3004,3013,3012,3011)
+OK   B1 every other frame is done: 34/34
+OK   B1 no double take: mark switched in one write 0, frames taken by both 0
+OK   B1 all 12 hands ended (errors 0)
+     B1 seconds a machine was stopped (tomare / nashi while its work was open): {"ichidai":0,"nidaime":0}, wall 2.43 s
+OK   B2 all four tiers stalled and the frames nobody can do are in the box: 7/7 (box 3001,3002,3003,3004,3013,3012,3011)
+OK   B2 every other frame is done: 34/34
+OK   B2 no double take: mark switched in one write 0, frames taken by both 0
+OK   B2 all 12 hands ended (errors 0)
+     B2 seconds a machine was stopped (tomare / nashi while its work was open): {"ichidai":0,"nidaime":0}, wall 2.93 s
+ALL OK (8)
+exit 0
+== ato-ichidai/kakari.js --kaisu 2 --byou 10
+OK   B1 all four tiers stalled and the frames nobody can do are in the box: 7/7 (box 3001,3002,3003,3004,3013,3012,3011)
+OK   B1 every other frame is done: 34/34
+OK   B1 no double take: mark switched in one write 0, frames taken by both 0
+OK   B1 all 12 hands ended (errors 0)
+     B1 seconds a machine was stopped (tomare / nashi while its work was open): {"ichidai":0,"nidaime":0}, wall 2.68 s
+OK   B2 all four tiers stalled and the frames nobody can do are in the box: 7/7 (box 3001,3002,3003,3004,3013,3012,3011)
+OK   B2 every other frame is done: 34/34
+OK   B2 no double take: mark switched in one write 0, frames taken by both 0
+OK   B2 all 12 hands ended (errors 0)
+     B2 seconds a machine was stopped (tomare / nashi while its work was open): {"ichidai":0,"nidaime":0}, wall 2.38 s
+ALL OK (8)
+exit 0

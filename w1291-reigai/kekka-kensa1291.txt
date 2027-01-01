@@ -1,0 +1,74 @@
+## tameshi1272.js（origin/main w1272-retsu-botan・写しは一時の置き場）を後の字（ato/kakari.js）と前の字（moto/kakari.js）で・受け口はこの台の ~/.claude/yoshi-btn-recv.js
+後の字：OK 11・RESULT: FAIL 15／前の字：OK 11・RESULT: FAIL 15／落ちた行の食い違い：0 行（前も後も同じ 15 件：この台の受け口が F・H・R の送りを「捨てた：形が違う」で断る＝受け口の形の違い・kakari.js の直しとは別）
+folder: C:\Users\kokoa\.claude\nidaime-jobs\w1291-reigai\t\k1272
+OK   kakari.js has dan
+OK   F 12:53 ageru 1268 --tier 3 left the flag on 1268 ({"waku":"1268","at":1798815262})
+OK   F the flag over 1268 with no part: both machines are told to stop (nidaime {"tomare":true}, ichidai {"tomare":true})
+FAIL F panel list before: 
+FAIL F panel sends "dan 1268 -1": receiver says "捨てた：形が違う", flag {"waku":"1268","at":1798815262}, 1268 tier 3
+FAIL F panel list after: 
+FAIL F the second takes again: {"kakanai":true,"tomare":true,"saisaki":"1268","akiMB":4000}
+FAIL F "dan 1262 3" on a frame with no part: tier 3, no flag ({"waku":"1268","at":1798815262})
+FAIL F the first is not stopped and takes the next frame: {"kakanai":true,"tomare":true,"saisaki":"1268","akiMB":4000} (1262 on tier 3 stays)
+FAIL F nobody takes 1262 while it is on tier 3 with no part (second: {})
+FAIL F "dan 1262 0" puts it back and it is taken: -
+FAIL F to the end: every frame done (last ): 1268=open 1265=open 1262=open 1270=open 1269=open
+FAIL F record of the changes: 
+OK   B dan 1301 3 with an unfinished part raises the flag ({"waku":"1301","at":1798815262})
+OK   B dan 1301 0 lowers it (null)
+OK   B the same tier writes nothing ({"kakanai":true,"waku":"1302","tier":0,"dan":"ふつう","onaji":true})
+OK   B tier 1 and an empty tier are refused ({"dame":true,"why":"--tier は 3・2・0・-1"})
+FAIL H while 1263 is in the box it is not in the list: 
+FAIL H modosu 1263: back in the list on its tier: 
+FAIL H the panel changes it: 
+FAIL R other shapes are dropped: 捨てた：形が違う / 捨てた：形が違う / 捨てた：形が違う / 捨てた：形が違う
+FAIL R a frame not in the queue: 捨てた：形が違う
+OK   A round 1: 12 at once (6 take, 6 change): taken 6 (twice: none), items 10, flag null, told to stop 0, tier = last dan: true, changes ok 120/120, torn reads 2
+OK   A round 1: after all to 0, every frame done, each taken once (10 takes)
+OK   A round 2: 12 at once (6 take, 6 change): taken 10 (twice: none), items 10, flag null, told to stop 0, tier = last dan: true, changes ok 120/120, torn reads 1
+OK   A round 2: after all to 0, every frame done, each taken once (10 takes)
+RESULT: FAIL 15
+
+## tameshi1288.js（w1288-oshitara-kawaru）を ato/kakari.js と、この clone の panel-view.js・panel-core.js で
+kakari.js copied from: C:\Users\kokoa\Desktop\mahjong\wt\3\w1291-reigai\ato-nidaime\kakari.js  panel files: C:\Users\kokoa\.claude\nidaime-jobs\w1291-reigai\t\p
+OK   panel-core.js has retsuOshi
+OK   S after the send, with the old view: 1177 0, 1178 0 (the outline on ニンニク)
+OK   S closed and opened again, the view still old: 1177 0, 1178 0
+OK   S the new view (after): rows = queue ({"1177":0,"1178":0,"1268":3} / {"1177":0,"1178":0,"1268":3}), device store {}
+OK   A round 1: 12 at once (6 take, 6 panels): every press shows its tier on its row at once: 64/64 (presses ok 120, taken 11, twice none)
+OK   A round 1 at the end (view made then, each panel its own device store): rows different from the queue 0/30
+OK   A round 1 30 min later (view made then, each panel its own device store): rows different from the queue 0/30
+OK   A round 1 1 hour later (view made then, each panel its own device store): rows different from the queue 0/30
+OK   A round 1 2 hours later (view made then, each panel its own device store): rows different from the queue 0/30
+OK   A round 2: 12 at once (6 take, 6 panels): every press shows its tier on its row at once: 76/76 (presses ok 120, taken 11, twice none)
+OK   A round 2 at the end (view made then, each panel its own device store): rows different from the queue 0/30
+OK   A round 2 30 min later (view made then, each panel its own device store): rows different from the queue 0/30
+OK   A round 2 1 hour later (view made then, each panel its own device store): rows different from the queue 0/30
+OK   A round 2 2 hours later (view made then, each panel its own device store): rows different from the queue 0/30
+RESULT: ALL OK
+
+## tameshi1290.js --part A（w1290-shirushi）を一代目の後の字（w1290-shirushi/ato/kakari.js に ireru1291.js を当てた字）と前の字で
+後の字：RESULT: FAIL 1 (OK 19)／前の字：RESULT: FAIL 1 (OK 19)（落ちた 1 件は前も後も A16：一代目の道 C:\Users\user\… の panel-view.js を決め打ちで読む所・この台に無い）
+OK   A1 the first machine takes 1281 (taken ichidai)
+OK   A2 the stall list puts 1281 into the box (taken off)
+OK   A3 modosu puts 1281 back with taken empty (the shape of 21:35)
+OK   A4 the job goes on (job-sync resume -> kakari shirushi): 1281 taken ichidai again {"kakanai":false,"yatteru":["1281"],"tsuketa":["1281"],"hoka":[],"nai":[]}
+OK   A5 kiroku of 1281: toru hako modosu toru+tsuzuki
+OK   A6 1282 of the second machine: box + modosu leave taken empty while its worker runs
+OK   A7 the next nobasu of the second machine marks 1282 again, paper in hashiru ["1282"]
+OK   A8 a running helper row (1284) is marked; 4 hours old (1285) and done (1283) are not: ichidai,,
+OK   A9 tier 3 is not marked; 1282 of the other machine stays nidaime (hoka) - no second mark
+OK   A10 after 30 min while working: 1281 ichidai, 1284 ichidai, 1282 nidaime: ichidai,ichidai,nidaime
+OK   A10 after 1 h while working: 1281 ichidai, 1284 ichidai, 1282 nidaime: ichidai,ichidai,nidaime
+OK   A10 after 2 h while working: 1281 ichidai, 1284 ichidai, 1282 nidaime: ichidai,ichidai,nidaime
+OK   A11 1281 done (sumi) and 1284 let go (kaesu)
+OK   A12 30 min after done / let go: no mark comes back (1281 sumi, 1284 null, 1282 null)
+OK   A12 1 h after done / let go: no mark comes back (1281 sumi, 1284 null, 1282 null)
+OK   A12 2 h after done / let go: no mark comes back (1281 sumi, 1284 null, 1282 null)
+OK   A13 1283 is marked while the window does it
+OK   A14 after the let-go (ledger moved away, kaesu) and 1 h: 1283 has no mark
+OK   A15 silent 2 h -> taken off by the other (null); the window goes on -> marked again (ichidai)
+FAIL A16 panel retsuOf not read: Cannot find module 'C:\Users\user\Desktop\mahjong\koushu-handan\panel-view.js'
+Require stack:
+- C:\Users\kokoa\Desktop\mahjong\wt\3\w1290-shirushi\tameshi1290.js
+RESULT: FAIL 1 (OK 19)
