@@ -1,0 +1,22 @@
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\1\w1264-yasumi\moto\kakari.js
+FAIL A1 full queue: every worker answered (11/12)
+FAIL A1 full queue: frames whose paper is not in shigoto/ taken 2 times (3102 by ichidai/toru, 3101 by nidaime/toru-na)
+OK   A1 full queue: frames with the paper in shigoto/ taken by exactly one worker 10/10
+OK   A1 last tier open: every worker answered (12/12)
+OK   A1 last tier open: frames whose paper is not in shigoto/ taken 0 times
+OK   A1 last tier open: frames with the paper in shigoto/ taken by exactly one worker 0/0
+FAIL A1: still in the queue with no mark: 1177 1178
+OK   A2 full queue: every worker answered (12/12)
+FAIL A2 full queue: frames whose paper is not in shigoto/ taken 2 times (3102 by ichidai/toru, 3101 by nidaime/toru-na)
+OK   A2 full queue: frames with the paper in shigoto/ taken by exactly one worker 10/10
+OK   A2 last tier open: every worker answered (12/12)
+OK   A2 last tier open: frames whose paper is not in shigoto/ taken 0 times
+OK   A2 last tier open: frames with the paper in shigoto/ taken by exactly one worker 0/0
+FAIL A2: still in the queue with no mark: 1177 1178
+OK   B 0 min: taken 0, 1177 and 1178 still in the queue with no mark: 2/2
+FAIL B 30 min: taken 1 (3101 by ichidai toru), 1177 and 1178 still in the queue with no mark: 2/2
+OK   B 1 h: taken 0, 1177 and 1178 still in the queue with no mark: 2/2
+OK   B 2 h: taken 0, 1177 and 1178 still in the queue with no mark: 2/2
+OK   C: a new frame with its paper in shigoto/ is taken by toru: 3301
+OK   no home name in the queue
+RESULT: FAIL 6
