@@ -1,0 +1,12 @@
+RESULT {"kiroku":200,"from":"2027-01-01T03:31:08.000Z","to":"2027-01-01T23:41:49.000Z","holds":58,"over30":10,"longest":217,"stillHeld":2,"stillOver30":1,"wakenai":0,"wakeruToru":0,"wakeru30":0,"waketaW1300":0}
+OVER30 1178 w1178-saiki-tsuzuki-2.md nidaime 665 min ((still held))
+OVER30 1281 - ichidai 217 min (sumi)
+OVER30 1290 - ichidai 73 min (sumi)
+OVER30 1177 - ichidai 71 min (sumi)
+OVER30 1285 - ichidai 70 min (sumi)
+OVER30 1301 - ichidai 42 min (sumi)
+OVER30 1295 - ichidai 39 min (sumi)
+OVER30 1300 - ichidai 39 min (sumi)
+OVER30 1278 - ichidai 38 min (sumi)
+OVER30 1298 - ichidai 37 min (sumi)
+OVER30 1288 w1288-oshitara-kawaru-tsuzuki-1.md nidaime 32 min (sumi)

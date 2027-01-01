@@ -1,0 +1,36 @@
+== 1 nidaime mae (this machine's before text): --dry
+DRY: kakari.js 14 hunks found once each (the before text as built)
+DRY: nidaime-shigoto.ps1 2 hunks found once each (the before text as built)
+== 2 put
+PUT: kakari.js (14 hunks, copy kakari.js.w1302-mae)
+PUT: nidaime-shigoto.ps1 (2 hunks, copy nidaime-shigoto.ps1.w1302-mae)
+== the after text is ato/ letter by letter:
+SAME
+COPIES_ARE_THE_BEFORE_TEXT
+== 3 again
+ALREADY: kakari.js
+ALREADY: nidaime-shigoto.ps1
+== 4 the first machine's kakari.js as w1300 left it (w1300-kowake/ato) with no runner file: both or none
+STOP: nidaime-shigoto.ps1 not found
+STOP: nothing written (both files or none): kakari.js left as they are
+kakari.js
+== 5 the same kakari.js with the runner (this machine's before text): --dry
+DRY: kakari.js 14 hunks found once each (not the before text as built, the hunks fit)
+DRY: nidaime-shigoto.ps1 2 hunks found once each (the before text as built)
+== 6 put, then the test A on it
+PUT: kakari.js (14 hunks, copy kakari.js.w1302-mae)
+PUT: nidaime-shigoto.ps1 (2 hunks, copy nidaime-shigoto.ps1.w1302-mae)
+ALL OK (24/24)
+== 7 CRLF copies: put, CR off = ato
+PUT: kakari.js (14 hunks, copy kakari.js.w1302-mae)
+PUT: nidaime-shigoto.ps1 (2 hunks, copy nidaime-shigoto.ps1.w1302-mae)
+CRLF_SAME
+== 8 this machine ~/.claude now: --dry
+DRY: kakari.js 14 hunks found once each (the before text as built)
+DRY: nidaime-shigoto.ps1 2 hunks found once each (the before text as built)
+== 9 this machine (nidaime) ~/.claude: put
+PUT: kakari.js (14 hunks, copy kakari.js.w1302-mae)
+PUT: nidaime-shigoto.ps1 (2 hunks, copy nidaime-shigoto.ps1.w1302-mae)
+== 10 again
+ALREADY: kakari.js
+ALREADY: nidaime-shigoto.ps1

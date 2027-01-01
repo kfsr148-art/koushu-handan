@@ -1,0 +1,27 @@
+--- A step 30 min
+OK   A1 ireru 9401 (a small job)
+OK   A1 toru-na: the answer says split always (必ず)
+OK   A1 mite right after the take -> wakeru (hajime)
+OK   A1 wakeru at the take -> 2 papers in the queue, shu toru, the mark let go
+OK   A2 after the split the runner's tochuu / kaesu do nothing (no stray paper)
+OK   A3 ichidai takes the piece w9401-chiisai-wake-1.md
+OK   A3 mite on a piece just taken -> tsuzukeru (next look in 30 min)
+OK   A3 splitting the piece right away is refused (mouWaketa)
+OK   A3 at 29 min: still tsuzukeru
+OK   A3 at 30 min: mite -> wakeru (sanjuppun)
+OK   A3 the rest goes back as 3 papers (shu 30, the same row of names: w9401-chiisai-wake-3.md,w9401-chiisai-wake-4.md,w9401-chiisai-wake-5.md)
+OK   A4 wakenai with no reason -> refused
+OK   A4 wakenai / mite by the machine that does not hold it -> refused / nai
+OK   A4 the reason at the take is written (shu toru, count 1)
+OK   A4 after the reason: tsuzukeru, next look in 30 min
+OK   A4 over 2 hours: looked 4 times (each 30 min), reasons counted 5
+OK   A4 when the rest can be split after all: split (shu 30)
+OK   A5 the same paper by the other machine -> hoka (no double take)
+OK   A5 every paper done -> frame 9401 done as one job (papers 6)
+OK   A6 toru-na of a whole frame (no paper name): the answer says split always
+OK   A6 split a frame of the other machine -> refused
+OK   A6 split into one paper -> refused
+OK   A6 the whole frame split (shu toru)
+OK   A7 splits 4: no split paper was split at its take (toru,30,30,toru)
+ALL OK (24/24)
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\3\w1302-kanarazu\ato\kakari.js

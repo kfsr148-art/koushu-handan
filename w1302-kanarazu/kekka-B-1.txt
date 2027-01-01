@@ -1,0 +1,11 @@
+--- B round 1
+OK   B every worker ended by itself (left 0)
+OK   B all 12 frames done as one job each: 12/12
+OK   B no paper left (every paper of a done frame is done)
+OK   B double takes 0 (got 0)
+OK   B one file, one paper (the same file by two papers 0)
+OK   B no split paper split again at its take
+OK   B both kinds of split happened
+INFO splits at take 10 / at 30 min 8 / reasons 10 / papers done by ichidai 23 nidaime 25 / refused takes (hoka) 33
+ALL OK (7/7)
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\3\w1302-kanarazu\ato\kakari.js

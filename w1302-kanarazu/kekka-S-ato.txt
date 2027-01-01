@@ -1,0 +1,11 @@
+--- S form ato (10 jobs, 8 workers: ichidai 4 / nidaime 4, a tick = 1 min)
+RESULT {"form":"ato","allDone":true,"doneAt":187,"over30":2,"holds":53,"longest":150,"wakeruToru":8,"wakeru30":8,"miru":13,"wakenai":7,"wakenaiToru":2,"wakenai30":5,"resplitAtTake":0,"doubleTakes":0,"dame":0,"maxAtOnce":8,"meanAtOnce":5.32,"at30":{"wakeru30":0,"miru":0,"wakenai":1},"at60":{"wakeru30":0,"miru":1,"wakenai":3},"at120":{"wakeru30":8,"miru":11,"wakenai":5}}
+OK   S every job done (at 187 min)
+OK   S no double take, no refused sumi / wakeru
+OK   S no split paper split again at its take
+OK   S no paper left in a done frame
+OK   S the rest was split at 30 min (8) and looked at (13)
+OK   S reasons at the 30-min looks counted (5)
+OK   S holds counted (53)
+ALL OK (7/7)
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\3\w1302-kanarazu\ato\kakari.js
