@@ -222,7 +222,8 @@
     <button type="button" class="cpall" id="btnNarabe" aria-pressed="false">並べ直す</button>
     <button type="button" class="cpall" id="btnRecent" aria-expanded="false">棚 0件</button>
     <button type="button" class="cpall url" id="btnCopyUrl">様子</button>
-    <button type="button" class="cpall" id="btnPoint">👆 指さす</button>
+    <!-- 紙 w1272（v427・本人 1-1 13:38〜13:51「共通の列っていうボタンを、今全然使ってない指さすっていうボタンから、そっからそのボタンと入れ替えて、」）：「指さす」（#btnPoint）を外し、同じ場所に「共通の列」（#btnRetsu）。押すと #retsuBox が開く -->
+    <button type="button" class="cpall" id="btnRetsu" aria-expanded="false">共通の列</button>
   </div>
   <!-- 枠 790・796（v324）：三段目。枠 1094・1096（v381）：「異変」の釦はこの段から外した（今は一段目の三つ目）。段の id（ihenRow）と並べ直しの控え（kh_btn_order）の名はそのまま -->
   <!-- 枠 1219（v406・本人 12-29 21:30）：三段目は ヨシ待ち・空き・案・掘り出し。段はこれで三つ（四段目 #askRow は空きだけになったので段ごと外した） -->
@@ -271,6 +272,8 @@
   <div id="okibaBox" class="shelfbox" hidden></div>
   <!-- 紙 1896（v416）：「見張りの重さ」を押すと開く箱。1台目と2台目の表を上下に（panelView.omosa の ichi・ni）。置き場と同じ箱の形 -->
   <div id="omosaBox" class="shelfbox omosa-box" hidden></div>
+  <!-- 紙 w1272（v427）：「共通の列」を押すと開く箱（列の仕事・段の高い順・一行に 枠の番号・段の名・今やっている台・待ち・簡単な説明・段の釦四つ・panelView.nidaime.retsu）。置き場と同じ箱の形 -->
+  <div id="retsuBox" class="shelfbox" hidden></div>
   <!-- 枠 996（v378）：「鳴らし直す」を押すと開く止まった枠の一覧（panelView.stall）。置き場と同じ箱の形 -->
   <div id="narashiBox" class="shelfbox" hidden></div>
   <!-- 枠 1067・1068（v379）：「監視」を押すと開く三台の箱（panel-core.js の kanshiView）。置き場と同じ箱の形 -->

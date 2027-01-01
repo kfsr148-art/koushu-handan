@@ -715,6 +715,26 @@ function hakoOf(nj) {
   });
   return { n: A.length, items: items };
 }
+// 紙 w1272（v427・本人 1-1 13:38〜13:51「共通の列っていうボタンを押したら、…仕事の番番号と、…簡単な説明と、…ニンニクマシマシ…ニンニク少なめっていうのが表示されて、今どうなってるかっていうのが監視できる。」）：
+//   共通の列（narabi.json の items のうち済んでいない物）。並びは kakari.js の juni と同じ（段の高い順・段の中は seq の順）。箱（hako）の物は items に無いので載らず、modosu で列に戻れば載る。
+//   一件に 枠の番号・段（-1〜3）・今やっている台（taken.by の名）・列に入った刻（at）・簡単な説明（紙 kami[0] の一行目・setsuOf が紙の字を返す）。上から 30 件。名と番号の字は絞る。
+function retsuOf(nj, setsuOf) {
+  const A = (nj && Array.isArray(nj.items)) ? nj.items.filter(x => x && typeof x === 'object' && !x.sumi) : [];
+  const safe = (s, n) => String(s == null ? '' : s).replace(/[^A-Za-z0-9._\/~-]/g, '').slice(0, n);
+  const tierOf = x => (x.tier != null ? Number(x.tier) : (x.sys ? 1 : 0));
+  const line = (tx) => {
+    const l = String(tx == null ? '' : tx).replace(/^\uFEFF/, '').split(/\r?\n/).map(s => s.trim()).find(s => s.length > 0) || '';
+    const s = l.replace(/^#+[ ]*/, '').split('').map(c => { const k = c.charCodeAt(0); return (k < 32 || k === 127) ? ' ' : c; }).join('').replace(/[ ]+/g, ' ').trim();
+    if (/sk-|ghp_|github_pat_|xox[a-z]-|AKIA|AIza|eyJ[A-Za-z0-9_-]{10,}|https?:[/][/]|[A-Za-z0-9+/_=-]{24,}|[0-9a-fA-F]{16,}/.test(s)) { return ''; }
+    return s.slice(0, 80);
+  };
+  const items = A.map((x, i) => ({ x, i })).sort((p, q) => (tierOf(q.x) - tierOf(p.x)) || ((Number(p.x.seq) || 0) - (Number(q.x.seq) || 0)) || (p.i - q.i)).slice(0, 30).map(({ x }) => {
+    const t = tierOf(x), km = (Array.isArray(x.kami) ? x.kami : []).map(k => safe(k, 80)).filter(Boolean);
+    let setsu = ''; if (km.length && typeof setsuOf === 'function') { try { setsu = line(setsuOf(km[0])); } catch (e) { setsu = ''; } }
+    return { waku: safe(x.waku, 8), tier: (Number.isInteger(t) && t >= -1 && t <= 3) ? t : 0, by: (x.taken && typeof x.taken === 'object') ? safe(x.taken.by, 12) : '', at: Math.floor(Number(x.at) || 0), setsu: setsu };
+  });
+  return { n: A.length, items: items };
+}
 // 枠 1198 の chokuN の数え（nidaimeView の中から出した・数え方は前のまま）＋紙 w1270：箱（nj.hako）の枠の紙も列の紙と同じく除く。S＝shigoto/ の名・K＝kekka/ の名の印。列（items）が無ければ null
 function chokuCount(S, K, nj) {
   const its = (nj && Array.isArray(nj.items)) ? nj.items.concat(Array.isArray(nj.hako) ? nj.hako.filter(x => x && typeof x === 'object') : []) : null;
@@ -778,10 +798,11 @@ function nidaimeView(nowArg) {
   /* 枠 1198（12-29 センコ）：列（narabi.json）を通さず二代目に直に置いた紙のうち、まだ返っていない数（chokuN）。枝の shigoto/ にあって kekka/ に同じ名が無い紙から、
      列の枠の紙（items の kami の名・名の頭が「w<枠の番号>-」の物）を除く（列の枠は foot.allSplit の数え方に入っているので二重に数えない）。列が読めない時は載せない（0 と書かない） */
   /* 紙 w1270（v425）：箱（nj.hako）の枠の紙も列の紙と同じく除く（箱の紙は shigoto/ に残るので、除かないと2台目の待ちに数えられる）。narabi.json が読めた時だけ hako を載せる */
-  let chokuN = null, hako = null; { const nbx = git(['show', 'origin/nidaime:narabi/narabi.json']); if (nbx) { try { const nj = JSON.parse(nbx.replace(/^\uFEFF/, '')); hako = hakoOf(nj); chokuN = chokuCount(S, K, nj); } catch (e) { chokuN = null; } } }
+  /* 紙 w1272（v427）：共通の列（retsuOf）も同じ narabi.json から。説明は枝の shigoto/<紙の名> の一行目（shigoto/ に無い紙は説明なし） */
+  let chokuN = null, hako = null, retsu = null; { const nbx = git(['show', 'origin/nidaime:narabi/narabi.json']); if (nbx) { try { const nj = JSON.parse(nbx.replace(/^\uFEFF/, '')); hako = hakoOf(nj); chokuN = chokuCount(S, K, nj); retsu = retsuOf(nj, k => (inS[k] ? git(['show', 'origin/nidaime:shigoto/' + k]) : '')); } catch (e) { chokuN = null; } } }
   /* 枠 1222：紙一枚の分（kamiMin）＝枝の shigoto/ に置いた刻から kekka/ に同じ名が返った刻まで（どちらも初めて足した commit の刻）の、新しく置いた方から 10 枚の中央値（分）。endat.js が全部の終わりの 2台目に使う。読めなければ載せない（endat は仮に 20 分） */
   let kamiMin = 0, kamiN = 0; { const la = git(['log', '-n', '300', '--diff-filter=A', '--format=@@%ct', '--name-only', 'origin/nidaime', '--', 'shigoto', 'kekka']); if (la) { let at = 0; const sa = {}, ka = {}; la.split(NL).forEach(l => { const t = l.trim(); if (/^@@[0-9]+$/.test(t)) { at = Number(t.slice(2)); return; } const m = /^(shigoto|kekka)\/([^/]+\.md)$/.exec(t); if (!m) { return; } const o = m[1] === 'shigoto' ? sa : ka; if (!(m[2] in o)) { o[m[2]] = at; } }); const ds = Object.keys(ka).filter(n => sa[n] > 0 && ka[n] >= sa[n]).sort((x, y) => sa[y] - sa[x]).slice(0, 10).map(n => (ka[n] - sa[n]) / 60).sort((x, y) => x - y); if (ds.length) { const h = ds.length >> 1; kamiMin = Math.round((ds.length % 2 ? ds[h] : (ds[h - 1] + ds[h]) / 2) * 10) / 10; kamiN = ds.length; } } }
-  const view = { at: now, fetchedAt: fetchedAt, wait: { n: wait.length, names: wait.slice(0, 8) }, now: cur, last: last, iki: iki, ...(saiki ? { saiki: saiki } : {}), ...(chokuN !== null ? { chokuN: chokuN } : {}), ...(hako ? { hako: hako } : {}), ...(kamiN > 0 ? { kamiMin: kamiMin, kamiN: kamiN } : {}), ...(yasumi ? { yasumi: yasumi } : {}) };
+  const view = { at: now, fetchedAt: fetchedAt, wait: { n: wait.length, names: wait.slice(0, 8) }, now: cur, last: last, iki: iki, ...(saiki ? { saiki: saiki } : {}), ...(chokuN !== null ? { chokuN: chokuN } : {}), ...(hako ? { hako: hako } : {}), ...(retsu ? { retsu: retsu } : {}), ...(kamiN > 0 ? { kamiMin: kamiMin, kamiN: kamiN } : {}), ...(yasumi ? { yasumi: yasumi } : {}) };
   return keep(view, '');
 }
 
@@ -878,7 +899,7 @@ function omosaKick(homeArg, nowArg) {
 }
 
 // 字の組み立ては panel-core.js の物をそのまま出す（panel-check.js・endat の検査が読む口。写しではない）
-module.exports = { omosaOne, omosaView, omosaKick, oitaView, OITA_NG, stallView, nidaimeView, hakoOf, chokuCount, sandaimeView,holdRed, ihenChou, ihenSafe, ihenKey, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
+module.exports = { omosaOne, omosaView, omosaKick, oitaView, OITA_NG, stallView, nidaimeView, hakoOf, chokuCount, retsuOf, sandaimeView,holdRed, ihenChou, ihenSafe, ihenKey, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
 
 if (require.main === module) {
   // 使い方：node panel-view.js <state.json の道> [<出し先の道>]  出し先が無ければ標準出力（PowerShell の文字化けを避けるため、見張りは道を渡す）

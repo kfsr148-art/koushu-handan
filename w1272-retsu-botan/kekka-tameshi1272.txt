@@ -1,0 +1,28 @@
+folder: C:\Users\kokoa\Desktop\mahjong\wt\2\w1272-retsu-botan\ato
+OK   kakari.js has dan
+OK   F 12:53 ageru 1268 --tier 3 left the flag on 1268 ({"waku":"1268","at":1798779998})
+OK   F the flag over 1268 with no part: both machines are told to stop (nidaime {"tomare":true}, ichidai {"tomare":true})
+OK   F panel list before: 1268:ニンニクマシマシ 1265:ニンニクマシ 1262:ニンニク 1270:ニンニク 1269:ニンニク少なめ
+OK   F panel sends "dan 1268 -1": receiver says "段を替えた：枠 1268 を -1", flag null, 1268 tier -1
+OK   F panel list after: 1265:ニンニクマシ 1262:ニンニク 1270:ニンニク 1268:ニンニク少なめ 1269:ニンニク少なめ
+OK   F the second takes again: 1265
+OK   F "dan 1262 3" on a frame with no part: tier 3, no flag (null)
+OK   F the first is not stopped and takes the next frame: 1270 (1262 on tier 3 stays)
+OK   F nobody takes 1262 while it is on tier 3 with no part (second: {"nashi":true})
+OK   F "dan 1262 0" puts it back and it is taken: 1262
+OK   F to the end: every frame done (last 1268,1269): 1268=done 1265=done 1262=done 1270=done 1269=done
+OK   F record of the changes: 1268:3>-1 1262:0>3 1262:3>0
+OK   B dan 1301 3 with an unfinished part raises the flag ({"waku":"1301","at":1798779999})
+OK   B dan 1301 0 lowers it (null)
+OK   B the same tier writes nothing ({"kakanai":true,"waku":"1302","tier":0,"dan":"ふつう","onaji":true})
+OK   B tier 1 and an empty tier are refused ({"dame":true,"why":"--tier は 3・2・0・-1"})
+OK   H while 1263 is in the box it is not in the list: 1401:ニンニク
+OK   H modosu 1263: back in the list on its tier: 1263:ニンニクマシ 1401:ニンニク
+OK   H the panel changes it: 1401:ニンニク 1263:ニンニク少なめ
+OK   R other shapes are dropped: 捨てた：段の形が違う（dan <枠> <3|2|0|-1> だけ） / 捨てた：段の形が違う（dan <枠> <3|2|0|-1> だけ） / 捨てた：段の形が違う（dan <枠> <3|2|0|-1> だけ） / 捨てた：段の形が違う（dan <枠> <3|2|0|-1> だけ）
+OK   R a frame not in the queue: 捨てた：段を替えられない（枠 1599・kakari 6）
+OK   A round 1: 12 at once (6 take, 6 change): taken 10 (twice: none), items 10, flag null, told to stop 0, tier = last dan: true, changes ok 120/120, torn reads 0
+OK   A round 1: after all to 0, every frame done, each taken once (10 takes)
+OK   A round 2: 12 at once (6 take, 6 change): taken 9 (twice: none), items 10, flag null, told to stop 0, tier = last dan: true, changes ok 120/120, torn reads 1
+OK   A round 2: after all to 0, every frame done, each taken once (10 takes)
+RESULT: ALL OK

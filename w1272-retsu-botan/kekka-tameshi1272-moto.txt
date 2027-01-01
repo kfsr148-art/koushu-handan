@@ -1,0 +1,31 @@
+folder: C:\Users\kokoa\Desktop\mahjong\wt\2\w1272-retsu-botan\moto
+FAIL kakari.js has dan
+OK   F 12:53 ageru 1268 --tier 3 left the flag on 1268 ({"waku":"1268","at":1798780015})
+OK   F the flag over 1268 with no part: both machines are told to stop (nidaime {"tomare":true}, ichidai {"tomare":true})
+OK   F panel list before: 1268:ニンニクマシマシ 1265:ニンニクマシ 1262:ニンニク 1270:ニンニク 1269:ニンニク少なめ
+FAIL F panel sends "dan 1268 -1": receiver says "捨てた：形が違う", flag {"waku":"1268","at":1798780015}, 1268 tier 3
+FAIL F panel list after: 1268:ニンニクマシマシ 1265:ニンニクマシ 1262:ニンニク 1270:ニンニク 1269:ニンニク少なめ
+FAIL F the second takes again: {"kakanai":true,"tomare":true,"saisaki":"1268","akiMB":4000}
+FAIL F "dan 1262 3" on a frame with no part: tier 3, no flag ({"waku":"1268","at":1798780015})
+FAIL F the first is not stopped and takes the next frame: {"kakanai":true,"tomare":true,"saisaki":"1268","akiMB":4000} (1262 on tier 3 stays)
+FAIL F nobody takes 1262 while it is on tier 3 with no part (second: {})
+FAIL F "dan 1262 0" puts it back and it is taken: -
+FAIL F to the end: every frame done (last ): 1268=open 1265=open 1262=open 1270=open 1269=open
+FAIL F record of the changes: 
+C:\Users\kokoa\Desktop\mahjong\wt\2\w1272-retsu-botan\tameshi1272.js:140
+    const b1 = naka(st, 'ichidai', (K, S) => K.dan(S, '1301', 3)); let q = readQ(st);
+                                               ^
+
+TypeError: K.dan is not a function
+    at C:\Users\kokoa\Desktop\mahjong\wt\2\w1272-retsu-botan\tameshi1272.js:140:48
+    at naka (C:\Users\kokoa\Desktop\mahjong\wt\2\w1272-retsu-botan\tameshi1272.js:70:39)
+    at C:\Users\kokoa\Desktop\mahjong\wt\2\w1272-retsu-botan\tameshi1272.js:140:16
+    at Object.<anonymous> (C:\Users\kokoa\Desktop\mahjong\wt\2\w1272-retsu-botan\tameshi1272.js:191:3)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+
+Node.js v26.15.1

@@ -614,6 +614,11 @@
   .shelfbox .ht-go{flex:0 0 auto; width:auto; margin:0; min-height:44px; min-width:64px; box-sizing:border-box; font-size:13px;}   /* .cpall の width:calc(100% - 28px)・margin を打ち消す（.horiask .cpall と同じ形）。打ち消さないと釦が行をまるごと取り、題と訳が幅 0 に潰れる */
   .shelfbox .ht-ng{display:block; font-size:11px; color:#e0645a;}
   .shelfbox .ht-go[disabled]{opacity:0.5;}
+  /* 紙 w1272（v427）：共通の列の一行の段の釦四つ。二つずつ二段（320px でも横にはみ出さない）・当たり 44px・今の段は押せない（地を --act で塗る） */
+  .shelfbox .rt-i{display:flex; flex-direction:column; gap:2px;}
+  .shelfbox .rt-bt{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:4px;}
+  .shelfbox .rt-dan{width:auto; margin:0; min-height:44px; min-width:0; box-sizing:border-box; font-size:13px; white-space:normal; overflow-wrap:anywhere;}
+  .shelfbox .rt-dan.rt-ima{outline:2px solid var(--act); opacity:1;}
   .shelfbox .nr-bt{flex:0 0 auto; display:flex; gap:6px; align-items:center;}   /* 枠 1197（v405）：「鳴らす」と「消す」を横に並べる（どちらも .ht-go の同じ大きさ・形）。長い字は釦の中で折り返す */
   .shelfbox .nr-bt .ht-go{max-width:88px; white-space:normal; line-height:1.25;}
   .shelfbox .nr-why{white-space:normal; overflow-wrap:anywhere; word-break:break-word;}   /* 枠 1221（v407）：止まっている訳の一行（長い字も折り返して全部見せる・箱からはみ出さない） */

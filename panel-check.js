@@ -684,7 +684,7 @@ function probeSource(scene) {
     /* 枠 1099（v381）：まとめて写すは外した。代わりに 異変の釦の字（札は数えない）・黄色の一行（答えが要る札）・まとめて写すが無い事を測る */
     o.cbGone = !btn; o.ihenBtn = txt(document.getElementById('btnIhen')); o.hito = (function () { var hb = document.getElementById('hitoBox'); return hb ? txt(hb) : ''; })(); o.hitoColor = (function () { var hl = document.querySelector('#hitoBox .hito-line'); return hl ? getComputedStyle(hl).color : ''; })(); o.hitoWeight = (function () { var hl = document.querySelector('#hitoBox .hito-line'); return hl ? getComputedStyle(hl).fontWeight : ''; })();
     o.cbTop = btn ? txt(btn.querySelector('.cb-top')) : ''; o.cbSub = btn ? txt(btn.querySelector('.cb-sub')) : ''; o.cbDisabled = btn ? !!btn.disabled : null; o.cbBg = btn ? getComputedStyle(btn).backgroundColor : '';
-    o.b8 = ['btnYoten', 'btnKanshi', 'btnIhen', 'btnNarashi', 'btnNarabe', 'btnRecent', 'btnCopyUrl', 'btnPoint'].map(function (id) { var e = document.getElementById(id);   /* 枠 1209・1211（v403）：訳すは要点の箱へ移したので、一つ目はいつもヨシ待ちの箱（隠れていても場所を取る）・二つ目は監視・五つ目は公開の跡の空き（#akiShots）／枠 1219（v406）：一つ目は「要点」（ヨシ待ちは三段目へ）・五つ目は「並べ直す」 */ if (!e) { return null; } var r = e.getBoundingClientRect(), cs = getComputedStyle(e); return { id: id, l: Math.round(r.left * 10) / 10, t: Math.round((r.top + window.scrollY) * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, disp: cs.display, vis: cs.visibility, fs: cs.fontSize }; });   /* v211：底の八つの場所（文書の上からの座標） */
+    o.b8 = ['btnYoten', 'btnKanshi', 'btnIhen', 'btnNarashi', 'btnNarabe', 'btnRecent', 'btnCopyUrl', 'btnRetsu'].map(function (id) { var e = document.getElementById(id);   /* 枠 1209・1211（v403）：訳すは要点の箱へ移したので、一つ目はいつもヨシ待ちの箱（隠れていても場所を取る）・二つ目は監視・五つ目は公開の跡の空き（#akiShots）／枠 1219（v406）：一つ目は「要点」（ヨシ待ちは三段目へ）・五つ目は「並べ直す」 */ if (!e) { return null; } var r = e.getBoundingClientRect(), cs = getComputedStyle(e); return { id: id, l: Math.round(r.left * 10) / 10, t: Math.round((r.top + window.scrollY) * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, disp: cs.display, vis: cs.visibility, fs: cs.fontSize }; });   /* v211：底の八つの場所（文書の上からの座標） */
     o.btnRest = num(o.btn, /残(\d+)/);
     o.btnAll  = num(o.btn, /／(?:全)?(\d+)件/);
     /* 溢れと重なり */
@@ -773,29 +773,24 @@ function probeSource(scene) {
         }, 900);
         return;
       }
-      if (S.point) {   /* v191：指さす。押す→幕と案内→下の釦の上を押しても動かない→様子を写すの上を押す→写る→戻る→もう一度押してやめる */
-        var bp = document.getElementById('btnPoint'), cb = document.getElementById('btnRecent'), v = document.getElementById('pointVeil'), clicks = 0;   /* 枠 1209（v403）：公開の釦は監視の箱の中へ移したので、下の釦は二段目の「棚」 */
-        if (cb) { cb.addEventListener('click', function () { clicks++; }); }
+      if (S.retsu) {   /* 紙 w1272（v427）：共通の列。指さすの跡の釦の場所と字・押すと列が段の高い順に開く・一行の段の釦（44px・はみ出さない）・鍵の無い時に段の釦を押すと「鍵が無い」（送らない）・もう一度押すと閉じる */
+        var rb = document.getElementById('btnRetsu'), bx = document.getElementById('retsuBox');
         var rr = function (id) { var e = document.getElementById(id); if (!e) { return null; } var b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width, h: b.height }; };
-        o.pBtn = { shots: rr('btnNarabe'), rec: rr('btnRecent'), url: rr('btnCopyUrl'), point: rr('btnPoint') }; o.pOver = document.documentElement.scrollWidth > window.innerWidth + 1;
-        if (bp) { bp.click(); }
+        o.rBtn = { url: rr('btnCopyUrl'), retsu: rr('btnRetsu') }; o.rLabel = rb ? txt(rb) : ''; o.rPoint = !!document.getElementById('btnPoint');
+        if (rb) { rb.click(); }
         setTimeout(function () {
-          var vr = v.getBoundingClientRect(), cs = getComputedStyle(v);
-          o.pVeil = { hidden: v.hidden, parent: v.parentElement && v.parentElement.tagName, w: vr.width, h: vr.height, pos: cs.position, ta: cs.touchAction, alpha: cs.backgroundColor };
-          o.pBanner = txt(document.getElementById('pointBanner')); o.pBodyCls = document.body.className; o.pLabel = txt(bp);
-          var cr = cb.getBoundingClientRect(); v.dispatchEvent(new MouseEvent('click', { clientX: cr.left + 3, clientY: cr.top + cr.height / 2, bubbles: true }));   /* 下の釦（枠 1099 からは公開の釦・前はまとめて写す）の上を押す */
-          o.pBoardClicks1 = clicks; o.pClipAfterBoard = CAP.clip;
-          if (document.getElementById('pointVeil').hidden) { bp.click(); }
-          /* v377（枠 1041）：様子を写すが視野の下（320x568 など）にある時は、人が指でするのと同じく見える所まで送ってから押す（elementFromPoint は視野の外では何も返さない）。見えていれば動かさない */
-          var ue = document.getElementById('btnCopyUrl'); if (ue.scrollIntoView) { ue.scrollIntoView({ block: 'nearest' }); }
-          var ur = ue.getBoundingClientRect(); o.pUrlInView = ur.top >= 0 && ur.bottom <= window.innerHeight;
-          v.dispatchEvent(new MouseEvent('click', { clientX: ur.left + ur.width / 2, clientY: ur.top + ur.height / 2, bubbles: true }));   /* 様子を写すの上を押す */
+          o.rOpen = !!(bx && !bx.hidden); o.rText = bx ? txt(bx) : '';
+          o.rRows = bx ? [].map.call(bx.querySelectorAll('.rt-i'), function (e) { var b = e.querySelector('.rt-dan'); return b ? b.getAttribute('data-retsu') : ''; }) : [];
+          o.rDan = bx ? [].map.call(bx.querySelectorAll('.rt-dan'), function (b) { var r = b.getBoundingClientRect(); return { h: r.height, l: r.left, r: r.right, d: !!b.disabled }; }) : [];
+          o.rOver = document.documentElement.scrollWidth > window.innerWidth + 1;
+          var tb = bx ? bx.querySelector('.rt-dan:not([disabled])') : null, tw = tb ? tb.getAttribute('data-retsu') : '', td = tb ? tb.getAttribute('data-dan') : '';
+          if (tb) { tb.click(); }
           setTimeout(function () {
-            o.pClip = String(CAP.clip || ''); o.pVeilHiddenAfter = v.hidden; o.pLabelAfter = txt(bp); o.pBodyClsAfter = document.body.className; o.pBoardClicks2 = clicks;
-            bp.click(); o.pCancelOn = !v.hidden; bp.click(); o.pCancelOff = v.hidden;
+            var nb = bx ? bx.querySelector('[data-retsu="' + tw + '"][data-dan="' + td + '"]') : null; o.rAfter = nb ? txt(nb) : '';
+            if (rb) { rb.click(); } o.rClosed = !!(bx && bx.hidden);
             out2(o);
-          }, 400);
-        }, 200);
+          }, 250);
+        }, 300);
         return;
       }
       if (S.pressRecent) {   /* v187：直近に終わった仕事の釦（箱ごと押して写す） */
@@ -1017,7 +1012,7 @@ function staticParts() {
     const ids = (t) => (t.replace(/<!--[\s\S]*?-->/g, '').match(/ id="[A-Za-z0-9]+"/g) || []).map(x => x.slice(5, -1));
     const R1 = ids(blk('<div class="halfrow btn4row" id="halfRow">')).filter(x => x !== 'halfRow'), R2 = ids(blk('<div class="shotsrow btn4row">')), R3 = ids(blk('<div class="ihenrow btn4row" id="ihenRow">')).filter(x => x !== 'ihenRow');   /* 枠 1219（v406）：四段目（#askRow）は外した（段は三つ） */
     if (R1.join(',') !== 'btnYoten,btnKanshi,btnIhen,btnNarashi') { w.push('一段目が 要点・監視・異変・鳴らし直す でない：' + R1.join(',')); }
-    if (R2.join(',') !== 'btnNarabe,btnRecent,btnCopyUrl,btnPoint') { w.push('二段目が 並べ直す・棚・様子・指さす でない：' + R2.join(',')); }
+    if (R2.join(',') !== 'btnNarabe,btnRecent,btnCopyUrl,btnRetsu') { w.push('二段目が 並べ直す・棚・様子・共通の列 でない：' + R2.join(',')); }
     if (R3.join(',') !== 'doneBox,doneHead,btnOmosa,btnOkiba,btnHori') { w.push('三段目が ヨシ待ち・見張りの重さ・案・掘り出し でない：' + R3.join(',')); }   /* 紙 1896（v416）：二つ目の空きを「見張りの重さ」に */
     if (H.indexOf('id="askRow"') >= 0 || H.indexOf('class="askrow') >= 0) { w.push('四段目（#askRow）が残っている'); }
     if (!/<button type="button" class="cpall" id="btnOmosa" aria-expanded="false">見張りの<wbr>重さ<\/button>/.test(H) || /id="akiNarabe"|id="akiShots"|id="akiKanshi"|id="akiAsk[0-9]"/.test(Hn) || H.indexOf('.btn4row > .cpall.hide, .btn4row > a.cpall.rc.hide, .btn4row > .cpall.steps-t.hide, .btn4row > .done-box.hide{display:flex; visibility:hidden;}') < 0) { w.push('三段目の二つ目が「見張りの重さ」の釦でないか、空きが残るか、隠れたヨシ待ちの箱が場所を取る決めが無い'); }   /* 紙 1896（v416）：前は空き（#akiNarabe・見えない・押せない形）を見ていた */
@@ -1051,7 +1046,7 @@ function staticParts() {
       for (const [nm, st] of [['v402 の並び', old402], ['btnSteps 入り', withSteps]]) { const got = restore(st); if (JSON.stringify(got) !== JSON.stringify(now)) { w.push('古い控え（' + nm + '）で並びが崩れる：' + JSON.stringify(got)); } }
       { const sw = now.map(a => a.slice()); [sw[0][1], sw[2][0]] = [sw[2][0], sw[0][1]]; const got = restore(sw); if (JSON.stringify(got) !== JSON.stringify(sw)) { w.push('今の名の組の控えが読み戻されない：' + JSON.stringify(got)); } }
     }
-    if (!w.length) { ok('一段目 要点（箱）・監視・異変・鳴らし直す／二段目 並べ直す・棚・様子・指さす／三段目 ヨシ待ち（0件は空き）・見張りの重さ・案・掘り出し（枠 1219・紙 1896・四段目は無い）・要点の箱は 訳す・確かめる・返しを書く・分かりやすく・要点・公開 —MB は監視の箱の一番下（塗り直すのは #kanshiBody だけ）・くわしくの釦と開く手は無い・古い並び（v402・btnSteps 入り）の控えは読まない（釦が消えない・二つ出ない）'); } else { ng('枠 1209・1211：' + w.join('／')); }
+    if (!w.length) { ok('一段目 要点（箱）・監視・異変・鳴らし直す／二段目 並べ直す・棚・様子・共通の列（紙 w1272：指さすの跡）／三段目 ヨシ待ち（0件は空き）・見張りの重さ・案・掘り出し（枠 1219・紙 1896・四段目は無い）・要点の箱は 訳す・確かめる・返しを書く・分かりやすく・要点・公開 —MB は監視の箱の一番下（塗り直すのは #kanshiBody だけ）・くわしくの釦と開く手は無い・古い並び（v402・btnSteps 入り）の控えは読まない（釦が消えない・二つ出ない）'); } else { ng('枠 1209・1211：' + w.join('／')); }
   }
   /* ---- 枠 1219（v406・本人 12-29 21:30）：要点を一段目の一つ目（ヨシ待ちと入れ替え）・並べ直すを二段目の一つ目・掘り出しを三段目の四つ目へ・空きだけの四段目を外す（作り値：panel.html の台本をそのまま切り出して偽の DOM で回す）。
      画面の幅（320・390）と押して出る誤りは雲の「枠 1219 三つの段の並び」（ブラウザ）が測る ---- */
@@ -1061,7 +1056,7 @@ function staticParts() {
     const blk = (open) => { const i = H.indexOf(open); return i < 0 ? '' : H.slice(i, H.indexOf('\n  </div>', i)); };
     const kids = (t) => (t.replace(/<!--[\s\S]*?-->/g, '').match(/^    <(?:a|div|button|span)\b[^>]* id="([A-Za-z0-9]+)"/gm) || []).map(x => / id="([A-Za-z0-9]+)"/.exec(x)[1]);
     const now = [kids(blk('<div class="halfrow btn4row" id="halfRow">')), kids(blk('<div class="shotsrow btn4row">')), kids(blk('<div class="ihenrow btn4row" id="ihenRow">'))];
-    const D = [['btnYoten', 'btnKanshi', 'btnIhen', 'btnNarashi'], ['btnNarabe', 'btnRecent', 'btnCopyUrl', 'btnPoint'], ['doneBox', 'btnOmosa', 'btnOkiba', 'btnHori']];
+    const D = [['btnYoten', 'btnKanshi', 'btnIhen', 'btnNarashi'], ['btnNarabe', 'btnRecent', 'btnCopyUrl', 'btnRetsu'], ['doneBox', 'btnOmosa', 'btnOkiba', 'btnHori']];
     if (JSON.stringify(now) !== JSON.stringify(D)) { w.push('三つの段の id の順が違う：' + JSON.stringify(now)); }
     if ((H.match(/<div class="[^"]*btn4row[^"]*"/g) || []).length !== 3 || /id="askRow"|class="askrow/.test(H)) { w.push('段が三つでないか四段目が残る'); }
     /* ヨシ待ち：paintYoshiBtn と ybLabel をそのまま回す（0件＝隠れた箱が場所を取る空き・1件＝出て青） */
@@ -1092,7 +1087,8 @@ function staticParts() {
       const v405three = v405.slice(0, 3);   /* 段の数だけ合わせた前の並び（名の組が違う） */
       const mine = [['btnHori', 'btnKanshi', 'btnIhen', 'btnNarashi'], ['btnNarabe', 'btnRecent', 'btnCopyUrl', 'btnPoint'], ['doneBox', 'btnOmosa', 'btnOkiba', 'btnYoten']];
       const v415moved = [['btnHori', 'btnKanshi', 'btnIhen', 'btnNarashi'], ['btnNarabe', 'btnRecent', 'btnCopyUrl', 'btnPoint'], ['doneBox', 'akiNarabe', 'btnOkiba', 'btnYoten']];   /* 紙 1896（v416）：空きの名（akiNarabe）が入った前の控え。名の組が違うので読まず今の並び */
-      for (const [nm, st, want] of [['控え無し', undefined, D], ['v405 の並び', v405, D], ['v405 で並べ直した並び', v405moved, D], ['前の名の三つの段', v405three, D], ['v415 で並べ直した並び（akiNarabe 入り）', v415moved, D], ['公開の後に並べ直した並び', mine, mine]]) {
+      const PR = (rows) => rows.map(r => r.map(x => (x === 'btnPoint' ? 'btnRetsu' : x)));   /* 紙 w1272（v427）：前の控えの「指さす」（btnPoint）は同じ場所の「共通の列」（btnRetsu）と読む */
+      for (const [nm, st, want] of [['控え無し', undefined, D], ['v405 の並び', v405, D], ['v405 で並べ直した並び', v405moved, D], ['前の名の三つの段', v405three, D], ['v415 で並べ直した並び（akiNarabe 入り）', v415moved, D], ['公開の後に並べ直した並び（v426 の控え・btnPoint は btnRetsu と読む）', mine, PR(mine)], ['v427 で並べ直した並び', PR(mine), PR(mine)]]) {
         let got; try { got = restore(st); } catch (e) { got = 'err ' + e.message; }
         if (JSON.stringify(got) !== JSON.stringify(want)) { w.push('控え（' + nm + '）で ' + JSON.stringify(got) + '（見込み ' + JSON.stringify(want) + '）'); }
       }
@@ -1105,7 +1101,7 @@ function staticParts() {
       if (wi !== 1 || idn !== 1 || inRow || !(at > last)) { w.push('#wakariIn が一つでないか、段の中にあるか、段の後ろに無い（' + wi + '・' + idn + '）'); }
       if (!/\$\('paCam'\)[\s\S]{0,400}wi\.click\(\)|paCam[\s\S]{0,600}\.click\(\)/.test(H.slice(H.indexOf("var wb = $('btnWakari'), wi = $('wakariIn');")))) { w.push('「カメラ」から #wakariIn を開く手が無い'); }
     }
-    if (!w.length) { ok('枠 1219：一段目 要点・監視・異変・鳴らし直す／二段目 並べ直す・棚・様子・指さす／三段目 ヨシ待ち・見張りの重さ・案・掘り出し（段は三つ）・ヨシ待ち 0件は見えない空き／1件は「👈 ヨシ待ち 1件」で青・控えが無い時と前の並び（v405・v405 で並べ直した物・名の違う三つの段）は今の並び・公開の後に並べ直した控えは読む・#wakariIn は一つで段の外・カメラから開く'); } else { ng('枠 1219：' + w.join('／')); }
+    if (!w.length) { ok('枠 1219：一段目 要点・監視・異変・鳴らし直す／二段目 並べ直す・棚・様子・共通の列／三段目 ヨシ待ち・見張りの重さ・案・掘り出し（段は三つ）・ヨシ待ち 0件は見えない空き／1件は「👈 ヨシ待ち 1件」で青・控えが無い時と前の並び（v405・v405 で並べ直した物・名の違う三つの段）は今の並び・公開の後に並べ直した控えは読む（前の控えの指さすは共通の列と読む）・#wakariIn は一つで段の外・カメラから開く'); } else { ng('枠 1219：' + w.join('／')); }
   }
   /* ---- 紙 1896（v416・本人 12-30 15:18〜15:20）：「見張りの重さ」のます目（panel-core.js の omosaView をそのまま回す作り値）と、釦・箱・描く手の字面。
      画面の幅（320・390）の折れ・溢れ・字の大きさは雲の「紙 1896 見張りの重さ（320・390）」（ブラウザ）が測る ---- */
@@ -1214,6 +1210,62 @@ function staticParts() {
     if (/id="(hakoBox|btnHako|hakoRow|akiHako[1-3])"/.test(H) || H.indexOf('function paintHako(') >= 0) { w.push('別の箱の釦か箱（#btnHako・#hakoBox・#hakoRow）が残る'); }
     if (H.indexOf("nv = (KD && KD.panelView && KD.panelView.nidaime && typeof KD.panelView.nidaime === 'object') ? KD.panelView.nidaime : null;") < 0 || H.indexOf('n: rows.length + hari.length + hako.length') < 0) { w.push('panelView.nidaime.hako を「箱」の件数と中身に入れる手が無い'); }
     if (!w.length) { ok('紙 w1270：hakoOf は 1263 の形の一件で n=1・枠 1263・紙 w1263-xxx.md・訳「1台目に無い：~/.claude/jibun-saiki.ps1 ／ 2台目に無い：~/.claude/job-stack.json」・戻すと n=0（無い・配列でない・null も 0件）・道と名の字を絞り本文を載せない／hakoView は「箱 1件」→「箱 0件」・hako が無い時は「まだ数えていない」・字は esc／chokuN は箱の紙を数えない（2→1）・列が無ければ null／別の箱の釦は無く、panelView.nidaime.hako は「箱」の件数と中身に入る（紙 w1271）'); } else { ng('紙 w1270：' + w.join('／')); }
+  }
+  /* ---- 紙 w1272（v427・本人 1-1 13:38〜13:51）：共通の列。panel-view.js の retsuOf（narabi.json の items から 済んでいない物・段の高い順・番号・段・台・入った刻・紙の一行目）、
+     panel-core.js の retsuView（一行の字と段の釦四つ）、panel.html の paintRetsu・retsuSend（段の釦で『dan <枠> <段>』を ntPub で一度だけ・鍵が無ければ送らない）を作り値で回す。
+     画面の場所・44px・はみ出し・開け閉めは雲の「紙 w1272 共通の列」が見る ---- */
+  head('紙 w1272 共通の列：retsuOf（段の高い順・済み・箱を載せない・説明は紙の一行目・字を絞る）・retsuView（番号・段の名・台・待ち・説明・段の釦）・段の釦で dan <枠> <段> を一度だけ送る');
+  {
+    const H = String(html).replace(/\r\n/g, '\n'), w = [], PVr = require(path.join(path.dirname(SRC), 'panel-view.js'));
+    if (typeof PVr.retsuOf !== 'function' || typeof PCORE.retsuView !== 'function') { w.push('retsuOf（panel-view.js）か retsuView（panel-core.js）が無い'); }
+    else {
+      const nj = { items: [{ waku: '1154', tier: 1, seq: 1, at: 100, sumi: { at: 200 } }, { waku: '1262', tier: 0, seq: 3, at: 1798764892, kami: ['w1262-a.md'] }, { waku: '1268', tier: 3, seq: 38, at: 1798775610, kami: ['w1268-a.md'] }, { waku: '1272', tier: 0, seq: 43, at: 1798779088, taken: { by: 'nidaime', at: 1 }, kami: ['w1272-retsu-botan.md'] }, { waku: '1177', tier: -1, seq: 2, at: 1798527820, kami: ['w1177-saiki.md'] }, { waku: '1265', tier: 2, seq: 30, at: 1798769104, taken: { by: 'ichidai', at: 1 } }], hako: [{ waku: '1263', tier: 2, kami: ['w1263-x.md'] }] };
+      const PAP = { 'w1272-retsu-botan.md': '\uFEFF# 紙 w1272-retsu-botan：「指さす」を「共通の列」のボタンに替え\n\n本文の字', 'w1262-a.md': '\n\n# 紙 <b>w1262</b>\n', 'w1268-a.md': 'ghp_abcdefghijklmnopqrstuvwxyz0123\n' };
+      const R = PVr.retsuOf(nj, k => PAP[k] || ''), X = R.items;
+      if (!(R.n === 5 && X.map(x => x.waku).join(',') === '1268,1265,1262,1272,1177')) { w.push('並び（段の高い順・段の中は seq の順・済みと箱を載せない）が違う：' + X.map(x => x.waku).join(',') + '・n=' + R.n); }
+      const x72 = X.find(x => x.waku === '1272') || {}, x65 = X.find(x => x.waku === '1265') || {}, x68 = X.find(x => x.waku === '1268') || {}, x62 = X.find(x => x.waku === '1262') || {};
+      if (!(x72.tier === 0 && x72.by === 'nidaime' && x72.at === 1798779088 && x72.setsu === '紙 w1272-retsu-botan：「指さす」を「共通の列」のボタンに替え' && x65.by === 'ichidai' && x65.setsu === '')) { w.push('一件の 段・台・刻・説明（紙の一行目）が違う：' + JSON.stringify([x72, x65])); }
+      if (x68.setsu !== '' || /本文の字/.test(JSON.stringify(R))) { w.push('秘密らしい一行を捨てないか、紙の二行目から先を載せる：' + JSON.stringify(x68)); }
+      if (x62.setsu !== '紙 <b>w1262</b>') { w.push('頭の空行・# を飛ばして一行目を取らない：' + JSON.stringify(x62)); }
+      for (const [nm, v] of [['items が無い', {}], ['null', null]]) { const r0 = PVr.retsuOf(v, () => ''); if (!(r0.n === 0 && r0.items.length === 0)) { w.push(nm + 'で 0件にならない'); } }
+      { const b = PVr.retsuOf({ items: [{ waku: '12 <72>', tier: 9, kami: ['w1<i>.md'], taken: { by: 'ni daime<s>' } }] }, k => 'x'); const y = b.items[0] || {}; if (!(y.waku === '1272' && y.tier === 0 && y.by === 'nidaimes')) { w.push('番号・段・台の字を絞らない：' + JSON.stringify(y)); } }
+      const V = PCORE.retsuView({ retsu: R }, 1798780000, { '1262': { dan: 3, t: '送っている…' } }), h = V.html;
+      const need = ['共通の列 5件（段の高い順）', '枠 1268　ニンニクマシマシ', '枠 1265　ニンニクマシ', '枠 1262　ニンニク', '枠 1177　ニンニク少なめ', '2台目がやっている・待ち 15分', '1台目がやっている', 'まだどの台も取っていない', '紙 w1272-retsu-botan：「指さす」を「共通の列」のボタンに替え', '説明なし', '紙 &lt;b&gt;w1262&lt;/b&gt;', 'data-retsu="1262" data-dan="3" aria-pressed="false">送っている…</button>', 'data-retsu="1268" data-dan="3" disabled aria-pressed="true">ニンニクマシマシ</button>', 'data-retsu="1177" data-dan="-1" disabled'];
+      const miss = need.filter(x => h.indexOf(x) < 0);
+      if (miss.length || (h.match(/class="cpall rt-dan/g) || []).length !== 20 || /<b>/.test(h)) { w.push('retsuView の字が違う（無い：' + miss.join(' ／ ') + '）'); }
+      if (PCORE.retsuView(null, 1).html.indexOf('まだ読んでいない') < 0 || PCORE.retsuView({ retsu: { n: 0, items: [] } }, 1).html.indexOf('列は空です') < 0) { w.push('retsu が無い時・空の時の字が違う'); }
+      if (PCORE.retsuDanNa(1) !== '仕組み' || PCORE.RETSU_DAN.map(d => d[0] + d[1]).join(',') !== '3ニンニクマシマシ,2ニンニクマシ,0ニンニク,-1ニンニク少なめ') { w.push('段の名が違う'); }
+    }
+    /* paintRetsu・retsuSend をそのまま回す（送りは偽の ntPub・本物の受け口は叩かない） */
+    {
+      const a = H.indexOf('  var retsuOpen = false, retsuSent = {};'), b = H.indexOf('  function hikaeOf(s) {', a);
+      if (a < 0 || b < a) { w.push('paintRetsu・retsuSend が切り出せない'); }
+      else {
+        const src = H.slice(a, b), E = { btnRetsu: { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }, retsuBox: { hidden: true, innerHTML: '' } }, sent = [], T = { pub: 'ok', key: true, timers: [] };
+        const nv = { retsu: PVr.retsuOf({ items: [{ waku: '1268', tier: 3, seq: 1, at: 1 }, { waku: '1272', tier: 0, seq: 2, at: 1 }] }, () => '') };
+        const ctx = new Function('$', 'core', 'gateCfg', 'gateAsk', 'ntPub', 'localStorage', 'YB_KEY', 'lastNidaimeRetsu', 'setTimeout', src + '\nreturn { paintRetsu: paintRetsu, retsuSend: retsuSend, open: function (v) { retsuOpen = v; }, sent: function () { return retsuSent; } };')(
+          id => E[id] || null, () => PCORE, () => (T.key ? { id: 'x', key: 'y' } : null), () => { T.asked = (T.asked || 0) + 1; },
+          (tp, body) => { sent.push(body); return { then(ok, ng) { T.last = T.pub === 'ok' ? ok : ng; } }; }, { getItem: () => '' }, 'k', nv, (f, ms) => { T.timers.push(f); });
+        const btn = (wk, dn, dis) => ({ disabled: !!dis, getAttribute: k => (k === 'data-retsu' ? wk : k === 'data-dan' ? dn : null) });
+        ctx.open(true); ctx.paintRetsu();
+        if (E.retsuBox.hidden !== false || E.retsuBox.innerHTML.indexOf('枠 1268') < 0 || E.btnRetsu.attrs['aria-expanded'] !== 'true') { w.push('開いた時に箱を描かない'); }
+        ctx.retsuSend(btn('1268', '-1')); ctx.retsuSend(btn('1268', '-1'));
+        if (JSON.stringify(sent) !== '["dan 1268 -1"]' || E.retsuBox.innerHTML.indexOf('送っている…') < 0) { w.push('送っている間にもう一度押すと二度送るか、字が「送っている…」にならない：' + JSON.stringify(sent)); }
+        T.last(); if (E.retsuBox.innerHTML.indexOf('data-dan="-1" aria-pressed="false">送った</button>') < 0) { w.push('送れた後に「送った」が出ない'); }
+        T.timers.forEach(f => f()); T.timers = []; if (E.retsuBox.innerHTML.indexOf('送った') >= 0) { w.push('4 秒の後に元の字に戻らない'); }
+        ctx.retsuSend(btn('1272', '3')); T.last(); if (sent[1] !== 'dan 1272 3') { w.push('二つ目の行の段の釦で dan 1272 3 を送らない：' + JSON.stringify(sent)); }
+        T.pub = 'ng'; ctx.retsuSend(btn('1268', '2')); T.last(); if (E.retsuBox.innerHTML.indexOf('>送れない</button>') < 0) { w.push('送れない時に「送れない」が出ない'); }
+        T.key = false; const n0 = sent.length; ctx.retsuSend(btn('1272', '0')); if (sent.length !== n0 || !T.asked || E.retsuBox.innerHTML.indexOf('>鍵が無い</button>') < 0) { w.push('鍵が無い時に送るか、「鍵が無い」が出ない'); }
+        T.key = true; const n1 = sent.length; ctx.retsuSend(btn('1268', '3', true)); ctx.retsuSend(btn('1268', '1')); ctx.retsuSend(btn('12a', '0')); if (sent.length !== n1) { w.push('押せない釦・段 1・番号でない物を送る'); }
+        ctx.open(false); ctx.paintRetsu(); if (E.retsuBox.hidden !== true) { w.push('閉じない'); }
+      }
+      if (H.indexOf("rb.addEventListener('click', function () { retsuOpen = !retsuOpen; paintRetsu(); });") < 0 || H.indexOf('if (t && t !== rx) { retsuSend(t); }') < 0) { w.push('釦の開け閉めと箱の中の段の釦の押しが繋がっていない'); }
+      if (H.indexOf('try { paintRetsu(); } catch (e) { }') < 0) { w.push('state.json を受けた時に列を描き直さない'); }
+      if (/id="btnPoint"/.test(H.replace(/<!--[\s\S]*?-->/g, '')) || H.indexOf('<button type="button" class="cpall" id="btnRetsu" aria-expanded="false">共通の列</button>') < 0 || (H.match(/id="retsuBox"/g) || []).length !== 1) { w.push('指さすが残っているか、共通の列の釦か箱が一つでない'); }
+      const PVs = fs.readFileSync(path.join(path.dirname(SRC), 'panel-view.js'), 'utf8');
+      if (PVs.indexOf("retsu = retsuOf(nj, k => (inS[k] ? git(['show', 'origin/nidaime:shigoto/' + k]) : ''));") < 0 || PVs.indexOf('...(retsu ? { retsu: retsu } : {})') < 0) { w.push('nidaimeView が narabi.json から retsu を組まない'); }
+    }
+    if (!w.length) { ok('紙 w1272：retsuOf は済みと箱を除き 1268（3）→1265（2）→1262・1272（0・seq の順）→1177（-1）・台・入った刻・紙の一行目（頭の空行と # を飛ばす・秘密らしい字は捨てる・二行目から先は載せない）・字を絞る／retsuView は 番号・段の名・台・待ち（分）・説明・段の釦四つ（今の段は押せない）・esc／paintRetsu・retsuSend は段の釦で『dan 1268 -1』を一度だけ（送っている間は送らない）・送った／送れない／鍵が無い（送らない）・4 秒で元の字・押せない釦と段 1 は送らない／指さすは無く共通の列の釦と箱が一つ'); } else { ng('紙 w1272：' + w.join('／')); }
   }
   /* ---- 枠 1180（v394）：顔の一番上の「終了予定」の日付が今日（日本の時計）の時だけ頭に「今日 」・今日／明日／きのう・開きっぱなしで日をまたいだ時の付け外し（作り値の時計） ---- */
   head('枠 1180 顔の終了予定が今日なら頭に「今日」');
@@ -1908,12 +1960,12 @@ function staticParts() {
         if (!bad.length && wired) { ok('頭の猫と字の食い違い：' + n + '通りで 0 件（寝ている猫＝接続不良だけ・休憩中も緑の服の猫／仕事が残る確認中・待機中＝緑の服の猫／休憩中は仕事が全部無い時だけ）・panel.html は headCat を使う'); }
         else { ng('頭の猫と字の食い違い ' + bad.length + ' 件' + (wired ? '' : '（panel.html が headCat を使っていない）') + '：' + bad.slice(0, 3).join(' ／ ')); }
       }
-      /* 枠 三百三十二〜三百三十五（v265）：「様子を写す」＝今まで通り写し、最後に vaio-snap.md の番地を一行足し、同時に ntfy の話題へ『vaio-look』＋写した字を送る（待たない）。「👆 指さす」はそのまま。VAIO の側（yoshi-btn-recv.js・vaio-look.js）は ~/.claude の台本で、手元の作り値で別に確かめた（字面の検査） */
+      /* 枠 三百三十二〜三百三十五（v265）：「様子を写す」＝今まで通り写し、最後に vaio-snap.md の番地を一行足し、同時に ntfy の話題へ『vaio-look』＋写した字を送る（待たない）。「共通の列」（紙 w1272：指さすの跡）はそのまま。VAIO の側（yoshi-btn-recv.js・vaio-look.js）は ~/.claude の台本で、手元の作り値で別に確かめた（字面の検査） */
       {
         const hv = fs.readFileSync(SRC, 'utf8');
-        const need = ["VAIO_SNAP_URL = 'https://kfsr148-art.github.io/koushu-state/vaio-snap.md'", "var body = 'vaio-look' + String.fromCharCode(10) + String(panelText || '')", 'vaioSignal(base);', "text + String.fromCharCode(10) + 'VAIOの状態：' + VAIO_SNAP_URL", 'id="btnPoint">👆 指さす</button>', "$('btnPoint').addEventListener('click', function () { pointToggle(); })", 'try { vaioSignal(statusText()); } catch (xv) { }'];
+        const need = ["VAIO_SNAP_URL = 'https://kfsr148-art.github.io/koushu-state/vaio-snap.md'", "var body = 'vaio-look' + String.fromCharCode(10) + String(panelText || '')", 'vaioSignal(base);', "text + String.fromCharCode(10) + 'VAIOの状態：' + VAIO_SNAP_URL", 'id="btnRetsu" aria-expanded="false">共通の列</button>', "rb.addEventListener('click', function () { retsuOpen = !retsuOpen; paintRetsu(); });", 'try { vaioSignal(statusText()); } catch (xv) { }'];
         const miss = need.filter(x => hv.indexOf(x) < 0);
-        if (!miss.length && hv.indexOf('function vaioLook') < 0) { ok('「様子を写す」＝写す字の最後に vaio-snap.md の番地を一行・同時に ntfy へ vaio-look＋字を送る／「👆 指さす」はそのまま（VAIOを見る釦は作らない）'); }
+        if (!miss.length && hv.indexOf('function vaioLook') < 0) { ok('「様子を写す」＝写す字の最後に vaio-snap.md の番地を一行・同時に ntfy へ vaio-look＋字を送る／「共通の列」（紙 w1272：指さすの跡）はそのまま（VAIOを見る釦は作らない）'); }
         else { ng('「様子を写す」の VAIO 合図の字面が足りない：' + miss.join(' ／ ') + (hv.indexOf('function vaioLook') >= 0 ? '（vaioLook が残っている）' : '')); }
       }
       /* 枠 三百三十八（v267）：頭の字（猫の横）＝本人が今する事。形は「する事。訳、いつまで」・色は g＝緑・y＝黄・r＝赤。場面ごとの字と色・数はパネルにある物だけ・元の字（headText）はそのまま・全部の元の字に行き先がある、を総当たりで確かめる */
@@ -2843,10 +2895,10 @@ function staticParts() {
     const ids = (t) => (t.match(/ id="[A-Za-z]+"/g) || []).map(x => x.slice(5, -1));
     const hb = blk('<div class="halfrow btn4row" id="halfRow">'), sb = blk('<div class="shotsrow btn4row">');
     const hi = ids(hb).filter(x => x !== 'halfRow'), si = ids(sb);
-    /* 一、八つの並び：上の段＝遠隔・終わりました（箱）・くわしく・まとめて写す、下の段＝写し取り一覧・直近・様子を写す・指さす。二つの段は続けて並ぶ（間は注だけ） */
+    /* 一、八つの並び：上の段＝遠隔・終わりました（箱）・くわしく・まとめて写す、下の段＝写し取り一覧・直近・様子を写す・共通の列（紙 w1272）。二つの段は続けて並ぶ（間は注だけ） */
     const iHe = H.indexOf(LF + '  </div>', H.indexOf('<div class="halfrow btn4row" id="halfRow">')), iS = H.indexOf('<div class="shotsrow btn4row">');
     const gap = (iHe > 0 && iS > iHe) ? H.slice(iHe + 9, iS).replace(/<!--[\s\S]*?-->/g, '').trim() : 'x';
-    if (hi.join(',') === 'btnYoten,btnKanshi,btnIhen,btnNarashi' && si.join(',') === 'btnNarabe,btnRecent,btnCopyUrl,btnPoint' && gap === '') { ok('八つ：上の段 要点→監視→異変 N件→鳴らし直す（枠 1209：くわしくの跡へ監視・枠 1219：ヨシ待ちと要点を入れ替え） ／ すぐ下の段 並べ直す（枠 1219：公開の跡の空きへ）→棚→様子→指さす（二つの段の間に何も無い）'); } else { ng('八つの並びが違う（上 ' + hi.join(',') + '／下 ' + si.join(',') + '／間 ' + JSON.stringify(gap.slice(0, 40)) + '）'); }
+    if (hi.join(',') === 'btnYoten,btnKanshi,btnIhen,btnNarashi' && si.join(',') === 'btnNarabe,btnRecent,btnCopyUrl,btnRetsu' && gap === '') { ok('八つ：上の段 要点→監視→異変 N件→鳴らし直す（枠 1209：くわしくの跡へ監視・枠 1219：ヨシ待ちと要点を入れ替え） ／ すぐ下の段 並べ直す（枠 1219：公開の跡の空きへ）→棚→様子→共通の列（二つの段の間に何も無い）'); } else { ng('八つの並びが違う（上 ' + hi.join(',') + '／下 ' + si.join(',') + '／間 ' + JSON.stringify(gap.slice(0, 40)) + '）'); }
     /* 二、一つの決め：二つの段とも class に btn4row・中の四つは同じ指定（25%・border-box・min-height・13px）・折り返さない・隠す物は場所を取る */
     const css = ['.btn4row{display:flex; flex-wrap:nowrap; gap:8px; margin:8px 14px 0; align-items:stretch;}', '.btn4row > .cpall, .btn4row > .done-box{flex:1 1 25%; min-width:0; width:auto; margin:0; box-sizing:border-box; min-height:72px; height:72px;}', '.btn4row > a.cpall.rc{display:flex; padding:6px 4px; line-height:1.25;}', '.btn4row > .cpall.hide, .btn4row > a.cpall.rc.hide, .btn4row > .cpall.steps-t.hide, .btn4row > .done-box.hide{display:flex; visibility:hidden;}', '@media (max-width: 359px) { .btn4row > .cpall, .btn4row > .done-box{min-height:88px; height:88px;} }'];
     const missC = css.filter(c => H.indexOf(c) < 0);
@@ -3396,15 +3448,15 @@ try {
   }
   }
   if (inPart('B')) {
-  /* ---- 枠 1219（v406・本人 12-29 21:30）：三つの段の並び（要点・監視・異変・鳴らし直す／並べ直す・棚・様子・指さす／ヨシ待ち・空き・案・掘り出し）を画面で測る。
+  /* ---- 枠 1219（v406・本人 12-29 21:30）：三つの段の並び（要点・監視・異変・鳴らし直す／並べ直す・棚・様子・共通の列／ヨシ待ち・空き・案・掘り出し）を画面で測る。
      ヨシ待ち 0件（見えない空き）と 1件（出る・青）／並べ直しの控えが無い時・前の四つの段の控え（v405 の並びを並べ直した物）がある時・三つの段で並べ直した控えがある時／
      #wakariIn は一つだけで段の外・要点の箱の「分かりやすく」→「カメラ」で開く／釦を一つずつ開いて閉じても誤り（コンソールの赤い字）が 0／並べ直すと入れ替わって控えに残る（320・390） ---- */
   head('枠 1219 三つの段の並び・ヨシ待ち 0件と 1件・前の並びの控え・wakariIn・押して出る誤り（320・390）');
   {
-    const D = [['btnYoten', 'btnKanshi', 'btnIhen', 'btnNarashi'], ['btnNarabe', 'btnRecent', 'btnCopyUrl', 'btnPoint'], ['doneBox', 'btnOmosa', 'btnOkiba', 'btnHori']];
+    const D = [['btnYoten', 'btnKanshi', 'btnIhen', 'btnNarashi'], ['btnNarabe', 'btnRecent', 'btnCopyUrl', 'btnRetsu'], ['doneBox', 'btnOmosa', 'btnOkiba', 'btnHori']];
     const swapIds = (rows, a, b) => rows.map(r => r.map(x => (x === a ? b : x === b ? a : x)));
     const v405moved = [['doneBox', 'btnOkiba', 'btnIhen', 'btnNarashi'], ['akiShots', 'btnRecent', 'btnCopyUrl', 'btnPoint'], ['btnYoten', 'btnNarabe', 'btnKanshi', 'akiKanshi'], ['akiAsk1', 'akiAsk2', 'akiAsk3', 'btnHori', 'wakariIn']];   /* v405 の時に監視と案を入れ替えて残した控え */
-    const mine = swapIds(D, 'btnKanshi', 'btnPoint');   /* 公開の後に三つの段で並べ直して残した控え */
+    const mine = swapIds(D, 'btnKanshi', 'btnRetsu');   /* 公開の後に三つの段で並べ直して残した控え */
     const stY = (marks) => Object.assign({}, ST['手待ち'], { panelView: { yoshiOpen: marks } });
     const CASES = [['ヨシ待ち 0件・控え無し', stY([]), null, D, 0], ['ヨシ待ち 1件・前の四つの段の控え', stY(['y1229-2130']), v405moved, D, 1], ['ヨシ待ち 0件・三つの段で並べ直した控え', stY([]), mine, mine, 0]];
     for (const [w, h] of [[390, 844], [320, 568]]) {
@@ -3629,38 +3681,36 @@ try {
   staticParts();   // ⑤の十二・⑤の十三（ブラウザを使わない部分・--static でも回る）
   }
   if (inPart('A')) {
-  /* ---- ⑤の十一 指さす（v191・2026-11-20 本人の枠） ---- */
-  head('⑤の十一 指さす（釦の置き場・透明な幕・部品の名とid・写す字・下の釦を動かさない・取り消し・iPhone の幅）');
+  /* ---- 紙 w1272（v427・本人 1-1 13:38〜13:51）：⑤の十一（指さす）の跡。二段目の四つ目は「共通の列」。押すと列が段の高い順に並び、一行に 枠の番号・段の名・今やっている台・待ち・簡単な説明と段の釦四つ ---- */
+  head('紙 w1272 共通の列（指さすの跡の場所・押すと段の高い順・一行の段の釦 44px・はみ出さない・鍵の無い時は送らない・iPhone の幅）');
   {
-    const sc = { state: Object.assign({}, ST['手待ち'], { at: Math.floor(Date.now() / 1000), rcName: 'koushu-handan-93', rcPid: 6308, rcUrl: 'https://claude.ai/code/session_X', foot: { wait: 3, unlinked: 2 } }), notices: [], board: { waiting: [], recent: [{ name: '直近その一', result: '済んだ' }] }, usage: U_OK, point: true, settle: 1500 };
+    const nowS = Math.floor(Date.now() / 1000);
+    const retsu = { n: 4, items: [{ waku: '1268', tier: 3, by: '', at: nowS - 3600, setsu: '紙 w1268-ni-naosu：一台目の再起動の繰り返しを直す' }, { waku: '1265', tier: 2, by: '', at: nowS - 7200, setsu: '紙 w1265-zenbu-miru：取る時に列を全部見る' }, { waku: '1272', tier: 0, by: 'nidaime', at: nowS - 600, setsu: '紙 w1272-retsu-botan：「指さす」を「共通の列」のボタンに替え' }, { waku: '1177', tier: -1, by: '', at: nowS - 86400, setsu: '' }] };
+    const sc = { state: Object.assign({}, ST['手待ち'], { at: nowS, panelView: { nidaime: { fetchedAt: nowS - 60, wait: { n: 0 }, iki: { at: nowS - 60, freeMb: 1024 }, retsu: retsu } } }), notices: [], usage: U_OK, retsu: true, settle: 1500 };
     for (const [w, h] of [[390, 844], [375, 667], [320, 568]]) {
       const r = run(tmp, sc, w, h);
-      if (!r) { ng(w + 'x' + h + '：測れない（指さす）'); continue; }
-      const why = [], B = r.pBtn || {};
-      if (!B.point || !B.url || !B.shots || !B.rec) { why.push('釦が出ていない'); }
+      if (!r) { ng(w + 'x' + h + '：測れない（共通の列）'); continue; }
+      const why = [], B = r.rBtn || {};
+      if (!B.retsu || !B.url) { why.push('釦が出ていない'); }
       else {
-        if (B.point.h < 44) { why.push('指さすの当たりが44px未満（' + Math.round(B.point.h) + '）'); }
-        const sameRow = Math.abs(B.point.t - B.url.t) < 2, below = B.point.t >= B.url.b - 1;
-        if (!sameRow && !below) { why.push('指さすが様子を写すの隣でも下の一段でもない'); }
-        if (sameRow && B.point.l < B.url.l) { why.push('指さすが様子を写すの左にある'); }
-        if (B.point.r > w + 1 || B.point.l < -1) { why.push('指さすが横にはみ出す'); }
+        if (B.retsu.h < 44) { why.push('共通の列の当たりが44px未満（' + Math.round(B.retsu.h) + '）'); }
+        if (Math.abs(B.retsu.t - B.url.t) >= 2 || B.retsu.l < B.url.l) { why.push('共通の列が様子の右隣（指さすの跡）でない'); }
+        if (B.retsu.r > w + 1 || B.retsu.l < -1) { why.push('共通の列が横にはみ出す'); }
       }
-      if (r.pOver) { why.push('画面が横に溢れる'); }
-      const V = r.pVeil || {};
-      if (V.hidden !== false || V.parent !== 'BODY' || V.pos !== 'fixed' || Math.abs(V.w - w) > 1 || Math.abs(V.h - h) > 1) { why.push('幕が画面いっぱいの固定になっていない（' + JSON.stringify(V) + '）'); }
-      if (!/pan-x/.test(String(V.ta || '')) || !/pan-y/.test(String(V.ta || ''))) { why.push('幕の上からスクロールできない作り（touch-action ' + V.ta + '）'); }
-      if (!/rgba\(0, 0, 0, 0\)|transparent/.test(String(V.alpha || ''))) { why.push('幕が透明でない（' + V.alpha + '）'); }
-      if (r.pBanner !== 'おかしい所を押して' || r.pBodyCls.indexOf('pointing') < 0 || !/もう一度押すとやめる/.test(String(r.pLabel || ''))) { why.push('案内・釦の字が違う（' + r.pBanner + '／' + r.pLabel + '）'); }
-      if (r.pBoardClicks1 !== 0) { why.push('幕の間に下の釦が動いた（公開 ' + r.pBoardClicks1 + '回）'); }
-      const clip = String(r.pClip || '');
-      if (clip.indexOf('ここがおかしい：') !== 0) { why.push('写す字の頭が「ここがおかしい：」でない（' + clip.slice(0, 20) + '）'); }
-      if (!/部品：様子（id btnCopyUrl／button）/.test(clip)) { why.push('部品の名と id が違う（' + clip.split('\n')[1] + '）' + (r.pUrlInView === false ? '（送っても様子を写すが視野の外）' : '')); }
-      if (!/出ていた字：様子/.test(clip)) { why.push('その時出ていた字が無い'); }
-      if (!/現況：/.test(clip) || !/状態：/.test(clip) || !/押した刻：/.test(clip)) { why.push('「様子を写す」と同じ字が入っていない'); }
-      if (!/札の結び：結べなかった札 2件（今日）／順番待ち 3件/.test(clip)) { why.push('様子を写すに「札の結び：結べなかった札 N件」「順番待ち」が入っていない'); }
-      if (r.pVeilHiddenAfter !== true || r.pBodyClsAfter.indexOf('pointing') >= 0 || r.pLabelAfter !== '写した') { why.push('写した後に戻っていない（幕 ' + r.pVeilHiddenAfter + '・釦「' + r.pLabelAfter + '」）'); }
-      if (r.pCancelOn !== true || r.pCancelOff !== true) { why.push('釦をもう一度押してもやめられない'); }
-      if (why.length) { ng(w + 'x' + h + '：' + why.join('／')); } else { ok(w + 'x' + h + '：指さす→幕と案内→下の釦は動かない→様子を写すの上を押すと「ここがおかしい：／部品：様子を写す（id btnCopyUrl）／出ていた字」＋様子を写すと同じ字が写り、戻る／もう一度押すとやめる（釦は' + (Math.abs(B.point.t - B.url.t) < 2 ? '様子を写すの隣' : '下の一段') + '）'); }
+      if (r.rPoint) { why.push('指さす（#btnPoint）が残っている'); }
+      if (r.rLabel !== '共通の列') { why.push('釦の字が「共通の列」でない（' + r.rLabel + '）'); }
+      if (!r.rOpen) { why.push('押しても列が開かない'); }
+      if ((r.rRows || []).join(',') !== '1268,1265,1272,1177') { why.push('並びが段の高い順でない（' + (r.rRows || []).join(',') + '）'); }
+      const t = String(r.rText || '');
+      if (!['枠 1268　ニンニクマシマシ', '枠 1265　ニンニクマシ', '枠 1272　ニンニク', '枠 1177　ニンニク少なめ', '2台目がやっている・待ち 10分', 'まだどの台も取っていない・待ち 60分', '紙 w1272-retsu-botan：「指さす」を「共通の列」のボタンに替え', '説明なし'].every(x => t.indexOf(x) >= 0)) { why.push('一行の字（番号・段の名・台・待ち・説明）が足りない：' + t.slice(0, 160)); }
+      const D = r.rDan || [];
+      if (D.length !== 16 || D.some(x => x.h < 44)) { why.push('段の釦が 4×4 でないか 44px 未満（' + D.length + '・' + D.map(x => Math.round(x.h)).join('・').slice(0, 60) + '）'); }
+      if (D.some(x => x.r > w + 1 || x.l < -1)) { why.push('段の釦が横にはみ出す'); }
+      if (D.filter(x => x.d).length !== 4) { why.push('今の段の釦（押せない）が一行に一つでない（' + D.filter(x => x.d).length + '）'); }
+      if (r.rOver) { why.push('画面が横に溢れる'); }
+      if (r.rAfter !== '鍵が無い') { why.push('鍵の無い時に段の釦を押して「鍵が無い」にならない（「' + r.rAfter + '」）'); }
+      if (r.rClosed !== true) { why.push('もう一度押しても閉じない'); }
+      if (why.length) { ng(w + 'x' + h + '：' + why.join('／')); } else { ok(w + 'x' + h + '：二段目の四つ目（様子の右隣・指さすの跡）に「共通の列」・押すと 1268（ニンニクマシマシ）→1265→1272→1177（ニンニク少なめ）・一行に 番号・段の名・台・待ち・説明・段の釦四つ（44px 以上・はみ出さない・今の段は押せない）・鍵の無い時は「鍵が無い」で送らない・もう一度押すと閉じる'); }
     }
   }
   /* ---- ⑥⑦ 終了予定（黄色い帯の刻）：v173 で帯を外したので測る相手が無い ---- */
@@ -4643,7 +4693,7 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
       const PVs = (() => { try { return fs.readFileSync(path.join(path.dirname(SRC), 'panel-view.js'), 'utf8'); } catch (e) { return ''; } })();
       /* 枠 756（v313）：言葉の箱（#idleBox・paintIdle・idle-open）はやめ、panelView は真偽 quiet だけ。仕事が無い時に畳むのは押せない飾りの行だけで、釦の段・オヌシの一手・棚・まとめて写す・くわしく・終わりましたは畳まない */
       const FOLD = (html.match(/body\.idle-clean #[A-Za-z]+|body\.idle-clean \.[a-z]+/g) || []).map(x => x.replace('body.idle-clean ', ''));
-      const NOFOLD = ['#halfRow', '.shotsrow', '#hopBox', '#shelfBox', '#todoList', '#stLine', '#btnIhen', '#btnShots', '#btnRecent', '#btnCopyUrl', '#btnPoint', '#beatLine', '#pipeWarn', '#usageMsg'];
+      const NOFOLD = ['#halfRow', '.shotsrow', '#hopBox', '#shelfBox', '#todoList', '#stLine', '#btnIhen', '#btnShots', '#btnRecent', '#btnCopyUrl', '#btnRetsu', '#beatLine', '#pipeWarn', '#usageMsg'];
       const wired748 = html.indexOf('id="idleBox"') < 0 && html.indexOf('function paintIdle()') < 0 && html.indexOf('idle-open') < 0 && html.indexOf('function paintQuiet()') >= 0 && html.indexOf("b.classList.toggle('idle-clean', !!lastQuiet && !lastLost && !lastChecking)") >= 0
         && FOLD.join(',') === '#headWait,.weekjob,#usageTag,#progBox,.facts,#verTag,#footTag' && NOFOLD.every(x => FOLD.indexOf(x) < 0)
         && PVs.indexOf('look: look, quiet: !!idle,') >= 0 && PVs.indexOf('idle: idle,') < 0 && PVs.indexOf('left: idle ? 0 : left,') >= 0 && html.indexOf("lastQuiet = !!(d.panelView && d.panelView.quiet === true)") >= 0;
