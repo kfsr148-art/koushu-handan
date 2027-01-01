@@ -11,7 +11,7 @@
   "仕事の分担",
   "multi-agent"
  ],
- "legs": 5,
+ "legs": 6,
  "done": false,
  "notified": false,
  "total": 72093,
@@ -800,44 +800,44 @@
    "src": "d-npm",
    "q": "claude 仕事の分担",
    "cur": {
-    "from": 60000
+    "from": 70250
    },
-   "pages": 240,
-   "got": 60000,
+   "pages": 281,
+   "got": 70250,
    "neu": 49,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798799780992,
-   "zeroRun": 219,
-   "waitUntil": 1798801604951,
-   "limits": 10,
+   "zeroRun": 260,
+   "waitUntil": 1798802081986,
+   "limits": 16,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   },
   "d-npm|claude multi-agent": {
    "src": "d-npm",
    "q": "claude multi-agent",
    "cur": {
-    "from": 60000
+    "from": 69750
    },
-   "pages": 240,
-   "got": 60000,
+   "pages": 279,
+   "got": 69750,
    "neu": 422,
    "dropped": 2,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798801409061,
-   "zeroRun": 219,
-   "waitUntil": 1798801605651,
-   "limits": 10,
+   "top": 1798801639306,
+   "zeroRun": 258,
+   "waitUntil": 1798802080589,
+   "limits": 16,
    "lastErr": "回数の制限（HTTP 429）・60 秒待つ"
   }
  },
- "legAt": "2027-01-01T10:59:50.047Z",
+ "legAt": "2027-01-01T11:07:43.962Z",
  "press": "53125516921",
- "pressLegs": 5,
+ "pressLegs": 6,
  "pressPress": "53125516921",
- "updatedAt": "2027-01-01T11:05:45.652Z"
+ "updatedAt": "2027-01-01T11:13:41.987Z"
 }
