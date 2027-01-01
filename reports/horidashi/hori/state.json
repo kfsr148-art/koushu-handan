@@ -13,11 +13,11 @@
   "連携",
   "multi-machine"
  ],
- "legs": 3,
+ "legs": 4,
  "done": false,
  "notified": false,
- "total": 58185,
- "newThisRun": 322,
+ "total": 58219,
+ "newThisRun": 356,
  "droppedThisRun": 2,
  "covered": {
   "d-hn|claude 止まり": {
@@ -535,6 +535,18 @@
   "d-qiita|tag:claudecode 複数台": {
    "top": 1798736552000,
    "at": "2027-01-01T06:05:14.747Z"
+  },
+  "d-gh-token|claude 複数台": {
+   "top": 0,
+   "at": "2027-01-01T06:25:15.643Z"
+  },
+  "d-gh-token|claude 連携": {
+   "top": 1798627037000,
+   "at": "2027-01-01T06:25:17.802Z"
+  },
+  "d-gh-token|claude multi-machine": {
+   "top": 1798179751000,
+   "at": "2027-01-01T06:25:20.017Z"
   }
  },
  "keys": {
@@ -542,58 +554,61 @@
    "src": "d-gh-token",
    "q": "claude 複数台",
    "cur": {
-    "to": "2024-03-18",
+    "to": "2023-03-24",
     "span": 60,
     "page": 1
    },
-   "pages": 17,
+   "pages": 24,
    "got": 0,
    "neu": 0,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 0,
-   "zeroRun": 17,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 24,
+   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-gh-token|claude 連携": {
    "src": "d-gh-token",
    "q": "claude 連携",
    "cur": {
-    "to": "2024-03-18",
+    "to": "2023-03-24",
     "span": 60,
     "page": 1
    },
-   "pages": 17,
+   "pages": 24,
    "got": 175,
    "neu": 167,
    "dropped": 2,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 1798627037000,
-   "zeroRun": 5,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 12,
+   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-gh-token|claude multi-machine": {
    "src": "d-gh-token",
    "q": "claude multi-machine",
    "cur": {
-    "to": "2024-03-18",
+    "to": "2023-03-24",
     "span": 60,
     "page": 1
    },
-   "pages": 17,
+   "pages": 24,
    "got": 91,
    "neu": 72,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "底の日付（2023-03-01）まで来た",
    "fails": 0,
    "top": 1798179751000,
-   "zeroRun": 10,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 17,
+   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した",
+   "end": "tsukita"
   },
   "d-gh-releases|": {
    "src": "d-gh-releases",
@@ -740,17 +755,17 @@
    "src": "d-qiita",
    "q": "tag:claudecode 連携",
    "cur": {
-    "page": 15
+    "page": 22
    },
-   "pages": 14,
-   "got": 1400,
-   "neu": 64,
+   "pages": 21,
+   "got": 2100,
+   "neu": 95,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798776279000,
-   "zeroRun": 1,
+   "zeroRun": 0,
    "lastErr": "間あけ 51 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-qiita|tag:claudecode multi-machine": {
@@ -789,74 +804,74 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 19
+    "page": 26
    },
-   "pages": 18,
-   "got": 1800,
+   "pages": 25,
+   "got": 2500,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798784026000,
-   "zeroRun": 18,
-   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "zeroRun": 25,
+   "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-npm|claude 複数台": {
    "src": "d-npm",
    "q": "claude 複数台",
    "cur": {
-    "from": 4250
+    "from": 6000
    },
-   "pages": 17,
-   "got": 4250,
-   "neu": 0,
+   "pages": 24,
+   "got": 6000,
+   "neu": 2,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798783574753,
-   "zeroRun": 17,
+   "zeroRun": 3,
    "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-npm|claude 連携": {
    "src": "d-npm",
    "q": "claude 連携",
    "cur": {
-    "from": 4250
+    "from": 6000
    },
-   "pages": 17,
-   "got": 4250,
+   "pages": 24,
+   "got": 6000,
    "neu": 9,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798784031062,
-   "zeroRun": 12,
+   "top": 1798784107804,
+   "zeroRun": 19,
    "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-npm|claude multi-machine": {
    "src": "d-npm",
    "q": "claude multi-machine",
    "cur": {
-    "from": 4000
+    "from": 5750
    },
-   "pages": 16,
-   "got": 4000,
-   "neu": 4,
+   "pages": 23,
+   "got": 5750,
+   "neu": 5,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798783574753,
-   "zeroRun": 2,
-   "lastErr": "間あけ 0 秒＋取りが手止めの刻を越えるので次の脚へ回した"
+   "top": 1798783637220,
+   "zeroRun": 4,
+   "lastErr": "間あけ 1 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   }
  },
- "legAt": "2027-01-01T06:10:05.125Z",
+ "legAt": "2027-01-01T06:18:56.264Z",
  "press": "53097029849",
- "pressLegs": 3,
+ "pressLegs": 4,
  "pressPress": "53097029849",
- "updatedAt": "2027-01-01T06:16:29.923Z"
+ "updatedAt": "2027-01-01T06:25:21.197Z"
 }
