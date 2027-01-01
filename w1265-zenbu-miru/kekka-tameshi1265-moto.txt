@@ -1,0 +1,31 @@
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\1\w1265-zenbu-miru\moto\kakari.js
+ps1: C:\Users\kokoa\Desktop\mahjong\wt\1\w1265-zenbu-miru\moto\nidaime-shigoto.ps1
+     A1: torn reads of the local store tried again: 2
+OK   A1: 12 workers answered 12/12
+FAIL A1: frames taken exactly once 6/14 (not: 3021x0 3022x0 3023x0 3024x0 3025x0 3026x0 3031x0 3032x0)
+OK   A1: frames of one machine only taken by the other machine: 0
+OK   A1: the frame whose paper is not in shigoto/ taken: 0
+OK   A1: both machines took work (first 2, second 4)
+     A2: torn reads of the local store tried again: 0
+OK   A2: 12 workers answered 12/12
+FAIL A2: frames taken exactly once 6/14 (not: 3021x0 3022x0 3023x0 3024x0 3025x0 3026x0 3031x0 3032x0)
+OK   A2: frames of one machine only taken by the other machine: 0
+OK   A2: the frame whose paper is not in shigoto/ taken: 0
+OK   A2: both machines took work (first 3, second 3)
+OK   B 0 min (toru): the second took 3111 with 3101 (only-ichidai) left above
+FAIL B 30 min (toru-na): the second took nothing with 3101 (only-ichidai) left above
+FAIL B 1 h (toru): the second took nothing with 3101 (only-ichidai) left above
+FAIL B 2 h (toru-na): the second took nothing with 3101 (only-ichidai) left above
+FAIL B: order taken 3111    (must be 3111 3121 3122 3123: tier high first, down to the last tier)
+OK   B: nothing left it can do -> 0 taken (toru none, toru-na none)
+OK   B: 3101 still in the queue with no mark after 2 h
+OK   B: then the first machine takes 3101 (must be 3101)
+OK   B2: the first machine takes 3101 and keeps it in progress
+FAIL B2: with 3101 in progress on the first machine for 2 h, the second took 3111   
+OK   B2: 3101 is still the first machine's
+OK   C: own work in progress (3111) keeps the last tier waiting: toru nothing, toru-na 3121 saigoMatsu
+FAIL D: Get-NoToru (ps1 letters) on the queue of B after 3111 done: not takeable = [w3101-t.md w3111-t.md w3121-t.md w3122-t.md w3123-t.md] (the last tier w312x must not be there)
+OK   E: real shape, no paper of 9194 in shigoto/: the second takes nothing (0)
+FAIL E: with a 9194 paper in shigoto/, toru-na 9194 --kami w9194-yomu-44.md takes {"saigoMatsu":true,"nokori":2,"kakanai":true,"akiMB":4000} (1263 / 1266 left above)
+OK   no home name in the queue
+RESULT: FAIL 9
