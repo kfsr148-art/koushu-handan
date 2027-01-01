@@ -41,6 +41,8 @@
 
 ## 入れる（二代目・一代目とも同じ一行）
 この紙の作業場の決まりでは `~/.claude` を書けないので、まだ入れていない。
+
+入れた（枠 1274・紙 w1274-tebanasu-ireru・1-1 14:23）：二代目の本物 `~/.claude/kakari.js` に入れた（`PUT:`・前 SHA256 `ba0e69a3…`＝`moto/`・後 `cf87928d…`＝`ato/`・写し `kakari.js.w1271-mae`・node --check 通る・枠 1272 の `dan` は残る）。その時の本物の列：`hako` は `{"hako":[],"kazu":{}}`、止まった枠は 1247 の一件で列に無いので落とした物は0。一代目の分は枠 1273。
 ```
 git -C $HOME\Desktop\mahjong\koushu-handan fetch -q origin main; git -C $HOME\Desktop\mahjong\koushu-handan show origin/main:w1271-hako-narashi/ireru1271.js | Out-File -Encoding ascii $env:TEMP\ireru1271.js; node $env:TEMP\ireru1271.js
 ```
