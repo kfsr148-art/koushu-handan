@@ -1,0 +1,4 @@
+     job-sync resume exit 0 in 281 ms: 預けた仕事「枠 1281：test」を戻した（段 1/2） / → 仕事「枠 1281：test」段 1/2・次 [ ] two／枠 19:48／順番待ち 数えられない／受信箱の未処理 0／預け 0
+OK   C resume -> the mark of 1281 on the copy of the queue after 0.39 s from the start of job-sync (0.10 s after it ended)
+OK   C the real ~/.claude/job-sync.log was not written
+RESULT: ALL OK (OK 2)

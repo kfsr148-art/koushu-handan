@@ -1,0 +1,6 @@
+OK   B round 1: machine vs mark mismatches 0, marks left with no machine 0
+OK   B round 1: one frame done by both machines 0, mark overwritten in one write (taken twice) 0, forks 0, journal gaps 0 (60 writes)
+OK   B round 1: all 12 hands ended with 0 (000000000000)
+OK   B round 1: tier 3 never marked
+     round 1: 19803 ms, kiroku toru+tsuzuki (kept 200) 10, box 0, done 1, dropped into the box (held) 12, modosu 12, marked again by the one doing it (shirushi) 10, modosu -> marked: 12 times, seconds max 6.15 / mean 1.94, marked at the settle (the next event) 0, back and not marked at the end 0, yielded to the other 2, dame 6, exit codes 000000000000
+RESULT: ALL OK (OK 4)
