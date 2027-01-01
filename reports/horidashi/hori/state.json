@@ -11,11 +11,11 @@
   "自動再起動",
   "restart"
  ],
- "legs": 2,
+ "legs": 3,
  "done": false,
  "notified": false,
- "total": 58771,
- "newThisRun": 512,
+ "total": 58778,
+ "newThisRun": 519,
  "droppedThisRun": 19,
  "covered": {
   "d-hn|claude 止まり": {
@@ -568,11 +568,11 @@
    "src": "d-gh-token",
    "q": "claude 自動再起動",
    "cur": {
-    "to": "2024-05-17",
+    "to": "2023-03-24",
     "span": 60,
     "page": 1
    },
-   "pages": 16,
+   "pages": 23,
    "got": 0,
    "neu": 0,
    "dropped": 0,
@@ -580,17 +580,17 @@
    "why": "",
    "fails": 0,
    "top": 0,
-   "zeroRun": 16
+   "zeroRun": 23
   },
   "d-gh-token|claude restart": {
    "src": "d-gh-token",
    "q": "claude restart",
    "cur": {
-    "to": "2024-09-14",
+    "to": "2023-07-22",
     "span": 60,
     "page": 1
    },
-   "pages": 16,
+   "pages": 23,
    "got": 561,
    "neu": 473,
    "dropped": 11,
@@ -598,7 +598,7 @@
    "why": "",
    "fails": 0,
    "top": 1798767949000,
-   "zeroRun": 1
+   "zeroRun": 8
   },
   "d-gh-releases|": {
    "src": "d-gh-releases",
@@ -698,17 +698,17 @@
    "src": "d-qiita",
    "q": "tag:claudecode 自動再起動",
    "cur": {
-    "page": 12
+    "page": 19
    },
-   "pages": 11,
-   "got": 1100,
+   "pages": 18,
+   "got": 1800,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798786546000,
-   "zeroRun": 11,
+   "zeroRun": 18,
    "lastErr": "間あけ 54 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-qiita|tag:claudecode restart": {
@@ -747,54 +747,54 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 17
+    "page": 24
    },
-   "pages": 16,
-   "got": 1600,
+   "pages": 23,
+   "got": 2300,
    "neu": 1,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798784026000,
-   "zeroRun": 14
+   "zeroRun": 21
   },
   "d-npm|claude 自動再起動": {
    "src": "d-npm",
    "q": "claude 自動再起動",
    "cur": {
-    "from": 4000
+    "from": 5750
    },
-   "pages": 16,
-   "got": 4000,
+   "pages": 23,
+   "got": 5750,
    "neu": 5,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798787453351,
-   "zeroRun": 4
+   "top": 1798787930010,
+   "zeroRun": 11
   },
   "d-npm|claude restart": {
    "src": "d-npm",
    "q": "claude restart",
    "cur": {
-    "from": 3750
+    "from": 5500
    },
-   "pages": 15,
-   "got": 3750,
-   "neu": 15,
+   "pages": 22,
+   "got": 5500,
+   "neu": 22,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798787473174,
+   "top": 1798788376087,
    "zeroRun": 1
   }
  },
- "legAt": "2027-01-01T07:14:22.687Z",
+ "legAt": "2027-01-01T07:22:16.896Z",
  "press": "53097061269",
- "pressLegs": 2,
+ "pressLegs": 3,
  "pressPress": "53097061269",
- "updatedAt": "2027-01-01T07:20:47.822Z"
+ "updatedAt": "2027-01-01T07:28:42.049Z"
 }
