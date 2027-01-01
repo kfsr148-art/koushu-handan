@@ -13,12 +13,12 @@
   "連携",
   "multi-machine"
  ],
- "legs": 1,
+ "legs": 2,
  "done": false,
  "notified": false,
- "total": 57992,
- "newThisRun": 130,
- "droppedThisRun": 1,
+ "total": 58150,
+ "newThisRun": 287,
+ "droppedThisRun": 2,
  "covered": {
   "d-hn|claude 止まり": {
    "top": 0,
@@ -531,6 +531,10 @@
   "d-qiita|tag:claudecode multi-machine": {
    "top": 1798646491000,
    "at": "2027-01-01T05:59:42.699Z"
+  },
+  "d-qiita|tag:claudecode 複数台": {
+   "top": 1798736552000,
+   "at": "2027-01-01T06:05:14.747Z"
   }
  },
  "keys": {
@@ -538,11 +542,11 @@
    "src": "d-gh-token",
    "q": "claude 複数台",
    "cur": {
-    "to": "2026-07-06",
+    "to": "2025-03-13",
     "span": 60,
     "page": 1
    },
-   "pages": 3,
+   "pages": 11,
    "got": 0,
    "neu": 0,
    "dropped": 0,
@@ -550,20 +554,20 @@
    "why": "",
    "fails": 0,
    "top": 0,
-   "zeroRun": 3
+   "zeroRun": 11
   },
   "d-gh-token|claude 連携": {
    "src": "d-gh-token",
    "q": "claude 連携",
    "cur": {
-    "to": "2026-07-06",
+    "to": "2025-05-12",
     "span": 60,
     "page": 1
    },
-   "pages": 3,
-   "got": 71,
-   "neu": 66,
-   "dropped": 1,
+   "pages": 10,
+   "got": 170,
+   "neu": 162,
+   "dropped": 2,
    "done": false,
    "why": "",
    "fails": 0,
@@ -574,19 +578,19 @@
    "src": "d-gh-token",
    "q": "claude multi-machine",
    "cur": {
-    "to": "2026-07-06",
+    "to": "2025-05-12",
     "span": 60,
     "page": 1
    },
-   "pages": 3,
-   "got": 48,
-   "neu": 39,
+   "pages": 10,
+   "got": 91,
+   "neu": 72,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798179751000,
-   "zeroRun": 0
+   "zeroRun": 3
   },
   "d-gh-releases|": {
    "src": "d-gh-releases",
@@ -716,33 +720,35 @@
    "src": "d-qiita",
    "q": "tag:claudecode 複数台",
    "cur": {
-    "page": 4
+    "page": 5
    },
-   "pages": 3,
-   "got": 300,
+   "pages": 5,
+   "got": 346,
    "neu": 6,
    "dropped": 0,
-   "done": false,
-   "why": "",
+   "done": true,
+   "why": "頁が空",
    "fails": 0,
    "top": 1798736552000,
-   "zeroRun": 0
+   "zeroRun": 2,
+   "end": "tsukita"
   },
   "d-qiita|tag:claudecode 連携": {
    "src": "d-qiita",
    "q": "tag:claudecode 連携",
    "cur": {
-    "page": 3
+    "page": 8
    },
-   "pages": 2,
-   "got": 200,
-   "neu": 12,
+   "pages": 7,
+   "got": 700,
+   "neu": 35,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798776279000,
-   "zeroRun": 0
+   "zeroRun": 0,
+   "lastErr": "間あけ 51 秒＋取りが手止めの刻を越えるので次の脚へ回した"
   },
   "d-qiita|tag:claudecode multi-machine": {
    "src": "d-qiita",
@@ -780,70 +786,70 @@
    "src": "d-devto",
    "q": "",
    "cur": {
-    "page": 3
+    "page": 11
    },
-   "pages": 2,
-   "got": 200,
+   "pages": 10,
+   "got": 1000,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
    "top": 1798764026000,
-   "zeroRun": 2
+   "zeroRun": 10
   },
   "d-npm|claude 複数台": {
    "src": "d-npm",
    "q": "claude 複数台",
    "cur": {
-    "from": 500
+    "from": 2500
    },
-   "pages": 2,
-   "got": 500,
+   "pages": 10,
+   "got": 2500,
    "neu": 0,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798783113064,
-   "zeroRun": 2
+   "top": 1798783574753,
+   "zeroRun": 10
   },
   "d-npm|claude 連携": {
    "src": "d-npm",
    "q": "claude 連携",
    "cur": {
-    "from": 500
+    "from": 2500
    },
-   "pages": 2,
-   "got": 500,
-   "neu": 6,
+   "pages": 10,
+   "got": 2500,
+   "neu": 9,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798783082881,
-   "zeroRun": 0
+   "top": 1798783625282,
+   "zeroRun": 5
   },
   "d-npm|claude multi-machine": {
    "src": "d-npm",
    "q": "claude multi-machine",
    "cur": {
-    "from": 500
+    "from": 2500
    },
-   "pages": 2,
-   "got": 500,
-   "neu": 1,
+   "pages": 10,
+   "got": 2500,
+   "neu": 3,
    "dropped": 0,
    "done": false,
    "why": "",
    "fails": 0,
-   "top": 1798783113064,
-   "zeroRun": 1
+   "top": 1798783574753,
+   "zeroRun": 3
   }
  },
- "legAt": "2027-01-01T05:54:19.153Z",
+ "legAt": "2027-01-01T06:02:13.515Z",
  "press": "53097029849",
- "pressLegs": 1,
+ "pressLegs": 2,
  "pressPress": "53097029849",
- "updatedAt": "2027-01-01T06:00:45.027Z"
+ "updatedAt": "2027-01-01T06:08:38.553Z"
 }
