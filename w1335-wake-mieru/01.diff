@@ -1,0 +1,25 @@
+diff --git a/panel-view.js b/panel-view.js
+index c3d6d6d6a..1b7cc889f 100644
+--- a/panel-view.js
++++ b/panel-view.js
+@@ -729,10 +729,19 @@ function retsuOf(nj, setsuOf) {
+     const t = tierOf(x), km = (Array.isArray(x.kami) ? x.kami : []).map(k => safe(k, 80)).filter(Boolean);
+     let setsu = ''; if (km.length && typeof setsuOf === 'function') { try { setsu = line(setsuOf(km[0])); } catch (e) { setsu = ''; } }
+     const w = safe(x.waku, 8);
+-    return Object.assign({ waku: w, tier: (Number.isInteger(t) && t >= -1 && t <= 3) ? t : 0, by: (x.taken && typeof x.taken === 'object') ? safe(x.taken.by, 12) : '', at: Math.floor(Number(x.at) || 0), setsu: setsu }, danAt[w] ? { danAt: danAt[w] } : {}, x.wake ? { wake: 1 } : {});   /* 紙 w1328-wake-kazu-wake-29（v434）：分けた枠（kakari.js wakeru の x.wake）は wake: 1 */
++    return Object.assign({ waku: w, tier: (Number.isInteger(t) && t >= -1 && t <= 3) ? t : 0, by: (x.taken && typeof x.taken === 'object') ? safe(x.taken.by, 12) : '', at: Math.floor(Number(x.at) || 0), setsu: setsu }, danAt[w] ? { danAt: danAt[w] } : {}, x.wake ? Object.assign({ wake: 1 }, wakeMaiOf(x)) : {});   /* 紙 w1328-wake-kazu-wake-29（v434）：分けた枠（kakari.js wakeru の x.wake）は wake: 1 */   /* 紙 w1335-wake-mieru-wake-1：分けた枠は mai（分けた枚数）・nokori（そのうち済んでいない枚数）も。wake の無い枠は分けていない（1枚のまま） */
+   });
+   return { n: A.length, items: items };
+ }
++// 紙 w1335-wake-mieru-wake-1（本人 1-2 22:31「分けられてるんだったらパネルにも出るように」）：分けた枠（x.wake）一件の、分けた紙の枚数（mai）と残りの枚数（nokori）。
++//   分けた紙＝kami のうち、分けの元の紙（wakeKai の moto・x.wake.moto＝kamiSumi に入った元の紙）でない物（同じ名は一つ）。残り＝そのうち kamiSumi に無い物。
++function wakeMaiOf(x) {
++  const arr = v => (Array.isArray(v) ? v : (v == null || v === '' ? [] : [v])).map(k => String(k == null ? '' : k)).filter(Boolean);
++  const moto = arr(x.wake && x.wake.moto); (Array.isArray(x.wakeKai) ? x.wakeKai : []).forEach(r => { if (r && typeof r === 'object') { arr(r.moto).forEach(k => moto.push(k)); } });
++  const ks = arr(x.kamiSumi), mai = [];
++  arr(x.kami).forEach(k => { if (moto.indexOf(k) < 0 && mai.indexOf(k) < 0) { mai.push(k); } });
++  return { mai: mai.length, nokori: mai.filter(k => ks.indexOf(k) < 0).length };
++}
+ // 紙の一行目（頭の空行と # を飛ばす・秘密らしい字は捨てる・80 字まで）。retsuOf と hitoOf が使う（紙 w1328-wake-kazu-wake-30 で retsuOf の中から出した・字は前と同じ）
+ function setsuLine(tx) {
+   const l = String(tx == null ? '' : tx).replace(/^\uFEFF/, '').split(/\r?\n/).map(s => s.trim()).find(s => s.length > 0) || '';
