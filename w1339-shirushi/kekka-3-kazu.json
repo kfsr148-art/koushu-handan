@@ -1,0 +1,153 @@
+{"nidaime-ochi":
+{
+ "gyou": 364,
+ "kizami": {
+  "haya-nidaime-ochi-1 +0分": {
+   "toreta_toru": 44,
+   "toreta_shirushi": 13,
+   "tsukenaoshi": 43,
+   "wakeru": 1,
+   "kieta": 0,
+   "tobashi": 0,
+   "tobashi_toru": 0,
+   "tobashi_shirushi": 0,
+   "rei": []
+  },
+  "haya-nidaime-ochi-2 +60分": {
+   "toreta_toru": 13,
+   "toreta_shirushi": 0,
+   "tsukenaoshi": 13,
+   "wakeru": 0,
+   "kieta": 0,
+   "tobashi": 0,
+   "tobashi_toru": 0,
+   "tobashi_shirushi": 0,
+   "rei": []
+  },
+  "haya-nidaime-ochi-2 +0分": {
+   "toreta_toru": 43,
+   "toreta_shirushi": 14,
+   "tsukenaoshi": 42,
+   "wakeru": 1,
+   "kieta": 0,
+   "tobashi": 0,
+   "tobashi_toru": 0,
+   "tobashi_shirushi": 0,
+   "rei": []
+  },
+  "haya-nidaime-ochi-1 +60分": {
+   "toreta_toru": 11,
+   "toreta_shirushi": 0,
+   "tsukenaoshi": 11,
+   "wakeru": 0,
+   "kieta": 0,
+   "tobashi": 0,
+   "tobashi_toru": 0,
+   "tobashi_shirushi": 0,
+   "rei": []
+  }
+ },
+ "kei": {
+  "toreta_toru": 111,
+  "toreta_shirushi": 27,
+  "tsukenaoshi": 109,
+  "wakeru": 2,
+  "kieta": 0,
+  "tobashi": 0
+ }
+}
+,"ichidai-ochi-1":
+{
+ "gyou": 281,
+ "kizami": {
+  "haya-ichidai-ochi-2 +0分": {
+   "toreta_toru": 33,
+   "toreta_shirushi": 9,
+   "tsukenaoshi": 32,
+   "wakeru": 1,
+   "kieta": 0,
+   "tobashi": 0,
+   "tobashi_toru": 0,
+   "tobashi_shirushi": 0,
+   "rei": []
+  },
+  "haya-ichidai-ochi-1 +0分": {
+   "toreta_toru": 48,
+   "toreta_shirushi": 14,
+   "tsukenaoshi": 47,
+   "wakeru": 1,
+   "kieta": 0,
+   "tobashi": 0,
+   "tobashi_toru": 0,
+   "tobashi_shirushi": 0,
+   "rei": []
+  },
+  "haya-ichidai-ochi-1 +120分": {
+   "toreta_toru": 3,
+   "toreta_shirushi": 0,
+   "tsukenaoshi": 3,
+   "wakeru": 0,
+   "kieta": 0,
+   "tobashi": 0,
+   "tobashi_toru": 0,
+   "tobashi_shirushi": 0,
+   "rei": []
+  }
+ },
+ "kei": {
+  "toreta_toru": 84,
+  "toreta_shirushi": 23,
+  "tsukenaoshi": 82,
+  "wakeru": 2,
+  "kieta": 0,
+  "tobashi": 0
+ }
+}
+,"ichidai-ochi-2":
+{
+ "gyou": 334,
+ "kizami": {
+  "haya-ichidai-ochi-1 +0分": {
+   "toreta_toru": 50,
+   "toreta_shirushi": 18,
+   "tsukenaoshi": 49,
+   "wakeru": 1,
+   "kieta": 0,
+   "tobashi": 0,
+   "tobashi_toru": 0,
+   "tobashi_shirushi": 0,
+   "rei": []
+  },
+  "haya-ichidai-ochi-2 +0分": {
+   "toreta_toru": 48,
+   "toreta_shirushi": 16,
+   "tsukenaoshi": 46,
+   "wakeru": 1,
+   "kieta": 0,
+   "tobashi": 0,
+   "tobashi_toru": 0,
+   "tobashi_shirushi": 0,
+   "rei": []
+  },
+  "haya-ichidai-ochi-1 +120分": {
+   "toreta_toru": 4,
+   "toreta_shirushi": 0,
+   "tsukenaoshi": 4,
+   "wakeru": 0,
+   "kieta": 0,
+   "tobashi": 0,
+   "tobashi_toru": 0,
+   "tobashi_shirushi": 0,
+   "rei": []
+  }
+ },
+ "kei": {
+  "toreta_toru": 102,
+  "toreta_shirushi": 34,
+  "tsukenaoshi": 99,
+  "wakeru": 2,
+  "kieta": 0,
+  "tobashi": 0
+ }
+}
+}
