@@ -776,12 +776,15 @@ function probeSource(scene) {
         return;
       }
       if (S.hito) {   /* 紙 w1328-wake-kazu-wake-30（v435）：「様子」を押すと16人が一人一行で開く・行が切れない・はみ出さない・もう一度押すと閉じる */
-        var hb = document.getElementById('btnCopyUrl'), hx = document.getElementById('hitoBox');
+        var hb = document.getElementById('btnCopyUrl'), hx = document.getElementById('yousuBox');   /* 紙 w1332-yousu-hiraku-wake-1（v436）：16人の箱は #yousuBox（前からの #hitoBox と名を分けた） */
         o.hLabel = hb ? txt(hb) : ''; if (hb) { hb.click(); }
         setTimeout(function () {
           o.hOpen = !!(hx && !hx.hidden); o.hExp = hb ? hb.getAttribute('aria-expanded') : '';
           o.hRows = hx ? [].map.call(hx.querySelectorAll('.hito-i'), function (e) { var b = e.getBoundingClientRect(); return { t: txt(e), l: b.left, r: b.right, h: b.height, spill: e.scrollWidth > e.clientWidth + 1 }; }) : [];
           var bb = hx ? hx.getBoundingClientRect() : null; o.hBox = bb ? { l: bb.left, r: bb.right } : null;
+          /* 紙 w1332-yousu-hiraku-wake-1（v436）：目に見えて出たか（箱が display:none でなく高さがある・行が高さと幅を持つ）。v435 は hidden が外れても CSS で消えていた */
+          o.hDisp = hx ? getComputedStyle(hx).display : ''; o.hBoxH = bb ? bb.height : 0;
+          o.hSeen = hx ? [].filter.call(hx.querySelectorAll('.hito-i'), function (e) { var b = e.getBoundingClientRect(); return b.height > 0 && b.width > 0 && getComputedStyle(e).visibility !== 'hidden'; }).length : 0;
           o.hOver = document.documentElement.scrollWidth > window.innerWidth + 1;
           if (hb) { hb.click(); } o.hClosed = !!(hx && hx.hidden);
           out2(o);
@@ -1366,15 +1369,19 @@ function staticParts() {
       const a = H.indexOf('  var lastHitoD = null, hitoOpen = false;'), b = H.indexOf('  function retsuSend(btn) {');
       if (a < 0 || b < a) { w.push('paintHito が無い'); }
       else {
-        const E = { btnCopyUrl: { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }, hitoBox: { hidden: true, innerHTML: '' } };
+        const E = { btnCopyUrl: { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }, yousuBox: { hidden: true, innerHTML: '' } };   /* 紙 w1332-yousu-hiraku-wake-1（v436）：16人の箱は #yousuBox */
         const ctx = new Function('$', 'core', H.slice(a, b) + '\nreturn { paint: paintHito, set: function (v) { hitoOpen = v; }, put: function (x) { lastHitoD = x; } };')(id => E[id] || null, () => PCORE);
         ctx.put(d); ctx.set(true); ctx.paint();
-        if (E.hitoBox.hidden !== false || E.btnCopyUrl.attrs['aria-expanded'] !== 'true' || (E.hitoBox.innerHTML.match(/class="sh-i hito-i /g) || []).length !== 16) { w.push('開いた時に16行の箱を描かない'); }
-        ctx.set(false); ctx.paint(); if (E.hitoBox.hidden !== true || E.btnCopyUrl.attrs['aria-expanded'] !== 'false') { w.push('閉じない'); }
+        if (E.yousuBox.hidden !== false || E.btnCopyUrl.attrs['aria-expanded'] !== 'true' || (E.yousuBox.innerHTML.match(/class="sh-i hito-i /g) || []).length !== 16) { w.push('開いた時に16行の箱を描かない'); }
+        ctx.set(false); ctx.paint(); if (E.yousuBox.hidden !== true || E.btnCopyUrl.attrs['aria-expanded'] !== 'false') { w.push('閉じない'); }
       }
       if (H.indexOf("$('btnCopyUrl').addEventListener('click', function () { hitoOpen = !hitoOpen; paintHito(); });") < 0) { w.push('「様子」を押して開け閉めしない'); }
       if (H.indexOf('lastHitoD = d; try { paintHito(); } catch (e) { }') < 0) { w.push('state.json を受けた時に16人を描き直さない'); }
-      if ((H.match(/id="hitoBox"/g) || []).length !== 1) { w.push('#hitoBox が一つでない'); }
+      if ((H.match(/id="yousuBox"/g) || []).length !== 1) { w.push('#yousuBox が一つでない'); }
+      /* 紙 w1332-yousu-hiraku-wake-1（v436）：16人の箱は前からの答え待ちの箱（#hitoBox・CSS で display:none・HITO_FACE=false で外す）と名を分ける。同じ名だと押しても目に見えて出ない */
+      if ((H.match(/id="hitoBox"/g) || []).length !== 0) { w.push('16人の箱が前からの #hitoBox の名を使っている（CSS の display:none で消える）'); }
+      if (/#yousuBox[^{]*\{[^}]*display:none/.test(H)) { w.push('#yousuBox を CSS で消している'); }
+      if (H.indexOf("box = $('yousuBox');") < 0) { w.push('paintHito が #yousuBox を描かない'); }
       const PVs = fs.readFileSync(path.join(path.dirname(SRC), 'panel-view.js'), 'utf8');
       if (PVs.indexOf("hito = hitoOf(nj, k => (inS[k] ? git(['show', 'origin/nidaime:shigoto/' + k]) : ''));") < 0 || PVs.indexOf('...(hito ? { hito: hito } : {})') < 0) { w.push('nidaimeView が narabi.json から hito を組まない'); }
     }
@@ -3916,6 +3923,7 @@ try {
       if (r.hLabel !== '様子') { why.push('釦の字が「様子」でない（' + r.hLabel + '）'); }
       if (!r.hOpen || r.hExp !== 'true') { why.push('押しても16人が開かない'); }
       if (R.length !== 16) { why.push('行が16でない（' + R.length + '）'); }
+      if (r.hDisp === 'none' || !(r.hBoxH > 0) || r.hSeen !== 16) { why.push('押しても16行が目に見えて出ない（箱の display ' + r.hDisp + '・高さ ' + r.hBoxH + '・見える行 ' + r.hSeen + '）'); }   /* 紙 w1332-yousu-hiraku-wake-1（v436） */
       if (R.filter(x => / [0-9]+分$/.test(x.t)).length !== 16 || !R.some(x => x.t.indexOf('2の1人目 1311 x-wake-21 ') === 0) || !R.some(x => x.t.indexOf('2の12人目 1300 x-wake-10 ') === 0) || !R.some(x => x.t.indexOf('1の1人目 1323 ') === 0)) { why.push('一行の字（台の何人目・枠・仕事・分）が違う：' + R.slice(0, 2).map(x => x.t).join(' ／ ')); }
       if (R.some(x => x.spill)) { why.push('行の字が切れる（中で溢れる）'); }
       if (R.some(x => x.r > w + 1 || x.l < -1) || (r.hBox && (r.hBox.r > w + 1 || r.hBox.l < -1))) { why.push('行か箱が横にはみ出す'); }

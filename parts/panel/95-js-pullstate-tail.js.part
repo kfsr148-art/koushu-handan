@@ -344,7 +344,7 @@
   /* 紙 w1328-wake-kazu-wake-30（v435・本人 1-2 20:26〜20:27）：「様子」。材料は state.json（panelView.nidaime.hito・人数は wake.hito）・字と中身は panel-core.js の hitoView。押すと箱が開き、もう一度で閉じる（描き直しでも開け閉めは戻さない） */
   var lastHitoD = null, hitoOpen = false;
   function paintHito() {
-    var b = $('btnCopyUrl'), box = $('hitoBox'); if (b) { b.setAttribute('aria-expanded', hitoOpen ? 'true' : 'false'); }
+    var b = $('btnCopyUrl'), box = $('yousuBox'); if (b) { b.setAttribute('aria-expanded', hitoOpen ? 'true' : 'false'); }
     if (!box) { return; } box.hidden = !hitoOpen; if (!hitoOpen) { return; }
     var h = ''; try { h = core().hitoView(lastHitoD, Math.floor(Date.now() / 1000)).html; } catch (e) { h = '<div class="sh-h">様子</div><p class="sh-i hito-i hito-mada">読めない</p>'; }
     box.innerHTML = h;
