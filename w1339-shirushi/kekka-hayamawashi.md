@@ -27,3 +27,6 @@
 ## 元
 - 数の元：この紙の作業場の `out-kata2/S1339.txt`〜`N1348.txt`（一回一ファイル・JSON）と `ba/kekka-*-S1340.json` ほか。どの数もこの道具の一つの元だけ。
 - 出し直し：`node w1339-shirushi/hayamawashi.js --kai 1 --kata S --tane 1341`（種 1342 の回・約 12 秒）。
+
+## 送った commit
+- hayamawashi.js とこの表を main へ送った commit：`0f8eb9ef2`（push-mine.ps1 が出した番号・2027-01-03 01:45 JST ごろ・続き 2 で送り直した）。
