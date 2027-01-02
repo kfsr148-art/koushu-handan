@@ -20,7 +20,9 @@ param(
   [int]$Kagiri = 2400,
   [int]$RunMax = 1500,
   [switch]$Junbi,
-  [string]$Hon = (Join-Path $env:USERPROFILE '.claude')
+  [string]$Hon = (Join-Path $env:USERPROFILE '.claude'),
+  [string]$Shigoto = '',   # 分け 13：回り手の字をこの道のファイルに替える（例 w1338-tobasu/mae.ps1）。空なら $Hon の今の字
+  [int]$Tsugi = 1          # 分け 13：nidaime-mem.txt の tsugi=（一人起こした後に次を起こすまでの秒）。本物の既定は 60
 )
 $ErrorActionPreference = 'Stop'
 $U8 = New-Object System.Text.UTF8Encoding($false)
@@ -86,8 +88,9 @@ foreach ($must in 'nidaime-shigoto.ps1', 'kakari.js', 'kami-in.js', 'sagyouba.ps
 $sg = Join-Path $R 'sagyouba.ps1'; $sgT = [IO.File]::ReadAllText($sg, $U8).Replace('Local\NidaimeSagyouba', ('Local\tameshi1340-sgb-' + $PID)).Replace('Local\ClaudeGitPushGate', ('Local\tameshi1340-push-' + $PID)); [IO.File]::WriteAllText($sg, $sgT, $U8)
 $pm = Join-Path $R 'push-mine.ps1'; if (Test-Path -LiteralPath $pm) { $pmT = [IO.File]::ReadAllText($pm, $U8).Replace('Local\ClaudeGitPushGate', ('Local\tameshi1340-push-' + $PID)); [IO.File]::WriteAllText($pm, $pmT, $U8) }
 foreach ($dl in 'IkiPar.dll', 'NidaimeCut2.dll') { $f = Join-Path $Hon ('iki\' + $dl); if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination (Join-Path $R ('iki\' + $dl)) } }
-[IO.File]::WriteAllText((Join-Path $R 'nidaime-mem.txt'), 'tsugi=1', $U8)
-$sha8 = @(foreach ($n in 'nidaime-shigoto.ps1', 'kakari.js', 'kami-in.js', 'sagyouba.ps1') { $n + ' ' + (Get-FileHash -LiteralPath (Join-Path $Hon $n) -Algorithm SHA256).Hash.ToLower().Substring(0, 8) })
+if ($Shigoto) { Copy-Item -LiteralPath $Shigoto -Destination (Join-Path $R 'nidaime-shigoto.ps1') -Force }
+[IO.File]::WriteAllText((Join-Path $R 'nidaime-mem.txt'), ('tsugi=' + $Tsugi), $U8)
+$sha8 = @(foreach ($n in 'nidaime-shigoto.ps1', 'kakari.js', 'kami-in.js', 'sagyouba.ps1') { $n + ' ' + (Get-FileHash -LiteralPath (Join-Path $R $n) -Algorithm SHA256).Hash.ToLower().Substring(0, 8) })
 $kakushi = ($base -replace [regex]::Escape($env:USERPROFILE), '<home>')
 if ($Junbi) {
   Write-Output ('JUNBI  紙 ' + $papers.Count + ' 枚（一枚 ' + $nemuru + ' 秒）・写しの列 ' + (Test-Path (Join-Path $St 'narabi\narabi.json')) + '・Root の写し ' + ($utsusu.Count - $nai.Count) + ' 本（無い ' + $(if ($nai.Count) { $nai -join ' ' } else { 'なし' }) + '）・仮の倉 ' + (Test-Path (Join-Path $Cl '.git')) + '・にせの手伝い ' + (Test-Path $helper) + '｜字 ' + ($sha8 -join '・') + '  （' + $kakushi + '）')
@@ -140,13 +143,16 @@ foreach ($ln in @([IO.File]::ReadAllLines($kiroku, $U8))) {
   $ms = [long]$c[2]
   if ($c[0] -eq 'hajime') { $ev += ,@($ms, 1); $ha[$c[1]] = $ms } elseif ($c[0] -eq 'owari') { $ev += ,@($ms, -1); if ($ha.ContainsKey($c[1])) { $dur += (($ms - $ha[$c[1]]) / 1000.0) } }
 }
-$cur = 0; $maxAt = 0
-foreach ($e in @($ev | Sort-Object { $_[0] }, { $_[1] })) { $cur += $e[1]; if ($cur -gt $maxAt) { $maxAt = $cur } }
+$cur = 0; $maxAt = 0; $sorouMs = -1
+foreach ($e in @($ev | Sort-Object { $_[0] }, { $_[1] })) { $cur += $e[1]; if ($cur -gt $maxAt) { $maxAt = $cur }; if ($sorouMs -lt 0 -and $cur -ge $Kami) { $sorouMs = $e[0] } }
+$haj = @($ev | Where-Object { $_[1] -eq 1 } | ForEach-Object { $_[0] } | Sort-Object)
+$sorou = $(if ($sorouMs -ge 0) { [string][Math]::Round(($sorouMs - $t0ms) / 1000.0, 1) + ' 秒（一人目から ' + [Math]::Round(($sorouMs - $haj[0]) / 1000.0, 1) + ' 秒）' } else { 'そろわなかった' })
+$aida = $(if ($haj.Count -ge 2) { @(for ($i = 1; $i -lt $haj.Count; $i++) { [Math]::Round(($haj[$i] - $haj[$i - 1]) / 1000.0, 1) }) -join ',' } else { '' })
 $avg = $(if ($dur.Count) { [Math]::Round(($dur | Measure-Object -Average).Average, 1) } else { 0 })
 $longest = $(if ($dur.Count) { [Math]::Round(($dur | Measure-Object -Maximum).Maximum, 1) } else { 0 })
 $ok = ($uniq -eq $Kami -and $nijuu -eq 0 -and $ushina -eq 0 -and $kekka.Count -eq $Kami)
 $line = '紙 ' + $Kami + ' 枚（一枚 ' + $nemuru + ' 秒）・済み ' + $uniq + '・kekka ' + $kekka.Count + '・二重に取った紙 ' + $nijuu + '・失った変更 ' + $ushina + '（main の kawari ' + $mainFiles.Count + '）' +
-  '・同時に動いた手伝い 一番多い ' + $maxAt + '・一枚の秒 平均 ' + $avg + '・一番長い ' + $longest + '・回りを起こした回数 ' + $kaisu +
+  '・同時に動いた手伝い 一番多い ' + $maxAt + '・' + $Kami + '人そろうまで ' + $sorou + '・起きた間の秒 ' + $aida + '・tsugi ' + $Tsugi + '・一枚の秒 平均 ' + $avg + '・一番長い ' + $longest + '・回りを起こした回数 ' + $kaisu +
   '・回りの頭 ' + $(if ($upto) { ($upto[0] -replace '^.*pool: ', '') } else { '無い' }) + '｜字 ' + ($sha8 -join '・')
 Write-Output ((@('NG', 'OK')[[int]$ok]) + '  ' + $line + '  （全部で ' + $sec + ' 秒・' + $kakushi + '）')
 if ($ok) { exit 0 } else { exit 1 }
