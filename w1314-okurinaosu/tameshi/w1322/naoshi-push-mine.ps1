@@ -50,10 +50,14 @@ if ($waited -gt 1) { Write-Output ('錠を待った ' + $waited + '秒（常駐�
 #   → すぐ押し直す。5 回とも追い越されたら 6 で止まる（一代目だけ ntfy-say.ps1 で一通）。
 function Get-PushReason([string[]]$Lines) {
   $t = ($Lines -join "`n")
-  $oikoshi = ($t -match '遠くの commit（[0-9a-f]+）が手元に無く') -or ($t -match 'fetch first') -or ($t -match 'non-fast-forward')
+  # 枠 1322：同じ刻に別の押しが先に入ると、遠くは「cannot lock ref 'refs/heads/…': is at … but expected …」
+  #   「[remote rejected] … (incorrect old value provided)」で断る。これも追い越しに数え、その二行だけはほかの訳の字（remote rejected）に数えない
+  $lockR = ($t -match "cannot lock ref 'refs/heads/[^']+': is at [0-9a-f]+ but expected [0-9a-f]+") -or ($t -match '\[remote rejected\] .*\(incorrect old value provided\)')
+  $oikoshi = ($t -match '遠くの commit（[0-9a-f]+）が手元に無く') -or ($t -match 'fetch first') -or ($t -match 'non-fast-forward') -or $lockR
   if (-not $oikoshi) { return 'hoka' }
+  $t2 = $t; if ($lockR) { $t2 = (@($Lines | Where-Object { $_ -notmatch "cannot lock ref 'refs/heads/[^']+': is at [0-9a-f]+ but expected|\[remote rejected\] .*\((incorrect old value provided|cannot lock ref)" }) -join "`n") }
   $hoka = @('(?m)^[ ]*NG ', 'NG [1-9][0-9]*件', 'ファイルが消える（', '台詞の二冊', '秘密の字か形', '構文が壊れている', '列の印', 'remote rejected', 'declined', 'Permission denied', 'Could not read from remote', '(?m)^fatal:')
-  foreach ($p in $hoka) { if ($t -match $p) { return 'hoka' } }
+  foreach ($p in $hoka) { if ($t2 -match $p) { return 'hoka' } }
   return 'oikoshi'
 }
 function Invoke-GitLines([string[]]$GitArgs) {
