@@ -1,0 +1,26 @@
+--- A step 120 min
+OK   A1 wakeru --jun: the queue keeps the order (w9701-j-wake-2.md after w9701-j-wake-1.md, w9701-j-wake-3.md after w9701-j-wake-2.md)
+OK   A1 only the first piece is free (aki 1)
+OK   A2 toru-na of piece 2 / 3 by either machine -> refused (maeMada)
+OK   A2 toru (ichidai) takes piece 1 (w9701-j-wake-1.md)
+OK   A2 toru / toru-na (nidaime) while piece 1 runs -> nothing to take
+OK   A2 after 120 min piece 1 still runs -> piece 2 still not taken
+OK   A3 piece 1 done (the frame is not done yet)
+OK   A3 right after, toru (nidaime, the free machine) takes piece 2 (w9701-j-wake-2.md)
+OK   A3 piece 3 still waits for piece 2
+OK   A3 piece 2 done after 120 min -> ichidai takes piece 3
+OK   A3 piece 3 done -> the frame is done as one job
+OK   A4 the words of the pieces give the order (2 after 1, 3 after 2, 4 after 1 - the words of 1314 / 1316)
+OK   A4 only piece 1 is free
+OK   A5 piece 1 back mid-way as w9702-j-wake-1-tsuzuki-1.md: pieces 2 and 4 now wait for it too
+OK   A5 piece 2 is still not taken; only the rest paper is free
+OK   A5 the rest paper done -> pieces 2 and 4 are free (3 still waits for 2)
+OK   A5 both machines take one each, no double take
+OK   A6 piece 1 went back 3 times -> temachi (the frame waits for a hand)
+OK   A6 for 2 hours (every 120 min) neither machine takes piece 2 of the temachi frame (took 0)
+OK   A7 piece 1 split again at 30 min into w9704-j-wake-3.md,w9704-j-wake-4.md: piece 2 waits for both
+OK   A7 one new piece done -> piece 2 still waits
+OK   A7 both new pieces done -> piece 2 is taken
+OK   A8 pieces with no order: all 3 free at once (no ato)
+ALL OK (23/23)
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\1\w1317-junban\ato\kakari.js

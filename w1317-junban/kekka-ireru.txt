@@ -1,0 +1,23 @@
+1 this machine's before text: DRY
+DRY: kakari.js 11 hunks found once each (the before text as built)
+2 PUT
+PUT: kakari.js (11 hunks, copy kakari.js.w1317-mae)
+3 after == ato: same / copy == mae: same
+4 second time
+ALREADY: kakari.js
+5 w1311-kazoenai-ire/ato/kakari.js (another form): DRY
+DRY: kakari.js 11 hunks found once each (not the before text as built, the hunks fit)
+6 PUT
+PUT: kakari.js (11 hunks, copy kakari.js.w1317-mae)
+7 CRLF copy: PUT
+PUT: kakari.js (11 hunks, copy kakari.js.w1317-mae)
+8 CR removed == ato: same
+9 part A on the w1311 form after PUT:
+ALL OK (23/23)
+10 this machine (nidaime) ~/.claude: DRY
+DRY: kakari.js 11 hunks found once each (the before text as built)
+11 PUT
+PUT: kakari.js (11 hunks, copy kakari.js.w1317-mae)
+12 after == ato: same / copy == mae: same
+13 second time
+ALREADY: kakari.js

@@ -1,0 +1,28 @@
+--- A step 30 min
+NG   A1 wakeru --jun: the queue keeps the order (w9701-j-wake-2.md after w9701-j-wake-1.md, w9701-j-wake-3.md after w9701-j-wake-2.md)
+NG   A1 only the first piece is free (aki 1)
+NG   A2 toru-na of piece 2 / 3 by either machine -> refused (maeMada)
+OK   A2 toru (ichidai) takes piece 1 (w9701-j-wake-1.md)
+NG   A2 toru / toru-na (nidaime) while piece 1 runs -> nothing to take
+NG   A2 after 30 min piece 1 still runs -> piece 2 still not taken
+OK   A3 piece 1 done (the frame is not done yet)
+NG   A3 right after, toru (nidaime, the free machine) takes piece 2 (undefined)
+NG   A3 piece 3 still waits for piece 2
+NG   A3 piece 2 done after 30 min -> ichidai takes piece 3
+NG   A3 piece 3 done -> the frame is done as one job
+C:\Users\kokoa\Desktop\mahjong\wt\1\w1317-junban\tameshi1317.js:61
+  say(x.ato[b[1]].join() === b[0] && x.ato[b[2]].join() === b[1] && x.ato[b[3]].join() === b[0] && !x.ato[b[0]], 'A4 the words of the pieces give the order (2 after 1, 3 after 2, 4 after 1 - the words of 1314 / 1316)');
+           ^
+
+TypeError: Cannot read properties of undefined (reading 'w9702-j-wake-2.md')
+    at partA (C:\Users\kokoa\Desktop\mahjong\wt\1\w1317-junban\tameshi1317.js:61:12)
+    at Object.<anonymous> (C:\Users\kokoa\Desktop\mahjong\wt\1\w1317-junban\tameshi1317.js:148:19)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.15.1

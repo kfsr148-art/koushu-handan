@@ -1,0 +1,10 @@
+--- B round 2
+OK   B every worker ended by itself (left 0)
+OK   B all 12 jobs done as one job each: 12/12
+OK   B taken before the piece before was done (from the log): 0 (got 0 of 12 takes of ordered pieces)
+OK   B the workers found the piece before not done at their take: 0 (got 0)
+OK   B double takes 0 (got 0)
+OK   B temachi 0 (got 0)
+INFO takes of ordered pieces 12 / mid-way rests (planned) 3 / refused takes maeMada 0 / refused takes hoka 8 / papers done by ichidai 14 nidaime 16
+ALL OK (6/6)
+kakari.js: C:\Users\kokoa\Desktop\mahjong\wt\1\w1317-junban\ato\kakari.js
