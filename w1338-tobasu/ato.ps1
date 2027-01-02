@@ -322,6 +322,7 @@ function Invoke-Claim([string]$name) {
   if ($t.saigoMatsu) { Log ('claim helper: w1176, frame ' + $w0 + ' is last-tier and ' + $t.nokori + ' other job(s) are not done yet: no for ' + $name); return $false }
   if ($t.nashi) { Log ('claim helper: frame ' + $w0 + ' is not in the queue: the paper mark for ' + $name); return (Invoke-KamiIn 'toru' $name) }   # w1945: no queue mark -> kami-in (as a paper with no number), so the two machines do not both take it
   if ($t.waku) { $env:KAKARI_WAKU = [string]$t.waku; Log ('claim helper: frame ' + $t.waku + ' marked: yes for ' + $name); return $true }
+  if ($t.maeMada) { $script:kamiHoka = $true; Log ('claim helper: w1338, paper ' + $name + ' of frame ' + $w0 + ' waits for earlier paper(s) not done (maeMada ' + (@($t.maeMada) -join ' ') + '): looked past, not a lost try'); return $false }   # w1338: as w1945, not counted in the 6 tries
   Log ('claim helper: kakari toru-na said dame: no for ' + $name); return $false
 }
 # w1923: a paper with no frame number has no queue mark, so the two machines could take it at once. kami-in.js
