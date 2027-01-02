@@ -1,0 +1,116 @@
+# 枠 1321 分け 2：kakari.js の直す前（w1317-junban/mae/kakari.js）と後（w1317-junban/ato/kakari.js）を、雲の windows の走り手で
+#   12 人同時の二回、同じ数え方で測る。手で起こす。
+#   台は w1317-junban/kumo1321.js（働き手は w1317-junban/worker1317.js をそのまま使う）。列は走り手の中の写し（KAKARI_STORE の作り値）だけ。
+#   本物の列（koushu-state）・gh・ntfy には触らない。秘密は使わない。
+#   仕事 12：--jun の順 4・字の順 4・順の無い紙 4 を混ぜ、分ける・取る・途中で返す・済みにする。
+#   数：前の紙が済む前に取られた数・二重に取られた数・合った数（ほかに済んだ仕事・手待ち・残った手）。
+#   結果：各本の json を artifacts に上げ、最後の job で reports/w1321-kumo-junban-r<run_id>.md を一本作って step summary に出し、main の reports/ に押す（その一本だけ）。
+#   起こし方：gh workflow run w1321-kumo-junban.yml
+
+name: w1321 kakari.js の順番の前後を雲で測る
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w1321-kumo-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  hakaru:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        ban: [mae, ato]
+        kai: [1, 2]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /w1317-junban/mae/kakari.js
+            /w1317-junban/ato/kakari.js
+            /w1317-junban/worker1317.js
+            /w1317-junban/kumo1321.js
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 測る（${{ matrix.ban }}・${{ matrix.kai }} 回目）
+        run: |
+          set -eu
+          work="$RUNNER_TEMP/w1321-${{ matrix.ban }}-${{ matrix.kai }}"
+          mkdir -p "$work" out
+          node w1317-junban/kumo1321.js hakaru --kakari "w1317-junban/${{ matrix.ban }}/kakari.js" \
+            --ban ${{ matrix.ban }} --kai ${{ matrix.kai }} \
+            --work "$(cygpath -w "$work")" --out "out/kekka-${{ matrix.ban }}-${{ matrix.kai }}.json"
+        timeout-minutes: 10
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w1321-${{ matrix.ban }}-${{ matrix.kai }}
+          path: out
+          retention-days: 14
+          if-no-files-found: warn
+
+  matome:
+    needs: hakaru
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /w1317-junban/kumo1321.js
+            /reports/w1321-*
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: w1321-*
+          path: parts
+
+      - name: 前と後を並べた表を作る
+        run: |
+          set -eu
+          ls -R parts || true
+          md="reports/w1321-kumo-junban-r${{ github.run_id }}.md"
+          node w1317-junban/kumo1321.js matome --dir parts --md "$md"
+          cat "$md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: main の reports/ に押す（reports/w1321-kumo-junban-r<run_id>.md の一本だけ）
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          md="reports/w1321-kumo-junban-r${{ github.run_id }}.md"
+          git add --sparse "$md"
+          bad=$(git diff --cached --name-only | grep -vx "$md" || true)
+          if [ -n "$bad" ]; then echo "その一本の外が混ざった：$bad"; exit 1; fi
+          if git diff --cached --quiet; then echo '押す物が無い'; exit 0; fi
+          git commit -q -m "w1321 kakari.js の順番の前後を雲で測った結果 r${{ github.run_id }}（reports/ の新しい一本のみ）"
+          for i in 1 2 3 4 5; do
+            if git push -q origin HEAD:${{ github.ref_name }}; then echo '押した'; exit 0; fi
+            echo "押し直す（$i 回目）"
+            sleep $((i * 5))
+            git pull -q --rebase origin ${{ github.ref_name }}
+          done
+          echo '押せなかった'
+          exit 1
