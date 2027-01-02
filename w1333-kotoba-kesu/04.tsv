@@ -1,0 +1,4 @@
+50-js-progress.js.part	22	010fa7b7903c	      /* v366（枠 930・2026-12-20 本人の決め：この枠で使った分の行は表に要らない）：「この枠で使った分 N%」の行は消した。数は state.json の panelView.frameUse に残る */
+60-js-point-copy-shelf.js.part	1	6411512a7246	  /* 紙 w1328-wake-kazu-wake-30（v435・本人 1-2 20:27 の決め：写す手は使われていないので外す）：「様子」の釦の「様子の字を写す・VAIO へ vaio-look を送る」（copyUrl）は外した（釦は16人の一覧を開く）。
+60-js-point-copy-shelf.js.part	501	a0b3b529ad8c	  function shelfLabel() { var n = shelfN(),   /* 枠 1204（v401・本人 12-29 19:36 の指摘：送った物まで棚の数に入っていた）：数はまだ送っていない物（lastShelf.n）だけ。釦の字と同じ数。%は今まで通りまだ何もしていない物の見積もり */ p = lastShelf ? (Number(lastShelf.pct) || 0) : 0; return (n > 0 ? ('棚 ' + n + '件・約' + (Math.round(p * 10) / 10) + '%') : '棚 0件'); }   /* v236（枠 二百三十一）：棚は今まで通り（koushu-ops の棚の件数と見積もり%）。雲の待ちは釦の字の横（cloudLabel）に足すだけ。 */
+60-js-point-copy-shelf.js.part	512	5da9e7ad5904	  /* v367（枠 965・12-22 本人の決め：一覧は採用だけ・案は別の釦で開く）：棚の一覧は採用でまだ済んでいない物の全部を一件ずつ。頭に様子（今している／枠になって待っている／まだ何もしていない ほか）と枠の番号。見積もりは回せる物（items）にだけ付く。案は混ぜない（「案 N件」の釦で別に開く） */
