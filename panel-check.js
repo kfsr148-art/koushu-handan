@@ -1638,9 +1638,15 @@ function staticParts() {
         if (!(PCd.wakeCount(null) === null && PCd.wakeCount({}) === null && JSON.stringify(PCd.wakeCount({ items: [] })) === '{"ichidai":0,"nidaime":0}')) { w.push('紙 w1301：列が読めない時に null、空の列で 0枚・0枚でない'); }
         const WK = (wk) => ({ panelView: { nidaime: Object.assign({ fetchedAt: now - 60, wait: { n: 9, names: [] }, iki: { at: now - 60, runName: '12-a', freeMb: 6967, rc: { url: LST, at: now - 60 } } }, wk === undefined ? {} : { wake: wk }), sandaime: { iki: { at: now - 120 } } } });
         const V1 = dv(WK({ ichidai: 3, nidaime: 2 }));
-        if (!(it(V1.rows[0]) === '手元 2本・雲 1本・わけ 3枚・待ち 8件・空き 2.9GB' && it(V1.rows[1]) === '手元 1本・雲 0本・わけ 2枚・待ち 9件・空き 6.8GB' && V1.rows[2].items.length === 0)) { w.push('紙 w1301：行の項が「手元・雲・わけ・待ち・空き」の順でないか、わけの枚数が違う：' + V1.rows.map(it).join(' ／ ')); }
+        if (!(it(V1.rows[0]) === '手元 2本・雲 1本・わけ 3/4・待ち 8件・空き 2.9GB' && it(V1.rows[1]) === '手元 1本・雲 0本・わけ 2/12・待ち 9件・空き 6.8GB' && V1.rows[2].items.length === 0)) { w.push('紙 w1301・w1304：行の項が「手元・雲・わけ・待ち・空き」の順でないか、わけが 1台目「3/4」・2台目「2/12」（今やっている枚数/同時に働ける人数）でない：' + V1.rows.map(it).join(' ／ ')); }
         const V2 = dv(WK({ ichidai: 0, nidaime: 0 }));
-        if (!(it(V2.rows[0]).indexOf('・わけ 0枚・') >= 0 && it(V2.rows[1]).indexOf('・わけ 0枚・') >= 0)) { w.push('紙 w1301：分けた紙が無い時に 0枚と出ない：' + V2.rows.map(it).join(' ／ ')); }
+        if (!(it(V2.rows[0]).indexOf('・わけ 0/4・') >= 0 && it(V2.rows[1]).indexOf('・わけ 0/12・') >= 0)) { w.push('紙 w1301・w1304：分けた紙が無い時に 0/4・0/12 と出ない：' + V2.rows.map(it).join(' ／ ')); }
+        /* 紙 w1304（v431・本人 1-2 07:59「3分の4件ってできないかな。」「4分の12件。」）：「/」の右＝その台で同時に働ける人数。wake.hito（panel-view.js が ~/.claude/idle-wake.js の HELPERS＋1 を ichidai に載せる）が在ればそれ、無い・1 より小さい・数でない時は panel-core.js の DAI_HITO（1台目 4・2台目 12） */
+        for (const [nm, hi, a1, a2] of [['hito が 5', { ichidai: 5 }, '3/5', '2/12'], ['hito が 0', { ichidai: 0, nidaime: 0 }, '3/4', '2/12'], ['hito が字', { ichidai: 'x', nidaime: '9' }, '3/4', '2/12'], ['hito が null', null, '3/4', '2/12'], ['二つとも在る', { ichidai: 4, nidaime: 8 }, '3/4', '2/8']]) {
+          const V4 = dv(WK({ ichidai: 3, nidaime: 2, hito: hi })), g = (r) => ((r.items.find(x => x.k === 'わけ') || {}).v);
+          if (!(g(V4.rows[0]) === a1 && g(V4.rows[1]) === a2)) { w.push('紙 w1304：わけの人数（' + nm + '）が 1台目「' + a1 + '」2台目「' + a2 + '」でない：' + V4.rows.map(it).join(' ／ ')); }
+        }
+        { const PV04 = fs.readFileSync(path.join(path.dirname(SRC), 'panel-view.js'), 'utf8'); if (!(PV04.indexOf("/const HELPERS = ([0-9]+);/.exec(fs.readFileSync(path.join(home, 'idle-wake.js'), 'utf8'))") >= 0 && PV04.indexOf('wake.hito = { ichidai: Number(m[1]) + 1 }') >= 0)) { w.push('紙 w1304：panel-view.js が idle-wake.js の HELPERS＋1 を wake.hito.ichidai に載せていない'); } }
         for (const [nm, wk] of [['wake が無い', undefined], ['数でない', { ichidai: 'x', nidaime: 1 }], ['負', { ichidai: -1, nidaime: 0 }], ['片方だけ', { ichidai: 1 }], ['null', null]]) {
           const V3 = dv(WK(wk));
           if (!(V3.rows[0].items.every(x => x.k !== 'わけ') && V3.rows[1].items.every(x => x.k !== 'わけ') && V3.rows[0].why.some(s => /1台目 わけ：/.test(s)) && V3.rows[1].why.some(s => /2台目 わけ：/.test(s)))) { w.push('紙 w1301：わけが読めない時（' + nm + '）に欄を空にして訳をくわしくへ出さない：' + V3.rows.map(it).join(' ／ ')); }
@@ -1659,7 +1665,7 @@ function staticParts() {
         vm.createContext(ctx); vm.runInContext(hk01 + H.slice(a01, b01) + ';paintDai();this.V = lastDai;', ctx);
         const cl01 = s => (String(s).match(/<b class="dai-v[^"]*">[^<]*<\/b>/g) || []).map(c => c.replace(/<[^>]+>/g, ''));
         const h1 = cl01(els.honLine.innerHTML), h2 = cl01(els.nidaiLine.innerHTML), hk = cl01(els.kyouLine.innerHTML), hz = cl01(els.zenLine.innerHTML), h3 = cl01(els.sandaiLine.innerHTML);
-        if (!(a01 >= 0 && b01 > a01 && h1.length === 5 && h1[2] === '2枚' && h2.length === 5 && h2[2] === '3枚' && JSON.stringify(hk) === '["－","－","－","1件","－"]' && JSON.stringify(hz) === '["－","－","－","8件","－"]' && JSON.stringify(h3) === '["－","－","－","－","－"]')) { w.push('紙 w1301：表のわけの欄（三つ目）が 1台目 2枚・2台目 3枚・テーブル・共通の列・3台目は「－」でない：' + JSON.stringify([h1, h2, hk, hz, h3])); }
+        if (!(a01 >= 0 && b01 > a01 && h1.length === 5 && h1[2] === '2/4' && h2.length === 5 && h2[2] === '3/12' && JSON.stringify(hk) === '["－","－","－","1件","－"]' && JSON.stringify(hz) === '["－","－","－","8件","－"]' && JSON.stringify(h3) === '["－","－","－","－","－"]')) { w.push('紙 w1301・w1304：表のわけの欄（三つ目）が 1台目 2/4・2台目 3/12・テーブル・共通の列・3台目は「－」でない：' + JSON.stringify([h1, h2, hk, hz, h3])); }
       } catch (e) { w.push('紙 w1301：わけの欄の写しの試しが走らない：' + e.message); }
       if (!w.length) { ok('枠 1118（v383）：三台の行（手元・雲・わけ・待ち・空きの表（紙 w1301 でわけ）・「?」なし・白黄赤灰）と右の四角（接続中／切断中／まだ・3台目は監視中／停止中）・下の段の遠隔の釦なし・監視の図は同じ字と色・見る＼見られるのます目'); } else { ng('枠 1058〜1068・1118：' + w.join('／')); }
     } catch (x) { ng('三台の行と監視の図を確かめられない：' + x.message); }
@@ -3370,11 +3376,11 @@ try {
   /* ---- 紙 w1301（v430・本人 1-2 07:54〜07:58「上の表のところで、分けた紙っていう項目を作って、そこに数字を書く」「幅がきつそうだったら文字を小さくしちゃって全体を均一にして」）：上の表の「わけ」。320px と 390px で、項の名が五つ（雲と待ちの間にわけ）・1台目と2台目のわけの欄に枚数・欄の切れ 0・表の字は一つの大きさ（389px 以下は 10px・390px は 12px）・はみ出し 0。作り値＝panelView.nidaime.wake（1台目 3枚・2台目 12枚）と今の空き（1台目 3576MB・2台目 8684MB＝1-2 の state.json と同じ桁） ---- */
   head('紙 w1301 表のわけの欄（320・390px・切れ 0・字の大きさは一つ）');
   {
-    const s01 = Object.assign({}, ST['作業中'], { freeMem: { at: now - 30, mb: 3576 }, foot: { all: 9, wait: 8, allSplit: { ima: 1, ichidai: 6, nidaime: 1, kyoutsuu: 1 }, allList: [{ kind: '今', head: '枠 201：今の仕事', dai: 'kyoutsuu' }], retsu: { at: now - 600, n: 9 } }, panelView: { nidaime: { fetchedAt: now - 60, wait: { n: 0 }, iki: { at: now - 60, runName: '12-a', freeMb: 8684 }, wake: { ichidai: 3, nidaime: 12 } } } });
+    const s01 = Object.assign({}, ST['作業中'], { freeMem: { at: now - 30, mb: 3576 }, foot: { all: 9, wait: 8, allSplit: { ima: 1, ichidai: 6, nidaime: 1, kyoutsuu: 1 }, allList: [{ kind: '今', head: '枠 201：今の仕事', dai: 'kyoutsuu' }], retsu: { at: now - 600, n: 9 } }, panelView: { nidaime: { fetchedAt: now - 60, wait: { n: 0 }, iki: { at: now - 60, runName: '12-a', freeMb: 8684 }, wake: { ichidai: 3, nidaime: 12 } } } });   /* 紙 w1304（v431）：2台目は一番長い「12/12」（人数の 12 は panel-core.js の DAI_HITO） */
     for (const [vw, vh, px] of [[320, 640, '10px'], [390, 844, '12px']]) {
       const r = run(tmp, { state: s01, notices: MIX, settle: 1500 }, vw, vh), z = r && r.wakeFit;
       if (!z) { ng(vw + 'px：表を測れない'); continue; }
-      if (z.heads.join(',') === '手元,雲,わけ,待ち,空き' && z.r1.length === 5 && z.r1[2] === '3枚' && z.r2.length === 5 && z.r2[2] === '12枚' && z.r3.length === 5 && z.r3[2] === '－') { ok(vw + 'px：項は 手元・雲・わけ・待ち・空き・わけ 1台目「' + z.r1[2] + '」2台目「' + z.r2[2] + '」3台目「－」'); } else { ng(vw + 'px：項の並びかわけの欄の字が違う：' + JSON.stringify(z)); }
+      if (z.heads.join(',') === '手元,雲,わけ,待ち,空き' && z.r1.length === 5 && z.r1[2] === '3/4' && z.r2.length === 5 && z.r2[2] === '12/12' && z.r3.length === 5 && z.r3[2] === '－') { ok(vw + 'px：項は 手元・雲・わけ・待ち・空き・わけ 1台目「' + z.r1[2] + '」2台目「' + z.r2[2] + '」3台目「－」'); } else { ng(vw + 'px：項の並びかわけの欄の字が違う：' + JSON.stringify(z)); }
       if (!z.cut.length && !z.docOver && z.right <= z.vw) { ok(vw + 'px：欄の切れ 0・はみ出し 0（1台目 ' + z.r1.join(' ') + '）'); } else { ng(vw + 'px：欄が切れるかはみ出す：' + JSON.stringify(z)); }
       if (z.sizes.length === 1 && z.sizes[0] === px) { ok(vw + 'px：表の字は項の名も行も ' + px + ' で一つ'); } else { ng(vw + 'px：表の字の大きさがそろわないか ' + px + ' でない：' + JSON.stringify(z.sizes)); }
     }

@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '430';
+  var VER = '431';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -518,7 +518,11 @@
     return o;
   }
   /* 紙 w1301（v430）：state.json の panelView.nidaime.wake（wakeCount の結果）。無い・形が違う時は null（欄は空のまま・訳をくわしくの行へ） */
-  function wakeOf(d) { var pv = (d && d.panelView && typeof d.panelView === 'object') ? d.panelView : null, nv = (pv && pv.nidaime && typeof pv.nidaime === 'object') ? pv.nidaime : null, w = nv ? nv.wake : null, ok = function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; }; return (w && typeof w === 'object' && ok(w.ichidai) && ok(w.nidaime)) ? { ichidai: Math.floor(w.ichidai), nidaime: Math.floor(w.nidaime) } : null; }
+  /* 紙 w1304（v431・本人 1-2 07:59「3分の4件ってできないかな。」「4分の12件。」）：その台で同時に働ける人数（わけの欄の「/」の右）。
+     1台目＝~/.claude/idle-wake.js の HELPERS（窓のほかの手伝いの本数・枠 1285「窓＋手伝い 3 本＝4 人」）＋窓 1。panel-view.js が読んで wake.hito.ichidai に載せる。読めない時はこの 4。
+     2台目＝二代目の ato/nidaime-shigoto.ps1 137 行の [int]$MaxSlots = 12（nidaime:kekka/1940-haru-kazu-yomu.md・1922-juuni.md）。二代目の機械の中にだけ在って枝に数が出ないので、この 12 */
+  var DAI_HITO = { ichidai: 4, nidaime: 12 };
+  function wakeOf(d) { var pv = (d && d.panelView && typeof d.panelView === 'object') ? d.panelView : null, nv = (pv && pv.nidaime && typeof pv.nidaime === 'object') ? pv.nidaime : null, w = nv ? nv.wake : null, ok = function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; }, h = (w && w.hito && typeof w.hito === 'object') ? w.hito : {}, hi = function (k) { var v = h[k]; return (typeof v === 'number' && isFinite(v) && v >= 1) ? Math.floor(v) : DAI_HITO[k]; }; return (w && typeof w === 'object' && ok(w.ichidai) && ok(w.nidaime)) ? { ichidai: Math.floor(w.ichidai), nidaime: Math.floor(w.nidaime), hito: { ichidai: hi('ichidai'), nidaime: hi('nidaime') } } : null; }
   /* 枠 1201（v401・本人 12-29 19:25「切れていないのに切断中、30 秒くらいで戻る」）：二台目の印は書いてから画面に届くまで遅れがあり 600 秒をたびたび越えたので、二台目の「新しい」の境は 1200 秒。
      四角（on2）・色（lampBy の黄の境）・監視の図（同じ daiView）・くわしくの行（nidaiView の rcFresh）がこの一つの名を使う。赤の 2400 秒・一台目・三台目の決まりは変えない */
   var NIDAI_OK_S = 1200;
@@ -535,7 +539,7 @@
     if (H.local !== null) { it1.push({ k: '手元', v: H.local + '本' }); } else { why1.push('1台目 手元：state.json に下請けの控え（ura）も雲待ちの台帳も無い'); }
     if (H.cloud !== null) { it1.push({ k: '雲', v: H.cloud + '本' }); } else { why1.push('1台目 雲：state.json に下請けの控え（ura）も雲待ちの台帳も無い'); }
     var WK = wakeOf(d);   /* 紙 w1301（v430）：雲と待ちの間の「わけ」＝分けた紙を今やっている枚数（1台目・2台目） */
-    if (WK) { it1.push({ k: 'わけ', v: WK.ichidai + '枚' }); } else { why1.push('1台目 わけ：分けた紙の数（panelView.nidaime.wake）がまだ無い'); }
+    if (WK) { it1.push({ k: 'わけ', v: WK.ichidai + '/' + WK.hito.ichidai }); } else { why1.push('1台目 わけ：分けた紙の数（panelView.nidaime.wake）がまだ無い'); }   /* 紙 w1304（v431）：今やっている枚数/同時に働ける人数（1台目は「3/4」の形） */
     if (fw !== null) { it1.push({ k: '待ち', v: fw + '件' }); } else { why1.push('1台目 待ち：枠の一覧（foot.allList）が無いか、40 件で切れていて言い切れない'); }
     if (H.mb !== null) { it1.push({ k: '空き', v: gb(H.mb) }); } else { why1.push('1台目 空き：空きメモリの控え（freeMem）が無い'); }
     var c1 = !one.has ? 'mada' : (one.lost ? 'stop' : (one.checking ? 'late' : 'ok'));
@@ -549,7 +553,7 @@
     var it2 = [], why2 = [], at2 = I2 ? n(I2.at) : 0, f2 = nv ? n(nv.fetchedAt) : 0;
     if (I2) { it2.push({ k: '手元', v: ((typeof I2.runName === 'string' && I2.runName) ? 1 : 0) + '本' }); } else { why2.push('2台目 手元：二台目の生きている印（iki）がまだ取れない' + (nv ? '' : '（VAIO がまだ枝を読んでいない）')); }
     it2.push({ k: '雲', v: '0本' });   /* 足し4：二台目は雲を使う仕組みが無いので 0 本（作り値ではない・使うようになったら本物の数に替える） */
-    if (WK) { it2.push({ k: 'わけ', v: WK.nidaime + '枚' }); } else { why2.push('2台目 わけ：分けた紙の数（panelView.nidaime.wake）がまだ無い'); }   /* 紙 w1301（v430） */
+    if (WK) { it2.push({ k: 'わけ', v: WK.nidaime + '/' + WK.hito.nidaime }); } else { why2.push('2台目 わけ：分けた紙の数（panelView.nidaime.wake）がまだ無い'); }   /* 紙 w1301（v430） */   /* 紙 w1304（v431）：2台目は「4/12」の形 */
     if (RC1 && RC1.split) { it2.push({ k: '待ち', v: RC1.split.nidaime + '件' }); }   /* 枠 1198（v401）：split.nidaime には chokuN が足してある（remainCount） */   /* 枠 1181（v395）：二代目の書き出しに同じ欄が無いので一代目の foot の nidaime（枝の紙の数 wait.n は別の物） */
     else if (nv && nv.wait && typeof nv.wait === 'object') { it2.push({ k: '待ち', v: Math.max(0, Math.floor(n(nv.wait.n))) + '件' }); } else { why2.push('2台目 待ち：枝の待ちの紙がまだ取れない'); }
     if (I2 && I2.freeMb != null && I2.freeMb !== '' && isFinite(Number(I2.freeMb))) { it2.push({ k: '空き', v: gb(I2.freeMb) }); } else { why2.push('2台目 空き：印に空きメモリが無い'); }
