@@ -1,5 +1,5 @@
 diff --git a/kakari.js b/kakari.js
-index 63ab4f7..ca3f4fc 100644
+index 63ab4f7..3e6533e 100644
 --- a/kakari.js
 +++ b/kakari.js
 @@ -104,6 +104,43 @@ function ghStore() {
@@ -88,7 +88,7 @@ index 63ab4f7..ca3f4fc 100644
  
  // ---- 列 ----
  // 枠 1167：段は四つ。3＝最優先（印：最優先）＞ 2＝優先（印：優先）＞ 1＝仕組み（印：速さ）＞ 0＝ほか。段の中は着いた順。
-@@ -498,6 +563,31 @@ function tochuu(st, who, waku, kamiPath, moto) {
+@@ -498,6 +563,72 @@ function tochuu(st, who, waku, kamiPath, moto) {
  const WAKE_FUN = kimari('kakari.WAKE_FUN', 30);   // 一人で持ってよい分（過ぎたら残りを分ける・分けられなければ訳を書いて続け、また30分で見直す）
  const kamiNa = s => String(s || '').replace(/^.*[\\/]/, '');
  const isWakeMono = k => /-wake-[0-9]+(-tsuzuki-[0-9]+)*\.md$/i.test(String(k || ''));   // 分けてできた紙（とその続き）
@@ -96,12 +96,40 @@ index 63ab4f7..ca3f4fc 100644
 +//   wakeru の --kami はちょうど WAKE_MAI 枚（取ってすぐも30分の残りも・小さい仕事も同じ）。紙にはそれぞれ一行「量：<分>分」。
 +//   量の行が無い・中身（量の行と空白を除く）が WAKE_NAKAMI_MIN 字より少ない・ほかの紙と中身が同じ（空白を除いて）・量の一番長いと一番短いの比が WAKE_HI を超える、が交じれば shigoto/ に置く前に断る。
 +//   30分の残りから分けた紙（wakeKai の shu 30 の紙とその続き）はもう分けない（二代まで＝紙が増え続けない）。
++// 枠 1327（紙 w1327-juuroku-wake-wake-7・分け 7：本人の言葉は公開の置き場なので伏せた〔小さい仕事は中身で割れる所まで割り、埋め紙は作らない〕）：
++//   割れる中身＝元の紙の「## する事」の頭の番号の行（1. 2. …・字下げの無い物）。その数を N（元の紙が読めないか する事 が無ければ N＝0）。
++//   分けた紙にはそれぞれ一行「元：する事 <番号>[・<番号>…]」を書き、その番号の行の頭の字（空白と * ` を除いて WAKE_KEY 字）を紙に写す。
++//   無い番号・頭の字の無い紙＝元の紙の する事 に無い仕事（埋め紙）として断る。どの番号も、どれかの紙に無ければ断る（中身を落とさない）。
++//   小さい仕事＝N が 1〜31 で、量の合計が WAKE_MAI×WAKE_KO 分まで：ちょうど N 枚・一枚に番号一つ（番号ごとに一枚・まとめない＝割れるのに割らない逃げ道を無くす）。量の均一は見ない（中身で割った形）。
++//   それ以外（N が32以上・N が 0・量の合計が WAKE_MAI×WAKE_KO 分を超える）：今まで通りちょうど WAKE_MAI 枚・量の比は WAKE_HI 倍まで。
 +const WAKE_MAI = 32, WAKE_HI = 3, WAKE_NAKAMI_MIN = 20;
++const WAKE_KO = kimari('kakari.WAKE_KO_FUN', 10), WAKE_KEY = 12;
 +const RYOU_RE = /^[ \t]*量[ \t]*[：:][ \t]*([0-9０-９]+(?:[.．][0-9０-９]+)?)[ \t]*分/m;
++const MOTO_SURU_RE = /^[ \t]*元[ \t]*[：:][ \t]*する事[ \t]*([0-9０-９][0-9０-９、,，・ \t]*)/m;
 +const hankaku = t => String(t).replace(/[０-９．]/g, c => c === '．' ? '.' : String(c.charCodeAt(0) - 0xff10));
-+function kinitsuMiru(texts, names) {
-+  if (texts.length !== WAKE_MAI) return { dame: true, why: '分ける紙が' + texts.length + '枚（--kami はちょうど' + WAKE_MAI + '枚）' };
-+  const ryou = [], seen = {};
++const keyOf = s => String(s || '').replace(/[\s*`]/g, '');
++// 元の紙の する事 の頭の番号の行（何枚も元があれば並べた順につなぐ）。[{ n, key }]
++function suruOf(motoTexts) {
++  const o = [];
++  for (const t of motoTexts || []) {
++    let inS = false;
++    for (const ln of String(t || '').split(/\r?\n/)) {
++      if (/^#{1,6}[ \t]/.test(ln)) { inS = /^#{1,6}[ \t]*する事/.test(ln); continue; }
++      const m = inS && /^([0-9０-９]+)[.．)）、][ \t]*(\S.*)$/.exec(ln);
++      if (m) o.push({ n: o.length + 1, key: keyOf(m[2]).slice(0, WAKE_KEY) });
++    }
++  }
++  return o;
++}
++function kinitsuMiru(texts, names, suru) {
++  const su = suru || [], N = su.length, ryou0 = texts.map(t => { const m = RYOU_RE.exec(t); return m ? Number(hankaku(m[1])) : 0; });
++  const kei0 = ryou0.reduce((a, b) => a + (b > 0 ? b : 0), 0);
++  const ko = N > 0 && N < WAKE_MAI && kei0 <= WAKE_MAI * WAKE_KO;
++  const mai = ko ? N : WAKE_MAI;
++  const kata = ko ? { shu: 'nakami', mai, nakami: N, wake: '小さい仕事：元の紙の する事 が' + N + '行・量の合計' + kei0 + '分（' + (WAKE_MAI * WAKE_KO) + '分まで）＝する事 一行に一枚' }
++    : { shu: 'kinitsu', mai, nakami: N, wake: N === 0 ? '元の紙に する事 の番号の行が無い（読めない）＝今まで通り' + WAKE_MAI + '枚・均一' : N >= WAKE_MAI ? 'する事 が' + N + '行（' + WAKE_MAI + '行以上）＝' + WAKE_MAI + '枚・均一' : '量の合計' + kei0 + '分（' + (WAKE_MAI * WAKE_KO) + '分を超える）＝大きい仕事・' + WAKE_MAI + '枚・均一' };
++  if (texts.length !== mai) return { dame: true, kata, why: '分ける紙が' + texts.length + '枚（' + kata.wake + '：ちょうど' + mai + '枚）' };
++  const ryou = [], seen = {}, kaburi = {};
 +  for (let i = 0; i < texts.length; i++) {
 +    const t = texts[i], nm = names[i], m = RYOU_RE.exec(t);
 +    if (!m) return { dame: true, why: '量の行（「量：<分>分」）が無い紙：' + nm };
@@ -111,16 +139,29 @@ index 63ab4f7..ca3f4fc 100644
 +    if (naka.length < WAKE_NAKAMI_MIN) return { dame: true, why: '中身がほぼ無い紙（量の行と空白を除いて' + naka.length + '字・' + WAKE_NAKAMI_MIN + '字より少ない）：' + nm };
 +    if (seen[naka]) return { dame: true, why: 'ほかの紙と同じ中身の紙：' + nm + '＝' + seen[naka] };
 +    seen[naka] = nm; ryou.push(r);
++    if (N > 0) {   // 枠 1327 分け 7：する事 に無い仕事（埋め紙）を断る
++      const mm = MOTO_SURU_RE.exec(t);
++      if (!mm) return { dame: true, kata, why: '元の行（「元：する事 <番号>」）が無い紙：' + nm };
++      const ns = (hankaku(mm[1]).match(/[0-9]+/g) || []).map(Number);
++      const tk = keyOf(t);
++      for (const n of ns) {
++        if (!(n >= 1 && n <= N)) return { dame: true, kata, why: '元の紙の する事 に無い仕事（する事 ' + n + '・する事 は1〜' + N + '）：' + nm };
++        if (!tk.includes(su[n - 1].key)) return { dame: true, kata, why: 'する事 ' + n + ' の字（頭の「' + su[n - 1].key + '」）が無い紙＝する事 に無い仕事：' + nm };
++      }
++      if (ko && ns.length !== 1) return { dame: true, kata, why: '小さい仕事は一枚に する事 一つ（' + ns.length + 'つ書いた紙：' + nm + '・割れるのに割らない形は断る）' };
++      for (const n of ns) { if (ko && kaburi[n]) return { dame: true, kata, why: 'する事 ' + n + ' が二枚に在る（' + kaburi[n] + '・' + nm + '＝一枚に一つ）' }; kaburi[n] = kaburi[n] || nm; }
++    }
 +  }
++  if (N > 0) { const nokori = su.filter(s => !kaburi[s.n]).map(s => s.n); if (nokori.length) return { dame: true, kata, why: 'どの紙にも無い する事：' + nokori.join('・') }; }
 +  const mx = Math.max.apply(null, ryou), mn = Math.min.apply(null, ryou);
-+  if (mx / mn > WAKE_HI) return { dame: true, why: '量がずれている（一番長い' + mx + '分・一番短い' + mn + '分・比は' + WAKE_HI + '倍まで）' };
-+  return { ok: true, ryou: { kei: ryou.reduce((a, b) => a + b, 0), mx, mn } };
++  if (!ko && mx / mn > WAKE_HI) return { dame: true, kata, why: '量がずれている（一番長い' + mx + '分・一番短い' + mn + '分・比は' + WAKE_HI + '倍まで）' };
++  return { ok: true, kata, ryou: { kei: ryou.reduce((a, b) => a + b, 0), mx, mn } };
 +}
 +const sanjuUmare = (x, k) => { const b = kamiNa(k).replace(/(-tsuzuki-[0-9]+)+(\.md)$/i, '$2'); return (x.wakeKai || []).some(r => r.shu === '30' && (r.kami || []).includes(b)); };
  // この台がその紙（kami を省けば枠）を持ち始めた刻。持っていなければ null
  const motsuKara = (x, who, kami) => {
    const k = kamiNa(kami), h = k ? (x.hashiru || []).find(y => y.kami === k && y.by === who) : null;
-@@ -511,8 +601,9 @@ function miruOf(x, who, kami) {
+@@ -511,8 +642,9 @@ function miruOf(x, who, kami) {
    if (t0 == null) return null;
    const now = nowS(), nai = (x.wakenai || []).filter(r => r.by === who && (r.kami || '') === k && Number(r.at) >= t0);
    const last = nai.length ? Number(nai[nai.length - 1].at) : null, since = last == null ? t0 : last;
@@ -132,12 +173,12 @@ index 63ab4f7..ca3f4fc 100644
  }
  // 枠 1317：どの紙がどの紙の後か。--jun＝並べた順（二枚目は一枚目の後…）。紙の字の「分け N が済んでから」「分け N（…）が済んで」「分け N の後」も同じに読む（N＝この wakeru で並べた N 枚目）
  const JUN_RE = /分け\s*([0-9０-９]+)\s*(?:[（(][^）)\n]*[）)])?\s*(?:の紙)?\s*(?:が|を)?\s*(?:済ん|済み|済む|終わ|の後)/g;
-@@ -533,32 +624,30 @@ function wakeru(st, who, waku, paths, moto, jun) {
+@@ -533,32 +665,31 @@ function wakeru(st, who, waku, paths, moto, jun) {
    if (!x0 || x0.sumi) return { dame: true, why: '列に無いか済んだ枠' };
    const mt = kamiNa(moto), mi0 = (x0.kami || []).filter(k => !(x0.kamiSumi || []).includes(k));
    if (x0.taken ? x0.taken.by !== who : !(x0.wake && mt && motsuKara(x0, who, mt) != null)) return x0.wake && !mt ? { dame: true, mouWaketa: true, why: 'もう分けた枠（分けた枠は --moto <持っている紙> で、30分持った残りだけを分ける）' } : { dame: true, why: '自分の取った枠ではない' };
 -  if (ps.length < 2) return { dame: true, why: '分ける紙が二枚より少ない（--kami を二つ以上）' };
-+  if (ps.length !== WAKE_MAI) return { dame: true, why: '分ける紙が' + ps.length + '枚（--kami はちょうど' + WAKE_MAI + '枚・枠 1327）' };
++  if (ps.length < 1 || ps.length > WAKE_MAI) return { dame: true, why: '分ける紙が' + ps.length + '枚（--kami は大きい仕事でちょうど' + WAKE_MAI + '枚・小さい仕事で する事 の行の数・枠 1327）' };
    if (mt && !mi0.includes(mt)) return { dame: true, why: '--moto ' + mt + ' はこの枠の済んでいない紙ではない' };
    const moto0 = mt ? [mt] : mi0, t00 = motsuKara(x0, who, mt);
    const sanju = t00 != null && nowS() - t00 >= WAKE_FUN * 60;
@@ -145,7 +186,8 @@ index 63ab4f7..ca3f4fc 100644
    if (moto0.some(isWakeMono) && !sanju) return { dame: true, mouWaketa: true, why: '分けた紙は取ってすぐ分け直さない（' + WAKE_FUN + '分持ったら残りを分ける）' };
    const texts = [];
    for (const p of ps) { let t; try { t = fs.readFileSync(p, 'utf8'); } catch (e) { return { dame: true, why: '小さい紙が読めない：' + p.replace(/^.*[\\/]/, '') }; } if (!t.trim()) return { dame: true, why: '小さい紙が空：' + p.replace(/^.*[\\/]/, '') }; texts.push(t); }
-+  const kn = kinitsuMiru(texts, ps.map(kamiNa));   // 枠 1327：shigoto/ に置く前に
++  const mc = new Map(), motoT = moto0.map(k0 => kamiYomi(st, mc, k0)).filter(t0 => typeof t0 === 'string');   // 枠 1327 分け 7：元の紙の する事
++  const kn = kinitsuMiru(texts, ps.map(kamiNa), suruOf(motoT));   // 枠 1327：shigoto/ に置く前に
 +  if (kn.dame) return kn;
    const cand = [mt, mi0.slice(-1)[0]].map(s => String(s || ''));
    let base = cand.find(s => isKami(s) && wakuOfKami(s) === w) || ('w' + w + '-kami.md');
@@ -179,36 +221,36 @@ index 63ab4f7..ca3f4fc 100644
      const ks0 = x.kamiSumi || [], mi = (x.kami || []).filter(k2 => !ks0.includes(k2));
      const moto2 = mt ? (mi.includes(mt) ? [mt] : []) : mi;
      const t1 = motsuKara(x, who, mt), shu = t1 != null && nowS() - t1 >= WAKE_FUN * 60 ? '30' : 'toru';
-@@ -572,7 +661,7 @@ function wakeru(st, who, waku, paths, moto, jun) {
+@@ -572,7 +703,7 @@ function wakeru(st, who, waku, paths, moto, jun) {
      x.wakeKai = (x.wakeKai || []).concat([{ by: who, at: nowS(), shu, kami: names, moto: moto2 }]);   // 枠 1302：分けた回（toru＝取ってすぐ・30＝30分持って残りを）
      x.taken = null;   // 分けた枠は枠の印を持たない（ほかの紙を走らせていれば、その紙は hashiru でこの台の物のまま）
      kirokuKaku(d, Object.assign({ ji: 'wakeru', waku: x.waku, by: who, n: names.length, shu }, Object.keys(ed).length ? { jun: Object.keys(ed).length } : {}));
 -    return Object.assign({ waketa: x.waku, kami: names, moto: moto2, aki: wakeAki(x).length, shu }, Object.keys(ed).length ? { ato: ed } : {});
-+    return Object.assign({ waketa: x.waku, kami: names, moto: moto2, aki: wakeAki(x).length, shu, oku: names.map((n, i) => ({ p: KAMI_DIR + '/' + n, text: texts[i] })) }, Object.keys(ed).length ? { ato: ed } : {});
++    return Object.assign({ waketa: x.waku, kami: names, moto: moto2, aki: wakeAki(x).length, shu, kata: kn.kata, oku: names.map((n, i) => ({ p: KAMI_DIR + '/' + n, text: texts[i] })) }, Object.keys(ed).length ? { ato: ed } : {});
    });
  }
  // 枠 1302：分けられない時の訳（--wake <訳>）。持っている紙のままで続ける。訳は項目の wakenai に数え、mite は30分後にまた訊く
-@@ -584,7 +673,8 @@ function wakenai(st, who, waku, kami, why) {
+@@ -584,7 +715,8 @@ function wakenai(st, who, waku, kami, why) {
      if (!x || x.sumi) return { kakanai: true, dame: true, why: '列に無いか済んだ枠' };
      const m = miruOf(x, who, k);
      if (!m) return { kakanai: true, dame: true, why: '自分の持っている紙ではない' };
 -    const shu = m.hajime ? 'toru' : '30';
-+    if (m.hajime) return { kakanai: true, dame: true, why: '取った時は wakenai を書けない（必ず' + WAKE_MAI + '枚に分ける・枠 1327）' };
++    if (m.hajime) return { kakanai: true, dame: true, why: '取った時は wakenai を書けない（必ず分ける：大きい仕事は' + WAKE_MAI + '枚・小さい仕事は する事 の行の数・枠 1327）' };
 +    const shu = '30';
      x.wakenai = (x.wakenai || []).concat([{ at: nowS(), by: who, kami: k, shu, why: wy }]);
      kirokuKaku(d, { ji: 'wakenai', waku: x.waku, by: who, kami: k, shu });
      return { wakenai: x.waku, kami: k, shu, kazu: x.wakenai.length, tsugiFun: WAKE_FUN };
-@@ -598,9 +688,11 @@ function mite(st, who, waku, kami) {
+@@ -598,9 +730,11 @@ function mite(st, who, waku, kami) {
    if (!m) return { nai: true, why: '自分の持っている紙ではない' };
    const suru = m.hajime || m.sanjuppun ? 'wakeru' : 'tsuzukeru';
    return { waku: x.waku, kami: kamiNa(kami), motsuFun: m.motsuFun, suru, hajime: m.hajime, sanjuppun: m.sanjuppun, tsugiFun: suru === 'wakeru' ? 0 : m.tsugiFun, wakenaiKazu: m.naiKazu,
 -    kotoba: suru === 'tsuzukeru' ? 'そのまま続ける（' + m.tsugiFun + '分後にまた mite）' : (m.hajime ? '取ったら必ず分ける' : WAKE_FUN + '分持った：残りを分ける') + '：wakeru <枠> --moto <紙> --kami <道> --kami <道>…／分けられなければ wakenai <枠> --kami <紙> --wake <訳> を書いて続ける' };
 +    kotoba: suru === 'tsuzukeru' ? (m.mouWakenu ? 'そのまま続ける（30分の残りから分けた紙：もう分けない）' : 'そのまま続ける（' + m.tsugiFun + '分後にまた mite）')
-+      : m.hajime ? '取ったら必ず' + WAKE_MAI + '枚に分ける：wakeru <枠> --moto <紙> --kami <道>…（ちょうど' + WAKE_MAI + '枚・どの紙にも一行「量：<分>分」・量は均一に〔一番長いと一番短いの比は' + WAKE_HI + '倍まで〕・中身の無い紙や同じ中身の紙は断られる）。取った時は wakenai を書けない'
-+      : WAKE_FUN + '分持った：残りを' + WAKE_MAI + '枚に分ける（wakeru <枠> --moto <紙> --kami <道>…・量の行と均一は同じ）／残りがもう' + WAKE_MAI + '枚に分けられなければ wakenai <枠> --kami <紙> --wake <訳> を書いて続ける' };
++      : m.hajime ? '取ったら必ず分ける：wakeru <枠> --moto <紙> --kami <道>…（大きい仕事はちょうど' + WAKE_MAI + '枚・量は均一に〔一番長いと一番短いの比は' + WAKE_HI + '倍まで〕／小さい仕事〔する事 の番号の行が1〜' + (WAKE_MAI - 1) + '行で量の合計が' + (WAKE_MAI * WAKE_KO) + '分まで〕は する事 一行に一枚・ちょうど行の数。どの紙にも一行「量：<分>分」と一行「元：する事 <番号>」とその行の字・する事 に無い仕事の紙〔数をそろえる埋め紙〕・中身の無い紙・同じ中身の紙は断られる）。取った時は wakenai を書けない'
++      : WAKE_FUN + '分持った：残りを分ける（wakeru <枠> --moto <紙> --kami <道>…・枚数と量の行と元の行は同じ決め）／残りがもう分けられなければ wakenai <枠> --kami <紙> --wake <訳> を書いて続ける' };
  }
 -const WAKERU_KOTOBA = '仕事を取ったら必ず最初の一手で node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <小さい紙の道> --kami <道>… で分けて列に戻す（前の紙が済まないとできない紙は --jun で並べた順にするか、紙に「分け N が済んでから」と書く：前の紙が済むまで、どの台も取らない・枠 1317）。分けられない時は wakenai <枠> --kami <紙> --wake <訳> を書いて続け、mite <枠> --kami <紙> が30分ごとに残りを分けるかを訊く（枠 1300・1302）';
-+const WAKERU_KOTOBA = '仕事を取ったら必ず最初の一手で node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <小さい紙の道> --kami <道>… で、ちょうど' + WAKE_MAI + '枚に分けて列に戻す（小さい仕事も同じ。どの紙にも一行「量：<分>分」・仕事量は均一に〔一番長いと一番短いの比は' + WAKE_HI + '倍まで〕・中身の無い紙・同じ中身の紙・量の無い紙・量のずれた紙は断られる・枠 1327。前の紙が済まないとできない紙は --jun で並べた順にするか、紙に「分け N が済んでから」と書く：前の紙が済むまで、どの台も取らない・枠 1317）。取った時は wakenai を書けない。30分持った残りがもう分けられない時だけ wakenai <枠> --kami <紙> --wake <訳> を書いて続け、mite <枠> --kami <紙> が30分ごとに残りを分けるかを訊く（枠 1300・1302・1327）';
++const WAKERU_KOTOBA = '仕事を取ったら必ず最初の一手で node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <小さい紙の道> --kami <道>… で分けて列に戻す（大きい仕事はちょうど' + WAKE_MAI + '枚・仕事量は均一に〔一番長いと一番短いの比は' + WAKE_HI + '倍まで〕。小さい仕事〔元の紙の する事 の番号の行が1〜' + (WAKE_MAI - 1) + '行で量の合計が' + (WAKE_MAI * WAKE_KO) + '分まで〕は中身で割れる所まで＝する事 一行に一枚・ちょうど行の数〔まとめない〕。どの紙にも一行「量：<分>分」と一行「元：する事 <番号>」とその行の字・する事 に無い仕事の紙〔数をそろえる埋め紙〕・中身の無い紙・同じ中身の紙・量の無い紙・量のずれた紙は断られる・枠 1327。同じファイルを触る紙は「分け N が済んでから」で後に回す。前の紙が済まないとできない紙は --jun で並べた順にするか、紙に「分け N が済んでから」と書く：前の紙が済むまで、どの台も取らない・枠 1317）。取った時は wakenai を書けない。30分持った残りがもう分けられない時だけ wakenai <枠> --kami <紙> --wake <訳> を書いて続け、mite <枠> --kami <紙> が30分ごとに残りを分けるかを訊く（枠 1300・1302・1327）';
  // ---- 枠 1173：空きメモリ（②）・生きている印（③）・記録 ----
  const MEM_MIN = kimari('kakari.MEM_MIN_MB', 1536) * 1048576;   // ② 1.5GB（job-sync.js の MEM_MIN と同じ値）
  const freeB = () => (process.env.KAKARI_FREE_MB !== undefined && process.env.KAKARI_FREE_MB !== '') ? Number(process.env.KAKARI_FREE_MB) * 1048576 : os.freemem();
