@@ -1,0 +1,123 @@
+# 枠 1318 分け 2：push-mine.ps1 の直す前（w1314-okurinaosu/ireru/mae）と後（ireru/ato）を、雲の windows の走り手で同じ数え方で測る。手で起こす。
+#   台は w1314-okurinaosu/tameshi/kumo1318.js。押しの送り先は走り手の中の bare の写しの倉だけ（本物の倉・列・ntfy・koushu-state には押さない・秘密は使わない）。
+#   push-mine.ps1 が $PSScriptRoot から呼ぶ kakari.js・git-heavy.sh は作り値（tameshi/nise1318-kakari.js・nise1318-heavy.sh）を
+#   環境の変数 W1318_KAKARI・W1318_HEAVY で渡し、写しの tool/ に置く。本物の ~/.claude の台本はこの倉に足さない。
+#   測る物：3 回り（本物の待ち）／早回し 12 回り（30 分・1 時間・2 時間で数える）／12 人同時を二回。mae と ato で 6 本を並べて回す。
+#   数：断られた押し・残った stash・rebase の途中・済みの印まで付くか・済みの印までの分・消えた変更・二重の押し・一回りの長さ。
+#   結果：各本の json を artifacts に上げ、最後の job で reports/w1318-kumo-sokutei-r<run_id>.md を一本作って step summary に出し、main の reports/ に押す（その一本だけ）。
+#   起こし方：gh workflow run w1318-kumo-sokutei.yml
+
+name: w1318 push-mine の前後を雲で測る
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w1318-kumo-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  hakaru:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        ban: [mae, ato]
+        kind: [mawari3, haya, doji]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /w1314-okurinaosu/ireru/mae/push-mine.ps1
+            /w1314-okurinaosu/ireru/ato/push-mine.ps1
+            /w1314-okurinaosu/tameshi/kumo1318.js
+            /w1314-okurinaosu/tameshi/nise1318-kakari.js
+            /w1314-okurinaosu/tameshi/nise1318-heavy.sh
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 測る（${{ matrix.kind }}・${{ matrix.ban }}）
+        env:
+          W1318_KAKARI: ${{ github.workspace }}\w1314-okurinaosu\tameshi\nise1318-kakari.js
+          W1318_HEAVY: ${{ github.workspace }}\w1314-okurinaosu\tameshi\nise1318-heavy.sh
+        run: |
+          set -eu
+          git config --global user.name  't'
+          git config --global user.email 't@t'
+          git config --global init.defaultBranch main
+          root="$RUNNER_TEMP/w1318-${{ matrix.kind }}-${{ matrix.ban }}"
+          mkdir -p out
+          node w1314-okurinaosu/tameshi/kumo1318.js ${{ matrix.kind }} --ban ${{ matrix.ban }} \
+            --ps1 "w1314-okurinaosu/ireru/${{ matrix.ban }}/push-mine.ps1" \
+            --root "$(cygpath -w "$root")" --out "out/kekka-${{ matrix.kind }}-${{ matrix.ban }}.json"
+        timeout-minutes: 55
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w1318-${{ matrix.kind }}-${{ matrix.ban }}
+          path: out
+          retention-days: 14
+          if-no-files-found: warn
+
+  matome:
+    needs: hakaru
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /w1314-okurinaosu/tameshi/kumo1318.js
+            /reports/w1318-*
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: w1318-*
+          path: parts
+
+      - name: mae と ato を並べた表を作る
+        run: |
+          set -eu
+          ls -R parts || true
+          md="reports/w1318-kumo-sokutei-r${{ github.run_id }}.md"
+          node w1314-okurinaosu/tameshi/kumo1318.js matome --dir parts --md "$md"
+          cat "$md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: main の reports/ に押す（reports/w1318-kumo-sokutei-r<run_id>.md の一本だけ）
+        run: |
+          set -eu
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          md="reports/w1318-kumo-sokutei-r${{ github.run_id }}.md"
+          git add --sparse "$md"
+          bad=$(git diff --cached --name-only | grep -vx "$md" || true)
+          if [ -n "$bad" ]; then echo "その一本の外が混ざった：$bad"; exit 1; fi
+          if git diff --cached --quiet; then echo '押す物が無い'; exit 0; fi
+          git commit -q -m "w1318 push-mine の前後を雲で測った結果 r${{ github.run_id }}（reports/ の新しい一本のみ）"
+          for i in 1 2 3 4 5; do
+            if git push -q origin HEAD:${{ github.ref_name }}; then echo '押した'; exit 0; fi
+            echo "押し直す（$i 回目）"
+            sleep $((i * 5))
+            git pull -q --rebase origin ${{ github.ref_name }}
+          done
+          echo '押せなかった'
+          exit 1
