@@ -1,0 +1,11 @@
+== this machine ~/.claude: dry
+DRY: kakari.js 14 hunks found once each (not the before text as built, the hunks fit)
+== put
+PUT: kakari.js (14 hunks, copy kakari.js.w1302-mae)
+== copy is the before text
+COPY_IS_BEFORE
+== after = the copy test's after
+SAME
+CHECK_OK
+== again
+ALREADY: kakari.js (every hunk is in)

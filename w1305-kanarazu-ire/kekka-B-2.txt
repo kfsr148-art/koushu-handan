@@ -1,0 +1,11 @@
+--- B round 2
+NG   B every worker ended by itself (left 12)
+NG   B all 12 frames done as one job each: 10/12
+NG   B no paper left (every paper of a done frame is done)
+NG   B double takes 0 (got 3)
+OK   B one file, one paper (the same file by two papers 0)
+NG   B no split paper split again at its take
+OK   B both kinds of split happened
+INFO splits at take 10 / at 30 min 11 / reasons 11 / papers done by ichidai 17 nidaime 18 / refused takes (hoka) 33
+NG (2/7)
+kakari.js: C:\Users\user\.claude\kakari.js
