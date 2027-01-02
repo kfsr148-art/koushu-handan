@@ -1,0 +1,22 @@
+--- L the wake line of C:\Users\user\Desktop\mahjong\koushu-handan\w1306-okoshi-kotoba\ato\idle-wake.js
+OK   L paper 9601 is on the copy queue
+OK   L idle-wake.js wrote the helper wake line once (lines 1, exit 0)
+OK   L the line hands paper 9601 to a helper (toru-na 9601)
+     the line: [ ] 2027-01-15 17:00:00  手伝い 0 本（4 人に足りない）で起こす：この 1 本をこのまま下請けに渡す（窓は重なりを見直さない・選び直さない）。(1) 共通の列の紙 枠 9601：node ~/.claude/kakari.js toru-na 9601 で印を付けてから、紙を丸ごと手伝い一人に渡す（紙の家の下の道が走っている手と重なる時だけ窓が一本で）。列の紙の必ず分ける（枠 1302・1306）：手伝いへの頼み書きに次を入れる。最初の一手で node ~/.claude/kakari.js mite <枠> --kami <紙> を打つ（nai と出たら、そのまま紙をする）。suru wakeru で hajime true と出たら、紙を二枚以上の小さい紙に分け（一枚ごとに、する事・触る物・要る本人の言葉を書く。同じファイルを触る手は一枚に。紙は写しの外にファイルで置く）、node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <道> --kami <道>… を打ち、それ以上はせず、分けた紙を返しに並べて途中で終わる（分けた紙は列で空いた手を待つ・全部済めば枠が済む）。本当に分けられない時だけ node ~/.claude/kakari.js wakenai <枠> --kami <紙> --wake "<訳を一行>" を打って自分でする。働く間も手の合間に同じ mite を打ち、suru wakeru で sanjuppun true（30分持った）と出たら、済んだ所を返しに書き、残りを同じく wakeru（--moto <紙>）で分けて途中で終わる。残りが分けられなければ wakenai に訳を書いて続ける（mite は30分後にまた訊く）。頼み書きは C:/Users/user/AppData/Local/Temp/claude/s/355702046632/scratchpad/t1306-AlAlRE/root/tanomi-hinagata.md の形で {枠}・{段の種}・{model}・{書き物} を差す。main への押しの段だけは下請けに渡さず窓が後で一本で（本人の手待ち＝main の戻しは押しの段だけを止め、ほかの段は写しで進める）。4 人に足りないまま 0 分（1回目・4 人そろうまで 5 分おき・見張りの一言・枠 1106）
+     commands in the line: {"toru-na":"toru-na 9601","mite":"mite <枠> --kami <紙>","wakeru":"wakeru <枠> --moto <紙> --kami <道> --kami <道>…","wakenai":"wakenai <枠> --kami <紙> --wake \"<訳を一行>\""}
+     the rule in the line: yes (必ず分ける: true, 30分: true)
+     fake sender said: (nothing)
+--- S the form from the line: ato
+--- S form ato (10 jobs, 8 workers: ichidai 4 / nidaime 4, a tick = 1 min)
+RESULT {"form":"ato","allDone":true,"doneAt":187,"over30":2,"holds":53,"longest":150,"wakeruToru":8,"wakeru30":8,"miru":13,"wakenai":7,"wakenaiToru":2,"wakenai30":5,"resplitAtTake":0,"doubleTakes":0,"dame":0,"maxAtOnce":8,"meanAtOnce":5.32,"at30":{"wakeru30":0,"miru":0,"wakenai":1},"at60":{"wakeru30":0,"miru":1,"wakenai":3},"at120":{"wakeru30":8,"miru":11,"wakenai":5}}
+OK   S every job done (at 187 min)
+OK   S no double take, no refused sumi / wakeru
+OK   S no split paper split again at its take
+OK   S no paper left in a done frame
+OK   S the rest was split at 30 min (8) and looked at (13)
+OK   S reasons at the 30-min looks counted (5)
+OK   S holds counted (53)
+ALL OK (7/7)
+kakari.js: C:\Users\user\Desktop\mahjong\koushu-handan\w1306-okoshi-kotoba\kakari-ichidai.js
+OK   tameshi1302.js --part S --form ato -> ALL OK
+ALL OK (4/4)

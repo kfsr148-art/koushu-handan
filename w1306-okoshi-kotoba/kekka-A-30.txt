@@ -1,0 +1,23 @@
+--- L the wake line of C:\Users\user\Desktop\mahjong\koushu-handan\w1306-okoshi-kotoba\ato\idle-wake.js
+OK   L paper 9601 is on the copy queue
+OK   L idle-wake.js wrote the helper wake line once (lines 1, exit 0)
+OK   L the line hands paper 9601 to a helper (toru-na 9601)
+     the line: [ ] 2027-01-15 17:00:00  手伝い 0 本（4 人に足りない）で起こす：この 1 本をこのまま下請けに渡す（窓は重なりを見直さない・選び直さない）。(1) 共通の列の紙 枠 9601：node ~/.claude/kakari.js toru-na 9601 で印を付けてから、紙を丸ごと手伝い一人に渡す（紙の家の下の道が走っている手と重なる時だけ窓が一本で）。列の紙の必ず分ける（枠 1302・1306）：手伝いへの頼み書きに次を入れる。最初の一手で node ~/.claude/kakari.js mite <枠> --kami <紙> を打つ（nai と出たら、そのまま紙をする）。suru wakeru で hajime true と出たら、紙を二枚以上の小さい紙に分け（一枚ごとに、する事・触る物・要る本人の言葉を書く。同じファイルを触る手は一枚に。紙は写しの外にファイルで置く）、node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <道> --kami <道>… を打ち、それ以上はせず、分けた紙を返しに並べて途中で終わる（分けた紙は列で空いた手を待つ・全部済めば枠が済む）。本当に分けられない時だけ node ~/.claude/kakari.js wakenai <枠> --kami <紙> --wake "<訳を一行>" を打って自分でする。働く間も手の合間に同じ mite を打ち、suru wakeru で sanjuppun true（30分持った）と出たら、済んだ所を返しに書き、残りを同じく wakeru（--moto <紙>）で分けて途中で終わる。残りが分けられなければ wakenai に訳を書いて続ける（mite は30分後にまた訊く）。頼み書きは C:/Users/user/AppData/Local/Temp/claude/s/355702046632/scratchpad/t1306-Ljvrem/root/tanomi-hinagata.md の形で {枠}・{段の種}・{model}・{書き物} を差す。main への押しの段だけは下請けに渡さず窓が後で一本で（本人の手待ち＝main の戻しは押しの段だけを止め、ほかの段は写しで進める）。4 人に足りないまま 0 分（1回目・4 人そろうまで 5 分おき・見張りの一言・枠 1106）
+     commands in the line: {"toru-na":"toru-na 9601","mite":"mite <枠> --kami <紙>","wakeru":"wakeru <枠> --moto <紙> --kami <道> --kami <道>…","wakenai":"wakenai <枠> --kami <紙> --wake \"<訳を一行>\""}
+     the rule in the line: yes (必ず分ける: true, 30分: true)
+     fake sender said: (nothing)
+--- A step 30 min (a helper does only what the line says)
+OK   A the line carries mite / wakeru / wakenai
+OK   A1 toru-na 9601 (the line) -> taken
+OK   A1 the first move mite -> suru wakeru, hajime true
+OK   A1 wakeru (the line) -> 2 papers back on the queue (shu toru): w9601-j-wake-1.md,w9601-j-wake-2.md
+OK   A2 the pieces are taken by two helpers (ichidai / nidaime)
+OK   A2 mite on a piece just taken -> tsuzukeru (next in 30 min)
+OK   A2 after 30 min: mite -> suru wakeru, sanjuppun true
+OK   A2 the rest goes back as 2 papers (shu 30): w9601-j-wake-3.md,w9601-j-wake-4.md
+OK   A3 9602: the first move mite -> hajime
+OK   A3 wakenai (the line) with the reason -> counted 1
+OK   A3 over 2 hours: asked again 4 times, reasons 5
+OK   A4 frames 9601 (papers 5) and 9602 done
+     splits 2 (toru,30) / reasons 5
+ALL OK (15/15)
