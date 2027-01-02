@@ -1,0 +1,10 @@
+紙 w1311-kazoenai-ire-wake-1（枠 1311 分け 1）2027-01-02
+- 控え：C:/Users/user/.claude/kakari.js.w1311-mae（入れる前の字・mae/kakari.js と改行の違いだけ）
+- 入れ方：w1310-korekara-michi/ の mae→ato の差分（hunk 2つ・michiOfText と yareruOf の周り）だけを patch で当てた（ずれ 4 行・食い違い 0）。枠 1182・1226・1255 の行は残した。node --check 通る。
+- 入れた後の字と w1310-korekara-michi/ato/kakari.js の違い（改行を除く）：枠 1182 の3か所・枠 1226 の3か所・枠 1255 の MEM_MIN 1か所だけ。
+- ato/kakari.js を入れた後の字の写しに差し替え（改行 LF）。
+- kumo1311.js の早回し（ato・手元で一歩ずつ・kumo1311-ippo.js）：
+  A ato step 30: pieces 24 taken 20 left 4 {"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+  A ato step 60: pieces 24 taken 20 left 4 {"tsukuru-oya-nai":2,"yomu-nai":2} double 0  ALL OK (1/1)
+  A ato step 120: pieces 24 taken 20 left 4 {"tsukuru-oya-nai":2,"yomu-nai":2} double 0  ALL OK (1/1)
+  作る道の紙（tsukuru-kaku・tsukuru-atarashii）の残り 0・二重取り 0。mae は回し直していない（前の kekka-hayamawashi.txt の 8）。

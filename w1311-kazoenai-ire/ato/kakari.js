@@ -207,11 +207,14 @@ function ireru(st, waku, tier, extra) {
     const x0 = d.items.find(x => x.waku === String(waku));
     if (x0) {
       // 枠 1175：もう列に在る枠には、新しい紙の名だけを足す（窓が今の列の紙の無い物に紙を付ける口）
-      if (!extra || x0.sumi) return { kakanai: true, ari: true };
+      if (!extra) return { kakanai: true, ari: true };
       const nw = km.filter(k => !(x0.kami || []).includes(k));   // 枠 1261 ②：一代目だけの印は足さない
+      if (x0.sumi && !nw.length) return { kakanai: true, ari: true, sumi: true };   // 枠 1182：済みの枠は、新しい紙が無ければ触らない
       if (!nw.length) return { kakanai: true, ari: true, kami: x0.kami || [] };
       x0.kami = (x0.kami || []).concat(nw);
-      return { ari: true, kamiTashita: nw, kami: x0.kami };
+      // 枠 1182（12-29 センコ「続きの紙がある枠を「済み」のままにしない」）：済みの枠に新しい紙を足したら、済みと取りの印を外して列に戻す（回し手は済みの枠の紙を取らないため）
+      const okoshita = !!x0.sumi; if (okoshita) { x0.sumi = null; x0.taken = null; }
+      return { ari: true, kamiTashita: nw, kami: x0.kami, okoshita };
     }
     d.seq += 1; const it = { waku: String(waku), tier: t, sys: t === 1 ? 1 : 0, seq: d.seq, at: nowS(), taken: null, sumi: null, bubun: [] };
     if (extra) it.kami = km;   // 枠 1261 ②：ichidaiDake・dai は書かない
@@ -227,6 +230,7 @@ const KAMI_DIR = 'shigoto', KEKKA_DIR = 'kekka', TEMACHI_DIR = 'temachi';
 const TOCHUU_MAX = 3;   // 三回続けて途中で返ったら列に戻さず temachi
 const wakuOfKami = n => { const m = /^w([0-9]{4})-/.exec(String(n || '')); return m ? m[1] : ''; };   // 回し手の Get-WakuOf と同じ読み方
 const isKami = n => /\.md$/i.test(String(n || ''));                                                   // 回し手の Get-PaperOrder（*.md）と同じ
+const yWakuOfKami = n => { const m = /^y([0-9]{4})-/.exec(String(n || '')); return m ? m[1] : ''; };   // 枠 1226：kami-wake.js が出す y<枠>-… の紙。列に入れる（ireru）時だけ枠の紙として読む
 // この台が取らない項目（枠 1175：temachi／枠 1176：最後の段は、ほかが残る間）。枠 1261 ②：台の名の印は見ない（やれるかは紙の中身で yareruMiru が見る）
 const toraNai = (x, who, d, mi) => !!x.temachi   // w1265: mi = { st, cache } -> saigoMaeMiru (what this machine can do)
   || (tierOf(x) === SAIGO && !!d && (mi ? saigoMaeMiru(mi.st, mi.cache, d, who) : saigoMae(d, who, x)).length > 0);
@@ -405,10 +409,10 @@ function kamiMiru(st, waku, opt) {
   if (o.kami) {
     const k = String(o.kami).replace(/^.*[\\/]/, '');
     if (!names.includes(k)) return { nai: true, why: '名指しの紙 shigoto/' + k + ' が無い' };
-    if (!isKami(k) || wakuOfKami(k) !== w) return { nai: true, why: '名指しの紙 ' + k + ' は枠 ' + w + ' の紙の名（w' + w + '-….md）ではない' };
+    if (!isKami(k) || wakuOfKami(k) !== w && yWakuOfKami(k) !== w) return { nai: true, why: '名指しの紙 ' + k + ' は枠 ' + w + ' の紙の名（w' + w + '-….md）ではない' };
     kami = [k];
   } else {
-    kami = names.filter(n => isKami(n) && wakuOfKami(n) === w).sort();
+    kami = names.filter(n => isKami(n) && (wakuOfKami(n) === w || yWakuOfKami(n) === w)).sort();
     if (!kami.length) return { nai: true, why: '枠 ' + w + ' の紙（shigoto/w' + w + '-….md）が無い。紙を置いてから入れる' };
   }
   return { kami };   // 枠 1261 ②：「一代目だけ」の行と --ichidai-dake は見ない
@@ -578,7 +582,7 @@ function mite(st, who, waku, kami) {
 }
 const WAKERU_KOTOBA = '仕事を取ったら必ず最初の一手で node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <小さい紙の道> --kami <道>… で分けて列に戻す。分けられない時は wakenai <枠> --kami <紙> --wake <訳> を書いて続け、mite <枠> --kami <紙> が30分ごとに残りを分けるかを訊く（枠 1300・1302）';
 // ---- 枠 1173：空きメモリ（②）・生きている印（③）・記録 ----
-const MEM_MIN = 1.5 * 1024 * 1024 * 1024;   // ② 1.5GB（job-sync.js の MEM_MIN と同じ値）
+const MEM_MIN = 0;   // ② 枠 1255（1-1 本人）：1.5GB の床を外して 0 に（作法48「空きメモリの床も無し」）
 const freeB = () => (process.env.KAKARI_FREE_MB !== undefined && process.env.KAKARI_FREE_MB !== '') ? Number(process.env.KAKARI_FREE_MB) * 1048576 : os.freemem();
 const memOf = () => { const b = freeB(); return { ok: b >= MEM_MIN, akiMB: Math.round(b / 1048576), yukaMB: 1536 }; };
 const IKI_KIRE = { ichidai: 60 * 60, nidaime: 30 * 60 };   // ③ 一代目 60 分・二代目 30 分
