@@ -734,7 +734,7 @@ function retsuOf(nj, setsuOf) {
     const t = tierOf(x), km = (Array.isArray(x.kami) ? x.kami : []).map(k => safe(k, 80)).filter(Boolean);
     let setsu = ''; if (km.length && typeof setsuOf === 'function') { try { setsu = line(setsuOf(km[0])); } catch (e) { setsu = ''; } }
     const w = safe(x.waku, 8);
-    return Object.assign({ waku: w, tier: (Number.isInteger(t) && t >= -1 && t <= 3) ? t : 0, by: (x.taken && typeof x.taken === 'object') ? safe(x.taken.by, 12) : '', at: Math.floor(Number(x.at) || 0), setsu: setsu }, danAt[w] ? { danAt: danAt[w] } : {});
+    return Object.assign({ waku: w, tier: (Number.isInteger(t) && t >= -1 && t <= 3) ? t : 0, by: (x.taken && typeof x.taken === 'object') ? safe(x.taken.by, 12) : '', at: Math.floor(Number(x.at) || 0), setsu: setsu }, danAt[w] ? { danAt: danAt[w] } : {}, x.wake ? { wake: 1 } : {});   /* 紙 w1328-wake-kazu-wake-29（v434）：分けた枠（kakari.js wakeru の x.wake）は wake: 1 */
   });
   return { n: A.length, items: items };
 }
