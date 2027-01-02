@@ -23,7 +23,8 @@ param(
   [string]$Hon = (Join-Path $env:USERPROFILE '.claude'),
   [string]$Shigoto = '',   # 分け 13：回り手の字をこの道のファイルに替える（例 w1338-tobasu/mae.ps1）。空なら $Hon の今の字
   [int]$Tsugi = 1,         # 分け 13：nidaime-mem.txt の tsugi=（一人起こした後に次を起こすまでの秒）。本物の既定は 60
-  [int]$Aki = 20000        # 分け 20：にせの空きメモリ（MB・free.txt）。1500 を切る値なら紙が在っても一人も起きないのが合格
+  [int]$Aki = 20000,       # 分け 20：にせの空きメモリ（MB・free.txt）。1500 を切る値なら紙が在っても一人も起きないのが合格
+  [switch]$Yasumi          # 分け 26：休みの合図（仮の枝の iki/yasumi-ni.json に on=true）を入れて回す。紙が在っても一人も起きないのが合格
 )
 $ErrorActionPreference = 'Stop'
 $U8 = New-Object System.Text.UTF8Encoding($false)
@@ -36,6 +37,7 @@ $papers = @($(if ($Kami -gt 0) { 1..$Kami }) | ForEach-Object { 'w9340-sorou-' +
 foreach ($d in (Join-Path $B 'shigoto'), (Join-Path $B 'kekka'), (Join-Path $B 'iki'), (Join-Path $St 'narabi'), $Kd, $Nr, $R, (Join-Path $R 'iki'), $Wt, (Split-Path -Parent $Cl)) { [void](New-Item -ItemType Directory -Force -Path $d) }
 [IO.File]::WriteAllText($fakeFree, [string]$Aki, $U8)
 [IO.File]::WriteAllText($kiroku, '', $U8)
+if ($Yasumi) { [IO.File]::WriteAllText((Join-Path $B 'iki\yasumi-ni.json'), ('{"on":true,"at":' + [DateTimeOffset]::Now.ToUnixTimeSeconds() + '}' + "`n"), $U8) }   # 分け 26：休みの合図
 foreach ($p in $papers) { [IO.File]::WriteAllText((Join-Path $B ('shigoto\' + $p)), ('# ' + $p + "`n`n" + 'NEMURU=' + $nemuru + "`n" + 'KIROKU=' + $kiroku + "`n"), $U8) }
 [IO.File]::WriteAllText((Join-Path $St 'narabi\narabi.json'), (@{ v = 1; seq = 100; saisaki = $null; items = @(); iki = @{} } | ConvertTo-Json -Depth 8), $U8)
 # にせの手伝い（一枚 NEMURU 秒で終わる・仮の倉の外へは出ない）
@@ -132,6 +134,7 @@ $sumi = @($ll | ForEach-Object { if ($_ -match 'pool: worker [0-9]+ ended: sumi 
 $upto = @($ll | Where-Object { $_ -match 'pool: [0-9]+ paper\(s\) waiting, up to [0-9]+ at once' } | Select-Object -First 1)
 $okita = @($ll | Where-Object { $_ -match 'pool: worker [0-9]+ started' }).Count   # 分け 17：起こした働き手の数
 $nashi = @($ll | Where-Object { $_ -match 'pool: no paper waiting' }).Count
+$yasN = @($ll | Where-Object { $_ -match 'pool: yasumi' }).Count   # 分け 26：休みで紙を取らなかった回りの数
 $nijuu = @($sumi | Group-Object | Where-Object { $_.Count -gt 1 }).Count
 $uniq = @($sumi | Select-Object -Unique).Count
 $kekka = @(Get-ChildItem -LiteralPath (Join-Path $B 'kekka') -File -ErrorAction SilentlyContinue | Where-Object { $papers -contains $_.Name })
@@ -156,8 +159,9 @@ $longest = $(if ($dur.Count) { [Math]::Round(($dur | Measure-Object -Maximum).Ma
 $ok = ($uniq -eq $Kami -and $nijuu -eq 0 -and $ushina -eq 0 -and $kekka.Count -eq $Kami)
 if ($Kami -eq 0 -and $okita -ne 0) { $ok = $false }   # 分け 17：取れる紙が0枚なら一人も起きないのが合格
 if ($Aki -lt 1500) { $ok = ($okita -eq 0 -and $kekka.Count -eq 0 -and $maxAt -eq 0) }   # 分け 20：空き 1.5GB 未満なら紙が在っても一人も起きないのが合格
+if ($Yasumi) { $ok = ($okita -eq 0 -and $kekka.Count -eq 0 -and $maxAt -eq 0 -and $yasN -gt 0) }   # 分け 26：休みの合図が入っていれば紙が在っても一人も起きないのが合格（休みの行が出た事も見る）
 $line = '紙 ' + $Kami + ' 枚（一枚 ' + $nemuru + ' 秒）・済み ' + $uniq + '・kekka ' + $kekka.Count + '・二重に取った紙 ' + $nijuu + '・失った変更 ' + $ushina + '（main の kawari ' + $mainFiles.Count + '）' +
   '・同時に動いた手伝い 一番多い ' + $maxAt + '・' + $Kami + '人そろうまで ' + $sorou + '・起きた間の秒 ' + $aida + '・tsugi ' + $Tsugi + '・一枚の秒 平均 ' + $avg + '・一番長い ' + $longest + '・回りを起こした回数 ' + $kaisu +
-  '・回りの頭 ' + $(if ($upto) { ($upto[0] -replace '^.*pool: ', '') } else { '無い' }) + '・起こした働き手 ' + $okita + '・no paper waiting ' + $nashi + '・空き ' + $Aki + ' MB｜字 ' + ($sha8 -join '・')
+  '・回りの頭 ' + $(if ($upto) { ($upto[0] -replace '^.*pool: ', '') } else { '無い' }) + '・起こした働き手 ' + $okita + '・no paper waiting ' + $nashi + '・空き ' + $Aki + ' MB・休み ' + $(if ($Yasumi) { 'on（pool: yasumi ' + $yasN + ' 回）' } else { 'off' }) + '｜字 ' + ($sha8 -join '・')
 Write-Output ((@('NG', 'OK')[[int]$ok]) + '  ' + $line + '  （全部で ' + $sec + ' 秒・' + $kakushi + '）')
 if ($ok) { exit 0 } else { exit 1 }
