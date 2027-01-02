@@ -1,0 +1,29 @@
+diff --git a/panel-check.js b/panel-check.js
+index aeb08fef1a..9af749dd06 100644
+--- a/panel-check.js
++++ b/panel-check.js
+@@ -1218,6 +1218,9 @@ function staticParts() {
+       if (!(v0.t === '箱 0件' && v0.n === 0 && v0.html.indexOf('箱は空です') >= 0)) { w.push('戻した後の hakoView が「箱 0件」にならない：' + JSON.stringify(v0)); }
+       if (!(vn.t === '箱 0件' && vu.t === '箱 0件' && vn.html.indexOf('まだ数えていない') >= 0 && vu.html.indexOf('まだ数えていない') >= 0)) { w.push('hako が無い時に「箱 0件」「まだ数えていない」にならない'); }
+       { const v = PCORE.hakoView({ hako: { n: 1, items: [{ waku: '<b>', kami: ['<i>'], why: '<s>' }] } }); if (/<b>|<i>|<s>/.test(v.html)) { w.push('hakoView が字を esc しない'); } }
++      /* 紙 w1335-wake-mieru-wake-6：箱の分けた枠は hakoOf が wakeMai（wakeKai の kami の重ならない名の数・wakeKai が無ければ x.wake.kami の数）を載せ、hakoView は紙の名の後に 1で「1枚のまま」・2以上で「分け N枚」。分けていない枠は載せず今のまま */
++      { const hb = PVh.hakoOf({ items: [], hako: [Object.assign({}, it1263, { waku: '1264', kami: ['w1264-a.md'], wake: { by: 'ichidai', at: 1, kami: ['w1264-a-wake-1.md', 'w1264-a-wake-2.md'] }, wakeKai: [{ kami: ['w1264-a-wake-1.md', 'w1264-a-wake-2.md'] }, { kami: ['w1264-a-wake-2.md', 'w1264-a-wake-3.md'] }] }), Object.assign({}, it1263, { waku: '1265', kami: ['w1265-a.md'], wake: { by: 'nidaime', at: 1, kami: ['w1265-a-wake-1.md'] } }), it1263] }), hi = hb.items, hv = PCORE.hakoView({ hako: hb }).html;
++        if (!(hi.length === 3 && hi[0].wakeMai === 3 && hi[1].wakeMai === 1 && !('wakeMai' in hi[2]) && hv.indexOf('枠 1264　w1264-a.md　分け 3枚</span>') >= 0 && hv.indexOf('枠 1265　w1265-a.md　1枚のまま</span>') >= 0 && hv.indexOf('枠 1263　w1263-xxx.md</span>') >= 0 && (hv.match(/分け [0-9]+枚/g) || []).length === 1 && (hv.match(/1枚のまま/g) || []).length === 1)) { w.push('紙 w1335-wake-mieru-wake-6：箱の分けた枠に「分け N枚」「1枚のまま」が出ないか、分けていない枠に枚数が付く：' + JSON.stringify(hi) + ' ' + hv); } }
+       /* chokuN：箱の紙は shigoto/ に残るが 2台目の待ちに数えない（列の紙・返った紙は今まで通り除く・列が無ければ null） */
+       { const S = ['w1263-xxx.md', 'w1264-yyy.md', 'choku-1.md', 'choku-2.md'], K = { 'choku-2.md': 1 }, L = { waku: '1264', kami: ['w1264-yyy.md'] };
+         const c0 = PVh.chokuCount(S, K, { items: [L] }), c1 = PVh.chokuCount(S, K, { items: [L], hako: [it1263] }), cn = PVh.chokuCount(S, K, { hako: [it1263] });
+@@ -1253,8 +1256,12 @@ function staticParts() {
+       const miss = need.filter(x => h.indexOf(x) < 0);
+       if (miss.length || (h.match(/class="cpall rt-dan/g) || []).length !== 20 || /<b>/.test(h)) { w.push('retsuView の字が違う（無い：' + miss.join(' ／ ') + '）'); }
+       /* 紙 w1328-wake-kazu-wake-29（v434）：分けた枠（x.wake）は retsuOf が wake: 1 を載せ、retsuView は台の番号の代わりに「分け済み」。分けていない枠は今のまま */
+-      { const Rw = PVr.retsuOf({ items: [{ waku: '1324', tier: 0, seq: 1, at: 1, wake: { by: 'ichidai', at: 1, kami: ['a-wake-1.md'] }, taken: { by: 'ichidai', at: 1 } }, { waku: '1325', tier: 0, seq: 2, at: 1, wake: { by: 'nidaime', at: 1 } }, { waku: '1326', tier: 0, seq: 3, at: 1, taken: { by: 'nidaime', at: 1 } }] }, () => ''), Xw = Rw.items, hw = PCORE.retsuView({ retsu: Rw }, 100, {}).html;
+-        if (!(Xw[0].wake === 1 && Xw[1].wake === 1 && !('wake' in Xw[2]) && hw.indexOf('枠 1324　ニンニク 分け済み</span>') >= 0 && hw.indexOf('枠 1325　ニンニク 分け済み</span>') >= 0 && hw.indexOf('枠 1326　ニンニク 2</span>') >= 0 && hw.indexOf('分け済み 1') < 0)) { w.push('紙 w1328-wake-kazu-wake-29：分けた枠に「分け済み」が出ないか、分けていない枠の台の番号が変わる：' + JSON.stringify(Xw)); } }
++      /* 紙 w1335-wake-mieru-wake-6：retsuOf は分けた枠に mai（分けた紙の枚数・元の紙と重なりを除く）と nokori（そのうち kamiSumi に無い枚数）も載せる。retsuView は2枚以上で「分け済み N枚・残り M枚」、
++         1枚のまま（mai が1以下）は「分け済み」と出さずに台の番号、mai の無い古い形は「分け済み」のまま */
++      { const Rw = PVr.retsuOf({ items: [{ waku: '1324', tier: 0, seq: 1, at: 1, kami: ['w1324-a.md', 'w1324-a-wake-1.md', 'w1324-a-wake-2.md', 'w1324-a-wake-3.md', 'w1324-a-wake-1.md'], kamiSumi: ['w1324-a.md', 'w1324-a-wake-1.md'], wake: { by: 'ichidai', at: 1, moto: 'w1324-a.md', kami: ['w1324-a-wake-1.md', 'w1324-a-wake-2.md', 'w1324-a-wake-3.md'] }, taken: { by: 'ichidai', at: 1 } }, { waku: '1325', tier: 0, seq: 2, at: 1, kami: ['w1325-b.md', 'w1325-b-wake-1.md'], wake: { by: 'nidaime', at: 1, moto: 'w1325-b.md', kami: ['w1325-b-wake-1.md'] }, taken: { by: 'nidaime', at: 1 } }, { waku: '1326', tier: 0, seq: 3, at: 1, taken: { by: 'nidaime', at: 1 } }, { waku: '1327', tier: 0, seq: 4, at: 1, kami: ['w1327-c.md'], wake: { by: 'ichidai', at: 1, moto: 'w1327-c.md' }, taken: { by: 'ichidai', at: 1 } }] }, () => ''), Xw = Rw.items, hw = PCORE.retsuView({ retsu: Rw }, 100, {}).html;
++        if (!(Xw[0].wake === 1 && Xw[0].mai === 3 && Xw[0].nokori === 2 && Xw[1].wake === 1 && Xw[1].mai === 1 && Xw[1].nokori === 1 && !('wake' in Xw[2]) && !('mai' in Xw[2]) && Xw[3].wake === 1 && Xw[3].mai === 0 && hw.indexOf('枠 1324　ニンニク 分け済み 3枚・残り 2枚</span>') >= 0 && hw.indexOf('枠 1325　ニンニク 2</span>') >= 0 && hw.indexOf('枠 1326　ニンニク 2</span>') >= 0 && hw.indexOf('枠 1327　ニンニク 1</span>') >= 0 && (hw.match(/分け済み/g) || []).length === 1 && hw.indexOf('分け済み 1') < 0)) { w.push('紙 w1328-wake-kazu-wake-29・w1335-wake-mieru-wake-6：2枚以上に分けた枠に「分け済み N枚・残り M枚」が出ないか、1枚のままの枠に「分け済み」が出るか、分けていない枠の台の番号が変わる：' + JSON.stringify(Xw)); } }
++      { const ho = PCORE.retsuView({ retsu: { n: 1, items: [{ waku: '1328', tier: 0, by: 'ichidai', wake: 1 }] } }, 100, {}).html;
++        if (!(ho.indexOf('枠 1328　ニンニク 分け済み</span>') >= 0 && ho.indexOf('枚') < 0)) { w.push('紙 w1335-wake-mieru-wake-6：mai の無い古い形の分けた枠が「分け済み」のままにならない：' + ho); } }
+       if (PCORE.retsuView(null, 1).html.indexOf('まだ読んでいない') < 0 || PCORE.retsuView({ retsu: { n: 0, items: [] } }, 1).html.indexOf('列は空です') < 0) { w.push('retsu が無い時・空の時の字が違う'); }
+       if (PCORE.retsuDanNa(1) !== '仕組み' || PCORE.RETSU_DAN.map(d => d[0] + d[1]).join(',') !== '3ニンニクマシマシ,2ニンニクマシ,0ニンニク,-1ニンニク少なめ') { w.push('段の名が違う'); }
+     }
