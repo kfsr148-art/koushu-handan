@@ -2,13 +2,13 @@
  "kind": "ok",
  "ver": "1668",
  "brk": null,
- "at": "2027-01-02T07:59:37.751Z",
- "sec": 63,
+ "at": "2027-01-02T08:14:21.951Z",
+ "sec": 59,
  "flows": [
   {
    "name": "kantei",
    "ok": true,
-   "sec": 14,
+   "sec": 13,
    "bad": []
   },
   {
@@ -20,7 +20,7 @@
   {
    "name": "tori",
    "ok": true,
-   "sec": 33,
+   "sec": 34,
    "bad": []
   },
   {
