@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '434';
+  var VER = '435';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -1097,6 +1097,39 @@
     nv2.retsu = rt2;
     return { nv: nv2, oshi: keep };
   }
+  /* 紙 w1328-wake-kazu-wake-30（v435・本人 1-2 20:26〜20:27「列がバーッと出るような感じかな。」「様子のボタンを…16列のそれが出るっていうのに、ちょっと作っちゃって」）：「様子」の釦で開く16人の一覧。
+     d＝state.json（材料は panelView.nidaime.hito＝panel-view.js の hitoOf・人数は wakeOf の hito＝1台目は窓＋手伝い・2台目は 12・読めなければ DAI_HITO の 4 と 12）。nowS＝今の秒。
+     一人一行「〈台〉の〈N〉人目 〈枠の番号〉 〈何の仕事か〉 〈N〉分」（例「2の3人目 1328 表の直し 12分」）。N人目はその台で紙を取った古い順。分は紙を取った刻（hitoOf の at）から。手の空いている人は「空き」だけ。
+     材料が無い（まだ読んでいない・読めない）時は「読めない」、材料が HITO_OLD_S より古い時は空きの代わりに「分からない（材料が古い）」（空きと出さない）。人数より走っている紙が多い時は人数を越えて出す */
+  var HITO_OLD_S = 900;
+  function hitoWhat(x) {
+    var s = String((x && x.setsu) || '').replace(/^紙[^：:]*[：:][ 　]*/, '').trim();
+    if (!s) { s = String((x && x.kami) || '').replace(/[.]md$/, '').replace(/^w[0-9]+-/, ''); }
+    if (!s) { s = '名なし'; }
+    return s.length > 10 ? s.slice(0, 10) + '…' : s;
+  }
+  function hitoView(d, nowS) {
+    var now = Number(nowS) || 0, pv = (d && d.panelView && typeof d.panelView === 'object') ? d.panelView : {}, nv = (pv.nidaime && typeof pv.nidaime === 'object') ? pv.nidaime : null;
+    var hv = (nv && nv.hito && typeof nv.hito === 'object' && Array.isArray(nv.hito.items)) ? nv.hito : null, at = nv ? (Number(nv.at) || 0) : 0;
+    var old = !!hv && (!(at > 0) || (now > 0 && now - at > HITO_OLD_S));
+    var WK = null; try { WK = wakeOf(d); } catch (e) { WK = null; }
+    var HN = { ichidai: (WK && WK.hito) ? WK.hito.ichidai : DAI_HITO.ichidai, nidaime: (WK && WK.hito) ? WK.hito.nidaime : DAI_HITO.nidaime };
+    var rows = [];
+    [['ichidai', 1], ['nidaime', 2]].forEach(function (D) {
+      var mine = hv ? hv.items.filter(function (x) { return x && typeof x === 'object' && x.by === D[0]; }).slice().sort(function (p, q) { return (Number(p.at) || 0) - (Number(q.at) || 0); }) : [];
+      var n = Math.max(HN[D[0]], mine.length), i;
+      for (i = 0; i < n; i++) {
+        var lab = D[1] + 'の' + (i + 1) + '人目', x = mine[i], t, c;
+        if (!hv) { t = lab + ' 読めない'; c = 'hito-mada'; }
+        else if (x) { var a = Number(x.at) || 0; t = lab + ' ' + String(x.waku || '?') + ' ' + hitoWhat(x) + ' ' + ((a > 0 && now > 0) ? Math.max(0, Math.floor((now - a) / 60)) + '分' : '何分か不明'); c = 'hito-ima'; }
+        else if (old) { t = lab + ' 分からない（材料が古い）'; c = 'hito-mada'; }
+        else { t = lab + ' 空き'; c = 'hito-aki'; }
+        rows.push({ t: t, c: c, dai: D[1] });
+      }
+    });
+    var head = '<div class="sh-h">様子 ' + rows.length + '人（1台目 ' + HN.ichidai + '人・2台目 ' + HN.nidaime + '人）' + (!hv ? '・まだ読めない' : '（' + (at > 0 ? pad2s(at) : '刻なし') + (old ? '・古い' : '') + '）') + '</div>';
+    return { n: rows.length, rows: rows, old: old, mada: !hv, html: head + rows.map(function (r) { return '<p class="sh-i hito-i ' + r.c + '">' + omosaEsc(r.t) + '</p>'; }).join('') };
+  }
 
   return {
     VER: VER, HOP_WAIT_MS: HOP_WAIT_MS, hopKeyOf: hopKeyOf, hopSettle: hopSettle, TEXT: { WAIT: WAIT_TEXT, POINT: POINT_TEXT, WORK: WORK_TEXT, LOST: LOST_TEXT, CHECKING: CHECKING_TEXT, REST: REST_TEXT, YOSHI: YOSHI_TEXT, CHECK: CHECK_TEXT, ASK: ASK_TEXT, ASK_LATE: ASK_LATE_TEXT, IDLE_TITLE: IDLE_TITLE, BUSY_TITLE: BUSY_TITLE, CLOSED: CLOSED_TEXT },
@@ -1105,6 +1138,6 @@
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
     stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, wakeCount: wakeCount, wakeOf: wakeOf, wakeKazu: wakeKazu, wakeKazuOf: wakeKazuOf, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, yasumi2View: yasumi2View, yasumi3View: yasumi3View, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, allSplitOf: allSplitOf, isNotice: isNotice, remainCount: remainCount, chokuOf: chokuOf, NIDAI_OK_S: NIDAI_OK_S, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow, endDayLabel: endDayLabel,
-    omosaGrid: omosaGrid, omosaView: omosaView, hakoView: hakoView, retsuView: retsuView, retsuOshi: retsuOshi, retsuDanNa: retsuDanNa, RETSU_DAN: RETSU_DAN
+    omosaGrid: omosaGrid, omosaView: omosaView, hakoView: hakoView, retsuView: retsuView, retsuOshi: retsuOshi, retsuDanNa: retsuDanNa, RETSU_DAN: RETSU_DAN, hitoView: hitoView, hitoWhat: hitoWhat, HITO_OLD_S: HITO_OLD_S
   };
 });

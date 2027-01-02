@@ -599,6 +599,9 @@
   .shelfbox .sh-i{margin:6px 0 0; padding:0;}
   .shelfbox .sh-t{display:block;}
   .shelfbox .sh-m{display:block; font-size:11px; opacity:0.75;}
+  .shelfbox .hito-i{margin:2px 0 0; font-size:12px; line-height:1.45; overflow-wrap:anywhere; word-break:break-all;}   /* 紙 w1328-wake-kazu-wake-30（v435）：様子の16人は一人一行・詰めて並べ、320px でも字を切らずに折り返してはみ出さない */
+  .shelfbox .hito-aki{opacity:0.6;}
+  .shelfbox .hito-mada{color:#b07a00;}
   /* 紙 1896（v416）：「見張りの重さ」のます目。縦＝見張りの名・横＝日（新しい日が左・7日）。320 幅でも折らない・溢れない（名は短い言葉・日は日の数だけ・数は 12px） */
   .omosa-box .om-d{margin:8px 0 0;}
   .omosa-box .om-d:first-child{margin-top:0;}
@@ -960,7 +963,8 @@
     <!-- 枠 853（v343）：「並べ直す」。押すと並べ直しの間になり、釦を二つ続けて押すとその二つの場所が入れ替わる（間の中は釦の働きは走らない）。もう一度押すと終わり、並びはこの端末に残る（kh_btn_order）。長押しや引きずりは使わない（iPhone の Safari で字の選びと重なるため・reports/w853-research.md）。 -->
     <button type="button" class="cpall" id="btnNarabe" aria-pressed="false">並べ直す</button>
     <button type="button" class="cpall" id="btnRecent" aria-expanded="false">棚 0件</button>
-    <button type="button" class="cpall url" id="btnCopyUrl">様子</button>
+    <!-- 紙 w1328-wake-kazu-wake-30（v435・本人 1-2 20:27「様子のボタンをさっきの、10、16か、16列のそれが出るっていうのに、ちょっと作っちゃって」）：「様子」は押すと 16人の今の仕事（#hitoBox）が一人一行で開く・もう一度で閉じる。様子の字を写す・VAIO へ送る働きはこの釦から外した -->
+    <button type="button" class="cpall url" id="btnCopyUrl" aria-expanded="false">様子</button>
     <!-- 紙 w1272（v427・本人 1-1 13:38〜13:51「共通の列っていうボタンを、今全然使ってない指さすっていうボタンから、そっからそのボタンと入れ替えて、」）：「指さす」（#btnPoint）を外し、同じ場所に「共通の列」（#btnRetsu）。押すと #retsuBox が開く -->
     <button type="button" class="cpall" id="btnRetsu" aria-expanded="false">共通の列</button>
   </div>
@@ -1013,6 +1017,8 @@
   <div id="omosaBox" class="shelfbox omosa-box" hidden></div>
   <!-- 紙 w1272（v427）：「共通の列」を押すと開く箱（列の仕事・段の高い順・一行に 枠の番号・段の名・今やっている台・待ち・簡単な説明・段の釦四つ・panelView.nidaime.retsu）。置き場と同じ箱の形 -->
   <div id="retsuBox" class="shelfbox" hidden></div>
+  <!-- 紙 w1328-wake-kazu-wake-30（v435）：「様子」を押すと開く16人の一覧（1台目 4人・2台目 12人・一人一行・panelView.nidaime.hito を panel-core.js の hitoView で）。置き場と同じ箱の形 -->
+  <div id="hitoBox" class="shelfbox hito-box" hidden></div>
   <!-- 枠 996（v378）：「鳴らし直す」を押すと開く止まった枠の一覧（panelView.stall）。置き場と同じ箱の形 -->
   <div id="narashiBox" class="shelfbox" hidden></div>
   <!-- 枠 1067・1068（v379）：「監視」を押すと開く三台の箱（panel-core.js の kanshiView）。置き場と同じ箱の形 -->
@@ -1047,7 +1053,7 @@
   <!-- 版の印。直すたびに数字を上げる。古い写しを見ていないかの目印。 -->
   <!-- 枠 841（v335・v337 で場所を移した）：「まとめ」を押した時の三行の箱（済んだ・止まった・手が要る）。押すと閉じる。position:fixed なので置き場所は見え方に響かない（釦の段の間に置くと八つの並びの決めを崩す） -->
   <div id="matomeBox" class="matome-box" role="status" hidden></div>
-  <p class="ver" id="verTag">panel v434（1月2日）</p>
+  <p class="ver" id="verTag">panel v435（1月2日）</p>
   <div class="foot-group" id="footGroup">
   <!-- 遠隔で繋がっている会話の名と pid（v127・落ちた後の起こし-2）。state.json の rcName / rcPid。
        取れていなければ何も出さない。 -->
@@ -1066,7 +1072,7 @@
 <div id="pointBanner" hidden>おかしい所を押して</div>
 <!-- v210（本人の枠 七十四）：数え方と字の組み立て（まとめて写すの残り・頭の字・三つの箱・見込みの字）は panel-core.js 一つ。VAIO の panelView（panel-view.js）も同じ物を require する。
      ?_v= はこのパネルの版（PANEL_VER と同じ数・panel-check.js の ⑰ が揃うかを見る）。版が変われば道が変わるので、古い取り置きを掴まない。読めない・古い時は下の checkCore が一度だけ読み直す -->
-<script src="panel-core.js?_v=434"></script>
+<script src="panel-core.js?_v=435"></script>
 
 <script>
 (function () {
@@ -1091,7 +1097,8 @@
   /* 終了予定が、いまからこの秒数より先なら数字を出さない（v107・走り出しの時刻ずれ-1）。
      押し送りの側（watch-notify.ps1 の $START_FAR_H）と同じ12時間。二箇所で違う物差しを使わない。 */
   var FAR_SEC = 12 * 3600;
-  var PANEL_VER = '434';  /* v434（紙 w1328-wake-kazu-wake-29・本人 1-2 20:12〜20:15「一台目、二台目、共通の列、テーブル、三台目、箱。」「例えば、枠の1324ニンニクの分け済みって意味わかる？」）：上の表の行を 1台目・2台目・共通の列・テーブル・3台目・箱 の順に。共通の列の一覧で分けた枠は台の番号の代わりに「分け済み」（panel-view.js の retsuOf が wake: 1 を載せ panel-core.js の retsuView が出す）。 */
+  var PANEL_VER = '435';  /* v435（紙 w1328-wake-kazu-wake-30・本人 1-2 20:18〜20:27「列がバーッと出るような感じかな。」「16列のそれが出るっていうのに、ちょっと作っちゃって」）：「様子」の釦は押すと16人（1台目 4人・2台目 12人）の今の仕事が一人一行で開く（台の何人目・枠の番号・何の仕事か・紙を取ってから何分・空き）。様子の字を写す・VAIO へ送る働きはこの釦から外した */
+  /* v434（紙 w1328-wake-kazu-wake-29・本人 1-2 20:12〜20:15「一台目、二台目、共通の列、テーブル、三台目、箱。」「例えば、枠の1324ニンニクの分け済みって意味わかる？」）：上の表の行を 1台目・2台目・共通の列・テーブル・3台目・箱 の順に。共通の列の一覧で分けた枠は台の番号の代わりに「分け済み」（panel-view.js の retsuOf が wake: 1 を載せ panel-core.js の retsuView が出す）。 */
   /* v433（紙 w1328-wake-kazu-wake-1・本人 1-2 20:05〜20:09「その何個あるかでいいんだよ。」「分けるところのテーブルと箱はどうなの？」）：上の表のテーブル・箱・共通の列の行のわけの欄に分けた紙の枚数を数一つで（共通の列＝全部の枠の分けた紙・テーブル＝そのうちどの台も取っていない物・箱＝箱の枠の分けた紙・panel-core.js の wakeKazu・panelView.nidaime.wakeKazu）。1台目・2台目の「3/4」「4/12」は今のまま。材料が無い時は三つの行とも空 */  /* v432（紙 w1312・本人 1-2 12:17「猫がこのポーズしてるっていうのは途中の合図でもあるから、なんかそっちに戻してもらえないと、ちょっとよくわからなくなる。」）：頭の猫は写していない札の数では指差しにせず、台が止まっていればいつもの止まっている猫（genba-taiki-80.png・panel-core.js の headCat）。「まとめて写すヨシ！」の字は今のまま */  /* v431（紙 w1304・本人 1-2 07:59「3分の4件ってできないかな。」「4分の12件。」）：上の表のわけの欄を、今やっている枚数/その台で同時に働ける人数の形に（1台目「3/4」・2台目「4/12」・panel-core.js の wakeOf・DAI_HITO） */  /* v430（紙 w1301・本人 1-2 07:54〜07:58「上の表のところで、分けた紙っていう項目を作って、そこに数字を書く」「町と雲の間に、分けでいいか。」「幅がきつそうだったら文字を小さくしちゃって全体を均一にして」）：上の表の項を 手元・雲・わけ・待ち・空き の五つに。わけ＝1台目・2台目が分けた紙（枠 1300 の kakari.js wakeru の x.wake の走りの控え hashiru）を今やっている枚数（panelView.nidaime.wake・panel-core.js の wakeCount と wakeOf）。テーブル・箱・共通の列・3台目のわけは「－」。表の字は項の名と行を同じ大きさにそろえ、374px 以下では 10px に */  /* v429（紙 w1288・本人 1-1 21:29「送った後に、その送ったニンニクに枠を変えるってくれないとさ、送ったのかどうかわかんないじゃん。」「いや、それとも閉じれば。いや、治んないぞ。」）：共通の列の段の釦で送れたら、その行の段の名と枠（今の段の釦）を押した段に変えて見せる。送れた段はこの端末に残し（kh_retsu_oshi）閉じて開き直しても残る。押した後に組んだ材料（panelView.nidaime.retsu・3 分に一度）が押した段に追い付くか、列が押した後に段を替えていた（retsuOf の danAt）か、材料が押した刻から 10 分を過ぎたら材料に戻す（panel-core.js の retsuOshi） */  /* v428（紙 w1289・本人 1-1 21:31「ニンニク少なめで、空白の次に1だとか、空白の次に2、そうすればどれがこなしてるかっていうのが一目でわかるじゃん。」）：共通の列の一行で、段の名の後に空白と取った台の番号（1台目＝1・2台目＝2・まだ誰も取っていなければ付けない・中身は panel-core.js の retsuView）。 v427（紙 w1272・本人 1-1 13:38〜13:51「共通の列っていうボタンを、今全然使ってない指さすっていうボタンから、そっからそのボタンと入れ替えて、」「その普段口で言ってるそれをその番号に指定して、切り替えられる」）：二段目の四つ目の「指さす」（#btnPoint）を外し、同じ場所に「共通の列」（#btnRetsu）。押すと #retsuBox に列の仕事が段の高い順に並ぶ（一行に 枠の番号・段の名・今やっている台・待ち（列に入った刻から今までの分）・簡単な説明＝紙の一行目・中身は panel-core.js の retsuView・材料は panelView.nidaime.retsu＝panel-view.js の retsuOf）。一行ごとの ニンニクマシマシ・ニンニクマシ・ニンニク・ニンニク少なめ の釦で『dan <枠> <3|2|0|-1>』を「消す」と同じ道（ntPub）で送る。並べ直しの控え（kh_btn_order）の btnPoint は btnRetsu と読む */
   /* v426（紙 w1271・本人 1-1 13:30〜13:35「で、鳴らし直すってボタンを箱っていう」「その新しく表に入れる箱の場所はテーブルと共通の列の間でできる。」）：釦「鳴らし直す」を「箱」（件数は「箱 N件」＝止まった枠・貼り待ち・枠 1270 のどの台も取れない仕事 panelView.nidaime.hako の和）に・箱を開くと三つとも見える（鳴らす・消すは今のまま・別の箱の釦は置かない）・表のテーブルと共通の列の間に「箱」の行（待ちの欄に同じ数・右の四角は「確認時間」と見た刻）・共通の列は箱の数も足す・紙 w1270 の四段目の別の箱の釦（#hakoRow・#btnHako・#hakoBox）は外し、その中身（panelView.nidaime.hako）はこの箱に出す */  /* v425（紙 w1270・本人 1-1 13:26〜13:28「テーブルからこぼれたみたいななんか箱っていうのはどうかな。」「返事パネルに箱を置いて、」「その箱を見て、数字が増えてれば、箱箱を調べてっていうから」「うん、ちゃんと返事パネルの方に表示してよね。」）：釦の四段目（#hakoRow）を足し、一つ目に「箱 N件」（#btnHako・0件の時も出す）・残り三つは場所を取る空き。押すと #hakoBox が開き、列からこぼれた枠を一件ごとに 枠の番号・紙の名・取れなかった訳（1台目に無い道・2台目に無い道）で出す（材料は panelView.nidaime.hako・panel-view.js の hakoOf・字は panel-core.js の hakoView）。並べ直す（kh_btn_order）の段は四つ。ほかの釦の場所・大きさ・色は変えない */  /* v424（紙 w1262・本人 1-1 09:53〜09:54「全部じゃなくて列っていう文字に変えて。」「共通の列だよ。」）：表の一番下の行の名「全部」を「共通の列」に（数・色・右の四角はそのまま・4 字は名の欄から空いた手元の欄へはみ出して出す・320px と 390px で切れ・重なり・はみ出し 0） */  /* v423（紙 2050・本人 1-1 03:59「で、セッションのゲージも同じようにして。」）：セッションの棒にも週と同じ青の見込みを今の色のすぐ先に（速さは state.json のセッションの ratePerHour・終わりは終了予定とセッションのリセットの早い方・リセットの先は塗らない・角は四つとも 0・字も数も付けない）。元が無い時（Ultra で session が null）は今までの棒 */  /* v422（紙 2049）：一番上の字の箱（#weekJob）の幅を字の幅に（v420 から 390px で空の箱が画面を 5px 越え、雲の検査に落ちて v420・v421 が公開に出ていなかった）。字の場所・大きさは変えない */  /* v421（紙 2049・本人 1-1 03:55〜03:58）：使用量の棒の両はしも四角に（セッション・週・Fable の三本とも、地も中の色も四つの角が 0） */  /* v420（紙 2038・本人 1-1 02:02・02:03）：週の棒の青の右の先も四角に・一番上の「終了予定 刻」を「予定 刻（N%）」に（N＝週の今の%＋青の見込みを整数に・青が出ない時は括弧なし） */  /* v419（紙 2037・本人 1-1 01:59）：週の棒の今の色と青のあいだの隙間を今の色で埋めた（青が並ぶ時だけ今の色の右の角を四角に・青・数・リセットの字・ほかの棒は変えない）。 */ /* v418（紙 2034・本人 12-31 23:59〜1-1 00:00）：使用量の週の棒の今の色の先に、終了予定までに使う見込み（週の減りの速さ×終了予定までの時間）を青で足した（字・数は付けない・棒の右の端で止める）。 */ /* v417（紙 1904・本人 12-30 17:55〜17:56）：監視の表の 3台目→1台目・3台目→2台目に、三代目が一代目と二代目を見た刻（panelView.sandaime の mita1・mita2）と色を出す（境 3300・4800 秒・無い・字・先の刻は「まだ」・panel-core.js の daiView）。ほかのます・釦・箱は変えない ／ v416（紙 1896・本人 12-30 15:18〜15:20）：三段目の二つ目の空き（#akiNarabe）を「見張りの重さ」（#btnOmosa）に。押すと箱（#omosaBox）が開き、見張りごと・日ごとの弾いた数のます目（1台目と2台目の表を上下に・新しい日が左・7日・記録の無い日は「－」・普段の2倍を超え10回以上のますだけ赤・在る日が3日に足りない間は色無し・上に書いた刻）。中身は panelView.omosa から panel-core.js の omosaView。欄が無い間は「まだ数えていない」。ほかの釦の場所・大きさ・色は変えない ／ v415（紙 1865・本人 12-30 10:28）：鳴らし直すは鳴らせば動く行（te が真でない）だけを数え、te が真の行は箱の中の下に「貼り待ち N件」として出す（鳴らす無し・消すは残す）。同じ枠の番号の行と「枠 1223・1224」の形の行は一つにまとめる（一番若い番号で送る）。te の欄が無い古い state.json は今まで通り ／ v414（枠 1229・裏取りの二度目の重い 1 件・紙 1852 の v412 と紙 1854 の v413 の後に取り込んだ）：3台目の休ませを押した後の字も組9 の印（panelView.sandaime の mita1・mita2）で出し分け。印が無い間は「送った（組9 が入るまで効かない）」・在れば前の「送った（次の見張りの巡で入る）」。1台目・2台目は変えない ／ v413（紙 1854・本人 12-30 08:01）：2台目の四角。二代目の印が 20 分より古くても、記録（state.json）を書いた刻から見て 20 分の内か、一台目が枝を読んだ刻が 15 分より古い時は「切断中」でなく「記録待ち」・黄・押せない（刻は最後の印・監視の図とます目の 1台目→2台目も同じ・くわしくに「2台目：一台目の記録が HH:MM のまま」）。記録から見ても古い時だけ切断中（panel-core.js の daiView） ／ v412（紙 1852・本人 12-30 06:50）：監視の 3台目の休みの行の、押していない時の字を「3台目：見張り」から「3台目：契約切り替えボタン」に（1台目・2台目と揃える・panel-core.js の yasumi3View）。休ませ中・休ませを送った・届いていない時の字、釦、送る字は変えない ／ v411（枠 1229・裏取りの重い 1 件）：3台目の休みの行。三代目が組9 を走らせている印（panelView.sandaime.yasumi.kiku）が無い間に休ませを押した時は「3台目：休ませ中」と出さず「3台目：休ませを送った（組9 が入るまで効かない）」（釦は起こす）。印がある時と 1台目・2台目の字と送る字は変えない ／ v410（紙 1837・本人 12-30 05:19）：監視の下の休みの行を三台ぶんに。2台目の行のすぐ下に「3台目：見張り」（休ませ中＝「3台目：休ませ中（HH:MM から）」・届いていない＝「3台目：様子がまだ届いていない」・釦無し）と釦（休ませる／起こす・送る字『yasumi3 on|off <秒>』＝枠 1229 の受け口）。二度押し・送った後の60秒・鍵が無い時は2台目と同じ・押した後の様子は台ごと。1台目・2台目の字と送る字は変えない ／ v409（紙 1812・本人 12-29 19:23）：監視の表の 2台目の行に、一代目と三代目を見た刻（iki.mita）と色を出す（panel-core.js の daiView）。／ v408（紙 1810・本人 12-29 19:21）：監視の下の休みの一行を二台ぶんに。1台目の行のすぐ下に「2台目：契約切り替えボタン」（休み＝「2台目：休み（HH:MM から）」・届いていない＝「2台目：様子がまだ届いていない」）と釦（休ませる／起こす・送る字『yasumi2 on|off <秒>』）。二度押し・送った後の60秒・鍵が無い時は1台目と同じ・押した後の様子は台ごと。1台目の字と送る字は変えない */
   /* v407（枠 1221・本人 12-29 21:53）：「鳴らし直す」の一覧の各行の枠の名の下に、止まっている訳の一行（panelView.stall.rows の why を「訳：」で・te が真なら頭に「手が要る」）。why も te も無い行は今のまま。長い字は折り返して全部見せる。「鳴らす」「消す」の釦と件数の数え方は変えない */
@@ -1900,8 +1907,7 @@
   }
   /* 枠 三百三十二〜三百三十五（v265）：「様子を写す」を押すと、今まで通り写し、写す字の最後に VAIO の状態の写し vaio-snap.md の番地を一行足す。同時に ntfy の話題（ヨシの釦と同じ・電話の localStorage だけ）へ『vaio-look』と、いま写した様子の字を送る（VAIO の聞き手が受けて、読むだけの写し＝窓の画面の最後の40行・段の台帳・雲の走り・落ちた走りの記録・見張りの記録・待ちの一覧・メモリ を vaio-snap.md に書いて公開する。何も直さず窓を起こさない。札・digest には載せない）。
      ＊写す字は押した瞬間に同期で組み、送りは待たない（iOS Safari は押したその場でないと写せない）。ntfy の本文は4000バイトまでに切る。 */
-  var VAIO_SNAP_URL = 'https://kfsr148-art.github.io/koushu-state/vaio-snap.md';
-  function vaioSignal(panelText) {
+  function vaioSignal(panelText) {   /* 紙 w1328-wake-kazu-wake-30（v435）：写す字の最後に足していた vaio-snap.md の番地の名は「様子」の前の写す手と一緒に外した */
     var topic = ybTopic(); if (!topic) { return; }
     var body = 'vaio-look' + String.fromCharCode(10) + String(panelText || '');
     try {
@@ -1910,20 +1916,8 @@
       fetch('https://ntfy.sh/' + encodeURIComponent(topic), { method: 'POST', body: body }).catch(function () { });
     } catch (e) { }
   }
-  function copyUrl(btn) {
-    var back = '様子';   /* 枠 849（v340）：釦の名は「様子」（押した時の動きは「様子を写す」のまま） */
-    var text = statusText();   /* 押した瞬間に同期で組む。この後に読みに行かない */
-    var base = text; text = text + String.fromCharCode(10) + 'VAIOの状態：' + VAIO_SNAP_URL;   /* v265：写す字の最後に vaio-snap.md の番地を一行 */
-    vaioSignal(base);   /* v265：同時に ntfy で VAIO へ合図（待たない） */
-    var reset = function (ms) {
-      setTimeout(function () { btn.textContent = back; btn.className = 'cpall url'; }, ms);
-    };
-    var ok = function () { btn.textContent = '写した'; btn.className = 'cpall url ok'; reset(2000); };
-    var ng = function () { fallback(text); btn.textContent = '写せません'; reset(3000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      try { navigator.clipboard.writeText(text).then(ok, ng); } catch (e) { ng(); }
-    } else { ng(); }
-  }
+  /* 紙 w1328-wake-kazu-wake-30（v435・本人 1-2 20:27「いや、使ってないし」）：「様子」の釦の「様子の字を写す・VAIO へ vaio-look を送る」（copyUrl）は外した（釦は16人の一覧を開く）。
+     statusText と vaioSignal は「まとめて写す」（vaio-look を送る）と指さす（pointStart）が使うので今のまま残す */
 
   /* v191（2026-11-20 本人の枠）：指さす。釦を押すと「おかしい所を押して」が出て、次に押した所の ①部品の名と id ②その時出ていた字 ③「様子を写す」と同じ字 を、
      頭に「ここがおかしい：」を付けて一度に写して戻る。
@@ -4269,7 +4263,7 @@
         lastNya = (d.panelView && typeof d.panelView.nya === 'string') ? d.panelView.nya : '';   /* 枠 三百七十五 */
         lastHori = (d.panelView && d.panelView.hori && typeof d.panelView.hori === 'object') ? d.panelView.hori : null; try { paintOkiba(); } catch (e) { }   /* 枠 886 */
         lastOmosa = (d.panelView && d.panelView.omosa && typeof d.panelView.omosa === 'object') ? d.panelView.omosa : null; try { paintOmosa(); } catch (e) { }   /* 紙 1896（v416）：見張りの重さ */
-        lastNidaimeRetsu = (d.panelView && d.panelView.nidaime && typeof d.panelView.nidaime === 'object') ? d.panelView.nidaime : null; try { paintRetsu(); } catch (e) { }   /* 紙 w1272（v427）：共通の列は panelView.nidaime（retsu）から描く */
+        lastNidaimeRetsu = (d.panelView && d.panelView.nidaime && typeof d.panelView.nidaime === 'object') ? d.panelView.nidaime : null; try { paintRetsu(); } catch (e) { } lastHitoD = d; try { paintHito(); } catch (e) { }   /* 紙 w1328-wake-kazu-wake-30（v435）：様子の16人も同じ state.json から／紙 w1272（v427）：共通の列は panelView.nidaime（retsu）から描く */
         try { var hsB = $('horiStopBox'), hR = (d.panelView && d.panelView.horiRun && typeof d.panelView.horiRun === 'object') ? d.panelView.horiRun : null;   /* 枠 1156（v388）：掘っている間の数は horiRun（done・at・n だけ）から。horiTop は組まなくなった */ if (hsB) { hsB.hidden = !(hR && hR.done === false && Number(hR.at) > 0 && Math.floor(Date.now() / 1000) - Number(hR.at) <= 1200); var hcE = $('horiCount'); if (hcE) { hcE.textContent = (hR && typeof hR.n === 'number' && hR.n >= 0) ? '今 ' + Math.floor(hR.n) + '件貯まった（' + hmJst(hR.at) + '）' : '貯まった数はまだ取れない'; } } } catch (e) { }   /* 枠 997（v378）：掘っている間は今何件貯まったか */ try { lastStall = (d.panelView && d.panelView.stall && typeof d.panelView.stall === 'object') ? d.panelView.stall : null; paintNarashi(); } catch (e) { }   /* 枠 996（v378）：止まった枠と並びの待ち */   /* 枠 997 の残り（v376）：掘るのを止めるは尽きるまで掘る走りの間だけ（done が false・刻が 20 分以内） */
         lastTemoto = (typeof d.temoto === 'string') ? d.temoto : ''; lastModel = (d.panelView && d.panelView.model && typeof d.panelView.model === 'object') ? d.panelView.model : null;   /* v287 */ lastYoshiOpen = (d.panelView && Array.isArray(d.panelView.yoshiOpen)) ? d.panelView.yoshiOpen.filter(function (m) { return typeof m === 'string' && /^y[0-9]{4}-[0-9]{4}/.test(m); }) : []; lastHumanOp = hopList(d); hopReady = true; try { paintYoshiBtn(); } catch (e) { } lastShadowBox = (d.panelView && d.panelView.shadowBox && typeof d.panelView.shadowBox === 'object') ? d.panelView.shadowBox : null; lastShelf = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf === 'object') ? d.panelView.shelf : null; try { var wj = (d.panelView && d.panelView.weekJob && typeof d.panelView.weekJob === 'object') ? d.panelView.weekJob : null, wjB = $('weekJob'), wjCapT = (d.panelView && d.panelView.shelf && typeof d.panelView.shelf.capacity === 'string') ? d.panelView.shelf.capacity : ''; if (wjB) { var sn = (d.panelView && d.panelView.sent && typeof d.panelView.sent === 'object') ? d.panelView.sent : null; $('wjEst').textContent = (sn && (sn.n | 0) > 0) ? ('枠 ' + (sn.n | 0) + '件・予定 ' + (Math.round((Number(sn.pct) || 0) * 10) / 10).toFixed(1) + '%') : '';   /* v273（枠 三百五十六・本人の決め）：赤い行のカッコ（予定%の元の短い字）は頭の字と重なって読めないので消した。sent.src の値は残す（字には出さない） */ $('wjNow').textContent = (sn && (sn.n | 0) > 0 && typeof sn.sess === 'number') ? ('セッション ' + (Math.round((Number(sn.sess) || 0) * 10) / 10).toFixed(1) + '%') : ''; $('wjCap').textContent = wjCapT; var eAt = (d.panelView && d.panelView.all && typeof d.panelView.all.fullEndAt === 'string' && d.panelView.all.fullEndAt) ? d.panelView.all.fullEndAt : ((d.panelView && d.panelView.all && typeof d.panelView.all.endAt === 'string' && d.panelView.all.endAt) ? d.panelView.all.endAt : '');   /* 枠 810（v329）：終了予定は順番待ちを一件ずつ足した全部の終わり（endat.js の fullEndAt）。無い時は今の仕事の終わり */ wjDaySec = 0; try { var pvA = (d.panelView && d.panelView.all) || {}, eSec = (Number(pvA.fullEndSec) > 0 && pvA.fullEndAt) ? Number(pvA.fullEndSec) : ((Number(pvA.endSec) > 0 && pvA.endAt && !pvA.fullEndAt) ? Number(pvA.endSec) : 0); if (eAt && eSec > 0 && typeof window !== 'undefined' && window.PanelCore && window.PanelCore.endDayLabel) { eAt = window.PanelCore.endDayLabel(eSec, Date.now() / 1000); wjDaySec = eSec; } } catch (e) { }   /* 枠 1180（v394）：出す日が今日（日本の時計）なら頭に「今日 」（panel-core.js の endDayLabel）。日をまたいだら下の paintWjDay が付け外しする */   /* 枠 1041 の足し5（v376）：終了予定はいつも月日つき「12月24日 18:05」（日本の時計・endat.js の fullEndSec／endSec から。秒が無い古い state は今までの HH:MM） */ var wjE = $('wjEnd'); if (wjE) { var wjNo = !eAt && d.stat === '作業中'; wjE.textContent = eAt ? ('予定 ' + eAt + wjPctT) : (wjNo ? '予定 未記入' : ''); wjE.classList.toggle('wj-none', wjNo); } try { setTimeout(wjCenter, 0); } catch (e) { }   /* 枠 1212（v403）：字が替わったらすぐ真ん中へ */   /* 枠 797（v325）：作業中なのに刻が無い（窓が仕事の台帳を立てる前に動いた）時は黙って消さず赤で「終了予定 未記入」 */   /* v286（枠 四百三十）：刻が無い時は出さない（前は 0:00） */ var wl = $('wjLoop'); if (wl) { wl.textContent = (d.panelView && typeof d.panelView.loopLine === 'string') ? d.panelView.loopLine : ''; }   /* v278（枠 三百七十六）：直しの輪の一行（古い待ちの赤い行は外した） */
           wjB.hidden = false; }   /* v253（枠 二百七十六）：終了予定は常に出す（仕事が無い時・実測が無い時も 0:00） */   /* v237（枠 二百三十五）：下の『見込み』『今まで』は消し、送ってまだ終わっていない枠（窓も雲も合わせ）の件数と使用予定%。セッション（wjCap）は残す */ } catch (e) { }   /* v226（枠 百六十五）：今の仕事の週の使用量（state.json の panelView.weekJob・仕事が無い時は載らない） */ try { paintShelf(); } catch (e) { }   /* v225（枠 百六十二）：棚の釦と一覧の材料（state.json の panelView.shelf） */   /* v224（枠 百五十六）：影の仕事の箱（state.json の panelView.shadowBox・走っている間だけ載る） */
@@ -4447,7 +4441,7 @@
   $('btnCopyAll').addEventListener('click', function () { copyAll(this); });
   if ($('btnCopyBoard')) { $('btnCopyBoard').addEventListener('click', function () { copyBundle(this); try { yomuSend(); } catch (e) { } }); }   /* 枠 859（v348）：まとめを写したら、その刻までの札を読んだ印にする／枠 1099（v381）：釦は外した（無ければ掛けない）。読み印はセンコの read.txt で進む（パネルからは送らない＝センコが読む前の札を digest から落とさない） */
   (function () { var bx = $('matomeBox'); if (bx) { bx.addEventListener('click', function () { bx.hidden = true; }); } })();   /* 枠 841：三行の箱は押すと閉じる */
-  $('btnCopyUrl').addEventListener('click', function () { copyUrl(this); });
+  $('btnCopyUrl').addEventListener('click', function () { hitoOpen = !hitoOpen; paintHito(); });   /* 紙 w1328-wake-kazu-wake-30（v435）：押すと16人の一覧が開き、もう一度で閉じる（前の「様子を写す」copyUrl は外した） */
   /* 枠 1209（v403）：「くわしく」（#btnSteps）は外した。stepsOpen はいつも偽のまま（開いた形のゲージの箱・枠の並び・五行・手待ちの一覧は出ない。閉じた時の顔は今のまま） */
   /* v219（枠 百四十）：v217 の分かれ目（fitGauges・目盛り一本が6px未満なら帯）はやめた。どの箱も常に一本の帯（上の .stg-bar の CSS）。 */
   $('btnRecent').addEventListener('click', function () { shelfOpen = !shelfOpen; paintShelf(); });   /* v225：棚の一覧を開閉（v187 の直近の写しは「くわしく」へ移した） */
@@ -4576,6 +4570,14 @@
     var b = $('btnRetsu'), box = $('retsuBox'); if (b) { b.setAttribute('aria-expanded', retsuOpen ? 'true' : 'false'); }
     if (!box) { return; } box.hidden = !retsuOpen; if (!retsuOpen) { return; }
     var h = '', nowS = Math.floor(Date.now() / 1000); try { var o0 = retsuOshiGet(), os = core().retsuOshi(lastNidaimeRetsu, o0, nowS); if (JSON.stringify(os.oshi) !== JSON.stringify(o0)) { retsuOshiPut(os.oshi); } h = core().retsuView(os.nv, nowS, retsuSent).html; } catch (e) { h = '<div class="sh-h">共通の列</div><p class="sh-i retsu-mada">まだ読んでいない</p>'; }
+    box.innerHTML = h;
+  }
+  /* 紙 w1328-wake-kazu-wake-30（v435・本人 1-2 20:26〜20:27）：「様子」。材料は state.json（panelView.nidaime.hito・人数は wake.hito）・字と中身は panel-core.js の hitoView。押すと箱が開き、もう一度で閉じる（描き直しでも開け閉めは戻さない） */
+  var lastHitoD = null, hitoOpen = false;
+  function paintHito() {
+    var b = $('btnCopyUrl'), box = $('hitoBox'); if (b) { b.setAttribute('aria-expanded', hitoOpen ? 'true' : 'false'); }
+    if (!box) { return; } box.hidden = !hitoOpen; if (!hitoOpen) { return; }
+    var h = ''; try { h = core().hitoView(lastHitoD, Math.floor(Date.now() / 1000)).html; } catch (e) { h = '<div class="sh-h">様子</div><p class="sh-i hito-i hito-mada">読めない</p>'; }
     box.innerHTML = h;
   }
   function retsuSend(btn) {

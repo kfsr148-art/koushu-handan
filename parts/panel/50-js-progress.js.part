@@ -163,8 +163,7 @@
   }
   /* 枠 三百三十二〜三百三十五（v265）：「様子を写す」を押すと、今まで通り写し、写す字の最後に VAIO の状態の写し vaio-snap.md の番地を一行足す。同時に ntfy の話題（ヨシの釦と同じ・電話の localStorage だけ）へ『vaio-look』と、いま写した様子の字を送る（VAIO の聞き手が受けて、読むだけの写し＝窓の画面の最後の40行・段の台帳・雲の走り・落ちた走りの記録・見張りの記録・待ちの一覧・メモリ を vaio-snap.md に書いて公開する。何も直さず窓を起こさない。札・digest には載せない）。
      ＊写す字は押した瞬間に同期で組み、送りは待たない（iOS Safari は押したその場でないと写せない）。ntfy の本文は4000バイトまでに切る。 */
-  var VAIO_SNAP_URL = 'https://kfsr148-art.github.io/koushu-state/vaio-snap.md';
-  function vaioSignal(panelText) {
+  function vaioSignal(panelText) {   /* 紙 w1328-wake-kazu-wake-30（v435）：写す字の最後に足していた vaio-snap.md の番地の名は「様子」の前の写す手と一緒に外した */
     var topic = ybTopic(); if (!topic) { return; }
     var body = 'vaio-look' + String.fromCharCode(10) + String(panelText || '');
     try {

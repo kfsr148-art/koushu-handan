@@ -724,12 +724,7 @@ function retsuOf(nj, setsuOf) {
   const tierOf = x => (x.tier != null ? Number(x.tier) : (x.sys ? 1 : 0));
   /* 紙 w1288（v429）：枠ごとに段を最後に替えた刻（kiroku の dan・ageru の at）＝danAt。パネルは押した刻より後に列が替わったのをこれで見て、押した段の当てを外す（panel-core.js の retsuOshi） */
   const danAt = {}; (nj && Array.isArray(nj.kiroku) ? nj.kiroku : []).forEach(k => { if (k && (k.ji === 'dan' || k.ji === 'ageru') && Number(k.at) > 0) { const w = safe(k.waku, 8); danAt[w] = Math.max(danAt[w] || 0, Math.floor(Number(k.at))); } });
-  const line = (tx) => {
-    const l = String(tx == null ? '' : tx).replace(/^\uFEFF/, '').split(/\r?\n/).map(s => s.trim()).find(s => s.length > 0) || '';
-    const s = l.replace(/^#+[ ]*/, '').split('').map(c => { const k = c.charCodeAt(0); return (k < 32 || k === 127) ? ' ' : c; }).join('').replace(/[ ]+/g, ' ').trim();
-    if (/sk-|ghp_|github_pat_|xox[a-z]-|AKIA|AIza|eyJ[A-Za-z0-9_-]{10,}|https?:[/][/]|[A-Za-z0-9+/_=-]{24,}|[0-9a-fA-F]{16,}/.test(s)) { return ''; }
-    return s.slice(0, 80);
-  };
+  const line = setsuLine;   /* 紙 w1328-wake-kazu-wake-30（v435）：中身は下の setsuLine（hitoOf と同じ物・字は前と同じ） */
   const items = A.map((x, i) => ({ x, i })).sort((p, q) => (tierOf(q.x) - tierOf(p.x)) || ((Number(p.x.seq) || 0) - (Number(q.x.seq) || 0)) || (p.i - q.i)).slice(0, 30).map(({ x }) => {
     const t = tierOf(x), km = (Array.isArray(x.kami) ? x.kami : []).map(k => safe(k, 80)).filter(Boolean);
     let setsu = ''; if (km.length && typeof setsuOf === 'function') { try { setsu = line(setsuOf(km[0])); } catch (e) { setsu = ''; } }
@@ -737,6 +732,30 @@ function retsuOf(nj, setsuOf) {
     return Object.assign({ waku: w, tier: (Number.isInteger(t) && t >= -1 && t <= 3) ? t : 0, by: (x.taken && typeof x.taken === 'object') ? safe(x.taken.by, 12) : '', at: Math.floor(Number(x.at) || 0), setsu: setsu }, danAt[w] ? { danAt: danAt[w] } : {}, x.wake ? { wake: 1 } : {});   /* 紙 w1328-wake-kazu-wake-29（v434）：分けた枠（kakari.js wakeru の x.wake）は wake: 1 */
   });
   return { n: A.length, items: items };
+}
+// 紙の一行目（頭の空行と # を飛ばす・秘密らしい字は捨てる・80 字まで）。retsuOf と hitoOf が使う（紙 w1328-wake-kazu-wake-30 で retsuOf の中から出した・字は前と同じ）
+function setsuLine(tx) {
+  const l = String(tx == null ? '' : tx).replace(/^\uFEFF/, '').split(/\r?\n/).map(s => s.trim()).find(s => s.length > 0) || '';
+  const s = l.replace(/^#+[ ]*/, '').split('').map(c => { const k = c.charCodeAt(0); return (k < 32 || k === 127) ? ' ' : c; }).join('').replace(/[ ]+/g, ' ').trim();
+  if (/sk-|ghp_|github_pat_|xox[a-z]-|AKIA|AIza|eyJ[A-Za-z0-9_-]{10,}|https?:[/][/]|[A-Za-z0-9+/_=-]{24,}|[0-9a-fA-F]{16,}/.test(s)) { return ''; }
+  return s.slice(0, 80);
+}
+// 紙 w1328-wake-kazu-wake-30（v435・本人 1-2 20:26〜20:27「列がバーッと出るような感じかな。」「16列のそれが出るっていうのに、ちょっと作っちゃって」）：「様子」の釦の16人の一覧の材料。
+//   今走っている紙（narabi.json の items のうち済んでいない物の 走りの控え hashiru＝{ kami, by, at }・控えが無い枠は枠の印 taken＝{ by, at } と紙 kami[0]）を一件ずつ。
+//   at は紙を取った刻（kakari.js の hashiruTasu・taken の at）。生きている印（iki）の刻は使わない。by は台の名（ichidai／nidaime）・説明は紙の一行目（setsuOf が紙の字を返す）。古い順に 40 件まで
+function hitoOf(nj, setsuOf) {
+  const A = (nj && Array.isArray(nj.items)) ? nj.items.filter(x => x && typeof x === 'object' && !x.sumi) : [];
+  const safe = (s, n) => String(s == null ? '' : s).replace(/[^A-Za-z0-9._\/~-]/g, '').slice(0, n);
+  const rows = [];
+  A.forEach(x => {
+    const w = safe(x.waku, 8), km = (Array.isArray(x.kami) ? x.kami : []).map(k => safe(k, 80)).filter(Boolean);
+    const hs = (Array.isArray(x.hashiru) ? x.hashiru : []).filter(h => h && typeof h === 'object' && safe(h.kami, 80) && safe(h.by, 12));
+    if (hs.length) { hs.forEach(h => rows.push({ waku: w, by: safe(h.by, 12), kami: safe(h.kami, 80), at: Math.floor(Number(h.at) || 0) })); }
+    else if (x.taken && typeof x.taken === 'object' && safe(x.taken.by, 12)) { rows.push({ waku: w, by: safe(x.taken.by, 12), kami: km[0] || '', at: Math.floor(Number(x.taken.at) || 0) }); }
+  });
+  rows.sort((p, q) => p.at - q.at);
+  const items = rows.slice(0, 40).map(r => { let setsu = ''; if (r.kami && typeof setsuOf === 'function') { try { setsu = setsuLine(setsuOf(r.kami)); } catch (e) { setsu = ''; } } return Object.assign(r, { setsu: setsu }); });
+  return { n: rows.length, items: items };
 }
 // 枠 1198 の chokuN の数え（nidaimeView の中から出した・数え方は前のまま）＋紙 w1270：箱（nj.hako）の枠の紙も列の紙と同じく除く。S＝shigoto/ の名・K＝kekka/ の名の印。列（items）が無ければ null
 function chokuCount(S, K, nj) {
@@ -802,12 +821,12 @@ function nidaimeView(nowArg) {
      列の枠の紙（items の kami の名・名の頭が「w<枠の番号>-」の物）を除く（列の枠は foot.allSplit の数え方に入っているので二重に数えない）。列が読めない時は載せない（0 と書かない） */
   /* 紙 w1270（v425）：箱（nj.hako）の枠の紙も列の紙と同じく除く（箱の紙は shigoto/ に残るので、除かないと2台目の待ちに数えられる）。narabi.json が読めた時だけ hako を載せる */
   /* 紙 w1272（v427）：共通の列（retsuOf）も同じ narabi.json から。説明は枝の shigoto/<紙の名> の一行目（shigoto/ に無い紙は説明なし） */
-  let chokuN = null, hako = null, retsu = null, wake = null, wakeKazu = null; { const nbx = git(['show', 'origin/nidaime:narabi/narabi.json']); if (nbx) { try { const nj = JSON.parse(nbx.replace(/^\uFEFF/, '')); hako = hakoOf(nj); chokuN = chokuCount(S, K, nj); retsu = retsuOf(nj, k => (inS[k] ? git(['show', 'origin/nidaime:shigoto/' + k]) : '')); wake = PC.wakeCount(nj); wakeKazu = PC.wakeKazu(nj); } catch (e) { chokuN = null; } } }
+  let chokuN = null, hako = null, retsu = null, wake = null, wakeKazu = null, hito = null; { const nbx = git(['show', 'origin/nidaime:narabi/narabi.json']); if (nbx) { try { const nj = JSON.parse(nbx.replace(/^\uFEFF/, '')); hako = hakoOf(nj); chokuN = chokuCount(S, K, nj); retsu = retsuOf(nj, k => (inS[k] ? git(['show', 'origin/nidaime:shigoto/' + k]) : '')); hito = hitoOf(nj, k => (inS[k] ? git(['show', 'origin/nidaime:shigoto/' + k]) : '')); wake = PC.wakeCount(nj); wakeKazu = PC.wakeKazu(nj); } catch (e) { chokuN = null; } } }
   /* 紙 w1304（v431）：1台目の同時に働ける人数＝~/.claude/idle-wake.js の「const HELPERS = N」（窓のほかの手伝い）＋窓 1。読めない時は載せない（panel-core.js の wakeOf が DAI_HITO の 4・2台目は 12） */
   if (wake) { try { const m = /const HELPERS = ([0-9]+);/.exec(fs.readFileSync(path.join(home, 'idle-wake.js'), 'utf8')); if (m) { wake.hito = { ichidai: Number(m[1]) + 1 }; } } catch (e) { } }
   /* 枠 1222：紙一枚の分（kamiMin）＝枝の shigoto/ に置いた刻から kekka/ に同じ名が返った刻まで（どちらも初めて足した commit の刻）の、新しく置いた方から 10 枚の中央値（分）。endat.js が全部の終わりの 2台目に使う。読めなければ載せない（endat は仮に 20 分） */
   let kamiMin = 0, kamiN = 0; { const la = git(['log', '-n', '300', '--diff-filter=A', '--format=@@%ct', '--name-only', 'origin/nidaime', '--', 'shigoto', 'kekka']); if (la) { let at = 0; const sa = {}, ka = {}; la.split(NL).forEach(l => { const t = l.trim(); if (/^@@[0-9]+$/.test(t)) { at = Number(t.slice(2)); return; } const m = /^(shigoto|kekka)\/([^/]+\.md)$/.exec(t); if (!m) { return; } const o = m[1] === 'shigoto' ? sa : ka; if (!(m[2] in o)) { o[m[2]] = at; } }); const ds = Object.keys(ka).filter(n => sa[n] > 0 && ka[n] >= sa[n]).sort((x, y) => sa[y] - sa[x]).slice(0, 10).map(n => (ka[n] - sa[n]) / 60).sort((x, y) => x - y); if (ds.length) { const h = ds.length >> 1; kamiMin = Math.round((ds.length % 2 ? ds[h] : (ds[h - 1] + ds[h]) / 2) * 10) / 10; kamiN = ds.length; } } }
-  const view = { ...(wake ? { wake: wake } : {}), ...(wakeKazu ? { wakeKazu: wakeKazu } : {}), at: now, fetchedAt: fetchedAt, wait: { n: wait.length, names: wait.slice(0, 8) }, now: cur, last: last, iki: iki, ...(saiki ? { saiki: saiki } : {}), ...(chokuN !== null ? { chokuN: chokuN } : {}), ...(hako ? { hako: hako } : {}), ...(retsu ? { retsu: retsu } : {}), ...(kamiN > 0 ? { kamiMin: kamiMin, kamiN: kamiN } : {}), ...(yasumi ? { yasumi: yasumi } : {}) };
+  const view = { ...(wake ? { wake: wake } : {}), ...(wakeKazu ? { wakeKazu: wakeKazu } : {}), at: now, fetchedAt: fetchedAt, wait: { n: wait.length, names: wait.slice(0, 8) }, now: cur, last: last, iki: iki, ...(saiki ? { saiki: saiki } : {}), ...(chokuN !== null ? { chokuN: chokuN } : {}), ...(hako ? { hako: hako } : {}), ...(retsu ? { retsu: retsu } : {}), ...(hito ? { hito: hito } : {}), ...(kamiN > 0 ? { kamiMin: kamiMin, kamiN: kamiN } : {}), ...(yasumi ? { yasumi: yasumi } : {}) };
   return keep(view, '');
 }
 
@@ -904,7 +923,7 @@ function omosaKick(homeArg, nowArg) {
 }
 
 // 字の組み立ては panel-core.js の物をそのまま出す（panel-check.js・endat の検査が読む口。写しではない）
-module.exports = { omosaOne, omosaView, omosaKick, oitaView, OITA_NG, stallView, nidaimeView, hakoOf, chokuCount, retsuOf, sandaimeView,holdRed, ihenChou, ihenSafe, ihenKey, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
+module.exports = { omosaOne, omosaView, omosaKick, oitaView, OITA_NG, stallView, nidaimeView, hakoOf, chokuCount, retsuOf, hitoOf, sandaimeView,holdRed, ihenChou, ihenSafe, ihenKey, markTame, tameCount, modelView, sentView, sentEst, shelfCapacity, sweepLine, convK, weekJobStep, fuseStep, fuseCalc, fuseUsed, fuseLine, panelView, senkoEpoch: PC.senkoEpoch, omoteLines: PC.omoteLines, uraLines: PC.uraLines, endLine: PC.endLine, endShort: PC.endShort, uraCount: PC.uraCount, boxSpec: PC.boxSpec, uraBusyText: PC.uraBusyText, ntfyOfCard: PC.ntfyOfCard, core: PC };
 
 if (require.main === module) {
   // 使い方：node panel-view.js <state.json の道> [<出し先の道>]  出し先が無ければ標準出力（PowerShell の文字化けを避けるため、見張りは道を渡す）

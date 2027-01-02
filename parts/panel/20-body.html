@@ -223,7 +223,8 @@
     <!-- 枠 853（v343）：「並べ直す」。押すと並べ直しの間になり、釦を二つ続けて押すとその二つの場所が入れ替わる（間の中は釦の働きは走らない）。もう一度押すと終わり、並びはこの端末に残る（kh_btn_order）。長押しや引きずりは使わない（iPhone の Safari で字の選びと重なるため・reports/w853-research.md）。 -->
     <button type="button" class="cpall" id="btnNarabe" aria-pressed="false">並べ直す</button>
     <button type="button" class="cpall" id="btnRecent" aria-expanded="false">棚 0件</button>
-    <button type="button" class="cpall url" id="btnCopyUrl">様子</button>
+    <!-- 紙 w1328-wake-kazu-wake-30（v435・本人 1-2 20:27「様子のボタンをさっきの、10、16か、16列のそれが出るっていうのに、ちょっと作っちゃって」）：「様子」は押すと 16人の今の仕事（#hitoBox）が一人一行で開く・もう一度で閉じる。様子の字を写す・VAIO へ送る働きはこの釦から外した -->
+    <button type="button" class="cpall url" id="btnCopyUrl" aria-expanded="false">様子</button>
     <!-- 紙 w1272（v427・本人 1-1 13:38〜13:51「共通の列っていうボタンを、今全然使ってない指さすっていうボタンから、そっからそのボタンと入れ替えて、」）：「指さす」（#btnPoint）を外し、同じ場所に「共通の列」（#btnRetsu）。押すと #retsuBox が開く -->
     <button type="button" class="cpall" id="btnRetsu" aria-expanded="false">共通の列</button>
   </div>
@@ -276,6 +277,8 @@
   <div id="omosaBox" class="shelfbox omosa-box" hidden></div>
   <!-- 紙 w1272（v427）：「共通の列」を押すと開く箱（列の仕事・段の高い順・一行に 枠の番号・段の名・今やっている台・待ち・簡単な説明・段の釦四つ・panelView.nidaime.retsu）。置き場と同じ箱の形 -->
   <div id="retsuBox" class="shelfbox" hidden></div>
+  <!-- 紙 w1328-wake-kazu-wake-30（v435）：「様子」を押すと開く16人の一覧（1台目 4人・2台目 12人・一人一行・panelView.nidaime.hito を panel-core.js の hitoView で）。置き場と同じ箱の形 -->
+  <div id="hitoBox" class="shelfbox hito-box" hidden></div>
   <!-- 枠 996（v378）：「鳴らし直す」を押すと開く止まった枠の一覧（panelView.stall）。置き場と同じ箱の形 -->
   <div id="narashiBox" class="shelfbox" hidden></div>
   <!-- 枠 1067・1068（v379）：「監視」を押すと開く三台の箱（panel-core.js の kanshiView）。置き場と同じ箱の形 -->

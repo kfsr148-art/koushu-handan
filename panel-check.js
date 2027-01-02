@@ -775,6 +775,19 @@ function probeSource(scene) {
         }, 900);
         return;
       }
+      if (S.hito) {   /* 紙 w1328-wake-kazu-wake-30（v435）：「様子」を押すと16人が一人一行で開く・行が切れない・はみ出さない・もう一度押すと閉じる */
+        var hb = document.getElementById('btnCopyUrl'), hx = document.getElementById('hitoBox');
+        o.hLabel = hb ? txt(hb) : ''; if (hb) { hb.click(); }
+        setTimeout(function () {
+          o.hOpen = !!(hx && !hx.hidden); o.hExp = hb ? hb.getAttribute('aria-expanded') : '';
+          o.hRows = hx ? [].map.call(hx.querySelectorAll('.hito-i'), function (e) { var b = e.getBoundingClientRect(); return { t: txt(e), l: b.left, r: b.right, h: b.height, spill: e.scrollWidth > e.clientWidth + 1 }; }) : [];
+          var bb = hx ? hx.getBoundingClientRect() : null; o.hBox = bb ? { l: bb.left, r: bb.right } : null;
+          o.hOver = document.documentElement.scrollWidth > window.innerWidth + 1;
+          if (hb) { hb.click(); } o.hClosed = !!(hx && hx.hidden);
+          out2(o);
+        }, 300);
+        return;
+      }
       if (S.retsu) {   /* 紙 w1272（v427）：共通の列。指さすの跡の釦の場所と字・押すと列が段の高い順に開く・一行の段の釦（44px・はみ出さない）・鍵の無い時に段の釦を押すと「鍵が無い」（送らない）・もう一度押すと閉じる */
         var rb = document.getElementById('btnRetsu'), bx = document.getElementById('retsuBox');
         var rr = function (id) { var e = document.getElementById(id); if (!e) { return null; } var b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width, h: b.height }; };
@@ -1299,6 +1312,73 @@ function staticParts() {
       if (PVs.indexOf("retsu = retsuOf(nj, k => (inS[k] ? git(['show', 'origin/nidaime:shigoto/' + k]) : ''));") < 0 || PVs.indexOf('...(retsu ? { retsu: retsu } : {})') < 0) { w.push('nidaimeView が narabi.json から retsu を組まない'); }
     }
     if (!w.length) { ok('紙 w1272：retsuOf は済みと箱を除き 1268（3）→1265（2）→1262・1272（0・seq の順）→1177（-1）・台・入った刻・紙の一行目（頭の空行と # を飛ばす・秘密らしい字は捨てる・二行目から先は載せない）・字を絞る／retsuView は 番号・段の名・台・待ち（分）・説明・段の釦四つ（今の段は押せない）・esc／paintRetsu・retsuSend は段の釦で『dan 1268 -1』を一度だけ（送っている間は送らない）・送った／送れない／鍵が無い（送らない）・4 秒で元の字・押せない釦と段 1 は送らない／指さすは無く共通の列の釦と箱が一つ'); } else { ng('紙 w1272：' + w.join('／')); }
+  }
+  /* ---- 紙 w1328-wake-kazu-wake-30（v435・本人 1-2 20:26〜20:27「列がバーッと出るような感じかな。」「16列のそれが出るっていうのに、ちょっと作っちゃって」）：「様子」の釦で開く16人の一覧。
+     panel-view.js の hitoOf（narabi.json の走りの控え hashiru・枠の印 taken から、済んでいない紙を一件ずつ・刻は紙を取った刻）、panel-core.js の hitoView（一人一行・空き・読めない・古い）、
+     panel.html の paintHito（押すと開き・もう一度で閉じる）を作り値で回す。本物の列（koushu-state の origin/nidaime:narabi/narabi.json）が読める所では、同じ人数・同じ枠が出るかも見る。
+     画面の幅（320・375・390px で16行が切れない・はみ出さない）は雲の「紙 w1328-wake-kazu-wake-30 様子の16人」が見る ---- */
+  head('紙 w1328-wake-kazu-wake-30 様子の16人：hitoOf（走っている紙を一件ずつ・刻は取った刻）・hitoView（1台目 4人・2台目 12人を一人一行・空き・読めない・材料が古い）・押すと開き、もう一度で閉じる');
+  {
+    const H = String(html).replace(/\r\n/g, '\n'), w = [], PVh = require(path.join(path.dirname(SRC), 'panel-view.js'));
+    if (typeof PVh.hitoOf !== 'function' || typeof PCORE.hitoView !== 'function') { w.push('hitoOf（panel-view.js）か hitoView（panel-core.js）が無い'); }
+    else {
+      const now = 1798871000;
+      const nj = { items: [
+        { waku: '1154', sumi: { at: 1 }, taken: { by: 'nidaime', at: now - 60 }, kami: ['w1154-x.md'] },
+        { waku: '1328', wake: { by: 'ichidai', at: 1 }, kami: ['w1328-a-wake-1.md', 'w1328-a-wake-2.md', 'w1328-a-wake-3.md'], hashiru: [{ kami: 'w1328-a-wake-1.md', by: 'nidaime', at: now - 720 }, { kami: 'w1328-a-wake-2.md', by: 'ichidai', at: now - 300 }, { kami: 'w1328-a-wake-3.md', by: 'nidaime', at: now - 60 }] },
+        { waku: '1317', taken: { by: 'nidaime', at: now - 3600 }, kami: ['w1317-junban.md'] },
+        { waku: '1316', taken: { by: 'ichidai', at: now - 1800 }, hashiru: [{ kami: 'w1316-kumo-wake-1.md', by: 'ichidai', at: now - 1800 }], kami: ['w1316-kumo.md'] },
+        { waku: '1320', kami: ['w1320-mada.md'] } ] };
+      const PAP = { 'w1328-a-wake-1.md': '# 紙 w1328-a 分け 1：表の直し\n本文の字', 'w1317-junban.md': '\uFEFF\n# 紙 w1317-junban：分けた紙の順番を守る仕組みを足す\n' };
+      const R = PVh.hitoOf(nj, k => PAP[k] || '');
+      if (!(R.n === 5 && R.items.map(x => x.waku + ':' + x.by).join(',') === '1317:nidaime,1316:ichidai,1328:nidaime,1328:ichidai,1328:nidaime')) { w.push('hitoOf の件（済み・まだ誰も取っていない枠を除き、控えのある枠は控えごと・取った古い順）が違う：' + R.items.map(x => x.waku + ':' + x.by).join(',') + '・n=' + R.n); }
+      const r16 = R.items.find(x => x.waku === '1316') || {};
+      if (r16.at !== now - 1800 || r16.kami !== 'w1316-kumo-wake-1.md') { w.push('控え（hashiru）のある枠で枠の印と二重に出すか、刻が取った刻でない：' + JSON.stringify(r16)); }
+      if (/本文の字/.test(JSON.stringify(R))) { w.push('紙の二行目から先を載せる'); }
+      const d = { panelView: { nidaime: { at: now - 60, hito: R, wake: { ichidai: 1, nidaime: 2, hito: { ichidai: 4 } } } } };
+      const V = PCORE.hitoView(d, now), T = V.rows.map(r => r.t);
+      if (V.n !== 16 || T.length !== 16) { w.push('行が16でない：' + T.length); }
+      const want = ['1の1人目 1316 kumo-wake-… 30分', '1の2人目 1328 a-wake-2 5分', '1の3人目 空き', '1の4人目 空き', '2の1人目 1317 分けた紙の順番を守る… 60分', '2の2人目 1328 表の直し 12分', '2の3人目 1328 a-wake-3 1分', '2の4人目 空き', '2の12人目 空き'];
+      const lack = want.filter(x => T.indexOf(x) < 0);
+      if (lack.length) { w.push('一行の字（台の何人目・枠・何の仕事・取ってから何分・空き）が違う：' + lack.join(' ／ ') + ' ← ' + T.slice(0, 8).join(' ／ ')); }
+      if (T.filter(t => / 空き$/.test(t)).length !== 11) { w.push('空きの数が 16−走っている5 の 11 でない'); }
+      const sw = V.rows.filter(r => r.c === 'hito-ima').map(r => r.t.split(' ')[1]).sort().join(',');
+      if (sw !== '1316,1317,1328,1328,1328') { w.push('列で走っている紙と同じ枠が出ない：' + sw); }
+      /* 材料が読めない・古い時は空きと出さない */
+      const M = PCORE.hitoView({}, now);
+      if (M.n !== 16 || !M.mada || M.rows.some(r => / 空き$/.test(r.t)) || !M.rows.every(r => / 読めない$/.test(r.t)) || M.html.indexOf('まだ読めない') < 0) { w.push('材料が無い時に16行を「読めない」で出さない（空きと出す）：' + M.rows.slice(0, 2).map(r => r.t).join(' ／ ')); }
+      const O = PCORE.hitoView({ panelView: { nidaime: { at: now - 2000, hito: R } } }, now);
+      if (!O.old || O.rows.some(r => / 空き$/.test(r.t)) || O.rows.filter(r => /分からない（材料が古い）$/.test(r.t)).length !== 11 || O.html.indexOf('・古い') < 0) { w.push('材料が古い時に空きと出す：' + O.rows.slice(2, 4).map(r => r.t).join(' ／ ')); }
+      /* 人数より走っている紙が多い時は人数を越えて出す・刻の無い紙は「何分か不明」 */
+      const many = { items: [] }; for (let i = 0; i < 6; i++) { many.items.push({ waku: String(1300 + i), by: 'ichidai', kami: 'w' + (1300 + i) + '-x.md', at: i === 5 ? 0 : now - 60 * i, setsu: '' }); }
+      const Mn = PCORE.hitoView({ panelView: { nidaime: { at: now, hito: many } } }, now), T6 = Mn.rows.map(r => r.t);
+      if (Mn.n !== 18 || T6.indexOf('1の1人目 1305 x 何分か不明') < 0 || T6.indexOf('1の2人目 1304 x 4分') < 0 || T6.indexOf('1の6人目 1300 x 0分') < 0) { w.push('人数を越えた紙を出さないか、刻の無い紙の分が違う：' + T6.slice(0, 6).join(' ／ ')); }
+      /* 本物の列が読める所では、同じ人数・同じ枠 */
+      { const cp = require('child_process'), ks = process.env.KS_HOME || path.join(require('os').homedir(), 'Desktop', 'mahjong', 'koushu-state'); let real = null;
+        try { const rr = cp.spawnSync('git', ['-C', ks, 'show', 'origin/nidaime:narabi/narabi.json'], { encoding: 'utf8', timeout: 10000, windowsHide: true }); if (rr.status === 0 && rr.stdout) { real = JSON.parse(String(rr.stdout).replace(/^\uFEFF/, '')); } } catch (e) { real = null; }
+        if (real && Array.isArray(real.items)) {
+          const exp = []; real.items.filter(x => x && typeof x === 'object' && !x.sumi).forEach(x => { const hs = (Array.isArray(x.hashiru) ? x.hashiru : []).filter(h => h && h.kami && h.by); if (hs.length) { hs.forEach(h => exp.push(String(x.waku) + ':' + h.by)); } else if (x.taken && x.taken.by) { exp.push(String(x.waku) + ':' + x.taken.by); } });
+          const Rr = PVh.hitoOf(real, () => ''), Vr = PCORE.hitoView({ panelView: { nidaime: { at: now, hito: Rr } } }, now);
+          const got = Vr.rows.filter(r => r.c === 'hito-ima').map(r => r.t.split(' ')[1] + ':' + (r.dai === 1 ? 'ichidai' : 'nidaime')).sort().join(','), ex = exp.filter(x => /:(ichidai|nidaime)$/.test(x)).sort().join(',');
+          if (got !== ex) { w.push('本物の列と人・枠が合わない：列 ' + ex + ' ／ 様子 ' + got); } else { console.log('    （本物の列：走っている ' + exp.length + '件・行 ' + Vr.n + '）'); }
+        } else { console.log('    （本物の列はこの機械で読めないので作り値だけ）'); } }
+      /* 押すと開き、もう一度で閉じる（paintHito を切り出して回す） */
+      const a = H.indexOf('  var lastHitoD = null, hitoOpen = false;'), b = H.indexOf('  function retsuSend(btn) {');
+      if (a < 0 || b < a) { w.push('paintHito が無い'); }
+      else {
+        const E = { btnCopyUrl: { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }, hitoBox: { hidden: true, innerHTML: '' } };
+        const ctx = new Function('$', 'core', H.slice(a, b) + '\nreturn { paint: paintHito, set: function (v) { hitoOpen = v; }, put: function (x) { lastHitoD = x; } };')(id => E[id] || null, () => PCORE);
+        ctx.put(d); ctx.set(true); ctx.paint();
+        if (E.hitoBox.hidden !== false || E.btnCopyUrl.attrs['aria-expanded'] !== 'true' || (E.hitoBox.innerHTML.match(/class="sh-i hito-i /g) || []).length !== 16) { w.push('開いた時に16行の箱を描かない'); }
+        ctx.set(false); ctx.paint(); if (E.hitoBox.hidden !== true || E.btnCopyUrl.attrs['aria-expanded'] !== 'false') { w.push('閉じない'); }
+      }
+      if (H.indexOf("$('btnCopyUrl').addEventListener('click', function () { hitoOpen = !hitoOpen; paintHito(); });") < 0) { w.push('「様子」を押して開け閉めしない'); }
+      if (H.indexOf('lastHitoD = d; try { paintHito(); } catch (e) { }') < 0) { w.push('state.json を受けた時に16人を描き直さない'); }
+      if ((H.match(/id="hitoBox"/g) || []).length !== 1) { w.push('#hitoBox が一つでない'); }
+      const PVs = fs.readFileSync(path.join(path.dirname(SRC), 'panel-view.js'), 'utf8');
+      if (PVs.indexOf("hito = hitoOf(nj, k => (inS[k] ? git(['show', 'origin/nidaime:shigoto/' + k]) : ''));") < 0 || PVs.indexOf('...(hito ? { hito: hito } : {})') < 0) { w.push('nidaimeView が narabi.json から hito を組まない'); }
+    }
+    if (!w.length) { ok('紙 w1328-wake-kazu-wake-30：hitoOf は済み・まだ取られていない枠を除き走りの控えごとに取った刻で一件ずつ・hitoView は 1台目 4人（窓を入れる）・2台目 12人を一人一行「2の2人目 1328 表の直し 12分」・空き 11・材料が無い時は16行とも「読めない」・古い時は空きの代わりに「分からない（材料が古い）」・人数を越えた紙も出す・押すと開き、もう一度で閉じる'); } else { w.forEach(x => ng('紙 w1328-wake-kazu-wake-30：' + x)); }
   }
   /* ---- 枠 1180（v394）：顔の一番上の「終了予定」の日付が今日（日本の時計）の時だけ頭に「今日 」・今日／明日／きのう・開きっぱなしで日をまたいだ時の付け外し（作り値の時計） ---- */
   head('枠 1180 顔の終了予定が今日なら頭に「今日」');
@@ -2058,10 +2138,11 @@ function staticParts() {
       /* 枠 三百三十二〜三百三十五（v265）：「様子を写す」＝今まで通り写し、最後に vaio-snap.md の番地を一行足し、同時に ntfy の話題へ『vaio-look』＋写した字を送る（待たない）。「共通の列」（紙 w1272：指さすの跡）はそのまま。VAIO の側（yoshi-btn-recv.js・vaio-look.js）は ~/.claude の台本で、手元の作り値で別に確かめた（字面の検査） */
       {
         const hv = fs.readFileSync(SRC, 'utf8');
-        const need = ["VAIO_SNAP_URL = 'https://kfsr148-art.github.io/koushu-state/vaio-snap.md'", "var body = 'vaio-look' + String.fromCharCode(10) + String(panelText || '')", 'vaioSignal(base);', "text + String.fromCharCode(10) + 'VAIOの状態：' + VAIO_SNAP_URL", 'id="btnRetsu" aria-expanded="false">共通の列</button>', "rb.addEventListener('click', function () { retsuOpen = !retsuOpen; paintRetsu(); });", 'try { vaioSignal(statusText()); } catch (xv) { }'];
-        const miss = need.filter(x => hv.indexOf(x) < 0);
-        if (!miss.length && hv.indexOf('function vaioLook') < 0) { ok('「様子を写す」＝写す字の最後に vaio-snap.md の番地を一行・同時に ntfy へ vaio-look＋字を送る／「共通の列」（紙 w1272：指さすの跡）はそのまま（VAIOを見る釦は作らない）'); }
-        else { ng('「様子を写す」の VAIO 合図の字面が足りない：' + miss.join(' ／ ') + (hv.indexOf('function vaioLook') >= 0 ? '（vaioLook が残っている）' : '')); }
+        /* 紙 w1328-wake-kazu-wake-30（v435）：「様子」の釦の写す・送る働き（copyUrl・写す字の最後の vaio-snap.md の番地）は外した。vaio-look は今まで通り「まとめて写す」が送る（ほかの所の働きは残す） */
+        const need = ["var body = 'vaio-look' + String.fromCharCode(10) + String(panelText || '')", 'id="btnRetsu" aria-expanded="false">共通の列</button>', "rb.addEventListener('click', function () { retsuOpen = !retsuOpen; paintRetsu(); });", 'try { vaioSignal(statusText()); } catch (xv) { }'];
+        const miss = need.filter(x => hv.indexOf(x) < 0), gone = ['function copyUrl(', 'copyUrl(this)', 'VAIO_SNAP_URL', 'vaioSignal(base);'].filter(x => hv.indexOf(x) >= 0);
+        if (!miss.length && !gone.length && hv.indexOf('function vaioLook') < 0) { ok('「様子」の釦から写す・VAIO へ送る働きを外した（copyUrl・vaio-snap.md の番地の行が無い）／vaio-look は「まとめて写す」が今まで通り送る／「共通の列」（紙 w1272：指さすの跡）はそのまま（VAIOを見る釦は作らない）'); }
+        else { ng('VAIO 合図の字面：' + (miss.length ? '足りない：' + miss.join(' ／ ') : '') + (gone.length ? '「様子」の前の働きが残っている：' + gone.join(' ／ ') : '') + (hv.indexOf('function vaioLook') >= 0 ? '（vaioLook が残っている）' : '')); }
       }
       /* 枠 三百三十八（v267）：頭の字（猫の横）＝本人が今する事。形は「する事。訳、いつまで」・色は g＝緑・y＝黄・r＝赤。場面ごとの字と色・数はパネルにある物だけ・元の字（headText）はそのまま・全部の元の字に行き先がある、を総当たりで確かめる */
       {
@@ -2743,7 +2824,7 @@ function staticParts() {
       const need = ['var SF_KEY = \'kh_send_fail\';', 'sfAdd(what, 0);', 'say(\'送った\'); sfFlush(tp);', 'ntPub(tp, \'sendfail \' + x.what', 'sfList().forEach(function (x) { o.push(', 'referrerPolicy: \'no-referrer\''];
       const miss = need.filter((t) => H.indexOf(t) < 0);
       if (!miss.length) { ok('枠 848：送れなかった事を控えて異変に出し、次に送れた時に VAIO へ sendfail で知らせる'); } else { ng('枠 848：送れなかった時の控え・異変・知らせの字面が足りない：' + miss.join(' ／ ')); }
-      if (H.indexOf('id="btnCopyUrl">様子</button>') >= 0 && H.indexOf('var back = \'様子\';') >= 0) { ok('枠 849：釦の名は「様子」（押した後に戻る字も「様子」）'); } else { ng('枠 849：釦の名が「様子」でない'); }
+      if (H.indexOf('id="btnCopyUrl" aria-expanded="false">様子</button>') >= 0 && H.indexOf("$('btnCopyUrl').addEventListener('click', function () { hitoOpen = !hitoOpen; paintHito(); });") >= 0) { ok('枠 849：釦の名は「様子」（紙 w1328-wake-kazu-wake-30：押すと16人の一覧を開け閉めする）'); } else { ng('枠 849：釦の名が「様子」でないか、押して16人の一覧を開け閉めしない'); }
       /* 枠 853（v343）：並べ直す釦。二つ続けて押すと入れ替え・間の中は釦の働きを止める（捕まえる側で止める）・並びは kh_btn_order・各段の数は変わらない（一つと一つの入れ替え） */
       if (H.indexOf('id="btnNarabe"') >= 0 && H.indexOf("document.querySelector('.shotsrow.btn4row')") >= 0 && H.indexOf("KEY = 'kh_btn_order'") >= 0 && H.indexOf("ev.preventDefault(); ev.stopPropagation();") >= 0 && H.indexOf("}, true);") >= 0 && H.indexOf('.narabe-on .btn4row > .cpall') >= 0) { ok('枠 853：並べ直す釦（二つ続けて押すと入れ替え・間の中は釦の働きを止める・並びはこの端末の kh_btn_order）'); }
       else { ng('枠 853：並べ直す釦の字面が無い'); }
@@ -3821,6 +3902,28 @@ try {
       if (why.length) { ng(w + 'x' + h + '：' + why.join('／')); } else { ok(w + 'x' + h + '：二段目の四つ目（様子の右隣・指さすの跡）に「共通の列」・押すと 1268（ニンニクマシマシ）→1265→1272→1177（ニンニク少なめ）・一行に 番号・段の名・台・待ち・説明・段の釦四つ（44px 以上・はみ出さない・今の段は押せない）・鍵の無い時は「鍵が無い」で送らない・もう一度押すと閉じる'); }
     }
   }
+  /* ---- 紙 w1328-wake-kazu-wake-30（v435）：「様子」を押すと16人（1台目 4人・2台目 12人）が一人一行で開く。320・375・390px で16行が切れない・はみ出さない・もう一度押すと閉じる ---- */
+  head('紙 w1328-wake-kazu-wake-30 様子の16人（押すと16行・切れない・はみ出さない・もう一度で閉じる・iPhone の幅）');
+  {
+    const nowS = Math.floor(Date.now() / 1000), its = [];
+    for (let i = 0; i < 4; i++) { its.push({ waku: String(1320 + i), by: 'ichidai', kami: 'w' + (1320 + i) + '-nagai-namae-no-kami-wake-' + (i + 1) + '.md', at: nowS - 600 * (i + 1), setsu: '紙 w' + (1320 + i) + ' 分け ' + (i + 1) + '：公開のパネルの様子の釦をとても長い名前の仕事に作り替える' }); }
+    for (let i = 0; i < 12; i++) { its.push({ waku: String(1300 + i), by: 'nidaime', kami: 'w' + (1300 + i) + '-x-wake-' + (i + 10) + '.md', at: nowS - 60 * (120 + i), setsu: '' }); }
+    const sc = { state: Object.assign({}, ST['手待ち'], { at: nowS, panelView: { nidaime: { at: nowS - 60, fetchedAt: nowS - 60, wait: { n: 0 }, iki: { at: nowS - 60, freeMb: 1024 }, hito: { n: 16, items: its } } } }), notices: [], usage: U_OK, hito: true, settle: 1500 };
+    for (const [w, h] of [[390, 844], [375, 667], [320, 568]]) {
+      const r = run(tmp, sc, w, h);
+      if (!r) { ng(w + 'x' + h + '：測れない（様子の16人）'); continue; }
+      const why = [], R = r.hRows || [];
+      if (r.hLabel !== '様子') { why.push('釦の字が「様子」でない（' + r.hLabel + '）'); }
+      if (!r.hOpen || r.hExp !== 'true') { why.push('押しても16人が開かない'); }
+      if (R.length !== 16) { why.push('行が16でない（' + R.length + '）'); }
+      if (R.filter(x => / [0-9]+分$/.test(x.t)).length !== 16 || !R.some(x => x.t.indexOf('2の1人目 1311 x-wake-21 ') === 0) || !R.some(x => x.t.indexOf('2の12人目 1300 x-wake-10 ') === 0) || !R.some(x => x.t.indexOf('1の1人目 1323 ') === 0)) { why.push('一行の字（台の何人目・枠・仕事・分）が違う：' + R.slice(0, 2).map(x => x.t).join(' ／ ')); }
+      if (R.some(x => x.spill)) { why.push('行の字が切れる（中で溢れる）'); }
+      if (R.some(x => x.r > w + 1 || x.l < -1) || (r.hBox && (r.hBox.r > w + 1 || r.hBox.l < -1))) { why.push('行か箱が横にはみ出す'); }
+      if (r.hOver) { why.push('画面が横に溢れる'); }
+      if (r.hClosed !== true) { why.push('もう一度押しても閉じない'); }
+      if (why.length) { ng(w + 'x' + h + '：' + why.join('／')); } else { ok(w + 'x' + h + '：「様子」を押すと16人が一人一行（1の1人目〜2の12人目・枠・仕事・分）・字は切れず横にはみ出さない・もう一度押すと閉じる'); }
+    }
+  }
   /* ---- ⑥⑦ 終了予定（黄色い帯の刻）：v173 で帯を外したので測る相手が無い ---- */
 
 
@@ -4310,11 +4413,12 @@ head('⑰ v118 の三つ（過去の札・訴えの行・最後に受けた枠�
     } catch (e) { ng('様子を写す … statusText が回らない：' + e.message); return; }
     const want = [['表の仕事', '表の仕事：作り値の件名（作業中）'], ['段', '段：1/4　作り値の段'], ['始まり', '始まり：'], ['全部終わる見込み（表・裏方）', '表の仕事の全部終わる見込み：'], ['裏方の全部終わる見込み', '裏方の全部終わる見込み：'],['裏方の下請け', '下請け 動作中：23:39〜　作り値の下請け'], ['裏方の雲', '雲 落ちた：23:28〜23:32　自動検査と配信（落ちた段：速い版）'], ['現況の行', '現況：待機中 ／ 本体v'], ['状態', '状態：待機中／作り値の件名'], ['最終確認', '最終確認23:20'], ['最後の合図と刻', '最後の合図：idle_prompt（'], ['遠隔の名と pid', '遠隔：koushu-handan-93・pid 6308'], ['赤い行', '赤い行：止まっとるかも：作り値の赤い行'], ['一番新しい札の刻と題', '「👀 作り値の新しい札」'], ['押した刻', '押した刻：']];
     const miss = want.filter(w => txt.indexOf(w[1]) < 0).map(w => w[0]);
-    const cp = H.slice(H.indexOf('  function copyUrl(btn) {'), H.indexOf('  function copyWait(btn)'));
-    if (miss.length) { ng('様子を写す … 字に無い：' + miss.join('・')); }
-    else if (cp.indexOf('var text = statusText();') < 0 || cp.indexOf('writeText(text)') < 0) { ng('様子を写す … 写す手が押した直後に statusText() を組んで写していない'); }
-    else if (/raw\.githubusercontent|notices\.json/.test(cp) || H.indexOf('>URLを写す<') >= 0 || H.indexOf('>様子<') < 0) { ng('様子を写す … 固定名の番地か前の釦の名が残っている'); }
-    else { ok('様子を写すは現況の行（番地なし）＋表の仕事＋裏方＋六つを同期で字にして写す（札0件でも写せる）'); }
+    /* 紙 w1328-wake-kazu-wake-30（v435）：「様子」の釦はもう写さない（copyUrl は外した）。statusText は「まとめて写す」（vaio-look）と指さすが使うので、字の中身は今まで通り見る */
+    if (miss.length) { ng('様子の字（statusText）… 字に無い：' + miss.join('・')); }
+    else if (H.indexOf('  function copyUrl(btn) {') >= 0 || H.indexOf('copyUrl(this)') >= 0) { ng('様子の字 … 「様子」の釦に前の写す働き（copyUrl）が残っている'); }
+    else if (H.indexOf('vaioSignal(statusText())') < 0) { ng('様子の字 … 「まとめて写す」が statusText を vaio-look で送らない（ほかの所の働きは残す）'); }
+    else if (H.indexOf('>URLを写す<') >= 0 || H.indexOf('>様子<') < 0) { ng('様子の字 … 前の釦の名が残っているか「様子」の釦が無い'); }
+    else { ok('様子の字（statusText・まとめて写すと指さすが使う）は現況の行（番地なし）＋表の仕事＋裏方＋六つを同期で組む（札0件でも組める）・「様子」の釦からは写す働きを外した'); }
   })();
   /* 版の三箇所（作法4）。ここも字面で切り出す。 */
   function pick(src, head, tail) {
