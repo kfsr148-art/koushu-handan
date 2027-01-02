@@ -1,0 +1,25 @@
+diff --git a/panel-core.js b/panel-core.js
+--- a/panel-core.js
++++ b/panel-core.js
+@@ -1040,6 +1040,12 @@
+   }
+   /* 紙 w1270（v425・本人 1-1 13:26〜13:28「返事パネルに箱を置いて」）：列からこぼれた枠の箱。nv＝panelView.nidaime（hako＝panel-view.js の hakoOf・{ n, items: [{ waku, kami, why, at }] }）。
+      返す物：{ n, t（釦の字「箱 N件」）, html（開いた箱の中身・一件ごとに 枠の番号・紙の名・取れなかった訳） }。hako が無い時は 0 件で「まだ数えていない」 */
++  /* 紙 w1335-wake-mieru-wake-5（本人 1-2 22:31）：箱の行の紙の名の後に、分けた枠なら分けた紙の枚数（panel-view.js の hakoOf の wakeMai）。1 なら「1枚のまま」。wakeMai の無い枠（分けていない・古い形）は何も足さない */
++  function hakoMai(x) {
++    var m = Number(x && x.wakeMai);
++    if (!x || x.wakeMai == null || !isFinite(m) || m < 1 || Math.floor(m) !== m) { return ''; }
++    return m === 1 ? '　1枚のまま' : '　分け ' + m + '枚';
++  }
+   function hakoView(nv) {
+     var hk = (nv && nv.hako && typeof nv.hako === 'object') ? nv.hako : null;
+     var its = (hk && Array.isArray(hk.items)) ? hk.items.filter(function (x) { return x && typeof x === 'object'; }) : [];
+@@ -1047,7 +1053,7 @@
+     if (!hk) { return { n: 0, t: '箱 0件', html: head + '<p class="sh-i hako-mada">まだ数えていない</p>' }; }
+     var body = its.length ? its.map(function (x) {
+       var km = Array.isArray(x.kami) ? x.kami : [];
+-      return '<p class="sh-i hako-i"><span class="sh-t">枠 ' + omosaEsc(x.waku) + '　' + (km.length ? km.map(omosaEsc).join('・') : '紙の名なし') + '</span><span class="sh-m">取れなかった訳：' + omosaEsc(x.why || '不明') + '</span></p>';
++      return '<p class="sh-i hako-i"><span class="sh-t">枠 ' + omosaEsc(x.waku) + '　' + (km.length ? km.map(omosaEsc).join('・') : '紙の名なし') + hakoMai(x) + '</span><span class="sh-m">取れなかった訳：' + omosaEsc(x.why || '不明') + '</span></p>';
+     }).join('') : '<p class="sh-i">箱は空です。</p>';
+     return { n: n, t: '箱 ' + n + '件', html: head + body };
+   }
