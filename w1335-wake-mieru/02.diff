@@ -1,0 +1,15 @@
+diff --git a/panel-view.js b/panel-view.js
+index c3d6d6d..4b6e79c 100644
+--- a/panel-view.js
++++ b/panel-view.js
+@@ -711,7 +711,9 @@ function hakoOf(nj) {
+     if (n1.length) { why.push('1台目に無い：' + n1.join('・')); }
+     if (n2.length) { why.push('2台目に無い：' + n2.join('・')); }
+     const hi = (x.hakoIri && typeof x.hakoIri === 'object') ? x.hakoIri : {};
+-    return { waku: safe(x.waku, 8), kami: (Array.isArray(x.kami) ? x.kami : []).map(k => safe(k, 60)).filter(Boolean).slice(0, 4), why: why.join(' ／ '), at: Math.floor(Number(hi.at) || 0) };
++    /* 紙 w1335-wake-mieru-wake-2：分けた枠（kakari.js wakeru の x.wake・箱へは項目のまま移る）は分けた紙の枚数 wakeMai（wakeKai の kami の重ならない名の数・wakeKai が無ければ x.wake.kami の数）。1 なら1枚のまま。分けていない枠は載せない */
++    const wn = new Set(); if (x.wake && typeof x.wake === 'object') { (Array.isArray(x.wakeKai) && x.wakeKai.length ? x.wakeKai : [x.wake]).forEach(r => (r && Array.isArray(r.kami) ? r.kami : []).forEach(k => { const s = safe(k, 80); if (s) { wn.add(s); } })); }
++    return Object.assign({ waku: safe(x.waku, 8), kami: (Array.isArray(x.kami) ? x.kami : []).map(k => safe(k, 60)).filter(Boolean).slice(0, 4), why: why.join(' ／ '), at: Math.floor(Number(hi.at) || 0) }, wn.size ? { wakeMai: wn.size } : {});
+   });
+   return { n: A.length, items: items };
+ }
