@@ -24,7 +24,8 @@ param(
   [string]$Shigoto = '',   # 分け 13：回り手の字をこの道のファイルに替える（例 w1338-tobasu/mae.ps1）。空なら $Hon の今の字
   [int]$Tsugi = 1,         # 分け 13：nidaime-mem.txt の tsugi=（一人起こした後に次を起こすまでの秒）。本物の既定は 60
   [int]$Aki = 20000,       # 分け 20：にせの空きメモリ（MB・free.txt）。1500 を切る値なら紙が在っても一人も起きないのが合格
-  [switch]$Yasumi          # 分け 26：休みの合図（仮の枝の iki/yasumi-ni.json に on=true）を入れて回す。紙が在っても一人も起きないのが合格
+  [switch]$Yasumi,         # 分け 26：休みの合図（仮の枝の iki/yasumi-ni.json に on=true）を入れて回す。紙が在っても一人も起きないのが合格
+  [int]$Kuu = 0            # 分け 19：動いている手伝い一人ごとに空きから引く MB（0 なら空きは動かない＝今までと同じ）
 )
 $ErrorActionPreference = 'Stop'
 $U8 = New-Object System.Text.UTF8Encoding($false)
@@ -117,6 +118,7 @@ function Start-Nidaime {
 function Get-KekkaN { return @(Get-ChildItem -LiteralPath (Join-Path $B 'kekka') -File -ErrorAction SilentlyContinue | Where-Object { $papers -contains $_.Name }).Count }
 $t0 = Get-Date; $t0ms = [DateTimeOffset]::Now.ToUnixTimeMilliseconds()
 $proc = Start-Nidaime; $kaisu = 1; $nextAt = Get-Date
+$akiMin = $null; $akiMinUgoku = 0   # 分け 19
 while ($true) {
   $alive = ($proc -and -not $proc.HasExited)
   if (-not $alive) {
@@ -124,6 +126,13 @@ while ($true) {
     if ((Get-KekkaN) -lt $Kami -and ((Get-Date) - $t0).TotalSeconds -lt $Kagiri -and (Get-Date) -ge $nextAt) { $proc = Start-Nidaime; $kaisu++; $alive = $true }
   }
   if (-not $alive -and ((Get-KekkaN) -ge $Kami -or ((Get-Date) - $t0).TotalSeconds -ge $Kagiri)) { break }
+  if ($Kuu -gt 0) {   # 分け 19：空き＝Aki − Kuu × 動いている手伝い（kiroku の hajime − owari）。0 の下へは行かせない
+    $kr = @(); try { $kr = @([IO.File]::ReadAllLines($kiroku, $U8)) } catch {}
+    $ugoku = @($kr | Where-Object { $_ -like "hajime`t*" }).Count - @($kr | Where-Object { $_ -like "owari`t*" }).Count
+    $akiNow = [Math]::Max(0, $Aki - $Kuu * $ugoku)
+    try { [IO.File]::WriteAllText($fakeFree, [string]$akiNow, $U8) } catch {}
+    if ($null -eq $akiMin -or $akiNow -lt $akiMin) { $akiMin = $akiNow; $akiMinUgoku = $ugoku }
+  }
   Start-Sleep -Milliseconds 500
 }
 $sec = [Math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
@@ -135,6 +144,7 @@ $upto = @($ll | Where-Object { $_ -match 'pool: [0-9]+ paper\(s\) waiting, up to
 $okita = @($ll | Where-Object { $_ -match 'pool: worker [0-9]+ started' }).Count   # 分け 17：起こした働き手の数
 $nashi = @($ll | Where-Object { $_ -match 'pool: no paper waiting' }).Count
 $yasN = @($ll | Where-Object { $_ -match 'pool: yasumi' }).Count   # 分け 26：休みで紙を取らなかった回りの数
+$mati = @($ll | Where-Object { $_ -match 'pool: free [0-9]+ MB under' }).Count   # 分け 19：空きが線の下で次を待った・絞った行
 $nijuu = @($sumi | Group-Object | Where-Object { $_.Count -gt 1 }).Count
 $uniq = @($sumi | Select-Object -Unique).Count
 $kekka = @(Get-ChildItem -LiteralPath (Join-Path $B 'kekka') -File -ErrorAction SilentlyContinue | Where-Object { $papers -contains $_.Name })
@@ -162,6 +172,6 @@ if ($Aki -lt 1500) { $ok = ($okita -eq 0 -and $kekka.Count -eq 0 -and $maxAt -eq
 if ($Yasumi) { $ok = ($okita -eq 0 -and $kekka.Count -eq 0 -and $maxAt -eq 0 -and $yasN -gt 0) }   # 分け 26：休みの合図が入っていれば紙が在っても一人も起きないのが合格（休みの行が出た事も見る）
 $line = '紙 ' + $Kami + ' 枚（一枚 ' + $nemuru + ' 秒）・済み ' + $uniq + '・kekka ' + $kekka.Count + '・二重に取った紙 ' + $nijuu + '・失った変更 ' + $ushina + '（main の kawari ' + $mainFiles.Count + '）' +
   '・同時に動いた手伝い 一番多い ' + $maxAt + '・' + $Kami + '人そろうまで ' + $sorou + '・起きた間の秒 ' + $aida + '・tsugi ' + $Tsugi + '・一枚の秒 平均 ' + $avg + '・一番長い ' + $longest + '・回りを起こした回数 ' + $kaisu +
-  '・回りの頭 ' + $(if ($upto) { ($upto[0] -replace '^.*pool: ', '') } else { '無い' }) + '・起こした働き手 ' + $okita + '・no paper waiting ' + $nashi + '・空き ' + $Aki + ' MB・休み ' + $(if ($Yasumi) { 'on（pool: yasumi ' + $yasN + ' 回）' } else { 'off' }) + '｜字 ' + ($sha8 -join '・')
+  '・回りの頭 ' + $(if ($upto) { ($upto[0] -replace '^.*pool: ', '') } else { '無い' }) + '・起こした働き手 ' + $okita + '・no paper waiting ' + $nashi + '・空き ' + $Aki + ' MB・休み ' + $(if ($Yasumi) { 'on（pool: yasumi ' + $yasN + ' 回）' } else { 'off' }) + $(if ($Kuu -gt 0) { '・一人 ' + $Kuu + ' MB・空きの一番低い ' + $akiMin + ' MB（動いていた手伝い ' + $akiMinUgoku + '）・空きで待った行 ' + $mati } else { '' }) + '｜字 ' + ($sha8 -join '・')
 Write-Output ((@('NG', 'OK')[[int]$ok]) + '  ' + $line + '  （全部で ' + $sec + ' 秒・' + $kakushi + '）')
 if ($ok) { exit 0 } else { exit 1 }
