@@ -1,8 +1,94 @@
 diff --git a/kakari.js b/kakari.js
-index 63ab4f7..0caa23f 100644
+index 63ab4f7..ca3f4fc 100644
 --- a/kakari.js
 +++ b/kakari.js
-@@ -498,6 +498,31 @@ function tochuu(st, who, waku, kamiPath, moto) {
+@@ -104,6 +104,43 @@ function ghStore() {
+       if (/\b409\b|\b422\b|does not match|sha.*wasn't supplied|is at [0-9a-f]+ but expected/i.test((r.stderr || '') + (r.stdout || ''))) return 'butsukatta';
+       return 'dame';
+     },
++    // 枠 1327（紙 w1327-juuroku-wake-wake-6）：何枚もの紙と列を一回の押し（一つの commit・枝の先を早送りだけで進める）で置く。
++    //   build(<p の今の字 | null>, <dirs にある名の Set>) → [{p, text}…]（置く物）| null（置かない）。全部入るか、全部入らないか。
++    //   返り：'ok' | 'kakanai' | { dame, why }。先が動いていたら読み直して作り直す（35 秒で切る）
++    matome(p, dirs, build) {
++      const end = Date.now() + 35000, js = r => { try { return JSON.parse(r.stdout); } catch (e) { return null; } };
++      for (let i = 0; i < 8 && Date.now() < end; i++) {
++        const rr = gh(['api', 'repos/' + REPO + '/git/ref/heads/' + BRANCH]), ref = rr.status === 0 && js(rr);
++        if (!ref || !ref.object) return { dame: true, why: '枝の先が読めない' };
++        const c = ref.object.sha, rt = gh(['api', 'repos/' + REPO + '/git/trees/' + c + '?recursive=1']), t = rt.status === 0 && js(rt);
++        if (!t || !Array.isArray(t.tree)) return { dame: true, why: '木が読めない' };
++        let ents = t.tree;
++        if (t.truncated) {   // 大きすぎて一度に来ない時は、要る所（p の在る所と dirs）だけ読み直す
++          ents = [];
++          for (const dd of [path.posix.dirname(p)].concat(dirs)) {
++            const e1 = t.tree.find(x => x.type === 'tree' && x.path === dd); if (!e1) continue;
++            const r2 = gh(['api', 'repos/' + REPO + '/git/trees/' + e1.sha]), t2 = r2.status === 0 && js(r2);
++            if (!t2 || !Array.isArray(t2.tree) || t2.truncated) return { dame: true, why: dd + ' が読めない' };
++            ents = ents.concat(t2.tree.map(x => Object.assign({}, x, { path: dd + '/' + x.path })));
++          }
++        }
++        const have = new Set(ents.filter(x => x.type === 'blob' && dirs.includes(path.posix.dirname(x.path))).map(x => path.posix.basename(x.path)));
++        const eP = ents.find(x => x.type === 'blob' && x.path === p);
++        let cur = null;
++        if (eP) { const rb = gh(['api', 'repos/' + REPO + '/git/blobs/' + eP.sha]), b = rb.status === 0 && js(rb); if (!b) return { dame: true, why: p + ' が読めない' }; cur = Buffer.from(String(b.content || '').replace(/\s/g, ''), 'base64').toString('utf8'); }
++        const oku = build(cur, have);
++        if (!oku) return 'kakanai';
++        const rn = gh(['api', '-X', 'POST', 'repos/' + REPO + '/git/trees', '--input', '-'], JSON.stringify({ base_tree: t.sha, tree: oku.map(o => ({ path: o.p, mode: '100644', type: 'blob', content: o.text })) })), nt = rn.status === 0 && js(rn);
++        if (!nt || !nt.sha) return { dame: true, why: '木を作れない（何も置いていない）' };
++        const rc = gh(['api', '-X', 'POST', 'repos/' + REPO + '/git/commits', '--input', '-'], JSON.stringify({ message: 'narabi ' + p + ' (' + me() + ')', tree: nt.sha, parents: [c] })), nc = rc.status === 0 && js(rc);
++        if (!nc || !nc.sha) return { dame: true, why: 'commit を作れない（何も置いていない）' };
++        const ru = gh(['api', '-X', 'PATCH', 'repos/' + REPO + '/git/refs/heads/' + BRANCH, '--input', '-'], JSON.stringify({ sha: nc.sha, force: false }));
++        if (ru.status === 0) return 'ok';
++        if (!/\b409\b|\b422\b|fast.forward/i.test((ru.stderr || '') + (ru.stdout || ''))) return { dame: true, why: '枝の先を進められない（何も置いていない）' };
++        sleepMs(50 + Math.floor(Math.random() * 300));   // 先が動いた＝ぶつかった：読み直す
++      }
++      return { dame: true, why: '一度に置けなかった（ぶつかり続けた・何も置いていない）' };
++    },
+     // 枠 1175：枝の dir の中の名を並べる（無い所は []・読めなければ null）。回し手の Get-Names と同じく Git Trees（上限なし）、分からない時は contents（上限 1000）
+     list(dir) {
+       const r1 = gh(['api', 'repos/' + REPO + '/git/trees/' + BRANCH]);
+@@ -145,6 +182,19 @@ function dirStore(root) {
+         fs.writeFileSync(f(p), text); return 'ok';
+       });
+     },
++    matome(p, dirs, build) {   // 枠 1327 分け 6：ghStore.matome と同じ口。p の錠の中で読み・作り・置く（-wake- の紙を作るのはこの錠の中だけ）・押し一回ぶん待つ
++      return lock(p, () => {
++        let cur = null; try { cur = fs.readFileSync(f(p), 'utf8'); } catch (e) { cur = null; }
++        const have = new Set();
++        for (const dd of dirs) { try { for (const e of fs.readdirSync(f(dd), { withFileTypes: true })) if (e.isFile()) have.add(e.name); } catch (e) { } }
++        const oku = build(cur, have);
++        if (!oku) return 'kakanai';
++        if (oku.some(o => o.p !== p && fs.existsSync(f(o.p)))) return { dame: true, why: '置く名がもう在る（何も置いていない）' };
++        if (process.env.KAKARI_SLOW_MS) sleepMs(Number(process.env.KAKARI_SLOW_MS));
++        for (const o of oku) { fs.mkdirSync(path.dirname(f(o.p)), { recursive: true }); fs.writeFileSync(f(o.p), o.text); }
++        return 'ok';
++      });
++    },
+     list(dir) {   // 枠 1175：置き場の dir の中のファイルの名（錠の .lock は外す）。無い所は []・作り値 <dir>.fail が在れば null（読めない）
+       if (fs.existsSync(f(dir) + '.fail')) return null;
+       try { return fs.readdirSync(f(dir), { withFileTypes: true }).filter(e => e.isFile()).map(e => e.name); } catch (e) { return []; }
+@@ -183,6 +233,21 @@ function kawaru(st, p, empty, fn) {
+   }
+   return { dame: true, why: '12 回ぶつかった' };
+ }
++// 枠 1327 分け 6：kawaru と同じ読み→直すを、fn が返す res.oku（[{p, text}]）の紙と列を一回の押しで置く（st.matome・全部入るか全部入らないか）
++function kawaruMatome(st, p, empty, dirs, fn) {
++  if (typeof st.matome !== 'function') return { dame: true, why: '置き場に一度に置く口が無い（何も置いていない）' };
++  let doc = null, res = null;
++  const w = st.matome(p, dirs, (text, have) => {
++    doc = text != null ? JSON.parse(text) : JSON.parse(JSON.stringify(empty));
++    res = fn(doc, have);
++    if (!res || res.kakanai) return null;
++    const oku = res.oku || []; delete res.oku;
++    return oku.concat([{ p, text: JSON.stringify(doc, null, 1) + '\n' }]);
++  });
++  if (w === 'ok') { if (p === P_NARABI) hataUtsusu(doc); return res; }
++  if (w === 'kakanai') { if (p === P_NARABI && doc && !(res && res.dame)) hataUtsusu(doc); return res || {}; }
++  return { dame: true, why: (w && w.why) || '一度に置けなかった（何も置いていない）' };
++}
+ 
+ // ---- 列 ----
+ // 枠 1167：段は四つ。3＝最優先（印：最優先）＞ 2＝優先（印：優先）＞ 1＝仕組み（印：速さ）＞ 0＝ほか。段の中は着いた順。
+@@ -498,6 +563,31 @@ function tochuu(st, who, waku, kamiPath, moto) {
  const WAKE_FUN = kimari('kakari.WAKE_FUN', 30);   // 一人で持ってよい分（過ぎたら残りを分ける・分けられなければ訳を書いて続け、また30分で見直す）
  const kamiNa = s => String(s || '').replace(/^.*[\\/]/, '');
  const isWakeMono = k => /-wake-[0-9]+(-tsuzuki-[0-9]+)*\.md$/i.test(String(k || ''));   // 分けてできた紙（とその続き）
@@ -34,7 +120,7 @@ index 63ab4f7..0caa23f 100644
  // この台がその紙（kami を省けば枠）を持ち始めた刻。持っていなければ null
  const motsuKara = (x, who, kami) => {
    const k = kamiNa(kami), h = k ? (x.hashiru || []).find(y => y.kami === k && y.by === who) : null;
-@@ -511,8 +536,9 @@ function miruOf(x, who, kami) {
+@@ -511,8 +601,9 @@ function miruOf(x, who, kami) {
    if (t0 == null) return null;
    const now = nowS(), nai = (x.wakenai || []).filter(r => r.by === who && (r.kami || '') === k && Number(r.at) >= t0);
    const last = nai.length ? Number(nai[nai.length - 1].at) : null, since = last == null ? t0 : last;
@@ -46,7 +132,7 @@ index 63ab4f7..0caa23f 100644
  }
  // 枠 1317：どの紙がどの紙の後か。--jun＝並べた順（二枚目は一枚目の後…）。紙の字の「分け N が済んでから」「分け N（…）が済んで」「分け N の後」も同じに読む（N＝この wakeru で並べた N 枚目）
  const JUN_RE = /分け\s*([0-9０-９]+)\s*(?:[（(][^）)\n]*[）)])?\s*(?:の紙)?\s*(?:が|を)?\s*(?:済ん|済み|済む|終わ|の後)/g;
-@@ -533,13 +559,16 @@ function wakeru(st, who, waku, paths, moto, jun) {
+@@ -533,32 +624,30 @@ function wakeru(st, who, waku, paths, moto, jun) {
    if (!x0 || x0.sumi) return { dame: true, why: '列に無いか済んだ枠' };
    const mt = kamiNa(moto), mi0 = (x0.kami || []).filter(k => !(x0.kamiSumi || []).includes(k));
    if (x0.taken ? x0.taken.by !== who : !(x0.wake && mt && motsuKara(x0, who, mt) != null)) return x0.wake && !mt ? { dame: true, mouWaketa: true, why: 'もう分けた枠（分けた枠は --moto <持っている紙> で、30分持った残りだけを分ける）' } : { dame: true, why: '自分の取った枠ではない' };
@@ -64,7 +150,45 @@ index 63ab4f7..0caa23f 100644
    const cand = [mt, mi0.slice(-1)[0]].map(s => String(s || ''));
    let base = cand.find(s => isKami(s) && wakuOfKami(s) === w) || ('w' + w + '-kami.md');
    base = base.replace(/\.md$/i, '').replace(/(-(tsuzuki|wake)-[0-9]+)+$/, '');   // 枠 1302：分けた紙の残りも同じ並びの名（<元>-wake-N）
-@@ -584,7 +613,8 @@ function wakenai(st, who, waku, kami, why) {
+-  const have = new Set([].concat(st.list(KAMI_DIR) || [], st.list(KEKKA_DIR) || [], st.list(TEMACHI_DIR) || []));
+-  const names = []; let k = 1;
+-  for (const t of texts) {
+-    let name = null;
+-    for (; k <= 999 && !name; k++) {
+-      const nm = base + '-wake-' + k + '.md';
+-      if (have.has(nm)) continue;
+-      const r = st.put(KAMI_DIR + '/' + nm, t, null);   // sha 無し＝無い時だけ作る
+-      if (r === 'ok') name = nm; else if (r === 'dame') return { dame: true, why: KAMI_DIR + '/' + nm + ' を置けない', oita: names };
+-    }
+-    if (!name) return { dame: true, why: '分けた紙の名が空かない', oita: names };
+-    names.push(name);
+-  }
+-  return kawaru(st, P_NARABI, EMPTY_N, d => {
++  // 枠 1327 分け 6：紙を一枚ずつ押さず、紙の全部と列の書き換えを一回の押しで置く（途中で切れても紙だけ残らない）
++  return kawaruMatome(st, P_NARABI, EMPTY_N, [KAMI_DIR, KEKKA_DIR, TEMACHI_DIR], (d, have) => {
+     const x = d.items.find(y => y.waku === w);
+-    if (!x || x.sumi || (x.taken ? x.taken.by !== who : !(x.wake && mt && motsuKara(x, who, mt) != null))) return { kakanai: true, dame: true, why: '自分の持っている紙ではない（紙は shigoto/ に置いた）', kami: names };
++    if (!x || x.sumi || (x.taken ? x.taken.by !== who : !(x.wake && mt && motsuKara(x, who, mt) != null))) return { kakanai: true, dame: true, why: '自分の持っている紙ではない（紙も置いていない）' };
++    const names = []; let k = 1;
++    for (let i = 0; i < texts.length; i++) {
++      let name = null;
++      for (; k <= 999 && !name; k++) { const nm = base + '-wake-' + k + '.md'; if (!have.has(nm)) name = nm; }
++      if (!name) return { kakanai: true, dame: true, why: '分けた紙の名が空かない（紙も置いていない）' };
++      names.push(name);
++    }
+     const ks0 = x.kamiSumi || [], mi = (x.kami || []).filter(k2 => !ks0.includes(k2));
+     const moto2 = mt ? (mi.includes(mt) ? [mt] : []) : mi;
+     const t1 = motsuKara(x, who, mt), shu = t1 != null && nowS() - t1 >= WAKE_FUN * 60 ? '30' : 'toru';
+@@ -572,7 +661,7 @@ function wakeru(st, who, waku, paths, moto, jun) {
+     x.wakeKai = (x.wakeKai || []).concat([{ by: who, at: nowS(), shu, kami: names, moto: moto2 }]);   // 枠 1302：分けた回（toru＝取ってすぐ・30＝30分持って残りを）
+     x.taken = null;   // 分けた枠は枠の印を持たない（ほかの紙を走らせていれば、その紙は hashiru でこの台の物のまま）
+     kirokuKaku(d, Object.assign({ ji: 'wakeru', waku: x.waku, by: who, n: names.length, shu }, Object.keys(ed).length ? { jun: Object.keys(ed).length } : {}));
+-    return Object.assign({ waketa: x.waku, kami: names, moto: moto2, aki: wakeAki(x).length, shu }, Object.keys(ed).length ? { ato: ed } : {});
++    return Object.assign({ waketa: x.waku, kami: names, moto: moto2, aki: wakeAki(x).length, shu, oku: names.map((n, i) => ({ p: KAMI_DIR + '/' + n, text: texts[i] })) }, Object.keys(ed).length ? { ato: ed } : {});
+   });
+ }
+ // 枠 1302：分けられない時の訳（--wake <訳>）。持っている紙のままで続ける。訳は項目の wakenai に数え、mite は30分後にまた訊く
+@@ -584,7 +673,8 @@ function wakenai(st, who, waku, kami, why) {
      if (!x || x.sumi) return { kakanai: true, dame: true, why: '列に無いか済んだ枠' };
      const m = miruOf(x, who, k);
      if (!m) return { kakanai: true, dame: true, why: '自分の持っている紙ではない' };
@@ -74,7 +198,7 @@ index 63ab4f7..0caa23f 100644
      x.wakenai = (x.wakenai || []).concat([{ at: nowS(), by: who, kami: k, shu, why: wy }]);
      kirokuKaku(d, { ji: 'wakenai', waku: x.waku, by: who, kami: k, shu });
      return { wakenai: x.waku, kami: k, shu, kazu: x.wakenai.length, tsugiFun: WAKE_FUN };
-@@ -598,9 +628,11 @@ function mite(st, who, waku, kami) {
+@@ -598,9 +688,11 @@ function mite(st, who, waku, kami) {
    if (!m) return { nai: true, why: '自分の持っている紙ではない' };
    const suru = m.hajime || m.sanjuppun ? 'wakeru' : 'tsuzukeru';
    return { waku: x.waku, kami: kamiNa(kami), motsuFun: m.motsuFun, suru, hajime: m.hajime, sanjuppun: m.sanjuppun, tsugiFun: suru === 'wakeru' ? 0 : m.tsugiFun, wakenaiKazu: m.naiKazu,
