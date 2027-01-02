@@ -11,7 +11,7 @@ index c3d6d6d6a..1b7cc889f 100644
    });
    return { n: A.length, items: items };
  }
-+// 紙 w1335-wake-mieru-wake-1（本人 1-2 22:31「分けられてるんだったらパネルにも出るように」）：分けた枠（x.wake）一件の、分けた紙の枚数（mai）と残りの枚数（nokori）。
++// 紙 w1335-wake-mieru-wake-1（本人の頼み：分けた仕事は、何枚に分かれたかをパネルにも出す）：分けた枠（x.wake）一件の、分けた紙の枚数（mai）と残りの枚数（nokori）。
 +//   分けた紙＝kami のうち、分けの元の紙（wakeKai の moto・x.wake.moto＝kamiSumi に入った元の紙）でない物（同じ名は一つ）。残り＝そのうち kamiSumi に無い物。
 +function wakeMaiOf(x) {
 +  const arr = v => (Array.isArray(v) ? v : (v == null || v === '' ? [] : [v])).map(k => String(k == null ? '' : k)).filter(Boolean);
