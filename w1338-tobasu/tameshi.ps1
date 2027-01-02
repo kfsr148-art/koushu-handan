@@ -26,8 +26,15 @@ param(
                                #   27 s. Off (default): mae.ps1 calls the copy kakari.js itself, and after the run toru-na is asked
                                #   again (one node, the copy store) for each paper given back (kind = kakari-ato, not the live answer)
   [string]$Kaite = 'mae',      # part 2: the runner, a file <Kaite>.ps1 next to this script (mae = before the fix, ato = part 14)
-  [string]$Retsu = 'mae-to-toreru'   # part 2: the queue. mae-to-toreru = Mae waiting papers + one free paper (as part 11);
+  [string]$Retsu = 'mae-to-toreru',  # part 2: the queue. mae-to-toreru = Mae waiting papers + one free paper (as part 11);
                                #   jun-dake = the Mae waiting papers only (no free paper); kara = no paper at all (empty queue)
+  [int]$Haya = 0,              # part 3: > 0 = fast-forward. The copy queue's clock (KAKARI_NOW) moves HayaKankaku s per wake and
+                               #   Haya wakes are run one after another (one worker at a time). The first call makes the copy and
+                               #   <Oki>/haya.json; a later call with the same -Oki goes on from the next wake (the copy is kept as it
+                               #   is: marks of a cut worker are never taken off by this script). Rows go to <Oki>/haya.jsonl.
+  [int]$HayaKankaku = 60,      # part 3: seconds of queue time between two wakes (the second machine wakes about every 60 s)
+  [int]$HayaFun = 264,         # part 3: queue seconds a taken paper runs before this script writes it done (4.4 min)
+  [int]$HayaNokoriSec = 14     # part 3: a new wake is started only with this many seconds left before KiruSec
 )
 $ErrorActionPreference = 'Stop'
 $swAll = [Diagnostics.Stopwatch]::StartNew()   # the cut counts from here, so the whole script ends near KiruSec
@@ -37,7 +44,9 @@ if (@('mae-to-toreru', 'jun-dake', 'kara') -notcontains $Retsu) { [Console]::Err
 $MAE_PS1 = Join-Path $PSScriptRoot ($Kaite + '.ps1')
 $KAKARI_MOTO = Join-Path $env:USERPROFILE '.claude\kakari.js'
 $D = Join-Path $Oki 'kai-1'
-if (Test-Path -LiteralPath $D) { [Console]::Error.WriteLine('refused: ' + $D + ' is there already (nothing is deleted; give another -Oki)'); exit 2 }
+$HAYA_F = Join-Path $Oki 'haya.json'
+$tsugi = ($Haya -gt 0 -and (Test-Path -LiteralPath $HAYA_F))   # part 3: go on with the copy of an earlier call
+if ((Test-Path -LiteralPath $D) -and -not $tsugi) { [Console]::Error.WriteLine('refused: ' + $D + ' is there already (nothing is deleted; give another -Oki)'); exit 2 }
 if (-not (Test-Path -LiteralPath $MAE_PS1)) { [Console]::Error.WriteLine('refused: mae.ps1 not there'); exit 2 }
 if (-not (Test-Path -LiteralPath $KAKARI_MOTO)) { [Console]::Error.WriteLine('refused: kakari.js not there'); exit 2 }
 function Get-Sha1([string]$p) { $s = [Security.Cryptography.SHA1]::Create(); try { return (($s.ComputeHash([IO.File]::ReadAllBytes($p)) | ForEach-Object { $_.ToString('x2') }) -join '') } finally { $s.Dispose() } }
@@ -49,8 +58,10 @@ $EDA = Join-Path $D 'eda'; $IE = Join-Path $D 'ie'; $KARA = Join-Path $D 'kara';
 foreach ($x in @('shigoto', 'kekka', 'narabi', 'temachi', 'iki')) { New-Item -ItemType Directory -Force -Path (Join-Path $EDA $x) | Out-Null }
 foreach ($x in @((Join-Path $IE '.claude'), $KARA, $FAKE, (Join-Path $D 'saiyu'), (Join-Path $D 'sgb'), (Join-Path $ROOT 'iki'))) { New-Item -ItemType Directory -Force -Path $x | Out-Null }
 $KJ = Join-Path $ROOT 'kakari.js'
-Copy-Item -LiteralPath $KAKARI_MOTO -Destination $KJ
 $TEE = Join-Path $D 'kakari-tee.jsonl'
+if ($Haya -gt 0) { $Retsu = 'kara' }   # part 3: the part-11 papers are not written; the fast-forward queue is written below
+if (-not $tsugi) {
+Copy-Item -LiteralPath $KAKARI_MOTO -Destination $KJ
 Write-U8 (Join-Path $FAKE 'gh.ps1') "[Console]::Error.WriteLine('fake gh: never calls GitHub'); exit 1`r`n"
 Write-U8 (Join-Path $FAKE 'claude.ps1') "`$r = Get-Random -Minimum 300 -Maximum 900; Start-Sleep -Milliseconds `$r`r`n[Console]::Out.Write(`"fake answer``n``nMARK: OWARI``n`"); exit 0`r`n"
 Write-U8 (Join-Path $FAKE 'procs.json') '[]'
@@ -98,8 +109,28 @@ $items = @(
 )
 if ($Retsu -eq 'jun-dake') { $items = @($items[0]) }
 if ($Retsu -eq 'kara') { $items = @() }
-$narabi = [ordered]@{ v = 1; seq = 2; saisaki = $null; items = $items; iki = [ordered]@{ ichidai = [ordered]@{ at = $T0 }; nidaime = [ordered]@{ at = $T0 } } }
+if ($Haya -gt 0) {
+  # part 3 queue: split frames 1901 (wake-1 free, wake-2..7 wait for wake-1) and 1903 (wake-1 free, wake-2..5 wait
+  #   for wake-1), and one-paper frames 1902, 1904, 1905 (free). By name: 1901 w1, w2..w7, 1902, 1903 w1, w2..w5, 1904, 1905.
+  $items = @(); $sq = 0
+  foreach ($fr in @(@('1901', 7), @('1902', 1), @('1903', 5), @('1904', 1), @('1905', 1))) {
+    $sq++; $w = [string]$fr[0]; $m = [int]$fr[1]
+    if ($m -eq 1) {
+      $n = 'w' + $w + '-a.md'; Write-U8 (Join-Path $EDA ('shigoto/' + $n)) (Get-PaperText $n $false)
+      $items += [ordered]@{ waku = $w; tier = 0; sys = 0; seq = $sq; at = ($T0 - 600 + $sq); taken = $null; sumi = $null; bubun = @(); kami = @($n) }
+    } else {
+      $ks = @(); $at2 = [ordered]@{}; $f1 = 'w' + $w + '-kami-wake-1.md'
+      for ($k = 1; $k -le $m; $k++) { $n = 'w' + $w + '-kami-wake-' + $k + '.md'; $ks += $n; Write-U8 (Join-Path $EDA ('shigoto/' + $n)) (Get-PaperText $n ($k -ge 2)); if ($k -ge 2) { $at2[$n] = @($f1) } }
+      $items += [ordered]@{ waku = $w; tier = 0; sys = 0; seq = $sq; at = ($T0 - 600 + $sq); taken = $null; sumi = $null; bubun = @(); kami = $ks; kamiSumi = @('w' + $w + '-kami.md')
+        hashiru = @(); ato = $at2; wake = [ordered]@{ by = 'ichidai'; at = ($T0 - 300); kami = $ks; moto = @('w' + $w + '-kami.md') }
+        wakeKai = @([ordered]@{ by = 'ichidai'; at = ($T0 - 300); shu = 'toru'; kami = $ks; moto = @('w' + $w + '-kami.md') }) }
+    }
+  }
+  Write-U8 $HAYA_F (ConvertTo-Json -Compress -Depth 6 -InputObject ([ordered]@{ T0 = $T0; kaite = $Kaite; tsugi = 1; taken = @(); sumi = @() }))
+}
+$narabi = [ordered]@{ v = 1; seq = $(if ($Haya -gt 0) { 5 } else { 2 }); saisaki = $null; items = $items; iki = [ordered]@{ ichidai = [ordered]@{ at = $T0 }; nidaime = [ordered]@{ at = $T0 } } }
 Write-U8 (Join-Path $EDA 'narabi/narabi.json') (ConvertTo-Json -InputObject $narabi -Depth 12)
+}   # part 3: end of "the copy is made only on the first call"
 
 # papers that can be taken now (not done, not running, the earlier paper done, no kekka)
 function Get-Toreru {
@@ -138,6 +169,61 @@ $psi = New-Object System.Diagnostics.ProcessStartInfo
 $psi.FileName = 'powershell.exe'
 $psi.Arguments = (@($qa | ForEach-Object { if ($_ -match '[ "]') { '"' + $_ + '"' } else { $_ } })) -join ' '
 $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true; $psi.CreateNoWindow = $true; $psi.WorkingDirectory = $D
+if ($Haya -gt 0) {
+  # ---- part 3: fast-forward, wake after wake, one worker at a time
+  $st = ConvertFrom-Json ([IO.File]::ReadAllText($HAYA_F, $U8))
+  if ([string]$st.kaite -ne $Kaite) { [Console]::Error.WriteLine('refused: this copy was made for ' + $st.kaite); exit 2 }
+  $T0 = [long]$st.T0; $taken = @($st.taken | Where-Object { $_ }); $sumi = @($st.sumi | Where-Object { $_ }); $k = [int]$st.tsugi
+  $lg = Join-Path $ROOT 'nidaime-shigoto.log'; $soF = Join-Path $ROOT 'nidaime-slot-1.out'; $HJ = Join-Path $Oki 'haya.jsonl'
+  $kaisuu = 0
+  while ($k -le $Haya -and ($KiruSec * 1000 - $swAll.ElapsedMilliseconds) -ge $HayaNokoriSec * 1000) {
+    $now = $T0 + [long]$HayaKankaku * ($k - 1)
+    # papers taken HayaFun s (queue time) ago are written done: added to kamiSumi (and sumi when all papers of the
+    #   frame are in it). Nothing is taken off (hashiru, marks, lock, done lists stay as the workers left them).
+    $owari = @($taken | Where-Object { ([long]$_.at + $HayaFun) -le $now -and $sumi -notcontains $_.kami })
+    if ($owari.Count) {
+      $q = ConvertFrom-Json ([IO.File]::ReadAllText((Join-Path $EDA 'narabi/narabi.json'), $U8))
+      foreach ($o in $owari) {
+        $x = @($q.items | Where-Object { @($_.kami) -contains $o.kami }) | Select-Object -First 1
+        if ($x) {
+          if (-not $x.PSObject.Properties['kamiSumi']) { $x | Add-Member -NotePropertyName kamiSumi -NotePropertyValue @() }
+          if (@($x.kamiSumi) -notcontains $o.kami) { $x.kamiSumi = @(@($x.kamiSumi) + @($o.kami)) }
+          if (-not @(@($x.kami) | Where-Object { @($x.kamiSumi) -notcontains $_ }).Count) { $x.sumi = [ordered]@{ by = 'nidaime'; at = $now } }
+        }
+        $sumi += [string]$o.kami
+      }
+      Write-U8 (Join-Path $EDA 'narabi/narabi.json') (ConvertTo-Json -InputObject $q -Depth 12)
+    }
+    $trA = Get-Toreru
+    $env:KAKARI_NOW = [string]$now
+    $n0 = 0; if (Test-Path -LiteralPath $lg) { $n0 = @([IO.File]::ReadAllLines($lg, $U8)).Count }
+    $so0 = $null; if (Test-Path -LiteralPath $soF) { $so0 = (Get-Item -LiteralPath $soF).LastWriteTimeUtc }
+    $psiH = New-Object System.Diagnostics.ProcessStartInfo
+    $psiH.FileName = 'powershell.exe'; $psiH.Arguments = $psi.Arguments
+    $psiH.UseShellExecute = $false; $psiH.RedirectStandardOutput = $true; $psiH.RedirectStandardError = $true; $psiH.CreateNoWindow = $true; $psiH.WorkingDirectory = $D
+    $swH = [Diagnostics.Stopwatch]::StartNew()
+    $pH = [Diagnostics.Process]::Start($psiH); [void]$pH.StandardOutput.ReadToEndAsync(); [void]$pH.StandardError.ReadToEndAsync()
+    $kir = $false
+    if (-not $pH.WaitForExit([int][Math]::Max(1000, $KiruSec * 1000 - $swAll.ElapsedMilliseconds))) { $kir = $true; try { $pH.Kill() } catch {}; [void]$pH.WaitForExit(2000) }
+    $secH = [Math]::Round($swH.Elapsed.TotalSeconds, 2); $kaisuu++
+    $new = @(); if (Test-Path -LiteralPath $lg) { $new = @([IO.File]::ReadAllLines($lg, $U8) | Select-Object -Skip $n0) }
+    $tk = @($new | ForEach-Object { if ($_ -match '\] (?:re)?take (\S+\.md)') { $Matches[1] } })
+    $tries = @($new | Where-Object { $_ -match '\] claim helper said no |\] claim lost ' }).Count
+    $oc = ''; if ((Test-Path -LiteralPath $soF) -and ($null -eq $so0 -or (Get-Item -LiteralPath $soF).LastWriteTimeUtc -gt $so0)) { $oc = ((([IO.File]::ReadAllText($soF, $U8)).Trim()) -split '\|')[0] }
+    foreach ($t in $tk) { $taken += [pscustomobject]@{ kami = $t; k = $k; at = $now } }
+    $row = [ordered]@{ kind = 'okita'; kaite = $Kaite; k = $k; now = $now; fun = [Math]::Round(($now - $T0) / 60.0, 1); sec = $secH; kirareta = $kir
+      toreru = $trA.Count; toreruNa = $trA; tries = $tries; saidDame = @($new | Where-Object { $_ -match 'kakari toru-na said dame' }).Count
+      totta = $tk; outcome = $oc; noPaper6 = (@($new | Where-Object { $_ -match 'no paper could be claimed in 6 tries' }).Count -gt 0)
+      tebura = ((-not $kir) -and $tk.Count -eq 0 -and $trA.Count -gt 0); logAto = @($new | Select-Object -Last 2); ghLines = @($new | Where-Object { $_ -match '(?i)\bgh\b|\bput\b|\bpush\b' }).Count }
+    $line = ConvertTo-Json -Compress -Depth 6 -InputObject $row
+    [IO.File]::AppendAllText($HJ, ($line + "`n"), $U8); [Console]::Out.WriteLine($line)
+    $k++
+    Write-U8 $HAYA_F (ConvertTo-Json -Compress -Depth 6 -InputObject ([ordered]@{ T0 = $T0; kaite = $Kaite; tsugi = $k; taken = @($taken); sumi = @($sumi) }))
+  }
+  $sha1 = Get-Sha1 $KAKARI_MOTO
+  [Console]::Out.WriteLine((ConvertTo-Json -Compress -InputObject ([ordered]@{ kind = 'yobi'; kaite = $Kaite; okitaKonoKai = $kaisuu; tsugi = $k; haya = $Haya; sec = [Math]::Round($swAll.Elapsed.TotalSeconds, 2); kakariSha1 = $sha1.Substring(0, 12); kakariKawaranai = ($sha0 -eq $sha1) })))
+  exit 0
+}
 $sw = [Diagnostics.Stopwatch]::StartNew()
 $p = [Diagnostics.Process]::Start($psi); $so = $p.StandardOutput.ReadToEndAsync(); $se = $p.StandardError.ReadToEndAsync()
 $kirareta = $false
