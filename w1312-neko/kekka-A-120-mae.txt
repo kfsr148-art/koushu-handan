@@ -1,0 +1,6 @@
+--- A 開き直し 120 分（版 431）
+OK   状態「待ち」120 分後に開き直し 札5件 → genba-taiki-80.png（いつもの止まっている猫 genba-taiki-80.png）字 休憩中、、、。
+NG   状態「（空）」120 分後に開き直し 札5件 → genba-cat-80.png（いつもの止まっている猫 genba-taiki-80.png）字 まとめて写すヨシ！
+NG   状態「止まり：訳」120 分後に開き直し 札5件 → genba-cat-80.png（いつもの止まっている猫 cat-sleep-w.png）字 止まり
+NG   状態「動きなし」120 分後に開き直し 札5件 → genba-cat-80.png（いつもの止まっている猫 cat-sleep-w.png）字 動きなし
+NG (1/4)

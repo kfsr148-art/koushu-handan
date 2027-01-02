@@ -1,0 +1,7 @@
+--- M 無駄の数（版 431・dd5d75ef3）
+組の数 12288／台が止まって札が残る組 192
+無駄（その組で指差しの猫が出た回数） 138
+札の数で猫が変わった回数（札0の時の猫と違う） 138
+例 {"stat":"","copyLeft":1,"detail":"","resting":false} → genba-cat-80.png（札0なら genba-taiki-80.png）
+例 {"stat":"","copyLeft":1,"detail":"","resting":false} → genba-cat-80.png（札0なら genba-taiki-80.png）
+例 {"stat":"","copyLeft":1,"detail":"","resting":false} → genba-cat-80.png（札0なら genba-taiki-80.png）

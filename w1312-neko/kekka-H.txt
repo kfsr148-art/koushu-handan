@@ -1,0 +1,7 @@
+--- H 前（版 431）と後（版 432）の猫の違い
+台が止まって札が残る組の外 12096 組のうち、猫が変わった組 160（組の中 192 は直す所）
+うち札の数だけが訳の指差しが外れた組（後は札0の時と同じ猫） 160
+うち札の数と関わらない余計な変わり 0
+例 {"stat":"","copyLeft":1,"ura":{"sub":{"running":2}},"detail":""} genba-cat-80.png → genba-taiki-80.png（札0なら前も後も genba-taiki-80.png）
+例 {"stat":"","copyLeft":1,"ura":{"sub":{"running":2}},"detail":""} genba-cat-80.png → genba-taiki-80.png（札0なら前も後も genba-taiki-80.png）
+例 {"stat":"","copyLeft":1,"ura":{"sub":{"running":2}},"detail":""} genba-cat-80.png → genba-taiki-80.png（札0なら前も後も genba-taiki-80.png）
