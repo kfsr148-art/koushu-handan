@@ -1,0 +1,114 @@
+2027-01-03 03:15:59 pool: 32 paper(s) waiting, up to 12 at once (max 12, slot 1000 MB)
+2027-01-03 03:16:01 pool: worker 1 started (pid 12616, 1 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:02 pool: worker 2 started (pid 8140, 2 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:03 pool: worker 3 started (pid 9628, 3 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:04 pool: worker 4 started (pid 15308, 4 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:05 pool: worker 5 started (pid 18020, 5 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:05 pool: worker 6 started (pid 8384, 6 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:06 pool: worker 7 started (pid 10168, 7 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:09 pool: worker 8 started (pid 5492, 8 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:10 pool: worker 9 started (pid 9520, 9 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:11 pool: worker 10 started (pid 1432, 10 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:12 pool: worker 11 started (pid 16116, 11 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:14 pool: worker 12 started (pid 15092, 12 running, free 20000 MB, 32 waiting)
+2027-01-03 03:16:25 [s1] take w9340-sorou-01.md
+2027-01-03 03:16:29 [s2] take w9340-sorou-02.md
+2027-01-03 03:16:37 [s3] take w9340-sorou-03.md
+2027-01-03 03:16:39 [s4] take w9340-sorou-04.md
+2027-01-03 03:16:46 [s5] take w9340-sorou-05.md
+2027-01-03 03:16:48 [s6] take w9340-sorou-06.md
+2027-01-03 03:16:53 [s7] take w9340-sorou-07.md
+2027-01-03 03:17:00 [s8] take w9340-sorou-08.md
+2027-01-03 03:17:02 [s9] take w9340-sorou-09.md
+2027-01-03 03:17:04 [s10] take w9340-sorou-10.md
+2027-01-03 03:17:11 [s11] take w9340-sorou-11.md
+2027-01-03 03:17:13 [s12] take w9340-sorou-12.md
+2027-01-03 03:18:39 pool: worker 1 ended: sumi w9340-sorou-01.md (2.53 min, exit 0)
+2027-01-03 03:18:40 pool: worker 1 started (pid 1464, 12 running, free 20000 MB, 20 waiting)
+2027-01-03 03:19:00 pool: worker 2 ended: sumi w9340-sorou-02.md (2.84 min, exit 0)
+2027-01-03 03:19:01 pool: worker 2 started (pid 16336, 12 running, free 20000 MB, 20 waiting)
+2027-01-03 03:19:15 pool: worker 7 ended: sumi w9340-sorou-07.md (3.01 min, exit 0)
+2027-01-03 03:19:16 pool: worker 7 started (pid 12476, 12 running, free 20000 MB, 20 waiting)
+2027-01-03 03:19:31 [s1] take w9340-sorou-13.md
+2027-01-03 03:19:37 pool: worker 8 ended: sumi w9340-sorou-08.md (3.29 min, exit 0)
+2027-01-03 03:19:38 pool: worker 8 started (pid 2124, 12 running, free 20000 MB, 19 waiting)
+2027-01-03 03:19:52 pool: worker 6 ended: sumi w9340-sorou-06.md (3.63 min, exit 0)
+2027-01-03 03:19:53 pool: worker 6 started (pid 6296, 12 running, free 20000 MB, 18 waiting)
+2027-01-03 03:19:54 [s2] take w9340-sorou-14.md
+2027-01-03 03:20:08 [s7] take w9340-sorou-15.md
+2027-01-03 03:20:16 pool: worker 4 ended: sumi w9340-sorou-04.md (4.07 min, exit 0)
+2027-01-03 03:20:17 pool: worker 4 started (pid 12844, 12 running, free 20000 MB, 17 waiting)
+2027-01-03 03:20:28 [s8] take w9340-sorou-16.md
+2027-01-03 03:20:38 pool: worker 3 ended: sumi w9340-sorou-03.md (4.46 min, exit 0)
+2027-01-03 03:20:39 pool: worker 3 started (pid 9492, 12 running, free 20000 MB, 15 waiting)
+2027-01-03 03:20:41 [s6] take w9340-sorou-17.md
+2027-01-03 03:20:54 pool: worker 9 ended: sumi w9340-sorou-09.md (4.56 min, exit 0)
+2027-01-03 03:20:54 [s4] take w9340-sorou-18.md
+2027-01-03 03:20:54 pool: worker 9 started (pid 13052, 12 running, free 20000 MB, 14 waiting)
+2027-01-03 03:21:11 pool: worker 5 ended: sumi w9340-sorou-05.md (4.95 min, exit 0)
+2027-01-03 03:21:12 pool: worker 5 started (pid 16748, 12 running, free 20000 MB, 14 waiting)
+2027-01-03 03:21:23 [s3] take w9340-sorou-19.md
+2027-01-03 03:21:30 pool: worker 11 ended: sumi w9340-sorou-11.md (5.1 min, exit 0)
+2027-01-03 03:21:31 pool: worker 11 started (pid 2660, 12 running, free 20000 MB, 12 waiting)
+2027-01-03 03:21:40 [s9] take w9340-sorou-20.md
+2027-01-03 03:21:43 pool: worker 10 ended: sumi w9340-sorou-10.md (5.42 min, exit 0)
+2027-01-03 03:21:43 pool: worker 10 started (pid 7308, 12 running, free 20000 MB, 12 waiting)
+2027-01-03 03:21:53 [s5] take w9340-sorou-21.md
+2027-01-03 03:21:54 pool: worker 12 ended: sumi w9340-sorou-12.md (5.53 min, exit 0)
+2027-01-03 03:21:55 pool: worker 12 started (pid 12976, 12 running, free 20000 MB, 11 waiting)
+2027-01-03 03:22:04 pool: worker 7 ended: sumi w9340-sorou-15.md (2.62 min, exit 0)
+2027-01-03 03:22:05 pool: worker 7 started (pid 14676, 12 running, free 20000 MB, 11 waiting)
+2027-01-03 03:22:18 [s11] take w9340-sorou-22.md
+2027-01-03 03:22:24 [s10] take w9340-sorou-23.md
+2027-01-03 03:22:25 pool: worker 1 ended: sumi w9340-sorou-13.md (3.53 min, exit 0)
+2027-01-03 03:22:26 pool: worker 1 started (pid 14120, 12 running, free 20000 MB, 9 waiting)
+2027-01-03 03:22:41 [s12] take w9340-sorou-24.md
+2027-01-03 03:22:42 pool: worker 6 ended: sumi w9340-sorou-17.md (2.58 min, exit 0)
+2027-01-03 03:22:46 pool: worker 6 started (pid 16228, 12 running, free 20000 MB, 7 waiting)
+2027-01-03 03:22:49 [s7] take w9340-sorou-25.md
+2027-01-03 03:22:50 pool: worker 8 ended: sumi w9340-sorou-16.md (3.02 min, exit 0)
+2027-01-03 03:22:50 pool: worker 8 started (pid 17840, 12 running, free 20000 MB, 7 waiting)
+2027-01-03 03:23:15 [s1] take w9340-sorou-26.md
+2027-01-03 03:23:16 pool: worker 2 ended: sumi w9340-sorou-14.md (4.04 min, exit 0)
+2027-01-03 03:23:17 pool: worker 2 started (pid 4668, 12 running, free 20000 MB, 6 waiting)
+2027-01-03 03:23:39 pool: worker 3 ended: sumi w9340-sorou-19.md (2.84 min, exit 0)
+2027-01-03 03:23:41 pool: worker 3 started (pid 5668, 12 running, free 20000 MB, 5 waiting)
+2027-01-03 03:23:48 [s6] take w9340-sorou-27.md
+2027-01-03 03:23:54 [s8] take w9340-sorou-28.md
+2027-01-03 03:23:55 pool: worker 4 ended: sumi w9340-sorou-18.md (3.47 min, exit 0)
+2027-01-03 03:24:00 pool: worker 4 started (pid 12692, 12 running, free 20000 MB, 4 waiting)
+2027-01-03 03:24:18 [s2] take w9340-sorou-29.md
+2027-01-03 03:24:26 pool: worker 5 ended: sumi w9340-sorou-21.md (2.94 min, exit 0)
+2027-01-03 03:24:36 pool: worker 10 ended: sumi w9340-sorou-23.md (2.73 min, exit 0)
+2027-01-03 03:24:37 pool: worker 5 started (pid 13712, 11 running, free 20000 MB, 3 waiting)
+2027-01-03 03:24:48 [s3] take w9340-sorou-30.md
+2027-01-03 03:24:57 [s4] take w9340-sorou-31.md
+2027-01-03 03:24:58 pool: worker 9 ended: sumi w9340-sorou-20.md (3.81 min, exit 0)
+2027-01-03 03:25:08 pool: worker 7 ended: sumi w9340-sorou-25.md (2.84 min, exit 0)
+2027-01-03 03:25:31 pool: worker 1 ended: sumi w9340-sorou-26.md (2.85 min, exit 0)
+2027-01-03 03:25:37 pool: listed again, 0 waiting
+2027-01-03 03:25:40 [s5] take w9340-sorou-32.md
+2027-01-03 03:25:51 pool: listed again, 0 waiting
+2027-01-03 03:25:58 pool: worker 11 ended: sumi w9340-sorou-22.md (4.08 min, exit 0)
+2027-01-03 03:26:08 pool: listed again, 0 waiting
+2027-01-03 03:26:12 pool: worker 6 ended: sumi w9340-sorou-27.md (3.15 min, exit 0)
+2027-01-03 03:26:16 pool: listed again, 0 waiting
+2027-01-03 03:26:24 pool: listed again, 0 waiting
+2027-01-03 03:26:33 pool: listed again, 0 waiting
+2027-01-03 03:26:36 pool: worker 8 ended: sumi w9340-sorou-28.md (3.44 min, exit 0)
+2027-01-03 03:26:40 pool: listed again, 0 waiting
+2027-01-03 03:26:42 pool: worker 2 ended: sumi w9340-sorou-29.md (3.17 min, exit 0)
+2027-01-03 03:26:47 pool: listed again, 0 waiting
+2027-01-03 03:26:51 pool: worker 3 ended: sumi w9340-sorou-30.md (2.95 min, exit 0)
+2027-01-03 03:26:54 pool: listed again, 0 waiting
+2027-01-03 03:27:05 pool: listed again, 0 waiting
+2027-01-03 03:27:14 pool: worker 12 ended: sumi w9340-sorou-24.md (5.04 min, exit 0)
+2027-01-03 03:27:18 pool: listed again, 0 waiting
+2027-01-03 03:27:22 pool: worker 4 ended: sumi w9340-sorou-31.md (3.03 min, exit 0)
+2027-01-03 03:27:26 pool: listed again, 0 waiting
+2027-01-03 03:27:35 pool: listed again, 0 waiting
+2027-01-03 03:27:44 pool: listed again, 0 waiting
+2027-01-03 03:27:47 pool: listed again, 0 waiting
+2027-01-03 03:27:53 pool: listed again, 0 waiting
+2027-01-03 03:28:03 pool: worker 5 ended: sumi w9340-sorou-32.md (3.12 min, exit 0)
+2027-01-03 03:28:03 pool: listed again, 0 waiting

@@ -28,11 +28,13 @@ param(
   [int]$Kuu = 0,           # 分け 19：動いている手伝い一人ごとに空きから引く MB（0 なら空きは動かない＝今までと同じ）
   [int]$Hoka = 0,          # 分け 23：頭から N 枚に、もう一台（ichidai）が先に取った紙の印（narabi/kami-in/<名>.json・今の刻・90分）を置いてから回す
   [int]$Tsuika = 0,        # 分け 25：回っている途中で足す紙の数（頭の -Kami 枚の後ろの番号）
-  [int]$TsuikaByou = 90    # 分け 25：台を起こしてから紙を足すまでの秒
+  [int]$TsuikaByou = 90,   # 分け 25：台を起こしてから紙を足すまでの秒
+  [int]$Haya = 0           # 分け 29：早回しの倍。0 でなければ一枚を Fun 分の 1/Haya 秒にし、-Kagiri を 30 分の 1/Haya 秒にする（刻を30分進める）
 )
 $ErrorActionPreference = 'Stop'
 $U8 = New-Object System.Text.UTF8Encoding($false)
 $nemuru = $(if ($Byou -gt 0) { $Byou } else { $Fun * 60 })
+if ($Haya -gt 0) { if ($Byou -le 0) { $nemuru = [int][Math]::Round($Fun * 60 / $Haya) }; $Kagiri = [int][Math]::Round(1800 / $Haya) }   # 分け 29
 $base = Join-Path $env:TEMP ('tameshi1340-' + (Get-Date -Format 'HHmmss') + '-' + $PID)
 $B = Join-Path $base 'branch'; $St = Join-Path $base 'store'; $Kd = Join-Path $base 'kakari-te'; $Nr = Join-Path $base 'norepo'; $Toi = Join-Path $base 'toi.git'
 $R = Join-Path $base 'nidaime\root'; $Cl = Join-Path $base 'nidaime\clone\koushu-handan'; $Wt = Join-Path $base 'nidaime\wt'
@@ -180,6 +182,26 @@ $sorou = $(if ($sorouMs -ge 0) { [string][Math]::Round(($sorouMs - $t0ms) / 1000
 $aida = $(if ($haj.Count -ge 2) { @(for ($i = 1; $i -lt $haj.Count; $i++) { [Math]::Round(($haj[$i] - $haj[$i - 1]) / 1000.0, 1) }) -join ',' } else { '' })
 $avg = $(if ($dur.Count) { [Math]::Round(($dur | Measure-Object -Average).Average, 1) } else { 0 })
 $longest = $(if ($dur.Count) { [Math]::Round(($dur | Measure-Object -Maximum).Maximum, 1) } else { 0 })
+# 分け 29：取れる紙が在るのに空いていた人（回り手の log の秒ごと）。空き＝min(まだどの働き手も受け持っていない紙, 一度に起こせる数 − 走っている働き手)
+#   働き手は一本で紙を一枚取る。起きてまだ取っていない働き手はもう一枚を受け持つので、受け持っていない紙＝紙 − 起こした働き手の計（取った数で引かない）
+$capN = 0; $aliveN = 0; $takenN = 0; $startN = 0; $akiEv = @()
+foreach ($ln in $ll) {
+  if ($ln -notmatch '^([0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}) (.*)$') { continue }
+  $ts = [DateTime]::ParseExact($Matches[1], 'yyyy-MM-dd HH:mm:ss', $null); $m = $Matches[2]
+  if ($m -match 'pool: [0-9]+ paper\(s\) waiting, up to ([0-9]+) at once') { $capN = [int]$Matches[1] }
+  elseif ($m -match 'pool: worker [0-9]+ (ended well: one more|fell \([a-z-]+\)): ([0-9]+) at once from now') { $capN = [int]$Matches[2] }
+  elseif ($m -match 'pool: worker [0-9]+ started') { $aliveN++; $startN++ }
+  elseif ($m -match 'pool: worker [0-9]+ ended: ') { $aliveN = [Math]::Max(0, $aliveN - 1) }
+  elseif ($m -match '^\[s[0-9]+\] take w9340-sorou-') { $takenN++ }
+  $akiEv += ,@($ts, [Math]::Max(0, [Math]::Min($Kami - [Math]::Max($takenN, $startN), $capN - $aliveN)))
+}
+$akiHitoByou = 0; $akiMax = 0; $akiByou = 0
+for ($i = 0; $i -lt $akiEv.Count - 1; $i++) {
+  $d = ($akiEv[$i + 1][0] - $akiEv[$i][0]).TotalSeconds; $v = $akiEv[$i][1]
+  $akiHitoByou += $v * $d; if ($v -gt 0) { $akiByou += $d }; if ($v -gt $akiMax) { $akiMax = $v }
+}
+$akiLine = '・空いていた人（取れる紙が在るのに）人秒 ' + [Math]::Round($akiHitoByou, 0) + '・その秒 ' + [Math]::Round($akiByou, 0) + '・一番多い ' + $akiMax + ' 人' +
+  $(if ($Haya -gt 0) { '・早回し ' + $Haya + ' 倍（本物の刻に直して 人分 ' + [Math]::Round($akiHitoByou * $Haya / 60.0, 1) + '・その分 ' + [Math]::Round($akiByou * $Haya / 60.0, 1) + '）' } else { '' })
 $ok = ($uniq -eq $Zen -and $nijuu -eq 0 -and $ushina -eq 0 -and $kekka.Count -eq $Zen)
 # 分け 25：足した刻に動いていた手伝い（$tsuMae）と、足した後で最初の一人が終わるまでに起きた手伝い（$tsuOki）。空いている人の分＝上限 − 動いていた数
 $tsuKa = ''
@@ -203,6 +225,6 @@ $hokaNoSaki = @($ll | Where-Object { $_ -match '\] take (w9340-sorou-[0-9]+\.md)
 if ($hokaP.Count) { $ok = ($uniq -eq $mokuhyou -and $nijuu -eq 0 -and $ushina -eq 0 -and $kekka.Count -eq $mokuhyou -and $hokaTotta -eq 0 -and $hokaYonda -ge 1) }
 $line = '紙 ' + $Kami + ' 枚（一枚 ' + $nemuru + ' 秒）・済み ' + $uniq + '・kekka ' + $kekka.Count + '・二重に取った紙 ' + $nijuu + '・失った変更 ' + $ushina + '（main の kawari ' + $mainFiles.Count + '）' +
   '・同時に動いた手伝い 一番多い ' + $maxAt + '・' + $Kami + '人そろうまで ' + $sorou + '・起きた間の秒 ' + $aida + '・tsugi ' + $Tsugi + '・一枚の秒 平均 ' + $avg + '・一番長い ' + $longest + '・回りを起こした回数 ' + $kaisu +
-  '・回りの頭 ' + $(if ($upto) { ($upto[0] -replace '^.*pool: ', '') } else { '無い' }) + '・起こした働き手 ' + $okita + '・no paper waiting ' + $nashi + '・空き ' + $Aki + ' MB・休み ' + $(if ($Yasumi) { 'on（pool: yasumi ' + $yasN + ' 回）' } else { 'off' }) + $(if ($Kuu -gt 0) { '・一人 ' + $Kuu + ' MB・空きの一番低い ' + $akiMin + ' MB（動いていた手伝い ' + $akiMinUgoku + '）・空きで待った行 ' + $mati } else { '' }) + $(if ($hokaP.Count) { '・もう一台の紙 ' + $hokaP.Count + '（取った ' + $hokaTotta + '・hoka と読んだ ' + $hokaYonda + '・その後に取った取れる紙 ' + $hokaNoSaki + '）' } else { '' }) + $tsuKa + '｜字 ' + ($sha8 -join '・')
+  '・回りの頭 ' + $(if ($upto) { ($upto[0] -replace '^.*pool: ', '') } else { '無い' }) + '・起こした働き手 ' + $okita + '・no paper waiting ' + $nashi + '・空き ' + $Aki + ' MB・休み ' + $(if ($Yasumi) { 'on（pool: yasumi ' + $yasN + ' 回）' } else { 'off' }) + $(if ($Kuu -gt 0) { '・一人 ' + $Kuu + ' MB・空きの一番低い ' + $akiMin + ' MB（動いていた手伝い ' + $akiMinUgoku + '）・空きで待った行 ' + $mati } else { '' }) + $(if ($hokaP.Count) { '・もう一台の紙 ' + $hokaP.Count + '（取った ' + $hokaTotta + '・hoka と読んだ ' + $hokaYonda + '・その後に取った取れる紙 ' + $hokaNoSaki + '）' } else { '' }) + $tsuKa + $akiLine + '｜字 ' + ($sha8 -join '・')
 Write-Output ((@('NG', 'OK')[[int]$ok]) + '  ' + $line + '  （全部で ' + $sec + ' 秒・' + $kakushi + '）')
 if ($ok) { exit 0 } else { exit 1 }
