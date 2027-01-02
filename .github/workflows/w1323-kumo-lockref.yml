@@ -7,10 +7,15 @@
 #   起こし方：gh workflow run w1323-kumo-lockref.yml -f ban=mae ・ gh workflow run w1323-kumo-lockref.yml -f ban=ato
 
 name: w1323 一代目の push-mine の lock ref の直しを雲で測る
+run-name: w1323 lock ref ${{ inputs.ban }}（印 ${{ inputs.mark }}）
 
 on:
   workflow_dispatch:
     inputs:
+      mark:
+        description: '雲待ちの印（kumo-run.ps1 が渡す・題に入れるだけ）'
+        required: false
+        default: ''
       ban:
         description: 'mae（前の字）か ato（直した字）'
         required: true
