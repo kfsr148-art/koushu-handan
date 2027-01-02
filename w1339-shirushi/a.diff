@@ -1,0 +1,16 @@
+--- a/w1337-shirushi/mae-ichidai.js
++++ b/w1337-shirushi/mae-ichidai.js
+@@ -1201,6 +1201,13 @@
+     const kami = j.kami ? String(j.kami).replace(/^.*[\\/]/, '') : '';
+     if (kami && (x.kamiSumi || []).includes(kami)) continue;
+     if (x.taken && x.taken.by && x.taken.by !== who) { if (!hoka.some(h => h.waku === w)) hoka.push({ waku: w, by: x.taken.by }); continue; }
++    if (x.wake && !x.taken) {   // w1339 13: a split frame has no frame mark. Add only this machine's paper to hashiru; the other machine's papers stay
++      if (!kami) continue;
++      const h = (x.hashiru || []).find(y => y.kami === kami);
++      if (h && h.by !== who) { if (!hoka.some(z => z.waku === w)) hoka.push({ waku: w, by: h.by, kami }); continue; }
++      if (!h) { hashiruTasu(x, who, kami); kirokuKaku(d, { ji: 'toru', waku: w, by: who, tsuzuki: 1, kami }); tsuketa.push(w); kaku = true; }
++      continue;
++    }
+     if (!x.taken) {
+       x.taken = { by: who, at: nowS() };
+       if (kami) { x.hashiru = []; hashiruTasu(x, who, kami); }
