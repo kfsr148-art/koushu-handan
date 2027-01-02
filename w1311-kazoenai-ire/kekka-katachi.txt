@@ -1,0 +1,8 @@
+w1311-kazoenai-ire wake-2: the texts used by kumo1311.js (2027-01-02)
+mae/kakari.js  md5 d893ec3ad28ec67a6948a8674a13abde  = this machine's ~/.claude/kakari.js (mtime Jan 2 09:09, copied before the fix)
+ato/kakari.js  md5 9a9eb49b0bd4227b09dc5422a8b43ba3  = main's w1310-korekara-michi/ato/kakari.js
+w1310 mae      md5 f82f249d6b190c76e5c6c79906fcb20c  (not the same as this machine's mae)
+diff (CR removed) this machine's kakari.js vs w1310 ato: this machine has frame 1182 (sumi frame re-opened by new papers) and frame 1226 (yWakuOfKami) lines that w1310 ato lacks; w1310 ato has the w1310 korekara lines.
+node ../w1310-korekara-michi/ireru1310.js --dry on this machine:
+STOP: C:\Users\user\.claude\kakari.js is neither the before text nor the after text (nothing changed)
+So ireru1310.js puts nothing here as it is; ato/kakari.js as a whole file would drop the 1182 / 1226 lines of this machine.

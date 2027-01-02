@@ -1,0 +1,7 @@
+A mae step 30: pieces 24 taken 16 left 8 {"tsukuru-kaku":2,"tsukuru-atarashii":2,"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+A ato step 30: pieces 24 taken 20 left 4 {"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+A mae step 60: pieces 24 taken 16 left 8 {"tsukuru-kaku":2,"tsukuru-atarashii":2,"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+A ato step 60: pieces 24 taken 20 left 4 {"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+A mae step 120: pieces 24 taken 16 left 8 {"tsukuru-kaku":2,"tsukuru-atarashii":2,"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+A ato step 120: pieces 24 taken 20 left 4 {"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+ALL OK (6/6)
