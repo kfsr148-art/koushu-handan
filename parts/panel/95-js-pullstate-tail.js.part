@@ -483,7 +483,8 @@
   /* 紙 w1301（v430）：項は五つ（手元・雲・わけ・待ち・空き）。待ちだけの行（テーブル・箱・共通の列）と 3台目のわけは「－」 */
   var DAI_X = '<b class="dai-v dai-x">－</b>', DAI_X5 = DAI_X + DAI_X + DAI_X + DAI_X + DAI_X;
   var DAI_K = ['手元', '雲', 'わけ', '待ち', '空き'];
-  var daiWaitOnly = function (n) { return DAI_X + DAI_X + DAI_X + '<b class="dai-v">' + esc(n + '件') + '</b>' + DAI_X; };
+  /* 紙 w1328-wake-kazu-wake-1（v433・本人 1-2 20:05〜20:09「その何個あるかでいいんだよ。」「分けるところのテーブルと箱はどうなの？」）：テーブル・箱・共通の列の行のわけ（三つ目）に分けた紙の枚数を数一つで（panel-core.js の wakeKazu・「/」は付けない）。材料が無い時（w が数でない）は空 */
+  var daiWaitOnly = function (n, w) { return DAI_X + DAI_X + '<b class="dai-v">' + ((typeof w === 'number' && isFinite(w)) ? esc(String(w)) : '') + '</b>' + '<b class="dai-v">' + esc(n + '件') + '</b>' + DAI_X; };
   function paintDai() {
     var o1 = {}, k1, s1 = lastKanshiOne || { has: false }; for (k1 in s1) { if (Object.prototype.hasOwnProperty.call(s1, k1)) { o1[k1] = s1[k1]; } } o1.live = jobTitleText();   /* 枠 1172（v392）：1台目の待ちを上の「残り」と同じ今の仕事の名で数える */
     var V = core().daiView(lastKanshiD, Math.floor(Date.now() / 1000), o1); lastDai = V;
@@ -498,16 +499,16 @@
       if (b.tagName === 'A') { if (r.box.href && /^https:\/\/claude\.ai\/code(\/session_[A-Za-z0-9_]+)?$/.test(r.box.href)) { b.href = r.box.href; b.classList.add('dai-on'); } else { b.removeAttribute('href'); b.classList.remove('dai-on'); } }
     });
     var kR = $('daiRowK'), kL = $('kyouLine');   /* 枠 1181（v395）：共通の行（待ちだけ・色は 1台目の行と同じ＝同じ foot から数える） */
-    if (kR && kL) { var kn = (V.kyou === null || V.kyou === undefined) ? null : V.kyou; kR.hidden = kn === null; kL.innerHTML = '<span class="dai-n">テーブル</span>' + (kn === null ? '' : daiWaitOnly(kn)); CS.forEach(function (c) { kL.classList.remove(c); }); kL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }   /* 枠 1183（v396）：字は「テーブル」 */
+    if (kR && kL) { var kn = (V.kyou === null || V.kyou === undefined) ? null : V.kyou; kR.hidden = kn === null; kL.innerHTML = '<span class="dai-n">テーブル</span>' + (kn === null ? '' : daiWaitOnly(kn, V.wk ? V.wk.table : null)); CS.forEach(function (c) { kL.classList.remove(c); }); kL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }   /* 枠 1183（v396）：字は「テーブル」 */
     var kB = $('daiBoxK');   /* 枠 1184（v397）：テーブルの行の右の四角＝上「確認時間」・下＝foot.retsu.at の刻（daiView の kyouBox）・色はテーブルの行の字と同じ・刻が無い時は字を出さない */
     if (kB) { var KB = (kn === null || kn === undefined) ? null : (V.kyouBox || null); kB.innerHTML = KB ? '<span class="dai-top">' + esc(KB.top) + '</span><span class="dai-sub">' + esc(KB.sub || '') + '</span>' : ''; CS.forEach(function (c) { kB.classList.remove(c); }); if (KB) { kB.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); } }
     var zR = $('daiRowZ'), zL = $('zenLine');   /* 枠 1183（v396）：表の一番下の「全部」の行（待ちだけ＝1台目＋2台目＋テーブル・今やっている仕事は混ぜない・色はテーブルの行と同じ）。紙 w1262（v424・本人 1-1 09:53〜09:54）：字を「全部」から「共通の列」に（数・色・右の四角はそのまま） */
     /* 紙 w1271（v425・本人 1-1 13:30〜13:35）：テーブルと共通の列の間の「箱」の行（待ちの欄に箱の件数＝釦「箱 N件」と同じ hakoNaka の n・色はテーブルの行と同じ）と右の四角（上「確認時間」・下＝箱の中身を見た刻・今日なら HH:MM）。
        箱の様子が一つも届いていない時は行ごと出さない。「共通の列」は箱に落ちて列から外れた分も足す（1台目＋2台目＋テーブル＋箱） */
     var HN = hakoNaka(), hR = $('daiRowH'), hL = $('hakoLine'), hB = $('daiBoxH'), hc = 'dai-' + ((V.rows[0] && V.rows[0].c) || 'mada');
-    if (hR && hL) { hR.hidden = !HN.known; hL.innerHTML = '<span class="dai-n">箱</span>' + (HN.known ? daiWaitOnly(HN.n) : ''); CS.forEach(function (c) { hL.classList.remove(c); }); hL.classList.add(hc); }
+    if (hR && hL) { hR.hidden = !HN.known; hL.innerHTML = '<span class="dai-n">箱</span>' + (HN.known ? daiWaitOnly(HN.n, V.wk ? V.wk.hako : null) : ''); CS.forEach(function (c) { hL.classList.remove(c); }); hL.classList.add(hc); }
     if (hB) { var hnow = Math.floor(Date.now() / 1000), hsub = HN.at > 0 ? (new Date((HN.at + 9 * 3600) * 1000).getUTCDate() === new Date((hnow + 9 * 3600) * 1000).getUTCDate() && hnow - HN.at < 86400 ? hmJst(HN.at) : core().mdhm(HN.at)) : ''; hB.innerHTML = (HN.known && hsub) ? '<span class="dai-top">確認時間</span><span class="dai-sub">' + esc(hsub) + '</span>' : ''; CS.forEach(function (c) { hB.classList.remove(c); }); if (HN.known && hsub) { hB.classList.add(hc); } }
-    if (zR && zL) { var zn = (V.zen === null || V.zen === undefined) ? null : V.zen + HN.n; zR.hidden = zn === null; zL.innerHTML = '<span class="dai-n">共通の列</span>' + (zn === null ? '' : daiWaitOnly(zn)); CS.forEach(function (c) { zL.classList.remove(c); }); zL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }
+    if (zR && zL) { var zn = (V.zen === null || V.zen === undefined) ? null : V.zen + HN.n; zR.hidden = zn === null; zL.innerHTML = '<span class="dai-n">共通の列</span>' + (zn === null ? '' : daiWaitOnly(zn, V.wk ? V.wk.zen : null)); CS.forEach(function (c) { zL.classList.remove(c); }); zL.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); }
     var zB = $('daiBoxZ');   /* 枠 1195（v400・本人 12-29 19:01）：全部の行の右の四角＝テーブルの四角と同じ物（同じ kyouBox＝上「確認時間」・下＝foot.retsu.at の刻・色も同じ）。刻が無い時はテーブルの四角と同じく字を出さない */
     if (zB) { var ZB = (zn === null || zn === undefined) ? null : (V.kyouBox || null); zB.innerHTML = ZB ? '<span class="dai-top">' + esc(ZB.top) + '</span><span class="dai-sub">' + esc(ZB.sub || '') + '</span>' : ''; CS.forEach(function (c) { zB.classList.remove(c); }); if (ZB) { zB.classList.add('dai-' + ((V.rows[0] && V.rows[0].c) || 'mada')); } }
   }

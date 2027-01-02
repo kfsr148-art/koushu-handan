@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '432';
+  var VER = '433';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -518,6 +518,24 @@
     });
     return o;
   }
+  /* 紙 w1328-wake-kazu-wake-1（v433・本人 1-2 20:05〜20:09「その何個あるかでいいんだよ。」「分けるところのテーブルと箱はどうなの？」）：表のテーブル・箱・共通の列の行の「わけ」に出す、分けた紙の枚数（数一つ・「/」は付けない）。
+     分けた紙＝x.wake の在る済んでいない枠の紙（kami）のうち済んだ紙（kamiSumi）に無い物（同じ名は一つ）。
+     zen＝列（items）と箱（hako）の全部の枠の分けた紙・table＝列の分けた紙のうち、どの台も取っていない（hashiru に無い）物・hako＝箱の枠の分けた紙。列が読めない時は null。
+     panel-view.js が panelView.nidaime.wakeKazu に載せ、paintDai が表に出す（wakeCount の形は変えない） */
+  function wakeKazu(nj) {
+    if (!nj || typeof nj !== 'object' || !Array.isArray(nj.items)) { return null; }
+    var o = { zen: 0, table: 0, hako: 0 };
+    var mi = function (x) { if (!x || typeof x !== 'object' || x.sumi || !x.wake) { return []; } var km = Array.isArray(x.kami) ? x.kami : [], ks = Array.isArray(x.kamiSumi) ? x.kamiSumi : [], r = []; km.forEach(function (k) { k = String(k == null ? '' : k); if (k && ks.indexOf(k) < 0 && r.indexOf(k) < 0) { r.push(k); } }); return r; };
+    nj.items.forEach(function (x) {
+      var m = mi(x); if (!m.length) { return; }
+      var hs = Array.isArray(x.hashiru) ? x.hashiru.map(function (h) { return (h && typeof h === 'object') ? String(h.kami == null ? '' : h.kami) : ''; }) : [];
+      o.zen += m.length; o.table += m.filter(function (k) { return hs.indexOf(k) < 0; }).length;
+    });
+    (Array.isArray(nj.hako) ? nj.hako : []).forEach(function (x) { var n = mi(x).length; o.zen += n; o.hako += n; });
+    return o;
+  }
+  /* 紙 w1328-wake-kazu-wake-1（v433）：state.json の panelView.nidaime.wakeKazu（wakeKazu の結果）。無い・形が違う時は null（三つの行のわけの欄は空） */
+  function wakeKazuOf(d) { var pv = (d && d.panelView && typeof d.panelView === 'object') ? d.panelView : null, nv = (pv && pv.nidaime && typeof pv.nidaime === 'object') ? pv.nidaime : null, w = nv ? nv.wakeKazu : null, ok = function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; }; return (w && typeof w === 'object' && ok(w.zen) && ok(w.table) && ok(w.hako)) ? { zen: Math.floor(w.zen), table: Math.floor(w.table), hako: Math.floor(w.hako) } : null; }
   /* 紙 w1301（v430）：state.json の panelView.nidaime.wake（wakeCount の結果）。無い・形が違う時は null（欄は空のまま・訳をくわしくの行へ） */
   /* 紙 w1304（v431・本人 1-2 07:59「3分の4件ってできないかな。」「4分の12件。」）：その台で同時に働ける人数（わけの欄の「/」の右）。
      1台目＝~/.claude/idle-wake.js の HELPERS（窓のほかの手伝いの本数・枠 1285「窓＋手伝い 3 本＝4 人」）＋窓 1。panel-view.js が読んで wake.hito.ichidai に載せる。読めない時はこの 4。
@@ -602,7 +620,7 @@
         { name: '2台目', items: it2, c: c2, box: b2, why: why2 },
         { name: '3台目', items: [], c: c3, box: b3, why: why3 }
       ],
-      grid: grid, order: ['3', '1', '2'], cols: ['1', '2', '3'],
+      grid: grid, order: ['3', '1', '2'], cols: ['1', '2', '3'], wk: wakeKazuOf(d),   /* 紙 w1328-wake-kazu-wake-1（v433）：テーブル・箱・共通の列の行のわけ（分けた紙の枚数・無い時は null＝欄は空） */
       kyou: (RC1 && RC1.split) ? RC1.split.kyoutsuu : null,   /* 枠 1181（v395）：共通の待ち（どちらの台でもよい枠）・分けた数が無い時は null＝行を出さない（枠 1183（v396）から行の字は「テーブル」・鍵の名は kyoutsuu のまま） */
       zen: (RC1 && RC1.split) ? RC1.split.ichidai + RC1.split.nidaime + RC1.split.kyoutsuu : null,   /* 枠 1183（v396）：表の一番下の「全部」の待ち＝1台目＋2台目＋テーブル（表の中で足し算が合う・今やっている仕事 ima は混ぜない）・分けた数が無い時は null＝行を出さない */
       kyouBox: (RC1 && RC1.split && rtAt > 0) ? { top: '確認時間', sub: when(rtAt) } : null   /* 枠 1184（v397・本人 12-29 17:48）：テーブルの行の右の四角＝上「確認時間」・下＝列の数を最後に数えた刻（foot.retsu.at・1台目の四角と同じ when の形）。刻が無い時・分けた数が無い時は null（字を出さない） */
@@ -1084,7 +1102,7 @@
     senkoEpoch: senkoEpoch, pad2s: pad2s, newestTime: newestTime, weekAhead: weekAhead,
     isCountCard: isCountCard, ntfyOfCard: ntfyOfCard, todoList: todoList, todoLabel: todoLabel,
     cardsPending: cardsPending, cardEtaSec: cardEtaSec, cardLate: cardLate, cardPendText: cardPendText, kumoEtaSec: kumoEtaSec, kumoAllSec: kumoAllSec, uraBusyText: uraBusyText, isRunning: isRunning, headText: headText, headCat: headCat, headAct: headAct, markSec: markSec, noFrame: noFrame, loopLine: loopLine, workLeft: workLeft,
-    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, wakeCount: wakeCount, wakeOf: wakeOf, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, yasumi2View: yasumi2View, yasumi3View: yasumi3View, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
+    stepsOf: stepsOf, omoteTwo: omoteTwo, omoteBar: omoteBar, splitOf: splitOf, shireiOf: shireiOf, hatarakiOf: hatarakiOf, framesOf: framesOf, honLine: honLine, nidaiView: nidaiView, kw5Lines: kw5Lines, kw5Plain: kw5Plain, kw5Fit: kw5Fit, kw5W: kw5W, KW5_MAX: KW5_MAX, sandaiView: sandaiView, daiView: daiView, wakeCount: wakeCount, wakeOf: wakeOf, wakeKazu: wakeKazu, wakeKazuOf: wakeKazuOf, saikiMark: saikiMark, saikiBox: saikiBox, kanshiView: kanshiView, yasumiView: yasumiView, yasumi2View: yasumi2View, yasumi3View: yasumi3View, mdhm: mdhm, mdJi: mdJi, idleOf: idleOf, summary3: summary3, lookCount: lookCount, isDoneCard: isDoneCard,pubLine: pubLine, omoteLines: omoteLines, endLine: endLine, uraLines: uraLines,
     endShort: endShort, uraCount: uraCount, uraGauge: uraGauge, stepLab: stepLab, omoteGauge: omoteGauge, boxSpec: boxSpec, wakuNum: wakuNum, jobTitle: jobTitle, frameList: frameList, allSplitOf: allSplitOf, isNotice: isNotice, remainCount: remainCount, chokuOf: chokuOf, NIDAI_OK_S: NIDAI_OK_S, modelLabel: modelLabel, mikomiEnd: mikomiEnd, workLate: workLate, headEta: headEta, etaRow: etaRow, endDayLabel: endDayLabel,
     omosaGrid: omosaGrid, omosaView: omosaView, hakoView: hakoView, retsuView: retsuView, retsuOshi: retsuOshi, retsuDanNa: retsuDanNa, RETSU_DAN: RETSU_DAN
   };
