@@ -1,0 +1,110 @@
+# 枠 1327 分け 3（紙 w1327-juuroku-wake-wake-3）：kakari.js の wakeru を「必ず32枚・均一」にした前と後を、写しの列（dirStore）で雲の走り手で測る。
+#   台は w1327-juuroku-wake/shiken/tsuushi1327.js。前＝w1327-juuroku-wake-wake-1/mae/kakari.js（~/.claude/kakari.js.bak-w1327 の写し）、後＝w1327-juuroku-wake/shiken/ato/kakari.js。
+#   写しだけ（走り手の一時の置き場・作り値の刻）。本物の列・koushu-state・ntfy・秘密には触らない。
+#   A＝早回し（16人・30分・1時間・2時間・終わるまでの分）／B＝16人同時を二回（二重取り・32枚でない分け）。
+#   結果：w1327-juuroku-wake/shiken/kekka-kumo-r<run_id>.md を一本作って main に押す（その一本だけ）。
+#   起こし方：台本かこの綴りを押すと走る。手で：gh workflow run w1327-tsuushi.yml
+
+name: w1327 32枚に分ける前と後を写しの列で測る
+run-name: w1327 tsuushi ${{ github.sha }}
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'w1327-juuroku-wake/shiken/tsuushi1327.js'
+      - 'w1327-juuroku-wake/shiken/ato/kakari.js'
+      - '.github/workflows/w1327-tsuushi.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koushu-w1327-tsuushi
+  cancel-in-progress: false
+
+jobs:
+  hakaru:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        ban: [mae, ato]
+        part: [A, B]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /w1327-juuroku-wake/shiken/tsuushi1327.js
+            /w1327-juuroku-wake/shiken/ato/kakari.js
+            /w1327-juuroku-wake-wake-1/mae/kakari.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 測る（${{ matrix.ban }}・${{ matrix.part }}）
+        run: |
+          set -eu
+          case "${{ matrix.ban }}" in mae) kj=w1327-juuroku-wake-wake-1/mae/kakari.js ;; ato) kj=w1327-juuroku-wake/shiken/ato/kakari.js ;; esac
+          mkdir -p out
+          s=$(date +%s)
+          node w1327-juuroku-wake/shiken/tsuushi1327.js --kakari "$kj" --part ${{ matrix.part }} --na ${{ matrix.ban }} > "out/${{ matrix.part }}-${{ matrix.ban }}.md" 2>&1 || echo "終了 $?" >> "out/${{ matrix.part }}-${{ matrix.ban }}.md"
+          echo "（走った秒：$(( $(date +%s) - s ))・ubuntu-latest）" >> "out/${{ matrix.part }}-${{ matrix.ban }}.md"
+          cat "out/${{ matrix.part }}-${{ matrix.ban }}.md"
+        timeout-minutes: 35
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w1327-${{ matrix.part }}-${{ matrix.ban }}
+          path: out
+          retention-days: 14
+
+  matome:
+    needs: hakaru
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /w1327-juuroku-wake/shiken/tsuushi1327.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: w1327-*
+          path: parts
+          merge-multiple: true
+      - name: 一本にまとめて main に押す（その一本だけ）
+        run: |
+          set -eu
+          md="w1327-juuroku-wake/shiken/kekka-kumo-r${{ github.run_id }}.md"
+          {
+            echo "# 紙 w1327-juuroku-wake-wake-3 の雲の結果（run ${{ github.run_id }}・commit ${{ github.sha }}）"
+            echo
+            for f in A-mae A-ato B-mae B-ato; do
+              echo "## $f"; echo
+              if [ -f "parts/$f.md" ]; then grep -v '^JSON ' "parts/$f.md"; echo; echo '```'; grep '^JSON ' "parts/$f.md" || true; echo '```'; else echo '（結果が無い）'; fi
+              echo
+            done
+          } > "$md"
+          cat "$md" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse "$md"
+          bad=$(git diff --cached --name-only | grep -vx "$md" || true)
+          if [ -n "$bad" ]; then echo "その一本の外が混ざった：$bad"; exit 1; fi
+          if git diff --cached --quiet; then echo '押す物が無い'; exit 0; fi
+          git commit -q -m "w1327 32枚に分ける前と後を写しの列で測った雲の結果 r${{ github.run_id }}（w1327-juuroku-wake/shiken/ の新しい一本のみ）"
+          for i in 1 2 3 4 5; do
+            if git push -q origin HEAD:main; then echo '押した'; exit 0; fi
+            echo "押し直す（$i 回目）"
+            sleep $((i * 5))
+            git pull -q --rebase origin main
+          done
+          echo '押せなかった'
+          exit 1
