@@ -1,0 +1,26 @@
+diff --git a/panel-core.js b/panel-core.js
+--- a/panel-core.js
++++ b/panel-core.js
+@@ -1065,6 +1065,13 @@
+     if (!isFinite(m) || m < 0 || Math.floor(m) !== m) { return ''; }
+     return ' ' + m + '枚' + ((isFinite(k) && k >= 0 && Math.floor(k) === k) ? '・残り ' + Math.min(k, m) + '枚' : '');
+   }
++  /* 紙 w1335-wake-mieru-wake-4（本人 1-2 22:31）：wake が付いていても分けた紙（mai）が1枚以下なら1枚のままなので「分け済み」と出さず、分けていない枠と同じく台の番号。mai の無い材料（古い形）は今のまま */
++  function retsuWake(x) {
++    if (!x || !x.wake) { return false; }
++    if (x.mai == null || x.mai === '') { return true; }
++    var m = Number(x.mai);
++    return !(isFinite(m) && m <= 1);
++  }
+   function retsuView(nv, nowS, sent) {
+     var rt = (nv && nv.retsu && typeof nv.retsu === 'object') ? nv.retsu : null, S = (sent && typeof sent === 'object') ? sent : {};
+     var its = (rt && Array.isArray(rt.items)) ? rt.items.filter(function (x) { return x && typeof x === 'object' && /^[0-9]{1,5}$/.test(String(x.waku)); }) : [];
+@@ -1077,7 +1084,7 @@
+         var cur = d[0] === t, lab = (S[w] && S[w].dan === d[0]) ? S[w].t : d[1];
+         return '<button type="button" class="cpall rt-dan' + (cur ? ' rt-ima' : '') + '" data-retsu="' + w + '" data-dan="' + d[0] + '"' + (cur ? ' disabled aria-pressed="true"' : ' aria-pressed="false"') + '>' + omosaEsc(lab) + '</button>';
+       }).join('');
+-      return '<div class="sh-i rt-i"><span class="sh-t">枠 ' + w + '　' + omosaEsc(retsuDanNa(t)) + (x.wake ? ' 分け済み' + retsuMai(x) : (x.by === 'ichidai' ? ' 1' : (x.by === 'nidaime' ? ' 2' : ''))) + '</span><span class="sh-m">' + dai(String(x.by || '')) + '・待ち ' + (mati >= 0 ? mati + '分' : '不明') + '</span><span class="sh-m rt-setsu">' + (x.setsu ? omosaEsc(x.setsu) : '説明なし') + '</span><span class="rt-bt">' + bt + '</span></div>';
++      return '<div class="sh-i rt-i"><span class="sh-t">枠 ' + w + '　' + omosaEsc(retsuDanNa(t)) + (retsuWake(x) ? ' 分け済み' + retsuMai(x) : (x.by === 'ichidai' ? ' 1' : (x.by === 'nidaime' ? ' 2' : ''))) + '</span><span class="sh-m">' + dai(String(x.by || '')) + '・待ち ' + (mati >= 0 ? mati + '分' : '不明') + '</span><span class="sh-m rt-setsu">' + (x.setsu ? omosaEsc(x.setsu) : '説明なし') + '</span><span class="rt-bt">' + bt + '</span></div>';
+     }).join('') : '<p class="sh-i">列は空です。</p>';
+     return { n: n, html: head + body };
+   }
