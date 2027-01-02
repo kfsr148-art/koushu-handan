@@ -16,6 +16,10 @@ on:
         description: 'ato（今の字）か naoshi（直した字）'
         required: true
         default: ato
+      kaki_ms:
+        description: '常駐の代わりが state.json と ntfy-latest.txt を書き換える間（ms・既定 2500＝kumo1318 と同じ。短くすると重なりが増える）'
+        required: true
+        default: '2500'
 
 permissions:
   contents: write
@@ -55,6 +59,7 @@ jobs:
           W1318_KAKARI: ${{ github.workspace }}\w1314-okurinaosu\tameshi\nise1318-kakari.js
           W1318_HEAVY: ${{ github.workspace }}\w1314-okurinaosu\tameshi\nise1318-heavy.sh
           BAN: ${{ inputs.ban }}
+          TAMESHI_KAKI_MS: ${{ inputs.kaki_ms }}
         run: |
           set -eu
           case "$BAN" in ato) ps1=w1314-okurinaosu/tameshi/w1322/nidaime-push-mine.ps1 ;; naoshi) ps1=w1314-okurinaosu/tameshi/w1322/naoshi-push-mine.ps1 ;; *) echo "ban が違う：$BAN"; exit 2 ;; esac
@@ -100,10 +105,12 @@ jobs:
           path: parts
 
       - name: 形と版を並べた表を作る
+        env:
+          TAMESHI_KAKI_MS: ${{ inputs.kaki_ms }}
         run: |
           set -eu
           ls -R parts || true
-          md="reports/w1322-kumo-${{ inputs.ban }}-r${{ github.run_id }}.md"
+          md="reports/w1322-kumo-${{ inputs.ban }}-k${{ inputs.kaki_ms }}-r${{ github.run_id }}.md"
           node w1314-okurinaosu/tameshi/w1322/kumo1322.js matome --dir parts --md "$md"
           cat "$md" >> "$GITHUB_STEP_SUMMARY"
 
@@ -112,12 +119,12 @@ jobs:
           set -eu
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          md="reports/w1322-kumo-${{ inputs.ban }}-r${{ github.run_id }}.md"
+          md="reports/w1322-kumo-${{ inputs.ban }}-k${{ inputs.kaki_ms }}-r${{ github.run_id }}.md"
           git add --sparse "$md"
           bad=$(git diff --cached --name-only | grep -vx "$md" || true)
           if [ -n "$bad" ]; then echo "その一本の外が混ざった：$bad"; exit 1; fi
           if git diff --cached --quiet; then echo '押す物が無い'; exit 0; fi
-          git commit -q -m "w1322 二代目の push-mine を雲で測った結果 ${{ inputs.ban }} r${{ github.run_id }}（reports/ の新しい一本のみ）"
+          git commit -q -m "w1322 二代目の push-mine を雲で測った結果 ${{ inputs.ban }} k${{ inputs.kaki_ms }} r${{ github.run_id }}（reports/ の新しい一本のみ）"
           for i in 1 2 3 4 5; do
             if git push -q origin HEAD:${{ github.ref_name }}; then echo '押した'; exit 0; fi
             echo "押し直す（$i 回目）"

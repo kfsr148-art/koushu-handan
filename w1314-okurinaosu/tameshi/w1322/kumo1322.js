@@ -257,7 +257,7 @@ function matome(dir, md) {
   const L = [];
   L.push('# 枠 1322 分け 2：雲で二代目の push-mine.ps1 を測った結果（列＝形・版）');
   L.push('');
-  L.push('- 走り：' + (process.env.GITHUB_RUN_ID ? 'run ' + process.env.GITHUB_RUN_ID : '手元') + '・走り手 windows・台 w1314-okurinaosu/tameshi/w1322/kumo1322.js（kumo1318.js と同じ数え方）');
+  L.push('- 走り：' + (process.env.GITHUB_RUN_ID ? 'run ' + process.env.GITHUB_RUN_ID : '手元') + '・走り手 windows・台 w1314-okurinaosu/tameshi/w1322/kumo1322.js（kumo1318.js と同じ数え方）・常駐の代わりの書き換え ' + KAKI_MS + ' ms ごと');
   L.push('- 押しの送り先は走り手の中の bare の写しの倉だけ。本物の倉・列・ntfy・koushu-state には押していない。kakari.js と git-heavy.sh は作り値（nise1318-*）。');
   L.push('- 形：clone＝置き場の名が koushu-handan の写し／wt＝二代目の本当の形（一つの倉に人ごとの作業場・作業場から HEAD:main へ押す）。版：ato＝二代目の今の字のまま／naoshi＝直した字。');
   L.push('- 3 回り＝本物の待ち（-RetryWaitSec 30）。早回し＝一回り 10 分で 12 回り（-RetryWaitSec 0）を 3・6・12 回りで数えた。12 人同時＝12 の写しが一度に押すのを二回。');
