@@ -1,0 +1,15 @@
+diff --git a/a/kakari.js b/b/kakari.js
+index 3e9c9fb..6d26d80 100644
+--- a/a/kakari.js
++++ b/b/kakari.js
+@@ -1200,6 +1200,10 @@ function shirushiTsukeru(d, who, list) {
+     if (x.sumi || tierOf(x) >= 3) continue;
+     const kami = j.kami ? String(j.kami).replace(/^.*[\\/]/, '') : '';
+     if (kami && (x.kamiSumi || []).includes(kami)) continue;
++    if (x.wake && !x.taken) {   // w1339 15: a split frame (wake) gets no mark of a machine on the whole (taken stays null, hashiru is kept); only this paper goes into hashiru
++      if (kami && !(x.hashiru || []).some(h => h.kami === kami)) { hashiruTasu(x, who, kami); kaku = true; }
++      continue;
++    }
+     if (x.taken && x.taken.by && x.taken.by !== who) { if (!hoka.some(h => h.waku === w)) hoka.push({ waku: w, by: x.taken.by }); continue; }
+     if (!x.taken) {
+       x.taken = { by: who, at: nowS() };
