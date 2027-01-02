@@ -37,13 +37,17 @@ param(
   [string]$Ato = (Join-Path $PSScriptRoot 'ato.ps1'),
   [string]$Oki = (Join-Path $env:TEMP ('tameshi1341-' + (Get-Date -Format 'HHmmss') + '-' + $PID)),
   [string]$Hon = (Join-Path $env:USERPROFILE '.claude'),
-  [string]$State = (Join-Path $env:USERPROFILE 'Desktop\mahjong\koushu-state')
+  [string]$State = (Join-Path $env:USERPROFILE 'Desktop\mahjong\koushu-state'),
+  # -Sha <hex>: the number the commit answer names (default: the fake repo's origin/main). Kept apart from $sha
+  #   (PowerShell names are not case-sensitive), so the parameter is $KotaeSha with the alias Sha.
+  [Alias('Sha')][string]$KotaeSha = ''
 )
 $ErrorActionPreference = 'Stop'
 $U8 = New-Object System.Text.UTF8Encoding($false)
 function J([string]$s) { return [regex]::Unescape($s) }
 foreach ($d in $Dai) { if ($d -ne 'mae' -and $d -ne 'ato') { Write-Output ('NG  -Dai takes mae / ato, not ' + $d); exit 2 } }
 foreach ($k in $Kotae) { if (@('commit', 'kazu', 'nashi') -notcontains $k) { Write-Output ('NG  -Kotae takes commit / kazu / nashi, not ' + $k); exit 2 } }
+if ($KotaeSha -and $KotaeSha -notmatch '^[0-9a-fA-F]{7,40}$') { Write-Output ('NG  -Sha takes 7 to 40 hex, not ' + $KotaeSha); exit 2 }
 if (Test-Path -LiteralPath $Oki) { Write-Output ('NG  -Oki is there already (nothing is deleted, give a new folder): ' + $Oki); exit 2 }
 foreach ($n in 'kakari.js', 'sumi-akashi.js') { if (-not (Test-Path -LiteralPath (Join-Path $Hon $n))) { Write-Output ('NG  no ' + $n + ' in ' + $Hon); exit 2 } }
 $nd = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -97,7 +101,7 @@ $W_KAZU = J '\u6570\u3048\u305f\u672c\u6570'   # kazoeta honsuu (the count label
 $W_YONDA = J '\u8aad\u3093\u3067\u7d42\u3048\u305f'   # yonde oeta (read it and ended)
 function Get-Kotae([string]$k) {
   switch ($k) {
-    'commit' { return ('tameshi answer' + "`n" + 'pushed commit ' + $sha + "`n`n" + 'MARK: OWARI' + "`n") }
+    'commit' { $s = $(if ($KotaeSha) { $KotaeSha } else { $sha }); return ('tameshi answer' + "`n" + 'pushed commit ' + $s + "`n`n" + 'MARK: OWARI' + "`n") }
     'kazu'   { return ('tameshi answer' + "`n" + '- ' + $W_KAZU + ': 3' + "`n`n" + 'MARK: OWARI' + "`n") }
     default  { return ('tameshi answer' + "`n" + $W_YONDA + "`n`n" + 'MARK: OWARI' + "`n") }
   }
