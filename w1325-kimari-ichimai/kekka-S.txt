@@ -1,0 +1,3 @@
+SEC S mae: one take (new process + toru-na) median 0.137 s, min 0.125 s, max 0.171 s (20 takes)
+SEC S ato: one take (new process + toru-na) median 0.139 s, min 0.126 s, max 0.164 s (20 takes)
+TOTAL 0 ok / 0 fail

@@ -1,0 +1,411 @@
+{
+ "v": 1,
+ "waku": "1325",
+ "dai": "nidaime",
+ "setsumei": "決まりの数と条件の一枚の紙。台本は kimari-yomu.js（node）・hataraki-dai.ps1 の Get-Kimari（PowerShell）で読む。紙が無い・読めない・値の形が違う時は台本の中の今の値で動く。atai を書き替えれば台本が従う。新しい条件は足していない（今の値をそのまま移しただけ）",
+ "kimari": {
+  "kakari.TTL_MIN": {
+   "atai": 40,
+   "tani": "分",
+   "doko": [
+    "kakari.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "書き物の札（kakari.json の files）の持ちの長さ"
+  },
+  "kakari.TOCHUU_MAX": {
+   "atai": 3,
+   "tani": "回",
+   "doko": [
+    "kakari.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "三回続けて途中で返った紙は列に戻さず temachi"
+  },
+  "kakari.YARENAI_MAI_S": {
+   "atai": 300,
+   "tani": "秒",
+   "doko": [
+    "kakari.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "同じ訳の「やれない」控えを書き直す最短の間"
+  },
+  "kakari.YARENAI_MIRU_S": {
+   "atai": 900,
+   "tani": "秒",
+   "doko": [
+    "kakari.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "回りが控えを「今はやれない」と数える間"
+  },
+  "kakari.WAKE_FUN": {
+   "atai": 30,
+   "tani": "分",
+   "doko": [
+    "kakari.js"
+   ],
+   "moto": "本人（枠 1302）",
+   "imi": "一人で持ってよい分（過ぎたら残りを分ける）"
+  },
+  "kakari.MEM_MIN_MB": {
+   "atai": 1536,
+   "tani": "MB",
+   "doko": [
+    "kakari.js"
+   ],
+   "moto": "本人（1.5 ギガ・枠 1173）／一代目は 0（本人・枠 1255）",
+   "imi": "toru-na が新しい印を置く空きメモリの床",
+   "kuichigai": {
+    "ichidai": 0,
+    "nidaime": 1536,
+    "naka": "一代目は枠 1255 で 0 に外し、二代目は 1.5GB のまま。作法48 は「空きメモリの床も無し」。dai.yukaMB の 1500 とも 36MB ずれる"
+   }
+  },
+  "kakari.IKI_KIRE_S": {
+   "atai": {
+    "ichidai": 3600,
+    "nidaime": 1800
+   },
+   "tani": "秒",
+   "doko": [
+    "kakari.js"
+   ],
+   "moto": "枠 1173 ③（元の言葉が見つからない）",
+   "imi": "もう一台の生きている刻がこれより古ければ、その台の印を列に戻す"
+  },
+  "kakari.IKI_MAI_S": {
+   "atai": 60,
+   "tani": "秒",
+   "doko": [
+    "kakari.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "自分の生きている刻を書き直す最短の間（KAKARI_IKI_MAI_S が先）"
+  },
+  "kakari.KIROKU_MAX": {
+   "atai": 200,
+   "tani": "行",
+   "doko": [
+    "kakari.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "列の記録（kiroku）を残す行の数"
+  },
+  "kakari.JIBUN_HASHIRU_S": {
+   "atai": 10800,
+   "tani": "秒",
+   "doko": [
+    "kakari.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "自分の走っている仕事と数える長さ"
+  },
+  "dai.n": {
+   "atai": 12,
+   "tani": "人",
+   "doko": [
+    "hataraki-dai.ps1",
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "枠 1922・1945（元の言葉が見つからない）",
+   "imi": "同時に回す働き手の数（作業場 wt\\1..n も同じ数）",
+   "kuichigai": {
+    "naka": "nidaime-shigoto.ps1 の hataraki-dai.ps1 が無い時の値は 8。作法48 は「下請けは上限なし」"
+   }
+  },
+  "dai.yukaMB": {
+   "atai": 1500,
+   "tani": "MB",
+   "doko": [
+    "hataraki-dai.ps1",
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "空きがこれを下回ると新しい働き手を起こさない（nidaime-mem.txt yuka= が先）",
+   "kuichigai": {
+    "naka": "kakari.js の床は 1536MB。作法48 は「空きメモリの床も無し」"
+   }
+  },
+  "shigoto.TimeoutMin": {
+   "atai": 60,
+   "tani": "分",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "claude 一回の待ちの上限"
+  },
+  "shigoto.StallMin": {
+   "atai": 12,
+   "tani": "分",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "何も動かない claude を切るまで（Bash 一手の 10 分より長く）"
+  },
+  "shigoto.RUN_MAX_MIN": {
+   "atai": 70,
+   "tani": "分",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "一回の回りが自分で終わる長さ（予定の PT75M の手前）"
+  },
+  "shigoto.MemWaitSec": {
+   "atai": 30,
+   "tani": "秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "空きが少ない時に測り直す間"
+  },
+  "shigoto.MinLeftSec": {
+   "atai": 480,
+   "tani": "秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "回りの残りがこれより短ければ紙を取らない"
+  },
+  "shigoto.TailSec": {
+   "atai": 240,
+   "tani": "秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "回りの終わりのこれだけ前で claude の待ちを切る"
+  },
+  "shigoto.RelistSec": {
+   "atai": 120,
+   "tani": "秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "列を取り直す最短の間"
+  },
+  "shigoto.CutSec": {
+   "atai": 60,
+   "tani": "秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "CIM の読みを切る長さ"
+  },
+  "shigoto.GhSec": {
+   "atai": 240,
+   "tani": "秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "gh 一回を切る長さ"
+  },
+  "shigoto.PoolStepMs": {
+   "atai": 3000,
+   "tani": "ミリ秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "溜まり（pool）が働き手を見る間"
+  },
+  "shigoto.SOTO_MAX": {
+   "atai": 3,
+   "tani": "回",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "一枚の紙で外の落ち（上限・線）が続いたら ochita にする回数"
+  },
+  "shigoto.KakariSec": {
+   "atai": 90,
+   "tani": "秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "kakari.js 一回を切る長さ"
+  },
+  "shigoto.TebanasuSec": {
+   "atai": 150,
+   "tani": "秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "tebanasu.js を切る長さ"
+  },
+  "shigoto.IkiSec": {
+   "atai": 300,
+   "tani": "秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "働き手が走る間に生きている刻（kakari nobasu）を書き直す間"
+  },
+  "shigoto.YasumiSec": {
+   "atai": 30,
+   "tani": "秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "休みの印を読み直す間"
+  },
+  "shigoto.MEM_GATE_MB": {
+   "atai": 600,
+   "tani": "MB",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "空きの門（下回れば列を絞る）"
+  },
+  "shigoto.MEM_HARD_MB": {
+   "atai": 250,
+   "tani": "MB",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "これを下回り続ければ休む"
+  },
+  "shigoto.MEM_SLACK_MB": {
+   "atai": 30,
+   "tani": "MB",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "門のまわりの揺れの幅"
+  },
+  "shigoto.MEM_WAIT_N": {
+   "atai": 3,
+   "tani": "回",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "門の下で測り直す回数"
+  },
+  "shigoto.MEM_ROUNDS": {
+   "atai": 2,
+   "tani": "回",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "部屋を空けて測り直す回り"
+  },
+  "shigoto.MEM_SLOT_MB": {
+   "atai": 1000,
+   "tani": "MB",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "働き手をもう一人起こす時に一人ぶん残す空き"
+  },
+  "shigoto.MEM_NEXT_SEC": {
+   "atai": 60,
+   "tani": "秒",
+   "doko": [
+    "nidaime-shigoto.ps1"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "起こした働き手の次を起こすまでの間"
+  },
+  "turnmark.FLOOR_MB": {
+   "atai": 0,
+   "tani": "MB",
+   "doko": [
+    "turn-mark.js"
+   ],
+   "moto": "本人（枠 995）",
+   "imi": "下請けを起こす空きメモリの床（0＝床無し・二台目では turn-mark.js は走らない）"
+  },
+  "turnmark.CAP_FRAME": {
+   "atai": null,
+   "tani": "本",
+   "doko": [
+    "turn-mark.js"
+   ],
+   "moto": "本人（枠 995）",
+   "imi": "一枠で起こす下請けの上限（null＝上限なし）"
+  },
+  "turnmark.CAP_RUN": {
+   "atai": null,
+   "tani": "本",
+   "doko": [
+    "turn-mark.js"
+   ],
+   "moto": "本人（枠 995）",
+   "imi": "同時に走る下請けの上限（null＝上限なし）"
+  },
+  "idlewake.MAX_WAKES": {
+   "atai": 3,
+   "tani": "回",
+   "doko": [
+    "idle-wake.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "手すきの窓を起こす回数の上限"
+  },
+  "idlewake.IDLE_SEC": {
+   "atai": 120,
+   "tani": "秒",
+   "doko": [
+    "idle-wake.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "手すきと数えるまで"
+  },
+  "idlewake.GAP_SEC": {
+   "atai": 300,
+   "tani": "秒",
+   "doko": [
+    "idle-wake.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "起こしと起こしの間"
+  },
+  "idlewake.SUB_QUIET": {
+   "atai": 1800,
+   "tani": "秒",
+   "doko": [
+    "idle-wake.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "下請けの記録が動かなければ走っていないと数える長さ"
+  },
+  "idlewake.SUB_HARD": {
+   "atai": 10800,
+   "tani": "秒",
+   "doko": [
+    "idle-wake.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "始まりからこれを超えた下請けは走っていないと数える"
+  },
+  "idlewake.SUB_NEED": {
+   "atai": 5,
+   "tani": "本",
+   "doko": [
+    "idle-wake.js"
+   ],
+   "moto": "元の言葉が見つからない",
+   "imi": "長さの見込みに要る返りの数"
+  }
+ }
+}

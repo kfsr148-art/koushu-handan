@@ -1,0 +1,53 @@
+OK   A mae: every step ended (35 steps, not ended 0)
+SEC A mae: 4.65 s for 35 steps (133 ms a step)
+OK   A ato+kami: every step ended (35 steps, not ended 0)
+OK   A ato+kami: differences from mae = 0
+SEC A ato+kami: 4.74 s for 35 steps (135 ms a step)
+OK   A ato+kowareta: every step ended (35 steps, not ended 0)
+OK   A ato+kowareta: differences from mae = 0
+SEC A ato+kowareta: 4.75 s for 35 steps (136 ms a step)
+OK   A ato+nashi: every step ended (35 steps, not ended 0)
+OK   A ato+nashi: differences from mae = 0
+SEC A ato+nashi: 6.08 s for 35 steps (174 ms a step)
+  numbers (mae): {"MEM_MIN":1610612736,"IKI_KIRE":{"ichidai":3600,"nidaime":1800},"WAKE_FUN":30,"TOCHUU_MAX":3}
+OK   A the numbers of mae are the ones the sheet moved (1.5 GB / 60 min / 30 min / 30 / 3)
+  what happened (mae = ato):
+    nidaime kazu  +0m 4000MB -> {"MEM_MIN":1610612736,"IKI_KIRE":{"ichidai":3600,"nidaime":1800},"WAKE_FUN":30,"TOCHUU_MAX":3}
+    nidaime ima  +0m 1000MB -> {"tomare":false,"tsuzuki":null,"mochi":[]}
+    nidaime ima  +0m 1600MB -> {"tomare":false,"tsuzuki":null,"mochi":[]}
+    nidaime ima  +0m 4000MB -> {"tomare":false,"tsuzuki":null,"mochi":[]}
+    nidaime ima  +30m 1000MB -> {"tomare":false,"tsuzuki":null,"mochi":[]}
+    nidaime ima  +30m 1600MB -> {"tomare":false,"tsuzuki":null,"mochi":[]}
+    nidaime ima  +30m 4000MB -> {"tomare":false,"tsuzuki":null,"mochi":[]}
+    nidaime ima  +60m 1600MB -> {"tomare":false,"tsuzuki":null,"hazushita":[{"waku":"1809","kara":"ichidai","ikiMae":61}],"mochi":[]}
+    nidaime ima  +120m 4000MB -> {"tomare":false,"tsuzuki":null,"mochi":[]}
+    nidaime toruNa 1801 +0m 1000MB -> {"tarinai":true,"memTarinai":true,"kakanai":false,"akiMB":1000}
+    nidaime toruNa 1801 +0m 1600MB -> {"kakanai":false,"akiMB":1600,"waku":"1801","wakeru":"仕事を取ったら必ず最初の一手で node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <小さい紙の道> --kami 
+    nidaime mite 1801 +0m 4000MB -> {"waku":"1801","kami":"w1801-a.md","motsuFun":0,"suru":"wakeru","hajime":true,"sanjuppun":false,"tsugiFun":0,"wakenaiKazu":0,"kotoba":"取ったら必
+    nidaime wakenai 1801 +0.016666666666666666m 4000MB -> {"wakenai":"1801","kami":"w1801-a.md","shu":"toru","kazu":1,"tsugiFun":30}
+    nidaime mite 1801 +29m 4000MB -> {"waku":"1801","kami":"w1801-a.md","motsuFun":29,"suru":"tsuzukeru","hajime":false,"sanjuppun":false,"tsugiFun":2,"wakenaiKazu":1,"kotoba":"
+    nidaime mite 1801 +30m 4000MB -> {"waku":"1801","kami":"w1801-a.md","motsuFun":30,"suru":"tsuzukeru","hajime":false,"sanjuppun":false,"tsugiFun":1,"wakenaiKazu":1,"kotoba":"
+    nidaime toruNa 1802 +30m 1000MB -> {"tarinai":true,"memTarinai":true,"kakanai":false,"akiMB":1000}
+    nidaime toruNa 1802 +30m 4000MB -> {"kakanai":false,"akiMB":4000,"waku":"1802","wakeru":"仕事を取ったら必ず最初の一手で node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <小さい紙の道> --kami 
+    nidaime kaesu 1802 +30m 4000MB -> {"kaeshita":"1802"}
+    nidaime toruNa 1809 +59m 4000MB -> {"kakanai":false,"akiMB":4000,"waku":"1809","wakeru":"仕事を取ったら必ず最初の一手で node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <小さい紙の道> --kami 
+    nidaime ima  +61m 4000MB -> {"tomare":false,"tsuzuki":"1801","mochi":["1801","1809"]}
+    nidaime toruNa 1809 +61m 4000MB -> {"waku":"1809","tsuzuki":true,"kakanai":true,"akiMB":4000}
+    nidaime mite 1801 +60m 4000MB -> {"waku":"1801","kami":"w1801-a.md","motsuFun":60,"suru":"wakeru","hajime":false,"sanjuppun":true,"tsugiFun":0,"wakenaiKazu":1,"kotoba":"30分持
+    nidaime toruNa 1803 +61m 4000MB -> {"kakanai":false,"akiMB":4000,"waku":"1803","wakeru":"仕事を取ったら必ず最初の一手で node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <小さい紙の道> --kami 
+    nidaime tochuu 1803 +61m 4000MB -> {"tochuu":"1803","n":1,"kaeshita":"1803","kami":"w1803-a-tsuzuki-1.md","dir":"shigoto"}
+    nidaime toruNa 1803 +62m 4000MB -> {"kakanai":false,"akiMB":4000,"waku":"1803","wakeru":"仕事を取ったら必ず最初の一手で node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <小さい紙の道> --kami 
+    nidaime tochuu 1803 +62m 4000MB -> {"tochuu":"1803","n":2,"kaeshita":"1803","kami":"w1803-a-tsuzuki-2.md","dir":"shigoto"}
+    nidaime toruNa 1803 +63m 4000MB -> {"kakanai":false,"akiMB":4000,"waku":"1803","wakeru":"仕事を取ったら必ず最初の一手で node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <小さい紙の道> --kami 
+    nidaime tochuu 1803 +63m 4000MB -> {"tochuu":"1803","n":3,"temachi":{"at":1798862580,"why":"3 回続けて途中で返った（列に戻さない・手待ちの一覧へ）","kami":"temachi/w1803-a-tsuzuki-3.md"},"kami":"w1803-
+    ichidai ima  +62m 4000MB -> {"tomare":false,"tsuzuki":null,"mochi":[]}
+    ichidai toruNa 1801 +91m 4000MB -> {"hoka":"nidaime","kakanai":false,"akiMB":4000}
+    ichidai ima  +120m 4000MB -> {"tomare":false,"tsuzuki":null,"hazushita":[{"waku":"1801","kara":"nidaime","ikiMae":57},{"waku":"1809","kara":"nidaime","ikiMae":57}],"moch
+    ichidai toruNa 1801 +120m 1000MB -> {"tarinai":true,"memTarinai":true,"kakanai":true,"akiMB":1000}
+    ichidai toruNa 1801 +120m 4000MB -> {"kakanai":false,"akiMB":4000,"waku":"1801","wakeru":"仕事を取ったら必ず最初の一手で node ~/.claude/kakari.js wakeru <枠> --moto <紙> --kami <小さい紙の道> --kami 
+    ichidai sumi 1801 +120m 4000MB -> {"sumi":true}
+    end state -> [{"waku":"1801","by":"ichidai","sumi":true,"temachi":false,"kami":["w1801-a.md"]},{"waku":"1802","by":null,"sumi":false,"temachi":false,"kam
+OK   P sheet: the numbers the PowerShell scripts use = the numbers written before (same)
+OK   P broken sheet: the numbers the PowerShell scripts use = the numbers written before (same)
+OK   P no sheet: the numbers the PowerShell scripts use = the numbers written before (same)
+TOTAL 11 ok / 0 fail

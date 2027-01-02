@@ -1,0 +1,31 @@
+--- mae/hataraki-dai.ps1
++++ ato/hataraki-dai.ps1
+@@ -15,9 +15,27 @@
+ #     ikiOki   : the folder on branch nidaime the alive sheets go to ('iki' -> iki/iki.json)
+ #     yotei    : the name of the scheduled task (only written in the log; nothing registers it here)
+ #     kotoba   : the first words of the rules line given to claude ("this is the ... machine")
++# w1325: the numbers of the rules are read from ONE sheet, <Root>\kimari.json (env KIMARI_JSON: proof runs only).
++#   Get-Kimari <Root> <key> <now value> [min] [max] -> the sheet's atai when it is a number in [min, max];
++#   no sheet / unreadable / no key / out of range -> the now value (the machine never stops on it).
++function Get-Kimari([string]$Root, [string]$Kagi, $Ima, [double]$Min = 0, [double]$Max = [double]::MaxValue) {
++  $f = $env:KIMARI_JSON; if (-not $f) { $f = Join-Path $Root 'kimari.json' }
++  if ($script:kimariF -ne $f) {
++    $script:kimariF = $f; $script:kimariJ = $null
++    try { if (Test-Path -LiteralPath $f) { $script:kimariJ = [IO.File]::ReadAllText($f, (New-Object System.Text.UTF8Encoding($false))).TrimStart([char]0xFEFF) | ConvertFrom-Json } } catch { $script:kimariJ = $null }
++  }
++  if ($null -eq $script:kimariJ -or $null -eq $script:kimariJ.kimari) { return $Ima }
++  $r = $script:kimariJ.kimari.$Kagi
++  if ($null -eq $r -or $null -eq $r.atai) { return $Ima }
++  $v = $r.atai
++  if (-not ($v -is [int] -or $v -is [long] -or $v -is [double] -or $v -is [decimal])) { return $Ima }
++  if ([double]$v -lt $Min -or [double]$v -gt $Max) { return $Ima }
++  if ($Ima -is [int]) { return [int]$v }
++  return $v
++}
+ function Get-HatarakiDai([string]$Root) {
+   $d = [ordered]@{
+-    dai = 'nidaime'; daiNo = 2; machine = 'second'; n = 12; yukaMB = 1500
++    dai = 'nidaime'; daiNo = 2; machine = 'second'; n = (Get-Kimari $Root 'dai.n' 12 1 12); yukaMB = (Get-Kimari $Root 'dai.yukaMB' 1500 0 99999)
+     sgbBase = 'Desktop\mahjong\wt'; edaMae = 'nidaime/w'; ikiOki = 'iki'; yotei = 'ClaudeNidaime'
+     kotoba = 'this is the second machine, and it works the SAME as the first machine (w1166)'
+     from = 'default (no hataraki-dai.json)'

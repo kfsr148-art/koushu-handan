@@ -1,0 +1,81 @@
+--- mae/nidaime-shigoto.ps1
++++ ato/nidaime-shigoto.ps1
+@@ -198,6 +198,14 @@
+ $env:KAKARI_ME = $DAI.dai   # kakari.js / kami-in.js name this machine on the queue the same way
+ if (-not $PSBoundParameters.ContainsKey('MaxSlots')) { $MaxSlots = [int]$DAI.n }
+ if (-not $PSBoundParameters.ContainsKey('StartSlots')) { $StartSlots = [int]$DAI.n }
++# w1325: the numbers of the rules come from ONE sheet, <Root>\kimari.json (Get-Kimari in hataraki-dai.ps1).
++#   A value given on the command line (proof runs) still wins; no sheet / no key / unreadable -> the value as before.
++if (-not (Get-Command Get-Kimari -ErrorAction SilentlyContinue)) { function Get-Kimari([string]$Root, [string]$Kagi, $Ima, [double]$Min = 0, [double]$Max = [double]::MaxValue) { return $Ima } }
++foreach ($kp in @('TimeoutMin', 'StallMin', 'MemWaitSec', 'MinLeftSec', 'TailSec', 'RelistSec', 'CutSec', 'GhSec', 'PoolStepMs')) {
++  if (-not $PSBoundParameters.ContainsKey($kp)) { Set-Variable -Name $kp -Value (Get-Kimari $Root ('shigoto.' + $kp) (Get-Variable -Name $kp -ValueOnly) 1) }
++}
++$SOTO_MAX = Get-Kimari $Root 'shigoto.SOTO_MAX' $SOTO_MAX 1
++$RUN_MAX_MIN = Get-Kimari $Root 'shigoto.RUN_MAX_MIN' 70 1
+ $SgbBase = $(if ([IO.Path]::IsPathRooted([string]$DAI.sgbBase)) { [string]$DAI.sgbBase } else { Join-Path $env:USERPROFILE ([string]$DAI.sgbBase) })
+ if ($env:NIDAIME_SGB_BASE) { $SgbBase = $env:NIDAIME_SGB_BASE }        # proof runs only
+ $script:sgb = $null
+@@ -225,14 +233,14 @@
+ #      is done only when every paper of it is done (kakari x.kamiSumi). tochuu and toru-bubun are unchanged.
+ #   kakari ima with no answer -> yes, as before the helper (logged).
+ #   Every kakari call is cut after $KakariSec seconds. Test: env NIDAIME_FAKE_KAKARI = a ps1 that stands for it.
+-$KakariSec = 90
+-$TebanasuSec = 150   # w1259: tebanasu.js (gh calls for the queue and the paper marks) is cut after this
++$KakariSec = Get-Kimari $Root 'shigoto.KakariSec' 90 1
++$TebanasuSec = Get-Kimari $Root 'shigoto.TebanasuSec' 150 1   # w1259: tebanasu.js (gh calls for the queue and the paper marks) is cut after this
+ # w1173 (the four rules of the queue): (2) toru-na puts a new mark only while free memory is 1.5 GB or more
+ #   (else it answers tarinai -> no); (3) the alive stamp (narabi.json iki.nidaime) is renewed by ima / toru-na,
+ #   and by kakari nobasu every $IkiSec seconds in the pool loop while workers run (it was silent during work);
+ #   a stamp of the other machine older than 60 min (first) / 30 min (second) -> its marks go back to the queue;
+ #   (4) push-mine.ps1 asks kakari.js oseru before git push: exit 5 = the mark is gone, nothing is pushed.
+-$IkiSec = 300
++$IkiSec = Get-Kimari $Root 'shigoto.IkiSec' 300 1
+ if ($env:NIDAIME_FAKE_IKI_SEC) { $IkiSec = [int]$env:NIDAIME_FAKE_IKI_SEC }   # w1855: proof run only
+ function Invoke-Kakari([string[]]$a) {
+   $k = Join-Path $Root 'kakari.js'
+@@ -717,7 +725,7 @@
+ $runT0 = Get-Date
+ $runSw = [Diagnostics.Stopwatch]::StartNew()
+ $armSw = $runSw   # w1042c fix 3: time left is counted from the run-cut timer's start (set again right after Arm)
+-$runMaxMs = $(if ($RunMaxSec -gt 0) { $RunMaxSec * 1000 } elseif ($RunMaxMin -gt 0) { $RunMaxMin * 60000 } else { 70 * 60000 })
++$runMaxMs = $(if ($RunMaxSec -gt 0) { $RunMaxSec * 1000 } elseif ($RunMaxMin -gt 0) { $RunMaxMin * 60000 } else { $RUN_MAX_MIN * 60000 })
+ if (-not $IkiNaka) { try {   # w1855: the mid-round sheet (-IkiNaka) arms no run-cut timer (the pool cuts it)
+   $cdll = Join-Path $Root 'iki\NidaimeCut2.dll'
+   if (-not ('NidaimeCut2' -as [type]) -and (Test-Path -LiteralPath $cdll)) { try { Add-Type -Path $cdll -ErrorAction Stop } catch {} }
+@@ -1326,7 +1334,7 @@
+ #   go on while resting; when the sign is off, the next run takes papers again (no hand needed).
+ #   Proof run: with -FakeBranch, <FakeBranch>\iki\yasumi-ni.json; <FakeBranch>\iki\yasumi-ni.json.fail = unreadable.
+ $yasF = Join-Path $Root 'nidaime-yasumi.json'
+-$YasumiSec = 30
++$YasumiSec = Get-Kimari $Root 'shigoto.YasumiSec' 30 1
+ if ($env:NIDAIME_FAKE_YASUMI_SEC) { $YasumiSec = [int]$env:NIDAIME_FAKE_YASUMI_SEC }   # proof run only
+ $script:yasAt = $null
+ function Get-YasumiKept {
+@@ -1390,12 +1398,12 @@
+ #       The rest rule (under MEM_HARD_MB after MEM_ROUNDS rounds) is not changed by this.
+ #   (tashi 9-1) a run that rests still writes and puts the alive sheet (see Rest-Now): it uses gh only,
+ #       never claude.
+-$MEM_GATE_MB = 600
+-$MEM_HARD_MB = 250
+-$MEM_SLACK_MB = 30
+-$MEM_WAIT_N = 3
+-$MEM_ROUNDS = 2
+-$MEM_SLOT_MB = 1000   # w1111: free MB kept for each worker already running before one more starts
++$MEM_GATE_MB = Get-Kimari $Root 'shigoto.MEM_GATE_MB' 600
++$MEM_HARD_MB = Get-Kimari $Root 'shigoto.MEM_HARD_MB' 250
++$MEM_SLACK_MB = Get-Kimari $Root 'shigoto.MEM_SLACK_MB' 30
++$MEM_WAIT_N = Get-Kimari $Root 'shigoto.MEM_WAIT_N' 3 1
++$MEM_ROUNDS = Get-Kimari $Root 'shigoto.MEM_ROUNDS' 2
++$MEM_SLOT_MB = Get-Kimari $Root 'shigoto.MEM_SLOT_MB' 1000   # w1111: free MB kept for each worker already running before one more starts
+                       #   (the biggest drop in one paper on the 4 GB machine was 583 MB, 12-25 08:52)
+ # w1814: the pool starts one more worker only while free >= MEM_YUKA_MB + MEM_SLOT_MB NOW (2500 MB with the
+ #   defaults). Free memory is read after the running workers took theirs, so the line is no longer
+@@ -1404,7 +1412,7 @@
+ #   MEM_YUKA_MB no new worker starts (the first one too); running workers are never stopped for it.
+ #   nidaime-mem.txt "yuka=" overrides MEM_YUKA_MB ("slot=" still overrides MEM_SLOT_MB).
+ $MEM_YUKA_MB = [int]$DAI.yukaMB   # w1923: from hataraki-dai.json (default 1500)
+-$MEM_NEXT_SEC = 60
++$MEM_NEXT_SEC = Get-Kimari $Root 'shigoto.MEM_NEXT_SEC' 60
+ $memF = Join-Path $Root 'nidaime-mem.txt'
+ if (Test-Path -LiteralPath $memF) {
+   try {
