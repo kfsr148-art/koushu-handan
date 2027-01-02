@@ -452,7 +452,7 @@
       catAwake = false;
       var yf = YOSHI_FRAMES[Math.floor(Date.now() / YOSHI_FLIP_MS) % YOSHI_FRAMES.length];   /* v211（本人の枠 七十三）：二枚を YOSHI_FLIP_MS ごとに交互に。刻から選ぶので、runCatTick（100ms）の回り方に依らず同じ間隔。画面が隠れている時は端末が時計を緩めるので切り替えも休む */
       if (el.src.indexOf(yf) < 0) { el.src = yf; }   /* v207（枠 六十五）：本人の新しい絵（IMG_3470・親指を立てた猫。原版 yoshi-machi2_src.jpeg）の黒い「ヨシ！待ち。」を、四十五と同じ山吹色（#FFD54F）＋黒縁にした絵。前の絵 yoshi-machi-240.png は消さずに残す ／ v201（枠 四十五）：本人の絵（IMG_3458）の「ヨシ！待ち。」を山吹色＋黒縁にした絵。前の絵 yoshi-cat-icon.png は消さずに残す */
-    } else if (kumoEtaSec() > 0 || copyLeft > 0) {   /* v169：雲待ちの見込みの前も指差しの猫（字は「HH:MM になったら まとめて写すヨシ！」）。v153：写す物が1件以上ある時だけ指差し。ヨシ待ちでも0件なら待機の猫 */
+    } else if (kumoEtaSec() > 0) {   /* v432（紙 w1312・本人 1-2 12:17）：写していない札の数（copyLeft）では指差しの猫にしない（台が止まっていれば上の headCat が緑の服のいつもの止まっている猫）。雲待ちの見込みの前の指差しは今のまま */   /* v169：雲待ちの見込みの前も指差しの猫（字は「HH:MM になったら まとめて写すヨシ！」）。v153：写す物が1件以上ある時だけ指差し。ヨシ待ちでも0件なら待機の猫 */
       catAwake = false;
       if (el.src.indexOf('genba-cat-80') < 0) { el.src = 'genba-cat-80.png'; }
     } else if (lastLost) {

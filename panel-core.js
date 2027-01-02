@@ -16,7 +16,7 @@
   else { root.PanelCore = m; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VER = '431';
+  var VER = '432';
   var WAIT_TEXT = '待機中、、、。', POINT_TEXT = 'まとめて写すヨシ！', WORK_TEXT = '作業中、、、。', LOST_TEXT = '接続不良、、、。', CHECKING_TEXT = '確認中、、、。', REST_TEXT = '休憩中、、、。', YOSHI_TEXT = 'ヨシ待ち、、、。', CHECK_TEXT = '検査中、、、。', ASK_TEXT = '問いを出しています', ASK_LATE_TEXT = '問いの札が届いていません', IDLE_TITLE = '待機中', BUSY_TITLE = '作業中', CLOSED_TEXT = '窓が閉じています', ASK_LATE_SEC = 300;   /* 枠 1185（v398）：BUSY_TITLE＝作業中で名が無い時の見出し（仕事の名として数えない・noName） */   /* v287（枠 四百三十九）：ASK＝窓はヨシ待ちで止まったが、問いの札がまだ札の一覧に届いていない間。5分（statAt から）を越えたら ASK_LATE */
 
   /* ---- 刻 ---- */
@@ -147,6 +147,7 @@
   /* 枠 三百二十六（v263）：頭の猫の絵を、頭の字と同じ判定から決める。'sleep'＝寝ている猫（休憩中・接続不良）／'green'＝緑の服の猫（確認中・待機中＝仕事が残っている）／''＝ほかの絵は今までの順（作業中のコマ送り・指差し・ヨシ待ち） */
   function headCat(o) {
     var t = headText(o);
+    if (t === POINT_TEXT && !(kumoEtaSec((o || {}).kumo, (o || {}).now) > 0)) { return 'green'; }   /* v432（紙 w1312・本人 1-2 12:17「猫がこのポーズしてるっていうのは途中の合図でもあるから、なんかそっちに戻してもらえないと、ちょっとよくわからなくなる。」）：写していない札の数だけで「まとめて写すヨシ！」の時は、台が止まっているのでいつもの止まっている猫（緑の服）。字は今のまま・雲待ちの見込みの指差しは今のまま */
     return (t === LOST_TEXT) ? 'sleep' : ((t === REST_TEXT || t === CHECKING_TEXT || t === WAIT_TEXT || t === ASK_TEXT || t === ASK_LATE_TEXT) ? 'green' : '');   /* v290（枠 四百四十七）：上の見出しが「待機中」の時（仕事が全部無い『休憩中』も）は緑の服の猫。寝ている猫は接続不良だけ */   /* v287（枠 四百三十九）：問いを出している間はヨシ待ちの絵にしない（待機中の緑の服の猫） */
   }
 

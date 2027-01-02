@@ -2017,18 +2017,29 @@ function staticParts() {
       {
         const PCh = require(path.join(path.dirname(SRC), 'panel-core.js')), TX = PCh.TEXT;
         let n = 0, bad = [];
-        ['待ち', '', '作業中', '検査中', '止まり', '動きなし', 'ヨシ待ち'].forEach(stat => [false, true].forEach(lost => [false, true].forEach(checking => [false, true].forEach(resting => [0, 1].forEach(yoshiN => [null, { sub: { running: 1 } }].forEach(ura => [0, 2].forEach(waitN => [[0, 0], [3, 1], [3, 3]].forEach(st => {
-          const o = { stat: stat, lost: lost, checking: checking, resting: resting, yoshiN: yoshiN, ura: ura, waitN: waitN, stepTotal: st[0], stepDone: st[1], rows: [], left: 0, now: 1700000000 };
+        ['待ち', '', '作業中', '検査中', '止まり', '動きなし', 'ヨシ待ち'].forEach(stat => [false, true].forEach(lost => [false, true].forEach(checking => [false, true].forEach(resting => [0, 1].forEach(yoshiN => [null, { sub: { running: 1 } }].forEach(ura => [0, 2].forEach(waitN => [[0, 0], [3, 1], [3, 3]].forEach(st => [0, 5].forEach(cardLeft => {
+          const o = { stat: stat, lost: lost, checking: checking, resting: resting, yoshiN: yoshiN, ura: ura, waitN: waitN, stepTotal: st[0], stepDone: st[1], rows: [], left: cardLeft, now: 1700000000 };
           const t = PCh.headText(o), c = PCh.headCat(o), left = PCh.workLeft(o); n++;
-          const sleepT = (t === TX.LOST), greenT = (t === TX.REST || t === TX.CHECKING || t === TX.WAIT || t === TX.ASK || t === TX.ASK_LATE);   /* v290（枠 四百四十七）：待機中（休憩中も）は緑の服の猫・寝ている猫は接続不良だけ */   /* v287（枠 四百三十九）：問いを出している間も緑の服の猫（ヨシ待ちの絵にしない） */
+          const sleepT = (t === TX.LOST), greenT = (t === TX.REST || t === TX.CHECKING || t === TX.WAIT || t === TX.ASK || t === TX.ASK_LATE || t === TX.POINT);   /* v432（紙 w1312）：写していない札が残って台が止まっている（字は「まとめて写すヨシ！」のまま）時も、いつもの止まっている猫（緑の服）。雲待ちの見込みは下で別に見る */   /* v290（枠 四百四十七）：待機中（休憩中も）は緑の服の猫・寝ている猫は接続不良だけ */   /* v287（枠 四百三十九）：問いを出している間も緑の服の猫（ヨシ待ちの絵にしない） */
           if ((c === 'sleep') !== sleepT || (c === 'green') !== greenT) { bad.push(JSON.stringify(o) + ' → ' + t + '／' + c); }
           if (t === TX.REST && left && !lost) { bad.push('仕事が残るのに休憩中：' + JSON.stringify(o)); }
           if (!lost && (resting || checking) && (stat === '待ち' || stat === '') && !left && t !== TX.REST) { bad.push('仕事が無いのに休憩中でない：' + JSON.stringify(o) + ' → ' + t); }
           if (!lost && checking && (stat === '待ち' || stat === '') && left && t !== TX.CHECKING && t !== TX.YOSHI && t !== TX.WORK && t !== TX.CHECK) { bad.push('仕事が残る確認中が確認中でない：' + JSON.stringify(o) + ' → ' + t); }
-        }))))))));
+        })))))))));
+        /* v432（紙 w1312・本人 1-2 12:17「そっちに戻してもらえないと、ちょっとよくわからなくなる。」）：札が残って台が止まっている組＝字は「まとめて写すヨシ！」のまま・猫はいつもの止まっている猫（green）。雲待ちの見込みの前は今のまま指差し（''）・作業中は今のまま走る（''） */
+        {
+          const NW = 1700000000, kumoLater = '雲の検査 見込み ' + (function () { const d = new Date((NW + 1800) * 1000); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); })();
+          [['', 5, ''], ['待機中', 5, ''], ['', 1, ''], ['', 5, kumoLater], ['作業中', 5, '']].forEach(function (z) {
+            const o = { stat: z[0], lost: false, yoshiN: 0, rows: [], left: z[1], kumo: z[2], now: NW }; n++;
+            const t = PCh.headText(o), c = PCh.headCat(o), tag = JSON.stringify(o) + ' → ' + t + '／' + c;
+            if (z[0] === '作業中') { if (t !== TX.WORK || c !== '') { bad.push('札が残る作業中が走らない：' + tag); } }
+            else if (z[2]) { if (t !== TX.POINT || c !== '') { bad.push('雲待ちの見込みの前が指差しでない：' + tag); } }
+            else if (t !== TX.POINT || c !== 'green') { bad.push('札が残って台が止まっているのにいつもの止まっている猫でない：' + tag); }
+          });
+        }
         const hsrc = fs.readFileSync(SRC, 'utf8');
-        const wired = hsrc.indexOf('core().headCat(headObj())') >= 0 && hsrc.indexOf("el.src = 'genba-taiki-80.png'") >= 0 && hsrc.indexOf('function headObj()') >= 0;
-        if (!bad.length && wired) { ok('頭の猫と字の食い違い：' + n + '通りで 0 件（寝ている猫＝接続不良だけ・休憩中も緑の服の猫／仕事が残る確認中・待機中＝緑の服の猫／休憩中は仕事が全部無い時だけ）・panel.html は headCat を使う'); }
+        const wired = hsrc.indexOf('core().headCat(headObj())') >= 0 && hsrc.indexOf("el.src = 'genba-taiki-80.png'") >= 0 && hsrc.indexOf('function headObj()') >= 0 && hsrc.indexOf('} else if (kumoEtaSec() > 0) {') >= 0 && hsrc.indexOf('copyLeft > 0) {') < 0;
+        if (!bad.length && wired) { ok('頭の猫と字の食い違い：' + n + '通りで 0 件（寝ている猫＝接続不良だけ・休憩中も緑の服の猫／仕事が残る確認中・待機中＝緑の服の猫／休憩中は仕事が全部無い時だけ／札が残って台が止まっている時は字は「まとめて写すヨシ！」のままいつもの止まっている猫・雲待ちの見込みの前は指差し）・panel.html は headCat を使い札の数では指差しにしない'); }
         else { ng('頭の猫と字の食い違い ' + bad.length + ' 件' + (wired ? '' : '（panel.html が headCat を使っていない）') + '：' + bad.slice(0, 3).join(' ／ ')); }
       }
       /* 枠 三百三十二〜三百三十五（v265）：「様子を写す」＝今まで通り写し、最後に vaio-snap.md の番地を一行足し、同時に ntfy の話題へ『vaio-look』＋写した字を送る（待たない）。「共通の列」（紙 w1272：指さすの跡）はそのまま。VAIO の側（yoshi-btn-recv.js・vaio-look.js）は ~/.claude の台本で、手元の作り値で別に確かめた（字面の検査） */
