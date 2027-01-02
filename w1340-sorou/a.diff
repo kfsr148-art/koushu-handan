@@ -1,0 +1,13 @@
+diff --git a/w1338-tobasu/mae.ps1 b/w1340-sorou/ato.ps1
+index da504d620e..9309073453 100644
+--- a/w1338-tobasu/mae.ps1
++++ b/w1340-sorou/ato.ps1
+@@ -1805,8 +1805,6 @@ function Run-Pool($papers, $results, [bool]$fromKept) {
+         if ($fm -ge 0 -and $fm -lt $sLine) {
+           if ($memHeld -eq 0) { Log ('pool: free ' + $fm + ' MB under ' + $sLine + ': worker ' + ($ws.Count + 1) + ' waits') }
+           $memHeld++
+-        } elseif ($ws.Count -ge 1 -and ((Get-Date) - $lastStart).TotalSeconds -lt $MEM_NEXT_SEC) {
+-          $yukaHeld++   # w1814: the worker started last has not taken its memory yet
+         } else {
+           $k = 0; for ($i = 1; $i -le $MaxSlots; $i++) { if (-not $ws.ContainsKey($i) -and (Test-SlotFree $i)) { $k = $i; break } }
+           # w1794: the sign is read once more right before a worker is started (at most every $YasumiSec s);
