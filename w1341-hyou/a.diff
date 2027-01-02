@@ -1,0 +1,48 @@
+diff --git a/w1338-tobasu/mae.ps1 b/w1338-tobasu/mae.ps1
+index da504d6..f0f0016 100644
+--- a/w1338-tobasu/mae.ps1
++++ b/w1338-tobasu/mae.ps1
+@@ -454,6 +454,29 @@ function New-TsuzukiPaper([string]$name, [string]$answer) {
+ #   kakari tochuu (the rest paper is put as shigoto/<name>-tsuzuki-N.md and the mark is taken off; the 3rd time
+ #   in a row the frame is set aside as temachi). If the paper can not be made or tochuu gives no good answer,
+ #   kaesu as before (one log line).
++# w1341 (paper w1341-hyou-wake-1): before sumi, the commit numbers (7-40 hex, as kakari oshita reads them) and
++#   the counts seen (a line "<label with the kanji for count>: <number>", ASCII or full-width colon) named in
++#   the answer are written into a proof table <Root>\nidaime-akashi-<Slot>.json in the shape of sumi-akashi.js
++#   ({waku, kotoKazu 1, koto [{no 1, shou [{shu commit, sha} | {shu kazu, na, atai}]}]}); it goes to kakari
++#   sumi as --akashi. No commit and no count in the answer -> $null: no table, no sumi (kaesu as before).
++function New-AkashiHyou([string]$w, [string]$answer) {
++  $shou = New-Object System.Collections.ArrayList
++  $seen = @{}
++  foreach ($m in [regex]::Matches(('' + $answer), '(?i)\b[0-9a-f]{7,40}\b')) {
++    $s = $m.Value.ToLowerInvariant(); if ($seen.ContainsKey($s)) { continue }; $seen[$s] = $true
++    [void]$shou.Add([ordered]@{ shu = 'commit'; sha = $s })
++  }
++  foreach ($m in [regex]::Matches(('' + $answer), '(?m)^[ \t]*(?:[-*][ \t]*)?([^:\uff1a\r\n]{0,40}\u6570[^:\uff1a\r\n]{0,20}?)[ \t]*[:\uff1a][ \t]*(-?[0-9]+(?:\.[0-9]+)?)')) {
++    $na = $m.Groups[1].Value.Trim(); if (-not $na) { continue }
++    [void]$shou.Add([ordered]@{ shu = 'kazu'; na = $na; atai = [double]::Parse($m.Groups[2].Value, [Globalization.CultureInfo]::InvariantCulture) })
++  }
++  if ($shou.Count -eq 0) { return $null }
++  $h = [ordered]@{ waku = [string]$w; kotoKazu = 1; koto = @([ordered]@{ no = 1; shou = $shou.ToArray() }) }
++  $f = Join-Path $Root ('nidaime-akashi-' + $Slot + '.json')
++  try { [IO.File]::WriteAllText($f, (ConvertTo-Json -InputObject $h -Depth 6 -Compress), $U8) } catch { Log ('w1341: proof table not written: ' + $_.Exception.Message); return $null }
++  Log ('w1341: proof table for frame ' + $w + ': ' + $shou.Count + ' proof(s)')
++  return $f
++}
+ function Close-Waku([string]$name, [string]$answer) {
+   if (-not $Onaji) { return }
+   $w = Get-WakuOf $name; if (-not $w) { return }
+@@ -467,7 +490,12 @@ function Close-Waku([string]$name, [string]$answer) {
+       Log ('w1175: kakari tochuu ' + $w + ' ' + $(if ($r) { ($r | ConvertTo-Json -Compress) } else { 'no answer' }) + ': kaesu as before')
+     } else { Log ('w1175: the rest paper of ' + $name + ' could not be made: kaesu as before') }
+   }
+-  $r = Invoke-Kakari @($cmd, $w, '--kami', $name)   # w1226: only this paper is closed; the frame is done when all its papers are
++  $akArgs = @()
++  if ($cmd -eq 'sumi') {   # w1341: sumi goes with the proof table written from the answer (kakari sumi --akashi)
++    $ak = $null; try { $ak = New-AkashiHyou $w $answer } catch { $ak = $null; Log ('w1341: proof table threw ' + $name + ': ' + $_.Exception.Message) }
++    if ($ak) { $akArgs = @('--akashi', $ak) } else { $cmd = 'kaesu'; Log ('w1341: the answer of ' + $name + ' names no commit and no count: no proof table, kaesu as before') }
++  }
++  $r = Invoke-Kakari (@($cmd, $w, '--kami', $name) + $akArgs)   # w1226: only this paper is closed; the frame is done when all its papers are
+   Log ('frame ' + $w + ' ' + $cmd + ' ' + $(if ($r) { ($r | ConvertTo-Json -Compress) } else { 'no answer' }))
+ }
+ # w1168 lock A (12-28/29: OWARI was written without looking at what was pushed): an answer that ends in
