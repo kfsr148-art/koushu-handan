@@ -22,14 +22,19 @@ param(
   [string]$Oki = 'C:/Users/user/AppData/Local/Temp/claude/s/171461182924/scratchpad/w1338-11',
   [int]$KiruSec = 27,          # the worker is cut this many seconds after THIS script started (only the process this script started)
   [int]$Mae = 6,               # waiting papers put before the free one
-  [switch]$TeeOn               # kai-2: the tee costs about 1.5 s a try (a powershell per kakari call), so 6 tries did not fit in
+  [switch]$TeeOn,              # kai-2: the tee costs about 1.5 s a try (a powershell per kakari call), so 6 tries did not fit in
                                #   27 s. Off (default): mae.ps1 calls the copy kakari.js itself, and after the run toru-na is asked
                                #   again (one node, the copy store) for each paper given back (kind = kakari-ato, not the live answer)
+  [string]$Kaite = 'mae',      # part 2: the runner, a file <Kaite>.ps1 next to this script (mae = before the fix, ato = part 14)
+  [string]$Retsu = 'mae-to-toreru'   # part 2: the queue. mae-to-toreru = Mae waiting papers + one free paper (as part 11);
+                               #   jun-dake = the Mae waiting papers only (no free paper); kara = no paper at all (empty queue)
 )
 $ErrorActionPreference = 'Stop'
 $swAll = [Diagnostics.Stopwatch]::StartNew()   # the cut counts from here, so the whole script ends near KiruSec
 $U8 = New-Object System.Text.UTF8Encoding($false)
-$MAE_PS1 = Join-Path $PSScriptRoot 'mae.ps1'
+if ($Kaite -notmatch '^[A-Za-z0-9_-]+$') { [Console]::Error.WriteLine('refused: -Kaite is a file name without .ps1'); exit 2 }
+if (@('mae-to-toreru', 'jun-dake', 'kara') -notcontains $Retsu) { [Console]::Error.WriteLine('refused: -Retsu is mae-to-toreru, jun-dake or kara'); exit 2 }
+$MAE_PS1 = Join-Path $PSScriptRoot ($Kaite + '.ps1')
 $KAKARI_MOTO = Join-Path $env:USERPROFILE '.claude\kakari.js'
 $D = Join-Path $Oki 'kai-1'
 if (Test-Path -LiteralPath $D) { [Console]::Error.WriteLine('refused: ' + $D + ' is there already (nothing is deleted; give another -Oki)'); exit 2 }
@@ -80,10 +85,10 @@ $T0 = [long][Math]::Floor(((Get-Date).ToUniversalTime() - [datetime]'1970-01-01'
 $wk = @(); $ato = [ordered]@{}; $first = 'w1901-kami-wake-1.md'
 for ($k = 1; $k -le (1 + $Mae); $k++) {
   $n = 'w1901-kami-wake-' + $k + '.md'; $wk += $n
-  if ($k -ge 2) { Write-U8 (Join-Path $EDA ('shigoto/' + $n)) (Get-PaperText $n $true); $ato[$n] = @($first) }
+  if ($k -ge 2) { if ($Retsu -ne 'kara') { Write-U8 (Join-Path $EDA ('shigoto/' + $n)) (Get-PaperText $n $true) }; $ato[$n] = @($first) }
 }
 $free = 'w1902-a.md'
-Write-U8 (Join-Path $EDA ('shigoto/' + $free)) (Get-PaperText $free $false)
+if ($Retsu -eq 'mae-to-toreru') { Write-U8 (Join-Path $EDA ('shigoto/' + $free)) (Get-PaperText $free $false) }   # part 2: papers are only written when the queue has them (nothing is deleted)
 $items = @(
   [ordered]@{ waku = '1901'; tier = 0; sys = 0; seq = 1; at = ($T0 - 599); taken = $null; sumi = $null; bubun = @(); kami = $wk; kamiSumi = @('w1901-kami.md')
     hashiru = @([ordered]@{ kami = $first; by = 'ichidai'; at = ($T0 - 60) }); ato = $ato
@@ -91,6 +96,8 @@ $items = @(
     wakeKai = @([ordered]@{ by = 'ichidai'; at = ($T0 - 300); shu = 'toru'; kami = $wk; moto = @('w1901-kami.md') }) },
   [ordered]@{ waku = '1902'; tier = 0; sys = 0; seq = 2; at = ($T0 - 598); taken = $null; sumi = $null; bubun = @(); kami = @($free) }
 )
+if ($Retsu -eq 'jun-dake') { $items = @($items[0]) }
+if ($Retsu -eq 'kara') { $items = @() }
 $narabi = [ordered]@{ v = 1; seq = 2; saisaki = $null; items = $items; iki = [ordered]@{ ichidai = [ordered]@{ at = $T0 }; nidaime = [ordered]@{ at = $T0 } } }
 Write-U8 (Join-Path $EDA 'narabi/narabi.json') (ConvertTo-Json -InputObject $narabi -Depth 12)
 
@@ -173,7 +180,9 @@ $slotOut = ''; try { $slotOut = ([IO.File]::ReadAllText((Join-Path $ROOT 'nidaim
 $outcome = ($slotOut -split '\|')[0]
 $tr1 = Get-Toreru
 $sha1 = Get-Sha1 $KAKARI_MOTO
-$matome = [ordered]@{ kind = 'matome'; toki = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'); sec = $sec; kirareta = $kirareta; rc = $(if ($kirareta) { $null } else { $p.ExitCode })
+$miokuri = @($lines | Where-Object { $_ -match '\] claim helper: w1338, paper ' }).Count   # ato-b: looked past, not a lost try
+$logAto = @($lines | Select-Object -Last 3)
+$matome = [ordered]@{ kind = 'matome'; kaite = $Kaite; retsu = $Retsu; toki = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss'); sec = $sec; logGyou = $lines.Count; miokuri = $miokuri; logAto = $logAto; kirareta = $kirareta; rc = $(if ($kirareta) { $null } else { $p.ExitCode })
   maeNoKami = $Mae; toreruHajime = $tr0.Count; toreruHajimeNa = $tr0; toriKaisuu = $tryN; maeMadaKaisuu = @($tori | Where-Object { $_.kotowari -eq 'maeMada' }).Count
   saidDame = $dame; totta = $takes; outcome = $outcome; noPaper6 = $none6
   teburaDeKaetta = ((-not $kirareta) -and $takes.Count -eq 0 -and $tr1.Count -gt 0); toreruKaeri = $tr1.Count; toreruKaeriNa = $tr1
