@@ -1,0 +1,25 @@
+diff --git a/mae.ps1 b/ato.ps1
+index da504d6..e798549 100644
+--- a/mae.ps1
++++ b/ato.ps1
+@@ -1613,16 +1613,18 @@ function Get-NoToru([string[]]$names, [switch]$Fresh) {
+   #   is not looked at here (the pool has its own memory line). A mark of the first machine whose alive stamp
+   #   is older than 60 min (kakari w1173 rule 3 takes it off in toru-na) counts as not taken.
+   # w1265: the last tier (t(x)===-1) waits only for what this machine can do (kakari.js saigoMaeMiru, maeN below)
++  # w1338: a paper whose earlier papers are not done (kakari.js maeMada, toru-na answers {maeMada}) -> no (mmN below)
+   $nt17 = "const dd=JSON.parse(g.text);const nowS=Number(process.env.KAKARI_NOW)||Math.floor(Date.now()/1000);" +
+     "let ikiI=dd.iki&&dd.iki.ichidai?Number(dd.iki.ichidai.at)||0:0;for(const y of its)if(y.taken&&y.taken.by==='ichidai'&&Number(y.taken.at)>ikiI)ikiI=Number(y.taken.at);" +
+     "const kire=nowS-ikiI>3600;" +
+     "let maeC=null;const maeN=()=>{if(maeC===null)maeC=K.saigoMaeMiru?K.saigoMaeMiru(st,new Map(),dd,'nidaime').length:its.filter(y=>t(y)!==-1&&!y.sumi&&!y.temachi).length;return maeC;};" +
++    "const mmN=(x,n)=>!!K.maeMada&&!(x.hashiru||[]).some(h=>h.kami===n)&&K.maeMada(x,n).length>0;" +
+     "const nt17=(x,n)=>{if(x.sumi)return true;const ks=x.kamiSumi||[];" +
+     "const tk=x.taken&&!(x.taken.by==='ichidai'&&kire&&t(x)<3)?x.taken:null;" +
+-    "if(tk){if(tk.by!=='nidaime')return true;if((x.hashiru||[]).some(h=>h.kami===n))return false;return ks.includes(n);}" +
++    "if(tk){if(tk.by!=='nidaime')return true;if((x.hashiru||[]).some(h=>h.kami===n))return false;return ks.includes(n)||mmN(x,n);}" +
+     "if(x.temachi)return true;" +
+     "if(t(x)===-1&&maeN()>0)return true;" +
+-    "if(!!K.yarenaiIma&&K.yarenaiIma(x,'nidaime',nowS))return true;return ks.includes(n);};"
++    "if(!!K.yarenaiIma&&K.yarenaiIma(x,'nidaime',nowS))return true;return ks.includes(n)||mmN(x,n);};"
+   if (([regex]::Matches($js, [regex]::Escape('const o=[];'))).Count -eq 1 -and ([regex]::Matches($js, [regex]::Escape('if(x&&nt(x))'))).Count -eq 1) {
+     $js = $js.Replace('const o=[];', $nt17 + 'const o=[];').Replace('if(x&&nt(x))', 'if(x&&nt17(x,n))')
+   } else { Log 'pool: w1824 nt17 not put in (the queue rule of w1814 is used)' }
