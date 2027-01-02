@@ -15,6 +15,8 @@
 | `tameshi-daichou.js` | 台帳（orders-open.tsv）の写しで、終わりの札で閉じる道を刻を進めて回す（手元で 10 秒ほど） |
 | `tameshi-12nin.js` | 12 人同時・二回（雲で回す。3 分を超えるので手元では回さない） |
 | `hayamawashi-mae.json`・`hayamawashi-ato.json`・`daichou-mae.json`・`daichou-ato.json` | 一代目の手元で回した結果 |
+| `kumo/mae/`（kakari.js・jou.js）・`kumo/ato/`（kakari.js・sumi-akashi.js・jou.js） | 雲で 12 人同時を回すための写し（mae＝`~/.claude/kakari.js.w1324-mae`、ato＝今の `~/.claude` と同じ中身） |
+| `kumo/w1324-12nin.js` | 雲の起こし口。`scratchpad/jobs/w1324-12nin.js` へ写し、`gh workflow run job.yml -f only=w1324-12nin.js` で起こす（直した後 二回とも 欠けたまま済み 0・二重取り 0 で通る） |
 
 ## 作り
 
@@ -47,3 +49,7 @@
 | 早回し（列・13 枠・二台・2 時間） | 9 | 0 |
 | 台帳（終わりの札・4 枠・2 時間） | 3 | 0 |
 | 12 人同時・二回 | 雲へ | 雲へ |
+
+回し直し（1-2 20:2x・一代目の手元・写しの列）：`~/.claude/kakari.js.w1324-mae` と `ledger-close.js.w1324-mae` に二つの patch を当てると今の `~/.claude` の版と一字も違わない（cmp で同じ）。`sumi-akashi.js` は改行（CRLF）だけ違い中身は同じ。
+早回し・台帳とも上の数と同じ（早回し 前 9→後 0・二重 0／後の 30 分 残り 3（9111〜9113）・1 時間 残り 2（刻を過ぎた確かめ待ち 9111・9112、次の手で取られる）・2 時間 残り 0・手待ち 1（9113＝いつまでも欠ける枠）・戻りの一番多い数 3／台帳 前 3→後 0・刻を過ぎた確かめ待ち 0）。
+台帳の試しは、台帳と控えの名を変えた写し（`daichou-utsushi.tsv`・`hikae-utsushi.txt`）で回した（本物の名のファイルを写しの列に書かない）。
