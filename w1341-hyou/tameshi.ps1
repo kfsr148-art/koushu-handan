@@ -40,13 +40,28 @@ param(
   [string]$State = (Join-Path $env:USERPROFILE 'Desktop\mahjong\koushu-state'),
   # -Sha <hex>: the number the commit answer names (default: the fake repo's origin/main). Kept apart from $sha
   #   (PowerShell names are not case-sensitive), so the parameter is $KotaeSha with the alias Sha.
-  [Alias('Sha')][string]$KotaeSha = ''
+  [Alias('Sha')][string]$KotaeSha = '',
+  # w1341-3 fast-forward: -Fun <minutes> (0 = off, as before) with -Ippon <minutes a paper takes> (default 4.4, the
+  #   median of one paper in the record) makes round(Fun / Ippon) answers, taken from -Mix in turn (repeated when
+  #   short). Each case gets i and its fake minute (fun = i * Ippon, the clock is not moved, only labelled).
+  #   -Mix takes commit / kazu / nashi / fusha (fusha = a commit answer naming -FuSha, a number not in any main).
+  [double]$Fun = 0,
+  [double]$Ippon = 4.4,
+  [string[]]$Mix = @('commit', 'nashi', 'kazu', 'fusha', 'nashi', 'commit', 'nashi'),
+  [string]$FuSha = '0123456789ab'
 )
 $ErrorActionPreference = 'Stop'
 $U8 = New-Object System.Text.UTF8Encoding($false)
 function J([string]$s) { return [regex]::Unescape($s) }
 foreach ($d in $Dai) { if ($d -ne 'mae' -and $d -ne 'ato') { Write-Output ('NG  -Dai takes mae / ato, not ' + $d); exit 2 } }
-foreach ($k in $Kotae) { if (@('commit', 'kazu', 'nashi') -notcontains $k) { Write-Output ('NG  -Kotae takes commit / kazu / nashi, not ' + $k); exit 2 } }
+foreach ($k in $Kotae) { if (@('commit', 'kazu', 'nashi', 'fusha') -notcontains $k) { Write-Output ('NG  -Kotae takes commit / kazu / nashi / fusha, not ' + $k); exit 2 } }
+if ($Fun -gt 0) {
+  foreach ($k in $Mix) { if (@('commit', 'kazu', 'nashi', 'fusha') -notcontains $k) { Write-Output ('NG  -Mix takes commit / kazu / nashi / fusha, not ' + $k); exit 2 } }
+  if ($Ippon -le 0 -or $Mix.Count -lt 1) { Write-Output 'NG  -Ippon must be above 0 and -Mix not empty'; exit 2 }
+  $nFun = [int][math]::Round($Fun / $Ippon); if ($nFun -lt 1) { $nFun = 1 }
+  $Kotae = @(0..($nFun - 1) | ForEach-Object { $Mix[$_ % $Mix.Count] })
+}
+if ($FuSha -notmatch '^[0-9a-fA-F]{7,40}$') { Write-Output ('NG  -FuSha takes 7 to 40 hex, not ' + $FuSha); exit 2 }
 if ($KotaeSha -and $KotaeSha -notmatch '^[0-9a-fA-F]{7,40}$') { Write-Output ('NG  -Sha takes 7 to 40 hex, not ' + $KotaeSha); exit 2 }
 if (Test-Path -LiteralPath $Oki) { Write-Output ('NG  -Oki is there already (nothing is deleted, give a new folder): ' + $Oki); exit 2 }
 foreach ($n in 'kakari.js', 'sumi-akashi.js') { if (-not (Test-Path -LiteralPath (Join-Path $Hon $n))) { Write-Output ('NG  no ' + $n + ' in ' + $Hon); exit 2 } }
@@ -102,6 +117,7 @@ $W_YONDA = J '\u8aad\u3093\u3067\u7d42\u3048\u305f'   # yonde oeta (read it and 
 function Get-Kotae([string]$k) {
   switch ($k) {
     'commit' { $s = $(if ($KotaeSha) { $KotaeSha } else { $sha }); return ('tameshi answer' + "`n" + 'pushed commit ' + $s + "`n`n" + 'MARK: OWARI' + "`n") }
+    'fusha'  { return ('tameshi answer' + "`n" + 'pushed commit ' + $FuSha + "`n`n" + 'MARK: OWARI' + "`n") }
     'kazu'   { return ('tameshi answer' + "`n" + '- ' + $W_KAZU + ': 3' + "`n`n" + 'MARK: OWARI' + "`n") }
     default  { return ('tameshi answer' + "`n" + $W_YONDA + "`n`n" + 'MARK: OWARI' + "`n") }
   }
@@ -109,8 +125,8 @@ function Get-Kotae([string]$k) {
 
 # ---- one case: fresh copy of the queue and of the helper, then Close-Waku of the runner as it is
 $W_SURU = J '\u3059\u308b\u4e8b'   # suru koto (the task heading the helper counts)
-function Invoke-Case([string]$d, [string]$k) {
-  $D0 = Join-Path $Oki ($d + '-' + $k)
+function Invoke-Case([string]$d, [string]$k, [int]$i = -1) {
+  $D0 = Join-Path $Oki ($d + '-' + $k + $(if ($i -ge 0) { '-' + $i } else { '' }))
   $eda = Join-Path $D0 'eda'; $rt = Join-Path $D0 'root'; $ie = Join-Path $D0 'ie'; $sy = Join-Path $D0 'saiyu'; $ak = Join-Path $D0 'akashi'
   foreach ($x in (Join-Path $eda 'shigoto'), (Join-Path $eda 'kekka'), (Join-Path $eda 'narabi'), $rt, (Join-Path $ie '.claude'), $sy, $ak) { [void](New-Item -ItemType Directory -Force -Path $x) }
   foreach ($n in 'kakari.js', 'sumi-akashi.js') { Copy-Item -LiteralPath (Join-Path $Hon $n) -Destination (Join-Path $rt $n) }
@@ -150,12 +166,14 @@ function Invoke-Case([string]$d, [string]$k) {
     narabi = [ordered]@{ sumi = [bool]($nx -and $nx.sumi); kamiSumi = [bool]$kamiSumi; nokori = [bool]($nx -and $nx.nokori); tashikame = [bool]($nx -and $nx.tashikame); taken = [bool]($nx -and $nx.taken); akashiModoshi = $(if ($nx -and $nx.akashiModoshi) { [int]$nx.akashiModoshi } else { 0 }) }
     ms = $ms
   }
+  if ($i -ge 0) { $o['i'] = $i; $o['fun'] = [math]::Round($i * $Ippon, 1) }
   return (ConvertTo-Json -InputObject $o -Depth 8 -Compress)
 }
 
 $env:KAKARI_ME = 'nidaime'
-foreach ($d in $Dai) { foreach ($k in $Kotae) {
-  $line = Invoke-Case $d $k
+foreach ($d in $Dai) { for ($ci = 0; $ci -lt $Kotae.Count; $ci++) {
+  $k = $Kotae[$ci]
+  $line = $(if ($Fun -gt 0) { Invoke-Case $d $k $ci } else { Invoke-Case $d $k })
   [IO.File]::AppendAllText($jsonl, $line + "`n", $U8)
   Write-Output $line
 } }
