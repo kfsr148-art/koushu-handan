@@ -1,0 +1,75 @@
+--- mae/jibun-saiki.ps1	2027-01-02 11:33:55.975302900 +0900
++++ nidaime/nidaime-jibun-saiki.ps1	2027-01-02 11:40:56.439940500 +0900
+@@ -15,13 +15,23 @@
+ #   * A mark that cannot be read = nothing is done.
+ #   * Stopped -> shutdown.exe /g /t 60 (restart and sign in again by itself) and one row. Nothing else.
+ #   * One row per run in <Root>\<Me>.log only when the answer changes or a restart is made.
+-#   * -Karauchi: dry run, never restarts. Fakes for the dry runs (never set in the task): -NowEpoch, -Root, -SdExe.
++#   * w1307 (1-2 night: restarts at 2:03, 2:52, 3:38 with no work between): (1) a run that decided "stopped"
++#     looks again with the clock of that moment just before the restart (a run can take 10 min or more; the work
++#     may have come back meanwhile, or another run may have put the once mark); (2) the once mark holds the time
++#     of that second look, not the start of the run (an inbox line written while the run was slow no longer
++#     removes the mark after the restart); (3) shutdown.exe rc 1190 (a restart is already coming) keeps the
++#     once mark (it was emptied, and the PC restarted again after it came up).
++#   * -Karauchi: dry run, never restarts. Fakes for the dry runs (never set in the task): -NowEpoch, -Root, -SdExe,
++#     -AtoEpoch (the clock of the second look; unset = the real clock, or -NowEpoch when that is set),
++#     -AtoCmd (a file run just before the second look, to move the copy world on).
+ param(
+   [string]$Root = (Join-Path $env:USERPROFILE '.claude'),
+   [switch]$Karauchi,
+   [double]$NowEpoch = -1,
+   [int]$StillMin = 30,
+-  [string]$SdExe = 'shutdown.exe'
++  [string]$SdExe = 'shutdown.exe',
++  [double]$AtoEpoch = -1,
++  [string]$AtoCmd = ''
+ )
+ $ErrorActionPreference = 'Continue'
+ $U8 = New-Object System.Text.UTF8Encoding($false)
+@@ -66,6 +76,9 @@
+   return $ok
+ }
+ try {
++# w1307: the look (everything up to "stopped, no once mark") is one function, run twice; it ends the run itself
++#   (exit 0) on every other answer and returns the stopped minutes
++function Miru {
+   # last move: the newest line time of any .jsonl under projects (every level; files newest first, a file whose
+   #   file time is earlier than the newest line time found so far is not read; each file read from its end)
+   $last = [long]0
+@@ -195,9 +208,22 @@
+   $still = [int][Math]::Floor(($NOW - $last) / 60)
+   if ($still -lt $StillMin) { Write-Row 'ugoite-iru' ('moved ' + $still + ' min ago'); exit 0 }
+   if ($doneAt -gt 0) { Write-Row 'sumi' ('restarted once at ' + $E0.AddSeconds($doneAt).AddHours(9).ToString('MM-dd HH:mm:ss') + ', no paper since, still ' + $still + ' min'); exit 0 }
+-  $why = 'still ' + $still + ' min'
++  return $still
++}
++# the rows Miru writes go out as before; its last output is the stopped minutes
++function Miru-Out { $r = @(Miru); if ($r.Count -gt 1) { $r[0..($r.Count - 2)] | Write-Output }; $script:still = [int]$r[-1] }
++  $still = 0
++  Miru-Out
+   $sdA = @('/g', '/t', '60')
+-  if ($Karauchi) { Write-Row 'karauchi-saiki' ($why + ', would run shutdown.exe ' + ($sdA -join ' ')); exit 0 }
++  if ($Karauchi) { Write-Row 'karauchi-saiki' ('still ' + $still + ' min, would run shutdown.exe ' + ($sdA -join ' ')); exit 0 }
++  # w1307 (1): the second look, with the clock of now
++  if ($AtoCmd) { & $AtoCmd }
++  $n2 = [long][Math]::Floor(([DateTime]::UtcNow - $E0).TotalSeconds)
++  if ($NowEpoch -ge 0) { $n2 = $NOW }
++  if ($AtoEpoch -ge 0) { $n2 = [long]$AtoEpoch }
++  $script:NOW = $n2
++  Miru-Out
++  $why = 'still ' + $still + ' min'
+   try { [IO.File]::WriteAllText($doneF, [string]$NOW, $U8) } catch { Write-Row 'yomenai' 'cannot write done mark'; exit 0 }
+   Write-Row 'saiki' $why
+   & $SdExe @sdA /c ($Me + ': Claude Code stopped 30 min') | Out-Null
+@@ -238,7 +264,10 @@
+     Write-Row $tbK $tbW
+   }
+   $global:LASTEXITCODE = $sdRc
+-  if ($LASTEXITCODE -ne 0) {
++  if ($LASTEXITCODE -eq 1190) {
++    # w1307 (3): a restart is already coming; the once mark stays
++    Write-Row 'saiki-dekinai' ('shutdown.exe rc 1190, a restart is already coming, once mark kept')
++  } elseif ($LASTEXITCODE -ne 0) {
+     try { [IO.File]::WriteAllText($doneF, '', $U8) } catch {}
+     Write-Row 'saiki-dekinai' ('shutdown.exe rc ' + $LASTEXITCODE)
+   }
