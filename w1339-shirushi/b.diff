@@ -1,0 +1,10 @@
+--- a/w1337-shirushi/mae-ichidai.js
++++ b/w1337-shirushi/mae-ichidai.js
+@@ -1200,6 +1200,7 @@
+     if (x.sumi || tierOf(x) >= 3) continue;
+     const kami = j.kami ? String(j.kami).replace(/^.*[\\/]/, '') : '';
+     if (kami && (x.kamiSumi || []).includes(kami)) continue;
++    if (kami && maeMada(x, kami).length) continue;   // 枠 1339：付け直しでも、前の紙が済んでいない紙には印を付けない（toru-na の maeMada と同じ決め・taken の有る無しどちらの枝も）
+     if (x.taken && x.taken.by && x.taken.by !== who) { if (!hoka.some(h => h.waku === w)) hoka.push({ waku: w, by: x.taken.by }); continue; }
+     if (!x.taken) {
+       x.taken = { by: who, at: nowS() };
