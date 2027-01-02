@@ -1,0 +1,34 @@
+{
+ "kakari": "C:\\Users\\user\\.claude\\kakari.js.w1324-mae",
+ "kaketaSumi": 9,
+ "nijuu": 0,
+ "sumi": 13,
+ "nokori": 0,
+ "tashikame": 0,
+ "temachi": 0,
+ "toru": 13,
+ "snap": {
+  "30分": {
+   "sumi": 13,
+   "temachi": [],
+   "nokotta": [],
+   "kitaMatsu": [],
+   "modoshiMax": 0
+  },
+  "1時間": {
+   "sumi": 13,
+   "temachi": [],
+   "nokotta": [],
+   "kitaMatsu": [],
+   "modoshiMax": 0
+  },
+  "2時間": {
+   "sumi": 13,
+   "temachi": [],
+   "nokotta": [],
+   "kitaMatsu": [],
+   "modoshiMax": 0
+  }
+ },
+ "tmp": "C:\\Users\\user\\AppData\\Local\\Temp\\w1324-hayamawashi-vrWSJg"
+}

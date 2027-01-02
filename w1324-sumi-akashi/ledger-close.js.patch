@@ -1,0 +1,88 @@
+diff --git a/ledger-close.js.w1324-mae b/ledger-close.js
+index baefc239..c9078788 100644
+--- a/ledger-close.js.w1324-mae
++++ b/ledger-close.js
+@@ -10,9 +10,37 @@ const fs = require('fs');
+ const ROOT = process.env.LC_ROOT || 'C:/Users/user/.claude';
+ const LEDGER = ROOT + '/orders-open.tsv', NOTE = process.env.LC_NOTE || (ROOT + '/work-note.txt'), FRAMES = ROOT + '/frames-in.jsonl', LOG = ROOT + '/ledger-close.log';
+ const title = process.argv.slice(2).join(' ');
+-if (!/^(✅|👀|🔎|⏭)/.test(title)) { process.exit(0); }
+ const now = new Date(), hm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2), stamp = now.toLocaleString('sv-SE');
+ const log = m => { try { fs.appendFileSync(LOG, stamp + '\t' + title.slice(0, 50) + '\t' + m + '\n'); } catch (e) { } };
++// 枠 1324：証拠の表の置き場と見る道（下の shimeru と、確かめ待ちの見直し miruSweep が使う）
++const path = require('path');
++const AK_DIR = process.env.AKASHI_DIR || path.join(__dirname, 'akashi');
++const SA = (() => { try { return require(path.join(__dirname, 'sumi-akashi.js')); } catch (e) { return null; } })();
++const akOk = (() => { if (!SA) { return null; } const h = require('os').homedir(), hd = process.env.KAKARI_REPO || path.join(h, 'Desktop', 'mahjong', 'koushu-handan'), ks = path.join(h, 'Desktop', 'mahjong', 'koushu-state'); const fs1 = [SA.commitOkOf(hd), SA.commitOkOf(ks), SA.commitOkOf(ks, { ref: 'origin/nidaime' })]; return sha => { let v = null; for (const f of fs1) { const r = f(sha); if (r === true) { return true; } if (r === false) { v = false; } } return v; }; })();
++const nowSec = () => Number(process.env.KAKARI_NOW) || Math.floor(Date.now() / 1000);
++const hmOf = t => { const d = new Date(t * 1000), z = x => ('0' + x).slice(-2); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); };
++// 枠 1324：確かめ待ちの見直し。この台本が動くたび（終わりの札でない知らせでも）、見る刻を過ぎた「未了：確かめ待ち（枠 N の証拠・刻 に見る…」の行を
++//   証拠の表で見直し、揃えば済・欠ければ「未了：残り」・まだ待ちなら刻を書き直す。刻を過ぎた確かめ待ちを残したままにしない。
++function miruSweep() {
++  let raw0 = ''; try { raw0 = fs.readFileSync(LEDGER, 'utf8'); } catch (e) { return 0; }
++  const RE = /^未了：確かめ待ち（枠 ([0-9・]+) の証拠・([0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}) に見る/;
++  if (raw0.indexOf('未了：確かめ待ち（') < 0) { return 0; }
++  const nl0 = raw0.includes('\r\n') ? '\r\n' : '\n'; let k = 0;
++  const out0 = raw0.split(/\r?\n/).map(l => {
++    const c = l.split('\t'); const m = c.length >= 4 && RE.exec(c[3]); if (!m) { return l; }
++    const t = SA ? SA.byo(m[2]) : null; if (t == null || nowSec() < t) { return l; }
++    const nos = m[1].split('・').filter(Boolean); let kaketa = [], matsu = [], miru = null;
++    for (const no of nos) { const h = SA.hantei(SA.yomu(path.join(AK_DIR, no + '.json')), { now: nowSec(), commitOk: akOk }); if (h.kekka === 'nokori') { kaketa.push('枠 ' + no + '：' + h.why); } else if (h.kekka === 'matsu') { matsu.push(no); miru = miru == null ? h.miru : Math.min(miru, h.miru); } }
++    if (kaketa.length) { c[3] = '未了：残り（枠 1324・確かめの刻 ' + m[2] + ' を過ぎても証拠が欠けた：' + kaketa.join('／') + '）'; }
++    else if (matsu.length) { c[3] = c[3].replace(RE, '未了：確かめ待ち（枠 ' + matsu.join('・') + ' の証拠・' + hmOf(miru) + ' に見る'); }
++    else { c[3] = '済（確かめの刻 ' + m[2] + ' を過ぎて見た・証拠の表 ' + nos.join('・') + ' が揃った・枠 1324）'; }
++    k++; log('確かめ待ちを見直した：枠 ' + nos.join('・') + ' → ' + c[3].slice(0, 20)); return c.join('\t');
++  });
++  if (k) { fs.writeFileSync(LEDGER, out0.join(nl0)); }
++  return k;
++}
++try { miruSweep(); } catch (e) { log('確かめ待ちの見直しが落ちた：' + String(e && e.message || e).slice(0, 80)); }
++if (!/^(✅|👀|🔎|⏭)/.test(title)) { process.exit(0); }
+ // 控えから枠の刻を拾う
+ let note = ''; try { note = fs.readFileSync(NOTE, 'utf8').replace(/^\uFEFF/, ''); } catch (e) { }
+ const pick = re => { const m = re.exec(note); return m ? m[1] : ''; };
+@@ -56,6 +84,28 @@ const inGroup = c => c.length >= 4 && /^橋/.test(c[1] || '') && /^（橋）/.te
+ const wantBases = new Set(want.map(t => sibAt[t] || t).filter(b => frames.has(b) && grpN[b] >= 2));
+ const fnoOf = it => { const m = /^（橋）[ 　]*枠[ 　]*([0-9]+)(?![0-9〜~～・])/.exec(String(it || '')); return m ? m[1] : ''; };
+ let grpLog = false;
++// 枠 1324（紙 w1324-sumi-akashi・本人「なんか残らないようにできないもんなの？」「ニンニクで、」）：終わりの札（知らせの件名）だけでは済にしない。
++//   済にする前に、その行の枠の証拠の表（AKASHI_DIR・既定 ~/.claude/akashi/<枠>.json）を sumi-akashi.js で見て、頼んだ事の一つずつに証拠
++//   （commit＝origin/main に入った物・kazu＝測った数・ji＝出た字）が付いた時だけ済にする。欠けたら済にせず「未了：残り（…）」で列に残す。
++//   次の朝にならないと分からない事は「未了：確かめ待ち（枠 N の証拠・見る刻）」にし、刻が過ぎた後の回（この台本が動くたび）で見て、済か残りかを決める。
++const akNos = c => { const ns = rowNos(c[2]); if (ns.length) { return ns; } const f = fnoOf(c[2]); if (f) { return [f]; } const s = /^[0-9]+$/.test(subjNo) ? subjNo : (cardNos[0] || ''); return s ? [s] : []; };
++const akMiru = nos => {   // 返り：{ kekka, why, miru }
++  if (!SA) { return { kekka: 'nokori', why: 'sumi-akashi.js が無い' }; }
++  if (!nos.length) { return { kekka: 'nokori', why: '枠の番号が分からない（証拠の表を引けない）' }; }
++  let kaketa = [], matsu = [], miru = null;
++  for (const no of nos) { const h = SA.hantei(SA.yomu(path.join(AK_DIR, no + '.json')), { now: nowSec(), commitOk: akOk }); if (h.kekka === 'nokori') { kaketa.push('枠 ' + no + '：' + h.why); } else if (h.kekka === 'matsu') { matsu.push(no); miru = miru == null ? h.miru : Math.min(miru, h.miru); } }
++  if (kaketa.length) { return { kekka: 'nokori', why: kaketa.join('／') }; }
++  if (matsu.length) { return { kekka: 'matsu', why: '枠 ' + matsu.join('・') + ' の確かめ待ち', miru, nos: matsu }; }
++  return { kekka: 'sumi', why: '証拠が揃った' };
++};
++const shimeru = (l, c, s, nos) => {   // 済にしてよいかを証拠で決める。返りは行の字
++  const h = akMiru(nos || akNos(c));
++  if (h.kekka === 'sumi') { c[3] = s.replace(/）$/, '・証拠の表 ' + (nos || akNos(c)).join('・') + ' が揃った）'); n++; return c.join('\t'); }
++  if (h.kekka === 'matsu') { c[3] = '未了：確かめ待ち（枠 ' + h.nos.join('・') + ' の証拠・' + hmOf(h.miru) + ' に見る・枠 1324・前の字「' + c[3] + '」）'; n++; log('確かめ待ちにした：' + h.why); return c.join('\t'); }
++  log('証拠が欠けたので済にしない（' + h.why + '）');
++  if (/^未了：(残り|確かめ待ち)（/.test(c[3])) { if (/^未了：確かめ待ち/.test(c[3])) { c[3] = '未了：残り（枠 1324・' + h.why + '）'; n++; return c.join('\t'); } return l; }
++  c[3] = '未了：残り（枠 1324・' + h.why + '・前の字「' + c[3] + '」）'; n++; return c.join('\t');
++};
+ const groupClose = c => {   // 返り：'' ＝組の行ではない（今まで通りの判じへ）／'keep'＝残す／'close'＝済にする
+   if (!inGroup(c) || !wantBases.has(baseOf(c))) { return ''; }
+   if (!/^未了/.test(c[3])) { return 'keep'; }
+@@ -66,11 +116,11 @@ const groupClose = c => {   // 返り：'' ＝組の行ではない（今まで
+ };
+ const out = raw.split(/\r?\n/).map(l => {
+   const c = l.split('\t');
+-  { const g = groupClose(c); if (g === 'keep') { return l; } if (g === 'close') { c[3] = '済（自動・終わりの札 ' + hm + '・同じ鈴 ' + baseOf(c) + ' の組から札の枠 ' + fnoOf(c[2]) + ' だけ）'; n++; return c.join('\t'); } }
++  { const g = groupClose(c); if (g === 'keep') { return l; } if (g === 'close') { return shimeru(l, c, '済（自動・終わりの札 ' + hm + '・同じ鈴 ' + baseOf(c) + ' の組から札の枠 ' + fnoOf(c[2]) + ' だけ）', [fnoOf(c[2])]); } }   // 枠 1324：証拠で決める
+   if (c.length >= 4 && /^未了/.test(c[3]) && (linked.indexOf(c[0]) >= 0 || headHit(c) || sameFrame(c)) && multiWait(c)) { return l; }
+-  if (c.length >= 4 && linked.indexOf(c[0]) >= 0 && /^未了/.test(c[3])) { c[3] = '済（自動・終わりの札 ' + hm + '・枠 ' + c[0] + '）'; n++; return c.join('\t'); }
+-  if (c.length >= 4 && /^未了/.test(c[3]) && headHit(c)) { c[3] = '済（自動・終わりの札 ' + hm + '・控えの件名と枠の頭の一行が合った・控えに「枠:」が無い回）'; n++; return c.join('\t'); }
+-  if (c.length >= 4 && /^未了/.test(c[3]) && sameFrame(c)) { c[3] = '済（自動・終わりの札 ' + hm + '・' + (viaSubject ? '控えの件名の枠 ' + sameFrame(c) + '（控えに「枠:」が無い回）' : '同じ枠 ' + sameFrame(c) + ' を指す行をまとめて閉じた・枠 ' + linked.join('・')) + '）'; n++; return c.join('\t'); }
++  if (c.length >= 4 && linked.indexOf(c[0]) >= 0 && /^未了/.test(c[3])) { return shimeru(l, c, '済（自動・終わりの札 ' + hm + '・枠 ' + c[0] + '）'); }
++  if (c.length >= 4 && /^未了/.test(c[3]) && headHit(c)) { return shimeru(l, c, '済（自動・終わりの札 ' + hm + '・控えの件名と枠の頭の一行が合った・控えに「枠:」が無い回）'); }
++  if (c.length >= 4 && /^未了/.test(c[3]) && sameFrame(c)) { const sf = sameFrame(c); return shimeru(l, c, '済（自動・終わりの札 ' + hm + '・' + (viaSubject ? '控えの件名の枠 ' + sf + '（控えに「枠:」が無い回）' : '同じ枠 ' + sf + ' を指す行をまとめて閉じた・枠 ' + linked.join('・')) + '）', rowNos(c[2]).length ? null : [sf]); }
+   return l;
+ });
+ if (n) { fs.writeFileSync(LEDGER, out.join(nl)); }

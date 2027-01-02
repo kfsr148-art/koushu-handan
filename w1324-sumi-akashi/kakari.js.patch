@@ -1,0 +1,131 @@
+diff --git a/kakari.js.w1324-mae b/kakari.js
+index cb9e601c..ae5d6810 100644
+--- a/kakari.js.w1324-mae
++++ b/kakari.js
+@@ -234,6 +234,7 @@ const isKami = n => /\.md$/i.test(String(n || ''));
+ const yWakuOfKami = n => { const m = /^y([0-9]{4})-/.exec(String(n || '')); return m ? m[1] : ''; };   // 枠 1226：kami-wake.js が出す y<枠>-… の紙。列に入れる（ireru）時だけ枠の紙として読む
+ // この台が取らない項目（枠 1175：temachi／枠 1176：最後の段は、ほかが残る間）。枠 1261 ②：台の名の印は見ない（やれるかは紙の中身で yareruMiru が見る）
+ const toraNai = (x, who, d, mi) => !!x.temachi   // w1265: mi = { st, cache } -> saigoMaeMiru (what this machine can do)
++  || (!!x.tashikame && nowS() < Number(x.tashikame.miru))   // 枠 1324：確かめ待ちは見る刻まで取らない
+   || (tierOf(x) === SAIGO && !!d && (mi ? saigoMaeMiru(mi.st, mi.cache, d, who) : saigoMae(d, who, x)).length > 0);
+ // ---- 枠 1261 ①：紙の中身を読み、その台でやれる仕事かを見る ----
+ //   紙に書かれた家の下の道を拾い、この台に在るかを見る。無い道が一つでもあれば、この台ではやれない（片方の台にしか無い台本の仕事）。
+@@ -683,7 +684,8 @@ function toru(st, who) {
+     }
+     // 枠 1175：temachi を飛ばす／枠 1261 ①：上から順に紙を読み、この台でやれない物は印を付けずに残して次を見る（やれない訳は yarenai[台] に道だけ）
+     let top = null, ikka = null, topKami = ''; const yarenai = [], yomenai = [], kamiNai = [], hakoW = [];   // w1264: kamiNai / w1270: hakoW
+-    for (const x of juni(d.items)) {
++    const kita = y => (y.tashikame && nowS() >= Number(y.tashikame.miru)) ? 1 : 0;   // 枠 1324：見る刻が来た確かめ待ちを先に見る
++    for (const x of juni(d.items).sort((a, b) => kita(b) - kita(a))) {
+       if (x.wake && !x.taken) {   // 枠 1300：分けた枠は、誰も走らせていない紙を一枚だけ取る（この台でやれる紙）
+         if (x.sumi || tierOf(x) >= 3 || toraNai(x, who, d, { st, cache })) continue;
+         for (const k of wakeAki(x)) { const y = yareruMiru(st, cache, x, who, k); if (y.ok) { topKami = k; ikka = y.ikkaNai || null; break; } }
+@@ -704,6 +706,8 @@ function toru(st, who) {
+     if (!top) return Object.assign({ kakanai: !kaku, nashi: true, mochi: mochi.map(x => x.waku) }, base);
+     if (ikka) base.ikkaNai = ikka;   // どちらの台にも無い道だけ＝これから作る物
+     if (top.yarenai) delete top.yarenai;
++    if (top.nokori) base.nokori = top.nokori.kaketa;   // 枠 1324：前の台で証拠が欠けた事の番号
++    if (top.tashikame) base.tashikame = top.tashikame.koto;   // 枠 1324：見る刻が来た確かめ待ちの事の番号
+     if (topKami) {   // 枠 1300
+       hashiruTasu(top, who, topKami); kirokuKaku(d, { ji: 'toru', waku: top.waku, by: who, kami: topKami });
+       return Object.assign({ waku: top.waku, tier: tierOf(top), sys: tierOf(top) === 1, at: nowS(), kami: topKami, wake: true, mochi: mochi.map(x => x.waku) }, base);
+@@ -789,6 +793,7 @@ function saisakiOwari(st, waku) {
+   return kawaru(st, P_NARABI, EMPTY_N, d => {
+     if (!d.saisaki || d.saisaki.waku !== String(waku)) return { kakanai: true, dame: true, why: '旗の立っている番ではない' };
+     const x = d.items.find(y => y.waku === String(waku));
++    if (x) { const SA = saMod(), hj = akashiMiru(st, new Map(), x, '', null, SA, SA ? akashiCommitOk(SA) : null); if (hj && (hj.dame || hj.kekka !== 'sumi')) return { kakanai: true, dame: true, why: '枠 1324：証拠が揃っていないので最優先を閉じない（' + hj.why + '）', kaketa: hj.kaketa }; }
+     if (x) x.sumi = { at: nowS() };
+     d.saisaki = tsugiSaisaki(d);
+     return { owari: String(waku), tsugi: d.saisaki ? d.saisaki.waku : null };
+@@ -814,6 +819,7 @@ function toruNa(st, who, waku, kami) {
+     if (kami && /-(tsuzuki|wake)-[0-9]+\.md$/i.test(kami) && !(x.kami || []).includes(kami)) return Object.assign({ tsuzukiMada: kami }, base);   // w1277: tochuu has not put it in x.kami yet（w1300: wakeru も）
+     if (x.wake && !x.taken) {   // 枠 1300：分けた枠は、どちらの台も紙を一枚ずつ取る（枠の印は付けない）
+       if (x.temachi) return Object.assign({ temachi: x.temachi }, base);
++      if (x.tashikame && nowS() < Number(x.tashikame.miru)) return Object.assign({ tashikameMatsu: x.tashikame.miru }, base);   // 枠 1324
+       if (tierOf(x) === SAIGO) { const mae = saigoMaeMiru(st, cache, d, who); if (mae.length) return Object.assign({ saigoMatsu: true, nokori: mae.length }, base); }
+       const k = kami || wakeAki(x).find(k2 => yareruMiru(st, cache, x, who, k2).ok) || '';
+       if (!k) return Object.assign({ wakeAkiNashi: true }, base);
+@@ -844,6 +850,7 @@ function toruNa(st, who, waku, kami) {
+       return Object.assign({}, base, { kakanai: false, waku: x.waku, tsuzuki: true, kami, hashiru: x.hashiru.map(h => h.kami) });
+     }
+     if (x.temachi) return Object.assign({ temachi: x.temachi }, base);                       // 枠 1175：手待ちの項目は取らない
++    if (x.tashikame && nowS() < Number(x.tashikame.miru)) return Object.assign({ tashikameMatsu: x.tashikame.miru }, base);   // 枠 1324：確かめ待ちは見る刻まで取らない
+     if (tierOf(x) === SAIGO) { const mae = saigoMaeMiru(st, cache, d, who); if (mae.length) return Object.assign({ saigoMatsu: true, nokori: mae.length }, base); }   // 枠 1176：ほかが残る間は最後を取らない
+     if (!mem.ok) return Object.assign({ tarinai: true, memTarinai: true }, base);
+     if (kami && (x.kamiSumi || []).includes(kami)) return Object.assign({ kamiSunda: kami }, base);   // 枠 1226
+@@ -917,6 +924,7 @@ function katazuke(st, cache, d, x, who) {
+     const y = d.items.find(z => z.waku === n);
+     if (!y || y.sumi) continue;
+     if (y.taken) { mada.push(n); continue; }   // running now: left to its own end
++    { const SA = saMod(), hj = akashiMiru(st, cache, y, '', null, SA, SA ? akashiCommitOk(SA) : null); if (hj && (hj.dame || hj.kekka !== 'sumi')) { mada.push(n); continue; } }   // 枠 1324：元の枠も証拠が揃った時だけ済み
+     y.sumi = { at: nowS(), katazuke: x.waku };
+     if (y.tochuu && Number(y.tochuu.n)) y.tochuu.n = 0;
+     kirokuKaku(d, { ji: 'sumi', waku: y.waku, by: who, katazuke: x.waku });
+@@ -924,12 +932,57 @@ function katazuke(st, cache, d, x, who) {
+   }
+   return { done, mada };
+ }
+-function sumi(st, who, waku, kami) {
++// 枠 1324（紙 w1324-sumi-akashi・本人「なんか残らないようにできないもんなの？」「ニンニクで、」）：
++//   済みにする前に、頼んだ事（紙の「## する事」の「N. 」の行・紙が二枚以上なら x.kami の順に続けて数える・行の無い紙は 1 つ）の一つずつに
++//   証拠（commit＝origin/main に入った物・kazu＝測った数・ji＝出た字）が付いているかを sumi-akashi.js で見る。
++//   証拠の表は --akashi <JSON> か、置き場 AKASHI_DIR（既定 ~/.claude/akashi/）の <紙の名>.json → <枠>.json（push-mine の自動の済みも同じ道を通る）。
++//   欠けた事が在れば済みにせず、印を外して残りとして列に戻す（nokori に欠けた番号・toru の返りにも出す）。次の朝にならないと分からない事は
++//   確かめ待ち（tashikame.miru の刻までは誰も取らない・刻が過ぎたら toru が列の先に出して台が見る）。戻しと確かめ待ちが 3 回続けば temachi（列に戻し続けない）。
++const AKASHI_DIR = () => process.env.AKASHI_DIR || path.join(__dirname, 'akashi');
++const AKASHI_MAX = 3;
++function saMod() { try { return require(path.join(__dirname, 'sumi-akashi.js')); } catch (e) { return null; } }
++function akashiYomu(SA, kami, waku) {
++  for (const n of [kami ? kami.replace(/\.md$/, '') : '', String(waku)].filter(Boolean)) { const a = SA.yomu(path.join(AKASHI_DIR(), n + '.json')); if (a) return a; }
++  return null;
++}
++function akashiCommitOk(SA) {
++  const h = os.homedir(), hd = process.env.KAKARI_REPO || path.join(h, 'Desktop', 'mahjong', 'koushu-handan'), ks = path.join(h, 'Desktop', 'mahjong', 'koushu-state');
++  const fs1 = [SA.commitOkOf(hd), SA.commitOkOf(ks), SA.commitOkOf(ks, { ref: 'origin/nidaime' })];
++  return sha => { let v = null; for (const f of fs1) { const r = f(sha); if (r === true) return true; if (r === false) v = false; } return v; };
++}
++function akashiModosu(d, x, who, kami, h) {
++  const n = (Number(x.akashiModoshi) || 0) + 1; x.akashiModoshi = n;
++  if (kami) x.hashiru = (x.hashiru || []).filter(y => y.kami !== kami);
++  if (!x.hashiru || !x.hashiru.length) x.taken = null;
++  if (h.kekka === 'matsu') {
++    x.tashikame = { miru: h.miru, koto: h.matsu, at: nowS() }; if (kami) x.tashikame.kami = kami; delete x.nokori;
++    kirokuKaku(d, { ji: 'tashikame', waku: x.waku, by: who, miru: h.miru });
++  } else {
++    x.nokori = { kaketa: h.kaketa, at: nowS() }; if (kami) x.nokori.kami = kami; delete x.tashikame;
++    kirokuKaku(d, { ji: 'nokori', waku: x.waku, by: who, kaketa: h.kaketa });
++  }
++  if (n >= AKASHI_MAX) { x.temachi = { at: nowS(), why: n + ' 回続けて証拠が揃わないまま済みにしようとした（列に戻し続けない・手待ちの一覧へ）' }; x.taken = null; }
++  return h.kekka === 'matsu' ? { sumi: false, tashikame: true, miru: h.miru, koto: h.matsu, n, temachi: n >= AKASHI_MAX, why: h.why } : { sumi: false, nokori: true, kaketa: h.kaketa, n, temachi: n >= AKASHI_MAX, why: h.why };
++}
++function akashiMiru(st, cache, x, kami, akashi, SA, ok) {   // 返り：null＝見なくてよい（紙は全部済んだ）／{dame}／hantei の返り
++  const P = kami ? [kami] : (x.kami || []).filter(k => !(x.kamiSumi || []).includes(k));
++  if ((x.kami || []).length && !P.length) return null;
++  if (!SA) return { dame: true, why: 'sumi-akashi.js が無い（証拠を見られないので済みにしない）' };
++  let kk = 0;
++  for (const k of P) { const t = kamiYomi(st, cache, k); if (typeof t !== 'string') return { dame: true, why: '紙 ' + k + ' が読めない（頼んだ事の数が分からないので済みにしない）' }; kk += Math.max(1, SA.kotoKazuOf(t)); }
++  return SA.hantei(akashi || akashiYomu(SA, kami, x.waku), { kotoKazu: kk || undefined, now: nowS(), commitOk: ok });
++}
++function sumi(st, who, waku, kami, akashi) {
+   kami = kami ? String(kami).replace(/^.*[\\/]/, '') : '';
++  const SA = saMod(), cache = new Map(), ok = SA ? akashiCommitOk(SA) : null;
+   return kawaru(st, P_NARABI, EMPTY_N, d => {
+     const x = d.items.find(y => y.waku === String(waku));
+     if (!x || !(x.taken ? x.taken.by === who : kami && tochuuNushi(x, who, kami))) return { kakanai: true, dame: true, why: '自分の取った枠ではない' };   // w1294: also a paper of a frame let go while it ran（w1300: a split frame goes by the paper, wakeNushi）
+     if (x.sumi) return { kakanai: true, sumi: true };
++    const hj = akashiMiru(st, cache, x, kami, akashi, SA, ok);   // 枠 1324
++    if (hj && hj.dame) return { kakanai: true, dame: true, why: hj.why };
++    if (hj && hj.kekka !== 'sumi') return akashiModosu(d, x, who, kami, hj);
++    if (hj) { delete x.nokori; delete x.tashikame; x.akashiModoshi = 0; }
+     if (kami) {
+       x.kamiSumi = (x.kamiSumi || []).filter(k => k !== kami).concat([kami]);
+       x.hashiru = (x.hashiru || []).filter(h => h.kami !== kami);
+@@ -1207,7 +1260,7 @@ if (require.main === module) {
+     else if (a[0] === 'kaesu') { const r = kaesu(st, who, a[1], argOf('--kami') || ''); out(r); if (r.dame) process.exitCode = 2; }
+     else if (a[0] === 'jun') { const g = st.get(P_NARABI), its = juni(g ? JSON.parse(g.text).items : []).filter(x => !x.sumi); out({ jun: its.map(x => x.waku), temachi: its.filter(x => x.temachi).map(x => x.waku), saigo: its.filter(x => tierOf(x) === SAIGO).map(x => x.waku) }); }   // 枠 1175：jun はそのまま・temachi を足す／枠 1176：saigo／枠 1261 ②：ichidaiDake・台の分は出さない
+     // 枠 1168 ア：sumi は先に錠アを見る（--commits a,b／--answer-file <答え>／--since <秒>／--repo <道>）。止めたら印は外さず済みにもしない（呼び手が kaesu する）
+-    else if (a[0] === 'sumi') { const ja = jouA(a[1], optOf(a.slice(2))); if (ja.dame) { out(ja); process.exitCode = 4; } else { const r = sumi(st, who, a[1], argOf('--kami') || ''); out(r); if (r.dame) process.exitCode = 2; } }
++    else if (a[0] === 'sumi') { const ja = jouA(a[1], optOf(a.slice(2))); if (ja.dame) { out(ja); process.exitCode = 4; } else { const SA = saMod(), ak = argOf('--akashi') ? (SA ? SA.yomu(argOf('--akashi')) : null) : undefined; const r = ak === null ? { dame: true, why: '--akashi の証拠の表が読めない' } : sumi(st, who, a[1], argOf('--kami') || '', ak); out(r); if (r.dame) process.exitCode = 2; else if (r.nokori) process.exitCode = 8; else if (r.tashikame) process.exitCode = 9; } }   // 枠 1324：--akashi <証拠の表.json>・残りは終了 8・確かめ待ちは終了 9
+     else if (a[0] === 'matsu-dake') { let t = null; try { t = fs.readFileSync(argOf('--answer-file') || '', 'utf8'); } catch (e) { t = null; } out(t == null ? { matsuDake: false, why: '答えが読めない' } : matsuDake(t, { repo: argOf('--repo') || '' })); }   // w1284 (1)
+     else if (a[0] === 'oshita') { const ja = jouA(a[1], optOf(a.slice(2))); out(ja); if (ja.dame) process.exitCode = 4; }   // 枠 1168 ア：見るだけ（列に触らない）
+     else if (a[0] === 'ima') out(ima(st, who));
