@@ -1,0 +1,7 @@
+194,195c194,196
+<           const y = K.yareruMiru(st, cache, x, who, '');
+<           if (y && y.ok) { out.push(String(x.waku)); }
+---
+>           // 枠 1309（1-2 本人「ニンニクで。」）：分けた枠は、誰も走らせていない紙を一枚ずつ見て、やれる紙が一枚でも在れば取れる（toru と同じ見方）。分けていない枠は今のまま
+>           const ok = x.wake && K.wakeAki ? K.wakeAki(x).some(k => { const v = K.yareruMiru(st, cache, x, who, k); return !!(v && v.ok); }) : !!((K.yareruMiru(st, cache, x, who, '') || {}).ok);
+>           if (ok) { out.push(String(x.waku)); }
