@@ -1,0 +1,152 @@
+﻿# 紙 w1340-sorou の分け 10（枠 1340）：二代目の回り手（~/.claude/nidaime-shigoto.ps1）を、今の字のまま回して測る試しの台。
+#   「測らないとダメだ」への台。本物の紙・枝（nidaime）・列・claude・clone・gh・錠は使わない（錠の名は全部試しの名に替える）。
+#   形は w2002-ichi/tameshi/tameshi29-too.ps1 の二代目の側（nidaime の Root・仮の倉・-FakeBranch・-FakeClaude）を一台分だけ抜いた物。
+#   * 写しの列：%TEMP% の下の手元の置き場（KAKARI_STORE・KAMI_IN_STORE）。narabi/narabi.json は空の列から始める。
+#   * 二代目の Root：この台の ~/.claude の今の字の写し（読むだけ・本物は書かない）。hataraki-dai.json が在れば写す（無ければ回り手の既定）。
+#     tebanasu.js・okure.js・role.ps1 は写さない（本物の列・本物の倉を見に行かせない）。
+#   * にせの手伝い（この台が作る helper.ps1）：紙の字から名・NEMURU=<秒>・KIROKU=<道> を読み、NEMURU 秒眠ってから
+#     作業場に kawari/<名>.txt を一つ書いて commit し、仮の倉の main へ押して「MARK: OWARI」を返す。始めと終わりの刻を KIROKU に一行ずつ書く。
+#     既定は一枚 5 分（-Fun 5）。短く見たい時だけ -Byou で秒を直に渡す。
+#   * 予定表の代わり：回りが終わったら 3 秒おいてまた起こす（本物は 3 分おき）。紙が全部済むか -Kagiri 秒で止める。
+#   * 測る物：済んだ紙・二重に取った紙・失った変更（仮の倉の main に無い kawari）・同時に動いた手伝いの一番多い数・
+#     一枚のかかった秒（平均と一番長い）・頭から全部済むまでの秒・回りを起こした回数。
+#   使い方：powershell -NoProfile -ExecutionPolicy Bypass -File tameshi.ps1 [-Kami 16] [-Fun 5] [-Byou 0] [-Kagiri 2400] [-RunMax 1500] [-Junbi]
+#     -Junbi：台を組むだけ（写しの列・Root・仮の倉・紙・にせの手伝い）で回り手は起こさず、道を出して終わる（組めるかの確かめ）。
+#   一回りは 5 分を超える（一枚 5 分）。手元の前面では回さない（作法35）。同時に動く働き手の試しは juurokunin.js の決め（w1326）に従う。
+param(
+  [int]$Kami = 16,
+  [int]$Fun = 5,
+  [int]$Byou = 0,
+  [int]$Kagiri = 2400,
+  [int]$RunMax = 1500,
+  [switch]$Junbi,
+  [string]$Hon = (Join-Path $env:USERPROFILE '.claude')
+)
+$ErrorActionPreference = 'Stop'
+$U8 = New-Object System.Text.UTF8Encoding($false)
+$nemuru = $(if ($Byou -gt 0) { $Byou } else { $Fun * 60 })
+$base = Join-Path $env:TEMP ('tameshi1340-' + (Get-Date -Format 'HHmmss') + '-' + $PID)
+$B = Join-Path $base 'branch'; $St = Join-Path $base 'store'; $Kd = Join-Path $base 'kakari-te'; $Nr = Join-Path $base 'norepo'; $Toi = Join-Path $base 'toi.git'
+$R = Join-Path $base 'nidaime\root'; $Cl = Join-Path $base 'nidaime\clone\koushu-handan'; $Wt = Join-Path $base 'nidaime\wt'
+$fakeFree = Join-Path $base 'free.txt'; $kiroku = Join-Path $base 'kiroku.tsv'; $helper = Join-Path $base 'helper.ps1'; $mitaGh = Join-Path $base 'mita-gh.ps1'
+$papers = @(1..$Kami | ForEach-Object { 'w9340-sorou-' + $_.ToString('00') + '.md' })
+foreach ($d in (Join-Path $B 'shigoto'), (Join-Path $B 'kekka'), (Join-Path $B 'iki'), (Join-Path $St 'narabi'), $Kd, $Nr, $R, (Join-Path $R 'iki'), $Wt, (Split-Path -Parent $Cl)) { [void](New-Item -ItemType Directory -Force -Path $d) }
+[IO.File]::WriteAllText($fakeFree, '20000', $U8)
+[IO.File]::WriteAllText($kiroku, '', $U8)
+foreach ($p in $papers) { [IO.File]::WriteAllText((Join-Path $B ('shigoto\' + $p)), ('# ' + $p + "`n`n" + 'NEMURU=' + $nemuru + "`n" + 'KIROKU=' + $kiroku + "`n"), $U8) }
+[IO.File]::WriteAllText((Join-Path $St 'narabi\narabi.json'), (@{ v = 1; seq = 100; saisaki = $null; items = @(); iki = @{} } | ConvertTo-Json -Depth 8), $U8)
+# にせの手伝い（一枚 NEMURU 秒で終わる・仮の倉の外へは出ない）
+$hTxt = @'
+$t = [Console]::In.ReadToEnd()
+$name = 'nanashi'; if ($t -match '#[ ]+(w[0-9]+-[A-Za-z0-9._-]+?)(\.md)?[\r\n ]') { $name = $Matches[1] }
+$kr = ''; if ($t -match 'KIROKU=([^\r\n]+)') { $kr = $Matches[1].Trim() }
+$s0 = [DateTimeOffset]::Now.ToUnixTimeMilliseconds()
+if ($kr) { [IO.File]::AppendAllText($kr, ('hajime' + "`t" + $name + "`t" + $s0 + "`n")) }
+if ($t -match 'NEMURU=([0-9]+)') { Start-Sleep -Seconds ([int]$Matches[1]) }
+$ErrorActionPreference = 'Continue'
+$gc = @('-c', 'user.name=tameshi', '-c', 'user.email=tameshi@example.invalid', '-c', 'core.autocrlf=false')
+$here = (Get-Location).Path
+if ($t -match 'own clone of koushu-handan: ([^ ]+?) \(') { $here = $Matches[1] }
+[void](New-Item -ItemType Directory -Force -Path (Join-Path $here 'kawari'))
+[IO.File]::WriteAllText((Join-Path $here ('kawari\' + $name + '.txt')), ($name + ' ' + $env:KAKARI_ME + "`n"))
+& git.exe @gc -C $here sparse-checkout add kawari 2>$null | Out-Null
+& git.exe @gc -C $here add -A 2>&1 | Out-Null
+& git.exe @gc -C $here commit -q -m ('tameshi ' + $name) 2>&1 | Out-Null
+$ok = $false
+for ($i = 1; $i -le 30 -and -not $ok; $i++) {
+  & git.exe @gc -C $here pull -q --rebase origin main 2>&1 | Out-Null
+  & git.exe @gc -C $here push -q origin HEAD:main 2>&1 | Out-Null
+  if ($LASTEXITCODE -eq 0) { $ok = $true } else { Start-Sleep -Milliseconds (200 + (Get-Random -Maximum 800)) }
+}
+$s1 = [DateTimeOffset]::Now.ToUnixTimeMilliseconds()
+if ($kr) { [IO.File]::AppendAllText($kr, ('owari' + "`t" + $name + "`t" + $s1 + "`t" + $(if ($ok) { 'ok' } else { 'NG' }) + "`n")) }
+[Console]::Out.WriteLine('tameshi1340 ' + $name + ' push ' + $(if ($ok) { 'ok' } else { 'NG' }))
+[Console]::Out.WriteLine('MARK: OWARI')
+exit 0
+'@
+[IO.File]::WriteAllText($helper, $hTxt, $U8)
+# state.json を読む gh の代わり（一代目・三代目の見た刻は 0 と答える）
+[IO.File]::WriteAllText($mitaGh, ('[Console]::Out.WriteLine("0`t0"); exit 0' + "`n"), $U8)
+# 仮の小さな倉：tane → bare（toi.git）→ 二代目の clone
+$gc = @('-c', 'user.name=tameshi', '-c', 'user.email=tameshi@example.invalid', '-c', 'core.autocrlf=false')
+$tane = Join-Path $base 'tane'; [void](New-Item -ItemType Directory -Force -Path (Join-Path $tane 'tools'))
+[IO.File]::WriteAllText((Join-Path $tane 'ver.txt'), "1`n", $U8); [IO.File]::WriteAllText((Join-Path $tane 'tools\t.js'), "module.exports = 1;`n", $U8)
+$ErrorActionPreference = 'Continue'
+& git.exe @gc -C $tane init -q -b main; & git.exe @gc -C $tane add -A; & git.exe @gc -C $tane commit -q -m tane
+& git.exe @gc clone -q --bare $tane $Toi
+& git.exe @gc clone -q $Toi $Cl
+& git.exe -C $Cl config user.name tameshi; & git.exe -C $Cl config user.email tameshi@example.invalid; & git.exe -C $Cl config core.autocrlf false; & git.exe -C $Cl config core.hooksPath .githooks
+$ErrorActionPreference = 'Stop'
+# 二代目の Root：今の字の写し
+$utsusu = @('nidaime-shigoto.ps1', 'nidaime-iki.ps1', 'sagyouba.ps1', 'hataraki-dai.ps1', 'kakari.js', 'kami-in.js', 'kami-matsu.js', 'kensan.js', 'omosa-kazoe.js', 'push-mine.ps1', 'kimari.json', 'hataraki-dai.json')
+$nai = @()
+foreach ($n in $utsusu) { $f = Join-Path $Hon $n; if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination (Join-Path $R $n) } else { $nai += $n } }
+foreach ($must in 'nidaime-shigoto.ps1', 'kakari.js', 'kami-in.js', 'sagyouba.ps1') { if ($nai -contains $must) { Write-Output ('NG  今の字に ' + $must + ' が無い'); exit 1 } }
+[IO.File]::WriteAllText((Join-Path $R 'machine-role.txt'), 'second', $U8)
+$sg = Join-Path $R 'sagyouba.ps1'; $sgT = [IO.File]::ReadAllText($sg, $U8).Replace('Local\NidaimeSagyouba', ('Local\tameshi1340-sgb-' + $PID)).Replace('Local\ClaudeGitPushGate', ('Local\tameshi1340-push-' + $PID)); [IO.File]::WriteAllText($sg, $sgT, $U8)
+$pm = Join-Path $R 'push-mine.ps1'; if (Test-Path -LiteralPath $pm) { $pmT = [IO.File]::ReadAllText($pm, $U8).Replace('Local\ClaudeGitPushGate', ('Local\tameshi1340-push-' + $PID)); [IO.File]::WriteAllText($pm, $pmT, $U8) }
+foreach ($dl in 'IkiPar.dll', 'NidaimeCut2.dll') { $f = Join-Path $Hon ('iki\' + $dl); if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination (Join-Path $R ('iki\' + $dl)) } }
+[IO.File]::WriteAllText((Join-Path $R 'nidaime-mem.txt'), 'tsugi=1', $U8)
+$sha8 = @(foreach ($n in 'nidaime-shigoto.ps1', 'kakari.js', 'kami-in.js', 'sagyouba.ps1') { $n + ' ' + (Get-FileHash -LiteralPath (Join-Path $Hon $n) -Algorithm SHA256).Hash.ToLower().Substring(0, 8) })
+$kakushi = ($base -replace [regex]::Escape($env:USERPROFILE), '<home>')
+if ($Junbi) {
+  Write-Output ('JUNBI  紙 ' + $papers.Count + ' 枚（一枚 ' + $nemuru + ' 秒）・写しの列 ' + (Test-Path (Join-Path $St 'narabi\narabi.json')) + '・Root の写し ' + ($utsusu.Count - $nai.Count) + ' 本（無い ' + $(if ($nai.Count) { $nai -join ' ' } else { 'なし' }) + '）・仮の倉 ' + (Test-Path (Join-Path $Cl '.git')) + '・にせの手伝い ' + (Test-Path $helper) + '｜字 ' + ($sha8 -join '・') + '  （' + $kakushi + '）')
+  exit 0
+}
+function Start-Nidaime {
+  $env:KAMI_IN_STORE = $St
+  $env:KAKARI_STORE = $St; $env:KAKARI_SAIYUSEN_DIR = $Kd; $env:KAKARI_NOFETCH = '1'; $env:KAKARI_REPO = $Nr
+  $env:NIDAIME_FAKE_FREE_FILE = $fakeFree; $env:NIDAIME_MUTEX = 'tameshi1340-' + $PID; $env:NIDAIME_FAKE_YASUMI_SEC = '1'
+  $env:NIDAIME_FAKE_IKI_SEC = '5'; $env:NIDAIME_FAKE_MITA_GH = $mitaGh
+  $env:NIDAIME_SGB_CLONE = $Cl; $env:NIDAIME_SGB_BASE = $Wt
+  Remove-Item Env:\NIDAIME_FAKE_DIE_PAPER -ErrorAction SilentlyContinue
+  Remove-Item Env:\NIDAIME_FAKE_GH -ErrorAction SilentlyContinue
+  $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $R 'nidaime-shigoto.ps1'), '-Root', $R, '-FakeBranch', $B, '-FakeClaude', $helper, '-SkipRole',
+         '-RunMaxSec', $RunMax, '-MinLeftSec', 5, '-TailSec', 3, '-TimeoutSec', ($nemuru + 300), '-GhSec', 20, '-CutSec', 10, '-MemWaitSec', 0, '-PoolStepMs', 300, '-RelistSec', 5)
+  $q = @($a | ForEach-Object { $s = [string]$_; if ($s -match '[\s"]') { '"' + $s + '"' } else { $s } })
+  $p = Start-Process -FilePath 'powershell.exe' -ArgumentList $q -NoNewWindow -PassThru
+  $null = $p.Handle
+  return $p
+}
+function Get-KekkaN { return @(Get-ChildItem -LiteralPath (Join-Path $B 'kekka') -File -ErrorAction SilentlyContinue | Where-Object { $papers -contains $_.Name }).Count }
+$t0 = Get-Date; $t0ms = [DateTimeOffset]::Now.ToUnixTimeMilliseconds()
+$proc = Start-Nidaime; $kaisu = 1; $nextAt = Get-Date
+while ($true) {
+  $alive = ($proc -and -not $proc.HasExited)
+  if (-not $alive) {
+    if ($proc) { $proc = $null; $nextAt = (Get-Date).AddSeconds(3) }
+    if ((Get-KekkaN) -lt $Kami -and ((Get-Date) - $t0).TotalSeconds -lt $Kagiri -and (Get-Date) -ge $nextAt) { $proc = Start-Nidaime; $kaisu++; $alive = $true }
+  }
+  if (-not $alive -and ((Get-KekkaN) -ge $Kami -or ((Get-Date) - $t0).TotalSeconds -ge $Kagiri)) { break }
+  Start-Sleep -Milliseconds 500
+}
+$sec = [Math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
+# 測る
+$log = ''; if (Test-Path (Join-Path $R 'nidaime-shigoto.log')) { $log = [IO.File]::ReadAllText((Join-Path $R 'nidaime-shigoto.log'), $U8) }
+$ll = @($log -split "`r?`n")
+$sumi = @($ll | ForEach-Object { if ($_ -match 'pool: worker [0-9]+ ended: sumi (w9340-sorou-[0-9]+\.md)') { $Matches[1] } })
+$upto = @($ll | Where-Object { $_ -match 'pool: [0-9]+ paper\(s\) waiting, up to [0-9]+ at once' } | Select-Object -First 1)
+$nijuu = @($sumi | Group-Object | Where-Object { $_.Count -gt 1 }).Count
+$uniq = @($sumi | Select-Object -Unique).Count
+$kekka = @(Get-ChildItem -LiteralPath (Join-Path $B 'kekka') -File -ErrorAction SilentlyContinue | Where-Object { $papers -contains $_.Name })
+$ErrorActionPreference = 'Continue'
+$mainFiles = @(& git.exe -C $Toi ls-tree --name-only main kawari/ 2>$null | ForEach-Object { ($_ -replace '^kawari/', '') -replace '\.txt$', '' })
+$ErrorActionPreference = 'Stop'
+$ushina = @($sumi | Select-Object -Unique | Where-Object { $mainFiles -notcontains ($_ -replace '\.md$', '') }).Count
+# にせの手伝いの始めと終わり：同時に動いた一番多い数・一枚の秒
+$ev = @(); $ha = @{}; $dur = @()
+foreach ($ln in @([IO.File]::ReadAllLines($kiroku, $U8))) {
+  $c = $ln -split "`t"; if ($c.Count -lt 3) { continue }
+  $ms = [long]$c[2]
+  if ($c[0] -eq 'hajime') { $ev += ,@($ms, 1); $ha[$c[1]] = $ms } elseif ($c[0] -eq 'owari') { $ev += ,@($ms, -1); if ($ha.ContainsKey($c[1])) { $dur += (($ms - $ha[$c[1]]) / 1000.0) } }
+}
+$cur = 0; $maxAt = 0
+foreach ($e in @($ev | Sort-Object { $_[0] }, { $_[1] })) { $cur += $e[1]; if ($cur -gt $maxAt) { $maxAt = $cur } }
+$avg = $(if ($dur.Count) { [Math]::Round(($dur | Measure-Object -Average).Average, 1) } else { 0 })
+$longest = $(if ($dur.Count) { [Math]::Round(($dur | Measure-Object -Maximum).Maximum, 1) } else { 0 })
+$ok = ($uniq -eq $Kami -and $nijuu -eq 0 -and $ushina -eq 0 -and $kekka.Count -eq $Kami)
+$line = '紙 ' + $Kami + ' 枚（一枚 ' + $nemuru + ' 秒）・済み ' + $uniq + '・kekka ' + $kekka.Count + '・二重に取った紙 ' + $nijuu + '・失った変更 ' + $ushina + '（main の kawari ' + $mainFiles.Count + '）' +
+  '・同時に動いた手伝い 一番多い ' + $maxAt + '・一枚の秒 平均 ' + $avg + '・一番長い ' + $longest + '・回りを起こした回数 ' + $kaisu +
+  '・回りの頭 ' + $(if ($upto) { ($upto[0] -replace '^.*pool: ', '') } else { '無い' }) + '｜字 ' + ($sha8 -join '・')
+Write-Output ((@('NG', 'OK')[[int]$ok]) + '  ' + $line + '  （全部で ' + $sec + ' 秒・' + $kakushi + '）')
+if ($ok) { exit 0 } else { exit 1 }
