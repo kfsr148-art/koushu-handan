@@ -55,10 +55,32 @@ git -C $HOME\Desktop\mahjong\koushu-handan fetch -q origin main; git -C $HOME\De
 ## 無駄（直す前と後・同じ数え方）
 - 写しの列で、これから作るファイルの道（親在り）の分けた紙が取られずに残った枚数：
   - 早回し：4→0（どの刻でも）
-  - 12人同時：8→0（雲の数は reports/ を見る）
+  - 12人同時：8→0（雲で確かめた・下の「雲の数」）
 - 本物の列で前に起きた事：枠 1307 の一枚目は、10:23 に列に戻ってから 11:19 まで誰も取らなかった（nidaime:narabi/narabi.json・紙の「見」より）。
 
+## 雲の数（続き 1 で読んだ）
+- 走り 53238973876（d0997fd5a の押しで回った・成功・18秒）。結果は main ではなく枝 cloud-out の `reports/cloud-w1310-kumo-20270102-025955.md` に置かれていた。
+- 出た字（そのまま）：
+
+```
+A mae step 30: pieces 24 taken 16 left 8 {"tsukuru-kaku":2,"tsukuru-atarashii":2,"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+A ato step 30: pieces 24 taken 20 left 4 {"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+A mae step 60: pieces 24 taken 16 left 8 {"tsukuru-kaku":2,"tsukuru-atarashii":2,"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+A ato step 60: pieces 24 taken 20 left 4 {"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+A mae step 120: pieces 24 taken 16 left 8 {"tsukuru-kaku":2,"tsukuru-atarashii":2,"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+A ato step 120: pieces 24 taken 20 left 4 {"tsukuru-oya-nai":2,"yomu-nai":2} double 0
+B mae kai 1: workers 12 pieces 48 taken 32 left 16 {"tsukuru-kaku":4,"tsukuru-atarashii":4,"tsukuru-oya-nai":4,"yomu-nai":4} double 0 crash 0 sumiDame 0
+B ato kai 1: workers 12 pieces 48 taken 40 left 8 {"tsukuru-oya-nai":4,"yomu-nai":4} double 0 crash 0 sumiDame 0
+B mae kai 2: workers 12 pieces 48 taken 32 left 16 {"tsukuru-kaku":4,"tsukuru-atarashii":4,"tsukuru-oya-nai":4,"yomu-nai":4} double 0 crash 0 sumiDame 0
+B ato kai 2: workers 12 pieces 48 taken 40 left 8 {"tsukuru-oya-nai":4,"yomu-nai":4} double 0 crash 0 sumiDame 0
+ALL OK (10/10)
+```
+
+- 読み：12人同時の二回とも、これから作るファイルの道（親在り）の紙（書く4・新しく4）の残りは、直す前 8 枚→直した後 0 枚。二重取り 0・落ち 0・sumi の断り 0（前と後・二回とも）。早回しも手元と同じ数（4→0）。
+- 後も残る物（親無し4・無い道4）は、前と後で同じ数。直しの外の物。
+
 ## 残る物
+- 一代目の kakari.js にはまだ入っていない（本人の手待ち・上の「一代目に入れる」の一行・`~/.claude/oita-ichiran.md` に一行在り）。
 - 分け 1 の形は「親の入れ物がこの台に在る」を条件にしている。なので、新しい入れ物の下に作るファイルの道（例 `~/.claude/w1307/shirabe-kekka.md`）は、まだ「やれない」で残る。
 - 二台で字を揃えるため、この紙では分け 1 の形をそのまま入れた。
 - 推し：親を一つ上まで見る（`~/.claude/w1307/` が無くても `~/.claude/` が在れば数えない）。これを入れるなら、分け 1 の写しと二台を一緒に直す。
