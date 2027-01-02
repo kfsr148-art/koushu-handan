@@ -1,0 +1,15 @@
+OK 48枚（取ってすぐ） → 通った：48枚（shigoto/ に置いた -wake- 紙 48枚）
+NG 47枚 → 通った：47枚（shigoto/ に置いた -wake- 紙 47枚）
+NG 49枚 → 通った：49枚（shigoto/ に置いた -wake- 紙 49枚）
+NG 2枚（前の下限） → 通った：2枚（shigoto/ に置いた -wake- 紙 2枚）
+OK 空の紙が一枚 → 断った：小さい紙が空：k7.md（shigoto/ に置いた -wake- 紙 0枚）
+NG ほぼ無い紙が一枚（量の行だけ＋数字） → 通った：48枚（shigoto/ に置いた -wake- 紙 48枚）
+NG 同じ中身の紙（空白だけ違う） → 通った：48枚（shigoto/ に置いた -wake- 紙 48枚）
+NG 量の行が無い紙 → 通った：48枚（shigoto/ に置いた -wake- 紙 48枚）
+NG 量のずれた紙（5分の中に20分・比4倍） → 通った：48枚（shigoto/ に置いた -wake- 紙 48枚）
+OK 量のずれが3倍まで（5分の中に15分） → 通った：48枚（shigoto/ に置いた -wake- 紙 48枚）
+NG 取った時の wakenai（mite hajime=true）→ 通った
+OK 30分の残りを48枚（mite sanjuppun=true）→ 通った：48枚・shu 30
+NG 30分の残りから分けた紙をまた30分（mite suru=wakeru）→ wakeru 通った・紙 48→96枚・wakenai 断った
+OK 分けた紙を取ってすぐ（mite hajime=false）→ 断った：分けた紙は取ってすぐ分け直さない（30分持ったら残りを分ける）
+合わせて 5/14 が思った通り
