@@ -1,0 +1,17 @@
+--- a/nidaime-shigoto.ps1
++++ b/nidaime-shigoto.ps1
+@@ -2267,4 +2267,7 @@
+   #   worker of a paper with a frame number splits it in its first move (kakari.js wakeru), or writes why it can not
+   #   (kakari.js wakenai, counted) and goes on; kakari.js mite tells it when 30 minutes are up (split the rest, or why not).
++  # w1326 (paper w1326-juurokunin-wake-2): a trial that runs workers at the same time always uses the one tool
++  #   w1326-juurokunin/juurokunin.js of the clone (always 16 workers, twice; it has no way to change the count).
++  $rulesDoji = 'Concurrent trials (w1326): whenever a test, big or small, needs workers running at the same time (taking, finishing or returning papers at once), run it with node w1326-juurokunin/juurokunin.js in the clone (always 16 workers, twice; it has no way to change the count); do not write a trial script of your own for it and do not run it with another count. '
+   $wW = Get-WakuOf $pick; $kjW = Join-Path $Root 'kakari.js'
+   $rulesWake = ''
+@@ -2282,5 +2285,5 @@
+     'Do NOT put kekka/' + $pick + ' yourself: write your whole answer to stdout and this script puts it there (say what you changed, the commit hash, the version, and which gates ran with their result). ' +
+     'Do not change settings, permissions, hooks, scheduled tasks or Defender. Never print keys, tokens, notice names or addresses. Answer in Japanese. ' +
+-    $rulesWake + $rulesKensan +
++    $rulesWake + $rulesDoji + $rulesKensan +
+       'The LAST line of your answer is exactly MARK: OWARI only when the whole paper is finished (and pushed, when the paper asks for a fix); in every other case it is exactly MARK: TOCHUU. ' + $rulesMatsu
+   # w1905: in a work place the clone above is the place (a sparse worktree on its own branch). Two words change:
